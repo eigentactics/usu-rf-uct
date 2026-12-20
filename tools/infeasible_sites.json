@@ -3169,6 +3169,50 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x17c",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x182",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1da",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1e2",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_disconnect": [
@@ -3397,6 +3441,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x350",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x356",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_free_context": [
@@ -4213,6 +4279,72 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x142",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x148",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1dc",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1e4",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x23e",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x244",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_nvs_operate": [
@@ -5795,6 +5927,50 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x142",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x148",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x3d4",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x3da",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_send": [
@@ -5837,6 +6013,116 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x4d0",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x4d8",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x540",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x548",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x582",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x58a",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x5bc",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x5c4",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x5f6",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x5fe",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_send_block_event": [
@@ -6011,6 +6297,50 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x168",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16e",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1cc",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1d4",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_send_mgmt": [
@@ -6259,6 +6589,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2b2",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2b8",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_set_ap_connections": [
@@ -6859,6 +7211,50 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1be",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1c4",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1f4",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1fa",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_start": [
@@ -7307,6 +7703,72 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x5c",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x62",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xde",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe4",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x14a",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x150",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "esp_mesh_txupQ_pending_insert_child": [
@@ -7577,6 +8039,50 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x254",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x25a",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x346",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x34e",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_connect_to_candidate": [
@@ -10523,6 +11029,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1c8",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1ce",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_ps_get_duties": [
@@ -10587,6 +11115,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x118",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x11e",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_recv": [
@@ -10829,6 +11379,116 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6e",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x74",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xde",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe4",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x12c",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x132",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x164",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16a",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x242",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x248",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_scan_done_process_weak": [
@@ -10997,6 +11657,226 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x72",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x78",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1a0",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1a6",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x246",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x24c",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x27a",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x280",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x300",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x306",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x334",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x33a",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x36e",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x374",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x3e4",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x3ea",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x452",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x458",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x4be",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x4c6",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_send_process_flag": [
@@ -11641,6 +12521,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe2",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe8",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_topo_get_ttl": [
@@ -11725,6 +12627,226 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xd6",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xdc",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x13c",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x142",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x270",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x278",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x440",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x446",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x478",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x47e",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x4b2",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x508",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x552",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x55a",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x720",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x726",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8a4",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8ac",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x9e2",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x9ec",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_tx_tid_stop": [
@@ -11953,6 +13075,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x566",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x56c",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_wifi_event_init": [
@@ -11975,6 +13119,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xb0",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xb6",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected."
       }
     ],
     "mesh_xon_deliver_packet": [
@@ -12443,6 +13607,94 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x23e",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x246",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2d0",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2d6",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x30c",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x312",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x34a",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x3a4",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "print_txupQ_pending": [
@@ -12705,6 +13957,50 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x80",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x86",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x128",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x130",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "mesh_select_set_ignore": [
@@ -12727,6 +14023,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x7a",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x80",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "rcReachRetryLimit": [
@@ -12943,6 +14261,28 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x38",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x3e",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ],
     "hal_crypto_set_key_entry": [
@@ -17183,6 +18523,164 @@
         "reviewer": "independent review 34",
         "reviewed": "2026-12-19",
         "review_notes": "Approved by review 34 (approved-sites.txt); its corrections are applied to the proof text."
+      }
+    ],
+    "esp_mesh_remove_nonassociated_children": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x34",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x3a",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa0",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa6",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xf6",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xfc",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      }
+    ],
+    "mesh_check_tid_mbox_full": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x13c",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x142",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      }
+    ],
+    "tx_task_main": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x186",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x18c",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      }
+    ],
+    "xon_task_main": [
+      {
+        "archive": "libmesh.a",
+        "site": "0xfa",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x100",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x164",
+        "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm needs g_osi_funcs_p == NULL. g_osi_funcs_p (defined by the C3 ROM linker script, so no archive alias) has one store in the 17 pinned C3 archives and none in the C3 ROMs: wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16c",
+        "argument": "Class B logging guard: every reaching definition of the tested register is the +332 slot (_log_write) of a g_osi_funcs_p load; the NULL arm needs a NULL _log_write in the installed table. In domain the table is g_wifi_osi_funcs (esp_adapter.c: ._log_write = esp_log_write_wrapper, unguarded); no archive or ROM store reaches the slot through the table pointer, and no ESP-IDF C3 source assigns its fields. Assumes callees preserve s0-s11 (psABI). Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return.",
+        "evidence": "evidence/c3-snowball-08/logguards-2/PROOF-logguards-2.md; evidence/c3-snowball-08/infeasible-review-40/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-40",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
+        "note": "live arm not yet executed in domain"
       }
     ]
   }

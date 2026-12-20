@@ -56,6 +56,25 @@ reader:
     lw   a0,%lo(lifetime)(a5)
     ret
     .size reader,.-reader
+    .section .bss.pair,"aw",@nobits
+    .p2align 2
+.LANCHOR10:
+pad:
+    .zero 8
+    .globl deep
+    .type deep,@object
+    .size deep,4
+deep:
+    .zero 4
+    .section .text.via_offset,"ax",@progbits
+    .globl via_offset
+    .type via_offset,@function
+via_offset:
+    lui  a4,%hi(.LANCHOR10)
+    addi a4,a4,%lo(.LANCHOR10)
+    sw   zero,8(a4)
+    ret
+    .size via_offset,.-via_offset
 """
 OTHER = """
     .option norvc
@@ -99,6 +118,13 @@ class AnchorAudit(unittest.TestCase):
         by_name = {(x["member"], x["kind"]) for x in r["refs"] if x["via"] == "lifetime"}
         self.assertIn(("oth.o", "load"), by_name)
         self.assertNotIn("store", {k for _, k in by_name})  # the symbol-name view sees no store
+
+    def test_anchorrefs_lists_alias_address_outside_the_object(self):
+        # review 40's control: the alias addend (0) is outside `deep` (+8..+12), and a later memory
+        # offset (sw zero,8(a4)) reaches it. The addi is listed as "addr-alias" to be followed.
+        r = self.AR.scan([self.archive], {"deep"})["deep"]
+        hits = [(x["section"], x["kind"]) for x in r["refs"]]
+        self.assertIn((".text.via_offset", "addr-alias"), hits)
 
     @unittest.skipUnless(NVSSCAN.is_file(), "needs review 29's nvsscan.py")
     def test_anchordiff_reports_the_store_as_hidden(self):

@@ -4,7 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # libmesh: the remaining class A/B logging-guard sites (for independent review 40)
 
-Author: C3 snowball 07/08 lane (claude/c3-coex), 2026-12-19. Stub for independent review 40. The
+Author: C3 snowball 07/08 lane (claude/c3-coex), 2026-12-19. Approved in independent review 40
+(`../infeasible-review-40/`): all 136 claimed sites, with the 10 unclaimed decoys rejected. Revision 2
+folds in its notes (below). The
 classes are the ones reviews 05 and 06 approved for libmesh (`../infeasible-review-0{5,6}/`).
 The tools are those reviews' own, run unchanged (`evidence/c3-snowball-07/smartconfig/logguards/tools/`).
 Archive: `libmesh.a` as pinned in `sdk/c3-radio-archives.sha256`.
@@ -86,6 +88,34 @@ closes only the NULL arm.
   test). It approves exactly the claimed class A sites (`APPROVE, True`), and finds no test-text
   mismatch.
 - `direction.tsv`: as above.
+
+## Revision 2: review 40's notes
+
+1. **Every `lui` partner followed.** All 1,388 `R_RISCV_HI20 g_osi_funcs_p` sit on `lui`, and
+   every `LO12` partner is an `lw` (2,770 `LO12_I`), apart from the one `LO12_S` store
+   (`wifi_osi_funcs_register` +0x60). No `addi`/LO12 address of the symbol is formed, and no data
+   relocation names it. So no reference forms an address that a later instruction could store
+   through.
+2. **Stores into the `_log_write` slot through the table pointer.** The reviewer's `osiflow.py
+   writers` scanned every store in every code section of the 17 archives. No store goes through a
+   value loaded from `g_osi_funcs_p` plus an offset in [329, 336), and no such value is ever stored
+   to memory. Each of the 20 stores with a literal offset of 332 has an unrelated base: 15 stack
+   frames, `phy_get_romfunc_addr` +0xf6, and the ic/HT struct in `ieee80211_ht_attach` /
+   `_deattach`. No call passes the table pointer in a0.
+   **ROM.** The C3 rev0, rev3 and rev101 ROM images (esp-rom-elfs) only load `g_osi_funcs_p`
+   (`romconst.py`, a constant-propagation scan of every load and store address). The pointer is
+   written once, non-NULL, by `wifi_osi_funcs_register`.
+3. **Assumption: callees preserve s0–s11 (RISC-V psABI).** Both classifiers (`rd.py` and the
+   reviewer's `osiflow.py`) assume it. For 90 of the 136 sites, the `%hi(g_osi_funcs_p)` base is
+   held in a callee-saved register across calls, including indirect calls through the OSI table
+   into ESP-IDF code. Without the assumption (`RD_NO_PSABI=1`), 46 sites stay class A/B. This is
+   standard compiled-code ABI compliance, and the claim depends on it.
+4. **Tool limitation (recorded, and fixed in `anchorrefs.py`).** The anchor-aware reference scan
+   dropped a `LO12` relocation against a section alias when the alias's addend fell outside the
+   object and a later memory offset reached the object (review 40's control: `addi %lo(.LANCHOR0)`,
+   then `lw 8(a4)`). It did not matter here, because no archive defines `g_osi_funcs_p`.
+   `anchorrefs.py` now lists such address computations as `addr-alias` lines to be followed
+   (`tools/test_anchor_audit.py`, `test_anchorrefs_lists_alias_address_outside_the_object`).
 
 ## Fences
 

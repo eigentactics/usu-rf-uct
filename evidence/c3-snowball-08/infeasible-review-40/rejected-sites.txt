@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# function offset reason
+esp_mesh_ie_update_rssi 0x78 not a NULL test: beq a4,a5 with a5 = -120 (lb 48(sp) RSSI compare)
+esp_mesh_send 0x2c6 different value: s5 = a4 at entry (mv s5,a4 at 0x9a), the caller-supplied opt_count argument of esp_mesh_send; zero is in domain
+esp_mesh_send_block_start 0x104 not a NULL test: bne a3,a4 with a4 = 0x400d (error-code compare)
+mesh_nwk_check_conflict_roots 0x132 not a NULL test: bne a4,a5 comparing lh 14(sp) with a5 = lb 11(sp) (== -1 on this path)
+mesh_nwk_duty_process_remaining 0x102 not a NULL test: bgtz a1 on the high word of __moddi3 result
+mesh_nwk_process_yield_roots_monitor 0x194 different value: a0 = return of memcmp (call at 0x18c), not a log pointer; zero reachable
+mesh_recv 0x194 not a NULL test of a pointer: a5 = (lw 40(a0)) & 4 (andi at 0x192), a flag-bit test on the received buffer descriptor
+mesh_recv 0x24a not a NULL test: bltu a5,a2 length comparison (lhu 4(s11) vs computed payload length)
+mesh_send_process_topo 0x4a not log-related: a5 = lw 0(s1) [R_RISCV_LO12_I g_mesh_topology] at 0x44; tests the mesh topology setting (selects header length 23/28)
+mesh_update_route_table 0x2b4 not a NULL test: bgeu s3,a5 is the g_log_level > 2 check (s3 = 2), not a pointer test

@@ -15,7 +15,9 @@ this tool:
 2. lists every local symbol in that same section of that member (anchors and the section symbol);
 3. lists every relocation, in every member of every archive, against SYMBOL by name or, in the
    defining member, against one of those local aliases whose relocation addend (alias value plus
-   addend) falls inside [value, value + size). Relocations in code sections (flag X, so `.text.*` and the
+   addend) falls inside [value, value + size), and every address computation (LO12 on addi) through such
+   an alias whatever its addend ("addr-alias": a later memory offset can still reach the object;
+   review 40). Relocations in code sections (flag X, so `.text.*` and the
    IRAM sections such as `.wifi0iram.*`) get the instruction at the relocated offset. Relocations in
    data sections (R_RISCV_32 and others) are listed as address escapes.
 
@@ -143,12 +145,19 @@ def scan(archives, names):
                 hit = None
                 if sym in names:
                     hit = (sym, sym)
-                elif sym in am:
+                outside = False
+                if sym in am and sym not in names:
                     target, lo, hi, av = am[sym]
                     if lo <= av + add < hi or rtype.endswith("_HI20"):
                         # HI20 addends name a page, so a HI20 through an alias is listed and paired
                         # with its LO12 by the reader; LO12 addends must land inside the object.
                         hit = (target, sym)
+                    elif rtype.endswith("_LO12_I") and sec in code:
+                        # An address formed from the alias with an addend outside the object can
+                        # still reach it through a later memory offset (review 40's control:
+                        # addi %lo(.LANCHOR0), then lw 8(a4)). Listed when it is an address
+                        # computation ("addr-alias"), so it is followed by hand like any addr line.
+                        hit, outside = (target, sym), True
                 if not hit:
                     continue
                 target, via = hit
@@ -157,6 +166,10 @@ def scan(archives, names):
                         cache[sec] = insns(path, sec)
                     text = cache[sec].get(off, "")
                     kind = classify(text, rtype)
+                    if outside:
+                        if kind != "addr":
+                            continue   # a load or store of another object in the section
+                        kind = "addr-alias"
                 else:
                     text, kind = "", "data-escape"
                 res[target]["refs"].append({"archive": arch, "member": mem, "section": sec, "offset": hex(off),
