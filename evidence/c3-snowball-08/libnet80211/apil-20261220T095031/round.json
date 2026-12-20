@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apil (round k3)",
+ "image": {
+  "bin_sha256": "380376e465f4a8aae6faeba204859a34e6fcafdf3c57b6a56c2ca67907e96c37",
+  "elf_sha256": "96c5e227611b39935e1f0977aa2d99662ec5c4ebf743cd523015ffd6615368ce"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP (security_ap profile wpa3-sae-td: SAE, PMF required, BIP-GMAC-256, Transition Disable 0x01; channel 1, per-round random SSID and PSK, AP card at 10 dBm requested, hostapd stopped by exact PID); board TX capped at 10 dBm and read back; one SAE join, then one BIP-protected broadcast deauthentication from the AP to its own BSS (whose only member is the board); nothing foreign logged; the hostapd config holding the PSK deleted after the round; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

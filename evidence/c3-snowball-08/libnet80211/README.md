@@ -393,3 +393,23 @@ README counts: libnet80211 whole 868 / candidate 354; total whole 2,782 / candid
 `esp_wifi_sta_disable_sae_pk_internal` is also `disabled-by-esp-idf`, through an inverted gate. Its
 only caller (`wpa.c`) is compiled only under `#ifndef CONFIG_SAE_PK`, and the default build defines
 `CONFIG_SAE_PK` (`CONFIG_ESP_WIFI_ENABLE_SAE_PK`, default y).
+
+
+## Round apil, k3 (2026-12-20): Transition Disable and BIP-GMAC, scenario l
+
+**Setup.** One C3 board and the rig's own hostapd AP, using `security_ap` profile `wpa3-sae-td`: SAE
+with PMF required, BIP-GMAC-256 group management protection, and a Transition Disable KDE of 0x01
+(WPA3-Personal). Channel 1, a per-round random SSID and PSK, and C3 TX capped at 10 dBm. hostapd is
+stopped by exact PID, and its config, which holds the PSK, is deleted after the round. The board
+joins once with SAE. The AP then sends one BIP-protected broadcast deauthentication to its own BSS,
+whose only member is the board.
+
+**Result.** Retail and source both passed. Both images joined, and both left on the protected
+deauthentication.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole:
+- `esp_wifi_sta_disable_wpa2_authmode_internal`, from `disable_wpa_wpa2`, which ESP-IDF's
+  `wpa_supplicant_transition_disable` calls;
+- `ieee80211_crypto_gmac_decrypt`, from `sta_bip_check`.
+
+README counts: libnet80211 whole 870 / candidate 352; total whole 2,784 / candidate 5,535.
