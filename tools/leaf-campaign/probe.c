@@ -1944,6 +1944,7 @@ static esp_err_t rmac_idle_j(void)
     wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
     init.privacy_enhancements = true;
     init.rmac_auto_reset_int = 1;
+    init.nvs_enable = 0;  /* as the diagnostic's own init: this image does not initialise NVS flash */
     SCEN_CHECK(esp_wifi_init(&init), "scen-j init privacy rmac=1h");
     SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-j sta");
     SCEN_CHECK(esp_wifi_start(), "scen-j start");
