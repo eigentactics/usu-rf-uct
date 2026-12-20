@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Expected census.py verdicts for the synthetic controls (function, verdict).
+ctl_multihop_buffer	candidate
+ctl_global	cleared
+ctl_ptxrx_index	cleared
+ctl_global_field_pointer	candidate
+ctl_call_return	candidate
+ctl_branch_disagree	candidate
+ctl_buffer_in_global	candidate
+ctl_spill_two_paths	candidate
+ctl_rom_untyped_cell	candidate
+ctl_rom_typed_cell	cleared
+ctl_rom_unnamed_cell	candidate

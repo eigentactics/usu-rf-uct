@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Synthetic census input (not retail code).
+40000000 <ctl_rom_untyped_cell>:
+40000000:	lui	a3,0x3fce0
+40000004:	addi	s1,a3,-1000
+40000008:	lw	a5,0(s1)
+4000000a:	sw	a4,36(a5)
+
+40000010 <ctl_rom_typed_cell>:
+40000010:	lui	a3,0x3fce0
+40000014:	addi	s1,a3,-1688
+40000018:	lw	a5,0(s1)
+4000001a:	sw	a4,36(a5)
+
+40000020 <ctl_rom_unnamed_cell>:
+40000020:	lui	a3,0x3fce0
+40000024:	lw	a5,-4(a3)
+40000028:	sw	a4,36(a5)
