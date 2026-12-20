@@ -522,4 +522,4 @@ The child joins at device duty 100 and then sets 10. With the scenario's non-blo
 
 **The case.** `oracle/rv32/case_families/wave31.py` adds the witness: a type-2 allocation (limit 32) that fails, with `read_seq` modelling the reset (the counter reads 0 before the increment and 0 again at the undo). The outcome is a skipped decrement only.
 
-**Result.** 9/11 both ways. The two remaining one-way sites (0x166, 0xa8) already had approved infeasibility proofs, so the body is now strong (`tools/ledger_sync.py`, receipt reproduced at the case commit). README counts: libpp strong 904 / partial 16; total strong 6,127 / partial 1,787.
+**Result.** 9/11 both ways. The two remaining one-way sites (0x166, 0xa8) already had approved infeasibility proofs, so the body is now strong (`tools/ledger_sync.py`; receipt reproduced after the 0x1d6 exemption entry was removed). README counts: libpp strong 904 / partial 16; total strong 6,127 / partial 1,787.
