@@ -1123,3 +1123,32 @@ events, timers), capture, replay and stored cases, as `sc_pipeline.py` does for 
     - `g_osi_funcs_p` points at the harness's OSI table.
     - `esp_mesh_quick_funcs` is a libnet80211 table that libmesh fills with callbacks; the image
       gives it its member's initial bytes.
+
+## libmesh chain harness, P2 step 1: outside-written globals (2026-12-19)
+
+- **The pointer table: ROM only reads.** `net80211_data_ptr_init` (libnet80211) stores the
+  addresses of `g_mesh_is_root`, `g_mesh_topology`, `g_mesh_is_started` and `g_mesh_init_ps_type` in
+  `g_mesh_*_ptr`, which are ROM data (`esp32c3.rom.ld`). Only that function references them in
+  the pinned archives. In the C3 ROM ELFs (rev0, rev3, rev101), every load of those pointers is
+  followed directly by a read through them (`lbu`/`lw`), in the `pm_*`, `pp*` and `lmac*`
+  functions and `ieee80211_encap_esfbuf`. There is no store through them, none is passed on, and
+  no store hits the pointer words. So nothing outside libmesh writes these globals through the
+  table.
+- **`g_log_level` = 3** from startup. `esp_wifi_init` → `esp_wifi_set_log_level`
+  (`wifi_init.c`) passes the level for `CONFIG_LOG_MAXIMUM_LEVEL`, which by default equals
+  `LOG_DEFAULT_LEVEL` = INFO (`log/Kconfig.level`). libnet80211's `esp_wifi_internal_set_log_level`
+  stores it unchanged: `WIFI_LOG_INFO` = 3 (`esp_private/wifi.h`). This is a model, not a step:
+  the setter is `esp_private` (coordinator ruling).
+- **`ieee80211_mesh_quick.o` is linked real** (libnet80211; graded nowhere, so no libnet80211
+  ledger effect). It defines and writes the mesh globals libmesh reads (`g_mesh_is_started`,
+  `esp_mesh_appie`, `esp_mesh_ps_duty`, ...). libmesh reaches it through
+  `esp_wifi_vnd_mesh_init`/`_deinit`, which post an ioctl whose handler
+  (`wifi_mesh_ie_init_progress`/`_deinit_progress`) calls
+  `ieee80211_mesh_quick_init(a0, a1, a2 != 0)` or `ieee80211_mesh_quick_deinit(a0)`. The ioctl
+  runs its handler while the caller waits (reviews 28/33/36/38), so the model (`VND_MESH`) runs
+  the real target to completion before the caller resumes. Only libmesh's path is modelled
+  (Wi-Fi initialised and started, non-NULL arguments); anything else ends the chain as
+  unmodelled.
+- **Smoke chain after start:** `g_mesh_is_started` = 1 and `esp_mesh_appie` set, both by the real
+  `ieee80211_mesh_quick_init`; `g_log_level` = 3. The models used are listed in
+  `mesh-chain-p1/model-dependent-chains.json`.

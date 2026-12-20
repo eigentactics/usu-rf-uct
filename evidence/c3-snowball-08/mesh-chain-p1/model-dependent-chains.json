@@ -4,9 +4,19 @@
   "chm_check_channel_is_valid": "MODELS in oracle/rv32/mesh_chain.py: 1 for channels 1-13 (default country)",
   "_nvs_open": "OSI_MODELS: ESP_OK and a fresh handle (first boot)",
   "_nvs_get": "OSI_MODELS: ESP_ERR_NVS_NOT_FOUND (first boot)",
-  "g_wifi_global_lock": "DATA_MODELS: a valid recursive mutex (after esp_wifi_init)"
+  "g_wifi_global_lock": "DATA_MODELS: a valid recursive mutex (after esp_wifi_init)",
+  "g_log_level": "DATA_MODELS: 3 (WIFI_LOG_INFO), the value esp_wifi_init leaves under the default sdkconfig",
+  "esp_wifi_vnd_mesh_init": "VND_MESH: the ioctl handler runs real ieee80211_mesh_quick_init to completion before the caller resumes (reviews 28/33/36/38)",
+  "esp_wifi_vnd_mesh_deinit": "VND_MESH: likewise, real ieee80211_mesh_quick_deinit"
  },
  "chains": {
-  "smoke (tools/test_mesh_chain.py Smoke: init, set_config, start, quiesce)": ["chm_check_channel_is_valid", "_nvs_open", "_nvs_get", "g_wifi_global_lock"]
+  "smoke (tools/test_mesh_chain.py Smoke: init, set_config, start, quiesce)": [
+   "_nvs_get",
+   "_nvs_open",
+   "chm_check_channel_is_valid",
+   "esp_wifi_vnd_mesh_init",
+   "g_log_level",
+   "g_wifi_global_lock"
+  ]
  }
 }

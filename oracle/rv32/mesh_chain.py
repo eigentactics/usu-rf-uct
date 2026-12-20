@@ -70,6 +70,28 @@ char *strncpy(char *d, const char *s, size_t n) { char *r = d; while (n && *s) {
 char *strchr(const char *s, int c) { for (; *s; s++) if (*s == (char)c) return (char *)s; return c ? 0 : (char *)s; }
 """
 
+# libnet80211 members linked real into the image (graded nowhere: no libnet80211 ledger effect).
+# ieee80211_mesh_quick.o defines the mesh globals libmesh reads (g_mesh_is_started, esp_mesh_appie,
+# esp_mesh_ps_duty, ...) and writes them in ieee80211_mesh_quick_init/deinit, which libmesh reaches
+# through esp_wifi_vnd_mesh_init/deinit (VND_MESH below).
+REAL_NET80211 = ("ieee80211_mesh_quick.o",)
+
+# esp_wifi_vnd_mesh_init(a0, a1, a2) / _deinit(a0) (libnet80211 ieee80211_api.o) post an ioctl whose
+# handler (ieee80211_ioctl.o wifi_mesh_ie_init_progress / _deinit_progress) calls
+# ieee80211_mesh_quick_init(a0, a1, a2 != 0), then esf_buf_setup_for_mesh, or
+# ieee80211_mesh_quick_deinit(a0). The ioctl runs its handler on the Wi-Fi task while the caller waits
+# (reviews 28/33/36/38: esp_wifi_ipc_internal / ieee80211_ioctl are synchronous), so the model runs
+# the real handler target to completion on the caller's stack before the caller resumes. Only the
+# path libmesh takes is modelled: Wi-Fi initialised and started, non-NULL arguments. Anything else
+# ends the chain as unmodelled.
+VND_MESH = {
+    "esp_wifi_vnd_mesh_init": ("ieee80211_mesh_quick_init", lambda a: (a[0], a[1], 1 if a[2] & 0xFF else 0), 2),
+    "esp_wifi_vnd_mesh_deinit": ("ieee80211_mesh_quick_deinit", lambda a: (a[0],), 1),
+}
+VND_MESH_CITATION = ("libnet80211 esp_wifi_vnd_mesh_init/_deinit -> ieee80211_ioctl -> wifi_mesh_ie_init/deinit_progress "
+                     "-> ieee80211_mesh_quick_init/deinit; synchronous per reviews 28/33/36/38")
+TRAMPOLINE = 0x8010           # return address of a modelled nested call into real code
+
 # ---- models of outside functions: (citation, fn(harness, args) -> result) -------------------------
 # A function with no model returns 0. Every model used by a chain is recorded with it.
 MODELS = {
@@ -81,6 +103,11 @@ MODELS = {
 DATA_MODELS = {  # outside data whose initial value is a modelling choice
     "g_wifi_global_lock": ("esp32c3.rom.ld binds it to ROM data; libnet80211 locks it around its API; "
                            "after esp_wifi_init it holds a valid (recursive) mutex", None),
+    "g_log_level": ("ESP-IDF wifi_init.c esp_wifi_set_log_level (called by esp_wifi_init) passes the level for "
+                    "CONFIG_LOG_MAXIMUM_LEVEL, which defaults to LOG_DEFAULT_LEVEL = INFO (log/Kconfig.level); "
+                    "libnet80211 esp_wifi_internal_set_log_level stores it unchanged: WIFI_LOG_INFO = 3 "
+                    "(esp_private/wifi.h). Not an application step: that setter is esp_private (coordinator "
+                    "2026-12-19)", 3),
 }
 OSI_MODELS = {  # OSI slots whose behaviour is a modelling choice beyond FreeRTOS semantics
     "_nvs_open": ("ESP-IDF nvs.h nvs_open: ESP_OK and a fresh handle written to *out_handle (first boot)", None),
@@ -117,7 +144,9 @@ class Image:
         self.work = Path(work)
         lib = Path(idf, "components/esp_wifi/lib/esp32c3")
         run = lambda *c: subprocess.run(c, cwd=self.work, capture_output=True, text=True, check=True)
-        run("riscv32-esp-elf-ld", "-r", "-o", "mesh_all.o", "--whole-archive", str(lib / "libmesh.a"))
+        # libmesh.a, plus the libnet80211 members linked real (REAL_NET80211; coordinator 2026-12-19)
+        run("riscv32-esp-elf-ar", "x", str(lib / "libnet80211.a"), *REAL_NET80211)
+        run("riscv32-esp-elf-ld", "-r", "-o", "mesh_all.o", *REAL_NET80211, "--whole-archive", str(lib / "libmesh.a"))
         undef = run("riscv32-esp-elf-nm", "-u", "mesh_all.o").stdout.split()
         undef = [u for u in undef if u != "U"]
         rel = run("riscv32-esp-elf-objdump", "-r", "mesh_all.o").stdout
@@ -257,6 +286,8 @@ class Chain:
         # the sentinel's code hook stops emulation; the instruction under it may still execute, so
         # it is a harmless `j .` rather than an illegal instruction
         self.mu.mem_write(SENTINEL, (0x0000006F).to_bytes(4, "little"))
+        self.mu.mem_write(TRAMPOLINE, (0x0000006F).to_bytes(4, "little"))
+        self.nested = []
         self.mu.hook_add(UC_HOOK_CODE, self._code)
         self.mu.hook_add(UC_HOOK_MEM_INVALID, self._bad)
         self.sched = Scheduler()
@@ -274,6 +305,10 @@ class Chain:
             self.sems[h] = {"max": 1, "count": 1, "mutex": True, "owner": None, "recursive": True, "depth": 0}
             self.mu.mem_write(image.symbols["g_wifi_global_lock"], h.to_bytes(4, "little"))
             self.models["g_wifi_global_lock"] += 1
+        # g_log_level: the value esp_wifi_init leaves (DATA_MODELS), before any mesh call
+        if "g_log_level" in image.symbols:
+            self.mu.mem_write(image.symbols["g_log_level"], DATA_MODELS["g_log_level"][1].to_bytes(4, "little"))
+            self.models["g_log_level"] += 1
         app = Task(0, "app", None, 0, 1, STACKS)   # the application task that makes API calls
         app.started = True
         self.app = app
@@ -301,7 +336,11 @@ class Chain:
         if address == SENTINEL:
             self._finish_running()
             return
+        if address == TRAMPOLINE:
+            return self._nested_return()
         name = self.img.stub_at.get(address)
+        if name is not None and name in VND_MESH:
+            return self._nested_call(name)
         if name is not None:
             self.calls[name] += 1
             model = MODELS.get(name)
@@ -313,6 +352,31 @@ class Chain:
         if slot is not None:
             self.slot_calls[slot] += 1
             self._slot(slot)
+
+    # ---- a modelled outside call that runs real code to completion (VND_MESH)
+    def _nested_call(self, name):
+        from unicorn.riscv_const import UC_RISCV_REG_RA, UC_RISCV_REG_PC, UC_RISCV_REG_A0
+        self.calls[name] += 1
+        self.models[name] += 1
+        target, argmap, nargs = VND_MESH[name]
+        a = [self.reg(i) for i in range(8)]
+        if not all(a[:nargs]):
+            self.fault = f"unmodelled: {name} with a NULL argument"
+            self.mu.emu_stop()
+            return
+        self.nested.append((name, self._ra()))
+        for i, v in enumerate(argmap(a)):
+            self.mu.reg_write(UC_RISCV_REG_A0 + i, v)
+        self.mu.reg_write(UC_RISCV_REG_RA, TRAMPOLINE)
+        self.mu.reg_write(UC_RISCV_REG_PC, self.img.symbols[target])
+
+    def _nested_return(self):
+        from unicorn.riscv_const import UC_RISCV_REG_RA, UC_RISCV_REG_PC
+        name, ra = self.nested.pop()
+        self.events.append(("nested", name, self.reg(0)))
+        # the handler's result is the call's result (init: then esf_buf_setup_for_mesh, a stub)
+        self.mu.reg_write(UC_RISCV_REG_RA, ra)
+        self.mu.reg_write(UC_RISCV_REG_PC, ra)
 
     # ---- memory
     def alloc(self, n):
@@ -634,6 +698,9 @@ def smoke(work):
     out["models"] = dict(c.models)
     out["outside_calls"] = dict(c.calls)
     out["unresolved_data"] = [d for d in img.data if d not in img.data_init and d != "g_osi_funcs_p"]
+    word = lambda sym, n=4: int.from_bytes(bytes(c.mu.mem_read(img.symbols[sym], n)), "little")
+    out["globals"] = {"g_mesh_is_started": word("g_mesh_is_started", 1), "g_mesh_is_root": word("g_mesh_is_root", 1),
+                      "esp_mesh_appie_set": bool(word("esp_mesh_appie")), "g_log_level": word("g_log_level")}
     return out
 
 

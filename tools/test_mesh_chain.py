@@ -118,7 +118,15 @@ class Smoke(unittest.TestCase):
         self.assertEqual(self.out["outside_calls"].get("esp_wifi_scan_start"), 1)
 
     def test_models_used_are_recorded(self):
-        self.assertEqual(set(self.out["models"]), {"_nvs_open", "_nvs_get", "chm_check_channel_is_valid", "g_wifi_global_lock"})
+        self.assertEqual(set(self.out["models"]), {"_nvs_open", "_nvs_get", "chm_check_channel_is_valid",
+                                                   "g_wifi_global_lock", "g_log_level", "esp_wifi_vnd_mesh_init"})
+
+    def test_outside_written_globals_come_from_real_code(self):
+        # esp_mesh_start -> esp_wifi_vnd_mesh_init -> (modelled ioctl) -> real ieee80211_mesh_quick_init
+        self.assertIn(["nested", "esp_wifi_vnd_mesh_init", 0], self.out["events"])
+        self.assertEqual(self.out["globals"]["g_mesh_is_started"], 1)
+        self.assertTrue(self.out["globals"]["esp_mesh_appie_set"])
+        self.assertEqual(self.out["globals"]["g_log_level"], 3)   # WIFI_LOG_INFO after esp_wifi_init
 
 
 if __name__ == "__main__":
