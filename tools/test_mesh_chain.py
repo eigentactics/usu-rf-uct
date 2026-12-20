@@ -103,6 +103,26 @@ class Scheduler(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc"),
                      "needs uv and ESP-IDF (tier 2)")
+class ReasonSweep(unittest.TestCase):
+    """DISCONNECT_REASON_MODEL's data: re-run reason_sweep.py on the pinned libnet80211 and compare."""
+
+    def sweep(self, command):
+        return subprocess.run(["uv", "run", "-q", "--script", str(ROOT / "oracle/rv32/reason_sweep.py"), command],
+                              capture_output=True, text=True, timeout=3600)
+
+    def test_table_matches_a_fresh_sweep(self):
+        p = self.sweep("table")
+        self.assertEqual(p.returncode, 0, p.stderr[-3000:])
+        stored = json.loads((ROOT / "oracle/rv32/mesh_disconnect_reasons.json").read_text())["table"]
+        self.assertEqual(json.loads(p.stdout), stored)
+
+    def test_no_knob_changes_a_reason(self):
+        p = self.sweep("knobs")
+        self.assertEqual((p.returncode, p.stdout.strip()), (0, "[]"), p.stderr[-3000:])
+
+
+@unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc"),
+                     "needs uv and ESP-IDF (tier 2)")
 class Smoke(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

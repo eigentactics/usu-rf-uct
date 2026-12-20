@@ -280,6 +280,24 @@ def f_vnd_guard(mc):
     return (c.fault or "").startswith("unmodelled: the nested")
 
 
+def f_disconnect_reason(mc):
+    # reason_sweep.py over ieee80211_sta_new_state (mesh_disconnect_reasons.json): connected, the low byte;
+    # authenticating, 3/2/5 else 202; associating, no event for 0 and 39, 4/5 else 203; a failed association
+    # response, 17 -> 5, 53 -> 49, 208, no event for 0 and 39, else 203; only the low byte matters
+    r = mc.disconnect_reason
+    ok = all(r(5, f, c) == c & 0xFF for f in ("deauth", "disassoc") for c in (0, 1, 3, 0x100, 0x1FF, 0xFFFF))
+    ok &= [r(2, "deauth", c) for c in (0, 1, 2, 5, 6, 0x105)] == [3, 202, 2, 5, 202, 5]
+    ok &= [r(3, "disassoc", c) for c in (0, 39, 4, 5, 1, 0x227)] == [None, None, 4, 5, 203, None]
+    ok &= [r(3, "assoc_resp", c) for c in (17, 53, 208, 39, 0x100, 1)] == [5, 49, 208, None, None, 203]
+    for bad in ((5, "assoc_resp", 1), (4, "deauth", 1), (3, "assoc_resp", 0), (5, "deauth", 0x10000)):
+        try:
+            r(*bad)
+            ok = False
+        except ValueError:
+            pass
+    return bool(ok)
+
+
 FACTS = {name[2:]: fn for name, fn in globals().items() if name.startswith("f_")}
 
 # (fact, source text to find, replacement): each must make exactly that fact fail
@@ -303,6 +321,7 @@ MUTANTS = [
     ("constants", "EVENT_TASK_PRIO = 20", "EVENT_TASK_PRIO = 19"),
     ("set_mode_order", "for bit, name in ((1, \"STA_STOP\"), (2, \"AP_STOP\")):\n            if (old & bit)",
      "for bit, name in ((2, \"AP_STOP\"), (1, \"STA_STOP\")):\n            if (old & bit)"),
+    ("disconnect_reason", "    return _REASONS[str(old_state)][frame][code & 0xFF]", "    return _REASONS[str(old_state)][frame][code % 0xFF]"),
     ("vnd_guard", "        if self.running is not None and self.running.nested:\n            self.fault = f\"unmodelled: the nested",
      "        if False:\n            self.fault = f\"unmodelled: the nested"),
 ]
