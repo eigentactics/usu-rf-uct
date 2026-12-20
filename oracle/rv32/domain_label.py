@@ -7,7 +7,13 @@ which esp_wifi_init always installs) and still be worth running: it shows that t
 guards match retail. Such a case carries a label, `beyond_domain`, whose value is the
 reason. One rule applies in every verifier:
 
-- a labelled case runs and is compared exactly like any other case; a mismatch fails;
+- a labelled case runs and is compared exactly like any other case. In the RV32 verifier (verify.py)
+  a behaviour mismatch on it is reported in the receipt (`beyond_domain_mismatches`) and does not
+  fail the body (coordinator ruling 2026-12-20, `mismatch_fails`): retail and candidate may diverge on
+  inputs no caller makes, and image-load cases (screen iv, image_load.py) always do, since the two
+  images' bytes differ. This holds only because the label rules are reviewed. An unlabelled mismatch
+  still fails, and so does an infrastructure error on any case. verify_ble_mesh.py keeps the old rule:
+  any mismatch fails;
 - its branch outcomes never count toward branch coverage, and it is never the negative
   control;
 - the receipt lists the labelled cases and the branch sites whose missing outcome only
@@ -46,6 +52,21 @@ def reason_of(case):
     if isinstance(case, dict):
         return case.get(KEY) or None
     return getattr(case, KEY, None) or None
+
+
+BEHAVIOUR = 22   # verify.py's behavior_failure exit code
+
+
+def mismatch_fails(code, reason, receipt, index):
+    """Whether verify.py's comparison result CODE (0 equal, 22 behaviour mismatch, other: infrastructure)
+    on case INDEX fails the body. A behaviour mismatch on a labelled case (REASON) is moved from the
+    receipt's case/diagnostic into `beyond_domain_mismatches` and does not fail."""
+    if code == BEHAVIOUR and reason:
+        receipt.setdefault("beyond_domain_mismatches", []).append(
+            {"case": index, "reason": reason, "diagnostic": receipt.pop("diagnostic", None)})
+        receipt.pop("case", None)
+        return False
+    return bool(code)
 
 
 class Accounting:
