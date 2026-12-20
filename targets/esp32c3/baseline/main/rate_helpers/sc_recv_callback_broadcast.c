@@ -313,8 +313,12 @@ check_completion:
     base = g_config_data;
     entry = slot_at(base, slot);
     uint8_t high_water = entry[4];
-    if (high_water < entry[3])
-        high_water = entry[3];
+    /* Retail loads +4 before +3 (0x508/0x50c). After an app log hook stopped smartconfig the
+       table pointer is NULL here, and the first of these loads is the one that faults. */
+    __asm__ volatile ("" : : : "memory");
+    uint8_t current = entry[3];
+    if (high_water < current)
+        high_water = current;
     entry[4] = high_water;
 
     uint32_t groups = base[0xa37];

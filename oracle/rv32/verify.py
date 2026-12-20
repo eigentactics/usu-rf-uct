@@ -193,6 +193,11 @@ FAULT_TARGETS = frozenset({
     # sc_chains captures with fault_at.
     "KISS_Find_channel_direct",
     "sc_channel_timer_cb_local",
+    # An application log hook (osi _log_write, enabled by SnifGlob+24) that stops smartconfig inside
+    # sc_recv_callback_broadcast's region frees the decode table and leaves g_config_data NULL; the
+    # region then loads through it (review 33: that path stays outside PROOF-broadcast-slot-flag.md's
+    # basis). Cases: stored sc_chains captures with log_hook and fault_at (coordinator 2026-12-19).
+    "sc_recv_callback_broadcast",
 })
 FAULT_REGION = 0x10000
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
@@ -1465,6 +1470,12 @@ class Machine(shared.Machine):
             self._w49_alloc_fail = wave49_callbacks.alloc_fail_snapshot(bytes(args[1][:shared.ARENA_BYTES]))
             self._w49_mode = wave49_callbacks.mode_snapshot(bytes(args[1][:shared.ARENA_BYTES]))
             self._w49_alloc_n = 0
+            # Opt-in re-entrant log hook (wave49_callbacks.LOG_HOOK_TARGETS): per run.
+            for h in getattr(self, "_w49_uaf_hooks", ()):
+                self.cpu.hook_del(h)
+            self._w49_uaf_hooks, self._w49_uaf, self._w49_log_n = [], None, 0
+            self._w49_hook = (getattr(args[1], "log_hook", None)
+                              if self.name in wave49_callbacks.LOG_HOOK_TARGETS else None)
         if TARGETS[self.name][3] == "wave47":
             # The opt-in model triggers are read from the case's memory once, before the
             # run, so code under test cannot change its own stubs' behaviour.
@@ -1494,7 +1505,16 @@ class Machine(shared.Machine):
                 raise
             calls = calls + self._rom.observe()
         else:
-            value, arena, calls = super().run(*args)
+            try:
+                value, arena, calls = super().run(*args)
+            except Exception:
+                if getattr(self, "_w49_uaf", None) is None:
+                    raise
+                value = arena = calls = None   # the run was stopped at the use after free
+        if getattr(self, "_w49_uaf", None) is not None:
+            # A recorded log-hook transition freed this block; the body touched it afterwards.
+            address, pc, kind = self._w49_uaf
+            raise ValueError(f"use after free: {kind} of {address:#x} at pc {pc:#x} (wave49 log hook)")
         if self.hiword is not None and self.hiword.active:
             self.hiword.finish()  # high-word pass: Skip if a pair call was not answered by it
         if self.gret is not None and self.gret.active:

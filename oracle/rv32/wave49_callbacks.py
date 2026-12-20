@@ -345,7 +345,42 @@ def _strict_log(machine, callback, cpu):
     return ("wifi_log", callback, level, tag, fmt, tuple(values))
 
 
+# Re-entrant application log hook (C3 snowball 07, coordinator approval 2026-12-19; opt-in): for
+# these targets a case may carry `log_hook` (targets.sc_chain_cases, from a stored sc_chains case):
+# {"ordinal": n, "writes": [[arena_off, hex], ...], "freed": [[lo_off, hi_off], ...]}. At the n-th
+# _log_write (osi_slot_332) of the run, the hook's recorded effect is applied: the arena writes a
+# real esp_smartconfig_internal_stop (and _start) made when an app vprintf hook ran them inline on
+# the Wi-Fi task at that call (sc_pipeline.py records and strict replay re-derives them). The
+# blocks those transitions freed and did not hand out again become fail-closed: any later access
+# to them stops the run as a use after free (verify.Machine.run raises), never a normal outcome.
+LOG_HOOK_TARGETS = frozenset({"sc_recv_callback_broadcast"})
+
+
+def _log_hook(machine, cpu, arena):
+    hook = getattr(machine, "_w49_hook", None)
+    if not hook:
+        return
+    machine._w49_log_n += 1
+    if machine._w49_log_n != hook["ordinal"]:
+        return
+    for off, data in hook["writes"]:
+        cpu.mem_write(arena + int(off, 16) if isinstance(off, str) else arena + off, bytes.fromhex(data))
+    from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_WRITE
+
+    def freed(uc_, access, address, size, value, user_data):
+        if getattr(machine, "_w49_uaf", None) is None:
+            machine._w49_uaf = (address, uc_.reg_read(rv.UC_RISCV_REG_PC), "write" if access == UC_MEM_WRITE else "read")
+        uc_.emu_stop()
+        return True
+
+    for lo, hi in hook["freed"]:
+        machine._w49_uaf_hooks.append(cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, freed,
+                                                   begin=arena + lo, end=arena + hi - 1))
+
+
 def observe(machine, callback, arena, cpu, rv_mod):
+    if callback == "osi_slot_332":
+        _log_hook(machine, cpu, arena)
     if callback in _LOG_FORMAT_ARG:
         # _log_write (osi_slot_332) is decoded by the shared strict hook in verify.py.
         if os.environ.get("C3_STRICT_LOGS") == "1" and callback != "osi_slot_332":

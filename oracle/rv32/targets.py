@@ -331,7 +331,17 @@ def sc_chain_cases(name, base, arena, only=None):
         for callee, value in c["ret_map"].items():
             o = w49.RET_MAP[callee] - arena
             mem[o:o + 4] = (int(value, 16) & 0xffffffff).to_bytes(4, "little")
-        yield tuple(int(r, 16) for r in c["regs"][:c["arity"]]), CaseMemory(bytes(mem))
+        for off, data in c.get("stack_args", {}).values():
+            # A caller's stack local the body reads through its argument, relocated into the
+            # arena (sc_pipeline.STACK_ARG_TARGETS); the stored regs point at it.
+            o, d = int(off, 16), bytes.fromhex(data)
+            mem[o:o + len(d)] = d
+        case = CaseMemory(bytes(mem))
+        if "log_hook" in c:
+            # The recorded re-entrant log hook of this capture (wave49_callbacks.LOG_HOOK_TARGETS).
+            case.log_hook = {"ordinal": c["log_hook"]["ordinal"], "writes": c["log_hook"]["writes"],
+                             "freed": [tuple(r) for r in c["log_hook"]["freed"]]}
+        yield tuple(int(r, 16) for r in c["regs"][:c["arity"]]), case
 
 
 _W49_HELD = {"sc_get_ssid_passwd": (24, 25)}
