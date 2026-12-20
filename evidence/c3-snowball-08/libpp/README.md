@@ -484,3 +484,9 @@ The rig can build a two-node mesh (the meshscen rounds), so this is a matter of 
   - With an ESP32-C6 as the stock root, the mesh did not form in two attempts. In the second attempt the child joined with power save stopped and the root ran without it.
   - The child's network search never saw a mesh AP from the root.
   - Both boards were restored to their factory images, with read-back.
+
+## libpp TXOP bookkeeping: saturating legacy round, two rig-gaps (2026-12-19)
+
+**Round.** `libpp/dl-dl1s-20261219T220334/` is the downlink image (normal build) with the new opt-in `C3_TXOP_SATURATE`. After the 11g association it sends an unpaced AC_VI burst: 2,000 frames, with the TX queue full 101 times. Both images passed (source 1 reconnect retry, not flagged).
+
+**Result.** `hal_mac_fill_hwtxop` and `lmacProcessTxopQComplete` were not entered, so both are now **rig-gap** (`libpp/dispositions.json`). Both act only in a TXOP queue state that no public sequence produced.

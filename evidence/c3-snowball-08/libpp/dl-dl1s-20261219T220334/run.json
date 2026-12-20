@@ -1,0 +1,23 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "80a9166c07318aff93d1c3c1bbbee09af6c15ca1c965c389e3c790c8cbd6678b",
+  "retail": "023ff7bd995decf2a2ce3efcf77d1cc285dd4180f60cfdc60bc13031b4ca5556"
+ },
+ "elf_sha256": "4f9456ee666f1a4b1387a3e0eb4da925ac6bb7cf13903e69525221b44e047151",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card, NetworkManager)",
+  "channel=1 (6 in the home-channel steps)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "C3_DOWNLINK_WORKLOADS (as dl1)",
+  "C3_TXOP_SATURATE (unpaced AC_VI burst in the 11b/g legacy step)"
+ ]
+}
