@@ -291,3 +291,20 @@ The run is registered in `JTAG_PLAIN_RUNS` (`tools/reach_receipts.py`).
 `wifi_clear_ap_list_process`.
 
 README counts: libnet80211 whole 861 / candidate 361; total whole 2,775 / candidate 5,544.
+
+
+## Round apjt2 (2026-12-20): JTAG plain reach of five more `main/` bodies
+
+The apjt list missed five sibling bodies. The default removed image also links them from `main/`:
+`scan_record.c` and `scan_getter.c` through `C3_REPLACE_AP_RECORD`, which `C3_GETTER_PILOT=removed`
+sets, plus `C3_FREE_BSS_SOURCE` and `C3_CLEAR_BSS_SOURCE`. The design is the same as apjt, with five
+breakpoints.
+
+**Result.** Retail and source both passed, and all five were armed and hit:
+- `wifi_get_ap_list_process` and `wifi_get_ap_record_process`, from `ieee80211_ioctl_process`;
+- `wifi_copy_ap_record` and `free_bss_info`, from `wifi_get_ap_record_process`;
+- `clear_bss_queue`, from `scan_start_handler`.
+
+**Promotions.** `promote` moved all five from candidate to whole.
+
+README counts: libnet80211 whole 866 / candidate 356; total whole 2,780 / candidate 5,539.

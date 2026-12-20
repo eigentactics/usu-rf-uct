@@ -103,6 +103,10 @@ JTAG_PLAIN_RUNS = {
         "apjt": ("baebfd9a7dbb1343243ec2984e89a0b1b2d97b174c31f66042f2cb337ed76828",
                  "c3-snowball-08/libnet80211/apjt-20261220T090422", "pass"),
     },
+    "evidence/c3-snowball-08/libnet80211/apjt2-20261220T091559/reached.json": {
+        "apjt2": ("2055c6c0f0e69375b455214110ed2e11aac7a46f9201efe895e0195092183c3f",
+                  "c3-snowball-08/libnet80211/apjt2-20261220T091559", "pass"),
+    },
 }
 
 # Plain JTAG breakpoints name the linked symbol. A ledger key NAME@member whose body links under a
