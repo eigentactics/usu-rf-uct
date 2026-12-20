@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "f94dd8340cb6465daa7a7c96570be5eb3ef37188711846d61e48abdd56684d47",
+  "retail": "94c38234a49dc4c7b1fe97223441d57fcde93f5479bbb9d5b40bcffe69529c3d"
+ },
+ "elf_sha256": "6b93ff79cb4c14ae43f0629498b453da25a50a711c268a5591c4d7e18bd5cd24",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=h (single-board public-API sweep; mesh init/config only, never started)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

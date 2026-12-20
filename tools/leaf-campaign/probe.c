@@ -1677,8 +1677,134 @@ static esp_err_t mesh_scenario_g(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_H
+// Scenario h (coordinator-approved 2026-12-20): a single-board public-API sweep for the libnet80211
+// bodies that are public esp_wifi_* / esp_mesh_* / esp_phy calls themselves (evidence/c3-snowball-08/
+// libnet80211/census.json). No association, no AP, no mesh start (so no mesh beacons): the only scan is
+// passive on channel 1 (no probe requests) with TX capped at C3_MESH_SCEN_TX_DBM; scan results are
+// counted only. Error returns are expected for several calls (state not set up): the body is entered
+// either way, which is what reach needs, so they are CANDINFO and the sweep goes on.
+#define H_CALL(call, what) printf("CANDINFO scen-h %s err=0x%x\n", what, (unsigned)(call))
+static volatile unsigned scen_h_csi;
+static void scen_h_csi_cb(void *ctx, wifi_csi_info_t *info)
+{
+    (void)ctx;
+    (void)info;
+    scen_h_csi++;  /* counted only, never stored */
+}
+
+static esp_err_t api_sweep_h(void)
+{
+    SCEN_CHECK(esp_wifi_stop(), "scen-h stop");
+    /* Locally administered unicast: bit 1 of byte 0 set, bit 0 clear; never another device's MAC. */
+    uint8_t mac[6];
+    esp_fill_random(mac, sizeof mac);
+    mac[0] = (uint8_t)((mac[0] & 0xfc) | 0x02);
+    H_CALL(esp_wifi_set_mac(WIFI_IF_STA, mac), "set_mac");
+    H_CALL(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N), "set_protocol");
+    wifi_protocols_t protocols = {.ghz_2g = WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N};
+    H_CALL(esp_wifi_set_protocols(WIFI_IF_STA, &protocols), "set_protocols");
+    H_CALL(esp_wifi_get_protocols(WIFI_IF_STA, &protocols), "get_protocols");
+    H_CALL(esp_wifi_set_bandwidth(WIFI_IF_STA, WIFI_BW20), "set_bandwidth");
+    wifi_bandwidths_t bws = {.ghz_2g = WIFI_BW20};
+    H_CALL(esp_wifi_set_bandwidths(WIFI_IF_STA, &bws), "set_bandwidths");
+    H_CALL(esp_wifi_get_bandwidths(WIFI_IF_STA, &bws), "get_bandwidths");
+    H_CALL(esp_wifi_set_band_mode(WIFI_BAND_MODE_2G_ONLY), "set_band_mode");
+    H_CALL(esp_wifi_set_band(WIFI_BAND_2G), "set_band");
+    wifi_band_t band = 0;
+    H_CALL(esp_wifi_get_band(&band), "get_band");
+    H_CALL(esp_wifi_config_11b_rate(WIFI_IF_STA, false), "config_11b_rate");
+    H_CALL(esp_wifi_config_80211_tx_rate(WIFI_IF_STA, WIFI_PHY_RATE_1M_L), "config_80211_tx_rate");
+    wifi_tx_rate_config_t rate = {.phymode = WIFI_PHY_MODE_11G, .rate = WIFI_PHY_RATE_1M_L};
+    H_CALL(esp_wifi_config_80211_tx(WIFI_IF_STA, &rate), "config_80211_tx");
+    H_CALL(esp_wifi_disable_pmf_config(WIFI_IF_STA), "disable_pmf_config");
+    wifi_csi_config_t csi = {.lltf_en = true, .htltf_en = true, .stbc_htltf2_en = true, .ltf_merge_en = true,
+                             .channel_filter_en = true};
+    H_CALL(esp_wifi_set_csi_config(&csi), "set_csi_config");
+    H_CALL(esp_wifi_set_csi_rx_cb(scen_h_csi_cb, NULL), "set_csi_rx_cb");
+    H_CALL(esp_wifi_set_csi(true), "set_csi on");
+    wifi_promiscuous_filter_t filter = {0};
+    H_CALL(esp_wifi_get_promiscuous_filter(&filter), "get_promiscuous_filter");
+    H_CALL(esp_wifi_get_promiscuous_ctrl_filter(&filter), "get_promiscuous_ctrl_filter");
+    H_CALL(esp_wifi_connectionless_module_set_wake_interval(100), "connectionless_wake_interval");
+    H_CALL(esp_wifi_clear_fast_connect(), "clear_fast_connect");
+    H_CALL(esp_wifi_statis_dump(0), "statis_dump");
+
+    SCEN_CHECK(esp_wifi_start(), "scen-h start");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-h tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-h tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+
+    /* One ordinary passive scan on channel 1 (no probe requests); results counted only. */
+    wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 120};
+    H_CALL(esp_wifi_scan_start(&scan, true), "scan_start passive ch1");
+    uint16_t found = 0;
+    esp_wifi_scan_get_ap_num(&found);
+    uint16_t room = found > 8 ? 8 : found;
+    wifi_ap_record_t *records = calloc(room ? room : 1, sizeof *records);
+    ESP_RETURN_ON_FALSE(records != NULL, ESP_ERR_NO_MEM, "scen", "records");
+    H_CALL(esp_wifi_scan_get_ap_records(&room, records), "scan_get_ap_records");
+    free(records);  /* nothing from the records is printed */
+    printf("CANDINFO scen-h scan count=%u\n", (unsigned)found);
+
+    uint8_t primary = 0;
+    wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+    H_CALL(esp_wifi_get_home_channel(&primary, &second), "get_home_channel");
+    H_CALL(esp_wifi_ftm_resp_set_offset(0), "ftm_resp_set_offset");
+    H_CALL(esp_wifi_set_csi(false), "set_csi off");
+    printf("CANDINFO scen-h csi callbacks=%u\n", scen_h_csi);
+
+    /* Mesh: init and configure only, never start. */
+    SCEN_CHECK(esp_mesh_init(), "scen-h mesh init");
+    mesh_cfg_t cfg = MESH_INIT_CONFIG_DEFAULT();
+    memcpy(cfg.mesh_id.addr, scen_mesh_id, 6);
+    cfg.channel = 1;
+    cfg.allow_channel_switch = false;
+    cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent
+    memcpy(cfg.router.ssid, C3_MESH_SCEN_ROUTER, cfg.router.ssid_len);
+    memcpy(cfg.mesh_ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    H_CALL(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK), "mesh set_ap_authmode");
+    H_CALL(esp_mesh_set_config(&cfg), "mesh set_config");
+    H_CALL(esp_mesh_allow_root_conflicts(false), "mesh allow_root_conflicts");
+    int duty = -1, duty_type = -1, minutes = -1, rule = -1;
+    H_CALL(esp_mesh_get_active_duty_cycle(&duty, &duty_type), "mesh get_active_duty_cycle");
+    H_CALL(esp_mesh_set_active_duty_cycle(50, MESH_PS_DEVICE_DUTY_REQUEST), "mesh set_active_duty_cycle");
+    H_CALL(esp_mesh_get_network_duty_cycle(&duty, &minutes, &duty_type, &rule), "mesh get_network_duty_cycle");
+    H_CALL(esp_mesh_set_network_duty_cycle(50, -1, MESH_PS_NETWORK_DUTY_APPLIED_ENTIRE), "mesh set_network_duty_cycle");
+    printf("CANDINFO scen-h mesh running_duty=%d assoc_expire=%d tsf=%lld\n",
+           esp_mesh_get_running_active_duty_cycle(), esp_mesh_get_ap_assoc_expire(),
+           (long long)esp_mesh_get_tsf_time());
+    H_CALL(esp_mesh_ps_duty_signaling(1), "mesh ps_duty_signaling");
+    int ie_len = 0;
+    H_CALL(esp_mesh_scan_get_ap_ie_len(&ie_len), "mesh scan_get_ap_ie_len");
+    wifi_ap_record_t record;
+    uint8_t ie[64];
+    H_CALL(esp_mesh_scan_get_ap_record(&record, ie), "mesh scan_get_ap_record");
+    SCEN_CHECK(esp_mesh_deinit(), "scen-h mesh deinit");
+
+    /* esp_wifi_coex_pwr_configure, esp_wifi_beacon_offset_sample_beacon and esp_phy_apply_phy_init_data
+     * are declared only under non-default Kconfig (CONFIG_ESP_COEX_POWER_MANAGEMENT,
+     * CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE, CONFIG_ESP_PHY_MULTIPLE_INIT_DATA_BIN), so this
+     * default-sdkconfig sweep leaves them out. */
+    puts("CAND scen-h sweep done");
+    return ESP_OK;
+}
+#endif
+
 static esp_err_t mesh_scenario_body(void)
 {
+#ifdef C3_MESH_SCENARIO_H
+    /* A volatile flag rather than a plain return: the scenario body below stays compiled and linked, so
+     * the image links the same code as the other scenarios (the build's linkage audit checks that). */
+    static volatile bool scen_h_only = true;
+    if (scen_h_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return api_sweep_h();
+    }
+#endif
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");

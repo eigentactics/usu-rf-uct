@@ -34,3 +34,115 @@ three ways:
 3. No ESP-IDF source, header, ld or lf file mentions it, and the C3 ROM linker scripts don't bind it.
 
 The coordinator decides how the ledger records them.
+
+## Round apih (2026-12-20): the public-API sweep, scenario h
+
+**Targets.** The census's 39 "public API (the body itself)" bodies.
+- Three are declared in ESP-IDF's public headers only under non-default Kconfig, so this
+  default-sdkconfig image leaves them out. `dispositions.json` gives them `disabled-by-esp-idf`
+  (coordinator, 2026-12-20), citing the Kconfig symbol and the header guard:
+  - `esp_wifi_coex_pwr_configure`: `CONFIG_ESP_COEX_POWER_MANAGEMENT`;
+  - `esp_wifi_beacon_offset_sample_beacon`: `CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`;
+  - `esp_phy_apply_phy_init_data`: `CONFIG_ESP_PHY_MULTIPLE_INIT_DATA_BIN`.
+- The other 36 are called in one fixed sequence: `tools/leaf-campaign/probe.c`,
+  `C3_MESH_SCENARIOS` with `C3_MESH_SCENARIO=h`.
+
+**Conditions** (`apih-20261220T035231/round.json`):
+- one board, with no peer, no AP and no association;
+- one passive scan on channel 1, with results counted only;
+- TX capped at 10 dBm and read back;
+- a random, locally administered STA MAC;
+- mesh initialised and configured but never started.
+
+**Image.**
+- **Coverage instruments the whole of libnet80211, except `ieee80211_sta_new_state`.**
+  Instrumenting a source links the reconstructed C for it. With that body also instrumented, every
+  caller of `wl_clear_ap_no_lr` is reconstructed C, and the build's linkage audit then finds no
+  retail ancestor. The same failure happens with scenario g, so it is not specific to this scenario.
+  Leaving the one non-target caller uninstrumented keeps a retail path.
+- **Flashed with the project partition table.** The board's factory partition table allows a 1 MiB
+  app, and this image is about 1.05 MB before coverage, so no coverage shard fits. The round
+  therefore flashes the build's `flash_args`: bootloader, partition table (factory app 0x280000)
+  and app.
+- **The board's full 4 MB factory image** was read back and matched before the first flash. It was
+  written back and read back to the same hash afterwards.
+
+**Result.** Retail and source both passed. All 37 logged return codes are identical between the
+two images. 35 of the 36 targets show a board caller in `coverage.json`.
+
+**Not shown: `esp_wifi_scan_get_ap_records`.** It returned `ESP_OK` in both images, but its
+reconstructed source is in `main/`, which this coverage build does not instrument (no profile
+hook in the linked body). It stays a candidate until a JTAG plain-reach run.
+
+**Not promoted yet.** `tools/reach_receipts.py promote` refuses libnet80211 (`PROMOTE_FENCED`: the
+Rust lane's fence). Promotion waits for the coordinator.
+
+
+## Promotions (2026-12-20): 57 candidate -> whole
+
+`tools/reach_receipts.py promote --fixture c3-snowball-08 --archive libnet80211.a` promoted 57 bodies.
+The coordinator lifted the libnet80211 promotion fence that day (`PROMOTE_FENCED` is now empty).
+- **55 come from round apih:** the 35 entered targets plus 20 of their callees.
+- **2 come from earlier snowball-08 rounds:** `chm_set_snd_chan` and `scan_set_pas_duration`.
+
+The keys:
+
+- `chm_set_snd_chan`
+- `dbg_hmac_statis_dump`
+- `esp_mesh_allow_root_conflicts`
+- `esp_mesh_get_active_duty_cycle`
+- `esp_mesh_get_ap_assoc_expire`
+- `esp_mesh_get_network_duty_cycle`
+- `esp_mesh_get_running_active_duty_cycle`
+- `esp_mesh_get_tsf_time`
+- `esp_mesh_ps_duty_signaling`
+- `esp_mesh_scan_get_ap_ie_len`
+- `esp_mesh_scan_get_ap_record`
+- `esp_mesh_set_active_duty_cycle`
+- `esp_mesh_set_network_duty_cycle`
+- `esp_wifi_clear_fast_connect`
+- `esp_wifi_config_11b_rate`
+- `esp_wifi_config_80211_tx`
+- `esp_wifi_config_80211_tx_rate`
+- `esp_wifi_connectionless_module_set_wake_interval`
+- `esp_wifi_disable_pmf_config`
+- `esp_wifi_ftm_resp_set_offset`
+- `esp_wifi_ftm_resp_set_offset_local`
+- `esp_wifi_get_band`
+- `esp_wifi_get_bandwidths`
+- `esp_wifi_get_home_channel`
+- `esp_wifi_get_promiscuous_ctrl_filter`
+- `esp_wifi_get_promiscuous_filter`
+- `esp_wifi_get_protocols`
+- `esp_wifi_scan_get_cur_ap_info`
+- `esp_wifi_scan_get_cur_ap_record`
+- `esp_wifi_set_band`
+- `esp_wifi_set_band_mode`
+- `esp_wifi_set_bandwidth`
+- `esp_wifi_set_bandwidths`
+- `esp_wifi_set_csi`
+- `esp_wifi_set_csi_config`
+- `esp_wifi_set_csi_rx_cb`
+- `esp_wifi_set_mac`
+- `esp_wifi_set_protocol`
+- `esp_wifi_set_protocols`
+- `esp_wifi_statis_dump`
+- `ftm_responder_set_offset`
+- `ieee80211_protocol_attach`
+- `ieee80211_vnd_ie_size.part.0`
+- `scan_set_pas_duration`
+- `wifi_configure_wake_interval_process`
+- `wifi_disable_pmf_config_process`
+- `wifi_get_home_channel_process`
+- `wifi_get_protocols_process`
+- `wifi_mesh_act_duty_signaling_process`
+- `wifi_mesh_ps_duty_cycle_get_process`
+- `wifi_mesh_ps_duty_cycle_set_process`
+- `wifi_mesh_root_conflicts_set_progress`
+- `wifi_phy_bw_is_valid`
+- `wifi_set_bw_nvs`
+- `wifi_set_bw_process`
+- `wifi_set_mac_process`
+- `wifi_set_protocol_process`
+
+README counts: libnet80211 whole 830 / candidate 392; total whole 2,744 / candidate 5,574.
