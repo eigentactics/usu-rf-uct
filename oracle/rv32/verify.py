@@ -6411,8 +6411,10 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0
         "ppRecycleRxPkt": {0x32},  # libpp: (a) assert/hang exit 0x32
         "ppAssembleAMPDU": {0x30},  # libpp: (a) assert/hang exit 0x30
-        "ppProcessLifeTime": {0x78, 0x8e},  # libpp: (a) assert/hang exit 0x78, 0x8e
+        "ppProcessLifeTime": {0x78, 0x8e},  # libpp: (a) assert/hang exit 0x78, 0x8e; 0x78/0x8e held (private); see coordinator
+        # ppCalTxAMPDULength 0x46: held (private); see coordinator
         "ppCalTxAMPDULength": {0x210},  # libpp: (a) assert/hang exit 0x210
+        # ppTxPkt 0x6c: held (private); see coordinator
         "ppTxPkt": {0x8c},  # libpp: (a) assert/hang exit 0x8c
         "ppProcTxSecFrame": {0xac},  # libpp: (a) assert/hang exit 0xac
         "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76

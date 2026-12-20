@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Synthetic census input (not retail code).
+00000000 <ctl_multihop_buffer>:
+   0:	mv	s0,a0
+   2:	sw	s0,12(sp)
+   4:	li	a4,0
+   6:	lw	a5,12(sp)
+   8:	addi	a5,a5,0
+   a:	sw	a4,36(a5)
+
+00000000 <ctl_global>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	g_thing
+   4:	mv	a5,a5
+			4: R_RISCV_LO12_I	g_thing
+   8:	sw	a4,36(a5)
+
+00000000 <ctl_ptxrx_index>:
+   0:	lui	a4,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a4,0(a4)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	li	a5,48
+   c:	mul	a5,s1,a5
+  10:	add	a3,a4,a5
+  12:	sw	a2,36(a3)
+
+00000000 <ctl_global_field_pointer>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	g_ic
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	g_ic
+   8:	lw	a5,8(a5)
+   a:	sw	a4,36(a5)
+
+00000000 <ctl_call_return>:
+   0:	jal	ra,0
+			0: R_RISCV_CALL	esf_buf_alloc
+   4:	sw	a4,36(a0)
+
+00000000 <ctl_branch_disagree>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	g_thing
+   4:	mv	a5,a5
+			4: R_RISCV_LO12_I	g_thing
+   8:	beqz	a1,e <ctl_branch_disagree+0xe>
+   c:	mv	a5,a0
+   e:	sw	a4,36(a5)
+
+00000000 <ctl_buffer_in_global>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	g_cur_eb
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	g_cur_eb
+   8:	sw	a4,36(a5)
+
+00000000 <ctl_spill_two_paths>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	g_thing
+   4:	mv	a5,a5
+			4: R_RISCV_LO12_I	g_thing
+   8:	sw	a5,12(sp)
+   a:	beqz	a1,10 <ctl_spill_two_paths+0x10>
+   e:	sw	a0,12(sp)
+  10:	lw	a3,12(sp)
+  12:	sw	a4,36(a3)
