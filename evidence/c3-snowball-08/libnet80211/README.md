@@ -490,3 +490,28 @@ Eleven more bodies take their only caller's disposition transitively:
 - **`disabled-by-esp-idf` (4):** the handlers behind `esp_wifi_update_tsf_tick_interval`,
   `esp_wifi_coex_pwr_configure`, `esp_wifi_beacon_offset_sample_beacon` and
   `esp_wifi_sta_get_bss_channel_internal`.
+
+
+## Round apip (2026-12-20): group G public-API variants, scenario p
+
+**Setup.** One C3 board and the rig's own NetworkManager AP, as in apii. The board:
+1. sets the band mode and the band to 2.4 GHz;
+2. changes the STA protocol while started, then restores it;
+3. joins with the AP's BSSID and channel fixed, and reads the negotiated PHY mode;
+4. scans channels 1 and 6 passively while connected, with a 50 ms home-channel dwell;
+5. switches to APSTA with its own WPA2 SoftAP on channel 6, then lets the station join the AP on
+   channel 1, so the SoftAP follows to channel 1.
+
+**Result.** Retail and source both passed, and all 12 logged return codes are identical.
+
+**Promotions.** `promote` moved 3 bodies from candidate to whole:
+- `ieee80211_set_phy_mode`, from `wifi_set_protocol_process`;
+- `wifi_set_band_mode_process` and `wifi_set_band_process`, from `ieee80211_ioctl_process`.
+
+**Not entered.** The fixed-BSSID join entered neither `is_valid_sta_mac` nor
+`_cnx_start_connect_without_scan`. Reading the PHY mode did not enter
+`esp_wifi_sta_get_negotiated_phymode_local`. The SoftAP's move to channel 1 did not enter
+`ieee80211_add_csa`, and the dwell scan did not enter `scan_inter_channel_timeout`. These stay
+candidates.
+
+README counts: libnet80211 whole 878 / candidate 344; total whole 2,792 / candidate 5,527.

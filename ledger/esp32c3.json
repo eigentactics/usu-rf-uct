@@ -15528,15 +15528,14 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_set_phy_mode.c",
       "evidence": "evidence/gemini-trial-01-wave30-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for ieee80211_set_phy_mode in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 ran an image that does not link this body.",
       "strict_logs": true,
       "branch_coverage": "22/22",
       "evidence_strength": "strong",
-      "candidate_class": "not-linked-reach-unshown",
-      "candidate_reason": "the cited board run ran an image that does not link this body, and no committed board observation shows it reached",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ieee80211_set_phy_mode.json",
+      "promoted": "2026-12-20 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apip-20261220T105104 (2026-12-20), caller wifi_set_protocol_process"
     },
     "ieee80211_sta_connect": {
       "member": "ieee80211_ioctl.o",
@@ -16991,15 +16990,14 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_set_band_mode_process.c",
       "evidence": "evidence/gemini-trial-01-wave30-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_set_band_mode_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 ran an image that does not link this body.",
       "strict_logs": true,
       "branch_coverage": "21/21",
       "evidence_strength": "strong",
-      "candidate_class": "not-linked-reach-unshown",
-      "candidate_reason": "the cited board run ran an image that does not link this body, and no committed board observation shows it reached",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wifi_set_band_mode_process.json",
+      "promoted": "2026-12-20 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apip-20261220T105104 (2026-12-20), caller ieee80211_ioctl_process"
     },
     "wifi_set_band_process": {
       "member": "ieee80211_ioctl.o",
@@ -17007,15 +17005,14 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_set_band_process.c",
       "evidence": "evidence/gemini-trial-01-wave30-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_set_band_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 ran an image that does not link this body.",
       "strict_logs": true,
       "branch_coverage": "24/24",
       "evidence_strength": "strong",
-      "candidate_class": "not-linked-reach-unshown",
-      "candidate_reason": "the cited board run ran an image that does not link this body, and no committed board observation shows it reached",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wifi_set_band_process.json",
+      "promoted": "2026-12-20 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apip-20261220T105104 (2026-12-20), caller ieee80211_ioctl_process"
     },
     "wifi_set_bw_nvs": {
       "member": "ieee80211_ioctl.o",

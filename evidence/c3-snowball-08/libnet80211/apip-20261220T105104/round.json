@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apip (group G)",
+ "image": {
+  "bin_sha256": "bbbaa097521037b21108bbe544247b95caa5b533d336cee4aa108e2402863056",
+  "elf_sha256": "124157eb67326bd3b4b50dc76d2e74aafa24dd2e98a8b92503d6c03e06feda92"
+ },
+ "conditions": "one C3 board and the rig's own NetworkManager AP (WPA2-CCMP, PMF disabled, channel 1, per-round random SSID and PSK, AP card at 10 dBm requested); board TX capped at 10 dBm and read back (STA and APSTA); band mode and band set to 2.4 GHz; STA protocol changed while started and restored; a join with the AP's BSSID and channel fixed and the negotiated PHY mode read; a passive scan of channels 1 and 6 while connected with a 50 ms home-channel dwell (results counted only); APSTA with the board's own WPA2 SoftAP on channel 6 and the station joining the AP on channel 1 (the SoftAP follows to channel 1); nothing foreign logged; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
