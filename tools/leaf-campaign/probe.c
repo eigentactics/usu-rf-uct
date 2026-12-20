@@ -2258,6 +2258,73 @@ static esp_err_t api_variants_p(void)
 }
 #endif
 
+#if defined(C3_MESH_SCENARIO_Q) || defined(C3_MESH_SCENARIO_R)
+#include "esp_now.h"
+// Scenarios q (receiver, the measured board) and r (sender, the peer board), coordinator-approved
+// 2026-12-20, libnet80211 item E: encrypted unicast ESP-NOW between our two boards only, on channel 1.
+// Both boards run as unconnected stations on channel 1 with TX capped at C3_MESH_SCEN_TX_DBM; each adds
+// the other (C3_SCEN_QR_PEER_BYTES, from C3_PEER_STA_MAC) as an encrypted peer. The PMK is the first 16
+// and the LMK the last 16 characters of C3_MESH_SCEN_PSK (per-round random, never committed). The
+// sender sends a 32-byte frame to the receiver every 500 ms for SCEN_R_SECONDS; the receiver counts
+// frames for 30 s. Only counts are printed.
+#ifndef C3_SCEN_QR_PEER_BYTES
+#error "scenarios q and r need C3_PEER_STA_MAC (the other board's station MAC)"
+#endif
+#define SCEN_R_SECONDS 900
+static const uint8_t scen_qr_peer[6] = {C3_SCEN_QR_PEER_BYTES};
+static volatile unsigned scen_q_frames;
+static void scen_q_recv(const esp_now_recv_info_t *info, const uint8_t *data, int len)
+{
+    (void)data;
+    (void)len;
+    if (memcmp(info->src_addr, scen_qr_peer, 6) == 0)
+        scen_q_frames++;
+}
+
+static esp_err_t espnow_encrypted_qr(void)
+{
+#ifdef C3_MESH_SCENARIO_Q
+    const char *tag = "scen-q";
+#else
+    const char *tag = "scen-r";
+#endif
+    _Static_assert(sizeof C3_MESH_SCEN_PSK - 1 >= 32, "C3_MESH_SCEN_PSK needs 32 characters for PMK and LMK");
+    SCEN_CHECK(esp_wifi_set_channel(1, WIFI_SECOND_CHAN_NONE), "scen-qr channel 1");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-qr tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND %s tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", tag, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    SCEN_CHECK(esp_now_init(), "scen-qr espnow init");
+    SCEN_CHECK(esp_now_set_pmk((const uint8_t *)C3_MESH_SCEN_PSK), "scen-qr pmk");
+    esp_now_peer_info_t peer = {0};
+    memcpy(peer.peer_addr, scen_qr_peer, 6);
+    memcpy(peer.lmk, C3_MESH_SCEN_PSK + sizeof C3_MESH_SCEN_PSK - 1 - 16, 16);
+    peer.channel = 1;
+    peer.ifidx = WIFI_IF_STA;
+    peer.encrypt = true;
+    SCEN_CHECK(esp_now_add_peer(&peer), "scen-qr add encrypted peer");
+#ifdef C3_MESH_SCENARIO_Q
+    SCEN_CHECK(esp_now_register_recv_cb(scen_q_recv), "scen-q recv cb");
+    vTaskDelay(pdMS_TO_TICKS(30000));
+    printf("CANDINFO scen-q frames=%u\n", scen_q_frames);
+    printf("CAND scen-q received=%d\n", scen_q_frames > 0);
+#else
+    static const uint8_t payload[32] = "c3-espnow-encrypted-round-q-r";
+    unsigned ok = 0;
+    for (unsigned i = 0; i < SCEN_R_SECONDS * 2; i++) {
+        ok += esp_now_send(scen_qr_peer, payload, sizeof payload) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+    printf("CANDINFO scen-r sent=%u\n", ok);
+#endif
+    esp_now_deinit();
+    printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_J
 // Scenario j (coordinator-approved 2026-12-20): the random-MAC auto-reset timer. Wi-Fi is re-initialised
 // with the public wifi_init_config_t fields privacy_enhancements = true and rmac_auto_reset_int = 1
@@ -2288,6 +2355,13 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#if defined(C3_MESH_SCENARIO_Q) || defined(C3_MESH_SCENARIO_R)
+    static volatile bool scen_qr_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_qr_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return espnow_encrypted_qr();
+    }
+#endif
 #ifdef C3_MESH_SCENARIO_P
     static volatile bool scen_p_only = true;  /* as scenario h: the body below stays linked */
     if (scen_p_only) {
