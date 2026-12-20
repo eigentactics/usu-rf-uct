@@ -810,6 +810,75 @@ static esp_err_t reach_downlink(const uint8_t ap[6], const uint8_t mac[6])
 }
 #endif
 
+#ifdef C3_SECURITY_WORKLOADS
+#include "esp_now.h"
+/* Coordinator-approved group C (libpp TKIP/PMF, 2026-12-19), last in the default chain, run against
+ * our own TKIP-only AP: (i) ordinary unfragmented TKIP traffic both ways, with a count-only
+ * promiscuous callback that counts fragmented data frames (none expected: no fragmentation threshold
+ * is set on either side); (ii) esp_wifi_disconnect with an uplink burst still queued; (iv) after
+ * disassociating, a few unencrypted ESP-NOW frames at 1 Mbps to the rig AP's address only, on channel
+ * 6 (unacknowledged, so still retrying), then an immediate esp_wifi_stop. (iii), PMF on the SoftAP, is
+ * C3_SOFTAP_PMF in probe.c. */
+static volatile unsigned sec_rx, sec_frag;
+static void sec_promisc_cb(void *buf, wifi_promiscuous_pkt_type_t type)
+{
+    const wifi_promiscuous_pkt_t *pkt = buf;
+    (void)type;
+    sec_rx++;
+    if (pkt && pkt->rx_ctrl.sig_len >= 24) {
+        const uint8_t *h = pkt->payload;
+        if ((h[1] & 0x04) || (h[22] & 0x0f)) sec_frag++;  /* More Fragments, or a fragment number */
+    }
+}
+static void sec_now_sent(const esp_now_send_info_t *info, esp_now_send_status_t status) { (void)info; (void)status; }
+
+static esp_err_t reach_security(const uint8_t ap[6], const uint8_t mac[6])
+{
+    /* (i) TKIP traffic both ways, fragments counted only. */
+    sec_rx = sec_frag = 0;
+    wifi_promiscuous_filter_t data = {.filter_mask = WIFI_PROMIS_FILTER_MASK_DATA};
+    REACH_CHECK(esp_wifi_set_promiscuous_rx_cb(sec_promisc_cb), "sec promisc cb");
+    REACH_CHECK(esp_wifi_set_promiscuous_filter(&data), "sec promisc filter data");
+    REACH_CHECK(esp_wifi_set_promiscuous(true), "sec promisc on");
+    reach_host("traffic", mac, 3);
+    vTaskDelay(pdMS_TO_TICKS(3500));
+    unsigned up = reach_uplink(ap, mac, 300, 2000, 1000);
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_set_promiscuous(false), "sec promisc off");
+    printf("CANDINFO reach sec tkip rx=%u fragmented=%u uplink=%u\n", sec_rx, sec_frag, up);
+    /* (ii) disconnect with uplink queued. */
+    up = reach_uplink(ap, mac, 200, 300, 1200);
+    esp_err_t disc = esp_wifi_disconnect();
+    printf("CANDINFO reach sec busy disconnect uplink=%u\n", up);
+    REACH_CHECK(disc, "sec busy disconnect");
+    vTaskDelay(pdMS_TO_TICKS(800));
+    ESP_RETURN_ON_ERROR(reach_reconnect_retry("sec reconnect"), "reach", "sec reconnect");
+    /* (iv) stop while unacknowledged ESP-NOW frames are still retrying. */
+    REACH_CHECK(esp_wifi_disconnect(), "sec disconnect for stop");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_set_channel(6, WIFI_SECOND_CHAN_NONE), "sec channel 6");
+    REACH_CHECK(esp_now_init(), "sec now init");
+    REACH_CHECK(esp_now_register_send_cb(sec_now_sent), "sec now send cb");
+    esp_now_peer_info_t peer = {.channel = 6, .ifidx = WIFI_IF_STA, .encrypt = false};
+    memcpy(peer.peer_addr, ap, 6);
+    REACH_CHECK(esp_now_add_peer(&peer), "sec now add peer");
+    esp_now_rate_config_t rate = {.phymode = WIFI_PHY_MODE_11B, .rate = WIFI_PHY_RATE_1M_L};
+    REACH_SOFT(esp_now_set_peer_rate_config(ap, &rate), "sec now rate 1M");
+    static const uint8_t body[200] = "c3-sec-stop";
+    unsigned sent = 0;
+    for (int i = 0; i < 5; i++) {
+        sent += esp_now_send(ap, body, sizeof body) == ESP_OK;
+    }
+    esp_err_t stop = esp_wifi_stop();
+    printf("CANDINFO reach sec retry-pending stop sent=%u\n", sent);
+    REACH_CHECK(stop, "sec retry-pending stop");
+    REACH_CHECK(esp_now_deinit(), "sec now deinit");
+    REACH_CHECK(esp_wifi_start(), "sec start");
+    REACH_CHECK(esp_wifi_set_max_tx_power(40), "sec txpower cap after start");
+    return reach_reconnect_retry("sec reconnect after stop");
+}
+#endif
+
 esp_err_t reach_sta_workloads(const wifi_config_t *station)
 {
     const uint8_t *ap = station->sta.bssid;
@@ -856,6 +925,11 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
 #ifdef C3_DOWNLINK_WORKLOADS
     if (err == ESP_OK) {
         err = reach_downlink(ap, mac);
+    }
+#endif
+#ifdef C3_SECURITY_WORKLOADS
+    if (err == ESP_OK) {
+        err = reach_security(ap, mac);
     }
 #endif
 #endif

@@ -233,5 +233,59 @@ class ReconnectRetriesTest(unittest.TestCase):
             self.assertEqual(cpp.reconnect_retries(log), {"reconnects": 3, "retries": 3})
             self.assertEqual(cpp.reconnect_retries(Path(tmp) / "missing.log"), {"reconnects": 0, "retries": 0})
 
+
+class SecurityProfilesTest(unittest.TestCase):
+    """Group C (2026-12-19): a TKIP-only NetworkManager AP, and PMF on the SoftAP joiner's profile."""
+
+    def nmcli_add(self, call, *args, **kwargs):
+        import contextlib
+        calls = []
+        outputs = {"GENERAL.STATE": "30 (disconnected)", "radio": "enabled", "GENERAL.AUTOCONNECT": "yes"}
+
+        def output(*argv):
+            return next(v for k, v in outputs.items() if k in argv)
+        with contextlib.ExitStack() as stack, mock.patch.object(cpp, "run", side_effect=lambda *a, **k: calls.append(a)), \
+                mock.patch.object(cpp, "output", side_effect=output), mock.patch.object(cpp, "clear_stale_profiles"):
+            call(stack, *args, **kwargs)
+            added = next(c for c in calls if c[:3] == ("nmcli", "connection", "add"))
+            stack.pop_all()
+        return list(added)
+
+    def test_tkip_ap_is_tkip_only_without_pmf(self):
+        argv = self.nmcli_add(cpp.add_access_point, "wlan-test", 1, "wpa2-tkip", "S", False, "fake-psk-0")
+        settings = dict(zip(argv[::2], argv[1::2])) | dict(zip(argv[1::2], argv[2::2]))
+        self.assertEqual(settings["802-11-wireless-security.pairwise"], "tkip")
+        self.assertEqual(settings["802-11-wireless-security.group"], "tkip")
+        self.assertEqual(settings["802-11-wireless-security.pmf"], "disable")
+        self.assertNotIn("ccmp", argv)
+        self.assertFalse(any("frag" in str(a) for a in argv))
+
+    def test_softap_client_pmf_only_when_asked(self):
+        plain = self.nmcli_add(cpp.add_softap_client, "wlan-test", "S", "fake-psk-0")
+        pmf = self.nmcli_add(cpp.add_softap_client, "wlan-test", "S", "fake-psk-0", None, True)
+        self.assertNotIn("802-11-wireless-security.pmf", plain)
+        self.assertEqual(pmf[pmf.index("802-11-wireless-security.pmf") + 1], "required")
+
+
+class SoftapLeaveRejoinTest(unittest.TestCase):
+    def test_leave_then_rejoin_after_the_first_join(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = []
+            joiner = cpp.SoftapJoiner(mock.Mock(), "sta-profile", Path(tmp) / "softap.log")
+            joiner.thread = mock.Mock()  # the first join, already finished
+            with mock.patch.object(cpp, "run", side_effect=lambda *a, **k: calls.append(a)), \
+                    mock.patch.object(cpp.time, "sleep"):
+                joiner(b"RATE softap leave-rejoin")
+                joiner.thread.join(10)
+            self.assertEqual([c[:3] for c in calls], [("nmcli", "connection", "down"), ("nmcli", "--wait", "15")])
+            self.assertIn("rejoined on attempt 1", (Path(tmp) / "softap.log").read_text())
+            self.assertIsNone(joiner.error)
+
+    def test_leave_rejoin_before_any_join_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            joiner = cpp.SoftapJoiner(mock.Mock(), "sta-profile", Path(tmp) / "softap.log")
+            joiner(b"RATE softap leave-rejoin")
+            self.assertIsNone(joiner.thread)
+
 if __name__ == "__main__":
     unittest.main()

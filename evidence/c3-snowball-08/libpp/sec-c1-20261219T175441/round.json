@@ -1,0 +1,26 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "c1",
+ "image": {
+  "bin_sha256": "15bcf123db42678099c621360de93922e1397201fee1a5ae5f0672a338b6f8ef",
+  "elf_sha256": "e600703a665acc4a4b66dbe0116cf75f6f974015176f5f79ae1b23a22b90e26b"
+ },
+ "conditions": "one C3 board with our own throwaway TKIP-only AP (bench card at its TX floor, NetworkManager profile saved nowhere and deleted on teardown), channel 1 (the SoftAP step ran on channel 6: the probe moves its SoftAP from the scan channel to the other home channel), C3 TX cap 10 dBm, no fragmentation threshold set on either side; ESP-NOW only to the rig AP's address on channel 6; no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "reconnect": {
+  "source": {
+   "reconnects": 3,
+   "retries": 0
+  },
+  "retail": {
+   "reconnects": 3,
+   "retries": 0
+  }
+ },
+ "retry_flag": null,
+ "counts": "TKIP data frames seen by the count-only callback: 936 (source), 935 (retail); fragmented: 0 in both",
+ "result": "no group-C candidate entered"
+}
