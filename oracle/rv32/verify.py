@@ -6451,22 +6451,21 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   not write it
         "cnx_node_leave": {0xe, 0x16, 0x1f8},  # libnet80211: (a) assert/hang exit 0xe, 0x16; 1 one-way, not reached by fixture cases (no case_search.py config)
         "cnx_node_join": {0x1c, 0x24},  # libnet80211: (a) assert/hang exit 0x1c, 0x24
-        # 0x196: infeasible: re-read of sta vap+320, set to 3 at 0xd2; only logging, event and coex-policy callees run
-        #   in between
-        # 0x290: fault path: NULL g_ic+436 means retail loads 16(NULL) at 0x11e once the candidate loop ends (.L533,
-        #   .L548, .L544); a probe case faulted UC_ERR_READ_UNMAPPED
-        # 0x320: infeasible: same byte is 3 here, never 2
-        # 0x398: infeasible: s2 != 0 needs the first wifi_sta_get_prof_password() string empty, but .L569 needs the
-        #   second call on the same profile to be non-empty
+        # (0x196 and 0x320 are now reached both ways: the wpa_cb_16 state hook in wave28_callbacks.py.)
+        # 0x290: open: NULL g_ic+436 means retail loads 16(NULL) at 0x11e once the candidate loop ends (.L533,
+        #   .L548, .L544); a probe case faulted UC_ERR_READ_UNMAPPED. Needs the wpa_funcs table lifetime
+        #   (evidence/c3-snowball-08/libnet80211/strength-cnx/census.json).
+        # 0x398: open: s2 != 0 needs the first wifi_sta_get_prof_password() string empty, but .L569 needs the
+        #   second call on the same profile to be non-empty (needs a writer/context census; census.json)
         "cnx_do_handoff": {0x290, 0x398},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x82: infeasible: second sta_get_owe_data() call; memcmp at 0x6c already dereferenced the first result (+72),
-        #   so NULL needs the two calls to disagree
+        # 0x82: proof for review: sta_get_owe_data() returns &s_wifi_nvs + 1052, never NULL
+        #   (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_auth_done.md)
         "cnx_auth_done": {0x82},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x17c: infeasible: .L1031 is reached only from 0x11a, after 0x112 checked g_ic+440 non-NULL; only its own hook
-        #   and an OS timer arm run before the re-read
+        # 0x17c: open: re-read of g_ic+440 after the ESP-IDF wpa2_init callback; proof draft (writer census open):
+        #   evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_associated.md
         "cnx_sta_associated": {0x17c},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x354: infeasible: re-read of config byte 8 (channel), known non-zero at 0x1fc; only
-        #   chm_check_channel_is_valid runs in between
+        # 0x354: proof for review: re-read of the request block's channel byte; only chm_check_channel_is_valid runs
+        #   in between (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_scan_cmd.md)
         "cnx_sta_scan_cmd": {0x354},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         # 0x54: fault path: NULL sta vap (g_ic+16) reaches .L706, which loads 320(NULL) at 0xa4 unconditionally
         "cnx_update_bss_more": {0x54},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)

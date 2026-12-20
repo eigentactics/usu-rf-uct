@@ -27,30 +27,29 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 
 | Class | Sites | Meaning |
 |---|---|---|
-| proof | 6 | a PROOF-*.md in this directory, for independent review |
-| held | 5 | "held (private); see coordinator", or held on a coordinator question |
-| open | 52 | the analysis still needed is named per site |
+| proof | 7 | a PROOF-*.md in this directory, for independent review |
+| held | 12 | "held (private); see coordinator" (coordinator rulings of 2026-12-20) |
+| debt | 19 | heap-field or shared-state analysis, recorded as debt (coordinator 2026-12-20) |
+| open | 25 | the assert guards |
 
-The open sites fall into these groups:
-- **Assert guards (25).** These are NULL tests followed by `wifi_log` and `j .`. Each needs a
+- **Open: assert guards (25).** These are NULL tests followed by `wifi_log` and `j .`. Each needs a
   per-site proof over every caller, including the `net80211_funcs` table slots (which ROM can
-  reach), or, where the NULL is reachable in domain, a `HANG_TARGETS` case. That needs a per-body
-  ruling.
-- **Re-reads of shared state (13).** Examples: `g_ic`+16 in
-  `ieee80211_max_bandwidth_negotiation_process` (9 sites), the candidate count in
-  `cnx_remove_rc`, and the password in `cnx_do_handoff` 0x398. Each needs a writer census plus
-  a context argument that every writer runs on ppTask, with the app-callback windows checked.
-  `g_ic`+16 is written in `ieee80211.o` through its section anchor `.LANCHOR5`, so a census by
-  symbol name alone finds no writer.
-- **NULL supplicant table or VAP followed by a fault or assert (7).** `cnx_do_handoff` 0x290,
-  `scan_add_ssid_do` ×3, `cnx_update_bss_more` 0x54, `ieee80211_hostap_attach` 0x4c and
-  `scan_parse_beacon` 0x1c4. These need the table lifetime across
-  init, stop and deinit: a proof, or a `FAULT_TARGETS` case (per-body ruling).
-- **Received-frame invariants in `hostap_input` and `hostap_recv_mgmt` (7).** Received bytes are
-  unconstrained, so each needs a path proof. The coordinator should first confirm they are
-  independent of the private leads.
-
-`cnx_sta_associated` 0x17c has been analysed but not written up: see its census entry.
+  reach). If such an arm turns out to be reachable in domain, the lane stops and reports privately;
+  it adds no hang or fault targets.
+- **Debt (19).**
+  - Re-reads of shared state: `g_ic`+16 in `ieee80211_max_bandwidth_negotiation_process` (9),
+    `cnx_remove_rc` 0x106, `cnx_do_handoff` 0x398 and `cnx_node_leave` 0x1f8.
+  - NULL supplicant table or VAP: `cnx_do_handoff` 0x290, `scan_add_ssid_do` ×3,
+    `cnx_update_bss_more` 0x54 and `ieee80211_hostap_attach` 0x4c.
+  - `cnx_sta_associated` 0x17c: its proof draft settles the callback and UB part, but its `g_ic`
+    writer census is not closed.
+  - `g_ic` is written in `ieee80211.o` through its section anchor `.LANCHOR5`, so a census by
+    symbol name alone misses writers. `fieldflow.py` also reports about 30 `g_ic`-based stores whose
+    offset it cannot place. Each needs an index bound before any `g_ic` field census closes.
+- **Held (12).**
+  - `scan_add_ssid.isra.0` ×4;
+  - `scan_parse_beacon` 0x1c4, whose test value comes from received IE bytes;
+  - `hostap_input` 0x428..0x4e8 (6) and `hostap_recv_mgmt` 0xf96.
 
 ## Proofs (pending independent review)
 
@@ -60,6 +59,7 @@ The open sites fall into these groups:
 | `PROOF-scan_profile_check.md` | `scan_profile_check` 0x618, 0x820 | yes (123/125) |
 | `PROOF-cnx_auth_done.md` | `cnx_auth_done` 0x82 | yes (33/34) |
 | `PROOF-ieee80211_setup_ratetable.md` | `ieee80211_setup_ratetable` 0x52 | yes (7/8) |
+| `PROOF-cnx_sta_scan_cmd.md` | `cnx_sta_scan_cmd` 0x354 | yes (28/29) |
 
 - The first two are intraprocedural: callee-saved registers, one stack slot, and the CFG. The CFG
   is checked with `tools/pinned_cfg.py`.
@@ -67,22 +67,22 @@ The open sites fall into these groups:
   the section anchor resolved: see `g_wifi_nvs-writers.txt`.
 - The fourth is a dominating guard in the only caller that runs. The other caller already has a
   `no-c3-caller` disposition.
+- The fifth rests on the lifetime of the IPC request block. It names the one execution it
+  excludes, a request block freed while still in use, under the coordinator's 2026-12-20 ruling.
+
+`PROOF-cnx_sta_associated.md` is a draft and not yet for review. See its "Open premise" section.
 
 Per the fan-out brief, nothing goes into `tools/infeasible_sites.json` or the ledger until the
 coordinator confirms the review.
 
-## Held
+## oracle/rv32/verify.py exemption notes (updated on claude/n80-s-cnx2)
 
-- `scan_add_ssid.isra.0` 0x1b2, 0x1b8, 0x1c4, 0x21c: held (private); see coordinator.
-- `cnx_sta_scan_cmd` 0x354: held; see coordinator.
-
-## Stale exemption notes in oracle/rv32/verify.py (not edited here)
-
-- **`cnx_do_handoff`.** The comment still lists 0x196 and 0x320. Both are now two-way: the
-  `wpa_cb_16` state hook in `wave28_callbacks.py` reaches them.
-- **`cnx_auth_done` 0x82.** The comment argues "the memcmp already dereferenced the first result".
-  That is a faults-first argument, which the 2026-12-18 ruling rejects.
-  `PROOF-cnx_auth_done.md` replaces it with a value argument.
+- **`cnx_do_handoff`.** The note no longer lists 0x196 and 0x320, which are now two-way: the
+  `wpa_cb_16` state hook in `wave28_callbacks.py` reaches them. 0x290 and 0x398 are marked open.
+- **`cnx_auth_done` 0x82.** The faults-first note is replaced by a pointer to
+  `PROOF-cnx_auth_done.md`.
+- **`cnx_sta_associated` 0x17c and `cnx_sta_scan_cmd` 0x354.** Their notes claimed infeasibility
+  without an argument. They now point to the draft and to the proof.
 
 ## Reproduce the census
 
