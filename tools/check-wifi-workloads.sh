@@ -133,7 +133,7 @@ peer_mesh=${C3_PEER_MESH:-OFF}
 mesh_children=${C3_MESH_CHILDREN:-1}
 [[ $mesh_children =~ ^[1-4]$ ]] || { echo "C3_MESH_CHILDREN must be 1-4" >&2; exit 2; }
 # C3_MESH_SCENARIOS=ON (opt-in; evidence/c3-snowball-08): both images run only the two-node mesh
-# scenario C3_MESH_SCENARIO (a-f) once, as fixed root with the mesh peer; no rig AP, scan or beacon
+# scenario C3_MESH_SCENARIO (a-g) once, with the mesh peer (fixed root in b, f, g); no rig AP, scan or beacon
 # capture. Needs C3_MESH_SCEN_ID, C3_MESH_SCEN_PSK, C3_MESH_SCEN_ROUTER and C3_MESH_SCEN_TX_DBM in the
 # environment (random per round, never committed) and C3_SCAN_CHANNEL 1 or 6.
 mesh_scenarios=${C3_MESH_SCENARIOS:-OFF}
