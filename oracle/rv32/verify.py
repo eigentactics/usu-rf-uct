@@ -6434,6 +6434,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ppAssembleAMPDU": {0x30},  # libpp: (a) assert/hang exit 0x30; 0x30 held (private); see coordinator
         "ppProcessLifeTime": {0x78, 0x8e},  # libpp: (a) assert/hang exit 0x78, 0x8e; 0x78/0x8e held (private); see coordinator
         # ppCalTxAMPDULength 0x46: held (private); see coordinator
+        # pm_coex_tbtt_process 0xf8: held (private); see coordinator
         "ppCalTxAMPDULength": {0x210},  # libpp: (a) assert/hang exit 0x210; 0x210 held (private); see coordinator
         # ppTxPkt 0x6c: held (private); see coordinator
         "ppTxPkt": {0x8c},  # libpp: (a) assert/hang exit 0x8c; 0x8c held (private); see coordinator

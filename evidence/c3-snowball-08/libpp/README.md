@@ -522,12 +522,16 @@ The child joins at device duty 100 and then sets 10. With the scenario's non-blo
 
 **Result.** 9/11 both ways. The two remaining one-way sites (0x166, 0xa8) already had approved infeasibility proofs, so the body is now strong (`tools/ledger_sync.py`; receipt reproduced after the 0x1d6 exemption entry was removed). README counts: libpp strong 904 / partial 16; total strong 6,127 / partial 1,787.
 
-## libpp strength: PROOF-started without lemma M (2026-12-20, for review)
+## libpp strength: PROOF-started without lemma M (2026-12-20; review 46)
 
-`strength/PROOF-started-lemmafree.md` re-argues pm_coex_tbtt_process 0x7c, 0xf8 and 0x11e without
-lemma M. It replaces only PROOF-started's mesh slot 132 step: slot 132 clears `started` only on a
-TX-done status other than 0 or 1, and those statuses come only from ppTask's registered TX callbacks.
-The HT20/40 OBSS scan timer path is named as out of domain. Ledger unchanged until review.
+`strength/PROOF-started-lemmafree.md` re-argues `pm_coex_tbtt_process` without lemma M. Review 46
+ruled:
+- **0x7c: approved** (`tools/infeasible_sites.json`). Under the default sdkconfig
+  `coex_status_get_wrapper` returns 0, so the block holding 0x7c never runs.
+- **0x11e: approved.**
+- **0xf8: held (private); see coordinator.**
+
+The body stays partial (13/16).
 
 ## libpp strength: pm_allow_tx partial -> strong (2026-12-20)
 
