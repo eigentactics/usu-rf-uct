@@ -1,0 +1,33 @@
+{
+ "listing": "plain",
+ "method": "jtag-hardware-breakpoints",
+ "bodies": 5,
+ "reached_count": 5,
+ "runs": {
+  "apjt2": {
+   "elf": "build/removed/c3_diagnostic.elf",
+   "log": "gdb.log",
+   "reached": 5,
+   "armed": true,
+   "not_counted": {}
+  }
+ },
+ "reached": {
+  "clear_bss_queue": {
+   "caller_apjt2": "scan_start_handler"
+  },
+  "free_bss_info": {
+   "caller_apjt2": "wifi_get_ap_record_process"
+  },
+  "wifi_copy_ap_record": {
+   "caller_apjt2": "wifi_get_ap_record_process"
+  },
+  "wifi_get_ap_list_process": {
+   "caller_apjt2": "ieee80211_ioctl_process"
+  },
+  "wifi_get_ap_record_process": {
+   "caller_apjt2": "ieee80211_ioctl_process"
+  }
+ },
+ "unreached": []
+}

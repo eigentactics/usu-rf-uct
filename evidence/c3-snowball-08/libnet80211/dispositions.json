@@ -2,10 +2,10 @@
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "archive": "libnet80211.a",
  "date": "2026-12-20",
- "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in",
  "dispositions": {
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
-  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1"
+  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1; or (coordinator 2026-12-20) every ESP-IDF caller is compiled only under a non-default Kconfig option and no archive calls it"
  },
  "dead_roots": {
   "esp_wifi_restart": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
@@ -992,6 +992,649 @@
    ],
    "disposition": "disabled-by-esp-idf",
    "gate": "Referenced only from .data.s_ioctl_table (esp_wifi_internal_ioctl). Its only ESP-IDF caller, get_extended_caps_ie in components/wpa_supplicant/esp_supplicant/src/esp_common.c (WIFI_IOCTL_GET_STA_HT2040_COEX), is compiled only under CONFIG_WNM, which wpa_supplicant/CMakeLists.txt defines only with CONFIG_ESP_WIFI_WNM_SUPPORT; that depends on CONFIG_ESP_WIFI_11KV_SUPPORT (default n).",
+   "rom": false
+  },
+  "esp_wifi_beacon_monitor_configure": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/esp_wifi/src/wifi_init.c:251 in deinit, :523 in init) are compiled only under `#if CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT` (bool with no default, so n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_beacon_offset_configure": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/esp_wifi/src/wifi_init.c:231, :528) are compiled only under `#if CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE` (default n; depends on `CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT`, itself n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_update_light_sleep_default_params": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF uses (components/esp_wifi/src/wifi_init.c:391 call, :393 callback registration) are compiled only under `#if CONFIG_ESP_WIFI_SLP_IRAM_OPT` and `#if CONFIG_PM_ENABLE`; `CONFIG_ESP_WIFI_SLP_IRAM_OPT` defaults to y only if `SOC_WIFI_HE_SUPPORT`, which the C3 lacks, and `CONFIG_PM_ENABLE` defaults to n; no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_update_modem_sleep_default_params": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF caller (components/esp_wifi/src/wifi_init.c:395) is the `#else` branch of `#if CONFIG_PM_ENABLE` inside `#if CONFIG_ESP_WIFI_SLP_IRAM_OPT`, which defaults to y only if `SOC_WIFI_HE_SUPPORT` (not on the C3); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_is_tsf_active": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF uses (components/esp_wifi/src/wifi_init.c:433 skip-light-sleep callback registration, :259 unregistration) are compiled only under `#if CONFIG_FREERTOS_USE_TICKLESS_IDLE` and `#if SOC_WIFI_HW_TSF`; `CONFIG_FREERTOS_USE_TICKLESS_IDLE` (default n; depends on `CONFIG_PM_ENABLE`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_update_light_sleep_wake_ahead_time": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF uses (components/esp_wifi/src/wifi_init.c:442 light-sleep overhead callback registration, :260 unregistration) are compiled only under `#if CONFIG_FREERTOS_USE_TICKLESS_IDLE` and `#if SOC_WIFI_HW_TSF`; `CONFIG_FREERTOS_USE_TICKLESS_IDLE` (default n; depends on `CONFIG_PM_ENABLE`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_update_tsf_tick_interval": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF use (components/esp_wifi/src/wifi_init.c:452, coex lpclk callback registration) is compiled only under `#if CONFIG_FREERTOS_USE_TICKLESS_IDLE`, `#if SOC_WIFI_HW_TSF` and `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE`; `CONFIG_FREERTOS_USE_TICKLESS_IDLE` (default n; depends on `CONFIG_PM_ENABLE`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_set_mac_sleep": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/esp_wifi/src/wifi_init.c:164, :170 under `#if CONFIG_MAC_BB_PD && SOC_PM_MODEM_RETENTION_BY_REGDMA`; :188, :199 under `#if CONFIG_MAC_BB_PD`) need `CONFIG_MAC_BB_PD`, the renamed `CONFIG_ESP_PHY_MAC_BB_PD` (default n; depends on `CONFIG_FREERTOS_USE_TICKLESS_IDLE`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_ioctl": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF caller (components/wpa_supplicant/esp_supplicant/src/esp_common.c:539, WIFI_IOCTL_GET_STA_HT2040_COEX) is compiled only under `#if defined(CONFIG_WNM)`: `CONFIG_WNM`, defined by components/wpa_supplicant/CMakeLists.txt only when `CONFIG_ESP_WIFI_WNM_SUPPORT` is set (depends on `CONFIG_ESP_WIFI_11KV_SUPPORT`, default n); otherwise declared only in the private header esp_private/wifi.h; no archive calls it.",
+   "rom": false
+  },
+  "wifi_internal_ioctl_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_internal_ioctl"
+   ],
+   "roots": [
+    "esp_wifi_internal_ioctl"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `esp_wifi_internal_ioctl`, which is `disabled-by-esp-idf` here (CONFIG_WNM).",
+   "rom": false
+  },
+  "esp_wifi_is_btm_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/wpa_supplicant/esp_supplicant/src/esp_common.c:103, :140, :532) are compiled only under `#if defined(CONFIG_WNM)` (inside `CONFIG_IEEE80211KV` or `CONFIG_IEEE80211KV || CONFIG_IEEE80211R` at :103 and :140): `CONFIG_WNM`, defined by components/wpa_supplicant/CMakeLists.txt only when `CONFIG_ESP_WIFI_WNM_SUPPORT` is set (depends on `CONFIG_ESP_WIFI_11KV_SUPPORT`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_is_rm_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/wpa_supplicant/esp_supplicant/src/esp_common.c:135, :468) are compiled only under `CONFIG_RRM`: `CONFIG_RRM`, defined only when `CONFIG_ESP_WIFI_RRM_SUPPORT` is set (depends on `CONFIG_ESP_WIFI_11KV_SUPPORT`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_is_ft_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/wpa_supplicant/esp_supplicant/src/esp_common.c:150, :714) are compiled only under `#ifdef CONFIG_IEEE80211R`: `CONFIG_IEEE80211R`, defined only when `CONFIG_ESP_WIFI_11R_SUPPORT` is set (default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_is_mbo_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/wpa_supplicant/esp_supplicant/src/esp_common.c:569, :590) are compiled only under `#ifdef CONFIG_MBO`: `CONFIG_MBO`, defined only when `CONFIG_ESP_WIFI_MBO_SUPPORT` is set (default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_op_class_supported_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF caller (components/wpa_supplicant/esp_supplicant/src/esp_common.c:629) is compiled only under `#ifdef CONFIG_MBO`: `CONFIG_MBO`, defined only when `CONFIG_ESP_WIFI_MBO_SUPPORT` is set (default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_sta_get_bss_channel_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF caller (components/wpa_supplicant/esp_supplicant/src/esp_dpp.c:2481) is compiled only under `#ifdef CONFIG_DPP`: `CONFIG_DPP`, defined only when `CONFIG_ESP_WIFI_DPP_SUPPORT` is set (default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_sta_notify_dpp_config_set_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/wpa_supplicant/esp_supplicant/src/esp_dpp.c:925, :966, :1615 and the others in that file) are compiled only under `#ifdef CONFIG_DPP`: `CONFIG_DPP`, defined only when `CONFIG_ESP_WIFI_DPP_SUPPORT` is set (default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_eb_tx_status_success_internal": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:342), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_crypto_funcs_md5_check": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:658), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_esp_wifi_he_md5_check": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:702), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_esp_wifi_md5_check": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:691), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_get_config_channel": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:819), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_get_log": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:795), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_get_mac_clock_time": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:1268), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_get_negotiated_bandwidth": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:850), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_get_negotiated_channel": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:836), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_osi_funcs_md5_check": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:647), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_set_fix_rate": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:608), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_set_log_mod": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:784), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_set_spp_amsdu": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:975), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_wifi_he_type_md5_check": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:680), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_wifi_type_md5_check": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:669), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_set_tx_done_cb": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:942, components/esp_wifi/include/esp_private/wifi.h:961), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_set_vendor_ie_with_ret_cb": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/esp_wifi/include/esp_private/wifi.h:1313), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_softap_set_obss_overlap": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:348), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_internal_supplicant_header_md5_check": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:313), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_register_tx_cb_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:288), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_set_sigma_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "Declared only in a private header (components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:349), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "ftm_add_resp_session": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_create_responder_session"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_create_responder_session": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_send_initial_resp"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_free_resp_session": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_record_t1t4_cb",
+    "ftm_responder_on_peer_leave",
+    "ftm_set_t1t4_cb",
+    "ieee80211_ftm_sess_timeout_process",
+    "public_recv_action_ftm_req"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_init_internal",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_get_resp_session_by_cookie": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_add_resp_session",
+    "ieee80211_ftm_sess_timeout_process",
+    "ieee80211_tx_ftm_msmt_process"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_initiator_offchan_negotiate_sess": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "roc_op_start"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
+   "rom": false
+  },
+  "ftm_request_timeout": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_initiator_negotiate_session",
+    "ftm_initiator_process_resp",
+    "ieee80211_send_ftmr_process",
+    "public_recv_action_ftm_resp"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
+   "rom": false
+  },
+  "ftm_resp_allocate_para": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_create_responder_session"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_resp_get_burst_inst_delay": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "public_send_action_ftm_resp"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_resp_get_burst_slot": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_resp_allocate_para"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_send_initial_resp": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "public_recv_action_ftm_req"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_send_msmt_pkt": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_send_initial_resp",
+    "ieee80211_tx_ftm_msmt_process",
+    "public_recv_action_ftm_req"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ftm_session_timeout": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ftm_send_initial_resp",
+    "public_recv_action_ftm_req"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ieee80211_ftm_req_timeout_process": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ieee80211_ftm_req_timeout"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
+   "rom": false
+  },
+  "ieee80211_ftm_sess_timeout_process": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ieee80211_ftm_sess_timeout"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ieee80211_tx_ftm_msmt_process": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ieee80211_tx_ftm_msmt"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "public_send_action_ftm_resp": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [
+    "ieee80211_ftm_attach"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ieee80211_ftm_req_timeout": {
+   "member": "ieee80211_timer.o",
+   "census_callers": [
+    "ieee80211_register_ftm_timer"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
+   "rom": false
+  },
+  "ieee80211_ftm_sess_timeout": {
+   "member": "ieee80211_timer.o",
+   "census_callers": [
+    "ieee80211_register_ftm_timer"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "ieee80211_tx_ftm_msmt": {
+   "member": "ieee80211_timer.o",
+   "census_callers": [
+    "ieee80211_register_ftm_timer"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
+   "rom": false
+  },
+  "cnx_is_any_node_connected": {
+   "member": "wl_cnx.o",
+   "census_callers": [
+    "ftm_get_phy_comp"
+   ],
+   "roots": [
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only through `ftm_get_phy_comp`, which only FTM session setup calls (`ftm_create_responder_session`, `ftm_initiator_start_session`, `ftm_initiator_process_resp`), behind `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n), or `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
+   "rom": false
+  },
+  "cnx_is_any_node_connecting": {
+   "member": "wl_cnx.o",
+   "census_callers": [
+    "ftm_send_initial_resp"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
    "rom": false
   }
  }

@@ -266,3 +266,107 @@ reached `ieee80211_sta_reset_rmac` through the timer task, then `esp_sta_reset_r
 - `wifi_sta_set_random_macaddr`
 
 README counts: libnet80211 whole 859 / candidate 363; total whole 2,773 / candidate 5,546.
+
+
+## Round apjt (2026-12-20): JTAG plain reach of two `main/` bodies
+
+**Why.** `esp_wifi_scan_get_ap_records` and `wifi_clear_ap_list_process` are reconstructed in
+`targets/esp32c3/baseline/main/`, which `C3_COVERAGE` does not instrument. The removed image links them
+through `C3_BULK_SCAN_API` and `C3_QUEUE_WRAPPERS`, which are on by default in `check-wifi-workloads.sh`.
+
+**Setup.** The default removed/retail pair with `C3_EXTRA_WORKLOADS`, one C3 board, and our own
+throwaway AP on channel 1. The board's own USB-Serial-JTAG gave one temporary hardware breakpoint at
+each body's entry (`jtag_breakpoints.py --attach`, `jtag_reach.py --plain`). gdb attached to the running
+source image and detached before the retail flash. The factory image was read back before and restored
+and read back afterwards.
+
+**Result.** Retail and source both passed. Both breakpoints were armed and hit:
+- `esp_wifi_scan_get_ap_records`, from the probe's `run_step`, after an ordinary active scan of
+  channel 1 while associated;
+- `wifi_clear_ap_list_process`, from `ieee80211_ioctl_process`, behind `esp_wifi_clear_ap_list`.
+
+The run is registered in `JTAG_PLAIN_RUNS` (`tools/reach_receipts.py`).
+
+**Promotions.** `promote` moved both from candidate to whole: `esp_wifi_scan_get_ap_records` and
+`wifi_clear_ap_list_process`.
+
+README counts: libnet80211 whole 861 / candidate 361; total whole 2,775 / candidate 5,544.
+
+
+## Round apjt2 (2026-12-20): JTAG plain reach of five more `main/` bodies
+
+The apjt list missed five sibling bodies. The default removed image also links them from `main/`:
+`scan_record.c` and `scan_getter.c` through `C3_REPLACE_AP_RECORD`, which `C3_GETTER_PILOT=removed`
+sets, plus `C3_FREE_BSS_SOURCE` and `C3_CLEAR_BSS_SOURCE`. The design is the same as apjt, with five
+breakpoints.
+
+**Result.** Retail and source both passed, and all five were armed and hit:
+- `wifi_get_ap_list_process` and `wifi_get_ap_record_process`, from `ieee80211_ioctl_process`;
+- `wifi_copy_ap_record` and `free_bss_info`, from `wifi_get_ap_record_process`;
+- `clear_bss_queue`, from `scan_start_handler`.
+
+**Promotions.** `promote` moved all five from candidate to whole.
+
+README counts: libnet80211 whole 866 / candidate 356; total whole 2,780 / candidate 5,539.
+
+
+## Power-management hooks, desk dispositions (2026-12-20)
+
+`dispositions.json` now marks eight `ieee80211_api.o` bodies `disabled-by-esp-idf` (coordinator,
+2026-12-20). None has a caller in any pinned archive. Each ESP-IDF caller is in
+`components/esp_wifi/src/wifi_init.c` and compiles only under power-management options that the
+default sdkconfig leaves off:
+
+| Body | Gate |
+|---|---|
+| `esp_wifi_beacon_monitor_configure` | `CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT` |
+| `esp_wifi_beacon_offset_configure` | `CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE` |
+| `esp_wifi_internal_update_light_sleep_default_params` | `CONFIG_ESP_WIFI_SLP_IRAM_OPT` and `CONFIG_PM_ENABLE` |
+| `esp_wifi_internal_update_modem_sleep_default_params` | `CONFIG_ESP_WIFI_SLP_IRAM_OPT` (without `CONFIG_PM_ENABLE`) |
+| `esp_wifi_internal_is_tsf_active` | `CONFIG_FREERTOS_USE_TICKLESS_IDLE` |
+| `esp_wifi_internal_update_light_sleep_wake_ahead_time` | `CONFIG_FREERTOS_USE_TICKLESS_IDLE` |
+| `esp_wifi_update_tsf_tick_interval` | `CONFIG_FREERTOS_USE_TICKLESS_IDLE` and a coexistence option |
+| `esp_wifi_internal_set_mac_sleep` | `CONFIG_MAC_BB_PD` (renamed `CONFIG_ESP_PHY_MAC_BB_PD`) |
+
+`CONFIG_ESP_WIFI_SLP_IRAM_OPT` defaults to y only on targets with 802.11ax (HE) support, and the C3
+has none. `CONFIG_FREERTOS_USE_TICKLESS_IDLE` and `CONFIG_ESP_PHY_MAC_BB_PD` depend on
+`CONFIG_PM_ENABLE` (default n). Each entry's `gate` gives the exact lines and guards. Our domain is
+the default sdkconfig, so reach shown only under one of these options would not count toward
+`whole`.
+
+
+## Lifecycle/config group: desk dispositions A, C and D (2026-12-20)
+
+The coordinator ruled on three sets of bodies; `dispositions.json` records all 51. Each entry's `gate`
+gives the lines and guards.
+
+- **A. Supplicant hooks behind non-default options: 9 bodies, `disabled-by-esp-idf`.** Their only
+  ESP-IDF callers are in `esp_supplicant/src/esp_common.c` and `esp_dpp.c`. Those callers compile only
+  under `CONFIG_WNM`, `CONFIG_RRM`, `CONFIG_MBO`, `CONFIG_IEEE80211R` or `CONFIG_DPP`, which
+  `components/wpa_supplicant/CMakeLists.txt` defines only for `CONFIG_ESP_WIFI_WNM_SUPPORT`,
+  `_RRM_SUPPORT` (both depend on `CONFIG_ESP_WIFI_11KV_SUPPORT`, default n), `_MBO_SUPPORT`,
+  `_11R_SUPPORT` and `_DPP_SUPPORT` (all default n). The bodies are `esp_wifi_internal_ioctl` and its
+  `wifi_internal_ioctl_process`, `esp_wifi_is_{btm,rm,ft,mbo}_enabled_internal`,
+  `esp_wifi_op_class_supported_internal`, `esp_wifi_sta_get_bss_channel_internal` and
+  `esp_wifi_sta_notify_dpp_config_set_internal`.
+- **C. Declared only in a private header: 21 bodies, `no-c3-caller`.** Each is declared only in
+  `esp_private/wifi.h` or `esp_wifi_driver.h`. Those headers are not public API (standing ruling).
+  No ESP-IDF source calls these bodies, and no archive does either. Examples are the seven `*_md5_check`
+  functions, `esp_wifi_internal_get_log`, `esp_wifi_internal_set_fix_rate`, `esp_wifi_set_tx_done_cb`
+  and `esp_wifi_set_sigma_internal`.
+- **D. Fine timing measurement (FTM): 21 bodies, `disabled-by-esp-idf`.** `ieee80211_ftm_attach`
+  registers the FTM handlers in every build. The responder bodies run only after
+  `public_recv_action_ftm_req` passes `ftm_is_responder_supported()`. The initiator bodies run only
+  from sessions that `esp_wifi_ftm_initiate_session` starts after `ftm_is_initiator_supported()`.
+  Each check reads a feature-caps bit that `esp_wifi.h` sets only under
+  `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT` or `_INITIATOR_SUPPORT`, and both depend on
+  `CONFIG_ESP_WIFI_FTM_ENABLE` (default n). Three more bodies stay candidates: `ftm_record_t1t4_cb`,
+  `ftm_set_t1t4_cb` and `ieee80211_ftm_measurement_txcb`. They are FTM timestamp and TX-completion
+  callbacks that attach registers in every build, and which frames make the lower layers invoke them
+  has not been shown (coordinator 2026-12-20).
+
+The FTM entries already `whole` stay `whole`, as reach on a board through a real caller under a
+documented config. Their board reach came only from the opt-in `ftm-fix-01` images
+(`C3_FTM=ON`), so 29 of them now carry a ledger note saying so. Two of those, `ieee80211_ftm_attach`
+and `ieee80211_register_ftm_timer`, also run at interface attach in default builds, but that reach
+is not shown yet.
