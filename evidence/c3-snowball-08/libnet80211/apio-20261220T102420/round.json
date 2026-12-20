@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apio (legacy cipher: TKIP)",
+ "image": {
+  "bin_sha256": "3caa619eaf9be3699134caf15dbd1e69fc9dc1b9aebe55694558f29e62f07ee2",
+  "elf_sha256": "002064f446b53af15c5d9783f13ecb1b0930b9cda7cb8edf05159b27b493d6f2"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP (security_ap profile tkip-hostapd: WPA2-PSK with TKIP as the only pairwise and group cipher, no PMF, HT off; channel 1, per-round random SSID and PSK, AP card at 10 dBm requested, hostapd stopped by exact PID); board TX capped at 10 dBm and read back; one join, 20 data frames from the board to the AP (EtherType 0x88b5), 4 s of AP-to-board frames (rig_traffic.py), a normal disconnect; nothing foreign logged; the hostapd config holding the PSK deleted after the round; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal). An earlier attempt never joined (the station's WPA2 threshold rejected the TKIP-only RSN, which it rates as WPA-PSK) and gives no receipts.",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

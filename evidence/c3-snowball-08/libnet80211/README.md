@@ -438,3 +438,24 @@ SMS4 (4) key algorithms. ESP-IDF's supplicant and authenticator produce the GCMP
 `CONFIG_GCMP`, which is defined for `CONFIG_ESP_WIFI_GCMP_SUPPORT` (default n). The SMS4 algorithm
 comes only from the WAPI supplicant, which ESP-IDF initialises only under `CONFIG_ESP_WIFI_WAPI_PSK`
 (default n). The rig's MT7921 supports GCMP, so it is not the limit here.
+
+
+## Rounds apin and apio (2026-12-20): legacy WEP and TKIP ciphers, scenarios n and o
+
+**Setup.** One C3 board and the rig's own hostapd AP, with HT off and no PMF:
+- `wep-hostapd` for n: WEP-104, open system, the key taken from the round PSK;
+- `tkip-hostapd` for o: WPA2-PSK with TKIP as the only pairwise and group cipher.
+
+Channel 1, per-round random credentials, and C3 TX capped at 10 dBm. The board joins and sends 20
+data frames to the AP (EtherType 0x88b5). The AP sends it 4 s of frames (`rig_traffic.py`), then the
+board disconnects. The first TKIP attempt never joined: the station rates a TKIP-only RSN as WPA-PSK,
+which is below a WPA2 threshold. That attempt gives no receipts.
+
+**Result.** Retail and source both passed in both rounds.
+
+**Promotions.** `promote` moved 4 bodies from candidate to whole:
+- `wep_decap` and `tkip_decap`, from `ieee80211_crypto_decap`;
+- `wep_encap` and `tkip_encap`, from a caller in the C3 mask ROM (0x400458fc). A bare ROM caller
+  address counts.
+
+README counts: libnet80211 whole 875 / candidate 347; total whole 2,789 / candidate 5,530.

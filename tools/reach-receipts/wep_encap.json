@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wep_encap",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_crypto_wep.o",
+  "section": ".text.wep_encap",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "6ec9067964d7ccc074b67170c4e88b80c4e52c02e43cee601f0ee951c4eb4ab6",
+   "caller": "0x400458fc",
+   "site": null,
+   "workload": "c3-snowball-08/libnet80211/apin-20261220T101416",
+   "result": "pass",
+   "date": "2026-12-20",
+   "evidence": "evidence/c3-snowball-08/libnet80211/apin-20261220T101416/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

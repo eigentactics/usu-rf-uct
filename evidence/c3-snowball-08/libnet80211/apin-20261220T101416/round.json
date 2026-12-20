@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apin (legacy cipher: WEP)",
+ "image": {
+  "bin_sha256": "6ec9067964d7ccc074b67170c4e88b80c4e52c02e43cee601f0ee951c4eb4ab6",
+  "elf_sha256": "d45b65791a7532e1871a4cd707787bae3b93316855f4644735591f8a5345f6a4"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP (security_ap profile wep-hostapd: WEP-104, open system, no PMF, HT off; channel 1, per-round random SSID and key, AP card at 10 dBm requested, hostapd stopped by exact PID); board TX capped at 10 dBm and read back; one join, 20 data frames from the board to the AP (EtherType 0x88b5), 4 s of AP-to-board frames (rig_traffic.py), a normal disconnect; nothing foreign logged; the hostapd config holding the key deleted after the round; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
