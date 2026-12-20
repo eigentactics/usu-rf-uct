@@ -1588,3 +1588,13 @@ events, timers), capture, replay and stored cases, as `sc_pipeline.py` does for 
     - `g_osi_funcs_p` points at the harness's OSI table.
     - `esp_mesh_quick_funcs` is a libnet80211 table that libmesh fills with callbacks; the image
       gives it its member's initial bytes.
+
+## libpp remaining items: desk gate analyses (2026-12-19)
+
+- **`lmacReachLongLimit` and `lmacReachShortLimit` are no-c3-caller** (`libpp/dispositions.json`). Their only references are table slots, and only ROM `lmacDiscardMSDU` and ROM `lmacEndFrameExchangeSequence` read those slots. Both readers are unbound in a normal image. Neither is called from anywhere in ROM rev0, rev3 or rev101: each is referenced only by its own jump stub, and nothing references the stubs.
+- **`lmac_record_txtime` joins group E (FTM)**, deferred with it. `lmacTxDone` calls it only when `g_wifi_menuconfig` word +64 has bit 3 set. That word is `feature_caps`: the FTM and BSS max idle checks read bits 2, 3 and 8 of the same word, matching `CONFIG_FEATURE_*_BIT`. Bit 3 is `CONFIG_FEATURE_FTM_RESPONDER_BIT`.
+- **`pm_is_waked` and `ppCheckTxQIdle` stay parked** until a two-node mesh round with a second board of the same kind.
+  - The new opt-in mesh scenario g makes this board the non-root child of a stock fixed root, with mesh power save.
+  - With an ESP32-C6 as the stock root, the mesh did not form in two attempts. In the second attempt the child joined with power save stopped and the root ran without it.
+  - The child's network search never saw a mesh AP from the root.
+  - Both boards were restored to their factory images, with read-back.
