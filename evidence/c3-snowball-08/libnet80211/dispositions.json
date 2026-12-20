@@ -2,9 +2,10 @@
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "archive": "libnet80211.a",
  "date": "2026-12-20",
- "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf",
  "dispositions": {
-  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1"
  },
  "dead_roots": {},
  "bodies": {
@@ -750,6 +751,30 @@
    "roots": [],
    "disposition": "no-c3-caller",
    "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_coex_pwr_configure": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "components/esp_wifi/include/esp_wifi.h declares it only under `#if CONFIG_ESP_COEX_POWER_MANAGEMENT`, which the default sdkconfig leaves unset; no other ESP-IDF source references it.",
+   "rom": false
+  },
+  "esp_wifi_beacon_offset_sample_beacon": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "components/esp_wifi/include/esp_wifi.h declares it only under `#if CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`, which the default sdkconfig leaves unset; no other ESP-IDF source references it.",
+   "rom": false
+  },
+  "esp_phy_apply_phy_init_data": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "components/esp_phy/include/esp_phy_init.h declares it only under `#if CONFIG_ESP_PHY_MULTIPLE_INIT_DATA_BIN`, which the default sdkconfig leaves unset; no other ESP-IDF source references it.",
    "rom": false
   }
  }

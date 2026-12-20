@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apih",
+ "image": {
+  "bin_sha256": "f94dd8340cb6465daa7a7c96570be5eb3ef37188711846d61e48abdd56684d47",
+  "elf_sha256": "6b93ff79cb4c14ae43f0629498b453da25a50a711c268a5591c4d7e18bd5cd24"
+ },
+ "conditions": "one C3 board, no peer, no AP, no association; one passive scan on channel 1 only (no probe requests), results counted only; TX capped at 10 dBm and read back; random locally administered STA MAC; mesh initialised and configured with a per-round random mesh ID, mesh-AP password and nonexistent router SSID, never started; nothing foreign logged; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
