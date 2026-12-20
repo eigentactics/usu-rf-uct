@@ -128,7 +128,7 @@ READ_SEQ_TARGETS = frozenset({
     # first poll (real hardware), so the loop's back edge runs.
     "hal_init", "hal_deinit", "hal_mac_deinit",
     # A global another task changes between two reads in the body: pm_allow_tx's
-    # g_mesh_is_root (mesh network task).
+    # g_mesh_is_root (esp_mesh_set_parent/set_type's caller, before the mesh network task runs).
     "pm_allow_tx",
     # pp_create_task's s_wifi_queue re-read (0xea): the rev101 mask-ROM ppTask exit tail.
     "pp_create_task",
@@ -6237,7 +6237,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   list helpers run in between
         # 0x16e: infeasible: same bit 19 re-read; .L151 is reached only after 0x34 found it set
         "ieee80211_tx_mgt_cb": {0x6a, 0x16e},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        "pm_allow_tx": {0x38},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_handle_tbtt_interval": {0x24, 0x28},  # libpp: 0x24 infeasible (review 43, tools/infeasible_sites.json); 0x28 held (private); see coordinator
         "pm_tbtt_process": {0xcc},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_coex_separate_connectionless_window": {0x13a},  # libpp: 1 one-way, not reached by case_search.py search
@@ -6408,7 +6407,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
         "lmacSetTxFrame": {0x130},  # libpp: 1 one-way, not reached by case_search.py search
         "wDev_IndicateAmpdu": {0x6c},  # libpp: 1 one-way, not reached by case_search.py search
-        "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0
+        "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0; 0x0 held (private); see coordinator
         "ppRecycleRxPkt": {0x32},  # libpp: (a) assert/hang exit 0x32; 0x32 held (private); see coordinator
         "ppAssembleAMPDU": {0x30},  # libpp: (a) assert/hang exit 0x30; 0x30 held (private); see coordinator
         "ppProcessLifeTime": {0x78, 0x8e},  # libpp: (a) assert/hang exit 0x78, 0x8e; 0x78/0x8e held (private); see coordinator
@@ -6417,7 +6416,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # ppTxPkt 0x6c: held (private); see coordinator
         "ppTxPkt": {0x8c},  # libpp: (a) assert/hang exit 0x8c; 0x8c held (private); see coordinator
         "ppProcTxSecFrame": {0xac},  # libpp: (a) assert/hang exit 0xac; 0xac held (private); see coordinator
-        "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76
+        "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76; 0x76 held (private); see coordinator
         "ppAddTimCount": {0x120, 0x142, 0x164},  # libpp: 3 one-way, not reached by case_search.py search
         "ppRxFragmentProc": {0x404},  # libpp: 0x404 held (private); see coordinator
         # libsmartconfig: 0x484, 0x4a2, 0x4bc, 0xf3a, 0xf56 (and 0x474's non-zero arm, reached only by labelled

@@ -472,17 +472,28 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             # g_mesh_is_started set is in domain: ieee80211_mesh_quick_init stores 1 through its section
             # anchor (libpp gap audit, snowball 08; review 09's lemma M is withdrawn).
             yield item
-        # g_mesh_is_root re-read at 0x32: 0 at 0x1e, 1 at 0x32 (verify.py read_seq). A writer
-        # preempting the reader is concurrency, in domain (coordinator, 2026-12-18); unresolved is
-        # only whether the reader can run below mesh_nwk_task_main's priority (15) on the
-        # single-core C3, so the case does not count yet (evidence/c3-snowball-07/strength/DOMAINS.md).
-        import domain_label
+        # g_mesh_is_root re-read at 0x32: 0 at 0x1e, 1 at 0x32 (verify.py read_seq). In domain
+        # (coordinator, 2026-12-20; concurrency and app task priorities are in domain):
+        # - esp_mesh_start disassociates the STA (esp_mesh_sta_disassoc, ieee80211_ioctl, waits), then
+        #   esp_mesh_ie_init -> esp_wifi_vnd_mesh_init -> ieee80211_mesh_quick_init sets
+        #   g_mesh_is_started = 1 before esp_mesh_nwk_task_init creates MNWK (priority 15), and MNWK
+        #   sets is_nwk_running = 1 only when it first runs (mesh_nwk_task_main).
+        # - Until then esp_mesh_set_parent / esp_mesh_set_type call mesh_set_parent / mesh_set_type
+        #   in the caller's task, which store g_mesh_is_root non-zero for MESH_ROOT; esp_mesh.h:
+        #   esp_mesh_set_parent "can be called at any time after mesh is configured". A caller at
+        #   priority 23-24 preempts ppTask (ppProcessWaitingQueue -> pm_allow_tx) between the reads.
+        # - g_mesh_init_ps_type = 1: esp_mesh_start copies esp_wifi_get_ps (WIFI_PS_MIN_MODEM; it
+        #   rejects ps > 1 for a non-standalone STA).
+        # - g_pm.state = 1 (DREAM): the STA re-associates in the window via public esp_wifi_connect
+        #   (legal after esp_wifi_start); pm_start, then pm_dream / pm_go_to_sleep between beacons.
+        # - Assumption: app tasks at priorities 16-22 stay runnable through the association and the
+        #   first doze, so MNWK (15) has not yet run.
+        # Outcome: pm_allow_tx returns pm->ifx != iface instead of 0 (benign).
         for g2, a0 in ((0, 0), (0, 1)):
-            args, memory = _targets.with_read_seq(
+            yield _targets.with_read_seq(
                 case((a0,), [*pm_base, (arena + 0x3be4, bytes([1])), (arena + 0x367c, bytes([0])),
                              (arena + 0x3be8, pack("<I", 1)), (g_pm + 1, bytes([1, g2]))]),
                 {arena + 0x367c: [0, 1]})
-            yield args, domain_label.label(memory, "unresolved: reader priority vs nwk task not established")
         return
     if name == "pm_beacon_monitor_tbtt_allowed":
         for dis, g360, g468, g14, g470, g471, bof_null, bof_ret in (
