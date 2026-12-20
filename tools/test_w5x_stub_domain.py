@@ -39,6 +39,8 @@ RV32 = Path(__file__).resolve().parent / "rv32-capacity"
 CALLERS = json.loads((RV32 / "w5x_stub_callers.json").read_text())
 EXACT = json.loads((RV32 / "w5x_stub_returns.json").read_text())["exact"]
 COUPLING = json.loads((RV32 / "w5x_stub_coupling.json").read_text())
+CALLSITES = json.loads((RV32 / "w5x_caller_args.json").read_text())
+LIVE = json.loads((RV32 / "mesh_live_args.json").read_text())
 MODULES = {"wave50": wave50_callbacks, "wave51": wave51_callbacks} if HAVE_UNICORN else {}
 
 
@@ -81,6 +83,22 @@ def find(pred):
     raise unittest.SkipTest("no such body/callee pair in the tables")
 
 
+class CallerArgsTable(unittest.TestCase):
+    def test_every_libmesh_body_has_a_row(self):
+        mesh = {n for n, t in targets.TARGETS.items() if t[3] in ("wave50", "wave51")}
+        self.assertTrue(mesh <= set(CALLSITES), sorted(mesh - set(CALLSITES))[:5])
+
+    def test_rows_are_well_formed(self):
+        reasons = {"public", "idf_source", "address_taken", "no_caller"}
+        for name, row in CALLSITES.items():
+            self.assertTrue(set(row["unconstrained"]) <= reasons, name)
+            self.assertEqual("no_caller" in row["unconstrained"], not row["sites"], name)
+            for site in row["sites"]:
+                self.assertEqual(len(site["a"]), 8)
+                for v in site["a"]:
+                    self.assertTrue(v is None or (v and all(x == "addr" or 0 <= x <= 0xffffffff for x in v)), (name, site))
+
+
 class CouplingTable(unittest.TestCase):
     def test_reported_cases(self):
         self.assertIn("xon_task_main", COUPLING["coupled"])
@@ -115,6 +133,59 @@ class Twins(unittest.TestCase):
         self.assertIn(cb, domain_label.reason_of(out))
         self.assertEqual(twins, [])
 
+    def run_args(self, name, args):
+        """Label one case of NAME with ARGS and every checked stub slot holding a real result."""
+        module = MODULES[targets.TARGETS[name][3]]
+        arena = min(module.RET_MAP.values())
+        mem = bytearray(max(module.RET_MAP.values()) - arena + 4)
+        for other in checked(name):
+            off = module.RET_MAP[other] - arena
+            mem[off:off + 4] = min(EXACT[other]).to_bytes(4, "little")
+        stub = targets._w5x_stub_domain(name, arena, targets.TARGETS[name][3])
+        out_args, out = stub((list(args), bytes(mem)))
+        return out_args, out, list(stub.twins)
+
+    def test_argument_no_caller_passes_is_labelled_with_caller_twin(self):
+        # _mesh_check_window_close_expire: both call sites pass a0 = 0 or 1 (and a non-constant a1)
+        name = "_mesh_check_window_close_expire"
+        self.assertEqual(sorted({s["a"][0][0] for s in CALLSITES[name]["sites"]}), [0, 1])
+        _, out, twins = self.run_args(name, [5, 0x1234])
+        self.assertIn("argument a0 = 0x5", domain_label.reason_of(out))
+        self.assertEqual(len(twins), 1)
+        self.assertEqual(list(twins[0][0]), [0, 0x1234])
+        self.assertIsNone(domain_label.reason_of(twins[0][1]))
+
+    def test_argument_a_caller_passes_is_untouched(self):
+        name = "_mesh_check_window_close_expire"
+        for a0 in (0, 1):
+            _, out, twins = self.run_args(name, [a0, 0xdead])
+            self.assertIsNone(domain_label.reason_of(out))
+            self.assertEqual(twins, [])
+
+    def test_address_site_admits_non_null_and_gives_no_twin(self):
+        # mesh_ps_set_new_duty: one site passes a2 = a3 = 0, the other a1 = 0 and two global
+        # addresses in a2/a3. "addr" admits only a value pointing into the case memory; a register
+        # that needs an address cannot be fixed, so twins come from the constant site.
+        name = "mesh_ps_set_new_duty"
+        self.assertEqual(sorted(str(s["a"][2]) for s in CALLSITES[name]["sites"]), ["['addr']", "[0]"])
+        module = MODULES[targets.TARGETS[name][3]]
+        inside = min(module.RET_MAP.values()) + 0x40  # an address inside the case memory
+        _, out, _ = self.run_args(name, [0x80, 0, inside, inside])
+        self.assertIsNone(domain_label.reason_of(out))  # matches the address site: a1 = 0, a2/a3 mapped
+        _, out, _ = self.run_args(name, [0x80, 0, inside, 0x24])  # 0x24 is no address
+        self.assertIn("argument a", domain_label.reason_of(out))
+        _, out, twins = self.run_args(name, [0x80, 0, 0, 0x40])
+        self.assertIn("argument a", domain_label.reason_of(out))
+        for args, twin in twins:  # any twin matches a site fully: the first one (a2 = a3 = 0)
+            self.assertEqual(list(args)[2:4], [0, 0])
+
+    def test_unconstrained_body_never_labels_arguments(self):
+        name = next(n for n, v in sorted(CALLSITES.items()) if "public" in v["unconstrained"]
+                    and n in targets.TARGETS and targets.TARGETS[n][3] in MODULES and not checked(n))
+        _, out, twins = self.run_args(name, [0x5a5a5a5a] * 8)
+        self.assertIsNone(domain_label.reason_of(out))
+        self.assertEqual(twins, [])
+
     def test_in_set_value_is_untouched(self):
         name, cb = find(lambda n, c: True)
         out, twins, _ = run_one(name, cb, min(EXACT[cb]))
@@ -134,7 +205,7 @@ class TwinsUnderUv(unittest.TestCase):
                            cwd=here, capture_output=True, text=True, timeout=900,
                            env=dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [str(here), os.environ.get("PYTHONPATH")]))))
         self.assertEqual(p.returncode, 0, p.stderr[-2000:])
-        self.assertIn("Ran 4 tests", p.stderr)
+        self.assertIn("Ran 8 tests", p.stderr)
         self.assertNotIn("skipped", p.stderr)
 
 
