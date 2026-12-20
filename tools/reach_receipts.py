@@ -150,6 +150,11 @@ OVERRIDE_RUNS = {
         "dl2": ("06ffcbb6865c61182084c43ef440861596bfe4244868aa3b1d5099b9cb07888c",
                 "c3-snowball-08/libpp/dl-dl2-20261219T164751", "pass"),
     },
+    # libpp p1: modem-sleep broadcast probe, C3_ROM_OVERRIDE_ONLY=pm_disable_dream_timer (tables rom).
+    "evidence/c3-snowball-08/libpp/pm-p1-20261219T190028/reached.json": {
+        "p1": ("57fa7316c66f1198ba5bdf9e4362e6f8f88669e2338460d0dadc14b530568a59",
+               "c3-snowball-08/libpp/pm-p1-20261219T190028", "pass"),
+    },
     "evidence/romov-cov-01/reached.json": {
         "http-wpa2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-wpa2", "pass"),
         "http-sae": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-sae", "pass"),

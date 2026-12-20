@@ -1330,3 +1330,21 @@ These rounds follow the coordinator-approved design. Group C bodies are all link
   `tools/check-case-pools.sh` passes `--source` to `mesh_cases.py`, as it does to `sc_cases.py`.
 - The 181 holds of the 2026-12-19 claims audit (`claims-audit/`) stay in place. Pinning makes the
   pools reproducible from a clean clone; lifting a hold also needs the libmesh domain screen.
+
+## libpp power-save leftovers (2026-12-19)
+
+### `pm_disable_dream_timer`: promoted candidate → whole
+- **How it is reached.** It is ROM-bound, and the flash `pm_rx_data_process` calls it directly. The call happens when a station in power save receives the last DTIM-buffered group frame (More Data clear). A2 sent no group traffic, which is why it was missed there.
+- **Round.** The round is `libpp/pm-p1-20261219T190028/`. It combined:
+  - the existing `C3_PS_BCAST_PROBE` workload (modem sleep, with ARP broadcasts from our AP's own interface held for DTIM);
+  - `C3_ROM_OVERRIDE_ONLY=pm_disable_dream_timer` with ROM tables.
+- **Result.** Both images passed with no reconnect retries. The body was reached with caller `pm_rx_data_process`.
+- **Counts.** README counts are now libpp 586 whole / 334 candidate; total 2,685 / 5,636.
+
+### Parked: `pm_is_waked` and `ppCheckTxQIdle`
+Both need a non-root mesh node in mesh power save:
+- In flash, `pm_is_waked` is reached only on a non-root mesh node, from `ppProcessTxQ` and the `esp_mesh_*` power-save paths.
+- `pm_sleep` calls `ppCheckTxQIdle` only on a non-root mesh node with a mesh power-save type set.
+- The ROM readers of their table slots are unbound ROM copies.
+
+The rig can build a two-node mesh (the meshscen rounds), so this is a matter of board availability, not a rig gap. They ride on the libmesh mesh power-save round.
