@@ -391,6 +391,14 @@ def add_access_point(stack, interface, channel, security, ssid, hidden, psk=None
             "802-11-wireless-security.proto", "rsn",
             "802-11-wireless-security.psk", psk or secrets.token_hex(16),
         ]
+    if security == "wpa2-tkip":
+        # TKIP only (C3 libpp group C, coordinator-approved 2026-12-19): our own card, throwaway PSK,
+        # no fragmentation threshold on either side. TKIP-only means a non-HT BSS.
+        options += [
+            "802-11-wireless-security.pairwise", "tkip",
+            "802-11-wireless-security.group", "tkip",
+            "802-11-wireless-security.pmf", "disable",
+        ]
     if security == "wpa2-ccmp":
         options += [
             "802-11-wireless-security.pairwise", "ccmp",
@@ -415,13 +423,15 @@ SOFTAP_CLIENT_SECURITY = {
 }
 
 
-def add_softap_client(stack, interface, ssid, psk, security=None):
-    """A saved-nowhere STA profile for joining the board's hidden SoftAP."""
+def add_softap_client(stack, interface, ssid, psk, security=None, pmf=False):
+    """A saved-nowhere STA profile for joining the board's hidden SoftAP (PMF required with pmf=True,
+    for a C3_SOFTAP_PMF image)."""
     profile = "c3-prime-sta-" + secrets.token_hex(5)
     run("nmcli", "connection", "add", "save", "no", "type", "wifi", "ifname", interface,
         "con-name", profile, "ssid", ssid, "connection.autoconnect", "no",
         "802-11-wireless.mode", "infrastructure", "802-11-wireless.hidden", "yes",
         *SOFTAP_CLIENT_SECURITY.get(security, ["802-11-wireless-security.key-mgmt", "wpa-psk"]),
+        *(["802-11-wireless-security.pmf", "required"] if pmf and security not in SOFTAP_CLIENT_SECURITY else []),
         "802-11-wireless-security.psk", psk,
         "ipv4.method", "disabled", "ipv6.method", "disabled")
     stack.callback(run, "nmcli", "connection", "delete", profile)
@@ -770,7 +780,7 @@ def main():
     parser.add_argument("--ap-tx-power", type=int, choices=range(0, 21), metavar="DBM",
                         help="fix the test AP card's radio TX power for the capture (rig ap_tx_power_dbm)")
     parser.add_argument("--security", default="transition",
-                        choices=("open", "wpa2-ccmp", "transition", *security_ap.PROFILES),
+                        choices=("open", "wpa2-ccmp", "wpa2-tkip", "transition", *security_ap.PROFILES),
                         help="test AP security; the security_ap.py profiles run hostapd instead of NetworkManager")
     parser.add_argument("--ap-dtim", type=int, default=None,
                         help="DTIM period of a security_ap.py hostapd AP (1-10; hostapd's default 2 when omitted)")
@@ -780,6 +790,8 @@ def main():
                         help="WPA2 PSK for the test AP (default random); must match the firmware's C3_AP_PSK")
     parser.add_argument("--softap-client", action="store_true",
                         help="join the board's SoftAP as a WPA2 station when it prints 'RATE softap ready'")
+    parser.add_argument("--softap-pmf", action="store_true",
+                        help="with --softap-client: join with PMF required (a C3_SOFTAP_PMF image)")
     parser.add_argument("--probe-ssid", default=os.environ.get("C3_PROBE_SSID"))
     parser.add_argument("--probe-psk", default=os.environ.get("C3_PROBE_PSK"))
     parser.add_argument("--owe-interface",
@@ -814,6 +826,8 @@ def main():
         parser.error("--softap-client needs --probe-ssid and --probe-psk (or C3_PROBE_SSID/C3_PROBE_PSK)")
     if args.soak_seconds and args.soak_seconds < 30:
         parser.error("--soak-seconds must be at least 30 when supplied")
+    if args.softap_pmf and not args.softap_client:
+        parser.error("--softap-pmf needs --softap-client")
     if args.ap_dtim is not None and (args.security not in security_ap.PROFILES or not 1 <= args.ap_dtim <= 10):
         parser.error("--ap-dtim needs a security_ap.py hostapd profile and a period of 1-10")
     order = ["retail", "mixed", "source"]
@@ -866,7 +880,8 @@ def main():
                     ap_power = set_ap_tx_power(stack, args.interface, args.ap_tx_power)
                 except subprocess.CalledProcessError as exc:
                     raise RigError(f"test AP TX power could not be set: {exc}") from exc
-            sta_profile = add_softap_client(stack, args.interface, args.probe_ssid, args.probe_psk, args.security) \
+            sta_profile = add_softap_client(stack, args.interface, args.probe_ssid, args.probe_psk, args.security,
+                                            args.softap_pmf) \
                 if args.softap_client else None
             metadata = {
                 "port": str(args.port),

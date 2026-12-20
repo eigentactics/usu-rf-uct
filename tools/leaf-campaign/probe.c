@@ -1772,6 +1772,10 @@ static esp_err_t rate_probe_body(void)
     access_point.ap.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
     access_point.ap.pmf_cfg.required = true;
 #endif
+#ifdef C3_SOFTAP_PMF
+    /* Group C (iii): WPA2-PSK/CCMP SoftAP with PMF required; the host joins with PMF (--softap-pmf). */
+    access_point.ap.pmf_cfg.required = true;
+#endif
     if (sizeof C3_PROBE_PSK > 1) {
         // The host joins this SoftAP in the client phase, so its PSK is fixed at build time.
         memcpy(access_point.ap.password, C3_PROBE_PSK, sizeof C3_PROBE_PSK);
