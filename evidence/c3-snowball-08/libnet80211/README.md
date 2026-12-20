@@ -428,3 +428,13 @@ never joined, because the station config lacked `owe_enabled`; it gives no recei
 from `wpa_supplicant_transition_disable`.
 
 README counts: libnet80211 whole 871 / candidate 351; total whole 2,785 / candidate 5,534.
+
+
+## GCMP and SMS4 cipher bodies, desk dispositions (2026-12-20)
+
+`gcmp_encap`, `gcmp_decap`, `sms4_encap` and `sms4_decap` are `disabled-by-esp-idf`. They run only
+through their cipher descriptors, and the key-install paths attach those only for the GCMP (9) and
+SMS4 (4) key algorithms. ESP-IDF's supplicant and authenticator produce the GCMP algorithm only under
+`CONFIG_GCMP`, which is defined for `CONFIG_ESP_WIFI_GCMP_SUPPORT` (default n). The SMS4 algorithm
+comes only from the WAPI supplicant, which ESP-IDF initialises only under `CONFIG_ESP_WIFI_WAPI_PSK`
+(default n). The rig's MT7921 supports GCMP, so it is not the limit here.

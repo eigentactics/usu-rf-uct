@@ -2,7 +2,7 @@
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "archive": "libnet80211.a",
  "date": "2026-12-20",
- "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined)",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined); coordinator 2026-12-20: GCMP and SMS4 (WAPI) cipher bodies take disabled-by-esp-idf once the runtime gate is confirmed (CONFIG_ESP_WIFI_GCMP_SUPPORT, CONFIG_ESP_WIFI_WAPI_PSK, both default n)",
  "dispositions": {
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
   "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1; or (coordinator 2026-12-20) every ESP-IDF caller is compiled only under a non-default Kconfig option and no archive calls it"
@@ -1643,6 +1643,68 @@
    "roots": [],
    "disposition": "disabled-by-esp-idf",
    "gate": "its only ESP-IDF caller (components/wpa_supplicant/src/rsn_supp/wpa.c:2857) is compiled only under `#ifndef CONFIG_SAE_PK`; components/wpa_supplicant/CMakeLists.txt defines `CONFIG_SAE_PK` whenever `CONFIG_ESP_WIFI_ENABLE_SAE_PK` is set, and that option defaults to y (depends on `CONFIG_ESP_WIFI_ENABLE_SAE_H2E`, default y, on `CONFIG_ESP_WIFI_ENABLE_WPA3_SAE`, default y), so the default build compiles the call out; otherwise declared only in esp_wifi_driver.h; no archive calls it.",
+   "rom": false
+  },
+  "gcmp_decap": {
+   "member": "ieee80211_crypto_gcmp.o",
+   "census_callers": [
+    "gcmp"
+   ],
+   "roots": [
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_set_ap_key_internal",
+    "esp_wifi_set_sta_key_internal",
+    "esp_wifi_sta_connect_internal",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only through the `gcmp` cipher descriptor, which the key-install paths (`ppInstallKey`, `esp_wifi_set_ap_key_internal`) attach only for key algorithm 9 (WIFI_WPA_ALG_GCMP); ESP-IDF's supplicant and authenticator produce that algorithm only in `wpa_cipher_to_alg` under `#ifdef CONFIG_GCMP` (components/wpa_supplicant/src/common/wpa_common.c:1605; GCMP ciphers are likewise accepted only under CONFIG_GCMP, src/rsn_supp/wpa.c:151), and components/wpa_supplicant/CMakeLists.txt:339 defines CONFIG_GCMP only when `CONFIG_ESP_WIFI_GCMP_SUPPORT` is set (default n; esp_wifi.h:248 also leaves the WIFI_ENABLE_GCMP feature bit clear); no other caller.",
+   "rom": false
+  },
+  "gcmp_encap": {
+   "member": "ieee80211_crypto_gcmp.o",
+   "census_callers": [
+    "gcmp"
+   ],
+   "roots": [
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_set_ap_key_internal",
+    "esp_wifi_set_sta_key_internal",
+    "esp_wifi_sta_connect_internal",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only through the `gcmp` cipher descriptor, which the key-install paths (`ppInstallKey`, `esp_wifi_set_ap_key_internal`) attach only for key algorithm 9 (WIFI_WPA_ALG_GCMP); ESP-IDF's supplicant and authenticator produce that algorithm only in `wpa_cipher_to_alg` under `#ifdef CONFIG_GCMP` (components/wpa_supplicant/src/common/wpa_common.c:1605; GCMP ciphers are likewise accepted only under CONFIG_GCMP, src/rsn_supp/wpa.c:151), and components/wpa_supplicant/CMakeLists.txt:339 defines CONFIG_GCMP only when `CONFIG_ESP_WIFI_GCMP_SUPPORT` is set (default n; esp_wifi.h:248 also leaves the WIFI_ENABLE_GCMP feature bit clear); no other caller.",
+   "rom": false
+  },
+  "sms4_decap": {
+   "member": "ieee80211_crypto_sms4.o",
+   "census_callers": [
+    "sms4"
+   ],
+   "roots": [
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_set_sta_key_internal",
+    "esp_wifi_sta_connect_internal",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only through the `sms4` cipher descriptor, which `ppInstallKey` attaches only for key algorithm 4 (WIFI_WAPI_ALG_SMS4); no ESP-IDF source installs that algorithm, only the WAPI supplicant, which ESP-IDF initialises only under `#if CONFIG_ESP_WIFI_WAPI_PSK` (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, esp_wifi_internal_wapi_init; default n); no other caller.",
+   "rom": false
+  },
+  "sms4_encap": {
+   "member": "ieee80211_crypto_sms4.o",
+   "census_callers": [
+    "sms4"
+   ],
+   "roots": [
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_set_sta_key_internal",
+    "esp_wifi_sta_connect_internal",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only through the `sms4` cipher descriptor, which `ppInstallKey` attaches only for key algorithm 4 (WIFI_WAPI_ALG_SMS4); no ESP-IDF source installs that algorithm, only the WAPI supplicant, which ESP-IDF initialises only under `#if CONFIG_ESP_WIFI_WAPI_PSK` (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, esp_wifi_internal_wapi_init; default n); no other caller.",
    "rom": false
   }
  }
