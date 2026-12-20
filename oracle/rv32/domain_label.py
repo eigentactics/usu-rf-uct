@@ -80,10 +80,10 @@ BEHAVIOUR = 22   # verify.py's behavior_failure exit code
 def mismatch_fails(code, reason, receipt, index, realized=None):
     """Whether verify.py's comparison result CODE (0 equal, 22 behaviour mismatch, other: infrastructure)
     on case INDEX fails the body. A behaviour mismatch is excused, moved from the receipt's
-    case/diagnostic into `beyond_domain_mismatches`, only when REALIZED holds the reason of a label realized
-    on this case's retail run: today only screen (iv)'s code load (image_load.py). A static label (REASON)
-    alone excuses nothing (review 45: screens i-iii label by what a body could do, not by what this run
-    does)."""
+    case/diagnostic into `beyond_domain_mismatches`, only when REALIZED holds the reason of screen (iv)'s
+    code load realized on this case's retail run (image_load.py). A static label (REASON) excuses nothing
+    (review 45), and neither does a realized stub/global/argument condition (review 47: those over-realize
+    until R-A/R-B/R-C land; they still label the case, so its outcomes do not count)."""
     if code == BEHAVIOUR and realized:
         receipt.setdefault("beyond_domain_mismatches", []).append(
             {"case": index, "reason": realized, "label": reason, "diagnostic": receipt.pop("diagnostic", None)})
