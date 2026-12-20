@@ -1319,3 +1319,27 @@ Until consumption-based realization (R-A), callee arity (R-B) and divergence-tie
 Mutants A and B (`candidate_monitor_timer_start` returning 0x5a5a instead of its tail call) are tier-2
 controls that must fail. Both now fail. The libmesh regrade is unchanged: 520 accepted, 40 failing, and 17
 excused mismatches in 8 bodies, all realized code loads.
+
+The coordinator approved review 47's recommendation, minus three raises, and 76 raises are applied. They
+were graded at the step-1 commit e278dc91 with the code-load-only excuse, and the outcomes are identical to
+the screen-dyn regrade.
+
+Strength changes:
+- partial → strong: mesh_bcn_change_timeout_process. mesh_ps_set_new_duty and mesh_select_parent_try_layer stay partial: their
+  branch coverage rises, but strong needs their verify.py exemption sites proven (the tier-1 strength audit);
+- unreproduced → partial: _mesh_roots_process_conflict_table, esp_mesh_process_options (whose coverage
+  also goes unverified → candidate);
+- revoked → partial: mesh_select_parent.
+
+The other 70 raise branch_coverage only.
+
+Still held:
+- mesh_nwk_process_ie_change and print_txupQ_pending (partial → strong with falsely labelled cases), until
+  R-A/R-B;
+- mesh_add_invalid_rc (the libmesh fence).
+
+The 15 bodies whose code only over-realized labels reach carry an audit note and are re-graded after
+R-A/R-B (`screen-dyn/report.json`).
+
+README: libmesh 115 strong, 400 partial, 43 unreproduced, 2 revoked, 3,054 both-ways; totals 6,128 strong,
+1,789 partial, 300 unreproduced, 7 revoked.
