@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2095,6 +2095,74 @@ static esp_err_t transition_disable_lm(void)
 }
 #endif
 
+#if defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
+#include "esp_private/wifi.h"
+// Scenarios n and o (coordinator-approved 2026-12-20, libnet80211 item E): the legacy WEP (n) and TKIP
+// (o) cipher bodies on ordinary traffic with the rig's own hostapd AP on channel 1 (security_ap profiles
+// wep-hostapd and tkip-hostapd; per-round random SSID C3_MESH_SCEN_ROUTER; the WEP-104 key is the first
+// 13 characters of C3_MESH_SCEN_PSK). The board joins, sends 20 data frames to the AP (local
+// experimental EtherType 0x88b5, through esp_wifi_internal_tx), and the AP sends it 2 s of frames
+// ("CANDHOST traffic", rig_traffic.py), then the board disconnects.
+static esp_err_t legacy_cipher_no(void)
+{
+#ifdef C3_MESH_SCENARIO_N
+    const char *tag = "scen-n";
+#else
+    const char *tag = "scen-o";
+#endif
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-no tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND %s tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", tag, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    uint8_t mac[6];
+    SCEN_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "scen-no mac");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 1;
+#ifdef C3_MESH_SCENARIO_N
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, 13);
+    cfg.sta.threshold.authmode = WIFI_AUTH_WEP;
+#else
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
+#endif
+    H_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config");
+    unsigned conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND %s joined=%d\n", tag, joined);
+    if (joined) {
+        wifi_ap_record_t ap = {0};
+        H_CALL(esp_wifi_sta_get_ap_info(&ap), "ap info");
+        static uint8_t frame[14 + 200];
+        memcpy(frame, ap.bssid, 6);
+        memcpy(frame + 6, mac, 6);
+        frame[12] = 0x88;
+        frame[13] = 0xb5;
+        memcpy(frame + 14, "c3-legacy-cipher", 16);
+        unsigned sent = 0;
+        for (unsigned i = 0; i < 20; i++) {
+            sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK;
+            vTaskDelay(pdMS_TO_TICKS(20));
+        }
+        printf("CANDINFO %s uplink sent=%u\n", tag, sent);
+        scen_i_host("traffic", mac);
+        vTaskDelay(pdMS_TO_TICKS(6000));
+        H_CALL(esp_wifi_disconnect(), "disconnect");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO %s connects=%u disconnects=%u\n", tag, scen_i_conn, scen_i_disc);
+    printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_J
 // Scenario j (coordinator-approved 2026-12-20): the random-MAC auto-reset timer. Wi-Fi is re-initialised
 // with the public wifi_init_config_t fields privacy_enhancements = true and rmac_auto_reset_int = 1
@@ -2125,6 +2193,13 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#if defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
+    static volatile bool scen_no_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_no_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return legacy_cipher_no();
+    }
+#endif
 #if defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M)
     static volatile bool scen_lm_only = true;  /* as scenario h: the body below stays linked */
     if (scen_lm_only) {

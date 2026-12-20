@@ -20,6 +20,10 @@ profiles run one hostapd BSS on the same card, SSID, BSSID and channel instead:
                        evidence/c3-snowball-08/libnet80211)
   owe-td               owe with a Transition Disable KDE for Enhanced Open (transition_disable=0x08)
                        (C3 libnet80211 round k4)
+  wep-hostapd          WEP-104, open system authentication, no PMF, HT off (the key is the first 13
+                       characters of the round PSK, as ASCII) (C3 libnet80211 legacy-cipher round)
+  tkip-hostapd         WPA2-PSK with TKIP as the only pairwise and group cipher, no PMF, HT off
+                       (802.11n does not allow TKIP) (C3 libnet80211 legacy-cipher round)
 
 The card is taken from NetworkManager for the AP's lifetime, as owe_pair.py does for its
 spare card. stop()/start() hand it back and forth so the SoftAP client phase can join the
@@ -34,7 +38,7 @@ import time
 
 import owe_pair
 
-PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd", "wpa2-plain", "wpa3-sae-td", "owe-td")
+PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd", "wpa2-plain", "wpa3-sae-td", "owe-td", "wep-hostapd", "tkip-hostapd")
 # Transition Disable KDE bits (IEEE 802.11-2020 12.7.2): 0x01 WPA3-Personal, 0x08 Enhanced Open.
 TRANSITION_DISABLE = {"wpa3-sae-td": 0x01, "owe-td": 0x08}
 PROCESS_TAG = "c3-security-hostapd"
@@ -48,6 +52,8 @@ KEY_MGMT = {
     "wpa2-plain": "WPA-PSK",
     "wpa3-sae-td": "SAE",
     "owe-td": "OWE",
+    "wep-hostapd": "NONE",
+    "tkip-hostapd": "WPA-PSK",
 }
 # The candidates-03 PEAP/TTLS test account (not a secret: the BSS is the rig's own isolated net).
 EAP_USERS = ('"c3cand3" PEAP,TTLS\n"anonymous" PEAP,TTLS\n'
@@ -97,6 +103,15 @@ def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
         f"wpa_key_mgmt={KEY_MGMT[profile]}",
         "rsn_pairwise=CCMP",
     ]
+    if profile in {"wep-hostapd", "tkip-hostapd"}:
+        if not psk or len(psk) < 13:
+            raise ValueError(f"{profile} needs a passphrase of at least 13 characters")
+        lines = [line for line in lines if not line.startswith(("ieee80211n=", "wpa=", "wpa_key_mgmt=", "rsn_pairwise="))]
+        lines.append("ieee80211n=0")
+        if profile == "wep-hostapd":
+            return "\n".join(lines + ["wpa=0", "auth_algs=1", "wep_default_key=0", f'wep_key0="{psk[:13]}"']) + "\n"
+        return "\n".join(lines + ["wpa=2", "wpa_key_mgmt=WPA-PSK", "wpa_pairwise=TKIP", "rsn_pairwise=TKIP",
+                                   f"wpa_passphrase={psk}"]) + "\n"
     if profile == "wpa2-hostapd":
         if not psk or not eap:
             raise ValueError(f"{profile} needs a passphrase and EAP files")
@@ -217,5 +232,5 @@ class SecurityAP:
     def metadata(self):
         return {"profile": self.profile, "interface": self.interface, "channel": self.channel,
                 "ssid": self.ssid, "bssid": self.bssid, "key_mgmt": KEY_MGMT[self.profile],
-                "ieee80211w": 0 if self.profile == "wpa2-hostapd" else 2,
+                "ieee80211w": 0 if self.profile in {"wpa2-hostapd", "wep-hostapd", "tkip-hostapd"} else 2,
                 "config": Path(self.conf).name}

@@ -66,10 +66,10 @@ option(C3_PEER_MESH "With C3_CANDIDATE3_WORKLOADS: ESP-WIFI-MESH root with the p
 # scenario, once, as fixed root with the peer board; no rig AP, scan or beacon capture. The mesh ID,
 # mesh-AP password and (nonexistent) router SSID come from the environment and are never committed.
 option(C3_MESH_SCENARIOS "Only the two-node ESP-WIFI-MESH scenario C3_MESH_SCENARIO (a-e), no rig AP" OFF)
-set(C3_MESH_SCENARIO "a" CACHE STRING "With C3_MESH_SCENARIOS: which scenario (a-m; h is the single-board public-API sweep, i the rig-AP timer-handler round, j the random-MAC reset idle, k the rig-AP lifecycle/config round, l and m the hostapd Transition Disable rounds k3 and k4)")
+set(C3_MESH_SCENARIO "a" CACHE STRING "With C3_MESH_SCENARIOS: which scenario (a-o; h is the single-board public-API sweep, i the rig-AP timer-handler round, j the random-MAC reset idle, k the rig-AP lifecycle/config round, l and m the hostapd Transition Disable rounds k3 and k4, n and o the hostapd WEP and TKIP rounds)")
 if(C3_MESH_SCENARIOS)
-    if(NOT C3_MESH_SCENARIO MATCHES "^[a-m]$")
-        message(FATAL_ERROR "C3_MESH_SCENARIO must be one of a-m")
+    if(NOT C3_MESH_SCENARIO MATCHES "^[a-o]$")
+        message(FATAL_ERROR "C3_MESH_SCENARIO must be one of a-o")
     endif()
     if(NOT C3_SCAN_CHANNEL MATCHES "^(1|6)$")
         message(FATAL_ERROR "C3_MESH_SCENARIOS runs on channel 1 or 6 only (never 11)")

@@ -26,6 +26,23 @@ class ConfigTextTest(unittest.TestCase):
         for profile in ("wpa3-sae", "owe", "wpa3-transition-pmf"):
             self.assertNotIn("transition_disable", security_ap.config_text(profile, "wlan0", 1, "S", FAKE_PSK))
 
+    def test_legacy_cipher_profiles(self):
+        wep = security_ap.config_text("wep-hostapd", "wlan0", 1, "S", FAKE_PSK + "0123456789abc")
+        self.assertIn("wpa=0\n", wep)
+        self.assertIn(f'wep_key0="{(FAKE_PSK + "0123456789abc")[:13]}"\n', wep)
+        self.assertIn("ieee80211n=0\n", wep)
+        self.assertNotIn("ieee80211n=1", wep)
+        self.assertNotIn("rsn_pairwise=CCMP", wep)
+        self.assertNotIn("ieee80211w", wep)
+        tkip = security_ap.config_text("tkip-hostapd", "wlan0", 1, "S", FAKE_PSK + "0123456789abc")
+        self.assertIn("rsn_pairwise=TKIP\n", tkip)
+        self.assertIn("wpa_pairwise=TKIP\n", tkip)
+        self.assertNotIn("CCMP", tkip)
+        self.assertIn("ieee80211n=0\n", tkip)
+        self.assertNotIn("ieee80211w", tkip)
+        with self.assertRaises(ValueError):
+            security_ap.config_text("wep-hostapd", "wlan0", 1, "S", "short")
+
     def test_pmf_profiles_unchanged(self):
         text = security_ap.config_text("wpa3-sae", "wlan0", 11, "S", FAKE_PSK)
         self.assertIn("ieee80211w=2\n", text)
