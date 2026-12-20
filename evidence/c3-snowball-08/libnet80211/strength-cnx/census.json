@@ -8,14 +8,15 @@
  "graded_at": "origin/main bd8905045a3c00dd1b0e5d1410ba32c15cf52052 (tools/regress.py --case-edges; 29/29 pass)",
  "counts": {
   "total": 63,
-  "proof": 7,
+  "infeasible": 6,
   "open": 25,
   "debt": 19,
+  "proof": 1,
   "held": 12
  },
  "sites": {
   "cnx_auth_done": {
-   "0x82": "proof: PROOF-cnx_auth_done.md (sta_get_owe_data returns &s_wifi_nvs + 1052, never NULL)"
+   "0x82": "infeasible: approved by infeasible-review-53 (tools/infeasible_sites.json); proof: PROOF-cnx_auth_done.md (sta_get_owe_data returns &s_wifi_nvs + 1052, never NULL)"
   },
   "cnx_connect_to_bss": {
    "0x13e": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling)",
@@ -85,11 +86,11 @@
    "0x5c": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling)"
   },
   "scan_profile_check": {
-   "0x618": "proof: PROOF-scan_profile_check.md",
-   "0x820": "proof: PROOF-scan_profile_check.md"
+   "0x618": "infeasible: approved by infeasible-review-53 (tools/infeasible_sites.json); proof: PROOF-scan_profile_check.md",
+   "0x820": "infeasible: approved by infeasible-review-53 (tools/infeasible_sites.json); proof: PROOF-scan_profile_check.md"
   },
   "ieee80211_setup_ratetable": {
-   "0x52": "proof: PROOF-ieee80211_setup_ratetable.md (only live caller ieee80211_phy_init passes a0 behind its own 0x1a guard; the other caller has a no-c3-caller disposition)"
+   "0x52": "infeasible: approved by infeasible-review-53 (tools/infeasible_sites.json); proof: PROOF-ieee80211_setup_ratetable.md (only live caller ieee80211_phy_init passes a0 behind its own 0x1a guard; the other caller has a no-c3-caller disposition)"
   },
   "ieee80211_phy_init": {
    "0x1a": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling) (NULL VAP)"
@@ -101,8 +102,8 @@
    "0x0": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling) (NULL argument at entry, before any action dispatch; an entry NULL test may be argued, coordinator 2026-12-20)"
   },
   "wifi_mode_set": {
-   "0x122": "proof: PROOF-wifi_mode_set.md",
-   "0x128": "proof: PROOF-wifi_mode_set.md (not reached)"
+   "0x122": "infeasible: approved by infeasible-review-53 (tools/infeasible_sites.json); proof: PROOF-wifi_mode_set.md",
+   "0x128": "infeasible: approved by infeasible-review-53 (tools/infeasible_sites.json); proof: PROOF-wifi_mode_set.md (not reached)"
   },
   "ieee80211_hostap_attach": {
    "0x4c": "debt (coordinator 2026-12-20: heap-field or shared-state analysis): NULL AP VAP leads only to the assert at 0x98 or a NULL load at 0x9a; same caller question as the asserts",

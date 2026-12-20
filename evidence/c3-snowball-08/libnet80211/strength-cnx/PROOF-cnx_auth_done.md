@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # cnx_auth_done 0x82 is never taken: sta_get_owe_data() never returns NULL
 
-Author: strength-cnx (claude/n80-s-cnx), 2026-12-20. For independent review. Archive: the pinned C3
+Author: strength-cnx (claude/n80-s-cnx), 2026-12-20.
+**Review.** Approved with text changes by infeasible review 53 (2026-12-20); this revision applies them. Archive: the pinned C3
 `libnet80211.a` (sha256 `ce1d11b7…1290`). Offsets are from the named function.
 
 | Site | Instruction | Observed | Claim |
@@ -15,6 +16,13 @@ Before the site, 0x76 calls `sta_get_owe_data` and 0x80 copies its result (`mv a
 that result. The verify.py exemption note says the memcmp at 0x6c already dereferenced an earlier
 result, so the two calls would have to disagree. That is a "faults first" style argument, so this
 proof does not use it. It shows that the callee cannot return NULL at all.
+
+**References from outside the body.** An all-offset, anchor-resolving census (`reloc_census.py`;
+review 53 item 1) finds two `R_RISCV_CALL` at offset 0, from `ieee80211_sta_new_state` and
+`esp_wifi_auth_done_internal`. The only other relocations into `.text.cnx_auth_done` are the 36
+`R_RISCV_32` entries of its own switch table (`.rodata.cnx_auth_done`). They target local labels at
+offsets 0x378..0x582, all past 0x82. So nothing enters the body between 0 and 0x82, and the
+argument below does not depend on the callers anyway.
 
 ## 1. The callee returns g_wifi_nvs + 1052
 
@@ -33,9 +41,11 @@ which writer claims must resolve section anchors:
 - `g_wifi_nvs` is a 4-byte object in `.data.g_wifi_nvs` of `ieee80211_nvs.o`. Its initial value is
   the data relocation `R_RISCV_32 s_wifi_nvs + 0`.
 - **Stores.** `fieldflow.py` over all 17 pinned archives finds one store into the word:
-  `net80211_data_ptr_init` 0x1a, `sw a4,0(a3)`. It runs with the member's own anchor `.LANCHOR5`,
-  which is the `.data.g_wifi_nvs` section, as an alias inside `ieee80211_nvs.o`. At that store,
-  a4 = `&s_wifi_nvs` (`lui`/`addi` `R_RISCV_HI20`/`LO12_I s_wifi_nvs`).
+  `net80211_data_ptr_init` (`ieee80211_api.o`) +0x1a, `sw a4,0(a3)`. That store addresses the word
+  through the symbol (`R_RISCV_HI20`/`LO12_S g_wifi_nvs`), and a4 = `&s_wifi_nvs` (`lui`/`addi`
+  `R_RISCV_HI20`/`LO12_I s_wifi_nvs`). The run also takes `ieee80211_nvs.o`'s anchor `.LANCHOR5`
+  (offset 0 of `.data.g_wifi_nvs`) as an alias inside that member. The anchor matters only for the
+  60 load-side relocations there (30 `HI20`, 23 `lw`, 7 `mv`), none of which stores.
 - **No escapes.** There is no bulk write, no store through a widened pointer, and no escape of the
   word's address.
 - **Relocation census.**
@@ -44,8 +54,14 @@ which writer claims must resolve section anchors:
   - No data relocation other than the initialiser names the word.
 - **Outside the archives.** No C3 ROM symbol and no ESP-IDF v6.1.1 file names `g_wifi_nvs` or
   `s_wifi_nvs`.
-- **Controls.** The same tool and listings find both known writers of `g_ic`+440 (positive
-  control).
+- **Controls.**
+  - Name positive control: the same tool and listings find both known writers of `g_ic`+440.
+  - Anchor positive control (review 53 A2): `g_mesh_is_started` lives in `.dram1.2` of
+    `ieee80211_mesh_quick.o` and is written only through `.LANCHOR4`. `fieldflow.py --follow
+    mq.dis=g_mesh_is_started,.LANCHOR4,.dram1.2 0 1` finds both writers,
+    `ieee80211_mesh_quick_init` +0x164 and `ieee80211_mesh_quick_deinit` +0x80.
+  - Its negative: the name-only run (`g_mesh_is_started` alone) finds 0 writers. So an alias run
+    is needed, and the alias path works.
 
 So in every image, at every time, `g_wifi_nvs` = `&s_wifi_nvs`.
 

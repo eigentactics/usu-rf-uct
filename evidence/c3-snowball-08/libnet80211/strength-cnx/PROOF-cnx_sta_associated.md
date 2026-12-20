@@ -76,6 +76,9 @@ So every write of NULL to `g_ic`+440 happens on ppTask, inside `eap_client_disab
 
 ## 3. cnx_sta_associated runs on ppTask
 
+An all-offset, anchor-resolving census (`reloc_census.py`) finds one reference to the body: the
+`R_RISCV_CALL` at offset 0 from `ieee80211_sta_new_state` +0x14c.
+
 - Its only caller is `ieee80211_sta_new_state` +0x14c, reached only with new state a1 = 5.
 - Across the 19 call sites of `ieee80211_sta_new_state` in the archives, the only one that passes
   a1 = 5 is `sta_recv_assoc` +0x71c (`li a1,5` at 0x716). Every other site's a1 is a `li` of 0, 2

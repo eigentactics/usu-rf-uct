@@ -36,6 +36,15 @@ s0 is callee-saved, and the leaf does not touch it, so both loads read the same 
 at 0x354 needs that byte to go from non-zero (at 0x1f8) to zero (at 0x23c). Nothing on this task
 writes it in between, so only another task could.
 
+**References from outside the body.** An all-offset, anchor-resolving census (`reloc_census.py`)
+of the three bodies in the chain finds:
+- for `cnx_sta_scan_cmd`, one `R_RISCV_CALL` at offset 0 from `ieee80211_sta_scan`;
+- for `ieee80211_sta_scan`, two `R_RISCV_CALL` at offset 0 from `wifi_scan_start_process`;
+- for `wifi_scan_start_process`, four `HI20`/`LO12_I` pairs at offset 0, in
+  `esp_wifi_scan_start` and `esp_wifi_promiscuous_scan_start`.
+
+Nothing lands mid-body.
+
 ## 2. s0 is the scan configuration inside an IPC request block
 
 - **Entry.** `cnx_sta_scan_cmd` sets `mv s0,a0` at 0x70, and 0x90 `bnez s0,.L112` sends non-NULL

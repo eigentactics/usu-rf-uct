@@ -27,7 +27,8 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 
 | Class | Sites | Meaning |
 |---|---|---|
-| proof | 7 | a PROOF-*.md in this directory, for independent review |
+| infeasible | 6 | approved by infeasible review 53 (`infeasible-review-53/REVIEW.md`), in `tools/infeasible_sites.json` |
+| proof | 1 | `PROOF-cnx_sta_scan_cmd.md`, for independent review |
 | held | 12 | "held (private); see coordinator" (coordinator rulings of 2026-12-20) |
 | debt | 19 | heap-field or shared-state analysis, recorded as debt (coordinator 2026-12-20) |
 | open | 25 | the assert guards |
@@ -51,7 +52,7 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
   - `scan_parse_beacon` 0x1c4, whose test value comes from received IE bytes;
   - `hostap_input` 0x428..0x4e8 (6) and `hostap_recv_mgmt` 0xf96.
 
-## Proofs (pending independent review)
+## Proofs
 
 | File | Sites | Body can become strong |
 |---|---|---|
@@ -72,8 +73,17 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 
 `PROOF-cnx_sta_associated.md` is a draft and not yet for review. See its "Open premise" section.
 
-Per the fan-out brief, nothing goes into `tools/infeasible_sites.json` or the ledger until the
-coordinator confirms the review.
+Review 53 approved the first four, with text-only changes, which these files now apply:
+- C0: the all-offset reference census (`reloc_census.py`);
+- S1–S3: the frame-escape list, the UB window and the basis for the slot contents in
+  `scan_profile_check`;
+- A1–A2: the store's member and symbol, and the anchor control, in `cnx_auth_done`.
+
+Their six sites are in `tools/infeasible_sites.json` (reviewer `infeasible-review-53`).
+`tools/ledger_sync.py` then set `evidence_strength` strong for `wifi_mode_set`,
+`scan_profile_check`, `cnx_auth_done` and `ieee80211_setup_ratetable`.
+
+`PROOF-cnx_sta_scan_cmd.md` awaits review.
 
 ## oracle/rv32/verify.py exemption notes (updated on claude/n80-s-cnx2)
 

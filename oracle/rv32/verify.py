@@ -6254,11 +6254,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 127-entry set can first become full only while accepting MCS 126,
         # after which the bounded loop has no next iteration to test it.
         "ieee80211_setup_htrates": {0xe, 0x16, 0xbc},
-        "ieee80211_setup_ratetable": {0x52},  # successful allocation plus NULL VAP assert-hang
+        "ieee80211_setup_ratetable": {0x52},  # NULL VAP assert-hang: infeasible (review 53, tools/infeasible_sites.json)
         "chm_set_home_channel": {0x12},  # libnet80211: (a) assert/hang exit 0x12
         "ieee80211_recv_action": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        # 0x122: dead: s1 is 3 at .L140 (only modes 2/3 reach .L134 and mode 2 branches away at 0xd8)
-        # 0x128: dead: never executed, follows 0x122 which is always taken
+        # 0x122, 0x128: infeasible (review 53, tools/infeasible_sites.json): s1 is 3 at .L140 (only modes 2/3 reach
+        #   .L134 and mode 2 branches away at 0xd8); 0x128 follows 0x122's infeasible fall-through
         "wifi_mode_set": {0x122, 0x128},  # libnet80211: 1 never executed; 1 one-way, not reached by fixture cases (no case_search.py config)
         "ieee80211_set_gtk": {0x6},  # libnet80211: (a) assert/hang exit 0x6
         "esp_wifi_wpa_ptk_init_done_internal": {0xe},  # libnet80211: (a) assert/hang exit 0xe
@@ -6308,8 +6308,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # g_ic.sta_vif->(+152) at 0x3de/0x4f8, so a NULL interface faults first.
         "scan_parse_beacon": {0xb0, 0x1c4},  # libnet80211: (a) assert/hang exit 0xb0; 1 one-way, not reached by fixture cases (no case_search.py config)
         "scan_next_channel": {0x5c},  # libnet80211: (a) assert/hang exit 0x5c
-        # 0x618: infeasible: .L624 is reached only with authmode in {5,13}
-        # 0x820: infeasible: 0x716 guarantees s2 > 1 whenever s5 != 0
+        # 0x618, 0x820: infeasible (review 53, tools/infeasible_sites.json): the stack word is 5 or 13 at .L624; 0x716
+        #   guarantees s2 > 1 whenever s5 != 0
         "scan_profile_check": {0x618, 0x820},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
         "ieee80211_add_htcap": {0x0},  # libnet80211: (a) assert/hang exit 0x0
         "ieee80211_add_htinfo": {0x0},  # libnet80211: (a) assert/hang exit 0x0
@@ -6458,7 +6458,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x398: open: s2 != 0 needs the first wifi_sta_get_prof_password() string empty, but .L569 needs the
         #   second call on the same profile to be non-empty (needs a writer/context census; census.json)
         "cnx_do_handoff": {0x290, 0x398},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x82: proof for review: sta_get_owe_data() returns &s_wifi_nvs + 1052, never NULL
+        # 0x82: infeasible (review 53, tools/infeasible_sites.json): sta_get_owe_data() returns &s_wifi_nvs + 1052
         #   (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_auth_done.md)
         "cnx_auth_done": {0x82},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         # 0x17c: open: re-read of g_ic+440 after the ESP-IDF wpa2_init callback; proof draft (writer census open):

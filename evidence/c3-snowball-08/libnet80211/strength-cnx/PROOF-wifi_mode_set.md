@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # wifi_mode_set 0x122 never falls through; 0x128 is never reached
 
-Author: strength-cnx (claude/n80-s-cnx), 2026-12-20. For independent review. Archive: the pinned C3
+Author: strength-cnx (claude/n80-s-cnx), 2026-12-20.
+**Review.** Approved with text changes by infeasible review 53 (2026-12-20); this revision applies them. Archive: the pinned C3
 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `ieee80211.o`, section `.text.wifi_mode_set`.
 Offsets are from the function start.
 
@@ -19,6 +20,14 @@ The argument uses only this body's registers and control flow. It needs no calle
 task or callback fact, so the domain sentence is not used.
 
 ## Argument
+
+**References from outside the body (review 53, C0).** An all-offset, anchor-resolving census
+(`reloc_census.py`; review 53 item 1 with its own tool) lists every relocation in the 17 pinned
+archives that names the body or lands in its `.text.<name>` section through any local, anchor or
+section symbol, at any addend. It finds only four `R_RISCV_CALL` at offset 0, three from `wifi_set_mode_process` and one from
+`wifi_start_process`. No address is taken, and no reference enters
+the body anywhere but its start.
+
 
 1. **s1 is the entry a0, for the whole body.** `mv s1,a0` at 0xa. The only other writes to s1 are the
    prologue spill (`sw s1,36(sp)` at 0x2) and the epilogue reload at 0x86, after which the body
