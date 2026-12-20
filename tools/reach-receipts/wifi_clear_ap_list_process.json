@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wifi_clear_ap_list_process",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "section": ".text.wifi_clear_ap_list_process",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "jtag",
+   "image_sha256": "baebfd9a7dbb1343243ec2984e89a0b1b2d97b174c31f66042f2cb337ed76828",
+   "caller": "ieee80211_ioctl_process",
+   "site": null,
+   "workload": "c3-snowball-08/libnet80211/apjt-20261220T090422",
+   "result": "pass",
+   "date": "2026-12-20",
+   "evidence": "evidence/c3-snowball-08/libnet80211/apjt-20261220T090422/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

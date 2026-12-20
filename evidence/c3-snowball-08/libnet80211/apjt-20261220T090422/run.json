@@ -1,0 +1,20 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "baebfd9a7dbb1343243ec2984e89a0b1b2d97b174c31f66042f2cb337ed76828",
+  "retail": "44773bd9d20df4ca6582b5d1d5bf6f687ca095320430fa4c3557459a0cd7577d"
+ },
+ "elf_sha256": "42ae340e0f80da381c7a3454f0a703cde58e43f8c4ef63e04b2e3670e4e17c79",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card at its TX floor)",
+  "channel=1",
+  "wifi-tx<=10dBm",
+  "C3_EXTRA_WORKLOADS",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "removed variant: C3_QUEUE_WRAPPERS=ON, C3_BULK_SCAN_API=ON (check-wifi-workloads.sh default)"
+ ]
+}

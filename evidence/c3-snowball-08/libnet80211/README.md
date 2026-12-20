@@ -266,3 +266,28 @@ reached `ieee80211_sta_reset_rmac` through the timer task, then `esp_sta_reset_r
 - `wifi_sta_set_random_macaddr`
 
 README counts: libnet80211 whole 859 / candidate 363; total whole 2,773 / candidate 5,546.
+
+
+## Round apjt (2026-12-20): JTAG plain reach of two `main/` bodies
+
+**Why.** `esp_wifi_scan_get_ap_records` and `wifi_clear_ap_list_process` are reconstructed in
+`targets/esp32c3/baseline/main/`, which `C3_COVERAGE` does not instrument. The removed image links them
+through `C3_BULK_SCAN_API` and `C3_QUEUE_WRAPPERS`, which are on by default in `check-wifi-workloads.sh`.
+
+**Setup.** The default removed/retail pair with `C3_EXTRA_WORKLOADS`, one C3 board, and our own
+throwaway AP on channel 1. The board's own USB-Serial-JTAG gave one temporary hardware breakpoint at
+each body's entry (`jtag_breakpoints.py --attach`, `jtag_reach.py --plain`). gdb attached to the running
+source image and detached before the retail flash. The factory image was read back before and restored
+and read back afterwards.
+
+**Result.** Retail and source both passed. Both breakpoints were armed and hit:
+- `esp_wifi_scan_get_ap_records`, from the probe's `run_step`, after an ordinary active scan of
+  channel 1 while associated;
+- `wifi_clear_ap_list_process`, from `ieee80211_ioctl_process`, behind `esp_wifi_clear_ap_list`.
+
+The run is registered in `JTAG_PLAIN_RUNS` (`tools/reach_receipts.py`).
+
+**Promotions.** `promote` moved both from candidate to whole: `esp_wifi_scan_get_ap_records` and
+`wifi_clear_ap_list_process`.
+
+README counts: libnet80211 whole 861 / candidate 361; total whole 2,775 / candidate 5,544.

@@ -352,16 +352,15 @@
       "section": ".text.wifi_clear_ap_list_process",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/wifi_clear_ap_list_process.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/parallel-sol-02-board/queue-link.log",
       "contract": "Clear the scan queue in station or AP/station mode and preserve the retail return code in other modes.",
       "strict_logs": true,
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wifi_clear_ap_list_process.json",
+      "promoted": "2026-12-20 c3-reach: candidate -> whole: jtag observation in c3-snowball-08/libnet80211/apjt-20261220T090422 (2026-12-20), caller ieee80211_ioctl_process"
     },
     "chm_acquire_lock": {
       "member": "wl_chm.o",
@@ -477,16 +476,15 @@
       "section": ".text.esp_wifi_scan_get_ap_records",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/esp_wifi_scan_get_ap_records.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/rv32-capacity/bulk-scan-board.json",
       "contract": "Validate and submit the public bulk scan-record request through the retail ioctl.",
       "strict_logs": true,
       "branch_coverage": "8/8",
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_wifi_scan_get_ap_records.json",
+      "promoted": "2026-12-20 c3-reach: candidate -> whole: jtag observation in c3-snowball-08/libnet80211/apjt-20261220T090422 (2026-12-20), caller run_step"
     },
     "scan_get_apnum": {
       "member": "ieee80211_scan.o",

@@ -1,0 +1,24 @@
+{
+ "listing": "plain",
+ "method": "jtag-hardware-breakpoints",
+ "bodies": 2,
+ "reached_count": 2,
+ "runs": {
+  "apjt": {
+   "elf": "build/removed/c3_diagnostic.elf",
+   "log": "gdb.log",
+   "reached": 2,
+   "armed": true,
+   "not_counted": {}
+  }
+ },
+ "reached": {
+  "esp_wifi_scan_get_ap_records": {
+   "caller_apjt": "run_step"
+  },
+  "wifi_clear_ap_list_process": {
+   "caller_apjt": "ieee80211_ioctl_process"
+  }
+ },
+ "unreached": []
+}

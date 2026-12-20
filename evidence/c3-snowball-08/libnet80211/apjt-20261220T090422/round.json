@@ -1,0 +1,19 @@
+{
+ "schema": "c3-jtag-reach-round/1",
+ "method": "JTAG hardware breakpoints on plain linked C bodies (jtag_breakpoints.py --attach, jtag_reach.py --plain), same run as coverage.json",
+ "image": {
+  "bin_sha256": "baebfd9a7dbb1343243ec2984e89a0b1b2d97b174c31f66042f2cb337ed76828",
+  "elf_sha256": "42ae340e0f80da381c7a3454f0a703cde58e43f8c4ef63e04b2e3670e4e17c79"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor), channel 1, C3 TX cap 10 dBm, ordinary active scan of channel 1 while associated with results used only to find our own BSSID, no stored captures; factory image checked before and restored after (read-back hash equal)",
+ "breakpoints": {
+  "esp_wifi_scan_get_ap_records": "esp_wifi_scan_get_ap_records",
+  "wifi_clear_ap_list_process": "wifi_clear_ap_list_process"
+ },
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "result": "pass (source image)",
+ "reached": "esp_wifi_scan_get_ap_records from run_step; wifi_clear_ap_list_process from ieee80211_ioctl_process; 2 of 2 hit"
+}
