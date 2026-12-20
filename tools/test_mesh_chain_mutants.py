@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""The libmesh chain harness's mutation suite (tools/mesh_chain_mutants.py).
+
+Tier 1 (TestAnchors): every mutant's anchor occurs exactly once in oracle/rv32/mesh_chain.py.
+Tier 2 (TestKilled, needs uv and ESP-IDF, as the Smoke tests do): each mutant is applied to a copy of
+the harness, test_mesh_chain and test_mesh_chain_models run there, and they must fail. The bar is
+every mutant killed (coordinator ruling after review 42).
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "oracle/rv32/mesh_chain.py"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mesh_chain_mutants import MUTANTS  # noqa: E402
+
+
+class TestAnchors(unittest.TestCase):
+    def test_ids_are_unique(self):
+        self.assertEqual(len({m[0] for m in MUTANTS}), len(MUTANTS))
+
+    def test_every_anchor_occurs_once(self):
+        text = SOURCE.read_text()
+        for mid, _, _, find, repl in MUTANTS:
+            with self.subTest(mutant=mid):
+                self.assertEqual(text.count(find), 1)
+                self.assertNotEqual(find, repl)
+
+
+@unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc"),
+                     "needs uv and ESP-IDF (tier 2)")
+class TestKilled(unittest.TestCase):
+    def run_tests(self, tree):
+        env = dict(os.environ, MESH_CHAIN_MUTATION_RUN="1")      # skips the slow reason sweep
+        return subprocess.run([sys.executable, "-B", "-m", "unittest", "test_mesh_chain", "test_mesh_chain_models"],
+                              cwd=tree / "tools", capture_output=True, text=True, timeout=1800, env=env)
+
+    def tree(self, d, text):
+        t = Path(d)
+        (t / "oracle/rv32").mkdir(parents=True)
+        (t / "tools").mkdir()
+        (t / "oracle/rv32/mesh_chain.py").write_text(text)
+        shutil.copy(ROOT / "oracle/rv32/mesh_disconnect_reasons.json", t / "oracle/rv32/")
+        for f in ("test_mesh_chain.py", "test_mesh_chain_models.py", "syspath_guard.py"):
+            shutil.copy(ROOT / "tools" / f, t / "tools" / f)
+        (t / "tools/rv32-capacity").symlink_to("../oracle/rv32")
+        return t
+
+    def test_unmutated_copy_passes(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.run_tests(self.tree(d, SOURCE.read_text()))
+            self.assertEqual(p.returncode, 0, p.stderr[-3000:])
+
+    def test_every_mutant_is_killed(self):
+        text = SOURCE.read_text()
+        survivors = []
+        for mid, _, target, find, repl in MUTANTS:
+            with tempfile.TemporaryDirectory() as d:
+                p = self.run_tests(self.tree(d, text.replace(find, repl)))
+                if p.returncode == 0:
+                    survivors.append(f"{mid} ({target})")
+        self.assertEqual(survivors, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

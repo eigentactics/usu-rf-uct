@@ -1175,3 +1175,39 @@ The harness's own tests caught 1 of the reviewer's 6 model mutants.
   - The body goes partial → strong (coordinator-approved). Its one branch site is one-way and
     reviewed-infeasible.
   - It is not a held body.
+
+## libmesh chain harness P4a: the disconnect-reason model (2026-12-19)
+
+`DISCONNECT_REASON_MODEL` gives the `WIFI_EVENT_STA_DISCONNECTED` reason byte libmesh reads when a peer
+sends a deauthentication or disassociation, or fails an association. The value comes from
+`oracle/rv32/reason_sweep.py`, which runs libnet80211's `ieee80211_sta_new_state` alone, with every callee
+stubbed, over all 65,536 codes in each state net80211 passes them. Results:
+- connected: the reason is the code's low byte;
+- authenticating or associating: a few low bytes keep their value, most map to 202 or 203, and two
+  (0 and 39 while associating) post no event.
+
+The assumptions about the rig's zeroed state are stated with the table, together with the knob sweep
+showing the reasons do not depend on them. Tier-1 fact test with a negative control; tier 2 re-runs the
+sweep. Review package: `mesh-chain-p4/review-package.md`. The connect and disconnect steps follow in
+later P4 batches; no chains are stored yet.
+
+## libmesh chain harness: review 42 and its corrections (2026-12-19)
+
+Review 42 (`infeasible-review-42/REVIEW.md`):
+- **Rejected:** the event-loop, Wi-Fi-state and AP-station models.
+- **Corrected:** review 41's dispatch-order prescription. esp_event dispatches in registration order.
+- **Test adequacy:** the tests caught 4 of its 17 wrong mutants.
+
+Corrections:
+- the event-loop rules (self-post, poster wake, preemption after model posts, registration guards, MESH_EVENT
+  posts);
+- `esp_wifi_get_mode` and `esp_wifi_scan_stop`;
+- the AP station event now ends the chain until P4 models association;
+- page 0 is unmapped and the g_ic vif pointers are guarded;
+- the beacon SSID source in walk order, and no DS IE or channel outside a scan;
+- scan-start guards;
+- the getter check order.
+
+The tests are now written test-first. The reviewers' mutants form a tracked tier-2 suite
+(`tools/mesh_chain_mutants.py`, `tools/test_mesh_chain_mutants.py`) that must kill every mutant; all 24 are
+killed. The re-review package is `mesh-chain-p3/review-package.md` section 3. No chains are stored.
