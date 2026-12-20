@@ -298,8 +298,21 @@
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "analysis debt",
      "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
+    },
+    {
+     "site": "0x246",
+     "arm": "taken arm: frame addr1 multicast bit set on re-read (clear at 0x1dc)",
+     "class": "analysis debt",
+     "note": "lowered 2026-12-20: previously counted only through fixture timer-arm stores in the read/re-read window; a retail writer there needs the heap points-to lemma (MGMT-OUTPUT-AUDIT.md)"
+    },
+    {
+     "site": "0x24e",
+     "arm": "fall-through: vap+312 != 1 on re-read (1 at 0x1aa)",
+     "class": "analysis debt",
+     "note": "lowered 2026-12-20: previously counted only through fixture timer-arm stores in the read/re-read window; a retail writer there needs the heap points-to lemma (MGMT-OUTPUT-AUDIT.md)"
     }
-   ]
+   ],
+   "branch_coverage_after": "19/23 (0x246, 0x24e lowered: MGMT-OUTPUT-AUDIT.md)"
   },
   "ieee80211_send_deauth_no_bss": {
    "member": "ieee80211_output.o",

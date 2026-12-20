@@ -1119,7 +1119,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                         "sta": (vap + 312, 0), "mode2": (vap + 312, 2)}
                 tag = pack("<I", w27.MGMT_TIMER_MAGIC) + b"".join(pack("<II", *vals[k]) for k in stores)
                 extra = [(arena + w27.MGMT_TIMER_TAG, tag + bytes(28 - len(tag)))]
-            yield case((ni, eb, mtype), [*extra,
+            item = case((ni, eb, mtype), [*extra,
                 *osi_t, (ni, pack("<I", vap)), (ni + 12, pack("<I", ps)), (ni + 763, bytes([pmf])),
                 (vap + 312, pack("<I", vmode)), (vap + 236, pack("<I", ni if same_bss else ni2)),
                 (ic + 16, pack("<I", vap if is_sta else vap2)),
@@ -1132,6 +1132,17 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w27.RET_MAP["add_mic_ie_bip"], pack("<I", bip_rc)),
                 (w27.RET_MAP["chm_is_at_home_channel"], pack("<I", home)),
             ])
+            if stores:
+                # strength-out audit (2026-12-20): these stores model a writer of the frame's addr1,
+                # vap+236, txdesc+20 or vap+312 between the caller's reads and their re-reads
+                # (0x246, 0x24e). The window holds only the OS adapter's timer disarm/arm, which run
+                # no application code, and no retail writer of those fields in that window is shown
+                # (a heap points-to lemma would be needed). Beyond domain until one is.
+                import domain_label
+                item = (item[0], domain_label.label(item[1], "fixture timer-arm callback stores "
+                        + ", ".join(stores) + " between the read and the re-read; no retail writer in that "
+                        "window is shown (strength-out MGMT-OUTPUT-AUDIT.md)"))
+            yield item
         return
     if name == "ieee80211_tx_mgt_cb":
         eb, desc, txdesc, buf, vap, sta, ni1 = (

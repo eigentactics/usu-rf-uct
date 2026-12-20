@@ -10059,7 +10059,7 @@
       "contract": "RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
       "evidence": "evidence/candidates-01/board-reach.json",
       "strict_logs": true,
-      "branch_coverage": "21/23",
+      "branch_coverage": "19/23",
       "evidence_strength": "partial",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_mgmt_output.json",
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_mgmt_output.c",

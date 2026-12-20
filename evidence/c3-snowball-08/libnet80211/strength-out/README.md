@@ -21,12 +21,12 @@ Graded on origin/main `bd890504`:
     python3 -B tools/regress.py --keys KEYS --case-edges DIR --receipts DIR
 
 All 22 bodies were accepted, and the counts match the ledger. `sites.json` lists every one-way site
-with the arm the fixture misses and its class:
+with the arm the fixture misses and its class. The census started at 44 sites; the mgmt_output audit added 2, for 46:
 
 | Class | Sites | Meaning |
 |---|---|---|
 | proof (approved) | 3 | infeasible-review-50: [PROOF-esp_wifi_mesh_tx-0x4c.md](PROOF-esp_wifi_mesh_tx-0x4c.md), [PROOF-ni-guarded-args.md](PROOF-ni-guarded-args.md) |
-| analysis debt | 16 | needs a heap points-to lemma (see below) |
+| analysis debt | 18 | needs a heap points-to lemma (see below; 2 of them are the mgmt_output sites lowered in [MGMT-OUTPUT-AUDIT.md](MGMT-OUTPUT-AUDIT.md)) |
 | proof (not written) | 10 | a register-only route exists; skipped because it moves no body to strong |
 | not attempted | 4 | frame-length asserts after the IE writers; not assigned |
 | held | 11 | held (private); see coordinator |
