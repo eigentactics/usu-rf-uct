@@ -21,6 +21,7 @@ Recorded per object:
             destination of memcpy/memset and the like,
             stored as a value, returned, combined with a non-constant (an index), formed
             pc-relative, or referenced from data (R_RISCV_32);
+  writers   every (archive, function) that stores to the object, any field;
   fields    per field a libmesh body loads (offset:width): unconstrained (escape,
             initialized_data, non_constant, mixed_width) or the value set: zero (only .bss
             objects are screened) plus the constants of the stores that cover exactly that field;
@@ -255,6 +256,7 @@ def analyse(fn, objs, out, mesh_bodies, defined, coupled):
                 for t in targets:
                     if t:
                         out["stores"].setdefault(t[0], []).append([t[1], w, consts, fn.name])
+                        out["writer_archives"].setdefault(t[0], set()).add((objs.archive, fn.name))
             return st
         if op in WIDTH and op.startswith("l"):
             w = WIDTH[op]
@@ -347,7 +349,7 @@ def main():
     args = ap.parse_args()
     idf = os.environ.get("IDF_PATH") or sys.exit("IDF_PATH is not set (source export.sh)")
     archives = sorted(p for d in LIBDIRS for p in Path(idf, d).glob("*.a"))
-    out = {"stores": {}, "escapes": {}, "loads": {}}
+    out = {"stores": {}, "escapes": {}, "loads": {}, "writer_archives": {}}
     objects, loaded = {}, []
     for a in archives:
         with tempfile.TemporaryDirectory() as d:
@@ -399,7 +401,9 @@ def main():
             esc.append("rom: named in a C3 ROM linker script")
         stores = out["stores"].get(gid, [])
         row = {"name": o["name"], "section": o["section"], "member": o["member"], "size": o["size"],
-               "escapes": esc, "fields": {}}
+               "escapes": esc, "fields": {},
+               # every function that stores to the object, by archive (whatever field it writes)
+               "writers": [list(x) for x in sorted(out["writer_archives"].get(gid, ()))]}
         bss = all(b == 0 for b in o["init"]) and o["section"].startswith((".bss", ".sbss"))
         for off, w in sorted(fields[gid]):
             key = f"{off}:{w}"
