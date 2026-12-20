@@ -481,8 +481,13 @@ The rig can build a two-node mesh (the meshscen rounds), so this is a matter of 
 - **`lmac_record_txtime` joins group E (FTM)**, deferred with it. `lmacTxDone` calls it only when `g_wifi_menuconfig` word +64 has bit 3 set. That word is `feature_caps`: the FTM and BSS max idle checks read bits 2, 3 and 8 of the same word, matching `CONFIG_FEATURE_*_BIT`. Bit 3 is `CONFIG_FEATURE_FTM_RESPONDER_BIT`.
 - **`pm_is_waked` and `ppCheckTxQIdle` stay parked** until a two-node mesh round with a second board of the same kind.
   - The new opt-in mesh scenario g makes this board the non-root child of a stock fixed root, with mesh power save.
-  - With an ESP32-C6 as the stock root, the mesh did not form in two attempts. In the second attempt the child joined with power save stopped and the root ran without it.
-  - The child's network search never saw a mesh AP from the root.
+  - With an ESP32-C6 as the stock root, the mesh did not form in two attempts, and the child's network search never saw a mesh AP from the root. In the second attempt the root ran without mesh power save.
+  - **Likely cause** (inferred from the later C3-to-C3 attempts, not tested on the C6): a child with mesh power save enabled does not see a network whose root has it off.
+    - With a second C3 as root and power save off, the child again saw no mesh AP.
+    - With power save on at the root, it joined.
+    - The earlier interop guess is withdrawn.
+  - **A second problem:** in that C3-to-C3 attempt the child lost its parent after the first data batch under power save (a weak link, with both boards on one bench at ≤10 dBm). A blocking mesh send then stalled the run before the coverage dump.
+    - Scenario g now sends without blocking and passes once joined.
   - Both boards were restored to their factory images, with read-back.
 
 ## libpp TXOP bookkeeping: saturating legacy round, two rig-gaps (2026-12-19)

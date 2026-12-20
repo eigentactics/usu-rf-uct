@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "e7e69dae2808c129902884670d46798da4898ceea185698de118a2990e9a5a73",
+  "retail": "29725aa6892b4a52e522795a247f48a231438f23b886572bf13fc21a59cc4bd2"
+ },
+ "elf_sha256": "4a1dfe9477e2825f6f752003db8fe6ecc37259af054e3d4d58630737f3e01222",
+ "peer_sha256": "7df17bfb3d11866c72e1fd685939a1a065d86c604493286009023b5837bb9972",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=g (mesh power save on a non-root node; joins at device duty 100, then 10)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libpp.a@5/8",
+  "C3_ROM_OVERRIDE, C3_ROM_OVERRIDE_ONLY=pm_is_waked, C3_ROM_OVERRIDE_TABLES=rom"
+ ]
+}
