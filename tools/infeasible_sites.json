@@ -14047,18 +14047,6 @@
         "note": "live arm not yet executed in domain"
       }
     ],
-    "rcReachRetryLimit": [
-      {
-        "archive": "libpp.a",
-        "site": "0xa",
-        "argument": "0xa fall-through (not-taken) to 0xc: bnez a0 with a0 = desc = eb+44 falls through only when desc is NULL. Lemma D: every esf_buf gets a non-NULL +44 at creation (esf_buf_alloc_dynamic: eb+60, flash and the eco7 ROM copy; esf_buf_setup: static descriptor arrays), and no store (sw/sb/sh, bulk, adjusted-pointer; 193 sw sites in the Wi-Fi archives and ROM rev0/rev3/rev101) writes NULL into a live esf_buf's +44 - the deinit memset in esf_buf_free_static touches only free-list buffers, re-set by esf_buf_setup on re-init. Both callers already dereference desc (6(desc)/7(desc)) and PMP entry 0 faults on low addresses. Residual: an esf_buf ownership bug (use-after-free / double recycle) is not ruled out exhaustively. Scope: retail code only; no memory corruption.",
-        "evidence": "evidence/c3-snowball-07/strength/ebdesc/PROOF-ebdesc.md; evidence/c3-snowball-07/strength/infeasible-review-17/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-17",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer classified the stored value at all 282 sb/sh/sw offset-44 sites (sw44_value.py; mutation controls A/B caught), checked bulk writes, adjusted-pointer stores, negative offsets and the our_tx_eb source, found the deinit memset (folded in), and added the caller-side dereference/PMP argument. Approved with the ownership-bug residual."
-      }
-    ],
     "pm_tbtt_process": [
       {
         "archive": "libpp.a",

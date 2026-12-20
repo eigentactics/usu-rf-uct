@@ -2,7 +2,9 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# ppCalTxAMPDULength: 0x46 taken arm infeasible (for review)
+# ppCalTxAMPDULength: 0x46
+
+Status: **held (private); see coordinator.** No infeasibility is claimed.
 
 `libpp.a` (sha256 `cc2a0cf5…6b8c4b16333`) `pp.o` `ppCalTxAMPDULength(void *eb)`. Ledger: 18/20, partial.
 
@@ -37,10 +39,9 @@ The other open site, 0x210 (the `ppCalSubFrameLength` mismatch assert), is not c
 - **Flash table calls.** No flash function that references `pp_wdev_funcs` loads `…,196(reg)` from a
   non-stack base.
 
-**Conclusion.** `eb`+36 is non-NULL on entry, and the body does not write it before 0x46. So 0x46
-always falls through to 0x4a. Review 34 approved this on the static argument. It left one residual
-for the coordinator to close: whether another task can clear `eb`+36 between `ppProcessTxQ`'s test
-and the call.
+**Static facts.** Every live caller tests `eb`+36 for NULL before the call, and the body does not
+write it before 0x46. Review 34 approved this static argument. The site is held (private); see
+coordinator.
 
 ## Reproduce
 
