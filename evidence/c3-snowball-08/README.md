@@ -1406,3 +1406,65 @@ Not applied, and listed with `held` in the report:
 - the 44 bodies already failing before the screen.
 Raises need approval body by body. `strength_hold` entries stay partial. Screens (ii), arguments,
 and (iii), globals, follow.
+
+## libmesh domain screen (ii): arguments (2026-12-19)
+
+A libmesh case is in domain only if one real call site could pass its whole argument tuple. This
+applies on top of screen (i), with the same labelling: labelled cases run and compare, but their
+outcomes don't count. Code: `targets._w5x_stub_domain`. Test: `tools/test_w5x_stub_domain.py`,
+including a negative control: with the argument screen disabled, the argument tests fail.
+
+- Call sites: `tools/mesh_caller_args.py` (`oracle/rv32/w5x_caller_args.json`) runs a forward
+  dataflow over every direct call and tail call to a libmesh body in the pinned Wi-Fi and PHY
+  archives: 1,468 sites. For each site it records each argument register as:
+  - constants;
+  - `addr`, a symbol's or stack slot's address, never NULL;
+  - unknown, for a load, a computed value or the caller's own argument.
+  Only registers the body reads count (`mesh_live_args.json`).
+- Matching: a case matches a site when, for every read register, the site is unknown there or the
+  case holds one of its constants. Where the site has `addr`, the case's value must point into
+  the case's memory: 0x24 or NULL does not stand in for an address.
+- Unconstrained bodies, with every case in domain: public API (85), address taken (66), no
+  direct caller (150), a site that passes no constant in any register the body reads (244), and
+  no live-argument row (1). A body can have several reasons.
+- Twins: a labelled case's twin takes the arguments of the reproducible site that needs the
+  fewest changes. A register that needs an address cannot be fixed, since the emulator cannot
+  reproduce the caller's address, so a site requiring one gives no twin. A twin also passes
+  screen (i): when a stub result is out of set too, the twin fixes both, and a coupled or
+  iterator stub means no twin.
+  - The first desk run made `mesh_ps_set_new_duty` an infrastructure failure. One of its twins
+    took a1 = 0 from the site in `mesh_nwk_duty_post_event`, which passes two global addresses in
+    a2/a3, but kept the case's a2/a3. That was a call no caller makes. The `addr` class and the
+    in-memory rule above close that gap.
+- Report (coordinator ruling): a register counts as screened only when every site passes plain
+  constants in it. 51 registers in 45 bodies are screened. `addr` registers (141) and
+  non-constant ones (126) count as unconstrained, like loads.
+
+Regrade of all 560 libmesh bodies against the screen (i) run. The run was made twice, once as a
+desk run and once from a clean tree, with identical results.
+- 978 more cases labelled beyond domain, all by arguments, in 89 bodies;
+- 438 bodies unchanged and 45 failing as before;
+- 76 accepted bodies lose 231 both-ways sites in all, and none gain;
+- `mesh_find_root_competitor` goes from accepted to infrastructure_failure: without the
+  out-of-domain cases, its fixture no longer reaches both outcomes of its branches. Its receipt,
+  like any failed one, lists no labelled cases, so the report shows its 9 screen-(i) labels as
+  −9.
+
+Per body, `screen-2/report.json` gives:
+- the argument status: unconstrained reasons, or screened and unconstrained registers with the
+  reason (`addr`, `non_constant`), and the number of sites;
+- the labels by kind;
+- the outcome and both-ways count, before and after.
+
+Ledger: only the 62 lowerings in screen-changed bodies are applied. 61 `branch_coverage` values
+go down, with these strength and coverage changes:
+- esp_mesh_send_root_switch, mesh_coding_ie_key and wifi_event_id2str go strong → partial;
+- mesh_find_root_competitor goes candidate → unverified (receipt: unreproduced).
+
+Held, and listed in the report:
+- 10 raises in screen-changed bodies: the ledger is older and lower than even the screened
+  value. Among them, esp_mesh_lookup_route and print_txupQ_pending would go partial → strong,
+  and esp_mesh_push_to_tcpip_queue unreproduced → partial;
+- 72 raises in other bodies;
+- the 45 bodies already failing.
+All raises wait for screen (iii), then per-body approval.

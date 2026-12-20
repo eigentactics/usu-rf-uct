@@ -934,7 +934,20 @@ def _w5x_stub_domain(name, arena, family):
     whose set has markers is unconstrained: not checked, and reported as such, never counted as
     screened. Each labelled case gets an in-domain twin after all other cases: the out-of-set slot
     is set to the smallest real result (0, success, for most callees), and the scripted values are
-    dropped."""
+    dropped.
+
+    Screen (ii), arguments (2026-12-19): a case is in domain only if one real call site could pass
+    its arguments. w5x_caller_args.json (tools/mesh_caller_args.py) lists, per call site of the
+    body in the pinned archives, each argument register's constants or null for a non-constant. A
+    case matches a site when every register the body reads (mesh_live_args.json) is null at that
+    site or holds one of its constants; "addr" there (a symbol's or stack slot's address) admits
+    a value pointing into the case's memory. A body that is public, named in ESP-IDF source,
+    address-taken or without a direct caller is unconstrained, as is any body not in
+    mesh_live_args.json. A case that matches no site is labelled. Its twin takes the arguments of
+    the site that needs the fewest register changes, each changed register set to that site's
+    smallest constant; a site whose changed register takes only an address gives no twin, as
+    the emulator cannot reproduce the caller's address. A twin must pass both screens: when the stub results are also out of
+    set, the twin fixes both, and an untwinnable stub (above) means no twin."""
     import json
     from pathlib import Path
     import importlib
@@ -951,12 +964,51 @@ def _w5x_stub_domain(name, arena, family):
     # callees are not all twinnable gets no twin (w5x_stub_coupling.json).
     coupling = json.loads((here / "w5x_stub_coupling.json").read_text())
     untwinnable = set(coupling["coupled"]) | set(coupling["in_loop"].get(name, []))
+    callsites = json.loads((here / "w5x_caller_args.json").read_text()).get(name)
+    live = json.loads((here / "mesh_live_args.json").read_text()).get(name)
+    sites = []
+    if callsites and not callsites["unconstrained"] and live is not None:
+        regs = [k for k in live if k < 8]
+        sites = [{k: set(site["a"][k]) for k in regs if site["a"][k] is not None} for site in callsites["sites"]]
+        if any(not site for site in sites):  # a site passing only non-constants admits every case
+            sites = []
     twins = []
+
+    def admits(real, v, size):
+        # "addr": the caller passes a symbol's or stack slot's address there. The case's value must
+        # point into the case's memory (a real address is never NULL and never unmapped, so 0x24
+        # does not stand in for one); it is still counted unconstrained in the report.
+        return v in real or ("addr" in real and arena <= v < arena + size)
+
+    def arg_fix(args, size):
+        """None when a real call site matches ARGS, else (register, value, fixed args or None).
+        The twin takes the site needing the fewest changes among those whose changed registers
+        all have a constant to take; a register that only takes an address cannot be fixed (the
+        emulator cannot reproduce the caller's address), so such a site gives no twin."""
+        vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+        first, best = None, None
+        for site in sites:
+            wrong = [k for k, real in sorted(site.items()) if not admits(real, vals[k], size)]
+            if not wrong:
+                return None
+            first = first or wrong
+            fixable = all(any(x != "addr" for x in site[k]) for k in wrong)
+            if fixable and (best is None or len(wrong) < len(best[1])):
+                best = (site, wrong)
+        if best is None:
+            return first[0], vals[first[0]], None
+        site, wrong = best
+        fixed = list(vals)
+        for k in wrong:
+            fixed[k] = min(x for x in site[k] if x != "addr")
+        fixed = type(args)(fixed[:max(len(args), max(wrong) + 1)])
+        return wrong[0], vals[wrong[0]], fixed
 
     def label(item):
         args, memory = item
-        if not checked or domain_label.reason_of(memory):
+        if (not checked and not sites) or domain_label.reason_of(memory):
             return item
+        afix = arg_fix(args, len(memory)) if sites else None
         bad = []
         for cb, real in sorted(checked.items()):
             off = module.RET_MAP[cb] - arena
@@ -971,18 +1023,22 @@ def _w5x_stub_domain(name, arena, family):
                     if isinstance(v, int) and (v & 0xffffffff) not in checked[cb]:
                         bad.append((cb, None, v & 0xffffffff))
                         break
-        if not bad:
+        if not bad and afix is None:
             return item
-        if not any(cb in untwinnable for cb, _, _ in bad):
+        if not any(cb in untwinnable for cb, _, _ in bad) and not (afix and afix[2] is None):
             mem = bytearray(memory)
             for cb, off, v in bad:
                 if off is not None:
                     mem[off:off + 4] = min(checked[cb]).to_bytes(4, "little")
             twin = CaseMemory(bytes(mem))
-            twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items() if k != "ret_by_cb"})
-            twins.append((args, twin))
-        cb, _, v = bad[0]
-        return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+            keep = {k: v for k, v in getattr(memory, "__dict__", {}).items() if not (bad and k == "ret_by_cb")}
+            twin.__dict__.update(keep)
+            twins.append((afix[2] if afix else args, twin))
+        if bad:
+            cb, _, v = bad[0]
+            return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+        k, v, _ = afix
+        return args, domain_label.label(memory, f"argument a{k} = {v:#x}: no real call site passes these arguments")
     label.twins = twins
     return label
 
