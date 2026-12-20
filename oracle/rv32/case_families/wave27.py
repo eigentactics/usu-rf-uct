@@ -976,6 +976,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                   "AMSDU_MODEL cases below (strength-out/AMSDU-CASES.md)")
         def _legacy(item):
             return (item[0], domain_label.label(item[1], legacy))
+        def _legacy_reason(item, reason):
+            return (item[0], domain_label.label(item[1], reason))
         yield _legacy(case((ebp,), [*osi_base, (arena + 0x3740 + 76, pack("<I", 1)), (ebp, pack("<I", eb0)), (w27.RET_MAP["ieee80211_amsdu_send_check"], pack("<I", 0))]))
         # Empty queue
         yield _legacy(case((ebp,), [
@@ -1036,10 +1038,12 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             yield _legacy(case((ebp,), writes))
         # AMSDU_MODEL cases (evidence/c3-snowball-08/libnet80211/strength-out/AMSDU-CASES.md): the
         # app's hand-written wifi_init_config_t sets amsdu_tx_enable = 1 (menuconfig +76, written
-        # only by wifi_menuconfig_init +0x1a0) and the cached-TX feature_caps bit, so
-        # ieee80211_output_process queues data frames on s_tx_cacheq (arena + 0x3614). Every queued
+        # only by wifi_menuconfig_init +0x1a0), ampdu_tx_enable = 0 (so ieee80211_ht_node_init never
+        # sets node flag 0x800; review 54), cache_tx_buf_num >= 4 and the cached-TX feature_caps bit,
+        # so ieee80211_output_process queues data frames on s_tx_cacheq (arena + 0x3614). Every queued
         # eb is complete (lldesc, buffer, txdesc), and the three helpers return what the retail
-        # helpers return on that state (wave27_callbacks.amsdu_helper_model).
+        # helpers return on that state (wave27_callbacks.amsdu_helper_model). The target's tid is
+        # preset to 0, the value a real send_check writes for these frames.
         da = bytes.fromhex("02a5a5000001")
         def model_case(target, queue, eapol=False):
             """target: (len, tid); queue: [(len, ifx)] in s_tx_cacheq order."""
@@ -1069,11 +1073,16 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield model_case((60, 0), [(50, 0), (46, 0)])          # two matches
         yield model_case((60, 0), [(50, 0), (46, 0), (50, 0)]) # third frame stops at three subframes
         yield model_case((800, 0), [(800, 0)])                 # length check fails
-        yield model_case((60, 3), [(50, 0)])                   # different TID: encap check fails
+        # Target tid 3 with ethertype 0: send_check would write tid 0, so this state is not producible
+        # (review 54). Kept as a check of the C, labelled; +0x128's 0 arm is also reached in domain by
+        # the SoftAP-head cases.
+        yield _legacy_reason(model_case((60, 3), [(50, 0)]), "target tid 3 with ethertype 0: ieee80211_amsdu_send_check "
+                             "writes tid 0 for such a frame, so the preset is not producible (review 54)")
         yield model_case((60, 0), [(50, 1), (46, 0), (50, 0)]) # SoftAP frame at the head, then two matches
         yield model_case((60, 0), [(50, 1), (46, 0)])          # match behind a non-match, as the tail
         yield model_case((60, 0), [(50, 1), (46, 0), (50, 1)]) # match with a non-matching successor
         yield model_case((60, 0), [(50, 1), (46, 1), (50, 0)]) # match two links behind the head
+        yield model_case((60, 0), [(1500, 0), (50, 0)])        # length check fails, then the walk stops (review 54, mutant C3)
         return
     if name == "ieee80211_mgmt_output":
         ni, ni2, vap, vap2, eb, desc, txdesc, buf = (

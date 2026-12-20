@@ -13,7 +13,10 @@ NULLDATA_FC_TAG = 0x3f30  # arena offset; see ieee80211_send_setup below (ieee80
 NULLDATA_FC_MAGIC = 0x4E554C4C
 ENCAP_HDR_TAG = 0x3f40  # arena offset; see ieee80211_crypto_encap below (ieee80211_encap_esfbuf only)
 ENCAP_HDR_MAGIC = 0x48445231
-AMSDU_MODEL_TAG = 0x3f50  # arena offset; see amsdu_helper_model below (ieee80211_encap_amsdu only)
+# Arena offset of the A-MSDU model opt-in word (ieee80211_encap_amsdu only; see amsdu_helper_model).
+# 0x3fb0 is free: verify.py's PROVIDEs use 0x3f20..0x3f60 (wep/tkip/ccmp/gcmp/sms4), 0x3f80 and 0x3f90,
+# no family tag or case writes 0x3fa0..0x3fbf, and 0x3fc0 is wave50's string slot (review 54).
+AMSDU_MODEL_TAG = 0x3fb0
 AMSDU_MODEL_MAGIC = 0x414D5344
 AUTH_LEN_UNSET = 0x5EED0001  # wpa_cb_3 slot value: auth_construct's wpa_cb_2 stub leaves *len alone
 RET_MAP = {
@@ -355,15 +358,21 @@ def amsdu_helper_model(name, a0, a1, rd32, rd8):
     Each follows the retail body's arithmetic on the eb fields it reads. The node that
     ieee80211_search_node returns is not in the case (encap_amsdu never reads it): the model posits
     the STA BSS node of evidence/c3-snowball-08/libnet80211/strength-out/AMSDU-CASES.md (flags
-    0x2 and 0x80000 set, 0x800 clear, +151 == 0, vap iface 0). States the model does not cover
+    0x2 and 0x80000 set, 0x800 clear, +151 (BE ACM) == 0, vap iface 0). The target's tid is preset
+    to the value a real send_check would have written (0 for these frames); tid 15 raises.
+    tools/test_amsdu_helper_model.py replays the models against the retail helpers. States the model does not cover
     raise, so a case cannot silently rest on a value the retail helper would not return.
     eb: +4 lldesc (buf at +4), +22 length, +44 txdesc (word 0 bit 14/15, word 1 tid nibble,
     word 4 bit 19 = interface)."""
     def buf(eb):
         return rd32(rd32(eb + 4) + 4)
 
-    def ethertype(eb):
-        b = buf(eb) + (20 if rd32(rd32(eb + 44)) & 0x8000 else 12)
+    def ethertype(eb, offset=None):
+        # ieee80211_classify reads +20 when txdesc word0 bit 15 is set, else +12;
+        # ieee80211_amsdu_send_check always reads +12 (review 54).
+        if offset is None:
+            offset = 20 if rd32(rd32(eb + 44)) & 0x8000 else 12
+        b = buf(eb) + offset
         return (rd8(b) << 8) | rd8(b + 1)
 
     def ifx(eb):
@@ -376,7 +385,7 @@ def amsdu_helper_model(name, a0, a1, rd32, rd8):
         return rd32(eb + 20) >> 16
 
     if name == "ieee80211_amsdu_send_check":
-        if rd32(rd32(a0 + 44)) & 0x4000 or length(a0) + 8 > 1550 or ethertype(a0) == 0x888E:
+        if rd32(rd32(a0 + 44)) & 0x4000 or length(a0) + 8 > 1550 or ethertype(a0, 12) == 0x888E:
             return 0
         if ifx(a0) != 0 or tid(a0) == 15:
             raise ValueError("amsdu model: send_check needs the STA interface and a set tid")
