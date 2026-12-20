@@ -1908,6 +1908,21 @@ static esp_err_t timer_sweep_i(void)
         scen_i_host("ap-up", mac);
         vTaskDelay(pdMS_TO_TICKS(3000));
     }
+    /* 5. (round i2, coordinator-approved 2026-12-20) A passive scan of channels 1 and 6 while connected:
+     * the scan leaves the home channel and returns between channels. */
+    vTaskDelay(pdMS_TO_TICKS(12000));  /* the AP is back up */
+    conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect for connected scan");
+    joined = scen_i_wait(&scen_i_conn, conn, 30);
+    printf("CAND scen-i connected-scan joined=%d\n", joined);
+    if (joined) {
+        vTaskDelay(pdMS_TO_TICKS(2000));
+        H_CALL(esp_wifi_scan_start(&scan, true), "scan_start passive ch1+6 connected");
+        found = 0;
+        esp_wifi_scan_get_ap_num(&found);
+        printf("CANDINFO scen-i connected scan count=%u\n", (unsigned)found);
+        H_CALL(esp_wifi_disconnect(), "disconnect after connected scan");
+    }
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
     printf("CANDINFO scen-i connects=%u disconnects=%u\n", scen_i_conn, scen_i_disc);
     puts("CAND scen-i sweep done");
