@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".text.mesh_parse_option"
  },
- "branch_coverage": "12/16",
- "coverage": "candidate",
- "date": "2026-12-07",
+ "branch_coverage": "6/16",
+ "coverage": "whole",
+ "date": "2026-12-19",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,14 +20,14 @@
  "evidence_strength": "partial",
  "fixture": {
   "cases": 22,
-  "digest": "ce266ec95e5f37a5100a3e441b95ecd0bc00aa3e61739f041d2064a1dc583322"
+  "digest": "fedeee64863d253dd2673eb65ff067b26682fa8fec7193805040d4e7fef10b31"
  },
  "historical": false,
  "ledger_key": "mesh_parse_option",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "6f7bc489ab11860d7d905515ad228073718907e4da91b470448da757397f51ee",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "fedeee64863d253dd2673eb65ff067b26682fa8fec7193805040d4e7fef10b31",
+  "recorded_in_commit": "7b4d92c821716a6ea8e8b2f1bc3e0fc757bf8568"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
