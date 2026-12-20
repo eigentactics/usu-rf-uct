@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "1788c697da2d4ac7e46b8d37bba9465a1e3f02bf2b0a7cba6de54c6ff68a3a9d",
+  "retail": "6195236a50be30bec7c62212110c44b04dae518d41d88c65bb89f38ab55d9cda",
+  "sender": "2dfff1d22198e042a9219cac5245e489bc55e0d851cb21ea714062fc5600e2ed"
+ },
+ "elf_sha256": "c2b136292655f90ef0470375eba4e893c2e593cdc4bbc4978ac57ca71ef6cca0",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=s (round q2: the encrypted ESP-NOW receiver joined to the rig's hostapd wpa3-sae AP, PMF required, channel 1; the peer board ran scenario r, the sender, retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (receiver only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "a5b866b284d9b1eca1cf63a1a83dfb962cc750af41aeb4261a7979f2c5608a1d",
+  "retail": "970d64bc998964a10a2302d53508710c12b0a9ee9d3cff29d59c97eda9ef06ae",
+  "peer": "577bd4eb419374109f132eccc95910ad513094b115ef57e87826de8350893c18"
+ },
+ "elf_sha256": "cb637ac4eb5f2c866733b1b00959a6ac9a71c82283b65e87b6cb25f17624b004",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=u (the measured board is the child of the peer's fixed root, allow_channel_switch on, and asks the root to switch the mesh 1->6->1; the peer board ran wifi-peer C3_PEER_MESH_ROOT, retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "cnx_assoc_timeout_process",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "wl_cnx.o",
+  "section": ".text.cnx_assoc_timeout_process",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "3e5ccb38f47538daa50e282761481a25a9d65f4693c76f3de2beeaa15b84a7e4",
+   "caller": "ieee80211_assoc",
+   "site": null,
+   "workload": "c3-snowball-08/libnet80211/apif-b-20261220T145754",
+   "result": "pass",
+   "date": "2026-12-20",
+   "evidence": "evidence/c3-snowball-08/libnet80211/apif-b-20261220T145754/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

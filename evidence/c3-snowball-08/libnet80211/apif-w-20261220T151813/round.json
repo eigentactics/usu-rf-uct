@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apif-w",
+ "image": {
+  "bin_sha256": "5c41afcbf860d3026e952ba94d4b852138ce8d5f0d4e36bba95b5bbafa58a403",
+  "elf_sha256": "c48670422f90dcdac64b9c9b863bcd0df054f1906891e9b0eca0e52ecd3af00b"
+ },
+ "conditions": "round F2/item 1, scenario w: the measured board is the fixed root and the peer its child (allow_channel_switch on); the root sets a 1000 ms mesh beacon interval, exchanges data, then moves the mesh to channel 6 and back to 1 (5 announcement beacons each) and exchanges data after each move; channels 1 and 6 only; two of our own C3 boards on channel 1 with TX capped at 10 dBm (sdkconfig cap; read back 40 qdBm on both); per-round random mesh ID, mesh-AP password and nonexistent router SSID, deleted with the builds and build logs after the round; no rig AP; the peer board runs targets/esp32c3/wifi-peer (retail image); nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

@@ -782,3 +782,74 @@ measured SoftAP built with a hand-written init config that sets the responder bi
 **The rest** (84 bodies) go to the coordinator as board proposals. Twelve are ROM-bound and need an
 override round. The others need ordinary routes: public API variants (including a hand-written init
 config), our own hostapd AP, a SoftAP with our own stations, and two of our C3s.
+## Round apiq2 (2026-12-20): encrypted ESP-NOW to a PMF-joined receiver, scenarios s and r
+
+**Setup.** As in apiq, with one change: before ESP-NOW starts, the measured receiver (scenario s)
+joins the rig's own hostapd AP (`security_ap` profile `wpa3-sae`: SAE, PMF required, channel 1,
+per-round random SSID and passphrase). The PMK, LMK, passphrase, hostapd config and logs were
+deleted after the round. The sender (scenario r, retail image) and the TX caps are the same as in
+apiq. Both boards' images were read back before the first flash, then restored and read back
+afterwards.
+
+**Result.** Retail and source both passed, and each received 60 frames. The first attempt that
+day failed the SAE join on both images and promoted nothing. The rerun is this round.
+
+**Promotions.** `promote` moved 1 body from candidate to whole: `ieee80211_decrypt_espnow_pkt`,
+from `sta_recv_mgmt`. With the station associated under PMF, encrypted ESP-NOW frames take this
+path.
+
+README counts: libnet80211 whole 879 / candidate 343; total whole 2,793 / candidate 5,526.
+
+
+## Rounds apif-e and apif-b (2026-12-20): mesh scenarios e and b with libnet80211 coverage
+
+**Setup.** Two of our own C3 boards on channel 1, with TX capped at 10 dBm and read back on both.
+The peer board runs `targets/esp32c3/wifi-peer` (retail image) and is the fixed root. The mesh ID,
+mesh-AP password and nonexistent router SSID are random per round and were deleted after it. The
+earlier mesh rounds a to f instrumented libmesh only. These runs instrument libnet80211 on the
+measured board. Both boards' images were read back before the first flash, then
+restored and read back afterwards.
+
+- **e (round F1):** both boards are fixed roots of the same mesh ID. The measured board toggles
+  root-conflict permission and asks to waive its root role. As a fixed root, the stack refuses the
+  request with `0x4016`. Retail and source both passed. No candidate was entered, because a fixed
+  root never scans for a parent.
+- **b:** the measured board is the child of the peer's fixed root. Data flows both ways. The root
+  then leaves gracefully for 25 s, and later it resets. The child rejoins each time. Retail and
+  source both passed.
+
+**Promotions.** From b, `promote` moved 20 bodies from candidate to whole:
+- through the mesh parent search: `esp_mesh_is_roots_found`, `wifi_mesh_is_roots_found_progress`
+  and the three `esp_wifi_scan_sort_*` bodies;
+- through association and SA Query timers: `ieee80211_assoc`, `cnx_assoc_timeout(_process)`,
+  `ieee80211_sta_try_sa_query`, `ieee80211_sta_sa_query_timeout`, `sta_try_sa_query(_process)`,
+  `sta_sa_query_timeout` and `sta_sa_query_process_timeout`;
+- through wake-null sends: `ieee80211_send_wake_null` and `send_wake_null_timeout(_process)`;
+- through control-frame receive: `sta_recv_ctl`, `ieee80211_recv_bar` and
+  `ieee80211_process_bar_info`.
+
+The scan-sort bodies were reached by ordinary mesh scanning only.
+
+README counts: libnet80211 whole 899 / candidate 323; total whole 2,813 / candidate 5,506.
+
+
+## Rounds apif-u and apif-w (2026-12-20): mesh channel switch, scenarios u and w
+
+The conditions are the same as in apif-e/b, and the switches use channels 1 and 6 only.
+
+- **u (round F2):** the measured board is the child (allow_channel_switch on). It asks the peer's
+  fixed root to switch the mesh 1→6→1. The root switched to 6 (`esp_mesh_switch_channel` returned
+  0). The child lost its parent instead of following and stayed on channel 1, so the request to
+  switch back failed (no parent). Retail and source both passed. It reached no new candidates; the
+  mesh-scan bodies it reached were already promoted from b.
+- **w (the coordinator's "a + root channel switch"):** the measured board is the fixed root. The
+  peer is its child, built with `C3_PEER_MESH_FOLLOW`. The root sets a 1000 ms mesh beacon interval
+  and reads it back as 1000. It then switches the mesh 1→6→1. The child followed both moves, with
+  3/3 pongs after each. Retail and source both passed.
+
+**Promotions.** From w, `promote` moved 3 bodies from candidate to whole:
+- `esp_mesh_switch_channel_internal`;
+- `wifi_mesh_switch_channel_progress`;
+- `ieee80211_add_csa`.
+
+README counts: libnet80211 whole 902 / candidate 320; total whole 2,816 / candidate 5,503.

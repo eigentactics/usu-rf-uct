@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "5c41afcbf860d3026e952ba94d4b852138ce8d5f0d4e36bba95b5bbafa58a403",
+  "retail": "4026290e76c514a891d50e13cba19ad38fe4b931d7806487e3dcf1122f439f0e",
+  "peer": "6b62a67bd381e22d7a364f044cd9cceed64dd990088cf74d8adf5b0233a7224f"
+ },
+ "elf_sha256": "c48670422f90dcdac64b9c9b863bcd0df054f1906891e9b0eca0e52ecd3af00b",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=w (the measured board is the fixed root: 1000 ms mesh beacon interval, then esp_mesh_switch_channel 1->6->1 with data after each move; the peer board ran wifi-peer as child with C3_PEER_MESH_FOLLOW, retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
