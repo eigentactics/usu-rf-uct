@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apij",
+ "image": {
+  "bin_sha256": "52dc49703e63d9d12aa056842e343030a86c0e87245cdc64a4c526c14b149eff",
+  "elf_sha256": "8b05ea440eeef264c2e708eff5ff5e2b45fa83f062d09419b17e59d11e8494f7"
+ },
+ "conditions": "one C3 board alone, STA mode, not connected and not scanning; Wi-Fi stopped, deinitialised and re-initialised with privacy enhancements on, random-MAC reset interval 1 hour and NVS off; board TX capped at 10 dBm and read back; idle 3720 s so the reset timer fires once; no AP, no peer, nothing foreign logged; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

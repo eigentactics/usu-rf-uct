@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "52dc49703e63d9d12aa056842e343030a86c0e87245cdc64a4c526c14b149eff",
+  "retail": "fb782311634ebc03bff91232be40eee4bf6bca2db06b5d92d3e07cf8b2b76bc0"
+ },
+ "elf_sha256": "8b05ea440eeef264c2e708eff5ff5e2b45fa83f062d09419b17e59d11e8494f7",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=j (random-MAC reset idle)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
