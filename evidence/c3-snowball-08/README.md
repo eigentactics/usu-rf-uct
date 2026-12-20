@@ -1282,3 +1282,21 @@ bodies, all realized code loads. There are no ledger changes.
 
 Path-sensitive (dynamic) labels for screens (i)–(iii) come next, with a regrade that will return the
 unrealized cases' outcomes.
+
+### Path-sensitive labels (review 45 R1, 2026-12-20)
+
+Screens (i)–(iii) now attach conditions, and the retail run decides which happen (`oracle/rv32/label_realize.py`):
+- a stub's actually delivered result (R4);
+- a global field read with an out-of-set value;
+- arguments the body uses, tracked by register provenance, with log-only uses excluded (R5).
+
+Only realized conditions label a case or excuse a mismatch, and unrealized conditions are recorded per case.
+
+The regrade of all 560 libmesh bodies:
+- 78 bodies gain 276 both-ways sites, and `esp_mesh_process_options` becomes accepted;
+- 2 bodies lose sites to newly realized labels;
+- of review 45's 1,267 unrealized cases, 989 are no longer labelled.
+
+The 2 lowerings are applied; `esp_mesh_flush_scan_result` goes strong → partial. The 79 raises are held for
+approval. The package is `screen-dyn/review-package.md` (review 47), and the per-body detail is
+`screen-dyn/report.json`.

@@ -344,7 +344,7 @@ RUN_STATE = ("_w47_bump", "_w48_bump", "_w49_bump", "_w49_alloc_n", "_w50_bump",
 
 class Machine(shared.Machine):
     def __init__(self, image, name, rom_real=None, altfill=False, hiword=False, gret=False, image_loads=False,
-                 **kwargs):
+                 realize=False, **kwargs):
         self.name = name
         self.altfill = altfill
         self.void = TARGETS[name][1] == "void"
@@ -916,6 +916,80 @@ class Machine(shared.Machine):
         # word. Main-pass machines only count those calls; gret=True machines vary the word.
         self.gret = (_gret.Tracker(self.cpu, active=gret, write_prot=shared.uc.UC_PROT_WRITE)
                      if TARGETS[name][3] in _gret.FAMILIES else None)
+        # Path-sensitive labels (label_realize.py; review 45 R1), on the retail machine only. Installed
+        # last, so a stub's hook here sees the a0 the family hook delivered.
+        self._conds = None
+        if realize:
+            self._install_realize(name)
+
+    def _install_realize(self, name):
+        import label_realize
+        module = wave50_callbacks if TARGETS[name][3] == "wave50" else wave51_callbacks
+        for cb, address in module.ADDR_MAP.items():
+            self.cpu.hook_add(shared.uc.UC_HOOK_CODE, partial(self._cond_stub, cb), begin=address, end=address)
+        self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA,
+                          end=shared.ARENA + shared.ARENA_BYTES - 1)
+        self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=self.entry, end=self.entry + self.size - 1)
+        self._log_targets = {module.ADDR_MAP[c] for c in label_realize.LOG_CALLEES if c in module.ADDR_MAP}
+        self._lr = label_realize
+
+    def conditions_begin(self, memory):
+        """Start a case: its attached conditions (domain_label.conditions_of) become the ones to realize."""
+        if not hasattr(self, "_lr"):
+            return
+        conds = domain_label.conditions_of(memory)
+        self._conds = conds
+        self._realized = {}
+        flagged = sorted({k for c in conds if c["kind"] == "arg" for w in c["wrong"] for k in w})
+        self._realizer = (self._lr.Realizer(flagged, (shared.STACK, shared.STACK + 0x4000), self._log_targets,
+                                            (self.entry, self.entry + self.size)) if flagged else None)
+
+    def conditions_end(self):
+        """(the realized labels' reasons in condition order, the unrealized conditions' descriptions)."""
+        if not getattr(self, "_conds", None):
+            self._conds = None
+            return [], []
+        for i, c in enumerate(self._conds):
+            if c["kind"] == "arg" and self._realizer is not None and self._lr.arg_realized(c, self._realizer.used):
+                regs = sorted({k for w in c["wrong"] for k in w if k in self._realizer.used})
+                self._realized[i] = ("arguments " + ", ".join(f"a{k - 10} = {c['values'][str(k)]:#x}" for k in regs)
+                                     + ": no real call site passes them, and the body uses them")
+        reasons = [self._realized[i] for i in sorted(self._realized)]
+        unrealized = []
+        for i, c in enumerate(self._conds):
+            if i in self._realized:
+                continue
+            if c["kind"] == "stub":
+                unrealized.append(f"stub {c['cb']}")
+            elif c["kind"] == "global":
+                unrealized.append(f"global {c['name']}+{c['off']}")
+            else:
+                unrealized.append("arguments " + "/".join(",".join(f"a{k - 10}" for k in w) for w in c["wrong"]))
+        self._conds = None
+        return reasons, unrealized
+
+    def _cond_stub(self, cb, cpu, address, size, user_data):
+        if not self._conds:
+            return
+        a0 = cpu.reg_read(shared.rv.UC_RISCV_REG_A0)
+        for i, c in enumerate(self._conds):
+            if c["kind"] == "stub" and c["cb"] == cb and i not in self._realized and self._lr.stub_realized(c, a0):
+                self._realized[i] = f"{cb} returned {a0:#x}, not one the callee returns"
+
+    def _cond_read(self, cpu, access, address, size, value, user_data):
+        if not self._conds:
+            return
+        off = address - shared.ARENA
+        for i, c in enumerate(self._conds):
+            if c["kind"] == "global" and i not in self._realized and off < c["at"] + c["width"] and off + size > c["at"]:
+                v = int.from_bytes(bytes(cpu.mem_read(shared.ARENA + c["at"], c["width"])), "little")
+                if self._lr.global_realized(c, v):
+                    self._realized[i] = f"global {c['name']}+{c['off']} = {v:#x} read: no in-domain writer stores it"
+
+    def _cond_step(self, cpu, address, size, user_data):
+        if self._conds and self._realizer is not None:
+            self._realizer.step(address, bytes(cpu.mem_read(address, 4)),
+                                lambda n: cpu.reg_read(shared.rv.UC_RISCV_REG_X0 + n))
 
     def record_mmio_load(self, cpu, access, address, size, value, user_data):
         if any(lo <= address <= hi for lo, hi in self._mmio_exempt):
@@ -5903,7 +5977,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         return code
     shared.MUTATIONS = {name: TARGETS[name][-1]}
     retail_elf = directory / "retail.elf"
-    retail = Machine(retail_elf, name, track=True, image_loads=TARGETS[name][3] in IMAGE_LOAD_FAMILIES)
+    retail = Machine(retail_elf, name, track=True, image_loads=TARGETS[name][3] in IMAGE_LOAD_FAMILIES,
+                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES)
     mutant = Machine(retail_elf, name, mutate=True)
     has_candidate = candidate is not None or candidate_object is not None
     replacement = Machine(directory / "candidate.elf", name) if has_candidate else None
@@ -5990,6 +6065,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
             snapshot_rom = domain_rom.before(retail_rom.edges) if retail_rom is not None else None
         if retail.image_loads is not None:
             retail.image_loads.reset(args)
+        retail.conditions_begin(memory)
         if CASE_EDGES is not None:
             # --case-edges (opt-in, diagnostic only): record this case's own retail branch outcomes
             # on a fresh map with the same branch sites, then merge them back unchanged.
@@ -5999,9 +6075,15 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
                 fresh[pc] = set()
             retail.edges = fresh
         expected = retail.run(args, memory, index)
-        realized = retail.image_loads.reason if retail.image_loads is not None else None
+        # Labels realized on this run (review 45 R1): screens (i)-(iii)'s conditions, then screen (iv)'s
+        # code load. Only these excuse a mismatch; a static label (other families) still labels.
+        cond_reasons, cond_unrealized = retail.conditions_end()
+        if cond_unrealized:
+            receipt.setdefault("unrealized_conditions", []).append({"case": index, "conditions": cond_unrealized})
+        realized = (cond_reasons[0] if cond_reasons else None) or (
+            retail.image_loads.reason if retail.image_loads is not None else None)
         if not beyond and realized:
-            beyond = realized                           # screen (iv): labelled by what retail loaded
+            beyond = realized
         if CASE_EDGES is not None:
             own = retail.edges
             for pc, targets in own.items():

@@ -1,0 +1,1440 @@
+{
+ "bodies": {
+  "_mesh_find_root_competitor": {
+   "cases_with_unrealized_conditions": 88,
+   "labelled_cases_now": 9,
+   "ledger": "applied: {\"branch_coverage\": [\"46/52\", \"42/52\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    46,
+    42
+   ],
+   "unrealized_by_kind": {
+    "stub": 431
+   }
+  },
+  "_mesh_roots_process_conflict_table": {
+   "cases_with_unrealized_conditions": 17,
+   "labelled_cases_now": 6,
+   "ledger": "held raise: {\"branch_coverage\": [\"8/10\", \"6/10\"], \"evidence_strength\": [\"unreproduced\", \"partial\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    4,
+    6
+   ],
+   "unrealized_by_kind": {
+    "arguments": 3,
+    "stub": 17
+   }
+  },
+  "_mesh_roots_process_gone": {
+   "cases_with_unrealized_conditions": 20,
+   "labelled_cases_now": 6,
+   "ledger": "held raise: {\"branch_coverage\": [\"9/11\", \"10/11\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    9,
+    10
+   ],
+   "unrealized_by_kind": {
+    "arguments": 16,
+    "stub": 39
+   }
+  },
+  "_mesh_set_flag_roots_found": {
+   "cases_with_unrealized_conditions": 15,
+   "labelled_cases_now": 12,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/5\", \"2/5\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "stub": 15
+   }
+  },
+  "_mesh_timer_process_conflict_root": {
+   "cases_with_unrealized_conditions": 20,
+   "labelled_cases_now": 2,
+   "ledger": "held raise: {\"branch_coverage\": [\"7/12\", \"8/12\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    7,
+    8
+   ],
+   "unrealized_by_kind": {
+    "arguments": 1,
+    "stub": 20
+   }
+  },
+  "esp_mesh_clear_parent.part.0": {
+   "cases_with_unrealized_conditions": 26,
+   "labelled_cases_now": 1,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/5\", \"3/5\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    3
+   ],
+   "unrealized_by_kind": {
+    "stub": 26
+   }
+  },
+  "esp_mesh_copy_mgmt_announce": {
+   "cases_with_unrealized_conditions": 41,
+   "labelled_cases_now": 7,
+   "ledger": "held raise: {\"branch_coverage\": [\"6/24\", \"16/24\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    13,
+    16
+   ],
+   "unrealized_by_kind": {
+    "stub": 41
+   }
+  },
+  "esp_mesh_delivery_toDS": {
+   "cases_with_unrealized_conditions": 45,
+   "labelled_cases_now": 27,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/24\", \"3/24\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    3
+   ],
+   "unrealized_by_kind": {
+    "global": 20,
+    "stub": 131
+   }
+  },
+  "esp_mesh_flush_scan_result": {
+   "cases_with_unrealized_conditions": 1,
+   "labelled_cases_now": 11,
+   "ledger": "applied: {\"branch_coverage\": [\"1/1\", \"0/1\"], \"evidence_strength\": [\"strong\", \"partial\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    0
+   ],
+   "unrealized_by_kind": {
+    "stub": 1
+   }
+  },
+  "esp_mesh_flush_tcpip_queue": {
+   "cases_with_unrealized_conditions": 14,
+   "labelled_cases_now": 3,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/6\", \"2/6\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "stub": 14
+   }
+  },
+  "esp_mesh_forward_packet": {
+   "cases_with_unrealized_conditions": 81,
+   "labelled_cases_now": 53,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/44\", \"3/44\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    3
+   ],
+   "unrealized_by_kind": {
+    "global": 28,
+    "stub": 400
+   }
+  },
+  "esp_mesh_ie_monitor": {
+   "cases_with_unrealized_conditions": 13,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/6\", \"3/6\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    3
+   ],
+   "unrealized_by_kind": {
+    "stub": 13
+   }
+  },
+  "esp_mesh_init": {
+   "cases_with_unrealized_conditions": 41,
+   "labelled_cases_now": 25,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/13\", \"3/13\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    3
+   ],
+   "unrealized_by_kind": {
+    "global": 19,
+    "stub": 157
+   }
+  },
+  "esp_mesh_nwk_task_init": {
+   "cases_with_unrealized_conditions": 17,
+   "labelled_cases_now": 7,
+   "ledger": "held raise: {\"branch_coverage\": [\"4/11\", \"5/11\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    4,
+    5
+   ],
+   "unrealized_by_kind": {
+    "stub": 61
+   }
+  },
+  "esp_mesh_parse_beacon": {
+   "cases_with_unrealized_conditions": 44,
+   "labelled_cases_now": 4,
+   "ledger": "held raise: {\"branch_coverage\": [\"6/13\", \"12/13\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    6,
+    12
+   ],
+   "unrealized_by_kind": {
+    "stub": 84
+   }
+  },
+  "esp_mesh_pm_tbtt_timeout_process": {
+   "cases_with_unrealized_conditions": 16,
+   "labelled_cases_now": 4,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/6\", \"4/6\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    3,
+    4
+   ],
+   "unrealized_by_kind": {
+    "stub": 70
+   }
+  },
+  "esp_mesh_process_bcast": {
+   "cases_with_unrealized_conditions": 62,
+   "labelled_cases_now": 43,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/33\", \"4/33\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    3,
+    4
+   ],
+   "unrealized_by_kind": {
+    "global": 19,
+    "stub": 364
+   }
+  },
+  "esp_mesh_process_mcast": {
+   "cases_with_unrealized_conditions": 47,
+   "labelled_cases_now": 26,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/20\", \"6/20\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    3,
+    6
+   ],
+   "unrealized_by_kind": {
+    "global": 21,
+    "stub": 140
+   }
+  },
+  "esp_mesh_process_options": {
+   "cases_with_unrealized_conditions": 51,
+   "labelled_cases_now": 28,
+   "ledger": "held raise: {\"coverage\": [\"unverified\", \"candidate\"], \"branch_coverage\": [\"14/25\", \"8/25\"], \"evidence_strength\": [\"unreproduced\", \"partial\"]}",
+   "outcome": [
+    "infrastructure_failure",
+    "accepted"
+   ],
+   "two_way": [
+    0,
+    8
+   ],
+   "unrealized_by_kind": {
+    "global": 23,
+    "stub": 151
+   }
+  },
+  "esp_mesh_process_redundant_subchildren": {
+   "cases_with_unrealized_conditions": 54,
+   "labelled_cases_now": 8,
+   "ledger": "held raise: {\"branch_coverage\": [\"15/31\", \"17/31\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    15,
+    17
+   ],
+   "unrealized_by_kind": {
+    "stub": 157
+   }
+  },
+  "esp_mesh_ps_duty_cycle_get_process": {
+   "cases_with_unrealized_conditions": 45,
+   "labelled_cases_now": 4,
+   "ledger": "held raise: {\"branch_coverage\": [\"0/13\", \"8/13\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    0,
+    8
+   ],
+   "unrealized_by_kind": {
+    "stub": 131
+   }
+  },
+  "esp_mesh_ps_duty_cycle_set_process": {
+   "cases_with_unrealized_conditions": 82,
+   "labelled_cases_now": 19,
+   "ledger": "held raise: {\"branch_coverage\": [\"13/30\", \"18/30\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    13,
+    18
+   ],
+   "unrealized_by_kind": {
+    "stub": 471
+   }
+  },
+  "esp_mesh_push_to_tx_queue": {
+   "cases_with_unrealized_conditions": 76,
+   "labelled_cases_now": 67,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/67\", \"2/67\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "global": 46,
+    "stub": 200
+   }
+  },
+  "esp_mesh_recv_xon": {
+   "cases_with_unrealized_conditions": 23,
+   "labelled_cases_now": 15,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/17\", \"3/17\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    3
+   ],
+   "unrealized_by_kind": {
+    "global": 8,
+    "stub": 23
+   }
+  },
+  "esp_mesh_refresh_routing_table": {
+   "cases_with_unrealized_conditions": 58,
+   "labelled_cases_now": 13,
+   "ledger": "held raise: {\"branch_coverage\": [\"30/48\", \"33/48\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    30,
+    33
+   ],
+   "unrealized_by_kind": {
+    "stub": 342
+   }
+  },
+  "esp_mesh_remove_nonassociated_children": {
+   "cases_with_unrealized_conditions": 20,
+   "labelled_cases_now": 1,
+   "ledger": "held raise: {\"branch_coverage\": [\"9/18\", \"11/18\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    9,
+    11
+   ],
+   "unrealized_by_kind": {
+    "stub": 20
+   }
+  },
+  "esp_mesh_scan_done_vote": {
+   "cases_with_unrealized_conditions": 38,
+   "labelled_cases_now": 15,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/39\", \"4/39\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    4
+   ],
+   "unrealized_by_kind": {
+    "arguments": 3,
+    "stub": 213
+   }
+  },
+  "esp_mesh_send": {
+   "cases_with_unrealized_conditions": 78,
+   "labelled_cases_now": 24,
+   "ledger": "held raise: {\"branch_coverage\": [\"36/82\", \"45/82\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    44,
+    45
+   ],
+   "unrealized_by_kind": {
+    "global": 134,
+    "stub": 466
+   }
+  },
+  "esp_mesh_send_block_event": {
+   "cases_with_unrealized_conditions": 13,
+   "labelled_cases_now": 10,
+   "ledger": "held raise: {\"branch_coverage\": [\"6/23\", \"7/23\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    6,
+    7
+   ],
+   "unrealized_by_kind": {
+    "arguments": 2,
+    "global": 13
+   }
+  },
+  "esp_mesh_send_rtable_ack": {
+   "cases_with_unrealized_conditions": 17,
+   "labelled_cases_now": 9,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/15\", \"5/15\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    3,
+    5
+   ],
+   "unrealized_by_kind": {
+    "stub": 27
+   }
+  },
+  "esp_mesh_send_xon": {
+   "cases_with_unrealized_conditions": 82,
+   "labelled_cases_now": 66,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/44\", \"2/44\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "arguments": 21,
+    "global": 32,
+    "stub": 505
+   }
+  },
+  "esp_mesh_set_config": {
+   "cases_with_unrealized_conditions": 40,
+   "labelled_cases_now": 15,
+   "ledger": "held raise: {\"branch_coverage\": [\"23/43\", \"26/43\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    25,
+    26
+   ],
+   "unrealized_by_kind": {
+    "global": 101,
+    "stub": 157
+   }
+  },
+  "esp_mesh_set_router": {
+   "cases_with_unrealized_conditions": 13,
+   "labelled_cases_now": 4,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/6\", \"4/6\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    4
+   ],
+   "unrealized_by_kind": {
+    "stub": 23
+   }
+  },
+  "esp_mesh_sta_connect": {
+   "cases_with_unrealized_conditions": 37,
+   "labelled_cases_now": 33,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/25\", \"2/25\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "arguments": 12,
+    "global": 67,
+    "stub": 31
+   }
+  },
+  "esp_mesh_sta_disconnect": {
+   "cases_with_unrealized_conditions": 27,
+   "labelled_cases_now": 7,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/4\", \"4/4\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    4
+   ],
+   "unrealized_by_kind": {
+    "global": 20,
+    "stub": 27
+   }
+  },
+  "esp_mesh_start": {
+   "cases_with_unrealized_conditions": 38,
+   "labelled_cases_now": 26,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/22\", \"3/22\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    3
+   ],
+   "unrealized_by_kind": {
+    "global": 79,
+    "stub": 297
+   }
+  },
+  "esp_mesh_tx_task_init": {
+   "cases_with_unrealized_conditions": 17,
+   "labelled_cases_now": 6,
+   "ledger": "held raise: {\"branch_coverage\": [\"7/11\", \"8/11\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    7,
+    8
+   ],
+   "unrealized_by_kind": {
+    "global": 11,
+    "stub": 17
+   }
+  },
+  "ieee80211_add_mesh_roots_ie": {
+   "cases_with_unrealized_conditions": 28,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/8\", \"4/8\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    4
+   ],
+   "unrealized_by_kind": {
+    "stub": 56
+   }
+  },
+  "mesh_add_invalid_rc": {
+   "cases_with_unrealized_conditions": 14,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"4/8\", \"6/8\"], \"evidence_strength\": [\"partial\", \"strong\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    4,
+    6
+   ],
+   "unrealized_by_kind": {
+    "stub": 14
+   }
+  },
+  "mesh_bcn_change_timeout_process": {
+   "cases_with_unrealized_conditions": 12,
+   "labelled_cases_now": 6,
+   "ledger": "held raise: {\"branch_coverage\": [\"0/1\", \"1/1\"], \"evidence_strength\": [\"partial\", \"strong\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    0,
+    1
+   ],
+   "unrealized_by_kind": {
+    "global": 6,
+    "stub": 12
+   }
+  },
+  "mesh_candidate_monitor_timeout_process": {
+   "cases_with_unrealized_conditions": 16,
+   "labelled_cases_now": 7,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/6\", \"4/6\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    4
+   ],
+   "unrealized_by_kind": {
+    "global": 10,
+    "stub": 15
+   }
+  },
+  "mesh_check_conflict_beacon": {
+   "cases_with_unrealized_conditions": 20,
+   "labelled_cases_now": 3,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/9\", \"7/9\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    5,
+    7
+   ],
+   "unrealized_by_kind": {
+    "stub": 57
+   }
+  },
+  "mesh_check_last_rcandidate": {
+   "cases_with_unrealized_conditions": 22,
+   "labelled_cases_now": 6,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/20\", \"7/20\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    3,
+    7
+   ],
+   "unrealized_by_kind": {
+    "stub": 22
+   }
+  },
+  "mesh_check_rc_expire": {
+   "cases_with_unrealized_conditions": 13,
+   "labelled_cases_now": 4,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/29\", \"4/29\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    3,
+    4
+   ],
+   "unrealized_by_kind": {
+    "stub": 39
+   }
+  },
+  "mesh_check_tid_mbox_full": {
+   "cases_with_unrealized_conditions": 41,
+   "labelled_cases_now": 1,
+   "ledger": "held raise: {\"branch_coverage\": [\"7/21\", \"8/21\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    7,
+    8
+   ],
+   "unrealized_by_kind": {
+    "stub": 41
+   }
+  },
+  "mesh_flush_txQ": {
+   "cases_with_unrealized_conditions": 16,
+   "labelled_cases_now": 1,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/8\", \"4/8\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    4
+   ],
+   "unrealized_by_kind": {
+    "stub": 16
+   }
+  },
+  "mesh_is_new_root_found": {
+   "cases_with_unrealized_conditions": 33,
+   "labelled_cases_now": 3,
+   "ledger": "held raise: {\"branch_coverage\": [\"10/18\", \"14/18\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    10,
+    14
+   ],
+   "unrealized_by_kind": {
+    "stub": 129
+   }
+  },
+  "mesh_nwk_duty_process_remaining": {
+   "cases_with_unrealized_conditions": 25,
+   "labelled_cases_now": 9,
+   "ledger": "held raise: {\"branch_coverage\": [\"4/12\", \"10/12\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    6,
+    10
+   ],
+   "unrealized_by_kind": {
+    "stub": 41
+   }
+  },
+  "mesh_nwk_io_process": {
+   "cases_with_unrealized_conditions": 17,
+   "labelled_cases_now": 7,
+   "ledger": "held raise: {\"branch_coverage\": [\"0/8\", \"3/8\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    0,
+    3
+   ],
+   "unrealized_by_kind": {
+    "stub": 98
+   }
+  },
+  "mesh_nwk_process_ie_change": {
+   "cases_with_unrealized_conditions": 61,
+   "labelled_cases_now": 5,
+   "ledger": "held raise: {\"branch_coverage\": [\"33/37\", \"36/37\"], \"evidence_strength\": [\"partial\", \"strong\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    33,
+    36
+   ],
+   "unrealized_by_kind": {
+    "arguments": 3,
+    "stub": 122
+   }
+  },
+  "mesh_nwk_process_look_for_network": {
+   "cases_with_unrealized_conditions": 42,
+   "labelled_cases_now": 3,
+   "ledger": "held raise: {\"branch_coverage\": [\"11/27\", \"19/27\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    11,
+    19
+   ],
+   "unrealized_by_kind": {
+    "global": 39,
+    "stub": 42
+   }
+  },
+  "mesh_nwk_process_nvs_settings": {
+   "cases_with_unrealized_conditions": 22,
+   "labelled_cases_now": 9,
+   "ledger": "held raise: {\"branch_coverage\": [\"5/22\", \"11/22\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    5,
+    11
+   ],
+   "unrealized_by_kind": {
+    "stub": 22
+   }
+  },
+  "mesh_nwk_task_main": {
+   "cases_with_unrealized_conditions": 223,
+   "labelled_cases_now": 159,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/385\", \"38/385\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    38
+   ],
+   "unrealized_by_kind": {
+    "global": 669,
+    "stub": 9044
+   }
+  },
+  "mesh_parse_option": {
+   "cases_with_unrealized_conditions": 1,
+   "labelled_cases_now": 8,
+   "ledger": "held raise: {\"branch_coverage\": [\"6/16\", \"7/16\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    6,
+    7
+   ],
+   "unrealized_by_kind": {
+    "arguments": 1
+   }
+  },
+  "mesh_parse_ps_uplink_rule": {
+   "cases_with_unrealized_conditions": 30,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"8/15\", \"13/15\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    8,
+    13
+   ],
+   "unrealized_by_kind": {
+    "stub": 30
+   }
+  },
+  "mesh_process_mgmt_routing_table": {
+   "cases_with_unrealized_conditions": 27,
+   "labelled_cases_now": 20,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/28\", \"4/28\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    4
+   ],
+   "unrealized_by_kind": {
+    "global": 15,
+    "stub": 43
+   }
+  },
+  "mesh_process_root_candidate": {
+   "cases_with_unrealized_conditions": 19,
+   "labelled_cases_now": 10,
+   "ledger": "held raise: {\"branch_coverage\": [\"5/14\", \"8/14\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    5,
+    8
+   ],
+   "unrealized_by_kind": {
+    "arguments": 4,
+    "stub": 74
+   }
+  },
+  "mesh_process_roots_ie": {
+   "cases_with_unrealized_conditions": 30,
+   "labelled_cases_now": 18,
+   "ledger": "held raise: {\"branch_coverage\": [\"8/32\", \"12/32\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    8,
+    12
+   ],
+   "unrealized_by_kind": {
+    "stub": 73
+   }
+  },
+  "mesh_process_roots_ie_ttl": {
+   "cases_with_unrealized_conditions": 14,
+   "labelled_cases_now": 1,
+   "ledger": "held raise: {\"branch_coverage\": [\"4/8\", \"7/8\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    4,
+    7
+   ],
+   "unrealized_by_kind": {
+    "stub": 14
+   }
+  },
+  "mesh_ps_set_new_duty": {
+   "cases_with_unrealized_conditions": 23,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"8/12\", \"12/12\"], \"evidence_strength\": [\"partial\", \"strong\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    8,
+    12
+   ],
+   "unrealized_by_kind": {
+    "arguments": 23
+   }
+  },
+  "mesh_ps_tx": {
+   "cases_with_unrealized_conditions": 32,
+   "labelled_cases_now": 10,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/15\", \"6/15\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    6
+   ],
+   "unrealized_by_kind": {
+    "stub": 32
+   }
+  },
+  "mesh_recv": {
+   "cases_with_unrealized_conditions": 50,
+   "labelled_cases_now": 11,
+   "ledger": "held raise: {\"branch_coverage\": [\"10/34\", \"16/34\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    10,
+    16
+   ],
+   "unrealized_by_kind": {
+    "stub": 146
+   }
+  },
+  "mesh_root_connect_timeout_process": {
+   "cases_with_unrealized_conditions": 14,
+   "labelled_cases_now": 7,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/3\", \"2/3\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "global": 8,
+    "stub": 13
+   }
+  },
+  "mesh_root_process_roots_ie": {
+   "cases_with_unrealized_conditions": 30,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"5/18\", \"7/18\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    5,
+    7
+   ],
+   "unrealized_by_kind": {
+    "stub": 120
+   }
+  },
+  "mesh_rx_task_main": {
+   "cases_with_unrealized_conditions": 38,
+   "labelled_cases_now": 4,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/26\", \"3/26\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    3
+   ],
+   "unrealized_by_kind": {
+    "stub": 38
+   }
+  },
+  "mesh_select_parent": {
+   "cases_with_unrealized_conditions": 56,
+   "labelled_cases_now": 18,
+   "ledger": "held raise: {\"branch_coverage\": [\"19/30\", \"16/30\"], \"evidence_strength\": [\"revoked\", \"partial\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    0,
+    16
+   ],
+   "unrealized_by_kind": {
+    "global": 53,
+    "stub": 111
+   }
+  },
+  "mesh_select_parent_try_layer": {
+   "cases_with_unrealized_conditions": 49,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"14/20\", \"18/20\"], \"evidence_strength\": [\"partial\", \"strong\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    14,
+    18
+   ],
+   "unrealized_by_kind": {
+    "global": 49
+   }
+  },
+  "mesh_select_parent_try_rssi": {
+   "cases_with_unrealized_conditions": 8,
+   "labelled_cases_now": 1,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/28\", \"3/28\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    3
+   ],
+   "unrealized_by_kind": {
+    "arguments": 8
+   }
+  },
+  "mesh_select_set_ignore": {
+   "cases_with_unrealized_conditions": 7,
+   "labelled_cases_now": 1,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/15\", \"2/15\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "arguments": 7
+   }
+  },
+  "mesh_send_block_deinit": {
+   "cases_with_unrealized_conditions": 14,
+   "labelled_cases_now": 0,
+   "ledger": "held raise: {\"branch_coverage\": [\"2/4\", \"3/4\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    2,
+    3
+   ],
+   "unrealized_by_kind": {
+    "stub": 14
+   }
+  },
+  "mesh_send_block_main": {
+   "cases_with_unrealized_conditions": 25,
+   "labelled_cases_now": 6,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/50\", \"2/50\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "global": 25,
+    "stub": 119
+   }
+  },
+  "mesh_set_parent": {
+   "cases_with_unrealized_conditions": 79,
+   "labelled_cases_now": 16,
+   "ledger": "held raise: {\"branch_coverage\": [\"4/77\", \"31/77\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    4,
+    31
+   ],
+   "unrealized_by_kind": {
+    "global": 157,
+    "stub": 458
+   }
+  },
+  "mesh_set_root_candidate": {
+   "cases_with_unrealized_conditions": 12,
+   "labelled_cases_now": 2,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/4\", \"4/4\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    3,
+    4
+   ],
+   "unrealized_by_kind": {
+    "arguments": 1,
+    "stub": 12
+   }
+  },
+  "mesh_set_self_organized": {
+   "cases_with_unrealized_conditions": 13,
+   "labelled_cases_now": 5,
+   "ledger": "held raise: {\"branch_coverage\": [\"5/11\", \"8/11\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    5,
+    8
+   ],
+   "unrealized_by_kind": {
+    "stub": 26
+   }
+  },
+  "mesh_stop_recv": {
+   "cases_with_unrealized_conditions": 17,
+   "labelled_cases_now": 2,
+   "ledger": "held raise: {\"branch_coverage\": [\"5/17\", \"7/17\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    5,
+    7
+   ],
+   "unrealized_by_kind": {
+    "arguments": 5,
+    "stub": 17
+   }
+  },
+  "mesh_update_route_table": {
+   "cases_with_unrealized_conditions": 52,
+   "labelled_cases_now": 15,
+   "ledger": "held raise: {\"branch_coverage\": [\"3/30\", \"19/30\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    13,
+    19
+   ],
+   "unrealized_by_kind": {
+    "arguments": 15,
+    "stub": 52
+   }
+  },
+  "mesh_vote_root_candidate": {
+   "cases_with_unrealized_conditions": 50,
+   "labelled_cases_now": 10,
+   "ledger": "held raise: {\"branch_coverage\": [\"5/37\", \"12/37\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    5,
+    12
+   ],
+   "unrealized_by_kind": {
+    "global": 50,
+    "stub": 231
+   }
+  },
+  "mesh_xon_deliver_packet": {
+   "cases_with_unrealized_conditions": 39,
+   "labelled_cases_now": 4,
+   "ledger": "held raise: {\"branch_coverage\": [\"10/21\", \"13/21\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    10,
+    13
+   ],
+   "unrealized_by_kind": {
+    "stub": 151
+   }
+  },
+  "mesh_xon_process_disconnected": {
+   "cases_with_unrealized_conditions": 62,
+   "labelled_cases_now": 7,
+   "ledger": "held raise: {\"branch_coverage\": [\"22/40\", \"27/40\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    22,
+    27
+   ],
+   "unrealized_by_kind": {
+    "arguments": 5,
+    "stub": 247
+   }
+  },
+  "print_txupQ_pending": {
+   "cases_with_unrealized_conditions": 5,
+   "labelled_cases_now": 15,
+   "ledger": "held raise: {\"branch_coverage\": [\"8/16\", \"12/16\"], \"evidence_strength\": [\"partial\", \"strong\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    11,
+    12
+   ],
+   "unrealized_by_kind": {
+    "arguments": 5
+   }
+  },
+  "xon_task_main": {
+   "cases_with_unrealized_conditions": 25,
+   "labelled_cases_now": 8,
+   "ledger": "held raise: {\"branch_coverage\": [\"1/15\", \"2/15\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "two_way": [
+    1,
+    2
+   ],
+   "unrealized_by_kind": {
+    "stub": 42
+   }
+  }
+ },
+ "summary": {
+  "accepted_fewer_two_way": 2,
+  "accepted_more_two_way": 78,
+  "applied_lowerings": [
+   "_mesh_find_root_competitor",
+   "esp_mesh_flush_scan_result"
+  ],
+  "baseline": "review-45 step 1 (49a35fbf) on the same pools",
+  "bodies": 560,
+  "graded_at": "6b933735 (clean git-archive tree, pinned pools)",
+  "held_raises": [
+   "_mesh_roots_process_conflict_table",
+   "_mesh_roots_process_gone",
+   "_mesh_set_flag_roots_found",
+   "_mesh_timer_process_conflict_root",
+   "esp_mesh_clear_parent.part.0",
+   "esp_mesh_copy_mgmt_announce",
+   "esp_mesh_delivery_toDS",
+   "esp_mesh_flush_tcpip_queue",
+   "esp_mesh_forward_packet",
+   "esp_mesh_ie_monitor",
+   "esp_mesh_init",
+   "esp_mesh_nwk_task_init",
+   "esp_mesh_parse_beacon",
+   "esp_mesh_pm_tbtt_timeout_process",
+   "esp_mesh_process_bcast",
+   "esp_mesh_process_mcast",
+   "esp_mesh_process_options",
+   "esp_mesh_process_redundant_subchildren",
+   "esp_mesh_ps_duty_cycle_get_process",
+   "esp_mesh_ps_duty_cycle_set_process",
+   "esp_mesh_push_to_tx_queue",
+   "esp_mesh_recv_xon",
+   "esp_mesh_refresh_routing_table",
+   "esp_mesh_remove_nonassociated_children",
+   "esp_mesh_scan_done_vote",
+   "esp_mesh_send",
+   "esp_mesh_send_block_event",
+   "esp_mesh_send_rtable_ack",
+   "esp_mesh_send_xon",
+   "esp_mesh_set_config",
+   "esp_mesh_set_router",
+   "esp_mesh_sta_connect",
+   "esp_mesh_sta_disconnect",
+   "esp_mesh_start",
+   "esp_mesh_tx_task_init",
+   "ieee80211_add_mesh_roots_ie",
+   "mesh_add_invalid_rc",
+   "mesh_bcn_change_timeout_process",
+   "mesh_candidate_monitor_timeout_process",
+   "mesh_check_conflict_beacon",
+   "mesh_check_last_rcandidate",
+   "mesh_check_rc_expire",
+   "mesh_check_tid_mbox_full",
+   "mesh_flush_txQ",
+   "mesh_is_new_root_found",
+   "mesh_nwk_duty_process_remaining",
+   "mesh_nwk_io_process",
+   "mesh_nwk_process_ie_change",
+   "mesh_nwk_process_look_for_network",
+   "mesh_nwk_process_nvs_settings",
+   "mesh_nwk_task_main",
+   "mesh_parse_option",
+   "mesh_parse_ps_uplink_rule",
+   "mesh_process_mgmt_routing_table",
+   "mesh_process_root_candidate",
+   "mesh_process_roots_ie",
+   "mesh_process_roots_ie_ttl",
+   "mesh_ps_set_new_duty",
+   "mesh_ps_tx",
+   "mesh_recv",
+   "mesh_root_connect_timeout_process",
+   "mesh_root_process_roots_ie",
+   "mesh_rx_task_main",
+   "mesh_select_parent",
+   "mesh_select_parent_try_layer",
+   "mesh_select_parent_try_rssi",
+   "mesh_select_set_ignore",
+   "mesh_send_block_deinit",
+   "mesh_send_block_main",
+   "mesh_set_parent",
+   "mesh_set_root_candidate",
+   "mesh_set_self_organized",
+   "mesh_stop_recv",
+   "mesh_update_route_table",
+   "mesh_vote_root_candidate",
+   "mesh_xon_deliver_packet",
+   "mesh_xon_process_disconnected",
+   "print_txupQ_pending",
+   "xon_task_main"
+  ],
+  "outcomes": {
+   "accepted->accepted": 80,
+   "infrastructure_failure->accepted": 1
+  },
+  "review45_unrealized_cases": {
+   "in_failing_bodies": 269,
+   "now_unlabelled": 989,
+   "still_labelled_by_a_realized_condition": 9
+  },
+  "two_way_gained": 276
+ }
+}

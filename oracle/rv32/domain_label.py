@@ -47,6 +47,26 @@ def label(memory, reason):
     return out
 
 
+COND_KEY = "label_conditions"
+
+
+def conditional(memory, conditions):
+    """The same case memory, carrying CONDITIONS (label_realize.py): candidate labels that apply only if the
+    retail run realizes them (review 45 R1)."""
+    cls = LabelledMemory if type(memory) in (bytes, bytearray) else type(memory)
+    out = cls(memory)
+    out.__dict__.update(getattr(memory, "__dict__", {}))
+    setattr(out, COND_KEY, list(conditions))
+    return out
+
+
+def conditions_of(case):
+    """The conditions a case memory or stored JSON entry carries ([] if none)."""
+    if isinstance(case, dict):
+        return list(case.get(COND_KEY) or [])
+    return list(getattr(case, COND_KEY, None) or [])
+
+
 def reason_of(case):
     """The label's reason for a case's memory object or stored JSON entry, else None."""
     if isinstance(case, dict):
