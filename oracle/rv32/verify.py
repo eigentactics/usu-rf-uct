@@ -138,6 +138,11 @@ READ_SEQ_TARGETS = frozenset({
     # getters (coex_schm_lock) between 0x46 and 0x68 and the esp_timer task's pm_off_channel clears
     # +15 meanwhile (strength/DOMAINS.md).
     "pm_coex_tbtt_process",
+    # esf_buf_alloc_dynamic's used counter (g_eb_list_desc[type]+14), read at 0x3c and again at 0x1ca:
+    # esf_buf_free_static (Wi-Fi deinit, after esp_wifi_stop) resets it to 0 while another task's TX
+    # allocation is between its increment and its failure undo (coordinator ruling 2026-12-19: in
+    # domain; the outcome is a skipped decrement only).
+    "esf_buf_alloc_dynamic",
     # wDev_AppendRxBlocks's rx-descriptor reload poll (0xb4..0xc0): the MAC never reports the reload
     # within the 100001-poll budget (register values unconstrained by the C3 TRM: hardware ruling,
     # coordinator 2026-12-18), so the budget runs out and 0xc0 falls through to the list dump.
