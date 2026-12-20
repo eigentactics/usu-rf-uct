@@ -224,6 +224,20 @@ are identical.
 README counts: libnet80211 whole 852 / candidate 370; total whole 2,766 / candidate 5,552.
 
 
+## Round apii2 (2026-12-20): scenario i with a connected scan
+
+**Setup.** As in apii, with one added step 5: wait 12 s, connect, run a passive scan of channels 1
+and 6 while connected, then disconnect.
+
+**Result.** Retail and source both passed, every step ran in both, and the logged return codes are
+identical. The connected scan left the home channel and came back
+(`ieee80211_scan_enter_op_chan`, `scan_enter_oper_channel_process`), but every body it entered was
+already whole. `ieee80211_scan_inter_chan` was still not entered, and neither were the auth and
+assoc timeouts, the handshake timeout, `ieee80211_timer_connect` or the retry/wake-null handlers.
+
+**Promotions.** None: `promote` finds no candidate body with a board caller in this round.
+
+
 ## Round apij (2026-12-20): random-MAC reset idle, scenario j
 
 **Setup.** One C3 alone, as a station that never connects or scans: no AP and no peer. The image
