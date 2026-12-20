@@ -18682,6 +18682,18 @@
         "review_notes": "Independent reviewer re-derived every site blind (osiflow.py, value flow; rd.py cross-check) and rejected the 10 unclaimed decoys; planted anchor-only and extern +332 stores were flagged; 4 binary mutants rejected.",
         "note": "live arm not yet executed in domain"
       }
+    ],
+    "wifi_event_id2str": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x6",
+        "argument": "Bounds check id > 68 (bltu 68, a0). The body's only reference outside its own sections is the call at mesh_wifi_event_cb+0x2bc (libmesh mesh_parent.o), whose a0 is li a0,1 on every path (+0x2ba; nothing branches to +0x2bc); 1 <= 68, so the branch always falls through. Anchor-aware search of the 17 pinned C3 archives; absent from the C3 ROM ELFs (rev0/rev3/rev101), the ROM linker scripts and ESP-IDF source and headers. Exported functions with no header are not public API (coordinator ruling).",
+        "evidence": "evidence/c3-snowball-08/PROOF-wifi_event_id2str-0x6.md; evidence/c3-snowball-08/infeasible-review-41/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 08)",
+        "reviewer": "infeasible-review-41",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived the site before reading the proof (refs.py, anchor-aware, tested on the known positive) and closed the proof's ROM gap with the ROM ELF check."
+      }
     ]
   }
 }

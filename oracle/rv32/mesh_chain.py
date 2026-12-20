@@ -92,6 +92,7 @@ VND_MESH_CITATION = ("libnet80211 esp_wifi_vnd_mesh_init/_deinit -> ieee80211_io
                      "-> ieee80211_mesh_quick_init/deinit; synchronous per reviews 28/33/36/38")
 TRAMPOLINE = 0x8010           # return address of a modelled nested call into real code
 WIFI_TASK_PRIO = 23           # libpp pp_create_task: configMAX_PRIORITIES (25) - 2
+GUARD_BASE, GUARD_SPAN = 0x30000000, 0x10000   # unmapped: one guard window per unmodelled pointer
 
 # ---- models of outside functions: (citation, fn(harness, args) -> result) -------------------------
 # A function with no model returns 0. Every model used by a chain is recorded with it.
@@ -286,11 +287,25 @@ class Scheduler:
         return running is not None and woken.prio > running.prio
 
 
+def dispatch_order(handlers, base, eid):
+    """esp_event.c loop dispatch (463/484/505): ANY_BASE (NULL) handlers, then the base's ESP_EVENT_ANY_ID
+    handlers, then the id's own; registration order within each."""
+    any_id = 0xFFFFFFFF
+    return ([h for h in handlers if h["base"] == 0] +
+            [h for h in handlers if base and h["base"] == base and h["id"] == any_id] +
+            [h for h in handlers if base and h["base"] == base and h["id"] == eid and eid != any_id])
+
+
 class Chain:
     """One harness run: image + OS model + scheduler + steps."""
 
-    def __init__(self, image):
+    def __init__(self, image, wifi=None):
+        """WIFI: the initial Wi-Fi state, a step choice among the legal public-API orders (coordinator
+        2026-12-19): {"inited", "started", "mode"}; default the mesh examples' order (started in STA)."""
         from unicorn import Uc, UC_ARCH_RISCV, UC_MODE_RISCV32, UC_HOOK_CODE, UC_HOOK_MEM_INVALID
+        wifi = dict(wifi or {"inited": True, "started": True, "mode": 1})
+        if not self.legal_wifi_state(wifi):
+            raise ValueError(f"not a legal initial Wi-Fi state: {wifi}")
         self.img = image
         self.mu = Uc(UC_ARCH_RISCV, UC_MODE_RISCV32)
         self.mu.mem_map(0, 0x1000000)
@@ -309,13 +324,15 @@ class Chain:
         self.events, self.fault, self.running, self.switch = [], None, None, None
         self.alloc_fail = False
         self.app_returned, self.app_result = False, None
-        self.scan = {"active": False, "aps": [], "sorted": None, "cursor": 0, "channel": 6}
-        self.wifi_state = {"inited": True, "started": True}   # stopping Wi-Fi is a step choice
+        self.scan = {"active": False, "aps": [], "sorted": None, "cursor": 0, "scannum": 0, "starts": 0,
+                     "scan_id": 0, "config": read_scan_config(self, 0)}   # SCAN_MODEL
+        self.wifi_state = wifi   # WIFI_STATE_MODEL; a step choice
         self.handlers = []
+        self.evq = []          # the default event loop's queue (EVENT_LOOP_MODEL)
         # g_wifi_global_lock (C3 ROM data, esp32c3.rom.ld): the Wi-Fi global mutex libnet80211 locks
         # around its API. Its writer is not in the pinned archives (ROM or Wi-Fi init); after
         # esp_wifi_init it holds a valid mutex, which is this model (a pre-init variant leaves it 0).
-        if "g_wifi_global_lock" in image.symbols:
+        if "g_wifi_global_lock" in image.symbols and self.wifi_state["inited"]:
             h = self.new_handle()
             self.sems[h] = {"max": 1, "count": 1, "mutex": True, "owner": None, "recursive": True, "depth": 0}
             self.mu.mem_write(image.symbols["g_wifi_global_lock"], h.to_bytes(4, "little"))
@@ -328,6 +345,15 @@ class Chain:
                 self.mu.mem_write(p, base.encode() + b"\0")
                 self.mu.mem_write(image.symbols[base], p.to_bytes(4, "little"))
                 self.models["event bases"] += 1
+        # Outside data whose initializer is a relocated pointer and that has no model (coordinator
+        # 2026-12-19, g_wifi_nvs): it points into its own unmapped guard window, so a chain that
+        # dereferences it ends as "unmodelled: <name> dereferenced" instead of reading NULL.
+        self.guards = {}
+        modelled = {"WIFI_EVENT", "WIFI_MESH_EVENT", "IP_EVENT"}
+        for k, name in enumerate(sorted(d for d in image.data_relocated if d in image.symbols and d not in modelled)):
+            at = GUARD_BASE + GUARD_SPAN * k
+            self.guards[name] = at
+            self.mu.mem_write(image.symbols[name], at.to_bytes(4, "little"))
         # g_log_level: the value esp_wifi_init leaves (DATA_MODELS), before any mesh call
         if "g_log_level" in image.symbols:
             self.mu.mem_write(image.symbols["g_log_level"], DATA_MODELS["g_log_level"][1].to_bytes(4, "little"))
@@ -347,9 +373,18 @@ class Chain:
         wifi.state = "blocked"
         ev = Task(2, "event", None, 0, EVENT_TASK_PRIO, STACKS - STACK_SIZE * 21)
         ev.started = True
+        ev.pending = []                 # handler calls left for the event being dispatched
         self.event_task = ev
         self.sched.add(ev)
         ev.state = "blocked"
+
+    @staticmethod
+    def legal_wifi_state(w):
+        """A state reachable through public API: not inited; inited, not started (any mode); or started
+        in STA, AP or APSTA."""
+        return ((not w["inited"] and not w["started"] and w["mode"] == 0)
+                or (w["inited"] and not w["started"] and w["mode"] in (0, 1, 2, 3))
+                or (w["inited"] and w["started"] and w["mode"] in (1, 2, 3)))
 
     # ---- registers
     def reg(self, i):
@@ -366,7 +401,11 @@ class Chain:
 
     # ---- hooks
     def _bad(self, mu, access, address, size, value, _):
-        self.fault = f"invalid access {access} at {address:#x} in {self.img.where(self.pc())}"
+        name = next((n for n, at in self.guards.items() if at <= address < at + GUARD_SPAN), None)
+        if name is not None:
+            self.fault = f"unmodelled: {name} dereferenced (+{address - self.guards[name]:#x}) in {self.img.where(self.pc())}"
+        else:
+            self.fault = f"invalid access {access} at {address:#x} in {self.img.where(self.pc())}"
         return False
 
     def _code(self, mu, address, size, _):
@@ -383,7 +422,11 @@ class Chain:
             model = MODELS.get(name)
             if model:
                 self.models[name] += 1
-            self.set_a0(model[1](self, [self.reg(i) for i in range(8)]) if model else 0)
+                r = model[1](self, [self.reg(i) for i in range(8)])
+                if r is not None:
+                    self.set_a0(r)
+                return
+            self.set_a0(0)
             return
         slot = self.img.slot_at.get(address)
         if slot is not None:
@@ -397,11 +440,22 @@ class Chain:
         self.models[name] += 1
         target, argmap, nargs = VND_MESH[name]
         a = [self.reg(i) for i in range(8)]
+        # libnet80211's own checks before the ioctl (esp_wifi_vnd_mesh_init +0x10..0x2a, .L1530/1/3)
+        if not self.wifi_state["inited"]:
+            return self.set_a0(0x3001)
+        if not self.wifi_state["started"]:
+            return self.set_a0(0x3002)
+        if name == "esp_wifi_vnd_mesh_init" and not all(a[:2]):
+            return self.set_a0(258)
         if not all(a[:nargs]):
             self.fault = f"unmodelled: {name} with a NULL argument"
             self.mu.emu_stop()
             return
-        self.running.nested.append((name, self._ra()))   # per task: a nested call may block and switch
+        self.running.nested.append((name, self._ra()))   # per task
+        # review 41: running the handler on the caller is equivalent only while it neither blocks, wakes
+        # another task, nor takes a mutex the caller holds (in retail it runs on ppTask, priority 23);
+        # the mutexes the caller holds now are recorded for that check
+        self.running.held_at_nest = {h for h, sm in self.sems.items() if sm.get("owner") is self.running}
         for i, v in enumerate(argmap(a)):
             self.mu.reg_write(UC_RISCV_REG_A0 + i, v)
         self.mu.reg_write(UC_RISCV_REG_RA, TRAMPOLINE)
@@ -411,7 +465,9 @@ class Chain:
         from unicorn.riscv_const import UC_RISCV_REG_RA, UC_RISCV_REG_PC
         name, ra = self.running.nested.pop()
         self.events.append(("nested", name, self.reg(0)))
-        # the handler's result is the call's result (init: then esf_buf_setup_for_mesh, a stub)
+        # the handler's result is the call's result (init: on 0, retail then tail-calls
+        # esf_buf_setup_for_mesh, which writes three libpp halfwords and returns 0; not modelled, as it
+        # changes nothing libmesh reads)
         self.mu.reg_write(UC_RISCV_REG_RA, ra)
         self.mu.reg_write(UC_RISCV_REG_PC, ra)
 
@@ -456,6 +512,10 @@ class Chain:
             s = self.sems.get(a[0])
             if s is None:
                 return self.set_a0(PD_FALSE)
+            if self.running is not None and self.running.nested and a[0] in getattr(self.running, "held_at_nest", ()):
+                self.fault = f"unmodelled: the nested {self.running.nested[-1][0]} handler took a mutex its caller holds"
+                self.mu.emu_stop()
+                return
             if s["mutex"] and s.get("recursive") and s["owner"] is self.running:
                 s["depth"] += 1
                 return self.set_a0(PD_TRUE)
@@ -571,6 +631,8 @@ class Chain:
             if a[0] in self.timers:
                 self.timers[a[0]]["armed"] = None
             return self.set_a0(0)
+        if name == "_event_post":
+            return post_event(self, a[0], a[1], a[2], a[3], a[4])
         if name == "_nvs_open":
             self.models["_nvs_open"] += 1
             if a[2]:
@@ -595,6 +657,10 @@ class Chain:
     def _block(self, waiting, timeout, timeout_result=PD_FALSE):
         if timeout == 0:
             return self.set_a0(timeout_result)
+        if self.running is not None and self.running.nested:
+            self.fault = f"unmodelled: the nested {self.running.nested[-1][0]} handler blocked (VND_MESH)"
+            self.mu.emu_stop()
+            return
         t = self.running
         t.waiting = waiting
         t.state = "blocked"
@@ -603,6 +669,10 @@ class Chain:
         self._save_and_switch(t)
 
     def _wake(self, task, result, own_result):
+        if self.running is not None and self.running.nested and task is not self.running:
+            self.fault = f"unmodelled: the nested {self.running.nested[-1][0]} handler woke {task.name} (VND_MESH)"
+            self.mu.emu_stop()
+            return
         """Make TASK ready with a0 = RESULT; the running caller gets OWN_RESULT, and yields if TASK
         has higher priority (FreeRTOS: the woken task runs before the sender returns)."""
         task.wake_value = result
@@ -632,6 +702,11 @@ class Chain:
 
     def _finish_running(self):
         t = self.running
+        if t is self.event_task:       # a handler returned: the loop goes on with its pending work
+            t.context, t.state = None, "ready"
+            self.switch = True
+            self.mu.emu_stop()
+            return
         t.state = "done" if t is not self.caller else "ready"
         if t is self.caller:
             self.app_returned = True
@@ -663,6 +738,9 @@ class Chain:
                 return "idle"
             if t is self.caller and self.app_returned:
                 return "app"
+            if t is self.event_task and t.context is None and not self._next_handler(t):
+                t.state = "blocked"            # the loop waits for a post
+                continue
             self.running, t.state, self.switch = t, "running", False
             if t.context is not None:
                 self.mu.context_restore(t.context)
@@ -679,6 +757,36 @@ class Chain:
                 return "fault"
             if not self.switch:
                 return "budget"
+
+    def _next_handler(self, t):
+        """Set up the event task's next handler call: the rest of the current event's handlers, else
+        the next queued event (waking a poster blocked on the full queue). False when there is none."""
+        from unicorn.riscv_const import UC_RISCV_REG_SP, UC_RISCV_REG_RA, UC_RISCV_REG_A0, UC_RISCV_REG_PC
+        if not t.pending:
+            if not self.evq:
+                return False
+            base, eid, data = self.evq.pop(0)
+            poster = self._waiter("evq", None)
+            if poster:
+                self.evq.append(poster.waiting[2])
+                poster.wake_value = 0
+                self.sched.make_ready(poster)
+            buf = self.alloc(max(len(data), 1)) if data else 0
+            if data:
+                self.mu.mem_write(buf, data)
+            t.pending = [(h["handler"], (h["arg"], base, eid, buf)) for h in dispatch_order(self.handlers, base, eid)]
+            self.events.append(("event", base, eid, len(t.pending)))
+            if not t.pending:
+                return self._next_handler(t)
+        fn, args = t.pending.pop(0)
+        self.mu.reg_write(UC_RISCV_REG_SP, t.stack_top)
+        self.mu.reg_write(UC_RISCV_REG_RA, SENTINEL)
+        for i in range(8):
+            self.mu.reg_write(UC_RISCV_REG_A0 + i, (args[i] & 0xFFFFFFFF) if i < len(args) else 0)
+        self.mu.reg_write(UC_RISCV_REG_PC, fn)
+        t.context = self.mu.context_save()
+        t.wake_value = None
+        return True
 
     def call(self, function, args=(), caller=None):
         """A call made by CALLER (default: the application task) to FUNCTION (a symbol or an
@@ -707,32 +815,98 @@ class Chain:
 
 # ---- frame steps (option 3: libmesh's own entries, net80211's receive path modelled) -------------
 BEACON_MODEL = (
-    "Beacon received while not connected (coordinator 2026-12-19, option b; connected deferred). libnet80211 "
-    "ieee80211_parse_beacon walks the IEs after the 36-byte header and fixed fields: an IE is used only while "
-    "more than one byte remains and len + 1 < remaining (+0x10a, +0x14e; otherwise the walk stops). For a "
-    "vendor IE (221): bytes 2..5 = 18 fe 34 07 is recorded as Espressif type 7 and skipped (+0x368..0x3ae); "
-    "otherwise, with g_ic+116 set (mesh on: ieee80211_mesh_quick_init stores it), esp_mesh_quick_funcs+8 "
-    "check_vnd_ie(ie, frame+10) runs, a non-zero result skips the IE (+0x344..0x352), and else the classifiers "
-    "run in order, the first match storing its field: +76 assoc -> +84, +84 ssid -> +36 (ie+7), +88 announce, "
-    "+92 yield, +96 fixed, +100 gone -> +88..+100, +80 ext_assoc -> +104 (+0x354..0x406). sta_recv_mgmt then, "
-    "with g_ic+116 set and ieee80211_sta_is_connected() 0 (+0x41e..0x438), calls esp_mesh_quick_funcs+0 "
-    "(a0 0, a1 frame+10 (params+0, the transmitter address), a2 0, a3 the frame's RSSI (sta_recv_mgmt's a3), "
-    "a4 {params+84, params+104}, a5 {params+88, +92, +96, +100}) (+0x462..0x48a). The harness builds only "
-    "well-formed frames (every IE inside the frame), so the walk never stops early; IEs the walk would not "
-    "reach are never generated, and fields their classifiers would fill stay 0.")
+    "Beacon received while not connected (option b; connected deferred). Review 41 corrections included. "
+    "RX path: libpp ppRxPkt calls the station RX callback (ic_register_rx_cb -> pTxRx+936) with (esf, "
+    "lb rx_ctrl[0] = the RSSI sign-extended, 0) (+0xfc..0x106); sta_rx_cb -> sta_input(g_ic+16, esf, rssi, 0) "
+    "-> sta_recv_mgmt(.., a3 = rssi) (sta_input +0x56e..0x57c). sta_recv_mgmt calls libmesh only when "
+    "ieee80211_parse_beacon returns 0 (+0x284) and scan_parse_beacon does not return -1 (+0x2b2). The builder "
+    "makes only frames that pass both by construction (an under-approximation): exactly one SSID IE of 1..32 "
+    "non-zero-led bytes (not hidden), one rates IE of 1..15 bytes (with extended rates, rates + extended <= 15), "
+    "a channel valid for the default country (1..13) and for the scan config, a DS IE (if any) equal to that "
+    "channel, no CSA (37), RSN (48), HT (45/61) or WPA vendor IE, no privacy bit, and no vendor IE whose handling "
+    "depends on unmodelled NVS (50:6f:9a:29 is_rsne_override_oui, 50:6f:9a:2b). The mesh-SSID override "
+    "(is_esp_mesh_ssid storing ie+7 at params+36) makes parse_beacon check ie[8] as the SSID length: that gate "
+    "depends on libmesh's classifier, so it is computed after the walk, and a failing frame is dropped there "
+    "(classifier calls made, no scan entry, no esp_mesh_parse_beacon). Vendor IEs (221) in retail order "
+    "(+0x252..0x33e, then +0x33e/+0x368): 00:50:f2:01 (len > 3) taken; is_rsne_override_oui; 50:6f:9a:2b; "
+    "00:50:f2:02 with ie[6] in {0,1} (len > 5) taken (WMM); 00:50:f2:04 taken (WPS); 50:6f:9a:1c taken; then, "
+    "only when g_ic+680 != 0 (LR mode), 18:fe:34:07 (len > 3) taken; then, with g_ic+116 set (mesh on), "
+    "check_vnd_ie(ie, frame+10), a non-zero result skipping the IE, and else the classifiers in order "
+    "(CLASSIFIERS). IE walk: used while more than one byte remains and len + 1 < remaining (+0x10a, +0x14e). "
+    "The call (+0x41e..0x48a; g_ic+116 set, not connected): esp_mesh_parse_beacon(0, frame+10, 0, rssi, "
+    "{params+84, +104}, {params+88, +92, +96, +100}); rssi is -128..127, sign-extended.")
 CLASSIFIERS = ((76, 84, 0), (84, 36, 7), (88, 88, 0), (92, 92, 0), (96, 96, 0), (100, 100, 0), (80, 104, 0),
                (104, 108, 0))   # the last: is_esp_mesh_ps -> params+108 (ieee80211_parse_beacon +0x408)
+OUI_WPA, OUI_WMM, OUI_WPS = bytes([0x00, 0x50, 0xF2, 0x01]), bytes([0x00, 0x50, 0xF2, 0x02]), bytes([0x00, 0x50, 0xF2, 0x04])
+OUI_RSNE_OVERRIDE, OUI_NVS_2B, OUI_1C = bytes([0x50, 0x6F, 0x9A, 0x29]), bytes([0x50, 0x6F, 0x9A, 0x2B]), bytes([0x50, 0x6F, 0x9A, 0x1C])
+OUI_ESP_T7 = bytes([0x18, 0xFE, 0x34, 0x07])
 
 
-def beacon(chain, transmitter, ies, rssi):
-    """Deliver one beacon (BEACON_MODEL) on the Wi-Fi task. IES: [(element id, bytes)], each at most
-    255 bytes. Returns a dict of what happened (calls made through esp_mesh_quick_funcs)."""
+def vendor_prefilter(body, lr_mode):
+    """True when net80211 takes this vendor IE before the mesh dispatch (BEACON_MODEL, retail order)."""
+    n, oui = len(body), bytes(body[0:4])
+    if n > 3 and oui == OUI_WPA:
+        return True
+    if n > 3 and oui in (OUI_RSNE_OVERRIDE, OUI_NVS_2B):
+        raise ValueError("vendor IE gated on unmodelled NVS (BEACON_MODEL: not generated)")
+    if n > 3:
+        if n > 5 and oui == OUI_WMM and body[4] in (0, 1):
+            return True
+        if oui in (OUI_WPS, OUI_1C):
+            return True
+        if lr_mode and oui == OUI_ESP_T7:
+            return True
+    return False
+
+
+def check_beacon_shape(chain, ies, channel, capability):
+    """The builder's restrictions (BEACON_MODEL). Raises ValueError for a frame the harness does not build."""
+    if capability & 0x0010:
+        raise ValueError("privacy bit (BEACON_MODEL: not generated)")
+    if not 1 <= channel <= 13:
+        raise ValueError("channel outside the default country's 1..13")
+    ids = [i for i, _ in ies]
+    ssid = [b for i, b in ies if i == 0]
+    rates = [b for i, b in ies if i == 1]
+    ext = [b for i, b in ies if i == 50]
+    if len(ssid) != 1 or not 1 <= len(ssid[0]) <= 32 or ssid[0][0] == 0:
+        raise ValueError("exactly one non-hidden SSID IE of 1..32 bytes")
+    if len(rates) != 1 or not 1 <= len(rates[0]) <= 15 or (ext and len(rates[0]) + len(ext[0]) > 15) or len(ext) > 1:
+        raise ValueError("one rates IE of 1..15 bytes; rates + extended rates <= 15")
+    if any(i in (37, 48, 45, 61) for i in ids):
+        raise ValueError("CSA/RSN/HT IE (BEACON_MODEL: not generated)")
+    for i, b in ies:
+        if i == 3 and (len(b) != 1 or b[0] != channel):
+            raise ValueError("DS IE must equal the RX channel")
+        if i == 221 and len(b) > 3 and bytes(b[0:4]) == OUI_WPA:
+            raise ValueError("WPA vendor IE (BEACON_MODEL: not generated)")
+    sc = chain.scan
+    if sc["active"]:
+        cfg = sc["config"]
+        if cfg["channel"] and channel != cfg["channel"]:
+            raise ValueError("beacon off the scan's channel")
+        if not cfg["channel"] and cfg["bitmap"] and not (cfg["bitmap"] >> channel) & 1:
+            raise ValueError("beacon off the scan's channel bitmap")
+
+
+def beacon(chain, transmitter, ies, rssi, channel=None, capability=0x0001):
+    """Deliver one beacon (BEACON_MODEL) on the Wi-Fi task. IES: [(element id, bytes)]. Returns a dict of
+    what happened. Raises ValueError for a frame outside the builder's restrictions."""
     import struct
+    if not -128 <= rssi <= 127:
+        raise ValueError("rssi is an int8")
+    if channel is None:
+        channel = (chain.scan["config"]["channel"] or 6) if chain.scan["active"] else 6
     for eid, body in ies:
         if not (0 <= eid <= 255 and len(body) <= 255):
             raise ValueError("malformed IE: the harness only builds well-formed frames")
+    check_beacon_shape(chain, ies, channel, capability)
+    word = lambda a, n=4: int.from_bytes(bytes(chain.mu.mem_read(a, n)), "little")
+    g_ic = chain.img.symbols["g_ic"]
+    lr_mode = bool(word(g_ic + 680))
+    taken = [i == 221 and vendor_prefilter(b, lr_mode) for i, b in ies]   # may raise (NVS-gated)
     frame = bytearray(b"\x80\x00\x00\x00" + b"\xff" * 6 + bytes(transmitter) + bytes(transmitter) + b"\x00\x00")
-    frame += bytes(8) + struct.pack("<HH", 100, 0x0001)          # timestamp, interval, capability
+    frame += bytes(8) + struct.pack("<HH", 100, capability)          # timestamp, interval, capability
     offsets = []
     for eid, body in ies:
         offsets.append(len(frame))
@@ -740,36 +914,42 @@ def beacon(chain, transmitter, ies, rssi):
     buf = chain.alloc(len(frame))
     chain.mu.mem_write(buf, bytes(frame))
     chain.models["beacon_rx"] += 1
-    g_ic = chain.img.symbols["g_ic"]
-    word = lambda a: int.from_bytes(bytes(chain.mu.mem_read(a, 4)), "little")
     table = chain.img.symbols["esp_mesh_quick_funcs"]
-    out = {"mesh_on": bool(word(g_ic + 116)), "classified": [], "parse_beacon": None}
-    if not out["mesh_on"]:
-        return out                                     # net80211 makes no libmesh call
-    params = {84: 0, 104: 0, 88: 0, 92: 0, 96: 0, 100: 0, 36: 0}
-    for (eid, body), off in zip(ies, offsets):
-        if eid != 221:
-            continue
-        ie = buf + off
-        if len(body) > 3 and bytes(body[0:4]) == bytes([0x18, 0xFE, 0x34, 0x07]):
-            continue
-        r, outcome = chain.call(word(table + 8), (ie, buf + 10), caller=chain.wifi)
-        if outcome != "app":
-            out["stopped"] = outcome
-            return out
-        if r:
-            continue
-        for slot, field, plus in CLASSIFIERS:
-            r, outcome = chain.call(word(table + slot), (ie,), caller=chain.wifi)
+    out = {"mesh_on": bool(word(g_ic + 116)), "classified": [], "parse_beacon": None, "dropped": None}
+    params = {84: 0, 104: 0, 88: 0, 92: 0, 96: 0, 100: 0, 36: 0, 108: 0}
+    if out["mesh_on"]:
+        for (eid, body), off, tk in zip(ies, offsets, taken):
+            if eid != 221 or tk:
+                continue
+            ie = buf + off
+            r, outcome = chain.call(word(table + 8), (ie, buf + 10), caller=chain.wifi)
             if outcome != "app":
                 out["stopped"] = outcome
                 return out
             if r:
-                params[field] = ie + plus
-                out["classified"].append((off, slot))
-                break
+                continue
+            for slot, field, plus in CLASSIFIERS:
+                r, outcome = chain.call(word(table + slot), (ie,), caller=chain.wifi)
+                if outcome != "app":
+                    out["stopped"] = outcome
+                    return out
+                if r:
+                    params[field] = ie + plus
+                    out["classified"].append((off, slot))
+                    break
+    # the SSID parse_beacon checks: params+36 (the mesh-SSID override, ie+7) or the SSID IE
+    if params[36]:
+        slen = word(params[36] + 1, 1)
+        if not 1 <= slen <= 32:
+            out["dropped"] = "parse_beacon: SSID length (mesh-SSID override)"
+            return out
+        ssid = bytes(chain.mu.mem_read(params[36] + 2, slen))
+    else:
+        ssid = bytes(next(b for i, b in ies if i == 0))
     if chain.scan["active"]:
-        scan_entry(chain, buf, len(frame), transmitter, ies, params, rssi)
+        scan_entry(chain, buf, len(frame), transmitter, ssid, params, rssi, channel)
+    if not out["mesh_on"]:
+        return out                                     # sta_recv_mgmt makes no libmesh call
     a4, a5 = chain.alloc(8), chain.alloc(16)
     chain.mu.mem_write(a4, struct.pack("<II", params[84], params[104]))
     chain.mu.mem_write(a5, struct.pack("<IIII", params[88], params[92], params[96], params[100]))
@@ -779,23 +959,35 @@ def beacon(chain, transmitter, ies, rssi):
 
 
 SCAN_MODEL = (
-    "Scan list (getter-boundary models; coordinator 2026-12-19). A beacon delivered while the scan libmesh started "
-    "(esp_wifi_scan_start) is active adds one AP entry, as libnet80211 scan_add_ssid does: bssid, ssid, primary "
-    "channel, second, rssi, authmode; +52 = a 62-byte copy from params+84 (mesh assoc IE) when mesh is on, "
-    "params+84 is set and (params+108 set) == (g_mesh_init_ps_type != 0); +56 = a 13-byte copy from params+104 "
-    "when the +52 copy was made and params+104 is set. Under-approximations (fewer cases, never out of domain): one "
-    "entry per BSSID per scan (repeats are not generated); primary = the step's channel, second 0, authmode open "
-    "(no RSN/WPA/HT IEs are generated); the copied bytes must lie inside the frame. Getters: see GETTER_MODELS.")
+    "Scan list (getter-boundary models; review 41 corrections included). libmesh's esp_wifi_scan_start starts a "
+    "scan with its wifi_scan_config_t (esp_wifi_types_generic.h: ssid* @0, bssid* @4, channel @8, show_hidden @9, "
+    "channel_bitmap.ghz_2_channels @32): the list and scannum are cleared (scan_start_handler -> clear_bss_queue); "
+    "the sorted array, its count and cursor are kept (they belong to the sort APIs only); the scan id is the "
+    "per-start counter (esp_wifi_scan_start .LANCHOR25: 0 first, +1 per start, wrapping at 128). A beacon passing "
+    "BEACON_MODEL's gates during the scan adds an entry, as scan_add_ssid does: bssid, ssid from params+36, "
+    "primary channel, second 0, rssi, authmode 0; inserted by signed RSSI, strongest first, keeping arrival order "
+    "among equal RSSIs (+0x16c..0x20e); scannum + 1. +52 = a 62-byte copy from params+84 when mesh is on, params+84 "
+    "is set and (params+108 set) == (g_mesh_init_ps_type != 0); +56 = a 13-byte copy from params+104 when the +52 "
+    "copy was made and params+104 is set. Allocation failure (alloc_fail): no entry. Under-approximations: beacons "
+    "only on the config's channel (or a bitmap channel when it is 0); with an SSID or BSSID filter, only exactly "
+    "matching beacons are generated; one entry per BSSID per scan; no hidden SSIDs; authmode open and second 0 "
+    "(no RSN/WPA/HT/privacy is generated); the copied IE bytes lie inside the frame.")
 
 
-def scan_entry(chain, buf, flen, bssid, ies, params, rssi):
+def scan_entry(chain, buf, flen, bssid, ssid, params, rssi, channel):
     bssid = bytes(bssid)
+    cfg = chain.scan["config"]
+    if cfg["ssid"] is not None and ssid != cfg["ssid"]:
+        raise ValueError("beacon not matching the scan's SSID filter (SCAN_MODEL: not generated)")
+    if cfg["bssid"] is not None and bssid != cfg["bssid"]:
+        raise ValueError("beacon not matching the scan's BSSID filter (SCAN_MODEL: not generated)")
     if any(e["bssid"] == bssid for e in chain.scan["aps"]):
         raise ValueError("one entry per BSSID per scan (SCAN_MODEL)")
-    ssid = next((bytes(b) for i, b in ies if i == 0), b"")[:32]
+    if chain.alloc_fail:
+        return
     word = lambda a, n=4: int.from_bytes(bytes(chain.mu.mem_read(a, n)), "little")
     ps_type = word(chain.img.symbols["g_mesh_init_ps_type"])
-    e = {"bssid": bssid, "ssid": ssid, "primary": chain.scan["channel"], "second": 0, "rssi": rssi & 0xFF,
+    e = {"bssid": bssid, "ssid": ssid[:32], "primary": channel, "second": 0, "rssi": rssi & 0xFF,
          "authmode": 0, "ie52": None, "ie56": None}
     if params[84] and (bool(params[108]) == bool(ps_type)):
         if params[84] + 62 > buf + flen or (params[104] and params[104] + 13 > buf + flen):
@@ -803,7 +995,11 @@ def scan_entry(chain, buf, flen, bssid, ies, params, rssi):
         e["ie52"] = bytes(chain.mu.mem_read(params[84], 62))
         if params[104]:
             e["ie56"] = bytes(chain.mu.mem_read(params[104], 13))
-    chain.scan["aps"].append(e)
+    signed = lambda v: v - 256 if v > 127 else v
+    aps = chain.scan["aps"]
+    pos = next((i for i, x in enumerate(aps) if signed(x["rssi"]) < signed(e["rssi"])), len(aps))
+    aps.insert(pos, e)
+    chain.scan["scannum"] += 1
     chain.models["scan_list"] += 1
 
 
@@ -851,11 +1047,12 @@ def _key(chain, e):
 
 
 def g_get_ap_num(chain, a):
+    if not a[0]:
+        return 258                                  # +0x20..0x24
     err = _wifi_err(chain)
     if err:
         return err
-    if a[0]:
-        chain.mu.mem_write(a[0], len(chain.scan["aps"]).to_bytes(2, "little"))
+    chain.mu.mem_write(a[0], (chain.scan["scannum"] & 0xFFFF).to_bytes(2, "little"))   # scan_get_apnum: scannum
     return 0
 
 
@@ -878,17 +1075,23 @@ def g_get_cur_ap_record(chain, a):
         return err
     if not chain.scan["aps"]:
         return 0xFFFFFFFF
-    e = chain.scan["aps"].pop(0)
+    e = chain.scan["aps"].pop(0)                    # frees the entry; scannum is not decremented
     _fill(chain, a[0], e, a[1], a[2])
     return 0
 
 
 def g_sort_ap_records(chain, a):
-    aps = chain.scan["aps"]
-    if not aps:
+    n = chain.scan["scannum"]
+    if not n:
         return 0
+    aps = chain.scan["aps"]
+    if n != len(aps):
+        # the array is sized by scannum and filled from the list; a mismatch path is not modelled
+        chain.fault = "unmodelled: esp_wifi_scan_sort_ap_records with scannum != list length"
+        chain.mu.emu_stop()
+        return None
     if chain.alloc_fail:
-        return 257
+        return 257                                  # the old array is kept
     arr = []
     for e in aps:                      # insertion sort, descending by key, stable
         k = _key(chain, e)
@@ -912,7 +1115,7 @@ def g_sort_get_cur_ap_record(chain, a):
     chain.scan["cursor"] += 1
     if chain.scan["cursor"] >= len(arr):
         chain.scan.update(sorted=None, cursor=0)
-    return 1    # the OSI mutex_unlock result (esp_adapter.c: xSemaphoreGiveRecursive -> pdTRUE)
+    return 0                                       # +0x15a..0x166: unlock, then li a0,0
 
 
 def g_sort_get_cur_ap_info(chain, a):
@@ -921,6 +1124,7 @@ def g_sort_get_cur_ap_info(chain, a):
         return err
     if not a[1]:
         return 258
+    chain.mu.mem_write(a[1], bytes(4))              # +0x44: *out = 0 before either -1 path
     arr = chain.scan["sorted"]
     if not arr:
         return 0xFFFFFFFF
@@ -928,11 +1132,26 @@ def g_sort_get_cur_ap_info(chain, a):
     return 0
 
 
+def read_scan_config(chain, p):
+    """wifi_scan_config_t (esp_wifi_types_generic.h): ssid* @0, bssid* @4, channel @8, show_hidden @9,
+    channel_bitmap.ghz_2_channels @32. NULL: the defaults (all channels, no filter)."""
+    if not p:
+        return {"ssid": None, "bssid": None, "channel": 0, "show_hidden": False, "bitmap": 0}
+    word = lambda a, n=4: int.from_bytes(bytes(chain.mu.mem_read(a, n)), "little")
+    sp, bp = word(p), word(p + 4)
+    ssid = bytes(chain.mu.mem_read(sp, 33)).split(b"\0")[0] if sp else None
+    return {"ssid": ssid, "bssid": bytes(chain.mu.mem_read(bp, 6)) if bp else None, "channel": word(p + 8, 1),
+            "show_hidden": bool(word(p + 9, 1)), "bitmap": word(p + 32, 2)}
+
+
 def g_scan_start(chain, a):
     err = _wifi_err(chain)
     if err:
         return err
-    chain.scan.update(active=True, aps=[], sorted=None, cursor=0)
+    sc = chain.scan
+    sc.update(active=True, aps=[], scannum=0, config=read_scan_config(chain, a[0]),
+              scan_id=sc["starts"] % 128)
+    sc["starts"] += 1
     return 0
 
 
@@ -969,8 +1188,182 @@ MODELS.update({
                                    "same handler for the same event again overwrites its argument and keeps its "
                                    "position; dispatch is the event step", g_event_register),
     "esp_event_handler_unregister": ("ESP-IDF esp_event.h: unregister (base, id, handler)", g_event_unregister),
+    "wifi_mesh_event_post": ("EVENT_LOOP_MODEL: libnet80211 wifi_mesh_event_post = OSI _event_post(WIFI_MESH_EVENT, id, "
+                             "data, len, portMAX_DELAY)", lambda h, a: g_mesh_event_post(h, a)),
 })
 EVENT_TASK_PRIO = 20   # esp_task.h ESP_TASKD_EVENT_PRIO = configMAX_PRIORITIES (25) - 5; default_event_loop.c
+EVENT_QUEUE_SIZE = 32  # esp_system Kconfig ESP_SYSTEM_EVENT_QUEUE_SIZE default 32 (default_event_loop.c .queue_size)
+ESP_ERR_TIMEOUT = 0x107
+EVENT_LOOP_MODEL = (
+    "The default event loop (ESP-IDF esp_event, default_event_loop.c): a bounded queue of EVENT_QUEUE_SIZE posts, each "
+    "holding a copy of its data; esp_event_post with room queues and returns ESP_OK; with the queue full it returns "
+    "ESP_ERR_TIMEOUT after a zero timeout and otherwise blocks the poster until the loop takes an event (OSI _event_post "
+    "= esp_adapter esp_event_post_wrapper, portMAX_DELAY for OSI_FUNCS_TIME_BLOCKING). The loop task (EVENT_TASK_PRIO) "
+    "takes events in post order and runs every handler registered for (base, id) or (base, ESP_EVENT_ANY_ID), in "
+    "registration order. libnet80211 wifi_mesh_event_post(id, data, len) posts (WIFI_MESH_EVENT, id) with "
+    "portMAX_DELAY.")
+
+
+def post_event(chain, base, eid, data, size, timeout):
+    """esp_event_post on the default loop (EVENT_LOOP_MODEL), called from a hook inside the running task."""
+    item = (base, eid & 0xFFFFFFFF, bytes(chain.mu.mem_read(data, size)) if data and size else b"")
+    chain.models["event_loop"] += 1
+    if len(chain.evq) < EVENT_QUEUE_SIZE:
+        chain.evq.append(item)
+        ev = chain.event_task
+        if ev.state == "blocked" and ev.waiting is None:
+            chain.sched.make_ready(ev)
+            if chain.sched.preempts(ev, chain.running):
+                return chain._yield_to(0)
+        return chain.set_a0(0)
+    if timeout == 0:
+        return chain.set_a0(ESP_ERR_TIMEOUT)
+    return chain._block(("evq", None, item), timeout, timeout_result=ESP_ERR_TIMEOUT)
+
+
+WIFI_STATE_MODEL = (
+    "Wi-Fi interface state and its events (libnet80211). Initial state: initialised and started in STA mode, the "
+    "order of ESP-IDF's mesh examples (esp_wifi_init, esp_wifi_start, then the mesh calls); a model choice. "
+    "esp_wifi_set_mode -> wifi_set_mode_process: an invalid mode is 258; the same mode changes nothing; when started "
+    "(g_ic+489 == 2), wifi_stop_old_mode cancels any scan (scan_cancel) and stops the interfaces the new mode drops, "
+    "STA (_do_wifi_stop(1): STA_STOP) before AP (_do_wifi_stop(2): AP_STOP), then the interfaces it adds start, "
+    "STA (_do_wifi_start(1): STA_START) before AP (_do_wifi_start(2): AP_START); not started, only the mode is "
+    "recorded. A mode change during an active scan ends the chain as unmodelled until scan_cancel's posts are "
+    "checked. The events go on the default loop (EVENT_LOOP_MODEL) with no data.")
+WIFI_EVENT_IDS = {"STA_START": 2, "STA_STOP": 3, "AP_START": 12, "AP_STOP": 13}
+
+
+def _post_wifi_event(chain, name):
+    base = int.from_bytes(bytes(chain.mu.mem_read(chain.img.symbols["WIFI_EVENT"], 4)), "little")
+    if len(chain.evq) >= EVENT_QUEUE_SIZE:
+        chain.fault = f"unmodelled: {name} posted on a full event queue from a model"
+        chain.mu.emu_stop()
+        return False
+    chain.evq.append((base, WIFI_EVENT_IDS[name], b""))
+    ev = chain.event_task
+    if ev.state == "blocked" and ev.waiting is None:
+        chain.sched.make_ready(ev)
+    chain.events.append(("wifi_event", name))
+    return True
+
+
+def g_set_mode(chain, a):
+    st = chain.wifi_state
+    chain.events.append(("set_mode", a[0] & 0xFF, st["mode"], chain.img.where(chain._ra())))
+    if not st["inited"]:
+        return 0x3001
+    new = a[0] & 0xFF
+    if new > 3:
+        return 258
+    old = st["mode"]
+    if new == old:
+        return 0
+    if st["started"]:
+        if chain.scan["active"]:
+            chain.fault = "unmodelled: Wi-Fi mode change during an active scan (scan_cancel)"
+            chain.mu.emu_stop()
+            return None
+        for bit, name in ((1, "STA_STOP"), (2, "AP_STOP")):
+            if (old & bit) and not (new & bit):
+                _post_wifi_event(chain, name)
+        for bit, name in ((1, "STA_START"), (2, "AP_START")):
+            if (new & bit) and not (old & bit):
+                _post_wifi_event(chain, name)
+    st["mode"] = new
+    return 0
+
+
+MODELS["esp_wifi_set_mode"] = (WIFI_STATE_MODEL, g_set_mode)
+
+
+def wifi_init(chain):
+    """App step: esp_wifi_init (public API). It creates the Wi-Fi global lock (DATA_MODELS)."""
+    st = chain.wifi_state
+    if st["inited"]:
+        return 0
+    st["inited"] = True
+    if "g_wifi_global_lock" in chain.img.symbols:
+        h = chain.new_handle()
+        chain.sems[h] = {"max": 1, "count": 1, "mutex": True, "owner": None, "recursive": True, "depth": 0}
+        chain.mu.mem_write(chain.img.symbols["g_wifi_global_lock"], h.to_bytes(4, "little"))
+        chain.models["g_wifi_global_lock"] += 1
+    return 0
+
+
+def wifi_start(chain):
+    """App step: esp_wifi_start (public API) -> _do_wifi_start: STA_START for the STA bit, then AP_START
+    for the AP bit (WIFI_STATE_MODEL). Not initialised: 0x3001."""
+    st = chain.wifi_state
+    if not st["inited"]:
+        return 0x3001
+    if st["started"]:
+        return 0
+    st["started"] = True
+    for bit, name in ((1, "STA_START"), (2, "AP_START")):
+        if st["mode"] & bit:
+            _post_wifi_event(chain, name)
+    return 0
+
+
+def wifi_stop(chain):
+    """App step: esp_wifi_stop (public API) -> _do_wifi_stop: STA_STOP, then AP_STOP. A connected
+    station's STA_DISCONNECTED (wifi_station_stop) is not modelled yet: with a connection it is unmodelled."""
+    st = chain.wifi_state
+    if not st["inited"]:
+        return 0x3001
+    if not st["started"]:
+        return 0
+    if chain.scan["active"]:
+        chain.fault = "unmodelled: esp_wifi_stop during an active scan"
+        return None
+    st["started"] = False
+    for bit, name in ((1, "STA_STOP"), (2, "AP_STOP")):
+        if st["mode"] & bit:
+            _post_wifi_event(chain, name)
+    return 0
+
+
+AP_STA_MODEL = (
+    "A peer station joining or leaving the AP interface (peer-initiated, so in domain while the AP is up: Wi-Fi "
+    "started with the AP bit in its mode). libnet80211 posts WIFI_EVENT_AP_STACONNECTED (14) from cnx_node_join / "
+    "esp_wifi_wpa_ptk_init_done_internal and AP_STADISCONNECTED (15) from cnx_node_leave and the AP mgmt paths, with "
+    "wifi_event_ap_staconnected_t {mac[6], aid, is_mesh_child} (8 bytes) and wifi_event_ap_stadisconnected_t {.., "
+    "uint16 reason} (10 bytes) (esp_wifi_types_generic.h). MAC: free (received). aid, is_mesh_child and the reason "
+    "come from net80211 node state (association, the station's mesh IE, the leave path); until those are modelled "
+    "they are step inputs flagged as unmodelled-state choices, and no chain resting on them is stored (P4).")
+
+
+def ap_sta_event(chain, connected, mac, aid, is_mesh_child, reason=0):
+    """Post AP_STACONNECTED / AP_STADISCONNECTED (AP_STA_MODEL) from the Wi-Fi task. Refused (ValueError)
+    unless the AP interface is up."""
+    import struct
+    st = chain.wifi_state
+    if not (st["started"] and st["mode"] & 2):
+        raise ValueError("AP_STA event while the AP interface is down")
+    data = bytes(mac) + bytes([aid & 0xFF, 1 if is_mesh_child else 0]) + (b"" if connected else struct.pack("<H", reason))
+    base = int.from_bytes(bytes(chain.mu.mem_read(chain.img.symbols["WIFI_EVENT"], 4)), "little")
+    if len(chain.evq) >= EVENT_QUEUE_SIZE:
+        chain.fault = "unmodelled: AP_STA event posted on a full event queue from a model"
+        return "fault"
+    chain.evq.append((base, 14 if connected else 15, data))
+    chain.models["ap_sta_event"] += 1
+    chain.models["unmodelled-state choice: aid/is_mesh_child/reason"] += 1
+    if chain.event_task.state == "blocked" and chain.event_task.waiting is None:
+        chain.sched.make_ready(chain.event_task)
+    return chain.quiesce()
+
+
+def g_mesh_event_post(chain, a):
+    base = int.from_bytes(bytes(chain.mu.mem_read(chain.img.symbols["WIFI_MESH_EVENT"], 4)), "little")
+    post_event(chain, base, a[0], a[1], a[2], PORT_MAX_DELAY)
+    return None   # post_event set a0 (or switched tasks)
+
+
+def scan_done_data(chain, status):
+    """wifi_event_sta_scan_done_t as scan_done posts it (+0x24a..0x266): {u32 status, u8 number = scannum,
+    u8 scan_id = this scan's id} (review 41)."""
+    import struct
+    return struct.pack("<IBB", status, chain.scan["scannum"] & 0xFF, chain.scan["scan_id"] & 0xFF)
 
 
 def scan_done(chain, status=0):
@@ -984,13 +1377,18 @@ def scan_done(chain, status=0):
     chain.models["scan_done_event"] += 1
     base = int.from_bytes(bytes(chain.mu.mem_read(chain.img.symbols["WIFI_EVENT"], 4)), "little")
     data = chain.alloc(8)
-    chain.mu.mem_write(data, struct.pack("<IBB", status, len(chain.scan["aps"]) & 0xFF, 0))
-    ran = []
-    for h in chain.handlers:
-        if h["base"] == base and h["id"] in (1, 0xFFFFFFFF):
-            r, outcome = chain.call(h["handler"], (h["arg"], base, 1, data), caller=chain.event_task)
-            ran.append((chain.img.where(h["handler"]), outcome))
-    return ran
+    chain.mu.mem_write(data, scan_done_data(chain, status))
+    # net80211 posts it from its own task (the Wi-Fi task): a post on the default loop. This post is
+    # made from outside emulation and so bypasses the queue bound; until it is routed through a
+    # Wi-Fi-task post, it is allowed only on an empty queue (coordinator 2026-12-19), else unmodelled.
+    if chain.evq:
+        chain.fault = f"unmodelled: scan_done posted with {len(chain.evq)} event(s) queued (bound bypass)"
+        return [], "fault"
+    n0 = len(chain.events)
+    chain.evq.append((base, 1, bytes(chain.mu.mem_read(data, 8))))
+    chain.sched.make_ready(chain.event_task) if chain.event_task.state == "blocked" else None
+    outcome = chain.quiesce()
+    return [e for e in chain.events[n0:] if e[0] == "event"], outcome
 
 
 def mesh_cfg(chain):
@@ -1020,7 +1418,9 @@ def smoke(work):
             break
     out["quiesce"] = c.quiesce()
     # a plain beacon from another device: an SSID IE, a non-mesh vendor IE and an Espressif type-7 IE
-    out["beacon"] = beacon(c, bytes([0x02, 0, 0, 0, 0, 0x01]), [(0, b"other"), (221, bytes([0x00, 0x50, 0xF2, 0x02, 0, 1])),
+    # a plain beacon that passes retail's drop gates: an SSID, Supported Rates, and an Espressif type-7 vendor IE
+    # (which reaches check_vnd_ie: g_ic+680, LR mode, is 0)
+    out["beacon"] = beacon(c, bytes([0x02, 0, 0, 0, 0, 0x01]), [(0, b"other"), (1, bytes([0x82, 0x84, 0x8B, 0x96])),
                                                                 (221, bytes([0x18, 0xFE, 0x34, 0x07, 1, 2, 3, 4]))], -60)
     out["fault_after_beacon"] = c.fault
     out["quiesce_after_beacon"] = c.quiesce()
@@ -1036,6 +1436,60 @@ def smoke(work):
     out["unresolved_data"] = [d for d in img.data if d not in img.data_init and d != "g_osi_funcs_p"]
     # outside data libmesh names whose initial value holds a pointer (a relocation): each needs a model
     out["relocated_data"] = sorted(d for d in img.data if d in img.data_relocated)
+    out["guards"] = sorted(c.guards)
+    # the guard in action: a read through g_wifi_nvs's guard pointer ends as unmodelled, not as NULL
+    probe = Chain(img)
+    if "g_wifi_nvs" in probe.guards:
+        stub = probe.alloc(8)
+        # lw a0,0(a0); ret  -- a two-instruction reader, called with g_wifi_nvs's value
+        probe.mu.mem_write(stub, (0x00052503).to_bytes(4, "little") + (0x00008067).to_bytes(4, "little"))
+        nvs = int.from_bytes(bytes(probe.mu.mem_read(img.symbols["g_wifi_nvs"], 4)), "little")
+        probe.call(stub, (nvs,))
+        out["guard_probe"] = probe.fault
+    # the event loop's bound: a 33rd portMAX_DELAY post blocks the poster until the loop takes an event
+    q = Chain(img)
+    q.evq = [(0x1234, 7, b"")] * EVENT_QUEUE_SIZE          # a full queue of events nobody handles
+    q.sched.make_ready(q.event_task)
+    slot = int.from_bytes(bytes(q.mu.mem_read(img.symbols["g_osi_table"] + 4 * img.slots.index("_event_post"), 4)), "little")
+    code = q.alloc(24)       # addi sp,-16; sw ra,12(sp); jalr t0; lw ra,12(sp); addi sp,16; ret
+    for k, w in enumerate((0xFF010113, 0x00112623, 0x000280E7, 0x00C12083, 0x01010113, 0x00008067)):
+        q.mu.mem_write(code + 4 * k, w.to_bytes(4, "little"))
+    from unicorn.riscv_const import UC_RISCV_REG_T0
+    q.mu.reg_write(UC_RISCV_REG_T0, slot)
+    # posted from the Wi-Fi task (23), which outranks the loop task (20): it finds the queue full
+    r, outcome = q.call(code, (0x1234, 7, 0, 0, PORT_MAX_DELAY), caller=q.wifi)
+    # the scan_done bypass guard: a non-empty queue ends the chain as unmodelled
+    g = Chain(img)
+    g.scan["active"] = True
+    g.evq = [(0x1234, 7, b"")]
+    out["scan_done_guard"] = (scan_done(g)[1], g.fault)
+    # another legal order: esp_mesh_init and set_config before esp_wifi_start (Wi-Fi inited, not started)
+    alt = Chain(img, wifi={"inited": True, "started": False, "mode": 0})
+    alt_out = {}
+    for fn, args in (("esp_mesh_init", ()), ("esp_mesh_set_config", (mesh_cfg(alt),)), ("esp_mesh_start", ())):
+        r, outcome = alt.call(fn, args)
+        alt_out[fn] = (r, outcome, alt.fault)
+        if alt.fault:
+            break
+    alt_out["wifi_start"] = wifi_start(alt)
+    alt_out["quiesce"] = alt.quiesce()
+    alt_out["fault"] = alt.fault
+    out["alt_order"] = alt_out
+    # AP_STA events: after start libmesh has dropped the AP (mode STA), so a station join is refused there;
+    # in a state with the AP up and libmesh's handler registered it is dispatched to libmesh
+    try:
+        ap_sta_event(c, True, bytes([2, 0, 0, 0, 0, 9]), 1, True)
+        out["ap_sta_after_start"] = "accepted"
+    except ValueError as e:
+        out["ap_sta_after_start"] = str(e)
+    ap = Chain(img, wifi={"inited": True, "started": True, "mode": 3})
+    ap.handlers.append({"base": int.from_bytes(bytes(ap.mu.mem_read(img.symbols["WIFI_EVENT"], 4)), "little"),
+                        "id": 0xFFFFFFFF, "handler": img.symbols["mesh_wifi_event_cb"], "arg": 0})
+    n0 = len(ap.events)
+    out["ap_sta_up"] = (ap_sta_event(ap, True, bytes([2, 0, 0, 0, 0, 9]), 1, True), ap.fault,
+                        [e for e in ap.events[n0:] if e[0] == "event"])
+    out["queue_probe"] = {"result": r, "outcome": outcome, "blocked": any(e[:3] == ("block", "wifi", "evq") for e in q.events),
+                          "left": len(q.evq), "fault": q.fault}
     word = lambda sym, n=4: int.from_bytes(bytes(c.mu.mem_read(img.symbols[sym], n)), "little")
     out["globals"] = {"g_mesh_is_started": word("g_mesh_is_started", 1), "g_mesh_is_root": word("g_mesh_is_root", 1),
                       "esp_mesh_appie_set": bool(word("esp_mesh_appie")), "g_log_level": word("g_log_level")}

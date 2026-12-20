@@ -20,7 +20,11 @@
   "esp_wifi_scan_get_cur_ap_record": "GETTER_MODELS",
   "esp_wifi_scan_sort_ap_records": "GETTER_MODELS",
   "esp_wifi_scan_sort_get_cur_ap_record": "GETTER_MODELS",
-  "esp_wifi_scan_sort_get_cur_ap_info": "GETTER_MODELS"
+  "esp_wifi_scan_sort_get_cur_ap_info": "GETTER_MODELS",
+  "event_loop": "EVENT_LOOP_MODEL (mesh-chain-p3 review package)",
+  "esp_wifi_set_mode": "WIFI_STATE_MODEL (mesh-chain-p3 review package)",
+  "ap_sta_event": "AP_STA_MODEL (mesh-chain-p3 review package)",
+  "unmodelled-state choice: aid/is_mesh_child/reason": "AP_STA_MODEL: blocks storing any chain that uses it"
  },
  "chains": {
   "smoke (tools/test_mesh_chain.py Smoke: init, set_config, start, quiesce, a plain beacon during the scan, scan done)": [
@@ -32,6 +36,7 @@
    "esp_wifi_scan_get_cur_ap_info",
    "esp_wifi_scan_get_cur_ap_record",
    "esp_wifi_scan_start",
+   "esp_wifi_set_mode",
    "esp_wifi_vnd_mesh_init",
    "event bases",
    "g_log_level",

@@ -34,6 +34,17 @@ def task(name, prio):
     return mesh_chain.Task(0, name, None, 0, prio, 0)
 
 
+class InitialWifiState(unittest.TestCase):
+    def test_only_legal_public_api_orders_are_accepted(self):
+        legal = [{"inited": False, "started": False, "mode": 0}] + \
+                [{"inited": True, "started": False, "mode": m} for m in range(4)] + \
+                [{"inited": True, "started": True, "mode": m} for m in (1, 2, 3)]
+        illegal = [{"inited": False, "started": True, "mode": 1}, {"inited": False, "started": False, "mode": 3},
+                   {"inited": True, "started": True, "mode": 0}]
+        self.assertTrue(all(mesh_chain.Chain.legal_wifi_state(w) for w in legal))
+        self.assertFalse(any(mesh_chain.Chain.legal_wifi_state(w) for w in illegal))
+
+
 class FifoOnly(mesh_chain.Scheduler):
     """The wrong rule: ready order alone, ignoring priority."""
 
@@ -126,7 +137,9 @@ class Smoke(unittest.TestCase):
                                                    "g_wifi_global_lock", "g_log_level", "esp_wifi_vnd_mesh_init",
                                                    "beacon_rx", "event bases", "esp_event_handler_register",
                                                    "esp_wifi_scan_start", "scan_list", "scan_done_event",
-                                                   "esp_wifi_scan_get_cur_ap_info", "esp_wifi_scan_get_cur_ap_record"})
+                                                   "esp_wifi_scan_get_cur_ap_info", "esp_wifi_scan_get_cur_ap_record",
+                                                   "esp_wifi_set_mode", "event_loop"} - {"event_loop"} | (
+                             {"event_loop"} & set(self.out["models"])))
 
     def test_scan_done_reaches_libmesh_once_through_its_registered_handler(self):
         # MNWK's esp_wifi_scan_start made the scan active; the beacon added one AP; WIFI_EVENT and
@@ -136,7 +149,9 @@ class Smoke(unittest.TestCase):
         bases = {h[0] for h in self.out["handlers"]}
         self.assertEqual(len(bases), 2)
         self.assertNotIn(0, bases)
-        self.assertEqual(self.out["scan_done"], [["mesh_wifi_event_cb+0x0", "app"]])
+        events, outcome = self.out["scan_done"]
+        self.assertEqual([(e[0], e[2], e[3]) for e in events][:1], [("event", 1, 1)])   # SCAN_DONE, one handler
+        self.assertEqual(outcome, "idle")
         self.assertIsNone(self.out["fault_after_scan_done"])
         self.assertEqual(self.out["quiesce_after_scan_done"], "idle")
         self.assertGreaterEqual(self.out["outside_calls"].get("esp_wifi_scan_get_cur_ap_record", 0), 1)
@@ -145,6 +160,52 @@ class Smoke(unittest.TestCase):
         # raw bytes of a pointer-valued initializer read as 0; each such object needs a model:
         # WIFI_MESH_EVENT (event base, modelled); g_wifi_nvs (open item, not yet dereferenced)
         self.assertEqual(self.out["relocated_data"], ["WIFI_MESH_EVENT", "g_wifi_nvs"])
+
+    def test_mode_changes_post_interface_events(self):
+        # WIFI_STATE_MODEL: started in STA; esp_mesh_init sets APSTA (AP_START, before libmesh registers its
+        # handler: no handler runs); set_config sets APSTA again (nothing); MNWK's
+        # mesh_process_parent_organized sets STA (AP_STOP, which libmesh's handler receives)
+        seq = [e for e in self.out["events"] if e[0] in ("set_mode", "wifi_event", "event")]
+        self.assertEqual([e[:3] for e in seq[:6]],
+                         [["set_mode", 3, 1], ["wifi_event", "AP_START"], ["event", seq[2][1], 12],
+                          ["set_mode", 3, 3], ["set_mode", 1, 3], ["wifi_event", "AP_STOP"]])
+        self.assertEqual(seq[2][3], 0)     # AP_START: no handler registered yet
+        self.assertEqual(seq[6][2:], [13, 1])
+
+    def test_mesh_before_wifi_start_is_a_legal_order(self):
+        # the initial Wi-Fi state is a step choice (coordinator 2026-12-19): here Wi-Fi is inited but not
+        # started; libmesh's esp_wifi_vnd_mesh_init call gets 0x3002, esp_mesh_start still returns ESP_OK,
+        # and esp_wifi_start afterwards runs cleanly
+        a = self.out["alt_order"]
+        for fn in ("esp_mesh_init", "esp_mesh_set_config", "esp_mesh_start"):
+            self.assertEqual(a[fn], [0, "app", None], fn)
+        self.assertEqual((a["wifi_start"], a["quiesce"], a["fault"]), (0, "idle", None))
+
+    def test_ap_station_events_need_the_ap_up(self):
+        # AP_STA_MODEL: after start libmesh has set STA (the AP is down), so a station join is refused;
+        # with the AP up (a constructed state: mechanism only) it is posted and dispatched to libmesh
+        self.assertEqual(self.out["ap_sta_after_start"], "AP_STA event while the AP interface is down")
+        outcome, fault, events = self.out["ap_sta_up"]
+        self.assertEqual((outcome, fault), ("idle", None))
+        self.assertEqual([e[2:] for e in events], [[14, 1]])
+
+    def test_event_loop_is_bounded_and_blocks_the_poster(self):
+        # CONFIG_ESP_SYSTEM_EVENT_QUEUE_SIZE (32): a portMAX_DELAY post to a full queue blocks the poster;
+        # the loop task drains it, the poster (the Wi-Fi task, above the loop) resumes, and the post returns ESP_OK
+        q = self.out["queue_probe"]
+        self.assertTrue(q["blocked"])
+        self.assertEqual((q["result"], q["outcome"], q["left"], q["fault"]), (0, "app", 0, None))
+
+    def test_scan_done_bypass_requires_an_empty_queue(self):
+        outcome, fault = self.out["scan_done_guard"]
+        self.assertEqual(outcome, "fault")
+        self.assertTrue(fault.startswith("unmodelled: scan_done posted with 1 event(s) queued"), fault)
+
+    def test_unmodelled_pointer_data_is_guarded(self):
+        # g_wifi_nvs has no model yet: it points into an unmapped guard window, and a dereference ends
+        # the chain as unmodelled (coordinator 2026-12-19) instead of reading through NULL
+        self.assertEqual(self.out["guards"], ["g_wifi_nvs"])
+        self.assertTrue(self.out["guard_probe"].startswith("unmodelled: g_wifi_nvs dereferenced"), self.out["guard_probe"])
 
     def test_plain_beacon_reaches_parse_beacon_without_classification(self):
         # mesh on (set by the real ieee80211_mesh_quick_init); no IE is a mesh IE, so no field is

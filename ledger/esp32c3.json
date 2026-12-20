@@ -50498,16 +50498,19 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 50: retired whole mesh_utilities.o(wifi_event_id2str) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wifi_event_id2str.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wifi_event_id2str.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-19 review-41 audit: evidence_strength partial -> strong: the only one-way site (+0x6) is infeasible, reviewed (tools/infeasible_sites.json, evidence/c3-snowball-08/infeasible-review-41).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "0/1",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_event_id2str.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x6"
+      ]
     },
     "nwk_event_id2str": {
       "archive": "libmesh.a",
