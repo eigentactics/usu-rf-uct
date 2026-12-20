@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# argchain.py over ieee80211_output.o (libnet80211.a sha256 ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290); psABI default
+esp_wifi_mesh_tx: end 0x94, indirect jumps True, jump-table targets 7
+  reach 0x22 a0: CALL@0x18
+  reach 0x28 a0: CALL@0x18
+  reach 0x4c a5: DEF@0x48 add a5,a5,a0
+  preds 0x26 (addi a5,a5,1): 0x22 blt a4,a0,3c <.L826>
+  preds 0x44 (lui a5,0xffffd): 0x28 blt a5,a0,44 <.L828>
+ieee80211_add_extcap: end 0xf6, indirect jumps False, jump-table targets 0
+  reach 0x1a a1: ENTRY
+  preds 0x1a (bnez a1,44 <.L308>): 0x16 sb zero,14(sp)
+ieee80211_getcapinfo: end 0x94, indirect jumps False, jump-table targets 0
+  reach 0x0 a0: ENTRY
+  preds 0x0 (beqz a0,6 <.L438>): none (function entry)
+ieee80211_alloc_proberesp: end 0x360, indirect jumps False, jump-table targets 0
+  reach 0x260 a1: DEF@0x25e mv a1,s2 <- DEF@0x2a mv s2,a0 <- ENTRY
+  reach 0x18e a0: DEF@0x180 mv a0,s2 <- DEF@0x2a mv s2,a0 <- ENTRY
+  preds 0x26 (lw s3,0(a0)): 0x24 beqz a0,30 <.L903>
+  preds 0x2a (mv s2,a0): 0x26 lw s3,0(a0)
+ieee80211_assoc_req_construct: end 0x540, indirect jumps False, jump-table targets 0
+  reach 0x446 a1: DEF@0x442 mv a1,s2 <- DEF@0x2a mv s2,a0 <- ENTRY
+  reach 0xa0 a0: DEF@0x9e mv a0,s2 <- DEF@0x2a mv s2,a0 <- ENTRY
+  preds 0x26 (lw s3,0(a0)): 0x24 beqz a0,30 <.L472>
+  preds 0x2a (mv s2,a0): 0x26 lw s3,0(a0)
+ieee80211_assoc_resp_construct: end 0x386, indirect jumps False, jump-table targets 0
+  reach 0x242 a1: DEF@0x240 mv a1,s0 <- DEF@0x16 mv s0,a0 <- ENTRY
+  reach 0x160 a0: DEF@0x15e mv a0,s0 <- DEF@0x16 mv s0,a0 <- ENTRY
+  preds 0x14 (lw s1,0(a0)): 0x12 beqz a0,1a <.L603>
+  preds 0x16 (mv s0,a0): 0x14 lw s1,0(a0)
+ieee80211_beacon_construct: end 0x2ec, indirect jumps False, jump-table targets 0
+  reach 0x1f0 a1: DEF@0x1ee mv a1,s7 <- DEF@0x2c mv s7,a3 <- ENTRY
+  reach 0x64 a0: DEF@0x4e mv a0,s7 <- DEF@0x2c mv s7,a3 <- ENTRY
+  preds 0x0 (addi sp,sp,-64): none (function entry)
+ieee80211_beacon_alloc: end 0x282, indirect jumps False, jump-table targets 0
+  reach 0x1b8 a3: DEF@0x1b4 mv a3,s2 <- DEF@0x28 mv s2,a0 <- ENTRY
+  preds 0x24 (lw s4,0(a0)): 0x22 beqz a0,2e <.L1413>
+  preds 0x28 (mv s2,a0): 0x24 lw s4,0(a0)
