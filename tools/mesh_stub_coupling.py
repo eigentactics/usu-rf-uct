@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """libmesh domain screen (i), input 3 (coordinator 2026-12-19):
-    python3 tools/mesh_stub_coupling.py FLAT_MEMBER_DIR oracle/rv32/w5x_stub_callers.json OUT.json
+    python3 tools/mesh_stub_coupling.py FLAT_MEMBER_DIR oracle/rv32/w5x_stub_callers.json OUT.json [--args-only]
 (FLAT_MEMBER_DIR: every member of the pinned Wi-Fi and PHY archives, extracted with ar x.)
 Twin rules: (1) coupled callees: the body stores through a value derived from
 an entry argument register (a0..a7) or into a global, or passes an argument-derived value to a
@@ -11,6 +11,9 @@ call that is coupled, external or indirect (transitively), on some path;
 call site): iterator use."""
 import json, re, subprocess, sys, os
 mdir, callers_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
+# --args-only: count only stores through an argument pointer, not stores into globals (the
+# screen (iii) census: does a callee write through the pointer it is passed?)
+ARGS_ONLY = "--args-only" in sys.argv[4:]
 INS = re.compile(r"^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$")
 funcs = {}
 for f in sorted(os.listdir(mdir)):
@@ -46,7 +49,7 @@ def scan(ins):
             gbase.add(o[0]); continue
         if mn in ("sb", "sh", "sw"):
             mm = re.match(r"-?\d+\((\w+)\)", o[-1]) if o else None
-            if mm and (mm.group(1) in arg or mm.group(1) in gbase or glob): store = True
+            if mm and (mm.group(1) in arg or (not ARGS_ONLY and (mm.group(1) in gbase or glob))): store = True
             continue
         if mn in ("jal", "jalr") or len(t) > 3:
             live = {r for r in arg if r.startswith("a")}

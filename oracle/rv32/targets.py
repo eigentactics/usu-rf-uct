@@ -972,7 +972,33 @@ def _w5x_stub_domain(name, arena, family):
         sites = [{k: set(site["a"][k]) for k in regs if site["a"][k] is not None} for site in callsites["sites"]]
         if any(not site for site in sites):  # a site passing only non-constants admits every case
             sites = []
+    # Screen (iii), globals (2026-12-19): each field the body loads from a .bss object at a fixed
+    # arena offset (the family's LAYOUT, by symbol or section) must hold a value some in-domain
+    # writer stores: zero or a constant of a store covering exactly that field
+    # (w5x_global_writers.json, tools/mesh_global_writers.py). Escaping objects, non-constant or
+    # mixed-width writers, initialized data and floating objects are unconstrained. No twins:
+    # writers set fields together, so changing one could make a state no writer produces.
+    gw = json.loads((here / "w5x_global_writers.json").read_text())
+    gfields = []
+    for gid, off, width in gw["loads"].get(name, ()):
+        row = gw["objects"].get(gid)
+        field = (row or {}).get("fields", {}).get(f"{off}:{width}", {})
+        if "values" not in field:
+            continue
+        base = module.LAYOUT.get(row["name"])
+        if base is None:
+            base = next((v for v in module.LAYOUT.values() if row["section"] in v[0]), None)
+        if base is not None:
+            gfields.append((row["name"], off, width, base[1] + off, set(field["values"])))
     twins = []
+
+    def global_bad(memory):
+        for gname, off, width, at, values in gfields:
+            if at + width <= len(memory):
+                v = int.from_bytes(bytes(memory[at:at + width]), "little")
+                if v not in values:
+                    return f"global {gname}+{off} = {v:#x}: no in-domain writer stores it"
+        return None
 
     def admits(real, v, size):
         # "addr": the caller passes a symbol's or stack slot's address there. The case's value must
@@ -1006,9 +1032,10 @@ def _w5x_stub_domain(name, arena, family):
 
     def label(item):
         args, memory = item
-        if (not checked and not sites) or domain_label.reason_of(memory):
+        if (not checked and not sites and not gfields) or domain_label.reason_of(memory):
             return item
         afix = arg_fix(args, len(memory)) if sites else None
+        gbad = global_bad(memory) if gfields else None
         bad = []
         for cb, real in sorted(checked.items()):
             off = module.RET_MAP[cb] - arena
@@ -1023,9 +1050,10 @@ def _w5x_stub_domain(name, arena, family):
                     if isinstance(v, int) and (v & 0xffffffff) not in checked[cb]:
                         bad.append((cb, None, v & 0xffffffff))
                         break
-        if not bad and afix is None:
+        if not bad and afix is None and gbad is None:
             return item
-        if not any(cb in untwinnable for cb, _, _ in bad) and not (afix and afix[2] is None):
+        if gbad is None and not any(cb in untwinnable for cb, _, _ in bad) and not (afix and afix[2] is None) \
+                and (bad or afix):
             mem = bytearray(memory)
             for cb, off, v in bad:
                 if off is not None:
@@ -1037,8 +1065,10 @@ def _w5x_stub_domain(name, arena, family):
         if bad:
             cb, _, v = bad[0]
             return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
-        k, v, _ = afix
-        return args, domain_label.label(memory, f"argument a{k} = {v:#x}: no real call site passes these arguments")
+        if afix:
+            k, v, _ = afix
+            return args, domain_label.label(memory, f"argument a{k} = {v:#x}: no real call site passes these arguments")
+        return args, domain_label.label(memory, gbad)
     label.twins = twins
     return label
 
