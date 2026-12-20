@@ -495,3 +495,19 @@ The rig can build a two-node mesh (the meshscen rounds), so this is a matter of 
 **Round.** `libpp/dl-dl1s-20261219T220334/` is the downlink image (normal build) with the new opt-in `C3_TXOP_SATURATE`. After the 11g association it sends an unpaced AC_VI burst: 2,000 frames, with the TX queue full 101 times. Both images passed (source 1 reconnect retry, not flagged).
 
 **Result.** `hal_mac_fill_hwtxop` and `lmacProcessTxopQComplete` were not entered, so both are now **rig-gap** (`libpp/dispositions.json`). Both act only in a TXOP queue state that no public sequence produced.
+
+## libpp mesh scenario g: pm_is_waked and ppCheckTxQIdle whole (2026-12-19)
+
+**Setup.** Two C3 boards: the board under test is the non-root child, and a second C3 runs stock ESP-IDF as the fixed root with mesh power save. Conditions:
+- channel 1 with no channel switch;
+- both nodes capped at 10 dBm, read back;
+- a random mesh ID and password per round, and no router;
+- both boards' images checked before the round and restored after, with read-back.
+
+The child joins at device duty 100 and then sets 10. With the scenario's non-blocking sends, both images passed in both rounds. Pings were not answered under power save, but the child stayed joined, and the targets do not need data.
+
+**Rounds.**
+- **gnorm** (`libpp/meshg-gnorm-20261219T233130/`; instruments `libpp.a@2/8`): `ppCheckTxQIdle` entered, caller `esp_mesh_pm_tbtt_timeout_process`.
+- **gover** (`libpp/meshg-gover-20261219T233930/`; `C3_ROM_OVERRIDE_ONLY=pm_is_waked`, ROM tables, instruments `libpp.a@5/8`): `pm_is_waked` entered, caller `ppProcessTxQ`.
+
+**Counts.** README counts are now libpp 588 whole / 332 candidate; total 2,687 / 5,631.

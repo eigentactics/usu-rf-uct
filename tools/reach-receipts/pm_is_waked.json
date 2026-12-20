@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "pm_is_waked",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "section": ".wifislprxiram.2",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "e7e69dae2808c129902884670d46798da4898ceea185698de118a2990e9a5a73",
+   "caller": "ppProcessTxQ",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/meshg-gover-20261219T233930",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/meshg-gover-20261219T233930/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

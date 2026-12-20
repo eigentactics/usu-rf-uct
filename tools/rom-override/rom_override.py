@@ -103,7 +103,8 @@ REACHED = {
     "evidence/c3-snowball-08/libpp/ps-a2-20261219T140518/reached.json": "wifi",
     "evidence/c3-snowball-08/libpp/txop-d2-20261219T152303/reached.json": "wifi",
     "evidence/c3-snowball-08/libpp/dl-dl2-20261219T164751/reached.json": "wifi",
-    "evidence/c3-snowball-08/libpp/pm-p1-20261219T190028/reached.json": "wifi",  # snowball 08 libpp p1: modem-sleep broadcast probe, C3_ROM_OVERRIDE_ONLY pm_disable_dream_timer, tables rom, coverage  # snowball 08 libpp DL2: legacy TXOP, downlink stream, busy stop; C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group D2: TXOP/AMPDU/aging/retry workload, C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group A2: power save with MAC/BB power-down, C3_ROM_OVERRIDE_ONLY the 13 class-A bodies, coverage
+    "evidence/c3-snowball-08/libpp/pm-p1-20261219T190028/reached.json": "wifi",
+    "evidence/c3-snowball-08/libpp/meshg-gover-20261219T233930/reached.json": "wifi",  # snowball 08 libpp mesh scenario g (non-root, mesh PS), C3_ROM_OVERRIDE_ONLY pm_is_waked, tables rom, coverage  # snowball 08 libpp p1: modem-sleep broadcast probe, C3_ROM_OVERRIDE_ONLY pm_disable_dream_timer, tables rom, coverage  # snowball 08 libpp DL2: legacy TXOP, downlink stream, busy stop; C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group D2: TXOP/AMPDU/aging/retry workload, C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group A2: power save with MAC/BB power-down, C3_ROM_OVERRIDE_ONLY the 13 class-A bodies, coverage
 }
 # These bodies did execute in the named historical captures, but only because an older override
 # image still selected a C copy that has since been proved non-retail. Preserve that history in the
