@@ -1323,6 +1323,9 @@ These rounds follow the coordinator-approved design. Group C bodies are all link
     7→8; esp_mesh_remove_nonassociated_children (the open item above), mesh_fill_rmv_sub_child and
     esp_mesh_process_redundant_subchildren go from infrastructure_failure to accepted.
   - All 5 carry `strength_hold`: the pools are pinned now, but not yet domain-screened.
+  - The ledger records only these 5. libmesh's `branch_coverage` counts are still unscreened. The
+    other libmesh values a full sync would change (141 coverage raises) wait for the domain screen's
+    per-body report, so each number is shown with its screened/unconstrained split.
 - Tier-2 sample: `mesh_select_is_better_parent` (`case-pool-pins.json`).
   `tools/check-case-pools.sh` passes `--source` to `mesh_cases.py`, as it does to `sc_cases.py`.
 - The 181 holds of the 2026-12-19 claims audit (`claims-audit/`) stay in place. Pinning makes the
