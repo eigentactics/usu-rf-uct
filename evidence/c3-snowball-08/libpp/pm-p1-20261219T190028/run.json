@@ -1,0 +1,23 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "57fa7316c66f1198ba5bdf9e4362e6f8f88669e2338460d0dadc14b530568a59",
+  "retail": "80028fa05f167e9b1e5072abdb6eb87e62ee001a1dd26077faa971252eb6b0ad"
+ },
+ "elf_sha256": "f00949e01c8a5fcd3f4f1414ceab0972010dd1822f877bd13a3cffc82584e816",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card, NetworkManager)",
+  "channel=1 (6 in the home-channel steps)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "C3_PS_BCAST_PROBE (modem sleep; the host sends ARP broadcasts from our AP's own interface, held for the DTIM beacon)",
+  "C3_ROM_OVERRIDE, C3_ROM_OVERRIDE_ONLY = pm_disable_dream_timer, C3_ROM_OVERRIDE_TABLES=rom"
+ ]
+}
