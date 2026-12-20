@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# tools/objscan.py --obj g_wifi_menuconfig --range 76:80 over the 22 members of the pinned C3 Wi-Fi archives
+# (libnet80211, libpp, libespnow, libcore, libmesh, libwapi, libsmartconfig, libcoexist) that name g_wifi_menuconfig;
+# ieee80211_ioctl.o (the defining member) with --alias .LANCHOR7=g_wifi_menuconfig. INDIRECT-JUMP lines omitted.
+libnet80211/ieee80211_ht.o	ARG	ampdu_rx_start.constprop.0[.text.ampdu_rx_start.constprop.0]	0x64	ampdu_rx_stop.constprop.0(a5=nvs+[0])
+libnet80211/ieee80211_ioctl.o	BULK-HIT	wifi_menuconfig_init[.text.wifi_menuconfig_init]	0x1c	memset nvs+0 len 104
+libnet80211/ieee80211_ioctl.o	HIT	wifi_menuconfig_init[.text.wifi_menuconfig_init]	0x1a0	nvs+76 w4
+libnet80211/ieee80211_ioctl.o	ARG	wifi_menuconfig_init[.text.wifi_menuconfig_init]	0x1ee	wifi_log(a5=nvs+[0])
+libnet80211/ieee80211_power.o	ARG	ieee80211_gpsq_init[.text.ieee80211_gpsq_init]	0x3e	wifi_log(a5=nvs+[0])
+libpp/wdev.o	ESCAPE	wdev_data_init[.text.wdev_data_init]	0x6c	nvs ptr [0] stored to memory

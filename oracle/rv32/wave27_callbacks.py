@@ -13,6 +13,8 @@ NULLDATA_FC_TAG = 0x3f30  # arena offset; see ieee80211_send_setup below (ieee80
 NULLDATA_FC_MAGIC = 0x4E554C4C
 ENCAP_HDR_TAG = 0x3f40  # arena offset; see ieee80211_crypto_encap below (ieee80211_encap_esfbuf only)
 ENCAP_HDR_MAGIC = 0x48445231
+AMSDU_MODEL_TAG = 0x3f50  # arena offset; see amsdu_helper_model below (ieee80211_encap_amsdu only)
+AMSDU_MODEL_MAGIC = 0x414D5344
 AUTH_LEN_UNSET = 0x5EED0001  # wpa_cb_3 slot value: auth_construct's wpa_cb_2 stub leaves *len alone
 RET_MAP = {
     "roundup2": RET_SLOT_BASE + 0,
@@ -346,12 +348,65 @@ def stub_asm(selected=None):
     return "\n".join(lines) + "\n"
 
 
+def amsdu_helper_model(name, a0, a1, rd32, rd8):
+    """Return values of the three retail A-MSDU helpers (ieee80211_output.o) as functions of the
+    case state, for ieee80211_encap_amsdu cases that opt in (AMSDU_MODEL_MAGIC at AMSDU_MODEL_TAG).
+
+    Each follows the retail body's arithmetic on the eb fields it reads. The node that
+    ieee80211_search_node returns is not in the case (encap_amsdu never reads it): the model posits
+    the STA BSS node of evidence/c3-snowball-08/libnet80211/strength-out/AMSDU-CASES.md (flags
+    0x2 and 0x80000 set, 0x800 clear, +151 == 0, vap iface 0). States the model does not cover
+    raise, so a case cannot silently rest on a value the retail helper would not return.
+    eb: +4 lldesc (buf at +4), +22 length, +44 txdesc (word 0 bit 14/15, word 1 tid nibble,
+    word 4 bit 19 = interface)."""
+    def buf(eb):
+        return rd32(rd32(eb + 4) + 4)
+
+    def ethertype(eb):
+        b = buf(eb) + (20 if rd32(rd32(eb + 44)) & 0x8000 else 12)
+        return (rd8(b) << 8) | rd8(b + 1)
+
+    def ifx(eb):
+        return (rd32(rd32(eb + 44) + 16) >> 19) & 1
+
+    def tid(eb):
+        return rd32(rd32(eb + 44) + 4) & 15
+
+    def length(eb):
+        return rd32(eb + 20) >> 16
+
+    if name == "ieee80211_amsdu_send_check":
+        if rd32(rd32(a0 + 44)) & 0x4000 or length(a0) + 8 > 1550 or ethertype(a0) == 0x888E:
+            return 0
+        if ifx(a0) != 0 or tid(a0) == 15:
+            raise ValueError("amsdu model: send_check needs the STA interface and a set tid")
+        return 1
+    if name == "ieee80211_amsdu_length_check":
+        return int(((((length(a0) + 8 + 3) & ~3) + a1) & 0xFFFF) < 1551)
+    if name == "ieee80211_amsdu_encap_check":
+        if ifx(a0) != ifx(a1):
+            return 0
+        if ifx(a1) != 0 or ethertype(a1) != 0 or rd8(buf(a1)) & 1:
+            raise ValueError("amsdu model: encap_check covers STA unicast frames with ethertype 0")
+        return int(tid(a0) == 0)  # ieee80211_classify returns tid 0 for them (posited node)
+    raise ValueError(name)
+
+
 def observe(machine, name, arena, cpu, rv):
     a0 = cpu.reg_read(rv.UC_RISCV_REG_A0)
     a1 = cpu.reg_read(rv.UC_RISCV_REG_A1)
     a2 = cpu.reg_read(rv.UC_RISCV_REG_A2)
     a3 = cpu.reg_read(rv.UC_RISCV_REG_A3)
     a4 = cpu.reg_read(rv.UC_RISCV_REG_A4)
+    if (machine.name == "ieee80211_encap_amsdu"
+            and name in ("ieee80211_amsdu_send_check", "ieee80211_amsdu_length_check", "ieee80211_amsdu_encap_check")
+            and int.from_bytes(cpu.mem_read(arena + AMSDU_MODEL_TAG, 4), "little") == AMSDU_MODEL_MAGIC):
+        rd32 = lambda addr: int.from_bytes(cpu.mem_read(addr, 4), "little")
+        rd8 = lambda addr: cpu.mem_read(addr, 1)[0]
+        val = amsdu_helper_model(name, a0, a1, rd32, rd8)
+        cpu.mem_write(RET_MAP[name], val.to_bytes(4, "little"))
+        machine.band_calls.append((name, a0) if name == "ieee80211_amsdu_send_check" else (name, a0, a1))
+        return
     if name == "wifi_log":
         machine.band_calls.append((name, a0, a1, a2))
     elif name == "roundup2":
