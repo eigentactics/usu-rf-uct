@@ -2,10 +2,10 @@
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "archive": "libnet80211.a",
  "date": "2026-12-20",
- "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard",
  "dispositions": {
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
-  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1"
+  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1; or (coordinator 2026-12-20) every ESP-IDF caller is compiled only under a non-default Kconfig option and no archive calls it"
  },
  "dead_roots": {
   "esp_wifi_restart": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
@@ -992,6 +992,70 @@
    ],
    "disposition": "disabled-by-esp-idf",
    "gate": "Referenced only from .data.s_ioctl_table (esp_wifi_internal_ioctl). Its only ESP-IDF caller, get_extended_caps_ie in components/wpa_supplicant/esp_supplicant/src/esp_common.c (WIFI_IOCTL_GET_STA_HT2040_COEX), is compiled only under CONFIG_WNM, which wpa_supplicant/CMakeLists.txt defines only with CONFIG_ESP_WIFI_WNM_SUPPORT; that depends on CONFIG_ESP_WIFI_11KV_SUPPORT (default n).",
+   "rom": false
+  },
+  "esp_wifi_beacon_monitor_configure": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/esp_wifi/src/wifi_init.c:251 in deinit, :523 in init) are compiled only under `#if CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT` (bool with no default, so n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_beacon_offset_configure": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/esp_wifi/src/wifi_init.c:231, :528) are compiled only under `#if CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE` (default n; depends on `CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT`, itself n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_update_light_sleep_default_params": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF uses (components/esp_wifi/src/wifi_init.c:391 call, :393 callback registration) are compiled only under `#if CONFIG_ESP_WIFI_SLP_IRAM_OPT` and `#if CONFIG_PM_ENABLE`; `CONFIG_ESP_WIFI_SLP_IRAM_OPT` defaults to y only if `SOC_WIFI_HE_SUPPORT`, which the C3 lacks, and `CONFIG_PM_ENABLE` defaults to n; no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_update_modem_sleep_default_params": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF caller (components/esp_wifi/src/wifi_init.c:395) is the `#else` branch of `#if CONFIG_PM_ENABLE` inside `#if CONFIG_ESP_WIFI_SLP_IRAM_OPT`, which defaults to y only if `SOC_WIFI_HE_SUPPORT` (not on the C3); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_is_tsf_active": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF uses (components/esp_wifi/src/wifi_init.c:433 skip-light-sleep callback registration, :259 unregistration) are compiled only under `#if CONFIG_FREERTOS_USE_TICKLESS_IDLE` and `#if SOC_WIFI_HW_TSF`; `CONFIG_FREERTOS_USE_TICKLESS_IDLE` (default n; depends on `CONFIG_PM_ENABLE`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_update_light_sleep_wake_ahead_time": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF uses (components/esp_wifi/src/wifi_init.c:442 light-sleep overhead callback registration, :260 unregistration) are compiled only under `#if CONFIG_FREERTOS_USE_TICKLESS_IDLE` and `#if SOC_WIFI_HW_TSF`; `CONFIG_FREERTOS_USE_TICKLESS_IDLE` (default n; depends on `CONFIG_PM_ENABLE`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_update_tsf_tick_interval": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF use (components/esp_wifi/src/wifi_init.c:452, coex lpclk callback registration) is compiled only under `#if CONFIG_FREERTOS_USE_TICKLESS_IDLE`, `#if SOC_WIFI_HW_TSF` and `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE`; `CONFIG_FREERTOS_USE_TICKLESS_IDLE` (default n; depends on `CONFIG_PM_ENABLE`, default n); no archive calls it.",
+   "rom": false
+  },
+  "esp_wifi_internal_set_mac_sleep": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only ESP-IDF callers (components/esp_wifi/src/wifi_init.c:164, :170 under `#if CONFIG_MAC_BB_PD && SOC_PM_MODEM_RETENTION_BY_REGDMA`; :188, :199 under `#if CONFIG_MAC_BB_PD`) need `CONFIG_MAC_BB_PD`, the renamed `CONFIG_ESP_PHY_MAC_BB_PD` (default n; depends on `CONFIG_FREERTOS_USE_TICKLESS_IDLE`, default n); no archive calls it.",
    "rom": false
   }
  }

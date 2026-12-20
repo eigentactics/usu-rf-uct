@@ -308,3 +308,28 @@ breakpoints.
 **Promotions.** `promote` moved all five from candidate to whole.
 
 README counts: libnet80211 whole 866 / candidate 356; total whole 2,780 / candidate 5,539.
+
+
+## Power-management hooks, desk dispositions (2026-12-20)
+
+`dispositions.json` now marks eight `ieee80211_api.o` bodies `disabled-by-esp-idf` (coordinator,
+2026-12-20). None has a caller in any pinned archive. Each ESP-IDF caller is in
+`components/esp_wifi/src/wifi_init.c` and compiles only under power-management options that the
+default sdkconfig leaves off:
+
+| Body | Gate |
+|---|---|
+| `esp_wifi_beacon_monitor_configure` | `CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT` |
+| `esp_wifi_beacon_offset_configure` | `CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE` |
+| `esp_wifi_internal_update_light_sleep_default_params` | `CONFIG_ESP_WIFI_SLP_IRAM_OPT` and `CONFIG_PM_ENABLE` |
+| `esp_wifi_internal_update_modem_sleep_default_params` | `CONFIG_ESP_WIFI_SLP_IRAM_OPT` (without `CONFIG_PM_ENABLE`) |
+| `esp_wifi_internal_is_tsf_active` | `CONFIG_FREERTOS_USE_TICKLESS_IDLE` |
+| `esp_wifi_internal_update_light_sleep_wake_ahead_time` | `CONFIG_FREERTOS_USE_TICKLESS_IDLE` |
+| `esp_wifi_update_tsf_tick_interval` | `CONFIG_FREERTOS_USE_TICKLESS_IDLE` and a coexistence option |
+| `esp_wifi_internal_set_mac_sleep` | `CONFIG_MAC_BB_PD` (renamed `CONFIG_ESP_PHY_MAC_BB_PD`) |
+
+`CONFIG_ESP_WIFI_SLP_IRAM_OPT` defaults to y only on targets with 802.11ax (HE) support, and the C3
+has none. `CONFIG_FREERTOS_USE_TICKLESS_IDLE` and `CONFIG_ESP_PHY_MAC_BB_PD` depend on
+`CONFIG_PM_ENABLE` (default n). Each entry's `gate` gives the exact lines and guards. Our domain is
+the default sdkconfig, so reach shown only under one of these options would not count toward
+`whole`.
