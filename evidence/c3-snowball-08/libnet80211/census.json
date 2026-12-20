@@ -1,0 +1,2258 @@
+{
+ "schema": "c3-snowball-census/1 (summary of tools/caller_census.py --archive libnet80211.a; the full dump stays local)",
+ "archive": "libnet80211.a",
+ "archive_sha256_prefix": "ce1d11b7",
+ "outstanding": 448,
+ "linked_images": "desk census only; no board round yet",
+ "groups": {
+  "public API via a caller": 134,
+  "ESP-IDF internal (esp_private) caller": 125,
+  "no caller or reference": 93,
+  "table or dispatch only (timer / ioctl handlers)": 40,
+  "public API (the body itself)": 39,
+  "rom": 17
+ },
+ "bodies": {
+  "_cnx_start_connect_without_scan": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "adc2_wifi_acquire": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "adc2_wifi_release": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "addba_timeout": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "addba_timeout_process": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ampdu_dispatch_all": {
+   "member": "ieee80211_ht.o",
+   "strength": "partial",
+   "group": "rom"
+  },
+  "ampdu_dispatch_as_many_as_possible": {
+   "member": "ieee80211_ht.o",
+   "strength": "partial",
+   "group": "rom"
+  },
+  "ampdu_dispatch_movement": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ampdu_dispatch_upto": {
+   "member": "ieee80211_ht.o",
+   "strength": "partial",
+   "group": "rom"
+  },
+  "ampdu_process_multicast_address_qos_frame": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "band2str": {
+   "member": "ieee80211.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "cannel_scan_connect_state": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "chip_post_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "chm_is_at_home_channel": {
+   "member": "wl_chm.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "chm_set_snd_chan": {
+   "member": "wl_chm.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "clear_bss_queue": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_assoc_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_assoc_timeout_process": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "cnx_auth_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_auth_timeout_process": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "cnx_beacon_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_beacon_timeout_process": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_connect_next_ap": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_connect_next_ap_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_connect_next_ap_timeout_process": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "cnx_get_next_rc": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "cnx_handshake_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_handshake_timeout_process": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "cnx_is_any_node_connected": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_is_any_node_connecting": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "cnx_obss_scan": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_obss_scan_done_cb": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_obss_scan_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_owe_resync_data": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "cnx_probe_rc": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "cnx_probe_rc_tx_cb": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "cnx_remove_from_blacklist": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_sta_connect_led_timer_cb": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "cnx_sta_pm": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "cnx_sta_pm.part.0": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "cnx_stop_obss_scan": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "cnx_traverse_rc_lis_done": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "dbg_hmac_rxtx_statis_dump": {
+   "member": "ieee80211_debug.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "dbg_hmac_statis_dump": {
+   "member": "ieee80211_debug.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_mesh_allow_root_conflicts": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_get_active_duty_cycle": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_get_ap_assoc_expire": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_get_network_duty_cycle": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_get_parent_candidate": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_mesh_get_parent_monitor_config": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_mesh_get_running_active_duty_cycle": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_get_tsf_time": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_is_roots_found": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_mesh_ps_duty_signaling": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_ps_get_ext_duty": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_mesh_scan_get_ap_ie_len": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_scan_get_ap_record": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_set_active_duty_cycle": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_set_network_duty_cycle": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_mesh_set_network_duty_internal": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_mesh_set_parent_candidate": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_mesh_switch_channel_internal": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_phy_apply_phy_init_data": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_sta_reset_rmac_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "esp_test_ap_create_addba": {
+   "member": "test.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_test_sta_create_addba": {
+   "member": "test.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_ap_deauth_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_band_get_config_channel_local": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "esp_wifi_beacon_monitor_configure": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_beacon_offset_configure": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_beacon_offset_sample_beacon": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_beacon_offset_set_rx_beacon_standard": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_clear_fast_connect": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_coex_pwr_configure": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_config_11b_rate": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_config_80211_tx": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_config_80211_tx_rate": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_connectionless_module_set_wake_interval": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_deauthenticate_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_del_key_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_disable_pmf_config": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_eb_tx_status_success_internal": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_enable_sae_pk_only_mode_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_ftm_resp_set_offset": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_ftm_resp_set_offset_local": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_get_auto_connect": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_get_band": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_get_bandwidths": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_get_beacon_interval": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_get_config_channel_local": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_get_home_channel": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_get_key_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_get_negotiated_bw_local": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_get_negotiated_channel_local": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_get_promiscuous_ctrl_filter": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_get_promiscuous_filter": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_get_protocols": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_improve_contention_ability": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_internal_band_get_config_channel": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_internal_crypto_funcs_md5_check": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_esp_wifi_he_md5_check": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_esp_wifi_md5_check": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_get_config_channel": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_get_fix_rate": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_internal_get_log": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_get_mac_clock_time": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_get_negotiated_bandwidth": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_get_negotiated_channel": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_ioctl": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_is_tsf_active": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_issue_disconnect": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_on_coex_schm_phase": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_on_coex_start": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_osi_funcs_md5_check": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_set_baw": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_internal_set_fix_rate": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_set_log_mod": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_set_mac_sleep": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_set_spp_amsdu": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_set_sta_ip": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_supplicant_header_md5_check": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_tx_is_stop": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_internal_update_light_sleep_default_params": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_update_light_sleep_wake_ahead_time": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_update_modem_sleep_default_params": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_wifi_he_type_md5_check": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_internal_wifi_type_md5_check": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_is_btm_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_is_ft_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_is_mbo_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_is_rm_enabled_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_op_class_supported_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "partial",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_register_tx_cb_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_restart": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_scan_get_ap_records": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_scan_get_cur_ap_info": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_scan_get_cur_ap_record": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_scan_sort_ap_records": {
+   "member": "ieee80211_api.o",
+   "strength": "partial",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_scan_sort_get_cur_ap_info": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_scan_sort_get_cur_ap_record": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_send_deauth_local": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_set_auto_connect": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_set_band": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_band_mode": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_bandwidth": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_bandwidths": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_csi": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_csi_config": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_csi_rx_cb": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_home_channel": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_set_key_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_set_mac": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_protocol": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_protocols": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_set_sigma_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_set_sta_rx_probe_req": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_set_tx_done_cb": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_set_vendor_ie_with_ret_cb": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_softap_set_obss_overlap": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_sta_disable_owe_trans_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_sta_disable_sae_pk_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_sta_disable_wpa2_authmode_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_sta_get_bss_channel_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_sta_get_negotiated_phymode_local": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_sta_get_prof_pmk_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_sta_is_running_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_sta_notify_dpp_config_set_internal": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_statis_dump": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API (the body itself)"
+  },
+  "esp_wifi_tbtt_quick_wake_configure": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_update_listen_interval": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_update_tsf_tick_interval": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "esp_wifi_vnd_lora_enable": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "esp_wifi_vnd_roots_get": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "esp_wifi_vnd_roots_set": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "free_bss_info": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ftm_add_resp_session": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_create_responder_session": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_free_resp_session": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ftm_get_estimated_dist": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ftm_get_resp_session_by_cookie": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_initiator_offchan_negotiate_sess": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ftm_is_supported": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ftm_map_bw_param_to_phybw": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ftm_record_t1t4_cb": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_request_timeout": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ftm_resp_allocate_para": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_resp_get_burst_inst_delay": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_resp_get_burst_slot": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_responder_set_offset": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ftm_send_initial_resp": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_send_msmt_pkt": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_session_timeout": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ftm_set_t1t4_cb": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "gcmp_decap": {
+   "member": "ieee80211_crypto_gcmp.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "gcmp_encap": {
+   "member": "ieee80211_crypto_gcmp.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "get_wifi_internal_state": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "hostap_recv_ctl": {
+   "member": "ieee80211_hostap.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ht_send_action_ba_delba": {
+   "member": "ieee80211_ht.o",
+   "strength": "partial",
+   "group": "public API via a caller"
+  },
+  "ieee80211_action_vendor_reset_seq_state": {
+   "member": "ieee80211_action_vendor.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_bss_max_idle": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_csa": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_htcap_vendor": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_htinfo_vendor": {
+   "member": "ieee80211_ht.o",
+   "strength": "partial",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_ie_vendor_esp_freq_annon": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_add_ie_vendor_esp_head": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_ie_vendor_esp_manufacturer": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_ie_vendor_esp_mesh_group": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_add_ie_vendor_esp_now": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_add_ie_vendor_esp_now_head": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_add_ie_vendor_esp_simple_pair": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_add_ie_vendor_esp_ssid": {
+   "member": "ieee80211_ie_vendor.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_add_supportedchannels": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_addba": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_align_eb": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_alloc_challenge": {
+   "member": "ieee80211_input.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_ampdu_start_age_timer": {
+   "member": "ieee80211_ht.o",
+   "strength": "partial",
+   "group": "rom"
+  },
+  "ieee80211_ampdu_stop": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_amsdu_adjust_head": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_amsdu_adjust_last_length": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_amsdu_encap_check": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_amsdu_length_check": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_amsdu_send_check": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_assoc": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_auth": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_beacon": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_cal_tx_pps": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_ccmp_encrypt": {
+   "member": "ieee80211_crypto_ccmp.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_cnx_connect_next_ap": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_copy_eb_header": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_crypto_available": {
+   "member": "ieee80211_crypto.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_crypto_bip_encrypt_with_key": {
+   "member": "ieee80211_crypto.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_crypto_bip_verify_with_key": {
+   "member": "ieee80211_crypto.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_crypto_encap": {
+   "member": "ieee80211_crypto.o",
+   "strength": "partial",
+   "group": "rom"
+  },
+  "ieee80211_crypto_gmac_decrypt": {
+   "member": "ieee80211_crypto.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_crypto_setkey": {
+   "member": "ieee80211_crypto.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_decap1": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_decap_amsdu": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_decrypt_espnow_pkt": {
+   "member": "ieee80211_crypto_ccmp.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_deliver_data": {
+   "member": "ieee80211_input.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_encap_amsdu": {
+   "member": "ieee80211_output.o",
+   "strength": "partial",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_encap_keep_alive_data": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_find_ext_elem": {
+   "member": "ieee80211.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_find_ext_ie": {
+   "member": "ieee80211.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_find_ie_match": {
+   "member": "ieee80211.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_ftm_measurement_txcb": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_ftm_req_timeout": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_ftm_req_timeout_process": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_ftm_sess_timeout": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_ftm_sess_timeout_process": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_get_key": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_get_mac_addr_from_frame": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_get_nvs_he_dcm_max_constellation_tx": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_get_nvs_sta_inactive_time": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_get_sta_gtk_index": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_gettid": {
+   "member": "ieee80211_proto.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_handshake": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_is_11b_rate": {
+   "member": "ieee80211_input.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_is_action_category_robust": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_is_robust_mgmt_frm": {
+   "member": "ieee80211.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_is_tx_allowed": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_iserp_rateset": {
+   "member": "ieee80211_proto.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_nvs_set_default_ssid": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_output": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_output_pending_eb": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_parse_obss_scan_param": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_parse_wapi": {
+   "member": "ieee80211_input.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_parse_wpa": {
+   "member": "ieee80211_input.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_phy_2nd_chan_is_valid": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_probe_send": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_process_bar_info": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_protocol_attach": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_psq_cleanup": {
+   "member": "ieee80211_power.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_psq_drop_one_pkt": {
+   "member": "ieee80211_power.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_psq_find_max_bss": {
+   "member": "ieee80211_power.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_psq_send_one_pkt": {
+   "member": "ieee80211_power.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_psq_take_head": {
+   "member": "ieee80211_power.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_psq_take_tail": {
+   "member": "ieee80211_power.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_public_action_recv_mesh_awake": {
+   "member": "ieee80211_mesh_quick.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_public_action_send_mesh_awake": {
+   "member": "ieee80211_mesh_quick.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_recv_action_unregister": {
+   "member": "ieee80211_action.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_recv_bar": {
+   "member": "ieee80211_ht.o",
+   "strength": "partial",
+   "group": "public API via a caller"
+  },
+  "ieee80211_recv_sa_query_resp": {
+   "member": "ieee80211.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_recycle_cache_eb": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_reg_encap_amsdu_cb": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_regdomain_get_country_info": {
+   "member": "ieee80211_regdomain.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_regdomain_max_tx_power": {
+   "member": "ieee80211_regdomain.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_register_wapi_cb": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_rfid_locp_recv": {
+   "member": "ieee80211_rfid.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_rfid_locp_recv_close": {
+   "member": "ieee80211_rfid.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_rfid_locp_recv_open": {
+   "member": "ieee80211_rfid.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_scan_inter_chan": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_search_node": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_send_action_unregister": {
+   "member": "ieee80211_action.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_send_nulldata": {
+   "member": "ieee80211_output.o",
+   "strength": "partial",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_send_wake_null": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_set_bss_max_idle_period": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_set_phy_2nd_chan": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_set_phy_mode": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_set_tx_desc": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_set_tx_pti": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "ieee80211_set_user_sup_rate": {
+   "member": "ieee80211_phy.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "ieee80211_setup_lr_rates": {
+   "member": "ieee80211_input.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_sta_reset_rmac": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_sta_retry_assoc": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_sta_sa_query_timeout": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_sta_try_sa_query": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_timer_connect": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "ieee80211_tx_ftm_msmt": {
+   "member": "ieee80211_timer.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_tx_ftm_msmt_process": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_unregister_wapi_cb": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_vnd_ie_size": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "ieee80211_vnd_ie_size.part.0": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_wapi_alloc_tx_buf": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "ieee80211_wme_initparams": {
+   "member": "ieee80211_proto.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "is_valid_sta_mac": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "mgd_probe_send_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "mgd_probe_send_timeout_process": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "offchan_roc_in_progress": {
+   "member": "wl_offchan.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "offchan_tx_in_progress": {
+   "member": "wl_offchan.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "phymode2str": {
+   "member": "ieee80211_phy.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "print_sta_pmk": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "public_recv_action_ftm_req": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "public_recv_action_ht2040_coex": {
+   "member": "ieee80211_ht.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "public_send_action_ftm_resp": {
+   "member": "ieee80211_ftm.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "register_ieee80211_rfid_locp_recv_cb": {
+   "member": "ieee80211_rfid.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "scan_add_bssid": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "scan_bitmap_to_channel_list": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "scan_connect_state": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "scan_done_restore_mac_wrapper": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "scan_inter_channel_timeout": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "scan_owe_pref_chan": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "scan_parse_ht2040_coex": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "scan_pm_channel_op_cb": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "scan_set_home_chan_dwell_time": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "scan_set_max_offchan_duration": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "scan_set_pas_duration": {
+   "member": "ieee80211_scan.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "send_ap_probe": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "send_inval": {
+   "member": "ieee80211_action.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "send_wake_null_timeout": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "send_wake_null_timeout_process": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "sms4_decap": {
+   "member": "ieee80211_crypto_sms4.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "sms4_encap": {
+   "member": "ieee80211_crypto_sms4.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "sta_assoc_comeback": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_auth_ft": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_auth_shared": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_get_beacon_timeout": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "sta_is_11r_enabled": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_michael_mic_failure": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_recv_ctl": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_retry_assoc": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "sta_sa_query_process_timeout": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_sa_query_timeout": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_set_rmac_restart": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_try_sa_query": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "sta_try_sa_query_process": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "tkip_decap": {
+   "member": "ieee80211_crypto_tkip.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "tkip_encap": {
+   "member": "ieee80211_crypto_tkip.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "unregister_ieee80211_rfid_locp_recv_cb": {
+   "member": "ieee80211_rfid.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "update_cs_thres": {
+   "member": "ieee80211_sta.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "update_ic_params_using_bss.part.0": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wep_decap": {
+   "member": "ieee80211_crypto_wep.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wep_encap": {
+   "member": "ieee80211_crypto_wep.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_ant_config_check": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_ant_update": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_ap_pmf_enabled": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_check_and_handle_rmac_timer_pending": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_clear_ap_list_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_coex_pwr_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_configure_wake_interval_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_copy_ap_record": {
+   "member": "ieee80211_ioctl.o",
+   "strength": null,
+   "group": "public API via a caller"
+  },
+  "wifi_crypto_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_csi_set_config": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_disable_pmf_config_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_get_ap_list_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_get_ap_record_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": null,
+   "group": "public API via a caller"
+  },
+  "wifi_get_home_channel_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_get_partial_ru_max_txpwr_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_get_protocols_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_get_rand_macaddr": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_get_user_ie": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_hmac_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_internal_ioctl_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_ioctl_ht2040_get": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_ioctl_ht2040_set": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_is_started": {
+   "member": "ieee80211_output.o",
+   "strength": "strong",
+   "group": "rom"
+  },
+  "wifi_lmac_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_mesh_act_duty_signaling_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_mesh_is_roots_found_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_mesh_map_deauth_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_mesh_parent_candidate_get_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_mesh_parent_candidate_set_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_mesh_parent_monitor_get_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_mesh_ps_duty_cycle_get_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_mesh_ps_duty_cycle_set_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_mesh_ps_duty_ext_get_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_mesh_root_conflicts_set_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_mesh_roots_ie_get_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_mesh_roots_ie_set_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_mesh_switch_channel_progress": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_nvs_ap_restore": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_nvs_get_low_rate_enable": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_nvs_get_sta_listen_interval": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_nvs_reset_current_ap_info": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_nvs_set_sta_listen_interval": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_nvs_sta_restore": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_nvs_validate_phymode": {
+   "member": "ieee80211_nvs.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_on_coex_schm_phase_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_on_coex_start_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_osi_ready": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_phy_bw_is_valid": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_recycle_rx_pkt": {
+   "member": "ieee80211.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_register_user_ie_manufacturer_recv_cb": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_restart_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_sample_beacon_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_set_auto_connect_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_set_band_mode_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_set_band_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_set_bw_nvs": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_set_bw_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_set_csi": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_set_fix_rate_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_set_home_channel_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_set_log_mod_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_set_mac_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_set_partial_ru_max_txpwr_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_set_phy_2nd_chan_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_set_protocol_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "partial",
+   "group": "public API via a caller"
+  },
+  "wifi_set_user_ie": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_set_vnd_ie_cb_with_ret_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_softap_cacl_mac": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_softap_cur_max_ap_bss_num": {
+   "member": "ieee80211_hostap.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_softap_get_station_num": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_softap_set_obss_overlap_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_softap_staconnected_event_policy": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_softap_toomany_deny": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_sta_change_mac_internal": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_sta_disconnect": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_sta_get_bss_channel_process": {
+   "member": "ieee80211_supplicant.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_sta_restore_default_mac": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wifi_sta_set_random_macaddr": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wifi_station_ap_check": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_station_get_config": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_tbtt_quick_wake_configure_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_unregister_user_ie_manufacturer_recv_cb": {
+   "member": "ieee80211_api.o",
+   "strength": "strong",
+   "group": "no caller or reference"
+  },
+  "wifi_update_listen_interval_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "table or dispatch only (timer / ioctl handlers)"
+  },
+  "wifi_update_tsf_tick_interval_process": {
+   "member": "ieee80211_ioctl.o",
+   "strength": "strong",
+   "group": "ESP-IDF internal (esp_private) caller"
+  },
+  "wl_is_ap_no_lr": {
+   "member": "wl_cnx.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  },
+  "wpa_cipher": {
+   "member": "ieee80211_input.o",
+   "strength": "strong",
+   "group": "public API via a caller"
+  }
+ },
+ "note": "Outstanding = ledger entries with no reach receipt. Groups come from caller_census roots: a root referenced in an ESP-IDF public header, an esp_private-only reference, no reference, or a ROM linker-script binding."
+}

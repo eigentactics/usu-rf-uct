@@ -97,7 +97,7 @@ def main():
     idf = Path(args.idf)
     ledger = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
     bodies = sorted({key.split("::")[-1].split("@")[0] for key, entry in ledger.items()
-                     if Path(entry.get("archive", "")).name == args.archive})
+                     if Path(entry.get("archive", "libnet80211.a")).name == args.archive})  # no archive field: libnet80211 (rom_override.py)
     if not bodies:
         sys.exit(f"no ledger entries for {args.archive}")
     objdump = tool("objdump")
