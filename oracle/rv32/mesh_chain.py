@@ -754,11 +754,20 @@ class Chain:
             if t is self.caller and self.app_returned:
                 return "app"
             if t is self.event_task and t.context is None:
-                if not self._next_handler(t):
+                step = self._next_handler(t)
+                if step == "yield":
+                    continue                   # still ready, nothing set up: the poster it woke runs first
+                if not step:
                     t.state = "blocked"        # the loop waits for a post
                     continue
-                if self.sched.pick() is not t:
+                if self._loop_yields(t):
                     continue                   # a poster it woke outranks it (review 42 E2)
+            if getattr(t, "retry", None) is not None:
+                if not self._retry_post(t):
+                    continue                   # the queue is full again: blocked again
+                if self.sched.pick() is not t:
+                    t.state = "ready"
+                    continue                   # its post readied the loop task, which outranks it
             self.running, t.state, self.switch = t, "running", False
             if t.context is not None:
                 self.mu.context_restore(t.context)
@@ -778,13 +787,18 @@ class Chain:
 
     def _next_handler(self, t):
         """Set up the event task's next handler call: the rest of the current event's handlers, else
-        the next queued event (waking a poster blocked on the full queue). False when there is none."""
-        from unicorn.riscv_const import UC_RISCV_REG_SP, UC_RISCV_REG_RA, UC_RISCV_REG_A0, UC_RISCV_REG_PC
+        the next queued event (waking a poster blocked on the full queue). False when there is none;
+        "yield" when taking an event with no handlers readied a poster that outranks the loop task, which
+        then runs before the loop takes another (FreeRTOS: xQueueReceive yields to the higher-priority
+        sender at once)."""
         if not t.pending:
             if not self._take_event(t):
                 return False
             if not t.pending:
+                if self._loop_yields(t):
+                    return "yield"
                 return self._next_handler(t)
+        from unicorn.riscv_const import UC_RISCV_REG_SP, UC_RISCV_REG_RA, UC_RISCV_REG_A0, UC_RISCV_REG_PC
         fn, args = t.pending.pop(0)
         self.mu.reg_write(UC_RISCV_REG_SP, t.stack_top)
         self.mu.reg_write(UC_RISCV_REG_RA, SENTINEL)
@@ -804,8 +818,9 @@ class Chain:
         base, eid, data = self.evq.pop(0)
         poster = self._waiter("evq", None)
         if poster:
-            self.evq.append(poster.waiting[2])
-            poster.wake_value = 0
+            # review 44 E2': xQueueReceive only readies the sender; it copies its item when it runs again
+            # (xQueueGenericSend retries), so the item waits in `retry` until then (_retry_post)
+            poster.retry = poster.waiting[2]
             self.sched.make_ready(poster)
             self.events.append(("wake", poster.name, poster.prio))
         buf = self.alloc(max(len(data), 1)) if data else 0
@@ -814,6 +829,25 @@ class Chain:
         t.pending = [(h["handler"], (h["arg"], base, eid, buf)) for h in dispatch_order(self.handlers, base, eid)]
         self.events.append(("event", base, eid, len(t.pending)))
         return True
+
+    def _loop_yields(self, t):
+        """After the loop task took an event: True when a task it readied outranks it (review 42 E2)."""
+        return self.sched.pick() is not t
+
+    def _retry_post(self, t):
+        """A woken poster's retried post (review 44 E2'): with room, its item joins the queue and the post
+        returns ESP_OK; with the queue full again, it blocks again. True when the item was queued."""
+        item, t.retry = t.retry, None
+        if len(self.evq) < EVENT_QUEUE_SIZE:
+            self.evq.append(item)
+            t.wake_value = 0
+            ev = self.event_task
+            if ev.state == "blocked" and ev.waiting is None:
+                self.sched.make_ready(ev)
+            return True
+        t.state, t.waiting, t.wake_value = "blocked", ("evq", None, item), None
+        self.events.append(("block", t.name, "evq", "retry"))
+        return False
 
     def call(self, function, args=(), caller=None):
         """A call made by CALLER (default: the application task) to FUNCTION (a symbol or an
@@ -903,9 +937,26 @@ def ssid_writer(ies, overrides):
     return writer
 
 
-def ssid_len_ok(n):
-    """parse_beacon's SSID length check on params+36's length byte: 1..32."""
-    return 1 <= n <= 32
+def ssid_dropped(n):
+    """parse_beacon drops the frame when params+36's length byte is above 32 (.L206 +0x50a..0x512)."""
+    return n > 32
+
+
+def ssid_hidden(ssid):
+    """scan_check_hidden: length 0 or all zero bytes. Hidden SSIDs are not generated (BEACON_MODEL)."""
+    return not ssid or not any(ssid)
+
+
+def override_ssid(read, ie, ie_end):
+    """The SSID parse_beacon reads through a mesh-SSID override (is_esp_mesh_ssid stores ie+7): its length
+    at ie+8 and its bytes from ie+9. READ(addr, n) reads memory. Raises ValueError when the length byte or
+    the bytes lie past the IE (not generated)."""
+    if ie + 9 > ie_end:
+        raise ValueError("mesh-SSID override length outside its IE (BEACON_MODEL: not generated)")
+    n = read(ie + 8, 1)[0]
+    if ie + 9 + n > ie_end:
+        raise ValueError("mesh-SSID override bytes outside its IE (BEACON_MODEL: not generated)")
+    return n, bytes(read(ie + 9, n))
 
 
 def check_beacon_shape(chain, ies, channel, capability):
@@ -998,14 +1049,15 @@ def beacon(chain, transmitter, ies, rssi, channel=None, capability=0x0001):
     overrides = {offsets.index(off) for off, slot in out["classified"] if slot == 84}
     k = ssid_writer(ies, overrides)
     if k in overrides:
-        at = buf + offsets[k] + 7                      # is_esp_mesh_ssid stores ie+7
-        slen = word(at + 1, 1)
-        if not ssid_len_ok(slen):
-            out["dropped"] = "parse_beacon: SSID length (mesh-SSID override)"
-            return out
-        ssid = bytes(chain.mu.mem_read(at + 2, slen))
+        ie = buf + offsets[k]
+        slen, ssid = override_ssid(chain.mu.mem_read, ie, ie + 2 + len(ies[k][1]))
     else:
-        ssid = bytes(ies[k][1])
+        slen, ssid = len(ies[k][1]), bytes(ies[k][1])
+    if ssid_dropped(slen):
+        out["dropped"] = "parse_beacon: SSID length above 32"
+        return out
+    if ssid_hidden(ssid):
+        raise ValueError("hidden SSID after the walk (scan_check_hidden; BEACON_MODEL: not generated)")
     if chain.scan["active"]:
         scan_entry(chain, buf, len(frame), transmitter, ssid, params, rssi, channel)
     if not out["mesh_on"]:
@@ -1226,8 +1278,11 @@ def g_scan_start(chain, a):
         chain.fault = "unmodelled: esp_wifi_scan_start with max_scan_ap_num != 0"
         chain.mu.emu_stop()
         return None
-    sc.update(active=True, aps=[], scannum=0, config=cfg, scan_id=sc["starts"] % 128)
+    sc["scan_id"] = sc["starts"] % 128               # the id is taken first (+0x42..0x74)
     sc["starts"] += 1
+    if cfg["channel"] and not 1 <= cfg["channel"] <= 13:
+        return 258                                   # review 44 S4: +0x78..0xb0 (default country 1..13)
+    sc.update(active=True, aps=[], scannum=0, config=cfg)
     return 0
 
 
@@ -1248,13 +1303,24 @@ def _registration_guard(chain, what):
     return False
 
 
+ESP_ERR_INVALID_ARG = 0x102
+
+
 def g_event_register(chain, a):
     # esp_event.h: registering the same handler to the same event again overwrites its argument and
     # keeps its position in the list
     if _registration_guard(chain, "register"):
         return None
-    for h in chain.handlers:
+    if a[0] == 0 and a[1] & 0xFFFFFFFF != 0xFFFFFFFF:
+        return ESP_ERR_INVALID_ARG                  # esp_event.c 862-866: ANY_BASE needs ESP_EVENT_ANY_ID
+    for k, h in enumerate(chain.handlers):
         if (h["base"], h["id"], h["handler"]) == (a[0], a[1] & 0xFFFFFFFF, a[2]):
+            if k != len(chain.handlers) - 1:
+                # review 44: retail de-duplicates only within the handler list it adds to (186-195); after a
+                # later registration made a new loop or base node, it adds a duplicate. Not modelled.
+                chain.fault = "unmodelled: esp_event_handler_register of a handler registered before others"
+                chain.mu.emu_stop()
+                return None
             h["arg"] = a[3]
             return 0
     chain.handlers.append({"base": a[0], "id": a[1] & 0xFFFFFFFF, "handler": a[2], "arg": a[3]})
@@ -1314,6 +1380,8 @@ def post_event(chain, base, eid, data, size, timeout):
         chain.fault = f"unmodelled: the nested {chain.running.nested[-1][0]} handler posted an event (VND_MESH)"
         chain.mu.emu_stop()
         return None
+    if base == 0 or eid & 0xFFFFFFFF == 0xFFFFFFFF:
+        return chain.set_a0(ESP_ERR_INVALID_ARG)   # esp_event.c 1004-1006
     if chain.running is chain.event_task:
         timeout = 0                                # esp_event_post_to (1071-1075): the loop's own task
     item = (base, eid & 0xFFFFFFFF, bytes(chain.mu.mem_read(data, size)) if data and size else b"")
@@ -1476,29 +1544,44 @@ def wifi_stop(chain):
 
 
 DISCONNECT_REASON_MODEL = (
-    "The WIFI_EVENT_STA_DISCONNECTED reason byte for a peer-chosen code (P4; coordinator 2026-12-19, option 1). "
-    "net80211 passes a received deauthentication or disassociation reason (sta_recv_mgmt +0x836, states 5 and "
+    "WIFI_EVENT_STA_DISCONNECTED for a peer-chosen code (P4; coordinator 2026-12-19, option 1; corrected after review "
+    "44). net80211 passes a received deauthentication or disassociation reason (sta_recv_mgmt +0x836, states 5 and "
     "2..3) and a failed association response's non-zero status (sta_recv_assoc +0x202, state 3) to "
-    "ieee80211_sta_new_state as (code << 8 | subtype); the reason it posts (+0xa04) is read from "
-    "mesh_disconnect_reasons.json, generated by reason_sweep.py, which runs that function alone over every 16-bit "
-    "code with every callee stubbed. Only the code's low byte matters. Some codes post no event (null), which is "
-    "retail behaviour, not an unmodelled ending. Assumptions, stated with the table: the rig's other members are "
-    "zero (g_ic's +16 structure, the NVS configuration blocks, the g_ic+436 callback table), and the sweep's knobs "
-    "show that the swept states' reason bytes do not depend on them.")
+    "ieee80211_sta_new_state as (code << 8 | subtype). The outcome is read from mesh_disconnect_reasons.json, "
+    "generated by reason_sweep.py, which runs that function alone, with mesh on as in every libmesh chain, over every "
+    "16-bit code in every context: root (g_mesh_is_root), next_ap (further AP candidates, g_cnxMgr+0xfde), send "
+    "(ieee80211_send_mgmt's result) and pending (a deferred event already waiting). Only the code's low byte "
+    "matters. An outcome is the events posted now in order (a pending event first), an event deferred because the "
+    "send failed (posted later by the TX-done callback, wifi_station_stop or the next new_state(INIT)), and whether "
+    "new_state went to the next AP candidate (no event). The rig's assumptions and its robustness knobs are stated "
+    "with the table.")
 DISCONNECT_FRAMES = {"disassoc": (2, 3, 5), "deauth": (2, 3, 5), "assoc_resp": (3,)}
+DISCONNECT_CONTEXT = ("next_ap", "pending", "root", "send")
 _REASONS = {}
 
 
-def disconnect_reason(old_state, frame, code):
-    """DISCONNECT_REASON_MODEL: the posted reason byte, or None when no WIFI_EVENT_STA_DISCONNECTED is posted.
-    Raises ValueError for a case net80211 does not pass to ieee80211_sta_new_state."""
+def _decode_outcome(text):
+    head, _, rest = text.partition("|")
+    posts = [] if head == "-" else [p if p == "stale" else int(p) for p in head.split("+")]
+    flags = rest.split("|") if rest else []
+    deferred = next((int(f[1:]) for f in flags if f.startswith("d")), None)
+    return {"posts": posts, "deferred": deferred, "next_ap": "next_ap" in flags}
+
+
+def disconnect_outcome(context, old_state, frame, code):
+    """DISCONNECT_REASON_MODEL: {"posts": [...], "deferred": reason or None, "next_ap": bool} for CONTEXT, a dict
+    of DISCONNECT_CONTEXT flags (0/1). Raises ValueError for a case net80211 does not pass to new_state."""
     if old_state not in DISCONNECT_FRAMES.get(frame, ()):
         raise ValueError(f"net80211 does not pass a {frame} code in station state {old_state}")
     if not 0 <= code <= 0xFFFF or (frame == "assoc_resp" and code == 0):
         raise ValueError(f"code {code:#x} out of range for {frame}")
+    if set(context) != set(DISCONNECT_CONTEXT) or any(v not in (0, 1) for v in context.values()):
+        raise ValueError(f"context needs {DISCONNECT_CONTEXT}, each 0 or 1")
     if not _REASONS:
-        _REASONS.update(json.loads((HERE / "mesh_disconnect_reasons.json").read_text())["table"])
-    return _REASONS[str(old_state)][frame][code & 0xFF]
+        _REASONS.update(json.loads((HERE / "mesh_disconnect_reasons.json").read_text()))
+    key = ",".join(f"{k}={context[k]}" for k in sorted(context))
+    row = _REASONS["rows"][_REASONS["index"][key][str(old_state)][frame]]
+    return _decode_outcome(row[code & 0xFF])
 
 
 AP_STA_MODEL = (
@@ -1636,7 +1719,9 @@ def smoke(work):
     from unicorn.riscv_const import UC_RISCV_REG_T0
     q.mu.reg_write(UC_RISCV_REG_T0, slot)
     # posted from the Wi-Fi task (23), which outranks the loop task (20): it finds the queue full
-    r, outcome = q.call(code, (0x1234, 7, 0, 0, PORT_MAX_DELAY), caller=q.wifi)
+    q_result, q_outcome = q.call(code, (0x1234, 7, 0, 0, PORT_MAX_DELAY), caller=q.wifi)
+    q_left_at_return = len(q.evq)
+    q_quiesce = q.quiesce()
     # the scan_done bypass guard: a non-empty queue ends the chain as unmodelled
     g = Chain(img)
     g.scan["active"] = True
@@ -1662,8 +1747,8 @@ def smoke(work):
     n0 = len(ap.events)
     out["ap_sta_up"] = (ap_sta_event(ap, True, bytes([2, 0, 0, 0, 0, 9]), 1, True), ap.fault,
                         [e for e in ap.events[n0:] if e[0] == "event"], len(ap.evq))
-    out["queue_probe"] = {"result": r, "outcome": outcome, "blocked": any(e[:3] == ("block", "wifi", "evq") for e in q.events),
-                          "left": len(q.evq), "fault": q.fault}
+    out["queue_probe"] = {"result": q_result, "outcome": q_outcome, "blocked": any(e[:3] == ("block", "wifi", "evq") for e in q.events),
+                          "left_at_return": q_left_at_return, "quiesce": q_quiesce, "left": len(q.evq), "fault": q.fault}
     word = lambda sym, n=4: int.from_bytes(bytes(c.mu.mem_read(img.symbols[sym], n)), "little")
     out["globals"] = {"g_mesh_is_started": word("g_mesh_is_started", 1), "g_mesh_is_root": word("g_mesh_is_root", 1),
                       "esp_mesh_appie_set": bool(word("esp_mesh_appie")), "g_log_level": word("g_log_level")}

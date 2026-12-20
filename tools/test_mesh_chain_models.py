@@ -200,16 +200,36 @@ def f_ds_outside_scan(mc):
 
 
 def f_ssid_source(mc):
-    # review 42 B1: params+36 in walk order: the first SSID IE writes it (ieee80211_parse_beacon .L171
+    # review 42 B1 / 44 B1': params+36 in walk order: the first SSID IE writes it (ieee80211_parse_beacon .L171
     # +0x1e2..0x1ee), and is_esp_mesh_ssid overwrites it with ie+7 (+0x3b0..0x3bc); the last writer wins.
-    # An override's length byte (ie[8]) must be 1..32 for the frame to pass
+    # parse_beacon drops only a length above 32 (.L206 +0x50a..0x512); a hidden SSID (length 0 or all zero
+    # bytes, scan_check_hidden) is not generated
     w = mc.ssid_writer
     ok = w([(221, b"m"), (0, b"s"), (1, b"r")], {0}) == 1
     ok &= w([(0, b"s"), (221, b"m"), (1, b"r")], {1}) == 1
     ok &= w([(0, b"s"), (221, b"m")], set()) == 0
     ok &= w([(0, b"s"), (0, b"t"), (221, b"m"), (221, b"n")], {2, 3}) == 3
     ok &= w([(0, b"s"), (0, b"t")], set()) == 0
-    ok &= [mc.ssid_len_ok(n) for n in (0, 1, 32, 33)] == [False, True, True, False]
+    ok &= [mc.ssid_dropped(n) for n in (0, 1, 32, 33)] == [False, False, False, True]
+    ok &= [mc.ssid_hidden(b) for b in (b"", b"\0\0", b"a", b"\0a")] == [True, True, False, False]
+    return bool(ok)
+
+
+def f_override_ssid(mc):
+    # review 44 B1' (N16): is_esp_mesh_ssid stores ie+7, which parse_beacon reads as an SSID element: its length
+    # at ie+8 and its bytes from ie+9. An override whose length byte or bytes run past the IE is not generated
+    mem = Mu()
+    ie = 0x2000
+    body = bytes([0x18, 0xFE, 0x34, 0x06, 0xAA, 0x00, 3]) + b"abc"  # ie+2..5 OUI, ie+6, ie+7 id, ie+8 len 3
+    mem.mem_write(ie, bytes([221, len(body)]) + body)
+    n, got = mc.override_ssid(mem.mem_read, ie, ie + 2 + len(body))
+    ok = (n, got) == (3, b"abc")
+    for end in (ie + 2 + len(body) - 1, ie + 8):                   # bytes, then the length byte, past the IE
+        try:
+            mc.override_ssid(mem.mem_read, ie, end)
+            ok = False
+        except ValueError:
+            pass
     return bool(ok)
 
 
@@ -365,10 +385,10 @@ def f_dispatch_order(mc):
 def f_register_dedup(mc):
     # registering the same (base, id, handler) again overwrites its argument and keeps its position
     c = Fake(mc)
-    mc.g_event_register(c, [5, 1, 0x100, 7])
     mc.g_event_register(c, [5, 2, 0x200, 0])
+    mc.g_event_register(c, [5, 1, 0x100, 7])
     mc.g_event_register(c, [5, 1, 0x100, 8])
-    return [(h["handler"], h["arg"]) for h in c.handlers] == [(0x100, 8), (0x200, 0)]
+    return [(h["handler"], h["arg"]) for h in c.handlers] == [(0x200, 0), (0x100, 8)] and c.fault is None
 
 
 def f_loop_guards(mc):
@@ -383,10 +403,30 @@ def f_loop_guards(mc):
         c.running = c.app if who == "app" else c.event_task
         fn(c, [5, 1, 0x300, 0])
         ok &= (c.fault or "").startswith("unmodelled")
+    c = Fake(mc)                                        # review 44 N9: the loop blocked inside a handler
+    c.event_task.context = object()
+    mc.g_event_register(c, [5, 1, 0x300, 0])
+    ok &= (c.fault or "").startswith("unmodelled")
     c = Fake(mc)
     mc.g_event_register(c, [5, 1, 0x300, 0])            # no dispatch in progress: allowed
     ok &= c.fault is None and len(c.handlers) == 1
     return bool(ok)
+
+
+def f_event_invalid_arg(mc):
+    # review 44 latent: esp_event.c 862-866, an ANY_BASE registration with a specific id, and 1004-1006, a post
+    # with ANY_BASE or ESP_EVENT_ANY_ID, return ESP_ERR_INVALID_ARG; a re-registration that is not the newest
+    # registration is not modelled (retail de-duplicates per handler list, 186-195)
+    c = Fake(mc)
+    ok = mc.g_event_register(c, [0, 1, 0x300, 0]) == 0x102 and c.handlers == []
+    mc.post_event(c, 0, 1, 0, 0, 0)
+    ok &= c.a0 == 0x102 and c.evq == []
+    mc.post_event(c, 5, 0xFFFFFFFF, 0, 0, 0)
+    ok &= c.a0 == 0x102 and c.evq == []
+    mc.g_event_register(c, [5, 1, 0x300, 0])
+    mc.g_event_register(c, [6, 1, 0x400, 0])
+    mc.g_event_register(c, [5, 1, 0x300, 9])
+    return bool(ok) and (c.fault or "").startswith("unmodelled")
 
 
 def f_event_bound(mc):
@@ -412,15 +452,49 @@ def f_self_post(mc):
 
 
 def f_poster_wake(mc):
-    # review 42 E2/R13: taking an event wakes a poster blocked on the full queue; its item joins the queue
-    # and, at priority 23, it runs before the event task's handler (xQueueReceive yields to it)
+    # review 44 E2': taking an event readies the highest-priority poster blocked on the full queue (N6), but
+    # its item enters the queue only when the poster runs and retries (FreeRTOS xQueueGenericSend), so a
+    # handler's timeout-0 post can take the freed slot first; a poster that outranks the loop runs before
+    # the loop's handler (N3)
+    c = Fake(mc)
+    c.evq = [(5, i, b"") for i in range(32)]
+    c.app.state, c.app.waiting = "blocked", ("evq", None, (5, 98, b""))      # blocked first, priority 1
+    c.wifi.state, c.wifi.waiting = "blocked", ("evq", None, (5, 99, b""))    # blocked later, priority 23
+    c.running, c.event_task.state = None, "ready"
+    mc.Chain._take_event(c, c.event_task)
+    ok = len(c.evq) == 31 and c.wifi.state == "ready" and c.app.state == "blocked"
+    ok &= mc.Chain._loop_yields(c, c.event_task)                             # wifi (23) before the handler
+    ok &= mc.Chain._retry_post(c, c.wifi) and c.evq[-1] == (5, 99, b"") and c.wifi.wake_value == 0
+    # a low-priority poster: the loop's handler runs first, and its timeout-0 post takes the freed slot
+    c2 = Fake(mc)
+    c2.evq = [(5, i, b"") for i in range(32)]
+    c2.app.state, c2.app.waiting = "blocked", ("evq", None, (5, 98, b""))
+    c2.running, c2.event_task.state = None, "ready"
+    mc.Chain._take_event(c2, c2.event_task)
+    ok &= not mc.Chain._loop_yields(c2, c2.event_task)
+    c2.running, c2.event_task.state = c2.event_task, "running"
+    mc.post_event(c2, 5, 7, 0, 0, mc.PORT_MAX_DELAY)                         # from a handler: timeout 0
+    ok &= c2.a0 == 0 and c2.evq[-1] == (5, 7, b"")
+    c2.running = None
+    ok &= not mc.Chain._retry_post(c2, c2.app) and c2.app.state == "blocked" and c2.app.waiting[0] == "evq"
+    return bool(ok)
+
+
+def f_loop_yields_without_handlers(mc):
+    # review 44 E2': with no handler for the taken event, the loop still yields to a poster it readied that
+    # outranks it, before taking another event (FreeRTOS xQueueReceive yields to the higher-priority sender)
     c = Fake(mc)
     c.evq = [(5, i, b"") for i in range(32)]
     c.wifi.state, c.wifi.waiting = "blocked", ("evq", None, (5, 99, b""))
     c.running, c.event_task.state = None, "ready"
-    mc.Chain._take_event(c, c.event_task)
-    return (c.evq[-1] == (5, 99, b"") and len(c.evq) == 32 and c.wifi.state == "ready"
-            and c.sched.pick() is c.wifi)
+    return mc.Chain._next_handler(c, c.event_task) == "yield" and len(c.evq) == 31 and c.wifi.state == "ready"
+
+
+def f_post_preempts_poster(mc):
+    # review 44 N10: a post with room readies the loop task, which preempts a lower-priority poster
+    c = Fake(mc)
+    mc.post_event(c, 5, 1, 0, 0, 0)
+    return c.switches == [("yield", "app", 0)] and len(c.evq) == 1
 
 
 def f_model_post_preempts(mc):
@@ -431,7 +505,10 @@ def f_model_post_preempts(mc):
     ok = r is None and c.switches == [("yield", "app", 0)] and c.event_task.state == "ready"
     c2 = Fake(mc)
     r2 = mc.g_set_mode(c2, [1])                         # no change: no post, no yield
-    return ok and r2 == 0 and c2.switches == []
+    c3 = Fake(mc)                                       # review 44 N11: a caller above the loop task
+    c3.running, c3.app.state, c3.wifi.state = c3.wifi, "blocked", "running"
+    r3 = mc.g_set_mode(c3, [3])
+    return ok and r2 == 0 and c2.switches == [] and r3 == 0 and c3.switches == []
 
 
 def f_set_mode_mixed(mc):
@@ -468,6 +545,8 @@ def f_get_mode(mc):
     c.mu.mem_write(0x300, b"\xEE" * 4)
     ok = f(c, [0x300]) == 0 and c.mu.mem_read(0x300, 4) == (3).to_bytes(4, "little")
     ok &= f(c, [0]) == 258
+    c.wifi_state.update(started=False, mode=2)          # review 44 N12: not started is not an error here
+    ok &= f(c, [0x300]) == 0 and c.mu.mem_read(0x300, 4) == (2).to_bytes(4, "little")
     c.wifi_state.update(inited=False, started=False, mode=0)
     ok &= f(c, [0]) == 0x3001
     return bool(ok)
@@ -481,7 +560,7 @@ def f_scan_stop(mc):
     ok = f(c, []) == 0x3001
     c.wifi_state.update(inited=True)
     ok &= f(c, []) == 0x3002
-    c.wifi_state.update(started=True, mode=1)
+    c.wifi_state.update(started=True, mode=2)           # review 44 N13: the gate is started (g_ic+489), not STA
     f(c, [])
     return bool(ok) and (c.fault or "").startswith("unmodelled")
 
@@ -520,6 +599,21 @@ def f_memory_guards(mc):
     inside = lambda a: any(base <= a < base + size for base, size in mc.MEMORY_MAPS)
     return (unmapped and inside(mc.SENTINEL) and inside(mc.TRAMPOLINE) and mc.SENTINEL >= 0x10000
             and {(s, o) for s, o, _ in mc.VIF_POINTERS} == {("g_ic", 16), ("g_ic", 20)})
+
+
+def f_scan_start_channel(mc):
+    # review 44 S4: esp_wifi_scan_start takes a scan id (+0x42..0x74), then a non-zero channel that fails
+    # ieee80211_regdomain_check_channel (the default country: 1..13) returns 258 (+0x78..0xb0); no scan starts
+    c = Fake(mc)
+    cfg = bytearray(44)
+    cfg[8] = 14
+    c.mu.mem_write(0x600, bytes(cfg))
+    r = mc.g_scan_start(c, [0x600])
+    ok = r == 258 and not c.scan["active"] and c.scan["starts"] == 1 and c.scan["scan_id"] == 0
+    cfg[8] = 13
+    c.mu.mem_write(0x600, bytes(cfg))
+    ok &= mc.g_scan_start(c, [0x600]) == 0 and c.scan["active"] and c.scan["scan_id"] == 1
+    return bool(ok)
 
 
 def f_scan_start_guards(mc):
@@ -574,22 +668,51 @@ def f_vnd_guard(mc):
     return (c.fault or "").startswith("unmodelled: the nested")
 
 
-def f_disconnect_reason(mc):
-    # reason_sweep.py over ieee80211_sta_new_state (mesh_disconnect_reasons.json): connected, the low byte;
-    # authenticating, 3/2/5 else 202; associating, no event for 0 and 39, 4/5 else 203; a failed association
-    # response, 17 -> 5, 53 -> 49, 208, no event for 0 and 39, else 203; only the low byte matters
-    r = mc.disconnect_reason
-    ok = all(r(5, f, c) == c & 0xFF for f in ("deauth", "disassoc") for c in (0, 1, 3, 0x100, 0x1FF, 0xFFFF))
-    ok &= [r(2, "deauth", c) for c in (0, 1, 2, 5, 6, 0x105)] == [3, 202, 2, 5, 202, 5]
-    ok &= [r(3, "disassoc", c) for c in (0, 39, 4, 5, 1, 0x227)] == [None, None, 4, 5, 203, None]
-    ok &= [r(3, "assoc_resp", c) for c in (17, 53, 208, 39, 0x100, 1)] == [5, 49, 208, None, None, 203]
-    for bad in ((5, "assoc_resp", 1), (4, "deauth", 1), (3, "assoc_resp", 0), (5, "deauth", 0x10000)):
+def expected_disconnect(ctx, st, frame, lo):
+    """Review 44's hand derivation of ieee80211_sta_new_state with mesh on (ns.dis .L255/.L294 state 2, .L291
+    state 3, +0x370 state 5, .L279.. assoc response; +0x45e next AP; +0x4c0 deferred; +0x16e pending)."""
+    posts = ["stale"] if ctx["pending"] else []
+    if ctx["root"] and ctx["next_ap"]:
+        return {"posts": posts, "deferred": None, "next_ap": True}
+    keep = 100 <= lo <= 111
+    deferrable = st == 3 and lo in (0, 39)
+    if st == 5:
+        v = lo
+    elif st == 2:
+        v = {0: 3, 2: 2, 5: 5, 17: 5}.get(lo, lo if keep else 202)
+    elif frame != "assoc_resp":
+        v = (3 if lo == 0 else 39) if deferrable else (lo if lo in (4, 5) or keep else 202)
+    else:
+        v = 203 if deferrable else {17: 5, 53: 49, 208: 208}.get(lo, 203)
+    if deferrable and not ctx["send"]:
+        return {"posts": posts, "deferred": v, "next_ap": False}
+    return {"posts": posts + [v], "deferred": None, "next_ap": False}
+
+
+def f_disconnect_outcome(mc):
+    # reason_sweep.py (mesh_disconnect_reasons.json) against the hand derivation, every row in every context
+    # (review 44: full rows, not samples); the high byte never matters; the cases net80211 never passes raise
+    r = mc.disconnect_outcome
+    ctxs = [dict(root=a, next_ap=b, send=c, pending=d) for a in (0, 1) for b in (0, 1) for c in (0, 1) for d in (0, 1)]
+    cases = [(st, f) for st in (2, 3, 5) for f in ("deauth", "disassoc")] + [(3, "assoc_resp")]
+    for ctx in ctxs:
+        for st, f in cases:
+            for lo in range(256):
+                if (f, lo) == ("assoc_resp", 0):
+                    continue                              # status 0 is the success path
+                if r(ctx, st, f, lo) != expected_disconnect(ctx, st, f, lo):
+                    return False
+            for code in (0x100 | 17, 0x7F27, 0x8027, 0xFF05, 0xFFFF):
+                if r(ctx, st, f, code) != expected_disconnect(ctx, st, f, code & 0xFF):
+                    return False
+    ctx = ctxs[0]
+    for bad in ((5, "assoc_resp", 1), (4, "deauth", 1), (4, "disassoc", 1), (3, "assoc_resp", 0), (5, "deauth", 0x10000)):
         try:
-            r(*bad)
-            ok = False
+            r(ctx, *bad)
+            return False
         except ValueError:
             pass
-    return bool(ok)
+    return True
 
 
 FACTS = {name[2:]: fn for name, fn in globals().items() if name.startswith("f_")}
@@ -615,7 +738,7 @@ MUTANTS = [
     ("constants", "EVENT_TASK_PRIO = 20", "EVENT_TASK_PRIO = 19"),
     ("set_mode_order", "for bit, name in ((1, \"STA_STOP\"), (2, \"AP_STOP\")):\n            if (old & bit)",
      "for bit, name in ((2, \"AP_STOP\"), (1, \"STA_STOP\")):\n            if (old & bit)"),
-    ("disconnect_reason", "    return _REASONS[str(old_state)][frame][code & 0xFF]", "    return _REASONS[str(old_state)][frame][code % 0xFF]"),
+    ("disconnect_outcome", "    return _decode_outcome(row[code & 0xFF])", "    return _decode_outcome(row[code % 0xFF])"),
     ("ds_outside_scan", "    if not chain.scan[\"active\"] and channel is not None:\n        raise", "    if False:\n        raise"),
     ("ssid_source", "        elif k in overrides:\n            writer = k", "        elif k in overrides and writer is None:\n            writer = k"),
     ("get_ap_num_u16", "(chain.scan[\"scannum\"] & 0xFFFF).to_bytes(2", "(chain.scan[\"scannum\"] & 0xFF).to_bytes(2"),
@@ -623,7 +746,12 @@ MUTANTS = [
     ("loop_guards", "    return chain.running is ev or bool(ev.pending) or ev.context is not None", "    return False"),
     ("event_bound", "    if len(chain.evq) < EVENT_QUEUE_SIZE:\n        chain.evq.append(item)", "    if len(chain.evq) <= EVENT_QUEUE_SIZE:\n        chain.evq.append(item)"),
     ("self_post", "        timeout = 0                                # esp_event_post_to", "        pass                                       # esp_event_post_to"),
-    ("poster_wake", "            self.evq.append(poster.waiting[2])\n            poster.wake_value = 0", "            poster.wake_value = 0"),
+    ("poster_wake", "            poster.retry = poster.waiting[2]\n", "            self.evq.append(poster.waiting[2])\n            poster.retry = poster.waiting[2]\n"),
+    ("loop_yields_without_handlers", "                if self._loop_yields(t):\n                    return \"yield\"", "                if False:\n                    return \"yield\""),
+    ("post_preempts_poster", "            if chain.sched.preempts(ev, chain.running):\n                return chain._yield_to(0)", "            if False:\n                return chain._yield_to(0)"),
+    ("override_ssid", "    return n, bytes(read(ie + 9, n))", "    return n, bytes(read(ie + 8, n))"),
+    ("event_invalid_arg", "        return ESP_ERR_INVALID_ARG                  # esp_event.c 862-866", "        pass                                        # esp_event.c 862-866"),
+    ("scan_start_channel", "    if cfg[\"channel\"] and not 1 <= cfg[\"channel\"] <= 13:\n        return 258", "    if False:\n        return 258"),
     ("model_post_preempts", "    st[\"mode\"] = new\n    return _model_posted(chain, 0)", "    st[\"mode\"] = new\n    return 0"),
     ("set_mode_mixed", "    if st[\"started\"]:\n        if chain.scan[\"active\"]:", "    if True:\n        if chain.scan[\"active\"]:"),
     ("mesh_send_event", "    post_event(chain, base, a[0], a[1], a[2], 0)\n    return None", "    post_event(chain, base, a[0], a[1], a[2], PORT_MAX_DELAY)\n    return None"),

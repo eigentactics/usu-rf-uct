@@ -194,3 +194,24 @@ these corrections:
 Smoke chain after the corrections: init, set_config and start return 0, the beacon, scan and scan-done steps run
 as before, and the queue probe still blocks and releases its poster. `guards` now lists the two vif pointers.
 Review 42's memory-safety lead is held (private).
+
+## 4. Review 44 corrections
+
+Review 44 (`../infeasible-review-44/REVIEW.md`) found 18 of review 42's 20 findings fixed. Its remaining
+items are corrected test-first: each fact below failed on the uncorrected model.
+
+| Review 44 | Correction | Tier-1 fact (mutant) |
+|---|---|---|
+| E2' poster wake | A woken poster gets a `retry`, not a slot. `_retry_post` queues its item only when the poster runs; with the queue full again it blocks again. The loop's own handler can therefore take the freed slot first with a timeout-0 post. `_loop_yields` holds the run loop's decision. With no handler for the taken event, the loop still yields to a poster it readied that outranks it, before taking another; the smoke probe's poster now returns with 32 queued, and the loop drains them afterwards | `poster_wake` (N3, N4, N5, N6, R13), `loop_yields_without_handlers`, `post_preempts_poster` (N10) |
+| B1' SSID | parse_beacon drops only a length above 32 (`ssid_dropped`, .L206 +0x50a..0x512). A hidden winning SSID (`ssid_hidden`: length 0 or all zero bytes) is not generated. `override_ssid` reads ie+8/ie+9 and refuses bytes outside the IE | `ssid_source` (R1, N17), `override_ssid` (N16) |
+| S4 scan channel | `g_scan_start` takes the scan id, then returns 258 for a non-zero channel outside 1..13 | `scan_start_channel` |
+| P4a | re-swept: see `../mesh-chain-p4/review-package.md` (corrected) | `disconnect_outcome` (N18, N19, N20; N21, N22 controls) |
+| smoke probe | the queue probe's result has its own variables | tier-2 Smoke |
+| latent: INVALID_ARG | an ANY_BASE registration with a specific id (862-866) and a post with ANY_BASE or ANY_ID (1004-1006) return ESP_ERR_INVALID_ARG | `event_invalid_arg` |
+| latent: de-duplication scope | re-registering a handler that is not the newest registration ends the chain as unmodelled (retail de-duplicates per list, 186-195) | `event_invalid_arg`, `register_dedup` (N8) |
+| N9, N11, N12, N13 | | `loop_guards`, `model_post_preempts`, `get_mode`, `scan_stop` |
+
+Review 44's N1–N20 are now in `tools/mesh_chain_mutants.py`, re-anchored where its corrections changed the
+code. With review 41's and 42's, that makes 44 tracked mutants, all required to be killed, plus 2 retail-correct
+controls (N21, N22) that must survive. Review 44's memory-safety lead is held (private); the model refuses
+the frames concerned without describing them.

@@ -1,31 +1,276 @@
 {
- "what": "WIFI_EVENT_STA_DISCONNECTED reason byte posted by libnet80211 ieee80211_sta_new_state for a peer-chosen 16-bit code (a received deauthentication or disassociation reason, or a failed association response's status), by old station state and frame, indexed by the code's low byte; null: no event is posted. The high byte never changes the result (every code 0..65535 swept).",
- "generated_by": "uv run --script oracle/rv32/reason_sweep.py table (re-run and compared at tier 2)",
- "approval": "coordinator 2026-12-19 (P4 design, option 1)",
+ "what": "libnet80211 ieee80211_sta_new_state's WIFI_EVENT_STA_DISCONNECTED outcome for a peer-chosen 16-bit code (a received deauthentication or disassociation reason, or a failed association response's status), with mesh on as in every libmesh chain, by context, old station state and frame, indexed by the code's low byte (the high byte never changes it: every code 0..65535 swept in every context).",
+ "encoding": "posts in order joined by '+' ('-' for none; 'stale' is an already-pending deferred event posted at entry), then '|d<reason>' when the new event is deferred (ieee80211_send_mgmt failed: copied to .LANCHOR2, posted later by the TX-done callback, wifi_station_stop or the next new_state(INIT)), and '|next_ap' when new_state goes to the next AP candidate (cnx_connect_next_ap; no event)",
+ "contexts": "root: g_mesh_is_root; next_ap: g_cnxMgr+0xfde (further AP candidates); send: ieee80211_send_mgmt's result (0 defers); pending: a deferred event already waiting (.LANCHOR1)",
+ "generated_by": "uv run --script oracle/rv32/reason_sweep.py table (tier 2 re-sweeps 512 codes per case and compares)",
+ "approval": "coordinator 2026-12-19 (P4 design, option 1); corrected after review 44 (2026-12-20)",
  "assumptions": [
-  "Only ieee80211_sta_new_state runs; every callee is a recording stub returning 0.",
-  "Rig state: the old station state and a BSS node; g_ic's +16 structure, the Wi-Fi and miscellaneous NVS configuration blocks, and the callback table at g_ic+436 are zero-filled; other pointer members are NULL.",
-  "Robustness: reason_sweep.py knobs varies g_ic+16's +320 byte and the BSS node's +164 byte over 0..255 and the miscellaneous NVS +8 word over 0/1/0xFFFFFFFF, against every low byte in every case; no value changes a reason byte, so in the swept states the table does not depend on those fills."
+  "Only ieee80211_sta_new_state runs; every callee is a recording stub returning 0, except ieee80211_send_mgmt (the send axis). memcpy is a stub too: the deferred copy's source is read at the call.",
+  "Rig state: a0 = g_ic (both retail callers pass it); mesh on (g_ic+116 = 1); g_ic+16 is the station (+152 old state, +228 a BSS node); the NVS configuration blocks and the g_ic+436 callback table are zero-filled; other pointer members are NULL.",
+  "Robustness: reason_sweep.py knobs varies, in every context, the station's +320 byte and the BSS node's +164 byte (0..7, 0x80, 0xFF), the miscellaneous NVS +8 word (1, 0xFFFFFFFF), and every other callee's result (1 instead of 0), against every low byte; no outcome changes."
  ],
  "cases": {
   "disassoc": "sta_recv_mgmt +0x8a6 (states 2, 3, 5), code = the frame's reason, subtype 0xA0",
   "deauth": "sta_recv_mgmt +0x7b2 (states 2, 3, 5), code = the frame's reason, subtype 0xC0",
   "assoc_resp": "sta_recv_assoc +0x202 (state 3), code = the frame's status (non-zero), subtype 0x10"
  },
- "post_site": "ieee80211_sta_new_state +0xa04",
- "table": {
-  "2": {
-   "disassoc": [3, 202, 2, 202, 202, 5, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202],
-   "deauth": [3, 202, 2, 202, 202, 5, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202]
+ "post_site": "ieee80211_sta_new_state +0xa04 (immediate), +0x18a (the pending event at INIT entry)",
+ "rows": {
+  "r0": ["3", "202", "2", "202", "202", "5", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "5", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202"],
+  "r1": ["-|d3", "202", "202", "202", "4", "5", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "-|d39", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202"],
+  "r2": ["-|d203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "5", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "-|d203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "49", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "208", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203"],
+  "r3": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "216", "217", "218", "219", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "240", "241", "242", "243", "244", "245", "246", "247", "248", "249", "250", "251", "252", "253", "254", "255"],
+  "r4": ["stale+3", "stale+202", "stale+2", "stale+202", "stale+202", "stale+5", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+5", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+100", "stale+101", "stale+102", "stale+103", "stale+104", "stale+105", "stale+106", "stale+107", "stale+108", "stale+109", "stale+110", "stale+111", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202"],
+  "r5": ["stale|d3", "stale+202", "stale+202", "stale+202", "stale+4", "stale+5", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale|d39", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+100", "stale+101", "stale+102", "stale+103", "stale+104", "stale+105", "stale+106", "stale+107", "stale+108", "stale+109", "stale+110", "stale+111", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202"],
+  "r6": ["stale|d203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+5", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale|d203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+49", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+208", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203"],
+  "r7": ["stale+0", "stale+1", "stale+2", "stale+3", "stale+4", "stale+5", "stale+6", "stale+7", "stale+8", "stale+9", "stale+10", "stale+11", "stale+12", "stale+13", "stale+14", "stale+15", "stale+16", "stale+17", "stale+18", "stale+19", "stale+20", "stale+21", "stale+22", "stale+23", "stale+24", "stale+25", "stale+26", "stale+27", "stale+28", "stale+29", "stale+30", "stale+31", "stale+32", "stale+33", "stale+34", "stale+35", "stale+36", "stale+37", "stale+38", "stale+39", "stale+40", "stale+41", "stale+42", "stale+43", "stale+44", "stale+45", "stale+46", "stale+47", "stale+48", "stale+49", "stale+50", "stale+51", "stale+52", "stale+53", "stale+54", "stale+55", "stale+56", "stale+57", "stale+58", "stale+59", "stale+60", "stale+61", "stale+62", "stale+63", "stale+64", "stale+65", "stale+66", "stale+67", "stale+68", "stale+69", "stale+70", "stale+71", "stale+72", "stale+73", "stale+74", "stale+75", "stale+76", "stale+77", "stale+78", "stale+79", "stale+80", "stale+81", "stale+82", "stale+83", "stale+84", "stale+85", "stale+86", "stale+87", "stale+88", "stale+89", "stale+90", "stale+91", "stale+92", "stale+93", "stale+94", "stale+95", "stale+96", "stale+97", "stale+98", "stale+99", "stale+100", "stale+101", "stale+102", "stale+103", "stale+104", "stale+105", "stale+106", "stale+107", "stale+108", "stale+109", "stale+110", "stale+111", "stale+112", "stale+113", "stale+114", "stale+115", "stale+116", "stale+117", "stale+118", "stale+119", "stale+120", "stale+121", "stale+122", "stale+123", "stale+124", "stale+125", "stale+126", "stale+127", "stale+128", "stale+129", "stale+130", "stale+131", "stale+132", "stale+133", "stale+134", "stale+135", "stale+136", "stale+137", "stale+138", "stale+139", "stale+140", "stale+141", "stale+142", "stale+143", "stale+144", "stale+145", "stale+146", "stale+147", "stale+148", "stale+149", "stale+150", "stale+151", "stale+152", "stale+153", "stale+154", "stale+155", "stale+156", "stale+157", "stale+158", "stale+159", "stale+160", "stale+161", "stale+162", "stale+163", "stale+164", "stale+165", "stale+166", "stale+167", "stale+168", "stale+169", "stale+170", "stale+171", "stale+172", "stale+173", "stale+174", "stale+175", "stale+176", "stale+177", "stale+178", "stale+179", "stale+180", "stale+181", "stale+182", "stale+183", "stale+184", "stale+185", "stale+186", "stale+187", "stale+188", "stale+189", "stale+190", "stale+191", "stale+192", "stale+193", "stale+194", "stale+195", "stale+196", "stale+197", "stale+198", "stale+199", "stale+200", "stale+201", "stale+202", "stale+203", "stale+204", "stale+205", "stale+206", "stale+207", "stale+208", "stale+209", "stale+210", "stale+211", "stale+212", "stale+213", "stale+214", "stale+215", "stale+216", "stale+217", "stale+218", "stale+219", "stale+220", "stale+221", "stale+222", "stale+223", "stale+224", "stale+225", "stale+226", "stale+227", "stale+228", "stale+229", "stale+230", "stale+231", "stale+232", "stale+233", "stale+234", "stale+235", "stale+236", "stale+237", "stale+238", "stale+239", "stale+240", "stale+241", "stale+242", "stale+243", "stale+244", "stale+245", "stale+246", "stale+247", "stale+248", "stale+249", "stale+250", "stale+251", "stale+252", "stale+253", "stale+254", "stale+255"],
+  "r8": ["3", "202", "202", "202", "4", "5", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "39", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202", "202"],
+  "r9": ["203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "5", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "49", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "208", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203", "203"],
+  "r10": ["stale+3", "stale+202", "stale+202", "stale+202", "stale+4", "stale+5", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+39", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+100", "stale+101", "stale+102", "stale+103", "stale+104", "stale+105", "stale+106", "stale+107", "stale+108", "stale+109", "stale+110", "stale+111", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202", "stale+202"],
+  "r11": ["stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+5", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+49", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+208", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203", "stale+203"],
+  "r12": ["-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap", "-|next_ap"],
+  "r13": ["stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap", "stale|next_ap"]
+ },
+ "index": {
+  "next_ap=0,pending=0,root=0,send=0": {
+   "2": {
+    "disassoc": "r0",
+    "deauth": "r0"
+   },
+   "3": {
+    "disassoc": "r1",
+    "deauth": "r1",
+    "assoc_resp": "r2"
+   },
+   "5": {
+    "disassoc": "r3",
+    "deauth": "r3"
+   }
   },
-  "3": {
-   "disassoc": [null, 203, 203, 203, 4, 5, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, null, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203],
-   "deauth": [null, 203, 203, 203, 4, 5, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, null, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203],
-   "assoc_resp": [null, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 5, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, null, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 49, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 208, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203]
+  "next_ap=0,pending=1,root=0,send=0": {
+   "2": {
+    "disassoc": "r4",
+    "deauth": "r4"
+   },
+   "3": {
+    "disassoc": "r5",
+    "deauth": "r5",
+    "assoc_resp": "r6"
+   },
+   "5": {
+    "disassoc": "r7",
+    "deauth": "r7"
+   }
   },
-  "5": {
-   "disassoc": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255],
-   "deauth": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+  "next_ap=0,pending=0,root=0,send=1": {
+   "2": {
+    "disassoc": "r0",
+    "deauth": "r0"
+   },
+   "3": {
+    "disassoc": "r8",
+    "deauth": "r8",
+    "assoc_resp": "r9"
+   },
+   "5": {
+    "disassoc": "r3",
+    "deauth": "r3"
+   }
+  },
+  "next_ap=0,pending=1,root=0,send=1": {
+   "2": {
+    "disassoc": "r4",
+    "deauth": "r4"
+   },
+   "3": {
+    "disassoc": "r10",
+    "deauth": "r10",
+    "assoc_resp": "r11"
+   },
+   "5": {
+    "disassoc": "r7",
+    "deauth": "r7"
+   }
+  },
+  "next_ap=1,pending=0,root=0,send=0": {
+   "2": {
+    "disassoc": "r0",
+    "deauth": "r0"
+   },
+   "3": {
+    "disassoc": "r1",
+    "deauth": "r1",
+    "assoc_resp": "r2"
+   },
+   "5": {
+    "disassoc": "r3",
+    "deauth": "r3"
+   }
+  },
+  "next_ap=1,pending=1,root=0,send=0": {
+   "2": {
+    "disassoc": "r4",
+    "deauth": "r4"
+   },
+   "3": {
+    "disassoc": "r5",
+    "deauth": "r5",
+    "assoc_resp": "r6"
+   },
+   "5": {
+    "disassoc": "r7",
+    "deauth": "r7"
+   }
+  },
+  "next_ap=1,pending=0,root=0,send=1": {
+   "2": {
+    "disassoc": "r0",
+    "deauth": "r0"
+   },
+   "3": {
+    "disassoc": "r8",
+    "deauth": "r8",
+    "assoc_resp": "r9"
+   },
+   "5": {
+    "disassoc": "r3",
+    "deauth": "r3"
+   }
+  },
+  "next_ap=1,pending=1,root=0,send=1": {
+   "2": {
+    "disassoc": "r4",
+    "deauth": "r4"
+   },
+   "3": {
+    "disassoc": "r10",
+    "deauth": "r10",
+    "assoc_resp": "r11"
+   },
+   "5": {
+    "disassoc": "r7",
+    "deauth": "r7"
+   }
+  },
+  "next_ap=0,pending=0,root=1,send=0": {
+   "2": {
+    "disassoc": "r0",
+    "deauth": "r0"
+   },
+   "3": {
+    "disassoc": "r1",
+    "deauth": "r1",
+    "assoc_resp": "r2"
+   },
+   "5": {
+    "disassoc": "r3",
+    "deauth": "r3"
+   }
+  },
+  "next_ap=0,pending=1,root=1,send=0": {
+   "2": {
+    "disassoc": "r4",
+    "deauth": "r4"
+   },
+   "3": {
+    "disassoc": "r5",
+    "deauth": "r5",
+    "assoc_resp": "r6"
+   },
+   "5": {
+    "disassoc": "r7",
+    "deauth": "r7"
+   }
+  },
+  "next_ap=0,pending=0,root=1,send=1": {
+   "2": {
+    "disassoc": "r0",
+    "deauth": "r0"
+   },
+   "3": {
+    "disassoc": "r8",
+    "deauth": "r8",
+    "assoc_resp": "r9"
+   },
+   "5": {
+    "disassoc": "r3",
+    "deauth": "r3"
+   }
+  },
+  "next_ap=0,pending=1,root=1,send=1": {
+   "2": {
+    "disassoc": "r4",
+    "deauth": "r4"
+   },
+   "3": {
+    "disassoc": "r10",
+    "deauth": "r10",
+    "assoc_resp": "r11"
+   },
+   "5": {
+    "disassoc": "r7",
+    "deauth": "r7"
+   }
+  },
+  "next_ap=1,pending=0,root=1,send=0": {
+   "2": {
+    "disassoc": "r12",
+    "deauth": "r12"
+   },
+   "3": {
+    "disassoc": "r12",
+    "deauth": "r12",
+    "assoc_resp": "r12"
+   },
+   "5": {
+    "disassoc": "r12",
+    "deauth": "r12"
+   }
+  },
+  "next_ap=1,pending=1,root=1,send=0": {
+   "2": {
+    "disassoc": "r13",
+    "deauth": "r13"
+   },
+   "3": {
+    "disassoc": "r13",
+    "deauth": "r13",
+    "assoc_resp": "r13"
+   },
+   "5": {
+    "disassoc": "r13",
+    "deauth": "r13"
+   }
+  },
+  "next_ap=1,pending=0,root=1,send=1": {
+   "2": {
+    "disassoc": "r12",
+    "deauth": "r12"
+   },
+   "3": {
+    "disassoc": "r12",
+    "deauth": "r12",
+    "assoc_resp": "r12"
+   },
+   "5": {
+    "disassoc": "r12",
+    "deauth": "r12"
+   }
+  },
+  "next_ap=1,pending=1,root=1,send=1": {
+   "2": {
+    "disassoc": "r13",
+    "deauth": "r13"
+   },
+   "3": {
+    "disassoc": "r13",
+    "deauth": "r13",
+    "assoc_resp": "r13"
+   },
+   "5": {
+    "disassoc": "r13",
+    "deauth": "r13"
+   }
   }
  }
 }
