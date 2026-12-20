@@ -370,3 +370,92 @@ documented config. Their board reach came only from the opt-in `ftm-fix-01` imag
 (`C3_FTM=ON`), so 29 of them now carry a ledger note saying so. Two of those, `ieee80211_ftm_attach`
 and `ieee80211_register_ftm_timer`, also run at interface attach in default builds, but that reach
 is not shown yet.
+
+
+## Round apik (2026-12-20): lifecycle/config bodies on ordinary events, scenario k
+
+**Setup.** As in apii, with one C3 board and the rig's own NetworkManager AP.
+- **k1.** The board attaches the default STA netif and joins the AP. It then stops the DHCP client and
+  sets a static address, which posts `IP_EVENT_STA_GOT_IP` with no DHCP and no IP traffic.
+- **k2.** The rig AP goes down. The board runs its own WPA2 SoftAP on channel 1 with the same SSID and
+  PSK. The rig card joins it with a wrong PSK, through a saved-nowhere nmcli profile that is deleted
+  afterwards (`capture-passive-pair` HostActions `softap-join-wrong`).
+
+**Result.** Retail and source both passed, and every step ran in both.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole:
+- `esp_wifi_internal_set_sta_ip`, from ESP-IDF's `wifi_default_action_sta_got_ip`;
+- `esp_wifi_ap_deauth_internal`, from the SoftAP authenticator's `wpa_sta_disconnect` after the
+  failed 4-way handshake.
+
+README counts: libnet80211 whole 868 / candidate 354; total whole 2,782 / candidate 5,537.
+
+`esp_wifi_sta_disable_sae_pk_internal` is also `disabled-by-esp-idf`, through an inverted gate. Its
+only caller (`wpa.c`) is compiled only under `#ifndef CONFIG_SAE_PK`, and the default build defines
+`CONFIG_SAE_PK` (`CONFIG_ESP_WIFI_ENABLE_SAE_PK`, default y).
+
+
+## Round apil, k3 (2026-12-20): Transition Disable and BIP-GMAC, scenario l
+
+**Setup.** One C3 board and the rig's own hostapd AP, using `security_ap` profile `wpa3-sae-td`: SAE
+with PMF required, BIP-GMAC-256 group management protection, and a Transition Disable KDE of 0x01
+(WPA3-Personal). Channel 1, a per-round random SSID and PSK, and C3 TX capped at 10 dBm. hostapd is
+stopped by exact PID, and its config, which holds the PSK, is deleted after the round. The board
+joins once with SAE. The AP then sends one BIP-protected broadcast deauthentication to its own BSS,
+whose only member is the board.
+
+**Result.** Retail and source both passed. Both images joined, and both left on the protected
+deauthentication.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole:
+- `esp_wifi_sta_disable_wpa2_authmode_internal`, from `disable_wpa_wpa2`, which ESP-IDF's
+  `wpa_supplicant_transition_disable` calls;
+- `ieee80211_crypto_gmac_decrypt`, from `sta_bip_check`.
+
+README counts: libnet80211 whole 870 / candidate 352; total whole 2,784 / candidate 5,535.
+
+
+## Round apim, k4 (2026-12-20): Transition Disable for Enhanced Open, scenario m
+
+**Setup.** One C3 board and the rig's own hostapd AP, using `security_ap` profile `owe-td`: OWE with
+PMF required and a Transition Disable KDE of 0x08 (Enhanced Open). Channel 1, a per-round random SSID,
+and C3 TX capped at 10 dBm. The board makes one OWE join, then disconnects normally. An earlier attempt
+never joined, because the station config lacked `owe_enabled`; it gives no receipts.
+
+**Result.** Retail and source both passed, and both images joined.
+
+**Promotions.** `promote` moved 1 body from candidate to whole: `esp_wifi_sta_disable_owe_trans_internal`,
+from `wpa_supplicant_transition_disable`.
+
+README counts: libnet80211 whole 871 / candidate 351; total whole 2,785 / candidate 5,534.
+
+
+## GCMP and SMS4 cipher bodies, desk dispositions (2026-12-20)
+
+`gcmp_encap`, `gcmp_decap`, `sms4_encap` and `sms4_decap` are `disabled-by-esp-idf`. They run only
+through their cipher descriptors, and the key-install paths attach those only for the GCMP (9) and
+SMS4 (4) key algorithms. ESP-IDF's supplicant and authenticator produce the GCMP algorithm only under
+`CONFIG_GCMP`, which is defined for `CONFIG_ESP_WIFI_GCMP_SUPPORT` (default n). The SMS4 algorithm
+comes only from the WAPI supplicant, which ESP-IDF initialises only under `CONFIG_ESP_WIFI_WAPI_PSK`
+(default n). The rig's MT7921 supports GCMP, so it is not the limit here.
+
+
+## Rounds apin and apio (2026-12-20): legacy WEP and TKIP ciphers, scenarios n and o
+
+**Setup.** One C3 board and the rig's own hostapd AP, with HT off and no PMF:
+- `wep-hostapd` for n: WEP-104, open system, the key taken from the round PSK;
+- `tkip-hostapd` for o: WPA2-PSK with TKIP as the only pairwise and group cipher.
+
+Channel 1, per-round random credentials, and C3 TX capped at 10 dBm. The board joins and sends 20
+data frames to the AP (EtherType 0x88b5). The AP sends it 4 s of frames (`rig_traffic.py`), then the
+board disconnects. The first TKIP attempt never joined: the station rates a TKIP-only RSN as WPA-PSK,
+which is below a WPA2 threshold. That attempt gives no receipts.
+
+**Result.** Retail and source both passed in both rounds.
+
+**Promotions.** `promote` moved 4 bodies from candidate to whole:
+- `wep_decap` and `tkip_decap`, from `ieee80211_crypto_decap`;
+- `wep_encap` and `tkip_encap`, from a caller in the C3 mask ROM (0x400458fc). A bare ROM caller
+  address counts.
+
+README counts: libnet80211 whole 875 / candidate 347; total whole 2,789 / candidate 5,530.

@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "3caa619eaf9be3699134caf15dbd1e69fc9dc1b9aebe55694558f29e62f07ee2",
+  "retail": "56e1d669c4cbcf8e573647b1c448ce5bf7842c9368890eb455b6e7dc53d360bc"
+ },
+ "elf_sha256": "002064f446b53af15c5d9783f13ecb1b0930b9cda7cb8edf05159b27b493d6f2",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=o (legacy-cipher round: hostapd tkip-hostapd)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

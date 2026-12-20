@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apik",
+ "image": {
+  "bin_sha256": "0725f8fdcff689321b4d8d9e3354c869bd521e12ab25240f6a00134efcffb1dc",
+  "elf_sha256": "66fbf16ee1728784cf30bac7a7f8d47d230f8da480ab7bcad426140620aa99ea"
+ },
+ "conditions": "one C3 board and the rig's own NetworkManager AP (WPA2-CCMP, PMF disabled, channel 1, per-round random SSID and PSK, AP card at 10 dBm requested); board TX capped at 10 dBm and read back in STA and in SoftAP mode; k1: the default STA netif, a join, then a static address with the DHCP client stopped (no DHCP, no IP traffic); k2: the rig AP goes down (nmcli) and the board runs its own WPA2 SoftAP on channel 1 with the same SSID and PSK, which the rig card joins with a wrong PSK (a saved-nowhere nmcli profile, deleted afterwards); nothing foreign logged; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

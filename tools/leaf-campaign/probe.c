@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#ifdef C3_MESH_SCENARIO_I
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -1843,6 +1843,9 @@ static esp_err_t scen_i_config(const char *psk)
     return esp_wifi_set_config(WIFI_IF_STA, &cfg);
 }
 
+#endif
+
+#ifdef C3_MESH_SCENARIO_I
 static esp_err_t timer_sweep_i(void)
 {
     SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-i tx power");
@@ -1930,6 +1933,237 @@ static esp_err_t timer_sweep_i(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_K
+#include "esp_netif.h"
+#include "esp_wifi_default.h"
+// Scenario k (coordinator-approved 2026-12-20): lifecycle/config bodies on ordinary events with the rig's
+// own NetworkManager AP (as scenario i: channel 1, per-round random C3_MESH_SCEN_ROUTER/_PSK, TX capped).
+// k1: the default STA netif (esp_netif_create_default_wifi_sta) is attached, the board joins the AP, and a
+//     static address set with the DHCP client stopped posts IP_EVENT_STA_GOT_IP, whose default handler
+//     (esp_wifi/src/wifi_default.c) calls esp_wifi_internal_set_sta_ip. No DHCP and no IP traffic.
+// k2: the rig AP goes down and the board runs its own WPA2 SoftAP on channel 1 with the same SSID and
+//     PSK; the rig card ("CANDHOST softap-join-wrong") joins it with a wrong PSK, so the SoftAP's
+//     4-way handshake fails and its authenticator deauthenticates the client (esp_wifi_ap_deauth_internal).
+static volatile unsigned scen_k_got_ip, scen_k_ap_join, scen_k_ap_leave;
+static void scen_k_on_event(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg;
+    (void)data;
+    if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP)
+        scen_k_got_ip++;
+    else if (base == WIFI_EVENT && id == WIFI_EVENT_AP_STACONNECTED)
+        scen_k_ap_join++;
+    else if (base == WIFI_EVENT && id == WIFI_EVENT_AP_STADISCONNECTED)
+        scen_k_ap_leave++;
+}
+
+static esp_err_t scen_k_cap(const char *what)
+{
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), what);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-k %s readback_qdbm=%d cap_qdbm=%d ok=%d\n", what, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    return ESP_OK;
+}
+
+static esp_err_t lifecycle_k(void)
+{
+    uint8_t mac[6];
+    SCEN_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "scen-k mac");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_k_on_event, NULL), "scen", "events");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, scen_k_on_event, NULL), "scen", "events");
+
+    /* k1. The default STA netif, a join, then a static address with the DHCP client stopped. */
+    H_CALL(esp_netif_init(), "netif init");
+    SCEN_CHECK(esp_wifi_stop(), "scen-k stop");
+    esp_netif_t *sta = esp_netif_create_default_wifi_sta();
+    printf("CAND scen-k default sta netif=%d\n", sta != NULL);
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-k sta");
+    SCEN_CHECK(esp_wifi_start(), "scen-k start");
+    ESP_RETURN_ON_ERROR(scen_k_cap("tx power sta"), "scen", "cap");
+    unsigned conn = scen_i_conn;
+    H_CALL(scen_i_config(C3_MESH_SCEN_PSK), "config psk");
+    H_CALL(esp_wifi_connect(), "connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 30);
+    printf("CAND scen-k joined=%d\n", joined);
+    if (joined && sta != NULL) {
+        unsigned got = scen_k_got_ip;
+        H_CALL(esp_netif_dhcpc_stop(sta), "dhcpc stop");
+        esp_netif_ip_info_t ip = {0};
+        esp_netif_set_ip4_addr(&ip.ip, 192, 168, 213, 2);
+        esp_netif_set_ip4_addr(&ip.netmask, 255, 255, 255, 0);
+        esp_netif_set_ip4_addr(&ip.gw, 192, 168, 213, 1);
+        H_CALL(esp_netif_set_ip_info(sta, &ip), "set static ip");
+        printf("CAND scen-k got-ip=%d\n", scen_i_wait(&scen_k_got_ip, got, 5));
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        H_CALL(esp_wifi_disconnect(), "disconnect");
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+
+    /* k2. The rig AP goes down; the board's own WPA2 SoftAP; the rig card joins it with a wrong PSK. */
+    scen_i_host("ap-down", mac);
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_AP), "scen-k ap mode");
+    wifi_config_t ap = {0};
+    memcpy(ap.ap.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    ap.ap.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;
+    memcpy(ap.ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    ap.ap.channel = 1;
+    ap.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    ap.ap.pairwise_cipher = WIFI_CIPHER_TYPE_CCMP;
+    ap.ap.max_connection = 1;
+    ap.ap.pmf_cfg.required = false;
+    SCEN_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap), "scen-k ap config");
+    ESP_RETURN_ON_ERROR(scen_k_cap("tx power ap"), "scen", "cap");
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    unsigned joins = scen_k_ap_join, leaves = scen_k_ap_leave;
+    scen_i_host("softap-join-wrong", mac);
+    vTaskDelay(pdMS_TO_TICKS(40000));
+    printf("CANDINFO scen-k softap joins=%u leaves=%u\n", scen_k_ap_join - joins, scen_k_ap_leave - leaves);
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-k back to sta");
+    scen_i_host("ap-up", mac);
+    vTaskDelay(pdMS_TO_TICKS(3000));
+
+    esp_event_handler_unregister(IP_EVENT, IP_EVENT_STA_GOT_IP, scen_k_on_event);
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_k_on_event);
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    puts("CAND scen-k sweep done");
+    return ESP_OK;
+}
+#endif
+
+#if defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M)
+// Scenarios l and m, rounds k3 and k4 (coordinator-approved 2026-12-20): the station's Transition
+// Disable handling, with the rig's own hostapd AP on channel 1 (security_ap profiles wpa3-sae-td and
+// owe-td; per-round random SSID C3_MESH_SCEN_ROUTER and, for SAE, PSK C3_MESH_SCEN_PSK). The AP's
+// 4-way handshake carries a Transition Disable KDE: 0x01 (WPA3-Personal) for l, 0x08 (Enhanced Open)
+// for m. In l the AP also uses BIP-GMAC-256 and then sends one protected broadcast deauthentication
+// to its own BSS ("CANDHOST bcast-deauth"), whose only member is the board.
+static esp_err_t transition_disable_lm(void)
+{
+#ifdef C3_MESH_SCENARIO_L
+    const char *tag = "scen-l";
+#else
+    const char *tag = "scen-m";
+#endif
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-lm tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND %s tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", tag, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    uint8_t mac[6];
+    SCEN_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "scen-lm mac");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 1;
+    cfg.sta.pmf_cfg.capable = true;
+    cfg.sta.pmf_cfg.required = true;
+#ifdef C3_MESH_SCENARIO_L
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.threshold.authmode = WIFI_AUTH_WPA3_PSK;
+    cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+#else
+    cfg.sta.owe_enabled = 1;  /* without it the station refuses an OWE threshold ("OWE is not enabled") */
+    cfg.sta.threshold.authmode = WIFI_AUTH_OWE;
+#endif
+    H_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config");
+    unsigned conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND %s joined=%d\n", tag, joined);
+    if (joined) {
+        vTaskDelay(pdMS_TO_TICKS(5000));
+#ifdef C3_MESH_SCENARIO_L
+        unsigned disc = scen_i_disc;
+        scen_i_host("bcast-deauth", mac);
+        printf("CANDINFO %s bcast-deauth disconnected=%d\n", tag, scen_i_wait(&scen_i_disc, disc, 20));
+#endif
+        H_CALL(esp_wifi_disconnect(), "disconnect");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO %s connects=%u disconnects=%u\n", tag, scen_i_conn, scen_i_disc);
+    printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
+#if defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
+#include "esp_private/wifi.h"
+// Scenarios n and o (coordinator-approved 2026-12-20, libnet80211 item E): the legacy WEP (n) and TKIP
+// (o) cipher bodies on ordinary traffic with the rig's own hostapd AP on channel 1 (security_ap profiles
+// wep-hostapd and tkip-hostapd; per-round random SSID C3_MESH_SCEN_ROUTER; the WEP-104 key is the first
+// 13 characters of C3_MESH_SCEN_PSK). The board joins, sends 20 data frames to the AP (local
+// experimental EtherType 0x88b5, through esp_wifi_internal_tx), and the AP sends it 2 s of frames
+// ("CANDHOST traffic", rig_traffic.py), then the board disconnects.
+static esp_err_t legacy_cipher_no(void)
+{
+#ifdef C3_MESH_SCENARIO_N
+    const char *tag = "scen-n";
+#else
+    const char *tag = "scen-o";
+#endif
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-no tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND %s tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", tag, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    uint8_t mac[6];
+    SCEN_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "scen-no mac");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 1;
+#ifdef C3_MESH_SCENARIO_N
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, 13);
+    cfg.sta.threshold.authmode = WIFI_AUTH_WEP;
+#else
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    /* the station rates a TKIP-only RSN as WPA-PSK ("downgrading WPA2-PSK to WPA-PSK") */
+    cfg.sta.threshold.authmode = WIFI_AUTH_WPA_PSK;
+#endif
+    H_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config");
+    unsigned conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND %s joined=%d\n", tag, joined);
+    if (joined) {
+        wifi_ap_record_t ap = {0};
+        H_CALL(esp_wifi_sta_get_ap_info(&ap), "ap info");
+        static uint8_t frame[14 + 200];
+        memcpy(frame, ap.bssid, 6);
+        memcpy(frame + 6, mac, 6);
+        frame[12] = 0x88;
+        frame[13] = 0xb5;
+        memcpy(frame + 14, "c3-legacy-cipher", 16);
+        unsigned sent = 0;
+        for (unsigned i = 0; i < 20; i++) {
+            sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK;
+            vTaskDelay(pdMS_TO_TICKS(20));
+        }
+        printf("CANDINFO %s uplink sent=%u\n", tag, sent);
+        scen_i_host("traffic", mac);
+        vTaskDelay(pdMS_TO_TICKS(6000));
+        H_CALL(esp_wifi_disconnect(), "disconnect");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO %s connects=%u disconnects=%u\n", tag, scen_i_conn, scen_i_disc);
+    printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_J
 // Scenario j (coordinator-approved 2026-12-20): the random-MAC auto-reset timer. Wi-Fi is re-initialised
 // with the public wifi_init_config_t fields privacy_enhancements = true and rmac_auto_reset_int = 1
@@ -1960,6 +2194,27 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#if defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
+    static volatile bool scen_no_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_no_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return legacy_cipher_no();
+    }
+#endif
+#if defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M)
+    static volatile bool scen_lm_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_lm_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return transition_disable_lm();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_K
+    static volatile bool scen_k_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_k_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return lifecycle_k();
+    }
+#endif
 #ifdef C3_MESH_SCENARIO_J
     static volatile bool scen_j_only = true;  /* as scenario h: the body below stays linked */
     if (scen_j_only) {

@@ -15,6 +15,15 @@ profiles run one hostapd BSS on the same card, SSID, BSSID and channel instead:
   wpa2-plain           WPA-PSK/CCMP only, no PMF, no EAP or WPS: the default NetworkManager AP's security
                        on hostapd, for host-side beacon control (stop_ap/update_beacon) and a DTIM
                        period (C3 libpp power-save round, evidence/c3-snowball-08)
+  wpa3-sae-td          wpa3-sae with a Transition Disable KDE for WPA3-Personal (transition_disable=0x01)
+                       and BIP-GMAC-256 group management protection (C3 libnet80211 round k3,
+                       evidence/c3-snowball-08/libnet80211)
+  owe-td               owe with a Transition Disable KDE for Enhanced Open (transition_disable=0x08)
+                       (C3 libnet80211 round k4)
+  wep-hostapd          WEP-104, open system authentication, no PMF, HT off (the key is the first 13
+                       characters of the round PSK, as ASCII) (C3 libnet80211 legacy-cipher round)
+  tkip-hostapd         WPA2-PSK with TKIP as the only pairwise and group cipher, no PMF, HT off
+                       (802.11n does not allow TKIP) (C3 libnet80211 legacy-cipher round)
 
 The card is taken from NetworkManager for the AP's lifetime, as owe_pair.py does for its
 spare card. stop()/start() hand it back and forth so the SoftAP client phase can join the
@@ -29,7 +38,9 @@ import time
 
 import owe_pair
 
-PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd", "wpa2-plain")
+PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd", "wpa2-plain", "wpa3-sae-td", "owe-td", "wep-hostapd", "tkip-hostapd")
+# Transition Disable KDE bits (IEEE 802.11-2020 12.7.2): 0x01 WPA3-Personal, 0x08 Enhanced Open.
+TRANSITION_DISABLE = {"wpa3-sae-td": 0x01, "owe-td": 0x08}
 PROCESS_TAG = "c3-security-hostapd"
 CTRL_DIR = "/run/c3-security-hostapd"
 
@@ -39,6 +50,10 @@ KEY_MGMT = {
     "owe": "OWE",
     "wpa2-hostapd": "WPA-PSK WPA-EAP",
     "wpa2-plain": "WPA-PSK",
+    "wpa3-sae-td": "SAE",
+    "owe-td": "OWE",
+    "wep-hostapd": "NONE",
+    "tkip-hostapd": "WPA-PSK",
 }
 # The candidates-03 PEAP/TTLS test account (not a secret: the BSS is the rig's own isolated net).
 EAP_USERS = ('"c3cand3" PEAP,TTLS\n"anonymous" PEAP,TTLS\n'
@@ -88,6 +103,15 @@ def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
         f"wpa_key_mgmt={KEY_MGMT[profile]}",
         "rsn_pairwise=CCMP",
     ]
+    if profile in {"wep-hostapd", "tkip-hostapd"}:
+        if not psk or len(psk) < 13:
+            raise ValueError(f"{profile} needs a passphrase of at least 13 characters")
+        lines = [line for line in lines if not line.startswith(("ieee80211n=", "wpa=", "wpa_key_mgmt=", "rsn_pairwise="))]
+        lines.append("ieee80211n=0")
+        if profile == "wep-hostapd":
+            return "\n".join(lines + ["wpa=0", "auth_algs=1", "wep_default_key=0", f'wep_key0="{psk[:13]}"']) + "\n"
+        return "\n".join(lines + ["wpa=2", "wpa_key_mgmt=WPA-PSK", "wpa_pairwise=TKIP", "rsn_pairwise=TKIP",
+                                   f"wpa_passphrase={psk}"]) + "\n"
     if profile == "wpa2-hostapd":
         if not psk or not eap:
             raise ValueError(f"{profile} needs a passphrase and EAP files")
@@ -101,8 +125,11 @@ def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
         if not psk:
             raise ValueError(f"{profile} needs a passphrase")
         return "\n".join(lines + [f"wpa_passphrase={psk}"]) + "\n"
-    lines += ["group_mgmt_cipher=AES-128-CMAC", "ieee80211w=2"]
-    if profile != "owe":
+    gmac = profile == "wpa3-sae-td"
+    lines += [f"group_mgmt_cipher={'BIP-GMAC-256' if gmac else 'AES-128-CMAC'}", "ieee80211w=2"]
+    if profile in TRANSITION_DISABLE:
+        lines.append(f"transition_disable=0x{TRANSITION_DISABLE[profile]:02x}")
+    if profile not in {"owe", "owe-td"}:
         if not psk:
             raise ValueError(f"{profile} needs a passphrase")
         lines += [f"wpa_passphrase={psk}", "sae_pwe=2"]
@@ -128,11 +155,8 @@ class SecurityAP:
         self.start()
 
     def clear_stale(self):
-        owe_pair.run("sudo", "pkill", "-f", f"[h]ostapd .*{PROCESS_TAG}-{self.interface}", check=False)
-        for _ in range(20):
-            if owe_pair.run("pgrep", "-f", f"[h]ostapd .*{PROCESS_TAG}-{self.interface}", check=False).returncode:
-                break
-            time.sleep(0.25)
+        """A killed earlier run's hostapd on this card: stopped by exact, re-verified PID (never a pattern kill)."""
+        owe_pair.clear_tagged_hostapd(PROCESS_TAG, self.interface)
 
     def start(self, attempts=3):
         """Bring the BSS up; NetworkManager can still hold the card just after stop(), so retry."""
@@ -178,7 +202,8 @@ class SecurityAP:
         try:
             self.process.wait(10)
         except subprocess.TimeoutExpired:
-            owe_pair.run("sudo", "pkill", "-KILL", "-f", f"[h]ostapd .*{PROCESS_TAG}-{self.interface}", check=False)
+            for stale in owe_pair.tagged_hostapd_pids(PROCESS_TAG, self.interface):
+                owe_pair.kill_hostapd_pid(stale, PROCESS_TAG, self.interface, "KILL")
             self.process.wait(5)
         self.process = None
 
@@ -207,5 +232,5 @@ class SecurityAP:
     def metadata(self):
         return {"profile": self.profile, "interface": self.interface, "channel": self.channel,
                 "ssid": self.ssid, "bssid": self.bssid, "key_mgmt": KEY_MGMT[self.profile],
-                "ieee80211w": 0 if self.profile == "wpa2-hostapd" else 2,
+                "ieee80211w": 0 if self.profile in {"wpa2-hostapd", "wep-hostapd", "tkip-hostapd"} else 2,
                 "config": Path(self.conf).name}
