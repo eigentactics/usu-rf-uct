@@ -106,15 +106,20 @@ class Scheduler(unittest.TestCase):
 class ReasonSweep(unittest.TestCase):
     """DISCONNECT_REASON_MODEL's data: re-run reason_sweep.py on the pinned libnet80211 and compare."""
 
-    def sweep(self, command):
-        return subprocess.run(["uv", "run", "-q", "--script", str(ROOT / "oracle/rv32/reason_sweep.py"), command],
+    def sweep(self, *command):
+        return subprocess.run(["uv", "run", "-q", "--script", str(ROOT / "oracle/rv32/reason_sweep.py"), *command],
                               capture_output=True, text=True, timeout=3600)
 
     def test_table_matches_a_fresh_sweep(self):
-        p = self.sweep("table")
+        # the stored table swept every code; tier 2 re-sweeps every low byte and one high byte (512 codes)
+        # in every context, which also re-checks that the high byte does not change the outcome
+        p = self.sweep("table", "--codes", "512")
         self.assertEqual(p.returncode, 0, p.stderr[-3000:])
-        stored = json.loads((ROOT / "oracle/rv32/mesh_disconnect_reasons.json").read_text())["table"]
-        self.assertEqual(json.loads(p.stdout), stored)
+        fresh = json.loads(p.stdout)
+        stored = json.loads((ROOT / "oracle/rv32/mesh_disconnect_reasons.json").read_text())
+        rows = lambda t: {(c, st, f): t["rows"][rid] for c, sts in t["index"].items() for st, fs in sts.items()
+                          for f, rid in fs.items()}
+        self.assertEqual(rows(fresh), rows(stored))
 
     def test_no_knob_changes_a_reason(self):
         p = self.sweep("knobs")
@@ -213,9 +218,12 @@ class Smoke(unittest.TestCase):
     def test_event_loop_is_bounded_and_blocks_the_poster(self):
         # CONFIG_ESP_SYSTEM_EVENT_QUEUE_SIZE (32): a portMAX_DELAY post to a full queue blocks the poster;
         # the loop task drains it, the poster (the Wi-Fi task, above the loop) resumes, and the post returns ESP_OK
+        # the loop's first take readies the Wi-Fi task, which outranks it and takes the freed slot at once
+        # (review 44 E2'): 32 queued when its post returns; the loop drains them afterwards
         q = self.out["queue_probe"]
         self.assertTrue(q["blocked"])
-        self.assertEqual((q["result"], q["outcome"], q["left"], q["fault"]), (0, "app", 0, None))
+        self.assertEqual((q["result"], q["outcome"], q["left_at_return"], q["fault"]), (0, "app", 32, None))
+        self.assertEqual((q["quiesce"], q["left"]), ("idle", 0))
 
     def test_scan_done_bypass_requires_an_empty_queue(self):
         outcome, fault = self.out["scan_done_guard"]

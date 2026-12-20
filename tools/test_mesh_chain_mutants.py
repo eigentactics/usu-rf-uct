@@ -18,16 +18,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "oracle/rv32/mesh_chain.py"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mesh_chain_mutants import MUTANTS  # noqa: E402
+from mesh_chain_mutants import CONTROLS, MUTANTS  # noqa: E402
 
 
 class TestAnchors(unittest.TestCase):
     def test_ids_are_unique(self):
-        self.assertEqual(len({m[0] for m in MUTANTS}), len(MUTANTS))
+        self.assertEqual(len({m[0] for m in MUTANTS + CONTROLS}), len(MUTANTS + CONTROLS))
 
     def test_every_anchor_occurs_once(self):
         text = SOURCE.read_text()
-        for mid, _, _, find, repl in MUTANTS:
+        for mid, _, _, find, repl in MUTANTS + CONTROLS:
             with self.subTest(mutant=mid):
                 self.assertEqual(text.count(find), 1)
                 self.assertNotEqual(find, repl)
@@ -66,6 +66,15 @@ class TestKilled(unittest.TestCase):
                 if p.returncode == 0:
                     survivors.append(f"{mid} ({target})")
         self.assertEqual(survivors, [])
+
+    def test_retail_correct_controls_survive(self):
+        text = SOURCE.read_text()
+        killed = []
+        for mid, _, target, find, repl in CONTROLS:
+            with tempfile.TemporaryDirectory() as d:
+                if self.run_tests(self.tree(d, text.replace(find, repl))).returncode != 0:
+                    killed.append(f"{mid} ({target})")
+        self.assertEqual(killed, [])
 
 
 if __name__ == "__main__":
