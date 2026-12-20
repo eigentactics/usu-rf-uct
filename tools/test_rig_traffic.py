@@ -32,6 +32,19 @@ class RigTrafficTest(unittest.TestCase):
         self.assertEqual(arp[14:18], bytes([169, 254, 67, 1]))
         self.assertEqual(arp[24:28], bytes([169, 254, 67, 2]))
 
+    def test_full_queue_never_blocks_past_the_deadline(self):
+        from unittest import mock
+        import time as real_time
+        sock = mock.Mock()
+        sock.send.side_effect = BlockingIOError
+        with mock.patch.object(rig_traffic.socket, "socket", return_value=sock), \
+                mock.patch.object(rig_traffic.Path, "read_text", return_value="02:00:00:00:00:01\n"):
+            start = real_time.monotonic()
+            rig_traffic.send("wlan-test", "02:00:00:00:00:02", 0.3, 300, 100)
+        sock.setblocking.assert_called_once_with(False)
+        self.assertLess(real_time.monotonic() - start, 2)
+        self.assertGreater(sock.send.call_count, 0)
+
     def test_rejects_unknown_actions(self):
         run = subprocess.run([sys.executable, "-I", str(HERE / "rig_traffic.py"), "inject", "lo", "02:00:00:00:00:01"],
                              capture_output=True, text=True)

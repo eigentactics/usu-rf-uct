@@ -634,7 +634,7 @@ static esp_err_t reach_targeted(const wifi_config_t *station, const uint8_t ap[6
 }
 #endif
 
-#ifdef C3_TXOP_WORKLOADS
+#if defined(C3_TXOP_WORKLOADS) || defined(C3_DOWNLINK_WORKLOADS)
 #include "esp_now.h"
 /* Coordinator-approved group D (libpp TXOP/AMPDU/aging/retry limit, 2026-12-19). Uplink IPv4/UDP frames
  * to the rig AP's own address (TEST-NET-1 addresses, discard port): ieee80211_classify takes the TID
@@ -686,6 +686,9 @@ static unsigned reach_uplink_ip(const uint8_t ap[6], const uint8_t mac[6], uint8
     return sent;
 }
 
+#endif
+
+#ifdef C3_TXOP_WORKLOADS
 static volatile unsigned txop_now_ok, txop_now_fail;
 static void txop_now_sent(const esp_now_send_info_t *info, esp_now_send_status_t status)
 {
@@ -738,6 +741,75 @@ static esp_err_t reach_txop(const uint8_t ap[6], const uint8_t mac[6])
 }
 #endif
 
+#ifdef C3_DOWNLINK_WORKLOADS
+/* Coordinator-approved downlink image (libpp, 2026-12-19), the last phase of the default chain:
+ * (i) a legacy (11b/g, non-HT) association, where lmacSetTxFrame's TXOP path applies, with AC_VI and
+ * AC_VO uplink; (ii) a host downlink stream through our own AP (CANDHOST traffic: ordinary Ethernet
+ * frames from the AP's interface to this station), counted by a count-only promiscuous callback, then
+ * the AP's TX block-ack torn down (CANDHOST delba); (iii) esp_wifi_stop while an uplink burst is still
+ * queued, then start and reconnect. The final heap-exhaustion deinit (iv) is in probe.c's rate_probe. */
+static volatile unsigned dl_rx, dl_ampdu;
+static void dl_promisc_cb(void *buf, wifi_promiscuous_pkt_type_t type)
+{
+    const wifi_promiscuous_pkt_t *pkt = buf;
+    (void)type;
+    dl_rx++;
+    if (pkt && pkt->rx_ctrl.aggregation) dl_ampdu++;
+}
+
+static esp_err_t reach_downlink(const uint8_t ap[6], const uint8_t mac[6])
+{
+    /* (i) legacy association and TXOP. */
+    REACH_CHECK(esp_wifi_disconnect(), "dl disconnect legacy");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G), "dl protocol bg");
+    ESP_RETURN_ON_ERROR(reach_reconnect_retry("dl reconnect legacy"), "reach", "legacy join");
+    wifi_phy_mode_t mode = WIFI_PHY_MODE_HT20;
+    REACH_SOFT(esp_wifi_sta_get_negotiated_phymode(&mode), "dl phymode");
+    printf("CAND reach dl legacy phymode=%d\n", (int)mode);
+    static const struct { uint8_t tos; const char *name; } acs[] = {{0xa0, "vi"}, {0xe0, "vo"}};
+    for (unsigned i = 0; i < 2; i++) {
+        unsigned up = reach_uplink_ip(ap, mac, acs[i].tos, 600, 2000, 600);
+        printf("CANDINFO reach dl legacy %s uplink=%u\n", acs[i].name, up);
+    }
+    REACH_CHECK(esp_wifi_disconnect(), "dl disconnect ht");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N), "dl protocol bgn");
+    ESP_RETURN_ON_ERROR(reach_reconnect_retry("dl reconnect ht"), "reach", "ht join");
+    /* (ii) host downlink stream, counted only. */
+    dl_rx = dl_ampdu = 0;
+    wifi_promiscuous_filter_t data = {.filter_mask = WIFI_PROMIS_FILTER_MASK_DATA};
+    REACH_CHECK(esp_wifi_set_promiscuous_rx_cb(dl_promisc_cb), "dl promisc cb");
+    REACH_CHECK(esp_wifi_set_promiscuous_filter(&data), "dl promisc filter data");
+    REACH_CHECK(esp_wifi_set_promiscuous(true), "dl promisc on");
+    reach_host("traffic", mac, 8);
+    vTaskDelay(pdMS_TO_TICKS(9500));
+    REACH_CHECK(esp_wifi_set_promiscuous(false), "dl promisc off");
+    printf("CANDINFO reach dl stream rx=%u ampdu=%u\n", dl_rx, dl_ampdu);
+    reach_host("agg", mac, 1);
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    reach_host("delba", mac, 1);
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    reach_host("traffic", mac, 3);
+    vTaskDelay(pdMS_TO_TICKS(4000));
+    wifi_ap_record_t info;
+    printf("CANDINFO reach dl after delba associated=%d\n", esp_wifi_sta_get_ap_info(&info) == ESP_OK);
+    /* (iii) stop with the transmit queues busy. */
+    unsigned up = reach_uplink_ip(ap, mac, 0x00, 1500, 3000, 1200);
+    unsigned queued = 0;
+    for (unsigned i = 0; i < 200; i++) {
+        queued += reach_uplink_ip(ap, mac, 0x00, 1, 1000, 1200);
+    }
+    esp_err_t stop = esp_wifi_stop();
+    printf("CANDINFO reach dl busy stop uplink=%u queued=%u\n", up, queued);
+    REACH_CHECK(stop, "dl busy stop");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_start(), "dl start");
+    REACH_CHECK(esp_wifi_set_max_tx_power(40), "dl txpower cap after start");
+    return reach_reconnect_retry("dl reconnect after busy stop");
+}
+#endif
+
 esp_err_t reach_sta_workloads(const wifi_config_t *station)
 {
     const uint8_t *ap = station->sta.bssid;
@@ -779,6 +851,11 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
 #ifdef C3_TXOP_WORKLOADS
     if (err == ESP_OK) {
         err = reach_txop(ap, mac);
+    }
+#endif
+#ifdef C3_DOWNLINK_WORKLOADS
+    if (err == ESP_OK) {
+        err = reach_downlink(ap, mac);
     }
 #endif
 #endif

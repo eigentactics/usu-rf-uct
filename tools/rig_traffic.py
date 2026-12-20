@@ -34,6 +34,10 @@ def arp_request(own):
 def send(interface, peer, seconds, rate, size, arp=False):
     sock = socket.socket(socket.AF_PACKET, socket.SOCK_RAW)
     sock.bind((interface, 0))
+    # Never block: when the AP stops its queue to a dozing station a blocking send stalls the whole
+    # helper (a 1 s send once ran past capture-passive-pair's 30 s limit). A full queue is a drop,
+    # counted in errors, and the loop keeps to its deadline.
+    sock.setblocking(False)
     own = Path(f"/sys/class/net/{interface}/address").read_text().strip()
     if arp:
         frame = mac_bytes(peer) + mac_bytes(own) + (0x0806).to_bytes(2, "big") + arp_request(own)

@@ -9,6 +9,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef C3_DOWNLINK_WORKLOADS
+#include "esp_heap_caps.h"
+#endif
 #include "esp_attr.h"
 #include "esp_check.h"
 #include "esp_event.h"
@@ -1850,9 +1853,41 @@ esp_err_t rate_probe(void)
     if (status == ESP_OK) {
         // Teardown inside the coverage window: restore defaults, stop and deinit. The
         // diagnostic's own stop/deinit afterwards then return "not init" in both images.
+#ifdef C3_DOWNLINK_WORKLOADS
+        /* (iv), coordinator ruling 2026-12-19: stop and deinit with the heap exhausted through malloc
+         * (a few hundred bytes kept), then free. The return codes depend on each image's own heap
+         * headroom, so they are CANDINFO. */
+        void *hogs = NULL;
+        size_t chunk = 4096, held = 0;
+        while (chunk >= 16) {
+            if (heap_caps_get_free_size(MALLOC_CAP_8BIT) <= 300 + chunk) {
+                chunk /= 2;
+                continue;
+            }
+            void **block = malloc(chunk);
+            if (block == NULL) {
+                chunk /= 2;
+                continue;
+            }
+            *block = hogs;
+            hogs = block;
+            held += chunk;
+        }
+        size_t left = heap_caps_get_free_size(MALLOC_CAP_8BIT);
+        esp_err_t restore = esp_wifi_restore(), stop = esp_wifi_stop(), deinit = esp_wifi_deinit();
+        while (hogs) {
+            void *next = *(void **)hogs;
+            free(hogs);
+            hogs = next;
+        }
+        printf("CANDINFO lowheap held=%u left=%u restore=0x%x stop=0x%x deinit=0x%x\n", (unsigned)held,
+               (unsigned)left, (unsigned)restore, (unsigned)stop, (unsigned)deinit);
+        puts("CAND lowheap teardown returned");
+#else
         printf("CAND restore err=0x%x\n", (unsigned)esp_wifi_restore());
         printf("CAND final stop err=0x%x\n", (unsigned)esp_wifi_stop());
         printf("CAND deinit err=0x%x\n", (unsigned)esp_wifi_deinit());
+#endif
     }
 #endif
 #ifdef C3_COVERAGE
