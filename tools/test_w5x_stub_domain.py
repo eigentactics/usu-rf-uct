@@ -41,6 +41,7 @@ EXACT = json.loads((RV32 / "w5x_stub_returns.json").read_text())["exact"]
 COUPLING = json.loads((RV32 / "w5x_stub_coupling.json").read_text())
 CALLSITES = json.loads((RV32 / "w5x_caller_args.json").read_text())
 LIVE = json.loads((RV32 / "mesh_live_args.json").read_text())
+GLOBALS = json.loads((RV32 / "w5x_global_writers.json").read_text())
 MODULES = {"wave50": wave50_callbacks, "wave51": wave51_callbacks} if HAVE_UNICORN else {}
 
 
@@ -97,6 +98,24 @@ class CallerArgsTable(unittest.TestCase):
                 self.assertEqual(len(site["a"]), 8)
                 for v in site["a"]:
                     self.assertTrue(v is None or (v and all(x == "addr" or 0 <= x <= 0xffffffff for x in v)), (name, site))
+
+
+class GlobalWritersTable(unittest.TestCase):
+    def test_fields_are_well_formed(self):
+        reasons = {"escape", "initialized_data", "non_constant", "mixed_width"}
+        for gid, row in GLOBALS["objects"].items():
+            for key, field in row["fields"].items():
+                if "values" in field:
+                    self.assertFalse(row["escapes"], gid)
+                    self.assertIn(0, field["values"], gid)  # .bss: zero is always a state
+                else:
+                    self.assertIn(field["unconstrained"], reasons, (gid, key))
+                    self.assertEqual(field["unconstrained"] == "escape", bool(row["escapes"]), (gid, key))
+
+    def test_rom_named_objects_are_unconstrained(self):
+        for gid, row in GLOBALS["objects"].items():
+            if any(e.startswith("rom:") for e in row["escapes"]):
+                self.assertTrue(all("values" not in f for f in row["fields"].values()), gid)
 
 
 class CouplingTable(unittest.TestCase):
@@ -179,6 +198,67 @@ class Twins(unittest.TestCase):
         for args, twin in twins:  # any twin matches a site fully: the first one (a2 = a3 = 0)
             self.assertEqual(list(args)[2:4], [0, 0])
 
+    def screened_global(self, need_twinnable_stub=False):
+        """(body, LAYOUT offset of the field, width, allowed values) of some screened global field."""
+        for body, loads in sorted(GLOBALS["loads"].items()):
+            if body not in targets.TARGETS or targets.TARGETS[body][3] not in MODULES:
+                continue
+            if need_twinnable_stub and not (checked(body) - untwinnable(body)):
+                continue
+            module = MODULES[targets.TARGETS[body][3]]
+            for gid, off, width in loads:
+                row = GLOBALS["objects"][gid]
+                field = row["fields"][f"{off}:{width}"]
+                if "values" in field and row["name"] in module.LAYOUT:
+                    return body, module.LAYOUT[row["name"]][1] + off, width, set(field["values"])
+        self.skipTest("no screened global field")
+
+    def global_case(self, body, at, width, value, stub_value=None, stub_cb=None):
+        module = MODULES[targets.TARGETS[body][3]]
+        arena = min(module.RET_MAP.values())
+        size = max(max(module.RET_MAP.values()) - arena + 4, at + width)
+        mem = bytearray(size)
+        for other in checked(body):
+            off = module.RET_MAP[other] - arena
+            mem[off:off + 4] = min(EXACT[other]).to_bytes(4, "little")
+        if stub_value is not None:
+            cb = stub_cb
+            off = module.RET_MAP[cb] - arena
+            mem[off:off + 4] = stub_value.to_bytes(4, "little")
+        mem[at:at + width] = value.to_bytes(width, "little")
+        # arguments some real site passes (or any, for an unconstrained body)
+        row = CALLSITES.get(body, {"unconstrained": ["x"], "sites": []})
+        args = [0] * 8
+        if not row["unconstrained"] and row["sites"]:
+            for k, v in enumerate(row["sites"][0]["a"]):
+                if v and isinstance(v[0], int):
+                    args[k] = v[0]
+                elif v:
+                    args[k] = arena + 0x10
+        stub = targets._w5x_stub_domain(body, arena, targets.TARGETS[body][3])
+        _, out = stub((args, bytes(mem)))
+        return out, list(stub.twins)
+
+    def test_global_field_out_of_set_is_labelled_without_twin(self):
+        body, at, width, values = self.screened_global()
+        bad = next(v for v in (0x5a, 0x77, 0x3) if v not in values)
+        out, twins = self.global_case(body, at, width, bad)
+        self.assertIn("no in-domain writer stores it", domain_label.reason_of(out) or "")
+        self.assertEqual(twins, [])
+        out, twins = self.global_case(body, at, width, min(values))
+        self.assertNotIn("in-domain writer", domain_label.reason_of(out) or "")
+
+    def test_stub_twin_withheld_when_a_global_is_out_of_set(self):
+        body, at, width, values = self.screened_global(need_twinnable_stub=True)
+        cb = sorted(checked(body) - untwinnable(body))[0]
+        bad_ret = next(v for v in (0x5a5a5a5a, 0x1234) if v not in EXACT[cb])
+        bad = next(v for v in (0x5a, 0x77, 0x3) if v not in values)
+        out, twins = self.global_case(body, at, width, min(values), stub_value=bad_ret, stub_cb=cb)
+        self.assertEqual(len(twins), 1)  # the global is fine: the stub twin is made
+        out, twins = self.global_case(body, at, width, bad, stub_value=bad_ret, stub_cb=cb)
+        self.assertIsNotNone(domain_label.reason_of(out))
+        self.assertEqual(twins, [])
+
     def test_unconstrained_body_never_labels_arguments(self):
         name = next(n for n, v in sorted(CALLSITES.items()) if "public" in v["unconstrained"]
                     and n in targets.TARGETS and targets.TARGETS[n][3] in MODULES and not checked(n))
@@ -205,7 +285,7 @@ class TwinsUnderUv(unittest.TestCase):
                            cwd=here, capture_output=True, text=True, timeout=900,
                            env=dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [str(here), os.environ.get("PYTHONPATH")]))))
         self.assertEqual(p.returncode, 0, p.stderr[-2000:])
-        self.assertIn("Ran 8 tests", p.stderr)
+        self.assertIn("Ran 10 tests", p.stderr)
         self.assertNotIn("skipped", p.stderr)
 
 
