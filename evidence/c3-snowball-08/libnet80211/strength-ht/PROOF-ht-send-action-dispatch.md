@@ -4,8 +4,10 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-ht-send-action-dispatch: the a0 NULL test of the two registered BA send handlers
 
-Author: strength-ht (libnet80211 fan-out), 2026-12-20. For independent review; nothing here is in
-`tools/infeasible_sites.json` yet.
+Author: strength-ht (libnet80211 fan-out), 2026-12-20. Approved by independent review 52
+(2026-12-20, both sites, no changes). The entries are in `tools/infeasible_sites.json`. The
+coordinator ruled on 2026-12-20 that this send-side entry NULL test is in scope: no parsing, no frame
+fields.
 
 Scope note for the coordinator: these are the two *send-side* handlers registered by
 `ieee80211_ht_attach`. The site is the entry NULL test of their first argument. No frame field and no

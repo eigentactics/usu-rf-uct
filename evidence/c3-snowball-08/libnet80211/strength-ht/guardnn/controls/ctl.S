@@ -79,3 +79,49 @@ p_plus:                        # NN: guarded value + 12
         addi a0,a0,12
         call callee
 1:      ret
+        .section .text.p_copy,"ax",@progbits
+        .globl p_copy
+p_copy:                        # NN: copy made before the guard, the guard tests the original
+        addi sp,sp,-16
+        sw s0,0(sp)
+        sw ra,4(sp)
+        mv s0,a0
+        beqz a0, 1f
+        mv a0,s0
+        call callee
+1:      lw s0,0(sp)
+        lw ra,4(sp)
+        addi sp,sp,16
+        ret
+        .section .text.n_copybroken,"ax",@progbits
+        .globl n_copybroken
+n_copybroken:                  # NOT-NN: the original is redefined after the copy, then guarded
+        addi sp,sp,-16
+        sw s0,0(sp)
+        sw ra,4(sp)
+        mv s0,a0
+        lw a0,0(a1)
+        beqz a0, 1f
+        mv a0,s0
+        call callee
+1:      lw s0,0(sp)
+        lw ra,4(sp)
+        addi sp,sp,16
+        ret
+        .weak wsym
+        .section .text.n_weak,"ax",@progbits
+        .globl n_weak
+n_weak:                        # NOT-NN: address of a weak undefined symbol (resolves to 0)
+        lui a0,%hi(wsym)
+        addi a0,a0,%lo(wsym)
+        call callee
+        ret
+        .section .data.dobj,"aw",@progbits
+dobj:   .word 0
+        .section .text.p_defobj,"ax",@progbits
+        .globl p_defobj
+p_defobj:                      # NN: address of a defined local object
+        lui a0,%hi(dobj)
+        addi a0,a0,%lo(dobj)
+        call callee
+        ret

@@ -4,8 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-ht-guarded-args: NULL-argument assert sites in ieee80211_ht.o whose callers all pass a guarded pointer
 
-Author: strength-ht (libnet80211 fan-out), 2026-12-20. For independent review; nothing here is in
-`tools/infeasible_sites.json` yet.
+Author: strength-ht (libnet80211 fan-out), 2026-12-20. Approved by independent review 52
+(2026-12-20, all 10 sites; text changes C1 and C2 applied here, together with the optional SoftAP
+note). The entries are in `tools/infeasible_sites.json`.
 
 Archive: `libnet80211.a` sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290`,
 member `ieee80211_ht.o`. Callers searched in all 17 archives of `tools/c3-radio-archives.sha256`.
@@ -45,6 +46,11 @@ the NULL arm is never taken.
    section. There is no `HI20`/`LO12`/`R_RISCV_32` reference and no call from a non-`.text.` section;
    the tool reports either as `REF` and fails. So the address is never stored anywhere, and no
    function-pointer table (flash or ROM) can reach the body.
+   - No relocation from any other section points into the body at a non-zero offset, either through a
+     mid-body label or through the section symbol plus an addend. Such a reference would be an entry
+     with untested registers. Review 52's all-offset census (`census52.py`) found none. Since
+     strength-ht2, `callers.py` also reports such references as `MID` and fails on them;
+     `controls/run-mid.sh` is its control.
    - None of the bodies is in the C3 ROM linker scripts (`components/esp_rom/esp32c3/ld/*.ld`), so
      retail links the flash body, and the mask ROM has no slot through which to call it.
    - No ESP-IDF v6.1.1 source, header, linker script or linker fragment names any of them
@@ -52,7 +58,9 @@ the NULL arm is never taken.
      `ieee80211_beacon_construct`, a caller in step 3, has one source hit:
      `components/esp_wifi/src/wifi_init.c:663`. That is a stub that only overrides the library body
      when `CONFIG_ESP_WIFI_SOFTAP_SUPPORT` is off (`#ifndef` at line 606), which is not the default.
-     It calls nothing, so it removes a caller rather than adding one.
+     It calls nothing, so it removes a caller rather than adding one. The same `#ifndef` block also
+     stubs `ieee80211_assoc_resp_construct` and `ieee80211_alloc_proberesp`, which likewise only
+     removes callers.
 2. **At every call, the argument register is non-NULL on every path.** `guardnn/guardnn.py` runs an
    edge-sensitive forward must-analysis over the caller's CFG, built from review 05's `rd.py`
    (an unmodified copy). It tracks which registers are known non-NULL:
@@ -65,7 +73,8 @@ the NULL arm is never taken.
    intersect. No site here needs the guarded-value-plus-constant rule. With `GUARDNN_NO_PLUS=1`,
    which refuses `addi rd,rs,c` for `c > 0`, every verdict is unchanged.
 3. **One chained parameter.** `ieee80211_beacon_construct` passes its own `a3` (saved in `s7` at
-   0x2c) as `a1` to `ieee80211_add_htcap` (0x1d2) and `ieee80211_add_htinfo` (0x1de). Its only entry
+   0x2c) as `a1` to `ieee80211_add_htcap` (`mv a1,s7` at 0x1d2, call at 0x1d6) and
+   `ieee80211_add_htinfo` (`mv a1,s7` at 0x1e0, call at 0x1e2). Its only entry
    is one direct call, from `ieee80211_beacon_alloc` at 0x1b8, with `a3` NN; the same tool and the
    same no-`REF` check apply. The verdicts for those two callers use
    `--nn-entry ieee80211_beacon_construct=a3`. For `ieee80211_add_htcap_body`, the caller
@@ -103,7 +112,8 @@ reload after the guard, an intervening call clobbering `a0`, a guard on another 
 unguarded join, and a +2048 offset) and checks each verdict.
 
 Known limits of the tools, for the reviewer:
-- Relocation coverage is by symbol name, section symbol and offset-0 aliases in the defining member.
+- Relocation coverage is by symbol name, section symbol and offset-0 aliases in the defining member,
+  plus (since strength-ht2) any reference from another section to a non-zero offset of the body.
   ADD32/SUB32 relative jump tables are not modelled; no listed caller has one, or `rd.py` would have
   refused the caller as unanalysable.
 - `callers.py` treats a section-symbol reference with a non-zero addend from inside the body itself

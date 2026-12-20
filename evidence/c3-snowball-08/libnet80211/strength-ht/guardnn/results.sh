@@ -30,7 +30,19 @@ for mode in plus noplus; do
     run ieee80211_add_htcap_vendor a1
     run ieee80211_add_htcap_body a1 --nn-entry ieee80211_add_htcap_vendor=a1
     run ieee80211_add_htinfo_body a1
-    echo "## not claimed (shown for the census)"
+    echo "## PROOF-ht-open-rom.md (strength-ht2): flash callers; REF lines are net80211_funcs_init's table stores"
+    run ampdu_dispatch a0
+    run ampdu_dispatch_as_many_as_possible a0
+    run ampdu_dispatch_as_many_as_possible a1
+    run ampdu_dispatch_all a0
+    run ampdu_dispatch_all a1
+    run ieee80211_ampdu_reorder a0
+    run ieee80211_ampdu_request a0
+    echo "## open or held (shown for the census)"
+    run ampdu_dispatch_upto a0
+    run ampdu_dispatch_upto a1
+    run ieee80211_ampdu_reorder a1
+    run ieee80211_ampdu_start_age_timer a0
     run ht_send_action_ba_addba a0
     run ht_send_action_ba_delba a0
 done

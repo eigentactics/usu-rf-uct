@@ -56,7 +56,77 @@ exit 0
 CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_add_htinfo+0x3e a1 NN
 CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_add_htinfo_vendor+0x5a a1 NN
 exit 0
-## not claimed (shown for the census)
+## PROOF-ht-open-rom.md (strength-ht2): flash callers; REF lines are net80211_funcs_init's table stores
+== ampdu_dispatch a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x19a R_RISCV_HI20 ampdu_dispatch
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1a2 R_RISCV_LO12_I ampdu_dispatch
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.38(ampdu_dispatch_as_many_as_possible)+0x58 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.40(ampdu_dispatch_all)+0x6e a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.42(ampdu_dispatch_upto)+0xd4 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x156 a0 NN
+exit 1
+== ampdu_dispatch_as_many_as_possible a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ac R_RISCV_HI20 ampdu_dispatch_as_many_as_possible
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1b0 R_RISCV_LO12_I ampdu_dispatch_as_many_as_possible
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x162 a0 NN
+exit 1
+== ampdu_dispatch_as_many_as_possible a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ac R_RISCV_HI20 ampdu_dispatch_as_many_as_possible
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1b0 R_RISCV_LO12_I ampdu_dispatch_as_many_as_possible
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x162 a1 NN
+exit 1
+== ampdu_dispatch_all a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c0 R_RISCV_HI20 ampdu_dispatch_all
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c4 R_RISCV_LO12_I ampdu_dispatch_all
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1f4 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x256 a0 NN
+exit 1
+== ampdu_dispatch_all a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c0 R_RISCV_HI20 ampdu_dispatch_all
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c4 R_RISCV_LO12_I ampdu_dispatch_all
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1f4 a1 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x256 a1 NN
+exit 1
+== ieee80211_ampdu_reorder a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x140 R_RISCV_HI20 ieee80211_ampdu_reorder
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x144 R_RISCV_LO12_I ieee80211_ampdu_reorder
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_input+0x5de a0 NN
+CALL libnet80211.a:ieee80211_sta.o:.wifirxiram.55(sta_input)+0x510 a0 NN
+exit 1
+== ieee80211_ampdu_request a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x122 R_RISCV_HI20 ieee80211_ampdu_request
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x126 R_RISCV_LO12_I ieee80211_ampdu_request
+CALL libnet80211.a:ieee80211_output.o:.wifi0iram.20(ieee80211_encap_esfbuf)+0x502 a0 NN
+CALL libnet80211.a:test.o:.text.esp_test_sta_create_addba+0x38 a0 NN
+CALL libnet80211.a:test.o:.text.esp_test_ap_create_addba+0x80 a0 NN
+exit 1
+## open or held (shown for the census)
+== ampdu_dispatch_upto a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ca R_RISCV_HI20 ampdu_dispatch_upto
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ce R_RISCV_LO12_I ampdu_dispatch_upto
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ampdu_age_bss.isra.0+0xe8 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1e2 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_process_bar_info+0x32 a0 NOT-NN
+exit 1
+== ampdu_dispatch_upto a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ca R_RISCV_HI20 ampdu_dispatch_upto
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ce R_RISCV_LO12_I ampdu_dispatch_upto
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ampdu_age_bss.isra.0+0xe8 a1 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1e2 a1 NN
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_process_bar_info+0x32 a1 NN
+exit 1
+== ieee80211_ampdu_reorder a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x140 R_RISCV_HI20 ieee80211_ampdu_reorder
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x144 R_RISCV_LO12_I ieee80211_ampdu_reorder
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_input+0x5de a1 NOT-NN
+CALL libnet80211.a:ieee80211_sta.o:.wifirxiram.55(sta_input)+0x510 a1 NOT-NN
+exit 1
+== ieee80211_ampdu_start_age_timer a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1d4 R_RISCV_HI20 ieee80211_ampdu_start_age_timer
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1d8 R_RISCV_LO12_I ieee80211_ampdu_start_age_timer
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ampdu_age_all+0xae a0 NOT-NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1a6 a0 NOT-NN
+exit 1
 == ht_send_action_ba_addba a0 
 REF  libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_attach+0x1e4 R_RISCV_HI20 ht_send_action_ba_addba
 REF  libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_attach+0x1e8 R_RISCV_LO12_I ht_send_action_ba_addba
@@ -121,7 +191,77 @@ exit 0
 CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_add_htinfo+0x3e a1 NN
 CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_add_htinfo_vendor+0x5a a1 NN
 exit 0
-## not claimed (shown for the census)
+## PROOF-ht-open-rom.md (strength-ht2): flash callers; REF lines are net80211_funcs_init's table stores
+== ampdu_dispatch a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x19a R_RISCV_HI20 ampdu_dispatch
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1a2 R_RISCV_LO12_I ampdu_dispatch
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.38(ampdu_dispatch_as_many_as_possible)+0x58 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.40(ampdu_dispatch_all)+0x6e a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.42(ampdu_dispatch_upto)+0xd4 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x156 a0 NN
+exit 1
+== ampdu_dispatch_as_many_as_possible a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ac R_RISCV_HI20 ampdu_dispatch_as_many_as_possible
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1b0 R_RISCV_LO12_I ampdu_dispatch_as_many_as_possible
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x162 a0 NN
+exit 1
+== ampdu_dispatch_as_many_as_possible a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ac R_RISCV_HI20 ampdu_dispatch_as_many_as_possible
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1b0 R_RISCV_LO12_I ampdu_dispatch_as_many_as_possible
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x162 a1 NN
+exit 1
+== ampdu_dispatch_all a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c0 R_RISCV_HI20 ampdu_dispatch_all
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c4 R_RISCV_LO12_I ampdu_dispatch_all
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1f4 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x256 a0 NN
+exit 1
+== ampdu_dispatch_all a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c0 R_RISCV_HI20 ampdu_dispatch_all
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1c4 R_RISCV_LO12_I ampdu_dispatch_all
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1f4 a1 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x256 a1 NN
+exit 1
+== ieee80211_ampdu_reorder a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x140 R_RISCV_HI20 ieee80211_ampdu_reorder
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x144 R_RISCV_LO12_I ieee80211_ampdu_reorder
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_input+0x5de a0 NN
+CALL libnet80211.a:ieee80211_sta.o:.wifirxiram.55(sta_input)+0x510 a0 NN
+exit 1
+== ieee80211_ampdu_request a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x122 R_RISCV_HI20 ieee80211_ampdu_request
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x126 R_RISCV_LO12_I ieee80211_ampdu_request
+CALL libnet80211.a:ieee80211_output.o:.wifi0iram.20(ieee80211_encap_esfbuf)+0x502 a0 NN
+CALL libnet80211.a:test.o:.text.esp_test_sta_create_addba+0x38 a0 NN
+CALL libnet80211.a:test.o:.text.esp_test_ap_create_addba+0x80 a0 NN
+exit 1
+## open or held (shown for the census)
+== ampdu_dispatch_upto a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ca R_RISCV_HI20 ampdu_dispatch_upto
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ce R_RISCV_LO12_I ampdu_dispatch_upto
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ampdu_age_bss.isra.0+0xe8 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1e2 a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_process_bar_info+0x32 a0 NOT-NN
+exit 1
+== ampdu_dispatch_upto a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ca R_RISCV_HI20 ampdu_dispatch_upto
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1ce R_RISCV_LO12_I ampdu_dispatch_upto
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ampdu_age_bss.isra.0+0xe8 a1 NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1e2 a1 NN
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_process_bar_info+0x32 a1 NN
+exit 1
+== ieee80211_ampdu_reorder a1 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x140 R_RISCV_HI20 ieee80211_ampdu_reorder
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x144 R_RISCV_LO12_I ieee80211_ampdu_reorder
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_input+0x5de a1 NOT-NN
+CALL libnet80211.a:ieee80211_sta.o:.wifirxiram.55(sta_input)+0x510 a1 NOT-NN
+exit 1
+== ieee80211_ampdu_start_age_timer a0 
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1d4 R_RISCV_HI20 ieee80211_ampdu_start_age_timer
+REF  libnet80211.a:ieee80211_api.o:.text.net80211_funcs_init+0x1d8 R_RISCV_LO12_I ieee80211_ampdu_start_age_timer
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ampdu_age_all+0xae a0 NOT-NN
+CALL libnet80211.a:ieee80211_ht.o:.wifirxiram.46(ieee80211_ampdu_reorder)+0x1a6 a0 NOT-NN
+exit 1
 == ht_send_action_ba_addba a0 
 REF  libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_attach+0x1e4 R_RISCV_HI20 ht_send_action_ba_addba
 REF  libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_attach+0x1e8 R_RISCV_LO12_I ht_send_action_ba_addba
