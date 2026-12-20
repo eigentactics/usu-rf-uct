@@ -389,3 +389,7 @@ is not shown yet.
   failed 4-way handshake.
 
 README counts: libnet80211 whole 868 / candidate 354; total whole 2,782 / candidate 5,537.
+
+`esp_wifi_sta_disable_sae_pk_internal` is also `disabled-by-esp-idf`, through an inverted gate. Its
+only caller (`wpa.c`) is compiled only under `#ifndef CONFIG_SAE_PK`, and the default build defines
+`CONFIG_SAE_PK` (`CONFIG_ESP_WIFI_ENABLE_SAE_PK`, default y).
