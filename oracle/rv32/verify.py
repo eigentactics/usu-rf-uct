@@ -128,7 +128,7 @@ READ_SEQ_TARGETS = frozenset({
     # first poll (real hardware), so the loop's back edge runs.
     "hal_init", "hal_deinit", "hal_mac_deinit",
     # A global another task changes between two reads in the body: pm_allow_tx's
-    # g_mesh_is_root (mesh network task).
+    # g_mesh_is_root (esp_mesh_set_parent/set_type's caller, before the mesh network task runs).
     "pm_allow_tx",
     # pp_create_task's s_wifi_queue re-read (0xea): the rev101 mask-ROM ppTask exit tail.
     "pp_create_task",
@@ -6237,7 +6237,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   list helpers run in between
         # 0x16e: infeasible: same bit 19 re-read; .L151 is reached only after 0x34 found it set
         "ieee80211_tx_mgt_cb": {0x6a, 0x16e},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        "pm_allow_tx": {0x38},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_handle_tbtt_interval": {0x24, 0x28},  # libpp: 0x24 infeasible (review 43, tools/infeasible_sites.json); 0x28 held (private); see coordinator
         "pm_tbtt_process": {0xcc},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_coex_separate_connectionless_window": {0x13a},  # libpp: 1 one-way, not reached by case_search.py search
