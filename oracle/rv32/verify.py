@@ -6398,7 +6398,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x79e: infeasible: 0x278 already rejected authmode > 9, and cfg+100 is rewritten only to 3 (0x24a)
         "wifi_softap_set_config": {0x586, 0x598, 0x79e},  # libnet80211: 3 one-way, not reached by fixture cases (no case_search.py config)
         "hal_crypto_set_key_entry": {0x3a},  # libpp: 0x3a -> 0x72 held (private); see coordinator
-        "esf_buf_alloc_dynamic": {0x1d6},  # libpp: 1 one-way, not reached by case_search.py search
         # 0xf6: infeasible: re-read of .LANCHOR7+97, which 0x3c found non-zero on the only path to .L810
         # 0xfc: infeasible: re-read of g_ic+116, which 0x4c found zero on the same path
         # 0x104: infeasible: re-read of the SSID length nvs+4, which 0xe4 already found to be neither 0 nor -1
