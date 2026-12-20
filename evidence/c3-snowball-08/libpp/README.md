@@ -127,9 +127,7 @@ controls are not shipped; `reviewer/REGENERATE.md` rebuilds them. The reviewer's
 
 ppTxPkt 0x130 was already approved by review 14 (`PROOF-kick`).
 
-**Approved on the static argument but not added:** ppCalTxAMPDULength 0x46. It waits until the
-coordinator's residual is closed: can another task clear `eb`+36 between `ppProcessTxQ`'s NULL test
-and the call?
+**Not added:** ppCalTxAMPDULength 0x46 is held (private); see coordinator (2026-12-20).
 
 **Proof corrections made:**
 - The 0x46 ROM side now rests on ROM `ppProcessTxQ` being dead. The rev0/rev3 copies do not test

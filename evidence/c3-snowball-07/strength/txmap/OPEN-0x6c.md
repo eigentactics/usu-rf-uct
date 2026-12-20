@@ -2,9 +2,9 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# `ppTxPkt` 0x6c → 0x88 (TID ≥ 8): open
+# `ppTxPkt` 0x6c → 0x88 (TID ≥ 8): held
 
-Status: **open. The provenance of pending-list frames is unresolved.** No proof is claimed. C3 snowball 07,
+Status: **held (private); see coordinator** (2026-12-20). No proof is claimed. C3 snowball 07,
 2026-12-18.
 
 The arm needs a frame whose tx-descriptor TID nibble (`eb+44` → +4, low 4 bits) is 8 or more. With
@@ -21,8 +21,3 @@ What is settled:
 - **The raw and action senders** store 7.
 - **The power-save queue** is filled after encap: `ieee80211_pwrsave` at 0x250, after
   `ieee80211_encap_esfbuf` at 0x234 in `ieee80211_output_process`.
-
-What is open:
-- **The `g_ic`+420/+424 pending list.** The retail-bound ROM `ieee80211_output_pending_eb` drains it
-  into `ppTxPkt` through `pp_wdev_funcs`+172. Flash code also appends to it, and the provenance of
-  those frames is not established here.

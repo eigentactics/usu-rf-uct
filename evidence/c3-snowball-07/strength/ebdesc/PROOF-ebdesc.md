@@ -4,6 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Lemma D: a TX buffer's descriptor pointer (`eb+44`) is never NULL
 
+> **Withdrawn 2026-12-20: residual not ruled out; held (private).** The `rcReachRetryLimit` 0xa
+> entry is removed from `tools/infeasible_sites.json`; see coordinator.
+
 Approved by independent review 17 (`../infeasible-review-17/REVIEW.md`); this version folds in its
 corrections. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18.
 
