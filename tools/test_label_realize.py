@@ -268,6 +268,72 @@ def f_global_overlap(m):
     return bool(ok)
 
 
+# ---- review 49: the under-realization mutants it found uncaught (U1, U4-U7, U11, U15, U16, U18) ----
+
+def sb(rs2, rs1, imm=0):
+    return ((imm >> 5 & 0x7F) << 25 | rs2 << 20 | rs1 << 15 | 0 << 12 | (imm & 31) << 7 | 0x23).to_bytes(4, "little")
+
+
+def lbu(rd, rs1, imm=0):
+    return i_type(0x03, 4, rd, rs1, imm)
+
+
+def f_reload_any_base(m):
+    # U1: a spill reloaded through another base register (s0 = sp) keeps its provenance
+    return run(m, [A0], [(sw(A0, SP, 8), {SP: 0x7F80}), (lw(S1, S0, 8), {S0: 0x7F80}), (beq(S1, 0), {})]) == {A0}
+
+
+def f_log_keeps_tracking(m):
+    # U4: a log call does not end tracking: a value kept in s0, logged, then branched on is used
+    return run(m, [A0], [(c_mv(S0, A0), {}), (c_mv(A2, S0), {}), (jalr(RA, T1), {T1: LOG}), (beq(S0, 0), {})]) == {A0}
+
+
+def f_callee_saved_survive(m):
+    # U6: a value kept in a callee-saved register survives a call (only caller-saved registers are clobbered)
+    return run(m, [A0], [(c_mv(S0, A0), {}), (jalr(RA, T1), {T1: STUB}), (beq(S0, 0), {})], arity={STUB: ()}) == {A0}
+
+
+def f_partial_reload_bytes(m):
+    # U7: a wider reload takes every byte it covers: a byte stored at 9(sp), reloaded by lw 8(sp)
+    return run(m, [A0], [(sb(A0, SP, 9), {SP: 0x7F80}), (lw(S1, SP, 8), {SP: 0x7F80}), (beq(S1, 0), {})]) == {A0}
+
+
+def f_wide_tags_a1(m):
+    # U5: a 64-bit stub's a1 is tagged too, so a body that uses only the high word realizes
+    s = m.Session([dict(STUB_COND, cb="hal_get_tsf_time")], STACK, {LOG}, BODY, None, (10,), ("hal_get_tsf_time",))
+    drive(m, s, [(jalr(RA, T1), {T1: STUB}), lambda x: x.on_stub("hal_get_tsf_time", 1, BODY[0] + 8), (beq(A1, 0), {})])
+    return bool(s.finish()[0]) and "osi_slot_264" in m.WIDE_STUBS
+
+
+def f_outside_load_direct(m):
+    # U11: a global loaded outside the body (by a callee the body called) realizes on the load
+    s = session(m, [GLOBAL_COND])
+    return bool(drive(m, s, [lambda x: x.on_read(0x100, 2, lambda at, w: 3, 0x9000, lw(A5, A0, 0))])[0])
+
+
+def f_arity_map(m):
+    # U15: the address -> registers map: live indexes become x10+k, recorded ones are added, image symbols
+    # fill in callees the fixture does not stub, and a callee without a record is left out (unknown)
+    live = {"cb": [0, 2], "memset": [0, 1, 2], "rec": [0]}
+    out = m.arity_map({"cb": 0x100, "rec": 0x200, "none": 0x300}, live, lambda cb: [1] if cb == "rec" else [],
+                      [(0x400, "memset"), (0x100, "memset")])
+    return out == {0x100: (10, 12), 0x200: (10, 11), 0x400: (10, 11, 12)}
+
+
+def f_step_range(m):
+    # U16: the step hook covers the whole body (Unicorn's end is inclusive)
+    return m.step_range(0x1000, 0x40) == (0x1000, 0x103F)
+
+
+def f_narrow_load_tagged(m):
+    # U18: a load narrower than the field tags its result too
+    # and is tracked like any other: overwritten before use, it realizes nothing
+    read = lambda x: x.on_read(0x101, 1, lambda at, w: 3, BODY[0], lbu(A5, A0, 1))
+    used = drive(m, session(m, [GLOBAL_COND]), [read, (beq(A5, 0), {})])[0]
+    dead = drive(m, session(m, [GLOBAL_COND]), [read, (addi(A5, 0, 1), {}), (beq(A5, 0), {})])[0]
+    return bool(used) and not dead
+
+
 FACTS = {n[2:]: f for n, f in globals().items() if n.startswith("f_")}
 MUTANTS = [
     ("copy_then_branch", '        if kind == "copy":\n            self._set(rd, self._of(srcs))', '        if kind == "copy":\n            self._set(rd, set())'),
@@ -295,6 +361,21 @@ MUTANTS = [
     ("stack_aggregate", "                    if b >= a:", "                    if False:"),
     ("stub_consumed", "            elif i in self.reasons and (i in self.direct or tag_of(i) in used):", "            elif i in self.reasons:"),
     ("global_overlap", '    return off < condition["at"] + condition["width"] and off + size > condition["at"]', '    return off == condition["at"] and size == condition["width"]'),
+    ("reload_any_base", "            if self._in_stack(addr):\n                for b in range(addr, addr + width):",
+     "            if self._in_stack(addr) and base == SP:\n                for b in range(addr, addr + width):"),
+    ("log_keeps_tracking", "        if target in self.log_targets:\n            return",
+     "        if target in self.log_targets:\n            self.origins.clear()\n            return"),
+    ("callee_saved_survive", "                for r in CALLER_SAVED:\n                    self.origins.pop(r, None)",
+     "                for r in list(self.origins):\n                    self.origins.pop(r, None)"),
+    ("partial_reload_bytes", "                for b in range(addr, addr + width):\n                    o |= self.slots.get(b, set())",
+     "                for b in range(addr, addr + 1):\n                    o |= self.slots.get(b, set())"),
+    ("wide_tags_a1", "                    if cb in self.wide:", "                    if False:"),
+    ("outside_load_direct", "                    self.realizer.tag(decode(insn)[2], tag_of(i))\n                else:\n                    self.direct.add(i)",
+     "                    self.realizer.tag(decode(insn)[2], tag_of(i))\n                else:\n                    pass"),
+    ("arity_map", "            regs = {10 + k for k in live[cb]}", "            regs = {11 + k for k in live[cb]}"),
+    ("step_range", "    return entry, entry + size - 1", "    return entry, entry + size // 2"),
+    ("narrow_load_tagged", "                if self._in_body(pc):\n                    self.realizer.tag(decode(insn)[2], tag_of(i))",
+     "                if self._in_body(pc) and size == c[\"width\"]:\n                    self.realizer.tag(decode(insn)[2], tag_of(i))"),
 ]
 
 
@@ -320,6 +401,17 @@ class Wiring(unittest.TestCase):
         ends = [n for n in ast.walk(tree) if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call)
                 and isinstance(n.value.func, ast.Attribute) and n.value.func.attr == "conditions_end"]
         self.assertEqual([ast.unparse(t) for t in ends[0].targets], ["(cond_reasons, cond_unrealized, cond_stats)"])
+
+    def test_verify_uses_the_pure_helpers(self):
+        # review 49 U15/U16/U5: verify.py's hook range, callee map and wide set come from label_realize and
+        # the generated tables, not from inline copies
+        text = (ROOT / "oracle/rv32/verify.py").read_text()
+        self.assertIn("begin, end = label_realize.step_range(self.entry, self.size)", text)
+        self.assertIn("self._cond_step, begin=begin, end=end)", text)
+        self.assertIn("label_realize.arity_map(module.ADDR_MAP, live,", text)
+        self.assertIn('json.loads((HERE / "mesh_wide_results.json").read_text())', text)
+        self.assertIn("(lambda cb: recorded(self, cb)) if recorded else None, symbols)", text)
+        self.assertIn("self._wide = tuple(sorted(cb for cb in module.ADDR_MAP if cb in wide))", text)
 
     def test_case_label_order(self):
         import importlib.util
@@ -535,6 +627,8 @@ class GlueOnUnicorn(unittest.TestCase):
         for k in ("global_word", "global_byte"):
             self.assertEqual(out[k], ["global g+0 = 0x3 read: no in-domain writer stores it"], k)
         self.assertEqual(out["global_miss"], [])
+        # the value is copied to s0, then branched on 13 instructions later, past the body's first half
+        self.assertEqual(out["late_use"], ["esp_mesh_ap_list_clear returned 0x55, not one the callee returns"])
 
 
 @unittest.skipUnless(TIER2, "tier 1: the Mutant A/B controls run at tier 2 (they need ESP-IDF, the C3 diagnostic "

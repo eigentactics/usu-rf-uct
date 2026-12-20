@@ -1,0 +1,41 @@
+{
+ "approval": "coordinator 2026-12-20, option (a): apply the three lowerings with the review-49 fixes",
+ "graded_at": "64051f515b60db9eb00adaee26c3b38f4d464e99",
+ "lowered": {
+  "mesh_nwk_manual_networking": {
+   "branch_coverage": [
+    "18/20",
+    "5/20"
+   ],
+   "evidence_strength": [
+    "strong",
+    "partial"
+   ],
+   "infeasible_sites": [
+    [
+     "0x17a",
+     "0x20a"
+    ],
+    null
+   ]
+  },
+  "esp_mesh_stop": {
+   "branch_coverage": [
+    "10/48",
+    "3/48"
+   ]
+  },
+  "esp_mesh_clear_parent.part.0": {
+   "branch_coverage": [
+    "4/5",
+    "3/5"
+   ]
+  }
+ },
+ "cause": "cases unlabelled at 738d82ea are labelled again by the conservative realization (recorded registers are uses, image callees resolve, unknown calls read a0..a7); review 49's counterfactual found no behavioural use",
+ "held": [
+  "coverage raises the regrade proposes (mesh_nwk_task_main 279->288, mesh_connect_to_candidate 6->9, mesh_check_last_rcandidate 7->10)",
+  "mesh_add_invalid_rc (fence)",
+  "strength promotions the tier-1 audit holds"
+ ]
+}

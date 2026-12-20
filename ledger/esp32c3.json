@@ -46683,7 +46683,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_stop.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "10/48",
+      "branch_coverage": "3/48",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_stop.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
@@ -50977,7 +50977,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_clear_parent.part.0.c; 0 remaining exec sections in entire libmesh.a. 2026-12-19 claims audit (libmesh search pools): evidence_strength strong -> partial: counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 audit); restore after pool pinning + domain screen (evidence/c3-snowball-08/claims-audit/).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "4/5",
+      "branch_coverage": "3/5",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_clear_parent.part.0.c",
       "demoted": "2026-12-19 coverage-report-audit: whole -> candidate: its only reach observations came from coverage_report.py's pre-fix name lookup, which credited the hit on esp_mesh_clear_parent to esp_mesh_clear_parent.part.0; the recorded caller esp_mesh_nwk_task_deinit calls only esp_mesh_clear_parent in retail (coverage_report attribution audit, evidence/c3-snowball-08/README.md)",
@@ -53241,20 +53241,16 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 51: retired whole mesh_parent.o(mesh_nwk_manual_networking) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_manual_networking.c; 0 remaining exec sections in entire libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_manual_networking.c; 0 remaining exec sections in entire libmesh.a. 2026-12-20 review-49 fixes audit: evidence_strength strong -> partial: branch_coverage 18/20 -> 5/20 because cases unlabelled at 738d82ea are labelled again by the conservative realization (64051f51: recorded registers count as uses, image callees resolve, unknown calls read a0..a7); review 50 checks whether they deserve unlabelling",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "18/20",
-      "evidence_strength": "strong",
+      "branch_coverage": "5/20",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_manual_networking.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x17a",
-        "0x20a"
-      ]
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
     },
     "esp_mesh_sta_disconnect": {
       "archive": "libmesh.a",

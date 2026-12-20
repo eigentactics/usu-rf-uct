@@ -63,7 +63,8 @@ def machine(program, conds):
     body = (BODY, BODY + len(program) * 4)
     fake = types.SimpleNamespace(_session=LR.Session(conds, (V.shared.STACK, V.shared.STACK + 0x4000), set(), body,
                                                      None, (10,)))
-    mu.hook_add(UC_HOOK_CODE, partial(V.Machine._cond_step, fake), begin=body[0], end=body[1] - 1)
+    begin, end = LR.step_range(body[0], body[1] - body[0])            # as verify.py installs it
+    mu.hook_add(UC_HOOK_CODE, partial(V.Machine._cond_step, fake), begin=begin, end=end)
     return mu, fake, body
 
 
@@ -90,7 +91,20 @@ def global_case(insn, base):
     return fake._session.finish()[0]
 
 
+def late_use_case():
+    """review 49 U16: a delivered stub result used only at the end of a longer body realizes (the step hook
+    covers every instruction of the body)."""
+    cond = {"kind": "stub", "cb": "esp_mesh_ap_list_clear", "real": [0]}
+    prog = [enc_jal(RA, STUB - BODY), enc_i(0x13, 0, 8, A0, 0)] + [NOP] * 12 + [enc_beq(8, 0, 8), NOP]
+    mu, fake, body = machine(prog, [cond])
+    mu.hook_add(UC_HOOK_CODE, lambda u, a, s, d: u.reg_write(rv.UC_RISCV_REG_A0, 0x55), begin=STUB, end=STUB)
+    mu.hook_add(UC_HOOK_CODE, partial(V.Machine._cond_stub, fake, cond["cb"]), begin=STUB, end=STUB)
+    mu.emu_start(BODY, body[1])
+    return fake._session.finish()[0]
+
+
 print(json.dumps({
+    "late_use": late_use_case(),
     "stub": stub_case(False),
     "stub_dead": stub_case(True),
     "global_word": global_case(enc_i(0x03, 2, A5, A0, 0), 0xFE),          # lw a5, 0(a0): bytes 0xfe..0x101
