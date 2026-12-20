@@ -13,5 +13,5 @@ while read -r fn want; do
     jalr=$(printf '%x' $((0x$off + 4)))
     got=$(python3 ../guardnn.py "$D/ctl.o" "$fn" "$jalr" a0 | awk '{print $NF}' || true)
     echo "$fn: $got (want $want)"; [[ $got == "$want" ]] || fail=1
-done < expected.txt
+done < <(grep -v "^#" expected.txt)
 exit $fail

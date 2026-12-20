@@ -12,6 +12,9 @@ run() {
     echo "exit $?"
 }
 ARS=("$@")
+echo "# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>"
+echo "# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0"
+echo "# guardnn/results.sh output (strength-ht): caller verdicts for PROOF-ht-guarded-args.md"
 for mode in plus noplus; do
     [[ $mode == noplus ]] && export GUARDNN_NO_PLUS=1
     echo "#### $mode"
