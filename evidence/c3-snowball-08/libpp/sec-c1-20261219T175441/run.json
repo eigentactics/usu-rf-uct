@@ -1,0 +1,23 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": true,
+ "security": "wpa2-tkip",
+ "images": {
+  "source": "15bcf123db42678099c621360de93922e1397201fee1a5ae5f0672a338b6f8ef",
+  "retail": "61d17374533e20c1de4608fafa00970b46da48348e95303ce434eb575495ae97"
+ },
+ "elf_sha256": "e600703a665acc4a4b66dbe0116cf75f6f974015176f5f79ae1b23a22b90e26b",
+ "workload_flags": [
+  "c3 + own throwaway TKIP-only AP (bench card, NetworkManager)",
+  "channel=1 (6 in the home-channel steps)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "C3_SECURITY_WORKLOADS (own TKIP-only AP, NetworkManager, no fragmentation threshold on either side: unfragmented TKIP both ways, fragmented frames counted only; disconnect with uplink queued; 5 unacknowledged ESP-NOW frames at 1 Mbps to the rig AP's address on channel 6, then an immediate stop)",
+  "C3_SOFTAP_CLIENT + C3_SOFTAP_PMF (board SoftAP with PMF required; our card the only client, joining with PMF required)"
+ ]
+}

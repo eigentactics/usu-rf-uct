@@ -1282,3 +1282,27 @@ README counts: libpp 585 whole / 335 candidate; total 2,684 / 5,637.
 
 ### Disposition
 `pp_delete_task_manually` is now **rig-gap** (`libpp/dispositions.json`). It is an allocation-failure or queue-full arm of `pp_delete_task`. Step (iv) exhausted the heap and still did not reach it, and failing exactly that allocation needs fault injection the public API does not offer.
+
+## libpp group C: TKIP and PMF (2026-12-19)
+
+These rounds follow the coordinator-approved design. Group C bodies are all linked C, so each round is a single normal image. Both rounds passed in both images with no reconnect retries.
+
+### Rounds
+- **C1** (`libpp/sec-c1-20261219T175441/`) uses `C3_SECURITY_WORKLOADS` against our own TKIP-only NetworkManager AP. The AP had a throwaway PSK, was saved nowhere and was deleted on teardown. No fragmentation threshold was set on either side.
+  - Under this option only, the station's threshold is WPA_PSK. The stack grades an RSN TKIP-only BSS as WPA_PSK and refused it at the default WPA2_PSK threshold.
+  - The count-only callback saw about 936 TKIP data frames per image, **0 fragmented**.
+  - Two more steps followed: a disconnect with uplink queued, and a stop while unacknowledged ESP-NOW frames to the rig AP's address were still retrying on channel 6.
+  - The SoftAP-client step (`C3_SOFTAP_PMF`) ran on channel 6. The probe moves its SoftAP from the scan channel to the other home channel before the host joins; the coordinator accepted this as a bench channel.
+- **C2** (`libpp/sec-c2-20261219T182031/`) uses `C3_SOFTAP_CLIENT`, `C3_SOFTAP_PMF` and `C3_SOFTAP_STAY`. The board SoftAP required PMF and stayed on channel 1. Our card was its only client:
+  - it joined with PMF required;
+  - it left with its own protected deauth;
+  - it rejoined.
+
+### Results
+- **Promotions:** none.
+- **Held:** `ppCalTkipMic`, `ic_obtain_key` and `hal_crypto_is_key_valid` are held (private); see coordinator.
+- **Rig-gap** (`libpp/dispositions.json`, with the reasons and attempts):
+  - `lmacStopTransmit` and `ppDirectRecycleAmpdu`. The drain analysis shows the final `esp_wifi_stop` idles the hardware queues before they are checked, and two busy-stop attempts failed.
+  - `lmacProcessTxseckiderr`.
+  - `ppTxFragmentProc`, `ppAssembleMicHdr`, `getle32`, `putle32` and `xswap`. Transmit fragmentation is not configurable through the public API.
+  - `ic_is_mgmt_hwdecr_enabled`, `wdev_is_mgmt_hwdecr_enabled` and `hal_crypto_mgmt_rx_enabled`. They were not entered in C1 or C2.

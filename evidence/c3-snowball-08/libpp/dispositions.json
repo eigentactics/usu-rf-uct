@@ -2,7 +2,7 @@
  "schema": "c3-dispositions/1",
  "archive": "libpp.a",
  "date": "2026-12-19",
- "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c). Coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840). Coordinator 2026-12-19: esf_buf_alloc_default_handler and esf_buf_alloc_dynamic_default_handler out of domain (caller type provenance); esf_buf_recycle_default_handler waits for the typed buffer census. Coordinator 2026-12-19: pp_delete_task_manually rig-gap after the heap-exhaustion attempt (downlink image step iv).",
+ "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c). Coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840). Coordinator 2026-12-19: esf_buf_alloc_default_handler and esf_buf_alloc_dynamic_default_handler out of domain (caller type provenance); esf_buf_recycle_default_handler waits for the typed buffer census. Coordinator 2026-12-19: pp_delete_task_manually rig-gap after the heap-exhaustion attempt (downlink image step iv). Coordinator 2026-12-19 (group C): rig-gap for lmacStopTransmit, ppDirectRecycleAmpdu, lmacProcessTxseckiderr, ppTxFragmentProc, ppAssembleMicHdr, getle32, putle32, xswap and the three management hardware-decrypt checks.",
  "dispositions": {
   "ppAddTimCount": {
    "member": "pp.o (libpp.a)",
@@ -988,6 +988,61 @@
    "member": "pp.o (libpp.a)",
    "now": "rig-gap",
    "reason_and_attempts": "Called only from pp_delete_task (esp_wifi_deinit -> wifi_deinit_in_caller_task -> ic_delete_wifi_task) when the pp task handle or its queue is already absent, when s_pp_task_del_sem cannot be created, or when the delete request cannot be posted to the pp queue: an allocation-failure or queue-full arm, in domain (coordinator ruling 2026-12-19). Attempt: the downlink image's final step (libpp/dl-dl1-20261219T164112, dl-dl2-20261219T164751) exhausted the heap through malloc to about 300 bytes before esp_wifi_restore/stop/deinit; all returned 0 in both images and the body was not entered (the semaphore and the post still fit). Failing exactly that one allocation, or filling the pp queue at deinit, needs fault injection that the public API does not offer; going lower than a few hundred bytes starves unrelated tasks first."
+  },
+  "lmacStopTransmit": {
+   "member": "lmac.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Needs a hardware TX queue still active when lmac_stop_hw_txq runs. Drain analysis: wifi_hw_stop reaches ic_stop_hw_txq -> lmac_stop_hw_txq only when no other interface is still active, i.e. on the final esp_wifi_stop, whose path stops the high MAC (ieee80211_set_hmac_stop) and the software queues first, so the hardware queues are idle by the check; the other wifi_hw_stop callers (promiscuous and mode changes) stop only their own interface. Attempts: esp_wifi_stop with 40-107 uplink frames queued (libpp/dl-dl1-20261219T164112); esp_wifi_stop with five unacknowledged ESP-NOW frames still retrying at 1 Mbps (libpp/sec-c1-20261219T175441). Not entered."
+  },
+  "ppDirectRecycleAmpdu": {
+   "member": "pp.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Needs a hardware TX queue still active when lmac_stop_hw_txq runs (called from lmacStopTransmit and ppClearTxq). Drain analysis: wifi_hw_stop reaches ic_stop_hw_txq -> lmac_stop_hw_txq only when no other interface is still active, i.e. on the final esp_wifi_stop, whose path stops the high MAC (ieee80211_set_hmac_stop) and the software queues first, so the hardware queues are idle by the check; the other wifi_hw_stop callers (promiscuous and mode changes) stop only their own interface. Attempts: esp_wifi_stop with 40-107 uplink frames queued (libpp/dl-dl1-20261219T164112); esp_wifi_stop with five unacknowledged ESP-NOW frames still retrying at 1 Mbps (libpp/sec-c1-20261219T175441). Not entered."
+  },
+  "lmacProcessTxseckiderr": {
+   "member": "lmac.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Called from lmacProcessTxError on a TX security key-id error. Attempt: esp_wifi_disconnect with an uplink burst still queued, so queued frames meet a removed key (libpp/sec-c1-20261219T175441); not entered. No public API corrupts or races a key on demand."
+  },
+  "ppTxFragmentProc": {
+   "member": "pp.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Called from ppProcessTxQ for 802.11 transmit fragmentation. Not entered by unfragmented TKIP TX/RX on this rig (libpp/sec-c1-20261219T175441: about 936 TKIP data frames per image, 0 fragmented). Transmit fragmentation needs a fragmentation threshold that the public API does not configure (and the coordinator ruled out changing one)."
+  },
+  "ppAssembleMicHdr": {
+   "member": "pp.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Not entered by unfragmented TKIP TX/RX on this rig (libpp/sec-c1-20261219T175441); their callers are ppTxFragmentProc (needs TX fragmentation, which the public API doesn't configure) and one held caller (see coordinator)."
+  },
+  "getle32": {
+   "member": "pp.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Not entered by unfragmented TKIP TX/RX on this rig (libpp/sec-c1-20261219T175441); their callers are ppTxFragmentProc (needs TX fragmentation, which the public API doesn't configure) and one held caller (see coordinator)."
+  },
+  "putle32": {
+   "member": "pp.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Not entered by unfragmented TKIP TX/RX on this rig (libpp/sec-c1-20261219T175441); their callers are ppTxFragmentProc (needs TX fragmentation, which the public API doesn't configure) and one held caller (see coordinator)."
+  },
+  "xswap": {
+   "member": "pp.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Not entered by unfragmented TKIP TX/RX on this rig (libpp/sec-c1-20261219T175441); their callers are ppTxFragmentProc (needs TX fragmentation, which the public API doesn't configure) and one held caller (see coordinator)."
+  },
+  "ic_is_mgmt_hwdecr_enabled": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Reached from hostap_recv_mgmt (SoftAP management RX) through the management hardware-decrypt check. Attempts: the board SoftAP with PMF required and our card as its only client, joining with PMF required and deauthenticated by the board (libpp/sec-c1-20261219T175441); then on channel 1 with the client also leaving with its own protected deauth and rejoining (libpp/sec-c2-20261219T182031). Not entered in either."
+  },
+  "wdev_is_mgmt_hwdecr_enabled": {
+   "member": "wdev.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Reached from hostap_recv_mgmt (SoftAP management RX) through the management hardware-decrypt check. Attempts: the board SoftAP with PMF required and our card as its only client, joining with PMF required and deauthenticated by the board (libpp/sec-c1-20261219T175441); then on channel 1 with the client also leaving with its own protected deauth and rejoining (libpp/sec-c2-20261219T182031). Not entered in either."
+  },
+  "hal_crypto_mgmt_rx_enabled": {
+   "member": "hal_crypto.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Reached from hostap_recv_mgmt (SoftAP management RX) through the management hardware-decrypt check. Attempts: the board SoftAP with PMF required and our card as its only client, joining with PMF required and deauthenticated by the board (libpp/sec-c1-20261219T175441); then on channel 1 with the client also leaving with its own protected deauth and rejoining (libpp/sec-c2-20261219T182031). Not entered in either."
   }
  },
  "group_c": {
