@@ -37,8 +37,10 @@ ARG_REGS = tuple(range(10, 18))
 # Variadic fixture callees: they read a0..a7 as their format demands, so every argument register counts,
 # but they are not unknown (int sprintf(char *, const char *, ...), C library)
 VARIADIC_CALLEES = ("sprintf", "snprintf")
-# libmesh's fixture callees with a 64-bit result (a0:a1): the two hiword.py leaves to wave50/51
-WIDE_STUBS = ("hal_get_tsf_time", "__extendsfdf2")
+# Fixture callees with a 64-bit result (a0:a1) beyond the a1-consumption scan (mesh_wide_results.json, which
+# finds hal_get_tsf_time and __extendsfdf2): osi_slot_264, the OS adapter's esp_timer_get_time (int64_t),
+# is called through the adapter table (review 49)
+WIDE_STUBS = ("osi_slot_264",)
 LOAD_WIDTH = {0: 1, 1: 2, 2: 4, 4: 1, 5: 2}
 STORE_WIDTH = {0: 1, 1: 2, 2: 4}
 RA, SP = 1, 2
@@ -241,6 +243,30 @@ class Realizer:
         else:
             self.used |= self._of(srcs)
             self._set(rd, set())
+
+
+def step_range(entry, size):
+    """The code-hook range that covers a body of SIZE bytes at ENTRY: every instruction of it (Unicorn's end
+    is inclusive)."""
+    return entry, entry + size - 1
+
+
+def arity_map(addr_map, live, recorded=None, symbols=()):
+    """Callee address -> the argument registers it reads (x10..x17), for the Realizer.
+    ADDR_MAP: fixture callee -> address; LIVE: mesh_live_args.json (callee -> argument indexes); RECORDED(cb):
+    the indexes the fixture records (graded, so uses too: review 49); SYMBOLS: (address, name) of the image's
+    functions (memset, strnlen, ...). A callee with no live record is left out (unknown: reads a0..a7)."""
+    out = {}
+    for cb, address in addr_map.items():
+        if cb in live:
+            regs = {10 + k for k in live[cb]}
+            if recorded is not None:
+                regs |= {10 + k for k in recorded(cb)}
+            out[address] = tuple(sorted(regs))
+    for address, name in symbols:
+        if name in live and address not in out:
+            out[address] = tuple(10 + k for k in live[name])
+    return out
 
 
 def returns_of(rtype):

@@ -69,6 +69,44 @@ def f_ret_unused(m):
     return "X" in unused and not {"Y", "Z", "T", "W", "V"} & set(unused)
 
 
+def f_return_reads_a0(m):
+    # review 49: call -> epilogue -> ret passes the callee's result on (esp_mesh_parent_select +0x1ae returns
+    # esp_mesh_set_parent_candidate_config's result), so the callee is not ret_unused
+    ret = (set(), set(), [], None, False)
+    graphs = {"C": [(set(), {"a0", "ra"}, [1], "X", True), (({"ra"}), set(), [], None, False)], "X": [ret],
+              "D": [(set(), {"a0", "ra"}, [1], "C", True), ret]}
+    return "X" not in m.ret_unused(graphs, {}, set(), set())
+
+
+def f_unknown_call_reads_args(m):
+    # review 49: an indirect or out-of-archive call reads a0..a7 (mesh_live_args' conservative dataflow)
+    g = [(set(), {"a0", "ra"}, [1], "outside", True), (({"ra"}), set(), [], None, False)]
+    return m.live_in(g, {}, m.ARGS, ()) >= set(m.ARGS) and m.live_in(g, {}) == set()
+
+
+def f_osi_slot(m):
+    # mesh_mutex_lock: lui/lw g_osi_funcs_p, c.lw a5,84(a5), c.jr a5 is a tail call to osi_slot_84
+    insns = [{"addr": 0, "mn": "lui", "ops": "a5,0x0", "reloc": None, "sym": "g_osi_funcs_p"},
+             {"addr": 4, "mn": "lw", "ops": "a5,0(a5)", "reloc": None, "sym": "g_osi_funcs_p"},
+             {"addr": 8, "mn": "c.lw", "ops": "a5,84(a5)", "reloc": None},
+             {"addr": 10, "mn": "c.jr", "ops": "a5", "reloc": None}]
+    last = m.cfg(insns)[-1]
+    return last[3] == "osi_slot_84" and last[4] is True
+
+
+def f_switch_dispatch(m):
+    # a jump through a value loaded from a local table is a switch: its successors are the local labels
+    insns = [{"addr": 0, "mn": "lui", "ops": "a5,0x0", "reloc": None, "sym": ".L12"},
+             {"addr": 4, "mn": "addi", "ops": "a5,a5,0", "reloc": None, "sym": ".L12"},
+             {"addr": 8, "mn": "c.add", "ops": "a5,a4", "reloc": None},
+             {"addr": 10, "mn": "c.lw", "ops": "a5,0(a5)", "reloc": None},
+             {"addr": 12, "mn": "c.jr", "ops": "a5", "reloc": None},
+             {"addr": 14, "mn": "c.li", "ops": "a0,1", "reloc": None, "label": True},
+             {"addr": 16, "mn": "c.jr", "ops": "ra", "reloc": None, "label": True}]
+    g = m.cfg(insns)
+    return g[4][2] == [5, 6] and g[4][4] is False
+
+
 FACTS = {n[2:]: f for n, f in globals().items() if n.startswith("f_")}
 MUTANTS = [
     ("numbered_section", "        m = LABEL.match(line)\n        if m:\n            current = funcs.setdefault(m.group(1), [])",
@@ -77,6 +115,12 @@ MUTANTS = [
      '    return {"a5", "a6", "a7"} <= set(saved)'),
     ("ret_unused", '            if "a0" in set().union(*(live[k] for k in succ)):',
      '            if False:'),
+    ("return_reads_a0", '        live = live_sets(g, known, ARGS, ("a0",))\n        for i, (uses',
+     '        live = live_sets(g, known, ARGS, ())\n        for i, (uses'),
+    ("unknown_call_reads_args", "            extra = (set(known[callee]) if callee in known else set(unknown)) if call else set()",
+     "            extra = set(known.get(callee, ())) if call else set()"),
+    ("osi_slot", '            if base and base[0] == "sym" and base[1] == OSI_TABLE:', '            if False:'),
+    ("switch_dispatch", '            elif slot and slot[0] == "switch":', '            elif False:'),
 ]
 
 
@@ -122,6 +166,23 @@ class CommittedTables(unittest.TestCase):
     def test_ret_unused(self):
         # review 47's example: mesh_nwk_process_nvs_settings discards esp_mesh_ap_list_clear's result
         self.assertIn("esp_mesh_ap_list_clear", self.unused)
+        # review 49's confirmed false entries (a result returned through call -> epilogue -> ret, or read by
+        # a registered callback's caller)
+        for name in ("esp_mesh_set_parent_candidate_config", "esp_mesh_tx_tid_flush", "mesh_mutex_unlock",
+                     "esp_mesh_quick_funcs_init", "mesh_free"):
+            self.assertNotIn(name, self.unused, name)
+
+    def test_conservative_covers_precise(self):
+        # the conservative table (realization, screen (ii)) never says a callee reads less than the precise
+        # one (recording)
+        cons = json.loads((ROOT / "oracle/rv32/mesh_live_args_conservative.json").read_text())
+        bad = [k for k, v in self.live.items() if k in cons and not set(v) <= set(cons[k])]
+        self.assertEqual(bad, [])
+
+    def test_wide_and_libc(self):
+        wide = json.loads((ROOT / "oracle/rv32/mesh_wide_results.json").read_text())
+        self.assertTrue({"hal_get_tsf_time", "__extendsfdf2"} <= set(wide))
+        self.assertEqual(self.live.get("strnlen"), [0, 1])
         self.assertEqual(self.unused, sorted(set(self.unused)))
 
 
@@ -132,7 +193,8 @@ class Reproducible(unittest.TestCase):
             p = subprocess.run([sys.executable, "-B", str(SOURCE), "--out", d], capture_output=True, text=True,
                                timeout=1800, cwd=ROOT)
             self.assertEqual(p.returncode, 0, p.stderr[-2000:])
-            for name in ("mesh_live_args.json", "mesh_ret_unused.json"):
+            for name in ("mesh_live_args.json", "mesh_live_args_conservative.json", "mesh_ret_unused.json",
+                         "mesh_wide_results.json"):
                 self.assertEqual(Path(d, name).read_text(), (ROOT / "oracle/rv32" / name).read_text(), name)
 
 

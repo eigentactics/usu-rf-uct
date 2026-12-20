@@ -920,26 +920,40 @@ class Machine(shared.Machine):
         # last, so a stub's hook here sees the a0 the family hook delivered.
         self._conds = None
         if realize:
-            self._install_realize(name)
+            self._install_realize(name, image)
 
-    def _install_realize(self, name):
+    def _install_realize(self, name, image):
         import label_realize
         module = wave50_callbacks if TARGETS[name][3] == "wave50" else wave51_callbacks
         for cb, address in module.ADDR_MAP.items():
             self.cpu.hook_add(shared.uc.UC_HOOK_CODE, partial(self._cond_stub, cb), begin=address, end=address)
         self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA,
                           end=shared.ARENA + shared.ARENA_BYTES - 1)
-        self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=self.entry, end=self.entry + self.size - 1)
+        begin, end = label_realize.step_range(self.entry, self.size)
+        self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=begin, end=end)
         self._log_targets = {module.ADDR_MAP[c] for c in label_realize.LOG_CALLEES if c in module.ADDR_MAP}
-        # review 47 R-B: the registers each callee reads (mesh_live_args.json) and the body's returned ones
-        live = json.loads((HERE / "mesh_live_args.json").read_text())
-        self._arity = {address: tuple(10 + k for k in live[cb]) for cb, address in module.ADDR_MAP.items() if cb in live}
+        # review 47 R-B: the registers each callee reads (mesh_live_args.json) and the body's returned ones.
+        # Review 49: a register the fixture records for a callee is graded, so it is a use too (2); a callee
+        # in the image itself (memset, strnlen, ...) is found through the image's function symbols (5)
+        live = json.loads((HERE / "mesh_live_args_conservative.json").read_text())   # what a callee may read
+        recorded = getattr(module, "recorded_args", None)
+        from elftools.elf.elffile import ELFFile
+        with open(image, "rb") as stream:
+            table = ELFFile(stream).get_section_by_name(".symtab")
+            symbols = [(s["st_value"], s.name) for s in (table.iter_symbols() if table else ())
+                       if s["st_info"]["type"] == "STT_FUNC"]
+        self._arity = label_realize.arity_map(module.ADDR_MAP, live,
+                                              (lambda cb: recorded(self, cb)) if recorded else None, symbols)
+        self._callee_names = {**{a: n for a, n in symbols}, **{address: cb for cb, address in module.ADDR_MAP.items()}}
         self._arity.update({module.ADDR_MAP[cb]: label_realize.ARG_REGS for cb in label_realize.VARIADIC_CALLEES
                             if cb in module.ADDR_MAP})
-        self._callee_names = {address: cb for cb, address in module.ADDR_MAP.items()}
-        # a0 at `ret` is a use only when some caller reads the result (mesh_ret_unused.json; coordinator)
-        unused = set(json.loads((HERE / "mesh_ret_unused.json").read_text()))
-        self._returns = () if name in unused else label_realize.returns_of(TARGETS[name][1])
+        # Review 49 (4): every libmesh body's return is compared (catalog types), so a0 at `ret` stays a use;
+        # mesh_ret_unused.json only shapes the argument live sets (mesh_live_args.py)
+        self._returns = label_realize.returns_of(TARGETS[name][1])
+        # 64-bit results: the callees whose a1 some retail caller reads (mesh_wide_results.json), and the OS
+        # adapter's esp_timer_get_time slot (review 49 (3))
+        wide = set(json.loads((HERE / "mesh_wide_results.json").read_text())) | set(label_realize.WIDE_STUBS)
+        self._wide = tuple(sorted(cb for cb in module.ADDR_MAP if cb in wide))
         self._lr = label_realize
         self._session = None
 
@@ -951,7 +965,7 @@ class Machine(shared.Machine):
         self._conds = conds
         self._session = (self._lr.Session(conds, (shared.STACK, shared.STACK + 0x4000), self._log_targets,
                                           (self.entry, self.entry + self.size), self._arity, self._returns,
-                                          self._lr.WIDE_STUBS) if conds else None)
+                                          self._wide) if conds else None)
 
     def conditions_end(self):
         """(the realized labels' reasons in condition order, the unrealized conditions' descriptions, the
@@ -7471,7 +7485,8 @@ def main():
         # topology/root state cases (libmesh-layout-01) and the NULL-argument cases of the
         # retail prototypes (libmesh-arity-01).
         tools += [path for path in (HERE / "mesh_cases" / f"{args.name}.json", HERE / "mesh_live_args.json",
-                                    HERE / "mesh_ret_unused.json",
+                                    HERE / "mesh_live_args_conservative.json",
+                                    HERE / "mesh_ret_unused.json", HERE / "mesh_wide_results.json",
                                     HERE / "wave50_callbacks.py", HERE / "wave51_callbacks.py",
                                     HERE / "mesh_state_cases.py", HERE / "mesh_null_args.py") if path.is_file()]
     if TARGETS[args.name][3] == "scan_beacon":
