@@ -72,6 +72,24 @@ class HostActionsTest(unittest.TestCase):
         self.assertEqual(run.call_count, 0)
         self.assertIn("skipped, no hostapd profile", self.log.read_text())
 
+    def test_ap_down_and_up_use_the_networkmanager_profile(self):
+        ap = cpp.NetworkManagerAP("c3-prime-test")
+        for action, verb in (("ap-down", "down"), ("ap-up", "up")):
+            host = cpp.HostActions("wlan-test", None, self.log, ap=ap)
+            with mock.patch.object(cpp, "run") as run:
+                host(f"CANDHOST {action} peer={PEER}".encode())
+                host.finish()
+            self.assertEqual(host.failures, [])
+            argv = run.call_args[0]
+            self.assertEqual(argv[argv.index("connection") + 1], verb)
+            self.assertEqual(argv[-1], "c3-prime-test")
+            self.assertIn(f"{action}: done", self.log.read_text())
+
+    def test_ap_down_without_the_networkmanager_ap_is_a_failure(self):
+        host, run = self.run_line(f"CANDHOST ap-down peer={PEER}")
+        self.assertEqual(host.failures, ["ap-down: needs the NetworkManager AP"])
+        self.assertEqual(run.call_count, 0)
+
     def test_beacon_pause_stops_then_updates_and_is_capped(self):
         hostapd = mock.Mock(channel=1)
         hostapd.cli.return_value = (0, "OK")

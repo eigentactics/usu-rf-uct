@@ -1794,8 +1794,170 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_I
+// Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
+// the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
+// C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
+// steps are "CANDHOST ap-down/ap-up" (capture-passive-pair HostActions: nmcli down/up of the AP).
+// Steps: a passive scan of channels 1 and 6 only; a wrong-PSK connect (handshake timeout); a connect
+// under modem sleep, then the AP goes away (beacon loss, probe and wake-null timeouts); a connect and
+// normal disconnect, then the AP goes away and the cached AP is joined again (auth timeout).
+#ifndef H_CALL
+#define H_CALL(call, what) printf("CANDINFO scen-h %s err=0x%x\n", what, (unsigned)(call))
+#endif
+static volatile unsigned scen_i_conn, scen_i_disc;
+static void scen_i_on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg;
+    (void)base;
+    (void)data;
+    if (id == WIFI_EVENT_STA_CONNECTED)
+        scen_i_conn++;
+    else if (id == WIFI_EVENT_STA_DISCONNECTED)
+        scen_i_disc++;
+}
+
+static bool scen_i_wait(volatile unsigned *counter, unsigned from, unsigned seconds)
+{
+    for (unsigned i = 0; i < seconds * 10; i++) {
+        if (*counter != from)
+            return true;
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    return false;
+}
+
+static void scen_i_host(const char *action, const uint8_t *mac)
+{
+    printf("CANDHOST %s peer=%02x:%02x:%02x:%02x:%02x:%02x\n", action, mac[0], mac[1], mac[2], mac[3], mac[4],
+           mac[5]);
+}
+
+static esp_err_t scen_i_config(const char *psk)
+{
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    strncpy((char *)cfg.sta.password, psk, sizeof cfg.sta.password - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 1;
+    return esp_wifi_set_config(WIFI_IF_STA, &cfg);
+}
+
+static esp_err_t timer_sweep_i(void)
+{
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-i tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-i tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    uint8_t mac[6];
+    SCEN_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "scen-i mac");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+
+    /* 1. Passive scan of channels 1 and 6 only (no probe requests); counted only. */
+    wifi_scan_config_t scan = {.scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 120,
+                               .channel_bitmap.ghz_2_channels = (1u << 1) | (1u << 6)};
+    H_CALL(esp_wifi_scan_start(&scan, true), "scan_start passive ch1+6");
+    uint16_t found = 0;
+    esp_wifi_scan_get_ap_num(&found);
+    printf("CANDINFO scen-i scan count=%u\n", (unsigned)found);
+    H_CALL(esp_wifi_clear_ap_list(), "clear_ap_list");
+
+    /* 2. Wrong PSK: the 4-way handshake fails. */
+    unsigned disc = scen_i_disc;
+    H_CALL(scen_i_config("wrong-" C3_MESH_SCEN_PSK), "config wrong psk");
+    H_CALL(esp_wifi_connect(), "connect wrong psk");
+    printf("CANDINFO scen-i wrong-psk disconnected=%d\n", scen_i_wait(&scen_i_disc, disc, 40));
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    H_CALL(esp_wifi_disconnect(), "disconnect after wrong psk");
+    vTaskDelay(pdMS_TO_TICKS(1000));
+
+    /* 3. Connect, modem sleep, then the AP goes away: beacon loss under PS. */
+    unsigned conn = scen_i_conn;
+    H_CALL(scen_i_config(C3_MESH_SCEN_PSK), "config psk");
+    H_CALL(esp_wifi_connect(), "connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 30);
+    printf("CAND scen-i joined=%d\n", joined);
+    if (joined) {
+        H_CALL(esp_wifi_set_ps(WIFI_PS_MIN_MODEM), "ps min modem");
+        vTaskDelay(pdMS_TO_TICKS(5000));
+        disc = scen_i_disc;
+        scen_i_host("ap-down", mac);
+        printf("CANDINFO scen-i beacon-loss disconnected=%d\n", scen_i_wait(&scen_i_disc, disc, 60));
+        H_CALL(esp_wifi_disconnect(), "disconnect after beacon loss");
+        H_CALL(esp_wifi_set_ps(WIFI_PS_NONE), "ps none");
+        scen_i_host("ap-up", mac);
+        vTaskDelay(pdMS_TO_TICKS(15000));
+    }
+
+    /* 4. Connect and disconnect normally (the AP stays cached), the AP goes away, join the cached AP. */
+    conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect again");
+    joined = scen_i_wait(&scen_i_conn, conn, 30);
+    printf("CAND scen-i rejoined=%d\n", joined);
+    if (joined) {
+        H_CALL(esp_wifi_disconnect(), "disconnect normal");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+        scen_i_host("ap-down", mac);
+        vTaskDelay(pdMS_TO_TICKS(8000));
+        disc = scen_i_disc;
+        H_CALL(esp_wifi_connect(), "connect cached, AP gone");
+        printf("CANDINFO scen-i auth-timeout disconnected=%d\n", scen_i_wait(&scen_i_disc, disc, 40));
+        H_CALL(esp_wifi_disconnect(), "disconnect after auth timeout");
+        scen_i_host("ap-up", mac);
+        vTaskDelay(pdMS_TO_TICKS(3000));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO scen-i connects=%u disconnects=%u\n", scen_i_conn, scen_i_disc);
+    puts("CAND scen-i sweep done");
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_J
+// Scenario j (coordinator-approved 2026-12-20): the random-MAC auto-reset timer. Wi-Fi is re-initialised
+// with the public wifi_init_config_t fields privacy_enhancements = true and rmac_auto_reset_int = 1
+// (hour), started as an idle, disconnected STA, and left alone for just over an hour, so the timer
+// (wifi_set_rmac_timer -> sta_set_rmac_restart -> ieee80211_sta_reset_rmac -> esp_sta_reset_rmac_process)
+// fires once. No scan, no connect, no AP.
+#define SCEN_J_IDLE_S 3720
+static esp_err_t rmac_idle_j(void)
+{
+    SCEN_CHECK(esp_wifi_stop(), "scen-j stop");
+    SCEN_CHECK(esp_wifi_deinit(), "scen-j deinit");
+    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+    init.privacy_enhancements = true;
+    init.rmac_auto_reset_int = 1;
+    SCEN_CHECK(esp_wifi_init(&init), "scen-j init privacy rmac=1h");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-j sta");
+    SCEN_CHECK(esp_wifi_start(), "scen-j start");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-j tx power");
+    for (unsigned s = 0; s < SCEN_J_IDLE_S; s += 600) {
+        printf("CANDINFO scen-j idle %us of %us\n", s, (unsigned)SCEN_J_IDLE_S);
+        vTaskDelay(pdMS_TO_TICKS(1000u * (SCEN_J_IDLE_S - s < 600 ? SCEN_J_IDLE_S - s : 600)));
+    }
+    puts("CAND scen-j idle done");
+    return ESP_OK;
+}
+#endif
+
 static esp_err_t mesh_scenario_body(void)
 {
+#ifdef C3_MESH_SCENARIO_J
+    static volatile bool scen_j_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_j_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return rmac_idle_j();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_I
+    static volatile bool scen_i_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_i_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return timer_sweep_i();
+    }
+#endif
 #ifdef C3_MESH_SCENARIO_H
     /* A volatile flag rather than a plain return: the scenario body below stays compiled and linked, so
      * the image links the same code as the other scenarios (the build's linkage audit checks that). */
@@ -1878,7 +2040,12 @@ static esp_err_t rate_probe_body(void)
 #ifdef C3_MESH_SCENARIOS
     scen_finished = false;
     ESP_RETURN_ON_FALSE(xTaskCreate(scen_task, "scen", 8192, NULL, 5, NULL) == pdPASS, ESP_ERR_NO_MEM, "scen", "task");
-    for (unsigned i = 0; i < 6000 && !scen_finished; i++) {
+#ifdef C3_MESH_SCENARIO_J
+    const unsigned scen_polls = (SCEN_J_IDLE_S + 600) * 10;  /* scenario j idles for just over an hour */
+#else
+    const unsigned scen_polls = 6000;
+#endif
+    for (unsigned i = 0; i < scen_polls && !scen_finished; i++) {
         vTaskDelay(pdMS_TO_TICKS(100));
     }
     ESP_RETURN_ON_FALSE(scen_finished, ESP_ERR_TIMEOUT, "scen", "scenario task did not finish");
