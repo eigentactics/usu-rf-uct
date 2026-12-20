@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apim (round k4)",
+ "image": {
+  "bin_sha256": "afe351c0676c1738e5db52a4a33106be2a83d4a2da33187f8cad4c1b3bc6a25a",
+  "elf_sha256": "5761407811a2cb449c2d6c38738ee14aa704eebcdc421988bb90ca881888ba13"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP (security_ap profile owe-td: OWE, PMF required, Transition Disable 0x08; channel 1, per-round random SSID, AP card at 10 dBm requested, hostapd stopped by exact PID); board TX capped at 10 dBm and read back; one OWE join and a normal disconnect; nothing foreign logged; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal). An earlier attempt never joined (the station config lacked owe_enabled) and gives no receipts.",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

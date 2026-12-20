@@ -413,3 +413,18 @@ deauthentication.
 - `ieee80211_crypto_gmac_decrypt`, from `sta_bip_check`.
 
 README counts: libnet80211 whole 870 / candidate 352; total whole 2,784 / candidate 5,535.
+
+
+## Round apim, k4 (2026-12-20): Transition Disable for Enhanced Open, scenario m
+
+**Setup.** One C3 board and the rig's own hostapd AP, using `security_ap` profile `owe-td`: OWE with
+PMF required and a Transition Disable KDE of 0x08 (Enhanced Open). Channel 1, a per-round random SSID,
+and C3 TX capped at 10 dBm. The board makes one OWE join, then disconnects normally. An earlier attempt
+never joined, because the station config lacked `owe_enabled`; it gives no receipts.
+
+**Result.** Retail and source both passed, and both images joined.
+
+**Promotions.** `promote` moved 1 body from candidate to whole: `esp_wifi_sta_disable_owe_trans_internal`,
+from `wpa_supplicant_transition_disable`.
+
+README counts: libnet80211 whole 871 / candidate 351; total whole 2,785 / candidate 5,534.
