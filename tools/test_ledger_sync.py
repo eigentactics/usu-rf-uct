@@ -73,6 +73,15 @@ class LedgerSyncTest(unittest.TestCase):
         ledger_sync.sync(ledger, {"k": ("passed", None, branches)}, infeasible=proven)
         self.assertEqual(ledger["entries"]["k"]["evidence_strength"], "strong")
         self.assertEqual(ledger["entries"]["k"]["branch_coverage"], "10/12")
+    def test_strength_hold_keeps_partial(self):
+        # Claims audit 2026-12-19: a held entry never goes strong, even with every site both ways.
+        ledger = {"entries": {"k": {"coverage": "whole", "evidence_strength": "partial", "strength_hold": "pools"}}}
+        ledger_sync.sync(ledger, {"k": ("passed", None, {"total": 4, "both_ways": 4})})
+        self.assertEqual(ledger["entries"]["k"]["evidence_strength"], "partial")
+        self.assertEqual(ledger["entries"]["k"]["branch_coverage"], "4/4")
+        del ledger["entries"]["k"]["strength_hold"]
+        ledger_sync.sync(ledger, {"k": ("passed", None, {"total": 4, "both_ways": 4})})
+        self.assertEqual(ledger["entries"]["k"]["evidence_strength"], "strong")
 
     def test_only_reviewed_proofs_count(self):
         import json, tempfile
