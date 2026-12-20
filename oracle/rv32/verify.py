@@ -6407,7 +6407,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
         "lmacSetTxFrame": {0x130},  # libpp: 1 one-way, not reached by case_search.py search
         "wDev_IndicateAmpdu": {0x6c},  # libpp: 1 one-way, not reached by case_search.py search
-        "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0
+        "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0; 0x0 held (private); see coordinator
         "ppRecycleRxPkt": {0x32},  # libpp: (a) assert/hang exit 0x32; 0x32 held (private); see coordinator
         "ppAssembleAMPDU": {0x30},  # libpp: (a) assert/hang exit 0x30; 0x30 held (private); see coordinator
         "ppProcessLifeTime": {0x78, 0x8e},  # libpp: (a) assert/hang exit 0x78, 0x8e; 0x78/0x8e held (private); see coordinator
@@ -6416,7 +6416,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # ppTxPkt 0x6c: held (private); see coordinator
         "ppTxPkt": {0x8c},  # libpp: (a) assert/hang exit 0x8c; 0x8c held (private); see coordinator
         "ppProcTxSecFrame": {0xac},  # libpp: (a) assert/hang exit 0xac; 0xac held (private); see coordinator
-        "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76
+        "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76; 0x76 held (private); see coordinator
         "ppAddTimCount": {0x120, 0x142, 0x164},  # libpp: 3 one-way, not reached by case_search.py search
         "ppRxFragmentProc": {0x404},  # libpp: 0x404 held (private); see coordinator
         # libsmartconfig: 0x484, 0x4a2, 0x4bc, 0xf3a, 0xf56 (and 0x474's non-zero arm, reached only by labelled
