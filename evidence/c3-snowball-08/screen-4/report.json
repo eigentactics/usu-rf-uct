@@ -1,0 +1,398 @@
+{
+ "bodies": {
+  "_mesh_roots_process_conflict_table": {
+   "image_load_labels": [
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x10003 (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "held raise: {\"branch_coverage\": [\"8/10\", \"4/10\"], \"evidence_strength\": [\"unreproduced\", \"partial\"]}",
+   "outcome": [
+    "behavior_failure",
+    "accepted"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 16,
+     "reason": "esp_mesh_remove_conflict_root result 0x1 is not one the callee returns"
+    },
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x10003 (case-made pointer; image-load screen)"
+    }
+   ],
+   "two_way": [
+    0,
+    4
+   ]
+  },
+  "_mesh_roots_process_gone": {
+   "image_load_labels": [
+    {
+     "case": 29,
+     "reason": "retail loads data from its own code at 0x10003 (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "no ledger change",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "reported_mismatches": [],
+   "two_way": [
+    10,
+    9
+   ]
+  },
+  "esp_mesh_ap_list_clear": {
+   "image_load_labels": [
+    {
+     "case": 14,
+     "reason": "retail loads data from its own code at 0x2005c (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "applied: {\"branch_coverage\": [\"3/7\", \"2/7\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "reported_mismatches": [],
+   "two_way": [
+    3,
+    2
+   ]
+  },
+  "esp_mesh_ap_list_update_invalid": {
+   "image_load_labels": [
+    {
+     "case": 14,
+     "reason": "retail loads data from its own code at 0x1005b (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x1005c (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "held raise: {\"branch_coverage\": [\"1/6\", \"3/6\"], \"evidence_strength\": [\"revoked\", \"partial\"]}",
+   "outcome": [
+    "behavior_failure",
+    "accepted"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 14,
+     "reason": "retail loads data from its own code at 0x1005b (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x1005c (case-made pointer; image-load screen)"
+    }
+   ],
+   "two_way": [
+    0,
+    3
+   ]
+  },
+  "esp_mesh_best_effort_tx": {
+   "image_load_labels": [],
+   "ledger": "held raise: {\"branch_coverage\": [\"22/37\", \"3/37\"], \"evidence_strength\": [\"revoked\", \"partial\"]}",
+   "outcome": [
+    "behavior_failure",
+    "accepted"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 17,
+     "reason": "global g_is_mesh_started+0 = 0x3: no in-domain writer stores it"
+    }
+   ],
+   "two_way": [
+    0,
+    3
+   ]
+  },
+  "esp_mesh_compute_my_votes": {
+   "image_load_labels": [
+    {
+     "case": 12,
+     "reason": "retail loads data from its own code at 0x2c05b (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 13,
+     "reason": "retail loads data from its own code at 0x1000f (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 14,
+     "reason": "retail loads data from its own code at 0x2005c (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 15,
+     "reason": "retail loads data from its own code at 0x2005c (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 16,
+     "reason": "retail loads data from its own code at 0x2005c (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x2805c (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "applied: {\"branch_coverage\": [\"8/9\", \"0/9\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "reported_mismatches": [],
+   "two_way": [
+    8,
+    0
+   ]
+  },
+  "esp_mesh_force_txupQ_pending": {
+   "image_load_labels": [
+    {
+     "case": 12,
+     "reason": "retail loads data from its own code at 0x2bb82 (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 13,
+     "reason": "retail loads data from its own code at 0x2bb82 (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x2bb82 (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "no ledger change",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "reported_mismatches": [],
+   "two_way": [
+    9,
+    6
+   ]
+  },
+  "esp_mesh_parse_conflict_assoc_ie": {
+   "image_load_labels": [],
+   "ledger": "not applied (already failing before): {\"coverage\": [\"candidate\", \"unverified\"], \"evidence_strength\": [\"unreproduced\", null]}",
+   "outcome": [
+    "behavior_failure",
+    "infrastructure_failure"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 16,
+     "reason": "retail loads data from its own code at 0x10006 (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x10006 (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 19,
+     "reason": "ieee80211_is_mesh_roots_gone result 0x402b00 is not one the callee returns"
+    },
+    {
+     "case": 20,
+     "reason": "ieee80211_is_mesh_roots_fixed result 0x7f is not one the callee returns"
+    },
+    {
+     "case": 21,
+     "reason": "ieee80211_is_mesh_roots_fixed result 0x7f is not one the callee returns"
+    },
+    {
+     "case": 23,
+     "reason": "ieee80211_is_mesh_roots_fixed result 0x7f is not one the callee returns"
+    }
+   ],
+   "two_way": [
+    0,
+    0
+   ]
+  },
+  "esp_mesh_process_redundant_subchildren": {
+   "image_load_labels": [
+    {
+     "case": 17,
+     "reason": "retail loads data from its own code at 0x2bc24 (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "applied: {\"branch_coverage\": [\"17/31\", \"15/31\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "reported_mismatches": [],
+   "two_way": [
+    17,
+    15
+   ]
+  },
+  "ieee80211_is_mesh_roots_valid": {
+   "image_load_labels": [
+    {
+     "case": 15,
+     "reason": "retail loads data from its own code at 0x2bbe8 (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 16,
+     "reason": "retail loads data from its own code at 0x2bbe8 (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "applied: {\"branch_coverage\": [\"8/9\", \"7/9\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "reported_mismatches": [],
+   "two_way": [
+    9,
+    7
+   ]
+  },
+  "mesh_parent_select_done": {
+   "image_load_labels": [],
+   "ledger": "not applied (already failing before): {\"coverage\": [\"whole\", \"unverified\"], \"evidence_strength\": [\"unreproduced\", null]}",
+   "outcome": [
+    "behavior_failure",
+    "infrastructure_failure"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 32,
+     "reason": "esp_mesh_ap_list_clear result 0xffffffff is not one the callee returns"
+    },
+    {
+     "case": 35,
+     "reason": "esp_mesh_ap_list_clear result 0xffffffff is not one the callee returns"
+    },
+    {
+     "case": 36,
+     "reason": "esp_mesh_ap_list_clear result 0xffffffff is not one the callee returns"
+    }
+   ],
+   "two_way": [
+    0,
+    0
+   ]
+  },
+  "mesh_recv_process_flag": {
+   "image_load_labels": [
+    {
+     "case": 12,
+     "reason": "retail loads data from its own code at 0x2bb6a (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "held raise: {\"branch_coverage\": [\"4/14\", \"10/14\"]}",
+   "outcome": [
+    "accepted",
+    "accepted"
+   ],
+   "reported_mismatches": [],
+   "two_way": [
+    11,
+    10
+   ]
+  },
+  "mesh_select_parent": {
+   "image_load_labels": [],
+   "ledger": "held raise: {\"branch_coverage\": [\"19/30\", \"0/30\"], \"evidence_strength\": [\"revoked\", \"partial\"]}",
+   "outcome": [
+    "behavior_failure",
+    "accepted"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 23,
+     "reason": "global s_layer_backoff_times+0 = 0x3: no in-domain writer stores it"
+    }
+   ],
+   "two_way": [
+    0,
+    0
+   ]
+  },
+  "mesh_select_router": {
+   "image_load_labels": [
+    {
+     "case": 14,
+     "reason": "retail loads data from its own code at 0x1005c (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "held raise: {\"evidence_strength\": [\"unreproduced\", \"partial\"]}",
+   "outcome": [
+    "behavior_failure",
+    "accepted"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 14,
+     "reason": "retail loads data from its own code at 0x1005c (case-made pointer; image-load screen)"
+    }
+   ],
+   "two_way": [
+    0,
+    2
+   ]
+  },
+  "scan_result_print": {
+   "image_load_labels": [
+    {
+     "case": 13,
+     "reason": "retail loads data from its own code at 0x2bb60 (case-made pointer; image-load screen)"
+    },
+    {
+     "case": 16,
+     "reason": "retail loads data from its own code at 0x10006 (case-made pointer; image-load screen)"
+    }
+   ],
+   "ledger": "held raise: {\"branch_coverage\": [\"14/19\", \"9/19\"], \"evidence_strength\": [\"unreproduced\", \"partial\"]}",
+   "outcome": [
+    "behavior_failure",
+    "accepted"
+   ],
+   "reported_mismatches": [
+    {
+     "case": 16,
+     "reason": "retail loads data from its own code at 0x10006 (case-made pointer; image-load screen)"
+    }
+   ],
+   "two_way": [
+    0,
+    9
+   ]
+  }
+ },
+ "summary": {
+  "applied_lowerings": [
+   "esp_mesh_ap_list_clear",
+   "esp_mesh_compute_my_votes",
+   "esp_mesh_process_redundant_subchildren",
+   "ieee80211_is_mesh_roots_valid"
+  ],
+  "baseline": "main verify.py at 3fd5e8fe (41b49176 differs only in libpp comments) on the same pinned pools (pools-s3)",
+  "bodies": 560,
+  "graded_at": "6b9fb678 (clean git-archive tree)",
+  "held_raises": [
+   "_mesh_roots_process_conflict_table",
+   "esp_mesh_ap_list_update_invalid",
+   "esp_mesh_best_effort_tx",
+   "mesh_recv_process_flag",
+   "mesh_select_parent",
+   "mesh_select_router",
+   "scan_result_print"
+  ],
+  "image_load_base_cases": 0,
+  "image_load_bodies": 11,
+  "image_load_labels": 21,
+  "outcome_changes": {
+   "behavior_failure->accepted": 6,
+   "behavior_failure->infrastructure_failure": 2
+  },
+  "reported_mismatch_bodies": 8
+ }
+}

@@ -1211,3 +1211,53 @@ Corrections:
 The tests are now written test-first. The reviewers' mutants form a tracked tier-2 suite
 (`tools/mesh_chain_mutants.py`, `tools/test_mesh_chain_mutants.py`) that must kill every mutant; all 24 are
 killed. The re-review package is `mesh-chain-p3/review-package.md` section 3. No chains are stored.
+
+## libmesh domain screen (iv): image loads, and labelled mismatches reported (2026-12-20)
+
+The 5 libmesh behaviour-failure bodies were regraded after screens (i)–(iii). No C bug was found: every
+mismatching case was beyond domain. Two kinds of case accounted for all of them:
+- **A stub result the callee cannot return,** already labelled by screen (i).
+- **A pointer the case made up into the image.**
+  - `scan_result_print`: an IE pointer of 0x2bb59.
+  - `mesh_select_router`: a node pointer 2 bytes off a real node, whose misaligned `next` read
+    assembles 0x10000.
+  - `esp_mesh_parse_conflict_assoc_ie` and `_mesh_roots_process_conflict_table`: a case-made pointer
+    into `.text`.
+
+  Retail and candidate then read their own, different, image bytes.
+
+Two coordinator rulings followed:
+- **Screen (iv), image loads.** A data load by retail into the image's code, or into read-only data
+  through a case-supplied pointer, labels the case. The details are in `oracle/rv32/image_load.py`.
+  The ranges come from the linked image and the mapped code window, and misaligned reads are
+  included. Tests are in `tools/test_image_load.py`, with negative controls and a source mutant per
+  fact.
+- **Labelled mismatches are reported, not failing.** In `verify.py` (`domain_label.mismatch_fails`),
+  a labelled case's behaviour mismatch goes to `beyond_domain_mismatches` and does not fail the body.
+  Unlabelled mismatches and infrastructure errors still fail.
+
+The label rules and the rule change are packaged for their own review: `screen-4/review-package.md`.
+
+### Regrade of all 560 libmesh bodies (`screen-4/report.json`)
+
+The baseline is main's verifier on the same pinned pools; the regrade was made from a clean tree at
+the code commit and matches the desk run.
+- **Labels:** 21 cases labelled by image loads, in 11 bodies, none of them base cases.
+- **Reported mismatches:** in 8 bodies.
+- **Outcomes:** 6 bodies go behavior_failure → accepted. 2 go behavior_failure → infrastructure_failure:
+  without the beyond-domain cases their fixtures lack both outcomes of some branches.
+- **Ledger, applied:** 4 `branch_coverage` lowerings in screen-changed bodies:
+  - esp_mesh_ap_list_clear 3/7 → 2/7;
+  - esp_mesh_compute_my_votes 8/9 → 0/9;
+  - esp_mesh_process_redundant_subchildren 17/31 → 15/31;
+  - ieee80211_is_mesh_roots_valid 8/9 → 7/9.
+- **Held for per-body approval (raises):**
+  - _mesh_roots_process_conflict_table, mesh_select_router and scan_result_print: unreproduced →
+    partial;
+  - esp_mesh_ap_list_update_invalid, esp_mesh_best_effort_tx and mesh_select_parent: revoked →
+    partial;
+  - mesh_recv_process_flag: branch coverage 4/14 → 10/14.
+
+  Several of these rows also carry a lower `branch_coverage`, held with them.
+- **Not applied:** the coverage → unverified changes for the two bodies that were already failing
+  before this screen.
