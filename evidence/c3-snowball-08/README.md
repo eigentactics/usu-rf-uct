@@ -1124,3 +1124,54 @@ offset, by a relocation addend (`esp_mesh_quick_funcs+0x80`), or through the ROM
 - **Open item:** outside data whose initializer is a relocated pointer reads as raw bytes (0). The image
   lists these objects. `WIFI_MESH_EVENT` is modelled. `g_wifi_nvs` (libnet80211's NVS state pointer)
   is NULL in the harness: no chain dereferences it yet, and it needs a model before one does.
+
+## libmesh chain harness, P3: event loop, Wi-Fi interface state (2026-12-19)
+
+`oracle/rv32/mesh_chain.py`. The models are in `mesh-chain-p3/review-package.md`.
+
+- **Event loop.** A bounded queue (32), and a blocking post when it is full. The loop task dispatches by
+  priority. A test fills the queue and has the Wi-Fi task (above the loop) post a 33rd event: the poster
+  blocks, the loop drains, and the post returns ESP_OK. libmesh's own mesh events (`wifi_mesh_event_post`)
+  now go through the loop instead of being dropped.
+- **Wi-Fi interface state.** Mode changes and `esp_wifi_start`/`stop` post the STA and AP START/STOP
+  events in libnet80211's order. The initial Wi-Fi state is a step choice among the legal public-API
+  orders.
+  - The smoke chain shows libmesh's own sequence. `esp_mesh_init` sets APSTA, which posts AP_START before
+    libmesh registers its handler, so no handler runs. During start, MNWK's
+    `mesh_process_parent_organized` sets STA, which posts AP_STOP, and libmesh handles it.
+  - With Wi-Fi inited but not started, mesh init, config and start still succeed:
+    `esp_wifi_vnd_mesh_init` gets 0x3002, and `esp_mesh_start` still returns ESP_OK.
+- **AP station events.** Legal only while the AP is up. After start, libmesh has dropped the AP, so
+  libmesh's handling of station joins is reached through the connect flow (P4).
+- **Guards.** `g_wifi_nvs` (unmodelled pointer data) and the `scan_done` bound bypass end a chain as
+  unmodelled rather than letting it proceed on an unmodelled state.
+- **Open:**
+  - whether `scan_cancel` posts SCAN_DONE (through `chm_cancel_op` → `scan_op_end` → `scan_done`);
+  - the STA connect/disconnect flow (P4), including the received deauth/disassoc reason pass-through.
+
+## libmesh chain harness: review 41 and its corrections (2026-12-19)
+
+Review 41 (`infeasible-review-41/REVIEW.md`) checked the P2 models. Verdicts:
+- rejected: BEACON_MODEL, SCAN_MODEL and GETTER_MODELS, each admitting states retail cannot reach;
+- approved with changes: VND_MESH and the events model;
+- approved: the data models, and the `wifi_event_id2str` +0x6 infeasible site.
+
+The harness's own tests caught 1 of the reviewer's 6 model mutants.
+
+- **Corrections.** All of them are in `oracle/rv32/mesh_chain.py`. They are listed with their citations
+  in `mesh-chain-p3/review-package.md` section 2, for re-review. Highlights:
+  - frames are built only if they pass `sta_recv_mgmt`'s drop gates;
+  - net80211's vendor-IE pre-filters run in retail order, and the type-7 skip is gated on LR mode;
+  - the scan list is RSSI-sorted and honours libmesh's scan config;
+  - a scannum counter, the getter return values, the scan-done payload and the retail handler dispatch
+    order are corrected;
+  - a guard covers the nested VND handler.
+- **Model fact tests.** `tools/test_mesh_chain_models.py` has one tier-1 fact test per retail fact (20),
+  each with a negative-control mutation it must reject. Tier 2 re-derives the classifier order and the
+  vendor OUIs from the pinned libnet80211. No chain is stored until the re-review passes.
+- **`wifi_event_id2str` +0x6.**
+  - The site is approved as infeasible: its only caller passes event id 1. It is entered in
+    `tools/infeasible_sites.json`.
+  - The body goes partial → strong (coordinator-approved). Its one branch site is one-way and
+    reviewed-infeasible.
+  - It is not a held body.
