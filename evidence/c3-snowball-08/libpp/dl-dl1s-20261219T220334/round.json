@@ -1,0 +1,25 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "dl1s",
+ "image": {
+  "bin_sha256": "80a9166c07318aff93d1c3c1bbbee09af6c15ca1c965c389e3c790c8cbd6678b",
+  "elf_sha256": "4f9456ee666f1a4b1387a3e0eb4da925ac6bb7cf13903e69525221b44e047151"
+ },
+ "conditions": "as dl1 (one C3 board, our own throwaway AP at the bench card's TX floor, NetworkManager; channels 1/6; 11b/g for the legacy step; C3 TX cap 10 dBm; host downlink only on our own link; count-only callbacks; no stored captures; factory image checked before and restored after with read-back; credentials and build deleted after)",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "reconnect": {
+  "source": {
+   "reconnects": 4,
+   "retries": 1
+  },
+  "retail": {
+   "reconnects": 4,
+   "retries": 0
+  }
+ },
+ "retry_flag": null,
+ "result": "unpaced AC_VI burst in the 11g association: 2000 frames sent, TX queue full 101 times; no TXOP bookkeeping body entered"
+}
