@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".wifiextrairam.4"
  },
- "branch_coverage": "8/11",
+ "branch_coverage": "9/11",
  "coverage": "whole",
- "date": "2026-12-19",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -17,17 +17,17 @@
    "unicorn"
   ]
  },
- "evidence_strength": "partial",
+ "evidence_strength": "strong",
  "fixture": {
-  "cases": 25,
+  "cases": 26,
   "digest": null
  },
  "historical": false,
  "ledger_key": "esf_buf_alloc_dynamic",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "725e475b7bc3603348d0dd02fc1a0b7258b7175c01ee6e9d95fd556ec985a624",
-  "recorded_in_commit": "16c3c98577120cbbd677534de5fb97be41a03f2e"
+  "oracle_files_sha256": "303b51949c8b502ea6cc20502d94224aee22aad98284f2e5aeca3910a23e85ae",
+  "recorded_in_commit": "60e73ccf408612de1415e26e81df52bb6dd87dde"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
