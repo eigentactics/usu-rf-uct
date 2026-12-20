@@ -1123,3 +1123,102 @@ events, timers), capture, replay and stored cases, as `sc_pipeline.py` does for 
     - `g_osi_funcs_p` points at the harness's OSI table.
     - `esp_mesh_quick_funcs` is a libnet80211 table that libmesh fills with callbacks; the image
       gives it its member's initial bytes.
+
+## libmesh chain harness, P2 step 1: outside-written globals (2026-12-19)
+
+- **The pointer table: ROM only reads.** `net80211_data_ptr_init` (libnet80211) stores the
+  addresses of `g_mesh_is_root`, `g_mesh_topology`, `g_mesh_is_started` and `g_mesh_init_ps_type` in
+  `g_mesh_*_ptr`, which are ROM data (`esp32c3.rom.ld`). Only that function references them in
+  the pinned archives. In the C3 ROM ELFs (rev0, rev3, rev101), every load of those pointers is
+  followed directly by a read through them (`lbu`/`lw`), in the `pm_*`, `pp*` and `lmac*`
+  functions and `ieee80211_encap_esfbuf`. There is no store through them, none is passed on, and
+  no store hits the pointer words. So nothing outside libmesh writes these globals through the
+  table.
+- **`g_log_level` = 3** from startup. `esp_wifi_init` → `esp_wifi_set_log_level`
+  (`wifi_init.c`) passes the level for `CONFIG_LOG_MAXIMUM_LEVEL`, which by default equals
+  `LOG_DEFAULT_LEVEL` = INFO (`log/Kconfig.level`). libnet80211's `esp_wifi_internal_set_log_level`
+  stores it unchanged: `WIFI_LOG_INFO` = 3 (`esp_private/wifi.h`). This is a model, not a step:
+  the setter is `esp_private` (coordinator ruling).
+- **`ieee80211_mesh_quick.o` is linked real** (libnet80211; graded nowhere, so no libnet80211
+  ledger effect). It defines and writes the mesh globals libmesh reads (`g_mesh_is_started`,
+  `esp_mesh_appie`, `esp_mesh_ps_duty`, ...). libmesh reaches it through
+  `esp_wifi_vnd_mesh_init`/`_deinit`, which post an ioctl whose handler
+  (`wifi_mesh_ie_init_progress`/`_deinit_progress`) calls
+  `ieee80211_mesh_quick_init(a0, a1, a2 != 0)` or `ieee80211_mesh_quick_deinit(a0)`. The ioctl
+  runs its handler while the caller waits (reviews 28/33/36/38), so the model (`VND_MESH`) runs
+  the real target to completion before the caller resumes. Only libmesh's path is modelled
+  (Wi-Fi initialised and started, non-NULL arguments); anything else ends the chain as
+  unmodelled.
+- **Smoke chain after start:** `g_mesh_is_started` = 1 and `esp_mesh_appie` set, both by the real
+  `ieee80211_mesh_quick_init`; `g_log_level` = 3. The models used are listed in
+  `mesh-chain-p1/model-dependent-chains.json`.
+
+### P2: the real scan path is deferred
+
+A beacon heard during a scan reaches libmesh through libpp `ppRxPkt` → libnet80211 `sta_rx_cb` →
+`sta_input` → `sta_recv_mgmt` → `ieee80211_parse_beacon` / `scan_parse_beacon`. `sta_input`
+needs the station interface's node state in `g_ic`, which only net80211's own Wi-Fi init and start
+build. Running that path for real would mean linking and running much of net80211's
+initialization (about 233 outside symbols with libmesh, against libmesh's own 96), or
+hand-building `g_ic` and the node, which is transcription. The harness therefore drives frames
+into libmesh's own entries in `esp_mesh_quick_funcs`, with cited argument-shape models, and
+models the scan getters. The real path waits for a reason to run net80211 init for real (for
+example the Rust net80211 work).
+
+### P2: callers of `esp_mesh_quick_funcs`, and one more no-c3-caller proposal
+
+Every libmesh entry in `esp_mesh_quick_funcs` (offsets 0–124, and the power-save sub-table at +128)
+has a caller in libnet80211 or libpp. Callers load the table in three ways: by name plus an
+offset, by a relocation addend (`esp_mesh_quick_funcs+0x80`), or through the ROM pointer
+`g_esp_mesh_quick_funcs_ptr`.
+- The six `is_esp_mesh_*` parsers (offsets 80–100) are called by `ieee80211_parse_beacon` with a
+  pointer to an IE in the received frame.
+- The ROM copies of `sta_input` and `pm_on_beacon_rx` also load the table (offsets +28, +40,
+  +148), but both are dead on the C3: their ROM bindings are commented out, and nothing in ROM
+  calls them or their stubs or holds their addresses. The flash copies in libnet80211 and libpp are
+  the live callers of those offsets.
+- Offset 124, `esp_mesh_pm_rx_beacon_process`, has no caller. Its only reference is its address in
+  the table, and no code anywhere, in any pinned archive or ROM, by any of the three forms or
+  anchor-aware, loads or calls that slot. It is added to `dispositions.json` as a no-c3-caller
+  proposal, with the full search record. It is not a held body, so the disposition closes reach
+  only, and strength stays as the domain screens leave it (partial).
+
+## libmesh chain harness, P2: frames, scan, scan-done (2026-12-19)
+
+`oracle/rv32/mesh_chain.py`. The models are listed with their citations in
+`mesh-chain-p2/review-package.md`, for one independent review. Chains record the models they use
+(`mesh-chain-p1/model-dependent-chains.json`).
+
+- **Caller tasks.** Calls are made by a caller task: the application (priority 1), the Wi-Fi task (23,
+  libpp `pp_create_task`), or the event task (20, ESP-IDF `ESP_TASKD_EVENT_PRIO`). Idle callers are
+  blocked. Nested real-code calls (`VND_MESH`) are tracked per task.
+- **Frames (option b, not connected).** A beacon step runs libmesh's own entries from the real
+  `esp_mesh_quick_funcs`, on the Wi-Fi task: `check_vnd_ie`, the IE classifiers in
+  `ieee80211_parse_beacon`'s order, then `esp_mesh_parse_beacon` with the arguments `sta_recv_mgmt`
+  passes when not connected. "Mesh on" is the real `g_ic`+116, which the real
+  `ieee80211_mesh_quick_init` sets.
+  - IE bytes are free (a peer's IE is received bytes). libmesh's own IE builders will supply seeds,
+    never a restriction.
+  - **Under-approximation:** only well-formed frames are built (every IE inside the frame), so the real
+    IE walk would never stop early on them. This means fewer cases, never out of domain.
+  - Deferred, because they need net80211 node or connection state: the connected case;
+    `sta_recv_assoc`'s calls; the AP side's `parse_ps_ie`.
+- **Scan.** libmesh's `esp_wifi_scan_start` starts a scan. Beacons delivered during it build the AP
+  list, as `scan_add_ssid` does (`SCAN_MODEL`), including the mesh-IE copies and their power-save
+  condition. A scan-done step posts `WIFI_EVENT_SCAN_DONE` to the handlers libmesh registered, on the
+  event task. The scan getters are modelled at their boundary from the retail code (`GETTER_MODELS`).
+  The 0x3001/0x3002 errors follow the Wi-Fi state (a step choice), never free results.
+  - Under-approximations: one entry per BSSID per scan; primary channel from the step, second 0,
+    authmode open; IE copies only from bytes inside the frame.
+- **Smoke chain** (tier 2):
+  - init, set_config and start;
+  - a plain beacon during MNWK's scan adds one AP;
+  - scan done runs `mesh_wifi_event_cb` once on the event task;
+  - MNWK reads the list and, finding no mesh AP, scans again;
+  - no fault.
+- **Event bases.** NULL is `ESP_EVENT_ANY_BASE`, so `WIFI_EVENT` and `WIFI_MESH_EVENT` now point to
+  distinct strings, as `ESP_EVENT_DEFINE_BASE` makes them. With both NULL, the harness had been
+  registering libmesh's two handlers for every base. That was caught by a duplicate dispatch.
+- **Open item:** outside data whose initializer is a relocated pointer reads as raw bytes (0). The image
+  lists these objects. `WIFI_MESH_EVENT` is modelled. `g_wifi_nvs` (libnet80211's NVS state pointer)
+  is NULL in the harness: no chain dereferences it yet, and it needs a model before one does.
