@@ -1718,6 +1718,11 @@ static esp_err_t rate_probe_body(void)
     station.sta.pmf_cfg.required = true;
     station.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
 #endif
+#ifdef C3_SECURITY_WORKLOADS
+    /* Group C: our own AP is RSN with TKIP only, which the stack grades as WPA_PSK (2), below the
+     * WPA2_PSK threshold ("authmode threshold failure, (recvd, thresh): (2, 3)"). */
+    station.sta.threshold.authmode = WIFI_AUTH_WPA_PSK;
+#endif
 #if defined(C3_AP_SECURITY_WPA3_SAE)
     station.sta.threshold.authmode = WIFI_AUTH_WPA3_PSK;
 #elif defined(C3_AP_SECURITY_OWE)
