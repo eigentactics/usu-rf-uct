@@ -1,0 +1,756 @@
+{
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
+ "archive": "libnet80211.a",
+ "date": "2026-12-20",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+ },
+ "dead_roots": {},
+ "bodies": {
+  "cannel_scan_connect_state": {
+   "member": "ieee80211_scan.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "chip_post_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "cnx_sta_pm": {
+   "member": "wl_cnx.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_mesh_get_parent_candidate": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_mesh_get_parent_monitor_config": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_mesh_ps_get_ext_duty": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_mesh_set_network_duty_internal": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_test_ap_create_addba": {
+   "member": "test.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_test_sta_create_addba": {
+   "member": "test.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_beacon_offset_set_rx_beacon_standard": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_del_key_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_get_auto_connect": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_get_key_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_improve_contention_ability": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_internal_band_get_config_channel": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_internal_get_fix_rate": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_internal_set_baw": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_internal_tx_is_stop": {
+   "member": "ieee80211_output.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_restart": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_set_auto_connect": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_set_home_channel": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_set_key_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_set_sta_rx_probe_req": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_sta_get_prof_pmk_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_tbtt_quick_wake_configure": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_update_listen_interval": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "esp_wifi_vnd_roots_get": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ftm_get_estimated_dist": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ftm_is_supported": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ftm_map_bw_param_to_phybw": {
+   "member": "ieee80211_ftm.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_add_ie_vendor_esp_freq_annon": {
+   "member": "ieee80211_ie_vendor.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_add_ie_vendor_esp_mesh_group": {
+   "member": "ieee80211_ie_vendor.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_add_ie_vendor_esp_now_head": {
+   "member": "ieee80211_ie_vendor.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_add_ie_vendor_esp_simple_pair": {
+   "member": "ieee80211_ie_vendor.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_add_ie_vendor_esp_ssid": {
+   "member": "ieee80211_ie_vendor.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_ampdu_stop": {
+   "member": "ieee80211_ht.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_cal_tx_pps": {
+   "member": "ieee80211_ht.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_crypto_available": {
+   "member": "ieee80211_crypto.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_crypto_bip_encrypt_with_key": {
+   "member": "ieee80211_crypto.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_crypto_bip_verify_with_key": {
+   "member": "ieee80211_crypto.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_crypto_setkey": {
+   "member": "ieee80211_crypto.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_deliver_data": {
+   "member": "ieee80211_input.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_get_mac_addr_from_frame": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_get_nvs_he_dcm_max_constellation_tx": {
+   "member": "ieee80211_output.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_get_nvs_sta_inactive_time": {
+   "member": "wl_cnx.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_get_sta_gtk_index": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_is_11b_rate": {
+   "member": "ieee80211_input.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_iserp_rateset": {
+   "member": "ieee80211_proto.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_nvs_set_default_ssid": {
+   "member": "ieee80211_nvs.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_psq_cleanup": {
+   "member": "ieee80211_power.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_psq_take_tail": {
+   "member": "ieee80211_power.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_recv_action_unregister": {
+   "member": "ieee80211_action.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_reg_encap_amsdu_cb": {
+   "member": "ieee80211_output.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_regdomain_max_tx_power": {
+   "member": "ieee80211_regdomain.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_rfid_locp_recv_close": {
+   "member": "ieee80211_rfid.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_rfid_locp_recv_open": {
+   "member": "ieee80211_rfid.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_send_action_unregister": {
+   "member": "ieee80211_action.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_set_user_sup_rate": {
+   "member": "ieee80211_phy.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_wme_initparams": {
+   "member": "ieee80211_proto.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "offchan_roc_in_progress": {
+   "member": "wl_offchan.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "offchan_tx_in_progress": {
+   "member": "wl_offchan.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "phymode2str": {
+   "member": "ieee80211_phy.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "print_sta_pmk": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "register_ieee80211_rfid_locp_recv_cb": {
+   "member": "ieee80211_rfid.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "scan_connect_state": {
+   "member": "ieee80211_scan.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "scan_pm_channel_op_cb": {
+   "member": "ieee80211_scan.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "scan_set_home_chan_dwell_time": {
+   "member": "ieee80211_scan.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "unregister_ieee80211_rfid_locp_recv_cb": {
+   "member": "ieee80211_rfid.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_ant_update": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_crypto_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_get_partial_ru_max_txpwr_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_get_user_ie": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_hmac_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_lmac_deinit": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_mesh_map_deauth_progress": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_nvs_ap_restore": {
+   "member": "ieee80211_nvs.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_nvs_get_low_rate_enable": {
+   "member": "ieee80211_nvs.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_nvs_sta_restore": {
+   "member": "ieee80211_nvs.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_nvs_validate_phymode": {
+   "member": "ieee80211_nvs.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_osi_ready": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_recycle_rx_pkt": {
+   "member": "ieee80211.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_register_user_ie_manufacturer_recv_cb": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_set_partial_ru_max_txpwr_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_set_phy_2nd_chan_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_set_user_ie": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_softap_cacl_mac": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_softap_get_station_num": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_softap_staconnected_event_policy": {
+   "member": "wl_cnx.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_softap_toomany_deny": {
+   "member": "wl_cnx.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_sta_disconnect": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_station_ap_check": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_station_get_config": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "wifi_unregister_user_ie_manufacturer_recv_cb": {
+   "member": "ieee80211_api.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); no ESP-IDF source, header, ld or lf file references it; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  }
+ }
+}
