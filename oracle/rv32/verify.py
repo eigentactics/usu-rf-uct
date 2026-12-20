@@ -84,6 +84,8 @@ from catalog import archive_for
 from ret_width import pair_return
 from scan_storage import SCAN_STORAGE
 from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES
+# libmesh domain screen (iv) (image_load.py; coordinator ruling 2026-12-20)
+IMAGE_LOAD_FAMILIES = ("wave50", "wave51")
 import btdm_app_fixtures
 
 HERE = Path(__file__).resolve().parent
@@ -341,11 +343,21 @@ RUN_STATE = ("_w47_bump", "_w48_bump", "_w49_bump", "_w49_alloc_n", "_w50_bump",
 
 
 class Machine(shared.Machine):
-    def __init__(self, image, name, rom_real=None, altfill=False, hiword=False, gret=False, **kwargs):
+    def __init__(self, image, name, rom_real=None, altfill=False, hiword=False, gret=False, image_loads=False,
+                 **kwargs):
         self.name = name
         self.altfill = altfill
         self.void = TARGETS[name][1] == "void"
         super().__init__(image, name, **kwargs)
+        # libmesh domain screen (iv) (image_load.py): on the retail machine only, a data load
+        # into the image's code or read-only data through a case-supplied pointer labels the case
+        self.image_loads = None
+        if image_loads:
+            import image_load
+            from unicorn import riscv_const
+            self.image_loads = image_load.ImageLoads.from_elf(image, shared.ARENA, shared.ARENA_BYTES,
+                                                              window=(shared.CODE, shared.CODE + 0x20000))
+            self.image_loads.attach(self.cpu, shared.uc, riscv_const)
         # BT families: only real addresses into this image's window become "RODATA" in the
         # callback trace (image_addrs.py); other values in 0x10000..0x2B000 compare exactly.
         if TARGETS[name][3] in BTDM_SEARCH_FAMILIES:
@@ -5892,7 +5904,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         return code
     shared.MUTATIONS = {name: TARGETS[name][-1]}
     retail_elf = directory / "retail.elf"
-    retail = Machine(retail_elf, name, track=True)
+    retail = Machine(retail_elf, name, track=True, image_loads=TARGETS[name][3] in IMAGE_LOAD_FAMILIES)
     mutant = Machine(retail_elf, name, mutate=True)
     has_candidate = candidate is not None or candidate_object is not None
     replacement = Machine(directory / "candidate.elf", name) if has_candidate else None
@@ -5974,9 +5986,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     domain_rom = domain_label.Accounting()
     for index, (args, memory) in enumerate(cases(name, shared.ARENA, NVS, IC, case)):
         beyond = domain_label.reason_of(memory)
-        if beyond:
+        if beyond or retail.image_loads is not None:
             snapshot = domain.before(retail.edges)
             snapshot_rom = domain_rom.before(retail_rom.edges) if retail_rom is not None else None
+        if retail.image_loads is not None:
+            retail.image_loads.reset(args)
         if CASE_EDGES is not None:
             # --case-edges (opt-in, diagnostic only): record this case's own retail branch outcomes
             # on a fresh map with the same branch sites, then merge them back unchanged.
@@ -5986,6 +6000,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
                 fresh[pc] = set()
             retail.edges = fresh
         expected = retail.run(args, memory, index)
+        if not beyond and retail.image_loads is not None and retail.image_loads.reason:
+            beyond = retail.image_loads.reason          # screen (iv): labelled by what retail loaded
         if CASE_EDGES is not None:
             own = retail.edges
             for pc, targets in own.items():
@@ -6069,68 +6085,74 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
                     caught = index
             except (ValueError, shared.uc.UcError):
                 caught = index
-        if replacement:
-            error = spmem_ready(retail)
-            if error:
-                receipt.update(case=index, diagnostic=error)
-                return 1
-            try:
-                actual = replacement.run(args, memory, index)
-            except (ValueError, shared.uc.UcError) as exc:
-                receipt.update(case=index, diagnostic=str(exc))
-                return 22
-            if actual != expected:
-                diagnostic = shared.difference(expected, actual)
-                if "candidate_logs" in diagnostic:
-                    diagnostic["candidate_log_sites"] = log_sites(directory / "candidate.elf", replacement.log_sites)
-                receipt.update(case=index, diagnostic=diagnostic)
-                return 22
-            mmio = mmio_load_difference(expected_mmio, replacement.mmio_loads)
-            if mmio is not None:
-                receipt.update(case=index, diagnostic=dict(mmio_loads=mmio))
-                return 22
-            callmem = callmem_difference(expected_callmem, replacement.callmem)
-            if callmem is not None:
-                receipt.update(case=index, diagnostic=dict(callmem=callmem))
-                return 22
-            widemem = widemem_difference(expected_widemem, replacement.widemem)
-            if widemem is not None:
-                receipt.update(case=index, diagnostic=dict(widemem=widemem))
-                return 22
-            stores = mmiow.difference(expected_mmiow, mmiow_of(replacement))
-            if stores is not None:
-                receipt.update(case=index, diagnostic=dict(mmiow=stores))
-                return 22
-            args_diff = calleeargs.difference(expected_args, calleeargs_of(replacement))
-            if args_diff is not None:
-                receipt.update(case=index, diagnostic=dict(calleeargs=args_diff))
-                return 22
-            counts = receipt.setdefault("imgref", {})
-            refs_diff = imgref.compare(expected_refs, imgref_of(replacement), counts)
-            if refs_diff is not None:
-                receipt.update(case=index, diagnostic=dict(imgref=refs_diff))
-                return 22
-            if retail.imgref is not None:
-                for k, v in retail.imgref.counts.items():
-                    counts[k] = counts.get(k, 0) + v
-            sp = spmem.compare(expected_spmem, spmem_of(replacement), receipt.setdefault("spmem_sites", {}))
-            if sp is not None:
-                receipt.update(case=index, diagnostic=dict(spmem=sp))
-                return 22
-        if retail_alt is not None:
-            code = altfill_case(directory, retail_alt, replacement_alt, args, memory, index, receipt, spmem_ready)
-            if code:
-                return code
-        if retail_hi is not None:
-            code = hiword_case(directory, retail, replacement, hiword_machines, args, memory, index,
-                               receipt, spmem_ready)
-            if code:
-                return code
-        if retail_g is not None:
-            code = gret_case(directory, retail, replacement, gret_machines, args, memory, index,
-                             receipt, spmem_ready)
-            if code:
-                return code
+        def compare_case():
+            if replacement:
+                error = spmem_ready(retail)
+                if error:
+                    receipt.update(case=index, diagnostic=error)
+                    return 1
+                try:
+                    actual = replacement.run(args, memory, index)
+                except (ValueError, shared.uc.UcError) as exc:
+                    receipt.update(case=index, diagnostic=str(exc))
+                    return 22
+                if actual != expected:
+                    diagnostic = shared.difference(expected, actual)
+                    if "candidate_logs" in diagnostic:
+                        diagnostic["candidate_log_sites"] = log_sites(directory / "candidate.elf", replacement.log_sites)
+                    receipt.update(case=index, diagnostic=diagnostic)
+                    return 22
+                mmio = mmio_load_difference(expected_mmio, replacement.mmio_loads)
+                if mmio is not None:
+                    receipt.update(case=index, diagnostic=dict(mmio_loads=mmio))
+                    return 22
+                callmem = callmem_difference(expected_callmem, replacement.callmem)
+                if callmem is not None:
+                    receipt.update(case=index, diagnostic=dict(callmem=callmem))
+                    return 22
+                widemem = widemem_difference(expected_widemem, replacement.widemem)
+                if widemem is not None:
+                    receipt.update(case=index, diagnostic=dict(widemem=widemem))
+                    return 22
+                stores = mmiow.difference(expected_mmiow, mmiow_of(replacement))
+                if stores is not None:
+                    receipt.update(case=index, diagnostic=dict(mmiow=stores))
+                    return 22
+                args_diff = calleeargs.difference(expected_args, calleeargs_of(replacement))
+                if args_diff is not None:
+                    receipt.update(case=index, diagnostic=dict(calleeargs=args_diff))
+                    return 22
+                counts = receipt.setdefault("imgref", {})
+                refs_diff = imgref.compare(expected_refs, imgref_of(replacement), counts)
+                if refs_diff is not None:
+                    receipt.update(case=index, diagnostic=dict(imgref=refs_diff))
+                    return 22
+                if retail.imgref is not None:
+                    for k, v in retail.imgref.counts.items():
+                        counts[k] = counts.get(k, 0) + v
+                sp = spmem.compare(expected_spmem, spmem_of(replacement), receipt.setdefault("spmem_sites", {}))
+                if sp is not None:
+                    receipt.update(case=index, diagnostic=dict(spmem=sp))
+                    return 22
+            if retail_alt is not None:
+                code = altfill_case(directory, retail_alt, replacement_alt, args, memory, index, receipt, spmem_ready)
+                if code:
+                    return code
+            if retail_hi is not None:
+                code = hiword_case(directory, retail, replacement, hiword_machines, args, memory, index,
+                                   receipt, spmem_ready)
+                if code:
+                    return code
+            if retail_g is not None:
+                code = gret_case(directory, retail, replacement, gret_machines, args, memory, index,
+                                 receipt, spmem_ready)
+                if code:
+                    return code
+            return 0
+        code = compare_case()
+        # a labelled case's behaviour mismatch is reported, not failing (domain_label.mismatch_fails)
+        if domain_label.mismatch_fails(code, beyond, receipt, index):
+            return code
         if beyond:
             retail.edges = domain.after(index, beyond, retail.edges, snapshot)
             if retail_rom is not None:
