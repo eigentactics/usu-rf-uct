@@ -101,8 +101,8 @@ class Scheduler(unittest.TestCase):
         self.assertIsNone(s.pick())
 
 
-@unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc"),
-                     "needs uv and ESP-IDF (tier 2)")
+@unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc")
+                     and not os.environ.get("MESH_CHAIN_MUTATION_RUN"), "needs uv and ESP-IDF (tier 2)")
 class ReasonSweep(unittest.TestCase):
     """DISCONNECT_REASON_MODEL's data: re-run reason_sweep.py on the pinned libnet80211 and compare."""
 
@@ -158,7 +158,8 @@ class Smoke(unittest.TestCase):
                                                    "beacon_rx", "event bases", "esp_event_handler_register",
                                                    "esp_wifi_scan_start", "scan_list", "scan_done_event",
                                                    "esp_wifi_scan_get_cur_ap_info", "esp_wifi_scan_get_cur_ap_record",
-                                                   "esp_wifi_set_mode", "event_loop"} - {"event_loop"} | (
+                                                   "esp_wifi_set_mode", "esp_wifi_get_mode",
+                                                   "esp_mesh_send_event_internal", "event_loop"} - {"event_loop"} | (
                              {"event_loop"} & set(self.out["models"])))
 
     def test_scan_done_reaches_libmesh_once_through_its_registered_handler(self):
@@ -201,13 +202,13 @@ class Smoke(unittest.TestCase):
             self.assertEqual(a[fn], [0, "app", None], fn)
         self.assertEqual((a["wifi_start"], a["quiesce"], a["fault"]), (0, "idle", None))
 
-    def test_ap_station_events_need_the_ap_up(self):
-        # AP_STA_MODEL: after start libmesh has set STA (the AP is down), so a station join is refused;
-        # with the AP up (a constructed state: mechanism only) it is posted and dispatched to libmesh
-        self.assertEqual(self.out["ap_sta_after_start"], "AP_STA event while the AP interface is down")
-        outcome, fault, events = self.out["ap_sta_up"]
-        self.assertEqual((outcome, fault), ("idle", None))
-        self.assertEqual([e[2:] for e in events], [[14, 1]])
+    def test_ap_station_events_are_unmodelled(self):
+        # AP_STA_MODEL (review 42 2.3): aid, is_mesh_child and the station table come from association (P4);
+        # until then a station join ends the chain, even with the AP up, and nothing is posted or dispatched
+        outcome, fault, events, queued = self.out["ap_sta_up"]
+        self.assertEqual(outcome, "fault")
+        self.assertTrue(fault.startswith("unmodelled: AP station"), fault)
+        self.assertEqual((events, queued), ([], 0))
 
     def test_event_loop_is_bounded_and_blocks_the_poster(self):
         # CONFIG_ESP_SYSTEM_EVENT_QUEUE_SIZE (32): a portMAX_DELAY post to a full queue blocks the poster;
@@ -222,9 +223,9 @@ class Smoke(unittest.TestCase):
         self.assertTrue(fault.startswith("unmodelled: scan_done posted with 1 event(s) queued"), fault)
 
     def test_unmodelled_pointer_data_is_guarded(self):
-        # g_wifi_nvs has no model yet: it points into an unmapped guard window, and a dereference ends
-        # the chain as unmodelled (coordinator 2026-12-19) instead of reading through NULL
-        self.assertEqual(self.out["guards"], ["g_wifi_nvs"])
+        # g_wifi_nvs and g_ic's vif pointers (review 42 G1) have no model yet: each points into an unmapped
+        # guard window, and a dereference ends the chain as unmodelled instead of reading through NULL
+        self.assertEqual(self.out["guards"], ["g_ic+16 (STA vif)", "g_ic+20 (AP vif)", "g_wifi_nvs"])
         self.assertTrue(self.out["guard_probe"].startswith("unmodelled: g_wifi_nvs dereferenced"), self.out["guard_probe"])
 
     def test_plain_beacon_reaches_parse_beacon_without_classification(self):

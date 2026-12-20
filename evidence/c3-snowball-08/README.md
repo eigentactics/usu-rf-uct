@@ -1190,3 +1190,24 @@ The assumptions about the rig's zeroed state are stated with the table, together
 showing the reasons do not depend on them. Tier-1 fact test with a negative control; tier 2 re-runs the
 sweep. Review package: `mesh-chain-p4/review-package.md`. The connect and disconnect steps follow in
 later P4 batches; no chains are stored yet.
+
+## libmesh chain harness: review 42 and its corrections (2026-12-19)
+
+Review 42 (`infeasible-review-42/REVIEW.md`):
+- **Rejected:** the event-loop, Wi-Fi-state and AP-station models.
+- **Corrected:** review 41's dispatch-order prescription. esp_event dispatches in registration order.
+- **Test adequacy:** the tests caught 4 of its 17 wrong mutants.
+
+Corrections:
+- the event-loop rules (self-post, poster wake, preemption after model posts, registration guards, MESH_EVENT
+  posts);
+- `esp_wifi_get_mode` and `esp_wifi_scan_stop`;
+- the AP station event now ends the chain until P4 models association;
+- page 0 is unmapped and the g_ic vif pointers are guarded;
+- the beacon SSID source in walk order, and no DS IE or channel outside a scan;
+- scan-start guards;
+- the getter check order.
+
+The tests are now written test-first. The reviewers' mutants form a tracked tier-2 suite
+(`tools/mesh_chain_mutants.py`, `tools/test_mesh_chain_mutants.py`) that must kill every mutant; all 24 are
+killed. The re-review package is `mesh-chain-p3/review-package.md` section 3. No chains are stored.

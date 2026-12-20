@@ -53,13 +53,11 @@ class Img:
         return hex(pc)
 
 
-class Task:
-    def __init__(self, name="t"):
-        self.name, self.nested, self.state, self.waiting = name, [], "ready", None
-
-
 class Fake:
+    """A chain without the emulator: real Scheduler and Task, recorded task switches."""
+
     def __init__(self, mc):
+        self.mc, self.switches, self.a0, self.regs = mc, [], None, [0] * 8
         self.mu, self.img = Mu(), Img()
         self.mu.mem_write(0x9020, (0x8000).to_bytes(4, "little"))
         self.scan = {"active": False, "aps": [], "sorted": None, "cursor": 0, "scannum": 0, "starts": 0,
@@ -67,14 +65,50 @@ class Fake:
         self.wifi_state = {"inited": True, "started": True, "mode": 1}
         self.alloc_fail, self.fault, self.models = False, None, __import__("collections").Counter()
         self.evq, self.events, self.running, self.sems = [], [], None, {}
-        self.event_task = Task("event")
-        self.event_task.state = "blocked"
+        self.handlers, self.heap, self.handles, self.queues, self.timers, self.groups = [], 0x40000, 0x100, {}, {}, {}
+        self.sched = mc.Scheduler()
+        self.app = mc.Task(0, "app", None, 0, 1, 0)
+        self.wifi = mc.Task(1, "wifi", None, 0, mc.WIFI_TASK_PRIO, 0)
+        self.event_task = mc.Task(2, "event", None, 0, mc.EVENT_TASK_PRIO, 0)
+        self.event_task.pending = []
+        for t in (self.app, self.wifi, self.event_task):
+            self.sched.add(t)
+            t.state, t.started = "blocked", True
+        self.running = self.app
+        self.app.state = "running"
         self._ra = lambda: 0
 
-        class Sched:
-            def make_ready(_, t):
-                t.state = "ready"
-        self.sched = Sched()
+    def set_a0(self, v):
+        self.a0 = v & 0xFFFFFFFF
+
+    def reg(self, i):
+        return self.regs[i]
+
+    def alloc(self, n):
+        p = self.heap
+        self.heap += (n + 15) & ~15
+        return p
+
+    def new_handle(self):
+        self.handles += 1
+        return self.handles
+
+    def cstr(self, p, n=32):
+        return bytes(self.mu.mem_read(p, n)).split(b"\0")[0].decode("latin1")
+
+    def _yield_to(self, own_result):
+        self.set_a0(own_result)
+        self.sched.make_ready(self.running)
+        self.switches.append(("yield", self.running.name, own_result))
+
+    def _save_and_switch(self, t):
+        self.switches.append(("switch", t.name))
+
+    def __getattr__(self, name):           # the Chain methods under test, bound to the fake
+        f = getattr(self.mc.Chain, name, None)
+        if f is None or name.startswith("__"):
+            raise AttributeError(name)
+        return f.__get__(self)
 
 
 def entry(rssi=-50, ie52=None, ie56=None, bssid=b"\x02\0\0\0\0\x01"):
@@ -106,6 +140,7 @@ def f_prefilter(mc):
     ok = v(bytes([0x00, 0x50, 0xF2, 0x01, 1, 0]), False)                       # WPA
     ok &= v(bytes([0x00, 0x50, 0xF2, 0x02, 0, 1]), False)                      # WMM, ie[6] = 0, len 6
     ok &= not v(bytes([0x00, 0x50, 0xF2, 0x02, 5, 1]), False)                  # WMM OUI, ie[6] = 5: not taken
+    ok &= not v(bytes([0x00, 0x50, 0xF2, 0x02, 2, 1]), False)                  # ie[6] = 2 (TSPEC): not taken
     ok &= not v(bytes([0x00, 0x50, 0xF2, 0x02, 0]), False)                     # len 5: WMM check skipped
     ok &= v(bytes([0x00, 0x50, 0xF2, 0x04, 1]), False)                         # WPS
     ok &= v(bytes([0x50, 0x6F, 0x9A, 0x1C, 1]), False)
@@ -121,8 +156,9 @@ def f_prefilter(mc):
 
 
 def f_beacon_shape(mc):
-    # sta_recv_mgmt +0x284 / +0x2b2 gates (rates, SSID, CSA, channel, DS, hidden), by construction
+    # sta_recv_mgmt +0x284 / +0x2b2 gates (rates, SSID, CSA, channel, DS, hidden), by construction (in a scan)
     c = Fake(mc)
+    c.scan["active"] = True
     good = [(0, b"ssid"), (1, b"\x82\x84")]
 
     def rejects(ies, channel=6, cap=0x0001):
@@ -137,15 +173,68 @@ def f_beacon_shape(mc):
             and rejects(good + [(37, b"\x01\x02\x03")]) and rejects(good + [(48, b"\x01")])
             and rejects(good + [(61, b"\x01")]) and rejects(good, cap=0x0011) and rejects(good + [(3, b"\x07")])
             and not rejects(good + [(3, b"\x06")]) and rejects(good, channel=14)
-            and rejects([(0, b"\x00abc"), (1, b"\x82")]))
+            and rejects([(0, b"\x00abc"), (1, b"\x82")])
+            and rejects(good + [(68, b"\x01\x00")]))         # WAPI (review 42 S3): not generated
+
+
+def f_ds_outside_scan(mc):
+    # review 42 B2: outside a scan the RX channel is the home channel, which the harness does not track, so
+    # neither a DS IE nor a chosen channel is generated; during a scan, the channel bitmap's bit n is channel n
+    c = Fake(mc)
+    good = [(0, b"ssid"), (1, b"\x82\x84")]
+
+    def rejects(f):
+        try:
+            f()
+            return False
+        except ValueError:
+            return True
+    ok = rejects(lambda: mc.check_beacon_shape(c, good + [(3, b"\x06")], None, 1))
+    ok &= rejects(lambda: mc.check_beacon_shape(c, good, 6, 1))
+    ok &= rejects(lambda: mc.beacon(c, bytes(6), good, -50, channel=6))
+    c.scan["active"] = True
+    c.scan["config"] = dict(c.scan["config"], bitmap=1 << 6)
+    ok &= not rejects(lambda: mc.check_beacon_shape(c, good + [(3, b"\x06")], 6, 1))
+    ok &= rejects(lambda: mc.check_beacon_shape(c, good, 5, 1))
+    return bool(ok)
+
+
+def f_ssid_source(mc):
+    # review 42 B1: params+36 in walk order: the first SSID IE writes it (ieee80211_parse_beacon .L171
+    # +0x1e2..0x1ee), and is_esp_mesh_ssid overwrites it with ie+7 (+0x3b0..0x3bc); the last writer wins.
+    # An override's length byte (ie[8]) must be 1..32 for the frame to pass
+    w = mc.ssid_writer
+    ok = w([(221, b"m"), (0, b"s"), (1, b"r")], {0}) == 1
+    ok &= w([(0, b"s"), (221, b"m"), (1, b"r")], {1}) == 1
+    ok &= w([(0, b"s"), (221, b"m")], set()) == 0
+    ok &= w([(0, b"s"), (0, b"t"), (221, b"m"), (221, b"n")], {2, 3}) == 3
+    ok &= w([(0, b"s"), (0, b"t")], set()) == 0
+    ok &= [mc.ssid_len_ok(n) for n in (0, 1, 32, 33)] == [False, True, True, False]
+    return bool(ok)
 
 
 def f_scan_order(mc):
     # scan_add_ssid +0x16c..0x20e: by signed RSSI, strongest first, arrival order among equals
     c = Fake(mc)
-    for rssi, last in ((-80, 1), (-40, 2), (-40, 3), (-90, 4)):
+    for rssi, last in ((-80, 1), (-40, 2), (-40, 3), (-90, 4), (10, 5), (-128, 6), (127, 7)):
         add(mc, c, rssi, last)
-    return [e["bssid"][-1] for e in c.scan["aps"]] == [2, 3, 1, 4]
+    return [e["bssid"][-1] for e in c.scan["aps"]] == [7, 5, 2, 3, 1, 4, 6]
+
+
+def f_scan_filters(mc):
+    # SCAN_MODEL: with an SSID or BSSID in libmesh's scan config only exact matches are generated
+    c = Fake(mc)
+    c.scan["config"] = dict(c.scan["config"], ssid=b"ab", bssid=bytes([2, 0, 0, 0, 0, 1]))
+    params = {84: 0, 104: 0, 88: 0, 92: 0, 96: 0, 100: 0, 36: 0, 108: 0}
+
+    def ok(ssid, bssid):
+        try:
+            mc.scan_entry(c, 0x1000, 200, bssid, ssid, params, -50, 6)
+            return True
+        except ValueError:
+            return False
+    return (not ok(b"abc", bytes([2, 0, 0, 0, 0, 1])) and not ok(b"a", bytes([2, 0, 0, 0, 0, 1]))
+            and not ok(b"ab", bytes([2, 0, 0, 0, 0, 2])) and ok(b"ab", bytes([2, 0, 0, 0, 0, 1])))
 
 
 def f_scan_window(mc):
@@ -179,7 +268,23 @@ def f_scannum(mc):
 
 
 def f_get_ap_num_null(mc):
-    return mc.g_get_ap_num(Fake(mc), [0]) == 258                          # +0x20..0x24
+    # esp_wifi_scan_get_ap_num: 0x3001 (+0x10), then 0x3002 (+0x1c), then NULL -> 258 (+0x20..0x24)
+    c = Fake(mc)
+    ok = mc.g_get_ap_num(c, [0]) == 258
+    c.wifi_state["started"] = False
+    ok &= mc.g_get_ap_num(c, [0]) == 0x3002
+    c.wifi_state["inited"] = False
+    ok &= mc.g_get_ap_num(c, [0]) == 0x3001
+    return bool(ok)
+
+
+def f_get_ap_num_u16(mc):
+    # *number is a uint16_t (esp_wifi.h): scannum 300 is written as two bytes
+    c = Fake(mc)
+    c.scan["scannum"] = 300
+    c.mu.mem_write(0x300, b"\xEE\xEE\xEE")
+    mc.g_get_ap_num(c, [0x300])
+    return c.mu.mem_read(0x300, 3) == bytes([44, 1, 0xEE])
 
 
 def f_cur_ap_info_sizes(mc):
@@ -219,6 +324,7 @@ def f_scan_start(mc):
     for _ in range(130):
         mc.g_scan_start(c, [0])
         ids.append(c.scan["scan_id"])
+        c.scan["active"] = False                       # the scan ends before the next start
     return (c.scan["sorted"] is not None and c.scan["scannum"] == 0 and ids[:3] == [0, 1, 2]
             and ids[127] == 127 and ids[128] == 0)
 
@@ -236,29 +342,218 @@ def f_sort_ap_records(mc):
     c.scan["scannum"] = 4
     mc.g_sort_ap_records(c, [])
     order = [e["bssid"][0] for e in c.scan["sorted"]]
+    kept = c.scan["scannum"] == 4                      # sort_ap_records does not reset scannum
     c2 = Fake(mc)
     c2.scan["aps"], c2.scan["scannum"] = [entry()], 2
     mc.g_sort_ap_records(c2, [])
-    return order == [2, 4, 1, 3] and (c2.fault or "").startswith("unmodelled")
+    return order == [2, 4, 1, 3] and kept and (c2.fault or "").startswith("unmodelled")
 
 
 def f_dispatch_order(mc):
-    # esp_event.c loop dispatch: ANY_BASE, then the base's ANY_ID, then the id's own
-    hs = [{"base": 5, "id": 1, "n": "id"}, {"base": 5, "id": 0xFFFFFFFF, "n": "any_id"},
-          {"base": 0, "id": 0xFFFFFFFF, "n": "any_base"}, {"base": 6, "id": 1, "n": "other"}]
-    return [h["n"] for h in mc.dispatch_order(hs, 5, 1)] == ["any_base", "any_id", "id"]
+    # review 42 6.2: esp_event v6.1.1 dispatches in registration order: registration adds a new loop node
+    # (878-907) or base node (289-292) whenever a later registration would otherwise run earlier, and
+    # esp_event_loop_run (695-757) walks the nodes in list order
+    any_id = 0xFFFFFFFF
+    hs = [{"base": 5, "id": 1, "n": "id"}, {"base": 5, "id": any_id, "n": "any_id"},
+          {"base": 0, "id": any_id, "n": "any_base"}, {"base": 6, "id": 1, "n": "other"},
+          {"base": 5, "id": 2, "n": "id2"}]
+    ok = [h["n"] for h in mc.dispatch_order(hs, 5, 1)] == ["id", "any_id", "any_base"]
+    ok &= [h["n"] for h in mc.dispatch_order(hs, 6, 1)] == ["any_base", "other"]
+    return bool(ok)
+
+
+def f_register_dedup(mc):
+    # registering the same (base, id, handler) again overwrites its argument and keeps its position
+    c = Fake(mc)
+    mc.g_event_register(c, [5, 1, 0x100, 7])
+    mc.g_event_register(c, [5, 2, 0x200, 0])
+    mc.g_event_register(c, [5, 1, 0x100, 8])
+    return [(h["handler"], h["arg"]) for h in c.handlers] == [(0x100, 8), (0x200, 0)]
+
+
+def f_loop_guards(mc):
+    # review 42 E4: register takes the loop mutex (876), which the loop holds for a whole dispatch
+    # (695-777); unregister from a handler marks the node and posts a cleanup event (953-974). Not
+    # modelled: either from another task mid-dispatch, or from inside a handler, ends the chain
+    ok = True
+    for fn, who in ((mc.g_event_register, "app"), (mc.g_event_unregister, "app"), (mc.g_event_unregister, "event"),
+                    (mc.g_event_register, "event")):
+        c = Fake(mc)
+        c.event_task.pending = [(0x100, (0, 5, 1, 0))]
+        c.running = c.app if who == "app" else c.event_task
+        fn(c, [5, 1, 0x300, 0])
+        ok &= (c.fault or "").startswith("unmodelled")
+    c = Fake(mc)
+    mc.g_event_register(c, [5, 1, 0x300, 0])            # no dispatch in progress: allowed
+    ok &= c.fault is None and len(c.handlers) == 1
+    return bool(ok)
+
+
+def f_event_bound(mc):
+    # a queue of 32: a 33rd post with timeout 0 returns ESP_ERR_TIMEOUT; with portMAX_DELAY the poster blocks
+    c = Fake(mc)
+    c.running, c.app.state, c.wifi.state = c.wifi, "blocked", "running"
+    for i in range(32):
+        mc.post_event(c, 5, i, 0, 0, 0)
+    full = len(c.evq) == 32
+    mc.post_event(c, 5, 99, 0, 0, 0)
+    t = c.a0 == mc.ESP_ERR_TIMEOUT and len(c.evq) == 32
+    mc.post_event(c, 5, 99, 0, 0, mc.PORT_MAX_DELAY)
+    return full and t and c.wifi.state == "blocked" and c.wifi.waiting[0] == "evq"
+
+
+def f_self_post(mc):
+    # review 42 E1: esp_event_post_to (1071-1075) posts with timeout 0 from the loop's own task
+    c = Fake(mc)
+    c.evq = [(5, i, b"") for i in range(32)]
+    c.running, c.app.state, c.event_task.state = c.event_task, "blocked", "running"
+    mc.post_event(c, 5, 1, 0, 0, mc.PORT_MAX_DELAY)
+    return c.a0 == mc.ESP_ERR_TIMEOUT and c.event_task.state != "blocked" and len(c.evq) == 32
+
+
+def f_poster_wake(mc):
+    # review 42 E2/R13: taking an event wakes a poster blocked on the full queue; its item joins the queue
+    # and, at priority 23, it runs before the event task's handler (xQueueReceive yields to it)
+    c = Fake(mc)
+    c.evq = [(5, i, b"") for i in range(32)]
+    c.wifi.state, c.wifi.waiting = "blocked", ("evq", None, (5, 99, b""))
+    c.running, c.event_task.state = None, "ready"
+    mc.Chain._take_event(c, c.event_task)
+    return (c.evq[-1] == (5, 99, b"") and len(c.evq) == 32 and c.wifi.state == "ready"
+            and c.sched.pick() is c.wifi)
+
+
+def f_model_post_preempts(mc):
+    # review 42 E3: set_mode's events are posted by ppTask (priority 23), which then blocks, so the event
+    # task (20) runs before a caller below 20 resumes: the caller yields after the model's posts
+    c = Fake(mc)
+    r = mc.g_set_mode(c, [3])                           # STA -> APSTA: AP_START
+    ok = r is None and c.switches == [("yield", "app", 0)] and c.event_task.state == "ready"
+    c2 = Fake(mc)
+    r2 = mc.g_set_mode(c2, [1])                         # no change: no post, no yield
+    return ok and r2 == 0 and c2.switches == []
+
+
+def f_set_mode_mixed(mc):
+    # review 42 R14/R15: STA -> AP stops STA before starting AP; not started, only the mode is recorded
+    c = Fake(mc)
+    mc.g_set_mode(c, [2])
+    ok = [e[1] for e in c.events if e[0] == "wifi_event"] == ["STA_STOP", "AP_START"]
+    c2 = Fake(mc)
+    c2.wifi_state["started"] = False
+    ok &= mc.g_set_mode(c2, [2]) == 0 and not [e for e in c2.events if e[0] == "wifi_event"]
+    ok &= c2.wifi_state["mode"] == 2 and c2.evq == []
+    return bool(ok)
+
+
+def f_mesh_send_event(mc):
+    # review 42 E5: esp_mesh_send_event_internal (esp_wifi/src/mesh_event.c:22) = esp_event_post(MESH_EVENT,
+    # id, data, size, 0): a queued post, ESP_ERR_TIMEOUT on a full queue
+    c = Fake(mc)
+    c.running, c.app.state, c.wifi.state = c.wifi, "blocked", "running"
+    c.mu.mem_write(0x500, b"abcd")
+    f = mc.MODELS["esp_mesh_send_event_internal"][1]
+    f(c, [7, 0x500, 4])
+    ok = len(c.evq) == 1 and c.evq[0][0] != 0 and c.evq[0][1:] == (7, b"abcd")
+    c.evq = [(5, i, b"") for i in range(32)]
+    f(c, [7, 0x500, 4])
+    return bool(ok) and c.a0 == mc.ESP_ERR_TIMEOUT and c.wifi.state != "blocked"
+
+
+def f_get_mode(mc):
+    # esp_wifi_get_mode: 0x3001 (+0x10), NULL -> 258 (+0x16), else *mode = the stored mode (+0x28..0x2c)
+    c = Fake(mc)
+    f = mc.MODELS["esp_wifi_get_mode"][1]
+    c.wifi_state["mode"] = 3
+    c.mu.mem_write(0x300, b"\xEE" * 4)
+    ok = f(c, [0x300]) == 0 and c.mu.mem_read(0x300, 4) == (3).to_bytes(4, "little")
+    ok &= f(c, [0]) == 258
+    c.wifi_state.update(inited=False, started=False, mode=0)
+    ok &= f(c, [0]) == 0x3001
+    return bool(ok)
+
+
+def f_scan_stop(mc):
+    # esp_wifi_scan_stop: 0x3001 (+0xc), 0x3002 (+0x18); its handler (wifi_scan_stop_process) is not modelled
+    c = Fake(mc)
+    f = mc.MODELS["esp_wifi_scan_stop"][1]
+    c.wifi_state.update(inited=False, started=False, mode=0)
+    ok = f(c, []) == 0x3001
+    c.wifi_state.update(inited=True)
+    ok &= f(c, []) == 0x3002
+    c.wifi_state.update(started=True, mode=1)
+    f(c, [])
+    return bool(ok) and (c.fault or "").startswith("unmodelled")
+
+
+def f_ap_sta_unmodelled(mc):
+    # review 42 2.3: aid, is_mesh_child and the station table come from association (P4); until then an AP
+    # station event ends the chain as unmodelled and posts nothing
+    c = Fake(mc)
+    c.wifi_state["mode"] = 3
+    r = mc.ap_sta_event(c, True, bytes(6), 1, False)
+    return r == "fault" and (c.fault or "").startswith("unmodelled") and c.evq == []
+
+
+def f_vnd_wake_guard(mc):
+    # review 42 1.2: a nested handler that wakes another task, posts an event or creates a task ends the chain
+    ok = True
+    for act in ("wake", "post", "task"):
+        c = Fake(mc)
+        c.app.nested = [("esp_wifi_vnd_mesh_init", 0)]
+        if act == "wake":
+            c.wifi.state = "blocked"
+            mc.Chain._wake(c, c.wifi, 1, 1)
+        elif act == "post":
+            mc.post_event(c, 5, 1, 0, 0, 0)
+        else:
+            c.regs = [0x1000, 0, 0, 0, 5, 0, 0, 0]
+            mc.Chain._slot(c, "_task_create")
+        ok &= (c.fault or "").startswith("unmodelled: the nested")
+    return bool(ok)
+
+
+def f_memory_guards(mc):
+    # review 42 G1: page 0 (0..0xFFFF) is unmapped, so a NULL dereference faults; the g_ic vif pointers
+    # (STA +16, AP +20) are guarded like g_wifi_nvs
+    unmapped = all(base >= 0x10000 or base + size <= 0 for base, size in mc.MEMORY_MAPS)
+    inside = lambda a: any(base <= a < base + size for base, size in mc.MEMORY_MAPS)
+    return (unmapped and inside(mc.SENTINEL) and inside(mc.TRAMPOLINE) and mc.SENTINEL >= 0x10000
+            and {(s, o) for s, o, _ in mc.VIF_POINTERS} == {("g_ic", 16), ("g_ic", 20)})
+
+
+def f_scan_start_guards(mc):
+    # review 42 S2: a start while a scan is active is not modelled; S1: max_scan_ap_num (+41) != 0 evicts in
+    # retail (scan_add_ssid +0x190..0x1d2) and is not modelled
+    c = Fake(mc)
+    c.scan["active"] = True
+    mc.g_scan_start(c, [0])
+    ok = (c.fault or "").startswith("unmodelled")
+    c2 = Fake(mc)
+    cfg = bytearray(44)
+    cfg[41] = 4
+    c2.mu.mem_write(0x600, bytes(cfg))
+    mc.g_scan_start(c2, [0x600])
+    return bool(ok) and (c2.fault or "").startswith("unmodelled")
 
 
 def f_scan_done_data(mc):
     # scan_done +0x24a..0x266: {status, number = scannum, scan_id}
     c = Fake(mc)
     c.scan["scannum"], c.scan["scan_id"], c.scan["aps"] = 3, 5, [entry()]
-    return mc.scan_done_data(c, 0) == bytes([0, 0, 0, 0, 3, 5])
+    ok = mc.scan_done_data(c, 0) == bytes([0, 0, 0, 0, 3, 5])
+    c.scan["scannum"] = 300                            # the u8 field takes the low byte
+    return ok and mc.scan_done_data(c, 0)[4] == 44
 
 
 def f_constants(mc):
     # ESP_SYSTEM_EVENT_QUEUE_SIZE 32; event task 20 (ESP_TASKD_EVENT_PRIO); Wi-Fi task 23 (pp_create_task)
     return (mc.EVENT_QUEUE_SIZE, mc.EVENT_TASK_PRIO, mc.WIFI_TASK_PRIO) == (32, 20, 23)
+
+
+def f_getter_text(mc):
+    # review 42 5.1: the citation recorded with every chain says what the code does
+    return "pdTRUE" not in mc.GETTER_MODELS and "returns 0" in mc.GETTER_MODELS
 
 
 def f_set_mode_order(mc):
@@ -274,7 +569,6 @@ def f_set_mode_order(mc):
 def f_vnd_guard(mc):
     # VND_MESH: a nested handler that blocks ends the chain as unmodelled
     c = Fake(mc)
-    c.running = Task("app")
     c.running.nested = [("esp_wifi_vnd_mesh_init", 0)]
     mc.Chain._block(c, ("recv", 1, 0), 0xFFFFFFFF)
     return (c.fault or "").startswith("unmodelled: the nested")
@@ -316,12 +610,31 @@ MUTANTS = [
     ("sort_info_zero_out", "    chain.mu.mem_write(a[1], bytes(4))              # +0x44: *out = 0 before either -1 path\n", ""),
     ("scan_start", "sc.update(active=True, aps=[], scannum=0,", "sc.update(active=True, aps=[], sorted=None, scannum=0,"),
     ("sort_ap_records", "return e[\"ie52\"][15] if not topo", "return e[\"ie52\"][14] if not topo"),
-    ("dispatch_order", "return ([h for h in handlers if h[\"base\"] == 0] +", "return ([] +"),
+    ("dispatch_order", "if h[\"base\"] == 0 or (base and", "if (base and"),
     ("scan_done_data", "chain.scan[\"scannum\"] & 0xFF, chain.scan[\"scan_id\"]", "len(chain.scan[\"aps\"]) & 0xFF, chain.scan[\"scan_id\"]"),
     ("constants", "EVENT_TASK_PRIO = 20", "EVENT_TASK_PRIO = 19"),
     ("set_mode_order", "for bit, name in ((1, \"STA_STOP\"), (2, \"AP_STOP\")):\n            if (old & bit)",
      "for bit, name in ((2, \"AP_STOP\"), (1, \"STA_STOP\")):\n            if (old & bit)"),
     ("disconnect_reason", "    return _REASONS[str(old_state)][frame][code & 0xFF]", "    return _REASONS[str(old_state)][frame][code % 0xFF]"),
+    ("ds_outside_scan", "    if not chain.scan[\"active\"] and channel is not None:\n        raise", "    if False:\n        raise"),
+    ("ssid_source", "        elif k in overrides:\n            writer = k", "        elif k in overrides and writer is None:\n            writer = k"),
+    ("get_ap_num_u16", "(chain.scan[\"scannum\"] & 0xFFFF).to_bytes(2", "(chain.scan[\"scannum\"] & 0xFF).to_bytes(2"),
+    ("register_dedup", "            h[\"arg\"] = a[3]\n            return 0\n", "            pass\n"),
+    ("loop_guards", "    return chain.running is ev or bool(ev.pending) or ev.context is not None", "    return False"),
+    ("event_bound", "    if len(chain.evq) < EVENT_QUEUE_SIZE:\n        chain.evq.append(item)", "    if len(chain.evq) <= EVENT_QUEUE_SIZE:\n        chain.evq.append(item)"),
+    ("self_post", "        timeout = 0                                # esp_event_post_to", "        pass                                       # esp_event_post_to"),
+    ("poster_wake", "            self.evq.append(poster.waiting[2])\n            poster.wake_value = 0", "            poster.wake_value = 0"),
+    ("model_post_preempts", "    st[\"mode\"] = new\n    return _model_posted(chain, 0)", "    st[\"mode\"] = new\n    return 0"),
+    ("set_mode_mixed", "    if st[\"started\"]:\n        if chain.scan[\"active\"]:", "    if True:\n        if chain.scan[\"active\"]:"),
+    ("mesh_send_event", "    post_event(chain, base, a[0], a[1], a[2], 0)\n    return None", "    post_event(chain, base, a[0], a[1], a[2], PORT_MAX_DELAY)\n    return None"),
+    ("get_mode", "    chain.mu.mem_write(a[0], chain.wifi_state[\"mode\"].to_bytes(4, \"little\"))", "    chain.mu.mem_write(a[0], chain.wifi_state[\"mode\"].to_bytes(1, \"little\"))"),
+    ("scan_stop", "    chain.fault = \"unmodelled: esp_wifi_scan_stop (wifi_scan_stop_process)\"\n    chain.mu.emu_stop()\n    return None", "    chain.scan[\"active\"] = False\n    return 0"),
+    ("ap_sta_unmodelled", "    chain.fault = \"unmodelled: AP station join/leave (association state, P4)\"\n    return \"fault\"", "    return \"app\""),
+    ("vnd_wake_guard", "    if chain.running is not None and chain.running.nested:\n        chain.fault = f\"unmodelled: the nested {chain.running.nested[-1][0]} handler posted", "    if False:\n        chain.fault = f\"unmodelled: the nested {chain.running.nested[-1][0]} handler posted"),
+    ("memory_guards", "MEMORY_MAPS = ((0x10000, 0x1000000 - 0x10000),)", "MEMORY_MAPS = ((0, 0x1000000),)"),
+    ("scan_start_guards", "    if cfg[\"max_ap\"]:\n", "    if False:\n"),
+    ("getter_text", "sort_get_cur_ap_record (advances; returns 0)", "sort_get_cur_ap_record (advances; returns pdTRUE)"),
+    ("scan_filters", "if cfg[\"ssid\"] is not None and ssid != cfg[\"ssid\"]:", "if cfg[\"ssid\"] is not None and not ssid.startswith(cfg[\"ssid\"]):"),
     ("vnd_guard", "        if self.running is not None and self.running.nested:\n            self.fault = f\"unmodelled: the nested",
      "        if False:\n            self.fault = f\"unmodelled: the nested"),
 ]

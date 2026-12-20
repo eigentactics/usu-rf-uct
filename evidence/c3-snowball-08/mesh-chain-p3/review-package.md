@@ -146,3 +146,51 @@ classifier order and the vendor OUIs from the pinned libnet80211 with objdump.
   `tools/test_mesh_chain.py`.
 - Still not modelled: `ESP_ERR_NO_MEM` from register; app and ANY_BASE handlers (libmesh registers
   neither).
+
+## 3. Review 42 corrections (for review 44)
+
+Review 42 (`../infeasible-review-42/REVIEW.md`) rejected EVENT_LOOP_MODEL, WIFI_STATE_MODEL and AP_STA_MODEL,
+asked for changes elsewhere, and found that the tests caught 4 of its 17 wrong mutants. The method changed with
+these corrections:
+- **Test first.** Each fact test below was written from retail before the model changed, and was seen to fail
+  on the uncorrected model (17 failed).
+- **Negative controls.** Every fact test (`tools/test_mesh_chain_models.py`, 39 facts) has a negative-control
+  mutation that it must reject.
+- **Tracked mutation suite.** The reviewers' mutants are now tracked, in `tools/mesh_chain_mutants.py`:
+  - review 41's six and review 42's eighteen, re-anchored to the corrected code. R11 was review 41's dispatch
+    prescription and turned out to be retail-correct, so it is replaced by that wrong order as a mutant.
+  - `tools/test_mesh_chain_mutants.py` (tier 2) runs the harness tests against each mutant and requires every
+    one to be killed. All 24 are killed, and the unmutated copy passes.
+  - Tier 1 checks that every anchor still occurs exactly once, so a model edit cannot silently drop a mutant.
+    Later reviews add their mutants to this suite.
+
+| Review 42 | Correction | Tier-1 fact (mutant) |
+|---|---|---|
+| 6.2 dispatch order | `dispatch_order` follows registration order (esp_event.c 878-907, 289-292, 695-757); review 41's prescription and its citation are withdrawn | `dispatch_order` (R11) |
+| E1 self-post | a post from the loop task uses timeout 0 (1071-1075) | `self_post` |
+| E2 poster wake | `_take_event` gives a blocked poster its slot; `run()` lets a poster that outranks the loop run first | `poster_wake` (R13) |
+| E3 model posts | `_model_posted`: after a synchronous ioctl model posts, the caller yields when the event task outranks it. The reviewer's `set_mode` trace now gives retail's MNWK order [AP_STOP, app] | `model_post_preempts` |
+| E4 loop mutex | register or unregister mid-dispatch or inside a handler ends the chain as unmodelled | `loop_guards`, `register_dedup` (R10) |
+| E5 MESH_EVENT | `esp_mesh_send_event_internal` is a timeout-0 post of (MESH_EVENT, id, data); the smoke chain calls it | `mesh_send_event` |
+| E6 | ESP_ERR_NO_MEM and pre-loop ESP_ERR_INVALID_STATE stated as under-approximations | |
+| bound | | `event_bound` (R12) |
+| W1 AP stop | no station can join (AP_STA, below), so there is none to disconnect first; stated | |
+| W2 get_mode | modelled: 0x3001, NULL → 258, else the stored mode as a word; `esp_mesh_init` now reads the real mode | `get_mode` |
+| W3 scan_stop | 0x3001 and 0x3002 modelled; otherwise ends the chain (`wifi_scan_stop_process` depends on connection state) | `scan_stop` |
+| W4 event 43 | the argument is stated in WIFI_STATE_MODEL | |
+| R14/R15 | | `set_mode_mixed` (R14, R15) |
+| 2.3 AP_STA | until P4 models association, a station event ends the chain as unmodelled and posts nothing | `ap_sta_unmodelled` |
+| G1 page 0 | page 0 is unmapped (`MEMORY_MAPS`); the sentinel and trampoline move to 0xF00000; g_ic+16 and g_ic+20 are guarded like `g_wifi_nvs` | `memory_guards` |
+| G2 / 1.2 | the VND guard also covers posting an event and creating a task | `vnd_wake_guard` (R16), `vnd_guard` |
+| B1 params+36 | `ssid_writer`: walk order, first SSID IE, last writer wins; only an override's ie[8] is length-checked | `ssid_source` (R1) |
+| B2 DS outside a scan | outside a scan no channel or DS IE is generated; during a scan, bitmap bit n is channel n | `ds_outside_scan` (R2) |
+| S1 max_scan_ap_num | non-zero (+41) ends the chain | `scan_start_guards` |
+| S2 start while active | ends the chain | `scan_start_guards` |
+| S3 WAPI | IE 68 is not generated | `beacon_shape` |
+| G-order | get_ap_num checks 0x3001 and 0x3002 before NULL | `get_ap_num_null` (R8) |
+| 5.1 text | the GETTER_MODELS string says "returns 0" | `getter_text` |
+| R3, R5, R6, R7, R9, R17, R18 | | `prefilter`, `scan_order`, `sort_ap_records`, `get_ap_num_u16`, `scan_start`, `scan_filters`, `scan_done_data` |
+
+Smoke chain after the corrections: init, set_config and start return 0, the beacon, scan and scan-done steps run
+as before, and the queue probe still blocks and releases its poster. `guards` now lists the two vif pointers.
+Review 42's memory-safety lead is held (private).
