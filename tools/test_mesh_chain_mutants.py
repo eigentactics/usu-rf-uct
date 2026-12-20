@@ -38,8 +38,15 @@ class TestAnchors(unittest.TestCase):
 class TestKilled(unittest.TestCase):
     def run_tests(self, tree):
         env = dict(os.environ, MESH_CHAIN_MUTATION_RUN="1")      # skips the slow reason sweep
-        return subprocess.run([sys.executable, "-B", "-m", "unittest", "test_mesh_chain", "test_mesh_chain_models"],
-                              cwd=tree / "tools", capture_output=True, text=True, timeout=1800, env=env)
+        # a kill counts only when a test outside NegativeControls fails (review 48): NegativeControls checks the
+        # mutation anchors of the fact tests, so a mutant overlapping one would otherwise look killed
+        # a run that hangs past the timeout counts as failing (returncode -1): the mutant changed behaviour
+        try:
+            return subprocess.run([sys.executable, "-B", "-m", "unittest", "test_mesh_chain",
+                                   "test_mesh_chain_models.Facts", "test_mesh_chain_models.RetailDerived"],
+                                  cwd=tree / "tools", capture_output=True, text=True, timeout=900, env=env)
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess([], -1, "", "timed out")
 
     def tree(self, d, text):
         t = Path(d)

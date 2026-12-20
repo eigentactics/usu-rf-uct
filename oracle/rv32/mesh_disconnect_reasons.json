@@ -1,7 +1,7 @@
 {
  "what": "libnet80211 ieee80211_sta_new_state's WIFI_EVENT_STA_DISCONNECTED outcome for a peer-chosen 16-bit code (a received deauthentication or disassociation reason, or a failed association response's status), with mesh on as in every libmesh chain, by context, old station state and frame, indexed by the code's low byte (the high byte never changes it: every code 0..65535 swept in every context).",
- "encoding": "posts in order joined by '+' ('-' for none; 'stale' is an already-pending deferred event posted at entry), then '|d<reason>' when the new event is deferred (ieee80211_send_mgmt failed: copied to .LANCHOR2, posted later by the TX-done callback, wifi_station_stop or the next new_state(INIT)), and '|next_ap' when new_state goes to the next AP candidate (cnx_connect_next_ap; no event)",
- "contexts": "root: g_mesh_is_root; next_ap: g_cnxMgr+0xfde (further AP candidates); send: ieee80211_send_mgmt's result (0 defers); pending: a deferred event already waiting (.LANCHOR1)",
+ "encoding": "posts in order joined by '+' ('-' for none; 'stale' is an already-pending deferred event posted at entry), then '|d<reason>' when the new event is deferred (ieee80211_send_mgmt returned 0: the deauthentication was queued; the event is copied to .LANCHOR2 and posted later by the TX-done callback, wifi_station_stop or the next new_state(INIT); a failed send (1) posts it at once), and '|next_ap' when new_state goes to the next AP candidate (cnx_connect_next_ap; no event)",
+ "contexts": "root: g_mesh_is_root; next_ap: g_cnxMgr+0xfde (further AP candidates); send: ieee80211_send_mgmt's result (0, queued, defers; 1, failed, posts at once); pending: a deferred event already waiting (.LANCHOR1)",
  "generated_by": "uv run --script oracle/rv32/reason_sweep.py table (tier 2 re-sweeps 512 codes per case and compares)",
  "approval": "coordinator 2026-12-19 (P4 design, option 1); corrected after review 44 (2026-12-20)",
  "assumptions": [
