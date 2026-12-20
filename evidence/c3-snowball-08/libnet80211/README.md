@@ -370,3 +370,22 @@ documented config. Their board reach came only from the opt-in `ftm-fix-01` imag
 (`C3_FTM=ON`), so 29 of them now carry a ledger note saying so. Two of those, `ieee80211_ftm_attach`
 and `ieee80211_register_ftm_timer`, also run at interface attach in default builds, but that reach
 is not shown yet.
+
+
+## Round apik (2026-12-20): lifecycle/config bodies on ordinary events, scenario k
+
+**Setup.** As in apii, with one C3 board and the rig's own NetworkManager AP.
+- **k1.** The board attaches the default STA netif and joins the AP. It then stops the DHCP client and
+  sets a static address, which posts `IP_EVENT_STA_GOT_IP` with no DHCP and no IP traffic.
+- **k2.** The rig AP goes down. The board runs its own WPA2 SoftAP on channel 1 with the same SSID and
+  PSK. The rig card joins it with a wrong PSK, through a saved-nowhere nmcli profile that is deleted
+  afterwards (`capture-passive-pair` HostActions `softap-join-wrong`).
+
+**Result.** Retail and source both passed, and every step ran in both.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole:
+- `esp_wifi_internal_set_sta_ip`, from ESP-IDF's `wifi_default_action_sta_got_ip`;
+- `esp_wifi_ap_deauth_internal`, from the SoftAP authenticator's `wpa_sta_disconnect` after the
+  failed 4-way handshake.
+
+README counts: libnet80211 whole 868 / candidate 354; total whole 2,782 / candidate 5,537.
