@@ -18694,6 +18694,28 @@
         "reviewed": "2026-12-20",
         "review_notes": "Independent reviewer, verdicts written before reading the proof. Own may-dataflow writer scan over each section's CFG (relocation S+A, anchors, addends, register follows, escapes, seeded callee arguments), with five planted anchor-only writers all flagged and negative controls silent; ROM rev0/rev3/rev101 scanned from g_pm_ptr. Confirmed the six flash writers, the single unbound ROM writer, the TIM path and buffer stability. Approved 0x24 (every non-parse writer stores 1; the parse stores clamp(tim[3])). The review's other verdict (0x28) is held privately; its report is not published."
       }
+    ],
+    "pm_coex_tbtt_process": [
+      {
+        "site": "0x7c",
+        "argument": "started == 0 test inside pm_coex_tbtt_process+0x42..0xe8, a block entered only when the OS-adapter _coex_status_get (g_osi_funcs+400) at +0x40 returns non-zero. On the C3 that slot is coex_status_get_wrapper (components/esp_wifi/esp32c3/esp_adapter.c), which returns 0 unless CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE is set; neither is set in the default sdkconfig (software coexistence depends on Bluetooth or 802.15.4 being enabled alongside Wi-Fi; external coexistence defaults to n). So the block, and 0x7c, never runs. Scope: retail code, default sdkconfig; no memory corruption.",
+        "review_notes": "Independent reviewer, ROM-aware call and window analysis with the OS-adapter wrappers expanded from ESP-IDF sources. Approved 0x7c on this coex-wrapper argument (the reviewer's amendment), which needs no started/window reasoning. The review's other findings on this body are held privately; its report is not published.",
+        "archive": "libpp.a",
+        "evidence": "evidence/c3-snowball-08/libpp/strength/PROOF-started-lemmafree.md",
+        "author": "claude/c3-reach (C3 snowball 08)",
+        "reviewer": "infeasible-review-46",
+        "reviewed": "2026-12-20"
+      },
+      {
+        "site": "0x11e",
+        "argument": "on_channel (g_pm+15) re-read at 0x11e after 0xfe tested it non-zero: the calls in between, hal_pm_unblock_txq and ppCheckTxConnTrafficIdle (closure lmacGetTxFrame, ppCheckIsConnTraffic, __ctzsi2), are not ROM-bound and make no blocking, OS-adapter, indirect or logging call; the writers of +15 run in ppTask or the esp_timer task (22), which cannot run while ppTask (23) is ready on the single-core C3; the BT controller task (23) reaches no writer; interrupts only post. Assumes default task priorities, configUSE_TIME_SLICING 1, a single core. Scope: retail code only; no memory corruption.",
+        "review_notes": "Independent reviewer: matched the proof's reasoning for 0x11e (window calls, writers, priorities).",
+        "archive": "libpp.a",
+        "evidence": "evidence/c3-snowball-08/libpp/strength/PROOF-started-lemmafree.md",
+        "author": "claude/c3-reach (C3 snowball 08)",
+        "reviewer": "infeasible-review-46",
+        "reviewed": "2026-12-20"
+      }
     ]
   }
 }

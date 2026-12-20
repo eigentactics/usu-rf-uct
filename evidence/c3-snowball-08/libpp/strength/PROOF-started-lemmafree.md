@@ -2,7 +2,14 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# `pm_coex_tbtt_process` 0x7c, 0xf8 and 0x11e without lemma M (for review)
+# `pm_coex_tbtt_process` 0x7c and 0x11e without lemma M
+
+**Review 46 (2026-12-20):**
+- **0x7c: approved** on the coex argument below.
+- **0x11e: approved** as written.
+- **0xf8: held (private); see coordinator.**
+
+The body stays partial while 0xf8 is held.
 
 C3 snowball 08, libpp strength (group D), 2026-12-20. Desk only.
 
@@ -14,7 +21,8 @@ call to mesh slot 132.
 
 ## Sites
 
-- **0x7c and 0xf8 taken** (`started` (`g_pm`+14) == 0): infeasible in domain.
+- **0x7c taken** (`started` (`g_pm`+14) == 0): infeasible under the default sdkconfig (see "0x7c").
+- **0xf8 taken:** held (private); see coordinator.
 - **0x11e taken** (`on_channel` (`g_pm`+15) re-read as 0): infeasible.
 
 ## The replaced step: mesh slot 132 reaches `pm_stop` only from `ppTask`
@@ -27,13 +35,13 @@ started, the node is not root, and `g_mesh_init_ps_type` is non-zero. Its argume
 **When slot 132 stores.** `esp_mesh_pm_tx_null_process` calls `pm_stop` only when `status` != 1 and
 `wake_null_retries` > 15, and then only once its counter passes 23. The counter is incremented by each such call and reset by any `status` 1 call.
 
-**`status` by caller.** `pm_tx_null_data_done_process` turns `status` 0 into 1 before the slot
-call. Its callers pass:
+**`status` by caller.** With `status` 0, `pm_tx_null_data_done_process` skips the slot call
+entirely (review 46). Its callers pass:
 - **`pm_go_to_wake`: `(0, 1, 0)`.** This covers every chain through it: the data TX path
   `ppTxPkt` → `ppMapTxQueue` → `pm_on_data_tx` → `pm_tx_data_process`, `pm_on_channel`, and
   `pm_offchan_ready_or_defer`.
 - **The libmesh quick functions** `esp_mesh_pm_go_to_wake` and `esp_mesh_pm_go_to_sleep`:
-  `(0, 0, 0)` and `(1, 0, 0)`. A `status` of 0 becomes 1.
+  `(0, 0, 0)` and `(1, 0, 0)`. With `status` 0 the slot is not called.
 - **`pm_send_sleep_null_cb` and `pm_send_wake_null_cb`: the TX status.** These are the only callers
   that can pass a status other than 0 or 1. `pm_attach` registers them with `ppRegisterTxCallback`
   (ids 5 and 6), so they run only from `ppProcTxCallback`, in `ppTask`.
@@ -56,24 +64,26 @@ call. Its callers pass:
 - In any case it passes `status` 1, so it would not reach `pm_stop`.
 
 **Result.** The writer set and contexts of PROOF-started's parts B and C stand: `started` is
-cleared only in `ppTask`.
+cleared only in `ppTask`. The clears are `pm_stop` and, as review 46 notes, `pm_attach`'s memset.
+The memset is a second clear, and it too runs in `ppTask` (the ioctl handler `wifi_init_process`).
 
-## 0x7c and 0xf8
+## 0x7c
 
-PROOF-started part D's argument now holds without lemma M:
-- `started` is non-zero at `pm_tbtt_process` 0x36.
-- Every clearer runs in `ppTask`.
-- No call in the window reaches a clearer. The window's direct-call closure is the same 45
-  functions, and none of them is `pm_stop` or `pm_attach`.
+0x7c lies in the block `pm_coex_tbtt_process`+0x42..0xe8. That block is entered only when the
+OS-adapter call `_coex_status_get` (`g_osi_funcs`+400) at +0x40 returns non-zero; otherwise +0x40
+branches to 0xea.
 
-So `ppTask` blocking in the window (`pm_dream` → `esp_phy_enable`'s lock) lets other tasks run, but
-none of them clears `started`.
+On the C3 that slot is `coex_status_get_wrapper` (`components/esp_wifi/esp32c3/esp_adapter.c`).
+It returns `coex_status_get(...)` only under `CONFIG_SW_COEXIST_ENABLE` or
+`CONFIG_EXTERNAL_COEX_ENABLE`, and 0 otherwise. Neither is set in the default sdkconfig:
+- the software-coexistence option depends on Bluetooth or 802.15.4 being enabled alongside Wi-Fi;
+- the external-coexistence option defaults to n.
 
-**Calls into application code inside the window.** The window's only call into the logging path is
-`wifi_rf_phy_enable`'s assert path, which loops forever after logging, so control never returns to
-the tests from there. There is no event post and no other application-registered pointer beyond
-those PROOF-started part D lists (`ptr_beacon_offset_funcs`; the GPIO debug hook, NULL under the
-default sdkconfig).
+So the block, and with it 0x7c, never runs. This argument needs no `started` or window reasoning.
+
+## 0xf8
+
+Held (private); see coordinator.
 
 ## 0x11e
 
