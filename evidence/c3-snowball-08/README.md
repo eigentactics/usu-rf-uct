@@ -1245,3 +1245,40 @@ Both were called from ROM code through the C table. README counts are now libpp 
 - **D1:** none of the linked TXOP/AMPDU bodies was entered.
 
 `lmacSetTxFrame` reaches the TXOP queue request only for frames whose descriptor flags and per-node state meet conditions that AC_VI/AC_VO uplink alone did not. Finding which writer sets them is open.
+
+## libpp downlink image: legacy TXOP, downlink AMPDU, busy stop, heap-exhausted teardown (2026-12-19)
+
+This round follows the coordinator-approved design.
+
+**TXOP gate (desk scan).** `lmacSetTxFrame` asks for a TXOP queue only when the peer's rate-control PHY type is the non-HT legacy code. `ic_set_trc` writes that code at association from `ieee80211_phy_type_get`, and only rate-control code writes it. Every earlier round associated HT, so this image associates once in 11b/g.
+
+### Rounds
+- **DL1** (`libpp/dl-dl1-20261219T164112/`) is a normal image with `C3_DOWNLINK_WORKLOADS`, last in the default chain:
+  - (i) An 11b/g association, negotiated as 11g, with AC_VI and AC_VO uplink.
+  - (ii) The host sent ordinary Ethernet frames through our AP to the board for 8 s.
+    - The count-only promiscuous callback saw about 2,400 of about 2,480 frames aggregated.
+    - The AP's own status showed a TX block-ack session on TID 0. CANDHOST delba then tore it down.
+  - (iii) `esp_wifi_stop` ran with uplink frames still queued.
+  - (iv) The final restore, stop and deinit ran with the heap exhausted through `malloc` to about 300 bytes. All returned 0 in both images.
+- **DL2** (`libpp/dl-dl2-20261219T164751/`) is the same image with `C3_ROM_OVERRIDE_ONLY` set to the 9 group-D bodies and `C3_ROM_OVERRIDE_TABLES=c`, as in D2.
+
+Both rounds passed in both images. Reconnect retries were 0/0 in DL1 and 1/0 in DL2, so neither round is flagged.
+
+The `rig_traffic.py` helper now sends without blocking. Earlier, a stalled AP queue made a 1 s send outlast the capture tool's 30 s limit; that was the old "time-outs on the bench card".
+
+### Promoted candidate → whole (4, libpp)
+- **DL1, coverage:** `ppCalTxopDur` (caller `lmacSetTxFrame`).
+- **DL2, override coverage:**
+  - `lmacRequestTxopQueue` and `lmacReleaseTxopQueue` (caller `lmacSetTxFrame`);
+  - `lmacDiscardAgedMSDU` (ROM caller).
+
+README counts: libpp 585 whole / 335 candidate; total 2,684 / 5,637.
+
+### Not reached
+- `ic_reset_rx_ba`, although downlink AMPDU happened and the AP tore its session down.
+- `lmacStopTransmit` and `ppDirectRecycleAmpdu`, although frames were queued at stop.
+- `hal_mac_fill_hwtxop`, `lmacProcessTxopQComplete` and `lmac_record_txtime`.
+- `ppRecycleAmpdu`, `lmacReachLongLimit` and `lmacReachShortLimit`.
+
+### Disposition
+`pp_delete_task_manually` is now **rig-gap** (`libpp/dispositions.json`). It is an allocation-failure or queue-full arm of `pp_delete_task`. Step (iv) exhausted the heap and still did not reach it, and failing exactly that allocation needs fault injection the public API does not offer.

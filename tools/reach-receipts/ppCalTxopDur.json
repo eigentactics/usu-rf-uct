@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ppCalTxopDur",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pp.o",
+  "section": ".text.ppCalTxopDur",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "b6b900c15750d5a35a658ae47dd541931168f95a5767cb732df98b689d6ac16a",
+   "caller": "lmacSetTxFrame",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/dl-dl1-20261219T164112",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/dl-dl1-20261219T164112/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

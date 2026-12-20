@@ -27261,15 +27261,14 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/lmacReleaseTxopQueue.c",
       "evidence": "evidence/gemini-trial-01-wave39-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for lmacReleaseTxopQueue in libpp.a(lmac.o) (Wave 39); the board run ran the mask-ROM copy, not this C.",
       "strict_logs": true,
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/lmacReleaseTxopQueue.json",
+      "promoted": "2026-12-19 c3-reach: candidate -> whole: override observation in c3-snowball-08/libpp/dl-dl2-20261219T164751 (2026-12-19), caller lmacSetTxFrame"
     },
     "lmacRequestTxopQueue": {
       "archive": "libpp.a",
@@ -27279,16 +27278,15 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/lmacRequestTxopQueue.c",
       "evidence": "evidence/gemini-trial-01-wave39-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for lmacRequestTxopQueue in libpp.a(lmac.o) (Wave 39); the board run ran the mask-ROM copy, not this C.",
       "strict_logs": true,
       "branch_coverage": "3/3",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/lmacRequestTxopQueue.json",
+      "promoted": "2026-12-19 c3-reach: candidate -> whole: override observation in c3-snowball-08/libpp/dl-dl2-20261219T164751 (2026-12-19), caller lmacSetTxFrame"
     },
     "lmacRetryTxFrame": {
       "archive": "libpp.a",
@@ -27591,15 +27589,14 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/lmacDiscardAgedMSDU.c",
       "evidence": "evidence/gemini-trial-01-wave39-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for lmacDiscardAgedMSDU in libpp.a(lmac.o) (Wave 39); the board run ran the mask-ROM copy, not this C.",
       "strict_logs": true,
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/lmacDiscardAgedMSDU.json",
+      "promoted": "2026-12-19 c3-reach: candidate -> whole: override observation in c3-snowball-08/libpp/dl-dl2-20261219T164751 (2026-12-19), caller 0x400405c2"
     },
     "lmacRecycleMPDU": {
       "archive": "libpp.a",
@@ -29222,17 +29219,16 @@
       "section": ".text.ppCalTxopDur",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ppCalTxopDur.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave41-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for ppCalTxopDur (libpp.a(pp.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 41 (libpp.a/pp.o, 112 functions, 110/112 first-pass + 2/112 v2 RV32; the paired ESP32-C3 board run of wave41 linked this C (reach not shown))",
+      "notes": "Wave 41 (libpp.a/pp.o, 112 functions, 110/112 first-pass + 2/112 v2 RV32; the paired ESP32-C3 board run of wave41 linked this C (board reach was not yet shown before 2026-12-19)) 2026-12-19 c3-reach: reached on a board; see reach_receipt.",
       "strict_logs": true,
       "branch_coverage": "10/10",
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ppCalTxopDur.json",
+      "promoted": "2026-12-19 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libpp/dl-dl1-20261219T164112 (2026-12-19), caller lmacSetTxFrame"
     },
     "ppCheckIsConnTraffic": {
       "archive": "libpp.a",
