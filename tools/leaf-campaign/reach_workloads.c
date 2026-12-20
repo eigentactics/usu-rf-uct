@@ -772,6 +772,23 @@ static esp_err_t reach_downlink(const uint8_t ap[6], const uint8_t mac[6])
         unsigned up = reach_uplink_ip(ap, mac, acs[i].tos, 600, 2000, 600);
         printf("CANDINFO reach dl legacy %s uplink=%u\n", acs[i].name, up);
     }
+#ifdef C3_TXOP_SATURATE
+    /* Coordinator-approved step (a), 2026-12-19: an unpaced AC_VI burst, frames back to back (a full TX
+     * queue only yields one tick), so several MPDUs wait inside one TXOP: the TXOP queue states below
+     * the request that hal_mac_fill_hwtxop and lmacProcessTxopQComplete act on. */
+    unsigned sat = 0, full = 0;
+    TickType_t sat_start = xTaskGetTickCount();
+    while (sat < 2000 && xTaskGetTickCount() - sat_start < pdMS_TO_TICKS(3000)) {
+        if (reach_uplink_ip(ap, mac, 0xa0, 1, 1000, 1200)) {
+            sat++;
+        } else {
+            full++;
+            vTaskDelay(1);
+        }
+    }
+    vTaskDelay(pdMS_TO_TICKS(500));
+    printf("CANDINFO reach dl legacy saturate sent=%u full=%u\n", sat, full);
+#endif
     REACH_CHECK(esp_wifi_disconnect(), "dl disconnect ht");
     vTaskDelay(pdMS_TO_TICKS(500));
     REACH_CHECK(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N), "dl protocol bgn");
