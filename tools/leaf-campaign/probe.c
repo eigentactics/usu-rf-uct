@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2035,6 +2035,65 @@ static esp_err_t lifecycle_k(void)
 }
 #endif
 
+#if defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M)
+// Scenarios l and m, rounds k3 and k4 (coordinator-approved 2026-12-20): the station's Transition
+// Disable handling, with the rig's own hostapd AP on channel 1 (security_ap profiles wpa3-sae-td and
+// owe-td; per-round random SSID C3_MESH_SCEN_ROUTER and, for SAE, PSK C3_MESH_SCEN_PSK). The AP's
+// 4-way handshake carries a Transition Disable KDE: 0x01 (WPA3-Personal) for l, 0x08 (Enhanced Open)
+// for m. In l the AP also uses BIP-GMAC-256 and then sends one protected broadcast deauthentication
+// to its own BSS ("CANDHOST bcast-deauth"), whose only member is the board.
+static esp_err_t transition_disable_lm(void)
+{
+#ifdef C3_MESH_SCENARIO_L
+    const char *tag = "scen-l";
+#else
+    const char *tag = "scen-m";
+#endif
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-lm tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND %s tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", tag, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    uint8_t mac[6];
+    SCEN_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "scen-lm mac");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 1;
+    cfg.sta.pmf_cfg.capable = true;
+    cfg.sta.pmf_cfg.required = true;
+#ifdef C3_MESH_SCENARIO_L
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.threshold.authmode = WIFI_AUTH_WPA3_PSK;
+    cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+#else
+    cfg.sta.threshold.authmode = WIFI_AUTH_OWE;
+#endif
+    H_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config");
+    unsigned conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND %s joined=%d\n", tag, joined);
+    if (joined) {
+        vTaskDelay(pdMS_TO_TICKS(5000));
+#ifdef C3_MESH_SCENARIO_L
+        unsigned disc = scen_i_disc;
+        scen_i_host("bcast-deauth", mac);
+        printf("CANDINFO %s bcast-deauth disconnected=%d\n", tag, scen_i_wait(&scen_i_disc, disc, 20));
+#endif
+        H_CALL(esp_wifi_disconnect(), "disconnect");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO %s connects=%u disconnects=%u\n", tag, scen_i_conn, scen_i_disc);
+    printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_J
 // Scenario j (coordinator-approved 2026-12-20): the random-MAC auto-reset timer. Wi-Fi is re-initialised
 // with the public wifi_init_config_t fields privacy_enhancements = true and rmac_auto_reset_int = 1
@@ -2065,6 +2124,13 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#if defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M)
+    static volatile bool scen_lm_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_lm_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return transition_disable_lm();
+    }
+#endif
 #ifdef C3_MESH_SCENARIO_K
     static volatile bool scen_k_only = true;  /* as scenario h: the body below stays linked */
     if (scen_k_only) {

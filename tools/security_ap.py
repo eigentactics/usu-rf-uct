@@ -15,6 +15,11 @@ profiles run one hostapd BSS on the same card, SSID, BSSID and channel instead:
   wpa2-plain           WPA-PSK/CCMP only, no PMF, no EAP or WPS: the default NetworkManager AP's security
                        on hostapd, for host-side beacon control (stop_ap/update_beacon) and a DTIM
                        period (C3 libpp power-save round, evidence/c3-snowball-08)
+  wpa3-sae-td          wpa3-sae with a Transition Disable KDE for WPA3-Personal (transition_disable=0x01)
+                       and BIP-GMAC-256 group management protection (C3 libnet80211 round k3,
+                       evidence/c3-snowball-08/libnet80211)
+  owe-td               owe with a Transition Disable KDE for Enhanced Open (transition_disable=0x08)
+                       (C3 libnet80211 round k4)
 
 The card is taken from NetworkManager for the AP's lifetime, as owe_pair.py does for its
 spare card. stop()/start() hand it back and forth so the SoftAP client phase can join the
@@ -29,7 +34,9 @@ import time
 
 import owe_pair
 
-PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd", "wpa2-plain")
+PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd", "wpa2-plain", "wpa3-sae-td", "owe-td")
+# Transition Disable KDE bits (IEEE 802.11-2020 12.7.2): 0x01 WPA3-Personal, 0x08 Enhanced Open.
+TRANSITION_DISABLE = {"wpa3-sae-td": 0x01, "owe-td": 0x08}
 PROCESS_TAG = "c3-security-hostapd"
 CTRL_DIR = "/run/c3-security-hostapd"
 
@@ -39,6 +46,8 @@ KEY_MGMT = {
     "owe": "OWE",
     "wpa2-hostapd": "WPA-PSK WPA-EAP",
     "wpa2-plain": "WPA-PSK",
+    "wpa3-sae-td": "SAE",
+    "owe-td": "OWE",
 }
 # The candidates-03 PEAP/TTLS test account (not a secret: the BSS is the rig's own isolated net).
 EAP_USERS = ('"c3cand3" PEAP,TTLS\n"anonymous" PEAP,TTLS\n'
@@ -101,8 +110,11 @@ def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
         if not psk:
             raise ValueError(f"{profile} needs a passphrase")
         return "\n".join(lines + [f"wpa_passphrase={psk}"]) + "\n"
-    lines += ["group_mgmt_cipher=AES-128-CMAC", "ieee80211w=2"]
-    if profile != "owe":
+    gmac = profile == "wpa3-sae-td"
+    lines += [f"group_mgmt_cipher={'BIP-GMAC-256' if gmac else 'AES-128-CMAC'}", "ieee80211w=2"]
+    if profile in TRANSITION_DISABLE:
+        lines.append(f"transition_disable=0x{TRANSITION_DISABLE[profile]:02x}")
+    if profile not in {"owe", "owe-td"}:
         if not psk:
             raise ValueError(f"{profile} needs a passphrase")
         lines += [f"wpa_passphrase={psk}", "sae_pwe=2"]

@@ -12,6 +12,20 @@ FAKE_PSK = "fake-psk-" + secrets.token_hex(4)  # generated per run; never a real
 
 
 class ConfigTextTest(unittest.TestCase):
+    def test_transition_disable_profiles(self):
+        sae = security_ap.config_text("wpa3-sae-td", "wlan0", 1, "S", FAKE_PSK)
+        self.assertIn("wpa_key_mgmt=SAE\n", sae)
+        self.assertIn("transition_disable=0x01\n", sae)
+        self.assertIn("group_mgmt_cipher=BIP-GMAC-256\n", sae)
+        self.assertIn("ieee80211w=2\n", sae)
+        owe = security_ap.config_text("owe-td", "wlan0", 1, "S", None)
+        self.assertIn("wpa_key_mgmt=OWE\n", owe)
+        self.assertIn("transition_disable=0x08\n", owe)
+        self.assertIn("group_mgmt_cipher=AES-128-CMAC\n", owe)
+        self.assertNotIn("wpa_passphrase", owe)
+        for profile in ("wpa3-sae", "owe", "wpa3-transition-pmf"):
+            self.assertNotIn("transition_disable", security_ap.config_text(profile, "wlan0", 1, "S", FAKE_PSK))
+
     def test_pmf_profiles_unchanged(self):
         text = security_ap.config_text("wpa3-sae", "wlan0", 11, "S", FAKE_PSK)
         self.assertIn("ieee80211w=2\n", text)
