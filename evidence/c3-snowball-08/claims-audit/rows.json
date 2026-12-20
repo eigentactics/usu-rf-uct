@@ -1,0 +1,8962 @@
+[
+ {
+  "body": "_mesh_check_roots_gone",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "7/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_check_window_close_expire",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_check_window_open_expire",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 8
+  }
+ },
+ {
+  "body": "_mesh_find_root_competitor",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "46/52",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 46,
+   "sites": 52
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 46,
+   "sites": 52
+  }
+ },
+ {
+  "body": "_mesh_remove_gone",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_reset_window_open_time",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "3/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_num_reach_max",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_process_announce",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "13/21",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 21
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_process_conflict_table",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "8/10",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_process_fixed",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_process_fixed.part.0",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "1/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_process_gone",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "9/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_process_stop",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_roots_process_yield",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "10/10",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_set_flag_roots_found",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "2/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_timer_process_announce",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_timer_process_conflict_root",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "7/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_timer_process_fixed",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_timer_process_gone",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_mesh_timer_process_yield",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "1/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 10
+  }
+ },
+ {
+  "body": "_print_roots_count",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_wifi_vnd_ext_mesh_roots_free",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_wifi_vnd_ext_mesh_roots_free.part.0",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "_wifi_vnd_ext_mesh_roots_malloc",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "candidate_monitor_timer_start",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 16,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "candidate_monitor_timer_stop",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "discnx_reason_id2str",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "7/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "dutytype2str",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_add_conflict_root",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ap_enqueue",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "5/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 18
+  }
+ },
+ {
+  "body": "esp_mesh_ap_list_clear",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "6/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ap_list_clear_expire",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "9/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ap_list_clear_invalid",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ap_list_find",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 11
+  }
+ },
+ {
+  "body": "esp_mesh_ap_list_find_expire",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "6/7",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ap_list_find_invalid",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "13/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 14,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ap_list_update_invalid",
+  "coverage": "candidate",
+  "strength": "revoked",
+  "branch_coverage": "1/6",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_available_txupQ_num",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_best_effort_tx",
+  "coverage": "whole",
+  "strength": "revoked",
+  "branch_coverage": "22/37",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_channel_enable_jp",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  }
+ },
+ {
+  "body": "esp_mesh_check_multi_redundant_ack",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "9/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 17,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_check_nonassociated_children",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_check_vnd_ie",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "7/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_clear_parent",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_clear_parent.constprop.0.isra.0",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_clear_parent.part.0",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_combine_multi_redundant_ack",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_compute_my_votes",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "2/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_compute_votes",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "7/13",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_conn_deinit",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_conn_init",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_connect",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_copy_mgmt_announce",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "6/24",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 19,
+   "sites": 24
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 24
+  }
+ },
+ {
+  "body": "esp_mesh_create_context",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_create_mbox",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "6/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_decrypt_vnd_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_deinit",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_delete_group_addr",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/17",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 17
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 17
+  }
+ },
+ {
+  "body": "esp_mesh_delete_group_id",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  }
+ },
+ {
+  "body": "esp_mesh_delete_sub_children",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_delivery_toDS",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "10/24",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 24
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_delivery_toSelf",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "23/42",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_disable_ps",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_discard_context",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "15/20",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_disconnect",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_enable_ps",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_encrypt_vnd_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_find_conflict_root",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "5/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_fix_root",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_flush_scan_result",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_flush_tcpip_queue",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_flush_upstream_packets",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "7/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_force_txupQ_pending",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_forward_check_active",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_forward_packet",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "25/44",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 31,
+   "sites": 44
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_free_context",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 5
+  }
+ },
+ {
+  "body": "esp_mesh_free_mbox",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "6/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_announce_interval",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_ap_authmode",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_ap_connections",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_attempts",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  }
+ },
+ {
+  "body": "esp_mesh_get_beacon_interval",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_capacity_num",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_child_idx",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_child_idx_lock",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_child_num",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_config",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  }
+ },
+ {
+  "body": "esp_mesh_get_conflict_root_state",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_group_list",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_group_num",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_id",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  }
+ },
+ {
+  "body": "esp_mesh_get_ie_crypto_key",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_layer",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_max_layer",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_non_mesh_connections",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_optlen",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_parent_bssid",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 6
+  }
+ },
+ {
+  "body": "esp_mesh_get_passive_scan_time",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_root_addr",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "3/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_root_healing_delay",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_router",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  }
+ },
+ {
+  "body": "esp_mesh_get_routing_table",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "10/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_routing_table_size",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_get_rssi_threshold",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_get_rx_pending",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/17",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 17
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_self_organized",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_sub_capacity",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "7/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_subnet_nodes_list",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "11/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_subnet_nodes_num",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "7/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_switch_parent_paras",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  }
+ },
+ {
+  "body": "esp_mesh_get_topology",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_total_children_num",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_total_node_num",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_tx_pending",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_type",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_vnd_ext_assoc_len",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_vnd_roots_len",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "11/11",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_vnd_ssid_len",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_vote_percentage",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_get_xon_qsize",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ie_init",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "esp_mesh_ie_monitor",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 6
+  }
+ },
+ {
+  "body": "esp_mesh_ie_update_capacity",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "11/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ie_update_rssi",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_init",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_insert_child",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "14/24",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_insert_group_addr",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "9/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_io_sem_signal",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_io_sem_wait",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_is_device_active",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "esp_mesh_is_my_group",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_my_ie_encrypted",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_nwk_inited",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_nwk_running",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_ps_enabled",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_is_root",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_root_fixed",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_rt_change_debug",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_same_router",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_scan_allowed",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_start_pm_now",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_is_switch_parent",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "10/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_look_for_network",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_lookup_route",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "14/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 15,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_lookup_sub_route",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "8/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_map_change_beacon_interval",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_map_probe_response",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_map_reject_connection",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "5/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_map_stop_beacon",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "1/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 10
+  }
+ },
+ {
+  "body": "esp_mesh_match_self",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_mcast_cover_node",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "11/41",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_monitor_nonassociated_children",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/27",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 27
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_monitor_parent_candidate_ie",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 14,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_monitor_parent_ie",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "19/33",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_monitor_vote_candidate_rssi",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 7
+  }
+ },
+ {
+  "body": "esp_mesh_nvs_deinit",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_nvs_init",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "1/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_nvs_operate",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "15/29",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 16,
+   "sites": 29
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_nvs_set_assoc",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  }
+ },
+ {
+  "body": "esp_mesh_nvs_set_layer",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  }
+ },
+ {
+  "body": "esp_mesh_nwk_redundant_route",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_nwk_task_deinit",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_nwk_task_init",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_operation_rxseqno",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "7/40",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 34,
+   "sites": 40
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 40
+  }
+ },
+ {
+  "body": "esp_mesh_pack_multi_routing_table",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "36/44",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_pack_rmv_announcement",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "12/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_parent_reselect",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "6/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_parent_select",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "54/70",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_parse_beacon",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "10/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_parse_conflict_assoc_ie",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "22/30",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_parse_conflict_roots_ie",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  }
+ },
+ {
+  "body": "esp_mesh_parse_ext_assoc_ie",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_parse_ps_ie",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "25/38",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_pm_go_to_sleep",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_pm_go_to_wake",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_pm_rx_beacon_process",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_pm_tbtt_timeout_process",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_pm_tx_data_process",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_pm_tx_null_process",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_post_toDS_state",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "esp_mesh_print_route_table",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  }
+ },
+ {
+  "body": "esp_mesh_print_rxQ_waiting",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "9/22",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 14,
+   "sites": 22
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_print_scan_result",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_print_txQ_waiting",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_process_bcast",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "26/33",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 30,
+   "sites": 33
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_process_mcast",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "11/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 15,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_process_options",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "14/25",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 19,
+   "sites": 25
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_process_ps_awake",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_process_ps_type",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 7
+  }
+ },
+ {
+  "body": "esp_mesh_process_redundant_subchildren",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "10/31",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_process_txupQ_pending",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "21/32",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_process_ucast",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "44/87",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ps_control_check_awake",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "12/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ps_duty_cycle_get_process",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "11/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ps_duty_cycle_set_process",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "25/30",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 28,
+   "sites": 30
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ps_duty_ext_get_process",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_ps_get_duties",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "7/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_ack_state_queue",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "7/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_myself_queue",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "17/27",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_nwk_queue",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "7/14",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_ps_tx_queue",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "7/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_rx_queue",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "8/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_tcpip_queue",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "10/23",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 14,
+   "sites": 23
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_tx_queue",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "40/67",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 50,
+   "sites": 67
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_wnd_queue",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "6/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_push_to_xmit_state_queue",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "7/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_quick_funcs_deinit",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_quick_funcs_init",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_recv",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "15/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 15,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_recv_release",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_recv_toDS",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/26",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 20,
+   "sites": 26
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_recv_xon",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/17",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 17
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_refresh_routing_table",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "37/48",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 41,
+   "sites": 48
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_remove_child",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_remove_children",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "6/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_remove_conflict_root",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_remove_nonassociated_children",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/18",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_revote_root",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_root_process_duty_duration_expire",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_route_deinit",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_route_init",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_rt_change_debug",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_rx_task_deinit",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_rx_task_init",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_scan_done",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "62/74",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_scan_done_get_channel",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "51/73",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_scan_done_vote",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/39",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 39
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "36/82",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 47,
+   "sites": 82
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 36,
+   "sites": 82
+  }
+ },
+ {
+  "body": "esp_mesh_send_add_announcement",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_send_block_deinit",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_block_event",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/23",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 23
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_block_init",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_block_start",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/25",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 25
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_block_time",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_mgmt",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "14/24",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 15,
+   "sites": 24
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_rmv_announcement",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "5/20",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_root_switch",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "esp_mesh_send_rtable_ack",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_rtable_request",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_sem_signal",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_send_sem_wait",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_send_stop_vote",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_send_xon",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "23/44",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 26,
+   "sites": 44
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_announce_interval",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_ap_authmode",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_ap_connections",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_ap_password",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "7/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_attempts",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "10/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_beacon_interval",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_capacity_num",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_config",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "23/43",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 35,
+   "sites": 43
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 23,
+   "sites": 43
+  }
+ },
+ {
+  "body": "esp_mesh_set_group_id",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  }
+ },
+ {
+  "body": "esp_mesh_set_id",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "10/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_ie",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_set_ie.constprop.0.isra.0",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_set_ie_crypto_funcs",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "8/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_ie_crypto_key",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "12/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_max_layer",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_non_mesh_connections",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_parent",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "11/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_parent_candidate_config",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_passive_scan_time",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_root_healing_delay",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_router",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_rssi_threshold",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "esp_mesh_set_self_organized",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_switch_parent_paras",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_topology",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_type",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_vote_percentage",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_set_xon_qsize",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_sta_connect",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "13/25",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 15,
+   "sites": 25
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_sta_disconnect",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_sta_monitor_rssi",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "1/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 7
+  }
+ },
+ {
+  "body": "esp_mesh_start",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "14/22",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 17,
+   "sites": 22
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_stop",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "12/48",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 48
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_stop_parent_reconnection",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_switch_channel",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "10/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_sync_interface_tsf",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_tx_task_deinit",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "6/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_tx_task_init",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_tx_tid_flush",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "5/17",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 17
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 17
+  }
+ },
+ {
+  "body": "esp_mesh_txupQ_pending",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "48/94",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_txupQ_pending_clear_xonseq",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "esp_mesh_txupQ_pending_delete_child",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_txupQ_pending_get_cidx",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_txupQ_pending_get_xonseq",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_txupQ_pending_insert_child",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "3/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_update_conflict_root",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "5/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_waive_root",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "8/8",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "esp_mesh_wifi_recv_cb",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "40/72",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_add_ie_esp_mesh_head",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_add_mesh_assoc_ie",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_add_mesh_duty_signaling",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_add_mesh_ext_assoc_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_add_mesh_ps_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_add_mesh_roots_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 8
+  }
+ },
+ {
+  "body": "ieee80211_add_mesh_ssid_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_init_mesh_assoc_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "5/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  }
+ },
+ {
+  "body": "ieee80211_is_mesh_roots_announce",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_is_mesh_roots_announce_used",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_is_mesh_roots_fixed",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "2/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_is_mesh_roots_gone",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "2/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_is_mesh_roots_valid",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_is_mesh_roots_yield",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_is_mesh_roots_yield_used",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_mesh_quick_get",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "6/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_mesh_quick_set",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "6/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_recv_mesh_duty_signaling",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "6/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_vnd_mesh_quick_get",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_vnd_mesh_quick_set",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "16/19",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_vnd_mesh_roots_get",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "ieee80211_vnd_mesh_roots_set",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "29/41",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "io_cfg2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_duty_signaling",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_ext_assoc",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "1/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_ps",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_roots_announce",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_roots_fixed",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_roots_gone",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_roots_yield",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_esp_mesh_ssid",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_mesh_child",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "0/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 1
+  }
+ },
+ {
+  "body": "is_mesh_last_parent",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_my_ie_encrypted",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_self_mac_greater",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "is_zero_addr",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_add_invalid_rc",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 8
+  }
+ },
+ {
+  "body": "mesh_add_option",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 11
+  }
+ },
+ {
+  "body": "mesh_adjust_passive_scan_time",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "6/8",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_bcn_change_timeout",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_bcn_change_timeout_process",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_bcn_change_timer_start",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_candidate_monitor_timeout",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_candidate_monitor_timeout_process",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_chain_header_add_ttl",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_check_conflict_beacon",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "1/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_check_last_rcandidate",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "9/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_check_rc_expire",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/29",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 29
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 29
+  }
+ },
+ {
+  "body": "mesh_check_tid_mbox_full",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "7/21",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 21
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_child_clr_ps_duty",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_child_set_ps_duty",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_clear_parent_candidate",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_coding_ie_key",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  }
+ },
+ {
+  "body": "mesh_connect_to_candidate",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/17",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 17
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_connect_to_router",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "10/16",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_construct_rmv_announcement",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "mesh_create_task",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_csa_set_bssid",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_deinit_cb",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_disable_parent_switch_monitor",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_encrypt_ie_plain_key",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_fill_rmv_sub_child",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "16/24",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_find_root_competitor",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "7/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_flush_txQ",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_flush_upstream_packets",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "2/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 4
+  }
+ },
+ {
+  "body": "mesh_free",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_get_parent_candidate",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_get_parent_monitor_config",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_get_rssi_threshold",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_get_sub_ie",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_get_subnet_nodes_list",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "10/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_get_subnet_nodes_num",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "6/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_get_tx_pending",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "12/24",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 18,
+   "sites": 24
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_get_vnd_roots_len",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ie_monitor_timeout",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ie_monitor_timeout_process",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ie_type2str",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_init_cb",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_init_rcandidate",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "9/11",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_is_better_parent",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  }
+ },
+ {
+  "body": "mesh_is_ie_ignored",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "1/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_is_last_rc_existing",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "2/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_is_new_found_conflict_root",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "2/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 3
+  }
+ },
+ {
+  "body": "mesh_is_new_root_found",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "17/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 17,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_is_new_root_invalid",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 8
+  }
+ },
+ {
+  "body": "mesh_is_yield_root",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "6/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_look_for_network",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_malloc",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_malloc_rmv_announcement",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_mutex_lock",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_mutex_unlock",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_node_process_cycle",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_node_process_disconnect",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_node_process_healing",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "7/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_add_conflict_roots",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "11/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 15,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_change_layer",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "5/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 8
+  }
+ },
+ {
+  "body": "mesh_nwk_check_conflict_roots",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/17",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 17
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_check_layer",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "7/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_check_no_parent_found",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_delete_timers",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_check_allowed",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "11/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_check_duration_expire",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_clr_master_identity",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_clr_remaining",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_master_is_root",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_post_event",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_process_remaining",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_set_master_identity",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_duty_set_remaining",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_find_conflict_roots",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "mesh_nwk_find_conflict_roots.part.0",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_io_process",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "6/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_manual_networking",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "16/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 18,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_allow_switch",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "9/13",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 13
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_child_event",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "10/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_conflict_discnx",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_disconnected",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_ie_change",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "35/37",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 36,
+   "sites": 37
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_leaf",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  }
+ },
+ {
+  "body": "mesh_nwk_process_look_for_network",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "17/27",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 22,
+   "sites": 27
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_no_parent",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "7/9",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 9
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_nvs_settings",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "17/22",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 20,
+   "sites": 22
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_reselect",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "14/24",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_rootless",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_scan_done",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "14/22",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 18,
+   "sites": 22
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_scan_request",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "7/11",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_vote_done",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_yield_roots_announce",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "14/22",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 19,
+   "sites": 22
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_process_yield_roots_monitor",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "10/19",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 16,
+   "sites": 19
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_remove_conflict_roots",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "9/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_nwk_task_deinit",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "1/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 3
+  }
+ },
+ {
+  "body": "mesh_nwk_task_main",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "293/385",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 293,
+   "sites": 385
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_pack_rmv_announcement",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_parent_check_root_conflict",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_parent_insert_candidate",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "11/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_parent_select_done",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "40/54",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_parse_conflict_roots_ie",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "16/26",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 21,
+   "sites": 26
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_parse_option",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_parse_ps_entire_rule",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "36/44",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_parse_ps_uplink_rule",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "12/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_pm_set_null",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_pm_tbtt_start",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_post_parent_assoc_ie",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_post_parent_switch_candidate",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "19/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 20,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_post_parent_weak_rssi",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "11/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_print_txQ_waiting",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_child_macconnected",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "7/16",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_mcast_cover_node",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "23/36",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_mgmt_announce",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "13/33",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_mgmt_root_switch",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "9/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_mgmt_root_waive",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "10/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 15,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_mgmt_routing_table",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "12/28",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 20,
+   "sites": 28
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_parent_organized",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_root_candidate",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "12/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_roots_ie",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "24/32",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 30,
+   "sites": 32
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_roots_ie_ttl",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "8/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_process_same_root_candidate",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "6/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ps_control_get_min_duty",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "17/19",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 18,
+   "sites": 19
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ps_control_set_awake",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ps_control_set_sleep",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "0/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 4
+  }
+ },
+ {
+  "body": "mesh_ps_control_timeout",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ps_control_timeout_process",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ps_get_duties",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/10",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 10
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ps_set_new_duty",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "10/12",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 12
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_ps_tx",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "7/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 15
+  }
+ },
+ {
+  "body": "mesh_recv",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "24/34",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 26,
+   "sites": 34
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_recv_add_option",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_recv_process_flag",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 11,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_register_timer_cb",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_remove_myself_from_forwarding",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "7/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_root_connect_timeout",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_root_connect_timeout_process",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_root_connect_timer_start",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "mesh_root_process_connect",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_root_process_disconnect",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_root_process_roots_ie",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "7/18",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 18
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 18
+  }
+ },
+ {
+  "body": "mesh_route_announce_timeout",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_rt_change_timeout",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_rt_change_timeout_process",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_rt_change_timer_start",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_rx_task_deinit",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_rx_task_main",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "7/26",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 26
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_scan_done_process_weak",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_select_is_better_parent",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 16,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 16
+  }
+ },
+ {
+  "body": "mesh_select_parent",
+  "coverage": "whole",
+  "strength": "revoked",
+  "branch_coverage": "19/30",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_select_parent_compute_rank",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "5/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_select_parent_limit_layer2_cap",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "17/27",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 21,
+   "sites": 27
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_select_parent_try_layer",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "14/20",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 18,
+   "sites": 20
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_select_parent_try_rssi",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/28",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 28
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_select_router",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "2/5",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_select_set_ignore",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_send_block_deinit",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_send_block_main",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "4/50",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 50
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_send_process_flag",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "12/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 14,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_send_process_topo",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "1/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 2
+  }
+ },
+ {
+  "body": "mesh_send_roots_fixed",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_send_roots_gone",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_send_roots_stop",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "3/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_send_stop_vote",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "7/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 7,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_default_rssi_threshold",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_id",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_ie_crypto_config",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_ie_crypto_funcs",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "mesh_set_ie_crypto_key",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  }
+ },
+ {
+  "body": "mesh_set_io_process",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_parent",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "39/77",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 59,
+   "sites": 77
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_parent_candidate",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_parent_monitor_config",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_root_candidate",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_root_candidate_ie",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_router",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "13/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_rssi_threshold",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_self_organized",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "9/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_set_type",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "20/26",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 20,
+   "sites": 26
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_sta_auth_expire_time",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "3/3",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 3
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_stop_recv",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "8/17",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 9,
+   "sites": 17
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_switch_channel",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "4/4",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 4,
+   "sites": 4
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_bcn_change",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_candidate_monitor",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_do_process",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "5/11",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 11
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_mie_monitor",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_ps_control",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_root_connect",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_route_announce",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_timer_rt_change",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_topo_get_ttl",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "6/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_tx_cb",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "8/9",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_tx_task_deinit",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "13/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_tx_task_main",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "1/126",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 126
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 126
+  }
+ },
+ {
+  "body": "mesh_tx_tid_stop",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "10/19",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 10,
+   "sites": 19
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_update_current_parent",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "5/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_update_ie_rssi",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "6/7",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 6,
+   "sites": 7
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_update_rcandidate_rssi",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "4/5",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 5,
+   "sites": 5
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_update_route_table",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/30",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 22,
+   "sites": 30
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_vote_root_candidate",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "9/37",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 25,
+   "sites": 37
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_waive_root",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "2/2",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 2
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_wifi_event_cb",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "39/42",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_wifi_event_deinit",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_wifi_event_init",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "3/6",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 6
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_xon_deliver_packet",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "13/21",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 17,
+   "sites": 21
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_xon_flush_packets",
+  "coverage": "whole",
+  "strength": "unreproduced",
+  "branch_coverage": "10/28",
+  "dev": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_xon_process_disconnected",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "28/40",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 33,
+   "sites": 40
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_xon_process_expired",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "13/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 13,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "mesh_xon_process_no_wnd",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "14/14",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 14,
+   "sites": 14
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 14,
+   "sites": 14
+  }
+ },
+ {
+  "body": "mesh_xon_task_main",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "57/92",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 57,
+   "sites": 92
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 57,
+   "sites": 92
+  }
+ },
+ {
+  "body": "nvs_op2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "nwk_event_id2str",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "opt_type2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "optype2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "print_rc_info",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "print_roots_ie",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "6/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "print_txupQ_pending",
+  "coverage": "candidate",
+  "strength": "partial",
+  "branch_coverage": "8/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 12,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "reconnect_type2str",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "roots_type2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "route_announce_timeout_process",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 8
+  }
+ },
+ {
+  "body": "route_announce_timer_start",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": "8/8",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 8,
+   "sites": 8
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "route_announce_timer_stop",
+  "coverage": "whole",
+  "strength": "strong",
+  "branch_coverage": null,
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "routetype2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "scan_result_print",
+  "coverage": "candidate",
+  "strength": "unreproduced",
+  "branch_coverage": "14/19",
+  "dev": {
+   "outcome": "behavior_failure",
+   "both_ways": 0,
+   "sites": 0
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "scan_status2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "tx_msg_id2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "tx_state_id2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "tx_task_main",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/16",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 3,
+   "sites": 16
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "tx_wifi_err2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "txq_opr2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ },
+ {
+  "body": "vote_done2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "vote_start2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "wifi_event_id2str",
+  "coverage": "candidate",
+  "strength": "strong",
+  "branch_coverage": "1/1",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  },
+  "clean": {
+   "outcome": "accepted",
+   "both_ways": 1,
+   "sites": 1
+  }
+ },
+ {
+  "body": "xon_task_main",
+  "coverage": "whole",
+  "strength": "partial",
+  "branch_coverage": "2/15",
+  "dev": {
+   "outcome": "accepted",
+   "both_ways": 2,
+   "sites": 15
+  },
+  "clean": {
+   "outcome": "infrastructure_failure",
+   "both_ways": 0,
+   "sites": 0
+  }
+ }
+]

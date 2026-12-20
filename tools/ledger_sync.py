@@ -107,7 +107,11 @@ def sync(ledger, normal, strict=None, infeasible=None):
                 elif branches and branches.get("total"):
                     one_way = branches.get("one_way_sites")
                     proven = infeasible.get(key, {})
-                    if branches["both_ways"] == branches["total"]:
+                    if entry.get("strength_hold"):
+                        # A claims-audit hold (tools/claims_audit_demote.py): partial until the reason
+                        # is resolved and the hold removed by hand.
+                        evidence = "partial"
+                    elif branches["both_ways"] == branches["total"]:
                         evidence = "strong"
                     elif one_way is not None and len(one_way) == branches["total"] - branches["both_ways"] \
                             and all(site in proven for site in one_way):
