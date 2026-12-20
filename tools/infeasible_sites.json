@@ -15935,6 +15935,36 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-39",
+        "reviewed": "2026-12-19",
+        "site": "0x92",
+        "argument": "beqz a0 after sc_decode_data.part.0(a0, 1, sp+40, 0): never taken. The 0x48..0x7e loop returns unless group 1's eight counts (table + 1248*a0 + 4k + 42, k = 1..8) are non-zero; the decoder fails only on a zero count among the same eight bytes, reloading the same g_config_data word, and nothing between 0x56 and the call stores. Every g_config_data writer, allocation and free runs on the Wi-Fi task (ppTask), the task this body runs on; the one app-task user, esp_smartconfig_get_rvd_data, only reads.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_recv_completed-decode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-39/REVIEW.md",
+        "review_notes": "Independent reviewer re-derived the writer set (users.py, anchor-aware) and traced the Wi-Fi task identity (ic_create_wifi_task -> pp_create_task -> ppTask; ieee80211_ioctl_init stores ic_get_pp_hdl()); a planted anchor-only app-task store was flagged. Approved; the OBSS-timer ruling is not load-bearing."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-39",
+        "reviewed": "2026-12-19",
+        "site": "0x472",
+        "argument": "bgeu a6,a4 (a6 = 1 from 0x280) with a4 = (band - 1) & 0xff: never taken. band = (b44 >> 1) & 3 (0x2b2/0x2b4); 0x2ba sends band 1 away and 0x460 band 2, so only 0 or 3 arrive, giving 255 or 2. No domain premise.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_recv_completed-header-paths.md; evidence/c3-snowball-07/smartconfig/infeasible-review-39/REVIEW.md",
+        "review_notes": "Independent reviewer interpreted the header path over every band value (hdrsim.py); mutations (li a6,2; addi -3; band 2 past the guard) make the arm feasible. Approved; a6 window is 0x280..0x472."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-39",
+        "reviewed": "2026-12-19",
+        "site": "0x9b8",
+        "argument": "Path-B copy of 0x472: bgeu a6,a4 (a6 = 1 from 0x880) after 0x8ba (band 1) and 0x9a6 (band 2) have branched away; band is 2 bits, so a4 is 255 or 2. No domain premise.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_recv_completed-header-paths.md; evidence/c3-snowball-07/smartconfig/infeasible-review-39/REVIEW.md",
+        "review_notes": "As 0x472 (hdrsim.py over 0x880..0x9c6); approved; a6 window is 0x880..0x9b8."
       }
     ],
     "sc_set_key": [

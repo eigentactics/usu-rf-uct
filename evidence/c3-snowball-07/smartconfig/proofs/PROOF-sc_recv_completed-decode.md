@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # sc_recv_completed 0x92: the header decode cannot fail
 
-Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Draft for independent review. Archive:
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Approved in independent review 39
+(`../infeasible-review-39/`); revision 2 folds in its notes. Archive:
 the pinned C3 `libsmartconfig.a` (`sdk/c3-radio-archives.sha256`). Offsets are from the named
 function; `sc_recv_completed` and `sc_decode_data.part.0` are in `sc_esptouch_v2.o`.
 
@@ -80,17 +81,16 @@ So the callee returns 1 and 0x92 never branches. `tools/pinned_cfg.py sc_esptouc
 sc_recv_completed 92:fall` (`RD_TOOLS` = `evidence/c3-snowball-07/smartconfig/logguards/tools/review-05`)
 lists the sites this removes.
 
-## 3. Assumptions
+## 3. Task identity and assumptions
 
-- The Wi-Fi task that `ieee80211_ioctl` tests for is the `ppTask` that `ic_create_wifi_task`
-  creates (as in review 38; not traced byte by byte).
-- This proof's serialisation premise, that smartconfig's callbacks and handlers run only on the
-  Wi-Fi task (ppTask), holds in domain. One path runs smartconfig scan code on another task: the
-  OBSS-scan timer `cnx_obss_scan_timeout`, an esp_timer callback gated by `g_ic`+572 bit 0, which
-  only `esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX)` sets from `esp_private/wifi.h`.
-  Private headers are not public API, so that path is out of domain (coordinator ruling,
-  2026-12-19; `PROOF-sc_wifi_scan_done-list.md` §3).
+- The Wi-Fi task that `ieee80211_ioctl` tests for is `ppTask` (traced in review 39):
+  `ic_create_wifi_task` calls `pp_create_task`, whose task entry is `ppTask`;
+  `ieee80211_ioctl_init` stores `ic_get_pp_hdl()` into `s_wifi_task_hdl`; `ic_get_pp_hdl()` is
+  `ppGetTaskHdl`, which returns `pp_task_hdl`.
 - No interrupt handler touches smartconfig state: none of the roots above is an ISR.
+- The verdict does not depend on the OBSS-scan timer ruling (`PROOF-sc_wifi_scan_done-list.md`
+  §3): `sc_wifi_scan_done`, `sc_system_init_done` and the `_local` timer and restart bodies reach no
+  `g_config_data` user through direct calls (review 39).
 
 ## 4. Regenerating
 

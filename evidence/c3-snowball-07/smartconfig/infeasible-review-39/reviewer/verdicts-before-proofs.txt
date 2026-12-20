@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Independent verdicts written BEFORE reading proofs/…/PROOF-*.md  (reviewer, review 39, 2026-12-19)
+Archive: libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf
+Member: sc_esptouch_v2.o, section .text.sc_recv_completed (offsets section-relative)
+
+0x92  beqz a0,.L318 after sc_decode_data.part.0(s2,1,sp+40,0)  -- taken arm (decode failure)
+  VERDICT: APPROVE (infeasible)
+  - .LANCHOR0 == .bss.g_config_data (sym idx 5, sec 70); g_config_data is a 4-byte pointer to a
+    2824-byte (0xb08) zeroed heap table allocated only in TOUCH_v2_init_glob, freed+NULLed only in
+    TOUCH_v2_free_glob.
+  - part.0 with a1=1,a3=0 loops a5=1..8 and returns 0 only if byte P+1248*s2+4*a5+42 == 0, i.e.
+    offsets 46,50,...,74 -- exactly the 8 bytes the 0x56 loop required nonzero (same s2, mod-2^32
+    arithmetic identical: 4*(312*s2+a5) == 1248*s2+4*a5). No other return-0 exit; the a3!=0 arm
+    is dead with a3=0. Decoder stores only to the stack buffer (a2+1..a2+6), never the table.
+    No instruction between 0x56 and 0x8a stores; no call in between.
+  - Anchor-aware users (own scan scripts/users.py + anchorrefs.py agree, 19 functions):
+    v2.o: sc_decode_data.part.0, sc_set_state, sc_start_frame, sc_get_encode_len, sc_recv_completed,
+          TOUCH_v2_init_glob, TOUCH_v2_free_glob, sc_get_ssid_passwd, sc_restart_switch_channel
+    broadcast.o: sc_is_sync_frame, sc_get_data_score, sc_try_to_sync_pos, sc_try_to_replace_same_pos,
+          sc_recv_callback_broadcast
+    ht40.o: ht40_scanning_sync_frame, sc_ht40_get_qos_auth_group_info, sc_recv_callback_ht40_ctrl
+    ieee80211.o: sc_cmp_bssid_crc     sniffer.o: esp_smartconfig_get_rvd_data
+    No data-section (R_RISCV_32) escapes of the symbol/aliases; no other pinned archive and no
+    ESP-IDF source references g_config_data. Outside v2.o every reference is lui+lw (56 lw), so
+    the pointer itself is written only by TOUCH_v2_init/free_glob.
+  - Task roots: rx chain sc_PackCallback -> {sc_pack_handle|TOUCH_Deal_with..} -> sc_sniffer_cb ->
+    sc_recv_callback -> sc_recv_callback_broadcast -> {sc_recv_completed, writers}: ppTask (premise).
+    TOUCH_v2_init/free_glob <- esp_smartconfig_start/stop_local <- esp_smartconfig_internal_start/stop
+    -> esp_wifi_ipc_internal -> ieee80211_ioctl (pp_post or direct when current_task_is_wifi_task).
+    Checked independently that "Wi-Fi task" == ppTask: ic_create_wifi_task -> pp_create_task
+    (entry ppTask), ieee80211_ioctl_init stores ic_get_pp_hdl() into s_wifi_task_hdl.
+    sc_recv_callback_ht40_ctrl (+ its two ht40 callees) has no reference anywhere (dead).
+    esp_smartconfig_get_rvd_data: app task, loads only (memcpy dest and sb are the user buffer).
+    So every writer of the pointer or the table runs on the same task as sc_recv_completed, and
+    the only cross-task user is a reader. Preemption of ppTask between 0x56 and the decoder cannot
+    change the bytes.
+  - Caveat (not affecting verdict): held (private); see coordinator.
+
+0x472  bgeu a6,a4,.L118  (first header path) -- taken arm
+  VERDICT: APPROVE (infeasible, pure value argument, holds for all header bytes)
+  a6=1 (0x280), a5=band=(b4>>1)&3 (0x2b2/0x2b4). .L117 reached only from 0x2ba (band!=1), .L119
+  only from 0x460 (band!=2), no fall-through into either (preceded by j), no jr in function.
+  At .L119 band in {0,3}: a4=zext.b(band-1) in {255,2}; 1>=a4 false. Taken arm needs band in {1,2}.
+  Fall-through arm feasible (band 0 -> 0x47c taken to .L122; band 3 -> 0x480 log, return 0).
+0x9b8  bgeu a6,a4,.L138  (second header path) -- taken arm
+  VERDICT: APPROVE (infeasible), same argument: a6=1 (0x880), band at 0x8b4, .L137 only from 0x8ba,
+  .L139 only from 0x9a6, a4 in {255,2}.
+  Exhaustive simulation (scripts/hdrsim.py, interprets objdump text, all 256 b4 x sampled b0..b2):
+  taken arm never seen at either site; fall-through seen for bands 0 and 3.
+
+Controls
+  C1 planted anchor-only write: control/planted.S merged (ld -r) in front of sc_esptouch_v2.o so the
+     local .LPLANT aliases .bss.g_config_data+0; global esp_smartconfig_planted_poke does
+     lui/addi .LPLANT; lw; mul/add computed; sb zero,46(a4). users.py flags it (via .LPLANT,
+     root NO-CALLER = app/public entry, store-through-table@14); anchorrefs.py also lists it.
+  C2 mutated header/constant: li a6,2 | addi a4,a5,-3 | guard bne a5,a6 (lets band 2 into .L119)
+     each make the taken arm feasible at 0x472 and 0x9b8 (control/hdr-mutations.txt);
+     widening the mask to 7 does not (still infeasible) -- recorded as such.
