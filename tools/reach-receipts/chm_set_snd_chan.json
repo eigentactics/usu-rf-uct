@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "chm_set_snd_chan",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "wl_chm.o",
+  "section": ".text.chm_set_snd_chan",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "8fd7680dfdde92737dab1c8814048a1b784c32706895d603ad4a60e3c8736973",
+   "caller": "ieee80211_update_channel",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/oc-jtag-20261219T141517",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/oc-jtag-20261219T141517/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "fe81bc9f2b5c4aa74fc0522b9c926a72181fadff82185e94e226ea600339068b",
+   "caller": "ieee80211_update_channel",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/tw1-20261219T121447",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/tw1-20261219T121447/coverage.json"
+  }
+ ],
+ "observations_total": 2
+}

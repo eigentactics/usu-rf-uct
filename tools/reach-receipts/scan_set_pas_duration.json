@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "scan_set_pas_duration",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_scan.o",
+  "section": ".text.scan_set_pas_duration",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "c8fc140ff30fe1540287eb49911123ab472a37cc13f4a87d5c8109b53ff10232",
+   "caller": "cnx_sta_connect_cmd",
+   "site": null,
+   "workload": "c3-snowball-08/meshscen-b-20261218T183611",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-08/meshscen-b-20261218T183611/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "3a04b8dfe9cdd1b312d6eefcf14fd1cd6d014a148bce93946ab36382f805b8ba",
+   "caller": "cnx_sta_connect_cmd",
+   "site": null,
+   "workload": "c3-snowball-08/meshscen-f-20261218T213252",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-08/meshscen-f-20261218T213252/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "8d462a338425200b42b09912cce4745902fcaa4798b7cca6831962332c843e86",
+   "caller": "cnx_sta_connect_cmd",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/meshg-gnorm-20261219T233130",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/meshg-gnorm-20261219T233130/coverage.json"
+  }
+ ],
+ "observations_total": 3
+}

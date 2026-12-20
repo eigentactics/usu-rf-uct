@@ -68,9 +68,11 @@ class Promote(unittest.TestCase):
         self.assertEqual(self.run_promote(found), [])
         self.assertEqual(self.ledger["entries"]["foo"]["coverage"], "candidate")
 
-    def test_libnet80211_is_fenced(self):
-        with self.assertRaises(SystemExit):
-            self.run_promote({"net": [obs(self.mine)]}, archives=("libnet80211.a",))
+    def test_no_archive_is_fenced(self):
+        # The libnet80211 fence (2026-12-06, Rust lane) was lifted on 2026-12-20 (coordinator ruling):
+        # promote() now accepts libnet80211.a like any other archive.
+        self.assertEqual(rr.PROMOTE_FENCED, set())
+        self.assertIsInstance(self.run_promote({"net": [obs(self.mine)]}, archives=("libnet80211.a",)), list)
         self.assertEqual(self.run_promote({"net": [obs(self.mine)]}), [])
 
 

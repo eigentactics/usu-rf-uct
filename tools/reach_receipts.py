@@ -581,8 +581,10 @@ def demote(entry, candidate_class, reason, today=None, evidence=CLASSIFICATION_R
     entry.pop("reach_receipt", None)
 
 
-# Archives whose entries promote() never changes: libnet80211 belongs to the Rust lane's fence.
-PROMOTE_FENCED = {"libnet80211.a"}
+# Archives whose entries promote() never changes. Empty since 2026-12-20 (coordinator ruling): the
+# libnet80211 fence of 2026-12-06 dated from the Rust lane's ownership; since 2026-12-17 the snowball is
+# C3 C only, and libnet80211's C reach receipts are ordinary C-ledger evidence.
+PROMOTE_FENCED = set()
 
 
 def promote(ledger, found, fixture, archives, today, label, receipts=RECEIPTS):
