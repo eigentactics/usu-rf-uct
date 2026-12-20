@@ -84,9 +84,11 @@ The 4 sites of `_mesh_find_root_competitor` that review 47 traced to the generic
 **Unknown callees (R-B, coordinator's check).**
 - 9,159 calls in 51 bodies fall back to "reads a0..a7". 8,009 of them are in `_mesh_roots_process_gone`, whose
   loop calls three image-local helpers.
-- The 74 distinct targets: 61 are image-local functions with no fixture record (bare addresses in the receipt);
-  13 are named fixture callees missing from `mesh_live_args.json` (`esp_wifi_disconnect`, `esp_wifi_connect`,
-  `esp_mesh_send_event_internal`, `sprintf`, `mesh_get_vnd_roots_len`, ...).
+- The targets, as (body, callee) pairs: 74, of which 61 are image-local functions with no fixture record (bare
+  addresses in the receipt) and 13 are named fixture callees missing from `mesh_live_args.json`. Those 13 pairs
+  are 7 distinct callees: `esp_wifi_connect`, `esp_wifi_disconnect`, `esp_mesh_send_event_internal`, `crc32_le`,
+  `sprintf`, `mesh_get_vnd_roots_len` and `pm_is_waked` (corrected; the first version of this package said 13
+  callees). Section 5 resolves them.
 - The fallback errs towards realizing (labelling).
 - Stack aggregates: 11. Realizations outside the body (a stub or load not trackable from the body): 27.
 
@@ -102,3 +104,45 @@ coordinator-approved regrade.
 - Return types: catalog types are generic for libmesh (R-B returns above).
 - Image-local callees have no live-argument records; extending `mesh_live_args.py` to them would shrink the
   fallback.
+
+## 5. Follow-up: live arguments and return use (coordinator, after R-A..R-H)
+
+**Two parser bugs in `mesh_live_args.py`, behind most named unknown callees:**
+- A function in a numbered section (`.wifislprxiram.2`: `pm_is_waked`) was named after the section number. The
+  table's 76 numeric keys were such functions. Functions are now named by their own label: 270 real names
+  added, the 76 numeric keys gone. 13 entries change because liveness now reaches the mis-named callees
+  (for example, `ieee80211_output` [] -> [0, 1, 2]).
+- A prologue saving a7 counted as variadic, which dropped `mesh_get_vnd_roots_len`. Variadic now comes from the
+  ESP-IDF/ROM header prototype where there is one. The fallback, used only without a header, is the RISC-V ABI
+  register save area (a5..a7 at frame-12/-8/-4). Only `wifi_log` is variadic, by the fallback (no header).
+  `esp_wifi_set_sta_key_internal` has 9 named parameters (`esp_wifi_driver.h`) and is not variadic.
+
+**Prototypes for callees defined outside the archives:**
+- `esp_wifi_connect` and `esp_wifi_disconnect`: (void), `esp_wifi.h`;
+- `esp_mesh_send_event_internal`: 3, `mesh_event.c`;
+- `crc32_le`: 3, ROM header.
+
+`sprintf` stays out of the table (it is variadic, and the table drives calleeargs recording); the Realizer
+counts it as a0..a7 without calling it unknown (`label_realize.VARIADIC_CALLEES`).
+
+**Return use (R-B; coordinator's criterion).** `mesh_ret_unused.json`, written by the same tool, lists the
+functions whose result no caller reads. A function is listed when all of these hold:
+- it has a direct call site in the pinned archives;
+- a0 is dead after every such call (tail calls pass the caller's own use on);
+- no non-call relocation takes its address;
+- its name appears in no ESP-IDF C source or header.
+
+803 functions qualify, 202 of them libmesh bodies (the catalog types only 5 libmesh bodies `void`). For a
+listed body, a0 at `ret` is not a use.
+
+**Regrade (all 560 libmesh bodies; main 738d82ea vs this branch; `regrade-compare-liveargs.json`):**
+- outcomes identical body by body (520 accepted, 40 infrastructure);
+- no calleeargs comparison count and no diagnostic changes;
+- labelled cases 2,246 -> 2,185 (61 unlabelled in 8 bodies, none newly labelled);
+- +25 two-way sites, none lost; one-way sites reached only by labelled cases 1,054 -> 1,027;
+- unknown-callee calls 9,159 -> 8,981, all to image-local helpers (no named callee left).
+
+**Tests** (`tools/test_mesh_live_args.py`):
+- facts with negative controls: numbered_section, abi_variadic, ret_unused (synthetic call graphs);
+- properties of the committed tables;
+- at tier 2, both tables regenerate byte-identical from the pinned archives.
