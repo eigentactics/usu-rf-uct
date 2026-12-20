@@ -1,0 +1,21 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "gover",
+ "image": {
+  "bin_sha256": "e7e69dae2808c129902884670d46798da4898ceea185698de118a2990e9a5a73",
+  "elf_sha256": "4a1dfe9477e2825f6f752003db8fe6ecc37259af054e3d4d58630737f3e01222",
+  "peer_bin_sha256": "7df17bfb3d11866c72e1fd685939a1a065d86c604493286009023b5837bb9972"
+ },
+ "conditions": "two C3 boards: the board under test as the non-root child, a second C3 running stock ESP-IDF (targets/esp32c3/wifi-peer, C3_PEER_MESH, C3_PEER_MESH_ROOT, C3_PEER_MESH_PS) as fixed root; channel 1, no channel switch; both nodes capped at 10 dBm and read back; per-round random mesh ID and mesh-AP password, nonexistent router SSID, no router joined; nothing foreign logged; both boards' images checked before and restored after (read-back hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ },
+ "override": {
+  "only": [
+   "pm_is_waked"
+  ],
+  "tables": "rom",
+  "note": "the override image's linked-C coverage is not shipped and gives no receipt"
+ }
+}

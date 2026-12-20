@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "gnorm",
+ "image": {
+  "bin_sha256": "8d462a338425200b42b09912cce4745902fcaa4798b7cca6831962332c843e86",
+  "elf_sha256": "59f57cb7e71a3742fe43292e42e1af3f6c9c4a9c39915fc95490c4e219e3a251",
+  "peer_bin_sha256": "65f7feecb828f7764d12c41b863a587a5f9cb02f5d937c54b7b3eabe8c5df2a1"
+ },
+ "conditions": "two C3 boards: the board under test as the non-root child, a second C3 running stock ESP-IDF (targets/esp32c3/wifi-peer, C3_PEER_MESH, C3_PEER_MESH_ROOT, C3_PEER_MESH_PS) as fixed root; channel 1, no channel switch; both nodes capped at 10 dBm and read back; per-round random mesh ID and mesh-AP password, nonexistent router SSID, no router joined; nothing foreign logged; both boards' images checked before and restored after (read-back hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
