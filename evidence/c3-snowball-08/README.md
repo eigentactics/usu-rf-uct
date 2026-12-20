@@ -1300,3 +1300,22 @@ The regrade of all 560 libmesh bodies:
 The 2 lowerings are applied; `esp_mesh_flush_scan_result` goes strong → partial. The 79 raises are held for
 approval. The package is `screen-dyn/review-package.md` (review 47), and the per-body detail is
 `screen-dyn/report.json`.
+
+### Review 47: only code loads excuse a mismatch again (2026-12-20)
+
+Review 47 (screen-dyn) found that realization is sound in one direction: no unrealized condition hides an
+out-of-domain state (12,562 counterfactual substitutions, 0 differences). In the other direction it
+over-realizes:
+- a stub value that is delivered but then discarded counts;
+- an argument still live at any call or return counts.
+
+So a real C mutant was accepted. Mutant A deletes `esp_mesh_ap_list_clear()` from
+`mesh_nwk_process_nvs_settings`, and its 9 mismatches were excused.
+
+Until consumption-based realization (R-A), callee arity (R-B) and divergence-tied excuses (R-C) land:
+- `mismatch_fails` excuses only screen (iv)'s realized code loads;
+- realized stub, global and argument labels still drop branch outcomes, but excuse nothing.
+
+Mutants A and B (`candidate_monitor_timer_start` returning 0x5a5a instead of its tail call) are tier-2
+controls that must fail. Both now fail. The libmesh regrade is unchanged: 520 accepted, 40 failing, and 17
+excused mismatches in 8 bodies, all realized code loads.

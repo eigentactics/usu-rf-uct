@@ -247,5 +247,35 @@ class Integration(unittest.TestCase):
         self.assertIsNone(s.decide(ro))
 
 
+RATE = ROOT / "targets/esp32c3/baseline/main/rate_helpers"
+# Review 47's candidate mutants: real C bugs whose mismatches fall only on cases with over-realized labels.
+# They must FAIL (mismatch_fails excuses only realized code loads until R-A/R-B/R-C land).
+CANDIDATE_MUTANTS = [
+    ("A", "mesh_nwk_process_nvs_settings", "    esp_mesh_ap_list_clear(s_parent_root_children_list);\n", ""),
+    ("B", "candidate_monitor_timer_start", "        return mesh_disable_parent_switch_monitor(event, switched);\n",
+     "        return 0x5a5a;\n"),
+]
+
+
+@unittest.skipUnless(os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc")
+                     and (ROOT / "oracle/rv32/calleeargs_live.json").is_file()
+                     and all((ROOT / f"oracle/rv32/mesh_cases/{n}.json").is_file() for _, n, _, _ in CANDIDATE_MUTANTS),
+                     "needs ESP-IDF, the generated calleeargs tables and the searched libmesh pools")
+class CandidateMutantsFail(unittest.TestCase):
+    def test_each_mutant_fails(self):
+        for mid, name, find, repl in CANDIDATE_MUTANTS:
+            with self.subTest(mutant=mid):
+                src = (RATE / f"{name}.c").read_text()
+                self.assertEqual(src.count(find), 1)
+                with tempfile.TemporaryDirectory() as d:
+                    c = Path(d, f"{name}.c")
+                    c.write_text(src.replace(find, repl))
+                    r = Path(d, "r.json")
+                    subprocess.run(["python3", "-B", str(ROOT / "oracle/rv32/verify.py"), name, str(c), "--receipt", str(r)],
+                                   capture_output=True, text=True, timeout=900)
+                    outcome = __import__("json").loads(r.read_text())["outcome"]
+                self.assertNotEqual(outcome, "accepted", f"mutant {mid} accepted")
+
+
 if __name__ == "__main__":
     unittest.main()

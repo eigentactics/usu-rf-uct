@@ -6080,10 +6080,13 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         cond_reasons, cond_unrealized = retail.conditions_end()
         if cond_unrealized:
             receipt.setdefault("unrealized_conditions", []).append({"case": index, "conditions": cond_unrealized})
-        realized = (cond_reasons[0] if cond_reasons else None) or (
-            retail.image_loads.reason if retail.image_loads is not None else None)
-        if not beyond and realized:
-            beyond = realized
+        # Review 47: stub/global/argument realization over-realizes (a delivered value the body discards,
+        # an argument still live at a call or return), so until R-A/R-B/R-C land it only labels the case
+        # (its outcomes do not count) and excuses nothing. Only screen (iv)'s code load, realized by
+        # construction, excuses a mismatch (domain_label.mismatch_fails).
+        realized = retail.image_loads.reason if retail.image_loads is not None else None
+        if not beyond:
+            beyond = (cond_reasons[0] if cond_reasons else None) or realized
         if CASE_EDGES is not None:
             own = retail.edges
             for pc, targets in own.items():
