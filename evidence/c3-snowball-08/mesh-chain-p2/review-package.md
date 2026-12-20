@@ -4,6 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # libmesh chain harness P2: models for one independent review
 
+> Superseded in part: review 41 (`../infeasible-review-41/REVIEW.md`) rejected sections 3–5 and asked for
+> changes in 1 and 6. The corrected models are in `../mesh-chain-p3/review-package.md` section 2.
+
 Every model below is in `oracle/rv32/mesh_chain.py`, with its citation in the code. Chains stored later
 record the models they used (`mesh-chain-p1/model-dependent-chains.json`). For each model, the reviewer
 checks the cited code or document against the model and answers: does the model admit a state the real
