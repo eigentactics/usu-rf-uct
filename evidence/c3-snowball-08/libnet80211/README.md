@@ -459,3 +459,26 @@ which is below a WPA2 threshold. That attempt gives no receipts.
   address counts.
 
 README counts: libnet80211 whole 875 / candidate 347; total whole 2,789 / candidate 5,530.
+
+
+## Lifecycle/config group G, desk dispositions (2026-12-20)
+
+`dispositions.json` gains 16 entries (coordinator, 2026-12-20). Each entry's `gate` gives the lines.
+
+- **`adc2_wifi_acquire` and `adc2_wifi_release`: `superseded-by-esp-idf`.** libnet80211 defines them
+  weak. ESP-IDF's `esp_hw_support/adc_share_hw_ctrl.c` defines them strong, and a tier-2 build's link
+  map shows that object linked. On the board, rounds apih and apik entered the instrumented callers
+  `wifi_start_process` and `wifi_stop_process`, but never these instrumented bodies.
+- **`wifi_set_csi` and `wifi_csi_set_config`: `disabled-by-esp-idf`.** The public
+  `esp_wifi_set_csi(_config)` returns early unless `CONFIG_ESP_WIFI_CSI_ENABLED` is set (default n).
+- **The WAPI callbacks: `disabled-by-esp-idf`.** These are `ieee80211_register_wapi_cb`,
+  `ieee80211_unregister_wapi_cb` and `esp_wifi_sta_is_running_internal`. They are reached only from
+  the WAPI supplicant, which needs `CONFIG_ESP_WIFI_WAPI_PSK` (default n).
+- **The coexistence callbacks and their `*_process` bodies: 4, `disabled-by-esp-idf`.** ESP-IDF's
+  OS adapter registers them only under `CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE`. In
+  the default sdkconfig neither is set, because Bluetooth is off and the C3 has no 802.15.4. This
+  project's own sdkconfig enables Bluetooth, but that does not define the domain.
+- **Four A-MSDU TX helpers: `disabled-by-esp-idf`.** Their only caller, `ieee80211_encap_amsdu`,
+  returns at once unless `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` is set (default n).
+- **`ieee80211_amsdu_adjust_last_length`: `no-c3-caller`.** No caller exists in any archive. Its only
+  reference is the ESP32-C2 ROM linker script.
