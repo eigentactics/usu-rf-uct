@@ -18716,6 +18716,42 @@
         "reviewer": "infeasible-review-46",
         "reviewed": "2026-12-20"
       }
+    ],
+    "esp_wifi_mesh_tx": [
+      {
+        "site": "0x4c",
+        "argument": "Jump-table bound a5 = a0 - 0x3002 > 20 (bltu, a4 = 20). +0x44 is entered only from the taken edge of blt 0x3001 < a0 at +0x28 (the instruction before +0x44 is ret; the 21-entry table in .rodata.esp_wifi_mesh_tx never names .L828), after blt 0x3016 < a0 at +0x22 fell through, on the same a0 (ieee80211_output_do's return, whose only reaching definition is the call). So 0x3002 <= a0 <= 0x3016 and a5 is 0..20: the taken arm is never reached, for every 32-bit return value. Registers only; caller-independent.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-out/PROOF-esp_wifi_mesh_tx-0x4c.md; evidence/c3-snowball-08/libnet80211/strength-out/argchain-output.txt",
+        "review_notes": "Independent reviewer with its own reaching-definitions/predecessor checker (psABI at calls; positive controls on later symbol loads), not the author's argchain.py; cross-archive relocation census over every pinned C3 archive incl. both libble_mesh variants and libopenthread_br; C3 ROM ELFs rev0/rev3/rev101, esp_rom/esp32c3/ld and IDF sources checked. Approved.",
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-out (C3 snowball 08 libnet80211 fan-out)",
+        "reviewer": "infeasible-review-50",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "ieee80211_add_extcap": [
+      {
+        "site": "0x1a",
+        "argument": "a1 ni NULL arm. The body is not address-taken (only R_RISCV_CALL references), is not a C3 ROM symbol and is not named in ESP-IDF. Its four callers in ieee80211_output.o (alloc_proberesp, assoc_req_construct, assoc_resp_construct, beacon_construct) pass a copy (mv, psABI-preserved s-register) of an entry argument that a dominating beqz in the caller found non-zero; for beacon_construct the guard is in beacon_alloc, its only caller, at +0x22. The NULL arm of each guard is wifi_log then j . with no other exit. alloc_proberesp, assoc_resp_construct and beacon_construct are weak: ESP-IDF's wifi_init.c stubs (only under !CONFIG_ESP_WIFI_SOFTAP_SUPPORT, not the default) only shrink the caller set, and an application strong definition of any of them is a new caller outside the domain. Registers only; no memory claim.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-out/PROOF-ni-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-out/argchain-output.txt",
+        "review_notes": "Independent reviewer with its own reaching-definitions/predecessor checker (psABI at calls; positive controls on later symbol loads), not the author's argchain.py; cross-archive relocation census over every pinned C3 archive incl. both libble_mesh variants and libopenthread_br; C3 ROM ELFs rev0/rev3/rev101, esp_rom/esp32c3/ld and IDF sources checked. Approved.",
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-out (C3 snowball 08 libnet80211 fan-out)",
+        "reviewer": "infeasible-review-50",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "ieee80211_getcapinfo": [
+      {
+        "site": "0x0",
+        "argument": "a0 ni NULL arm. The body is not address-taken (only R_RISCV_CALL references), is not a C3 ROM symbol and is not named in ESP-IDF. Its four callers in ieee80211_output.o (alloc_proberesp, assoc_req_construct, assoc_resp_construct, beacon_construct) pass a copy (mv, psABI-preserved s-register) of an entry argument that a dominating beqz in the caller found non-zero; for beacon_construct the guard is in beacon_alloc, its only caller, at +0x22. The NULL arm of each guard is wifi_log then j . with no other exit. alloc_proberesp, assoc_resp_construct and beacon_construct are weak: ESP-IDF's wifi_init.c stubs (only under !CONFIG_ESP_WIFI_SOFTAP_SUPPORT, not the default) only shrink the caller set, and an application strong definition of any of them is a new caller outside the domain. Registers only; no memory claim. Covers +0x0 only; +0x4 (ni->vap NULL) stays one-way.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-out/PROOF-ni-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-out/argchain-output.txt",
+        "review_notes": "Independent reviewer with its own reaching-definitions/predecessor checker (psABI at calls; positive controls on later symbol loads), not the author's argchain.py; cross-archive relocation census over every pinned C3 archive incl. both libble_mesh variants and libopenthread_br; C3 ROM ELFs rev0/rev3/rev101, esp_rom/esp32c3/ld and IDF sources checked. Approved.",
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-out (C3 snowball 08 libnet80211 fan-out)",
+        "reviewer": "infeasible-review-50",
+        "reviewed": "2026-12-20"
+      }
     ]
   }
 }
