@@ -2,7 +2,7 @@
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "archive": "libnet80211.a",
  "date": "2026-12-20",
- "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined); coordinator 2026-12-20: GCMP and SMS4 (WAPI) cipher bodies take disabled-by-esp-idf once the runtime gate is confirmed (CONFIG_ESP_WIFI_GCMP_SUPPORT, CONFIG_ESP_WIFI_WAPI_PSK, both default n); coordinator 2026-12-20 (G): adc2 superseded-by-esp-idf after a link-map check; CSI, WAPI callbacks, coex callbacks (default sdkconfig: no BT, so no coexistence) and AMSDU-TX helpers disabled-by-esp-idf",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined); coordinator 2026-12-20: GCMP and SMS4 (WAPI) cipher bodies take disabled-by-esp-idf once the runtime gate is confirmed (CONFIG_ESP_WIFI_GCMP_SUPPORT, CONFIG_ESP_WIFI_WAPI_PSK, both default n); coordinator 2026-12-20 (G): adc2 superseded-by-esp-idf after a link-map check; CSI, WAPI callbacks, coex callbacks (default sdkconfig: no BT, so no coexistence) and AMSDU-TX helpers disabled-by-esp-idf; coordinator 2026-12-20 (desk A2 re-audit): disabled-by-esp-idf stands only where every caller is ESP-IDF source compiled out by a non-default Kconfig, or code absent from the image; gates on public wifi_init_config_t fields (FTM feature_caps bits, csi_enable, amsdu_tx_enable) are in domain (ruling of 2026-12-18), so those dispositions are withdrawn (`withdrawn`)",
  "dispositions": {
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
   "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1; or (coordinator 2026-12-20) every ESP-IDF caller is compiled only under a non-default Kconfig option and no archive calls it",
@@ -1303,341 +1303,6 @@
    "gate": "Declared only in a private header (components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:349), which is not public API (standing ruling); no ESP-IDF source calls it, and no relocation from any section of any pinned C3 archive names it (tools/caller_census.py).",
    "rom": false
   },
-  "ftm_add_resp_session": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_create_responder_session"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_create_responder_session": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_send_initial_resp"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_free_resp_session": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_record_t1t4_cb",
-    "ftm_responder_on_peer_leave",
-    "ftm_set_t1t4_cb",
-    "ieee80211_ftm_sess_timeout_process",
-    "public_recv_action_ftm_req"
-   ],
-   "roots": [
-    "esp_mesh_deinit",
-    "esp_mesh_start",
-    "esp_wifi_ap_deauth_internal",
-    "esp_wifi_init_internal",
-    "g_timer_info"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_get_resp_session_by_cookie": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_add_resp_session",
-    "ieee80211_ftm_sess_timeout_process",
-    "ieee80211_tx_ftm_msmt_process"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_initiator_offchan_negotiate_sess": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "roc_op_start"
-   ],
-   "roots": [
-    "esp_mesh_deinit",
-    "esp_mesh_init",
-    "esp_mesh_look_for_network",
-    "esp_mesh_print_route_table",
-    "esp_mesh_set_config",
-    "esp_mesh_set_ie",
-    "esp_mesh_set_parent",
-    "esp_mesh_set_self_organized",
-    "esp_mesh_set_type",
-    "esp_mesh_start",
-    "esp_now_remain_on_channel",
-    "esp_wifi_ap_deauth_internal",
-    "esp_wifi_disconnect_internal",
-    "esp_wifi_ftm_end_session",
-    "esp_wifi_ftm_initiate_session",
-    "esp_wifi_init_internal",
-    "esp_wifi_internal_issue_disconnect",
-    "esp_wifi_internal_wapi_init",
-    "esp_wifi_remain_on_channel",
-    "esp_wifi_restart",
-    "esp_wifi_restore",
-    "esp_wifi_send_mgmt_frm_internal",
-    "esp_wifi_set_band_mode",
-    "esp_wifi_set_bandwidth",
-    "esp_wifi_set_bandwidths",
-    "esp_wifi_set_country_code",
-    "esp_wifi_set_mac",
-    "esp_wifi_set_protocol",
-    "esp_wifi_set_protocols",
-    "esp_wifi_sta_connect_internal",
-    "esp_wifi_start",
-    "g_timer_info",
-    "mesh_timer_info",
-    "wifi_set_phy_2nd_chan_process"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
-   "rom": false
-  },
-  "ftm_request_timeout": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_initiator_negotiate_session",
-    "ftm_initiator_process_resp",
-    "ieee80211_send_ftmr_process",
-    "public_recv_action_ftm_resp"
-   ],
-   "roots": [
-    "esp_mesh_deinit",
-    "esp_mesh_init",
-    "esp_mesh_look_for_network",
-    "esp_mesh_print_route_table",
-    "esp_mesh_set_config",
-    "esp_mesh_set_ie",
-    "esp_mesh_set_parent",
-    "esp_mesh_set_self_organized",
-    "esp_mesh_set_type",
-    "esp_mesh_start",
-    "esp_now_remain_on_channel",
-    "esp_wifi_ap_deauth_internal",
-    "esp_wifi_disconnect_internal",
-    "esp_wifi_ftm_end_session",
-    "esp_wifi_ftm_initiate_session",
-    "esp_wifi_init_internal",
-    "esp_wifi_internal_issue_disconnect",
-    "esp_wifi_internal_wapi_init",
-    "esp_wifi_remain_on_channel",
-    "esp_wifi_restart",
-    "esp_wifi_restore",
-    "esp_wifi_send_mgmt_frm_internal",
-    "esp_wifi_set_band_mode",
-    "esp_wifi_set_bandwidth",
-    "esp_wifi_set_bandwidths",
-    "esp_wifi_set_country_code",
-    "esp_wifi_set_mac",
-    "esp_wifi_set_protocol",
-    "esp_wifi_set_protocols",
-    "esp_wifi_sta_connect_internal",
-    "esp_wifi_start",
-    "g_timer_info",
-    "mesh_timer_info",
-    "wifi_set_phy_2nd_chan_process"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
-   "rom": false
-  },
-  "ftm_resp_allocate_para": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_create_responder_session"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_resp_get_burst_inst_delay": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "public_send_action_ftm_resp"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_resp_get_burst_slot": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_resp_allocate_para"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_send_initial_resp": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "public_recv_action_ftm_req"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_send_msmt_pkt": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_send_initial_resp",
-    "ieee80211_tx_ftm_msmt_process",
-    "public_recv_action_ftm_req"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ftm_session_timeout": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ftm_send_initial_resp",
-    "public_recv_action_ftm_req"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ieee80211_ftm_req_timeout_process": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ieee80211_ftm_req_timeout"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
-   "rom": false
-  },
-  "ieee80211_ftm_sess_timeout_process": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ieee80211_ftm_sess_timeout"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ieee80211_tx_ftm_msmt_process": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ieee80211_tx_ftm_msmt"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "public_send_action_ftm_resp": {
-   "member": "ieee80211_ftm.o",
-   "census_callers": [
-    "ieee80211_ftm_attach"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ieee80211_ftm_req_timeout": {
-   "member": "ieee80211_timer.o",
-   "census_callers": [
-    "ieee80211_register_ftm_timer"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
-   "rom": false
-  },
-  "ieee80211_ftm_sess_timeout": {
-   "member": "ieee80211_timer.o",
-   "census_callers": [
-    "ieee80211_register_ftm_timer"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "ieee80211_tx_ftm_msmt": {
-   "member": "ieee80211_timer.o",
-   "census_callers": [
-    "ieee80211_register_ftm_timer"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
-  "cnx_is_any_node_connected": {
-   "member": "wl_cnx.o",
-   "census_callers": [
-    "ftm_get_phy_comp"
-   ],
-   "roots": [
-    "esp_wifi_ftm_initiate_session",
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "reached only through `ftm_get_phy_comp`, which only FTM session setup calls (`ftm_create_responder_session`, `ftm_initiator_start_session`, `ftm_initiator_process_resp`), behind `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n), or `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n).",
-   "rom": false
-  },
-  "cnx_is_any_node_connecting": {
-   "member": "wl_cnx.o",
-   "census_callers": [
-    "ftm_send_initial_resp"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it.",
-   "rom": false
-  },
   "esp_wifi_sta_disable_sae_pk_internal": {
    "member": "ieee80211_supplicant.o",
    "census_callers": [],
@@ -1732,30 +1397,6 @@
    "gate": "libnet80211 defines it weak (nm: W, ieee80211_ioctl.o); ESP-IDF's components/esp_hw_support/adc_share_hw_ctrl.c (built for SOC_ADC_SUPPORTED, which the C3 has) defines it strong, and every C3 Wi-Fi image links that object (link map of a tier-2 build, 2026-12-20: the linked adc2_wifi_release is in libesp_hw_support.a(adc_share_hw_ctrl.c.obj), pulled in by sar_tsens_ctrl.c.obj for adc_apb_periph_claim), so the libnet80211 body is never in a C3 image built with ESP-IDF. Board check: rounds apih and apik entered the instrumented caller wifi_stop_process but never this instrumented body.",
    "rom": false
   },
-  "wifi_set_csi": {
-   "member": "ieee80211_ioctl.o",
-   "census_callers": [
-    "esp_wifi_set_csi"
-   ],
-   "roots": [
-    "esp_wifi_set_csi"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "its only caller is the public `esp_wifi_set_csi`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
-   "rom": false
-  },
-  "wifi_csi_set_config": {
-   "member": "ieee80211_ioctl.o",
-   "census_callers": [
-    "esp_wifi_set_csi_config"
-   ],
-   "roots": [
-    "esp_wifi_set_csi_config"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "its only caller is the public `esp_wifi_set_csi_config`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
-   "rom": false
-  },
   "ieee80211_register_wapi_cb": {
    "member": "ieee80211_supplicant.o",
    "census_callers": [
@@ -1840,54 +1481,6 @@
    ],
    "disposition": "disabled-by-esp-idf",
    "gate": "its only caller is `esp_wifi_internal_on_coex_schm_phase`, `disabled-by-esp-idf` here: `ic_init` registers that callback through the OS adapter's `_coex_register_start_cb`/`_coex_schm_register_cb`; components/esp_wifi/esp32c3/esp_adapter.c:510-535 forwards those to the coexistence module only under `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE` and otherwise returns 0 without registering. In ESP-IDF's default sdkconfig neither is set: `CONFIG_ESP_COEX_SW_COEXIST_ENABLE` (old name CONFIG_SW_COEXIST_ENABLE) depends on Wi-Fi with `CONFIG_BT_ENABLED` or `CONFIG_IEEE802154_ENABLED` (BT default n; no 802.15.4 on the C3), and `CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE` defaults to n; no Wi-Fi-only path calls it (census: no other caller).",
-   "rom": false
-  },
-  "ieee80211_amsdu_adjust_head": {
-   "member": "ieee80211_output.o",
-   "census_callers": [
-    "ieee80211_encap_amsdu"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
-   "rom": false
-  },
-  "ieee80211_amsdu_length_check": {
-   "member": "ieee80211_output.o",
-   "census_callers": [
-    "ieee80211_encap_amsdu"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
-   "rom": false
-  },
-  "ieee80211_amsdu_send_check": {
-   "member": "ieee80211_output.o",
-   "census_callers": [
-    "ieee80211_encap_amsdu"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
-   "rom": false
-  },
-  "ieee80211_amsdu_encap_check": {
-   "member": "ieee80211_output.o",
-   "census_callers": [
-    "ieee80211_encap_amsdu"
-   ],
-   "roots": [
-    "esp_wifi_init_internal"
-   ],
-   "disposition": "disabled-by-esp-idf",
-   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
    "rom": false
   },
   "ieee80211_amsdu_adjust_last_length": {
@@ -2029,6 +1622,197 @@
    "disposition": "disabled-by-esp-idf",
    "gate": "transitive: its only caller is `esp_wifi_sta_get_bss_channel_internal`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
    "rom": false
+  }
+ },
+ "withdrawn": {
+  "cnx_is_any_node_connected": {
+   "member": "wl_cnx.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "reached only through `ftm_get_phy_comp`, which only FTM session setup calls (`ftm_create_responder_session`, `ftm_initiator_start_session`, `ftm_initiator_process_resp`), behind `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n), or `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n)."
+  },
+  "cnx_is_any_node_connecting": {
+   "member": "wl_cnx.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_add_resp_session": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_create_responder_session": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_free_resp_session": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_get_resp_session_by_cookie": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_initiator_offchan_negotiate_sess": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n)."
+  },
+  "ftm_request_timeout": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n)."
+  },
+  "ftm_resp_allocate_para": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_resp_get_burst_inst_delay": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_resp_get_burst_slot": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_send_initial_resp": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_send_msmt_pkt": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ftm_session_timeout": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ieee80211_amsdu_adjust_head": {
+   "member": "ieee80211_output.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "amsdu",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is amsdu_tx_enable of wifi_init_config_t (config +100, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+76, which ieee80211_encap_amsdu tests at +0x8); esp_wifi_init only warns about it under CONFIG_SPIRAM_IGNORE_NOTFOUND and rejects nothing. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n)."
+  },
+  "ieee80211_amsdu_encap_check": {
+   "member": "ieee80211_output.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "amsdu",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is amsdu_tx_enable of wifi_init_config_t (config +100, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+76, which ieee80211_encap_amsdu tests at +0x8); esp_wifi_init only warns about it under CONFIG_SPIRAM_IGNORE_NOTFOUND and rejects nothing. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n)."
+  },
+  "ieee80211_amsdu_length_check": {
+   "member": "ieee80211_output.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "amsdu",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is amsdu_tx_enable of wifi_init_config_t (config +100, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+76, which ieee80211_encap_amsdu tests at +0x8); esp_wifi_init only warns about it under CONFIG_SPIRAM_IGNORE_NOTFOUND and rejects nothing. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n)."
+  },
+  "ieee80211_amsdu_send_check": {
+   "member": "ieee80211_output.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "amsdu",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is amsdu_tx_enable of wifi_init_config_t (config +100, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+76, which ieee80211_encap_amsdu tests at +0x8); esp_wifi_init only warns about it under CONFIG_SPIRAM_IGNORE_NOTFOUND and rejects nothing. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n)."
+  },
+  "ieee80211_ftm_req_timeout": {
+   "member": "ieee80211_timer.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n)."
+  },
+  "ieee80211_ftm_req_timeout_process": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM initiator path: reached only from an initiator session (the FTM remain-on-channel trigger, request timer), which only `esp_wifi_ftm_initiate_session` starts, behind `ftm_is_initiator_supported()` (checked by `esp_wifi_ftm_initiate_session`), which is true only with the FTM initiator feature_caps bit; components/esp_wifi/include/esp_wifi.h:236-239 sets it (`WIFI_FTM_INITIATOR`) only under `CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n)."
+  },
+  "ieee80211_ftm_sess_timeout": {
+   "member": "ieee80211_timer.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ieee80211_ftm_sess_timeout_process": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ieee80211_tx_ftm_msmt": {
+   "member": "ieee80211_timer.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "ieee80211_tx_ftm_msmt_process": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "public_send_action_ftm_resp": {
+   "member": "ieee80211_ftm.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "ftm",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is a feature_caps bit of wifi_init_config_t (WIFI_FTM_RESPONDER 1<<3 read by ftm_is_responder_supported at g_wifi_menuconfig+64 bit 3; WIFI_FTM_INITIATOR 1<<2 read by ftm_is_initiator_supported, bit 2); wifi_menuconfig_init copies feature_caps (config +128) to g_wifi_menuconfig+64 unmasked, and neither esp_wifi_init (components/esp_wifi/src/wifi_init.c; the only FTM edit is a C6 rev<=1 mask under CONFIG_ESP_WIFI_FTM_ENABLE) nor wifi_menuconfig_init rejects it. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "FTM responder path: reached only below `public_recv_action_ftm_req`, which returns at once unless `ftm_is_responder_supported()`, which is true only with `WIFI_MENUCONFIG_FTM_RESPONDER` in the init config's feature_caps; components/esp_wifi/include/esp_wifi.h:242-245 sets that bit (`WIFI_FTM_RESPONDER`) only under `CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT`, which depends on `CONFIG_ESP_WIFI_FTM_ENABLE` (default n); responder sessions exist only after that point, so no session lookup, timer or measurement frame happens without it."
+  },
+  "wifi_csi_set_config": {
+   "member": "ieee80211_ioctl.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "csi",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is csi_enable of wifi_init_config_t (config +88, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+24, which esp_wifi_set_csi and esp_wifi_set_csi_config test); neither esp_wifi_init nor wifi_menuconfig_init rejects a non-zero value. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "its only caller is the public `esp_wifi_set_csi_config`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n)."
+  },
+  "wifi_set_csi": {
+   "member": "ieee80211_ioctl.o",
+   "withdrawn_disposition": "disabled-by-esp-idf",
+   "group": "csi",
+   "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is csi_enable of wifi_init_config_t (config +88, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+24, which esp_wifi_set_csi and esp_wifi_set_csi_config test); neither esp_wifi_init nor wifi_menuconfig_init rejects a non-zero value. The arms are in domain; the body is a board candidate (README, desk A2).",
+   "previous_gate": "its only caller is the public `esp_wifi_set_csi`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n)."
   }
  }
 }
