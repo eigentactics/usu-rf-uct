@@ -1,0 +1,2073 @@
+{
+"about": "libmesh stub result sets (tools/mesh_stub_returns.py from tools/stub_retsets.py): exact sets only",
+"exact": {
+"_mesh_check_roots_gone": [
+0,
+1,
+2,
+3
+],
+"_mesh_check_window_close_expire": [
+0,
+4294967295
+],
+"_mesh_check_window_open_expire": [
+0,
+258
+],
+"_mesh_remove_gone": [
+0
+],
+"_mesh_reset_window_open_time": [
+0,
+4294967295
+],
+"_mesh_roots_process_announce": [
+0
+],
+"_mesh_roots_process_conflict_table": [
+0
+],
+"_mesh_roots_process_gone": [
+0
+],
+"_mesh_roots_process_stop": [
+0,
+258
+],
+"_mesh_roots_process_yield": [
+0
+],
+"_mesh_timer_process_announce": [
+0,
+4294967295
+],
+"_mesh_timer_process_conflict_root": [
+0
+],
+"_mesh_timer_process_fixed": [
+0,
+258,
+4294967295
+],
+"_mesh_timer_process_gone": [
+0,
+258,
+4294967295
+],
+"_mesh_timer_process_yield": [
+0,
+258
+],
+"chm_check_channel_is_valid": [
+0,
+1
+],
+"esp_mesh_add_conflict_root": [
+0,
+4294967295
+],
+"esp_mesh_ap_enqueue": [
+0,
+16392
+],
+"esp_mesh_ap_list_clear": [
+0,
+16392
+],
+"esp_mesh_ap_list_find_expire": [
+0,
+1
+],
+"esp_mesh_ap_list_update_invalid": [
+0
+],
+"esp_mesh_check_multi_redundant_ack": [
+0
+],
+"esp_mesh_check_nonassociated_children": [
+0
+],
+"esp_mesh_check_vnd_ie": [
+0,
+258,
+4294967295
+],
+"esp_mesh_clear_parent": [
+0,
+4294967295
+],
+"esp_mesh_clear_parent.part.0": [
+0,
+4294967295
+],
+"esp_mesh_clear_parent_candidate": [
+0
+],
+"esp_mesh_combine_multi_redundant_ack": [
+0
+],
+"esp_mesh_compute_votes": [
+0,
+4294967295
+],
+"esp_mesh_conn_deinit": [
+0,
+4294967295
+],
+"esp_mesh_conn_init": [
+0,
+4294967295
+],
+"esp_mesh_copy_mgmt_announce": [
+0,
+16392,
+4294967295
+],
+"esp_mesh_create_mbox": [
+0,
+16392,
+4294967295
+],
+"esp_mesh_decrypt_vnd_ie": [
+0,
+258,
+4294967295
+],
+"esp_mesh_delete_sub_children": [
+0
+],
+"esp_mesh_delivery_toDS": [
+0,
+16388,
+16392,
+16396,
+16397,
+16404,
+4294967295
+],
+"esp_mesh_delivery_toSelf": [
+0,
+16388,
+16392,
+16396,
+16397,
+16404,
+16405,
+4294967295
+],
+"esp_mesh_discard_context": [
+0,
+16392
+],
+"esp_mesh_encrypt_vnd_ie": [
+0,
+258,
+4294967295
+],
+"esp_mesh_flush_scan_result": [
+0
+],
+"esp_mesh_flush_tcpip_queue": [
+0
+],
+"esp_mesh_flush_upstream_packets": [
+0,
+16392
+],
+"esp_mesh_force_txupQ_pending": [
+0,
+16392
+],
+"esp_mesh_forward_check_active": [
+0
+],
+"esp_mesh_free_context": [
+0,
+16392
+],
+"esp_mesh_free_mbox": [
+0,
+16392
+],
+"esp_mesh_get_beacon_interval": [
+0,
+16392
+],
+"esp_mesh_get_conflict_root_state": [
+0,
+1,
+2,
+3
+],
+"esp_mesh_get_parent_bssid": [
+0,
+16392,
+16395
+],
+"esp_mesh_get_rssi_threshold": [
+0
+],
+"esp_mesh_get_rssi_threshold_internal": [
+0,
+258,
+12289,
+12290
+],
+"esp_mesh_ie_monitor": [
+0
+],
+"esp_mesh_ie_update_capacity": [
+0,
+16434
+],
+"esp_mesh_insert_child": [
+0,
+16392,
+4294967295
+],
+"esp_mesh_is_my_group": [
+0,
+1
+],
+"esp_mesh_is_my_ie_encrypted": [
+0,
+1
+],
+"esp_mesh_is_nwk_running": [
+0,
+1
+],
+"esp_mesh_is_same_router": [
+0,
+1,
+4294967295
+],
+"esp_mesh_is_switch_parent": [
+0,
+1
+],
+"esp_mesh_lookup_route": [
+0,
+16392,
+4294967295
+],
+"esp_mesh_map_change_beacon_interval": [
+0
+],
+"esp_mesh_match_self": [
+0,
+1
+],
+"esp_mesh_monitor_nonassociated_children": [
+0,
+16392,
+16434,
+4294967295
+],
+"esp_mesh_nvs_init": [
+0,
+4294967295
+],
+"esp_mesh_nwk_task_init": [
+0,
+16391,
+4294967295
+],
+"esp_mesh_operation_rxseqno": [
+0,
+16392
+],
+"esp_mesh_pack_multi_routing_table": [
+0,
+16391,
+16392
+],
+"esp_mesh_pack_rmv_announcement": [
+0,
+16391
+],
+"esp_mesh_parent_reselect": [
+0
+],
+"esp_mesh_parse_conflict_assoc_ie": [
+0,
+1,
+4294967295
+],
+"esp_mesh_parse_conflict_roots_ie": [
+0,
+4294967295
+],
+"esp_mesh_print_rxQ_waiting": [
+0,
+16388,
+16392
+],
+"esp_mesh_print_txQ_waiting": [
+0,
+16388
+],
+"esp_mesh_process_bcast": [
+0,
+16388,
+16392,
+16396,
+16397,
+16403,
+16404,
+16405,
+4294967295
+],
+"esp_mesh_process_mcast": [
+0,
+16388,
+16392,
+16396,
+16397,
+16399,
+16403,
+16404,
+16405,
+4294967295
+],
+"esp_mesh_process_options": [
+0,
+16388,
+16392,
+16396,
+16397,
+16404,
+16405,
+4294967295
+],
+"esp_mesh_process_ps_type": [
+0
+],
+"esp_mesh_process_redundant_subchildren": [
+0,
+16391,
+16392,
+16434,
+4294967295
+],
+"esp_mesh_process_txupQ_pending": [
+0,
+16388,
+16392,
+16404,
+4294967295
+],
+"esp_mesh_ps_duty_cycle_set_process": [
+0,
+1,
+258,
+16438,
+16439
+],
+"esp_mesh_push_to_ack_state_queue": [
+0,
+16392,
+16396
+],
+"esp_mesh_push_to_myself_queue": [
+0,
+16388,
+16392,
+16396,
+16397,
+16404
+],
+"esp_mesh_push_to_nwk_queue": [
+0,
+16392,
+16396
+],
+"esp_mesh_push_to_ps_tx_queue": [
+0
+],
+"esp_mesh_push_to_rx_queue": [
+0,
+16392,
+16396,
+16397
+],
+"esp_mesh_push_to_tcpip_queue": [
+0,
+16392,
+16396,
+16397,
+16404
+],
+"esp_mesh_push_to_tx_queue": [
+0,
+16388,
+16392,
+16396,
+16397,
+16404,
+4294967295
+],
+"esp_mesh_push_to_wnd_queue": [
+0,
+16392,
+16396
+],
+"esp_mesh_push_to_xmit_state_queue": [
+0,
+16392,
+16396
+],
+"esp_mesh_recv_release": [
+0
+],
+"esp_mesh_refresh_routing_table": [
+0,
+16391,
+16392,
+16434,
+4294967295
+],
+"esp_mesh_remove_child": [
+0,
+4294967295
+],
+"esp_mesh_remove_children": [
+0
+],
+"esp_mesh_remove_conflict_root": [
+0
+],
+"esp_mesh_remove_nonassociated_children": [
+0,
+16392,
+16434,
+4294967295
+],
+"esp_mesh_revote_root": [
+0
+],
+"esp_mesh_route_init": [
+0
+],
+"esp_mesh_rx_task_init": [
+0,
+16391,
+4294967295
+],
+"esp_mesh_scan_done": [
+0,
+16392
+],
+"esp_mesh_scan_done_get_channel": [
+0,
+16392
+],
+"esp_mesh_scan_done_vote": [
+0
+],
+"esp_mesh_send_block_event": [
+0,
+16388,
+16392,
+16396
+],
+"esp_mesh_send_block_init": [
+0,
+16391,
+4294967295
+],
+"esp_mesh_send_block_start": [
+0,
+16388,
+16392,
+4294967295
+],
+"esp_mesh_send_stop_vote": [
+0
+],
+"esp_mesh_set_ap_connections": [
+0,
+16392
+],
+"esp_mesh_set_ap_password": [
+0,
+16392
+],
+"esp_mesh_set_beacon_interval": [
+0
+],
+"esp_mesh_set_non_mesh_connections": [
+0,
+16392
+],
+"esp_mesh_set_parent_candidate": [
+0,
+258,
+12289,
+12290
+],
+"esp_mesh_set_parent_candidate_config": [
+0,
+16436
+],
+"esp_mesh_set_rssi_threshold": [
+0,
+258,
+12289,
+12290
+],
+"esp_mesh_set_rssi_threshold_internal": [
+0,
+258,
+12289,
+12290
+],
+"esp_mesh_sta_connect": [
+0
+],
+"esp_mesh_sta_disconnect": [
+0
+],
+"esp_mesh_stop": [
+0,
+16386,
+4294967295
+],
+"esp_mesh_sync_interface_tsf": [
+0
+],
+"esp_mesh_tx_task_init": [
+0,
+16391,
+16392,
+4294967295
+],
+"esp_mesh_tx_tid_flush": [
+0
+],
+"esp_mesh_txupQ_pending_clear_xonseq": [
+0
+],
+"esp_mesh_txupQ_pending_delete_child": [
+0,
+4294967295
+],
+"esp_mesh_txupQ_pending_get_xonseq": [
+0,
+4294967295
+],
+"esp_mesh_txupQ_pending_insert_child": [
+0,
+16392
+],
+"esp_wifi_get_beacon_interval": [
+0,
+258,
+12289,
+12290
+],
+"esp_wifi_get_mac": [
+0,
+258,
+12289,
+12292
+],
+"esp_wifi_get_mode": [
+0,
+258,
+12289
+],
+"esp_wifi_get_ps": [
+0,
+258,
+12289
+],
+"esp_wifi_scan_get_ap_num": [
+0,
+258,
+12289,
+12290
+],
+"esp_wifi_scan_get_cur_ap_info": [
+0,
+12289,
+12290,
+4294967295
+],
+"esp_wifi_scan_get_cur_ap_record": [
+0,
+12289,
+12290,
+4294967295
+],
+"esp_wifi_scan_sort_ap_records": [
+0,
+257
+],
+"esp_wifi_scan_sort_get_cur_ap_info": [
+0,
+258,
+12289,
+12290,
+4294967295
+],
+"esp_wifi_scan_sort_get_cur_ap_record": [
+0,
+258,
+12289,
+12290,
+4294967295
+],
+"esp_wifi_set_non_mesh_connections": [
+0
+],
+"esp_wifi_set_ps": [
+0,
+258,
+12289
+],
+"ieee80211_is_mesh_roots_fixed": [
+0,
+1
+],
+"ieee80211_is_mesh_roots_gone": [
+0,
+1
+],
+"ieee80211_is_mesh_roots_valid": [
+0,
+1
+],
+"ieee80211_is_mesh_roots_yield": [
+0,
+1
+],
+"ieee80211_mesh_quick_set": [
+0,
+258,
+4294967295
+],
+"ieee80211_public_action_send_mesh_awake": [
+0,
+4294967295
+],
+"ieee80211_sta_is_connected": [
+0,
+1
+],
+"ieee80211_vnd_mesh_roots_set": [
+0,
+258,
+4294967295
+],
+"is_esp_mesh_duty_signaling": [
+0,
+1
+],
+"is_mesh_child": [
+0,
+1
+],
+"is_mesh_last_parent": [
+0,
+1
+],
+"is_my_ie_encrypted": [
+0,
+1
+],
+"is_self_mac_greater": [
+0,
+1
+],
+"is_zero_addr": [
+0,
+1
+],
+"mesh_add_invalid_rc": [
+0,
+16392
+],
+"mesh_add_option": [
+0,
+16392,
+16401,
+4294967295
+],
+"mesh_adjust_passive_scan_time": [
+0
+],
+"mesh_check_last_rcandidate": [
+0
+],
+"mesh_check_tid_mbox_full": [
+0,
+16397,
+4294967295
+],
+"mesh_child_clr_ps_duty": [
+0
+],
+"mesh_child_set_ps_duty": [
+0
+],
+"mesh_coding_ie_key": [
+0,
+258
+],
+"mesh_construct_rmv_announcement": [
+0
+],
+"mesh_csa_set_bssid": [
+0
+],
+"mesh_fill_rmv_sub_child": [
+0
+],
+"mesh_find_root_competitor": [
+0,
+16392
+],
+"mesh_get_subnet_nodes_list": [
+0,
+16392
+],
+"mesh_get_subnet_nodes_num": [
+0,
+16392
+],
+"mesh_get_tx_pending": [
+0,
+16392
+],
+"mesh_ie_monitor_timeout_process": [
+0
+],
+"mesh_init_rcandidate": [
+0
+],
+"mesh_is_last_rc_existing": [
+1,
+2,
+3,
+4
+],
+"mesh_is_new_found_conflict_root": [
+0,
+1
+],
+"mesh_is_yield_root": [
+0,
+1
+],
+"mesh_look_for_network": [
+0
+],
+"mesh_node_process_cycle": [
+0
+],
+"mesh_node_process_disconnect": [
+0
+],
+"mesh_node_process_healing": [
+0,
+16392
+],
+"mesh_nwk_add_conflict_roots": [
+0,
+16392
+],
+"mesh_nwk_check_conflict_roots": [
+0,
+16392,
+16437
+],
+"mesh_nwk_check_layer": [
+0
+],
+"mesh_nwk_duty_check_allowed": [
+0,
+1,
+258,
+16438,
+16439
+],
+"mesh_nwk_duty_check_duration_expire": [
+0,
+1
+],
+"mesh_nwk_duty_clr_master_identity": [
+0
+],
+"mesh_nwk_duty_clr_remaining": [
+0
+],
+"mesh_nwk_duty_master_is_root": [
+0,
+1
+],
+"mesh_nwk_duty_post_event": [
+0
+],
+"mesh_nwk_duty_process_remaining": [
+0,
+1
+],
+"mesh_nwk_duty_set_master_identity": [
+0
+],
+"mesh_nwk_duty_set_remaining": [
+0
+],
+"mesh_nwk_manual_networking": [
+0
+],
+"mesh_nwk_process_allow_switch": [
+0
+],
+"mesh_nwk_process_child_event": [
+0,
+4294967295
+],
+"mesh_nwk_process_conflict_discnx": [
+0
+],
+"mesh_nwk_process_disconnected": [
+0
+],
+"mesh_nwk_process_ie_change": [
+0
+],
+"mesh_nwk_process_leaf": [
+0
+],
+"mesh_nwk_process_look_for_network": [
+0
+],
+"mesh_nwk_process_no_parent": [
+0
+],
+"mesh_nwk_process_rootless": [
+0
+],
+"mesh_nwk_process_scan_done": [
+0
+],
+"mesh_nwk_process_scan_request": [
+0
+],
+"mesh_nwk_process_vote_done": [
+0
+],
+"mesh_nwk_process_yield_roots_monitor": [
+0,
+16392
+],
+"mesh_parent_check_root_conflict": [
+0
+],
+"mesh_parent_insert_candidate": [
+0,
+16392
+],
+"mesh_parse_conflict_roots_ie": [
+0,
+1,
+4294967295
+],
+"mesh_parse_option": [
+0,
+16392,
+16401,
+4294967295
+],
+"mesh_pm_tbtt_start": [
+0
+],
+"mesh_print_txQ_waiting": [
+0
+],
+"mesh_process_child_macconnected": [
+0
+],
+"mesh_process_mcast_cover_node": [
+0,
+16388,
+16392,
+16396,
+16397,
+16399,
+16404,
+16405,
+4294967295
+],
+"mesh_process_mgmt_announce": [
+0,
+16388,
+16392,
+16405,
+4294967295
+],
+"mesh_process_mgmt_root_switch": [
+16388,
+16392,
+16405
+],
+"mesh_process_mgmt_root_waive": [
+0,
+16388,
+16392,
+16406
+],
+"mesh_process_mgmt_routing_table": [
+16388,
+16392,
+16405
+],
+"mesh_process_parent_organized": [
+0
+],
+"mesh_process_root_candidate": [
+0,
+16392
+],
+"mesh_process_roots_ie_ttl": [
+0,
+4294967295
+],
+"mesh_process_same_root_candidate": [
+0
+],
+"mesh_ps_control_get_min_duty": [
+0
+],
+"mesh_ps_control_set_awake": [
+0
+],
+"mesh_ps_control_set_sleep": [
+0
+],
+"mesh_ps_get_duties": [
+0,
+16388,
+16392
+],
+"mesh_ps_set_new_duty": [
+0,
+4294967295
+],
+"mesh_ps_tx": [
+0,
+4294967295
+],
+"mesh_recv_add_option": [
+0,
+16392,
+4294967295
+],
+"mesh_recv_process_flag": [
+0,
+16392
+],
+"mesh_remove_myself_from_forwarding": [
+0,
+16388,
+16392
+],
+"mesh_root_process_disconnect": [
+0,
+16392
+],
+"mesh_scan_done_process_weak": [
+0
+],
+"mesh_send_process_topo": [
+0
+],
+"mesh_send_roots_fixed": [
+0,
+16392
+],
+"mesh_send_roots_gone": [
+0,
+16392
+],
+"mesh_send_roots_stop": [
+0,
+16392
+],
+"mesh_send_stop_vote": [
+0,
+16388,
+16391,
+16392,
+16396,
+16397,
+16404,
+4294967295
+],
+"mesh_set_default_rssi_threshold": [
+0,
+258,
+12289,
+12290
+],
+"mesh_set_root_candidate": [
+0
+],
+"mesh_set_root_candidate_ie": [
+0
+],
+"mesh_set_router": [
+0,
+16392
+],
+"mesh_set_self_organized": [
+0
+],
+"mesh_stop_recv": [
+0,
+16392
+],
+"mesh_tx_task_deinit": [
+0,
+16392
+],
+"mesh_update_current_parent": [
+0,
+16392
+],
+"mesh_update_ie_rssi": [
+0
+],
+"mesh_update_rcandidate_rssi": [
+0
+],
+"mesh_vote_root_candidate": [
+0,
+4294967295
+],
+"mesh_wifi_event_deinit": [
+0
+],
+"mesh_xon_deliver_packet": [
+0,
+16392,
+4294967295
+],
+"mesh_xon_process_expired": [
+0,
+16392
+],
+"mesh_xon_process_no_wnd": [
+0,
+1
+],
+"pm_go_to_wake": [
+0,
+1,
+2,
+3
+],
+"pm_is_dream": [
+0,
+1
+],
+"pm_is_sleeping": [
+0,
+1
+],
+"pm_is_waked": [
+0,
+1
+],
+"ppCheckTxQIdle": [
+0,
+1
+],
+"wifi_disconnect_process": [
+0,
+4294967295
+],
+"wifi_get_macaddr": [
+0,
+1
+]
+},
+"unconstrained": {
+"__divsf3": [
+"EXTERNAL:__divsf3"
+],
+"__eqsf2": [
+"EXTERNAL:__eqsf2"
+],
+"__extendsfdf2": [
+"EXTERNAL:__extendsfdf2"
+],
+"__floatunsisf": [
+"EXTERNAL:__floatunsisf"
+],
+"__gesf2": [
+"EXTERNAL:__gesf2"
+],
+"__gtsf2": [
+"EXTERNAL:__gtsf2"
+],
+"__lesf2": [
+"EXTERNAL:__lesf2"
+],
+"__ltsf2": [
+"EXTERNAL:__ltsf2"
+],
+"_mesh_find_root_competitor": [
+"EXTERNAL:memcmp"
+],
+"_mesh_roots_process_fixed.part.0": [
+"ENTRY",
+"EXTERNAL:memcmp"
+],
+"_mesh_set_flag_roots_found": [
+"lui@0x20[lui s2,0x0]"
+],
+"_wifi_vnd_ext_mesh_roots_free": [
+"ENTRY",
+"INDIRECT-TAIL@0xe"
+],
+"_wifi_vnd_ext_mesh_roots_free.part.0": [
+"ENTRY",
+"INDIRECT-TAIL@0xe"
+],
+"_wifi_vnd_ext_mesh_roots_malloc": [
+"INDIRECT@0x14"
+],
+"candidate_monitor_timer_start": [
+"ENTRY",
+"INDIRECT@0x140",
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"candidate_monitor_timer_stop": [
+"INDIRECT-TAIL@0x14"
+],
+"cnx_node_search": [
+"lw@0x5e[lw s1,236(s2)]",
+"lw@0x82[lw s1,12(a5)]",
+"lw@0xb2[lw s1,0(a5)]"
+],
+"crc32_le": [
+"EXTERNAL:crc32_le"
+],
+"discnx_reason_id2str": [
+"lui@0x106[lui a0,0x0]",
+"lui@0x110[lui a0,0x0]",
+"lui@0x11a[lui a0,0x0]",
+"lui@0x124[lui a0,0x0]",
+"lui@0x12e[lui a0,0x0]",
+"lui@0x138[lui a0,0x0]",
+"lui@0x142[lui a0,0x0]",
+"lui@0x18[lui a0,0x0]",
+"lui@0x3c[lui a0,0x0]",
+"lui@0x56[lui a0,0x0]",
+"lui@0x70[lui a0,0x0]",
+"lui@0x7a[lui a0,0x0]",
+"lui@0x84[lui a0,0x0]",
+"lui@0x8e[lui a0,0x0]",
+"lui@0x98[lui a0,0x0]",
+"lui@0xa2[lui a0,0x0]",
+"lui@0xac[lui a0,0x0]",
+"lui@0xb6[lui a0,0x0]",
+"lui@0xc0[lui a0,0x0]",
+"lui@0xca[lui a0,0x0]",
+"lui@0xd4[lui a0,0x0]",
+"lui@0xde[lui a0,0x0]",
+"lui@0xe8[lui a0,0x0]",
+"lui@0xfc[lui a0,0x0]"
+],
+"dutytype2str": [
+"lui@0x22[lui a0,0x0]",
+"lui@0x48[lui a0,0x0]",
+"lui@0x62[lui a0,0x0]",
+"lui@0x6c[lui a0,0x0]",
+"lui@0x76[lui a0,0x0]",
+"lui@0x80[lui a0,0x0]",
+"lui@0x8a[lui a0,0x0]",
+"lui@0x94[lui a0,0x0]",
+"lui@0x9e[lui a0,0x0]",
+"lui@0xa8[lui a0,0x0]",
+"lui@0xb2[lui a0,0x0]",
+"lui@0xbc[lui a0,0x0]"
+],
+"esp_event_handler_register": [
+"EXTERNAL:esp_event_handler_register"
+],
+"esp_event_handler_unregister": [
+"EXTERNAL:esp_event_handler_unregister"
+],
+"esp_mesh_ap_list_clear_expire": [
+"EXTERNAL:memcmp"
+],
+"esp_mesh_ap_list_find": [
+"ENTRY"
+],
+"esp_mesh_ap_list_find_invalid": [
+"lbu@0x4a[lbu a0,108(s0)]",
+"lbu@0x7c[lbu a0,108(s0)]"
+],
+"esp_mesh_available_txupQ_num": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_best_effort_tx": [
+"addi@0x3e[addi s0,a5,90]",
+"lw@0xba[lw a0,12(sp)]"
+],
+"esp_mesh_channel_enable_jp": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_clear_parent.constprop.0.isra.0": [
+"ENTRY"
+],
+"esp_mesh_compute_my_votes": [
+"add@0x7e[add a0,s0,s3]"
+],
+"esp_mesh_create_context": [
+"INDIRECT@0x14"
+],
+"esp_mesh_delete_group_addr": [
+"EXTERNAL:memcmp"
+],
+"esp_mesh_find_conflict_root": [
+"addi@0x4a[addi s0,s0,1]"
+],
+"esp_mesh_forward_packet": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_get_active_duty_cycle": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_get_ap_assoc_expire": [
+"lw@0x4[lw a0,0(a5) # 0 <esp_mesh_get_ap_assoc_expire>]"
+],
+"esp_mesh_get_ap_connections": [
+"lbu@0x4[lbu a0,189(a5) # bd <.L1242+0x1>]"
+],
+"esp_mesh_get_child_idx": [
+"srai@0x44[srai a0,a0,0x18]"
+],
+"esp_mesh_get_child_idx_lock": [
+"srai@0x44[srai a0,a0,0x18]"
+],
+"esp_mesh_get_child_num": [
+"zext.b@0x4c[zext.b s0,s0]"
+],
+"esp_mesh_get_layer": [
+"lbu@0x3c[lbu a0,15(a5) # f <esp_mesh_get_layer+0xf>]",
+"lhu@0x46[lhu a0,2(a5) # 2 <esp_mesh_get_layer+0x2>]"
+],
+"esp_mesh_get_network_duty_cycle": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_get_optlen": [
+"or@0x82[or a0,a0,a5]"
+],
+"esp_mesh_get_router_bssid": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_get_routing_table_size": [
+"addi@0x18[addi a0,a0,1]"
+],
+"esp_mesh_get_running_active_duty_cycle": [
+"lbu@0x48[lbu a0,15(sp)]"
+],
+"esp_mesh_get_self_organized": [
+"lbu@0x4[lbu a0,0(a5) # 0 <esp_mesh_get_self_organized>]"
+],
+"esp_mesh_get_storage": [
+"lbu@0x4[lbu a0,533(a5) # 215 <.L790+0x1d>]"
+],
+"esp_mesh_get_total_children_num": [
+"srli@0x8a[srli a0,a0,0x10]"
+],
+"esp_mesh_get_vnd_ssid_len": [
+"INDIRECT-TAIL@0x4a",
+"addi@0x52[addi s0,s0,7]"
+],
+"esp_mesh_ie_init": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_ie_update_rssi": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_insert_group_addr": [
+"EXTERNAL:memcmp"
+],
+"esp_mesh_io_sem_signal": [
+"INDIRECT-TAIL@0x14",
+"lw@0x4[lw a0,0(a5) # 0 <esp_mesh_io_sem_signal>]"
+],
+"esp_mesh_io_sem_wait": [
+"INDIRECT-TAIL@0x16",
+"lw@0x4[lw a0,0(a5) # 0 <esp_mesh_io_sem_wait>]"
+],
+"esp_mesh_is_nwk_inited": [
+"lbu@0x4[lbu a0,0(a5) # 0 <esp_mesh_is_nwk_inited>]"
+],
+"esp_mesh_is_root": [
+"zext.b@0x1e[zext.b a0,a0]"
+],
+"esp_mesh_is_root_conflicts_allowed": [
+"lbu@0x4[lbu a0,0(a5) # 0 <esp_mesh_is_root_conflicts_allowed>]"
+],
+"esp_mesh_is_roots_found": [
+"lbu@0x44[lbu a0,15(sp)]"
+],
+"esp_mesh_is_rt_change_debug": [
+"lbu@0x4[lbu a0,0(a5) # 0 <esp_mesh_is_rt_change_debug>]"
+],
+"esp_mesh_lookup_sub_route": [
+"srai@0x56[srai a0,a0,0x10]"
+],
+"esp_mesh_map_deauth": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_mcast_cover_node": [
+"andi@0x158[andi s0,a1,1]"
+],
+"esp_mesh_monitor_parent_candidate_ie": [
+"EXTERNAL:memcmp"
+],
+"esp_mesh_monitor_parent_ie": [
+"ori@0x2fa[ori s2,s2,1]"
+],
+"esp_mesh_monitor_vote_candidate_rssi": [
+"EXTERNAL:memcmp"
+],
+"esp_mesh_nvs_deinit": [
+"INDIRECT@0x1c"
+],
+"esp_mesh_nvs_operate": [
+"INDIRECT@0x16e",
+"INDIRECT@0x2c8"
+],
+"esp_mesh_nvs_set_assoc": [
+"INDIRECT@0x16e",
+"INDIRECT@0x2c8"
+],
+"esp_mesh_nvs_set_layer": [
+"INDIRECT@0x16e",
+"INDIRECT@0x2c8"
+],
+"esp_mesh_nwk_redundant_route": [
+"DEEP:esp_mesh_push_to_myself_queue",
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_nwk_task_deinit": [
+"EXTERNAL:memset",
+"INDIRECT@0x74",
+"lw@0x64[lw a0,0(s0)]"
+],
+"esp_mesh_parent_select": [
+"EXTERNAL:esp_wifi_disconnect"
+],
+"esp_mesh_parse_ps_ie": [
+"ENTRY"
+],
+"esp_mesh_process_ucast": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_ps_control_check_awake": [
+"andi@0xb2[andi a0,a0,1]",
+"lbu@0x22[lbu a0,33(a5) # 21 <esp_mesh_ps_control_check_awake+0x21>]",
+"lbu@0x54[lbu a0,27(a5) # 1b <esp_mesh_ps_control_check_awake+0x1b>]"
+],
+"esp_mesh_quick_funcs_deinit": [
+"EXTERNAL:memset"
+],
+"esp_mesh_quick_funcs_init": [
+"ENTRY"
+],
+"esp_mesh_recv_xon": [
+"andi@0x5ba[andi s1,s3,-3]",
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_route_deinit": [
+"ENTRY",
+"INDIRECT@0x7e"
+],
+"esp_mesh_rx_task_deinit": [
+"ENTRY",
+"INDIRECT@0x3a",
+"lw@0x26[lw a0,0(a5) # 0 <esp_mesh_rx_task_deinit>]"
+],
+"esp_mesh_send_add_announcement": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_send_block_deinit": [
+"ENTRY",
+"INDIRECT@0x82"
+],
+"esp_mesh_send_event_internal": [
+"EXTERNAL:esp_mesh_send_event_internal"
+],
+"esp_mesh_send_mgmt": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_send_rmv_announcement": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_send_root_switch": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_send_rtable_ack": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_send_rtable_request": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_send_sem_signal": [
+"INDIRECT-TAIL@0x14",
+"lw@0x4[lw a0,0(a5) # 0 <esp_mesh_send_sem_signal>]"
+],
+"esp_mesh_send_sem_wait": [
+"INDIRECT-TAIL@0x16",
+"lw@0x4[lw a0,0(a5) # 0 <esp_mesh_send_sem_wait>]"
+],
+"esp_mesh_send_xon": [
+"andi@0x5ba[andi s1,s3,-3]",
+"sub@0x9a[sub s0,s5,s0]"
+],
+"esp_mesh_set_active_duty_cycle": [
+"INDIRECT@0xa6",
+"andi@0x3e[andi a5,s1,128]",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_set_id": [
+"EXTERNAL:memcmp",
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]",
+"lw@0xd0[lw s0,0(a5) # 0 <mesh_set_io_process>]"
+],
+"esp_mesh_set_ie.constprop.0.isra.0": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_set_ie_crypto_funcs_internal": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_set_ie_crypto_key_internal": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_set_network_duty_cycle": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_set_parent_monitor_config": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_set_router": [
+"lw@0xd0[lw s0,0(a5) # 0 <mesh_set_io_process>]"
+],
+"esp_mesh_set_router_bssid": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_sta_disassoc": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_switch_channel_internal": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_mesh_tx_task_deinit": [
+"ENTRY"
+],
+"esp_mesh_txupQ_pending": [
+"andi@0x5ba[andi s1,s3,-3]"
+],
+"esp_mesh_txupQ_pending_get_cidx": [
+"srai@0x36[srai a0,a0,0x18]"
+],
+"esp_mesh_update_conflict_root": [
+"ENTRY"
+],
+"esp_wifi_ap_get_sta_list": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_connect": [
+"EXTERNAL:esp_wifi_connect"
+],
+"esp_wifi_deauth_sta": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_disconnect": [
+"EXTERNAL:esp_wifi_disconnect"
+],
+"esp_wifi_get_config": [
+"INDIRECT-TAIL@0x4a"
+],
+"esp_wifi_mesh_reg_rxcb": [
+"INDIRECT-TAIL@0x3c"
+],
+"esp_wifi_mesh_tx": [
+"addi@0x3e[addi s0,a5,90]",
+"lw@0xba[lw a0,12(sp)]"
+],
+"esp_wifi_scan_start": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_scan_stop": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_set_beacon_interval": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_set_config": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_set_country": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_set_mode": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_vnd_mesh_deinit": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_vnd_mesh_get": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_vnd_mesh_init": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_vnd_mesh_set": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"esp_wifi_vnd_roots_set": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"hal_get_tsf_time": [
+"lw@0x10[lw a0,24(a5)]",
+"lw@0x22[lw a0,24(a5)]"
+],
+"ic_get_random": [
+"lw@0x4[lw a0,124(a5)]"
+],
+"ieee80211_add_ie_esp_mesh_head": [
+"addi@0x44[addi a0,s0,7]"
+],
+"ieee80211_hostap_send_beacon_process": [
+"ENTRY",
+"INDIRECT-TAIL@0x1a6",
+"INDIRECT@0x26",
+"INDIRECT@0x7a",
+"INDIRECT@0xb8",
+"andi@0xc[andi a0,a0,1]",
+"lw@0x5e[lw a0,12(sp)]"
+],
+"ieee80211_hostapd_beacon_txcb": [
+"ENTRY",
+"INDIRECT-TAIL@0x32",
+"INDIRECT-TAIL@0xaa",
+"INDIRECT@0x70",
+"INDIRECT@0xce",
+"INDIRECT@0xde",
+"lbu@0x4[lbu a0,14(a5) # e <.L1444>]",
+"lw@0x5e[lw a0,12(sp)]",
+"lw@0x74[lw a0,236(s1)]"
+],
+"ieee80211_is_mesh_roots_announce": [
+"ENTRY"
+],
+"ieee80211_mesh_quick_get": [
+"lw@0x5a[lw a4,0(a4) # 0 <ieee80211_mesh_quick_get>]",
+"lw@0x88[lw a4,0(a4) # 0 <ieee80211_mesh_quick_get>]"
+],
+"ieee80211_vnd_mesh_fully_associated": [
+"xori@0x28[xori a0,a0,1]"
+],
+"ieee80211_vnd_mesh_update_beacon": [
+"ENTRY",
+"INDIRECT-TAIL@0x42",
+"INDIRECT@0x1c"
+],
+"io_cfg2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"mesh_bcn_change_timeout_process": [
+"ENTRY"
+],
+"mesh_bcn_change_timer_start": [
+"ENTRY",
+"INDIRECT-TAIL@0x2e"
+],
+"mesh_candidate_monitor_timeout_process": [
+"ENTRY",
+"INDIRECT-TAIL@0x14",
+"INDIRECT@0x140",
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_chain_header_add_ttl": [
+"lui@0x1a[lui a0,0x0]"
+],
+"mesh_check_conflict_beacon": [
+"neg@0xb8[neg a0,a0]"
+],
+"mesh_check_rc_expire": [
+"EXTERNAL:memcmp"
+],
+"mesh_connect_to_candidate": [
+"EXTERNAL:esp_wifi_disconnect"
+],
+"mesh_connect_to_router": [
+"EXTERNAL:esp_wifi_disconnect"
+],
+"mesh_disable_parent_switch_monitor": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_encrypt_ie_plain_key": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_flush_txQ": [
+"ENTRY",
+"INDIRECT-TAIL@0xc",
+"INDIRECT@0x4e",
+"lw@0x3e[lw a0,0(s4)]"
+],
+"mesh_free": [
+"ENTRY",
+"INDIRECT-TAIL@0xe"
+],
+"mesh_get_sub_ie": [
+"lui@0x20[lui s2,0x0]"
+],
+"mesh_get_vnd_roots_len": [
+"add@0x98[add s5,s5,s2]"
+],
+"mesh_ie_type2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"mesh_is_better_parent": [
+"xori@0x16[xori a0,a3,1]"
+],
+"mesh_is_ie_ignored": [
+"andi@0x8c[andi a0,a0,1]"
+],
+"mesh_is_new_root_found": [
+"zext.b@0xb6[zext.b a0,a0]"
+],
+"mesh_is_new_root_invalid": [
+"zext.b@0x4a[zext.b a0,a0]"
+],
+"mesh_malloc": [
+"INDIRECT@0x14"
+],
+"mesh_malloc_rmv_announcement": [
+"INDIRECT@0x14"
+],
+"mesh_mutex_lock": [
+"ENTRY",
+"INDIRECT-TAIL@0xc"
+],
+"mesh_mutex_unlock": [
+"ENTRY",
+"INDIRECT-TAIL@0xc"
+],
+"mesh_nwk_change_layer": [
+"srli@0x84[srli a0,a0,0x10]"
+],
+"mesh_nwk_check_no_parent_found": [
+"rem@0x1e[rem s0,a1,s0]"
+],
+"mesh_nwk_delete_timers": [
+"INDIRECT-TAIL@0xda"
+],
+"mesh_nwk_find_conflict_roots.part.0": [
+"addi@0x6e[addi s0,s0,1]"
+],
+"mesh_nwk_io_process": [
+"EXTERNAL:esp_wifi_disconnect",
+"EXTERNAL:memcmp",
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]",
+"lw@0xd0[lw s0,0(a5) # 0 <mesh_set_io_process>]"
+],
+"mesh_nwk_process_nvs_settings": [
+"lw@0x1a[lw a5,112(a5)]",
+"lw@0x4[lw s0,0(a0)]"
+],
+"mesh_nwk_process_reselect": [
+"INDIRECT-TAIL@0x4a"
+],
+"mesh_nwk_process_yield_roots_announce": [
+"EXTERNAL:memcmp"
+],
+"mesh_nwk_remove_conflict_roots": [
+"EXTERNAL:memcmp"
+],
+"mesh_nwk_task_deinit": [
+"INDIRECT@0x74",
+"lw@0x64[lw a0,0(s0)]"
+],
+"mesh_pack_rmv_announcement": [
+"INDIRECT@0x14"
+],
+"mesh_parent_select_done": [
+"EXTERNAL:esp_wifi_disconnect"
+],
+"mesh_parse_ps_entire_rule": [
+"slli@0x37a[slli s2,s4,0x2]",
+"slli@0x40e[slli s2,s2,0x3]"
+],
+"mesh_parse_ps_uplink_rule": [
+"slli@0xa6[slli a0,a5,0x1]"
+],
+"mesh_post_parent_assoc_ie": [
+"INDIRECT@0x26",
+"INDIRECT@0xde"
+],
+"mesh_post_parent_switch_candidate": [
+"EXTERNAL:memset",
+"add@0x37e[add a0,a0,a1]",
+"sub@0x272[sub a0,a0,a4]"
+],
+"mesh_post_parent_weak_rssi": [
+"ENTRY",
+"INDIRECT@0x1a2",
+"INDIRECT@0x1d8",
+"INDIRECT@0x26",
+"INDIRECT@0x52",
+"INDIRECT@0xb8"
+],
+"mesh_printf": [
+"EXTERNAL:mesh_printf"
+],
+"mesh_process_roots_ie": [
+"EXTERNAL:memcmp"
+],
+"mesh_ps_control_timeout_process": [
+"EXTERNAL:__popcountsi2",
+"INDIRECT-TAIL@0x15e",
+"INDIRECT@0x1a0"
+],
+"mesh_recv": [
+"ENTRY"
+],
+"mesh_root_connect_timeout_process": [
+"ENTRY",
+"INDIRECT-TAIL@0x68"
+],
+"mesh_root_process_connect": [
+"EXTERNAL:memcmp"
+],
+"mesh_root_process_roots_ie": [
+"EXTERNAL:memcmp"
+],
+"mesh_rt_change_timeout_process": [
+"INDIRECT@0x18"
+],
+"mesh_rt_change_timer_start": [
+"INDIRECT-TAIL@0x1c"
+],
+"mesh_rx_task_deinit": [
+"INDIRECT@0x96",
+"lw@0x42[lw a0,0(s0)]"
+],
+"mesh_select_is_better_parent": [
+"xori@0x16[xori a0,a3,1]",
+"xori@0xca[xori a0,a5,1]"
+],
+"mesh_select_parent": [
+"lw@0x10a[lw s0,112(s0)]",
+"lw@0x20[lw a5,0(a0)]",
+"lw@0x34[lw s0,0(a0)]",
+"lw@0x5c[lw a5,112(a5)]",
+"lw@0x98[lw a3,0(s0)]",
+"lw@0xbe[lw a5,112(a5)]"
+],
+"mesh_select_parent_try_rssi": [
+"lw@0x10a[lw s0,112(s0)]",
+"lw@0x34[lw s0,0(a0)]"
+],
+"mesh_select_router": [
+"lw@0x1a[lw a5,112(a5)]",
+"lw@0x4[lw s0,0(a0)]"
+],
+"mesh_select_set_ignore": [
+"lw@0x20[lw a5,0(a0)]",
+"lw@0x5c[lw a5,112(a5)]"
+],
+"mesh_send_block_deinit": [
+"INDIRECT@0x9a",
+"lw@0x40[lw a0,0(s0)]"
+],
+"mesh_send_process_flag": [
+"andi@0x122[andi a0,a1,64]"
+],
+"mesh_set_id": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_set_ie_crypto_funcs": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_set_ie_crypto_key": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_set_io_process": [
+"lw@0xd0[lw s0,0(a5) # 0 <mesh_set_io_process>]"
+],
+"mesh_set_parent": [
+"EXTERNAL:memcmp",
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]",
+"lw@0xd0[lw s0,0(a5) # 0 <mesh_set_io_process>]"
+],
+"mesh_set_type": [
+"EXTERNAL:esp_wifi_disconnect",
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_sta_auth_expire_time": [
+"add@0x38[add a0,a0,a5]"
+],
+"mesh_switch_channel": [
+"INDIRECT@0xa6",
+"lw@0x1be[lw s1,12(s0)]"
+],
+"mesh_topo_get_ttl": [
+"lbu@0xa[lbu a0,4(a0)]",
+"or@0xe0[or a0,a0,a5]"
+],
+"mesh_tx_tid_stop": [
+"ENTRY",
+"INDIRECT-TAIL@0xc",
+"INDIRECT@0x186",
+"INDIRECT@0x1d2",
+"INDIRECT@0x4e",
+"INDIRECT@0x60",
+"INDIRECT@0xba",
+"lw@0x3e[lw a0,0(s4)]"
+],
+"mesh_update_route_table": [
+"ENTRY"
+],
+"mesh_waive_root": [
+"sub@0x9a[sub s0,s5,s0]"
+],
+"mesh_wifi_event_init": [
+"EXTERNAL:esp_event_handler_register"
+],
+"mesh_xon_flush_packets": [
+"INDIRECT@0x3c"
+],
+"mesh_xon_process_disconnected": [
+"lw@0x178[lw s0,0(a5) # 0 <mesh_xon_process_disconnected>]"
+],
+"nvs_op2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"nwk_event_id2str": [
+"lui@0x18[lui a0,0x0]",
+"lw@0x14[lw a0,0(a5)]"
+],
+"opt_type2str": [
+"lui@0x18[lui a0,0x0]",
+"lw@0x14[lw a0,0(a5)]"
+],
+"pm_check_state": [
+"lbu@0x18[lbu s1,14(s0) # e <pm_check_state+0xe>]"
+],
+"pm_go_to_sleep": [
+"ENTRY",
+"INDIRECT-TAIL@0x6a",
+"INDIRECT-TAIL@0xa",
+"INDIRECT@0x4a",
+"lbu@0x14[lbu a0,1(a4)]",
+"lbu@0x18[lbu s1,14(s0) # e <pm_check_state+0xe>]"
+],
+"pm_is_open": [
+"lbu@0x4[lbu a0,14(a5) # e <.L1444>]"
+],
+"pm_send_nullfunc": [
+"INDIRECT@0x4a"
+],
+"pm_stop": [
+"ENTRY",
+"INDIRECT-TAIL@0x172",
+"INDIRECT-TAIL@0x32",
+"INDIRECT-TAIL@0xa",
+"INDIRECT-TAIL@0xaa",
+"INDIRECT@0x100",
+"INDIRECT@0x134",
+"INDIRECT@0x1e8",
+"INDIRECT@0x1fa",
+"INDIRECT@0x216",
+"INDIRECT@0x22",
+"INDIRECT@0x38",
+"INDIRECT@0x40",
+"INDIRECT@0x4e",
+"INDIRECT@0x6c",
+"INDIRECT@0x70",
+"INDIRECT@0x7c",
+"INDIRECT@0xce",
+"INDIRECT@0xde",
+"INDIRECT@0xfe",
+"lbu@0x14[lbu a0,1(a4)]",
+"lbu@0x4[lbu a0,14(a5) # e <.L1444>]",
+"lw@0x5e[lw a0,12(sp)]",
+"lw@0x74[lw a0,236(s1)]"
+],
+"pm_tx_null_data_done_process": [
+"ENTRY",
+"INDIRECT-TAIL@0x4c",
+"INDIRECT-TAIL@0xa",
+"INDIRECT@0x4a",
+"INDIRECT@0x4c",
+"INDIRECT@0xb8",
+"andi@0x88[andi a0,a5,1]",
+"lbu@0x14[lbu a0,1(a4)]",
+"lbu@0x18[lbu s1,14(s0) # e <pm_check_state+0xe>]",
+"lbu@0x32[lbu s1,19(s0) # 13 <pm_tx_null_data_done_quick_wake_process+0x13>]",
+"lbu@0x56[lbu s1,20(s0)]"
+],
+"print_txupQ_pending": [
+"ENTRY",
+"INDIRECT-TAIL@0xc",
+"INDIRECT@0x22c",
+"INDIRECT@0x2b6"
+],
+"reconnect_type2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"roots_type2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"route_announce_timeout_process": [
+"DEEP:esp_mesh_push_to_myself_queue",
+"INDIRECT-TAIL@0x98",
+"sub@0x9a[sub s0,s5,s0]"
+],
+"route_announce_timer_start": [
+"INDIRECT-TAIL@0x98"
+],
+"route_announce_timer_stop": [
+"INDIRECT-TAIL@0x14"
+],
+"scan_result_print": [
+"EXTERNAL:memcmp"
+],
+"scan_status2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"snprintf": [
+"EXTERNAL:snprintf"
+],
+"sprintf": [
+"EXTERNAL:sprintf"
+],
+"tx_msg_id2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"tx_state_id2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"tx_task_main": [
+"lw@0x1c0[lw a0,28(sp)]"
+],
+"txq_opr2str": [
+"lui@0x16[lui a0,0x0]",
+"lw@0x12[lw a0,0(a5)]"
+],
+"vote_done2str": [
+"lui@0x18[lui a0,0x0]",
+"lw@0x14[lw a0,0(a5)]"
+],
+"vote_start2str": [
+"lui@0x18[lui a0,0x0]",
+"lw@0x14[lw a0,0(a5)]"
+],
+"wDev_Mesh_Set_TBTT": [
+"ENTRY"
+],
+"wifi_event_id2str": [
+"lui@0x102[lui a0,0x0]",
+"lui@0x10c[lui a0,0x0]",
+"lui@0x116[lui a0,0x0]",
+"lui@0x120[lui a0,0x0]",
+"lui@0x12a[lui a0,0x0]",
+"lui@0x134[lui a0,0x0]",
+"lui@0x146[lui s0,0x0]",
+"lui@0x168[lui a0,0x0]",
+"lui@0x1c[lui a0,0x0]",
+"lui@0x26[lui a0,0x0]",
+"lui@0x30[lui a0,0x0]",
+"lui@0x3a[lui a0,0x0]",
+"lui@0x44[lui a0,0x0]",
+"lui@0x4e[lui a0,0x0]",
+"lui@0x58[lui a0,0x0]",
+"lui@0x62[lui a0,0x0]",
+"lui@0x6c[lui a0,0x0]",
+"lui@0x76[lui a0,0x0]",
+"lui@0x80[lui a0,0x0]",
+"lui@0x8a[lui a0,0x0]",
+"lui@0x94[lui a0,0x0]",
+"lui@0x9e[lui a0,0x0]",
+"lui@0xa8[lui a0,0x0]",
+"lui@0xb2[lui a0,0x0]",
+"lui@0xbc[lui a0,0x0]",
+"lui@0xc6[lui a0,0x0]",
+"lui@0xd0[lui a0,0x0]",
+"lui@0xda[lui a0,0x0]",
+"lui@0xe4[lui a0,0x0]",
+"lui@0xee[lui a0,0x0]",
+"lui@0xf8[lui a0,0x0]"
+],
+"wifi_log": [
+"ENTRY",
+"INDIRECT@0xb8"
+],
+"wifi_mesh_event_post": [
+"INDIRECT@0x26"
+],
+"xon_task_main": [
+"lw@0x134[lw a0,28(sp)]"
+]
+}
+}

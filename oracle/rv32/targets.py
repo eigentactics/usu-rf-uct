@@ -924,6 +924,69 @@ def _phy_stub_domain(name, arena):
     return label
 
 
+def _w5x_stub_domain(name, arena, family):
+    """libmesh domain screen (i) (C3 snowball 08, coordinator approval 2026-12-19). A case whose
+    stub result is not one the real callee returns is labelled beyond domain, naming callee and
+    value. That holds for the RET_MAP slot, and for each scripted ret_by_cb value. The check applies
+    to the callees the body calls directly and whose result it reads after a call site
+    (w5x_stub_callers.json, tools/mesh_stub_callers.py), and that have an exact result set
+    (w5x_stub_returns.json "exact", tools/mesh_stub_returns.py from tools/stub_retsets.py). A callee
+    whose set has markers is unconstrained: not checked, and reported as such, never counted as
+    screened. Each labelled case gets an in-domain twin after all other cases: the out-of-set slot
+    is set to the smallest real result (0, success, for most callees), and the scripted values are
+    dropped."""
+    import json
+    from pathlib import Path
+    import importlib
+    import domain_label
+    module = importlib.import_module("wave50_callbacks" if family == "wave50" else "wave51_callbacks")
+    here = Path(__file__).resolve().parent
+    callers = json.loads((here / "w5x_stub_callers.json").read_text()).get(name, {})
+    exact = json.loads((here / "w5x_stub_returns.json").read_text())["exact"]
+    checked = {cb: set(exact[cb]) for cb, used in callers.items() if used and cb in exact and cb in module.RET_MAP}
+    # Twin rules (coordinator 2026-12-19): a twin that sets only a callee's return is a real callee
+    # outcome only when the callee has no side effect coupled to it (no store through an argument
+    # pointer or into a global, transitively) and the body does not call it in a loop (an iterator's
+    # per-call sequence matters). Out-of-set results are labelled either way; a case whose labelled
+    # callees are not all twinnable gets no twin (w5x_stub_coupling.json).
+    coupling = json.loads((here / "w5x_stub_coupling.json").read_text())
+    untwinnable = set(coupling["coupled"]) | set(coupling["in_loop"].get(name, []))
+    twins = []
+
+    def label(item):
+        args, memory = item
+        if not checked or domain_label.reason_of(memory):
+            return item
+        bad = []
+        for cb, real in sorted(checked.items()):
+            off = module.RET_MAP[cb] - arena
+            v = int.from_bytes(bytes(memory[off:off + 4]), "little")
+            if v not in real:
+                bad.append((cb, off, v))
+        script = getattr(memory, "ret_by_cb", None) or {}
+        for cb, vals in sorted(script.items()):
+            if cb in checked:
+                for v in (vals if isinstance(vals, (list, tuple)) else [vals]):
+                    v = v[0] if isinstance(v, (list, tuple)) else v
+                    if isinstance(v, int) and (v & 0xffffffff) not in checked[cb]:
+                        bad.append((cb, None, v & 0xffffffff))
+                        break
+        if not bad:
+            return item
+        if not any(cb in untwinnable for cb, _, _ in bad):
+            mem = bytearray(memory)
+            for cb, off, v in bad:
+                if off is not None:
+                    mem[off:off + 4] = min(checked[cb]).to_bytes(4, "little")
+            twin = CaseMemory(bytes(mem))
+            twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items() if k != "ret_by_cb"})
+            twins.append((args, twin))
+        cb, _, v = bad[0]
+        return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+    label.twins = twins
+    return label
+
+
 def _w45_stub_domain(name, arena):
     """As _w48_stub_domain, for wave45 (libcoexist). A result outside wave45_callbacks.STUB_RETURNS
     (retail) or ADAPTER_RETURNS (ESP-IDF's semaphore wrappers) labels the case beyond domain, naming
@@ -1056,13 +1119,17 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             yield from map(stub, sc_chain_cases(name, base, arena))
             yield from stub.twins   # in-domain twins of the out-of-table cases above
         else:
-            yield from base
-            yield from mesh_extra_cases(name, base)
+            # libmesh domain screen (i): stub results (_w5x_stub_domain); labelled cases run, their
+            # outcomes roll back, and each gets an in-domain twin after all other cases.
+            stub = _w5x_stub_domain(name, arena, family)
+            yield from map(stub, base)
+            yield from map(stub, mesh_extra_cases(name, base))
             # Topology, root and PS state in domain for the bodies that read it (mesh_state_cases.py).
             import mesh_state_cases
-            yield from mesh_state_cases.cases(name, family, base, arena)
-            yield from mesh_board_cases(name, base)
-            yield from mesh_ret_cases(name, base)
+            yield from map(stub, mesh_state_cases.cases(name, family, base, arena))
+            yield from map(stub, mesh_board_cases(name, base))
+            yield from map(stub, mesh_ret_cases(name, base))
+            yield from stub.twins
         return
     if family == "scan_beacon":
         result = yield from _family_cases("scan_beacon", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)

@@ -1,0 +1,2008 @@
+{
+"about": "libmesh screen (i) twin rules (tools/mesh_stub_coupling.py): coupled = the callee (transitively) stores through an argument-derived pointer or into a global; in_loop = per body, callees called inside a loop of the body (iterator use). Neither gets a twin.",
+"coupled": [
+"_mesh_check_roots_gone",
+"_mesh_check_window_close_expire",
+"_mesh_check_window_open_expire",
+"_mesh_find_root_competitor",
+"_mesh_remove_gone",
+"_mesh_reset_window_open_time",
+"_mesh_roots_process_announce",
+"_mesh_roots_process_conflict_table",
+"_mesh_roots_process_fixed.part.0",
+"_mesh_roots_process_gone",
+"_mesh_roots_process_stop",
+"_mesh_roots_process_yield",
+"_mesh_set_flag_roots_found",
+"_mesh_timer_process_announce",
+"_mesh_timer_process_conflict_root",
+"_mesh_timer_process_fixed",
+"_mesh_timer_process_gone",
+"_mesh_timer_process_yield",
+"_wifi_vnd_ext_mesh_roots_free",
+"_wifi_vnd_ext_mesh_roots_free.part.0",
+"_wifi_vnd_ext_mesh_roots_malloc",
+"candidate_monitor_timer_start",
+"esp_mesh_add_conflict_root",
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_clear",
+"esp_mesh_ap_list_clear_expire",
+"esp_mesh_ap_list_find",
+"esp_mesh_ap_list_find_expire",
+"esp_mesh_ap_list_find_invalid",
+"esp_mesh_ap_list_update_invalid",
+"esp_mesh_available_txupQ_num",
+"esp_mesh_best_effort_tx",
+"esp_mesh_channel_enable_jp",
+"esp_mesh_check_multi_redundant_ack",
+"esp_mesh_check_nonassociated_children",
+"esp_mesh_clear_parent",
+"esp_mesh_clear_parent.constprop.0.isra.0",
+"esp_mesh_clear_parent.part.0",
+"esp_mesh_clear_parent_candidate",
+"esp_mesh_combine_multi_redundant_ack",
+"esp_mesh_compute_my_votes",
+"esp_mesh_compute_votes",
+"esp_mesh_conn_deinit",
+"esp_mesh_conn_init",
+"esp_mesh_copy_mgmt_announce",
+"esp_mesh_create_context",
+"esp_mesh_create_mbox",
+"esp_mesh_decrypt_vnd_ie",
+"esp_mesh_delete_group_addr",
+"esp_mesh_delete_sub_children",
+"esp_mesh_delivery_toDS",
+"esp_mesh_delivery_toSelf",
+"esp_mesh_discard_context",
+"esp_mesh_encrypt_vnd_ie",
+"esp_mesh_find_conflict_root",
+"esp_mesh_flush_scan_result",
+"esp_mesh_flush_tcpip_queue",
+"esp_mesh_flush_upstream_packets",
+"esp_mesh_force_txupQ_pending",
+"esp_mesh_forward_check_active",
+"esp_mesh_forward_packet",
+"esp_mesh_free_context",
+"esp_mesh_free_mbox",
+"esp_mesh_get_active_duty_cycle",
+"esp_mesh_get_beacon_interval",
+"esp_mesh_get_child_idx",
+"esp_mesh_get_child_idx_lock",
+"esp_mesh_get_conflict_root_state",
+"esp_mesh_get_network_duty_cycle",
+"esp_mesh_get_optlen",
+"esp_mesh_get_parent_bssid",
+"esp_mesh_get_router_bssid",
+"esp_mesh_get_rssi_threshold",
+"esp_mesh_get_rssi_threshold_internal",
+"esp_mesh_get_running_active_duty_cycle",
+"esp_mesh_get_vnd_ssid_len",
+"esp_mesh_ie_init",
+"esp_mesh_ie_monitor",
+"esp_mesh_ie_update_capacity",
+"esp_mesh_ie_update_rssi",
+"esp_mesh_insert_child",
+"esp_mesh_insert_group_addr",
+"esp_mesh_is_my_group",
+"esp_mesh_is_roots_found",
+"esp_mesh_is_same_router",
+"esp_mesh_is_switch_parent",
+"esp_mesh_lookup_route",
+"esp_mesh_lookup_sub_route",
+"esp_mesh_map_change_beacon_interval",
+"esp_mesh_map_deauth",
+"esp_mesh_match_self",
+"esp_mesh_mcast_cover_node",
+"esp_mesh_monitor_nonassociated_children",
+"esp_mesh_monitor_parent_candidate_ie",
+"esp_mesh_monitor_parent_ie",
+"esp_mesh_monitor_vote_candidate_rssi",
+"esp_mesh_nvs_deinit",
+"esp_mesh_nvs_init",
+"esp_mesh_nvs_operate",
+"esp_mesh_nvs_set_assoc",
+"esp_mesh_nvs_set_layer",
+"esp_mesh_nwk_redundant_route",
+"esp_mesh_nwk_task_deinit",
+"esp_mesh_nwk_task_init",
+"esp_mesh_operation_rxseqno",
+"esp_mesh_pack_multi_routing_table",
+"esp_mesh_pack_rmv_announcement",
+"esp_mesh_parent_reselect",
+"esp_mesh_parent_select",
+"esp_mesh_parse_conflict_assoc_ie",
+"esp_mesh_parse_conflict_roots_ie",
+"esp_mesh_parse_ps_ie",
+"esp_mesh_print_rxQ_waiting",
+"esp_mesh_print_txQ_waiting",
+"esp_mesh_process_bcast",
+"esp_mesh_process_mcast",
+"esp_mesh_process_options",
+"esp_mesh_process_ps_type",
+"esp_mesh_process_redundant_subchildren",
+"esp_mesh_process_txupQ_pending",
+"esp_mesh_process_ucast",
+"esp_mesh_ps_control_check_awake",
+"esp_mesh_ps_duty_cycle_set_process",
+"esp_mesh_push_to_ack_state_queue",
+"esp_mesh_push_to_myself_queue",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_push_to_ps_tx_queue",
+"esp_mesh_push_to_rx_queue",
+"esp_mesh_push_to_tcpip_queue",
+"esp_mesh_push_to_tx_queue",
+"esp_mesh_push_to_wnd_queue",
+"esp_mesh_push_to_xmit_state_queue",
+"esp_mesh_quick_funcs_deinit",
+"esp_mesh_quick_funcs_init",
+"esp_mesh_recv_release",
+"esp_mesh_recv_xon",
+"esp_mesh_refresh_routing_table",
+"esp_mesh_remove_child",
+"esp_mesh_remove_children",
+"esp_mesh_remove_conflict_root",
+"esp_mesh_remove_nonassociated_children",
+"esp_mesh_revote_root",
+"esp_mesh_route_deinit",
+"esp_mesh_route_init",
+"esp_mesh_rx_task_deinit",
+"esp_mesh_rx_task_init",
+"esp_mesh_scan_done",
+"esp_mesh_scan_done_get_channel",
+"esp_mesh_scan_done_vote",
+"esp_mesh_send_add_announcement",
+"esp_mesh_send_block_deinit",
+"esp_mesh_send_block_event",
+"esp_mesh_send_block_init",
+"esp_mesh_send_block_start",
+"esp_mesh_send_mgmt",
+"esp_mesh_send_rmv_announcement",
+"esp_mesh_send_root_switch",
+"esp_mesh_send_rtable_ack",
+"esp_mesh_send_rtable_request",
+"esp_mesh_send_stop_vote",
+"esp_mesh_send_xon",
+"esp_mesh_set_active_duty_cycle",
+"esp_mesh_set_ap_connections",
+"esp_mesh_set_ap_password",
+"esp_mesh_set_beacon_interval",
+"esp_mesh_set_id",
+"esp_mesh_set_ie.constprop.0.isra.0",
+"esp_mesh_set_ie_crypto_funcs_internal",
+"esp_mesh_set_ie_crypto_key_internal",
+"esp_mesh_set_network_duty_cycle",
+"esp_mesh_set_non_mesh_connections",
+"esp_mesh_set_parent_candidate",
+"esp_mesh_set_parent_candidate_config",
+"esp_mesh_set_parent_monitor_config",
+"esp_mesh_set_router",
+"esp_mesh_set_router_bssid",
+"esp_mesh_set_rssi_threshold",
+"esp_mesh_set_rssi_threshold_internal",
+"esp_mesh_sta_connect",
+"esp_mesh_sta_disassoc",
+"esp_mesh_sta_disconnect",
+"esp_mesh_stop",
+"esp_mesh_switch_channel_internal",
+"esp_mesh_sync_interface_tsf",
+"esp_mesh_tx_task_deinit",
+"esp_mesh_tx_task_init",
+"esp_mesh_tx_tid_flush",
+"esp_mesh_txupQ_pending",
+"esp_mesh_txupQ_pending_clear_xonseq",
+"esp_mesh_txupQ_pending_delete_child",
+"esp_mesh_txupQ_pending_get_cidx",
+"esp_mesh_txupQ_pending_get_xonseq",
+"esp_mesh_txupQ_pending_insert_child",
+"esp_mesh_update_conflict_root",
+"esp_wifi_ap_get_sta_list",
+"esp_wifi_deauth_sta",
+"esp_wifi_get_beacon_interval",
+"esp_wifi_get_config",
+"esp_wifi_get_mac",
+"esp_wifi_get_mode",
+"esp_wifi_get_ps",
+"esp_wifi_mesh_reg_rxcb",
+"esp_wifi_mesh_tx",
+"esp_wifi_scan_get_ap_num",
+"esp_wifi_scan_get_cur_ap_info",
+"esp_wifi_scan_get_cur_ap_record",
+"esp_wifi_scan_sort_ap_records",
+"esp_wifi_scan_sort_get_cur_ap_info",
+"esp_wifi_scan_sort_get_cur_ap_record",
+"esp_wifi_scan_start",
+"esp_wifi_scan_stop",
+"esp_wifi_set_beacon_interval",
+"esp_wifi_set_config",
+"esp_wifi_set_country",
+"esp_wifi_set_mode",
+"esp_wifi_set_non_mesh_connections",
+"esp_wifi_set_ps",
+"esp_wifi_vnd_mesh_deinit",
+"esp_wifi_vnd_mesh_get",
+"esp_wifi_vnd_mesh_init",
+"esp_wifi_vnd_mesh_set",
+"esp_wifi_vnd_roots_set",
+"ic_get_random",
+"ieee80211_add_ie_esp_mesh_head",
+"ieee80211_hostap_send_beacon_process",
+"ieee80211_hostapd_beacon_txcb",
+"ieee80211_is_mesh_roots_announce",
+"ieee80211_is_mesh_roots_fixed",
+"ieee80211_is_mesh_roots_gone",
+"ieee80211_is_mesh_roots_valid",
+"ieee80211_is_mesh_roots_yield",
+"ieee80211_mesh_quick_get",
+"ieee80211_mesh_quick_set",
+"ieee80211_public_action_send_mesh_awake",
+"ieee80211_vnd_mesh_roots_set",
+"ieee80211_vnd_mesh_update_beacon",
+"is_mesh_child",
+"is_mesh_last_parent",
+"mesh_add_invalid_rc",
+"mesh_add_option",
+"mesh_adjust_passive_scan_time",
+"mesh_bcn_change_timeout_process",
+"mesh_bcn_change_timer_start",
+"mesh_chain_header_add_ttl",
+"mesh_check_conflict_beacon",
+"mesh_check_last_rcandidate",
+"mesh_check_rc_expire",
+"mesh_check_tid_mbox_full",
+"mesh_child_clr_ps_duty",
+"mesh_child_set_ps_duty",
+"mesh_coding_ie_key",
+"mesh_connect_to_candidate",
+"mesh_connect_to_router",
+"mesh_construct_rmv_announcement",
+"mesh_csa_set_bssid",
+"mesh_disable_parent_switch_monitor",
+"mesh_encrypt_ie_plain_key",
+"mesh_fill_rmv_sub_child",
+"mesh_find_root_competitor",
+"mesh_flush_txQ",
+"mesh_get_sub_ie",
+"mesh_get_subnet_nodes_list",
+"mesh_get_subnet_nodes_num",
+"mesh_get_tx_pending",
+"mesh_ie_monitor_timeout_process",
+"mesh_init_rcandidate",
+"mesh_is_ie_ignored",
+"mesh_is_last_rc_existing",
+"mesh_is_new_found_conflict_root",
+"mesh_is_new_root_found",
+"mesh_is_new_root_invalid",
+"mesh_look_for_network",
+"mesh_malloc",
+"mesh_malloc_rmv_announcement",
+"mesh_node_process_cycle",
+"mesh_node_process_disconnect",
+"mesh_node_process_healing",
+"mesh_nwk_add_conflict_roots",
+"mesh_nwk_change_layer",
+"mesh_nwk_check_conflict_roots",
+"mesh_nwk_check_layer",
+"mesh_nwk_check_no_parent_found",
+"mesh_nwk_delete_timers",
+"mesh_nwk_duty_check_allowed",
+"mesh_nwk_duty_check_duration_expire",
+"mesh_nwk_duty_clr_master_identity",
+"mesh_nwk_duty_clr_remaining",
+"mesh_nwk_duty_master_is_root",
+"mesh_nwk_duty_post_event",
+"mesh_nwk_duty_process_remaining",
+"mesh_nwk_duty_set_master_identity",
+"mesh_nwk_duty_set_remaining",
+"mesh_nwk_find_conflict_roots.part.0",
+"mesh_nwk_io_process",
+"mesh_nwk_manual_networking",
+"mesh_nwk_process_allow_switch",
+"mesh_nwk_process_child_event",
+"mesh_nwk_process_conflict_discnx",
+"mesh_nwk_process_disconnected",
+"mesh_nwk_process_ie_change",
+"mesh_nwk_process_leaf",
+"mesh_nwk_process_look_for_network",
+"mesh_nwk_process_no_parent",
+"mesh_nwk_process_nvs_settings",
+"mesh_nwk_process_reselect",
+"mesh_nwk_process_rootless",
+"mesh_nwk_process_scan_done",
+"mesh_nwk_process_scan_request",
+"mesh_nwk_process_vote_done",
+"mesh_nwk_process_yield_roots_announce",
+"mesh_nwk_process_yield_roots_monitor",
+"mesh_nwk_remove_conflict_roots",
+"mesh_nwk_task_deinit",
+"mesh_pack_rmv_announcement",
+"mesh_parent_check_root_conflict",
+"mesh_parent_insert_candidate",
+"mesh_parent_select_done",
+"mesh_parse_conflict_roots_ie",
+"mesh_parse_option",
+"mesh_parse_ps_entire_rule",
+"mesh_parse_ps_uplink_rule",
+"mesh_pm_tbtt_start",
+"mesh_post_parent_assoc_ie",
+"mesh_post_parent_switch_candidate",
+"mesh_post_parent_weak_rssi",
+"mesh_print_txQ_waiting",
+"mesh_process_child_macconnected",
+"mesh_process_mcast_cover_node",
+"mesh_process_mgmt_announce",
+"mesh_process_mgmt_root_switch",
+"mesh_process_mgmt_root_waive",
+"mesh_process_mgmt_routing_table",
+"mesh_process_parent_organized",
+"mesh_process_root_candidate",
+"mesh_process_roots_ie",
+"mesh_process_roots_ie_ttl",
+"mesh_process_same_root_candidate",
+"mesh_ps_control_get_min_duty",
+"mesh_ps_control_set_awake",
+"mesh_ps_control_set_sleep",
+"mesh_ps_control_timeout_process",
+"mesh_ps_get_duties",
+"mesh_ps_set_new_duty",
+"mesh_ps_tx",
+"mesh_recv",
+"mesh_recv_add_option",
+"mesh_recv_process_flag",
+"mesh_remove_myself_from_forwarding",
+"mesh_root_connect_timeout_process",
+"mesh_root_process_connect",
+"mesh_root_process_disconnect",
+"mesh_root_process_roots_ie",
+"mesh_rt_change_timeout_process",
+"mesh_rx_task_deinit",
+"mesh_scan_done_process_weak",
+"mesh_select_parent",
+"mesh_select_parent_try_rssi",
+"mesh_select_router",
+"mesh_select_set_ignore",
+"mesh_send_block_deinit",
+"mesh_send_process_flag",
+"mesh_send_process_topo",
+"mesh_send_roots_fixed",
+"mesh_send_roots_gone",
+"mesh_send_roots_stop",
+"mesh_send_stop_vote",
+"mesh_set_default_rssi_threshold",
+"mesh_set_id",
+"mesh_set_ie_crypto_funcs",
+"mesh_set_ie_crypto_key",
+"mesh_set_io_process",
+"mesh_set_parent",
+"mesh_set_root_candidate",
+"mesh_set_root_candidate_ie",
+"mesh_set_router",
+"mesh_set_self_organized",
+"mesh_set_type",
+"mesh_stop_recv",
+"mesh_switch_channel",
+"mesh_topo_get_ttl",
+"mesh_tx_task_deinit",
+"mesh_tx_tid_stop",
+"mesh_update_current_parent",
+"mesh_update_ie_rssi",
+"mesh_update_rcandidate_rssi",
+"mesh_update_route_table",
+"mesh_vote_root_candidate",
+"mesh_waive_root",
+"mesh_wifi_event_deinit",
+"mesh_wifi_event_init",
+"mesh_xon_deliver_packet",
+"mesh_xon_flush_packets",
+"mesh_xon_process_disconnected",
+"mesh_xon_process_expired",
+"mesh_xon_process_no_wnd",
+"pm_go_to_sleep",
+"pm_go_to_wake",
+"pm_is_open",
+"pm_send_nullfunc",
+"pm_stop",
+"pm_tx_null_data_done_process",
+"print_txupQ_pending",
+"route_announce_timeout_process",
+"route_announce_timer_start",
+"scan_result_print",
+"tx_task_main",
+"wifi_disconnect_process",
+"wifi_event_id2str",
+"wifi_get_macaddr",
+"wifi_log",
+"wifi_mesh_event_post",
+"xon_task_main"
+],
+"in_loop": {
+"_mesh_check_window_close_expire": [
+"wifi_log"
+],
+"_mesh_check_window_open_expire": [
+"_wifi_vnd_ext_mesh_roots_free",
+"mesh_get_vnd_roots_len",
+"roots_type2str",
+"wifi_log"
+],
+"_mesh_find_root_competitor": [
+"esp_mesh_ap_list_find_expire",
+"esp_mesh_ap_list_find_invalid",
+"esp_mesh_compute_votes",
+"esp_mesh_match_self",
+"mesh_add_invalid_rc",
+"mesh_ie_type2str",
+"mesh_process_same_root_candidate",
+"mesh_set_root_candidate"
+],
+"_mesh_remove_gone": [
+"ieee80211_vnd_mesh_roots_set"
+],
+"_mesh_roots_process_announce": [
+"_wifi_vnd_ext_mesh_roots_free.part.0",
+"_wifi_vnd_ext_mesh_roots_malloc",
+"ieee80211_mesh_quick_get",
+"is_zero_addr",
+"wifi_get_macaddr"
+],
+"_mesh_roots_process_conflict_table": [
+"esp_mesh_remove_conflict_root"
+],
+"_mesh_roots_process_gone": [
+"_mesh_remove_gone",
+"_wifi_vnd_ext_mesh_roots_free.part.0",
+"is_zero_addr"
+],
+"_mesh_roots_process_stop": [
+"_mesh_roots_process_fixed.part.0",
+"_mesh_roots_process_gone",
+"_wifi_vnd_ext_mesh_roots_free.part.0"
+],
+"_mesh_roots_process_yield": [
+"_mesh_reset_window_open_time",
+"esp_mesh_remove_conflict_root"
+],
+"_mesh_set_flag_roots_found": [
+"ieee80211_mesh_quick_get",
+"ieee80211_mesh_quick_set",
+"wifi_mesh_event_post"
+],
+"_mesh_timer_process_announce": [
+"_mesh_check_roots_gone",
+"_mesh_roots_process_announce",
+"wifi_mesh_event_post"
+],
+"_mesh_timer_process_conflict_root": [
+"_mesh_check_roots_gone"
+],
+"_mesh_timer_process_fixed": [
+"_mesh_check_window_open_expire"
+],
+"_mesh_timer_process_gone": [
+"_mesh_check_window_open_expire"
+],
+"_mesh_timer_process_yield": [
+"_mesh_check_roots_gone",
+"esp_mesh_remove_conflict_root",
+"esp_mesh_update_conflict_root",
+"ieee80211_mesh_quick_get",
+"mesh_is_new_found_conflict_root",
+"wifi_get_macaddr",
+"wifi_log"
+],
+"candidate_monitor_timer_start": [
+"candidate_monitor_timer_stop",
+"esp_mesh_set_parent_monitor_config",
+"ic_get_random",
+"mesh_ie_type2str"
+],
+"esp_mesh_ap_enqueue": [
+"esp_mesh_ap_list_find",
+"mesh_free",
+"mesh_malloc"
+],
+"esp_mesh_ap_list_clear": [
+"mesh_free"
+],
+"esp_mesh_ap_list_update_invalid": [
+"esp_mesh_ap_list_find_invalid"
+],
+"esp_mesh_available_txupQ_num": [
+"esp_mesh_get_child_idx",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"print_txupQ_pending"
+],
+"esp_mesh_best_effort_tx": [
+"esp_mesh_get_child_idx_lock",
+"esp_wifi_mesh_tx",
+"wifi_get_macaddr"
+],
+"esp_mesh_check_multi_redundant_ack": [
+"mesh_free"
+],
+"esp_mesh_check_vnd_ie": [
+"crc32_le",
+"esp_mesh_decrypt_vnd_ie",
+"is_my_ie_encrypted"
+],
+"esp_mesh_clear_parent.part.0": [
+"esp_mesh_set_ie.constprop.0.isra.0",
+"esp_wifi_set_config",
+"mesh_free",
+"mesh_set_root_candidate_ie"
+],
+"esp_mesh_compute_my_votes": [
+"esp_mesh_match_self"
+],
+"esp_mesh_compute_votes": [
+"esp_mesh_match_self"
+],
+"esp_mesh_conn_deinit": [
+"esp_mesh_ap_list_clear",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"esp_mesh_conn_init": [
+"esp_mesh_ap_list_clear",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"esp_mesh_connect": [
+"esp_mesh_push_to_nwk_queue"
+],
+"esp_mesh_copy_mgmt_announce": [
+"esp_mesh_tx_tid_flush",
+"mesh_malloc"
+],
+"esp_mesh_create_context": [
+"mesh_free",
+"mesh_malloc"
+],
+"esp_mesh_delete_group_addr": [
+"mesh_free",
+"mesh_malloc"
+],
+"esp_mesh_delete_group_id": [
+"esp_mesh_delete_group_addr"
+],
+"esp_mesh_delete_sub_children": [
+"mesh_update_route_table"
+],
+"esp_mesh_delivery_toDS": [
+"esp_mesh_match_self",
+"esp_mesh_push_to_tcpip_queue",
+"esp_mesh_send_block_start"
+],
+"esp_mesh_delivery_toSelf": [
+"esp_mesh_push_to_myself_queue",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_send_block_start",
+"mesh_topo_get_ttl"
+],
+"esp_mesh_discard_context": [
+"esp_mesh_free_context",
+"esp_mesh_match_self",
+"esp_mesh_push_to_xmit_state_queue"
+],
+"esp_mesh_disconnect": [
+"esp_mesh_push_to_nwk_queue"
+],
+"esp_mesh_flush_scan_result": [
+"esp_wifi_scan_get_cur_ap_record"
+],
+"esp_mesh_flush_tcpip_queue": [
+"esp_mesh_discard_context",
+"esp_mesh_txupQ_pending"
+],
+"esp_mesh_force_txupQ_pending": [
+"esp_mesh_txupQ_pending"
+],
+"esp_mesh_forward_packet": [
+"esp_mesh_delivery_toSelf",
+"esp_mesh_force_txupQ_pending",
+"esp_mesh_match_self",
+"esp_mesh_process_bcast",
+"esp_mesh_process_mcast",
+"esp_mesh_process_options",
+"esp_mesh_process_ucast",
+"mesh_process_mgmt_announce",
+"mesh_process_mgmt_root_waive"
+],
+"esp_mesh_free_context": [
+"mesh_free"
+],
+"esp_mesh_get_parent_bssid": [
+"esp_mesh_get_router_bssid"
+],
+"esp_mesh_get_routing_table": [
+"esp_mesh_get_routing_table_size",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"esp_mesh_get_subnet_nodes_list": [
+"esp_mesh_is_nwk_running",
+"mesh_get_subnet_nodes_list",
+"mesh_set_io_process"
+],
+"esp_mesh_get_subnet_nodes_num": [
+"esp_mesh_is_nwk_running",
+"mesh_get_subnet_nodes_num",
+"mesh_set_io_process"
+],
+"esp_mesh_get_tx_pending": [
+"mesh_get_tx_pending"
+],
+"esp_mesh_get_vnd_roots_len": [
+"_mesh_set_flag_roots_found",
+"_mesh_timer_process_announce",
+"_mesh_timer_process_conflict_root",
+"_mesh_timer_process_fixed",
+"_mesh_timer_process_gone",
+"_mesh_timer_process_yield",
+"_wifi_vnd_ext_mesh_roots_free.part.0",
+"esp_mesh_map_change_beacon_interval",
+"mesh_free",
+"wifi_log",
+"wifi_mesh_event_post"
+],
+"esp_mesh_ie_monitor": [
+"esp_mesh_ie_update_capacity"
+],
+"esp_mesh_ie_update_capacity": [
+"esp_mesh_is_roots_found",
+"esp_mesh_send_event_internal",
+"esp_wifi_vnd_mesh_set",
+"mesh_rt_change_timer_start"
+],
+"esp_mesh_ie_update_rssi": [
+"esp_mesh_match_self"
+],
+"esp_mesh_init": [
+"esp_mesh_get_beacon_interval",
+"esp_mesh_get_storage",
+"esp_mesh_nvs_init",
+"esp_mesh_set_beacon_interval",
+"esp_wifi_get_mode",
+"esp_wifi_set_mode",
+"mesh_set_default_rssi_threshold"
+],
+"esp_mesh_insert_child": [
+"esp_mesh_check_nonassociated_children",
+"esp_mesh_txupQ_pending_delete_child",
+"esp_mesh_txupQ_pending_get_cidx",
+"esp_mesh_txupQ_pending_get_xonseq"
+],
+"esp_mesh_insert_group_addr": [
+"mesh_free",
+"mesh_malloc"
+],
+"esp_mesh_is_start_pm_now": [
+"esp_mesh_get_running_active_duty_cycle",
+"pm_is_open"
+],
+"esp_mesh_is_switch_parent": [
+"esp_mesh_get_ap_connections",
+"is_mesh_last_parent"
+],
+"esp_mesh_look_for_network": [
+"esp_mesh_is_nwk_running",
+"mesh_look_for_network",
+"mesh_set_io_process"
+],
+"esp_mesh_lookup_route": [
+"esp_mesh_lookup_sub_route"
+],
+"esp_mesh_map_change_beacon_interval": [
+"esp_mesh_is_roots_found",
+"esp_wifi_set_beacon_interval",
+"ieee80211_mesh_quick_get",
+"wifi_mesh_event_post"
+],
+"esp_mesh_map_probe_response": [
+"cnx_node_search",
+"ieee80211_mesh_quick_get",
+"ieee80211_mesh_quick_set",
+"mesh_get_sub_ie"
+],
+"esp_mesh_map_reject_connection": [
+"ieee80211_mesh_quick_get",
+"ieee80211_vnd_mesh_fully_associated"
+],
+"esp_mesh_map_stop_beacon": [
+"ieee80211_hostapd_beacon_txcb",
+"mesh_get_vnd_roots_len"
+],
+"esp_mesh_mcast_cover_node": [
+"esp_mesh_lookup_route",
+"esp_mesh_match_self",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"esp_mesh_monitor_nonassociated_children": [
+"esp_mesh_get_child_idx",
+"esp_mesh_lookup_route",
+"mesh_update_route_table"
+],
+"esp_mesh_monitor_parent_candidate_ie": [
+"ieee80211_mesh_quick_get",
+"mesh_post_parent_switch_candidate",
+"wifi_log",
+"wifi_mesh_event_post"
+],
+"esp_mesh_monitor_parent_ie": [
+"ieee80211_mesh_quick_get",
+"ieee80211_mesh_quick_set",
+"is_zero_addr",
+"mesh_post_parent_assoc_ie",
+"mesh_post_parent_weak_rssi",
+"wifi_log",
+"wifi_mesh_event_post"
+],
+"esp_mesh_monitor_vote_candidate_rssi": [
+"ieee80211_mesh_quick_get",
+"ieee80211_mesh_quick_set"
+],
+"esp_mesh_nvs_init": [
+"esp_mesh_nvs_operate"
+],
+"esp_mesh_nvs_operate": [
+"nvs_op2str"
+],
+"esp_mesh_nwk_redundant_route": [
+"esp_mesh_get_child_idx",
+"esp_mesh_process_redundant_subchildren",
+"esp_mesh_send_rtable_ack",
+"esp_mesh_send_rtable_request",
+"nwk_event_id2str"
+],
+"esp_mesh_nwk_task_init": [
+"esp_mesh_create_mbox",
+"esp_mesh_get_rssi_threshold",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_set_parent_monitor_config",
+"esp_wifi_vnd_mesh_get",
+"esp_wifi_vnd_mesh_set",
+"mesh_nwk_task_deinit",
+"mesh_process_parent_organized"
+],
+"esp_mesh_operation_rxseqno": [
+"esp_mesh_get_child_idx",
+"esp_mesh_push_to_nwk_queue",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"esp_mesh_pack_multi_routing_table": [
+"mesh_pack_rmv_announcement"
+],
+"esp_mesh_pack_rmv_announcement": [
+"mesh_fill_rmv_sub_child",
+"mesh_pack_rmv_announcement"
+],
+"esp_mesh_parent_reselect": [
+"esp_mesh_clear_parent.constprop.0.isra.0",
+"esp_wifi_disconnect"
+],
+"esp_mesh_parent_select": [
+"__divsf3",
+"__extendsfdf2",
+"__floatunsisf",
+"__ltsf2",
+"esp_mesh_ap_list_clear",
+"esp_mesh_ap_list_find_invalid",
+"esp_mesh_clear_parent.constprop.0.isra.0",
+"esp_mesh_is_roots_found",
+"esp_mesh_is_switch_parent",
+"esp_mesh_match_self",
+"esp_mesh_nvs_set_assoc",
+"esp_mesh_nvs_set_layer",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_set_parent_candidate_config",
+"mesh_find_root_competitor",
+"mesh_ie_type2str",
+"mesh_nwk_process_nvs_settings",
+"mesh_parent_check_root_conflict",
+"mesh_parent_select_done",
+"mesh_process_root_candidate",
+"mesh_select_parent",
+"mesh_select_router",
+"mesh_set_root_candidate_ie"
+],
+"esp_mesh_parse_beacon": [
+"esp_mesh_is_root_conflicts_allowed",
+"esp_mesh_is_same_router",
+"esp_mesh_monitor_parent_candidate_ie",
+"esp_mesh_monitor_parent_ie",
+"esp_mesh_monitor_vote_candidate_rssi",
+"esp_mesh_parse_conflict_assoc_ie",
+"esp_mesh_parse_conflict_roots_ie",
+"mesh_check_conflict_beacon",
+"wifi_disconnect_process"
+],
+"esp_mesh_parse_conflict_assoc_ie": [
+"esp_mesh_get_conflict_root_state",
+"esp_mesh_remove_conflict_root",
+"esp_mesh_update_conflict_root",
+"ieee80211_is_mesh_roots_announce",
+"ieee80211_is_mesh_roots_fixed",
+"ieee80211_is_mesh_roots_gone",
+"ieee80211_is_mesh_roots_yield",
+"ieee80211_mesh_quick_get",
+"ieee80211_vnd_mesh_roots_set",
+"is_zero_addr",
+"mesh_is_new_found_conflict_root",
+"sprintf",
+"wifi_get_macaddr",
+"wifi_log",
+"wifi_mesh_event_post"
+],
+"esp_mesh_parse_ps_ie": [
+"esp_mesh_ps_duty_cycle_set_process",
+"mesh_nwk_duty_post_event",
+"mesh_parse_ps_entire_rule",
+"mesh_parse_ps_uplink_rule"
+],
+"esp_mesh_pm_go_to_sleep": [
+"pm_tx_null_data_done_process"
+],
+"esp_mesh_pm_go_to_wake": [
+"pm_tx_null_data_done_process"
+],
+"esp_mesh_pm_tbtt_timeout_process": [
+"ieee80211_hostap_send_beacon_process",
+"mesh_pm_tbtt_start",
+"pm_go_to_sleep",
+"pm_go_to_wake"
+],
+"esp_mesh_pm_tx_data_process": [
+"pm_is_waked"
+],
+"esp_mesh_pm_tx_null_process": [
+"pm_stop"
+],
+"esp_mesh_print_route_table": [
+"esp_wifi_vnd_mesh_set"
+],
+"esp_mesh_print_rxQ_waiting": [
+"esp_mesh_is_root"
+],
+"esp_mesh_print_txQ_waiting": [
+"mesh_print_txQ_waiting"
+],
+"esp_mesh_process_bcast": [
+"esp_mesh_create_context",
+"esp_mesh_delivery_toSelf",
+"esp_mesh_free_context",
+"esp_mesh_get_child_num",
+"esp_mesh_is_my_group",
+"esp_mesh_match_self",
+"esp_mesh_push_to_tx_queue",
+"is_mesh_child"
+],
+"esp_mesh_process_mcast": [
+"esp_mesh_delivery_toSelf",
+"esp_mesh_match_self",
+"esp_mesh_mcast_cover_node",
+"is_mesh_child",
+"mesh_process_mcast_cover_node"
+],
+"esp_mesh_process_options": [
+"esp_mesh_delivery_toSelf",
+"mesh_process_mgmt_root_switch",
+"mesh_process_mgmt_routing_table",
+"opt_type2str"
+],
+"esp_mesh_process_ps_type": [
+"esp_mesh_get_active_duty_cycle",
+"esp_mesh_set_active_duty_cycle",
+"esp_wifi_set_ps"
+],
+"esp_mesh_process_redundant_subchildren": [
+"esp_mesh_match_self",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_remove_nonassociated_children",
+"mesh_free",
+"mesh_pack_rmv_announcement"
+],
+"esp_mesh_process_txupQ_pending": [
+"esp_mesh_txupQ_pending"
+],
+"esp_mesh_process_ucast": [
+"esp_mesh_available_txupQ_num",
+"esp_mesh_delivery_toDS",
+"esp_mesh_delivery_toSelf",
+"esp_mesh_get_parent_bssid",
+"esp_mesh_lookup_route",
+"esp_mesh_match_self",
+"esp_mesh_process_options",
+"esp_mesh_push_to_tx_queue",
+"esp_mesh_send_block_start",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"esp_mesh_ps_control_check_awake": [
+"esp_mesh_get_layer"
+],
+"esp_mesh_ps_duty_cycle_get_process": [
+"mesh_nwk_duty_check_duration_expire",
+"mesh_nwk_duty_clr_master_identity",
+"mesh_nwk_duty_process_remaining"
+],
+"esp_mesh_ps_duty_cycle_set_process": [
+"esp_mesh_get_running_active_duty_cycle",
+"ieee80211_sta_is_connected",
+"ieee80211_vnd_mesh_update_beacon",
+"mesh_nwk_duty_clr_remaining",
+"mesh_nwk_duty_master_is_root",
+"mesh_nwk_duty_process_remaining",
+"mesh_nwk_duty_set_master_identity",
+"pm_is_open",
+"pm_stop"
+],
+"esp_mesh_ps_get_duties": [
+"esp_mesh_is_nwk_running",
+"mesh_ps_get_duties",
+"mesh_set_io_process"
+],
+"esp_mesh_push_to_myself_queue": [
+"esp_mesh_txupQ_pending"
+],
+"esp_mesh_push_to_nwk_queue": [
+"nwk_event_id2str"
+],
+"esp_mesh_push_to_tcpip_queue": [
+"esp_mesh_available_txupQ_num",
+"esp_mesh_txupQ_pending",
+"print_txupQ_pending"
+],
+"esp_mesh_push_to_tx_queue": [
+"esp_mesh_process_txupQ_pending",
+"esp_mesh_send_block_start",
+"esp_mesh_txupQ_pending",
+"mesh_check_tid_mbox_full",
+"tx_msg_id2str"
+],
+"esp_mesh_recv": [
+"mesh_recv"
+],
+"esp_mesh_recv_toDS": [
+"esp_mesh_flush_tcpip_queue",
+"mesh_recv"
+],
+"esp_mesh_recv_xon": [
+"esp_mesh_push_to_wnd_queue",
+"esp_mesh_send_xon"
+],
+"esp_mesh_refresh_routing_table": [
+"esp_mesh_check_multi_redundant_ack",
+"esp_mesh_combine_multi_redundant_ack",
+"esp_mesh_get_ap_assoc_expire",
+"esp_mesh_get_child_idx",
+"esp_mesh_is_rt_change_debug",
+"esp_mesh_monitor_nonassociated_children",
+"esp_mesh_process_redundant_subchildren",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_remove_nonassociated_children",
+"mesh_free"
+],
+"esp_mesh_remove_children": [
+"esp_mesh_map_deauth",
+"esp_mesh_remove_child",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"esp_mesh_remove_nonassociated_children": [
+"esp_mesh_lookup_route",
+"mesh_update_route_table"
+],
+"esp_mesh_route_deinit": [
+"mesh_free"
+],
+"esp_mesh_rx_task_init": [
+"esp_mesh_create_mbox",
+"esp_wifi_mesh_reg_rxcb",
+"mesh_rx_task_deinit"
+],
+"esp_mesh_scan_done": [
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_clear_expire",
+"esp_mesh_ap_list_find",
+"esp_mesh_flush_scan_result",
+"esp_mesh_ie_update_rssi",
+"esp_mesh_is_same_router",
+"esp_wifi_scan_sort_ap_records",
+"esp_wifi_scan_sort_get_cur_ap_info",
+"esp_wifi_scan_sort_get_cur_ap_record",
+"esp_wifi_vnd_mesh_set",
+"is_mesh_child",
+"mesh_free",
+"mesh_malloc",
+"mesh_parent_insert_candidate",
+"mesh_scan_done_process_weak",
+"scan_result_print"
+],
+"esp_mesh_scan_done_get_channel": [
+"esp_mesh_flush_scan_result",
+"esp_mesh_is_root_conflicts_allowed",
+"esp_mesh_is_same_router",
+"esp_wifi_scan_get_cur_ap_info",
+"esp_wifi_scan_get_cur_ap_record",
+"esp_wifi_vnd_mesh_set",
+"mesh_free",
+"mesh_malloc"
+],
+"esp_mesh_scan_done_vote": [
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_clear_expire",
+"esp_mesh_flush_scan_result",
+"esp_mesh_ie_update_rssi",
+"esp_mesh_is_same_router",
+"esp_mesh_send_stop_vote",
+"esp_wifi_scan_get_cur_ap_info",
+"esp_wifi_scan_get_cur_ap_record",
+"esp_wifi_vnd_mesh_set",
+"mesh_free",
+"mesh_malloc",
+"mesh_parent_insert_candidate"
+],
+"esp_mesh_send": [
+"esp_mesh_create_context",
+"esp_mesh_delivery_toSelf",
+"esp_mesh_forward_packet",
+"esp_mesh_free_context",
+"esp_mesh_match_self",
+"esp_mesh_send_sem_wait",
+"mesh_add_option",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_parse_option",
+"mesh_send_process_flag",
+"mesh_send_process_topo",
+"tx_state_id2str"
+],
+"esp_mesh_send_add_announcement": [
+"esp_mesh_get_total_children_num",
+"esp_mesh_send_mgmt"
+],
+"esp_mesh_send_block_deinit": [
+"esp_mesh_free_context"
+],
+"esp_mesh_send_block_init": [
+"esp_mesh_create_mbox",
+"mesh_send_block_deinit"
+],
+"esp_mesh_send_block_start": [
+"esp_mesh_send_block_event"
+],
+"esp_mesh_send_mgmt": [
+"esp_mesh_create_context",
+"esp_mesh_forward_packet",
+"esp_mesh_free_context",
+"mesh_add_option",
+"mesh_parse_option",
+"mesh_send_process_flag",
+"mesh_send_process_topo"
+],
+"esp_mesh_send_rmv_announcement": [
+"esp_mesh_send_mgmt",
+"mesh_free"
+],
+"esp_mesh_send_root_switch": [
+"esp_mesh_send_mgmt"
+],
+"esp_mesh_send_rtable_ack": [
+"esp_mesh_pack_multi_routing_table",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_send_mgmt"
+],
+"esp_mesh_send_rtable_request": [
+"esp_mesh_send_mgmt"
+],
+"esp_mesh_send_xon": [
+"esp_mesh_available_txupQ_num",
+"esp_mesh_create_context",
+"esp_mesh_discard_context",
+"esp_mesh_free_context",
+"esp_mesh_print_rxQ_waiting",
+"esp_mesh_print_txQ_waiting",
+"esp_mesh_push_to_tx_queue",
+"esp_mesh_txupQ_pending",
+"esp_mesh_txupQ_pending_clear_xonseq",
+"mesh_send_process_topo"
+],
+"esp_mesh_set_beacon_interval": [
+"esp_mesh_is_roots_found",
+"esp_wifi_set_beacon_interval",
+"mesh_adjust_passive_scan_time"
+],
+"esp_mesh_set_config": [
+"chm_check_channel_is_valid",
+"esp_mesh_channel_enable_jp",
+"esp_mesh_get_beacon_interval",
+"esp_mesh_set_ap_connections",
+"esp_mesh_set_non_mesh_connections",
+"esp_mesh_set_router",
+"esp_wifi_get_config",
+"esp_wifi_get_mac",
+"esp_wifi_set_config",
+"esp_wifi_set_mode",
+"esp_wifi_set_non_mesh_connections",
+"mesh_encrypt_ie_plain_key",
+"mesh_free",
+"mesh_malloc",
+"sprintf"
+],
+"esp_mesh_set_group_id": [
+"esp_mesh_insert_group_addr"
+],
+"esp_mesh_set_id": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_is_nwk_running",
+"mesh_set_id",
+"mesh_set_io_process"
+],
+"esp_mesh_set_ie_crypto_funcs": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_is_nwk_running",
+"mesh_set_ie_crypto_funcs",
+"mesh_set_io_process"
+],
+"esp_mesh_set_ie_crypto_key": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_is_nwk_running",
+"mesh_set_ie_crypto_key",
+"mesh_set_io_process"
+],
+"esp_mesh_set_non_mesh_connections": [
+"esp_wifi_set_non_mesh_connections"
+],
+"esp_mesh_set_parent": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_is_nwk_running",
+"mesh_set_io_process",
+"mesh_set_parent"
+],
+"esp_mesh_set_parent_candidate_config": [
+"esp_mesh_set_parent_candidate"
+],
+"esp_mesh_set_router": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_is_nwk_running",
+"mesh_set_io_process",
+"mesh_set_router"
+],
+"esp_mesh_set_self_organized": [
+"esp_mesh_is_nwk_running",
+"mesh_set_io_process",
+"mesh_set_self_organized"
+],
+"esp_mesh_set_type": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_is_nwk_running",
+"mesh_set_io_process",
+"mesh_set_type"
+],
+"esp_mesh_sta_connect": [
+"esp_mesh_send_event_internal",
+"esp_wifi_connect",
+"esp_wifi_scan_stop",
+"mesh_csa_set_bssid"
+],
+"esp_mesh_sta_disconnect": [
+"esp_mesh_push_to_nwk_queue"
+],
+"esp_mesh_sta_monitor_rssi": [
+"ieee80211_mesh_quick_get",
+"ieee80211_mesh_quick_set"
+],
+"esp_mesh_start": [
+"esp_mesh_create_mbox",
+"esp_mesh_ie_init",
+"esp_mesh_map_deauth",
+"esp_mesh_nwk_task_init",
+"esp_mesh_route_init",
+"esp_mesh_rx_task_init",
+"esp_mesh_send_block_init",
+"esp_mesh_send_event_internal",
+"esp_mesh_sta_disassoc",
+"esp_mesh_stop",
+"esp_mesh_tx_task_init",
+"esp_wifi_get_ps",
+"mesh_wifi_event_init"
+],
+"esp_mesh_stop": [
+"esp_mesh_free_mbox",
+"esp_mesh_get_storage",
+"esp_mesh_nvs_deinit",
+"esp_mesh_nwk_task_deinit",
+"esp_mesh_push_to_xmit_state_queue",
+"esp_mesh_route_deinit",
+"esp_mesh_rx_task_deinit",
+"esp_mesh_send_block_deinit",
+"esp_mesh_send_event_internal",
+"esp_mesh_set_router_bssid",
+"esp_mesh_tx_task_deinit",
+"esp_wifi_get_config",
+"esp_wifi_set_config",
+"esp_wifi_set_ps",
+"esp_wifi_vnd_mesh_deinit",
+"mesh_free",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_stop_recv",
+"mesh_wifi_event_deinit",
+"sprintf"
+],
+"esp_mesh_stop_parent_reconnection": [
+"esp_mesh_is_nwk_running",
+"mesh_set_io_process"
+],
+"esp_mesh_switch_channel": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_is_nwk_running",
+"mesh_set_io_process",
+"mesh_switch_channel"
+],
+"esp_mesh_sync_interface_tsf": [
+"hal_get_tsf_time",
+"wDev_Mesh_Set_TBTT"
+],
+"esp_mesh_tx_task_deinit": [
+"mesh_tx_task_deinit"
+],
+"esp_mesh_tx_task_init": [
+"esp_mesh_create_mbox",
+"mesh_tx_task_deinit"
+],
+"esp_mesh_tx_tid_flush": [
+"mesh_flush_txQ"
+],
+"esp_mesh_txupQ_pending": [
+"esp_mesh_get_child_idx",
+"esp_mesh_match_self",
+"esp_mesh_txupQ_pending_get_cidx",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"txq_opr2str"
+],
+"esp_mesh_waive_root": [
+"__gtsf2",
+"__lesf2",
+"mesh_waive_root"
+],
+"esp_mesh_wifi_recv_cb": [
+"esp_mesh_create_context",
+"esp_mesh_free_context",
+"esp_mesh_match_self",
+"esp_mesh_operation_rxseqno",
+"esp_mesh_print_rxQ_waiting",
+"esp_mesh_print_txQ_waiting",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_push_to_rx_queue",
+"esp_mesh_tx_tid_flush",
+"mesh_topo_get_ttl"
+],
+"ieee80211_add_mesh_roots_ie": [
+"crc32_le",
+"esp_mesh_encrypt_vnd_ie",
+"ieee80211_add_ie_esp_mesh_head"
+],
+"ieee80211_init_mesh_assoc_ie": [
+"ieee80211_add_ie_esp_mesh_head"
+],
+"ieee80211_is_mesh_roots_valid": [
+"ieee80211_mesh_quick_get"
+],
+"ieee80211_mesh_quick_set": [
+"ieee80211_vnd_mesh_update_beacon"
+],
+"ieee80211_recv_mesh_duty_signaling": [
+"esp_mesh_parse_ps_ie",
+"ieee80211_public_action_send_mesh_awake"
+],
+"ieee80211_vnd_mesh_roots_set": [
+"_mesh_reset_window_open_time",
+"_mesh_roots_process_announce",
+"_mesh_roots_process_conflict_table",
+"_mesh_roots_process_gone",
+"_mesh_roots_process_yield",
+"_wifi_vnd_ext_mesh_roots_free",
+"_wifi_vnd_ext_mesh_roots_malloc",
+"esp_mesh_update_conflict_root",
+"ieee80211_vnd_mesh_update_beacon",
+"mesh_is_new_found_conflict_root",
+"roots_type2str",
+"wifi_log"
+],
+"mesh_add_invalid_rc": [
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_find_invalid"
+],
+"mesh_candidate_monitor_timeout_process": [
+"esp_mesh_push_to_nwk_queue"
+],
+"mesh_check_conflict_beacon": [
+"_mesh_roots_process_gone",
+"ieee80211_is_mesh_roots_announce",
+"ieee80211_is_mesh_roots_yield",
+"ieee80211_vnd_mesh_roots_set",
+"mesh_is_ie_ignored"
+],
+"mesh_check_last_rcandidate": [
+"esp_mesh_ap_list_find_invalid",
+"mesh_is_last_rc_existing"
+],
+"mesh_check_rc_expire": [
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_clear_expire",
+"esp_mesh_ap_list_find",
+"esp_mesh_match_self",
+"mesh_set_root_candidate_ie"
+],
+"mesh_check_tid_mbox_full": [
+"esp_mesh_print_txQ_waiting",
+"print_txupQ_pending"
+],
+"mesh_connect_to_candidate": [
+"esp_mesh_set_ie.constprop.0.isra.0",
+"esp_mesh_sta_connect",
+"esp_wifi_disconnect",
+"esp_wifi_get_config",
+"esp_wifi_set_config",
+"mesh_free",
+"mesh_malloc",
+"mesh_update_current_parent"
+],
+"mesh_connect_to_router": [
+"esp_mesh_clear_parent.constprop.0.isra.0",
+"esp_mesh_sta_connect",
+"esp_wifi_disconnect",
+"esp_wifi_get_config",
+"esp_wifi_set_config",
+"esp_wifi_vnd_mesh_set",
+"mesh_free"
+],
+"mesh_encrypt_ie_plain_key": [
+"esp_mesh_set_ie_crypto_key_internal",
+"snprintf"
+],
+"mesh_find_root_competitor": [
+"_mesh_find_root_competitor",
+"esp_mesh_ap_list_update_invalid",
+"mesh_check_last_rcandidate",
+"mesh_init_rcandidate",
+"mesh_update_rcandidate_rssi"
+],
+"mesh_flush_txQ": [
+"esp_mesh_free_context",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"mesh_get_subnet_nodes_list": [
+"esp_mesh_get_child_idx"
+],
+"mesh_get_subnet_nodes_num": [
+"esp_mesh_get_child_idx"
+],
+"mesh_get_vnd_roots_len": [
+"roots_type2str",
+"wifi_log"
+],
+"mesh_init_rcandidate": [
+"mesh_set_root_candidate"
+],
+"mesh_is_ie_ignored": [
+"ieee80211_mesh_quick_get"
+],
+"mesh_is_last_rc_existing": [
+"mesh_add_invalid_rc"
+],
+"mesh_is_new_root_found": [
+"ieee80211_is_mesh_roots_announce",
+"ieee80211_is_mesh_roots_fixed",
+"ieee80211_is_mesh_roots_gone",
+"ieee80211_is_mesh_roots_yield"
+],
+"mesh_is_new_root_invalid": [
+"ieee80211_is_mesh_roots_valid"
+],
+"mesh_malloc_rmv_announcement": [
+"esp_mesh_tx_tid_flush",
+"mesh_malloc"
+],
+"mesh_node_process_cycle": [
+"esp_mesh_parent_reselect"
+],
+"mesh_node_process_healing": [
+"esp_mesh_is_roots_found",
+"esp_mesh_revote_root",
+"mesh_nwk_process_rootless"
+],
+"mesh_nwk_add_conflict_roots": [
+"esp_wifi_vnd_roots_set",
+"mesh_is_yield_root"
+],
+"mesh_nwk_check_conflict_roots": [
+"esp_mesh_lookup_route",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_nwk_remove_conflict_roots",
+"mesh_send_roots_fixed",
+"mesh_send_roots_gone",
+"mesh_send_roots_stop"
+],
+"mesh_nwk_duty_post_event": [
+"mesh_ps_set_new_duty",
+"wifi_mesh_event_post"
+],
+"mesh_nwk_duty_process_remaining": [
+"dutytype2str",
+"esp_mesh_ps_duty_cycle_set_process",
+"mesh_nwk_duty_clr_remaining",
+"wifi_log"
+],
+"mesh_nwk_io_process": [
+"io_cfg2str",
+"mesh_get_subnet_nodes_list",
+"mesh_get_subnet_nodes_num",
+"mesh_look_for_network",
+"mesh_ps_get_duties",
+"mesh_set_id",
+"mesh_set_ie_crypto_funcs",
+"mesh_set_ie_crypto_key",
+"mesh_set_parent",
+"mesh_set_router",
+"mesh_set_self_organized",
+"mesh_set_type",
+"mesh_switch_channel"
+],
+"mesh_nwk_manual_networking": [
+"esp_mesh_process_ps_type",
+"esp_mesh_set_ie.constprop.0.isra.0",
+"esp_mesh_sta_connect",
+"mesh_set_root_candidate_ie"
+],
+"mesh_nwk_process_child_event": [
+"esp_mesh_get_child_num",
+"esp_wifi_vnd_mesh_set",
+"route_announce_timeout_process",
+"route_announce_timer_stop"
+],
+"mesh_nwk_process_conflict_discnx": [
+"esp_mesh_parent_reselect"
+],
+"mesh_nwk_process_ie_change": [
+"esp_mesh_nvs_set_layer",
+"esp_mesh_send_event_internal",
+"esp_wifi_vnd_mesh_set",
+"mesh_nwk_check_layer"
+],
+"mesh_nwk_process_leaf": [
+"esp_mesh_remove_children",
+"esp_mesh_send_rmv_announcement"
+],
+"mesh_nwk_process_look_for_network": [
+"esp_mesh_send_event_internal",
+"esp_wifi_get_config",
+"esp_wifi_set_config",
+"esp_wifi_set_mode",
+"esp_wifi_set_non_mesh_connections",
+"mesh_free",
+"mesh_malloc",
+"mesh_process_parent_organized"
+],
+"mesh_nwk_process_nvs_settings": [
+"__divsf3",
+"__extendsfdf2",
+"__floatunsisf",
+"__gesf2",
+"esp_mesh_ap_list_clear",
+"esp_mesh_compute_my_votes",
+"mesh_select_router"
+],
+"mesh_nwk_process_reselect": [
+"esp_mesh_clear_parent",
+"esp_wifi_get_config",
+"esp_wifi_set_config",
+"mesh_free"
+],
+"mesh_nwk_process_scan_done": [
+"esp_mesh_flush_scan_result",
+"esp_mesh_scan_done_get_channel",
+"nwk_event_id2str"
+],
+"mesh_nwk_process_scan_request": [
+"nwk_event_id2str"
+],
+"mesh_nwk_task_deinit": [
+"esp_wifi_scan_get_cur_ap_record"
+],
+"mesh_nwk_task_main": [
+"__extendsfdf2",
+"candidate_monitor_timer_start",
+"discnx_reason_id2str",
+"esp_mesh_ap_list_clear",
+"esp_mesh_clear_parent.constprop.0.isra.0",
+"esp_mesh_clear_parent_candidate",
+"esp_mesh_delete_sub_children",
+"esp_mesh_flush_scan_result",
+"esp_mesh_flush_upstream_packets",
+"esp_mesh_get_ap_connections",
+"esp_mesh_get_child_num",
+"esp_mesh_get_total_children_num",
+"esp_mesh_ie_update_capacity",
+"esp_mesh_ie_update_rssi",
+"esp_mesh_insert_child",
+"esp_mesh_io_sem_signal",
+"esp_mesh_is_my_ie_encrypted",
+"esp_mesh_is_roots_found",
+"esp_mesh_lookup_route",
+"esp_mesh_map_deauth",
+"esp_mesh_monitor_nonassociated_children",
+"esp_mesh_nvs_set_assoc",
+"esp_mesh_nvs_set_layer",
+"esp_mesh_nwk_redundant_route",
+"esp_mesh_parent_reselect",
+"esp_mesh_parent_select",
+"esp_mesh_process_ps_type",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_push_to_ps_tx_queue",
+"esp_mesh_recv_release",
+"esp_mesh_refresh_routing_table",
+"esp_mesh_remove_child",
+"esp_mesh_remove_nonassociated_children",
+"esp_mesh_scan_done",
+"esp_mesh_scan_done_vote",
+"esp_mesh_send_event_internal",
+"esp_mesh_send_rmv_announcement",
+"esp_mesh_send_stop_vote",
+"esp_mesh_set_beacon_interval",
+"esp_mesh_set_router_bssid",
+"esp_mesh_sta_connect",
+"esp_wifi_disconnect",
+"esp_wifi_get_mode",
+"esp_wifi_scan_start",
+"esp_wifi_scan_stop",
+"esp_wifi_vnd_mesh_set",
+"mesh_adjust_passive_scan_time",
+"mesh_bcn_change_timer_start",
+"mesh_child_clr_ps_duty",
+"mesh_child_set_ps_duty",
+"mesh_connect_to_candidate",
+"mesh_connect_to_router",
+"mesh_free",
+"mesh_ie_monitor_timeout_process",
+"mesh_ie_type2str",
+"mesh_is_better_parent",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_node_process_cycle",
+"mesh_node_process_disconnect",
+"mesh_node_process_healing",
+"mesh_nwk_add_conflict_roots",
+"mesh_nwk_check_conflict_roots",
+"mesh_nwk_check_layer",
+"mesh_nwk_check_no_parent_found",
+"mesh_nwk_delete_timers",
+"mesh_nwk_find_conflict_roots.part.0",
+"mesh_nwk_io_process",
+"mesh_nwk_manual_networking",
+"mesh_nwk_process_child_event",
+"mesh_nwk_process_conflict_discnx",
+"mesh_nwk_process_disconnected",
+"mesh_nwk_process_ie_change",
+"mesh_nwk_process_leaf",
+"mesh_nwk_process_look_for_network",
+"mesh_nwk_process_no_parent",
+"mesh_nwk_process_reselect",
+"mesh_nwk_process_rootless",
+"mesh_nwk_process_scan_done",
+"mesh_nwk_process_scan_request",
+"mesh_nwk_process_vote_done",
+"mesh_nwk_process_yield_roots_announce",
+"mesh_nwk_process_yield_roots_monitor",
+"mesh_nwk_remove_conflict_roots",
+"mesh_process_child_macconnected",
+"mesh_root_process_connect",
+"mesh_root_process_disconnect",
+"mesh_send_roots_fixed",
+"mesh_send_roots_stop",
+"mesh_set_root_candidate_ie",
+"mesh_vote_root_candidate",
+"nwk_event_id2str",
+"route_announce_timeout_process",
+"route_announce_timer_stop",
+"vote_done2str",
+"vote_start2str"
+],
+"mesh_pack_rmv_announcement": [
+"mesh_free"
+],
+"mesh_parent_check_root_conflict": [
+"esp_mesh_is_same_router",
+"esp_wifi_vnd_mesh_set"
+],
+"mesh_parent_insert_candidate": [
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_find"
+],
+"mesh_parent_select_done": [
+"esp_mesh_ap_list_clear",
+"esp_mesh_get_router_bssid",
+"esp_mesh_is_roots_found",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_set_beacon_interval",
+"esp_mesh_set_ie.constprop.0.isra.0",
+"esp_mesh_set_router_bssid",
+"esp_mesh_sta_connect",
+"esp_wifi_disconnect",
+"esp_wifi_get_config",
+"esp_wifi_set_config",
+"mesh_free",
+"mesh_malloc",
+"mesh_set_root_candidate_ie",
+"mesh_update_current_parent"
+],
+"mesh_parse_conflict_roots_ie": [
+"is_zero_addr",
+"mesh_is_new_root_invalid",
+"mesh_process_roots_ie",
+"roots_type2str",
+"wifi_log"
+],
+"mesh_parse_ps_entire_rule": [
+"dutytype2str",
+"ieee80211_mesh_quick_get",
+"mesh_nwk_duty_master_is_root"
+],
+"mesh_parse_ps_uplink_rule": [
+"dutytype2str",
+"ieee80211_mesh_quick_get",
+"mesh_nwk_duty_post_event"
+],
+"mesh_post_parent_assoc_ie": [
+"wifi_mesh_event_post"
+],
+"mesh_post_parent_switch_candidate": [
+"wifi_log",
+"wifi_mesh_event_post"
+],
+"mesh_post_parent_weak_rssi": [
+"wifi_log",
+"wifi_mesh_event_post"
+],
+"mesh_process_child_macconnected": [
+"esp_mesh_map_deauth",
+"esp_mesh_nvs_set_assoc",
+"esp_wifi_vnd_mesh_get",
+"esp_wifi_vnd_mesh_set",
+"mesh_nwk_process_child_event"
+],
+"mesh_process_mcast_cover_node": [
+"esp_mesh_create_context",
+"esp_mesh_delivery_toSelf",
+"esp_mesh_free_context",
+"esp_mesh_get_optlen",
+"esp_mesh_push_to_tx_queue",
+"mesh_remove_myself_from_forwarding"
+],
+"mesh_process_mgmt_announce": [
+"esp_mesh_copy_mgmt_announce",
+"esp_mesh_get_total_children_num",
+"esp_mesh_push_to_nwk_queue",
+"opt_type2str"
+],
+"mesh_process_mgmt_root_switch": [
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_send_root_switch"
+],
+"mesh_process_mgmt_root_waive": [
+"__eqsf2",
+"__extendsfdf2",
+"esp_mesh_push_to_nwk_queue"
+],
+"mesh_process_mgmt_routing_table": [
+"esp_mesh_copy_mgmt_announce",
+"esp_mesh_push_to_nwk_queue",
+"opt_type2str"
+],
+"mesh_process_root_candidate": [
+"esp_mesh_compute_votes",
+"esp_mesh_match_self",
+"esp_mesh_set_ie.constprop.0.isra.0",
+"mesh_check_rc_expire",
+"mesh_set_root_candidate",
+"mesh_set_root_candidate_ie"
+],
+"mesh_process_roots_ie": [
+"ieee80211_vnd_mesh_roots_set",
+"mesh_is_new_root_found",
+"mesh_process_roots_ie_ttl",
+"mesh_root_process_roots_ie",
+"wifi_log"
+],
+"mesh_process_roots_ie_ttl": [
+"_mesh_roots_process_conflict_table",
+"_mesh_roots_process_gone",
+"_mesh_roots_process_yield"
+],
+"mesh_ps_control_timeout_process": [
+"mesh_ps_control_get_min_duty"
+],
+"mesh_ps_tx": [
+"esp_mesh_forward_check_active"
+],
+"mesh_recv": [
+"esp_mesh_discard_context",
+"esp_mesh_free_context",
+"esp_mesh_txupQ_pending",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_recv_add_option",
+"mesh_recv_process_flag"
+],
+"mesh_remove_myself_from_forwarding": [
+"esp_mesh_match_self"
+],
+"mesh_root_process_disconnect": [
+"esp_mesh_clear_parent.constprop.0.isra.0",
+"esp_mesh_is_roots_found",
+"esp_mesh_sta_connect",
+"esp_wifi_vnd_mesh_get",
+"mesh_nwk_change_layer"
+],
+"mesh_root_process_roots_ie": [
+"esp_mesh_find_conflict_root",
+"esp_mesh_get_conflict_root_state",
+"esp_mesh_remove_conflict_root",
+"esp_mesh_update_conflict_root",
+"ieee80211_mesh_quick_get",
+"mesh_is_new_found_conflict_root",
+"wifi_log",
+"wifi_mesh_event_post"
+],
+"mesh_rx_task_deinit": [
+"esp_mesh_free_context",
+"esp_mesh_free_mbox"
+],
+"mesh_rx_task_main": [
+"esp_mesh_discard_context",
+"esp_mesh_forward_packet",
+"esp_mesh_free_context",
+"esp_mesh_recv_xon",
+"mesh_rx_task_deinit"
+],
+"mesh_select_is_better_parent": [
+"mesh_is_better_parent"
+],
+"mesh_select_parent": [
+"is_mesh_last_parent",
+"mesh_select_is_better_parent",
+"mesh_select_parent_try_rssi",
+"mesh_select_set_ignore",
+"mesh_update_current_parent"
+],
+"mesh_select_parent_limit_layer2_cap": [
+"mesh_select_is_better_parent"
+],
+"mesh_select_parent_try_layer": [
+"mesh_select_is_better_parent"
+],
+"mesh_select_parent_try_rssi": [
+"mesh_select_is_better_parent"
+],
+"mesh_send_block_deinit": [
+"esp_mesh_free_context",
+"esp_mesh_free_mbox"
+],
+"mesh_send_block_main": [
+"esp_mesh_available_txupQ_num",
+"esp_mesh_discard_context",
+"esp_mesh_free_context",
+"esp_mesh_process_txupQ_pending",
+"esp_mesh_push_to_tcpip_queue",
+"esp_mesh_push_to_tx_queue",
+"esp_mesh_send_sem_signal",
+"mesh_send_block_deinit"
+],
+"mesh_send_process_topo": [
+"mesh_add_option",
+"mesh_chain_header_add_ttl"
+],
+"mesh_send_roots_fixed": [
+"esp_wifi_vnd_roots_set"
+],
+"mesh_send_roots_gone": [
+"esp_wifi_vnd_roots_set"
+],
+"mesh_send_roots_stop": [
+"esp_wifi_vnd_roots_set"
+],
+"mesh_send_stop_vote": [
+"esp_mesh_free_context",
+"esp_mesh_push_to_tx_queue",
+"mesh_send_process_topo"
+],
+"mesh_set_id": [
+"esp_wifi_vnd_mesh_get",
+"esp_wifi_vnd_mesh_set",
+"mesh_encrypt_ie_plain_key"
+],
+"mesh_set_ie_crypto_config": [
+"ieee80211_vnd_mesh_update_beacon"
+],
+"mesh_set_io_process": [
+"esp_mesh_io_sem_wait",
+"esp_mesh_push_to_nwk_queue",
+"mesh_mutex_lock",
+"mesh_mutex_unlock"
+],
+"mesh_set_parent": [
+"chm_check_channel_is_valid",
+"esp_mesh_channel_enable_jp",
+"esp_mesh_is_nwk_inited",
+"esp_mesh_recv_release",
+"esp_mesh_send_event_internal",
+"esp_mesh_set_ap_password",
+"esp_mesh_set_id",
+"esp_mesh_set_router",
+"esp_wifi_disconnect",
+"esp_wifi_get_config",
+"esp_wifi_get_mode",
+"esp_wifi_set_config",
+"esp_wifi_set_mode",
+"esp_wifi_set_non_mesh_connections",
+"mesh_ie_type2str",
+"mesh_nwk_manual_networking",
+"mesh_set_self_organized"
+],
+"mesh_set_root_candidate": [
+"esp_mesh_match_self"
+],
+"mesh_set_root_candidate_ie": [
+"mesh_update_ie_rssi"
+],
+"mesh_set_router": [
+"esp_mesh_set_router_bssid"
+],
+"mesh_set_self_organized": [
+"reconnect_type2str"
+],
+"mesh_set_type": [
+"esp_mesh_is_nwk_inited",
+"esp_mesh_nvs_set_assoc",
+"esp_mesh_nvs_set_layer",
+"esp_mesh_recv_release",
+"esp_wifi_disconnect",
+"esp_wifi_set_mode",
+"mesh_connect_to_router",
+"mesh_ie_type2str",
+"mesh_set_self_organized"
+],
+"mesh_stop_recv": [
+"esp_mesh_free_context"
+],
+"mesh_timer_do_process": [
+"mesh_free"
+],
+"mesh_tx_cb": [
+"esp_mesh_push_to_ack_state_queue",
+"mesh_mutex_unlock"
+],
+"mesh_tx_task_deinit": [
+"esp_mesh_free_context",
+"esp_mesh_free_mbox"
+],
+"mesh_tx_task_main": [
+"esp_mesh_best_effort_tx",
+"esp_mesh_discard_context",
+"esp_mesh_get_layer",
+"esp_mesh_push_to_nwk_queue",
+"esp_mesh_txupQ_pending",
+"esp_wifi_mesh_tx",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_tx_tid_stop",
+"route_announce_timer_start",
+"tx_task_main",
+"wifi_get_macaddr"
+],
+"mesh_tx_tid_stop": [
+"mesh_flush_txQ"
+],
+"mesh_update_rcandidate_rssi": [
+"esp_mesh_match_self"
+],
+"mesh_update_route_table": [
+"esp_mesh_tx_tid_flush",
+"esp_wifi_deauth_sta",
+"mesh_free",
+"mesh_malloc"
+],
+"mesh_vote_root_candidate": [
+"__divsf3",
+"__extendsfdf2",
+"__floatunsisf",
+"__gesf2",
+"esp_mesh_ap_list_clear",
+"esp_mesh_ap_list_find_invalid",
+"esp_mesh_get_layer",
+"esp_mesh_match_self",
+"esp_mesh_send_root_switch",
+"mesh_find_root_competitor",
+"mesh_ie_type2str",
+"mesh_process_root_candidate",
+"mesh_set_root_candidate",
+"mesh_set_root_candidate_ie"
+],
+"mesh_waive_root": [
+"esp_mesh_send_mgmt"
+],
+"mesh_wifi_event_cb": [
+"esp_mesh_push_to_nwk_queue",
+"mesh_sta_auth_expire_time",
+"scan_status2str",
+"wifi_event_id2str"
+],
+"mesh_wifi_event_init": [
+"esp_event_handler_register",
+"esp_event_handler_unregister"
+],
+"mesh_xon_deliver_packet": [
+"esp_mesh_delivery_toDS",
+"esp_mesh_delivery_toSelf",
+"esp_mesh_discard_context",
+"esp_mesh_match_self"
+],
+"mesh_xon_flush_packets": [
+"esp_mesh_discard_context",
+"esp_mesh_txupQ_pending",
+"mesh_xon_deliver_packet"
+],
+"mesh_xon_process_disconnected": [
+"esp_mesh_discard_context",
+"esp_mesh_match_self",
+"esp_mesh_tx_tid_flush",
+"mesh_xon_deliver_packet",
+"mesh_xon_flush_packets"
+],
+"mesh_xon_task_main": [
+"esp_mesh_best_effort_tx",
+"esp_mesh_discard_context",
+"esp_mesh_get_parent_bssid",
+"esp_mesh_send_xon",
+"esp_mesh_txupQ_pending",
+"esp_wifi_mesh_tx",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_tx_tid_stop",
+"mesh_xon_deliver_packet",
+"mesh_xon_process_disconnected",
+"mesh_xon_process_expired",
+"mesh_xon_process_no_wnd",
+"wifi_get_macaddr",
+"xon_task_main"
+],
+"print_roots_ie": [
+"esp_mesh_get_router_bssid",
+"roots_type2str",
+"wifi_log"
+],
+"print_txupQ_pending": [
+"mesh_mutex_unlock"
+],
+"scan_result_print": [
+"mesh_ie_type2str",
+"mesh_printf"
+],
+"tx_task_main": [
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_ps_tx"
+],
+"xon_task_main": [
+"esp_mesh_tx_tid_flush",
+"mesh_ps_tx",
+"mesh_xon_flush_packets"
+]
+}
+}

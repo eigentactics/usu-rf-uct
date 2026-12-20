@@ -1,0 +1,2329 @@
+{
+"_mesh_check_roots_gone": {
+"esp_mesh_get_conflict_root_state": true,
+"mesh_get_vnd_roots_len": true,
+"roots_type2str": true,
+"sprintf": false,
+"wifi_mesh_event_post": true
+},
+"_mesh_check_window_close_expire": {
+"wifi_log": true
+},
+"_mesh_check_window_open_expire": {
+"_wifi_vnd_ext_mesh_roots_free": true,
+"mesh_get_vnd_roots_len": true,
+"roots_type2str": true,
+"wifi_log": true
+},
+"_mesh_find_root_competitor": {
+"esp_mesh_ap_list_find_expire": true,
+"esp_mesh_ap_list_find_invalid": true,
+"esp_mesh_compute_votes": false,
+"esp_mesh_match_self": true,
+"mesh_add_invalid_rc": true,
+"mesh_ie_type2str": true,
+"mesh_process_same_root_candidate": true,
+"mesh_set_root_candidate": true
+},
+"_mesh_remove_gone": {
+"ieee80211_vnd_mesh_roots_set": false
+},
+"_mesh_reset_window_open_time": {},
+"_mesh_roots_num_reach_max": {},
+"_mesh_roots_process_announce": {
+"_wifi_vnd_ext_mesh_roots_free.part.0": true,
+"_wifi_vnd_ext_mesh_roots_malloc": true,
+"ieee80211_mesh_quick_get": true,
+"is_zero_addr": true,
+"wifi_get_macaddr": false
+},
+"_mesh_roots_process_conflict_table": {
+"esp_mesh_remove_conflict_root": true
+},
+"_mesh_roots_process_fixed": {
+"_mesh_roots_process_fixed.part.0": false
+},
+"_mesh_roots_process_fixed.part.0": {},
+"_mesh_roots_process_gone": {
+"_mesh_remove_gone": true,
+"_wifi_vnd_ext_mesh_roots_free.part.0": true,
+"_wifi_vnd_ext_mesh_roots_malloc": true,
+"is_zero_addr": true
+},
+"_mesh_roots_process_stop": {
+"_mesh_reset_window_open_time": false,
+"_mesh_roots_process_announce": true,
+"_mesh_roots_process_fixed.part.0": true,
+"_mesh_roots_process_gone": true,
+"_wifi_vnd_ext_mesh_roots_free.part.0": false,
+"esp_mesh_remove_conflict_root": true,
+"ieee80211_mesh_quick_get": true
+},
+"_mesh_roots_process_yield": {
+"_mesh_reset_window_open_time": false,
+"esp_mesh_remove_conflict_root": true
+},
+"_mesh_set_flag_roots_found": {
+"ieee80211_mesh_quick_get": true,
+"ieee80211_mesh_quick_set": true,
+"mesh_get_sub_ie": true,
+"wifi_mesh_event_post": false
+},
+"_mesh_timer_process_announce": {
+"_mesh_check_roots_gone": true,
+"_mesh_roots_process_announce": true,
+"ieee80211_mesh_quick_get": true,
+"wifi_get_macaddr": false,
+"wifi_mesh_event_post": true
+},
+"_mesh_timer_process_conflict_root": {
+"_mesh_check_roots_gone": true
+},
+"_mesh_timer_process_fixed": {
+"_mesh_check_window_open_expire": false,
+"_mesh_reset_window_open_time": false
+},
+"_mesh_timer_process_gone": {
+"_mesh_check_window_open_expire": false,
+"_mesh_reset_window_open_time": false
+},
+"_mesh_timer_process_yield": {
+"_mesh_check_roots_gone": true,
+"esp_mesh_remove_conflict_root": true,
+"esp_mesh_update_conflict_root": true,
+"ieee80211_mesh_quick_get": false,
+"mesh_is_new_found_conflict_root": true,
+"wifi_get_macaddr": true,
+"wifi_log": false
+},
+"_print_roots_count": {},
+"_wifi_vnd_ext_mesh_roots_free": {
+"_wifi_vnd_ext_mesh_roots_free.part.0": true
+},
+"_wifi_vnd_ext_mesh_roots_free.part.0": {
+"mesh_free": true
+},
+"_wifi_vnd_ext_mesh_roots_malloc": {
+"mesh_malloc": true,
+"roots_type2str": true,
+"wifi_log": false
+},
+"candidate_monitor_timer_start": {
+"candidate_monitor_timer_stop": true,
+"esp_mesh_set_parent_monitor_config": true,
+"ic_get_random": true,
+"mesh_disable_parent_switch_monitor": true,
+"mesh_ie_type2str": true
+},
+"candidate_monitor_timer_stop": {},
+"discnx_reason_id2str": {},
+"dutytype2str": {},
+"esp_mesh_add_conflict_root": {
+"mesh_malloc": true
+},
+"esp_mesh_ap_enqueue": {
+"esp_mesh_ap_list_find": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"esp_mesh_ap_list_clear": {
+"mesh_free": true
+},
+"esp_mesh_ap_list_clear_expire": {},
+"esp_mesh_ap_list_clear_invalid": {},
+"esp_mesh_ap_list_find": {},
+"esp_mesh_ap_list_find_expire": {},
+"esp_mesh_ap_list_find_invalid": {},
+"esp_mesh_ap_list_update_invalid": {
+"esp_mesh_ap_list_find_invalid": true
+},
+"esp_mesh_available_txupQ_num": {
+"esp_mesh_get_child_idx": true,
+"esp_mesh_match_self": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"print_txupQ_pending": true
+},
+"esp_mesh_best_effort_tx": {
+"esp_mesh_get_child_idx_lock": true,
+"esp_wifi_mesh_tx": true,
+"wifi_get_macaddr": false
+},
+"esp_mesh_channel_enable_jp": {
+"esp_wifi_set_country": true
+},
+"esp_mesh_check_multi_redundant_ack": {
+"mesh_free": false
+},
+"esp_mesh_check_nonassociated_children": {
+"esp_mesh_lookup_route": false,
+"mesh_update_route_table": false
+},
+"esp_mesh_check_vnd_ie": {
+"crc32_le": true,
+"esp_mesh_decrypt_vnd_ie": true,
+"is_my_ie_encrypted": true
+},
+"esp_mesh_clear_parent": {
+"esp_mesh_clear_parent.part.0": false
+},
+"esp_mesh_clear_parent.constprop.0.isra.0": {
+"esp_mesh_clear_parent.part.0": true
+},
+"esp_mesh_clear_parent.part.0": {
+"esp_mesh_set_ie.constprop.0.isra.0": false,
+"esp_wifi_set_config": false,
+"mesh_free": true,
+"mesh_malloc": true,
+"mesh_set_root_candidate_ie": true
+},
+"esp_mesh_combine_multi_redundant_ack": {
+"mesh_free": false,
+"mesh_malloc": true
+},
+"esp_mesh_compute_my_votes": {
+"esp_mesh_match_self": true
+},
+"esp_mesh_compute_votes": {
+"esp_mesh_match_self": true
+},
+"esp_mesh_conn_deinit": {
+"esp_mesh_ap_list_clear": false,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_conn_init": {
+"esp_mesh_ap_list_clear": false,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_connect": {
+"esp_mesh_push_to_nwk_queue": true
+},
+"esp_mesh_copy_mgmt_announce": {
+"esp_mesh_tx_tid_flush": true,
+"mesh_malloc": true
+},
+"esp_mesh_create_context": {
+"mesh_free": true,
+"mesh_malloc": true
+},
+"esp_mesh_create_mbox": {},
+"esp_mesh_decrypt_vnd_ie": {
+"mesh_coding_ie_key": false
+},
+"esp_mesh_deinit": {
+"esp_mesh_stop": false
+},
+"esp_mesh_delete_group_addr": {
+"mesh_free": true,
+"mesh_malloc": true
+},
+"esp_mesh_delete_group_id": {
+"esp_mesh_delete_group_addr": true
+},
+"esp_mesh_delete_sub_children": {
+"mesh_update_route_table": false
+},
+"esp_mesh_delivery_toDS": {
+"esp_mesh_match_self": true,
+"esp_mesh_push_to_tcpip_queue": true,
+"esp_mesh_send_block_start": true
+},
+"esp_mesh_delivery_toSelf": {
+"esp_mesh_push_to_myself_queue": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_send_block_start": true,
+"mesh_topo_get_ttl": true
+},
+"esp_mesh_disable_ps": {
+"esp_wifi_set_ps": false
+},
+"esp_mesh_discard_context": {
+"esp_mesh_free_context": false,
+"esp_mesh_match_self": true,
+"esp_mesh_push_to_xmit_state_queue": true
+},
+"esp_mesh_disconnect": {
+"esp_mesh_push_to_nwk_queue": true
+},
+"esp_mesh_enable_ps": {
+"esp_wifi_set_ps": false
+},
+"esp_mesh_encrypt_vnd_ie": {
+"mesh_coding_ie_key": false
+},
+"esp_mesh_find_conflict_root": {},
+"esp_mesh_fix_root": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_push_to_nwk_queue": false
+},
+"esp_mesh_flush_scan_result": {
+"esp_wifi_scan_get_cur_ap_record": true
+},
+"esp_mesh_flush_tcpip_queue": {
+"esp_mesh_discard_context": true,
+"esp_mesh_txupQ_pending": false
+},
+"esp_mesh_flush_upstream_packets": {},
+"esp_mesh_force_txupQ_pending": {
+"esp_mesh_txupQ_pending": true
+},
+"esp_mesh_forward_check_active": {
+"esp_mesh_get_layer": false,
+"esp_mesh_ps_control_check_awake": true
+},
+"esp_mesh_forward_packet": {
+"esp_mesh_delivery_toSelf": false,
+"esp_mesh_force_txupQ_pending": true,
+"esp_mesh_match_self": true,
+"esp_mesh_process_bcast": true,
+"esp_mesh_process_mcast": false,
+"esp_mesh_process_options": false,
+"esp_mesh_process_ucast": true,
+"mesh_process_mgmt_announce": true,
+"mesh_process_mgmt_root_waive": true
+},
+"esp_mesh_free_context": {
+"mesh_free": false
+},
+"esp_mesh_free_mbox": {},
+"esp_mesh_get_announce_interval": {},
+"esp_mesh_get_ap_authmode": {},
+"esp_mesh_get_ap_connections": {},
+"esp_mesh_get_attempts": {},
+"esp_mesh_get_beacon_interval": {},
+"esp_mesh_get_capacity_num": {},
+"esp_mesh_get_child_idx": {},
+"esp_mesh_get_child_idx_lock": {
+"esp_mesh_get_child_idx": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_get_child_num": {
+"mesh_mutex_lock": true,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_get_config": {},
+"esp_mesh_get_conflict_root_state": {},
+"esp_mesh_get_group_list": {},
+"esp_mesh_get_group_num": {},
+"esp_mesh_get_id": {},
+"esp_mesh_get_ie_crypto_key": {},
+"esp_mesh_get_layer": {},
+"esp_mesh_get_max_layer": {},
+"esp_mesh_get_non_mesh_connections": {},
+"esp_mesh_get_optlen": {},
+"esp_mesh_get_parent_bssid": {
+"esp_mesh_get_router_bssid": false
+},
+"esp_mesh_get_passive_scan_time": {},
+"esp_mesh_get_root_addr": {},
+"esp_mesh_get_root_healing_delay": {},
+"esp_mesh_get_router": {},
+"esp_mesh_get_routing_table": {
+"esp_mesh_get_routing_table_size": true,
+"mesh_mutex_lock": true,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_get_routing_table_size": {
+"esp_mesh_get_total_children_num": true
+},
+"esp_mesh_get_rssi_threshold": {
+"esp_mesh_get_rssi_threshold_internal": true
+},
+"esp_mesh_get_rx_pending": {},
+"esp_mesh_get_self_organized": {},
+"esp_mesh_get_sub_capacity": {},
+"esp_mesh_get_subnet_nodes_list": {
+"esp_mesh_is_nwk_running": true,
+"mesh_get_subnet_nodes_list": false,
+"mesh_set_io_process": true
+},
+"esp_mesh_get_subnet_nodes_num": {
+"esp_mesh_is_nwk_running": true,
+"mesh_get_subnet_nodes_num": false,
+"mesh_set_io_process": true
+},
+"esp_mesh_get_switch_parent_paras": {},
+"esp_mesh_get_topology": {},
+"esp_mesh_get_total_children_num": {
+"mesh_mutex_lock": true,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_get_total_node_num": {
+"esp_wifi_vnd_mesh_get": true
+},
+"esp_mesh_get_tx_pending": {
+"mesh_get_tx_pending": false
+},
+"esp_mesh_get_type": {},
+"esp_mesh_get_vnd_ext_assoc_len": {},
+"esp_mesh_get_vnd_roots_len": {
+"_mesh_check_window_close_expire": true,
+"_mesh_set_flag_roots_found": true,
+"_mesh_timer_process_announce": false,
+"_mesh_timer_process_conflict_root": false,
+"_mesh_timer_process_fixed": false,
+"_mesh_timer_process_gone": false,
+"_mesh_timer_process_yield": false,
+"_wifi_vnd_ext_mesh_roots_free.part.0": false,
+"esp_mesh_is_root_conflicts_allowed": true,
+"esp_mesh_map_change_beacon_interval": false,
+"mesh_free": false,
+"mesh_get_vnd_roots_len": true,
+"wifi_log": false,
+"wifi_mesh_event_post": false
+},
+"esp_mesh_get_vnd_ssid_len": {
+"esp_wifi_get_config": true,
+"is_my_ie_encrypted": true
+},
+"esp_mesh_get_vote_percentage": {},
+"esp_mesh_get_xon_qsize": {},
+"esp_mesh_ie_init": {
+"esp_mesh_set_ie_crypto_funcs_internal": false,
+"esp_mesh_set_ie_crypto_key_internal": true,
+"esp_wifi_vnd_mesh_get": false,
+"esp_wifi_vnd_mesh_init": false,
+"esp_wifi_vnd_mesh_set": true,
+"is_my_ie_encrypted": true
+},
+"esp_mesh_ie_monitor": {
+"esp_mesh_ie_update_capacity": true,
+"esp_wifi_vnd_mesh_get": true
+},
+"esp_mesh_ie_update_capacity": {
+"esp_mesh_get_total_children_num": true,
+"esp_mesh_is_roots_found": true,
+"esp_mesh_send_event_internal": true,
+"esp_wifi_vnd_mesh_set": false,
+"mesh_rt_change_timer_start": true
+},
+"esp_mesh_ie_update_rssi": {
+"esp_mesh_match_self": true,
+"esp_wifi_vnd_mesh_get": true
+},
+"esp_mesh_init": {
+"esp_mesh_get_beacon_interval": true,
+"esp_mesh_get_storage": true,
+"esp_mesh_nvs_init": true,
+"esp_mesh_set_beacon_interval": true,
+"esp_wifi_get_mode": true,
+"esp_wifi_set_mode": true,
+"mesh_set_default_rssi_threshold": false
+},
+"esp_mesh_insert_child": {
+"esp_mesh_check_nonassociated_children": true,
+"esp_mesh_txupQ_pending_delete_child": true,
+"esp_mesh_txupQ_pending_get_cidx": true,
+"esp_mesh_txupQ_pending_get_xonseq": false
+},
+"esp_mesh_insert_group_addr": {
+"mesh_free": false,
+"mesh_malloc": true
+},
+"esp_mesh_io_sem_signal": {},
+"esp_mesh_io_sem_wait": {},
+"esp_mesh_is_device_active": {
+"esp_mesh_get_layer": true,
+"pm_is_waked": false
+},
+"esp_mesh_is_my_group": {},
+"esp_mesh_is_my_ie_encrypted": {},
+"esp_mesh_is_nwk_inited": {},
+"esp_mesh_is_nwk_running": {},
+"esp_mesh_is_ps_enabled": {
+"esp_wifi_get_ps": false
+},
+"esp_mesh_is_root": {},
+"esp_mesh_is_root_fixed": {},
+"esp_mesh_is_rt_change_debug": {},
+"esp_mesh_is_same_router": {
+"esp_mesh_get_router_bssid": false,
+"is_zero_addr": true
+},
+"esp_mesh_is_scan_allowed": {},
+"esp_mesh_is_start_pm_now": {
+"esp_mesh_get_running_active_duty_cycle": true,
+"pm_is_open": true
+},
+"esp_mesh_is_switch_parent": {
+"esp_mesh_get_ap_connections": true,
+"is_mesh_last_parent": true
+},
+"esp_mesh_look_for_network": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_look_for_network": true,
+"mesh_set_io_process": true
+},
+"esp_mesh_lookup_route": {
+"esp_mesh_lookup_sub_route": true
+},
+"esp_mesh_lookup_sub_route": {},
+"esp_mesh_map_change_beacon_interval": {
+"esp_mesh_is_roots_found": true,
+"esp_wifi_get_beacon_interval": true,
+"esp_wifi_set_beacon_interval": false,
+"ieee80211_mesh_quick_get": true,
+"wifi_mesh_event_post": false
+},
+"esp_mesh_map_probe_response": {
+"cnx_node_search": true,
+"ieee80211_mesh_quick_get": false,
+"ieee80211_mesh_quick_set": true,
+"mesh_get_sub_ie": true
+},
+"esp_mesh_map_reject_connection": {
+"cnx_node_search": true,
+"ieee80211_mesh_quick_get": true,
+"ieee80211_vnd_mesh_fully_associated": true
+},
+"esp_mesh_map_stop_beacon": {
+"esp_mesh_is_root_conflicts_allowed": true,
+"ieee80211_hostapd_beacon_txcb": false,
+"ieee80211_mesh_quick_get": true,
+"mesh_get_vnd_roots_len": true
+},
+"esp_mesh_match_self": {},
+"esp_mesh_mcast_cover_node": {
+"esp_mesh_lookup_route": false,
+"esp_mesh_match_self": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true
+},
+"esp_mesh_monitor_nonassociated_children": {
+"esp_mesh_get_child_idx": true,
+"esp_mesh_lookup_route": false,
+"mesh_update_route_table": true
+},
+"esp_mesh_monitor_parent_candidate_ie": {
+"ieee80211_mesh_quick_get": false,
+"mesh_post_parent_switch_candidate": true,
+"wifi_log": false,
+"wifi_mesh_event_post": true
+},
+"esp_mesh_monitor_parent_ie": {
+"esp_mesh_map_change_beacon_interval": true,
+"ieee80211_mesh_quick_get": true,
+"ieee80211_mesh_quick_set": true,
+"is_zero_addr": true,
+"mesh_get_sub_ie": true,
+"mesh_post_parent_assoc_ie": true,
+"mesh_post_parent_weak_rssi": true,
+"wifi_log": false,
+"wifi_mesh_event_post": true
+},
+"esp_mesh_monitor_vote_candidate_rssi": {
+"ieee80211_mesh_quick_get": true,
+"ieee80211_mesh_quick_set": true
+},
+"esp_mesh_nvs_deinit": {},
+"esp_mesh_nvs_init": {
+"esp_mesh_nvs_operate": false
+},
+"esp_mesh_nvs_operate": {
+"esp_mesh_get_storage": true,
+"nvs_op2str": true
+},
+"esp_mesh_nvs_set_assoc": {
+"esp_mesh_nvs_operate": true
+},
+"esp_mesh_nvs_set_layer": {
+"esp_mesh_nvs_operate": true
+},
+"esp_mesh_nwk_redundant_route": {
+"esp_mesh_get_child_idx": true,
+"esp_mesh_process_redundant_subchildren": true,
+"esp_mesh_send_rtable_ack": true,
+"esp_mesh_send_rtable_request": true,
+"nwk_event_id2str": true
+},
+"esp_mesh_nwk_task_deinit": {
+"esp_mesh_clear_parent.constprop.0.isra.0": false,
+"esp_mesh_push_to_nwk_queue": false,
+"esp_mesh_remove_children": true,
+"esp_wifi_disconnect": true,
+"mesh_nwk_task_deinit": true
+},
+"esp_mesh_nwk_task_init": {
+"esp_mesh_conn_deinit": false,
+"esp_mesh_conn_init": true,
+"esp_mesh_create_mbox": true,
+"esp_mesh_get_rssi_threshold": false,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_set_parent_monitor_config": false,
+"esp_wifi_vnd_mesh_get": true,
+"esp_wifi_vnd_mesh_set": true,
+"mesh_nwk_task_deinit": true,
+"mesh_process_parent_organized": true
+},
+"esp_mesh_operation_rxseqno": {
+"esp_mesh_get_child_idx": true,
+"esp_mesh_push_to_nwk_queue": false,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_pack_multi_routing_table": {
+"mesh_pack_rmv_announcement": true
+},
+"esp_mesh_pack_rmv_announcement": {
+"mesh_fill_rmv_sub_child": true,
+"mesh_pack_rmv_announcement": true
+},
+"esp_mesh_parent_reselect": {
+"esp_mesh_clear_parent.constprop.0.isra.0": true,
+"esp_mesh_push_to_nwk_queue": false,
+"esp_wifi_disconnect": true,
+"esp_wifi_vnd_mesh_set": true
+},
+"esp_mesh_parent_select": {
+"__divsf3": true,
+"__extendsfdf2": true,
+"__floatunsisf": true,
+"__ltsf2": true,
+"esp_mesh_ap_list_clear": false,
+"esp_mesh_ap_list_find_invalid": true,
+"esp_mesh_clear_parent.constprop.0.isra.0": false,
+"esp_mesh_is_roots_found": true,
+"esp_mesh_is_switch_parent": true,
+"esp_mesh_match_self": true,
+"esp_mesh_nvs_set_assoc": false,
+"esp_mesh_nvs_set_layer": false,
+"esp_mesh_push_to_nwk_queue": false,
+"esp_mesh_set_parent_candidate_config": true,
+"mesh_find_root_competitor": true,
+"mesh_ie_type2str": true,
+"mesh_nwk_process_nvs_settings": true,
+"mesh_parent_check_root_conflict": false,
+"mesh_parent_select_done": true,
+"mesh_process_root_candidate": true,
+"mesh_select_parent": true,
+"mesh_select_router": true,
+"mesh_set_root_candidate_ie": true
+},
+"esp_mesh_parse_beacon": {
+"esp_mesh_is_root_conflicts_allowed": true,
+"esp_mesh_is_same_router": true,
+"esp_mesh_monitor_parent_candidate_ie": true,
+"esp_mesh_monitor_parent_ie": false,
+"esp_mesh_monitor_vote_candidate_rssi": true,
+"esp_mesh_parse_conflict_assoc_ie": false,
+"esp_mesh_parse_conflict_roots_ie": true,
+"ieee80211_mesh_quick_get": false,
+"mesh_check_conflict_beacon": true,
+"wifi_disconnect_process": false
+},
+"esp_mesh_parse_conflict_assoc_ie": {
+"esp_mesh_get_conflict_root_state": true,
+"esp_mesh_remove_conflict_root": false,
+"esp_mesh_update_conflict_root": true,
+"ieee80211_is_mesh_roots_announce": true,
+"ieee80211_is_mesh_roots_fixed": true,
+"ieee80211_is_mesh_roots_gone": true,
+"ieee80211_is_mesh_roots_yield": true,
+"ieee80211_mesh_quick_get": true,
+"ieee80211_vnd_mesh_roots_set": false,
+"is_zero_addr": true,
+"mesh_is_new_found_conflict_root": true,
+"sprintf": false,
+"wifi_get_macaddr": false,
+"wifi_log": true,
+"wifi_mesh_event_post": true
+},
+"esp_mesh_parse_conflict_roots_ie": {
+"mesh_parse_conflict_roots_ie": false
+},
+"esp_mesh_parse_ext_assoc_ie": {
+"esp_mesh_get_router_bssid": false,
+"esp_mesh_set_router_bssid": false,
+"wifi_mesh_event_post": false
+},
+"esp_mesh_parse_ps_ie": {
+"esp_mesh_ps_duty_cycle_set_process": true,
+"mesh_nwk_duty_post_event": true,
+"mesh_parse_ps_entire_rule": true,
+"mesh_parse_ps_uplink_rule": true
+},
+"esp_mesh_pm_go_to_sleep": {
+"pm_tx_null_data_done_process": false
+},
+"esp_mesh_pm_go_to_wake": {
+"pm_tx_null_data_done_process": false
+},
+"esp_mesh_pm_rx_beacon_process": {
+"esp_mesh_get_running_active_duty_cycle": true,
+"hal_get_tsf_time": true,
+"mesh_pm_tbtt_start": true,
+"pm_is_open": true,
+"pm_send_nullfunc": false,
+"wifi_log": true
+},
+"esp_mesh_pm_tbtt_timeout_process": {
+"esp_mesh_get_running_active_duty_cycle": true,
+"hal_get_tsf_time": true,
+"ieee80211_hostap_send_beacon_process": false,
+"mesh_pm_tbtt_start": true,
+"pm_go_to_sleep": true,
+"pm_go_to_wake": false,
+"pm_is_dream": true,
+"pm_is_sleeping": true,
+"pm_is_waked": true,
+"ppCheckTxQIdle": true,
+"wifi_log": true
+},
+"esp_mesh_pm_tx_data_process": {
+"pm_check_state": true,
+"pm_is_waked": true
+},
+"esp_mesh_pm_tx_null_process": {
+"pm_stop": true
+},
+"esp_mesh_post_toDS_state": {
+"esp_mesh_push_to_nwk_queue": true
+},
+"esp_mesh_print_route_table": {
+"esp_wifi_vnd_mesh_get": true,
+"esp_wifi_vnd_mesh_set": true
+},
+"esp_mesh_print_rxQ_waiting": {
+"esp_mesh_is_root": true
+},
+"esp_mesh_print_scan_result": {},
+"esp_mesh_print_txQ_waiting": {
+"mesh_print_txQ_waiting": false
+},
+"esp_mesh_process_bcast": {
+"esp_mesh_create_context": true,
+"esp_mesh_delivery_toSelf": true,
+"esp_mesh_free_context": true,
+"esp_mesh_get_child_num": true,
+"esp_mesh_is_my_group": true,
+"esp_mesh_match_self": true,
+"esp_mesh_push_to_tx_queue": true,
+"is_mesh_child": true
+},
+"esp_mesh_process_mcast": {
+"esp_mesh_delivery_toSelf": true,
+"esp_mesh_match_self": true,
+"esp_mesh_mcast_cover_node": true,
+"is_mesh_child": true,
+"mesh_process_mcast_cover_node": false
+},
+"esp_mesh_process_options": {
+"esp_mesh_delivery_toSelf": true,
+"mesh_process_mgmt_root_switch": true,
+"mesh_process_mgmt_routing_table": true,
+"opt_type2str": true
+},
+"esp_mesh_process_ps_awake": {
+"esp_mesh_get_child_num": true,
+"esp_mesh_get_layer": true,
+"esp_mesh_push_to_ps_tx_queue": false,
+"mesh_ps_control_get_min_duty": true,
+"mesh_ps_control_set_awake": false
+},
+"esp_mesh_process_ps_type": {
+"esp_mesh_get_active_duty_cycle": true,
+"esp_mesh_get_network_duty_cycle": true,
+"esp_mesh_set_active_duty_cycle": true,
+"esp_mesh_set_network_duty_cycle": false,
+"esp_wifi_set_ps": false
+},
+"esp_mesh_process_redundant_subchildren": {
+"esp_mesh_match_self": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_remove_nonassociated_children": true,
+"mesh_free": true,
+"mesh_malloc": true,
+"mesh_pack_rmv_announcement": true
+},
+"esp_mesh_process_txupQ_pending": {
+"esp_mesh_txupQ_pending": true
+},
+"esp_mesh_process_ucast": {
+"esp_mesh_available_txupQ_num": true,
+"esp_mesh_delivery_toDS": true,
+"esp_mesh_delivery_toSelf": true,
+"esp_mesh_get_parent_bssid": true,
+"esp_mesh_lookup_route": true,
+"esp_mesh_match_self": true,
+"esp_mesh_process_options": true,
+"esp_mesh_push_to_tx_queue": true,
+"esp_mesh_send_block_start": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true
+},
+"esp_mesh_ps_control_check_awake": {
+"esp_mesh_get_layer": true,
+"pm_is_open": true
+},
+"esp_mesh_ps_duty_cycle_get_process": {
+"mesh_nwk_duty_check_duration_expire": true,
+"mesh_nwk_duty_clr_master_identity": true,
+"mesh_nwk_duty_process_remaining": true
+},
+"esp_mesh_ps_duty_cycle_set_process": {
+"esp_mesh_get_running_active_duty_cycle": true,
+"ieee80211_sta_is_connected": true,
+"ieee80211_vnd_mesh_update_beacon": true,
+"mesh_nwk_duty_check_allowed": true,
+"mesh_nwk_duty_clr_remaining": true,
+"mesh_nwk_duty_master_is_root": true,
+"mesh_nwk_duty_process_remaining": true,
+"mesh_nwk_duty_set_master_identity": true,
+"mesh_nwk_duty_set_remaining": false,
+"pm_is_open": true,
+"pm_stop": false
+},
+"esp_mesh_ps_duty_ext_get_process": {},
+"esp_mesh_ps_get_duties": {
+"esp_mesh_is_nwk_running": true,
+"mesh_ps_get_duties": false,
+"mesh_set_io_process": true
+},
+"esp_mesh_push_to_ack_state_queue": {},
+"esp_mesh_push_to_myself_queue": {
+"esp_mesh_txupQ_pending": true
+},
+"esp_mesh_push_to_nwk_queue": {
+"nwk_event_id2str": true
+},
+"esp_mesh_push_to_ps_tx_queue": {},
+"esp_mesh_push_to_rx_queue": {},
+"esp_mesh_push_to_tcpip_queue": {
+"esp_mesh_available_txupQ_num": true,
+"esp_mesh_txupQ_pending": true,
+"print_txupQ_pending": true
+},
+"esp_mesh_push_to_tx_queue": {
+"esp_mesh_process_txupQ_pending": true,
+"esp_mesh_send_block_start": true,
+"esp_mesh_txupQ_pending": true,
+"mesh_check_tid_mbox_full": true,
+"tx_msg_id2str": true
+},
+"esp_mesh_push_to_wnd_queue": {},
+"esp_mesh_push_to_xmit_state_queue": {},
+"esp_mesh_quick_funcs_deinit": {},
+"esp_mesh_quick_funcs_init": {},
+"esp_mesh_recv": {
+"mesh_recv": false
+},
+"esp_mesh_recv_release": {
+"esp_mesh_flush_tcpip_queue": false
+},
+"esp_mesh_recv_toDS": {
+"esp_mesh_flush_tcpip_queue": false,
+"mesh_recv": false
+},
+"esp_mesh_recv_xon": {
+"esp_mesh_push_to_wnd_queue": true,
+"esp_mesh_send_xon": true
+},
+"esp_mesh_refresh_routing_table": {
+"esp_mesh_check_multi_redundant_ack": true,
+"esp_mesh_combine_multi_redundant_ack": true,
+"esp_mesh_get_ap_assoc_expire": true,
+"esp_mesh_get_child_idx": true,
+"esp_mesh_is_rt_change_debug": true,
+"esp_mesh_monitor_nonassociated_children": true,
+"esp_mesh_process_redundant_subchildren": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_remove_nonassociated_children": true,
+"mesh_free": true
+},
+"esp_mesh_remove_child": {
+"esp_mesh_delete_sub_children": false,
+"esp_mesh_pack_rmv_announcement": false,
+"esp_mesh_txupQ_pending_insert_child": false
+},
+"esp_mesh_remove_children": {
+"esp_mesh_map_deauth": true,
+"esp_mesh_pack_rmv_announcement": false,
+"esp_mesh_remove_child": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true
+},
+"esp_mesh_remove_conflict_root": {},
+"esp_mesh_remove_nonassociated_children": {
+"esp_mesh_lookup_route": true,
+"mesh_update_route_table": false
+},
+"esp_mesh_revote_root": {
+"mesh_waive_root": false
+},
+"esp_mesh_root_process_duty_duration_expire": {
+"mesh_nwk_duty_check_duration_expire": true,
+"mesh_nwk_duty_clr_master_identity": false,
+"mesh_nwk_duty_process_remaining": true
+},
+"esp_mesh_route_deinit": {
+"mesh_free": true
+},
+"esp_mesh_route_init": {},
+"esp_mesh_rt_change_debug": {},
+"esp_mesh_rx_task_deinit": {
+"esp_wifi_mesh_reg_rxcb": false
+},
+"esp_mesh_rx_task_init": {
+"esp_mesh_create_mbox": true,
+"esp_wifi_mesh_reg_rxcb": false,
+"mesh_rx_task_deinit": false
+},
+"esp_mesh_scan_done": {
+"esp_mesh_ap_enqueue": true,
+"esp_mesh_ap_list_clear_expire": true,
+"esp_mesh_ap_list_find": true,
+"esp_mesh_flush_scan_result": true,
+"esp_mesh_ie_update_rssi": true,
+"esp_mesh_is_same_router": true,
+"esp_wifi_scan_sort_ap_records": false,
+"esp_wifi_scan_sort_get_cur_ap_info": true,
+"esp_wifi_scan_sort_get_cur_ap_record": true,
+"esp_wifi_vnd_mesh_set": true,
+"is_mesh_child": true,
+"mesh_free": true,
+"mesh_malloc": true,
+"mesh_parent_insert_candidate": true,
+"mesh_scan_done_process_weak": true,
+"scan_result_print": true
+},
+"esp_mesh_scan_done_get_channel": {
+"esp_mesh_flush_scan_result": false,
+"esp_mesh_is_root_conflicts_allowed": true,
+"esp_mesh_is_same_router": true,
+"esp_wifi_scan_get_cur_ap_info": true,
+"esp_wifi_scan_get_cur_ap_record": true,
+"esp_wifi_vnd_mesh_set": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"esp_mesh_scan_done_vote": {
+"esp_mesh_ap_enqueue": true,
+"esp_mesh_ap_list_clear_expire": true,
+"esp_mesh_flush_scan_result": false,
+"esp_mesh_ie_update_rssi": false,
+"esp_mesh_is_same_router": true,
+"esp_mesh_send_stop_vote": true,
+"esp_wifi_scan_get_cur_ap_info": true,
+"esp_wifi_scan_get_cur_ap_record": true,
+"esp_wifi_vnd_mesh_set": true,
+"mesh_free": true,
+"mesh_malloc": true,
+"mesh_parent_insert_candidate": true
+},
+"esp_mesh_send": {
+"esp_mesh_create_context": true,
+"esp_mesh_delivery_toSelf": true,
+"esp_mesh_forward_packet": true,
+"esp_mesh_free_context": true,
+"esp_mesh_match_self": true,
+"esp_mesh_send_sem_wait": true,
+"mesh_add_option": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_parse_option": true,
+"mesh_send_process_flag": true,
+"mesh_send_process_topo": true,
+"tx_state_id2str": true
+},
+"esp_mesh_send_add_announcement": {
+"esp_mesh_get_total_children_num": true,
+"esp_mesh_send_mgmt": true
+},
+"esp_mesh_send_block_deinit": {
+"esp_mesh_free_context": true
+},
+"esp_mesh_send_block_event": {},
+"esp_mesh_send_block_init": {
+"esp_mesh_create_mbox": true,
+"mesh_send_block_deinit": false
+},
+"esp_mesh_send_block_start": {
+"esp_mesh_send_block_event": false
+},
+"esp_mesh_send_block_time": {},
+"esp_mesh_send_mgmt": {
+"esp_mesh_create_context": true,
+"esp_mesh_forward_packet": true,
+"esp_mesh_free_context": true,
+"mesh_add_option": false,
+"mesh_parse_option": true,
+"mesh_send_process_flag": true,
+"mesh_send_process_topo": false
+},
+"esp_mesh_send_rmv_announcement": {
+"esp_mesh_send_mgmt": true,
+"mesh_free": true
+},
+"esp_mesh_send_root_switch": {
+"esp_mesh_send_mgmt": true
+},
+"esp_mesh_send_rtable_ack": {
+"esp_mesh_pack_multi_routing_table": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_send_mgmt": true
+},
+"esp_mesh_send_rtable_request": {
+"esp_mesh_send_mgmt": true
+},
+"esp_mesh_send_sem_signal": {},
+"esp_mesh_send_sem_wait": {},
+"esp_mesh_send_stop_vote": {
+"mesh_send_stop_vote": false
+},
+"esp_mesh_send_xon": {
+"esp_mesh_available_txupQ_num": true,
+"esp_mesh_create_context": true,
+"esp_mesh_discard_context": true,
+"esp_mesh_free_context": true,
+"esp_mesh_print_rxQ_waiting": true,
+"esp_mesh_print_txQ_waiting": true,
+"esp_mesh_push_to_tx_queue": true,
+"esp_mesh_txupQ_pending": true,
+"esp_mesh_txupQ_pending_clear_xonseq": true,
+"mesh_send_process_topo": true
+},
+"esp_mesh_set_announce_interval": {},
+"esp_mesh_set_ap_authmode": {},
+"esp_mesh_set_ap_connections": {},
+"esp_mesh_set_ap_password": {},
+"esp_mesh_set_attempts": {},
+"esp_mesh_set_beacon_interval": {
+"esp_mesh_is_roots_found": true,
+"esp_wifi_set_beacon_interval": false,
+"mesh_adjust_passive_scan_time": false
+},
+"esp_mesh_set_capacity_num": {},
+"esp_mesh_set_config": {
+"chm_check_channel_is_valid": true,
+"esp_mesh_channel_enable_jp": true,
+"esp_mesh_get_beacon_interval": false,
+"esp_mesh_set_ap_connections": true,
+"esp_mesh_set_non_mesh_connections": true,
+"esp_mesh_set_router": true,
+"esp_wifi_get_config": false,
+"esp_wifi_get_mac": false,
+"esp_wifi_set_config": true,
+"esp_wifi_set_mode": true,
+"esp_wifi_set_non_mesh_connections": true,
+"mesh_encrypt_ie_plain_key": false,
+"mesh_free": true,
+"mesh_malloc": true,
+"sprintf": false
+},
+"esp_mesh_set_group_id": {
+"esp_mesh_insert_group_addr": true
+},
+"esp_mesh_set_id": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_id": true,
+"mesh_set_io_process": true
+},
+"esp_mesh_set_ie": {
+"esp_mesh_ie_update_rssi": true,
+"esp_wifi_vnd_mesh_set": false
+},
+"esp_mesh_set_ie.constprop.0.isra.0": {
+"esp_mesh_ie_update_rssi": true,
+"esp_wifi_vnd_mesh_set": true
+},
+"esp_mesh_set_ie_crypto_funcs": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_ie_crypto_funcs": true,
+"mesh_set_io_process": true
+},
+"esp_mesh_set_ie_crypto_key": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_ie_crypto_key": true,
+"mesh_set_io_process": true
+},
+"esp_mesh_set_max_layer": {},
+"esp_mesh_set_non_mesh_connections": {
+"esp_wifi_set_non_mesh_connections": false
+},
+"esp_mesh_set_parent": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_io_process": true,
+"mesh_set_parent": true
+},
+"esp_mesh_set_parent_candidate_config": {
+"esp_mesh_set_parent_candidate": false
+},
+"esp_mesh_set_passive_scan_time": {},
+"esp_mesh_set_root_healing_delay": {},
+"esp_mesh_set_router": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_io_process": true,
+"mesh_set_router": true
+},
+"esp_mesh_set_rssi_threshold": {
+"esp_mesh_set_rssi_threshold_internal": true
+},
+"esp_mesh_set_self_organized": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_io_process": true,
+"mesh_set_self_organized": true
+},
+"esp_mesh_set_switch_parent_paras": {},
+"esp_mesh_set_topology": {},
+"esp_mesh_set_type": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_io_process": true,
+"mesh_set_type": true
+},
+"esp_mesh_set_vote_percentage": {
+"__gtsf2": true,
+"__lesf2": true
+},
+"esp_mesh_set_xon_qsize": {},
+"esp_mesh_sta_connect": {
+"esp_mesh_push_to_nwk_queue": false,
+"esp_mesh_send_event_internal": true,
+"esp_wifi_connect": true,
+"esp_wifi_scan_stop": true,
+"mesh_csa_set_bssid": true
+},
+"esp_mesh_sta_disconnect": {
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_sta_connect": false,
+"esp_wifi_disconnect": true
+},
+"esp_mesh_sta_monitor_rssi": {
+"esp_mesh_get_router_bssid": false,
+"ieee80211_mesh_quick_get": true,
+"ieee80211_mesh_quick_set": true
+},
+"esp_mesh_start": {
+"esp_mesh_create_mbox": true,
+"esp_mesh_ie_init": true,
+"esp_mesh_map_deauth": true,
+"esp_mesh_nwk_task_init": true,
+"esp_mesh_route_init": true,
+"esp_mesh_rx_task_init": true,
+"esp_mesh_send_block_init": true,
+"esp_mesh_send_event_internal": true,
+"esp_mesh_sta_disassoc": true,
+"esp_mesh_stop": true,
+"esp_mesh_tx_task_init": true,
+"esp_wifi_get_ps": true,
+"mesh_wifi_event_init": true
+},
+"esp_mesh_stop": {
+"esp_mesh_free_mbox": true,
+"esp_mesh_get_storage": true,
+"esp_mesh_nvs_deinit": true,
+"esp_mesh_nwk_task_deinit": true,
+"esp_mesh_push_to_xmit_state_queue": false,
+"esp_mesh_route_deinit": true,
+"esp_mesh_rx_task_deinit": true,
+"esp_mesh_send_block_deinit": true,
+"esp_mesh_send_event_internal": false,
+"esp_mesh_set_router_bssid": false,
+"esp_mesh_tx_task_deinit": true,
+"esp_wifi_get_config": true,
+"esp_wifi_set_config": false,
+"esp_wifi_set_ps": true,
+"esp_wifi_vnd_mesh_deinit": true,
+"mesh_free": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_stop_recv": false,
+"mesh_wifi_event_deinit": true,
+"sprintf": false
+},
+"esp_mesh_stop_parent_reconnection": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_io_process": true
+},
+"esp_mesh_switch_channel": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_is_nwk_running": true,
+"mesh_set_io_process": true,
+"mesh_switch_channel": true
+},
+"esp_mesh_sync_interface_tsf": {
+"hal_get_tsf_time": true,
+"wDev_Mesh_Set_TBTT": false
+},
+"esp_mesh_tx_task_deinit": {
+"esp_mesh_push_to_ps_tx_queue": false,
+"mesh_tx_task_deinit": true
+},
+"esp_mesh_tx_task_init": {
+"esp_mesh_create_mbox": true,
+"mesh_tx_task_deinit": false
+},
+"esp_mesh_tx_tid_flush": {
+"esp_mesh_print_rxQ_waiting": true,
+"esp_mesh_print_txQ_waiting": true,
+"mesh_flush_txQ": true,
+"mesh_get_tx_pending": true
+},
+"esp_mesh_txupQ_pending": {
+"esp_mesh_get_child_idx": true,
+"esp_mesh_match_self": true,
+"esp_mesh_txupQ_pending_get_cidx": true,
+"mesh_mutex_lock": true,
+"mesh_mutex_unlock": true,
+"txq_opr2str": true
+},
+"esp_mesh_txupQ_pending_clear_xonseq": {
+"esp_mesh_get_child_idx": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": false
+},
+"esp_mesh_txupQ_pending_delete_child": {},
+"esp_mesh_txupQ_pending_get_cidx": {},
+"esp_mesh_txupQ_pending_get_xonseq": {},
+"esp_mesh_txupQ_pending_insert_child": {},
+"esp_mesh_update_conflict_root": {},
+"esp_mesh_waive_root": {
+"__gtsf2": true,
+"__lesf2": true,
+"mesh_waive_root": true
+},
+"esp_mesh_wifi_recv_cb": {
+"esp_mesh_create_context": true,
+"esp_mesh_free_context": true,
+"esp_mesh_match_self": true,
+"esp_mesh_operation_rxseqno": true,
+"esp_mesh_print_rxQ_waiting": true,
+"esp_mesh_print_txQ_waiting": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_push_to_rx_queue": true,
+"esp_mesh_tx_tid_flush": true,
+"mesh_topo_get_ttl": true
+},
+"ieee80211_add_ie_esp_mesh_head": {},
+"ieee80211_add_mesh_assoc_ie": {
+"crc32_le": true,
+"esp_mesh_encrypt_vnd_ie": false,
+"is_my_ie_encrypted": true
+},
+"ieee80211_add_mesh_duty_signaling": {
+"crc32_le": true,
+"esp_mesh_encrypt_vnd_ie": false,
+"ieee80211_add_ie_esp_mesh_head": true,
+"ieee80211_mesh_quick_get": false,
+"is_my_ie_encrypted": true
+},
+"ieee80211_add_mesh_ext_assoc_ie": {
+"crc32_le": true,
+"esp_mesh_encrypt_vnd_ie": false,
+"esp_mesh_get_router_bssid": false,
+"ieee80211_add_ie_esp_mesh_head": true,
+"is_my_ie_encrypted": true
+},
+"ieee80211_add_mesh_ps_ie": {
+"crc32_le": true,
+"esp_mesh_encrypt_vnd_ie": false,
+"ieee80211_add_ie_esp_mesh_head": true,
+"is_my_ie_encrypted": true
+},
+"ieee80211_add_mesh_roots_ie": {
+"crc32_le": true,
+"esp_mesh_encrypt_vnd_ie": true,
+"ieee80211_add_ie_esp_mesh_head": true,
+"is_my_ie_encrypted": true,
+"mesh_get_vnd_roots_len": true
+},
+"ieee80211_add_mesh_ssid_ie": {
+"crc32_le": true,
+"esp_mesh_encrypt_vnd_ie": false,
+"esp_mesh_get_vnd_ssid_len": true,
+"ieee80211_add_ie_esp_mesh_head": false,
+"is_my_ie_encrypted": true
+},
+"ieee80211_init_mesh_assoc_ie": {
+"ieee80211_add_ie_esp_mesh_head": true
+},
+"ieee80211_is_mesh_roots_announce": {},
+"ieee80211_is_mesh_roots_announce_used": {},
+"ieee80211_is_mesh_roots_fixed": {},
+"ieee80211_is_mesh_roots_gone": {},
+"ieee80211_is_mesh_roots_valid": {
+"ieee80211_mesh_quick_get": true
+},
+"ieee80211_is_mesh_roots_yield": {},
+"ieee80211_is_mesh_roots_yield_used": {},
+"ieee80211_mesh_quick_get": {},
+"ieee80211_mesh_quick_set": {
+"ieee80211_vnd_mesh_update_beacon": false
+},
+"ieee80211_recv_mesh_duty_signaling": {
+"esp_mesh_check_vnd_ie": true,
+"esp_mesh_parse_ps_ie": true,
+"ieee80211_mesh_quick_get": false,
+"ieee80211_public_action_send_mesh_awake": true,
+"is_esp_mesh_duty_signaling": true
+},
+"ieee80211_vnd_mesh_quick_get": {},
+"ieee80211_vnd_mesh_quick_set": {
+"ieee80211_vnd_mesh_update_beacon": false,
+"wifi_disconnect_process": true,
+"wifi_get_macaddr": false
+},
+"ieee80211_vnd_mesh_roots_get": {},
+"ieee80211_vnd_mesh_roots_set": {
+"_mesh_reset_window_open_time": false,
+"_mesh_roots_process_announce": false,
+"_mesh_roots_process_conflict_table": true,
+"_mesh_roots_process_gone": false,
+"_mesh_roots_process_stop": true,
+"_mesh_roots_process_yield": false,
+"_wifi_vnd_ext_mesh_roots_free": true,
+"_wifi_vnd_ext_mesh_roots_malloc": true,
+"esp_mesh_update_conflict_root": true,
+"ieee80211_mesh_quick_get": true,
+"ieee80211_vnd_mesh_update_beacon": true,
+"mesh_is_new_found_conflict_root": true,
+"roots_type2str": true,
+"wifi_log": true
+},
+"io_cfg2str": {},
+"is_esp_mesh_duty_signaling": {},
+"is_esp_mesh_ext_assoc": {},
+"is_esp_mesh_ps": {},
+"is_esp_mesh_roots_announce": {},
+"is_esp_mesh_roots_fixed": {},
+"is_esp_mesh_roots_gone": {},
+"is_esp_mesh_roots_yield": {},
+"is_esp_mesh_ssid": {},
+"is_mesh_child": {
+"esp_mesh_lookup_route": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": false
+},
+"is_mesh_last_parent": {},
+"is_my_ie_encrypted": {},
+"is_self_mac_greater": {},
+"is_zero_addr": {},
+"mesh_add_invalid_rc": {
+"esp_mesh_ap_enqueue": true,
+"esp_mesh_ap_list_find_invalid": true
+},
+"mesh_add_option": {},
+"mesh_adjust_passive_scan_time": {},
+"mesh_bcn_change_timeout": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_bcn_change_timeout_process": {
+"esp_mesh_set_beacon_interval": true
+},
+"mesh_bcn_change_timer_start": {},
+"mesh_candidate_monitor_timeout": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_candidate_monitor_timeout_process": {
+"candidate_monitor_timer_start": true,
+"candidate_monitor_timer_stop": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_wifi_vnd_mesh_get": true,
+"mesh_disable_parent_switch_monitor": true
+},
+"mesh_chain_header_add_ttl": {},
+"mesh_check_conflict_beacon": {
+"_mesh_roots_process_gone": true,
+"ieee80211_is_mesh_roots_announce": true,
+"ieee80211_is_mesh_roots_yield": true,
+"ieee80211_vnd_mesh_roots_set": true,
+"mesh_is_ie_ignored": true
+},
+"mesh_check_last_rcandidate": {
+"esp_mesh_ap_list_find_invalid": true,
+"mesh_is_last_rc_existing": true
+},
+"mesh_check_rc_expire": {
+"esp_mesh_ap_enqueue": true,
+"esp_mesh_ap_list_clear_expire": true,
+"esp_mesh_ap_list_find": true,
+"esp_mesh_match_self": true,
+"mesh_set_root_candidate_ie": true
+},
+"mesh_check_tid_mbox_full": {
+"esp_mesh_print_txQ_waiting": true,
+"print_txupQ_pending": true
+},
+"mesh_child_clr_ps_duty": {},
+"mesh_child_set_ps_duty": {},
+"mesh_clear_parent_candidate": {},
+"mesh_coding_ie_key": {},
+"mesh_connect_to_candidate": {
+"esp_mesh_set_ie.constprop.0.isra.0": false,
+"esp_mesh_sta_connect": true,
+"esp_wifi_disconnect": true,
+"esp_wifi_get_config": false,
+"esp_wifi_set_config": false,
+"mesh_free": true,
+"mesh_malloc": true,
+"mesh_update_current_parent": true
+},
+"mesh_connect_to_router": {
+"esp_mesh_clear_parent.constprop.0.isra.0": true,
+"esp_mesh_sta_connect": true,
+"esp_wifi_disconnect": true,
+"esp_wifi_get_config": false,
+"esp_wifi_set_config": false,
+"esp_wifi_vnd_mesh_set": false,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_construct_rmv_announcement": {},
+"mesh_create_task": {},
+"mesh_csa_set_bssid": {
+"esp_mesh_set_router_bssid": false,
+"esp_wifi_get_config": true,
+"esp_wifi_set_config": false
+},
+"mesh_deinit_cb": {
+"esp_mesh_quick_funcs_deinit": true,
+"mesh_free": true
+},
+"mesh_disable_parent_switch_monitor": {
+"esp_mesh_set_parent_monitor_config": true
+},
+"mesh_encrypt_ie_plain_key": {
+"esp_mesh_set_ie_crypto_key_internal": true,
+"snprintf": true
+},
+"mesh_fill_rmv_sub_child": {},
+"mesh_find_root_competitor": {
+"_mesh_find_root_competitor": true,
+"esp_mesh_ap_list_update_invalid": false,
+"mesh_check_last_rcandidate": false,
+"mesh_init_rcandidate": true,
+"mesh_update_rcandidate_rssi": true
+},
+"mesh_flush_txQ": {
+"esp_mesh_free_context": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true
+},
+"mesh_flush_upstream_packets": {
+"mesh_xon_flush_packets": false
+},
+"mesh_free": {},
+"mesh_get_parent_candidate": {},
+"mesh_get_parent_monitor_config": {},
+"mesh_get_rssi_threshold": {},
+"mesh_get_sub_ie": {},
+"mesh_get_subnet_nodes_list": {
+"esp_mesh_get_child_idx": true
+},
+"mesh_get_subnet_nodes_num": {
+"esp_mesh_get_child_idx": true
+},
+"mesh_get_tx_pending": {},
+"mesh_get_vnd_roots_len": {
+"is_my_ie_encrypted": true,
+"roots_type2str": true,
+"wifi_log": true
+},
+"mesh_ie_monitor_timeout": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_ie_monitor_timeout_process": {
+"esp_mesh_ie_monitor": true
+},
+"mesh_ie_type2str": {},
+"mesh_init_cb": {
+"esp_mesh_quick_funcs_init": true
+},
+"mesh_init_rcandidate": {
+"mesh_set_root_candidate": true
+},
+"mesh_is_better_parent": {},
+"mesh_is_ie_ignored": {
+"ieee80211_mesh_quick_get": true
+},
+"mesh_is_last_rc_existing": {
+"mesh_add_invalid_rc": false
+},
+"mesh_is_new_found_conflict_root": {
+"esp_mesh_add_conflict_root": true,
+"esp_mesh_find_conflict_root": true
+},
+"mesh_is_new_root_found": {
+"ieee80211_is_mesh_roots_announce": true,
+"ieee80211_is_mesh_roots_fixed": true,
+"ieee80211_is_mesh_roots_gone": true,
+"ieee80211_is_mesh_roots_yield": true,
+"ieee80211_mesh_quick_get": false,
+"wifi_get_macaddr": true
+},
+"mesh_is_new_root_invalid": {
+"ieee80211_is_mesh_roots_valid": true
+},
+"mesh_is_yield_root": {
+"is_self_mac_greater": false
+},
+"mesh_look_for_network": {
+"esp_mesh_push_to_nwk_queue": false,
+"esp_wifi_set_mode": false
+},
+"mesh_malloc": {},
+"mesh_malloc_rmv_announcement": {
+"esp_mesh_tx_tid_flush": false,
+"mesh_malloc": true
+},
+"mesh_mutex_lock": {},
+"mesh_mutex_unlock": {},
+"mesh_node_process_cycle": {
+"esp_mesh_ap_enqueue": false,
+"esp_mesh_ap_list_clear": false,
+"esp_mesh_get_parent_bssid": false,
+"esp_mesh_parent_reselect": false,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_node_process_disconnect": {
+"esp_mesh_clear_parent.constprop.0.isra.0": false,
+"mesh_nwk_change_layer": true
+},
+"mesh_node_process_healing": {
+"esp_mesh_is_roots_found": true,
+"esp_mesh_revote_root": false,
+"mesh_nwk_process_rootless": true
+},
+"mesh_nwk_add_conflict_roots": {
+"esp_wifi_vnd_roots_set": true,
+"mesh_is_yield_root": true
+},
+"mesh_nwk_change_layer": {
+"discnx_reason_id2str": true
+},
+"mesh_nwk_check_conflict_roots": {
+"esp_mesh_lookup_route": false,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_nwk_remove_conflict_roots": true,
+"mesh_send_roots_fixed": false,
+"mesh_send_roots_gone": true,
+"mesh_send_roots_stop": false
+},
+"mesh_nwk_check_layer": {
+"esp_mesh_parent_reselect": false,
+"esp_wifi_vnd_mesh_set": true,
+"mesh_nwk_process_leaf": false
+},
+"mesh_nwk_check_no_parent_found": {
+"esp_mesh_send_event_internal": false,
+"nwk_event_id2str": true
+},
+"mesh_nwk_delete_timers": {},
+"mesh_nwk_duty_check_allowed": {
+"ieee80211_sta_is_connected": true
+},
+"mesh_nwk_duty_check_duration_expire": {},
+"mesh_nwk_duty_clr_master_identity": {
+"dutytype2str": true,
+"mesh_nwk_duty_post_event": false,
+"wifi_log": false
+},
+"mesh_nwk_duty_clr_remaining": {},
+"mesh_nwk_duty_master_is_root": {
+"ieee80211_mesh_quick_get": false
+},
+"mesh_nwk_duty_post_event": {
+"mesh_ps_set_new_duty": true,
+"wifi_mesh_event_post": false
+},
+"mesh_nwk_duty_process_remaining": {
+"dutytype2str": true,
+"esp_mesh_ps_duty_cycle_set_process": false,
+"mesh_nwk_duty_check_duration_expire": true,
+"mesh_nwk_duty_clr_remaining": true,
+"wifi_log": true
+},
+"mesh_nwk_duty_set_master_identity": {
+"wifi_get_macaddr": true
+},
+"mesh_nwk_duty_set_remaining": {
+"mesh_nwk_duty_clr_remaining": false
+},
+"mesh_nwk_find_conflict_roots": {
+"mesh_nwk_find_conflict_roots.part.0": false
+},
+"mesh_nwk_find_conflict_roots.part.0": {},
+"mesh_nwk_io_process": {
+"io_cfg2str": true,
+"mesh_get_subnet_nodes_list": true,
+"mesh_get_subnet_nodes_num": true,
+"mesh_look_for_network": true,
+"mesh_ps_get_duties": true,
+"mesh_set_id": true,
+"mesh_set_ie_crypto_funcs": true,
+"mesh_set_ie_crypto_key": true,
+"mesh_set_parent": true,
+"mesh_set_router": true,
+"mesh_set_self_organized": true,
+"mesh_set_type": true,
+"mesh_switch_channel": true
+},
+"mesh_nwk_manual_networking": {
+"esp_mesh_process_ps_type": true,
+"esp_mesh_set_ie.constprop.0.isra.0": true,
+"esp_mesh_sta_connect": true,
+"mesh_set_root_candidate_ie": true
+},
+"mesh_nwk_process_allow_switch": {
+"esp_wifi_set_mode": false,
+"mesh_nwk_process_reselect": true
+},
+"mesh_nwk_process_child_event": {
+"esp_mesh_get_child_num": true,
+"esp_wifi_ap_get_sta_list": true,
+"esp_wifi_vnd_mesh_set": true,
+"route_announce_timeout_process": true,
+"route_announce_timer_stop": false
+},
+"mesh_nwk_process_conflict_discnx": {
+"esp_mesh_parent_reselect": true,
+"esp_mesh_sta_disconnect": false,
+"esp_wifi_vnd_mesh_set": true,
+"mesh_nwk_process_leaf": false
+},
+"mesh_nwk_process_disconnected": {
+"candidate_monitor_timer_stop": true,
+"esp_mesh_clear_parent_candidate": false,
+"esp_mesh_send_event_internal": false
+},
+"mesh_nwk_process_ie_change": {
+"esp_mesh_nvs_set_layer": true,
+"esp_mesh_send_event_internal": true,
+"esp_wifi_vnd_mesh_set": false,
+"mesh_nwk_check_layer": true,
+"mesh_nwk_process_rootless": true
+},
+"mesh_nwk_process_leaf": {
+"esp_mesh_remove_children": true,
+"esp_mesh_send_rmv_announcement": false
+},
+"mesh_nwk_process_look_for_network": {
+"esp_mesh_send_event_internal": true,
+"esp_wifi_get_config": false,
+"esp_wifi_set_config": false,
+"esp_wifi_set_mode": false,
+"esp_wifi_set_non_mesh_connections": false,
+"mesh_free": false,
+"mesh_malloc": true,
+"mesh_nwk_check_no_parent_found": true,
+"mesh_nwk_process_reselect": true,
+"mesh_process_parent_organized": true,
+"nwk_event_id2str": true
+},
+"mesh_nwk_process_no_parent": {
+"esp_wifi_vnd_mesh_set": true,
+"mesh_nwk_process_allow_switch": false,
+"mesh_nwk_process_leaf": false
+},
+"mesh_nwk_process_nvs_settings": {
+"__divsf3": true,
+"__extendsfdf2": true,
+"__floatunsisf": true,
+"__gesf2": true,
+"esp_mesh_ap_list_clear": true,
+"esp_mesh_compute_my_votes": true,
+"mesh_select_router": true
+},
+"mesh_nwk_process_reselect": {
+"esp_mesh_clear_parent": true,
+"esp_wifi_get_config": true,
+"esp_wifi_set_config": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_nwk_process_rootless": {
+"esp_mesh_send_event_internal": true,
+"esp_wifi_vnd_mesh_set": false,
+"mesh_set_root_candidate_ie": false
+},
+"mesh_nwk_process_scan_done": {
+"esp_mesh_flush_scan_result": true,
+"esp_mesh_scan_done_get_channel": true,
+"nwk_event_id2str": true
+},
+"mesh_nwk_process_scan_request": {
+"nwk_event_id2str": true
+},
+"mesh_nwk_process_vote_done": {
+"candidate_monitor_timer_start": false,
+"esp_wifi_vnd_mesh_set": false,
+"mesh_set_root_candidate_ie": false
+},
+"mesh_nwk_process_yield_roots_announce": {},
+"mesh_nwk_process_yield_roots_monitor": {},
+"mesh_nwk_remove_conflict_roots": {},
+"mesh_nwk_task_deinit": {
+"esp_mesh_conn_deinit": false,
+"esp_mesh_free_mbox": false,
+"esp_wifi_scan_get_ap_num": true,
+"esp_wifi_scan_get_cur_ap_record": true
+},
+"mesh_nwk_task_main": {
+"__extendsfdf2": true,
+"candidate_monitor_timer_start": true,
+"discnx_reason_id2str": true,
+"esp_mesh_ap_list_clear": false,
+"esp_mesh_clear_parent.constprop.0.isra.0": true,
+"esp_mesh_clear_parent_candidate": false,
+"esp_mesh_delete_sub_children": true,
+"esp_mesh_flush_scan_result": true,
+"esp_mesh_flush_upstream_packets": false,
+"esp_mesh_get_ap_connections": true,
+"esp_mesh_get_child_num": true,
+"esp_mesh_get_total_children_num": true,
+"esp_mesh_ie_update_capacity": true,
+"esp_mesh_ie_update_rssi": true,
+"esp_mesh_insert_child": true,
+"esp_mesh_io_sem_signal": true,
+"esp_mesh_is_my_ie_encrypted": true,
+"esp_mesh_is_roots_found": true,
+"esp_mesh_lookup_route": true,
+"esp_mesh_map_deauth": true,
+"esp_mesh_monitor_nonassociated_children": true,
+"esp_mesh_nvs_set_assoc": true,
+"esp_mesh_nvs_set_layer": false,
+"esp_mesh_nwk_redundant_route": false,
+"esp_mesh_parent_reselect": true,
+"esp_mesh_parent_select": true,
+"esp_mesh_process_ps_type": false,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_push_to_ps_tx_queue": true,
+"esp_mesh_recv_release": true,
+"esp_mesh_refresh_routing_table": true,
+"esp_mesh_remove_child": false,
+"esp_mesh_remove_nonassociated_children": true,
+"esp_mesh_scan_done": true,
+"esp_mesh_scan_done_vote": true,
+"esp_mesh_send_event_internal": true,
+"esp_mesh_send_rmv_announcement": true,
+"esp_mesh_send_stop_vote": true,
+"esp_mesh_set_beacon_interval": true,
+"esp_mesh_set_router_bssid": false,
+"esp_mesh_sta_connect": true,
+"esp_wifi_disconnect": true,
+"esp_wifi_get_mode": true,
+"esp_wifi_scan_start": true,
+"esp_wifi_scan_stop": true,
+"esp_wifi_vnd_mesh_set": true,
+"mesh_adjust_passive_scan_time": true,
+"mesh_bcn_change_timer_start": true,
+"mesh_child_clr_ps_duty": true,
+"mesh_child_set_ps_duty": false,
+"mesh_connect_to_candidate": true,
+"mesh_connect_to_router": true,
+"mesh_free": true,
+"mesh_ie_monitor_timeout_process": true,
+"mesh_ie_type2str": true,
+"mesh_is_better_parent": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_node_process_cycle": true,
+"mesh_node_process_disconnect": true,
+"mesh_node_process_healing": true,
+"mesh_nwk_add_conflict_roots": true,
+"mesh_nwk_check_conflict_roots": true,
+"mesh_nwk_check_layer": true,
+"mesh_nwk_check_no_parent_found": true,
+"mesh_nwk_delete_timers": false,
+"mesh_nwk_find_conflict_roots.part.0": true,
+"mesh_nwk_io_process": true,
+"mesh_nwk_manual_networking": true,
+"mesh_nwk_process_child_event": true,
+"mesh_nwk_process_conflict_discnx": true,
+"mesh_nwk_process_disconnected": true,
+"mesh_nwk_process_ie_change": true,
+"mesh_nwk_process_leaf": false,
+"mesh_nwk_process_look_for_network": true,
+"mesh_nwk_process_no_parent": false,
+"mesh_nwk_process_reselect": true,
+"mesh_nwk_process_rootless": true,
+"mesh_nwk_process_scan_done": true,
+"mesh_nwk_process_scan_request": true,
+"mesh_nwk_process_vote_done": true,
+"mesh_nwk_process_yield_roots_announce": true,
+"mesh_nwk_process_yield_roots_monitor": true,
+"mesh_nwk_remove_conflict_roots": true,
+"mesh_process_child_macconnected": false,
+"mesh_root_process_connect": true,
+"mesh_root_process_disconnect": true,
+"mesh_send_roots_fixed": false,
+"mesh_send_roots_stop": true,
+"mesh_set_root_candidate_ie": true,
+"mesh_vote_root_candidate": true,
+"nwk_event_id2str": true,
+"route_announce_timeout_process": true,
+"route_announce_timer_stop": true,
+"vote_done2str": true,
+"vote_start2str": true
+},
+"mesh_pack_rmv_announcement": {
+"mesh_construct_rmv_announcement": true,
+"mesh_free": false,
+"mesh_malloc_rmv_announcement": true
+},
+"mesh_parent_check_root_conflict": {
+"esp_mesh_is_root_conflicts_allowed": true,
+"esp_mesh_is_same_router": true,
+"esp_wifi_vnd_mesh_get": true,
+"esp_wifi_vnd_mesh_set": true
+},
+"mesh_parent_insert_candidate": {
+"esp_mesh_ap_enqueue": true,
+"esp_mesh_ap_list_find": true
+},
+"mesh_parent_select_done": {
+"esp_mesh_ap_list_clear": true,
+"esp_mesh_get_router_bssid": false,
+"esp_mesh_is_roots_found": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_set_beacon_interval": true,
+"esp_mesh_set_ie.constprop.0.isra.0": false,
+"esp_mesh_set_router_bssid": false,
+"esp_mesh_sta_connect": true,
+"esp_wifi_disconnect": true,
+"esp_wifi_get_config": false,
+"esp_wifi_set_config": false,
+"mesh_free": false,
+"mesh_malloc": true,
+"mesh_set_root_candidate_ie": true,
+"mesh_update_current_parent": true
+},
+"mesh_parse_conflict_roots_ie": {
+"is_zero_addr": true,
+"mesh_is_new_root_invalid": true,
+"mesh_process_roots_ie": true,
+"roots_type2str": true,
+"wifi_log": true
+},
+"mesh_parse_option": {},
+"mesh_parse_ps_entire_rule": {
+"dutytype2str": true,
+"ieee80211_mesh_quick_get": true,
+"mesh_nwk_duty_master_is_root": true
+},
+"mesh_parse_ps_uplink_rule": {
+"dutytype2str": true,
+"ieee80211_mesh_quick_get": true,
+"mesh_nwk_duty_post_event": true
+},
+"mesh_pm_set_null": {},
+"mesh_pm_tbtt_start": {
+"esp_mesh_sync_interface_tsf": false,
+"pm_send_nullfunc": false
+},
+"mesh_post_parent_assoc_ie": {
+"wifi_mesh_event_post": true
+},
+"mesh_post_parent_switch_candidate": {
+"wifi_log": true,
+"wifi_mesh_event_post": true
+},
+"mesh_post_parent_weak_rssi": {
+"wifi_log": true,
+"wifi_mesh_event_post": true
+},
+"mesh_print_txQ_waiting": {},
+"mesh_process_child_macconnected": {
+"esp_mesh_map_deauth": false,
+"esp_mesh_nvs_set_assoc": false,
+"esp_wifi_vnd_mesh_get": true,
+"esp_wifi_vnd_mesh_set": false,
+"mesh_nwk_process_child_event": false
+},
+"mesh_process_mcast_cover_node": {
+"esp_mesh_create_context": true,
+"esp_mesh_delivery_toSelf": true,
+"esp_mesh_free_context": true,
+"esp_mesh_get_optlen": true,
+"esp_mesh_push_to_tx_queue": true,
+"mesh_remove_myself_from_forwarding": false
+},
+"mesh_process_mgmt_announce": {
+"esp_mesh_copy_mgmt_announce": true,
+"esp_mesh_get_total_children_num": true,
+"esp_mesh_push_to_nwk_queue": true,
+"opt_type2str": true
+},
+"mesh_process_mgmt_root_switch": {
+"esp_mesh_push_to_nwk_queue": false,
+"esp_mesh_send_root_switch": true
+},
+"mesh_process_mgmt_root_waive": {
+"__eqsf2": true,
+"__extendsfdf2": true,
+"esp_mesh_push_to_nwk_queue": false
+},
+"mesh_process_mgmt_routing_table": {
+"esp_mesh_copy_mgmt_announce": true,
+"esp_mesh_push_to_nwk_queue": true,
+"opt_type2str": true
+},
+"mesh_process_parent_organized": {
+"esp_mesh_get_self_organized": true,
+"esp_wifi_set_mode": false
+},
+"mesh_process_root_candidate": {
+"esp_mesh_compute_votes": true,
+"esp_mesh_match_self": true,
+"esp_mesh_set_ie.constprop.0.isra.0": false,
+"mesh_check_rc_expire": true,
+"mesh_set_root_candidate": true,
+"mesh_set_root_candidate_ie": true
+},
+"mesh_process_roots_ie": {
+"ieee80211_vnd_mesh_roots_set": true,
+"mesh_is_new_root_found": true,
+"mesh_process_roots_ie_ttl": true,
+"mesh_root_process_roots_ie": true,
+"wifi_get_macaddr": true,
+"wifi_log": true
+},
+"mesh_process_roots_ie_ttl": {
+"_mesh_roots_process_conflict_table": true,
+"_mesh_roots_process_gone": false,
+"_mesh_roots_process_yield": false
+},
+"mesh_process_same_root_candidate": {
+"esp_mesh_match_self": true
+},
+"mesh_ps_control_get_min_duty": {},
+"mesh_ps_control_set_awake": {},
+"mesh_ps_control_set_sleep": {},
+"mesh_ps_control_timeout": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_ps_control_timeout_process": {
+"mesh_ps_control_get_min_duty": true,
+"mesh_ps_control_set_sleep": false
+},
+"mesh_ps_get_duties": {},
+"mesh_ps_set_new_duty": {},
+"mesh_ps_tx": {
+"esp_mesh_forward_check_active": true
+},
+"mesh_recv": {
+"esp_mesh_discard_context": false,
+"esp_mesh_free_context": true,
+"esp_mesh_txupQ_pending": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_recv_add_option": true,
+"mesh_recv_process_flag": true
+},
+"mesh_recv_add_option": {},
+"mesh_recv_process_flag": {},
+"mesh_register_timer_cb": {},
+"mesh_remove_myself_from_forwarding": {
+"esp_mesh_match_self": true
+},
+"mesh_root_connect_timeout": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_root_connect_timeout_process": {
+"esp_mesh_sta_connect": true
+},
+"mesh_root_connect_timer_start": {},
+"mesh_root_process_connect": {
+"esp_mesh_send_event_internal": false
+},
+"mesh_root_process_disconnect": {
+"esp_mesh_clear_parent.constprop.0.isra.0": false,
+"esp_mesh_is_roots_found": true,
+"esp_mesh_sta_connect": true,
+"esp_wifi_vnd_mesh_get": true,
+"mesh_nwk_change_layer": true
+},
+"mesh_root_process_roots_ie": {
+"esp_mesh_find_conflict_root": true,
+"esp_mesh_get_conflict_root_state": true,
+"esp_mesh_remove_conflict_root": true,
+"esp_mesh_update_conflict_root": true,
+"ieee80211_mesh_quick_get": true,
+"mesh_is_new_found_conflict_root": true,
+"wifi_get_macaddr": true,
+"wifi_log": true,
+"wifi_mesh_event_post": true
+},
+"mesh_route_announce_timeout": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_rt_change_timeout": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_rt_change_timeout_process": {
+"esp_mesh_set_beacon_interval": true
+},
+"mesh_rt_change_timer_start": {},
+"mesh_rx_task_deinit": {
+"esp_mesh_free_context": true,
+"esp_mesh_free_mbox": false
+},
+"mesh_rx_task_main": {
+"esp_mesh_discard_context": false,
+"esp_mesh_forward_packet": true,
+"esp_mesh_free_context": true,
+"esp_mesh_recv_xon": false,
+"mesh_rx_task_deinit": false
+},
+"mesh_scan_done_process_weak": {
+"is_mesh_last_parent": true
+},
+"mesh_select_is_better_parent": {
+"mesh_is_better_parent": false
+},
+"mesh_select_parent": {
+"is_mesh_last_parent": true,
+"mesh_select_is_better_parent": true,
+"mesh_select_parent_try_rssi": true,
+"mesh_select_set_ignore": true,
+"mesh_update_current_parent": true
+},
+"mesh_select_parent_compute_rank": {},
+"mesh_select_parent_limit_layer2_cap": {
+"mesh_select_is_better_parent": true
+},
+"mesh_select_parent_try_layer": {
+"mesh_select_is_better_parent": true
+},
+"mesh_select_parent_try_rssi": {
+"mesh_select_is_better_parent": true
+},
+"mesh_select_router": {
+"mesh_update_current_parent": false
+},
+"mesh_select_set_ignore": {},
+"mesh_send_block_deinit": {
+"esp_mesh_free_context": true,
+"esp_mesh_free_mbox": false
+},
+"mesh_send_block_main": {
+"esp_mesh_available_txupQ_num": true,
+"esp_mesh_discard_context": true,
+"esp_mesh_free_context": true,
+"esp_mesh_process_txupQ_pending": true,
+"esp_mesh_push_to_tcpip_queue": true,
+"esp_mesh_push_to_tx_queue": true,
+"esp_mesh_send_sem_signal": true,
+"mesh_send_block_deinit": false
+},
+"mesh_send_process_flag": {},
+"mesh_send_process_topo": {
+"mesh_add_option": true,
+"mesh_chain_header_add_ttl": true
+},
+"mesh_send_roots_fixed": {
+"esp_wifi_vnd_roots_set": false
+},
+"mesh_send_roots_gone": {
+"esp_wifi_vnd_roots_set": false
+},
+"mesh_send_roots_stop": {
+"esp_wifi_vnd_roots_set": false
+},
+"mesh_send_stop_vote": {
+"esp_mesh_create_context": true,
+"esp_mesh_free_context": false,
+"esp_mesh_push_to_tx_queue": true,
+"mesh_send_process_topo": false
+},
+"mesh_set_default_rssi_threshold": {
+"esp_mesh_set_rssi_threshold": true
+},
+"mesh_set_id": {
+"esp_wifi_vnd_mesh_get": true,
+"esp_wifi_vnd_mesh_set": true,
+"mesh_encrypt_ie_plain_key": false
+},
+"mesh_set_ie_crypto_config": {
+"ieee80211_vnd_mesh_update_beacon": false
+},
+"mesh_set_ie_crypto_funcs": {
+"esp_mesh_set_ie_crypto_funcs_internal": true,
+"esp_wifi_disconnect": true
+},
+"mesh_set_ie_crypto_key": {
+"esp_wifi_disconnect": true,
+"mesh_encrypt_ie_plain_key": true
+},
+"mesh_set_io_process": {
+"esp_mesh_io_sem_wait": false,
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true
+},
+"mesh_set_parent": {
+"chm_check_channel_is_valid": true,
+"esp_mesh_channel_enable_jp": true,
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_recv_release": false,
+"esp_mesh_send_event_internal": true,
+"esp_mesh_set_ap_password": true,
+"esp_mesh_set_id": true,
+"esp_mesh_set_router": true,
+"esp_wifi_disconnect": true,
+"esp_wifi_get_config": true,
+"esp_wifi_get_mode": true,
+"esp_wifi_set_config": true,
+"esp_wifi_set_mode": true,
+"esp_wifi_set_non_mesh_connections": true,
+"mesh_ie_type2str": true,
+"mesh_nwk_manual_networking": true,
+"mesh_set_self_organized": true
+},
+"mesh_set_parent_candidate": {
+"ic_get_random": true
+},
+"mesh_set_parent_monitor_config": {},
+"mesh_set_root_candidate": {
+"esp_mesh_match_self": true
+},
+"mesh_set_root_candidate_ie": {
+"mesh_update_ie_rssi": true
+},
+"mesh_set_router": {
+"esp_mesh_set_router_bssid": false
+},
+"mesh_set_rssi_threshold": {},
+"mesh_set_self_organized": {
+"esp_mesh_clear_parent": true,
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_wifi_disconnect": true,
+"reconnect_type2str": true
+},
+"mesh_set_type": {
+"esp_mesh_is_nwk_inited": true,
+"esp_mesh_nvs_set_assoc": true,
+"esp_mesh_nvs_set_layer": false,
+"esp_mesh_recv_release": true,
+"esp_wifi_disconnect": true,
+"esp_wifi_get_mode": true,
+"esp_wifi_set_mode": true,
+"mesh_connect_to_router": true,
+"mesh_ie_type2str": true,
+"mesh_nwk_manual_networking": true,
+"mesh_set_self_organized": false
+},
+"mesh_sta_auth_expire_time": {},
+"mesh_stop_recv": {
+"esp_mesh_free_context": true
+},
+"mesh_switch_channel": {
+"esp_mesh_get_router_bssid": false,
+"esp_mesh_switch_channel_internal": true
+},
+"mesh_timer_bcn_change": {
+"mesh_bcn_change_timeout_process": true
+},
+"mesh_timer_candidate_monitor": {
+"mesh_candidate_monitor_timeout_process": true
+},
+"mesh_timer_do_process": {
+"mesh_free": false
+},
+"mesh_timer_mie_monitor": {
+"mesh_ie_monitor_timeout_process": true
+},
+"mesh_timer_ps_control": {
+"mesh_ps_control_timeout_process": true
+},
+"mesh_timer_root_connect": {
+"mesh_root_connect_timeout_process": true
+},
+"mesh_timer_route_announce": {
+"route_announce_timeout_process": true
+},
+"mesh_timer_rt_change": {
+"mesh_rt_change_timeout_process": true
+},
+"mesh_topo_get_ttl": {},
+"mesh_tx_cb": {
+"esp_mesh_match_self": true,
+"esp_mesh_push_to_ack_state_queue": true,
+"esp_mesh_push_to_nwk_queue": false,
+"mesh_mutex_lock": true,
+"mesh_mutex_unlock": true,
+"mesh_topo_get_ttl": true
+},
+"mesh_tx_task_deinit": {
+"esp_mesh_free_context": false,
+"esp_mesh_free_mbox": true
+},
+"mesh_tx_task_main": {
+"esp_mesh_best_effort_tx": true,
+"esp_mesh_discard_context": true,
+"esp_mesh_get_layer": true,
+"esp_mesh_push_to_nwk_queue": true,
+"esp_mesh_txupQ_pending": true,
+"esp_wifi_mesh_tx": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_tx_tid_stop": true,
+"route_announce_timer_start": true,
+"tx_task_main": true,
+"wifi_get_macaddr": true
+},
+"mesh_tx_tid_stop": {
+"mesh_flush_txQ": true,
+"mesh_get_tx_pending": true
+},
+"mesh_update_current_parent": {},
+"mesh_update_ie_rssi": {
+"esp_mesh_match_self": true,
+"esp_wifi_vnd_mesh_get": true
+},
+"mesh_update_rcandidate_rssi": {
+"esp_mesh_ie_update_rssi": false,
+"esp_mesh_match_self": true
+},
+"mesh_update_route_table": {
+"esp_mesh_tx_tid_flush": true,
+"esp_wifi_deauth_sta": true,
+"mesh_free": true,
+"mesh_malloc": true
+},
+"mesh_vote_root_candidate": {
+"__divsf3": true,
+"__extendsfdf2": true,
+"__floatunsisf": true,
+"__gesf2": true,
+"esp_mesh_ap_list_clear": true,
+"esp_mesh_ap_list_find_invalid": true,
+"esp_mesh_get_layer": true,
+"esp_mesh_match_self": true,
+"esp_mesh_send_root_switch": false,
+"mesh_find_root_competitor": false,
+"mesh_ie_type2str": true,
+"mesh_process_root_candidate": true,
+"mesh_set_root_candidate": true,
+"mesh_set_root_candidate_ie": true
+},
+"mesh_waive_root": {
+"esp_mesh_send_mgmt": true
+},
+"mesh_wifi_event_cb": {
+"esp_mesh_push_to_nwk_queue": true,
+"mesh_sta_auth_expire_time": true,
+"scan_status2str": true,
+"wifi_event_id2str": true
+},
+"mesh_wifi_event_deinit": {
+"esp_event_handler_unregister": false
+},
+"mesh_wifi_event_init": {
+"esp_event_handler_register": true,
+"esp_event_handler_unregister": true
+},
+"mesh_xon_deliver_packet": {
+"esp_mesh_delivery_toDS": true,
+"esp_mesh_delivery_toSelf": true,
+"esp_mesh_discard_context": true,
+"esp_mesh_match_self": true
+},
+"mesh_xon_flush_packets": {
+"esp_mesh_discard_context": true,
+"esp_mesh_txupQ_pending": false,
+"mesh_xon_deliver_packet": true
+},
+"mesh_xon_process_disconnected": {
+"esp_mesh_discard_context": true,
+"esp_mesh_match_self": true,
+"esp_mesh_tx_tid_flush": true,
+"mesh_xon_deliver_packet": true,
+"mesh_xon_flush_packets": true
+},
+"mesh_xon_process_expired": {},
+"mesh_xon_process_no_wnd": {},
+"mesh_xon_task_main": {
+"esp_mesh_best_effort_tx": true,
+"esp_mesh_discard_context": true,
+"esp_mesh_get_parent_bssid": false,
+"esp_mesh_send_xon": true,
+"esp_mesh_txupQ_pending": true,
+"esp_wifi_mesh_tx": true,
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_tx_tid_stop": true,
+"mesh_xon_deliver_packet": true,
+"mesh_xon_process_disconnected": true,
+"mesh_xon_process_expired": true,
+"mesh_xon_process_no_wnd": true,
+"wifi_get_macaddr": false,
+"xon_task_main": true
+},
+"nvs_op2str": {},
+"nwk_event_id2str": {},
+"opt_type2str": {},
+"optype2str": {},
+"print_rc_info": {},
+"print_roots_ie": {
+"esp_mesh_get_router_bssid": true,
+"mesh_get_vnd_roots_len": true,
+"roots_type2str": true,
+"wifi_log": true
+},
+"print_txupQ_pending": {
+"mesh_mutex_lock": true,
+"mesh_mutex_unlock": true
+},
+"reconnect_type2str": {},
+"roots_type2str": {},
+"route_announce_timeout_process": {
+"esp_mesh_send_add_announcement": true,
+"route_announce_timer_start": true
+},
+"route_announce_timer_start": {},
+"route_announce_timer_stop": {},
+"routetype2str": {},
+"scan_result_print": {
+"mesh_ie_type2str": true,
+"mesh_printf": true
+},
+"scan_status2str": {},
+"tx_msg_id2str": {},
+"tx_state_id2str": {},
+"tx_task_main": {
+"mesh_mutex_lock": false,
+"mesh_mutex_unlock": true,
+"mesh_ps_tx": true
+},
+"tx_wifi_err2str": {},
+"txq_opr2str": {},
+"vote_done2str": {},
+"vote_start2str": {},
+"wifi_event_id2str": {
+"sprintf": false
+},
+"xon_task_main": {
+"esp_mesh_tx_tid_flush": true,
+"mesh_ps_tx": true,
+"mesh_xon_flush_packets": true
+}
+}
