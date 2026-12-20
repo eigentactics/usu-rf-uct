@@ -521,3 +521,10 @@ The child joins at device duty 100 and then sets 10. With the scenario's non-blo
 **The case.** `oracle/rv32/case_families/wave31.py` adds the witness: a type-2 allocation (limit 32) that fails, with `read_seq` modelling the reset (the counter reads 0 before the increment and 0 again at the undo). The outcome is a skipped decrement only.
 
 **Result.** 9/11 both ways. The two remaining one-way sites (0x166, 0xa8) already had approved infeasibility proofs, so the body is now strong (`tools/ledger_sync.py`; receipt reproduced after the 0x1d6 exemption entry was removed). README counts: libpp strong 904 / partial 16; total strong 6,127 / partial 1,787.
+
+## libpp strength: PROOF-started without lemma M (2026-12-20, for review)
+
+`strength/PROOF-started-lemmafree.md` re-argues pm_coex_tbtt_process 0x7c, 0xf8 and 0x11e without
+lemma M. It replaces only PROOF-started's mesh slot 132 step: slot 132 clears `started` only on a
+TX-done status other than 0 or 1, and those statuses come only from ppTask's registered TX callbacks.
+The HT20/40 OBSS scan timer path is named as out of domain. Ledger unchanged until review.
