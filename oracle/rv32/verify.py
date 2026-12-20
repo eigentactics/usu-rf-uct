@@ -355,8 +355,7 @@ class Machine(shared.Machine):
         if image_loads:
             import image_load
             from unicorn import riscv_const
-            self.image_loads = image_load.ImageLoads.from_elf(image, shared.ARENA, shared.ARENA_BYTES,
-                                                              window=(shared.CODE, shared.CODE + 0x20000))
+            self.image_loads = image_load.ImageLoads.from_elf(image, window=(shared.CODE, shared.CODE + 0x20000))
             self.image_loads.attach(self.cpu, shared.uc, riscv_const)
         # BT families: only real addresses into this image's window become "RODATA" in the
         # callback trace (image_addrs.py); other values in 0x10000..0x2B000 compare exactly.
@@ -6000,8 +5999,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
                 fresh[pc] = set()
             retail.edges = fresh
         expected = retail.run(args, memory, index)
-        if not beyond and retail.image_loads is not None and retail.image_loads.reason:
-            beyond = retail.image_loads.reason          # screen (iv): labelled by what retail loaded
+        realized = retail.image_loads.reason if retail.image_loads is not None else None
+        if not beyond and realized:
+            beyond = realized                           # screen (iv): labelled by what retail loaded
         if CASE_EDGES is not None:
             own = retail.edges
             for pc, targets in own.items():
@@ -6151,7 +6151,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
             return 0
         code = compare_case()
         # a labelled case's behaviour mismatch is reported, not failing (domain_label.mismatch_fails)
-        if domain_label.mismatch_fails(code, beyond, receipt, index):
+        if domain_label.mismatch_fails(code, beyond, receipt, index, realized):
             return code
         if beyond:
             retail.edges = domain.after(index, beyond, retail.edges, snapshot)

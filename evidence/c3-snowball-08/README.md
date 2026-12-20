@@ -1261,3 +1261,24 @@ the code commit and matches the desk run.
   Several of these rows also carry a lower `branch_coverage`, held with them.
 - **Not applied:** the coverage → unverified changes for the two bodies that were already failing
   before this screen.
+
+### Review 45: only realized labels excuse a mismatch (2026-12-20)
+
+Review 45 (screen-4 package) found that screens (i) and (iii), and in part (ii), label a case statically:
+- by whether the body could call the stub or read the field;
+- not by whether this case's run does.
+
+1,379 of 3,720 stub and global labels never happen on the retail run, and 1,267 of those cases (131 bodies) are
+fully in domain. So in-domain branch outcomes were dropped, and the mismatch rule could have excused a real
+bug. None was hidden: every excused mismatch had a screen-(iv) code load on the same run.
+
+Corrections:
+- `mismatch_fails` now excuses a behaviour mismatch only when a label is realized on the case's retail run.
+  Today that is only screen (iv)'s code load.
+- Screen (iv)'s read-only-data branch is dropped: it labelled retail's own constant loads (R3).
+
+The libmesh regrade at the code commit is unchanged: 519 accepted, 41 failing, and 17 excused mismatches in 8
+bodies, all realized code loads. There are no ledger changes.
+
+Path-sensitive (dynamic) labels for screens (i)–(iii) come next, with a regrade that will return the
+unrealized cases' outcomes.
