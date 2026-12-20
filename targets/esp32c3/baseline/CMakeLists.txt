@@ -66,10 +66,10 @@ option(C3_PEER_MESH "With C3_CANDIDATE3_WORKLOADS: ESP-WIFI-MESH root with the p
 # scenario, once, as fixed root with the peer board; no rig AP, scan or beacon capture. The mesh ID,
 # mesh-AP password and (nonexistent) router SSID come from the environment and are never committed.
 option(C3_MESH_SCENARIOS "Only the two-node ESP-WIFI-MESH scenario C3_MESH_SCENARIO (a-e), no rig AP" OFF)
-set(C3_MESH_SCENARIO "a" CACHE STRING "With C3_MESH_SCENARIOS: which scenario (a-r; h is the single-board public-API sweep, i the rig-AP timer-handler round, j the random-MAC reset idle, k the rig-AP lifecycle/config round, l and m the hostapd Transition Disable rounds k3 and k4, n and o the hostapd WEP and TKIP rounds, p the rig-AP public-API variants round, q and r the encrypted ESP-NOW receiver and sender (C3_PEER_STA_MAC is the other board))")
+set(C3_MESH_SCENARIO "a" CACHE STRING "With C3_MESH_SCENARIOS: which scenario (a-w; h is the single-board public-API sweep, i the rig-AP timer-handler round, j the random-MAC reset idle, k the rig-AP lifecycle/config round, l and m the hostapd Transition Disable rounds k3 and k4, n and o the hostapd WEP and TKIP rounds, p the rig-AP public-API variants round, q and r the encrypted ESP-NOW receiver and sender (C3_PEER_STA_MAC is the other board), s the receiver joined to a PMF AP first, u the mesh child following the root's channel switch, v the mesh child under PS with duty signaling, w the mesh root switching channel 1->6->1 with a 1000 ms beacon interval)")
 if(C3_MESH_SCENARIOS)
-    if(NOT C3_MESH_SCENARIO MATCHES "^[a-r]$")
-        message(FATAL_ERROR "C3_MESH_SCENARIO must be one of a-r")
+    if(NOT C3_MESH_SCENARIO MATCHES "^[a-w]$")
+        message(FATAL_ERROR "C3_MESH_SCENARIO must be one of a-w")
     endif()
     if(NOT C3_SCAN_CHANNEL MATCHES "^(1|6)$")
         message(FATAL_ERROR "C3_MESH_SCENARIOS runs on channel 1 or 6 only (never 11)")

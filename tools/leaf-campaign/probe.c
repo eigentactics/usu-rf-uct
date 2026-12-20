@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2258,7 +2258,7 @@ static esp_err_t api_variants_p(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_Q) || defined(C3_MESH_SCENARIO_R)
+#if defined(C3_MESH_SCENARIO_Q) || defined(C3_MESH_SCENARIO_R) || defined(C3_MESH_SCENARIO_S)
 #include "esp_now.h"
 // Scenarios q (receiver, the measured board) and r (sender, the peer board), coordinator-approved
 // 2026-12-20, libnet80211 item E: encrypted unicast ESP-NOW between our two boards only, on channel 1.
@@ -2267,6 +2267,10 @@ static esp_err_t api_variants_p(void)
 // and the LMK the last 16 characters of C3_MESH_SCEN_PSK (per-round random, never committed). The
 // sender sends a 32-byte frame to the receiver every 500 ms for SCEN_R_SECONDS; the receiver counts
 // frames for 30 s. Only counts are printed.
+// Scenario s (round q2, coordinator-approved 2026-12-20) is the receiver q after first joining the rig's
+// own hostapd AP (security_ap profile wpa3-sae: SAE, PMF required; channel 1; SSID C3_MESH_SCEN_ROUTER,
+// passphrase C3_MESH_SCEN_PSK): a station associated with PMF takes a different receive path for
+// protected action frames (sta_recv_mgmt).
 #ifndef C3_SCEN_QR_PEER_BYTES
 #error "scenarios q and r need C3_PEER_STA_MAC (the other board's station MAC)"
 #endif
@@ -2283,13 +2287,35 @@ static void scen_q_recv(const esp_now_recv_info_t *info, const uint8_t *data, in
 
 static esp_err_t espnow_encrypted_qr(void)
 {
-#ifdef C3_MESH_SCENARIO_Q
+#if defined(C3_MESH_SCENARIO_Q)
     const char *tag = "scen-q";
+#elif defined(C3_MESH_SCENARIO_S)
+    const char *tag = "scen-s";
 #else
     const char *tag = "scen-r";
 #endif
     _Static_assert(sizeof C3_MESH_SCEN_PSK - 1 >= 32, "C3_MESH_SCEN_PSK needs 32 characters for PMK and LMK");
+#ifdef C3_MESH_SCENARIO_S
+    /* Join the rig's WPA3/PMF AP on channel 1 first. */
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+    wifi_config_t sta = {0};
+    memcpy(sta.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    memcpy(sta.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    sta.sta.channel = 1;
+    sta.sta.threshold.authmode = WIFI_AUTH_WPA3_PSK;
+    sta.sta.pmf_cfg.capable = true;
+    sta.sta.pmf_cfg.required = true;
+    sta.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+    sta.sta.failure_retry_cnt = 1;
+    SCEN_CHECK(esp_wifi_set_config(WIFI_IF_STA, &sta), "scen-s sta config");
+    unsigned conn = scen_i_conn;
+    SCEN_CHECK(esp_wifi_connect(), "scen-s connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND scen-s joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "PMF AP join failed");
+#else
     SCEN_CHECK(esp_wifi_set_channel(1, WIFI_SECOND_CHAN_NONE), "scen-qr channel 1");
+#endif
     SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-qr tx power");
     int8_t power = 0;
     esp_wifi_get_max_tx_power(&power);
@@ -2305,11 +2331,11 @@ static esp_err_t espnow_encrypted_qr(void)
     peer.ifidx = WIFI_IF_STA;
     peer.encrypt = true;
     SCEN_CHECK(esp_now_add_peer(&peer), "scen-qr add encrypted peer");
-#ifdef C3_MESH_SCENARIO_Q
+#if defined(C3_MESH_SCENARIO_Q) || defined(C3_MESH_SCENARIO_S)
     SCEN_CHECK(esp_now_register_recv_cb(scen_q_recv), "scen-q recv cb");
     vTaskDelay(pdMS_TO_TICKS(30000));
-    printf("CANDINFO scen-q frames=%u\n", scen_q_frames);
-    printf("CAND scen-q received=%d\n", scen_q_frames > 0);
+    printf("CANDINFO %s frames=%u\n", tag, scen_q_frames);
+    printf("CAND %s received=%d\n", tag, scen_q_frames > 0);
 #else
     static const uint8_t payload[32] = "c3-espnow-encrypted-round-q-r";
     unsigned ok = 0;
@@ -2320,7 +2346,124 @@ static esp_err_t espnow_encrypted_qr(void)
     printf("CANDINFO scen-r sent=%u\n", ok);
 #endif
     esp_now_deinit();
+#ifdef C3_MESH_SCENARIO_S
+    esp_wifi_disconnect();
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+#endif
     printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_U
+// Scenario u (round F2, coordinator-approved 2026-12-20): this board is the child of the peer's fixed root
+// (targets/esp32c3/wifi-peer, C3_PEER_MESH_ROOT). It asks the root ("c3m switch 6", then "c3m switch 1")
+// to move the mesh with a channel switch announcement; the child follows. Channels 1 and 6 only.
+static esp_err_t mesh_scenario_u(void)
+{
+    bool joined = scen_wait(&scen_parent, true, 900);
+    printf("CAND scen-u parent joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    static const int chans[2] = {6, 1};
+    for (int i = 0; i < 2; i++) {
+        char text[24];
+        snprintf(text, sizeof text, "c3m switch %d", chans[i]);
+        printf("CAND scen-u ask switch %d err=0x%x\n", chans[i], (unsigned)scen_send_root(text));
+        uint8_t primary = 0;
+        wifi_second_chan_t second = 0;
+        for (int t = 0; t < 300 && primary != chans[i]; t++) {
+            vTaskDelay(pdMS_TO_TICKS(100));
+            esp_wifi_get_channel(&primary, &second);
+        }
+        printf("CANDINFO scen-u channel now=%u want=%d parent=%d\n", (unsigned)primary, chans[i], scen_parent);
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_W
+#include "esp_mesh_internal.h"
+// Scenario w (coordinator-approved 2026-12-20, "a + root channel switch"): this board is the fixed root
+// (as in a) and the peer its child, built with C3_PEER_MESH_FOLLOW (allow_channel_switch) so it follows.
+// The root sets a 1000 ms mesh beacon interval, exchanges data, then moves the mesh 1 -> 6 -> 1 with
+// esp_mesh_switch_channel (5 announcement beacons) and exchanges data after each move. Channels 1 and 6 only.
+static esp_err_t mesh_scenario_w(void)
+{
+    printf("CAND scen-w beacon interval err=0x%x\n", (unsigned)esp_mesh_set_beacon_interval(1000));
+    int interval = -1;
+    printf("CANDINFO scen-w beacon interval get err=0x%x value=%d\n", (unsigned)esp_mesh_get_beacon_interval(&interval),
+           interval);
+    bool joined = scen_wait(&scen_child, true, 900);
+    printf("CAND scen-w child joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no child");
+    scen_expect("c3m up", 100);
+    unsigned pongs = scen_pings(0, 3);
+    printf("CANDINFO scen-w data before pongs=%u\n", pongs);
+    static const int chans[2] = {6, 1};
+    for (int i = 0; i < 2; i++) {
+        printf("CAND scen-w switch %d err=0x%x\n", chans[i], (unsigned)esp_mesh_switch_channel(NULL, chans[i], 5));
+        uint8_t primary = 0;
+        wifi_second_chan_t second = 0;
+        for (int t = 0; t < 300 && primary != chans[i]; t++) {
+            vTaskDelay(pdMS_TO_TICKS(100));
+            esp_wifi_get_channel(&primary, &second);
+        }
+        vTaskDelay(pdMS_TO_TICKS(8000));
+        unsigned p = scen_pings(10 * (i + 1), 3);
+        printf("CANDINFO scen-w channel now=%u want=%d child=%d pongs=%u\n", (unsigned)primary, chans[i], scen_child, p);
+        scen_queries("after switch");
+    }
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_V
+// Scenario v (round F2, coordinator-approved 2026-12-20): duty signaling under mesh power save. This board
+// is the child of the peer's fixed root (as in u); both nodes run mesh PS (the peer built with
+// C3_PEER_MESH_PS, device duty 25 request). Once joined, this board asks the root for duty signaling
+// ("c3m duty 3": the root calls esp_mesh_ps_duty_signaling(3)), signals its own duty the same way, and
+// exchanges a few pings under PS. Channel 1 only; counts only. As in g, every send is non-blocking with the
+// default TOS: the first board run blocked in a MESH_TOS_P2P esp_mesh_send under PS (the known g behaviour).
+static esp_err_t scen_v_send(const char *text)
+{
+    mesh_data_t data = {.data = (uint8_t *)text, .size = strlen(text) + 1, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_DEF};
+    return esp_mesh_send(NULL, &data, MESH_DATA_P2P | MESH_DATA_NONBLOCK, NULL, 0);
+}
+
+static unsigned scen_v_pings(unsigned base, unsigned count)
+{
+    unsigned pongs = 0;
+    for (unsigned n = base; n < base + count && scen_parent; n++) {
+        char text[24];
+        snprintf(text, sizeof text, "c3m ping %u", n);
+        if (scen_v_send(text) == ESP_OK) {
+            snprintf(text, sizeof text, "c3m pong %u", n);
+            pongs += scen_expect(text, 30);
+        }
+    }
+    return pongs;
+}
+
+static esp_err_t mesh_scenario_v(void)
+{
+    bool joined = scen_wait(&scen_parent, true, 900);
+    printf("CAND scen-v parent joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    printf("CAND scen-v duty request err=0x%x\n", (unsigned)esp_mesh_set_active_duty_cycle(25, MESH_PS_DEVICE_DUTY_REQUEST));
+    for (unsigned round = 0; round < 3 && scen_parent; round++) {
+        printf("CAND scen-v ask duty err=0x%x\n", (unsigned)scen_v_send("c3m duty 3"));
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        printf("CAND scen-v own duty signaling err=0x%x\n", (unsigned)esp_mesh_ps_duty_signaling(3));
+        unsigned pongs = scen_v_pings(round * 10, 2);
+        printf("CANDINFO scen-v round=%u pongs=%u running=%d active=%d parent=%d\n", round, pongs,
+               esp_mesh_get_running_active_duty_cycle(), esp_mesh_is_device_active(), scen_parent);
+        vTaskDelay(pdMS_TO_TICKS(8000));  /* idle under PS */
+    }
+    scen_child_queries("end");
+    printf("CANDINFO scen-v parent joins=%u losses=%u\n", scen_parent_joins, scen_parent_losses);
     return ESP_OK;
 }
 #endif
@@ -2355,7 +2498,7 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
-#if defined(C3_MESH_SCENARIO_Q) || defined(C3_MESH_SCENARIO_R)
+#if defined(C3_MESH_SCENARIO_Q) || defined(C3_MESH_SCENARIO_R) || defined(C3_MESH_SCENARIO_S)
     static volatile bool scen_qr_only = true;  /* as scenario h: the body below stays linked */
     if (scen_qr_only) {
         ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
@@ -2416,12 +2559,12 @@ static esp_err_t mesh_scenario_body(void)
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");
-#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G)  // b, f, g: this board is the child of the peer's fixed root
+#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G) && !defined(C3_MESH_SCENARIO_U) && !defined(C3_MESH_SCENARIO_V)  // b, f, g, u, v: this board is the child of the peer's fixed root
     SCEN_CHECK(esp_mesh_set_type(MESH_ROOT), "scen mesh root");
 #endif
     SCEN_CHECK(esp_mesh_fix_root(true), "scen mesh fix root");
     SCEN_CHECK(esp_mesh_set_max_layer(2), "scen mesh max layer");
-#if defined(C3_MESH_SCENARIO_C) || defined(C3_MESH_SCENARIO_G)
+#if defined(C3_MESH_SCENARIO_C) || defined(C3_MESH_SCENARIO_G) || defined(C3_MESH_SCENARIO_V)
     SCEN_CHECK(esp_mesh_enable_ps(), "scen mesh ps on");
     SCEN_CHECK(esp_mesh_set_ap_assoc_expire(60), "scen mesh assoc expire");  // longer under PS (IDF example)
 #else
@@ -2431,7 +2574,11 @@ static esp_err_t mesh_scenario_body(void)
     mesh_cfg_t cfg = MESH_INIT_CONFIG_DEFAULT();
     memcpy(cfg.mesh_id.addr, scen_mesh_id, 6);
     cfg.channel = C3_SCAN_CHANNEL;
+#ifdef C3_MESH_SCENARIO_U
+    cfg.allow_channel_switch = true;  /* round F2: the child follows the root's announced switch (1 <-> 6) */
+#else
     cfg.allow_channel_switch = false;
+#endif
     cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent: no router is joined
     memcpy(cfg.router.ssid, C3_MESH_SCEN_ROUTER, cfg.router.ssid_len);
     SCEN_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK), "scen mesh ap authmode");
@@ -2461,6 +2608,12 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_f();
 #elif defined(C3_MESH_SCENARIO_G)
     status = mesh_scenario_g();
+#elif defined(C3_MESH_SCENARIO_U)
+    status = mesh_scenario_u();
+#elif defined(C3_MESH_SCENARIO_V)
+    status = mesh_scenario_v();
+#elif defined(C3_MESH_SCENARIO_W)
+    status = mesh_scenario_w();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);
