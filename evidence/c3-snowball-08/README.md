@@ -1534,3 +1534,57 @@ go to the coordinator body by body.
 What this means for libmesh: with 800 of 921 fields escaping, few bodies can ever be fully
 screened. In-domain state has to come from real transitions: the next step is a chain harness, as
 `sc_pipeline` is for libsmartconfig.
+
+## libmesh domain screens: no held body is fully screened (2026-12-19)
+
+No `strength_hold` body is fully screened (`screen-3/report.json`, `summary.bodies_fully_screened`:
+28 bodies, all with 0 or 1 branch sites, none held). The 186 holds stay until the chain harness
+gives those bodies real-state cases. The one fully screened partial body, `wifi_event_id2str`,
+has an infeasibility proof for its site +0x6, awaiting review: `PROOF-wifi_event_id2str-0x6.md`.
+
+## libmesh chain harness, P1: image, OS model, scheduler (2026-12-19)
+
+`oracle/rv32/mesh_chain.py` (approved P0/P1 plan). Later phases add net80211 steps (frames, Wi-Fi
+events, timers), capture, replay and stored cases, as `sc_pipeline.py` does for libsmartconfig.
+
+- **Image.** All of `libmesh.a` is linked real. Its 100 outside functions become hooked returns
+  (results from cited models, else 0), except four C-library routines, which are linked as plain C.
+  Outside data objects get their defining member's initial bytes. `g_osi_funcs_p` points at a
+  hooked OSI table in `wifi_os_adapter.h` order, preprocessed for the C3.
+- **OS model and scheduler.** FreeRTOS semantics on one core: queues, semaphores, mutexes, event
+  groups and a heap. The highest-priority ready task runs, FIFO among equal priorities. A task
+  blocks only inside an OSI call, and a higher-priority wake preempts the running task. Time
+  slicing among equal priorities and timeout expiry are later-phase steps.
+- **Smoke chain** (`tools/test_mesh_chain.py`, tier 2):
+  - `esp_mesh_init`, `esp_mesh_set_config` (an ordinary `mesh_cfg_t`) and `esp_mesh_start` return
+    ESP_OK on the real archive;
+  - start creates the five mesh tasks with retail priorities (MNWK 15, MTX, MTXON and MRX 13,
+    MTXBLK 7). Each preempts the application task and runs until it blocks on its queue;
+  - the network task takes start's message and requests a scan (`esp_wifi_scan_start`): the next
+    legal step is the scan-done event.
+  - The scheduler tests include a negative control: a FIFO-only scheduler fails them.
+- **Models.** Every model cites its source. `mesh-chain-p1/model-dependent-chains.json` lists each
+  model and the chains resting on it, so chains can be dropped if a model proves wrong.
+- **Outside data writers** (`mesh-chain-p1/outside-data-writers.json`, from
+  `tools/mesh_global_writers.py`'s new `writers` field; anchor-aware). For the 15 outside data
+  symbols libmesh names:
+  - `g_mesh_is_started` and `esp_mesh_appie` are written only by libnet80211's
+    `ieee80211_mesh_quick_init`/`deinit`. `esp_mesh_ps_duty` is written by
+    `ieee80211_mesh_quick_init` and by libmesh. These writes must become side effects of the outside
+    calls that reach them (P2).
+  - `g_log_level` is written by `esp_wifi_internal_set_log_level`: an application step.
+  - `g_mesh_is_root`, `g_mesh_topology` and `g_mesh_self_organized` are written by libmesh only.
+    But `net80211_data_ptr_init` stores the addresses of `g_mesh_is_root`, `g_mesh_topology`,
+    `g_mesh_is_started` and `g_mesh_init_ps_type` in a pointer table. Writes through that table
+    are not traced yet (open for P2).
+  - `WIFI_MESH_EVENT` and `g_mesh_self_organized` are initialized data: the image now uses their
+    defining member's bytes, not zero.
+  - Not tracked by the census:
+    - `WIFI_EVENT` is an event-base identifier defined in ESP-IDF `wifi_init.c`; libmesh only
+      passes it on.
+    - `g_wifi_global_lock` is C3 ROM data (`esp32c3.rom.ld`), modelled as a valid mutex.
+    - `is_esp_mesh_assoc` is a libnet80211 function that libmesh puts in a callback table (now
+      stubbed as a function).
+    - `g_osi_funcs_p` points at the harness's OSI table.
+    - `esp_mesh_quick_funcs` is a libnet80211 table that libmesh fills with callbacks; the image
+      gives it its member's initial bytes.

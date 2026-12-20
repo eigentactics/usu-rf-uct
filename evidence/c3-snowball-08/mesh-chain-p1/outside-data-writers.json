@@ -1,0 +1,146 @@
+{
+ "WIFI_EVENT": null,
+ "WIFI_MESH_EVENT": {
+  "member": "libnet80211.a:ieee80211_api.o",
+  "section": ".data.WIFI_MESH_EVENT",
+  "size": 4,
+  "outside_writers": [],
+  "libmesh_writers": [],
+  "escapes": []
+ },
+ "esp_mesh_appie": {
+  "member": "libnet80211.a:ieee80211_mesh_quick.o",
+  "section": ".bss.esp_mesh_appie",
+  "size": 4,
+  "outside_writers": [
+   "libnet80211.a:ieee80211_mesh_quick_deinit",
+   "libnet80211.a:ieee80211_mesh_quick_init"
+  ],
+  "libmesh_writers": [],
+  "escapes": []
+ },
+ "esp_mesh_ps_duty": {
+  "member": "libnet80211.a:ieee80211_mesh_quick.o",
+  "section": ".bss.esp_mesh_ps_duty",
+  "size": 27,
+  "outside_writers": [
+   "libnet80211.a:ieee80211_mesh_quick_init"
+  ],
+  "libmesh_writers": [
+   "esp_mesh_parse_ps_ie",
+   "esp_mesh_ps_duty_cycle_set_process",
+   "mesh_nwk_duty_check_allowed",
+   "mesh_nwk_duty_clr_master_identity",
+   "mesh_nwk_duty_process_remaining",
+   "mesh_nwk_duty_set_master_identity",
+   "mesh_parse_ps_entire_rule",
+   "mesh_parse_ps_uplink_rule"
+  ],
+  "escapes": [
+   "passed to an indirect call by esp_mesh_set_active_duty_cycle",
+   "passed to ieee80211_mesh_quick_get by mesh_parse_ps_entire_rule",
+   "passed to ieee80211_mesh_quick_get by mesh_parse_ps_uplink_rule",
+   "passed to ieee80211_recv_action_register by ieee80211_mesh_quick_init",
+   "passed to memcpy by esp_mesh_ps_duty_cycle_set_process",
+   "passed to mesh_nwk_duty_check_duration_expire by esp_mesh_root_process_duty_duration_expire",
+   "passed to mesh_nwk_duty_clr_master_identity by esp_mesh_ps_duty_cycle_get_process",
+   "passed to mesh_nwk_duty_clr_master_identity by esp_mesh_root_process_duty_duration_expire",
+   "passed to mesh_nwk_duty_post_event by mesh_nwk_duty_clr_master_identity",
+   "passed to wifi_get_macaddr by mesh_nwk_duty_set_master_identity"
+  ]
+ },
+ "esp_mesh_quick_funcs": null,
+ "g_log_level": {
+  "member": "libcore.a:misc_nvs.o",
+  "section": ".bss.g_log_level",
+  "size": 4,
+  "outside_writers": [
+   "libnet80211.a:esp_wifi_internal_set_log_level"
+  ],
+  "libmesh_writers": [],
+  "escapes": []
+ },
+ "g_mesh_init_ps_type": {
+  "member": "libnet80211.a:ieee80211_mesh_quick.o",
+  "section": ".dram1.3",
+  "size": 4,
+  "outside_writers": [],
+  "libmesh_writers": [
+   "esp_mesh_stop"
+  ],
+  "escapes": [
+   "passed to esp_wifi_get_ps by esp_mesh_start",
+   "stored as a value by net80211_data_ptr_init"
+  ]
+ },
+ "g_mesh_is_root": {
+  "member": "libnet80211.a:ieee80211_mesh_quick.o",
+  "section": ".dram1.4",
+  "size": 1,
+  "outside_writers": [],
+  "libmesh_writers": [
+   "esp_mesh_clear_parent.part.0",
+   "esp_mesh_init",
+   "esp_mesh_parent_reselect",
+   "mesh_nwk_manual_networking",
+   "mesh_nwk_task_main",
+   "mesh_parent_select_done",
+   "mesh_set_parent",
+   "mesh_set_type"
+  ],
+  "escapes": [
+   "stored as a value by net80211_data_ptr_init"
+  ]
+ },
+ "g_mesh_is_started": {
+  "member": "libnet80211.a:ieee80211_mesh_quick.o",
+  "section": ".dram1.2",
+  "size": 1,
+  "outside_writers": [
+   "libnet80211.a:ieee80211_mesh_quick_deinit",
+   "libnet80211.a:ieee80211_mesh_quick_init"
+  ],
+  "libmesh_writers": [],
+  "escapes": [
+   "stored as a value by net80211_data_ptr_init"
+  ]
+ },
+ "g_mesh_self_organized": {
+  "member": "libnet80211.a:ieee80211_mesh_quick.o",
+  "section": ".data.g_mesh_self_organized",
+  "size": 1,
+  "outside_writers": [],
+  "libmesh_writers": [
+   "esp_mesh_init",
+   "mesh_set_self_organized"
+  ],
+  "escapes": []
+ },
+ "g_mesh_topology": {
+  "member": "libnet80211.a:ieee80211_mesh_quick.o",
+  "section": ".bss.g_mesh_topology",
+  "size": 4,
+  "outside_writers": [],
+  "libmesh_writers": [
+   "esp_mesh_init",
+   "esp_mesh_set_topology"
+  ],
+  "escapes": [
+   "stored as a value by net80211_data_ptr_init"
+  ]
+ },
+ "g_osi_funcs_p": null,
+ "g_wifi_global_lock": null,
+ "is_esp_mesh_assoc": null,
+ "wpa_crypto_funcs": {
+  "member": "libnet80211.a:ieee80211_crypto.o",
+  "section": ".bss.wpa_crypto_funcs",
+  "size": 52,
+  "outside_writers": [],
+  "libmesh_writers": [],
+  "escapes": [
+   "passed to esp_mesh_set_ie_crypto_key_internal by mesh_encrypt_ie_plain_key",
+   "passed to memcpy by wpa_crypto_funcs_init"
+  ]
+ }
+}

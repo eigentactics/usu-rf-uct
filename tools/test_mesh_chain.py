@@ -1,0 +1,125 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""libmesh chain harness P1 (oracle/rv32/mesh_chain.py).
+
+Scheduler (no emulator): FreeRTOS picks the highest-priority ready task, FIFO among equal
+priorities, and a woken task of higher priority preempts the running one. A negative control
+runs the same scenarios with a FIFO-only picker and must see them fail, so the scenarios
+discriminate.
+
+Smoke chain (needs ESP-IDF and uv, as tier 2): esp_mesh_init, esp_mesh_set_config and
+esp_mesh_start on the real libmesh.a return ESP_OK; start creates the five mesh tasks with their
+retail priorities; each runs to its queue and blocks; the network task requests a scan; the chain
+records the models it used.
+"""
+import json
+import os
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+import syspath_guard
+
+ROOT = Path(__file__).resolve().parent.parent
+with syspath_guard.rv32_capacity():
+    import mesh_chain  # imports nothing from unicorn at module level
+
+# rv32-capacity stays on sys.path only while this module's own tests run (syspath_guard.py).
+setUpModule = syspath_guard.enter
+tearDownModule = syspath_guard.leave
+
+
+def task(name, prio):
+    return mesh_chain.Task(0, name, None, 0, prio, 0)
+
+
+class FifoOnly(mesh_chain.Scheduler):
+    """The wrong rule: ready order alone, ignoring priority."""
+
+    def pick(self):
+        ready = [t for t in self.tasks if t.state == "ready"]
+        return min(ready, key=lambda t: t.ready_since) if ready else None
+
+    def preempts(self, woken, running):
+        return False
+
+
+def scenarios(sched_cls):
+    """[(what, expected, got)] for scenarios that separate FreeRTOS from FIFO-only."""
+    out = []
+    s = sched_cls()
+    low, high = task("low", 1), task("high", 15)
+    s.add(low)
+    s.add(high)                      # high became ready second
+    out.append(("highest priority first", "high", s.pick().name))
+    s = sched_cls()
+    a, b, c = task("a", 13), task("b", 13), task("c", 7)
+    for t in (c, a, b):
+        s.add(t)
+    out.append(("FIFO among equal priority", "a", s.pick().name))
+    s = sched_cls()
+    running, woken = task("app", 1), task("MNWK", 15)
+    out.append(("higher-priority wake preempts", True, s.preempts(woken, running)))
+    out.append(("equal-priority wake does not preempt", False, s.preempts(task("x", 13), task("y", 13))))
+    s = sched_cls()
+    first, second = task("first", 13), task("second", 13)
+    s.add(first)
+    s.add(second)
+    first.state = "blocked"
+    s.make_ready(first)              # first re-enters the ready list after second
+    out.append(("re-ready goes to the back of its priority", "second", s.pick().name))
+    return out
+
+
+class Scheduler(unittest.TestCase):
+    def test_freertos_rules(self):
+        for what, want, got in scenarios(mesh_chain.Scheduler):
+            self.assertEqual(got, want, what)
+
+    def test_negative_control_fifo_only_is_caught(self):
+        wrong = [what for what, want, got in scenarios(FifoOnly) if got != want]
+        self.assertIn("highest priority first", wrong)
+        self.assertIn("higher-priority wake preempts", wrong)
+
+    def test_blocked_tasks_are_never_picked(self):
+        s = mesh_chain.Scheduler()
+        t = task("only", 15)
+        s.add(t)
+        t.state = "blocked"
+        self.assertIsNone(s.pick())
+
+
+@unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc"),
+                     "needs uv and ESP-IDF (tier 2)")
+class Smoke(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        p = subprocess.run(["uv", "run", "-q", "--script", str(ROOT / "oracle/rv32/mesh_chain.py"), "smoke"],
+                           capture_output=True, text=True, timeout=1800)
+        if p.returncode:
+            raise AssertionError(p.stderr[-3000:])
+        cls.out = json.loads(p.stdout)
+
+    def test_init_config_start_succeed(self):
+        for fn in ("esp_mesh_init", "esp_mesh_set_config", "esp_mesh_start"):
+            self.assertEqual(self.out[fn], {"result": 0, "outcome": "app", "fault": None}, fn)
+
+    def test_five_tasks_with_retail_priorities_all_blocked(self):
+        tasks = {name: (prio, state, waiting) for name, prio, state, waiting in self.out["tasks"]}
+        self.assertEqual({n: p for n, (p, _, _) in tasks.items() if n != "app"},
+                         {"MTXBLK": 7, "MTX": 13, "MTXON": 13, "MRX": 13, "MNWK": 15})
+        for n, (_, state, waiting) in tasks.items():
+            if n != "app":
+                self.assertEqual((state, waiting), ("blocked", "recv"), n)
+        self.assertEqual(self.out["quiesce"], "idle")
+
+    def test_network_task_requests_a_scan(self):
+        self.assertEqual(self.out["outside_calls"].get("esp_wifi_scan_start"), 1)
+
+    def test_models_used_are_recorded(self):
+        self.assertEqual(set(self.out["models"]), {"_nvs_open", "_nvs_get", "chm_check_channel_is_valid", "g_wifi_global_lock"})
+
+
+if __name__ == "__main__":
+    unittest.main()

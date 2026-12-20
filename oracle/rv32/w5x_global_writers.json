@@ -14012,7 +14012,8 @@
 "member": "libnet80211.a:ieee80211_api.o",
 "name": "WIFI_MESH_EVENT",
 "section": ".data.WIFI_MESH_EVENT",
-"size": 4
+"size": 4,
+"writers": []
 },
 "esp_mesh_appie": {
 "escapes": [],
@@ -14028,7 +14029,17 @@
 "member": "libnet80211.a:ieee80211_mesh_quick.o",
 "name": "esp_mesh_appie",
 "section": ".bss.esp_mesh_appie",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libnet80211.a",
+"ieee80211_mesh_quick_deinit"
+],
+[
+"libnet80211.a",
+"ieee80211_mesh_quick_init"
+]
+]
 },
 "esp_mesh_ps_duty": {
 "escapes": [
@@ -14123,7 +14134,45 @@
 "member": "libnet80211.a:ieee80211_mesh_quick.o",
 "name": "esp_mesh_ps_duty",
 "section": ".bss.esp_mesh_ps_duty",
-"size": 27
+"size": 27,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parse_ps_ie"
+],
+[
+"libmesh.a",
+"esp_mesh_ps_duty_cycle_set_process"
+],
+[
+"libmesh.a",
+"mesh_nwk_duty_check_allowed"
+],
+[
+"libmesh.a",
+"mesh_nwk_duty_clr_master_identity"
+],
+[
+"libmesh.a",
+"mesh_nwk_duty_process_remaining"
+],
+[
+"libmesh.a",
+"mesh_nwk_duty_set_master_identity"
+],
+[
+"libmesh.a",
+"mesh_parse_ps_entire_rule"
+],
+[
+"libmesh.a",
+"mesh_parse_ps_uplink_rule"
+],
+[
+"libnet80211.a",
+"ieee80211_mesh_quick_init"
+]
+]
 },
 "g_is_mesh_started": {
 "escapes": [],
@@ -14142,7 +14191,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_is_mesh_started",
 "section": ".bss.g_is_mesh_started",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_start"
+],
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "g_is_root_fixed": {
 "escapes": [],
@@ -14162,7 +14221,33 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_is_root_fixed",
 "section": ".bss.g_is_root_fixed",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_fix_root"
+],
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_manual_networking"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_set_parent"
+],
+[
+"libmesh.a",
+"mesh_set_type"
+]
+]
 },
 "g_is_standalone_sta": {
 "escapes": [],
@@ -14182,7 +14267,21 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_is_standalone_sta",
 "section": ".bss.g_is_standalone_sta",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"mesh_set_parent"
+],
+[
+"libmesh.a",
+"mesh_set_type"
+]
+]
 },
 "g_is_wifi_connected": {
 "escapes": [
@@ -14196,7 +14295,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_is_wifi_connected",
 "section": ".bss.g_is_wifi_connected",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_process_disconnected"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "g_is_wifi_connecting": {
 "escapes": [],
@@ -14217,7 +14326,25 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_is_wifi_connecting",
 "section": ".bss.g_is_wifi_connecting",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_sta_connect"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_disconnected"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "g_is_wifi_disconnecting": {
 "escapes": [],
@@ -14243,7 +14370,45 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_is_wifi_disconnecting",
 "section": ".bss.g_is_wifi_disconnecting",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_parent_reselect"
+],
+[
+"libmesh.a",
+"mesh_connect_to_router"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_disconnected"
+],
+[
+"libmesh.a",
+"mesh_set_ie_crypto_funcs"
+],
+[
+"libmesh.a",
+"mesh_set_ie_crypto_key"
+],
+[
+"libmesh.a",
+"mesh_set_parent"
+],
+[
+"libmesh.a",
+"mesh_set_self_organized"
+],
+[
+"libmesh.a",
+"mesh_set_type"
+]
+]
 },
 "g_log_level": {
 "escapes": [],
@@ -14258,7 +14423,13 @@
 "member": "libcore.a:misc_nvs.o",
 "name": "g_log_level",
 "section": ".bss.g_log_level",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libnet80211.a",
+"esp_wifi_internal_set_log_level"
+]
+]
 },
 "g_mesh_ann_interval": {
 "escapes": [],
@@ -14273,7 +14444,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_ann_interval",
 "section": ".data.g_mesh_ann_interval",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_announce_interval"
+]
+]
 },
 "g_mesh_cfg_attemps": {
 "escapes": [],
@@ -14304,7 +14485,21 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_cfg_attemps",
 "section": ".bss.g_mesh_cfg_attemps",
-"size": 16
+"size": 16,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"esp_mesh_set_attempts"
+]
+]
 },
 "g_mesh_cfg_switch_parent": {
 "escapes": [],
@@ -14348,7 +14543,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_cfg_switch_parent",
 "section": ".bss.g_mesh_cfg_switch_parent",
-"size": 20
+"size": 20,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_switch_parent_paras"
+]
+]
 },
 "g_mesh_cfg_vote_percent": {
 "escapes": [],
@@ -14360,7 +14565,25 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_cfg_vote_percent",
 "section": ".data.g_mesh_cfg_vote_percent",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_vote_percentage"
+],
+[
+"libmesh.a",
+"esp_mesh_waive_root"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "g_mesh_chain": {
 "escapes": [
@@ -14400,7 +14623,41 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_chain",
 "section": ".bss.g_mesh_chain",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_ie_init"
+],
+[
+"libmesh.a",
+"esp_mesh_print_route_table"
+],
+[
+"libmesh.a",
+"mesh_connect_to_candidate"
+],
+[
+"libmesh.a",
+"mesh_connect_to_router"
+],
+[
+"libmesh.a",
+"mesh_nwk_manual_networking"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_ie_change"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_parent_select_done"
+]
+]
 },
 "g_mesh_conn": {
 "escapes": [
@@ -14997,7 +15254,8 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_mesh_conn",
 "section": ".bss.g_mesh_conn",
-"size": 712
+"size": 712,
+"writers": []
 },
 "g_mesh_current_parent": {
 "escapes": [
@@ -15036,7 +15294,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_mesh_current_parent",
 "section": ".bss.g_mesh_current_parent",
-"size": 92
+"size": 92,
+"writers": [
+[
+"libmesh.a",
+"mesh_update_current_parent"
+]
+]
 },
 "g_mesh_dfs_compensation_ms": {
 "escapes": [],
@@ -15048,7 +15312,8 @@
 "member": "libmesh.a:mesh_sleep.o",
 "name": "g_mesh_dfs_compensation_ms",
 "section": ".data.g_mesh_dfs_compensation_ms",
-"size": 4
+"size": 4,
+"writers": []
 },
 "g_mesh_ext_cfg": {
 "escapes": [
@@ -15152,7 +15417,49 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_ext_cfg",
 "section": ".bss.g_mesh_ext_cfg",
-"size": 208
+"size": 208,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_scan_done_get_channel"
+],
+[
+"libmesh.a",
+"esp_mesh_set_ap_authmode"
+],
+[
+"libmesh.a",
+"esp_mesh_set_ap_connections"
+],
+[
+"libmesh.a",
+"esp_mesh_set_config"
+],
+[
+"libmesh.a",
+"esp_mesh_set_non_mesh_connections"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_reselect"
+],
+[
+"libmesh.a",
+"mesh_parent_select_done"
+],
+[
+"libmesh.a",
+"mesh_set_parent"
+],
+[
+"libmesh.a",
+"mesh_set_router"
+]
+]
 },
 "g_mesh_ext_vote_state": {
 "escapes": [
@@ -15181,7 +15488,49 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_mesh_ext_vote_state",
 "section": ".bss.g_mesh_ext_vote_state",
-"size": 28
+"size": 28,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_revote_root"
+],
+[
+"libmesh.a",
+"esp_mesh_scan_done"
+],
+[
+"libmesh.a",
+"mesh_connect_to_candidate"
+],
+[
+"libmesh.a",
+"mesh_nwk_manual_networking"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_vote_done"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_parent_select_done"
+],
+[
+"libmesh.a",
+"mesh_process_mgmt_root_switch"
+],
+[
+"libmesh.a",
+"mesh_vote_root_candidate"
+]
+]
 },
 "g_mesh_ie": {
 "escapes": [
@@ -15371,7 +15720,137 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_ie",
 "section": ".bss.g_mesh_ie",
-"size": 58
+"size": 58,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_clear_parent.part.0"
+],
+[
+"libmesh.a",
+"esp_mesh_get_total_node_num"
+],
+[
+"libmesh.a",
+"esp_mesh_ie_init"
+],
+[
+"libmesh.a",
+"esp_mesh_ie_update_capacity"
+],
+[
+"libmesh.a",
+"esp_mesh_ie_update_rssi"
+],
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_parent_reselect"
+],
+[
+"libmesh.a",
+"esp_mesh_print_route_table"
+],
+[
+"libmesh.a",
+"esp_mesh_revote_root"
+],
+[
+"libmesh.a",
+"esp_mesh_scan_done"
+],
+[
+"libmesh.a",
+"esp_mesh_scan_done_get_channel"
+],
+[
+"libmesh.a",
+"esp_mesh_scan_done_vote"
+],
+[
+"libmesh.a",
+"mesh_check_rc_expire"
+],
+[
+"libmesh.a",
+"mesh_connect_to_candidate"
+],
+[
+"libmesh.a",
+"mesh_connect_to_router"
+],
+[
+"libmesh.a",
+"mesh_nwk_check_layer"
+],
+[
+"libmesh.a",
+"mesh_nwk_manual_networking"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_child_event"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_conflict_discnx"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_ie_change"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_no_parent"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_rootless"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_vote_done"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_parent_check_root_conflict"
+],
+[
+"libmesh.a",
+"mesh_parent_select_done"
+],
+[
+"libmesh.a",
+"mesh_process_child_macconnected"
+],
+[
+"libmesh.a",
+"mesh_process_mgmt_root_switch"
+],
+[
+"libmesh.a",
+"mesh_process_root_candidate"
+],
+[
+"libmesh.a",
+"mesh_set_root_candidate_ie"
+],
+[
+"libmesh.a",
+"mesh_set_type"
+],
+[
+"libmesh.a",
+"mesh_vote_root_candidate"
+]
+]
 },
 "g_mesh_init_ps_type": {
 "escapes": [
@@ -15386,7 +15865,13 @@
 "member": "libnet80211.a:ieee80211_mesh_quick.o",
 "name": "g_mesh_init_ps_type",
 "section": ".dram1.3",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "g_mesh_is_root": {
 "escapes": [
@@ -15400,7 +15885,41 @@
 "member": "libnet80211.a:ieee80211_mesh_quick.o",
 "name": "g_mesh_is_root",
 "section": ".dram1.4",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_clear_parent.part.0"
+],
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_parent_reselect"
+],
+[
+"libmesh.a",
+"mesh_nwk_manual_networking"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_parent_select_done"
+],
+[
+"libmesh.a",
+"mesh_set_parent"
+],
+[
+"libmesh.a",
+"mesh_set_type"
+]
+]
 },
 "g_mesh_is_started": {
 "escapes": [
@@ -15414,7 +15933,17 @@
 "member": "libnet80211.a:ieee80211_mesh_quick.o",
 "name": "g_mesh_is_started",
 "section": ".dram1.2",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libnet80211.a",
+"ieee80211_mesh_quick_deinit"
+],
+[
+"libnet80211.a",
+"ieee80211_mesh_quick_init"
+]
+]
 },
 "g_mesh_manual_nwk": {
 "escapes": [
@@ -15433,7 +15962,21 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_manual_nwk",
 "section": ".bss.g_mesh_manual_nwk",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"mesh_set_parent"
+],
+[
+"libmesh.a",
+"mesh_set_type"
+]
+]
 },
 "g_mesh_max_layer": {
 "escapes": [
@@ -15450,7 +15993,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_max_layer",
 "section": ".data.g_mesh_max_layer",
-"size": 2
+"size": 2,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_max_layer"
+]
+]
 },
 "g_mesh_monitor_parent_beacon_count": {
 "escapes": [],
@@ -15462,7 +16015,17 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "g_mesh_monitor_parent_beacon_count",
 "section": ".data.g_mesh_monitor_parent_beacon_count",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_attempts"
+]
+]
 },
 "g_mesh_nvs_settings": {
 "escapes": [
@@ -15479,7 +16042,17 @@
 "member": "libmesh.a:mesh_config.o",
 "name": "g_mesh_nvs_settings",
 "section": ".bss.g_mesh_nvs_settings",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_nvs_settings"
+]
+]
 },
 "g_mesh_packet_lifetime": {
 "escapes": [
@@ -15493,7 +16066,13 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "g_mesh_packet_lifetime",
 "section": ".data.g_mesh_packet_lifetime",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_send_block_time"
+]
+]
 },
 "g_mesh_passive_scan_time": {
 "escapes": [],
@@ -15505,7 +16084,21 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_passive_scan_time",
 "section": ".data.g_mesh_passive_scan_time",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_passive_scan_time"
+],
+[
+"libmesh.a",
+"mesh_adjust_passive_scan_time"
+]
+]
 },
 "g_mesh_root_healing_delay": {
 "escapes": [],
@@ -15517,7 +16110,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_root_healing_delay",
 "section": ".data.g_mesh_root_healing_delay",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_root_healing_delay"
+]
+]
 },
 "g_mesh_rt_capacity": {
 "escapes": [],
@@ -15529,7 +16132,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_rt_capacity",
 "section": ".data.g_mesh_rt_capacity",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_capacity_num"
+]
+]
 },
 "g_mesh_self_map_addr": {
 "escapes": [
@@ -15564,7 +16177,13 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_self_map_addr",
 "section": ".bss.g_mesh_self_map_addr",
-"size": 6
+"size": 6,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "g_mesh_self_organized": {
 "escapes": [],
@@ -15576,7 +16195,17 @@
 "member": "libnet80211.a:ieee80211_mesh_quick.o",
 "name": "g_mesh_self_organized",
 "section": ".data.g_mesh_self_organized",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"mesh_set_self_organized"
+]
+]
 },
 "g_mesh_self_sta_addr": {
 "escapes": [
@@ -15607,7 +16236,13 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_self_sta_addr",
 "section": ".bss.g_mesh_self_sta_addr",
-"size": 6
+"size": 6,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "g_mesh_stop_event_group": {
 "escapes": [],
@@ -15622,7 +16257,13 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_stop_event_group",
 "section": ".bss.g_mesh_stop_event_group",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "g_mesh_stop_reconnection": {
 "escapes": [],
@@ -15640,7 +16281,25 @@
 "member": "libmesh.a:mesh_io.o",
 "name": "g_mesh_stop_reconnection",
 "section": ".bss.g_mesh_stop_reconnection",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_stop_parent_reconnection"
+],
+[
+"libmesh.a",
+"mesh_nwk_io_process"
+],
+[
+"libmesh.a",
+"mesh_set_self_organized"
+]
+]
 },
 "g_mesh_topology": {
 "escapes": [
@@ -15654,7 +16313,17 @@
 "member": "libnet80211.a:ieee80211_mesh_quick.o",
 "name": "g_mesh_topology",
 "section": ".bss.g_mesh_topology",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_topology"
+]
+]
 },
 "g_mesh_xon_cfg_qsize": {
 "escapes": [],
@@ -15670,7 +16339,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_mesh_xon_cfg_qsize",
 "section": ".bss.g_mesh_xon_cfg_qsize",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_xon_qsize"
+]
+]
 },
 "libmesh.a:mesh.o:.bss.MESH_ZERO_ADDR": {
 "escapes": [],
@@ -15685,7 +16364,8 @@
 "member": "libmesh.a:mesh.o",
 "name": "MESH_ZERO_ADDR",
 "section": ".bss.MESH_ZERO_ADDR",
-"size": 6
+"size": 6,
+"writers": []
 },
 "libmesh.a:mesh.o:.bss.g_is_mesh_inited": {
 "escapes": [],
@@ -15704,7 +16384,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "g_is_mesh_inited",
 "section": ".bss.g_is_mesh_inited",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "libmesh.a:mesh.o:.bss.mesh_xmit_sem": {
 "escapes": [],
@@ -15720,7 +16410,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "mesh_xmit_sem",
 "section": ".bss.mesh_xmit_sem",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "libmesh.a:mesh.o:.bss.s_extra_toDS_qsize": {
 "escapes": [],
@@ -15737,7 +16437,21 @@
 "member": "libmesh.a:mesh.o",
 "name": "s_extra_toDS_qsize",
 "section": ".bss.s_extra_toDS_qsize",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_flush_tcpip_queue"
+],
+[
+"libmesh.a",
+"esp_mesh_push_to_tcpip_queue"
+],
+[
+"libmesh.a",
+"mesh_recv"
+]
+]
 },
 "libmesh.a:mesh.o:.bss.s_extra_toSelf_qsize": {
 "escapes": [],
@@ -15753,7 +16467,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "s_extra_toSelf_qsize",
 "section": ".bss.s_extra_toSelf_qsize",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_push_to_myself_queue"
+],
+[
+"libmesh.a",
+"mesh_recv"
+]
+]
 },
 "libmesh.a:mesh.o:.bss.s_mesh_ext_crypto_config": {
 "escapes": [
@@ -15771,7 +16495,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "s_mesh_ext_crypto_config",
 "section": ".bss.s_mesh_ext_crypto_config",
-"size": 36
+"size": 36,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_set_config"
+],
+[
+"libmesh.a",
+"esp_mesh_set_ie_crypto_funcs"
+]
+]
 },
 "libmesh.a:mesh.o:.bss.s_mesh_group_addr": {
 "escapes": [
@@ -15789,7 +16523,13 @@
 "member": "libmesh.a:mesh.o",
 "name": "s_mesh_group_addr",
 "section": ".bss.s_mesh_group_addr",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "libmesh.a:mesh_config.o:.bss.mesh_nvs_settings": {
 "escapes": [],
@@ -15810,7 +16550,13 @@
 "member": "libmesh.a:mesh_config.o",
 "name": "mesh_nvs_settings",
 "section": ".bss.mesh_nvs_settings",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nvs_operate"
+]
+]
 },
 "libmesh.a:mesh_config.o:.data.mesh_nvs_handle": {
 "escapes": [
@@ -15824,7 +16570,13 @@
 "member": "libmesh.a:mesh_config.o",
 "name": "mesh_nvs_handle",
 "section": ".data.mesh_nvs_handle",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nvs_deinit"
+]
+]
 },
 "libmesh.a:mesh_io.o:.bss.s_mesh_io_error": {
 "escapes": [],
@@ -15839,7 +16591,13 @@
 "member": "libmesh.a:mesh_io.o",
 "name": "s_mesh_io_error",
 "section": ".bss.s_mesh_io_error",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_io_process"
+]
+]
 },
 "libmesh.a:mesh_main.o:.bss.mesh_xseqno": {
 "escapes": [],
@@ -15854,7 +16612,13 @@
 "member": "libmesh.a:mesh_main.o",
 "name": "mesh_xseqno",
 "section": ".bss.mesh_xseqno",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_process_ucast"
+]
+]
 },
 "libmesh.a:mesh_network.o:.bss.look_for_nwk_count.2": {
 "escapes": [],
@@ -15869,7 +16633,13 @@
 "member": "libmesh.a:mesh_network.o",
 "name": "look_for_nwk_count.2",
 "section": ".bss.look_for_nwk_count.2",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_process_look_for_network"
+]
+]
 },
 "libmesh.a:mesh_network.o:.bss.scan_times.3": {
 "escapes": [
@@ -15884,7 +16654,13 @@
 "member": "libmesh.a:mesh_network.o",
 "name": "scan_times.3",
 "section": ".bss.scan_times.3",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_scan_done_get_channel"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.ann_time_start": {
 "escapes": [],
@@ -15905,7 +16681,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "ann_time_start",
 "section": ".bss.ann_time_start",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.cnx_backoff.30": {
 "escapes": [],
@@ -15920,7 +16702,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "cnx_backoff.30",
 "section": ".bss.cnx_backoff.30",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"mesh_parent_select_done"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.g_mesh_last_parent": {
 "escapes": [
@@ -15956,7 +16744,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_mesh_last_parent",
 "section": ".bss.g_mesh_last_parent",
-"size": 116
+"size": 116,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_update_current_parent"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.g_mesh_last_parent_chain": {
 "escapes": [
@@ -15972,7 +16770,29 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_mesh_last_parent_chain",
 "section": ".bss.g_mesh_last_parent_chain",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_disconnected"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_scan_done_process_weak"
+],
+[
+"libmesh.a",
+"mesh_update_current_parent"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.g_mesh_last_parent_ie": {
 "escapes": [
@@ -15994,7 +16814,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "g_mesh_last_parent_ie",
 "section": ".bss.g_mesh_last_parent_ie",
-"size": 58
+"size": 58,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_scan_done_process_weak"
+],
+[
+"libmesh.a",
+"mesh_update_current_parent"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.is_nwk_running": {
 "escapes": [
@@ -16008,7 +16842,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "is_nwk_running",
 "section": ".bss.is_nwk_running",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.last_event_id.1": {
 "escapes": [],
@@ -16023,7 +16863,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "last_event_id.1",
 "section": ".bss.last_event_id.1",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_wifi_event_cb"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.max_voter_num.33": {
 "escapes": [],
@@ -16038,7 +16884,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "max_voter_num.33",
 "section": ".bss.max_voter_num.33",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.mesh_nwk_mbox": {
 "escapes": [
@@ -16057,7 +16909,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "mesh_nwk_mbox",
 "section": ".bss.mesh_nwk_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_deinit"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.mesh_nwk_task": {
 "escapes": [
@@ -16071,7 +16933,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "mesh_nwk_task",
 "section": ".bss.mesh_nwk_task",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_deinit"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.mesh_ps_cnt": {
 "escapes": [],
@@ -16108,7 +16980,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "mesh_ps_cnt",
 "section": ".bss.mesh_ps_cnt",
-"size": 6
+"size": 6,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"mesh_parent_select_done"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.mesh_ps_control": {
 "escapes": [
@@ -16269,7 +17151,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "mesh_ps_control",
 "section": ".bss.mesh_ps_control",
-"size": 80
+"size": 80,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_process_ps_awake"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_ps_control_timeout_process"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.mesh_timer_func": {
 "escapes": [],
@@ -16286,7 +17182,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "mesh_timer_func",
 "section": ".bss.mesh_timer_func",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_delete_timers"
+],
+[
+"libmesh.a",
+"mesh_register_timer_cb"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.mie_log_time_start": {
 "escapes": [],
@@ -16301,7 +17211,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "mie_log_time_start",
 "section": ".bss.mie_log_time_start",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.retry_attemps": {
 "escapes": [],
@@ -16316,7 +17232,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "retry_attemps",
 "section": ".bss.retry_attemps",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_extra_scan_attempts": {
 "escapes": [
@@ -16331,7 +17253,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_extra_scan_attempts",
 "section": ".bss.s_extra_scan_attempts",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_final_struggle.32": {
 "escapes": [],
@@ -16349,7 +17277,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_final_struggle.32",
 "section": ".bss.s_final_struggle.32",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_first_short_time_retries": {
 "escapes": [],
@@ -16366,7 +17300,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_first_short_time_retries",
 "section": ".bss.s_first_short_time_retries",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"candidate_monitor_timer_start"
+],
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_deinit"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_history_root_backoff": {
 "escapes": [],
@@ -16382,7 +17330,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_history_root_backoff",
 "section": ".bss.s_history_root_backoff",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_nvs_settings"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_is_parent_set": {
 "escapes": [],
@@ -16406,7 +17364,37 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_is_parent_set",
 "section": ".bss.s_is_parent_set",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_clear_parent.part.0"
+],
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_connect_to_candidate"
+],
+[
+"libmesh.a",
+"mesh_connect_to_router"
+],
+[
+"libmesh.a",
+"mesh_nwk_manual_networking"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_deinit"
+],
+[
+"libmesh.a",
+"mesh_parent_select_done"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_layer_backoff_times": {
 "escapes": [],
@@ -16425,7 +17413,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_layer_backoff_times",
 "section": ".bss.s_layer_backoff_times",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"mesh_select_parent"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_mesh_last_layer": {
 "escapes": [
@@ -16440,7 +17442,49 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_last_layer",
 "section": ".bss.s_mesh_last_layer",
-"size": 2
+"size": 2,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_scan_done"
+],
+[
+"libmesh.a",
+"mesh_node_process_disconnect"
+],
+[
+"libmesh.a",
+"mesh_node_process_healing"
+],
+[
+"libmesh.a",
+"mesh_nwk_manual_networking"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_ie_change"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_root_process_disconnect"
+],
+[
+"libmesh.a",
+"mesh_select_parent"
+],
+[
+"libmesh.a",
+"mesh_select_parent_try_rssi"
+],
+[
+"libmesh.a",
+"mesh_select_router"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_mesh_last_rcandidate": {
 "escapes": [
@@ -16459,7 +17503,25 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_last_rcandidate",
 "section": ".bss.s_mesh_last_rcandidate",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"mesh_check_last_rcandidate"
+],
+[
+"libmesh.a",
+"mesh_process_root_candidate"
+],
+[
+"libmesh.a",
+"mesh_vote_root_candidate"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_mesh_rcandidate": {
 "escapes": [
@@ -16515,7 +17577,57 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_rcandidate",
 "section": ".bss.s_mesh_rcandidate",
-"size": 10
+"size": 10,
+"writers": [
+[
+"libmesh.a",
+"_mesh_find_root_competitor"
+],
+[
+"libmesh.a",
+"esp_mesh_clear_parent.part.0"
+],
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_check_last_rcandidate"
+],
+[
+"libmesh.a",
+"mesh_check_rc_expire"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_rootless"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_vote_done"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_process_root_candidate"
+],
+[
+"libmesh.a",
+"mesh_process_same_root_candidate"
+],
+[
+"libmesh.a",
+"mesh_set_root_candidate"
+],
+[
+"libmesh.a",
+"mesh_update_rcandidate_rssi"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_mesh_rt_change_dbg": {
 "escapes": [],
@@ -16530,7 +17642,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_rt_change_dbg",
 "section": ".bss.s_mesh_rt_change_dbg",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_rt_change_debug"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_mesh_scan_req": {
 "escapes": [],
@@ -16550,7 +17668,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_scan_req",
 "section": ".bss.s_mesh_scan_req",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_conn_deinit"
+],
+[
+"libmesh.a",
+"esp_mesh_conn_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_monitor_timer_interval": {
 "escapes": [],
@@ -16565,7 +17697,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_monitor_timer_interval",
 "section": ".bss.s_monitor_timer_interval",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"candidate_monitor_timer_start"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_parent_idle_list": {
 "escapes": [
@@ -16588,7 +17726,8 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_parent_idle_list",
 "section": ".bss.s_parent_idle_list",
-"size": 8
+"size": 8,
+"writers": []
 },
 "libmesh.a:mesh_parent.o:.bss.s_parent_map_list": {
 "escapes": [
@@ -16613,7 +17752,8 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_parent_map_list",
 "section": ".bss.s_parent_map_list",
-"size": 8
+"size": 8,
+"writers": []
 },
 "libmesh.a:mesh_parent.o:.bss.s_parent_root_children_list": {
 "escapes": [
@@ -16630,7 +17770,8 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_parent_root_children_list",
 "section": ".bss.s_parent_root_children_list",
-"size": 8
+"size": 8,
+"writers": []
 },
 "libmesh.a:mesh_parent.o:.bss.s_parent_rssi_threshold": {
 "escapes": [
@@ -16652,7 +17793,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_parent_rssi_threshold",
 "section": ".bss.s_parent_rssi_threshold",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"mesh_set_default_rssi_threshold"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_root_connect_timer_armed": {
 "escapes": [],
@@ -16667,7 +17814,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_root_connect_timer_armed",
 "section": ".bss.s_root_connect_timer_armed",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_root_connect_timeout_process"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_rssi_backoff_times": {
 "escapes": [],
@@ -16684,7 +17837,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_rssi_backoff_times",
 "section": ".bss.s_rssi_backoff_times",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"mesh_select_parent"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_sta_cnx_times": {
 "escapes": [],
@@ -16700,7 +17867,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_sta_cnx_times",
 "section": ".bss.s_sta_cnx_times",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_wifi_event_cb"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_sta_discnx_times": {
 "escapes": [],
@@ -16716,7 +17893,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_sta_discnx_times",
 "section": ".bss.s_sta_discnx_times",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_wifi_event_cb"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_vote_ps_times": {
 "escapes": [],
@@ -16733,7 +17920,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_vote_ps_times",
 "section": ".bss.s_vote_ps_times",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_parent_select"
+],
+[
+"libmesh.a",
+"esp_mesh_scan_done"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_vote_rc_times": {
 "escapes": [],
@@ -16749,7 +17950,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_vote_rc_times",
 "section": ".bss.s_vote_rc_times",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_vote_root_candidate"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.s_vote_scan_times": {
 "escapes": [],
@@ -16766,7 +17977,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_vote_scan_times",
 "section": ".bss.s_vote_scan_times",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_process_vote_done"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.vote_log_time_start": {
 "escapes": [],
@@ -16787,7 +18012,13 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "vote_log_time_start",
 "section": ".bss.vote_log_time_start",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.bss.vote_log_time_stop": {
 "escapes": [],
@@ -16810,7 +18041,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "vote_log_time_stop",
 "section": ".bss.vote_log_time_stop",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_scan_done_vote"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.data.s_mesh_scan_done": {
 "escapes": [],
@@ -16822,7 +18063,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_scan_done",
 "section": ".data.s_mesh_scan_done",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_conn_deinit"
+],
+[
+"libmesh.a",
+"esp_mesh_conn_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "libmesh.a:mesh_parent.o:.data.s_monitor_parent_config": {
 "escapes": [
@@ -16838,7 +18093,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_monitor_parent_config",
 "section": ".data.s_monitor_parent_config",
-"size": 2
+"size": 2,
+"writers": [
+[
+"libmesh.a",
+"candidate_monitor_timer_start"
+],
+[
+"libmesh.a",
+"mesh_disable_parent_switch_monitor"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.esp_mesh_remain_nwk_duty": {
 "escapes": [
@@ -16857,7 +18122,21 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "esp_mesh_remain_nwk_duty",
 "section": ".bss.esp_mesh_remain_nwk_duty",
-"size": 15
+"size": 15,
+"writers": [
+[
+"libmesh.a",
+"mesh_init_cb"
+],
+[
+"libmesh.a",
+"mesh_nwk_duty_clr_remaining"
+],
+[
+"libmesh.a",
+"mesh_nwk_duty_set_remaining"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.is_roots_found.13": {
 "escapes": [
@@ -16871,7 +18150,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "is_roots_found.13",
 "section": ".bss.is_roots_found.13",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_get_vnd_roots_len"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.last_parent_layer.2": {
 "escapes": [],
@@ -16886,7 +18171,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "last_parent_layer.2",
 "section": ".bss.last_parent_layer.2",
-"size": 2
+"size": 2,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_monitor_parent_ie"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.max_ie_len.11": {
 "escapes": [],
@@ -16901,7 +18192,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "max_ie_len.11",
 "section": ".bss.max_ie_len.11",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_get_vnd_roots_len"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.monitor_count.1": {
 "escapes": [],
@@ -16916,7 +18213,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "monitor_count.1",
 "section": ".bss.monitor_count.1",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_monitor_parent_ie"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.monitor_time_start.5": {
 "escapes": [],
@@ -16937,7 +18240,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "monitor_time_start.5",
 "section": ".bss.monitor_time_start.5",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_parse_conflict_assoc_ie"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.post_event_time.14": {
 "escapes": [],
@@ -16958,7 +18267,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "post_event_time.14",
 "section": ".bss.post_event_time.14",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"_mesh_timer_process_conflict_root"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.post_event_time.7": {
 "escapes": [],
@@ -16979,7 +18294,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "post_event_time.7",
 "section": ".bss.post_event_time.7",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"mesh_root_process_roots_ie"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.roots_found_time.12": {
 "escapes": [],
@@ -17000,7 +18321,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "roots_found_time.12",
 "section": ".bss.roots_found_time.12",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_get_vnd_roots_len"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.rx_bcn_count.0": {
 "escapes": [],
@@ -17015,7 +18342,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "rx_bcn_count.0",
 "section": ".bss.rx_bcn_count.0",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_sync_interface_tsf"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_is_probe_requested": {
 "escapes": [],
@@ -17034,7 +18367,17 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_is_probe_requested",
 "section": ".bss.s_is_probe_requested",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_map_probe_response"
+],
+[
+"libmesh.a",
+"esp_mesh_map_stop_beacon"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_mesh_conflict_roots": {
 "escapes": [],
@@ -17052,7 +18395,25 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_mesh_conflict_roots",
 "section": ".bss.s_mesh_conflict_roots",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_add_conflict_root"
+],
+[
+"libmesh.a",
+"esp_mesh_get_vnd_roots_len"
+],
+[
+"libmesh.a",
+"mesh_deinit_cb"
+],
+[
+"libmesh.a",
+"mesh_init_cb"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_mesh_ie_crypto_funcs": {
 "escapes": [
@@ -17069,7 +18430,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_mesh_ie_crypto_funcs",
 "section": ".bss.s_mesh_ie_crypto_funcs",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"mesh_set_ie_crypto_config"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_mesh_monitor_parent_cfg": {
 "escapes": [
@@ -17087,7 +18454,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_mesh_monitor_parent_cfg",
 "section": ".bss.s_mesh_monitor_parent_cfg",
-"size": 2
+"size": 2,
+"writers": [
+[
+"libmesh.a",
+"mesh_set_parent_monitor_config"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_mesh_parent_candidate": {
 "escapes": [
@@ -17150,7 +18523,21 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_mesh_parent_candidate",
 "section": ".bss.s_mesh_parent_candidate",
-"size": 184
+"size": 184,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_monitor_parent_candidate_ie"
+],
+[
+"libmesh.a",
+"mesh_post_parent_switch_candidate"
+],
+[
+"libmesh.a",
+"mesh_set_parent_candidate"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_mesh_roots_ie_life": {
 "escapes": [
@@ -17170,7 +18557,8 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_mesh_roots_ie_life",
 "section": ".bss.s_mesh_roots_ie_life",
-"size": 32
+"size": 32,
+"writers": []
 },
 "libmesh.a:mesh_quick.o:.bss.s_mesh_rssi_threshold": {
 "escapes": [
@@ -17184,7 +18572,8 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_mesh_rssi_threshold",
 "section": ".bss.s_mesh_rssi_threshold",
-"size": 12
+"size": 12,
+"writers": []
 },
 "libmesh.a:mesh_quick.o:.bss.s_parent_monitor_assoc_time": {
 "escapes": [],
@@ -17209,7 +18598,21 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_parent_monitor_assoc_time",
 "section": ".bss.s_parent_monitor_assoc_time",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"mesh_post_parent_assoc_ie"
+],
+[
+"libmesh.a",
+"mesh_post_parent_switch_candidate"
+],
+[
+"libmesh.a",
+"mesh_set_parent_monitor_config"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_parent_monitor_weak_time": {
 "escapes": [],
@@ -17234,7 +18637,21 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_parent_monitor_weak_time",
 "section": ".bss.s_parent_monitor_weak_time",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"mesh_post_parent_switch_candidate"
+],
+[
+"libmesh.a",
+"mesh_post_parent_weak_rssi"
+],
+[
+"libmesh.a",
+"mesh_set_parent_monitor_config"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_parent_worse_rssi_time": {
 "escapes": [],
@@ -17257,7 +18674,17 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_parent_worse_rssi_time",
 "section": ".bss.s_parent_worse_rssi_time",
-"size": 8
+"size": 8,
+"writers": [
+[
+"libmesh.a",
+"mesh_post_parent_weak_rssi"
+],
+[
+"libmesh.a",
+"mesh_set_parent_monitor_config"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_ps_device_duty": {
 "escapes": [
@@ -17271,7 +18698,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_ps_device_duty",
 "section": ".bss.s_ps_device_duty",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"mesh_init_cb"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_ps_device_duty_type": {
 "escapes": [
@@ -17285,7 +18718,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_ps_device_duty_type",
 "section": ".bss.s_ps_device_duty_type",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"mesh_init_cb"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_ps_parent_duty": {
 "escapes": [
@@ -17299,7 +18738,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_ps_parent_duty",
 "section": ".bss.s_ps_parent_duty",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"mesh_init_cb"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_ps_parent_duty_type": {
 "escapes": [
@@ -17313,7 +18758,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_ps_parent_duty_type",
 "section": ".bss.s_ps_parent_duty_type",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"mesh_init_cb"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.s_recv_bcn_count": {
 "escapes": [],
@@ -17329,7 +18780,17 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "s_recv_bcn_count",
 "section": ".bss.s_recv_bcn_count",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_map_probe_response"
+],
+[
+"libmesh.a",
+"esp_mesh_map_stop_beacon"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.signaling_token.8": {
 "escapes": [],
@@ -17344,7 +18805,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "signaling_token.8",
 "section": ".bss.signaling_token.8",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"ieee80211_recv_mesh_duty_signaling"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.bss.wifi_vnd_ext_mesh_roots": {
 "escapes": [
@@ -17495,7 +18962,29 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "wifi_vnd_ext_mesh_roots",
 "section": ".bss.wifi_vnd_ext_mesh_roots",
-"size": 32
+"size": 32,
+"writers": [
+[
+"libmesh.a",
+"_mesh_roots_process_announce"
+],
+[
+"libmesh.a",
+"_mesh_roots_process_gone"
+],
+[
+"libmesh.a",
+"_mesh_roots_process_stop"
+],
+[
+"libmesh.a",
+"_mesh_roots_process_yield"
+],
+[
+"libmesh.a",
+"ieee80211_vnd_mesh_roots_set"
+]
+]
 },
 "libmesh.a:mesh_quick.o:.data.candidate_rssi.4": {
 "escapes": [
@@ -17509,7 +18998,13 @@
 "member": "libmesh.a:mesh_quick.o",
 "name": "candidate_rssi.4",
 "section": ".data.candidate_rssi.4",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_monitor_parent_candidate_ie"
+]
+]
 },
 "libmesh.a:mesh_route.o:.bss.is_route_inited": {
 "escapes": [],
@@ -17528,7 +19023,17 @@
 "member": "libmesh.a:mesh_route.o",
 "name": "is_route_inited",
 "section": ".bss.is_route_inited",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_route_deinit"
+],
+[
+"libmesh.a",
+"esp_mesh_route_init"
+]
+]
 },
 "libmesh.a:mesh_route.o:.bss.mesh_route_table": {
 "escapes": [
@@ -17659,7 +19164,13 @@
 "member": "libmesh.a:mesh_route.o",
 "name": "mesh_route_table",
 "section": ".bss.mesh_route_table",
-"size": 80
+"size": 80,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_route_deinit"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.is_block_running": {
 "escapes": [],
@@ -17678,7 +19189,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "is_block_running",
 "section": ".bss.is_block_running",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_send_block_deinit"
+],
+[
+"libmesh.a",
+"mesh_send_block_main"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.is_mesh_tx_started": {
 "escapes": [],
@@ -17697,7 +19218,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "is_mesh_tx_started",
 "section": ".bss.is_mesh_tx_started",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_tx_task_init"
+],
+[
+"libmesh.a",
+"mesh_tx_task_deinit"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_ack_state_mbox": {
 "escapes": [
@@ -17718,7 +19249,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_ack_state_mbox",
 "section": ".bss.mesh_ack_state_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_tx_task_init"
+],
+[
+"libmesh.a",
+"mesh_tx_task_deinit"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_be_xmit_seqno": {
 "escapes": [],
@@ -17733,7 +19274,13 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_be_xmit_seqno",
 "section": ".bss.mesh_be_xmit_seqno",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_best_effort_tx"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_new_wnd_mbox": {
 "escapes": [
@@ -17749,7 +19296,13 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_new_wnd_mbox",
 "section": ".bss.mesh_new_wnd_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"mesh_tx_task_deinit"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_reassign_xseqno": {
 "escapes": [],
@@ -17765,7 +19318,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_reassign_xseqno",
 "section": ".bss.mesh_reassign_xseqno",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_tx_task_init"
+],
+[
+"libmesh.a",
+"mesh_xon_task_main"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_tx_fail_cnt.8": {
 "escapes": [
@@ -17779,7 +19342,13 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_tx_fail_cnt.8",
 "section": ".bss.mesh_tx_fail_cnt.8",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_tx_task_main"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_tx_mbox": {
 "escapes": [
@@ -17894,7 +19463,8 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_tx_mbox",
 "section": ".bss.mesh_tx_mbox",
-"size": 168
+"size": 168,
+"writers": []
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_tx_task": {
 "escapes": [
@@ -17995,7 +19565,29 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_tx_task",
 "section": ".bss.mesh_tx_task",
-"size": 48
+"size": 48,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_tx_task_deinit"
+],
+[
+"libmesh.a",
+"esp_mesh_tx_task_init"
+],
+[
+"libmesh.a",
+"mesh_tx_task_deinit"
+],
+[
+"libmesh.a",
+"mesh_tx_task_main"
+],
+[
+"libmesh.a",
+"mesh_xon_task_main"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.mesh_xreq_seqno": {
 "escapes": [],
@@ -18011,7 +19603,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_xreq_seqno",
 "section": ".bss.mesh_xreq_seqno",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_send_xon"
+],
+[
+"libmesh.a",
+"esp_mesh_tx_task_init"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.send_block_flush_mbox": {
 "escapes": [],
@@ -18027,7 +19629,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "send_block_flush_mbox",
 "section": ".bss.send_block_flush_mbox",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_send_block_deinit"
+],
+[
+"libmesh.a",
+"mesh_send_block_main"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.send_block_mbox": {
 "escapes": [
@@ -18042,7 +19654,13 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "send_block_mbox",
 "section": ".bss.send_block_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"mesh_send_block_deinit"
+]
+]
 },
 "libmesh.a:mesh_schedule.o:.bss.send_block_task": {
 "escapes": [
@@ -18056,7 +19674,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "send_block_task",
 "section": ".bss.send_block_task",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_send_block_deinit"
+],
+[
+"libmesh.a",
+"mesh_send_block_main"
+]
+]
 },
 "libmesh.a:mesh_sleep.o:.bss.rx_bcn_count.0": {
 "escapes": [],
@@ -18071,7 +19699,13 @@
 "member": "libmesh.a:mesh_sleep.o",
 "name": "rx_bcn_count.0",
 "section": ".bss.rx_bcn_count.0",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_is_start_pm_now"
+]
+]
 },
 "libmesh.a:mesh_sleep.o:.bss.s_mesh_is_awake_duty": {
 "escapes": [
@@ -18085,7 +19719,17 @@
 "member": "libmesh.a:mesh_sleep.o",
 "name": "s_mesh_is_awake_duty",
 "section": ".bss.s_mesh_is_awake_duty",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_pm_rx_beacon_process"
+],
+[
+"libmesh.a",
+"esp_mesh_pm_tbtt_timeout_process"
+]
+]
 },
 "libmesh.a:mesh_sleep.o:.bss.s_mesh_next_awake_tbtt": {
 "escapes": [],
@@ -18101,7 +19745,17 @@
 "member": "libmesh.a:mesh_sleep.o",
 "name": "s_mesh_next_awake_tbtt",
 "section": ".bss.s_mesh_next_awake_tbtt",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_pm_rx_beacon_process"
+],
+[
+"libmesh.a",
+"esp_mesh_pm_tbtt_timeout_process"
+]
+]
 },
 "libmesh.a:mesh_sleep.o:.bss.send_null_cnt.1": {
 "escapes": [
@@ -18115,7 +19769,13 @@
 "member": "libmesh.a:mesh_sleep.o",
 "name": "send_null_cnt.1",
 "section": ".bss.send_null_cnt.1",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_pm_tbtt_start"
+]
+]
 },
 "libmesh.a:mesh_sleep.o:.data.s_mesh_active_duty_cycle": {
 "escapes": [],
@@ -18127,7 +19787,17 @@
 "member": "libmesh.a:mesh_sleep.o",
 "name": "s_mesh_active_duty_cycle",
 "section": ".data.s_mesh_active_duty_cycle",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_pm_rx_beacon_process"
+],
+[
+"libmesh.a",
+"esp_mesh_pm_tbtt_timeout_process"
+]
+]
 },
 "libmesh.a:mesh_wifi.o:.bss.is_rx_running": {
 "escapes": [
@@ -18141,7 +19811,17 @@
 "member": "libmesh.a:mesh_wifi.o",
 "name": "is_rx_running",
 "section": ".bss.is_rx_running",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_rx_task_deinit"
+],
+[
+"libmesh.a",
+"mesh_rx_task_main"
+]
+]
 },
 "libmesh.a:mesh_wifi.o:.bss.mesh_rx_mbox": {
 "escapes": [
@@ -18156,7 +19836,13 @@
 "member": "libmesh.a:mesh_wifi.o",
 "name": "mesh_rx_mbox",
 "section": ".bss.mesh_rx_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"mesh_rx_task_deinit"
+]
+]
 },
 "libmesh.a:mesh_wifi.o:.bss.mesh_rx_task": {
 "escapes": [
@@ -18170,7 +19856,17 @@
 "member": "libmesh.a:mesh_wifi.o",
 "name": "mesh_rx_task",
 "section": ".bss.mesh_rx_task",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"mesh_rx_task_deinit"
+],
+[
+"libmesh.a",
+"mesh_rx_task_main"
+]
+]
 },
 "libmesh.a:mesh_wifi.o:.bss.parent_last_mac_seqno.2": {
 "escapes": [
@@ -18184,7 +19880,13 @@
 "member": "libmesh.a:mesh_wifi.o",
 "name": "parent_last_mac_seqno.2",
 "section": ".bss.parent_last_mac_seqno.2",
-"size": 2
+"size": 2,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_wifi_recv_cb"
+]
+]
 },
 "mesh_conn_leave": {
 "escapes": [
@@ -18762,7 +20464,8 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_conn_leave",
 "section": ".bss.mesh_conn_leave",
-"size": 712
+"size": 712,
+"writers": []
 },
 "mesh_conn_mutex": {
 "escapes": [],
@@ -18778,7 +20481,17 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "mesh_conn_mutex",
 "section": ".bss.mesh_conn_mutex",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_conn_deinit"
+],
+[
+"libmesh.a",
+"esp_mesh_conn_init"
+]
+]
 },
 "mesh_ioctl_sem": {
 "escapes": [],
@@ -18794,7 +20507,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "mesh_ioctl_sem",
 "section": ".bss.mesh_ioctl_sem",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+],
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "mesh_multi_send_ack": {
 "escapes": [
@@ -18830,7 +20553,13 @@
 "member": "libmesh.a:mesh_route.o",
 "name": "mesh_multi_send_ack",
 "section": ".bss.mesh_multi_send_ack",
-"size": 14
+"size": 14,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_send_rtable_ack"
+]
+]
 },
 "mesh_myself_mbox": {
 "escapes": [
@@ -18851,7 +20580,21 @@
 "member": "libmesh.a:mesh.o",
 "name": "mesh_myself_mbox",
 "section": ".bss.mesh_myself_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_start"
+],
+[
+"libmesh.a",
+"esp_mesh_stop"
+],
+[
+"libmesh.a",
+"mesh_recv"
+]
+]
 },
 "mesh_ps_keep_cnx": {
 "escapes": [],
@@ -18878,7 +20621,21 @@
 "member": "libmesh.a:mesh_sleep.o",
 "name": "mesh_ps_keep_cnx",
 "section": ".bss.mesh_ps_keep_cnx",
-"size": 48
+"size": 48,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_pm_rx_beacon_process"
+],
+[
+"libmesh.a",
+"esp_mesh_pm_tbtt_timeout_process"
+],
+[
+"libmesh.a",
+"esp_mesh_pm_tx_null_process"
+]
+]
 },
 "mesh_self_xonseq": {
 "escapes": [],
@@ -18908,7 +20665,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_self_xonseq",
 "section": ".bss.mesh_self_xonseq",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_tx_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_txupQ_pending"
+]
+]
 },
 "mesh_tcpip_mbox": {
 "escapes": [
@@ -18926,7 +20693,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "mesh_tcpip_mbox",
 "section": ".bss.mesh_tcpip_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_stop"
+],
+[
+"libmesh.a",
+"mesh_recv"
+]
+]
 },
 "mesh_timer_info": {
 "escapes": [
@@ -18989,7 +20766,8 @@
 "member": "libmesh.a:mesh_timer.o",
 "name": "mesh_timer_info",
 "section": ".data.mesh_timer_info",
-"size": 64
+"size": 64,
+"writers": []
 },
 "mesh_xmit_state_mbox": {
 "escapes": [
@@ -19010,7 +20788,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "mesh_xmit_state_mbox",
 "section": ".bss.mesh_xmit_state_mbox",
-"size": 12
+"size": 12,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_send"
+],
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "mesh_xon": {
 "escapes": [],
@@ -19068,7 +20856,17 @@
 "member": "libmesh.a:mesh_schedule.o",
 "name": "mesh_xon",
 "section": ".bss.mesh_xon",
-"size": 16
+"size": 16,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_tx_task_init"
+],
+[
+"libmesh.a",
+"mesh_xon_task_main"
+]
+]
 },
 "s_mesh_beacon_interval": {
 "escapes": [],
@@ -19080,7 +20878,29 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_beacon_interval",
 "section": ".data.s_mesh_beacon_interval",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"esp_mesh_set_beacon_interval"
+],
+[
+"libmesh.a",
+"mesh_bcn_change_timer_start"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_deinit"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+]
+]
 },
 "s_mesh_running_channel": {
 "escapes": [],
@@ -19097,7 +20917,21 @@
 "member": "libmesh.a:mesh_parent.o",
 "name": "s_mesh_running_channel",
 "section": ".bss.s_mesh_running_channel",
-"size": 1
+"size": 1,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_nwk_task_init"
+],
+[
+"libmesh.a",
+"mesh_nwk_task_main"
+],
+[
+"libmesh.a",
+"mesh_process_parent_organized"
+]
+]
 },
 "s_mesh_send_mutex": {
 "escapes": [],
@@ -19113,7 +20947,17 @@
 "member": "libmesh.a:mesh.o",
 "name": "s_mesh_send_mutex",
 "section": ".bss.s_mesh_send_mutex",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_start"
+],
+[
+"libmesh.a",
+"esp_mesh_stop"
+]
+]
 },
 "s_mesh_stop_mutex": {
 "escapes": [],
@@ -19128,7 +20972,13 @@
 "member": "libmesh.a:mesh.o",
 "name": "s_mesh_stop_mutex",
 "section": ".bss.s_mesh_stop_mutex",
-"size": 4
+"size": 4,
+"writers": [
+[
+"libmesh.a",
+"esp_mesh_init"
+]
+]
 },
 "wpa_crypto_funcs": {
 "escapes": [
@@ -19143,7 +20993,8 @@
 "member": "libnet80211.a:ieee80211_crypto.o",
 "name": "wpa_crypto_funcs",
 "section": ".bss.wpa_crypto_funcs",
-"size": 52
+"size": 52,
+"writers": []
 }
 }
 }
