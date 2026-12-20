@@ -120,6 +120,11 @@ if(C3_MESH_SCENARIOS)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_MESH_SCENARIOS C3_MESH_SCENARIO_${c3_scen}
         "C3_MESH_SCEN_ID_BYTES=${c3_scen_id}" "C3_MESH_SCEN_PSK=\"${C3_MESH_SCEN_PSK}\""
         "C3_MESH_SCEN_ROUTER=\"${C3_MESH_SCEN_ROUTER}\"" C3_MESH_SCEN_TX_DBM=${C3_MESH_SCEN_TX_DBM})
+    # Scenarios q and r (encrypted ESP-NOW receiver and sender): the other board's station MAC.
+    if(C3_MESH_SCENARIO MATCHES "^[qr]$" AND C3_PEER_STA_MAC)
+        string(REPLACE ":" ",0x" c3_scen_peer "0x${C3_PEER_STA_MAC}")
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_SCEN_QR_PEER_BYTES=${c3_scen_peer}")
+    endif()
 endif()
 if(C3_CANDIDATE3_WORKLOADS)
     # esp_wps.h and esp_eap_client.h for the wpa2-hostapd steps.

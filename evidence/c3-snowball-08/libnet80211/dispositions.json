@@ -2,10 +2,11 @@
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "archive": "libnet80211.a",
  "date": "2026-12-20",
- "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined); coordinator 2026-12-20: GCMP and SMS4 (WAPI) cipher bodies take disabled-by-esp-idf once the runtime gate is confirmed (CONFIG_ESP_WIFI_GCMP_SUPPORT, CONFIG_ESP_WIFI_WAPI_PSK, both default n)",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined); coordinator 2026-12-20: GCMP and SMS4 (WAPI) cipher bodies take disabled-by-esp-idf once the runtime gate is confirmed (CONFIG_ESP_WIFI_GCMP_SUPPORT, CONFIG_ESP_WIFI_WAPI_PSK, both default n); coordinator 2026-12-20 (G): adc2 superseded-by-esp-idf after a link-map check; CSI, WAPI callbacks, coex callbacks (default sdkconfig: no BT, so no coexistence) and AMSDU-TX helpers disabled-by-esp-idf",
  "dispositions": {
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
-  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1; or (coordinator 2026-12-20) every ESP-IDF caller is compiled only under a non-default Kconfig option and no archive calls it"
+  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1; or (coordinator 2026-12-20) every ESP-IDF caller is compiled only under a non-default Kconfig option and no archive calls it",
+  "superseded-by-esp-idf": "libnet80211 defines the name weak; ESP-IDF defines it strong in an object every C3 Wi-Fi image links, so the libnet80211 body is never in a C3 image built with ESP-IDF (the c3-snowball-05 meaning)"
  },
  "dead_roots": {
   "esp_wifi_restart": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
@@ -1705,6 +1706,328 @@
    ],
    "disposition": "disabled-by-esp-idf",
    "gate": "reached only through the `sms4` cipher descriptor, which `ppInstallKey` attaches only for key algorithm 4 (WIFI_WAPI_ALG_SMS4); no ESP-IDF source installs that algorithm, only the WAPI supplicant, which ESP-IDF initialises only under `#if CONFIG_ESP_WIFI_WAPI_PSK` (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, esp_wifi_internal_wapi_init; default n); no other caller.",
+   "rom": false
+  },
+  "adc2_wifi_acquire": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "wifi_start_process"
+   ],
+   "roots": [
+    "esp_wifi_start"
+   ],
+   "disposition": "superseded-by-esp-idf",
+   "gate": "libnet80211 defines it weak (nm: W, ieee80211_ioctl.o); ESP-IDF's components/esp_hw_support/adc_share_hw_ctrl.c (built for SOC_ADC_SUPPORTED, which the C3 has) defines it strong, and every C3 Wi-Fi image links that object (link map of a tier-2 build, 2026-12-20: the linked adc2_wifi_acquire is in libesp_hw_support.a(adc_share_hw_ctrl.c.obj), pulled in by sar_tsens_ctrl.c.obj for adc_apb_periph_claim), so the libnet80211 body is never in a C3 image built with ESP-IDF. Board check: rounds apih and apik entered the instrumented caller wifi_start_process but never this instrumented body.",
+   "rom": false
+  },
+  "adc2_wifi_release": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "wifi_stop_process"
+   ],
+   "roots": [
+    "esp_wifi_restore"
+   ],
+   "disposition": "superseded-by-esp-idf",
+   "gate": "libnet80211 defines it weak (nm: W, ieee80211_ioctl.o); ESP-IDF's components/esp_hw_support/adc_share_hw_ctrl.c (built for SOC_ADC_SUPPORTED, which the C3 has) defines it strong, and every C3 Wi-Fi image links that object (link map of a tier-2 build, 2026-12-20: the linked adc2_wifi_release is in libesp_hw_support.a(adc_share_hw_ctrl.c.obj), pulled in by sar_tsens_ctrl.c.obj for adc_apb_periph_claim), so the libnet80211 body is never in a C3 image built with ESP-IDF. Board check: rounds apih and apik entered the instrumented caller wifi_stop_process but never this instrumented body.",
+   "rom": false
+  },
+  "wifi_set_csi": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_set_csi"
+   ],
+   "roots": [
+    "esp_wifi_set_csi"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is the public `esp_wifi_set_csi`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
+   "rom": false
+  },
+  "wifi_csi_set_config": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_set_csi_config"
+   ],
+   "roots": [
+    "esp_wifi_set_csi_config"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is the public `esp_wifi_set_csi_config`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
+   "rom": false
+  },
+  "ieee80211_register_wapi_cb": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [
+    "wapi_sm_init"
+   ],
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only from the WAPI supplicant (wapi_sm_init), which ESP-IDF initialises only through esp_wifi_internal_wapi_init under `#if CONFIG_ESP_WIFI_WAPI_PSK` (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584; default n).",
+   "rom": false
+  },
+  "ieee80211_unregister_wapi_cb": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [
+    "ieee80211_register_wapi_cb",
+    "wapi_sm_deinit"
+   ],
+   "roots": [
+    "esp_wifi_internal_wapi_deinit",
+    "esp_wifi_internal_wapi_init"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only from the WAPI supplicant (wapi_sm_deinit, and ieee80211_register_wapi_cb), which ESP-IDF initialises only through esp_wifi_internal_wapi_init under `#if CONFIG_ESP_WIFI_WAPI_PSK` (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584; default n).",
+   "rom": false
+  },
+  "esp_wifi_sta_is_running_internal": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [
+    "wapi_txcb"
+   ],
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "reached only from the WAPI supplicant (wapi_txcb), which ESP-IDF initialises only through esp_wifi_internal_wapi_init under `#if CONFIG_ESP_WIFI_WAPI_PSK` (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584; default n). Otherwise declared only in the private header esp_wifi_driver.h.",
+   "rom": false
+  },
+  "esp_wifi_internal_on_coex_start": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "ic_init"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "`ic_init` registers it through the OS adapter's `_coex_register_start_cb`/`_coex_schm_register_cb`; components/esp_wifi/esp32c3/esp_adapter.c:510-535 forwards those to the coexistence module only under `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE` and otherwise returns 0 without registering. In ESP-IDF's default sdkconfig neither is set: `CONFIG_ESP_COEX_SW_COEXIST_ENABLE` (old name CONFIG_SW_COEXIST_ENABLE) depends on Wi-Fi with `CONFIG_BT_ENABLED` or `CONFIG_IEEE802154_ENABLED` (BT default n; no 802.15.4 on the C3), and `CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE` defaults to n; no Wi-Fi-only path calls it (census: no other caller).",
+   "rom": false
+  },
+  "esp_wifi_internal_on_coex_schm_phase": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "ic_init"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "`ic_init` registers it through the OS adapter's `_coex_register_start_cb`/`_coex_schm_register_cb`; components/esp_wifi/esp32c3/esp_adapter.c:510-535 forwards those to the coexistence module only under `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE` and otherwise returns 0 without registering. In ESP-IDF's default sdkconfig neither is set: `CONFIG_ESP_COEX_SW_COEXIST_ENABLE` (old name CONFIG_SW_COEXIST_ENABLE) depends on Wi-Fi with `CONFIG_BT_ENABLED` or `CONFIG_IEEE802154_ENABLED` (BT default n; no 802.15.4 on the C3), and `CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE` defaults to n; no Wi-Fi-only path calls it (census: no other caller).",
+   "rom": false
+  },
+  "wifi_on_coex_start_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_internal_on_coex_start"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `esp_wifi_internal_on_coex_start`, `disabled-by-esp-idf` here: `ic_init` registers that callback through the OS adapter's `_coex_register_start_cb`/`_coex_schm_register_cb`; components/esp_wifi/esp32c3/esp_adapter.c:510-535 forwards those to the coexistence module only under `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE` and otherwise returns 0 without registering. In ESP-IDF's default sdkconfig neither is set: `CONFIG_ESP_COEX_SW_COEXIST_ENABLE` (old name CONFIG_SW_COEXIST_ENABLE) depends on Wi-Fi with `CONFIG_BT_ENABLED` or `CONFIG_IEEE802154_ENABLED` (BT default n; no 802.15.4 on the C3), and `CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE` defaults to n; no Wi-Fi-only path calls it (census: no other caller).",
+   "rom": false
+  },
+  "wifi_on_coex_schm_phase_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_internal_on_coex_schm_phase"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `esp_wifi_internal_on_coex_schm_phase`, `disabled-by-esp-idf` here: `ic_init` registers that callback through the OS adapter's `_coex_register_start_cb`/`_coex_schm_register_cb`; components/esp_wifi/esp32c3/esp_adapter.c:510-535 forwards those to the coexistence module only under `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE` and otherwise returns 0 without registering. In ESP-IDF's default sdkconfig neither is set: `CONFIG_ESP_COEX_SW_COEXIST_ENABLE` (old name CONFIG_SW_COEXIST_ENABLE) depends on Wi-Fi with `CONFIG_BT_ENABLED` or `CONFIG_IEEE802154_ENABLED` (BT default n; no 802.15.4 on the C3), and `CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE` defaults to n; no Wi-Fi-only path calls it (census: no other caller).",
+   "rom": false
+  },
+  "ieee80211_amsdu_adjust_head": {
+   "member": "ieee80211_output.o",
+   "census_callers": [
+    "ieee80211_encap_amsdu"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
+   "rom": false
+  },
+  "ieee80211_amsdu_length_check": {
+   "member": "ieee80211_output.o",
+   "census_callers": [
+    "ieee80211_encap_amsdu"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
+   "rom": false
+  },
+  "ieee80211_amsdu_send_check": {
+   "member": "ieee80211_output.o",
+   "census_callers": [
+    "ieee80211_encap_amsdu"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
+   "rom": false
+  },
+  "ieee80211_amsdu_encap_check": {
+   "member": "ieee80211_output.o",
+   "census_callers": [
+    "ieee80211_encap_amsdu"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
+   "rom": false
+  },
+  "ieee80211_amsdu_adjust_last_length": {
+   "member": "ieee80211_output.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body from any section of any pinned C3 archive (tools/caller_census.py); its only ESP-IDF reference is the ESP32-C2 ROM linker script (components/esp_rom/esp32c2/ld/esp32c2.rom.ld:931), another chip.",
+   "rom": false
+  },
+  "esp_wifi_get_config_channel_local": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "esp_wifi_internal_get_config_channel"
+   ],
+   "roots": [
+    "esp_wifi_internal_get_config_channel"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_get_config_channel`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_get_negotiated_bw_local": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "esp_wifi_internal_get_negotiated_bandwidth"
+   ],
+   "roots": [
+    "esp_wifi_internal_get_negotiated_bandwidth"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_get_negotiated_bandwidth`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_get_negotiated_channel_local": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "esp_wifi_internal_get_negotiated_channel"
+   ],
+   "roots": [
+    "esp_wifi_internal_get_negotiated_channel"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_get_negotiated_channel`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_set_fix_rate_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_internal_set_fix_rate"
+   ],
+   "roots": [
+    "esp_wifi_internal_set_fix_rate"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_set_fix_rate`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_set_log_mod_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_internal_set_log_mod"
+   ],
+   "roots": [
+    "esp_wifi_internal_set_log_mod"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_set_log_mod`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_set_vnd_ie_cb_with_ret_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_set_vendor_ie_with_ret_cb"
+   ],
+   "roots": [
+    "esp_wifi_set_vendor_ie_with_ret_cb"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_set_vendor_ie_with_ret_cb`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_softap_set_obss_overlap_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_softap_set_obss_overlap"
+   ],
+   "roots": [
+    "esp_wifi_softap_set_obss_overlap"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_softap_set_obss_overlap`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_update_tsf_tick_interval_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_update_tsf_tick_interval"
+   ],
+   "roots": [
+    "esp_wifi_update_tsf_tick_interval"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_update_tsf_tick_interval`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_coex_pwr_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_coex_pwr_configure"
+   ],
+   "roots": [
+    "esp_wifi_coex_pwr_configure"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_coex_pwr_configure`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_sample_beacon_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_beacon_offset_sample_beacon"
+   ],
+   "roots": [
+    "esp_wifi_beacon_offset_sample_beacon"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_beacon_offset_sample_beacon`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_sta_get_bss_channel_process": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [
+    "esp_wifi_sta_get_bss_channel_internal"
+   ],
+   "roots": [
+    "esp_wifi_sta_get_bss_channel_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_sta_get_bss_channel_internal`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
    "rom": false
   }
  }

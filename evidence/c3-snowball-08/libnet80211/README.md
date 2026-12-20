@@ -459,3 +459,73 @@ which is below a WPA2 threshold. That attempt gives no receipts.
   address counts.
 
 README counts: libnet80211 whole 875 / candidate 347; total whole 2,789 / candidate 5,530.
+
+
+## Lifecycle/config group G, desk dispositions (2026-12-20)
+
+`dispositions.json` gains 16 entries (coordinator, 2026-12-20). Each entry's `gate` gives the lines.
+
+- **`adc2_wifi_acquire` and `adc2_wifi_release`: `superseded-by-esp-idf`.** libnet80211 defines them
+  weak. ESP-IDF's `esp_hw_support/adc_share_hw_ctrl.c` defines them strong, and a tier-2 build's link
+  map shows that object linked. On the board, rounds apih and apik entered the instrumented callers
+  `wifi_start_process` and `wifi_stop_process`, but never these instrumented bodies.
+- **`wifi_set_csi` and `wifi_csi_set_config`: `disabled-by-esp-idf`.** The public
+  `esp_wifi_set_csi(_config)` returns early unless `CONFIG_ESP_WIFI_CSI_ENABLED` is set (default n).
+- **The WAPI callbacks: `disabled-by-esp-idf`.** These are `ieee80211_register_wapi_cb`,
+  `ieee80211_unregister_wapi_cb` and `esp_wifi_sta_is_running_internal`. They are reached only from
+  the WAPI supplicant, which needs `CONFIG_ESP_WIFI_WAPI_PSK` (default n).
+- **The coexistence callbacks and their `*_process` bodies: 4, `disabled-by-esp-idf`.** ESP-IDF's
+  OS adapter registers them only under `CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE`. In
+  the default sdkconfig neither is set, because Bluetooth is off and the C3 has no 802.15.4. This
+  project's own sdkconfig enables Bluetooth, but that does not define the domain.
+- **Four A-MSDU TX helpers: `disabled-by-esp-idf`.** Their only caller, `ieee80211_encap_amsdu`,
+  returns at once unless `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` is set (default n).
+- **`ieee80211_amsdu_adjust_last_length`: `no-c3-caller`.** No caller exists in any archive. Its only
+  reference is the ESP32-C2 ROM linker script.
+
+Eleven more bodies take their only caller's disposition transitively:
+- **`no-c3-caller` (7):** the three `esp_wifi_get_*_local` helpers, plus the ioctl `*_process`
+  handlers behind `esp_wifi_internal_set_fix_rate`, `esp_wifi_internal_set_log_mod`,
+  `esp_wifi_set_vendor_ie_with_ret_cb` and `esp_wifi_softap_set_obss_overlap`;
+- **`disabled-by-esp-idf` (4):** the handlers behind `esp_wifi_update_tsf_tick_interval`,
+  `esp_wifi_coex_pwr_configure`, `esp_wifi_beacon_offset_sample_beacon` and
+  `esp_wifi_sta_get_bss_channel_internal`.
+
+
+## Round apip (2026-12-20): group G public-API variants, scenario p
+
+**Setup.** One C3 board and the rig's own NetworkManager AP, as in apii. The board:
+1. sets the band mode and the band to 2.4 GHz;
+2. changes the STA protocol while started, then restores it;
+3. joins with the AP's BSSID and channel fixed, and reads the negotiated PHY mode;
+4. scans channels 1 and 6 passively while connected, with a 50 ms home-channel dwell;
+5. switches to APSTA with its own WPA2 SoftAP on channel 6, then lets the station join the AP on
+   channel 1, so the SoftAP follows to channel 1.
+
+**Result.** Retail and source both passed, and all 12 logged return codes are identical.
+
+**Promotions.** `promote` moved 3 bodies from candidate to whole:
+- `ieee80211_set_phy_mode`, from `wifi_set_protocol_process`;
+- `wifi_set_band_mode_process` and `wifi_set_band_process`, from `ieee80211_ioctl_process`.
+
+**Not entered.** The fixed-BSSID join entered neither `is_valid_sta_mac` nor
+`_cnx_start_connect_without_scan`. Reading the PHY mode did not enter
+`esp_wifi_sta_get_negotiated_phymode_local`. The SoftAP's move to channel 1 did not enter
+`ieee80211_add_csa`, and the dwell scan did not enter `scan_inter_channel_timeout`. These stay
+candidates.
+
+README counts: libnet80211 whole 878 / candidate 344; total whole 2,792 / candidate 5,527.
+
+
+## Round apiq (2026-12-20): encrypted unicast ESP-NOW, scenarios q and r
+
+**Setup.** Two of our own C3 boards, both unconnected stations on channel 1 with TX capped at 10 dBm.
+Each adds the other as an encrypted ESP-NOW peer, using a per-round random PMK and LMK that are
+deleted after the round. The sender (scenario r, retail image) sends one 32-byte unicast frame every
+500 ms. The measured receiver (scenario q) counts frames for 30 s. Both boards' images were read back
+before the first flash and restored and read back afterwards.
+
+**Result.** Retail and source both passed, and each received 60 frames.
+
+**Promotions.** None. `ieee80211_decrypt_espnow_pkt` was not entered, so the encrypted unicast
+frames were received without it. It stays a candidate.
