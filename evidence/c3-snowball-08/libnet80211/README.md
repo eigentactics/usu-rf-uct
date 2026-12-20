@@ -482,3 +482,11 @@ README counts: libnet80211 whole 875 / candidate 347; total whole 2,789 / candid
   returns at once unless `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` is set (default n).
 - **`ieee80211_amsdu_adjust_last_length`: `no-c3-caller`.** No caller exists in any archive. Its only
   reference is the ESP32-C2 ROM linker script.
+
+Eleven more bodies take their only caller's disposition transitively:
+- **`no-c3-caller` (7):** the three `esp_wifi_get_*_local` helpers, plus the ioctl `*_process`
+  handlers behind `esp_wifi_internal_set_fix_rate`, `esp_wifi_internal_set_log_mod`,
+  `esp_wifi_set_vendor_ie_with_ret_cb` and `esp_wifi_softap_set_obss_overlap`;
+- **`disabled-by-esp-idf` (4):** the handlers behind `esp_wifi_update_tsf_tick_interval`,
+  `esp_wifi_coex_pwr_configure`, `esp_wifi_beacon_offset_sample_beacon` and
+  `esp_wifi_sta_get_bss_channel_internal`.

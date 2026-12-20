@@ -1897,6 +1897,138 @@
    "disposition": "no-c3-caller",
    "gate": "No relocation names the body from any section of any pinned C3 archive (tools/caller_census.py); its only ESP-IDF reference is the ESP32-C2 ROM linker script (components/esp_rom/esp32c2/ld/esp32c2.rom.ld:931), another chip.",
    "rom": false
+  },
+  "esp_wifi_get_config_channel_local": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "esp_wifi_internal_get_config_channel"
+   ],
+   "roots": [
+    "esp_wifi_internal_get_config_channel"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_get_config_channel`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_get_negotiated_bw_local": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "esp_wifi_internal_get_negotiated_bandwidth"
+   ],
+   "roots": [
+    "esp_wifi_internal_get_negotiated_bandwidth"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_get_negotiated_bandwidth`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "esp_wifi_get_negotiated_channel_local": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "esp_wifi_internal_get_negotiated_channel"
+   ],
+   "roots": [
+    "esp_wifi_internal_get_negotiated_channel"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_get_negotiated_channel`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_set_fix_rate_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_internal_set_fix_rate"
+   ],
+   "roots": [
+    "esp_wifi_internal_set_fix_rate"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_set_fix_rate`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_set_log_mod_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_internal_set_log_mod"
+   ],
+   "roots": [
+    "esp_wifi_internal_set_log_mod"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_internal_set_log_mod`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_set_vnd_ie_cb_with_ret_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_set_vendor_ie_with_ret_cb"
+   ],
+   "roots": [
+    "esp_wifi_set_vendor_ie_with_ret_cb"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_set_vendor_ie_with_ret_cb`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_softap_set_obss_overlap_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_softap_set_obss_overlap"
+   ],
+   "roots": [
+    "esp_wifi_softap_set_obss_overlap"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `esp_wifi_softap_set_obss_overlap`, which is `no-c3-caller` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_update_tsf_tick_interval_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_update_tsf_tick_interval"
+   ],
+   "roots": [
+    "esp_wifi_update_tsf_tick_interval"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_update_tsf_tick_interval`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_coex_pwr_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_coex_pwr_configure"
+   ],
+   "roots": [
+    "esp_wifi_coex_pwr_configure"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_coex_pwr_configure`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_sample_beacon_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_beacon_offset_sample_beacon"
+   ],
+   "roots": [
+    "esp_wifi_beacon_offset_sample_beacon"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_beacon_offset_sample_beacon`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "wifi_sta_get_bss_channel_process": {
+   "member": "ieee80211_supplicant.o",
+   "census_callers": [
+    "esp_wifi_sta_get_bss_channel_internal"
+   ],
+   "roots": [
+    "esp_wifi_sta_get_bss_channel_internal"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "transitive: its only caller is `esp_wifi_sta_get_bss_channel_internal`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
   }
  }
 }
