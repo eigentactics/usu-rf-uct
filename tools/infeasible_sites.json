@@ -18716,6 +18716,66 @@
         "reviewer": "infeasible-review-46",
         "reviewed": "2026-12-20"
       }
+    ],
+    "wifi_set_channel_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x94",
+        "argument": "beq s0,3 at 0x94 is reached only through 0x74 taken ((u32)(s0-2) > 1, so s0 not in {2,3}), 0x8e not taken and 0x92; s0's only reaching definition is 0x26 lbu. Register dataflow only.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-dead-branches.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE; edge cut 74->8e makes 0x94 unreachable; s0's other write (0x164) flows only to exits."
+      }
+    ],
+    "wifi_set_protocol_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xa0",
+        "argument": "bnez s0 at 0xa0: 0x60 is entered only with s0 == 1 (0x3a not taken) or s0 == 0 (0x56 not taken); 0x98 only from 0x6c taken (s0 != 1); s0's only reaching definition is 0x10 lbu. So s0 == 0 at 0xa0.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-dead-branches.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE; edge cuts confirm every path passes 0x6c taken and one of 0x3a/0x56 not taken."
+      }
+    ],
+    "sta_input": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x49c",
+        "argument": "bne s9,8 at 0x49c: .L936 is entered only from 0x3ba (s9 != 0) after .L930 entered only from 0x2b0 (s11 & 4 == 0); s9 = s11 & 12 from the same frame-control byte (0x206/0x216, only reaching definitions). So s9 == 8. Holds for any received byte.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-dead-branches.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE; the four back edges to .L935 land after the test; 0x350 indirect call preserves s9/s11 per psABI."
+      }
+    ],
+    "wifi_station_set_config_local_2.constprop.0": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x34",
+        "argument": "bgeu 32, strnlen(s,32): strnlen binds to the mask-ROM routine (esp_rom CMakeLists 315/320 under the fixed ESP_ROM_HAS_NEWLIB cap; esp32c3.rom.libc.ld:29; absolute 0x40000404 in the retail ELF), identical in rev0/rev3/rev101, returning at most n unless s+n wraps; s = msg+20 of a live 208-byte message, so s+32 is inside it. Residual: REV_MAX_FULL 199 admits v1.2+ silicon with no ROM ELF to check.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-strnlen-bound.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (text only), applied: binding citation, object-bounds no-wrap, signal-6 dispatcher census, residual."
+      }
+    ],
+    "wifi_scan_start_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x8a",
+        "argument": "beqz s2 at 0x8a with s2 = a0 + 20 (a4 == 0 on the only path). a0 is the ioctl message: the handler's address is stored only at +4 of a fresh, non-NULL 68- or 24-byte allocation by esp_wifi_scan_start / esp_wifi_promiscuous_scan_start, and every signal-6 dispatch carries NULL (handler not called) or an ioctl message (g_config_func and pp_post census). a0 + 20 lies within or at the end of the object, so it is not 0.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-scan-msg-arg.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (text only), applied: object-bounds no-wrap, signal-6 dispatcher census; 'dereferenced' kept as context only."
+      }
     ]
   }
 }

@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-dead-branches: three one-way sites decided by earlier tests of the same register
 
-Author: claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl), 2026-12-20. For independent review.
+Author: claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl), 2026-12-20. Reviewed: infeasible
+review 51, all three sites APPROVED.
 
 Archive: libnet80211.a, sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290`
 (ESP-IDF v6.1.1, `components/esp_wifi/lib/esp32c3/`). Offsets are retail body offsets, as in
