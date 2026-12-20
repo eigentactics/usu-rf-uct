@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "8cf39c4b6f4e419b076752976704a6295c2a570f12e9c1a094c97be991420841",
+  "retail": "338924a85e931734067c63be72962a45528195ae2e1720de5466eeb73f4cc7bb"
+ },
+ "elf_sha256": "b3b1a1321e4f4e115aa686f28782fcb4fbba8f27c817520b560f96303b75828f",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=i (rig-AP timer-handler round)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

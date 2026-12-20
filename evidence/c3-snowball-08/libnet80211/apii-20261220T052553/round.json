@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apii",
+ "image": {
+  "bin_sha256": "8cf39c4b6f4e419b076752976704a6295c2a570f12e9c1a094c97be991420841",
+  "elf_sha256": "b3b1a1321e4f4e115aa686f28782fcb4fbba8f27c817520b560f96303b75828f"
+ },
+ "conditions": "one C3 board as STA and the rig's own NetworkManager AP (WPA2-CCMP, PMF disabled, channel 1, per-round random SSID and PSK, AP card at 10 dBm requested); host steps ap-down/ap-up are nmcli down/up of that AP profile; board TX capped at 10 dBm and read back; passive scan of channels 1 and 6 only, results counted only; ordinary events only (wrong PSK, AP going away under modem sleep, AP going away before a rejoin); nothing foreign logged; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

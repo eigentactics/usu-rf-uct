@@ -482,6 +482,9 @@ class HostActions:
       beacon-pause      stop beaconing, at most 3 s, resume (C3 libpp power-save round): hostapd_cli
                         stop_ap/update_beacon (disable/enable fallback), or on the NetworkManager AP
                         wpa_cli STOP_AP/UPDATE_BEACON on its wpa_supplicant (nmcli down/up fallback)
+      ap-down, ap-up    the NetworkManager AP goes away and comes back (nmcli connection down/up of its
+                        profile): an ordinary AP disappearing, for the libnet80211 timer-handler round
+                        (evidence/c3-snowball-08/libnet80211)
     hostapd actions are skipped (and logged) on the default NetworkManager AP.
 
     Any other action that does not complete (a helper exiting non-zero, a missing helper, a bad
@@ -535,6 +538,13 @@ class HostActions:
                 self._note(f"{action} {peer}: exit {result.returncode}\n{result.stdout.strip()}")
                 if result.returncode:
                     self._fail(f"{action}: exit {result.returncode}")
+            elif action in {"ap-down", "ap-up"}:
+                if not isinstance(self.ap, NetworkManagerAP):
+                    self._fail(f"{action}: needs the NetworkManager AP")
+                    return
+                with self.log.open("a") as stream:
+                    (self.ap.down if action == "ap-down" else self.ap.up)(stream)
+                self._note(f"{action}: done")
             elif action == "beacon-pause":
                 # The test AP stops beaconing for up to 3 s, then resumes (C3 libpp power-save round).
                 # hostapd profiles: hostapd_cli stop_ap / update_beacon, disable/enable as fallback. The
