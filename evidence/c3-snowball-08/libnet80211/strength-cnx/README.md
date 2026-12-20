@@ -27,12 +27,12 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 
 | Class | Sites | Meaning |
 |---|---|---|
-| proof | 5 | a PROOF-*.md in this directory, for independent review |
+| proof | 6 | a PROOF-*.md in this directory, for independent review |
 | held | 5 | "held (private); see coordinator", or held on a coordinator question |
-| open | 53 | the analysis still needed is named per site |
+| open | 52 | the analysis still needed is named per site |
 
 The open sites fall into these groups:
-- **Assert guards (26).** These are NULL tests followed by `wifi_log` and `j .`. Each needs a
+- **Assert guards (25).** These are NULL tests followed by `wifi_log` and `j .`. Each needs a
   per-site proof over every caller, including the `net80211_funcs` table slots (which ROM can
   reach), or, where the NULL is reachable in domain, a `HANG_TARGETS` case. That needs a per-body
   ruling.
@@ -59,11 +59,14 @@ The open sites fall into these groups:
 | `PROOF-wifi_mode_set.md` | `wifi_mode_set` 0x122, 0x128 | yes (11/13, all other sites two-way) |
 | `PROOF-scan_profile_check.md` | `scan_profile_check` 0x618, 0x820 | yes (123/125) |
 | `PROOF-cnx_auth_done.md` | `cnx_auth_done` 0x82 | yes (33/34) |
+| `PROOF-ieee80211_setup_ratetable.md` | `ieee80211_setup_ratetable` 0x52 | yes (7/8) |
 
 - The first two are intraprocedural: callee-saved registers, one stack slot, and the CFG. The CFG
   is checked with `tools/pinned_cfg.py`.
 - The third rests on `g_wifi_nvs` being constant. That is review 29's fact, re-checked here with
   the section anchor resolved: see `g_wifi_nvs-writers.txt`.
+- The fourth is a dominating guard in the only caller that runs. The other caller already has a
+  `no-c3-caller` disposition.
 
 Per the fan-out brief, nothing goes into `tools/infeasible_sites.json` or the ledger until the
 coordinator confirms the review.

@@ -8,8 +8,8 @@
  "graded_at": "origin/main bd8905045a3c00dd1b0e5d1410ba32c15cf52052 (tools/regress.py --case-edges; 29/29 pass)",
  "counts": {
   "total": 63,
-  "proof": 5,
-  "open": 53,
+  "proof": 6,
+  "open": 52,
   "held": 5
  },
  "sites": {
@@ -88,7 +88,7 @@
    "0x820": "proof: PROOF-scan_profile_check.md"
   },
   "ieee80211_setup_ratetable": {
-   "0x52": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling) (NULL VAP)"
+   "0x52": "proof: PROOF-ieee80211_setup_ratetable.md (only live caller ieee80211_phy_init passes a0 behind its own 0x1a guard; the other caller has a no-c3-caller disposition)"
   },
   "ieee80211_phy_init": {
    "0x1a": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling) (NULL VAP)"
