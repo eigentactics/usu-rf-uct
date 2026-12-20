@@ -33,6 +33,22 @@ class TestAnchors(unittest.TestCase):
                 self.assertNotEqual(find, repl)
 
 
+TIMED_OUT = -1
+
+
+def control_failures(results):
+    """RESULTS: [(id, target, returncode)] of the retail-correct controls. A control fails the suite when its
+    run fails or times out (coordinator, review 48 follow-up): a timeout is never a pass, and for a control
+    never counted as a kill either."""
+    return [f"{mid} ({target})" + (": timed out" if rc == TIMED_OUT else "") for mid, target, rc in results if rc != 0]
+
+
+class ControlTimeouts(unittest.TestCase):
+    def test_a_timed_out_control_fails_the_suite(self):
+        self.assertEqual(control_failures([("C1", "a", 0), ("C2", "b", TIMED_OUT), ("N21", "c", 1)]),
+                         ["C2 (b): timed out", "N21 (c)"])
+
+
 @unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc"),
                      "needs uv and ESP-IDF (tier 2)")
 class TestKilled(unittest.TestCase):
@@ -46,7 +62,7 @@ class TestKilled(unittest.TestCase):
                                    "test_mesh_chain_models.Facts", "test_mesh_chain_models.RetailDerived"],
                                   cwd=tree / "tools", capture_output=True, text=True, timeout=900, env=env)
         except subprocess.TimeoutExpired:
-            return subprocess.CompletedProcess([], -1, "", "timed out")
+            return subprocess.CompletedProcess([], TIMED_OUT, "", "timed out")
 
     def tree(self, d, text):
         t = Path(d)
@@ -76,12 +92,11 @@ class TestKilled(unittest.TestCase):
 
     def test_retail_correct_controls_survive(self):
         text = SOURCE.read_text()
-        killed = []
+        results = []
         for mid, _, target, find, repl in CONTROLS:
             with tempfile.TemporaryDirectory() as d:
-                if self.run_tests(self.tree(d, text.replace(find, repl))).returncode != 0:
-                    killed.append(f"{mid} ({target})")
-        self.assertEqual(killed, [])
+                results.append((mid, target, self.run_tests(self.tree(d, text.replace(find, repl))).returncode))
+        self.assertEqual(control_failures(results), [])
 
 
 if __name__ == "__main__":
