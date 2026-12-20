@@ -77,13 +77,23 @@ def reason_of(case):
 BEHAVIOUR = 22   # verify.py's behavior_failure exit code
 
 
+def case_label(static, code_load, realized_conditions):
+    """The label a case's outcomes carry (None: in domain). STATIC: a label fixed before the run (another
+    family's screen); CODE_LOAD: screen (iv)'s realized code load, else None; REALIZED_CONDITIONS: the
+    reasons of the conditions this run realized (label_realize.Session.finish). An unrealized condition
+    never labels (review 45 R1). Review 47 R-D: a code load first, as it explains a divergence."""
+    if static:
+        return static
+    return code_load or (realized_conditions[0] if realized_conditions else None)
+
+
 def mismatch_fails(code, reason, receipt, index, realized=None):
     """Whether verify.py's comparison result CODE (0 equal, 22 behaviour mismatch, other: infrastructure)
     on case INDEX fails the body. A behaviour mismatch is excused, moved from the receipt's
     case/diagnostic into `beyond_domain_mismatches`, only when REALIZED holds the reason of screen (iv)'s
     code load realized on this case's retail run (image_load.py). A static label (REASON) excuses nothing
-    (review 45), and neither does a realized stub/global/argument condition (review 47: those over-realize
-    until R-A/R-B/R-C land; they still label the case, so its outcomes do not count)."""
+    (review 45), and neither does a realized stub/global/argument condition: it labels the case, so its
+    outcomes do not count, but tying an excuse to the divergence (review 47 R-C) is a later batch."""
     if code == BEHAVIOUR and realized:
         receipt.setdefault("beyond_domain_mismatches", []).append(
             {"case": index, "reason": realized, "label": reason, "diagnostic": receipt.pop("diagnostic", None)})

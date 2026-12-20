@@ -259,6 +259,10 @@ def scan_feed_serve(machine, callback, arena, cpu, a0, a1, a2):
 VOTE_FEED_TARGETS = frozenset({"esp_mesh_parent_select"})
 VOTE_FEED_OFF = 0x2c80  # bufs[3]: esp_mesh_parent_select ignores a2/a3 (retail never reads them)
 VOTE_FEED_MAGIC = 0x45544f56  # "VOTE"
+# Finders whose retail result is a 0/1 flag, not a node (review 47 R-G): esp_mesh_ap_list_find_expire
+# returns 0 at +0x4, +0x40 and +0x4c and 1 at +0x50 (libmesh mesh_common.o). The generic `*_find_*` model
+# below returns a node pointer, which the screen-(i) set {0, 1} then counts as out of domain.
+ZERO_ONE_FINDERS = ("esp_mesh_ap_list_find_expire",)
 VOTE_FEED_CALLEES = {"mesh_find_root_competitor": (3, 4), "mesh_process_root_candidate": (1, 2)}
 
 
@@ -561,6 +565,10 @@ def _observe(machine, callback, arena, cpu, rv_mod):
         return
     if callback == "mesh_get_sub_ie" and machine.name == "_mesh_set_flag_roots_found":
         cpu.reg_write(rv.UC_RISCV_REG_A0, arena + 0x2f80)
+        return
+    if callback in ZERO_ONE_FINDERS:
+        # review 47 R-G: retail returns only 0 or 1 (ZERO_ONE_FINDERS), never a node pointer
+        cpu.reg_write(rv.UC_RISCV_REG_A0, 1 if _u32(cpu, RET_MAP[callback]) else 0)
         return
     if (callback in ("esp_mesh_ap_list_find", "esp_mesh_ap_list_find_expire",
                      "esp_mesh_ap_list_find_invalid", "esp_mesh_create_context", "esp_mesh_get_storage",

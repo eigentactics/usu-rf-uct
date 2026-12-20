@@ -49,7 +49,9 @@ tier2() {
     step 2 "C3 rebinds: RV32 objects unchanged by each rebound edit"; $PY -B tools/c3_published_rebinds.py verify-objects
     step 2 "S3 port-glue signatures from the pinned archives"; tools/check-s3-glue.sh
     step 2 "case pools reproducible: pinned samples regenerate byte-identical"; tools/check-case-pools.sh
-    step 2 "unit tests with the SDK";      $PY -B -m unittest discover -s tools
+    # C3_CHECK_TIER=2 marks tests that need tier 2's build products (the C3 diagnostic ELF): gated on it,
+    # not on IDF_PATH, so tier 1 run with ESP-IDF sourced (check.sh 1 2) skips them, and here they fail loudly.
+    step 2 "unit tests with the SDK";      C3_CHECK_TIER=2 $PY -B -m unittest discover -s tools
 }
 
 tier3() {

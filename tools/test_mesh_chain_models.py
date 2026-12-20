@@ -657,6 +657,33 @@ def f_alloc_fail_scope(mc):
     return bool(ok)
 
 
+def f_run_bounded(mc):
+    # review 48 follow-up: a schedule that never settles (mutant M6 re-posted a retried item forever and hung
+    # the Smoke run) ends with 'budget' after MAX_SWITCHES scheduler steps instead of looping
+    t = types.SimpleNamespace(retry=(5, 1, b""), context=None)
+    calls = []
+
+    def retry(task):
+        calls.append(1)
+        if len(calls) > 5 * mc.MAX_SWITCHES:
+            raise RuntimeError("unbounded")
+        return False                                   # blocked again: the loop picks it again
+    c = types.SimpleNamespace(sched=types.SimpleNamespace(pick=lambda: t), caller=None, app_returned=False,
+                              event_task=None, _retry_post=retry)
+    import sys
+    stand_in = {"unicorn": types.SimpleNamespace(UcError=Exception),
+                "unicorn.riscv_const": types.SimpleNamespace(UC_RISCV_REG_A0=0, UC_RISCV_REG_PC=0)}
+    saved = {k: sys.modules.get(k) for k in stand_in}
+    try:
+        for k, v in stand_in.items():
+            sys.modules.setdefault(k, v)                 # tier 1 has no unicorn; run() only imports names
+        return mc.Chain.run(c) == "budget" and len(calls) == mc.MAX_SWITCHES
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                sys.modules.pop(k, None)
+
+
 def f_scan_start_guards(mc):
     # review 42 S2: a start while a scan is active is not modelled; S1: max_scan_ap_num (+41) != 0 evicts in
     # retail (scan_add_ssid +0x190..0x1d2) and is not modelled
@@ -797,6 +824,7 @@ MUTANTS = [
     ("loop_yields_without_handlers", "                if self._loop_yields(t):\n                    return \"yield\"", "                if False:\n                    return \"yield\""),
     ("chm_channels", "lambda h, a: 1 if 1 <= a[0] <= 14 else 0", "lambda h, a: 1 if 1 <= a[0] <= 13 else 0"),
     ("alloc_fail_scope", "    if data and size and chain.alloc_fail:\n        return chain.set_a0(ESP_ERR_NO_MEM)", "    if False:\n        return chain.set_a0(ESP_ERR_NO_MEM)"),
+    ("run_bounded", "        for _ in range(MAX_SWITCHES):\n            t = self.sched.pick()", "        while True:\n            t = self.sched.pick()"),
     ("post_preempts_poster", "            if chain.sched.preempts(ev, chain.running):\n                return chain._yield_to(0)", "            if False:\n                return chain._yield_to(0)"),
     ("override_ssid", "    return n, bytes(read(ie + 9, n))", "    return n, bytes(read(ie + 8, n))"),
     ("event_invalid_arg", "        return ESP_ERR_INVALID_ARG                  # esp_event.c 862-866", "        pass                                        # esp_event.c 862-866"),

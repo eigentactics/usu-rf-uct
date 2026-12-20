@@ -931,7 +931,13 @@ class Machine(shared.Machine):
                           end=shared.ARENA + shared.ARENA_BYTES - 1)
         self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=self.entry, end=self.entry + self.size - 1)
         self._log_targets = {module.ADDR_MAP[c] for c in label_realize.LOG_CALLEES if c in module.ADDR_MAP}
+        # review 47 R-B: the registers each callee reads (mesh_live_args.json) and the body's returned ones
+        live = json.loads((HERE / "mesh_live_args.json").read_text())
+        self._arity = {address: tuple(10 + k for k in live[cb]) for cb, address in module.ADDR_MAP.items() if cb in live}
+        self._callee_names = {address: cb for cb, address in module.ADDR_MAP.items()}
+        self._returns = label_realize.returns_of(TARGETS[name][1])
         self._lr = label_realize
+        self._session = None
 
     def conditions_begin(self, memory):
         """Start a case: its attached conditions (domain_label.conditions_of) become the ones to realize."""
@@ -939,57 +945,38 @@ class Machine(shared.Machine):
             return
         conds = domain_label.conditions_of(memory)
         self._conds = conds
-        self._realized = {}
-        flagged = sorted({k for c in conds if c["kind"] == "arg" for w in c["wrong"] for k in w})
-        self._realizer = (self._lr.Realizer(flagged, (shared.STACK, shared.STACK + 0x4000), self._log_targets,
-                                            (self.entry, self.entry + self.size)) if flagged else None)
+        self._session = (self._lr.Session(conds, (shared.STACK, shared.STACK + 0x4000), self._log_targets,
+                                          (self.entry, self.entry + self.size), self._arity, self._returns,
+                                          self._lr.WIDE_STUBS) if conds else None)
 
     def conditions_end(self):
-        """(the realized labels' reasons in condition order, the unrealized conditions' descriptions)."""
-        if not getattr(self, "_conds", None):
-            self._conds = None
-            return [], []
-        for i, c in enumerate(self._conds):
-            if c["kind"] == "arg" and self._realizer is not None and self._lr.arg_realized(c, self._realizer.used):
-                regs = sorted({k for w in c["wrong"] for k in w if k in self._realizer.used})
-                self._realized[i] = ("arguments " + ", ".join(f"a{k - 10} = {c['values'][str(k)]:#x}" for k in regs)
-                                     + ": no real call site passes them, and the body uses them")
-        reasons = [self._realized[i] for i in sorted(self._realized)]
-        unrealized = []
-        for i, c in enumerate(self._conds):
-            if i in self._realized:
-                continue
-            if c["kind"] == "stub":
-                unrealized.append(f"stub {c['cb']}")
-            elif c["kind"] == "global":
-                unrealized.append(f"global {c['name']}+{c['off']}")
-            else:
-                unrealized.append("arguments " + "/".join(",".join(f"a{k - 10}" for k in w) for w in c["wrong"]))
-        self._conds = None
-        return reasons, unrealized
+        """(the realized labels' reasons in condition order, the unrealized conditions' descriptions, the
+        realization's counts: label_realize.Session.stats, with the unknown callees named)."""
+        session, self._session, self._conds = getattr(self, "_session", None), None, None
+        if session is None:
+            return [], [], None
+        reasons, unrealized = session.finish()
+        stats = session.stats()
+        stats["unknown_callee_names"] = sorted({self._callee_names.get(a, f"{a:#x}")
+                                                for a in session.realizer.unknown_targets})
+        return reasons, unrealized, stats
 
+    # The hooks below only read the machine and report to the Session (label_realize.py), which decides.
     def _cond_stub(self, cb, cpu, address, size, user_data):
-        if not self._conds:
-            return
-        a0 = cpu.reg_read(shared.rv.UC_RISCV_REG_A0)
-        for i, c in enumerate(self._conds):
-            if c["kind"] == "stub" and c["cb"] == cb and i not in self._realized and self._lr.stub_realized(c, a0):
-                self._realized[i] = f"{cb} returned {a0:#x}, not one the callee returns"
+        if self._session is not None:
+            self._session.on_stub(cb, cpu.reg_read(shared.rv.UC_RISCV_REG_A0), cpu.reg_read(shared.rv.UC_RISCV_REG_RA))
 
     def _cond_read(self, cpu, access, address, size, value, user_data):
-        if not self._conds:
-            return
-        off = address - shared.ARENA
-        for i, c in enumerate(self._conds):
-            if c["kind"] == "global" and i not in self._realized and off < c["at"] + c["width"] and off + size > c["at"]:
-                v = int.from_bytes(bytes(cpu.mem_read(shared.ARENA + c["at"], c["width"])), "little")
-                if self._lr.global_realized(c, v):
-                    self._realized[i] = f"global {c['name']}+{c['off']} = {v:#x} read: no in-domain writer stores it"
+        if self._session is not None:
+            pc = cpu.reg_read(shared.rv.UC_RISCV_REG_PC)
+            self._session.on_read(address - shared.ARENA, size,
+                                  lambda at, w: int.from_bytes(bytes(cpu.mem_read(shared.ARENA + at, w)), "little"),
+                                  pc, bytes(cpu.mem_read(pc, 4)))
 
     def _cond_step(self, cpu, address, size, user_data):
-        if self._conds and self._realizer is not None:
-            self._realizer.step(address, bytes(cpu.mem_read(address, 4)),
-                                lambda n: cpu.reg_read(shared.rv.UC_RISCV_REG_X0 + n))
+        if self._session is not None:
+            self._session.step(address, bytes(cpu.mem_read(address, 4)),
+                               lambda n: cpu.reg_read(shared.rv.UC_RISCV_REG_X0 + n))
 
     def record_mmio_load(self, cpu, access, address, size, value, user_data):
         if any(lo <= address <= hi for lo, hi in self._mmio_exempt):
@@ -6077,16 +6064,26 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         expected = retail.run(args, memory, index)
         # Labels realized on this run (review 45 R1): screens (i)-(iii)'s conditions, then screen (iv)'s
         # code load. Only these excuse a mismatch; a static label (other families) still labels.
-        cond_reasons, cond_unrealized = retail.conditions_end()
+        cond_reasons, cond_unrealized, cond_stats = retail.conditions_end()
         if cond_unrealized:
             receipt.setdefault("unrealized_conditions", []).append({"case": index, "conditions": cond_unrealized})
-        # Review 47: stub/global/argument realization over-realizes (a delivered value the body discards,
-        # an argument still live at a call or return), so until R-A/R-B/R-C land it only labels the case
-        # (its outcomes do not count) and excuses nothing. Only screen (iv)'s code load, realized by
-        # construction, excuses a mismatch (domain_label.mismatch_fails).
+        if cond_stats is not None:
+            # review 47 R-B (coordinator): how often a callee with no live-argument record counts as a0..a7
+            tally = receipt.setdefault("realization", {"cases": 0, "unknown_callee_calls": 0, "unknown_callees": [],
+                                                       "stack_aggregates": 0, "realized_outside_body": 0})
+            tally["cases"] += 1
+            for k in ("unknown_callee_calls", "stack_aggregates", "realized_outside_body"):
+                tally[k] += cond_stats[k]
+            tally["unknown_callees"] = sorted(set(tally["unknown_callees"]) | set(cond_stats["unknown_callee_names"]))
+        if getattr(memory, "domain_twin", False) and cond_reasons:
+            # review 47 R-E: a twin is in domain by construction; one that realizes a condition is recorded
+            receipt.setdefault("twins_realized", []).append({"case": index, "reasons": cond_reasons})
+        # Review 47: a stub/global/argument realization labels the case (its outcomes do not count) only
+        # when the body uses the value (R-A/R-B), and it excuses nothing: tying an excuse to the divergence
+        # (R-C) is a later, separately reviewed batch (coordinator, option 1). Only screen (iv)'s code load,
+        # realized by construction, excuses a mismatch (domain_label.mismatch_fails).
         realized = retail.image_loads.reason if retail.image_loads is not None else None
-        if not beyond:
-            beyond = (cond_reasons[0] if cond_reasons else None) or realized
+        beyond = domain_label.case_label(beyond, realized, cond_reasons)
         if CASE_EDGES is not None:
             own = retail.edges
             for pc, targets in own.items():

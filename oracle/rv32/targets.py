@@ -1089,7 +1089,11 @@ def _w5x_stub_domain(name, arena, family):
             twin = CaseMemory(bytes(mem))
             keep = {k: v for k, v in getattr(memory, "__dict__", {}).items() if not (bad and k == "ret_by_cb")}
             twin.__dict__.update(keep)
-            twins.append((afix[2] if afix else args, twin))
+            twin.domain_twin = True
+            targs = afix[2] if afix else args
+            # review 47 R-E: a twin carries its own conditions too, so a twin that realizes one is labelled
+            # (and recorded: verify.py twins_realized) rather than assumed in domain
+            twins.append((targs, domain_label.conditional(twin, conditions(targs, twin))))
         return args, domain_label.conditional(memory, conditions(args, memory))
     label.twins = twins
     return label

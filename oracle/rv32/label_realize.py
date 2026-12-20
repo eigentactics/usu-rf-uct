@@ -8,21 +8,36 @@ passes. Now they attach *conditions* to the case, and the retail run decides whi
 realized condition labels the case (domain_label.py), and only a realized label excuses a mismatch.
 
 Conditions (dicts, `domain_label.conditions_of(memory)`):
-- {"kind": "stub", "cb", "real"}: realized when the stub is called and the a0 it delivers at its `ret`
-  (after RET_MAP, ret_by_cb scripts and feeds: review 45 R4) is not in `real`;
-- {"kind": "global", "name", "off", "at", "width", "values"}: realized when retail loads from the field
-  (arena offset `at`, `width` bytes) and the field's value then is not in `values`;
+- {"kind": "stub", "cb", "real"}: the stub delivers an a0 (after RET_MAP, ret_by_cb scripts and feeds:
+  review 45 R4) not in `real`, and the body uses it (review 47 R-A: a delivered value the body discards
+  realizes nothing). The delivered a0 (and a1, for a 64-bit result) is tagged and tracked like an argument.
+  A stub called from outside the body (by another function the body called) cannot be tracked: it
+  realizes on delivery, as before;
+- {"kind": "global", "name", "off", "at", "width", "values"}: a body load from the field (arena offset
+  `at`, `width` bytes, any overlap) while its value is not in `values`, and the body uses the loaded
+  register (R-A; a log-only use is not a use). A load outside the body realizes on the load, as before;
 - {"kind": "arg", "wrong": [[reg, ...], ...]}: one list per real call site of the registers in which the
   case differs from that site. Realized when, for every site, the body uses one of those registers'
-  incoming values. A use is any instruction that consumes the value other than a copy, a spill to the
-  stack or a reload, or an argument to a log call (wifi_log, mesh_printf, the _log_write slot: review 45
-  R5): a branch, an address, arithmetic, a store outside the stack, an argument to any other callee, or
-  the return value. Values are tracked by register provenance (copies, stack spills and reloads keep
-  it; any other write ends it), not by value equality.
+  incoming values.
+
+A use is any instruction that consumes the value other than a copy, a spill to the stack or a reload, or
+an argument to a log call (wifi_log, mesh_printf, the _log_write slot: review 45 R5): a branch, an address,
+arithmetic, a store outside the stack, an argument the callee reads, or the return value. Review 47 R-B:
+at a call, only the callee's live argument registers are uses (mesh_live_args.json; a callee with no
+record counts as reading a0..a7, and such calls are counted); at a return, a0 only for a non-void body
+and a1 only for a 64-bit one. R-F: a callee passed a stack address uses every tracked stack byte at or
+above it (an aggregate the callee may read). Values are tracked by register provenance (copies, stack
+spills and reloads keep it, byte by byte, so a partial reload keeps the bytes it covers; any other write
+ends it), not by value equality.
 
 The decoder covers RV32IMC, the libmesh retail encoding.
 """
 LOG_CALLEES = ("wifi_log", "mesh_printf", "osi_slot_332")
+ARG_REGS = tuple(range(10, 18))
+# libmesh's fixture callees with a 64-bit result (a0:a1): the two hiword.py leaves to wave50/51
+WIDE_STUBS = ("hal_get_tsf_time", "__extendsfdf2")
+LOAD_WIDTH = {0: 1, 1: 2, 2: 4, 4: 1, 5: 2}
+STORE_WIDTH = {0: 1, 1: 2, 2: 4}
 RA, SP = 1, 2
 CALLER_SAVED = (1, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 28, 29, 30, 31)
 
@@ -33,7 +48,7 @@ def _sext(v, bits):
 
 def decode(insn):
     """INSN: the first 4 bytes at pc. Returns (size, kind, rd, srcs, extra):
-    kind is copy | load | store | branch | call | jump | other; for load/store, extra = (base, imm) and
+    kind is copy | load | store | branch | call | jump | other; for load/store, extra = (base, imm, width) and
     srcs = [base] (load) or [base, value] (store); for call/jump, extra = (target register or None, imm)
     with rd the link register (0 for a plain jump)."""
     half = int.from_bytes(insn[:2], "little")
@@ -42,9 +57,9 @@ def decode(insn):
     w = int.from_bytes(insn[:4], "little")
     op, rd, f3, rs1, rs2 = w & 0x7F, (w >> 7) & 31, (w >> 12) & 7, (w >> 15) & 31, (w >> 20) & 31
     if op == 0x03:
-        return 4, "load", rd, [rs1], (rs1, _sext(w >> 20, 12))
+        return 4, "load", rd, [rs1], (rs1, _sext(w >> 20, 12), LOAD_WIDTH.get(f3, 4))
     if op == 0x23:
-        return 4, "store", 0, [rs1, rs2], (rs1, _sext(((w >> 25) << 5) | ((w >> 7) & 31), 12))
+        return 4, "store", 0, [rs1, rs2], (rs1, _sext(((w >> 25) << 5) | ((w >> 7) & 31), 12), STORE_WIDTH.get(f3, 4))
     if op == 0x63:
         return 4, "branch", 0, [rs1, rs2], None
     if op == 0x13:
@@ -72,10 +87,10 @@ def _decode16(h):
             return "other", rdp, [SP], None                                   # c.addi4spn
         if f3 == 0b010:
             off = (((h >> 10) & 7) << 3) | (((h >> 6) & 1) << 2) | (((h >> 5) & 1) << 6)
-            return "load", rdp, [rs1p], (rs1p, off)                           # c.lw
+            return "load", rdp, [rs1p], (rs1p, off, 4)                        # c.lw
         if f3 == 0b110:
             off = (((h >> 10) & 7) << 3) | (((h >> 6) & 1) << 2) | (((h >> 5) & 1) << 6)
-            return "store", 0, [rs1p, rs2p], (rs1p, off)                      # c.sw
+            return "store", 0, [rs1p, rs2p], (rs1p, off, 4)                   # c.sw
         return "other", 0, [], None
     if q == 1:
         if f3 == 0b000:                                                       # c.addi / c.nop
@@ -99,7 +114,7 @@ def _decode16(h):
         return "other", r, [r], None                                          # c.slli
     if f3 == 0b010:
         off = (((h >> 12) & 1) << 5) | (((h >> 4) & 7) << 2) | (((h >> 2) & 3) << 6)
-        return "load", r, [SP], (SP, off)                                     # c.lwsp
+        return "load", r, [SP], (SP, off, 4)                                  # c.lwsp
     if f3 == 0b100:
         if not (h >> 12) & 1:
             if r2 == 0:
@@ -112,18 +127,27 @@ def _decode16(h):
         return "other", r, [r, r2], None                                      # c.add
     if f3 == 0b110:
         off = (((h >> 9) & 15) << 2) | (((h >> 7) & 3) << 6)
-        return "store", 0, [SP, r2], (SP, off)                                # c.swsp
+        return "store", 0, [SP, r2], (SP, off, 4)                             # c.swsp
     return "other", 0, [], None
 
 
 class Realizer:
-    """Argument-condition tracking for one run. `origins`: register -> set of flagged argument registers
-    whose incoming value it holds; `slots`: stack address -> the same, for spilled values."""
+    """Use tracking for one run. `origins`: register -> set of tags whose value it holds (an argument
+    register number for an incoming argument, or a condition's tag for a stub result or a global load);
+    `slots`: stack byte address -> the same, for spilled values. ARITY: callee address -> its live argument
+    registers (None: every callee reads a0..a7); RETURNS: the registers the body returns."""
 
-    def __init__(self, flagged, stack, log_targets, body):
+    def __init__(self, flagged, stack, log_targets, body, arity=None, returns=(10, 11)):
         self.origins = {r: {r} for r in flagged}
         self.slots, self.used = {}, set()
         self.stack, self.log_targets, self.body = stack, set(log_targets), body
+        self.arity, self.returns = arity, tuple(returns)
+        self.unknown_calls, self.unknown_targets, self.aggregates = 0, set(), 0
+
+    def tag(self, reg, t):
+        """REG also holds the value tagged T (a stub's delivered result, a loaded global)."""
+        if reg:
+            self.origins.setdefault(reg, set()).add(t)
 
     def _of(self, regs):
         out = set()
@@ -138,6 +162,33 @@ class Realizer:
             else:
                 self.origins.pop(rd, None)
 
+    def _in_stack(self, addr):
+        return self.stack[0] <= addr < self.stack[1]
+
+    def _call(self, target, reg):
+        """A call or tail call to TARGET outside the body: the registers the callee reads are uses."""
+        if target in self.log_targets:
+            return
+        if self.arity is None:
+            live = ARG_REGS
+        elif target in self.arity:
+            live = self.arity[target]
+        else:
+            live = ARG_REGS
+            self.unknown_calls += 1
+            self.unknown_targets.add(target)
+        self.used |= self._of(live)
+        for r in live:                                                        # R-F: a stack aggregate
+            a = reg(r) & 0xFFFFFFFF
+            if self._in_stack(a):
+                seen = set()
+                for b, o in self.slots.items():
+                    if b >= a:
+                        seen |= o
+                if seen:
+                    self.aggregates += 1
+                    self.used |= seen
+
     def step(self, pc, insn, reg):
         """Account one instruction at PC; REG(n) reads x<n> before it executes."""
         if not self.origins and not self.slots:
@@ -146,20 +197,25 @@ class Realizer:
         if kind == "copy":
             self._set(rd, self._of(srcs))
         elif kind == "load":
-            base, imm = extra
+            base, imm, width = extra
             self.used |= self._of([base])
             addr = (reg(base) + imm) & 0xFFFFFFFF
-            self._set(rd, self.slots.get(addr, set()) if self.stack[0] <= addr < self.stack[1] else set())
+            o = set()
+            if self._in_stack(addr):
+                for b in range(addr, addr + width):
+                    o |= self.slots.get(b, set())
+            self._set(rd, o)
         elif kind == "store":
             base, value = srcs
             self.used |= self._of([base])
             addr = (reg(base) + extra[1]) & 0xFFFFFFFF
-            if self.stack[0] <= addr < self.stack[1]:
+            if self._in_stack(addr):
                 o = self._of([value])
-                if o:
-                    self.slots[addr] = o
-                else:
-                    self.slots.pop(addr, None)
+                for b in range(addr, addr + extra[2]):
+                    if o:
+                        self.slots[b] = o
+                    else:
+                        self.slots.pop(b, None)
             else:
                 self.used |= self._of([value])
         elif kind in ("call", "jump"):
@@ -170,19 +226,28 @@ class Realizer:
                 target = (pc + imm) & 0xFFFFFFFF
             if treg is not None:
                 self.used |= self._of([treg])                                 # an indirect target
-            if kind == "jump" and treg == RA:                                 # return: a0/a1 leave the body
-                self.used |= self._of([10, 11])
+            if kind == "jump" and treg == RA:                                 # return: the returned registers
+                self.used |= self._of(self.returns)
                 return
             if kind == "jump" and self.body[0] <= target < self.body[1]:
                 return                                                        # a jump within the body
-            if target not in self.log_targets:
-                self.used |= self._of(range(10, 18))
+            self._call(target, reg)
             if kind == "call":
                 for r in CALLER_SAVED:
                     self.origins.pop(r, None)
         else:
             self.used |= self._of(srcs)
             self._set(rd, set())
+
+
+def returns_of(rtype):
+    """The registers a body of return type RTYPE (catalog TARGETS[name][1]) returns."""
+    t = " ".join(rtype.replace("const", " ").split())
+    if t == "void":
+        return ()
+    if t in ("int64_t", "uint64_t", "long long", "unsigned long long", "long long int", "double", "s64", "u64"):
+        return (10, 11)
+    return (10,)
 
 
 def arg_realized(condition, used):
@@ -192,8 +257,91 @@ def arg_realized(condition, used):
 
 
 def stub_realized(condition, a0):
+    """The delivered value is out of the callee's set (realized once the body uses it: tag_of)."""
     return (a0 & 0xFFFFFFFF) not in set(condition["real"])
+
+
+def tag_of(index):
+    """The Realizer tag of condition INDEX (a stub result or a global load)."""
+    return ("cond", index)
 
 
 def global_realized(condition, value):
     return value not in set(condition["values"])
+
+
+def overlaps(off, size, condition):
+    """A load of SIZE bytes at arena offset OFF touches the global condition's field (any overlap)."""
+    return off < condition["at"] + condition["width"] and off + size > condition["at"]
+
+
+class Session:
+    """One retail run's conditions (domain_label.conditions_of). The machine's hooks report to it: on_stub
+    when a stub has delivered its result, on_read for an arena load, step for every body instruction.
+    finish() decides which conditions were realized (review 47 R-A/R-B)."""
+
+    def __init__(self, conds, stack, log_targets, body, arity=None, returns=(10, 11), wide_stubs=()):
+        self.conds, self.body, self.wide = list(conds), body, set(wide_stubs)
+        flagged = sorted({k for c in self.conds if c["kind"] == "arg" for w in c["wrong"] for k in w})
+        self.realizer = Realizer(flagged, stack, log_targets, body, arity, returns)
+        self.reasons, self.direct, self.outside = {}, set(), 0
+
+    def _in_body(self, pc):
+        return self.body[0] <= pc < self.body[1]
+
+    def on_stub(self, cb, a0, ra):
+        """Stub CB has delivered A0 and will return to RA."""
+        for i, c in enumerate(self.conds):
+            if c["kind"] == "stub" and c["cb"] == cb and stub_realized(c, a0):
+                self.reasons.setdefault(i, f"{cb} returned {a0 & 0xFFFFFFFF:#x}, not one the callee returns")
+                if self._in_body(ra):
+                    self.realizer.tag(10, tag_of(i))
+                    if cb in self.wide:
+                        self.realizer.tag(11, tag_of(i))
+                else:
+                    self.direct.add(i)
+                    self.outside += 1
+
+    def on_read(self, off, size, field, pc, insn):
+        """A load of SIZE bytes at arena offset OFF by the instruction INSN at PC; FIELD(at, width) reads a
+        field's current value."""
+        for i, c in enumerate(self.conds):
+            if c["kind"] == "global" and overlaps(off, size, c):
+                v = field(c["at"], c["width"])
+                if not global_realized(c, v):
+                    continue
+                self.reasons.setdefault(i, f"global {c['name']}+{c['off']} = {v:#x} read: no in-domain writer stores it")
+                if self._in_body(pc):
+                    self.realizer.tag(decode(insn)[2], tag_of(i))
+                else:
+                    self.direct.add(i)
+                    self.outside += 1
+
+    def step(self, pc, insn, reg):
+        self.realizer.step(pc, insn, reg)
+
+    def finish(self):
+        """(the realized labels' reasons in condition order, the unrealized conditions' descriptions)."""
+        used = self.realizer.used
+        reasons, unrealized = [], []
+        for i, c in enumerate(self.conds):
+            if c["kind"] == "arg":
+                if arg_realized(c, used):
+                    regs = sorted({k for w in c["wrong"] for k in w if k in used})
+                    reasons.append("arguments " + ", ".join(f"a{k - 10} = {c['values'][str(k)]:#x}" for k in regs)
+                                   + ": no real call site passes them, and the body uses them")
+                else:
+                    unrealized.append("arguments " + "/".join(",".join(f"a{k - 10}" for k in w) for w in c["wrong"]))
+            elif i in self.reasons and (i in self.direct or tag_of(i) in used):
+                reasons.append(self.reasons[i])
+            elif c["kind"] == "stub":
+                unrealized.append(f"stub {c['cb']}")
+            else:
+                unrealized.append(f"global {c['name']}+{c['off']}")
+        return reasons, unrealized
+
+    def stats(self):
+        r = self.realizer
+        return {"unknown_callee_calls": r.unknown_calls, "unknown_callees": len(r.unknown_targets),
+                "stack_aggregates": r.aggregates, "realized_outside_body": self.outside}
+
