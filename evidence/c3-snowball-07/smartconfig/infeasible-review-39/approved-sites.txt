@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# review 39, libsmartconfig.a ed4b637c, sc_esptouch_v2.o .text.sc_recv_completed
+0x92	beqz a0,.L318	taken arm infeasible (decode failure)	APPROVED	task premise (rx cb on ppTask; ipc -> ppTask), Wi-Fi task==ppTask traced
+0x472	bgeu a6,a4,.L118	taken arm infeasible	APPROVED	value argument, no domain premise
+0x9b8	bgeu a6,a4,.L138	taken arm infeasible	APPROVED	value argument, no domain premise

@@ -193,6 +193,11 @@ FAULT_TARGETS = frozenset({
     # sc_chains captures with fault_at.
     "KISS_Find_channel_direct",
     "sc_channel_timer_cb_local",
+    # An application log hook (osi _log_write, enabled by SnifGlob+24) that stops smartconfig inside
+    # sc_recv_callback_broadcast's region frees the decode table and leaves g_config_data NULL; the
+    # region then loads through it (review 33: that path stays outside PROOF-broadcast-slot-flag.md's
+    # basis). Cases: stored sc_chains captures with log_hook and fault_at (coordinator 2026-12-19).
+    "sc_recv_callback_broadcast",
 })
 FAULT_REGION = 0x10000
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
@@ -1465,6 +1470,12 @@ class Machine(shared.Machine):
             self._w49_alloc_fail = wave49_callbacks.alloc_fail_snapshot(bytes(args[1][:shared.ARENA_BYTES]))
             self._w49_mode = wave49_callbacks.mode_snapshot(bytes(args[1][:shared.ARENA_BYTES]))
             self._w49_alloc_n = 0
+            # Opt-in re-entrant log hook (wave49_callbacks.LOG_HOOK_TARGETS): per run.
+            for h in getattr(self, "_w49_uaf_hooks", ()):
+                self.cpu.hook_del(h)
+            self._w49_uaf_hooks, self._w49_uaf, self._w49_log_n = [], None, 0
+            self._w49_hook = (getattr(args[1], "log_hook", None)
+                              if self.name in wave49_callbacks.LOG_HOOK_TARGETS else None)
         if TARGETS[self.name][3] == "wave47":
             # The opt-in model triggers are read from the case's memory once, before the
             # run, so code under test cannot change its own stubs' behaviour.
@@ -1494,7 +1505,16 @@ class Machine(shared.Machine):
                 raise
             calls = calls + self._rom.observe()
         else:
-            value, arena, calls = super().run(*args)
+            try:
+                value, arena, calls = super().run(*args)
+            except Exception:
+                if getattr(self, "_w49_uaf", None) is None:
+                    raise
+                value = arena = calls = None   # the run was stopped at the use after free
+        if getattr(self, "_w49_uaf", None) is not None:
+            # A recorded log-hook transition freed this block; the body touched it afterwards.
+            address, pc, kind = self._w49_uaf
+            raise ValueError(f"use after free: {kind} of {address:#x} at pc {pc:#x} (wave49 log hook)")
         if self.hiword is not None and self.hiword.active:
             self.hiword.finish()  # high-word pass: Skip if a pair call was not answered by it
         if self.gret is not None and self.gret.active:
@@ -6402,10 +6422,10 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x3da, 0x3f8, 0x404, 0x40c proven infeasible, review 29 (the band-mode word is
         # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
         # (PROOF-band-mode-2.md). 0x228: held (private); see coordinator.
-        "sc_recv_completed": {0x92, 0xd4, 0xda, 0x158, 0x15e, 0x1b4, 0x1bc, 0x2e8, 0x2ee, 0x350, 0x356, 0x3da, 0x3f8, 0x404, 0x40c, 0x472, 0x488, 0x490, 0x4d4, 0x4da, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x764, 0x76a, 0x810, 0x816, 0x8e8, 0x8ee, 0x956, 0x95c, 0x9b8, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 43 one-way: 40 approved (infeasible_sites.json); 0x472, 0x9b8 pending review (PROOF-sc_recv_completed-header-paths.md); 0x92 held (see coordinator)
-        # libsmartconfig: 0x69a not counted. Review 33 approved PROOF-broadcast-slot-flag.md only
-        # conditionally: the NULL-g_config_data path (re-entrant log hook) faults first, and no fixture
-        # models the hook.
+        "sc_recv_completed": {0x92, 0xd4, 0xda, 0x158, 0x15e, 0x1b4, 0x1bc, 0x2e8, 0x2ee, 0x350, 0x356, 0x3da, 0x3f8, 0x404, 0x40c, 0x472, 0x488, 0x490, 0x4d4, 0x4da, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x764, 0x76a, 0x810, 0x816, 0x8e8, 0x8ee, 0x956, 0x95c, 0x9b8, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 43 one-way, all approved (infeasible_sites.json; 0x92, 0x472, 0x9b8 in review 39)
+        # libsmartconfig: 0x69a, review 33 (conditional on the NULL-g_config_data path staying outside
+        # the proof basis): the re-entrant log-hook fixture grades that path as FAULT_TARGETS fault
+        # outcomes (wave49_callbacks.LOG_HOOK_TARGETS; evidence/c3-snowball-07/smartconfig/log-hook/).
         "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x410, 0x416, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
         # TOUCH_Find_sync_ht20_end.constprop.0: the 14 remaining edges are the seven
         # g_osi_funcs_p == NULL tests (0x56, 0xb6, 0x242, 0x288, 0x2fa, 0x340, 0x3a0) and

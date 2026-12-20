@@ -128,6 +128,7 @@ HEAP_REGIONS = ((0x0e00, 0x1600), (0x1a00, BAND_OFF & ~0xf), (0x1bd0, 0x2000), (
 _HEAP = {}  # id(machine) -> cursor offset for the running step
 _IPC = {}   # id(machine) -> [(fn address, arg)] posted by the running step (esp_wifi_ipc_internal)
 _NAMES = {}  # id(machine) -> {address: function name} of the running image
+_HOOKS = {}  # id(machine) -> the running step's re-entrant log-hook state (Image.run, extras "log_hook")
 
 
 class Heap:
@@ -161,6 +162,8 @@ class Heap:
         n = self.blocks.pop(off, None)
         if n is None:
             return False
+        if getattr(self, "freed_log", None) is not None:
+            self.freed_log.append((off, off + n))
         self.free.append((off, n))
         self.free.sort()
         merged = []
@@ -184,6 +187,25 @@ def _install_heap():
     orig = W.observe
 
     def observe(machine, callback, arena, cpu, rvc):
+        hs = _HOOKS.get(id(machine))
+        if hs is not None and callback == "osi_slot_332" and hs["phase"] is None:
+            lo, size = hs["range"]
+            ra = cpu.reg_read(rvc.UC_RISCV_REG_RA)
+            if lo <= ra < lo + size:
+                hs["n"] += 1
+                if hs["n"] == hs["spec"]["ordinal"]:
+                    # The application's vprintf hook runs inside this _log_write on the Wi-Fi task and
+                    # calls esp_smartconfig_stop(): internal_stop -> esp_wifi_ipc_internal (sync) ->
+                    # ieee80211_ioctl inline -> esp_smartconfig_stop_local (reviews 28 and 33). The
+                    # internal_* wrappers only post the _local function, so the hook enters
+                    # stop_local directly, returning to this call's return address.
+                    orig(machine, callback, arena, cpu, rvc)
+                    hs.update(phase="stop", ret=ra, pre=bytes(cpu.mem_read(arena, ARENA_BYTES)),
+                              cap=hs["image"]._cur.get(hs["target"]))
+                    _HEAP[id(machine)].freed_log = []
+                    cpu.reg_write(rvc.UC_RISCV_REG_RA, ra)
+                    cpu.reg_write(rvc.UC_RISCV_REG_PC, hs["stop"])
+                    return
         if id(machine) in _HEAP and callback in ALLOC_SLOTS:
             a0, a1 = cpu.reg_read(rvc.UC_RISCV_REG_A0), cpu.reg_read(rvc.UC_RISCV_REG_A1)
             size = a0 * a1 if callback == "osi_slot_368" else a0
@@ -342,22 +364,87 @@ class Image:
             regs = [cpu.reg_read(rv.UC_RISCV_REG_A0 + i) for i in range(8)]
             self._cur[t] = len(self.captures)
             self.returns[len(self.captures)] = []
+            n = STACK_ARG_TARGETS.get(t)
+            stack = ({i: bytes(cpu.mem_read(r, n)) for i, r in enumerate(regs[:4]) if STACK[0] <= r < STACK[1]}
+                     if n else None)
             self.captures.append((t, bytes(cpu.mem_read(ARENA, ARENA_BYTES)), regs,
-                                  None, len(self.edges)))
+                                  stack, len(self.edges)))
         return hook
 
     def _callee_hook(self, name):
         """At an archive function's entry: if it was called from a target body (ra inside it),
         expect its return there (callee returns per capture, for the case's stub results)."""
         def hook(cpu, address, size, _):
+            hs = _HOOKS.get(id(self.m))
+            if hs is not None and hs["phase"] in ("stop", "start"):
+                return   # the app hook's transition, not a call the target makes
             ra = cpu.reg_read(rv.UC_RISCV_REG_RA)
             for t, (lo, n) in self.ranges.items():
                 if lo <= ra < lo + n and t in self._cur and t != name:
                     self._pending[ra] = (self._cur[t], name)
         return hook
 
+    def _hook_return(self, cpu, address):
+        """The log hook's transition returned to the _log_write call site: chain start_local, or
+        record the transition's effect and make the blocks it freed fail-closed."""
+        hs = _HOOKS[id(self.m)]
+        if hs["phase"] == "stop" and hs["spec"]["action"] == "stop+start":
+            # esp_smartconfig_start(config) from the same hook: the app's config at bufs[1], as the
+            # start step passes it (esp_smartconfig_start_local's argument).
+            cfg = bytes.fromhex(hs["spec"]["config"])
+            cpu.mem_write(ARENA + CONFIG, cfg)
+            cpu.reg_write(rv.UC_RISCV_REG_A0, ARENA + CONFIG)
+            cpu.reg_write(rv.UC_RISCV_REG_RA, address)
+            cpu.reg_write(rv.UC_RISCV_REG_PC, hs["start"])
+            hs["phase"] = "start"
+            return
+        heap = _HEAP[id(self.m)]
+        post = bytes(cpu.mem_read(ARENA, ARENA_BYTES))
+        writes, o = [], 0
+        pre = hs["pre"]
+        while o < len(post):
+            if post[o] != pre[o]:
+                e = o
+                while e < len(post) and post[e] != pre[e]:
+                    e += 1
+                writes.append([hex(o), post[o:e].hex()])
+                o = e
+            else:
+                o += 1
+        live = sorted((b, b + n) for b, n in heap.blocks.items())
+        freed = []
+        for lo, hi in sorted(heap.freed_log):
+            cur = lo
+            for b, e in live:
+                if e <= cur or b >= hi:
+                    continue
+                if b > cur:
+                    freed.append([cur, b])
+                cur = max(cur, e)
+            if cur < hi:
+                freed.append([cur, hi])
+        heap.freed_log = None
+        hs["phase"] = "done"
+        self.hook_records[hs["cap"]] = {"ordinal": hs["spec"]["ordinal"], "action": hs["spec"]["action"],
+                                        "config": hs["spec"].get("config"), "writes": writes, "freed": freed}
+
+        def uaf(uc_, access, addr, size, value, user_data):
+            if self._uaf is None:
+                self._uaf = (addr, uc_.reg_read(rv.UC_RISCV_REG_PC))
+            uc_.emu_stop()
+            return True
+
+        for lo, hi in freed:
+            self._uaf_hooks.append(cpu.hook_add(uc.UC_HOOK_MEM_READ | uc.UC_HOOK_MEM_WRITE, uaf,
+                                                begin=ARENA + lo, end=ARENA + hi - 1))
+
     def _trace_hook(self, t, lo):
         def hook(cpu, address, size, _):
+            hs = _HOOKS.get(id(self.m))
+            if hs is not None and hs["phase"] in ("stop", "start") and address == hs["ret"] and t == hs["target"]:
+                self._hook_return(cpu, address)
+                if hs["phase"] == "start":
+                    return
             if address in self._pending:
                 idx, callee = self._pending.pop(address)
                 self.returns[idx].append((callee, cpu.reg_read(rv.UC_RISCV_REG_A0)))
@@ -371,6 +458,21 @@ class Image:
         """Run one step; returns ((ret, arena, calls), heap cursor, [posted IPC entry names + args])."""
         self.captures, self.edges, self._prev = [], [], None
         self.returns, self._cur, self._pending = {}, {}, {}
+        self.hook_records, self._uaf = {}, None
+        for h in getattr(self, "_uaf_hooks", ()):
+            self.m.cpu.hook_del(h)
+        self._uaf_hooks = []
+        spec = (extras or {}).get("log_hook")
+        if spec:
+            # Re-entrant application log hook (C3 snowball 07, coordinator approval 2026-12-19): at
+            # the spec's n-th _log_write called from the target body, the app's hook stops (and
+            # restarts) smartconfig inline. Only for a target this image hooks.
+            if spec["target"] not in self.ranges:
+                raise ValueError(f"log hook for {spec['target']}, not a target of this image")
+            names = {n: a for a, n in self.addr_name.items()}
+            _HOOKS[id(self.m)] = {"spec": spec, "target": spec["target"], "range": self.ranges[spec["target"]],
+                                  "n": 0, "phase": None, "image": self,
+                                  "stop": names["esp_smartconfig_stop_local"], "start": names["esp_smartconfig_start_local"]}
         _HEAP[id(self.m)] = heap.copy()
         _HEAP[id(self.m)].now += gap_us
         # x_alloc_fail: bit n fails the step's n-th allocation (any ALLOC_SLOTS callee), in domain
@@ -382,6 +484,11 @@ class Image:
         _NAMES[id(self.m)] = self.addr_name
         try:
             result = self.m.run(tuple(args), memory, 0)
+            hs = _HOOKS.get(id(self.m))
+            if hs is not None and hs["phase"] not in (None, "done"):
+                raise ValueError("log hook: the transition did not return to its _log_write call")
+            if self._uaf is not None:
+                raise ValueError(f"use after free: {self._uaf[0]:#x} at pc {self._uaf[1]:#x} after the log hook")
             if getattr(self.m, "fault_at", None):
                 # An entry in verify.FAULT_TARGETS records a NULL-region access as a fault outcome
                 # and returns. In a chain it is still the step's (and the chain's) last event: raise
@@ -394,6 +501,7 @@ class Image:
             _HEAP.pop(id(self.m), None)
             _IPC.pop(id(self.m), None)
             _NAMES.pop(id(self.m), None)
+            _HOOKS.pop(id(self.m), None)
 
 
 def elf_symbols(path):
@@ -713,7 +821,10 @@ def apply_step(state, step):
 def step_json(step):
     entry, args, writes, results = step[:4]
     out = {"entry": entry, "args": [hex(a) for a in args],
-           "writes": [[hex(o), d.hex()] for o, d in writes], "results": {k: hex(v) for k, v in results.items()}}
+           "writes": [[hex(o), d.hex()] for o, d in writes],
+           "results": {k: hex(v) for k, v in results.items() if k != "log_hook"}}
+    if "log_hook" in results:
+        out["log_hook"] = results["log_hook"]   # the app's log hook for this step (check_results)
     if len(step) > 4:
         out["via"] = step[4]   # "ipc": posted by the previous step through esp_wifi_ipc_internal
     return out
@@ -721,7 +832,8 @@ def step_json(step):
 
 def step_from_json(j):
     step = (j["entry"], tuple(int(a, 16) for a in j["args"]),
-            [(int(o, 16), bytes.fromhex(d)) for o, d in j["writes"]], {k: int(v, 16) for k, v in j["results"].items()})
+            [(int(o, 16), bytes.fromhex(d)) for o, d in j["writes"]],
+            {**{k: int(v, 16) for k, v in j["results"].items()}, **({"log_hook": j["log_hook"]} if "log_hook" in j else {})})
     return step + (j["via"],) if "via" in j else step
 
 
@@ -796,6 +908,16 @@ class Pipeline:
         _, snap, regs, _, _ = hits[record["occurrence"]]
         if hashlib.sha256(snap).hexdigest() != record["arena_sha256"]:
             raise ChainError(f"{target}: arena differs at the capture")
+        idx = [i for i, c in enumerate(caps) if c[0] == target][record["occurrence"]]
+        hook = self.images[chain[-1][0]].hook_records.get(idx)
+        if hook != record.get("log_hook"):
+            # The recorded log-hook effect must be exactly what the real transition does here.
+            raise ChainError(f"{target}: log hook effect differs from the replay")
+        if record.get("stack_args"):
+            got = {str(i): b.hex() for i, b in (caps[idx][3] or {}).items()}
+            want = {i: (v[1] if isinstance(v, list) else v) for i, v in record["stack_args"].items()}
+            if any(got.get(i) != h for i, h in want.items()):
+                raise ChainError(f"{target}: stack argument bytes differ at the capture")
         if [hex(r) for r in regs] != record.get("capture_regs", record["regs"]):
             raise ChainError(f"{target}: argument registers differ at the capture")
         if "capture_target" in record:
@@ -832,6 +954,18 @@ def check_results(step):
             raise ChainError(f"{step[0]}: {cb} result {v:#x} is not one the callee returns")
         if cb == "x_wifi_mode" and v not in WIFI_MODES:
             raise ChainError(f"{step[0]}: Wi-Fi mode {v} out of range")
+        if cb == "log_hook":
+            # An app log hook may stop, or stop and restart, smartconfig (in domain, reviews 28/33);
+            # only on a frame step, only for an opted-in target, with a smartconfig_start_config_t
+            # an app can pass (two bools, then the key pointer: NULL or the key right after it).
+            ok = (step[0] == "sc_PackCallback" and v.get("target") in W.LOG_HOOK_TARGETS
+                  and v.get("action") in ("stop", "stop+start") and int(v.get("ordinal", 0)) >= 1)
+            if ok and v["action"] == "stop+start":
+                cfg = bytes.fromhex(v.get("config", ""))
+                ok = (len(cfg) == 24 and cfg[0] in (0, 1) and cfg[1] in (0, 1)
+                      and int.from_bytes(cfg[4:8], "little") in (0, ARENA + CONFIG + 8))
+            if not ok:
+                raise ChainError(f"{step[0]}: log hook {v} is not one an app can install")
 
 
 def check_event(env, queue, step):
@@ -1012,13 +1146,20 @@ def capture_record(pipe, chain, target, occurrence=0, fault_at=None):
     `chain` (strict replay). fault_at: the last step faults there, after the capture (a
     FAULT_TARGETS fault-outcome case; verify requires the same fault)."""
     _, _, caps, _ = pipe.replay_strict(chain, fault_at)
-    hits = [c for c in caps if c[0] == target]
-    _, snap, regs, _, _ = hits[occurrence]
+    idx = [i for i, c in enumerate(caps) if c[0] == target][occurrence]
+    _, snap, regs, _, _ = caps[idx]
     rec = {"target": target, "chain": [step_json(s) for s in chain], "step": len(chain) - 1,
            "occurrence": occurrence, "regs": [hex(r) for r in regs],
            "arena_sha256": hashlib.sha256(snap).hexdigest()}
     if fault_at is not None:
         rec["fault_at"] = fault_at
+    hook = pipe.images[chain[-1][0]].hook_records.get(idx)
+    if hook is not None:
+        rec["log_hook"] = hook
+    if caps[idx][3]:
+        rec["stack_args"] = {str(i): b.hex() for i, b in caps[idx][3].items()}
+    # what each archive callee returned to the target in this invocation (convert: stub results)
+    rec["callee_returns"] = [[c, hex(v)] for c, v in pipe.images[chain[-1][0]].returns.get(idx, [])]
     return rec
 
 
@@ -1173,6 +1314,11 @@ def expand_records(data):
 
 FIXTURE_ALLOC = (0x100, 0x580)   # wave49 fixture allocator window (wave49_callbacks ALLOC_BASE/END)
 STACK = (0x700000, 0x900000)     # the oracle's stack region (as wave49_callbacks' "SP" mapping)
+# Bodies whose argument is a caller's stack local, relocated into the arena for grading (convert):
+# body -> bytes copied. sc_recv_callback_broadcast's a0 is sc_recv_callback's 48-byte frame at sp+8
+# (sc_esptouch_v2.o sc_recv_callback 0x44); the body only loads through it (review 33, §C 1).
+STACK_ARG_TARGETS = {"sc_recv_callback_broadcast": 40}
+STACK_ARG_OFF = 0x3f00   # arena bytes no pipeline image, pipeline heap (HEAP_HI) or wave49 fixture word uses
 
 
 def window_pointers(snap, regs):
@@ -1199,6 +1345,16 @@ def convert(pipe, records, out_dir):
         if "capture_target" in r:
             regs = [int(x, 16) for x in r["regs"]]
         arity = len(args0)
+        stack_args = {}
+        if r.get("stack_args") and t in STACK_ARG_TARGETS:
+            # The caller's stack local, copied into the arena at STACK_ARG_OFF (STACK_ARG_TARGETS).
+            regs, off = list(regs), STACK_ARG_OFF
+            for i, h in sorted(r["stack_args"].items()):
+                i = int(i)
+                if i < arity and STACK[0] <= regs[i] < STACK[1]:
+                    stack_args[str(i)] = [hex(off), h]
+                    regs[i] = ARENA + off
+                    off += (len(h) // 2 + 15) & ~15
         why = [f"a{i} -> stack" for i, v in enumerate(regs[:arity]) if STACK[0] <= v < STACK[1]]
         why += window_pointers(snap, regs[:arity])[:4]
         if why:
@@ -1223,12 +1379,15 @@ def convert(pipe, records, out_dir):
                 multi.append(callee)
             rets.setdefault(callee, value)
         case = {"target": t, "chain_full": r["chain"], "step": r["step"], "occurrence": r["occurrence"],
-                "regs": r["regs"], "arity": arity, "arena_sha256": r["arena_sha256"], "arena_diff": diff,
+                "regs": [hex(x) for x in regs] if stack_args else r["regs"], "arity": arity, "arena_sha256": r["arena_sha256"], "arena_diff": diff,
                 "ret_map": rets, "multi_valued": multi, "budget": r.get("budget"),
                 "pipeline_new_outcomes": r.get("new", [])}
-        for key in ("capture_target", "capture_regs", "occurrence_note", "provenance", "fault_at"):
+        for key in ("capture_target", "capture_regs", "occurrence_note", "provenance", "fault_at", "log_hook"):
             if key in r:
                 case[key] = r[key]
+        if stack_args:
+            case["stack_args"] = stack_args
+            case.setdefault("capture_regs", r.get("capture_regs", r["regs"]))
         by_body.setdefault(t, []).append(case)
     out_dir.mkdir(parents=True, exist_ok=True)
     for t, cases in sorted(by_body.items()):
@@ -1241,6 +1400,9 @@ def convert(pipe, records, out_dir):
             full = c.pop("chain_full")
             b = c.get("budget") or {}
             cid = f"seed{b.get('seed')}-it{b.get('iteration')}"
+            if b.get("hook"):
+                # a log-hook variant of one step: its own chain (the prefix is shared, the step is not)
+                cid += f"-s{b['step']}-{b['hook']}"
             have = unpack_chain(chains[cid]) if cid in chains else []
             if len(full) > len(have):
                 if have and full[:len(have)] != have:
@@ -1249,9 +1411,11 @@ def convert(pipe, records, out_dir):
             elif full != have[:len(full)]:
                 raise SystemExit(f"convert: {t}: chains of {cid} disagree")
             c["chain_id"] = cid
-        seen = {(c["arena_sha256"], tuple(c["regs"][:c["arity"]]), json.dumps(c["ret_map"], sort_keys=True)) for c in old}
+        ident = lambda c: (c["arena_sha256"], tuple(c["regs"][:c["arity"]]), json.dumps(c["ret_map"], sort_keys=True),
+                           json.dumps(c.get("log_hook"), sort_keys=True), c.get("fault_at"))
+        seen = {ident(c) for c in old}
         for c in cases:
-            key = (c["arena_sha256"], tuple(c["regs"][:c["arity"]]), json.dumps(c["ret_map"], sort_keys=True))
+            key = ident(c)
             if key not in seen:
                 seen.add(key)
                 old.append(c)
@@ -1311,6 +1475,16 @@ def prune(path, edges_path):
     # A fault-outcome case (fault_at; FAULT_TARGETS) is kept for its fault, which is not an edge; a
     # builder base (header_base; targets.w49_recv_header_cases) for the cases derived from it.
     keep = [i for i, _ in mine if "fault_at" in stored[i] or stored[i].get("header_base")]
+    # A log-hook case (log_hook) is kept for the hook outcome it shows: one per action, fault and
+    # path (its edge set), even when its edges are covered elsewhere.
+    hook_seen = set()
+    for i, e in mine:
+        h = stored[i].get("log_hook")
+        if h and i not in keep:
+            key = (h["action"], stored[i].get("fault_at"), frozenset(e))
+            if key not in hook_seen:
+                hook_seen.add(key)
+                keep.append(i)
     mine = [m for m in mine if m[0] not in keep]
     while True:
         best = max(mine, key=lambda m: len(m[1] - covered), default=None)
@@ -1332,6 +1506,8 @@ def stored_byte_runs(data):
     for c in data.get("cases", []):
         for off, h in c["arena_diff"]:
             yield f"case step {c['step']} arena {off}", bytes.fromhex(h)
+        for off, h in c.get("log_hook", {}).get("writes", []):
+            yield f"case step {c['step']} log hook {off}", bytes.fromhex(h)
     for cid, chain in load_chains(data).items():
         for i, st in enumerate(chain):
             for off, h in st.get("writes", []):
@@ -1469,10 +1645,90 @@ def cmp_bssid_records(pipe, iters, seed, max_len, per_chain=3, recv=False):
     return out
 
 
+def hook_records(pipe, iters, seed, max_len, target="sc_recv_callback_broadcast", per_chain=4):
+    """Cases with a re-entrant app log hook (C3 snowball 07, coordinator approval 2026-12-19):
+    ESP-Touch v2 chains started with enable_log = 1; at each frame step whose `target` entry runs
+    with logging on, the same step is also run with an app hook at its 1st..3rd _log_write from the
+    target that stops smartconfig, or stops and restarts it (enable_log 0 or 1, no key). A hook that
+    fires gives one record (capture_record: strict replay, the hook's recorded effect); one whose
+    step then faults gives a fault-outcome record (fault_at), for FAULT_TARGETS bodies."""
+    rng = random.Random(seed)
+    templates = frame_templates()
+    log_off = W.LAYOUT["SnifGlob"][1] + 24
+    out, seen = [], set()
+    for it in range(iters):
+        ctx = {"clean": True, "sc_type": 3}
+        st = choose_step(rng, "esp_smartconfig_set_type_local", templates, ctx)
+        chain = [(st[0], (3,), st[2], st[3])]
+        start = choose_step(rng, "esp_smartconfig_start_local", templates, ctx)
+        writes = [(o, bytes([1]) + d[1:]) if o == CONFIG else (o, d) for o, d in start[2]]
+        chain.append((start[0], start[1], writes, start[3]))
+        state, heap, n = pipe.root, Heap(), 0
+        for k in range(max_len):
+            if k >= len(chain):
+                step = next_event(rng, heap.env, templates, ctx)
+                if step is None:
+                    break
+                chain.append(step)
+            step = chain[k]
+            img = pipe.images[step[0]]
+            env0 = heap.copy()
+            consume_event(heap.env, step)
+            try:
+                (ret, arena, _), heap, posted = img.run(step[1], apply_step(state, step), heap,
+                                                       step[3].get("gap_us", 0), step[3])
+            except (ValueError, uc.UcError):
+                break
+            note_lifecycle(heap.env, step, ret)
+            caps = [i for i, c in enumerate(img.captures) if c[0] == target and c[1][log_off] == 1]
+            if step[0] == "sc_PackCallback" and caps and n < per_chain:
+                for action in ("stop", "stop+start"):
+                    cfg = bytes([rng.choice((0, 1)), 0, 0, 0]) + bytes(4) + bytes(16)
+                    for ordinal in (1, 2, 3):
+                        spec = {"target": target, "ordinal": ordinal, "action": action}
+                        if action == "stop+start":
+                            spec["config"] = cfg.hex()
+                        variant = (step[0], step[1], step[2], dict(step[3], log_hook=spec)) + tuple(step[4:])
+                        trial = chain[:k] + [variant]
+                        where = None
+                        try:
+                            h = env0.copy()
+                            consume_event(h.env, variant)
+                            img.run(variant[1], apply_step(state, variant), h, variant[3].get("gap_us", 0), variant[3])
+                        except uc.UcError:
+                            pc = img.m.cpu.reg_read(rv.UC_RISCV_REG_PC)
+                            fn = max((a for a in img.addr_name if a <= pc), default=0)
+                            where = f"{img.addr_name.get(fn, '?')}+{pc - fn:#x}"
+                        except ValueError:
+                            continue   # e.g. a use after free in the rest of the step: not a case
+                        if not img.hook_records:
+                            continue
+                        idx = min(img.hook_records)
+                        occ = [i for i, c in enumerate(img.captures) if c[0] == target].index(idx)
+                        try:
+                            rec = capture_record(pipe, trial, target, occ, fault_at=where)
+                        except (ChainError, ValueError, uc.UcError):
+                            continue
+                        key = (rec["arena_sha256"], json.dumps(rec.get("log_hook"), sort_keys=True), where)
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        rec["budget"] = {"seed": seed, "iteration": it, "iters": iters, "max_len": max_len, "step": k,
+                                         "hook": f"{action}@{ordinal}"}
+                        out.append(rec)
+                        n += 1
+                        break
+            for j, (name, arg) in enumerate(posted):
+                forced = choose_step(rng, name, templates, ctx)
+                chain.insert(k + 1 + j, (name, (arg,), forced[2] if name != "sc_PackCallback" else [], forced[3], "ipc"))
+            state = bytes(arena)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=("search", "selftest", "verify", "convert", "prune", "vendor-check",
-                                        "cmpcases", "recvcases", "mark-header-bases"))
+                                        "cmpcases", "recvcases", "mark-header-bases", "hookcases"))
     ap.add_argument("--targets", help="search: JSON {body: {site_hex: [outcome_hex, ...]}}: one-way sites and the outcomes already covered")
     ap.add_argument("--iters", type=int, default=50)
     ap.add_argument("--seed", type=int, default=1)
@@ -1522,7 +1778,7 @@ def main(argv=None):
         return
     if a.command == "search" and not (a.targets and a.out):
         ap.error("search needs --targets and --out")
-    if a.command in ("cmpcases", "recvcases") and not a.out:
+    if a.command in ("cmpcases", "recvcases", "hookcases") and not a.out:
         ap.error("cmpcases needs --out")
     if a.command in ("verify", "convert") and not a.chains:
         ap.error(f"{a.command} needs --chains")
@@ -1531,7 +1787,7 @@ def main(argv=None):
         spec = json.loads(Path(a.targets).read_text())
         sites = {t: {int(s, 16): {int(o, 16) for o in outs} for s, outs in d.items()} for t, d in spec.items()}
     with tempfile.TemporaryDirectory() as work:
-        targets = sorted(sites) or (["sc_recv_completed"] if a.command in ("cmpcases", "recvcases") else ["sc_wifi_scan_done"])
+        targets = sorted(sites) or (["sc_recv_callback_broadcast"] if a.command == "hookcases" else ["sc_recv_completed"] if a.command in ("cmpcases", "recvcases") else ["sc_wifi_scan_done"])
         if a.command in ("verify", "convert"):
             data = json.loads(a.chains.read_text())
             records = expand_records(data)
@@ -1542,6 +1798,12 @@ def main(argv=None):
             raise SystemExit(f"archive bodies stubbed in a pipeline image: {stubbed}")
         if a.command == "selftest":
             selftest(pipe, a.seed)
+            return
+        if a.command == "hookcases":
+            records = hook_records(pipe, a.iters, a.seed, a.max_len)
+            a.out.write_text(json.dumps({"kept": records}, indent=1))
+            print(f"hookcases: {len(records)} records", sorted({r['budget']['hook'] for r in records}),
+                  sum(1 for r in records if "fault_at" in r), "fault-outcome")
             return
         if a.command in ("cmpcases", "recvcases"):
             records = cmp_bssid_records(pipe, a.iters, a.seed, a.max_len, recv=a.command == "recvcases")

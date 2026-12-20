@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # sc_recv_completed: the band switch's third test (0x472, 0x9b8)
 
-Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Draft for independent review. Archive:
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Approved in independent review 39
+(`../infeasible-review-39/`); revision 2 corrects the a6 window. Archive:
 the pinned C3 `libsmartconfig.a` (`sdk/c3-radio-archives.sha256`), member `sc_esptouch_v2.o`.
 Offsets are from the named function. Neither claim uses a domain premise: each follows from the
 instructions between a test and the earlier tests of the same register.
@@ -27,7 +28,8 @@ and a6 = 1 (0x280). Then:
 - 0x46a/0x46e: a4 = (a5 − 1) & 0xff ∈ {255, 2}. 0x472 `bgeu a6,a4` (1 ≥ a4, unsigned) is false for
   both, so the branch to 0x2c6 is never taken.
 
-No instruction between 0x2b6 and 0x472 writes a5 or a6 on these paths, and .L117/.L119 have no
+No instruction between 0x2b6 and 0x472 writes a5, and none between 0x280 (where a6 is set) and 0x472
+writes a6, on these paths (likewise 0x880..0x9b8 on path B), and .L117/.L119 have no
 other predecessors (the CFG check below). The path-B copy is the same code: 0x8aa..0x8b6 compute
 a5 the same way and set a6 = 1 (0x880); 0x8ba, 0x9a6 (a7 = 2 at 0x9a4) and 0x9b0/0x9b4 match
 0x2ba, 0x460 and 0x46a/0x46e, so 0x9b8 never branches to 0x8c6.
