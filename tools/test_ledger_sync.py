@@ -57,6 +57,23 @@ class LedgerSyncTest(unittest.TestCase):
             self.assertEqual(ledger["entries"]["k"]["evidence_strength"], "partial")
             self.assertNotIn("infeasible_sites", ledger["entries"]["k"])
 
+    def test_approved_never_executed_site_does_not_count(self):
+        # Review 40 (coordinator, 2026-12-19): an infeasible entry may close the NULL arm of a site
+        # that no in-domain case executes yet. Such a site is neither both-ways nor one-way, so the
+        # body stays partial and branch_coverage counts only both-ways sites.
+        proven = {"k": {"0xa2": {"site": "0xa2"}, "0xc0": {"site": "0xc0"}}}   # 0xc0 never executes
+        branches = {"total": 12, "both_ways": 10, "one_way_sites": ["0xa2"]}   # 0xc0 in neither set
+        ledger = {"entries": {"k": {"coverage": "whole"}}}
+        ledger_sync.sync(ledger, {"k": ("passed", None, branches)}, infeasible=proven)
+        self.assertEqual(ledger["entries"]["k"]["evidence_strength"], "partial")
+        self.assertEqual(ledger["entries"]["k"]["branch_coverage"], "10/12")
+        self.assertNotIn("infeasible_sites", ledger["entries"]["k"])
+        # once a case executes 0xc0 (live arm only), the approved entry closes it
+        branches = {"total": 12, "both_ways": 10, "one_way_sites": ["0xa2", "0xc0"]}
+        ledger_sync.sync(ledger, {"k": ("passed", None, branches)}, infeasible=proven)
+        self.assertEqual(ledger["entries"]["k"]["evidence_strength"], "strong")
+        self.assertEqual(ledger["entries"]["k"]["branch_coverage"], "10/12")
+
     def test_only_reviewed_proofs_count(self):
         import json, tempfile
         recs = {"sites": {"k": [{"site": "0xa2", "argument": "x", "author": "w", "reviewer": "w"},
