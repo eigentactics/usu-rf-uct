@@ -485,6 +485,10 @@ class HostActions:
       ap-down, ap-up    the NetworkManager AP goes away and comes back (nmcli connection down/up of its
                         profile): an ordinary AP disappearing, for the libnet80211 timer-handler round
                         (evidence/c3-snowball-08/libnet80211)
+      softap-join-wrong the rig card joins the board's own SoftAP (softap_client: its SSID and a wrong
+                        PSK) with a saved-nowhere nmcli profile, so the SoftAP's 4-way handshake fails;
+                        a failed join is the expected outcome; the profile is deleted afterwards (the
+                        libnet80211 lifecycle round, scenario k; the rig AP must already be down)
     hostapd actions are skipped (and logged) on the default NetworkManager AP.
 
     Any other action that does not complete (a helper exiting non-zero, a missing helper, a bad
@@ -493,8 +497,9 @@ class HostActions:
     public tree and every traffic step exited 2 unnoticed).
     """
 
-    def __init__(self, interface, hostapd, log, ap=None):
+    def __init__(self, interface, hostapd, log, ap=None, softap_client=None):
         self.interface, self.hostapd, self.log, self.ap = interface, hostapd, log, ap
+        self.softap_client = softap_client  # (ssid, psk) for softap-join-wrong
         self.threads = []
         self.failures = []
 
@@ -545,6 +550,24 @@ class HostActions:
                 with self.log.open("a") as stream:
                     (self.ap.down if action == "ap-down" else self.ap.up)(stream)
                 self._note(f"{action}: done")
+            elif action == "softap-join-wrong":
+                if not self.softap_client:
+                    self._fail(f"{action}: needs softap_client (the SoftAP's SSID and a wrong PSK)")
+                    return
+                ssid, psk = self.softap_client
+                profile = "c3-prime-sta-" + secrets.token_hex(5)
+                with self.log.open("a") as stream:
+                    run("nmcli", "connection", "add", "save", "no", "type", "wifi", "ifname", self.interface,
+                        "con-name", profile, "ssid", ssid, "connection.autoconnect", "no",
+                        "802-11-wireless.mode", "infrastructure", "802-11-wireless-security.key-mgmt", "wpa-psk",
+                        "802-11-wireless-security.psk", psk, "ipv4.method", "disabled", "ipv6.method", "disabled",
+                        log=stream)
+                    try:
+                        result = subprocess.run(["nmcli", "--wait", "25", "connection", "up", profile],
+                                                stdout=stream, stderr=stream, timeout=40)
+                        self._note(f"{action}: nmcli up exit {result.returncode} (a failed join is expected)")
+                    finally:
+                        subprocess.run(["nmcli", "connection", "delete", profile], stdout=stream, stderr=stream)
             elif action == "beacon-pause":
                 # The test AP stops beaconing for up to 3 s, then resumes (C3 libpp power-save round).
                 # hostapd profiles: hostapd_cli stop_ap / update_beacon, disable/enable as fallback. The

@@ -90,6 +90,26 @@ class HostActionsTest(unittest.TestCase):
         self.assertEqual(host.failures, ["ap-down: needs the NetworkManager AP"])
         self.assertEqual(run.call_count, 0)
 
+    def test_softap_join_wrong_adds_brings_up_and_deletes_a_profile(self):
+        host = cpp.HostActions("wlan-test", None, self.log, softap_client=("c3-k-ssid", "wrong-psk"))
+        up = subprocess.CompletedProcess([], 4)
+        with mock.patch.object(cpp, "run") as run, mock.patch.object(cpp.subprocess, "run", side_effect=[up, up]) as sub:
+            host(f"CANDHOST softap-join-wrong peer={PEER}".encode())
+            host.finish()
+        self.assertEqual(host.failures, [])
+        add = run.call_args[0]
+        profile = add[add.index("con-name") + 1]
+        self.assertEqual(add[add.index("ssid") + 1], "c3-k-ssid")
+        self.assertEqual(add[add.index("802-11-wireless-security.psk") + 1], "wrong-psk")
+        self.assertEqual(sub.call_args_list[0].args[0], ["nmcli", "--wait", "25", "connection", "up", profile])
+        self.assertEqual(sub.call_args_list[1].args[0], ["nmcli", "connection", "delete", profile])
+        self.assertIn("softap-join-wrong: nmcli up exit 4 (a failed join is expected)", self.log.read_text())
+
+    def test_softap_join_wrong_without_softap_client_is_a_failure(self):
+        host, run = self.run_line(f"CANDHOST softap-join-wrong peer={PEER}")
+        self.assertEqual(host.failures, ["softap-join-wrong: needs softap_client (the SoftAP's SSID and a wrong PSK)"])
+        self.assertEqual(run.call_count, 0)
+
     def test_beacon_pause_stops_then_updates_and_is_capped(self):
         hostapd = mock.Mock(channel=1)
         hostapd.cli.return_value = (0, "OK")
