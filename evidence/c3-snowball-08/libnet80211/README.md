@@ -222,3 +222,33 @@ are identical.
 - `update_ic_params_using_bss.part.0`
 
 README counts: libnet80211 whole 852 / candidate 370; total whole 2,766 / candidate 5,552.
+
+
+## Round apij (2026-12-20): random-MAC reset idle, scenario j
+
+**Setup.** One C3 alone, as a station that never connects or scans: no AP and no peer. The image
+setup is as in apih and apii. The factory image was read back before and restored and read back
+afterwards.
+
+**Steps.**
+1. Wi-Fi stopped and deinitialised.
+2. Wi-Fi re-initialised with privacy enhancements on, a random-MAC reset interval of 1 hour and NVS off.
+3. Station mode started with TX capped at 10 dBm.
+4. Idle for 3,720 s, so that the reset timer fires once.
+
+**Result.** Retail and source both passed, and every logged return code was `ESP_OK` in both. Both
+images generated a fresh random MAC at init and again after about 3,600 s. The reset timer
+reached `ieee80211_sta_reset_rmac` through the timer task, then `esp_sta_reset_rmac_process`, and
+`sta_set_rmac_restart` re-armed it.
+
+**Promotions.** `promote` moved 7 bodies from candidate to whole:
+
+- `esp_sta_reset_rmac_process`
+- `ieee80211_action_vendor_reset_seq_state`
+- `ieee80211_sta_reset_rmac`
+- `sta_set_rmac_restart`
+- `wifi_get_rand_macaddr`
+- `wifi_sta_change_mac_internal`
+- `wifi_sta_set_random_macaddr`
+
+README counts: libnet80211 whole 859 / candidate 363; total whole 2,773 / candidate 5,546.
