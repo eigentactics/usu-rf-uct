@@ -18694,6 +18694,18 @@
         "reviewed": "2026-12-19",
         "review_notes": "Independent reviewer re-derived the site before reading the proof (refs.py, anchor-aware, tested on the known positive) and closed the proof's ROM gap with the ROM ELF check."
       }
+    ],
+    "pm_handle_tbtt_interval": [
+      {
+        "archive": "libpp.a",
+        "site": "0x24",
+        "argument": "stored DTIM period (g_pm+11) == 1, tested only when the TIM's DTIM byte is 0: the fall-through needs a stored period other than 1. The TIM is the one pm_parse_beacon just reported (pm_update_next_tbtt's only TIM-passing caller is pm_on_beacon_rx, after a nonzero parse; pm_start and pm_on_probe_resp_rx pass NULL), read twice from the same frame buffer (the frame end excludes the FCS). pm_parse_beacon stores the period clamped 0 -> 1, and every other writer of g_pm+11 stores the constant 1 (anchor/addend-aware scan of libpp.a: pm_parse_beacon x3, pm_start, pm_stop, pm_attach after its memset in the same call; no store from the other five objects that reference g_pm; ROM rev0/rev3/rev101's only writer, ROM pm_parse_beacon, is unbound and unreferenced). So with a DTIM byte of 0 every value any writer can leave there is 1, under any interleaving. Scope: retail code only; assumes no memory corruption.",
+        "evidence": "evidence/c3-snowball-08/libpp/strength/PROOF-pm_handle_tbtt_interval.md",
+        "author": "claude/c3-reach (C3 snowball 08)",
+        "reviewer": "infeasible-review-43",
+        "reviewed": "2026-12-20",
+        "review_notes": "Independent reviewer, verdicts written before reading the proof. Own may-dataflow writer scan over each section's CFG (relocation S+A, anchors, addends, register follows, escapes, seeded callee arguments), with five planted anchor-only writers all flagged and negative controls silent; ROM rev0/rev3/rev101 scanned from g_pm_ptr. Confirmed the six flash writers, the single unbound ROM writer, the TIM path and buffer stability. Approved 0x24 (every non-parse writer stores 1; the parse stores clamp(tim[3])). The review's other verdict (0x28) is held privately; its report is not published."
+      }
     ]
   }
 }

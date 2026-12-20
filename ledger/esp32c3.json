@@ -32231,7 +32231,7 @@
       "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_handle_tbtt_interval (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 7/8 -> 6/8 (today's oracle, raw receipt).",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 7/8 -> 6/8 (today's oracle, raw receipt). 2026-12-20 review 43: 0x24 approved infeasible (tools/infeasible_sites.json; evidence/c3-snowball-08/libpp/strength/PROOF-pm_handle_tbtt_interval.md); 0x28 held (private); see coordinator. Stays partial.",
       "strict_logs": true,
       "branch_coverage": "6/8",
       "evidence_strength": "partial",

@@ -6238,7 +6238,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x16e: infeasible: same bit 19 re-read; .L151 is reached only after 0x34 found it set
         "ieee80211_tx_mgt_cb": {0x6a, 0x16e},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
         "pm_allow_tx": {0x38},  # libpp: 1 one-way, not reached by case_search.py search
-        "pm_handle_tbtt_interval": {0x24, 0x28},  # libpp: (a) assert/hang exit 0x28; 0x24's other arm (DTIM byte 0, stored period != 1) leads only into it, since the stored period is never 0 in domain (C3 snowball 07)
+        "pm_handle_tbtt_interval": {0x24, 0x28},  # libpp: 0x24 infeasible (review 43, tools/infeasible_sites.json); 0x28 held (private); see coordinator
         "pm_tbtt_process": {0xcc},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_coex_separate_connectionless_window": {0x13a},  # libpp: 1 one-way, not reached by case_search.py search
         # 0x2a6: infeasible (proof in tools/infeasible_sites.json, author coord-d8, review pending): the
