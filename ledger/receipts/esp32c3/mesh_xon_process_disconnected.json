@@ -6,7 +6,7 @@
   "offset": 0,
   "section": ".text.mesh_xon_process_disconnected"
  },
- "branch_coverage": "27/40",
+ "branch_coverage": "28/40",
  "coverage": "whole",
  "date": "2026-12-07",
  "engines": {
@@ -20,14 +20,14 @@
  "evidence_strength": "partial",
  "fixture": {
   "cases": 62,
-  "digest": "6765eb3d49e7644649b7326b91af7833ac2aa242117d5b3f0a639cbddbb7eff9"
+  "digest": "01a1da28bbcbebb3659c6c71688318c160748ed07dfae2f5c7533295966cac27"
  },
  "historical": false,
  "ledger_key": "mesh_xon_process_disconnected",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "6765eb3d49e7644649b7326b91af7833ac2aa242117d5b3f0a639cbddbb7eff9",
-  "recorded_in_commit": "e278dc911117cbc3e940b738096e79b22a9fc154"
+  "oracle_files_sha256": "01a1da28bbcbebb3659c6c71688318c160748ed07dfae2f5c7533295966cac27",
+  "recorded_in_commit": "738d82eaa911c71d70bf8d63d543275fe4e80cf4"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
