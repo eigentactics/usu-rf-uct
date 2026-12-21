@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-strnlen-bound: wifi_station_set_config_local_2.constprop.0 +0x34
 
-Author: claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl), 2026-12-20. For independent review.
+Author: claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl), 2026-12-20. Reviewed: infeasible
+review 51 (APPROVE-WITH-CHANGES, text only); changes applied in claude/n80-s-ioctl2.
 
 Archive: libnet80211.a, sha256 `ce1d11b7…91290` (ieee80211_ioctl.o). The basis is a callee return
 (ruling 2026-12-18: a callee-return arm is in domain only if the real callee can return that value).
@@ -26,10 +27,13 @@ Archive: libnet80211.a, sha256 `ce1d11b7…91290` (ieee80211_ioctl.o). The basis
 
 ## strnlen is the mask-ROM routine, and it returns at most its bound
 
-- In the default configuration, `components/esp_rom/CMakeLists.txt` adds `rom_linker_script("libc")`
-  unconditionally for the C3 (lines 125/320 in v6.1.1). `components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld:29`
-  binds `strnlen = 0x40000404`. The default libc is picolibc (`components/esp_libc/Kconfig`:
-  `default LIBC_PICOLIBC`). The ROM binding applies to both libc choices.
+- The C3 app build adds the ROM libc script at `components/esp_rom/CMakeLists.txt:315-320`:
+  `if(CONFIG_ESP_ROM_HAS_NEWLIB AND NOT esp32/esp32s2)` → `rom_linker_script("libc")`. The P4 eco
+  branch does not apply. `ESP_ROM_HAS_NEWLIB` is a fixed C3 SoC capability (= 1), not a menu option.
+  `components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld:29` binds `strnlen = 0x40000404` with a plain
+  assignment, and neither eco script rebinds it.
+- The retail link confirms the binding: in `local/cumulative-check/retail/c3_diagnostic.elf`,
+  `strnlen` is absolute (`40000404 A strnlen`), and this body's call resolves to 0x40000404.
 - 0x40000404 is a `j` into the ROM strnlen. Its body is identical in the rev0, rev3 and rev101 ROMs
   (esp-rom-elfs 20260528; rev3 sha256 `19ac22e0…`):
 
@@ -58,14 +62,27 @@ The body has two direct callers, both in wifi_set_config_process (ieee80211_ioct
 precedes 0x20 (the instructions before it are the prologue and `1c: lbu s5,8(a0)`), so s0 is
 wifi_set_config_process's own a0.
 
-wifi_set_config_process is reached only as the `fn` of an ioctl message. esp_wifi_set_config
-(ieee80211_api.o) allocates the message with osi+372 and tests the result non-NULL before storing
-`wifi_set_config_process` at +4 and copying the configuration to +20. ieee80211_ioctl_process calls
-`fn(msg)` with the message, tested non-NULL at its +0xc. So s is a heap address plus 20: a DRAM
-address far below 0xFFFFFFE0, and s + 32 cannot wrap.
+wifi_set_config_process is reached only as the `fn` of an ioctl message:
+- Its address is materialised only in esp_wifi_set_config (+0x3c/+0x40), across every pinned C3
+  archive; it is a local symbol, and no IDF source or ROM linker script names it.
+- esp_wifi_set_config allocates a 208-byte message with osi+372, tests it non-NULL (`34: beqz a0`),
+  stores `wifi_set_config_process` at +4, copies the configuration to +20, and hands the message to
+  ieee80211_ioctl.
+- Every call of a message's `fn` is ieee80211_ioctl_process +0xa6, with a0 = its own argument. That
+  argument is always an ioctl message: see the signal-6 dispatcher census in PROOF-scan-msg-arg.md.
+  ieee80211_ioctl_process's NULL arm (+0xc) never reaches the call.
+
+So s = msg + 20, where msg is a live allocation of 208 bytes. s + 32 = msg + 52 lies inside that
+object, so it cannot wrap. This object-bounds argument needs no memory-map claim. The fact that
+the message is dereferenced is context only, not the basis.
 
 The bound also holds whatever bytes the configuration contains, and whatever happens to the
 message's contents. Only the pointer value matters.
+
+## Residual
+
+ESP32-C3 `ESP32C3_REV_MAX_FULL` is 199, so the build accepts v1.2+ silicon, and no ROM ELF exists
+for those parts. The proof covers the three shipped ROMs (rev0, rev3, rev101).
 
 ## Conclusion
 

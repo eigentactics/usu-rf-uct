@@ -1978,6 +1978,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # max-bandwidth flags clear, and each alone.
         for f2 in (0, 0x00200000, 0x00400000):
             yield _sta_local2_case(0, 3, 0, 0, 0, 0, 0, flags2=f2)
+        # Saved SSID of the same length that differs (memcmp != 0 at +0x444), with a threshold
+        # authmode wifi_set_config_process accepts. The base case with this saved SSID uses
+        # authmode 12, which the only caller rejects (+0x130..0x140) before calling this body.
+        yield _sta_local2_case(0, 3, 0x00100010, 0, 0, 3, 0)
         return
     if name == "wifi_set_config_process":
         nvs = arena + 0x2000

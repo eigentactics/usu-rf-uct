@@ -8,7 +8,12 @@ one function and prints every instruction whose write to REG reaches SITE, plus 
 every block on the way. Used by the proofs in this directory to show that a compare at SITE sees a
 register whose possible values are already fixed by earlier tests.
 
-    python3 -B reachdef.py LISTING.txt REG SITE [--entry-defined]
+    python3 -B reachdef.py LISTING.txt REG SITE [--exit OFF ...]
+    python3 -B reachdef.py LISTING.txt --forward FROM TARGET... [--exit OFF ...]
+
+--exit OFF marks the `jr` at OFF as an indirect tail call (the epilogue has run; control leaves
+the body); the reviewer should confirm each one in the listing. --forward prints, for each TARGET,
+whether it is reachable from FROM along the body's edges (FROM itself excluded unless re-entered).
 
 Model (conservative): control flows by fall-through, conditional branches, `j`/`jal x0`; `ret`, `jr`
 and self-jumps end a path; a call (`jal ra`, or `jalr rs` with one operand, objdump's spelling of `jalr ra,0(rs)`) is treated as writing
@@ -36,8 +41,13 @@ def parse(path):
     return insns
 
 
+EXITS = set()
+
+
 def successors(i, insns):
     off, op, args, _ = insns[i]
+    if off in EXITS:
+        return []
     nxt = [insns[i + 1][0]] if i + 1 < len(insns) else []
     target = None
     t = re.search(r"\b([0-9a-f]+) <", args) or re.search(r",\s*([0-9a-f]+)$", args) or re.match(r"([0-9a-f]+)$", args)
@@ -45,6 +55,8 @@ def successors(i, insns):
         target = int(t.group(1), 16)
     if op in BRANCHES:
         return nxt + [target]
+    if op == "jal" and not args.startswith("zero"):
+        return nxt  # direct call (objdump spells jal ra,<addr> as `jal <addr>`); returns to the next insn
     if op == "j" or (op == "jal" and args.startswith("zero")):
         return [] if target == off else [target]
     if op in ("ret",):
@@ -61,27 +73,47 @@ def successors(i, insns):
 def writes(reg, op, args):
     if op in NO_DEST or op.startswith("s") and op in ("sw", "sh", "sb"):
         return False
+    if op == "jalr" and "," not in args:
+        return reg == "ra"  # `jalr rs` writes ra only
     dest = args.split(",")[0].strip() if args else ""
     return dest == reg
 
 
 def is_call(op, args):
     # `jalr rs` (one operand, objdump's spelling of jalr ra,0(rs)) and `jal ra,...` link through ra.
-    return (op == "jalr" and ("," not in args or args.startswith("ra"))) or (op == "jal" and args.startswith("ra"))
+    return (op == "jalr" and ("," not in args or args.startswith("ra"))) or (op == "jal" and not args.startswith("zero"))
 
 
 def main():
-    if len(sys.argv) < 4:
+    argv = sys.argv[1:]
+    while "--exit" in argv:
+        k = argv.index("--exit")
+        EXITS.add(int(argv[k + 1], 16))
+        del argv[k:k + 2]
+    if len(argv) < 3:
         raise SystemExit(__doc__)
-    insns = parse(sys.argv[1])
-    reg, site = sys.argv[2], int(sys.argv[3], 16)
+    insns = parse(argv[0])
     index = {off: i for i, (off, *_rest) in enumerate(insns)}
     preds = {off: [] for off, *_rest in insns}
+    succs = {}
     for i in range(len(insns)):
-        for s in successors(i, insns):
+        succs[insns[i][0]] = successors(i, insns)
+        for s in succs[insns[i][0]]:
             if s not in index:
                 raise SystemExit(f"successor {s:#x} of {insns[i][0]:#x} is outside the listing")
             preds[s].append(insns[i][0])
+    if argv[1] == "--forward":
+        start = int(argv[2], 16)
+        seen, stack = set(), list(succs[start])
+        while stack:
+            p = stack.pop()
+            if p not in seen:
+                seen.add(p)
+                stack.extend(succs[p])
+        for t in argv[3:]:
+            print(f"{int(t, 16):#x} reachable from {start:#x}: {int(t, 16) in seen}")
+        return
+    reg, site = argv[1], int(argv[2], 16)
     # Backward search from the site: every path back to the latest write of reg (or entry).
     found, seen, stack = set(), set(), list(preds[site])
     entry_reaches = False

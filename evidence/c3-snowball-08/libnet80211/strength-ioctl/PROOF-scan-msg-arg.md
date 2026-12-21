@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-scan-msg-arg: wifi_scan_start_process +0x8a
 
-Author: claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl), 2026-12-20. For independent review.
+Author: claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl), 2026-12-20. Reviewed: infeasible
+review 51 (APPROVE-WITH-CHANGES, text only); changes applied in claude/n80-s-ioctl2.
 
 Archive: libnet80211.a, sha256 `ce1d11b7…91290`. The basis is the non-NULL argument rules
 (review 07 chain rule; review 16 "guarded value + constant").
@@ -50,12 +51,40 @@ So at 0x8a, a4 == 0, because 0x86 fell through, and the same a4 at 0x5c also fel
   the handler.
   So whenever wifi_scan_start_process runs, a0 is the message pointer that its allocator tested
   non-NULL and that ieee80211_ioctl_process tested non-NULL again.
-- That pointer is dereferenced: the allocating API stores to +0..+20, and this body loads `12(a0)`
-  at +0x1e and `8(a0)` at +0x26. It is a heap address in C3 DRAM, so a0 + 20 cannot wrap to 0
-  (review 16: tested non-zero, dereferenced, and the constant 20 is less than 2048).
+- **Object bounds.** The message is a live allocation of 68 or 24 bytes (esp_wifi_scan_start
+  allocates 68 or 24; esp_wifi_promiscuous_scan_start the same). a0 is that allocation's non-NULL
+  address, so a0 + 20 lies inside the object or at its end, and cannot be 0. That the body
+  dereferences a0 is supporting context only, under the faults-first ruling; the basis is the
+  allocator's non-NULL, in-bounds object.
 
 Message contents play no part: s2's value depends only on the pointer. The argument therefore holds
 even if another party were to change the message's bytes.
+
+## Signal-6 dispatcher census (also used by PROOF-strnlen-bound and PROOF-msg-reread)
+
+ieee80211_ioctl_process is also `g_config_func`. ROM ppTask (bound `ppTask = 0x40001720`, absolute
+in the retail ELF) calls it for signal 6 with the queued parameter. So the step "a handler's a0 is
+always an ioctl message" needs every way a signal-6 parameter can be produced. This census was
+done by infeasible review 51 (`slot2.py`, `rd51.py`) and re-run here:
+
+- **The callback.** `g_config_func` is written only by pp_register_config_cb, which is called only
+  from ic_register_config_cb, which is called only from ieee80211_ioctl_init with
+  `ieee80211_ioctl_process`. In the rev0, rev3 and rev101 ROMs it is only read, in ppTask.
+- **Flash pp_post callers.** These post constant signals 5, 8, 13–17, 22–27 and 29. pp.o (three
+  sites) and lmacTxFrame post a computed signal `(x>>4)&15`, and always with parameter 0.
+  ieee80211_ioctl posts signal 6 with its non-NULL message (+0x14e). ic_pp_post has no caller.
+- **ROM.** The ROM pp_post and `__call_pp_post` have no ROM referrers. ROM code reaches pp_post only
+  through `pp_wdev_funcs+4`, which wdev_funcs_init sets. In each of the three ROMs, the only `+4`
+  slot calls are:
+  - ppMapWaitTxq, with parameter 0 on every path;
+  - lmacProcessRxSucData, lmacPostTxComplete, lmacProcessAllTxTimeout and lmacProcessCollisions,
+    with signals 22–25 and parameter 0.
+
+  `slot2.py` finds 5 hits in each ROM.
+
+So every signal-6 dispatch carries either NULL or an ieee80211_ioctl message. With NULL,
+ieee80211_ioctl_process takes its +0xc arm and never calls a handler. So whenever a message handler
+runs, its a0 is a message that one of the public wrappers allocated.
 
 ## Conclusion
 
@@ -68,3 +97,4 @@ Reviewer checks:
    pattern scan for `lw rX,4(rY)` then `jalr rX` in libnet80211 finds ieee80211_ioctl_process +0xa6.
    The other hits load OS-adapter table slots (`g_osi_funcs_p`, osi+4) or a timer entry
    (ieee80211_timer_do_process); none of these can hold this address, given check 1.
+3. The signal-6 dispatcher census above.
