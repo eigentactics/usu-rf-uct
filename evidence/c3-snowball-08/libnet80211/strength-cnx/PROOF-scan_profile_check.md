@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # scan_profile_check 0x618 is never taken; 0x820 never falls through
 
-Author: strength-cnx (claude/n80-s-cnx), 2026-12-20. For independent review. Archive: the pinned C3
+Author: strength-cnx (claude/n80-s-cnx), 2026-12-20.
+**Review.** Approved with text changes by infeasible review 53 (2026-12-20); this revision applies them. Archive: the pinned C3
 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `ieee80211_scan.o`, section
 `.text.scan_profile_check`. Offsets are from the function start. The body has no indirect jumps
 (`tools/pinned_cfg.py` refuses bodies that do, and accepts this one).
@@ -18,6 +19,14 @@ Both arguments are about values in this frame: callee-saved registers and one st
 no global state and no task or callback ordering, so the domain sentence is not needed. They do
 not depend on what a received frame contains.
 
+**References from outside the body (review 53, C0).** An all-offset, anchor-resolving census
+(`reloc_census.py`; review 53 item 1 with its own tool) lists every relocation in the 17 pinned
+archives that names the body or lands in its `.text.<name>` section through any local, anchor or
+section symbol, at any addend. It finds only one `R_RISCV_CALL` at offset 0, from `scan_parse_beacon`. No address is taken, and no reference enters
+the body anywhere but its start.
+Within the body, the predecessor claims below were checked on the whole-function listing, and the
+body has no indirect jump.
+
 ## 0x618: the stack word at 56(sp) is 5 or 13 there
 
 1. `.L624` (0x606) has one predecessor, 0x5d6 `beq s5,a5,.L624` with a5 = 5. Just before it,
@@ -28,14 +37,30 @@ not depend on what a received frame contains.
      offsets 508..656 from `g_ic` (`lui`/`addi` with `R_RISCV_HI20`/`LO12_I g_ic`). `g_ic` is a .bss
      object, so it cannot overlap a task stack, and the callee does not touch sp.
    - s5 is callee-saved, so it is still 5 after the call.
-   - No other code runs on this task between the two loads. Another task could write this frame
-     only through a pointer to it. The frame address of 56(sp) escapes only twice, and neither
-     receiver keeps it:
-     - 0xec, as a2, to `scan_parse_owe_opclass_chan.constprop.0.isra.0` (`ieee80211_scan.o`). It is
-       a leaf whose only stores are `sb` through a1 and a2.
-     - 0x58a, as a1, to the `wpa_funcs` slot at +56 (`g_ic`+436 → +56). ESP-IDF's
-       `esp_wpa_main.c` installs `wpa_config_parse_string` (`src/utils/common.c`) there. It writes
-       `*len` and keeps no copy of `len`.
+   - No other code runs on this task between the two loads. An interrupt handler does not write
+     into the interrupted task's frame above sp. Another task could write this frame only through
+     a pointer to it. Pointers into this frame escape at these calls only (review 53 S1; none
+     through a store), and no receiver keeps one; their writes stay in [55, 56] or [60, 96):
+     - 0x2a: `memset(sp+60, 0, 36)`.
+     - 0xfa (set up at 0xec/0xee): a1 = sp+55 and a2 = sp+56 to
+       `scan_parse_owe_opclass_chan.constprop.0.isra.0` (`ieee80211_scan.o`). It is a frameless leaf
+       whose only stores are `sb` through the incoming a1 and a2.
+     - 0x1f8 and 0x2ae: a2 = sp+60 to the `wpa_funcs` slot at +60 (`wpa_parse_wpa_ie`;
+       ESP-IDF installs `wpa_parse_wpa_ie_wrapper`). It writes only the 36-byte `wifi_wpa_ie_t`
+       at sp+60 and keeps no pointer.
+     - 0x58c (set up at 0x58a): a1 = sp+56 to the slot at +56 (`wpa_config_parse_string`,
+       `src/utils/common.c`). It writes only `*len` and keeps no copy of `len`.
+   - **Why the slots hold ESP-IDF's functions (review 53 S3).** `g_ic`+436 is stored only by
+     `esp_wifi_register_wpa_cb_internal` +0x16 and `esp_wifi_unregister_wpa_cb_internal` +0x28
+     (zero). These are the only offset-436 stores in the archives (`fieldflow.py`, with the
+     `ieee80211.o` anchor `.LANCHOR5` as an alias there). The register function is declared only
+     in wpa_supplicant's internal `esp_supplicant/src/esp_wifi_driver.h`, so it is not public
+     API. ESP-IDF calls it once, from `esp_supplicant_init` (`esp_wpa_main.c`), with its own
+     `os_zalloc`ed table filled as above.
+   - **Excluded window (review 53 S2; NOTES retail-UB ruling of 2026-12-18).**
+     `esp_wifi_unregister_wpa_cb_internal` frees that table (`_free`, slot 176) before it clears
+     `g_ic`+436. A call through slot +56 or +60 made with a table pointer loaded before or
+     during that free is a retail use-after-free. Executions through it are outside the domain.
    - So a2 = v ∈ {5, 13}.
 3. 0x612 `beq a2,s5,.L792` takes v = 5. On the fall-through, v = 13, and 0x618 `bne a2,13` is never
    taken.

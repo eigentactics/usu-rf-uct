@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ieee80211_setup_ratetable 0x52 never falls through (the VAP argument is never NULL)
 
-Author: strength-cnx (claude/n80-s-cnx), 2026-12-20. For independent review. Archive: the pinned C3
+Author: strength-cnx (claude/n80-s-cnx), 2026-12-20.
+**Review.** Approved with text changes by infeasible review 53 (2026-12-20); this revision applies them. Archive: the pinned C3
 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `ieee80211_phy.o`. Offsets are from the named
 function.
 
@@ -32,6 +33,12 @@ only two relocations name `ieee80211_setup_ratetable` or its section `.text.ieee
 |---|---|---|
 | `ieee80211_phy_init` +0x4a | `R_RISCV_CALL` | the caller's own entry a0 (§3) |
 | `ieee80211_set_user_sup_rate` +0x4a | `R_RISCV_CALL` | n/a: the caller never runs (§4) |
+
+**References from outside the body (review 53, C0).** An all-offset, anchor-resolving census
+(`reloc_census.py`; review 53 item 1 with its own tool) lists every relocation in the 17 pinned
+archives that names the body or lands in its `.text.<name>` section through any local, anchor or
+section symbol, at any addend. It finds only the two `R_RISCV_CALL` at offset 0 above. No address is taken, and no reference enters
+the body anywhere but its start.
 
 There is no `HI20`/`LO12` or data (`R_RISCV_32`) reference, so the address is never taken. No C3
 ROM linker script (`components/esp_rom/esp32c3/ld/*.ld`) and no ESP-IDF v6.1.1 source or header

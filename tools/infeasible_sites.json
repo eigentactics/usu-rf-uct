@@ -18716,6 +18716,74 @@
         "reviewer": "infeasible-review-46",
         "reviewed": "2026-12-20"
       }
+    ],
+    "wifi_mode_set": [
+      {
+        "site": "0x122",
+        "argument": "beq s1,3 always taken: s1 = entry a0 (mv at 0xa, callee-saved across every call); .L137 is entered with s1 in {1,3}, .L134 (0xbe) only from 0xc (s1=2) and 0x2c (s1=3), .L140 (0x120) only from 0xd8 (s1 != 2), so s1 = 3 at 0x122. No outside reference enters mid-body (4 CALLs at offset 0).",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-wifi_mode_set.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      },
+      {
+        "site": "0x128",
+        "argument": "unreached: its only predecessor is 0x122's fall-through, which is infeasible (same argument as 0x122).",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-wifi_mode_set.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "scan_profile_check": [
+      {
+        "site": "0x618",
+        "argument": "bne a2,13 never taken: .L624 is entered only from 0x5d6 with (word at 56(sp)) & ~8 == 5, so the word is 5 or 13; the reload at 0x60e follows only scan_reset_cipher_and_akm (frameless leaf storing only into g_ic+508..656); frame pointers escape only to non-retaining callees (0x2a memset sp+60, 0xfa sp+55/sp+56, 0x1f8/0x2ae wpa_funcs+60 with sp+60, 0x58c wpa_funcs+56 with sp+56); g_ic+436 holds ESP-IDF's table (register/unregister are its only writers, private API); 0x612 takes 5, so 13 falls through. Excludes the retail use-after-free window of a call through the wpa_funcs table freed by esp_wifi_unregister_wpa_cb_internal.",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-scan_profile_check.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      },
+      {
+        "site": "0x820",
+        "argument": "bltu 1,s2 always taken when reached: every path to 0x81a passes .L640, entered either with s5 == 0 (0x710) or with s5 != 0 and s2 >= 2 (0x716 fall-through); s2/s5 are unchanged (callee-saved) to 0x820, and 0x81a sends s5 == 0 away.",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-scan_profile_check.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "cnx_auth_done": [
+      {
+        "site": "0x82",
+        "argument": "beqz on sta_get_owe_data()'s result never taken: it returns g_wifi_nvs + 1052, and g_wifi_nvs always holds &s_wifi_nvs (initialiser R_RISCV_32 s_wifi_nvs; one store, net80211_data_ptr_init+0x1a, of the same address; anchor-aware census, no escapes); s_wifi_nvs is a defined 1484-byte object, so the value is non-NULL (rule (b)). Value argument, not faults-first.",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_auth_done.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "ieee80211_setup_ratetable": [
+      {
+        "site": "0x52",
+        "argument": "bnez s0 (VAP argument) always taken: the only references are CALLs at offset 0 from ieee80211_phy_init+0x4a, whose a0 is dominated by its own bnez a0 guard at 0x1a (fall-through is an assert hang), and from ieee80211_set_user_sup_rate+0x4a, which has a no-c3-caller disposition (no reference anywhere, not public API).",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-ieee80211_setup_ratetable.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
     ]
   }
 }
