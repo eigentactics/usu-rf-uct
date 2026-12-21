@@ -45,7 +45,7 @@ Each group was judged one of four ways:
 | `hostap_recv_mgmt` | `esp_wifi_get_event_mask` | consistent | The mask is any value an application sets with `esp_wifi_set_event_mask`. |
 | `esp_wifi_get_tsf_time` | `ieee80211_ioctl`, `wifi_get_tsf_time_process` | consistent | The TSF is unconstrained (MMIO). |
 | `esp_mesh_get_active_duty_cycle`, `esp_mesh_get_network_duty_cycle`, `esp_mesh_get_running_active_duty_cycle`, `esp_mesh_is_roots_found` | `ieee80211_ioctl` | consistent for the arms | The bodies only copy these outputs to the caller's pointers. Their branches test the argument pointers, so no counted arm depends on the hook's values. The values themselves were not checked. |
-| `wifi_nvs_compare_cfg_diff` | NVS getters | consistent (ruling wanted) | Any value of the type, as an application can write it with the public `nvs_set_*` into the Wi-Fi namespace. This is the same reasoning as the PHY-namespace ruling, but no ruling yet names the Wi-Fi namespace. |
+| `wifi_nvs_compare_cfg_diff` | NVS getters | consistent | The coordinator ruling of 2026-12-20, "Wi-Fi NVS namespace values", covers this: the values are in domain as the retail loader leaves them, raw where it does not validate. The getter hooks write values of the stored type. |
 | `cnx_update_bss_more`, `wifi_set_country`, `esp_wifi_scan_sort_ap_records` | the body's own memcpy/memmove | consistent | Real copies. |
 | `scan_get_scan_id`, `scan_set_scan_id` | `fixture_unlock` | consistent | The stored ID is any value `scan_set_scan_id` stores. Neither body branches on it. |
 | `scan_add_ssid_do` | `wapi_parse_ie` | no arm effect | Reached only through the WAPI ops table, which is disabled-by-esp-idf (part 2). Not labelled, since no counted arm depends on it. |
@@ -96,34 +96,61 @@ writer of 2 in that window is shown, so the cb_state = 2 case stays labelled. Re
 
 ## Ledger effect (lowering exceptions needed)
 
-| Key | Before | After |
+These changes are against origin/main as merged into this branch (d5ac3b97). That includes
+review 53's `scan_profile_check` strong. The whole libnet80211 archive was regraded, normal and
+strict (1,211 pass), and then `ledger_sync` was applied.
+
+| Key | Before (main) | After |
 |---|---|---|
 | `scan_parse_beacon` | 177/179, partial | 164/179, partial |
 | `scan_add_ssid.isra.0` | 22/26, partial | 20/26, partial |
-| `scan_profile_check` | 123/125, partial | 119/125, partial |
-| `ieee80211_parse_wapi` | 7/8, partial | 2/8, partial |
+| `scan_add_ssid_do.constprop.0` | 135/138, partial | 132/138, partial |
+| `scan_profile_check` | 123/125, strong (0x618, 0x820 infeasible) | 119/125, **partial** |
+| `ieee80211_parse_wapi` | 8/8, strong | 2/8, **partial** |
 | `esp_wifi_op_class_supported_internal` | 34/37, partial | 33/37, partial |
 | `ftm_initiator_start_session` | 5/5, strong | 4/5, **partial** |
 | `ftm_start_initiator_local` | 32/32, strong | 30/32, **partial** |
 | `addba_response_txcb` | 11/11, strong | 10/11, **partial** |
-| `cnx_do_handoff` | 15/19 | **16/19** (raised) |
+| `ieee80211_assoc_req_construct` | 54/57, partial | 52/57, partial |
+| `cnx_connect_op` | 10/10, strong | 8/10, **partial** |
+| `cnx_sta_leave` | 17/17, strong | 15/17, **partial** |
+| `sta_rx_eapol` | 25/28, partial | 23/28, partial |
+| `ieee80211_sta_new_state` | 110/112, partial | 106/112, partial |
+| `cnx_do_handoff` | 17/19, partial | 16/19, partial |
 
-Unchanged after the rebuilds:
-- alloc_proberesp, beacon_alloc, beacon_construct, auth_construct;
-- encap_esfbuf, wifi_set_country, esp_wifi_set_country_code;
-- cnx_obss_scan_done_cb, cnx_node_join, wifi_get_tsf_time_process, addba's other arms.
+Notes on the table:
+- `cnx_do_handoff`: on main, 0x196 and 0x320 were both reached through the wpa_cb_16 hook. The
+  WPS path keeps 0x196, but 0x320 needed the unproven value 2.
+- `scan_profile_check`: the two reviewed infeasible sites stay in `tools/infeasible_sites.json`.
+- `ledger_sync` also set `strict_logs: true` on 7 entries that the strict run graded for the first
+  time.
+- README C3 table: libnet80211 strong 1,129, partial 91, both ways 6,729 / 6,969.
 
-`ledger_sync` also set `strict_logs: true` on 4 entries that the strict run graded for the first
-time. The README's C3 table now reads: libnet80211 strong 1,118, partial 102, both ways
-6,744 / 6,969.
+**In-domain twins.** For the WAPI-table labels, the override entry's `twin_zero` field makes
+`targets.cases()` emit the same case with g_ic+628 cleared, which is the default-sdkconfig state.
+Twins run after every other case, so the indexed entries never move. Without twins,
+`ieee80211_assoc_req_construct` fell to 28/57 and `cnx_sta_leave` to 10/17, because their
+multi-feature cases also set the WAPI table.
 
 ## Notes for the coordinator
 
-- **Other readers of g_ic+628.** `ieee80211_assoc_req_construct`, `cnx_connect_op`,
-  `cnx_sta_leave`, `sta_rx_eapol` and `ieee80211_sta_new_state` all read it. Their cases with the
-  WAPI table set are beyond domain on the same basis. They are not labelled in this batch.
-- **Hashing.** `oracle/rv32/domain_overrides.json` is read by `targets.py`, but verify.py's
-  `oracle_files` list does not hash it. Please add it in your verify.py batch.
+- **Other readers of g_ic+628 (done in the follow-up batch).** The same label now applies to every
+  case in which the body itself reads g_ic+628 as non-NULL. Each case was found by a read hook on
+  that word during the retail preflight, then checked against its SHA-256:
+
+  | Body | Cases | Reading pc |
+  |---|---|---|
+  | `ieee80211_assoc_req_construct` | 11 | +0x13c |
+  | `cnx_connect_op` | 2 | +0xd0 |
+  | `cnx_sta_leave` | 2 | +0x144 |
+  | `sta_rx_eapol` | 4 | +0x18e |
+  | `ieee80211_sta_new_state` | 3 | +0xe7c |
+  | `scan_add_ssid_do` | 14 | +0x1b8 |
+
+  For `ieee80211_sta_new_state` the work is labelling only, with no case or proof work near its
+  INIT path.
+- **Hashing.** `oracle/rv32/domain_overrides.json` is now in verify.py's `oracle_files`, as the
+  ruling of 2026-12-20 requires.
 - **Other stubs not judged.** This audit covers the hook-audit (a) groups. Other stubs in these
   bodies (for example the country-code getter in `esp_wifi_op_class_supported_internal`) were not
   value-judged here.

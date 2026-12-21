@@ -817,18 +817,33 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         return
     import domain_label
     seen = set()
+    twins = []
     for index, (args, memory) in enumerate(stream):
         entry = table.get(str(index))
         if entry is not None:
             digest = hashlib.sha256(bytes(memory)).hexdigest()
             if digest != entry["sha256"]:
                 raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} memory changed ({digest[:12]})")
+            if entry.get("twin_zero"):
+                # An in-domain twin: the same case with the out-of-domain word(s) cleared (for example
+                # g_ic+628 NULL, as in the default sdkconfig). Twins run after every other case, so
+                # the indices the table names never move.
+                raw = bytearray(memory)
+                for address, length in entry["twin_zero"]:
+                    raw[address - arena:address - arena + length] = bytes(length)
+                if type(memory) in (bytes, bytearray):
+                    twin = bytes(raw)
+                else:
+                    twin = type(memory)(bytes(raw))
+                    twin.__dict__.update(memory.__dict__)  # overlays, ret_by_cb, ...
+                twins.append((args, twin))
             memory = domain_label.label(memory, entry["reason"])
             seen.add(str(index))
         yield args, memory
     missing = sorted(set(table) - seen, key=int)
     if missing:
         raise ValueError(f"{DOMAIN_OVERRIDES}: {name} has no case {missing[0]}")
+    yield from twins
 
 
 def _cases_unlabelled(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):

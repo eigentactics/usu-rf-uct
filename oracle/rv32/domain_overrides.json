@@ -5,6 +5,50 @@
    "reason": "addba_get_rap_from_private stub returns -1 after writing a non-NULL rap; retail writes *rap only when it returns a slot 0..7 (hook-audit2)"
   }
  },
+ "cnx_connect_op": {
+  "6": {
+   "sha256": "6b7b6ecf1af5044b3ef2dd154f82e5faa7fde1890a8ce251fc52f0805668bbcb",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "7": {
+   "sha256": "192707c408fda916e9957362cbb955c77323f28f745116929069eff8fe5dc462",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
+ "cnx_sta_leave": {
+  "1": {
+   "sha256": "8be24cb1711b7d9c0c52206dd76f55bd07314fbbfe227e831db75276391be8e9",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "2": {
+   "sha256": "57cc9b37dfaf1b0fd6740bd6418119fd0b2b454bb2dd670dde8588e7a8985d72",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
  "esp_wifi_op_class_supported_internal": {
   "2": {
    "sha256": "98aa4128d01a743312a74a44ab6daf0719da37ffdfbd09796c51679b4f1d8fbf",
@@ -79,10 +123,154 @@
    "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
   }
  },
+ "ieee80211_assoc_req_construct": {
+  "1": {
+   "sha256": "0ca338e86126c5697a961fe16ba8903df1be14d9344424d8f7731174af271a15",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "2": {
+   "sha256": "06a6d0d82ee341a62ff17a45f260fa788867e663bf4fb6d37c3c0d2281a1e0a3",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "5": {
+   "sha256": "c3ffb51c89970135c6fddaf920c0f53d778a03d0dca3a057ffc9c2be02c9b4b4",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "28": {
+   "sha256": "0bc5aeef3fb61356a95d4dff83ed63125bf8f41bde575c5a27e86686ef30a4ba",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "29": {
+   "sha256": "ed40c2e5932decad29d9e5e573a26b5909b1551b2db7e3add9503bcbfdcf663c",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "30": {
+   "sha256": "1849c27b933f773a7e39290649c3154b35876b713635c517c15bb939c1acf8b0",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "31": {
+   "sha256": "8a59a69b0fe79247a80fdffd9d625709e4684a7564c6f7b9a9eef3f2af12546c",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "32": {
+   "sha256": "893bfa3260a5425e61fd84e1ddc12335c0e7766d8262677d0c576b4b5c408ed4",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "33": {
+   "sha256": "cc059f227e5889e1f07e9acc88012387a5a29987effb5f698cc7b531cf27b92a",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "34": {
+   "sha256": "46272d7fa5dcb779fef4fbfb92af281b3af554d165b0357a8c082fcc4707ff35",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "50": {
+   "sha256": "278e1b1801b37155cdc991e192227bab0ac0554b46bb44e519952f57aa08cf95",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
  "ieee80211_encap_esfbuf": {
   "65": {
    "sha256": "36da0df8c9154ad1d8cd4e012efafd174b53c4e67843d2d7861950c0c18a0f36",
    "reason": "crypto_encap stub prepends an 18-byte SMS4 header: the SMS4 (WAPI) cipher is installed only under CONFIG_ESP_WIFI_WAPI_PSK (default n) (hook-audit2)"
+  }
+ },
+ "ieee80211_sta_new_state": {
+  "3": {
+   "sha256": "9e5b0c08b5e61cd464efd33147a5b789f40423d634a3e185d386088ff498446d",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "60": {
+   "sha256": "5ef5f7ab7c7437cd8f530a42d2b68601dead0c8ba8371e8d538052d474831742",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "77": {
+   "sha256": "dc41c11065d9676963e1e74b02bb01f6d479df8d975b48679fb2db39d6fba3cc",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
   }
  },
  "scan_add_ssid": {
@@ -101,6 +289,148 @@
   "80": {
    "sha256": "f10b7b7df74e682bc51f5f55095358cab7c07348527bc768974e39747c440377",
    "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "scan_add_ssid_do": {
+  "16": {
+   "sha256": "3a027b50291d794d2c7f2749beccc45f5254c8ad760b374211f5abed2e2960e6",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "17": {
+   "sha256": "00a4a2e1c85a2110205ce2d5a86e74c846b368975beb9f8f00d17af9eabaa280",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "18": {
+   "sha256": "52b1fcba42c78a982ded8bd5c9573a533ccd826d40f609363268d46f94ffdd41",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "19": {
+   "sha256": "c467a090a7ed055d64be551d401149534ee0a033abf078fa8e8cceb74c6d23a0",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "20": {
+   "sha256": "adc58059782363bc13ff8ce9ad1aff87dbadb300b6a08844f8685f3211169db6",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "22": {
+   "sha256": "87fd09b61b2e23144e2cebe9dd12187af4349ada96094497c4328e8ff1fafd1c",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "23": {
+   "sha256": "15510e32b94e73d6ecd529454b94e507d297f418e3332fd409e81b1101a864dd",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "40": {
+   "sha256": "99ec2780eb4e197a2da015dca095bfa5f8197c4f1b328cda054629e17f0e1911",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "41": {
+   "sha256": "d80ebabe2066cec0ffbfb99c7e670aec1a1b093c10dfc023550dc66d78abb6bc",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "42": {
+   "sha256": "0c7a6fc849f6c7252a7c92d1e67b51d07987b29263d537110b77531e99c2c90c",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "43": {
+   "sha256": "dd34ca2b72eb16b4cd4413afb74eee25d60f0c93add5829b1ceadd1a6cdec7b7",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "44": {
+   "sha256": "9991153b3407a2b8b056eef5c5eeffeb7796782bfccac6ec3c8d6c12c849a450",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "46": {
+   "sha256": "f3ccc1f768341bda69249e2e8930ca5ab7f853d15029fd44f82c74107437ef3f",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "47": {
+   "sha256": "7bd848c479d4ec35abfc086108c790090fafd493ab890f597c0ae7a4da5c6a5e",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
   }
  },
  "scan_parse_beacon": {
@@ -577,6 +907,48 @@
   "40": {
    "sha256": "8fb351553acf242204816a032c0e040b6d749e3b24a1bc2f76b59337e0add271",
    "reason": "wpa_wep_cb stub returns a WEP key length of 12; WEP keys are 5 or 13 bytes (ESP-IDF converts 10/26 hex digits) (hook-audit2)"
+  }
+ },
+ "sta_rx_eapol": {
+  "18": {
+   "sha256": "167b46e25d6434570c316a6e08aedd2124f100473ed188eec63c7d5ba79d22a0",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "19": {
+   "sha256": "5e94eaeb1a9b20e9e141bb6fc921902d86863a8ba207166ff13668d73816d747",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "42": {
+   "sha256": "3c5f1a6fb752de290d9215466678bb0a25fb250e70c94d686207e3b8c8d556c6",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "43": {
+   "sha256": "0981d148bd6372bbfd724cd45d059cd5f4204ca3de9b5411d384fe4beb306ad0",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
   }
  }
 }
