@@ -29,8 +29,8 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 |---|---|---|
 | infeasible | 6 | approved by infeasible review 53 (`infeasible-review-53/REVIEW.md`), in `tools/infeasible_sites.json` |
 | proof | 1 | `PROOF-cnx_sta_scan_cmd.md`, for independent review |
-| held | 12 | "held (private); see coordinator" (coordinator rulings of 2026-12-20) |
-| debt | 19 | heap-field or shared-state analysis, recorded as debt (coordinator 2026-12-20) |
+| held | 13 | "held (private); see coordinator" (coordinator rulings of 2026-12-20) |
+| debt | 18 | heap-field or shared-state analysis, recorded as debt (coordinator 2026-12-20) |
 | open | 25 | the assert guards |
 
 - **Open: assert guards (25).** These are NULL tests followed by `wifi_log` and `j .`. Each needs a
@@ -42,15 +42,14 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
     `cnx_remove_rc` 0x106, `cnx_do_handoff` 0x398 and `cnx_node_leave` 0x1f8.
   - NULL supplicant table or VAP: `cnx_do_handoff` 0x290, `scan_add_ssid_do` ×3,
     `cnx_update_bss_more` 0x54 and `ieee80211_hostap_attach` 0x4c.
-  - `cnx_sta_associated` 0x17c: its proof draft settles the callback and UB part, but its `g_ic`
-    writer census is not closed.
   - `g_ic` is written in `ieee80211.o` through its section anchor `.LANCHOR5`, so a census by
     symbol name alone misses writers. `fieldflow.py` also reports about 30 `g_ic`-based stores whose
     offset it cannot place. Each needs an index bound before any `g_ic` field census closes.
-- **Held (12).**
+- **Held (13).**
   - `scan_add_ssid.isra.0` ×4;
   - `scan_parse_beacon` 0x1c4, whose test value comes from received IE bytes;
-  - `hostap_input` 0x428..0x4e8 (6) and `hostap_recv_mgmt` 0xf96.
+  - `hostap_input` 0x428..0x4e8 (6) and `hostap_recv_mgmt` 0xf96;
+  - `cnx_sta_associated` 0x17c: its index-bound census reaches a private lead (cnx3).
 
 ## Proofs
 
@@ -71,7 +70,7 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 - The fifth rests on the lifetime of the IPC request block. It names the one execution it
   excludes, a request block freed while still in use, under the coordinator's 2026-12-20 ruling.
 
-`PROOF-cnx_sta_associated.md` is a draft and not yet for review. See its "Open premise" section.
+`PROOF-cnx_sta_associated.md` is held (private) and not for review. It keeps the rows of its index-bound census that did close.
 
 Review 53 approved the first four, with text-only changes, which these files now apply:
 - C0: the all-offset reference census (`reloc_census.py`);

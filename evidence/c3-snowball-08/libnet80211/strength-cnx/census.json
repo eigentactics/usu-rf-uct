@@ -10,9 +10,9 @@
   "total": 63,
   "infeasible": 6,
   "open": 25,
-  "debt": 19,
-  "proof": 1,
-  "held": 12
+  "debt": 18,
+  "held": 13,
+  "proof": 1
  },
  "sites": {
   "cnx_auth_done": {
@@ -45,7 +45,7 @@
    "0x106": "debt (coordinator 2026-12-20: heap-field or shared-state analysis): re-read of the candidate count g_cnxMgr+0xfde after three _free calls and a memset of the entry; needs a writer/context census of that byte (ppTask only) and the entry's extent"
   },
   "cnx_sta_associated": {
-   "0x17c": "debt (proof draft): PROOF-cnx_sta_associated.md. The callback/UB part is settled (coordinator ruling 2026-12-20); open premise: index bounds for the widened g_ic stores that fieldflow cannot place, listed in the draft"
+   "0x17c": "held (private); see coordinator (the g_ic+440 index-bound census depends on a byte whose writer census reaches a private lead; PROOF-cnx_sta_associated.md records the closed rows)"
   },
   "cnx_sta_scan_cmd": {
    "0x354": "proof: PROOF-cnx_sta_scan_cmd.md (request-block lifetime; names the excluded UB window, coordinator ruling 2026-12-20)"
