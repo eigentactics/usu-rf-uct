@@ -990,3 +990,24 @@ These were not entered and stay candidates: `ieee80211_is_tx_allowed`, `ieee8021
 `wifi_is_started`.
 
 README counts: libnet80211 whole 922 / candidate 300; total whole 2,836 / candidate 5,483.
+
+
+## FTM re-audit after the attach-stub ruling (2026-12-21, pp-desk-4b)
+
+Under the coordinator's ruling of 2026-12-21, ESP-IDF's `wifi_init.c` replaces `ieee80211_ftm_attach`
+and `ftm_initiator_cleanup` with stubs unless `CONFIG_ESP_WIFI_FTM_ENABLE` is set. The FTM entries were
+re-audited on that basis. Method and per-entry basis: `../libpp/desk-4-ftm-audit.json` and
+`../libpp/README-desk-4.md` (desk 4b).
+
+**Changes to `dispositions.json`:**
+- **18 of desk A2's 21 FTM withdrawals return to `bodies` as disabled-by-esp-idf.** They are
+  reachable only through what the real attach installs, or through a responder session that only
+  the attach's handler creates.
+- **`cnx_is_any_node_connected`, `ftm_initiator_offchan_negotiate_sess` and `ftm_request_timeout`
+  stay withdrawn.** They are board candidates under `esp_wifi_ftm_initiate_session` with
+  hand-written `feature_caps` bit 2.
+- **Four candidates are added as disabled-by-esp-idf:** `ftm_record_t1t4_cb`, `ftm_set_t1t4_cb`,
+  `ieee80211_ftm_measurement_txcb` and `public_recv_action_ftm_req`.
+
+**Whole entries.** 11 whole FTM entries are attach-only; the audit lists them in
+`whole_but_attach_only`. The initiator API set stays in domain. The ledger is unchanged.

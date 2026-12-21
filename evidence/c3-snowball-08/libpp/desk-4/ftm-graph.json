@@ -1,0 +1,268 @@
+{
+"cnx_is_any_node_connected": [
+"ftm_get_phy_comp"
+],
+"cnx_is_any_node_connecting": [
+"ftm_send_initial_resp"
+],
+"esp_wifi_ftm_end_session": [],
+"esp_wifi_ftm_end_session_local": [
+"esp_wifi_ftm_end_session"
+],
+"esp_wifi_ftm_get_report": [],
+"esp_wifi_ftm_get_report_local": [
+"esp_wifi_ftm_get_report"
+],
+"esp_wifi_ftm_initiate_session": [],
+"esp_wifi_ftm_resp_set_offset": [],
+"esp_wifi_ftm_resp_set_offset_local": [
+"esp_wifi_ftm_resp_set_offset"
+],
+"ftm_add_resp_session": [
+"ftm_create_responder_session"
+],
+"ftm_burst_dur_to_usec": [
+"ftm_initiator_process_resp",
+"ftm_initiator_start_session",
+"ftm_resp_allocate_para",
+"ftm_send_initial_resp"
+],
+"ftm_create_responder_session": [
+"ftm_send_initial_resp"
+],
+"ftm_free_resp_session": [
+"ftm_record_t1t4_cb",
+"ftm_responder_on_peer_leave",
+"ftm_set_t1t4_cb",
+"ieee80211_ftm_sess_timeout_process",
+"public_recv_action_ftm_req"
+],
+"ftm_get_estimated_dist": [],
+"ftm_get_phy_comp": [
+"ftm_create_responder_session",
+"ftm_initiator_process_resp",
+"ftm_initiator_start_session"
+],
+"ftm_get_resp_session_by_cookie": [
+"ftm_add_resp_session",
+"ieee80211_ftm_sess_timeout_process",
+"ieee80211_tx_ftm_msmt_process"
+],
+"ftm_get_resp_session_for_peer": [
+"ftm_record_t1t4_cb",
+"ftm_responder_on_peer_leave",
+"ftm_set_t1t4_cb",
+"lmac_record_txtime",
+"public_recv_action_ftm_req"
+],
+"ftm_initiator_cleanup": [
+"wifi_station_stop"
+],
+"ftm_initiator_end_session_local": [
+"esp_wifi_ftm_end_session_local"
+],
+"ftm_initiator_get_report_local": [
+"esp_wifi_ftm_get_report_local"
+],
+"ftm_initiator_negotiate_session": [
+"ftm_initiator_offchan_negotiate_sess",
+"ftm_initiator_start_session"
+],
+"ftm_initiator_offchan_negotiate_sess": [
+"roc_op_start"
+],
+"ftm_initiator_on_disconnect": [
+"cnx_sta_leave"
+],
+"ftm_initiator_post_event": [
+"ftm_initiator_cleanup",
+"ftm_initiator_session_abort",
+"ftm_initiator_session_end"
+],
+"ftm_initiator_process_resp": [
+"public_recv_action_ftm_resp"
+],
+"ftm_initiator_session_abort": [
+"ftm_initiator_end_session_local",
+"ftm_initiator_offchan_negotiate_sess",
+"ftm_start_initiator_local",
+"ieee80211_ftm_req_timeout_process",
+"ieee80211_ftm_request_txcb",
+"public_recv_action_ftm_resp"
+],
+"ftm_initiator_session_end": [
+"ftm_initiator_on_disconnect",
+"ieee80211_ftm_req_timeout_process",
+"public_recv_action_ftm_resp"
+],
+"ftm_initiator_start_session": [
+"ftm_start_initiator_local",
+"ieee80211_ftm_req_timeout_process"
+],
+"ftm_is_initiator_supported": [
+"esp_wifi_ftm_initiate_session",
+"ieee80211_add_extcap"
+],
+"ftm_is_responder_supported": [
+"ieee80211_add_extcap",
+"public_recv_action_ftm_req"
+],
+"ftm_is_supported": [],
+"ftm_map_bw_param_to_phybw": [],
+"ftm_parse_data": [
+"ftm_initiator_session_end"
+],
+"ftm_record_t1t4_cb": [
+"ieee80211_ftm_attach"
+],
+"ftm_record_t2t3_cb": [
+"ieee80211_ftm_attach"
+],
+"ftm_request_timeout": [
+"ftm_initiator_negotiate_session",
+"ftm_initiator_process_resp",
+"ieee80211_send_ftmr_process",
+"public_recv_action_ftm_resp"
+],
+"ftm_resp_allocate_para": [
+"ftm_create_responder_session"
+],
+"ftm_resp_get_burst_inst_delay": [
+"public_send_action_ftm_resp"
+],
+"ftm_resp_get_burst_slot": [
+"ftm_resp_allocate_para"
+],
+"ftm_responder_cleanup": [
+"wifi_destroy_softap",
+"wifi_softap_stop"
+],
+"ftm_responder_on_peer_leave": [
+"cnx_node_leave"
+],
+"ftm_responder_set_offset": [
+"esp_wifi_ftm_resp_set_offset_local"
+],
+"ftm_send_initial_resp": [
+"public_recv_action_ftm_req"
+],
+"ftm_send_msmt_pkt": [
+"ftm_send_initial_resp",
+"ieee80211_tx_ftm_msmt_process",
+"public_recv_action_ftm_req"
+],
+"ftm_send_request": [
+"ftm_initiator_process_resp",
+"ieee80211_send_ftmr_process"
+],
+"ftm_session_timeout": [
+"ftm_send_initial_resp",
+"public_recv_action_ftm_req"
+],
+"ftm_set_t1t4_cb": [
+"ieee80211_ftm_attach"
+],
+"ftm_start_initiator_local": [
+"wifi_ftm_start_initiator_process"
+],
+"ftm_validate_initiator_config": [
+"esp_wifi_ftm_initiate_session"
+],
+"hal_mac_ftm_get_t3": [
+"wDev_record_ftm_data_local"
+],
+"hal_rx_disable_bssid_check": [
+"ic_rx_disable_bssid_check"
+],
+"hal_rx_enable_bssid_check": [
+"ic_rx_enable_bssid_check"
+],
+"ic_register_ftm_callbacks": [
+"ieee80211_ftm_attach"
+],
+"ic_rx_disable_bssid_check": [
+"ftm_start_initiator_local"
+],
+"ic_rx_enable_bssid_check": [
+"ftm_initiator_session_abort",
+"ftm_initiator_session_end"
+],
+"ieee80211_ftm_attach": [
+"ieee80211_ifattach"
+],
+"ieee80211_ftm_detach": [
+"ieee80211_ifdetach"
+],
+"ieee80211_ftm_measurement_txcb": [
+"ieee80211_ftm_attach"
+],
+"ieee80211_ftm_req_timeout": [
+"ieee80211_register_ftm_timer"
+],
+"ieee80211_ftm_req_timeout_process": [
+"ieee80211_ftm_req_timeout"
+],
+"ieee80211_ftm_request_txcb": [
+"ieee80211_ftm_attach"
+],
+"ieee80211_ftm_sess_timeout": [
+"ieee80211_register_ftm_timer"
+],
+"ieee80211_ftm_sess_timeout_process": [
+"ieee80211_ftm_sess_timeout"
+],
+"ieee80211_register_ftm_timer": [
+"ieee80211_ftm_attach"
+],
+"ieee80211_send_ftmr": [
+"ieee80211_register_ftm_timer"
+],
+"ieee80211_send_ftmr_process": [
+"ieee80211_send_ftmr"
+],
+"ieee80211_tx_ftm_msmt": [
+"ieee80211_register_ftm_timer"
+],
+"ieee80211_tx_ftm_msmt_process": [
+"ieee80211_tx_ftm_msmt"
+],
+"lmac_record_txtime": [
+"lmacTxDone",
+"wdev_funcs_init"
+],
+"public_recv_action_ftm_req": [
+"ieee80211_ftm_attach"
+],
+"public_recv_action_ftm_resp": [
+"ieee80211_ftm_attach"
+],
+"public_send_action_ftm_req": [
+"ieee80211_ftm_attach"
+],
+"public_send_action_ftm_resp": [
+"ieee80211_ftm_attach"
+],
+"wDev_ftm_record_t1t4": [
+"lmac_record_txtime"
+],
+"wDev_ftm_record_t2t3": [
+"wDev_record_ftm_data_local"
+],
+"wDev_ftm_set_t1t4": [
+"lmacTxFrame",
+"wdev_funcs_init"
+],
+"wDev_record_ftm_data": [
+"wDev_ProcessRxSucData",
+"wdev_funcs_init"
+],
+"wDev_record_ftm_data_local": [
+"wDev_record_ftm_data"
+],
+"wdev_ftm_set_callbacks": [
+"ic_register_ftm_callbacks"
+],
+"wifi_ftm_start_initiator_process": [
+"esp_wifi_ftm_initiate_session"
+]
+}

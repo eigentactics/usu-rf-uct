@@ -3,7 +3,7 @@
  "archive": "libpp.a",
  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
  "desk": "pp-desk-4",
- "date": "2026-12-21",
+ "date": "2026-12-21 (4b: rulings of 2026-12-21 applied; FTM re-audit in desk-4-ftm-audit.json)",
  "scope": "libpp.a ledger entries with coverage != whole in every member except hal_tsf.o, hal_pwr.o, pp.o, pm.o and pm_beacon_offset.o: 139 entries. 63 already have a terminal disposition or group_c in libpp/dispositions.json and are listed under 'already_disposed' unchanged; the other 76 are decided here.",
  "rulings_cited": [
   "2026-12-18 caller set for ROM-bound bodies",
@@ -27,11 +27,11 @@
  "method": "refscan.py (anchor- and addend-aware; control ppTxPkt: 7 references) -> desk-4/refscan.json; tools/caller_census.py --archive libpp.a (roots, ESP-IDF mentions, ROM ld/ELF); romslots2.py (slot set adapted) and desk-4/fnslots.py over the rev0/rev3/rev101 ROM listings; per-call-site guards read in objdump -dr --disassemble=NAME of the pinned members (not committed).",
  "summary": {
   "no-c3-caller": 15,
-  "disabled-by-esp-idf": 8,
-  "group_c (rom-bound)": 1,
-  "held": 2,
-  "open (analysis)": 4,
   "board proposal": 46,
+  "open (analysis)": 3,
+  "held": 2,
+  "disabled-by-esp-idf": 9,
+  "group_c (rom-bound)": 1,
   "bodies": 76,
   "already_disposed": 63
  },
@@ -233,7 +233,8 @@
     "libpp.a(wdev.o) .text.wDev_record_ftm_data_local"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed."
+   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
   },
   "hal_mac_is_low_rate_enabled": {
    "member": "hal_mac.o",
@@ -283,7 +284,8 @@
     "libpp.a(if_hwctrl.o) .text.ic_rx_disable_bssid_check"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB."
+   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_rx_disable_bssid_check <- ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
   },
   "hal_rx_enable_bssid_check": {
    "member": "hal_mac.o",
@@ -292,7 +294,8 @@
     "libpp.a(if_hwctrl.o) .text.ic_rx_enable_bssid_check"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB."
+   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_rx_enable_bssid_check <- ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
   },
   "ic_beacon_offset_set_rx_beacon_standard": {
    "member": "if_hwctrl.o",
@@ -351,7 +354,8 @@
     "libnet80211.a(ieee80211_ftm.o) .text.ieee80211_ftm_attach"
    ],
    "disposition": "disabled-by-esp-idf",
-   "basis": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01)."
+   "basis": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01).",
+   "ruling": "coordinator 2026-12-21: FTM attach is compiled out by default"
   },
   "ic_register_pp_tx_done_cb": {
    "member": "if_hwctrl.o",
@@ -369,7 +373,8 @@
     "libnet80211.a(ieee80211_ftm.o) .text.ftm_start_initiator_local"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB."
+   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
   },
   "ic_rx_enable_bssid_check": {
    "member": "if_hwctrl.o",
@@ -379,7 +384,8 @@
     "libnet80211.a(ieee80211_ftm.o) .text.ftm_initiator_session_abort"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB."
+   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
   },
   "ic_set_bar_rate": {
    "member": "if_hwctrl.o",
@@ -446,7 +452,8 @@
     "libpp.a(wdev.o) .text.wdev_funcs_init"
    ],
    "proposal": "P-FTM-RESP",
-   "basis": "lmacTxDone (flash under the default sdkconfig; whole) calls it at +0x3a on every TX completion when g_wifi_menuconfig+64 bit 3 (feature_caps responder) is set. Hand-written feature_caps bit 3 and any uplink frame. Its inner wDev_ftm_record_t1t4 arm needs a responder session; see that body."
+   "basis": "lmacTxDone (flash under the default sdkconfig; whole) calls it at +0x3a on every TX completion when g_wifi_menuconfig+64 bit 3 (feature_caps responder) is set. Hand-written feature_caps bit 3 and any uplink frame. Its inner wDev_ftm_record_t1t4 arm needs a responder session; see that body.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: lmac_record_txtime <- lmacTxDone"
   },
   "lmac_update_tx_statistic": {
    "member": "lmac.o",
@@ -456,7 +463,7 @@
    ],
    "disposition": "disabled-by-esp-idf",
    "basis": "Its only reference is slot +744 of pp_wdev_funcs; no flash body calls it, including libpp's lmacTxDone. The only ROM reader in any revision is rev101 ROM lmacTxDone at 0x4003f41e: both the romslots2.py census and the per-function pass agree, and the other lw-744 hits are BLE and crypto loads. ROM lmacTxDone runs only when esp32c3.rom.eco7.ld binds lmacTxDone (line 13). ESP-IDF links that script only for CONFIG_ESP32C3_REV_MIN_FULL >= 101 (esp_rom/CMakeLists.txt:246); the Kconfig default is ESP32C3_REV_MIN_3. Its stub 0x4000162c is not called from ROM. With the default sdkconfig, slot 132 holds flash lmacTxDone. Needs a ruling: the gate is a non-default Kconfig choice that changes which code is linked, not an #if in ESP-IDF source.",
-   "ruling_needed": "Is a ROM-binding linker script selected by a non-default Kconfig choice (CONFIG_ESP32C3_REV_MIN_101) 'code absent from the image' for disabled-by-esp-idf?"
+   "ruling": "coordinator 2026-12-21: a body read only by a ROM copy that a non-default chip-revision Kconfig binds is disabled-by-esp-idf"
   },
   "pm_coex_customized_wifi_time_slice": {
    "member": "pm_coex.o",
@@ -574,7 +581,7 @@
    ],
    "proposal": "P-11B",
    "basis": "Route: esp_wifi_config_11b_rate -> ic_set_bar_rate -> ppSetBarRate (pp.o, another desk's member) -> rcSetBarRate, once for each of the 4 trc entries; arms disable=0/1. This writes only the configured BAR rate. It is not BAR frame handling and does not touch ppReSendBar, but the coordinator may still prefer to hold it under 'BAR paths'.",
-   "note_for_coordinator": "config-only BAR-rate writer; confirm it is outside the F-08 hold"
+   "ruling": "coordinator 2026-12-21: outside the F-08 hold (app-configured BAR rate; no BAR frame handling)"
   },
   "rc_get_G6M_sched": {
    "member": "trc.o",
@@ -596,7 +603,8 @@
     "libpp.a(wdev.o) .text.wdev_funcs_init"
    ],
    "group_c": "rom-bound",
-   "basis": "Like ppResortTxAMPDU: rom.ld binds it (0x40001788), and tools/rom-override keeps it ROM_ONLY (triage-02 hazard 4: the 'no RSSI yet' sentinel is 255 in ROM and 127 in the archive). Every retail caller runs the ROM copy, flash (rcUpdateRate and the ROM-bound TRC_* thresholds) and ROM through slot +56. Proposed for libpp/dispositions.json group_c, handled with the ROM-bound bodies."
+   "basis": "Like ppResortTxAMPDU: rom.ld binds it (0x40001788), and tools/rom-override keeps it ROM_ONLY (triage-02 hazard 4: the 'no RSSI yet' sentinel is 255 in ROM and 127 in the archive). Every retail caller runs the ROM copy, flash (rcUpdateRate and the ROM-bound TRC_* thresholds) and ROM through slot +56. Proposed for libpp/dispositions.json group_c, handled with the ROM-bound bodies.",
+   "ruling": "coordinator 2026-12-21: joins group_c"
   },
   "trc_get_80211_tx_rate_config": {
    "member": "trc.o",
@@ -678,9 +686,8 @@
    "references": [
     "libpp.a(lmac.o) .text.lmac_record_txtime"
    ],
-   "open": "analysis",
-   "basis": "lmac_record_txtime +0x86, only for a transmitted FTM action frame (category 4, action 33) with descriptor bit 29 and ftm_get_resp_session_for_peer non-NULL. Responder sessions are created only by ftm_create_responder_session <- ftm_send_initial_resp <- public_recv_action_ftm_req, and that handler is registered only by libnet80211's ieee80211_ftm_attach, which the default sdkconfig replaces with ESP-IDF's stub (FTM-ATTACH-STUB). Proposed disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE), pending a ruling and a full writer census of the session list.",
-   "proposed": "disabled-by-esp-idf"
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: lmac_record_txtime. The non-attach referrer (ftm_responder_on_peer_leave / lmac_record_txtime) reaches it only with a responder session for the peer; sessions are added only by ftm_add_resp_session <- ftm_create_responder_session <- ftm_send_initial_resp <- public_recv_action_ftm_req, which only the attach registers.",
+   "disposition": "disabled-by-esp-idf"
   },
   "wDev_ftm_record_t2t3": {
    "member": "wdev.o",
@@ -689,7 +696,8 @@
     "libpp.a(wdev.o) .text.wDev_record_ftm_data_local"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "wDev_record_ftm_data_local +0xb2, for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags (byte1 & 0x48). It then calls the registered callback if there is one; under the default sdkconfig there is none (FTM-ATTACH-STUB), and the body still runs. A peer C3 sending FTM frames gives it, since received frame fields are in domain."
+   "basis": "wDev_record_ftm_data_local +0xb2, for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags (byte1 & 0x48). It then calls the registered callback if there is one; under the default sdkconfig there is none (FTM-ATTACH-STUB), and the body still runs. A peer C3 sending FTM frames gives it, since received frame fields are in domain.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
   },
   "wDev_ftm_set_t1t4": {
    "member": "wdev.o",
@@ -699,7 +707,7 @@
     "libpp.a(wdev.o) .text.wdev_funcs_init"
    ],
    "open": "analysis",
-   "basis": "lmacTxFrame +0x25c, when the TX descriptor has bit 29 (0x20000000). A lui 0x20000 scan of libnet80211 finds public_send_action_ftm_resp as the only FTM-side setter, and only ieee80211_ftm_attach registers it (stubbed under the default sdkconfig). The scan also hits non-FTM functions (ppProcTxSecFrame, mac_tx_set_plcp1, ...), and the desk has not shown that those write descriptor bit 29. ROM slot +736 is read by rev3/rev101 ROM lmacTxFrame, which rom.ld comments out. Proposed disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE), pending a descriptor-word writer census and a ruling.",
+   "basis": "lmacTxFrame calls it only for a TX descriptor (eb+44 word 0) with bit 29 set. The desk found no setter of that bit: lui 0x20000 + or/sw and byte-3 ori 0x20 scans of libnet80211/libpp hit only other words (ppProcTxSecFrame eb+4, MAC registers), and public_send_action_ftm_resp (attach-only) only tests it. ROM slot +736 readers are rev3/rev101 ROM lmacTxFrame, which rom.ld comments out. The callback it forwards to (ftm_set_t1t4_cb) is installed only by the attach. Proposed disabled-by-esp-idf once a descriptor-word writer census shows bit 29 is set only for attach-installed FTM sends.",
    "proposed": "disabled-by-esp-idf"
   },
   "wDev_record_ftm_data": {
@@ -710,7 +718,8 @@
     "libpp.a(wdev.o) .text.wdev_funcs_init"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed."
+   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData"
   },
   "wDev_record_ftm_data_local": {
    "member": "wdev.o",
@@ -719,7 +728,8 @@
     "libpp.a(wdev.o) .wifislprxiram.22"
    ],
    "proposal": "P-FTM-INIT",
-   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed."
+   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
   },
   "wdev_csi_hw_bug_check": {
    "member": "wdev.o",
@@ -747,7 +757,8 @@
     "libpp.a(if_hwctrl.o) .text.ic_register_ftm_callbacks"
    ],
    "disposition": "disabled-by-esp-idf",
-   "basis": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01)."
+   "basis": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01).",
+   "ruling": "coordinator 2026-12-21: FTM attach is compiled out by default"
   },
   "wdev_process_tsf_timer": {
    "member": "wdev.o",
@@ -839,7 +850,7 @@
   "wdev_set_promis_misc_buf": "no-c3-caller"
  },
  "notes_for_coordinator": {
-  "FTM-ATTACH-STUB": "libnet80211's ieee80211_ftm_attach is weak. components/esp_wifi/src/wifi_init.c:593-603 replaces it with a 'return ESP_OK' stub unless CONFIG_ESP_WIFI_FTM_ENABLE (default n). So under the default sdkconfig, the FTM action send/receive handlers, the FTM TX callbacks, the FTM timer registration and the wdev FTM callbacks are not installed, whatever feature_caps says. Desk A2 withdrew the FTM dispositions on the feature_caps runtime gate; this changes what a default-sdkconfig F1/F2 can reach (no responder sessions). Bodies here follow that: ic_register_ftm_callbacks and wdev_ftm_set_callbacks are disabled-by-esp-idf, and wDev_ftm_record_t1t4 and wDev_ftm_set_t1t4 are open with that proposal.",
+  "FTM-ATTACH-STUB": "libnet80211's ieee80211_ftm_attach is weak. components/esp_wifi/src/wifi_init.c:593-603 replaces it with a 'return ESP_OK' stub unless CONFIG_ESP_WIFI_FTM_ENABLE (default n). So under the default sdkconfig, the FTM action send/receive handlers, the FTM TX callbacks, the FTM timer registration and the wdev FTM callbacks are not installed, whatever feature_caps says. Desk A2 withdrew the FTM dispositions on the feature_caps runtime gate; this changes what a default-sdkconfig F1/F2 can reach (no responder sessions). Bodies here follow that: ic_register_ftm_callbacks and wdev_ftm_set_callbacks are disabled-by-esp-idf, and wDev_ftm_record_t1t4 and wDev_ftm_set_t1t4 are open with that proposal. Ruled 2026-12-21; applied in desk 4b.",
   "R1-asm": "ic_set_bssid's RISC-V body is a naked asm tail call, so -finstrument-functions coverage cannot see it, and 'linked, not entered' in reach-20261219T0840 is not evidence for it.",
   "G1-correction": "wDev_SnifferRxAmpdu has no live caller (its only callers are dead wDev_IndicateAmpdu and a slot read only by dead rev0 ROM), so the libpp README's G1 item (sustained downlink A-MPDU) cannot reach it.",
   "romslots2-undercount": "romslots2.py missed rev0 wDev_IndicateAmpdu's +484 read (the base was loaded more than 40 instructions earlier). desk-4/fnslots.py is a flow-insensitive per-function cross-check; no conclusion here rests on romslots2 alone."

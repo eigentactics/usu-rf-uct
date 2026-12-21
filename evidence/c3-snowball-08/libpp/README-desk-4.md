@@ -186,3 +186,76 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 3. **`rcSetBarRate`.** Confirm it falls outside the F-08 hold (a config writer, not frame
    handling).
 4. **`rssi_margin`.** Add it to `group_c`, as for `ppResortTxAMPDU` (ROM_ONLY, triage-02 hazard 4).
+
+## Desk 4b (2026-12-21): rulings applied, FTM re-audit
+
+**Rulings applied.** The coordinator ruled on 2026-12-21 (COORDINATOR-NOTES).
+- **FTM attach stub.** Bodies reachable only through what `ieee80211_ftm_attach` installs are
+  disabled-by-esp-idf. Bodies that public APIs reach without the attach stay in domain.
+- **`lmac_update_tx_statistic`:** disabled-by-esp-idf, since the rev101 ROM binding is non-default.
+- **`rcSetBarRate`:** outside F-08.
+- **`rssi_margin`:** joins `group_c`.
+
+**Libpp records.** `desk-4.json` carries the rulings. `wDev_ftm_record_t1t4` moves from open to
+disabled-by-esp-idf, which makes the libpp counts:
+
+| Outcome | Bodies |
+|---|---:|
+| no-c3-caller | 15 |
+| disabled-by-esp-idf | 9 |
+| group_c | 1 |
+| board proposal | 46 |
+| held | 2 |
+| open | 3 |
+
+`dispositions.json` gains the 24 terminal dispositions, each with `source: libpp/desk-4.json`, and
+`rssi_margin` in `group_c`.
+
+**FTM re-audit.** The record is `desk-4-ftm-audit.json`. It covers 80 entries:
+- desk A2's 21 withdrawn FTM entries in libnet80211;
+- every libnet80211 FTM entry, including the whole entries reached in the opt-in
+  `ESP_WIFI_FTM_ENABLE` images;
+- the three FTM callbacks;
+- this desk's libpp FTM bodies.
+
+**FTM method.**
+- `desk-4/ftm_graph.py` attributes every anchor-aware `refscan.py` referrer to its function, giving
+  `desk-4/ftm-graph.json`.
+- `desk-4/ftm_reach.py` propagates forward from every referrer outside the FTM set and from the four
+  public `esp_wifi_ftm_*` APIs. It never passes through the bodies ESP-IDF stubs out by default
+  (`ieee80211_ftm_attach` and `ftm_initiator_cleanup`, `wifi_init.c:593-603`), nor through
+  `ieee80211_register_ftm_timer`, which only the attach calls.
+- **Responder-session gate.** No edge is followed that needs a responder session. Sessions are added
+  only below the attach-registered `public_recv_action_ftm_req`; this gate cuts
+  `ftm_responder_on_peer_leave` → `ftm_free_resp_session` and `lmac_record_txtime` →
+  `wDev_ftm_record_t1t4`.
+
+**FTM result.** 40 entries are in domain, 36 disabled-by-esp-idf, 3 no-c3-caller (as before), and 1
+open.
+- **libnet80211 `dispositions.json`:**
+  - **18 of the 21 withdrawals return to `bodies` as disabled-by-esp-idf, each with a `history`
+    line.** These are the responder session, allocation and burst helpers, the measurement send,
+    the FTM timers and their processes, and `public_send_action_ftm_resp`.
+  - **3 stay withdrawn as board candidates:** `cnx_is_any_node_connected`,
+    `ftm_initiator_offchan_negotiate_sess` and `ftm_request_timeout`. All three run under
+    `esp_wifi_ftm_initiate_session`, via `ftm_initiator_start_session` or `roc_op_start`.
+  - **4 candidates are added as disabled-by-esp-idf:** `ftm_record_t1t4_cb`, `ftm_set_t1t4_cb`,
+    `ieee80211_ftm_measurement_txcb` and `public_recv_action_ftm_req`.
+- **11 whole entries are attach-only:**
+  - `ieee80211_ftm_attach`, `ieee80211_register_ftm_timer`;
+  - `ieee80211_send_ftmr` and its process;
+  - `public_send_action_ftm_req`, `public_recv_action_ftm_resp`;
+  - `ieee80211_ftm_request_txcb`, `ftm_record_t2t3_cb`;
+  - `ftm_send_request`, `ftm_initiator_process_resp`, `ftm_initiator_cleanup`.
+
+  They were reached only in the opt-in images. The ledger is unchanged. **The coordinator decides**
+  how their notes record that a default build does not reach them.
+- **The initiator API set stays in domain.** These are `esp_wifi_ftm_*`, `ftm_start_initiator_local`,
+  session start, negotiate, abort and end, `ftm_parse_data` and post-event. Whole entries in it stay
+  whole.
+  - **Caution for the board agent.** Without the attach, the initiator's request send has no
+    registered send handler, the FTM timers are not set up, and no response handler runs. So a
+    default-build F2 exercises only the start, abort and end paths, with retail as the oracle.
+- **Open:** `wDev_ftm_set_t1t4`. The desk found no setter of TX descriptor bit 29. The proposal is
+  disabled-by-esp-idf once a descriptor-word writer census confirms that only attach-installed FTM
+  sends set it.
