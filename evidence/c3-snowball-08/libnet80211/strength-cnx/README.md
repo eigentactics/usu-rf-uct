@@ -27,8 +27,7 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 
 | Class | Sites | Meaning |
 |---|---|---|
-| infeasible | 6 | approved by infeasible review 53 (`infeasible-review-53/REVIEW.md`), in `tools/infeasible_sites.json` |
-| proof | 1 | `PROOF-cnx_sta_scan_cmd.md`, for independent review |
+| infeasible | 7 | approved by infeasible review 53 (`infeasible-review-53/REVIEW.md`) or 55 (`cnx_sta_scan_cmd` 0x354; report not published), in `tools/infeasible_sites.json` |
 | held | 13 | "held (private); see coordinator" (coordinator rulings of 2026-12-20) |
 | debt | 18 | heap-field or shared-state analysis, recorded as debt (coordinator 2026-12-20) |
 | open | 25 | the assert guards |
@@ -82,7 +81,7 @@ Their six sites are in `tools/infeasible_sites.json` (reviewer `infeasible-revie
 `tools/ledger_sync.py` then set `evidence_strength` strong for `wifi_mode_set`,
 `scan_profile_check`, `cnx_auth_done` and `ieee80211_setup_ratetable`.
 
-`PROOF-cnx_sta_scan_cmd.md` awaits review.
+`PROOF-cnx_sta_scan_cmd.md` was approved by infeasible review 55, with changes now applied, and `cnx_sta_scan_cmd` is strong.
 
 ## oracle/rv32/verify.py exemption notes (updated on claude/n80-s-cnx2)
 

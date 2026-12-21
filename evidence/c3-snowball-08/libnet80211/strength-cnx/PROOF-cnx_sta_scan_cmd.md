@@ -4,8 +4,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # cnx_sta_scan_cmd 0x354 is never taken (the scan channel byte cannot change inside the window)
 
-Author: strength-cnx (claude/n80-s-cnx2), 2026-12-20. For independent review. Archive: the pinned
-C3 `libnet80211.a` (sha256 `ce1d11b7…1290`). Offsets are from the named function.
+Author: strength-cnx (claude/n80-s-cnx2), 2026-12-20. Archive: the pinned C3 `libnet80211.a`
+(sha256 `ce1d11b7…1290`). Offsets are from the named function.
+
+**Review.** Infeasible review 55 (2026-12-20) approved this with changes. This revision
+(claude/n80-s-cnx3) applies them. The review report is not published (it details the UB window).
 
 | Site | Instruction | Observed | Claim |
 |---|---|---|---|
@@ -14,14 +17,18 @@ C3 `libnet80211.a` (sha256 `ce1d11b7…1290`). Offsets are from the named functi
 **Domain:** the coordinator's domain sentence. Concurrency, including aborted `portMAX_DELAY` waits
 (review 21), is in domain.
 
-**Excluded window (coordinator ruling 2026-12-20; NOTES "retail UB" ruling, 2026-12-18):**
-- **UB-2.** In `ieee80211_ioctl`, a synchronous request's wait fails: 0x1b6, `_semphr_take`
-  (slot 60) with `portMAX_DELAY`, does not return 1. `ieee80211_ioctl` then frees the request
-  block anyway (0x1c4..0x1ca, slot 176), while the posted request is still queued for ppTask or
-  being handled there. ppTask's later accesses to the block are use-after-free.
+**Excluded window:** COORDINATOR-NOTES, "2026-12-20 ruling: API message lifetime UB window",
+applying the 2026-12-18 retail-UB ruling.
+- **UB-2.** `ieee80211_ioctl` frees the request block (0x1c4..0x1ca, slot 176) before ppTask's
+  last access to it (`ieee80211_ioctl_process` 0xec). This happens in two ways:
+  - after a failed take (0x1b6, slot 60, `portMAX_DELAY`);
+  - after a take satisfied by a stale give that an earlier aborted wait left on the caller's
+    per-task semaphore (msg+16, filled from osi+68 `_wifi_thread_semphr_get`).
 
-The failed wait is in domain. Only execution after the block is freed while still in use is
-excluded.
+  Executions after that free are outside the domain.
+- **In domain:** the aborted wait itself and its failure arms. An abort whose free comes after
+  ppTask's last access (0xec) is also in domain. It is harmless here: 0xec follows the handler's
+  return, and so follows this window.
 
 ## 1. The two reads and what runs between them
 
@@ -63,6 +70,11 @@ Nothing lands mid-body.
   stored at msg+4 by `esp_wifi_scan_start` (+0xec, +0x176) and `esp_wifi_promiscuous_scan_start`
   (+0x48, +0x8c). It is called only by `ieee80211_ioctl_process` (`lw a5,4(s0)`, `jalr a5` at
   0xa2..0xa6), with a0 = msg.
+  - `ieee80211_ioctl_process` is also `g_config_func`, which ROM ppTask (rev0/rev3/rev101) calls
+    for signal 6 with the queued parameter.
+  - Infeasible review 51's census (strength-ioctl lane) shows `g_config_func` is written only with
+    `ieee80211_ioctl_process`. It also shows every signal-6 post carries NULL (logged; no handler
+    runs) or an `ieee80211_ioctl` message.
 - **The blocks.** Each builder allocates the block with `g_osi_funcs_p` slot 372 (`_wifi_zalloc`).
   - With a configuration: 68 bytes, `msg+8` = 0, and `memcpy(msg+20, config, 44)`.
   - The no-configuration form (`esp_wifi_scan_start` +0x166, promiscuous +0x80): 24 bytes,
@@ -82,8 +94,13 @@ holders are the request machinery.
   - When the caller is ppTask itself, it runs `ieee80211_ioctl_process` inline (0x1d0) and frees
     after it returns.
 - **`ieee80211_ioctl_process`** calls the handler, then writes msg+12 (0x2c). It gives the
-  semaphore (0xf8) only after that. So a successful take, and the free that follows it, happen only
-  after the handler has returned, which is after this window.
+  semaphore (0xf8) only after that.
+  - **So a take satisfied by this request's give happens only after the handler has returned.**
+    So does the free that follows such a take, and both come after this window.
+  - This ordering depends on the builders' constants. msg+0 = 5 (≤ 116) and msg+4 non-NULL (the
+    handler) make 0x5c and 0x62 fall through to the handler. Those two arms reach the give
+    without running a handler.
+  - A take satisfied by an earlier request's stale give does not follow this order. It is UB-2.
 - **The handler chain** (`wifi_scan_start_process` → `ieee80211_sta_scan` → `cnx_sta_scan_cmd`
   up to 0x23c) runs on ppTask. It never stores msg, msg+20 or s0 to memory: the only stores of
   those registers are prologue spills to the stack. So no other code obtains the block's address.
@@ -92,7 +109,8 @@ holders are the request machinery.
   - the pp queue entry, which is read once by ppTask.
 
 Any write to msg+28 inside the window would therefore have to come from code that got the block
-after it was freed and reallocated. That happens only after a failed wait, which is UB-2.
+after it was freed and reallocated. A free before ppTask's last access happens only in UB-2,
+after a failed take or after a take satisfied by a stale give.
 
 ## 4. Conclusion
 

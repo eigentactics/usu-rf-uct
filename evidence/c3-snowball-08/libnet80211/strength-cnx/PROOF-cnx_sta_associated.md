@@ -20,15 +20,15 @@ Offsets are from the named function.
 - default sdkconfig;
 - concurrency, app callbacks and allocation failure are in domain.
 
-**Excluded window (coordinator ruling 2026-12-20; NOTES "retail UB" ruling, 2026-12-18).** An
-execution that has passed through either of these, and anything after it, is outside the domain:
-
-- **UB-1.** ESP-IDF's `eap_peer_sm_deinit()` runs, nested, on the EAP state machine `gEapSm` while
-  an outer `eap_peer_sm_init()` or `eap_peer_sm_deinit()` on the same task still holds that state
-  machine. The outer function then writes to, or frees, the freed object.
-
-The allocation failure or log call that triggers the nested call is itself in domain. Only the
-execution after the freed object is reused or freed again is excluded.
+**Excluded window** (COORDINATOR-NOTES, 2026-12-18 retail-UB ruling, worded as in the 2026-12-20
+"API message lifetime UB window" entry):
+- **UB-1.** ESP-IDF frees the EAP state machine `gEapSm` (a nested `eap_peer_sm_deinit()`) before
+  the last access to it by an outer `eap_peer_sm_init()` or `eap_peer_sm_deinit()` on the same
+  task. Executions after that free are outside the domain.
+- **In domain:**
+  - the allocation failure or log call that triggers the nested call, and its failure arms;
+  - a nested free after which the outer function makes no further access. Here such paths return
+    non-zero from `wpa2_init`, so they never reach 0x178 (§4).
 
 ## 1. The window
 

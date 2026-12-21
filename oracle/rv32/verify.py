@@ -6464,7 +6464,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x17c: held (private); see coordinator. Re-read of g_ic+440 after the ESP-IDF wpa2_init callback:
         #   evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_associated.md
         "cnx_sta_associated": {0x17c},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x354: proof for review: re-read of the request block's channel byte; only chm_check_channel_is_valid runs
+        # 0x354: infeasible (review 55, tools/infeasible_sites.json): re-read of the request block's channel byte; only chm_check_channel_is_valid runs
         #   in between (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_scan_cmd.md)
         "cnx_sta_scan_cmd": {0x354},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         # 0x54: fault path: NULL sta vap (g_ic+16) reaches .L706, which loads 320(NULL) at 0xa4 unconditionally

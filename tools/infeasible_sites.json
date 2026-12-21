@@ -18784,6 +18784,18 @@
         "reviewer": "infeasible-review-53",
         "reviewed": "2026-12-20"
       }
+    ],
+    "cnx_sta_scan_cmd": [
+      {
+        "site": "0x354",
+        "argument": "beqz on the re-read scan channel byte (lbu 8(s0) at 0x23c) never taken: 0x1f8 read the same byte non-zero and only chm_check_channel_is_valid (leaf, no store) runs between; s0 = msg+20 of a private 68-byte IPC request block (built by esp_wifi_scan_start / esp_wifi_promiscuous_scan_start, dispatched by ieee80211_ioctl_process = g_config_func, review 51's signal-6 census); no code stores the block's address; a take satisfied by this request's give happens only after the handler returns (builder constants keep 0x5c/0x62 off). Excludes the COORDINATOR-NOTES 2026-12-20 'API message lifetime UB window' (block freed before ppTask's last access after a failed take or a stale give); an abort freeing after 0xec is in domain and harmless here.",
+        "review_notes": "Independent reviewer (review 55): own CFG/reaching-definitions queries with mutation controls (s0 redefined in the window; give moved before the handler). Approved with changes (stale-give window, corrected lemma), applied. The review report is not published.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_scan_cmd.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-55",
+        "reviewed": "2026-12-20"
+      }
     ]
   }
 }

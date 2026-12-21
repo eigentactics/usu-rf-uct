@@ -8,11 +8,10 @@
  "graded_at": "origin/main bd8905045a3c00dd1b0e5d1410ba32c15cf52052 (tools/regress.py --case-edges; 29/29 pass)",
  "counts": {
   "total": 63,
-  "infeasible": 6,
+  "infeasible": 7,
   "open": 25,
   "debt": 18,
-  "held": 13,
-  "proof": 1
+  "held": 13
  },
  "sites": {
   "cnx_auth_done": {
@@ -48,7 +47,7 @@
    "0x17c": "held (private); see coordinator (the g_ic+440 index-bound census depends on a byte whose writer census reaches a private lead; PROOF-cnx_sta_associated.md records the closed rows)"
   },
   "cnx_sta_scan_cmd": {
-   "0x354": "proof: PROOF-cnx_sta_scan_cmd.md (request-block lifetime; names the excluded UB window, coordinator ruling 2026-12-20)"
+   "0x354": "infeasible: approved by infeasible-review-55 (tools/infeasible_sites.json); PROOF-cnx_sta_scan_cmd.md (request-block lifetime; excludes the COORDINATOR-NOTES 2026-12-20 API message lifetime UB window)"
   },
   "cnx_update_bss_more": {
    "0x54": "debt (coordinator 2026-12-20: heap-field or shared-state analysis): taken arm is g_ic+16 (STA interface) == NULL, then an unconditional load through it; proof or FAULT_TARGETS case (per-body ruling)"
