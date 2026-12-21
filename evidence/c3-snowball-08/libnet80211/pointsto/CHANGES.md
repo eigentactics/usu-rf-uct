@@ -26,3 +26,20 @@ format or the soundness assumptions is listed here, newest first, so they can re
 - `PTSTO_DEBUG=esc` prints the first site of each escape reason to stderr. `PTSTO_DEBUG=slow`
   prints intraprocedural progress. `PTSTO_DEBUG=bumps` prints parameter growth.
 - Controls: `controls/run.sh` (sets a and b, `expected.txt`).
+
+## stage 0d (vap lane)
+
+The command line and output format are unchanged. Model changes:
+- The `zero` register and `li` immediates are `('C', n)` atoms (small constants). Stores and loads
+  through a C base fault and write or read nothing. Fields keep C values, so NULL stores are visible.
+- Allocation results are `{('T', type, 0), ('C', 0)}`: the new object, or NULL.
+- OS-adapter calls (`--osi-arity`):
+  - Arguments escape only for retaining slots (`OSI_RETAIN`: callbacks, tasks, timers' setfn,
+    queues, events, NVS blobs). Their contents escape too.
+  - Slots not in `OSI_NOWRITE` record `EXTW:` writes (width None) through their pointer arguments.
+  - Without `--osi-arity`, every slot is unknown: it writes and retains all eight argument registers.
+- Indirect calls bind the shared `PARAM_IND` / `RET_IND` summaries; every address-taken function
+  reads `PARAM_IND`.
+- An indirect `jr` follows the function's jump table (R_RISCV_32 to its labels). Without a jump
+  table it is an indirect tail call.
+- `PTSTO_DEBUG=progress` reports functions that take more than 2 s.

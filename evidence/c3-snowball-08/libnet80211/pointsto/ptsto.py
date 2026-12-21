@@ -37,7 +37,7 @@ TYPE whose byte range can overlap [OFF, OFF+SIZE): `WRITE`, with the stored valu
 ../pointsto/README.md (LEMMA-*.md cite them).
 
   ptsto.py --alloc node=372:1008 --field node:0:4 MEMBER.o... > out.txt"""
-import argparse, collections, json, re, subprocess, sys
+import argparse, collections, json, re, subprocess, sys, time
 
 OBJDUMP = 'riscv32-esp-elf-objdump'; READELF = 'riscv32-esp-elf-readelf'
 CAP = 48
@@ -49,6 +49,19 @@ STORES = {'sw': 4, 'sh': 2, 'sb': 1}
 LOADS = {'lw': 4, 'lh': 2, 'lhu': 2, 'lb': 1, 'lbu': 1}
 CMP = {'slt', 'sltu', 'slti', 'sltiu', 'seqz', 'snez', 'sltz', 'sgtz'}
 COPY = {'memcpy', 'memmove', 'memcpy_s'}
+# OS adapter slots (osi_arity.py names) that keep a pointer argument or copy pointed-to data for
+# later use by other code (callbacks, queues, events, NVS): their arguments and contents escape.
+OSI_RETAIN = {'_set_isr', '_task_create', '_task_create_pinned_to_core', '_timer_setfn', '_queue_send',
+              '_queue_send_from_isr', '_queue_send_to_back', '_queue_send_to_front', '_event_post',
+              '_nvs_set_blob', '_coex_wifi_request'}
+# slots that write nothing through their arguments (handles are opaque, no out-parameters)
+OSI_NOWRITE = {'_free', '_mutex_lock', '_mutex_unlock', '_mutex_delete', '_semphr_give', '_semphr_take',
+               '_semphr_delete', '_log_write', '_log_writev', '_malloc', '_wifi_malloc', '_wifi_zalloc',
+               '_wifi_calloc', '_malloc_internal', '_zalloc_internal', '_calloc_internal', '_task_delay',
+               '_task_ms_to_tick', '_queue_delete', '_queue_msg_waiting', '_wifi_delete_queue',
+               '_event_group_delete', '_ints_on', '_ints_off', '_wifi_int_restore', '_wifi_int_disable',
+               '_spin_lock_delete', '_task_delete', '_esp_timer_get_time', '_log_timestamp', '_random',
+               '_rand', '_get_free_heap_size', '_coex_pti_get', '_coex_event_duration_get'}
 ZERO = {'memset', 'bzero'}
 INS = re.compile(r'^\s*([0-9a-f]+):\t[0-9a-f ]+?\s*\t(\S+)\s*(.*)$')
 REL = re.compile(r'^\s+([0-9a-f]+): (R_RISCV_\S+)\s+(\S+)')
@@ -78,9 +91,22 @@ def load_member(path, tag):
             fsyms.append((secs[q[6]], int(q[1], 16), int(q[2], 0) if not q[2].startswith('0x') else int(q[2], 16), q[7], q[4]))
         if q[6] == 'UND' and q[7]: und.add(q[7])
         elif q[4] in ('GLOBAL', 'WEAK') and q[7]: gdefs.add(q[7])
+    # jump tables: R_RISCV_32 relocations (any section) naming a local label inside a function section
+    labels = {}
+    for l in sh(READELF, '-sW', path).splitlines():
+        q = l.split()
+        if len(q) >= 8 and q[0].endswith(':') and q[7].startswith('.L') and q[6] in secs:
+            labels[q[7]] = (secs[q[6]], int(q[1], 16))
+    jt = collections.defaultdict(set)
+    for l in sh(READELF, '-rW', path).splitlines():
+        q = l.split()
+        if len(q) >= 5 and q[2] == 'R_RISCV_32' and q[4] in labels:
+            sec_, val_ = labels[q[4]]; add = int(q[6], 16) if len(q) > 6 and q[5] == '+' else 0
+            jt[sec_].add(val_ + add)
     fns = {}
     for sec, val, size, name, bind in fsyms:
         fns[(sec, val)] = Fn(tag, name, sec, val, val + size); fns[(sec, val)].bind = bind
+        fns[(sec, val)].jt = {t for t in jt.get(sec, ()) if val <= t < val + size}
     bysec = collections.defaultdict(list)
     for f in fns.values(): bysec[f.sec].append(f)
     cur_sec = None; cur = None; last = None
@@ -179,9 +205,18 @@ def main():
         return frozenset(u)
     def tracked(v): return {x for x in v if isinstance(x, tuple) and x[0] == 'T'}
     def isptr(x): return isinstance(x, tuple) and x[0] in 'TGS'
+    def content_escape(v, why):
+        # the pointed-to memory's tracked contents become reachable by code outside the model
+        for x in v:
+            if isinstance(x, tuple) and x[0] == 'T': esc_add(frozenset().union(*FM[x[1]].values()) if FM[x[1]] else frozenset(), why); dep(('FM', x[1]))
+            elif isinstance(x, tuple) and x[0] == 'G': esc_add(frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset(), why); dep(('GM', x[1]))
     def setRET(f, val):
         nv = join(RET[id(f)], val)
-        if nv != RET[id(f)]: RET[id(f)] = nv; bump(('RET', id(f)))
+        if nv != RET[id(f)]:
+            RET[id(f)] = nv; bump(('RET', id(f)))
+            if id(f) in taken:
+                ni = join(RET_IND[0], val)
+                if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
     def esc_add(v, why):
         # an escaped object may be reached at any offset: ESC holds ('T', type, None) only
         t = {('T', x[1], None) for x in tracked(v)}
@@ -208,6 +243,7 @@ def main():
         for x in base:
             if isinstance(x, tuple) and x[0] == 'T': dep(('FM', x[1]))
             elif isinstance(x, tuple) and x[0] == 'G': dep(('GM', x[1]))
+            elif isinstance(x, tuple) and x[0] == 'C': continue   # a load through a small constant faults: no value
             else: dep(('ESC',))
             if isinstance(x, tuple) and x[0] == 'T':
                 if width != 4: out.add(X); continue
@@ -231,17 +267,22 @@ def main():
                 key = (f.mem, f.name, a, kind, x[1], x[2] if x[2] is None else x[2] + off, width, tuple(sorted(map(str, val))), txt)
                 if key not in seen_writes: seen_writes.add(key); WRITES.append(key)
     TAKEN_FNS = [f for f in funcs if id(f) in taken]
-    def callees_indirect(): return TAKEN_FNS
+    def callees_indirect(): return INDIRECT
+    INDIRECT = object()   # sentinel: an indirect call binds the shared PARAM_IND / RET_IND summaries
+    PARAM_IND = {r: frozenset() for r in ARGS}; RET_IND = [frozenset()]
     def run_fn(f):
         addrs = sorted(f.ins)
         if not addrs: return
         nxt = {addrs[i]: (addrs[i + 1] if i + 1 < len(addrs) else None) for i in range(len(addrs))}
         prv = {addrs[i]: (addrs[i - 1] if i > 0 else None) for i in range(len(addrs))}
         start = dict(PARAM[id(f)])
+        if id(f) in taken:
+            dep(('PIND',))
+            for r in ARGS: start[r] = join(start[r], PARAM_IND[r])
         if id(f) in entry_ext:
             dep(('ESC',))
             for r in ARGS: start[r] = start[r] | frozenset({X}) | frozenset(ESC)
-        st0 = ({**{r: frozenset({X}) for r in CALLER + ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','gp','tp']}, **start, 'sp': frozenset({('S', 0)}), 'zero': frozenset({X})}, {}, False)
+        st0 = ({**{r: frozenset({X}) for r in CALLER + ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','gp','tp']}, **start, 'sp': frozenset({('S', 0)}), 'zero': frozenset({('C', 0)})}, {}, False)
         IN = {addrs[0]: st0}; work = [addrs[0]]; inq = {addrs[0]}; labels = set(addrs)
         import heapq
         EMPTY = frozenset(); XS = frozenset({X})
@@ -274,7 +315,7 @@ def main():
             mn, o, rel = ins['mn'], ins['ops'], ins['rel']
             if DEBUG and f.name == DEBUG: print('DBG', f.name, hex(a), mn, o, {r: sorted(map(str, R[r])) for r in ('a0', 'a1', 'a5', 's0', 's1', 's5') if r in R}, file=sys.stderr)
             relnames = [(t, s) for t, s in rel if t != 'R_RISCV_RELAX']
-            succ = []; v = lambda r: R.get(r, frozenset({X}))
+            succ = []; v = lambda r: (frozenset({('C', 0)}) if r == 'zero' else R.get(r, frozenset({X})))
             def setr(r, val):
                 if r != 'zero': R[r] = frozenset(val)
             def do_call(target_fns, ext_name):
@@ -282,6 +323,14 @@ def main():
                     # the caller's stack is not the callee's: a stack address becomes X in the callee
                     # (stores of tracked atoms through it go to ESC, and the caller's escst re-reads ESC)
                     return frozenset((X if isinstance(x, tuple) and x[0] == 'S' else x) for x in val)
+                if target_fns is INDIRECT:
+                    # every address-taken function reads PARAM_IND as well as its own parameters
+                    for r in ARGS:
+                        nv = join(PARAM_IND[r], foreign(v(r)))
+                        if nv != PARAM_IND[r]: PARAM_IND[r] = nv; bump(('PIND',))
+                    target_fns = []
+                    dep(('RIND',)); ind_ret = RET_IND[0]
+                else: ind_ret = frozenset()
                 for g in target_fns:
                     P = PARAM[id(g)]
                     for r in ARGS:
@@ -289,9 +338,9 @@ def main():
                         if nv != P[r]:
                             if DEBUG == 'bumps': print('PARAM', g.name, r, sorted(map(str, nv - P[r]))[:6], file=sys.stderr)
                             P[r] = nv; changed[0] = True; DIRTY.add(id(g))
-                    if any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r)):
-                        nonlocal escst; escst = True
-                        esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                if any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r)):
+                    nonlocal escst; escst = True
+                    esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                 if ext_name is not None:
                     if ext_name in COPY:
                         dst, src = v('a0'), v('a1'); content = set()
@@ -312,7 +361,7 @@ def main():
                         record_write(f, a, 'ZERO:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     else:
                         for r in ARGS: esc_add(v(r), 'extern:' + ext_name)
-                ret = frozenset({X})
+                ret = join(frozenset({X}), ind_ret)
                 for g in target_fns: dep(('RET', id(g))); ret = join(ret, RET[id(g)])
                 if ext_name is not None: dep(('ESC',)); ret = join(ret, frozenset(ESC))
                 for r in CALLER: R[r] = frozenset({X})
@@ -334,12 +383,21 @@ def main():
                     born = {allocs[(sl, sz)] for sl in fslots for sz in sizes if (sl, sz) in allocs}
                     # only the slot's declared arguments are passed (variadic or unknown slot: all eight)
                     n = max((8 if (sl not in OSI or OSI[sl][2]) else OSI[sl][1]) for sl in fslots)
+                    names = {OSI[sl][0] if sl in OSI else '?' for sl in fslots}
+                    retain = bool(names & OSI_RETAIN) or '?' in names
                     for r in ARGS[:n]:
-                        esc_add(v(r), 'osi-slot:%s' % ','.join(map(str, fslots)))
+                        if not (names <= OSI_NOWRITE):
+                            # the adapter may write through a pointer argument (unknown length, no tracked values)
+                            record_write(f, a, 'EXTW:' + '|'.join(sorted(names)), v(r), 0, None, frozenset({X}), 'osi ' + '|'.join(sorted(names)))
+                        if retain:
+                            esc_add(v(r), 'osi-slot:%s' % '|'.join(sorted(names)))
+                            content_escape(v(r), 'osi-content:%s' % '|'.join(sorted(names)))
                         if any(isinstance(x, tuple) and x[0] == 'S' for x in v(r)):
-                            escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                            escst = True
+                            if retain: esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     for r in CALLER: R[r] = frozenset({X})
-                    R['a0'] = frozenset({('T', t, 0) for t in born} | {X}); R['a1'] = frozenset({X})
+                    # an allocation returns the new object or NULL (('C', 0): stores through it fault, writing nothing)
+                    R['a0'] = frozenset({('T', t, 0) for t in born} | ({('C', 0)} if born else {X})); R['a1'] = frozenset({X})
                     succ = [nxt[a]]
                 elif mn in ('jalr', 'jr') and prevcall:
                     name = symadd(prevcall[0])[0]; g = resolve(f.mem, name)
@@ -350,8 +408,10 @@ def main():
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
                     do_call(callees_indirect(), None); succ = [nxt[a]]
                 elif mn == 'jr':
-                    # indirect jump: a jump table inside the function, or an indirect tail call
-                    do_call(callees_indirect(), None); setRET(f, v('a0')); succ = sorted(labels)
+                    # indirect jump: a jump table of this function (R_RISCV_32 to its labels), else an
+                    # indirect tail call
+                    if f.jt: succ = sorted(t for t in f.jt if t in f.ins)
+                    else: do_call(callees_indirect(), None); setRET(f, v('a0')); succ = []
                 elif mn in ('j', 'jal') and (mn == 'j' or o[0] == 'zero' or len(o) == 1 and mn == 'j'):
                     tgt = int(o[-1], 16); jrel = [s for t, s in relnames if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
                     g = resolve(f.mem, symadd(jrel[0])[0]) if jrel and not jrel[0].startswith('.L') else None
@@ -377,7 +437,8 @@ def main():
                         s_, k = symadd(lo[0]); base = frozenset({('G', s_, k)})
                     if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
-                    val = frozenset(x for x in val if isptr(x)) | ({X} if any(not isptr(x) for x in val) else set())
+                    # stored values keep pointers and small constants (li immediates, NULL); anything else is X
+                    val = frozenset(x for x in val if isptr(x) or (isinstance(x, tuple) and x[0] == 'C')) | ({X} if any(not (isptr(x) or (isinstance(x, tuple) and x[0] == 'C')) for x in val) else set())
                     record_write(f, a, mn, base, off, STORES[mn], val, mn + ' ' + ','.join(o))
                     for x in base:
                         if isinstance(x, tuple) and x[0] == 'T':
@@ -393,6 +454,8 @@ def main():
                                 M[x[1] + off] = val
                                 if escst: esc_add(val, 'spill-to-escaped-stack')
                             elif mn == 'sw': esc_add(val, 'stack-unknown-slot')
+                        elif isinstance(x, tuple) and x[0] == 'C':
+                            pass   # a store through a small constant (NULL) faults and writes nothing
                         else:
                             if tracked(val): WILD.add((f.mem, f.name, a, 'tracked-through-X', mn)); esc_add(val, 'store-through-untracked')
                     succ = [nxt[a]]
@@ -445,7 +508,9 @@ def main():
         for f in todo:
             for k in list(RDEPS):
                 RDEPS[k].discard(id(f))
-            CUR[0] = id(f); run_fn(f); CUR[0] = None
+            CUR[0] = id(f); t0 = time.time(); run_fn(f); CUR[0] = None
+            dt = time.time() - t0
+            if DEBUG == 'progress' and dt > 2: print('PROGRESS slow function', f.name, '%.1fs' % dt, len(f.ins), file=sys.stderr)
         print('# pass %d: ESC %d, writes %d' % (it, len(ESC), len(WRITES)), file=sys.stderr)
         if it > 400: raise SystemExit('no global convergence')
     for spec in A.field:
