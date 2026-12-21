@@ -2,11 +2,13 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# hal_crypto_set_key_entry 0x160 never falls through (for review)
+# hal_crypto_set_key_entry 0x160 never falls through; 0x3a unreached by dominance
 
 Author: pp-strength (`claude/pp-strength`), 2026-12-21. Desk only.
+**Review.** Infeasible review 60 (2026-12-21) approved 0x160 with text changes, which this revision
+applies, and answered that 0x3a is unreachable in domain by dominance alone (below).
 Archive: the pinned C3 `libpp.a` (sha256 `cc2a0cf5…6b8c4b16333`), member `hal_crypto.o`. Offsets
-are from the start of `hal_crypto_set_key_entry`. Ledger: 5/9, partial.
+are from the start of `hal_crypto_set_key_entry`. Ledger before this proof: 5/9, partial.
 
 | Site | Instruction | Observed (in-domain cases) | Claim |
 |---|---|---|---|
@@ -46,14 +48,16 @@ a known positive: it reports the writes at 0x1a and 0x38.
 
 0x180 `j .L4` enters the shared tail 0x56..0x160. Inside it:
 - no instruction writes s0 or s1 (§1);
-- the calls are `wifi_log` (0x8c, only on the 0x5a fall-through, itself approved infeasible) and
-  `memcpy` (0x158). Both are psABI calls, and s0/s1 are callee-saved;
+- the calls are `wifi_log` (0x8c; on the aligned path it is reached only on the 0x5a fall-through,
+  itself approved infeasible) and `memcpy` (0x158). Both are psABI calls, and s0/s1 are
+  callee-saved. Review 60 also checked the retail-linked `memcpy` (IRAM, 0xd2 bytes): it is a leaf
+  that never writes s0, s1 or sp;
 - `memcpy`'s destination at 0x158 is the MMIO key window (0x60034408 + 40·idx). It does not alias
   the stack, and in any case 0x160 compares registers, not the saved slots.
 
-The branch at 0x160 is reached only through straight-line code from 0x94..0x15c. Its predecessors
-are all inside the tail: `.L6` (0x94), `.L7`/`.L9` (0x182..0x1aa, which jump back to 0xd2/0xd4),
-`.L21`, `.L8` and `.L10`.
+0x160's sole predecessor is 0x15c, in the straight-line block `.L10` (0xec)..0x160. Every path
+into the tail from 0x56 reaches it (through the join points `.L6`, `.L21`, `.L8` and `.L10`, and
+`.L7`/`.L9` at 0x182..0x1aa, which jump back to 0xd2/0xd4) with no write to s0 or s1.
 
 ## 3. Conclusion
 
@@ -68,8 +72,14 @@ fall-through.
 fall-through and that 0x3a becomes unreached. It reports nothing for 0x160 because CFG pinning does
 not track register equality. §1–§2 supply that part.
 
-**Not covered.** 0x3a (the allocation-failure arm on the unaligned-key path) is held (private); see
-coordinator. This proof makes no claim about it. The body stays partial while 0x3a is held.
+## 4. 0x3a: unreached under the 0x24 entry (dominance only)
+
+0x3a lies in the block 0x28..0x3a, whose only entry is 0x24's fall-through: there is no label in
+0x28..0x55, no relocation into it, and no other branch targets it. The block `.L5` (0x72..0x82) has
+0x3a as its only predecessor. With 0x24 pinned taken, neither arm of 0x3a is reached
+(`pinned_cfg.py ... 24:taken`: "0x3a beqz lost ['fall', 'taken'] (unreached)"; review 60's own CFG
+agrees, and its unpinned CFG reaches both arms as a positive control). This is a control-flow fact
+only: it makes no claim about the value 0x3a tests, and it is withdrawn with the 0x24 entry.
 
 ## Reproduce
 

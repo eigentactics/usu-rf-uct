@@ -7,9 +7,8 @@
  "scope": "the 15 libpp.a ledger entries with evidence_strength == partial",
  "graded_at": "origin/main 5a37421b60bdd5568e1373ee3336db1d647851b5 (tools/regress.py --archive libpp.a --case-edges; 15/15 pass; build host, fresh diagnostic image and calleeargs tables)",
  "counts": {
-  "infeasible": 9,
-  "held": 17,
-  "proof for review": 1,
+  "infeasible": 11,
+  "held": 16,
   "terminal": 4,
   "total": 31
  },
@@ -34,8 +33,8 @@
   "hal_crypto_set_key_entry": {
    "0x24": "infeasible: review 18 (tools/infeasible_sites.json; PROOF-keyalign)",
    "0x5a": "infeasible: review 34 (tools/infeasible_sites.json)",
-   "0x3a": "held (private); see coordinator (oracle/rv32/verify.py comment)",
-   "0x160": "proof for review: strength/PROOF-hal_crypto_set_key_entry-0x160.md (corollary of 0x24; s0 == s1 on the aligned-key path)"
+   "0x3a": "infeasible: unreached under the 0x24 entry, by dominance (review 60; tools/infeasible_sites.json)",
+   "0x160": "infeasible: review 60 (tools/infeasible_sites.json; PROOF-hal_crypto_set_key_entry-0x160.md, corollary of 0x24)"
   },
   "rcReachRetryLimit": {
    "0xa": "held (private); see coordinator (oracle/rv32/verify.py comment); the review-17 infeasible entry was withdrawn 2026-12-20",
@@ -94,6 +93,7 @@
   }
  },
  "can_become_strong": {
-  "none": "every body with a caller keeps at least one held site (held (private); see coordinator); ppAddTimCount and wDev_IndicateAmpdu are terminal no-c3-caller. hal_crypto_set_key_entry's only non-held open site, 0x160, has a proof for review; the body stays partial while 0x3a is held."
+  "hal_crypto_set_key_entry": "strong after review 60 (2026-12-21)",
+  "others": "every other body with a caller keeps at least one held site (held (private); see coordinator); ppAddTimCount and wDev_IndicateAmpdu are terminal no-c3-caller."
  }
 }

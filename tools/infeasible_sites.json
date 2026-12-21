@@ -14293,6 +14293,26 @@
         "reviewer": "independent review 34",
         "reviewed": "2026-12-19",
         "review_notes": "Approved by review 34 (approved-sites.txt); its corrections are applied to the proof text."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x160",
+        "argument": "beq s0,s1 fall-through (free of the copy buffer) infeasible: corollary of the approved 0x24 entry (review 18). On the aligned-key path s1 = entry a1 (0x1a) and s0 = entry a1 (0x17e); the shared tail 0x56..0x160 writes neither (calls: memcpy, a leaf, and wifi_log only on the approved-infeasible 0x5a fall-through). Withdrawn with 0x24. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-08/libpp/strength/PROOF-hal_crypto_set_key_entry-0x160.md; evidence/c3-snowball-08/libpp/strength/infeasible-review-60/REVIEW.md",
+        "author": "claude/pp-strength (C3 snowball 08)",
+        "reviewer": "infeasible-review-60",
+        "reviewed": "2026-12-21",
+        "review_notes": "Approved with text changes (applied): reaching definitions with 0x24 pinned give s0={0x17e}, s1={0x1a}; mutation controls M1/M2 flip the check."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x3a",
+        "argument": "unreached: dominated by the 0x24 entry (review 18). 0x3a lies in the block 0x28..0x3a whose only entry is 0x24's fall-through (no label in 0x28..0x55, no relocation into it, no other branch target); with 0x24 pinned taken neither arm is reached (tools/pinned_cfg.py 24:taken). Control-flow fact only; withdrawn with 0x24.",
+        "evidence": "evidence/c3-snowball-08/libpp/strength/PROOF-hal_crypto_set_key_entry-0x160.md; evidence/c3-snowball-08/libpp/strength/infeasible-review-60/REVIEW.md",
+        "author": "claude/pp-strength (C3 snowball 08)",
+        "reviewer": "infeasible-review-60",
+        "reviewed": "2026-12-21",
+        "review_notes": "Review 60's control-flow answer: YES, unreachable in domain by dominance alone; its unpinned CFG reaches both arms (positive control)."
       }
     ],
     "pm_coex_recalculate_wifi_time_slice": [
