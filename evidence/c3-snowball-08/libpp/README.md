@@ -544,3 +544,21 @@ assumption that app tasks at priorities 16-22 keep the network task waiting thro
 association and the first doze. The outcome is benign. 6/6 both ways (`tools/ledger_sync.py`;
 receipt reproduced at the case commit). README counts: libpp strong 905 / partial 15; total strong
 6,128 / partial 1,786.
+
+## libpp hal_tsf.o desk pass (2026-12-21, pp-desk-1)
+
+All 61 hal_tsf.o entries with a coverage other than whole were checked. The details are in
+[`libpp/hal-tsf-desk/README.md`](hal-tsf-desk/README.md).
+
+**Results:**
+- **58 no-c3-caller bodies:** reconfirmed (refscan and romidf re-run).
+- **`tsf_hal_set_counter_value`:** proposed no-c3-caller (transitive). Its only referrer is the
+  dead `tsf_hal_set_time`.
+- **`hal_set_sta_tbtt_interval` and `hal_set_sta_tbtt_ahead_time`:** proposed disabled-by-esp-idf,
+  with a ruling needed. Each is called only from a live `pm.o` body, behind the
+  `_coex_status_get` OS-adapter gate, which is 0 without coexistence (default sdkconfig). For the
+  second body, a writer census rules out the non-coex trigger.
+
+If coexistence images are ruled in domain, the alternative is board scenario "coex-tbtt".
+
+No board proposals in the default domain, and nothing held.
