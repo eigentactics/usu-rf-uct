@@ -6349,9 +6349,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x4c: infeasible: jump-table bound check; 0x22/0x28 leave rc in 0x3002..0x3016, so rc - 0x3002 <= 20
         "esp_wifi_mesh_tx": {0x4c},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         # 0x12, 0x1a: assert hang (wifi_log, then j .)
-        # 0x246: infeasible: re-read of frame byte 4 & 1, known clear at 0x1dc; only the OS timer disarm/arm callbacks
-        #   run in between
-        # 0x24e: infeasible: re-read of vap+312, known to be 1 at 0x1aa; only the OS timer callbacks run in between
+        # 0x246, 0x24e: one-way; their other arms were reached only by the timer-arm store cases, now labelled
+        #   beyond-domain (no retail writer in the re-read window shown; hook-audit MGMT-OUTPUT-AUDIT.md). They
+        #   are not exempt: the receipt lists them under beyond_domain_sites.
         "ieee80211_mgmt_output": {0x12, 0x1a},  # libnet80211: (a) assert/hang exit 0x12, 0x1a
         # 0xde: infeasible: eb+4 was dereferenced on every path into .L884 (0x9c/0xb0, loop at 0x1bc/0x1cc), so it is
         #   non-NULL here
@@ -6466,7 +6466,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   not write it
         "cnx_node_leave": {0xe, 0x16, 0x1f8},  # libnet80211: (a) assert/hang exit 0xe, 0x16; 1 one-way, not reached by fixture cases (no case_search.py config)
         "cnx_node_join": {0x1c, 0x24},  # libnet80211: (a) assert/hang exit 0x1c, 0x24
-        # (0x196 and 0x320 are now reached both ways: the wpa_cb_16 state hook in wave28_callbacks.py.)
+        # 0x196: both ways in domain: the wpa_cb_16 hook's vap+320 = 0 is a retail write in that window (WPS
+        #   pending: wps_sm_notify_deauth -> wps_handle_failure -> esp_wifi_disconnect, run inline on the Wi-Fi
+        #   task -> _do_wifi_disconnect +0x70; hook-audit VALUE-AUDIT.md).
+        # 0x320: one-way; its other arm needs vap+320 = 2 from that hook, labelled beyond-domain (no retail writer
+        #   of 2 in the window shown). Not exempt: listed under beyond_domain_sites.
         # 0x290: open: NULL g_ic+436 means retail loads 16(NULL) at 0x11e once the candidate loop ends (.L533,
         #   .L548, .L544); a probe case faulted UC_ERR_READ_UNMAPPED. Needs the wpa_funcs table lifetime
         #   (evidence/c3-snowball-08/libnet80211/strength-cnx/census.json).
@@ -7471,6 +7475,9 @@ def main():
         parser.error("--candidate-object and --candidate-manifest must be supplied together")
     repo = HERE.parent.parent
     tools = [HERE / path for path in ("verify.py", "candidate_input.py", "targets.py", "catalog.py", "scan_storage.py", "scan_lock.py", "domain_label.py", "member_callbacks.py", "chm_callbacks.py", "wave5_callbacks.py", "wave6_callbacks.py", "support.S")]
+    # Per-case beyond-domain labels (targets.cases()) change which cases count: verifier input
+    # (coordinator ruling 2026-12-20, "domain overrides are verifier input").
+    tools.append(HERE / "domain_overrides.json")
     if TARGETS[args.name][3] == "rate_tail":
         tools.append(HERE / "rate_tail_callbacks.py")
     tools.append(REMOVE)
