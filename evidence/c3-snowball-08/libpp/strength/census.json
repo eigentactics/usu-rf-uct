@@ -1,0 +1,99 @@
+{
+ "schema": "c3-strength-census/1",
+ "archive": "libpp.a",
+ "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+ "lane": "claude/pp-strength",
+ "date": "2026-12-21",
+ "scope": "the 15 libpp.a ledger entries with evidence_strength == partial",
+ "graded_at": "origin/main 5a37421b60bdd5568e1373ee3336db1d647851b5 (tools/regress.py --archive libpp.a --case-edges; 15/15 pass; build host, fresh diagnostic image and calleeargs tables)",
+ "counts": {
+  "infeasible": 9,
+  "held": 17,
+  "proof for review": 1,
+  "terminal": 4,
+  "total": 31
+ },
+ "branch_coverage": {
+  "hal_crypto_set_key_entry": "5/9",
+  "rcReachRetryLimit": "4/6",
+  "wDev_IndicateAmpdu": "22/23",
+  "ppAddTimCount": "22/25",
+  "ppAssembleAMPDU": "0/1",
+  "ppCalTxAMPDULength": "18/20",
+  "ppEnqueueTxDone": "1/2",
+  "ppProcTxSecFrame": "6/7",
+  "ppProcessLifeTime": "6/8",
+  "ppRecycleRxPkt": "1/2",
+  "ppResortTxAMPDU": "39/40",
+  "ppRxFragmentProc": "31/33",
+  "ppTxPkt": "7/12",
+  "pm_coex_tbtt_process": "13/16",
+  "pm_handle_tbtt_interval": "6/8"
+ },
+ "sites": {
+  "hal_crypto_set_key_entry": {
+   "0x24": "infeasible: review 18 (tools/infeasible_sites.json; PROOF-keyalign)",
+   "0x5a": "infeasible: review 34 (tools/infeasible_sites.json)",
+   "0x3a": "held (private); see coordinator (oracle/rv32/verify.py comment)",
+   "0x160": "proof for review: strength/PROOF-hal_crypto_set_key_entry-0x160.md (corollary of 0x24; s0 == s1 on the aligned-key path)"
+  },
+  "rcReachRetryLimit": {
+   "0xa": "held (private); see coordinator (oracle/rv32/verify.py comment); the review-17 infeasible entry was withdrawn 2026-12-20",
+   "0x44": "held (private); see coordinator (oracle/rv32/verify.py comment)"
+  },
+  "wDev_IndicateAmpdu": {
+   "0x6c": "terminal: no-c3-caller disposition (libpp/dispositions.json); strength work not pursued; ROM-bound with no caller even under override: open ROM-equivalence debt (ruling 2026-12-18)"
+  },
+  "ppAddTimCount": {
+   "0x120": "terminal: no-c3-caller disposition (libpp/dispositions.json); strength work not pursued",
+   "0x142": "terminal: no-c3-caller disposition (libpp/dispositions.json); strength work not pursued",
+   "0x164": "terminal: no-c3-caller disposition (libpp/dispositions.json); strength work not pursued"
+  },
+  "ppAssembleAMPDU": {
+   "0x30": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit"
+  },
+  "ppCalTxAMPDULength": {
+   "0x46": "held (private); see coordinator (oracle/rv32/verify.py comment)",
+   "0x210": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit"
+  },
+  "ppEnqueueTxDone": {
+   "0x0": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit"
+  },
+  "ppProcTxSecFrame": {
+   "0xac": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit"
+  },
+  "ppProcessLifeTime": {
+   "0x78": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit",
+   "0x8e": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit"
+  },
+  "ppRecycleRxPkt": {
+   "0x32": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit"
+  },
+  "ppResortTxAMPDU": {
+   "0x76": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit; ROM-bound group (c)"
+  },
+  "ppRxFragmentProc": {
+   "0x66": "infeasible: review 34 (tools/infeasible_sites.json)",
+   "0x404": "held (private); see coordinator (oracle/rv32/verify.py comment)"
+  },
+  "ppTxPkt": {
+   "0x130": "infeasible: review 14/34 (tools/infeasible_sites.json)",
+   "0x16c": "infeasible: review 34 (M')",
+   "0x1b0": "infeasible: review 34 (M')",
+   "0x6c": "held (private); see coordinator (oracle/rv32/verify.py comment)",
+   "0x8c": "held (private); see coordinator (oracle/rv32/verify.py comment); assert/hang exit"
+  },
+  "pm_coex_tbtt_process": {
+   "0x7c": "infeasible: review 46",
+   "0x11e": "infeasible: review 46",
+   "0xf8": "held (private); see coordinator (oracle/rv32/verify.py comment)"
+  },
+  "pm_handle_tbtt_interval": {
+   "0x24": "infeasible: review 43",
+   "0x28": "held (private); see coordinator (oracle/rv32/verify.py comment)"
+  }
+ },
+ "can_become_strong": {
+  "none": "every body with a caller keeps at least one held site (held (private); see coordinator); ppAddTimCount and wDev_IndicateAmpdu are terminal no-c3-caller. hal_crypto_set_key_entry's only non-held open site, 0x160, has a proof for review; the body stays partial while 0x3a is held."
+ }
+}
