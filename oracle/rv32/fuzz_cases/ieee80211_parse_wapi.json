@@ -51,7 +51,8 @@
      "fd"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 3: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 3,
@@ -64,7 +65,8 @@
      "fe"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 3: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 3,
@@ -77,7 +79,8 @@
      "ff"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 3: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 4,
@@ -90,7 +93,8 @@
      "fd"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 4: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 4,
@@ -103,7 +107,8 @@
      "fe"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 4: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 4,
@@ -116,7 +121,8 @@
      "ff"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 4: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 5,
@@ -129,7 +135,8 @@
      "fd"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 5: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 5,
@@ -142,7 +149,8 @@
      "fe"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 5: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 5,
@@ -155,7 +163,8 @@
      "ff"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 5: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 6,
@@ -168,7 +177,8 @@
      "fd"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 6: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 6,
@@ -181,7 +191,8 @@
      "fe"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 6: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 6,
@@ -194,7 +205,8 @@
      "ff"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 6: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 7,
@@ -207,7 +219,8 @@
      "fd"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 7: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 7,
@@ -220,7 +233,8 @@
      "fe"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 7: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 7,
@@ -233,7 +247,8 @@
      "ff"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 7: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 8,
@@ -247,7 +262,7 @@
     ]
    ],
    "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
-   "beyond_domain": "base case 8: the parse-callback stub clears g_ic+628 between the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown (hook-audit README)"
+   "beyond_domain": "base case 8: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 8,
@@ -261,7 +276,7 @@
     ]
    ],
    "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
-   "beyond_domain": "base case 8: the parse-callback stub clears g_ic+628 between the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown (hook-audit README)"
+   "beyond_domain": "base case 8: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   },
   {
    "base": 8,
@@ -275,7 +290,7 @@
     ]
    ],
    "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
-   "beyond_domain": "base case 8: the parse-callback stub clears g_ic+628 between the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown (hook-audit README)"
+   "beyond_domain": "base case 8: g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
   }
  ]
 }
