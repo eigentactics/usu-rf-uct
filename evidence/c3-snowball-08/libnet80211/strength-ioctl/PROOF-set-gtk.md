@@ -4,8 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-set-gtk: ieee80211_set_gtk +0x6
 
-Author: claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl), 2026-12-20. For independent
-review.
+Author: claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl), 2026-12-20. Reviewed:
+infeasible review 58, CONFIRMED (no edits).
 
 Archive: libnet80211.a, sha256 `ce1d11b7…91290` (ieee80211_supplicant.o). The argument uses the
 non-NULL rules: review 07 rule (b), the address of a defined object, and review 16, a guarded value

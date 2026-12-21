@@ -4,8 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-ioctl-null-msg: ieee80211_ioctl_process +0xc
 
-Author: claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl), 2026-12-20. For independent
-review.
+Author: claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl), 2026-12-20. Reviewed:
+infeasible review 58, CONFIRMED. The census additions it asked for are applied here: signal 8,
+the direct-caller count, the xphyQueue assumption, and the backstop reliance.
 
 The census here reproduces a coordinator-run verification of signal-6 dispatch (2026-12-20). Its
 scripts are copied unchanged into [`sig6/`](sig6/).
@@ -49,14 +50,21 @@ by:
 - ppTask;
 - pp_post, the only sender.
 
-In ROM, the only code referencing 0x3fcdf918 is ppTask. ROM's own pp_post copy is unreachable:
+In ROM, only ppTask and ROM's own pp_post copy reference 0x3fcdf918. That pp_post copy is
+unreachable:
 - it is reached only through the stub `__call_pp_post` (0x40001738: `j <pp_post>`);
 - nothing jumps to that stub;
 - no allocated PROGBITS section in any of the three ROMs contains either address
   (`sig6/romword.py`).
 
 **Flash pp_post callers** (relocation census of every pinned C3 archive):
-- Constant signals 5, 7, 13–17, 22–27 and 29.
+- Constant signals 5, 7, 8, 13–17, 22–27 and 29.
+  - Signal 7 comes from ieee80211_timer_process, through its 25 direct R_RISCV_CALL callers, all of
+    which pass `li a0,7`.
+  - Signal 8 comes from the same function, reached through the registered timer post callback:
+    ieee80211_ioctl_init → ic_register_timer_post_cb → pp_timer_register_post_cb, and
+    pp_timer_process calls it with `a0 = 8`.
+  - In both cases the parameter is a fresh allocation that it tests non-NULL.
 - **6 only at ieee80211_ioctl +0x150**, with `a1 = s0`, the message tested non-NULL at +0xa.
 - ic_pp_post has no caller.
 - Computed signals `(w4 >> 4) & 15`, where `desc = *(eb+44)` is the TX control block and w4 its
@@ -99,12 +107,18 @@ Every signal-6 message carries the non-NULL message that ieee80211_ioctl tested,
 call passes the same value. So `bnez a0` at +0xc always branches, and the fall-through arm is
 infeasible.
 
+**Assumed out of domain:** an application that declares the ROM-exported `xphyQueue` as `extern`
+and sends to it directly. That writes Wi-Fi-internal state, which is out of domain as memory
+corruption.
+
 ## Residuals (stated by the verifier; kept)
 
 - The w4 writer census keys on a base loaded by `lw r,44(x)`. A descriptor reached another way
   (memcpy into it, pointer arithmetic, MAC DMA write-back) would not be flagged. ppTxPkt's
   per-frame check of the nibble against AC(tid), made before a frame enters a hardware or wait
-  queue, bounds the nibble the later posters read. Between that check and the posts, the only
-  callee that writes w4 is ppMapTxQueue, which writes 7.
+  queue, bounds the nibble the later posters read. On a mismatch the check logs and hangs (`j .`).
+  This residual therefore relies on that assert-hang, a defined terminal outcome under the
+  2026-12-18 assert/hang ruling, not a fault. Between that check and the posts, the only callee
+  that writes w4 is ppMapTxQueue, which writes 7.
 - `REV_MAX_FULL` 199 admits silicon for which no ROM ELF exists. The census covers the three
   shipped ROMs.

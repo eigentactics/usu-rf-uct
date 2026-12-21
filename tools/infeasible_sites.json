@@ -19094,6 +19094,30 @@
         "reviewed": "2026-12-20",
         "review_notes": "APPROVE-WITH-CHANGES (applied): cfg_init clear and saved-AP record writers added; both 12-20 rulings cited."
       }
+    ],
+    "ieee80211_ioctl_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xc",
+        "argument": "NULL-message arm. Direct caller ieee80211_ioctl +0x1d0 passes its argument tested non-NULL at +0xa; the only other route is g_config_func (single writer pp_register_config_cb <- ic_register_config_cb <- ieee80211_ioctl_init), called by ROM ppTask for signal 6 with the queued parameter. xphyQueue's only live sender is flash pp_post (ROM pp_post reachable only via the unreferenced __call_pp_post stub). Signal 6 is posted only by ieee80211_ioctl +0x150 with the non-NULL message; constant signals 5, 7 (25 direct callers), 8 (timer post callback), 13-17, 22-27, 29; computed signals are the TX-descriptor AC nibble in 0..4 (writer census; ppTxPkt's assert-hang backstop for descriptors outside it). An app sending directly to the ROM-exported xphyQueue is out of domain.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-ioctl-null-msg.md",
+        "author": "claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-58, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "CONFIRMED; census additions applied (signal 8, caller count 25, xphyQueue assumption, assert-hang backstop reliance)."
+      }
+    ],
+    "ieee80211_set_gtk": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x6",
+        "argument": "NULL-address arm. Only caller esp_wifi_set_ap_key_internal +0x2e (a0 = its addr argument); its only caller is wpa_auth.c:225 (static inline wpa_auth_set_key), whose addr is the broadcast_ether_addr literal or sm->addr = sm + 8 with sm tested non-NULL by wpa_auth_sm_event or wpa_sm_step on every path (review-16 guarded value plus constant).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-set-gtk.md",
+        "author": "claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-58, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "CONFIRMED; no edits. The earlier *addr read in esp_wifi_set_ap_key_internal is not used as an argument."
+      }
     ]
   }
 }

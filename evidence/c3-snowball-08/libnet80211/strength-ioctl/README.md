@@ -56,6 +56,8 @@ Archive sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290
 - **wifi_send_mgmt_frame and wifi_softap_set_config** stay partial. Their remaining sites are held
   or open.
 - sta_input stays partial (0x5c is held).
+- After review 58: ieee80211_ioctl_process and ieee80211_set_gtk partial → strong (their only
+  one-way sites, 0xc and 0x6).
 
 **wifi_connect_process 0x124.** The arm needs a negative stored STA SSID length other than −1 (the
 0xe4 test excludes −1 and 0). Item 1 (s_wifi_nvs+4, a 36-byte blob) is loaded with no length
@@ -73,7 +75,7 @@ Per site: [`census.json`](census.json).
 |---|---|
 | Reviewed infeasible (review 51) | wifi_set_channel_process 0x94, wifi_set_protocol_process 0xa0, wifi_station_set_config_local_2.constprop.0 0x34, wifi_scan_start_process 0x8a, sta_input 0x49c |
 | Reviewed infeasible (review 57) | wifi_send_mgmt_frame 0x128, 0x1a0, 0x272, 0x288, 0x2ca; wifi_softap_set_config 0x79e; wifi_get_sta_list_process 0xee |
-| Proof for review | ieee80211_ioctl_process 0xc; ieee80211_set_gtk 0x6 |
+| Reviewed infeasible (review 58) | ieee80211_ioctl_process 0xc; ieee80211_set_gtk 0x6 |
 | Analysis debt | wifi_hw_start 0x1e, 0x54; wifi_hw_stop 0x1a, 0x50; wifi_rf_phy_disable 0x18; wifi_rf_phy_enable 0x1c; wifi_connect_process 0x124 |
 | Held (private); see coordinator | esp_wifi_scan_sort_ap_records 0x164, 0x178; wifi_send_mgmt_frame 0x1c, 0x48; ieee80211_sta_new_state 0x240, 0x40e; sta_input 0x5c; sta_recv_assoc 0x22, 0x2a; sta_rx_eapol 0x14c; esp_wifi_wpa_ptk_init_done_internal 0xe |
 | Open: case needs a re-entrant log-hook fixture | wifi_connect_process 0xf6, 0xfc, 0x104, 0x26e, 0x274; wifi_softap_set_config 0x586, 0x598; sta_rx_eapol 0x1e2, 0x1e8 |
@@ -95,8 +97,8 @@ EAPOL frames cannot reach it.
 | [PROOF-msg-reread.md](PROOF-msg-reread.md) | send_mgmt_frame 0x128, 0x1a0, 0x272, 0x288, 0x2ca; softap_set_config 0x79e | approved (review 57; three with text changes, applied) |
 | [PROOF-sta-list-max-conn.md](PROOF-sta-list-max-conn.md) | get_sta_list 0xee | approved with text changes (applied), review 57 |
 | [PROOF-domain-arms.md](PROOF-domain-arms.md) | counted arms set_protocol 0x22; set_channel 0x170; set_config_local_2 0x1ca (0x14 rejected, now in domain) | approved (review 57; text changes applied) |
-| [PROOF-ioctl-null-msg.md](PROOF-ioctl-null-msg.md) | ioctl_process 0xc | for review |
-| [PROOF-set-gtk.md](PROOF-set-gtk.md) | set_gtk 0x6 | for review |
+| [PROOF-ioctl-null-msg.md](PROOF-ioctl-null-msg.md) | ioctl_process 0xc | confirmed, review 58 (census additions applied) |
+| [PROOF-set-gtk.md](PROOF-set-gtk.md) | set_gtk 0x6 | confirmed, review 58 |
 
 [`reachdef.py`](reachdef.py) prints reaching definitions, predecessors and forward reachability
 for one body's objdump listing (`--exit OFF` marks an indirect tail call or cuts an edge). The

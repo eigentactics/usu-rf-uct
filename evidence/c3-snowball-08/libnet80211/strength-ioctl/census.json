@@ -15,7 +15,7 @@
    "0x0": "open: the assert arm is the union of 44 libpp call sites' conditions (lmac*/rc* and IRAM bodies), several of which the libpp lane holds; no separate proof possible until those are settled"
   },
   "ieee80211_ioctl_process": {
-   "0xc": "proof for review: PROOF-ioctl-null-msg.md (signal-6 census reproduced; tools in sig6/)"
+   "0xc": "proof approved: infeasible-review-58 (PROOF-ioctl-null-msg.md); tools/infeasible_sites.json"
   },
   "wifi_connect_process": {
    "0xf6": "open (case): re-read after app-callback windows (wifi_log); needs a re-entrant log-hook fixture",
@@ -94,7 +94,7 @@
    "0xe": "held (private); see coordinator"
   },
   "ieee80211_set_gtk": {
-   "0x6": "proof for review: PROOF-set-gtk.md"
+   "0x6": "proof approved: infeasible-review-58 (PROOF-set-gtk.md); tools/infeasible_sites.json"
   }
  },
  "domain_check": {
