@@ -2,11 +2,12 @@
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "archive": "libnet80211.a",
  "date": "2026-12-20",
- "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined); coordinator 2026-12-20: GCMP and SMS4 (WAPI) cipher bodies take disabled-by-esp-idf once the runtime gate is confirmed (CONFIG_ESP_WIFI_GCMP_SUPPORT, CONFIG_ESP_WIFI_WAPI_PSK, both default n); coordinator 2026-12-20 (G): adc2 superseded-by-esp-idf after a link-map check; CSI, WAPI callbacks, coex callbacks (default sdkconfig: no BT, so no coexistence) and AMSDU-TX helpers disabled-by-esp-idf; coordinator 2026-12-20 (desk A2 re-audit): disabled-by-esp-idf stands only where every caller is ESP-IDF source compiled out by a non-default Kconfig, or code absent from the image; gates on public wifi_init_config_t fields (FTM feature_caps bits, csi_enable, amsdu_tx_enable) are in domain (ruling of 2026-12-18), so those dispositions are withdrawn (`withdrawn`)",
+ "ruling": "; coordinator 2026-12-20: libnet80211 census order approved, no-caller dispositions first; coordinator 2026-12-20: Kconfig-gated public APIs take disabled-by-esp-idf; coordinator 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf (domain is the default sdkconfig), citing each Kconfig symbol and guard; coordinator 2026-12-20: supplicant hooks behind non-default 11k/v, 11r, MBO and DPP options take disabled-by-esp-idf; coordinator 2026-12-20: bodies declared only in esp_private/ or esp_wifi_driver.h with no ESP-IDF or archive caller take no-c3-caller; coordinator 2026-12-20: FTM bodies take disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE default n); existing FTM whole entries stay, noted as reached under the opt-in; coordinator 2026-12-20: esp_wifi_sta_disable_sae_pk_internal takes disabled-by-esp-idf (an inverted gate: #ifndef CONFIG_SAE_PK, default defined); coordinator 2026-12-20: GCMP and SMS4 (WAPI) cipher bodies take disabled-by-esp-idf once the runtime gate is confirmed (CONFIG_ESP_WIFI_GCMP_SUPPORT, CONFIG_ESP_WIFI_WAPI_PSK, both default n); coordinator 2026-12-20 (G): adc2 superseded-by-esp-idf after a link-map check; CSI, WAPI callbacks, coex callbacks (default sdkconfig: no BT, so no coexistence) and AMSDU-TX helpers disabled-by-esp-idf; coordinator 2026-12-20 (desk A2 re-audit): disabled-by-esp-idf stands only where every caller is ESP-IDF source compiled out by a non-default Kconfig, or code absent from the image; gates on public wifi_init_config_t fields (FTM feature_caps bits, csi_enable, amsdu_tx_enable) are in domain (ruling of 2026-12-18), so those dispositions are withdrawn (`withdrawn`); desk-b 2026-12-20 (proposal): 6 no-c3-caller (no relocation; one transitive), 3 disabled-by-esp-idf (the HT20/40 OBSS-scan flag set only by the no-c3-caller private ioctl); coordinator 2026-12-20 on desk-b: a runtime wifi_init_config_t gate (e.g. feature_caps) is in domain (12-18 ruling stands), so the BSS max idle and cached-TX bodies are board candidates, not dispositions; desk-b follow-up (proposal): 2 more no-c3-caller (send_inval, ieee80211_timer_connect) and 2 more disabled-by-esp-idf (ieee80211_wapi_alloc_tx_buf and sta_auth_ft behind compiled-out supplicant code); coordinator 2026-12-20: no crafted frames from the rig, so 3 rig-gap (public_recv_action_ht2040_coex, ieee80211_rfid_locp_recv, sta_michael_mic_failure); cnx_sta_connect_led_timer_cb stays a candidate (its writer census does not close)",
  "dispositions": {
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
   "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1; or (coordinator 2026-12-20) every ESP-IDF caller is compiled only under a non-default Kconfig option and no archive calls it",
-  "superseded-by-esp-idf": "libnet80211 defines the name weak; ESP-IDF defines it strong in an object every C3 Wi-Fi image links, so the libnet80211 body is never in a C3 image built with ESP-IDF (the c3-snowball-05 meaning)"
+  "superseded-by-esp-idf": "libnet80211 defines the name weak; ESP-IDF defines it strong in an object every C3 Wi-Fi image links, so the libnet80211 body is never in a C3 image built with ESP-IDF (the c3-snowball-05 meaning)",
+  "rig-gap": "terminal: reachable on the C3, but needs radio conditions or frames this rig cannot or may not produce (owner ruling 2026-12-18; reason and attempts per body)"
  },
  "dead_roots": {
   "esp_wifi_restart": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
@@ -1621,6 +1622,374 @@
    ],
    "disposition": "disabled-by-esp-idf",
    "gate": "transitive: its only caller is `esp_wifi_sta_get_bss_channel_internal`, which is `disabled-by-esp-idf` in this file; no other relocation from any pinned archive names it (tools/caller_census.py).",
+   "rom": false
+  },
+  "ieee80211_ccmp_encrypt": {
+   "member": "ieee80211_crypto_ccmp.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); its only ESP-IDF mentions are commented-out lines of the ESP32-C2 ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld:888, esp32c2.rom.eco4.ld:87), another chip; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_find_ext_ie": {
+   "member": "ieee80211.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); its only ESP-IDF mentions are the ESP32-C5 and ESP32-S31 ROM linker scripts, other chips; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_find_ie_match": {
+   "member": "ieee80211.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); its only ESP-IDF mentions are the ESP32-C5 and ESP32-S31 ROM linker scripts, other chips; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_vnd_ie_size": {
+   "member": "ieee80211_output.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); its only ESP-IDF mention is a commented-out line of the ESP32-C2 ROM linker script (components/esp_rom/esp32c2/ld/esp32c2.rom.ld:899), another chip. Its callers all call the separate body ieee80211_vnd_ie_size.part.0; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "sta_get_beacon_timeout": {
+   "member": "wl_cnx.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names the body, or its section symbol, from any section of any pinned C3 archive (tools/caller_census.py over all pinned archives; objdump -r over the seven Wi-Fi archives); its section is .wifislprxiram.118, and no relocation names that section either; its only ESP-IDF mentions are the ESP32-C5 (commented out) and ESP32-S31 ROM linker scripts, other chips; the C3 ROM linker scripts do not bind it.",
+   "rom": false
+  },
+  "ieee80211_find_ext_elem": {
+   "member": "ieee80211.o",
+   "census_callers": [
+    "ieee80211_find_ext_ie"
+   ],
+   "roots": [
+    "ieee80211_find_ext_ie"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: its only caller is `ieee80211_find_ext_ie`, which is `no-c3-caller` in this file; no other relocation from any section of any pinned archive names it (tools/caller_census.py; objdump -r over the seven Wi-Fi archives); its only ESP-IDF mentions are the ESP32-C5 and ESP32-S31 ROM linker scripts.",
+   "rom": false
+  },
+  "cnx_obss_scan_timeout": {
+   "member": "wl_cnx.o",
+   "census_callers": [
+    "cnx_start_obss_scan"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "s_ioctl_table",
+    "wapi_neg_complete",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "the esp_timer callback that `cnx_start_obss_scan` registers (its only reference); it runs only on the HT20/40 coexistence OBSS-scan timer. `cnx_start_obss_scan` is the only code that arms it, and it returns at once unless `cnx_can_do_obss_scan()` sees bit 0 of the word at g_ic+572 set. The only stores to that word are in `wifi_ioctl_ht2040_set` (set at +0x2e, clear at +0x62), which is `no-c3-caller` in this file (the private esp_private ioctl; coordinator 2026-12-19: HT2040 coex is off by default and only that private ioctl turns it on, so the cnx_obss_scan_timeout path is out of domain). Writer check, anchor- and addend-aware: no store at offsets 572-575 from any base register in any function of the seven Wi-Fi archives other than those two (one libmesh hit is a stack slot); no function that takes a g_ic base with an addend in 0x1c0..0x23f stores at the matching offset; and the only g_ic+0x23c relocation is a load in `wifi_ioctl_ht2040_get`. g_ic is .bss, so it starts at 0.",
+   "rom": false
+  },
+  "cnx_obss_scan": {
+   "member": "wl_cnx.o",
+   "census_callers": [
+    "cnx_obss_scan_timeout"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "s_ioctl_table",
+    "wapi_neg_complete",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only caller is `cnx_obss_scan_timeout`, which runs only on the HT20/40 coexistence OBSS-scan timer. `cnx_start_obss_scan` is the only code that arms it, and it returns at once unless `cnx_can_do_obss_scan()` sees bit 0 of the word at g_ic+572 set. The only stores to that word are in `wifi_ioctl_ht2040_set` (set at +0x2e, clear at +0x62), which is `no-c3-caller` in this file (the private esp_private ioctl; coordinator 2026-12-19: HT2040 coex is off by default and only that private ioctl turns it on, so the cnx_obss_scan_timeout path is out of domain). Writer check, anchor- and addend-aware: no store at offsets 572-575 from any base register in any function of the seven Wi-Fi archives other than those two (one libmesh hit is a stack slot); no function that takes a g_ic base with an addend in 0x1c0..0x23f stores at the matching offset; and the only g_ic+0x23c relocation is a load in `wifi_ioctl_ht2040_get`. g_ic is .bss, so it starts at 0.",
+   "rom": false
+  },
+  "cnx_obss_scan_done_cb": {
+   "member": "wl_cnx.o",
+   "census_callers": [
+    "cnx_obss_scan"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "s_ioctl_table",
+    "wapi_neg_complete",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only reference is `cnx_obss_scan` (the scan-done callback it passes), whose only caller `cnx_obss_scan_timeout` runs only on the HT20/40 coexistence OBSS-scan timer. `cnx_start_obss_scan` is the only code that arms it, and it returns at once unless `cnx_can_do_obss_scan()` sees bit 0 of the word at g_ic+572 set. The only stores to that word are in `wifi_ioctl_ht2040_set` (set at +0x2e, clear at +0x62), which is `no-c3-caller` in this file (the private esp_private ioctl; coordinator 2026-12-19: HT2040 coex is off by default and only that private ioctl turns it on, so the cnx_obss_scan_timeout path is out of domain). Writer check, anchor- and addend-aware: no store at offsets 572-575 from any base register in any function of the seven Wi-Fi archives other than those two (one libmesh hit is a stack slot); no function that takes a g_ic base with an addend in 0x1c0..0x23f stores at the matching offset; and the only g_ic+0x23c relocation is a load in `wifi_ioctl_ht2040_get`. g_ic is .bss, so it starts at 0.",
+   "rom": false
+  },
+  "ieee80211_wapi_alloc_tx_buf": {
+   "member": "ieee80211_output.o",
+   "census_callers": [
+    "ieee80211_output_do",
+    "ieee80211_output_process"
+   ],
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_set_config",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_tx",
+    "esp_wifi_internal_tx_by_ref",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_start",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "both call sites (`ieee80211_output_process` +0xfa, `ieee80211_output_do` +0x140) are behind `is_wapi_alloc_tx_buf()`, which is true only when the interface key's cipher descriptor (key+160, as `ppInstallKey` stores it) has cipher id 4. Of the five descriptors in .data (wep 1, tkip 2, ccmp 3, sms4 4, gcmp 9), only `sms4` has id 4, and the only relocation naming `sms4` in any archive is in `ppInstallKey`, under the SMS4 key algorithm. Per the `sms4_encap` entry in this file, that algorithm comes only from the WAPI supplicant, which ESP-IDF builds and initialises only under `CONFIG_ESP_WIFI_WAPI_PSK` (default n). This is a compile-time gate (no wifi_init_config_t field reaches it).",
+   "rom": false
+  },
+  "sta_auth_ft": {
+   "member": "ieee80211_sta.o",
+   "census_callers": [
+    "sta_recv_mgmt"
+   ],
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_set_config",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_init_internal",
+    "esp_wifi_start",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only call is in `sta_recv_mgmt` (+0x74e), taken only when the received authentication algorithm is 2 (FT) and equals the node's expected algorithm (node+946). The only store to offset 946 in any archive is in `ieee80211_auth_construct` (+0x1be), which sets 2 only on its FT paths, and both need a non-NULL g_ic+644. That word is the WIFI_APPIE_RAM_STA_AUTH slot (`ieee80211_set_appie` stores type t at g_ic+12+4*(t-11+156)), and no instruction in any archive stores at offsets 641-647 from any base. The slot is filled only through `esp_wifi_set_appie_internal(WIFI_APPIE_RAM_STA_AUTH, ...)`, whose only ESP-IDF caller is `wpa_sm_update_ft_ies` (components/wpa_supplicant/esp_supplicant/src/esp_common.c:748, inside `#ifdef CONFIG_IEEE80211R`, lines 707-756). That macro is defined only for `CONFIG_ESP_WIFI_11R_SUPPORT` (default n). This is a compile-time gate.",
+   "rom": false
+  },
+  "send_inval": {
+   "member": "ieee80211_action.o",
+   "census_callers": [
+    ".data.ba_send_action",
+    ".data.ht_send_action",
+    ".data.public_send_action",
+    ".data.sa_query_send_action",
+    ".data.vendor_send_action",
+    "ieee80211_send_action",
+    "ieee80211_send_action_unregister"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_test_ap_create_addba",
+    "esp_test_sta_create_addba",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "ieee80211_action.o:.data.ba_send_action",
+    "ieee80211_action.o:.data.ht_send_action",
+    "ieee80211_action.o:.data.public_send_action",
+    "ieee80211_action.o:.data.sa_query_send_action",
+    "ieee80211_action.o:.data.vendor_send_action",
+    "ieee80211_ampdu_stop",
+    "ieee80211_send_action_unregister",
+    "mesh_timer_info",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "it is the default entry of the five action-send tables (.data.{ba,ht,public,sa_query,vendor}_send_action) and the fallback in `ieee80211_send_action` for an out-of-range (category, action). Every call of `ieee80211_send_action` in any archive passes constants (8,0), (8,1), (3,0), (3,1), (3,2), (4,32) or (4,33). Each pair is registered over send_inval before any send: `ieee80211_setup_pmf` (called unconditionally from `wifi_create_sta` and `wifi_create_softap`), `ieee80211_ht_attach` and `ieee80211_ftm_attach` (from `ieee80211_ifattach`). `ieee80211_send_action_unregister`, the only code that writes send_inval back, is `no-c3-caller` in this file.",
+   "rom": false
+  },
+  "ieee80211_timer_connect": {
+   "member": "ieee80211_timer.o",
+   "census_callers": [
+    "g_timer_info"
+   ],
+   "roots": [
+    "g_timer_info"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "its only reference is entry id 0 of `g_timer_info`. `ieee80211_timer_do_process` reads the id from its message argument, and returns at once if that argument is NULL. It is registered as the pp timer callback (`wifi_hmac_init` -> `ic_register_timer_cb` -> `pp_register_timer_cb`, the only writer of `g_timer_func`; the rev0/rev3/rev101 ROMs only read it, in `ppTask`, which calls it with the queued parameter). Flash posters: `ieee80211_timer_process` posts signal 7 with a message whose id is its constant second argument. All 25 calls pass a constant id, none 0 (ids 1-6, 8-16, 18-27). The other flash `pp_post` callers use constant signals other than 7 (5, 8, 13-17, 22-27, 29), or a computed signal with a NULL parameter (review 51). ROM posters: ROM reaches `pp_post` only through `pp_wdev_funcs`+4 (review 51; ~/scratch/infeasible-review-51/slot2.py, re-run on all three ROMs). The only slot calls are in `lmacProcessRxSucData`, `lmacPostTxComplete`, `lmacProcessAllTxTimeout` and `lmacProcessCollisions` (li a0 = 25, 23, 22, 24; li a1 = 0), and in `ppMapWaitTxq`. In `ppMapWaitTxq` the signal is computed ((word>>4)&15, so possibly 7), but a1's only reaching definition at the slot call is `li a1,0`: rom3 +0x4004196e is reached only from the loop edge after 0x400419aa; rom0 and rom101 have the same shape. So every signal-7 dispatch carries either a `ieee80211_timer_process` message with a nonzero id, or NULL, which `ieee80211_timer_do_process` drops before the table lookup.",
+   "rom": false
+  },
+  "public_recv_action_ht2040_coex": {
+   "member": "ieee80211_ht.o",
+   "census_callers": [
+    "ieee80211_ht_attach"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "rig-gap",
+   "gate": "the receive handler that `ieee80211_ht_attach` registers for the 20/40 BSS Coexistence public action frame. It is entered on receipt of that frame. None of our own devices sends one in an ordinary configuration on channels 1 and 6 (that would need a 40 MHz BSS and OBSS conditions), so only a crafted frame would reach it. Coordinator 2026-12-20: crafted frames from the rig are not approved, so this is a rig gap. Attempts: desk only; no board round.",
+   "rom": false
+  },
+  "ieee80211_rfid_locp_recv": {
+   "member": "ieee80211_rfid.o",
+   "census_callers": [
+    "hostap_input"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "rig-gap",
+   "gate": "its only call is in `hostap_input` (+0x166), on a frame-type test at +0x150 plus a group-address bit. The desk reads it as a frame type that ordinary 802.11 traffic from our AP and stations does not produce, so only an injected frame would reach it. Coordinator 2026-12-20: crafted frames from the rig are not approved, so this is a rig gap. Attempts: desk only; no board round.",
+   "rom": false
+  },
+  "sta_michael_mic_failure": {
+   "member": "ieee80211_sta.o",
+   "census_callers": [
+    "wifi_create_sta"
+   ],
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_set_config",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_start"
+   ],
+   "disposition": "rig-gap",
+   "gate": "the TKIP Michael-MIC-failure callback that `wifi_create_sta` registers with libpp. It runs only when a received TKIP frame fails its MIC. Our MT7921 AP encrypts TKIP in hardware with a correct MIC, and hostapd offers no non-testing way to corrupt it, so only a crafted frame would reach it. Coordinator 2026-12-20: crafted frames from the rig are not approved, so this is a rig gap. Attempts: desk only; no board round.",
    "rom": false
   }
  },

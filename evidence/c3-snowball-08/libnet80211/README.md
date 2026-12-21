@@ -719,3 +719,64 @@ The 21 FTM entries are all of group D (the 2026-12-20 FTM ruling), including
 - **The mesh rounds had no libnet80211 coverage.** Rounds `meshscen-a` to `meshscen-f` were built with
   `coverage=libmesh.a` (desk A, above). A libnet80211 body those rounds appear not to have entered
   is unmeasured, not unreached.
+
+
+## Desk B: the other members, dispositions (2026-12-20)
+
+**Scope.** The 122 libnet80211 candidates outside `ieee80211_api.o` and `ieee80211_ioctl.o` that had no
+entry in `dispositions.json`. Each was checked against `tools/caller_census.py` (all pinned archives),
+`objdump -r` over every section of the seven Wi-Fi archives (including section-relative references to
+the IRAM sections that hold some bodies), the ESP-IDF tree and the C3 ROM linker scripts.
+`dispositions.json` gains 16 entries (proposal; the coordinator decides). Writer claims check stores at the
+named offsets from any base register, and relocations with a g_ic addend.
+
+- **`no-c3-caller` (8):**
+  - No relocation names `ieee80211_ccmp_encrypt`, `ieee80211_find_ext_ie`, `ieee80211_find_ie_match`,
+    `ieee80211_vnd_ie_size` or `sta_get_beacon_timeout`. Their only ESP-IDF mentions are other chips' ROM
+    linker scripts. `ieee80211_find_ext_elem` is transitive: its only caller is `ieee80211_find_ext_ie`.
+    (`ieee80211_vnd_ie_size.part.0`, which its callers use, is a separate, whole body.)
+  - `send_inval` is the default action-send table entry. Every `ieee80211_send_action` call site passes a
+    constant pair that the attach code registers over it, and the unregister function has no caller.
+  - `ieee80211_timer_connect` is timer id 0. No poster of the net80211 timer signal carries id 0, in flash
+    or in the C3 ROMs: the ROM posts through `pp_wdev_funcs`+4 carry a NULL parameter, which the dispatcher
+    drops (review 51's slot census, re-run).
+- **`disabled-by-esp-idf` (5):**
+  - `cnx_obss_scan_timeout`, `cnx_obss_scan` and `cnx_obss_scan_done_cb` run only on the HT20/40 OBSS-scan
+    timer. Only `cnx_start_obss_scan` arms it, behind a flag bit that only `wifi_ioctl_ht2040_set` sets.
+    That handler is `no-c3-caller` here, and the 2026-12-19 ruling puts this timer path out of domain.
+  - `ieee80211_wapi_alloc_tx_buf` needs a cipher descriptor that only the WAPI supplicant installs
+    (`CONFIG_ESP_WIFI_WAPI_PSK`).
+  - `sta_auth_ft` needs a station-auth IE slot that only FT supplicant code fills (`CONFIG_IEEE80211R`, from
+    `CONFIG_ESP_WIFI_11R_SUPPORT`).
+- **`rig-gap` (3).** `public_recv_action_ht2040_coex`, `ieee80211_rfid_locp_recv` and
+  `sta_michael_mic_failure` need crafted frames. The coordinator did not approve frame injection from
+  the rig (2026-12-20).
+
+**Still a candidate:** `cnx_sta_connect_led_timer_cb`. It is armed only when a g_ic byte equals 1. The
+writer census for that byte does not close, and the detail is held (private); see coordinator.
+
+**Runtime config gates are not dispositions** (coordinator 2026-12-20, under the 12-18 ruling). A gate that is
+only a `wifi_init_config_t` field, such as a `feature_caps` bit, is in domain. The BSS max idle bodies and
+`ieee80211_encap_amsdu` (`feature_caps` bits 8 and 1) are therefore board candidates for a hand-written
+init config. Cached TX needs no PSRAM on the C3: libpp sets up the cache buffers with
+`esf_buf_setup_static`, which allocates dynamically.
+
+**Held (private); see coordinator.** `addba_timeout`, `addba_timeout_process`, `ieee80211_addba`,
+`ht_send_action_ba_delba`, `ieee80211_recv_bar`, `ieee80211_process_bar_info`,
+`ampdu_process_multicast_address_qos_frame`, `ampdu_dispatch_all`, `ampdu_dispatch_as_many_as_possible`,
+`ampdu_dispatch_movement`, `ampdu_dispatch_upto`, `ieee80211_ampdu_start_age_timer`,
+`ieee80211_parse_wpa`, `wpa_cipher`, `sta_is_11r_enabled`, `hostap_recv_ctl`, `ieee80211_send_nulldata`
+and `wifi_nvs_reset_current_ap_info`. No cases or proofs are written for them; any board reach comes from
+ordinary traffic only.
+
+**FTM callbacks.** `ftm_record_t1t4_cb`, `ftm_set_t1t4_cb` and `ieee80211_ftm_measurement_txcb` stay
+candidates. libpp calls `ftm_record_t1t4_cb` only through `wDev_ftm_record_t1t4`, from `lmac_record_txtime`,
+and only after `ftm_get_resp_session_for_peer` finds a responder session. The only code that fills a
+responder session slot is `ftm_add_resp_session`. Desk A2 withdrew that body's disposition, because its
+gate is the FTM-responder `feature_caps` bit, which is in domain. So all three are board candidates for a
+measured SoftAP built with a hand-written init config that sets the responder bit, ranged by our peer C3.
+`public_recv_action_ftm_req` is entered by any received FTM request, before its responder check.
+
+**The rest** (84 bodies) go to the coordinator as board proposals. Twelve are ROM-bound and need an
+override round. The others need ordinary routes: public API variants (including a hand-written init
+config), our own hostapd AP, a SoftAP with our own stations, and two of our C3s.
