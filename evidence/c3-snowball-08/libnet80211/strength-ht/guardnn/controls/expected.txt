@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# function expected-verdict
+p_guard NN
+p_bnez NN
+p_sreg NN
+p_plus NN
+n_nullarm NOT-NN
+n_clobber NOT-NN
+n_callclob NOT-NN
+n_otherreg NOT-NN
+n_join NOT-NN
+n_big NOT-NN
+p_copy NN
+n_copybroken NOT-NN
+n_weak NOT-NN
+p_defobj NN

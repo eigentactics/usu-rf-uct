@@ -1,0 +1,106 @@
+{
+ "schema": "c3-strength-census/1",
+ "archive": "libnet80211.a",
+ "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+ "lane": "claude/n80-s-ioctl (strength-ioctl)",
+ "date": "2026-12-20",
+ "scope": "evidence_strength == partial in ieee80211_ioctl.o, ieee80211_api.o, ieee80211_sta.o, ieee80211_supplicant.o",
+ "graded_at": "claude/n80-s-ioctl2 (regress.py --case-edges)",
+ "sites": {
+  "esp_wifi_scan_sort_ap_records": {
+   "0x164": "held (private); see coordinator",
+   "0x178": "held (private); see coordinator"
+  },
+  "wifi_assert": {
+   "0x0": "open: the assert arm is the union of 44 libpp call sites' conditions (lmac*/rc* and IRAM bodies), several of which the libpp lane holds; no separate proof possible until those are settled"
+  },
+  "ieee80211_ioctl_process": {
+   "0xc": "open; see coordinator"
+  },
+  "wifi_connect_process": {
+   "0xf6": "open (case): re-read after app-callback windows (wifi_log); needs a re-entrant log-hook fixture",
+   "0xfc": "open (case): re-read of g_ic+116 after app-callback windows; needs a re-entrant log-hook fixture",
+   "0x104": "open (case): re-read of the stored STA SSID length after app-callback windows; needs a re-entrant log-hook fixture",
+   "0x124": "open (proof candidate): needs a negative stored STA SSID length; needs the writer census of that field (wifi_station_set_config_local_2 clamps to 0..32; the NVS load path still to check)",
+   "0x26e": "open (case): as 0x104, after the cache-full wifi_log windows",
+   "0x274": "open (case): as 0x104, after the cache-full wifi_log windows"
+  },
+  "wifi_get_sta_list_process": {
+   "0xee": "proof for review: PROOF-sta-list-max-conn.md (application buffer race excluded as UB, coordinator ruling 2026-12-20)"
+  },
+  "wifi_hw_start": {
+   "0x1e": "open (proof candidate): start/stop state-mask assert; needs the g_ic+581/+582 writer census and caller order",
+   "0x54": "open (proof candidate): as 0x1e"
+  },
+  "wifi_hw_stop": {
+   "0x1a": "open (proof candidate): as wifi_hw_start",
+   "0x50": "open (proof candidate): as wifi_hw_start"
+  },
+  "wifi_rf_phy_disable": {
+   "0x18": "open (proof candidate): RF/PHY state-mask assert; callers include libpp power-save sleep paths"
+  },
+  "wifi_rf_phy_enable": {
+   "0x1c": "open (proof candidate): as wifi_rf_phy_disable"
+  },
+  "wifi_scan_start_process": {
+   "0x8a": "proof approved with text changes (applied): infeasible-review-51 (PROOF-scan-msg-arg.md); tools/infeasible_sites.json"
+  },
+  "wifi_send_mgmt_frame": {
+   "0x1c": "held (private); see coordinator",
+   "0x48": "held (private); see coordinator",
+   "0x128": "proof for review: PROOF-msg-reread.md (names the API-message lifetime UB window)",
+   "0x1a0": "proof for review: PROOF-msg-reread.md (names the API-message lifetime UB window)",
+   "0x272": "proof for review: PROOF-msg-reread.md (names the API-message lifetime UB window)",
+   "0x288": "proof for review: PROOF-msg-reread.md (names the API-message lifetime UB window)",
+   "0x2ca": "proof for review: PROOF-msg-reread.md (names the API-message lifetime UB window)"
+  },
+  "wifi_set_channel_process": {
+   "0x94": "proof approved: infeasible-review-51 (PROOF-dead-branches.md); tools/infeasible_sites.json"
+  },
+  "wifi_set_protocol_process": {
+   "0xa0": "proof approved: infeasible-review-51 (PROOF-dead-branches.md); tools/infeasible_sites.json"
+  },
+  "wifi_softap_set_config": {
+   "0x586": "open (case): the PMK-info SSID compare can differ only if the PMK info changes between entry (0xbc/0xd6/0xee require equality) and 0x586; needs a re-entrant log-hook fixture (nested esp_wifi_set_config)",
+   "0x598": "open (case): as 0x586, for the password",
+   "0x79e": "proof for review: PROOF-msg-reread.md (names the API-message lifetime UB window)"
+  },
+  "wifi_station_set_config_local_2.constprop.0": {
+   "0x34": "proof approved with text changes (applied): infeasible-review-51 (PROOF-strnlen-bound.md); tools/infeasible_sites.json"
+  },
+  "ieee80211_sta_new_state": {
+   "0x240": "held (private); see coordinator",
+   "0x40e": "held (private); see coordinator"
+  },
+  "sta_input": {
+   "0x5c": "held (private); see coordinator",
+   "0x49c": "proof approved: infeasible-review-51 (PROOF-dead-branches.md); tools/infeasible_sites.json"
+  },
+  "sta_recv_assoc": {
+   "0x22": "held (private); see coordinator",
+   "0x2a": "held (private); see coordinator"
+  },
+  "sta_rx_eapol": {
+   "0x14c": "held (private); see coordinator",
+   "0x1e2": "open (case): not frame-driven; the other arm needs the connection authmode (g_ic+509) to change across the wifi_log at 0x1c0 after 0x108/0x116 already tested it; needs a re-entrant log-hook fixture",
+   "0x1e8": "open (case): only after 0x1e2's other arm"
+  },
+  "esp_wifi_op_class_supported_internal": {
+   "0x27a": "disposition disabled-by-esp-idf (CONFIG_ESP_WIFI_MBO_SUPPORT, default n): no in-domain caller",
+   "0x284": "as 0x27a",
+   "0x290": "as 0x27a"
+  },
+  "esp_wifi_wpa_ptk_init_done_internal": {
+   "0xe": "held (private); see coordinator"
+  },
+  "ieee80211_set_gtk": {
+   "0x6": "open (proof candidate): the address comes from the SoftAP authenticator (wpa_auth.c: broadcast_ether_addr or a station state machine's address); needs a source-level non-NULL chain; supplicant-adjacent"
+  }
+ },
+ "domain_check": {
+  "wifi_scan_start_process": "all counted arms reached by in-domain cases (DOMAIN-NOTES.md)",
+  "wifi_set_channel_process": "0x170 taken reached only by an out-of-domain case; PROOF-domain-arms.md section 2 for review; strength_hold set",
+  "wifi_set_protocol_process": "0x14 taken and 0x22 taken reached only by out-of-domain cases; PROOF-domain-arms.md section 1 for review; strength_hold set",
+  "wifi_station_set_config_local_2.constprop.0": "0x1ca fall-through reached only by out-of-domain cases (PROOF-domain-arms.md section 3, for review; strength_hold set); 0x44c->0x44e now also reached by an appended in-domain case"
+ }
+}

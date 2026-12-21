@@ -18717,6 +18717,278 @@
         "reviewed": "2026-12-20"
       }
     ],
+    "wifi_mode_set": [
+      {
+        "site": "0x122",
+        "argument": "beq s1,3 always taken: s1 = entry a0 (mv at 0xa, callee-saved across every call); .L137 is entered with s1 in {1,3}, .L134 (0xbe) only from 0xc (s1=2) and 0x2c (s1=3), .L140 (0x120) only from 0xd8 (s1 != 2), so s1 = 3 at 0x122. No outside reference enters mid-body (4 CALLs at offset 0).",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-wifi_mode_set.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      },
+      {
+        "site": "0x128",
+        "argument": "unreached: its only predecessor is 0x122's fall-through, which is infeasible (same argument as 0x122).",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-wifi_mode_set.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "scan_profile_check": [
+      {
+        "site": "0x618",
+        "argument": "bne a2,13 never taken: .L624 is entered only from 0x5d6 with (word at 56(sp)) & ~8 == 5, so the word is 5 or 13; the reload at 0x60e follows only scan_reset_cipher_and_akm (frameless leaf storing only into g_ic+508..656); frame pointers escape only to non-retaining callees (0x2a memset sp+60, 0xfa sp+55/sp+56, 0x1f8/0x2ae wpa_funcs+60 with sp+60, 0x58c wpa_funcs+56 with sp+56); g_ic+436 holds ESP-IDF's table (register/unregister are its only writers, private API); 0x612 takes 5, so 13 falls through. Excludes the retail use-after-free window of a call through the wpa_funcs table freed by esp_wifi_unregister_wpa_cb_internal.",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-scan_profile_check.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      },
+      {
+        "site": "0x820",
+        "argument": "bltu 1,s2 always taken when reached: every path to 0x81a passes .L640, entered either with s5 == 0 (0x710) or with s5 != 0 and s2 >= 2 (0x716 fall-through); s2/s5 are unchanged (callee-saved) to 0x820, and 0x81a sends s5 == 0 away.",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-scan_profile_check.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "cnx_auth_done": [
+      {
+        "site": "0x82",
+        "argument": "beqz on sta_get_owe_data()'s result never taken: it returns g_wifi_nvs + 1052, and g_wifi_nvs always holds &s_wifi_nvs (initialiser R_RISCV_32 s_wifi_nvs; one store, net80211_data_ptr_init+0x1a, of the same address; anchor-aware census, no escapes); s_wifi_nvs is a defined 1484-byte object, so the value is non-NULL (rule (b)). Value argument, not faults-first.",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_auth_done.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "ieee80211_setup_ratetable": [
+      {
+        "site": "0x52",
+        "argument": "bnez s0 (VAP argument) always taken: the only references are CALLs at offset 0 from ieee80211_phy_init+0x4a, whose a0 is dominated by its own bnez a0 guard at 0x1a (fall-through is an assert hang), and from ieee80211_set_user_sup_rate+0x4a, which has a no-c3-caller disposition (no reference anywhere, not public API).",
+        "review_notes": "Independent reviewer (review 53, evidence/c3-snowball-08/libnet80211/strength-cnx/infeasible-review-53/REVIEW.md): all-offset anchor-resolving relocation census, ROM/IDF name search with positive controls, linked-retail data-word scan, own value-set checker with mutation controls; approved with text-only changes, applied.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-ieee80211_setup_ratetable.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-53",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "ieee80211_setup_basic_htrates": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0x0",
+        "argument": "NULL-parameter assert arm (bnez a0 (entry value); NULL arm = wifi_log then j .) is never taken: every entry is a direct call: sta_recv_assoc 0x356, where a0 is the non-NULL arm of its own assert guard. No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_add_htcap": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0x0",
+        "argument": "NULL-parameter assert arm (bnez a1 (entry value); NULL arm = wifi_log then j .) is never taken: direct calls from assoc_req_construct, assoc_resp_construct, alloc_proberesp (guarded registers) and beacon_construct (its a3, proven non-NULL at its only caller beacon_alloc 0x1b8). No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_add_htinfo": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0x0",
+        "argument": "NULL-parameter assert arm (bnez a1 (entry value); NULL arm = wifi_log then j .) is never taken: direct calls from assoc_resp_construct, alloc_proberesp (guarded registers) and beacon_construct 0x1e2 (its a3, proven non-NULL at beacon_alloc 0x1b8). No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_add_htinfo_vendor": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0x0",
+        "argument": "NULL-parameter assert arm (bnez a1 (entry value); NULL arm = wifi_log then j .) is never taken: one direct call, assoc_resp_construct 0x286, with a guarded register. No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_ht_deattach": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0x4",
+        "argument": "NULL-parameter assert arm (bnez a0 (entry value; only addi sp/sw ra before); NULL arm = wifi_log then j .) is never taken: five direct calls (wifi_destroy_softap/sta, wifi_softap_start, ieee80211_update_channel, ieee80211_protocol_attach), each passing a register on the non-NULL arm of a zero test. No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_ht_node_init": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0x8",
+        "argument": "NULL-parameter assert arm (bnez a0 (entry value); NULL arm = wifi_log then j .) is never taken: two direct calls (hostap_recv_mgmt 0xfb0, sta_recv_assoc 0x32c) with guarded registers. No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_setup_htrates": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0xe",
+        "argument": "NULL-parameter assert arm (beqz a0 (entry value); NULL arm = wifi_log then j .) is never taken: one direct call, sta_recv_assoc 0x34a, a0 on the non-NULL arm of its assert guard. No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_ht_attach": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0x4c",
+        "argument": "NULL-parameter assert arm (bnez s0 (s0 = mv s0,a0 at 0x24, not rewritten before 0x4c); NULL arm = wifi_log then j .) is never taken: six direct calls/tail calls (ieee80211_ifattach x2, wifi_create_softap/sta, ieee80211_update_channel, ieee80211_protocol_attach) with guarded registers. No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_add_htcap_body": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0xa",
+        "argument": "NULL-parameter assert arm (beqz a1 (entry value); NULL arm = wifi_log then j .) is never taken: two direct calls/tail calls: ieee80211_add_htcap (behind its own a1 assert) and ieee80211_add_htcap_vendor (its a1, proven non-NULL at assoc_req_construct 0x41a and assoc_resp_construct 0x27a). No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ieee80211_add_htinfo_body": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0xa",
+        "argument": "NULL-parameter assert arm (beqz a1 (entry value); NULL arm = wifi_log then j .) is never taken: two direct calls/tail calls: ieee80211_add_htinfo and ieee80211_add_htinfo_vendor, each behind its own a1 assert. No relocation anywhere in the 17 pinned archives takes the body's address or enters it mid-body; not ROM-bound, no ROM symbol, no ESP-IDF source reference. Register facts only (guardnn edge-sensitive must-NN, callee-saved registers across calls), so independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-guarded-args.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-ran an all-offset relocation census (census52.py) and its own must-NN analysis (nn52.py: own parser and CFG, no plus-constant and no LO12 rule) at every call site; agreed with guardnn on all; mutation of sta_recv_assoc's guard flips the dependent verdicts. Text changes C1/C2 applied."
+      }
+    ],
+    "ht_send_action_ba_addba": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0xc",
+        "argument": "bnez a0 (entry value, prologue stores only) NULL arm never taken: the body's address is materialised only in ieee80211_ht_attach, passed in a2 to ieee80211_send_action_register, which stores it only into ieee80211_action.o's local send-action tables; only ieee80211_send_action reads those tables, and every path to its jr a5 passes beqz a0 with a0 unchanged; jr is a tail jump. Holds for any caller of the dispatcher.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-send-action-dispatch.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-read the dispatcher, register/unregister and symbol/section/relocation tables, checked the anchor map and bounds, and ran nn52_jrexit on the jr; approved without changes. Coordinator ruling 2026-12-20: send-side entry NULL test is in scope (no parsing, no frame fields)."
+      }
+    ],
+    "ht_send_action_ba_delba": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht (strength-ht)",
+        "reviewer": "infeasible-review-52",
+        "reviewed": "2026-12-20",
+        "site": "0xc",
+        "argument": "bnez a0 (entry value, prologue stores only) NULL arm never taken: the body's address is materialised only in ieee80211_ht_attach, passed in a2 to ieee80211_send_action_register, which stores it only into ieee80211_action.o's local send-action tables; only ieee80211_send_action reads those tables, and every path to its jr a5 passes beqz a0 with a0 unchanged; jr is a tail jump. Holds for any caller of the dispatcher.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-send-action-dispatch.md; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-52/REVIEW.md",
+        "review_notes": "Independent reviewer re-read the dispatcher, register/unregister and symbol/section/relocation tables, checked the anchor map and bounds, and ran nn52_jrexit on the jr; approved without changes. Coordinator ruling 2026-12-20: send-side entry NULL test is in scope (no parsing, no frame fields)."
+      }
+    ],
+    "wifi_set_channel_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x94",
+        "argument": "beq s0,3 at 0x94 is reached only through 0x74 taken ((u32)(s0-2) > 1, so s0 not in {2,3}), 0x8e not taken and 0x92; s0's only reaching definition is 0x26 lbu. Register dataflow only.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-dead-branches.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE; edge cut 74->8e makes 0x94 unreachable; s0's other write (0x164) flows only to exits."
+      }
+    ],
+    "wifi_set_protocol_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xa0",
+        "argument": "bnez s0 at 0xa0: 0x60 is entered only with s0 == 1 (0x3a not taken) or s0 == 0 (0x56 not taken); 0x98 only from 0x6c taken (s0 != 1); s0's only reaching definition is 0x10 lbu. So s0 == 0 at 0xa0.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-dead-branches.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE; edge cuts confirm every path passes 0x6c taken and one of 0x3a/0x56 not taken."
+      }
+    ],
+    "sta_input": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x49c",
+        "argument": "bne s9,8 at 0x49c: .L936 is entered only from 0x3ba (s9 != 0) after .L930 entered only from 0x2b0 (s11 & 4 == 0); s9 = s11 & 12 from the same frame-control byte (0x206/0x216, only reaching definitions). So s9 == 8. Holds for any received byte.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-dead-branches.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE; the four back edges to .L935 land after the test; 0x350 indirect call preserves s9/s11 per psABI."
+      }
+    ],
+    "wifi_station_set_config_local_2.constprop.0": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x34",
+        "argument": "bgeu 32, strnlen(s,32): strnlen binds to the mask-ROM routine (esp_rom CMakeLists 315/320 under the fixed ESP_ROM_HAS_NEWLIB cap; esp32c3.rom.libc.ld:29; absolute 0x40000404 in the retail ELF), identical in rev0/rev3/rev101, returning at most n unless s+n wraps; s = msg+20 of a live 208-byte message, so s+32 is inside it. Residual: REV_MAX_FULL 199 admits v1.2+ silicon with no ROM ELF to check.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-strnlen-bound.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (text only), applied: binding citation, object-bounds no-wrap, signal-6 dispatcher census, residual."
+      }
+    ],
+    "wifi_scan_start_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x8a",
+        "argument": "beqz s2 at 0x8a with s2 = a0 + 20 (a4 == 0 on the only path). a0 is the ioctl message: the handler's address is stored only at +4 of a fresh, non-NULL 68- or 24-byte allocation by esp_wifi_scan_start / esp_wifi_promiscuous_scan_start, and every signal-6 dispatch carries NULL (handler not called) or an ioctl message (g_config_func and pp_post census). a0 + 20 lies within or at the end of the object, so it is not 0.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-scan-msg-arg.md",
+        "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (text only), applied: object-bounds no-wrap, signal-6 dispatcher census; 'dereferenced' kept as context only."
+      }
+    ],
     "esp_wifi_mesh_tx": [
       {
         "site": "0x4c",
@@ -18750,6 +19022,18 @@
         "archive": "libnet80211.a",
         "author": "claude/n80-s-out (C3 snowball 08 libnet80211 fan-out)",
         "reviewer": "infeasible-review-50",
+        "reviewed": "2026-12-20"
+      }
+    ],
+    "cnx_sta_scan_cmd": [
+      {
+        "site": "0x354",
+        "argument": "beqz on the re-read scan channel byte (lbu 8(s0) at 0x23c) never taken: 0x1f8 read the same byte non-zero and only chm_check_channel_is_valid (leaf, no store) runs between; s0 = msg+20 of a private 68-byte IPC request block (built by esp_wifi_scan_start / esp_wifi_promiscuous_scan_start, dispatched by ieee80211_ioctl_process = g_config_func, review 51's signal-6 census); no code stores the block's address; a take satisfied by this request's give happens only after the handler returns (builder constants keep 0x5c/0x62 off). Excludes the COORDINATOR-NOTES 2026-12-20 'API message lifetime UB window' (block freed before ppTask's last access after a failed take or a stale give); an abort freeing after 0xec is in domain and harmless here.",
+        "review_notes": "Independent reviewer (review 55): own CFG/reaching-definitions queries with mutation controls (s0 redefined in the window; give moved before the handler). Approved with changes (stale-give window, corrected lemma), applied. The review report is not published.",
+        "archive": "libnet80211.a",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_scan_cmd.md",
+        "author": "claude/n80-s-cnx (strength-cnx)",
+        "reviewer": "infeasible-review-55",
         "reviewed": "2026-12-20"
       }
     ]

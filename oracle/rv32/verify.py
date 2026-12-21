@@ -920,26 +920,40 @@ class Machine(shared.Machine):
         # last, so a stub's hook here sees the a0 the family hook delivered.
         self._conds = None
         if realize:
-            self._install_realize(name)
+            self._install_realize(name, image)
 
-    def _install_realize(self, name):
+    def _install_realize(self, name, image):
         import label_realize
         module = wave50_callbacks if TARGETS[name][3] == "wave50" else wave51_callbacks
         for cb, address in module.ADDR_MAP.items():
             self.cpu.hook_add(shared.uc.UC_HOOK_CODE, partial(self._cond_stub, cb), begin=address, end=address)
         self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA,
                           end=shared.ARENA + shared.ARENA_BYTES - 1)
-        self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=self.entry, end=self.entry + self.size - 1)
+        begin, end = label_realize.step_range(self.entry, self.size)
+        self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=begin, end=end)
         self._log_targets = {module.ADDR_MAP[c] for c in label_realize.LOG_CALLEES if c in module.ADDR_MAP}
-        # review 47 R-B: the registers each callee reads (mesh_live_args.json) and the body's returned ones
-        live = json.loads((HERE / "mesh_live_args.json").read_text())
-        self._arity = {address: tuple(10 + k for k in live[cb]) for cb, address in module.ADDR_MAP.items() if cb in live}
+        # review 47 R-B: the registers each callee reads (mesh_live_args.json) and the body's returned ones.
+        # Review 49: a register the fixture records for a callee is graded, so it is a use too (2); a callee
+        # in the image itself (memset, strnlen, ...) is found through the image's function symbols (5)
+        live = json.loads((HERE / "mesh_live_args_conservative.json").read_text())   # what a callee may read
+        recorded = getattr(module, "recorded_args", None)
+        from elftools.elf.elffile import ELFFile
+        with open(image, "rb") as stream:
+            table = ELFFile(stream).get_section_by_name(".symtab")
+            symbols = [(s["st_value"], s.name) for s in (table.iter_symbols() if table else ())
+                       if s["st_info"]["type"] == "STT_FUNC"]
+        self._arity = label_realize.arity_map(module.ADDR_MAP, live,
+                                              (lambda cb: recorded(self, cb)) if recorded else None, symbols)
+        self._callee_names = {**{a: n for a, n in symbols}, **{address: cb for cb, address in module.ADDR_MAP.items()}}
         self._arity.update({module.ADDR_MAP[cb]: label_realize.ARG_REGS for cb in label_realize.VARIADIC_CALLEES
                             if cb in module.ADDR_MAP})
-        self._callee_names = {address: cb for cb, address in module.ADDR_MAP.items()}
-        # a0 at `ret` is a use only when some caller reads the result (mesh_ret_unused.json; coordinator)
-        unused = set(json.loads((HERE / "mesh_ret_unused.json").read_text()))
-        self._returns = () if name in unused else label_realize.returns_of(TARGETS[name][1])
+        # Review 49 (4): every libmesh body's return is compared (catalog types), so a0 at `ret` stays a use;
+        # mesh_ret_unused.json only shapes the argument live sets (mesh_live_args.py)
+        self._returns = label_realize.returns_of(TARGETS[name][1])
+        # 64-bit results: the callees whose a1 some retail caller reads (mesh_wide_results.json), and the OS
+        # adapter's esp_timer_get_time slot (review 49 (3))
+        wide = set(json.loads((HERE / "mesh_wide_results.json").read_text())) | set(label_realize.WIDE_STUBS)
+        self._wide = tuple(sorted(cb for cb in module.ADDR_MAP if cb in wide))
         self._lr = label_realize
         self._session = None
 
@@ -951,7 +965,7 @@ class Machine(shared.Machine):
         self._conds = conds
         self._session = (self._lr.Session(conds, (shared.STACK, shared.STACK + 0x4000), self._log_targets,
                                           (self.entry, self.entry + self.size), self._arity, self._returns,
-                                          self._lr.WIDE_STUBS) if conds else None)
+                                          self._wide) if conds else None)
 
     def conditions_end(self):
         """(the realized labels' reasons in condition order, the unrealized conditions' descriptions, the
@@ -6249,16 +6263,17 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mesh_ps_control_set_sleep": {0x24, 0x44, 0x5a, 0x6e},  # libmesh: 4 reached only by out-of-domain cases (mesh_cases/excluded.json)
         "ieee80211_phy_init": {0x1a},  # libnet80211: (a) assert/hang exit 0x1a
         "ieee80211_setup_phy_mode": {0xa, 0x12},  # NULL node/vap assert-hang paths
-        "ieee80211_setup_basic_htrates": {0x0},  # NULL node assert-hang path
-        # NULL node/vap assert-hang paths; 0xbc is one-way because the cleared
-        # 127-entry set can first become full only while accepting MCS 126,
-        # after which the bounded loop has no next iteration to test it.
+        "ieee80211_setup_basic_htrates": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        # NULL node/vap assert-hang paths; 0xbc (count == 127) is one-way: one call clears the count and
+        # accepts at most 77 indices (0..76), so only a concurrent writer of the node's count could reach it.
+        # 0xe reviewed infeasible (infeasible-review-52); 0x16 and 0xbc are heap-field re-reads (analysis debt,
+        # evidence/c3-snowball-08/libnet80211/strength-ht/README.md).
         "ieee80211_setup_htrates": {0xe, 0x16, 0xbc},
-        "ieee80211_setup_ratetable": {0x52},  # successful allocation plus NULL VAP assert-hang
+        "ieee80211_setup_ratetable": {0x52},  # NULL VAP assert-hang: infeasible (review 53, tools/infeasible_sites.json)
         "chm_set_home_channel": {0x12},  # libnet80211: (a) assert/hang exit 0x12
         "ieee80211_recv_action": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        # 0x122: dead: s1 is 3 at .L140 (only modes 2/3 reach .L134 and mode 2 branches away at 0xd8)
-        # 0x128: dead: never executed, follows 0x122 which is always taken
+        # 0x122, 0x128: infeasible (review 53, tools/infeasible_sites.json): s1 is 3 at .L140 (only modes 2/3 reach
+        #   .L134 and mode 2 branches away at 0xd8); 0x128 follows 0x122's infeasible fall-through
         "wifi_mode_set": {0x122, 0x128},  # libnet80211: 1 never executed; 1 one-way, not reached by fixture cases (no case_search.py config)
         "ieee80211_set_gtk": {0x6},  # libnet80211: (a) assert/hang exit 0x6
         "esp_wifi_wpa_ptk_init_done_internal": {0xe},  # libnet80211: (a) assert/hang exit 0xe
@@ -6308,11 +6323,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # g_ic.sta_vif->(+152) at 0x3de/0x4f8, so a NULL interface faults first.
         "scan_parse_beacon": {0xb0, 0x1c4},  # libnet80211: (a) assert/hang exit 0xb0; 1 one-way, not reached by fixture cases (no case_search.py config)
         "scan_next_channel": {0x5c},  # libnet80211: (a) assert/hang exit 0x5c
-        # 0x618: infeasible: .L624 is reached only with authmode in {5,13}
-        # 0x820: infeasible: 0x716 guarantees s2 > 1 whenever s5 != 0
+        # 0x618, 0x820: infeasible (review 53, tools/infeasible_sites.json): the stack word is 5 or 13 at .L624; 0x716
+        #   guarantees s2 > 1 whenever s5 != 0
         "scan_profile_check": {0x618, 0x820},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        "ieee80211_add_htcap": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        "ieee80211_add_htinfo": {0x0},  # libnet80211: (a) assert/hang exit 0x0
+        "ieee80211_add_htcap": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ieee80211_add_htinfo": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ampdu_dispatch": {0x0, 0x6},  # libnet80211: (a) assert/hang exit 0x0, 0x6
         "ampdu_dispatch_as_many_as_possible": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
         "ampdu_dispatch_all": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
@@ -6400,17 +6415,17 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_beacon_alloc": {0x22, 0x2a, 0x1c4},  # libnet80211: (a) assert/hang exit 0x22, 0x2a, 0x1c4
         "ht_recv_action_ba_delba": {0xa},  # libnet80211: (a) assert/hang exit 0xa
         "ampdu_alloc_rx_ba_index": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        "ieee80211_ht_deattach": {0x4},  # libnet80211: (a) assert/hang exit 0x4
+        "ieee80211_ht_deattach": {0x4},  # libnet80211: 0x4 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ieee80211_ampdu_start_age_timer": {0x18},  # libnet80211: (a) assert/hang exit 0x18
         "ieee80211_recv_bar": {0x0, 0x2},  # libnet80211: (a) assert/hang exit 0x0, 0x2
-        "ieee80211_ht_node_init": {0x8},  # libnet80211: (a) assert/hang exit 0x8
-        "ieee80211_add_htinfo_vendor": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        "ht_send_action_ba_delba": {0xc},  # libnet80211: (a) assert/hang exit 0xc
-        "ieee80211_add_htcap_body": {0xa, 0x10},  # libnet80211: (a) assert/hang exit 0xa, 0x10
+        "ieee80211_ht_node_init": {0x8},  # libnet80211: 0x8 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ieee80211_add_htinfo_vendor": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ht_send_action_ba_delba": {0xc},  # libnet80211: 0xc assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ieee80211_add_htcap_body": {0xa, 0x10},  # libnet80211: (a) assert/hang exit 0xa (reviewed infeasible, infeasible-review-52), 0x10 (heap-field re-read: analysis debt)
         # 0x4c: assert hang (wifi_log, then j .)
         # 0x172: infeasible: vap+324 is set to 0x84080000 or 0x04080000 at 0x8c (bit 19 set) and later only ORed or
         #   masked with 0xf6ffffff
-        "ieee80211_ht_attach": {0x4c, 0x172},  # libnet80211: (a) assert/hang exit 0x4c; 1 one-way, not reached by fixture cases (no case_search.py config)
+        "ieee80211_ht_attach": {0x4c, 0x172},  # libnet80211: (a) assert/hang exit 0x4c (reviewed infeasible, infeasible-review-52); 0x172 one-way (heap-field re-read: analysis debt)
         "ampdu_rx_start": {0x24},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         "ht_recv_action_ba_addba_request": {0x22},  # libnet80211: (a) assert/hang exit 0x22
         "ieee80211_ampdu_request": {0x16},  # libnet80211: (a) assert/hang exit 0x16
@@ -6427,8 +6442,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "sta_input": {0x5c, 0x49c},  # libnet80211: (a) assert/hang exit 0x5c; 1 one-way, not reached by fixture cases (no case_search.py config)
         "sta_recv_assoc": {0x22, 0x2a},  # libnet80211: (a) assert/hang exit 0x22, 0x2a
         "ieee80211_ht_updateparams": {0x1a, 0x22},  # libnet80211: (a) assert/hang exit 0x1a, 0x22
-        "ieee80211_add_htinfo_body": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
-        "ht_send_action_ba_addba": {0xc},  # libnet80211: (a) assert/hang exit 0xc
+        "ieee80211_add_htinfo_body": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa (reviewed infeasible, infeasible-review-52), 0x12 (heap-field re-read: analysis debt)
+        "ht_send_action_ba_addba": {0xc},  # libnet80211: 0xc assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ieee80211_assoc_req_construct": {0x24, 0x2c, 0x4fe},  # libnet80211: (a) assert/hang exit 0x24, 0x2c, 0x4fe
         "ieee80211_assoc_resp_construct": {0x12, 0x18, 0x35a},  # libnet80211: (a) assert/hang exit 0x12, 0x18, 0x35a
         # 0x118: infeasible: re-read of vap+312, which 0x40 found zero on the only paths into .L684; only
@@ -6451,22 +6466,21 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   not write it
         "cnx_node_leave": {0xe, 0x16, 0x1f8},  # libnet80211: (a) assert/hang exit 0xe, 0x16; 1 one-way, not reached by fixture cases (no case_search.py config)
         "cnx_node_join": {0x1c, 0x24},  # libnet80211: (a) assert/hang exit 0x1c, 0x24
-        # 0x196: infeasible: re-read of sta vap+320, set to 3 at 0xd2; only logging, event and coex-policy callees run
-        #   in between
-        # 0x290: fault path: NULL g_ic+436 means retail loads 16(NULL) at 0x11e once the candidate loop ends (.L533,
-        #   .L548, .L544); a probe case faulted UC_ERR_READ_UNMAPPED
-        # 0x320: infeasible: same byte is 3 here, never 2
-        # 0x398: infeasible: s2 != 0 needs the first wifi_sta_get_prof_password() string empty, but .L569 needs the
-        #   second call on the same profile to be non-empty
+        # (0x196 and 0x320 are now reached both ways: the wpa_cb_16 state hook in wave28_callbacks.py.)
+        # 0x290: open: NULL g_ic+436 means retail loads 16(NULL) at 0x11e once the candidate loop ends (.L533,
+        #   .L548, .L544); a probe case faulted UC_ERR_READ_UNMAPPED. Needs the wpa_funcs table lifetime
+        #   (evidence/c3-snowball-08/libnet80211/strength-cnx/census.json).
+        # 0x398: open: s2 != 0 needs the first wifi_sta_get_prof_password() string empty, but .L569 needs the
+        #   second call on the same profile to be non-empty (needs a writer/context census; census.json)
         "cnx_do_handoff": {0x290, 0x398},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x82: infeasible: second sta_get_owe_data() call; memcmp at 0x6c already dereferenced the first result (+72),
-        #   so NULL needs the two calls to disagree
+        # 0x82: infeasible (review 53, tools/infeasible_sites.json): sta_get_owe_data() returns &s_wifi_nvs + 1052
+        #   (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_auth_done.md)
         "cnx_auth_done": {0x82},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x17c: infeasible: .L1031 is reached only from 0x11a, after 0x112 checked g_ic+440 non-NULL; only its own hook
-        #   and an OS timer arm run before the re-read
+        # 0x17c: held (private); see coordinator. Re-read of g_ic+440 after the ESP-IDF wpa2_init callback:
+        #   evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_associated.md
         "cnx_sta_associated": {0x17c},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x354: infeasible: re-read of config byte 8 (channel), known non-zero at 0x1fc; only
-        #   chm_check_channel_is_valid runs in between
+        # 0x354: infeasible (review 55, tools/infeasible_sites.json): re-read of the request block's channel byte; only chm_check_channel_is_valid runs
+        #   in between (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_scan_cmd.md)
         "cnx_sta_scan_cmd": {0x354},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         # 0x54: fault path: NULL sta vap (g_ic+16) reaches .L706, which loads 320(NULL) at 0xa4 unconditionally
         "cnx_update_bss_more": {0x54},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
@@ -7471,7 +7485,8 @@ def main():
         # topology/root state cases (libmesh-layout-01) and the NULL-argument cases of the
         # retail prototypes (libmesh-arity-01).
         tools += [path for path in (HERE / "mesh_cases" / f"{args.name}.json", HERE / "mesh_live_args.json",
-                                    HERE / "mesh_ret_unused.json",
+                                    HERE / "mesh_live_args_conservative.json",
+                                    HERE / "mesh_ret_unused.json", HERE / "mesh_wide_results.json",
                                     HERE / "wave50_callbacks.py", HERE / "wave51_callbacks.py",
                                     HERE / "mesh_state_cases.py", HERE / "mesh_null_args.py") if path.is_file()]
     if TARGETS[args.name][3] == "scan_beacon":

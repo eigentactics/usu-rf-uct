@@ -146,3 +146,67 @@ listed body, a0 at `ret` is not a use.
 - facts with negative controls: numbered_section, abi_variadic, ret_unused (synthetic call graphs);
 - properties of the committed tables;
 - at tier 2, both tables regenerate byte-identical from the pinned archives.
+
+## 6. Review 49's required changes (for review 50)
+
+Review 49 (`../infeasible-review-49/REVIEW.md`) found R-A, R-B and R-D..R-G fixed, and approved the 379 raises
+(applied: 96 bodies). Its required changes:
+
+**(4, 6) The return-use table and the argument live sets (`mesh_live_args.py`).**
+- **The conservative dataflow:**
+  - a return reads a0;
+  - an indirect call reads a0..a7, or the slot's arity when it is an OS-adapter call (resolved by tracking
+    `g_osi_funcs_p` and the slot load);
+  - an outside callee uses its header prototype or a libgcc signature, else a0..a7;
+  - a switch dispatch (a jump through a value loaded from a local table) has the function's local labels as
+    successors;
+  - the ESP-IDF `.ld` files join the outside-caller names.
+- **`mesh_ret_unused.json` is regenerated with it:** 803 -> 534 functions, libmesh 202 -> 167.
+  - It contains all 143 libmesh entries of review 49's conservative variant. The 24 more are due only to OS
+    slot arity.
+  - The confirmed false entries are gone: esp_mesh_set_parent_candidate_config, esp_mesh_tx_tid_flush,
+    mesh_mutex_unlock, esp_mesh_quick_funcs_init and mesh_free.
+  - It now shapes only the argument dataflow (whether a body's own return passes its argument on). Every
+    libmesh body's return is compared, so a0 at `ret` stays a use in the realization (review 49's second option).
+- **Two argument tables.**
+  - The conservative one also changed the fixture's register recording, and a first regrade turned 18 bodies
+    into behaviour failures on registers retail never reads (e.g. mesh_rx_task_deinit's a4).
+  - So `mesh_live_args.json` keeps the original dataflow for recording and comparison. It differs from the
+    previous table in 5 entries, none a libmesh fixture callee: strnlen added, switch successors for wifi_nvs_set,
+    wifi_set_rx_policy and the two TRC_AMPDU thresholds.
+  - `mesh_live_args_conservative.json` feeds the realization and screen (ii).
+  - A test checks that it is a superset.
+
+**(2) Recorded registers are uses.** `label_realize.arity_map` gives the realization the union of a callee's
+conservative live registers and the registers the fixture records for it.
+
+**(3) 64-bit results.**
+- `mesh_wide_results.json`: callees whose a1 some retail caller reads. It finds hal_get_tsf_time and
+  __extendsfdf2.
+- `WIDE_STUBS` adds osi_slot_264 (esp_timer_get_time).
+- The realization tags a1 for the fixture callees in either.
+
+**(5) Image-local callees** (memset, strnlen, ...) resolve through the image's function symbols. `strnlen` (2)
+joins the C library table. Unknown-callee calls in the regrade: 0.
+
+**(1) Tests.**
+- Facts with negative controls for U1 (reload through another base), U4 (log then branch), U5 (a1 of a wide
+  stub), U6 (callee-saved registers survive a call), U7 (wider reload of a byte spill), U11 (an outside load
+  realizes directly), U15 (`arity_map`), U16 (`step_range`) and U18 (a narrow load tagged, and dead when
+  overwritten).
+- Wiring checks that verify.py uses `step_range`, `arity_map` (with the recorded registers) and the wide table.
+- A Unicorn glue scenario: a value used only past the body's first half.
+- `tools/test_mesh_live_args.py`:
+  - facts for returns reading a0, unknown calls, OS slot resolution and switch dispatch;
+  - the confirmed false entries;
+  - the superset check;
+  - at tier 2, byte-identical regeneration of all four tables.
+- The tracked suite (`tools/label_realize_mutants.py`) adds U1, U4, U5, U5b, U6, U7, U11, U15, U15v, U16, U16v
+  and U18: 34 mutants. Tier 1 kills all but M1, M6, M12 and M16b, which tier 2 kills.
+
+**Regrade (all 560 libmesh bodies; main vs this batch; clean trees, the same pools):**
+- outcomes identical (520 accepted, 40 infrastructure); no calleeargs or diagnostic change;
+- labels +69 / -2 in 12 bodies;
+- two-way sites -34 in 6 bodies, +3 in mesh_check_last_rcandidate.
+
+The ledger follows with three lowerings (coordinator, option a), in the next commit.

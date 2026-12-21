@@ -1,0 +1,207 @@
+{
+ "about": "strength-ht census (2026-12-20): tools/regress.py --keys (the 27 ieee80211_ht.o partial bodies) --receipts --case-edges at main bd890504, in a fresh clone after tools/check.sh 1 2 passed (calleeargs_live.json from that clone's c3_diagnostic.elf, sha256 15d38bfe...c56a). All 27 graded and passed. Per body: two-way/total conditional branch sites from the verifier receipt, the one-way sites (retail offsets), and the number of cases.",
+ "bodies": {
+  "ampdu_alloc_rx_ba_index": {
+   "branch_coverage": "4/5",
+   "cases": 9,
+   "one_way": [
+    "0x0"
+   ]
+  },
+  "ampdu_dispatch": {
+   "branch_coverage": "1/3",
+   "cases": 2,
+   "one_way": [
+    "0x0",
+    "0x6"
+   ]
+  },
+  "ampdu_dispatch_all": {
+   "branch_coverage": "3/5",
+   "cases": 4,
+   "one_way": [
+    "0xa",
+    "0x12"
+   ]
+  },
+  "ampdu_dispatch_as_many_as_possible": {
+   "branch_coverage": "2/4",
+   "cases": 5,
+   "one_way": [
+    "0xa",
+    "0x12"
+   ]
+  },
+  "ampdu_dispatch_upto": {
+   "branch_coverage": "4/6",
+   "cases": 9,
+   "one_way": [
+    "0x18",
+    "0x1c"
+   ]
+  },
+  "ampdu_rx_start.constprop.0": {
+   "branch_coverage": "5/6",
+   "cases": 6,
+   "one_way": [
+    "0x24"
+   ]
+  },
+  "ht_recv_action_ba_addba_request": {
+   "branch_coverage": "13/14",
+   "cases": 9,
+   "one_way": [
+    "0x22"
+   ]
+  },
+  "ht_recv_action_ba_delba": {
+   "branch_coverage": "2/3",
+   "cases": 3,
+   "one_way": [
+    "0xa"
+   ]
+  },
+  "ht_send_action_ba_addba": {
+   "branch_coverage": "7/8",
+   "cases": 5,
+   "one_way": [
+    "0xc"
+   ]
+  },
+  "ht_send_action_ba_delba": {
+   "branch_coverage": "2/3",
+   "cases": 4,
+   "one_way": [
+    "0xc"
+   ]
+  },
+  "ieee80211_add_htcap": {
+   "branch_coverage": "0/1",
+   "cases": 1,
+   "one_way": [
+    "0x0"
+   ]
+  },
+  "ieee80211_add_htcap_body": {
+   "branch_coverage": "18/20",
+   "cases": 18,
+   "one_way": [
+    "0xa",
+    "0x10"
+   ]
+  },
+  "ieee80211_add_htinfo": {
+   "branch_coverage": "0/1",
+   "cases": 1,
+   "one_way": [
+    "0x0"
+   ]
+  },
+  "ieee80211_add_htinfo_body": {
+   "branch_coverage": "10/12",
+   "cases": 14,
+   "one_way": [
+    "0xa",
+    "0x12"
+   ]
+  },
+  "ieee80211_add_htinfo_vendor": {
+   "branch_coverage": "0/1",
+   "cases": 1,
+   "one_way": [
+    "0x0"
+   ]
+  },
+  "ieee80211_ampdu_reorder": {
+   "branch_coverage": "20/22",
+   "cases": 32,
+   "one_way": [
+    "0x18",
+    "0x1c"
+   ]
+  },
+  "ieee80211_ampdu_request": {
+   "branch_coverage": "5/6",
+   "cases": 6,
+   "one_way": [
+    "0x16"
+   ]
+  },
+  "ieee80211_ampdu_start_age_timer": {
+   "branch_coverage": "1/2",
+   "cases": 2,
+   "one_way": [
+    "0x18"
+   ]
+  },
+  "ieee80211_ht_attach": {
+   "branch_coverage": "14/16",
+   "cases": 26,
+   "one_way": [
+    "0x4c",
+    "0x172"
+   ]
+  },
+  "ieee80211_ht_deattach": {
+   "branch_coverage": "2/3",
+   "cases": 5,
+   "one_way": [
+    "0x4"
+   ]
+  },
+  "ieee80211_ht_node_init": {
+   "branch_coverage": "5/6",
+   "cases": 4,
+   "one_way": [
+    "0x8"
+   ]
+  },
+  "ieee80211_ht_updateparams": {
+   "branch_coverage": "13/15",
+   "cases": 18,
+   "one_way": [
+    "0x1a",
+    "0x22"
+   ]
+  },
+  "ieee80211_parse_htcap": {
+   "branch_coverage": "14/16",
+   "cases": 14,
+   "one_way": [
+    "0xc",
+    "0xe"
+   ]
+  },
+  "ieee80211_recv_bar": {
+   "branch_coverage": "0/2",
+   "cases": 1,
+   "one_way": [
+    "0x0",
+    "0x2"
+   ]
+  },
+  "ieee80211_setup_basic_htrates": {
+   "branch_coverage": "6/7",
+   "cases": 18,
+   "one_way": [
+    "0x0"
+   ]
+  },
+  "ieee80211_setup_htrates": {
+   "branch_coverage": "12/15",
+   "cases": 65,
+   "one_way": [
+    "0xe",
+    "0x16",
+    "0xbc"
+   ]
+  },
+  "ieee80211_update_channel": {
+   "branch_coverage": "66/67",
+   "cases": 33,
+   "one_way": [
+    "0xf4"
+   ]
+  }
+ }
+}

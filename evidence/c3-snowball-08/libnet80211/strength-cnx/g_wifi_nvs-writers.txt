@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Writers of the word g_wifi_nvs (field 0, width 4): fieldflow.py (evidence/c3-snowball-07/strength/lemma-Q/)
+# over `objdump -dr --no-show-raw-insn` of all 17 pinned C3 archives (tools/c3-radio-archives.sha256),
+# with ieee80211_nvs.o's anchor .LANCHOR5 (section .data.g_wifi_nvs) as an alias in that member only.
+#
+#   python3 -B fieldflow.py --follow nvs.dis=g_wifi_nvs,.LANCHOR5,.data.g_wifi_nvs \
+#       all.dis=g_wifi_nvs,.data.g_wifi_nvs 0 4 --json ff.json
+#
+# counts: INDIRECT_JUMP 774 (switch bodies, not stores), STORE_FIELD 1; no BULK, STORE_ANY_OFFSET,
+#   ESCAPE_ARG, ESCAPE_MEM or ESCAPE_RET finding (the address of g_wifi_nvs never leaves a register).
+STORE_FIELD  net80211_data_ptr_init (ieee80211_api.o)  0x1a  sw a4,0(a3)  (a3 = HI20/LO12_S g_wifi_nvs, the symbol;
+#   a4 = &s_wifi_nvs: lui/addi R_RISCV_HI20/LO12_I s_wifi_nvs). The .LANCHOR5 alias matters only for
+#   ieee80211_nvs.o's 60 load-side relocations.
+#
+# Relocation census (same listings): g_wifi_nvs HI20 214 (all lui), LO12_I 293 (all lw), LO12_S 1
+# (the store above); ieee80211_nvs.o .LANCHOR5: HI20 30 (lui), LO12_I 23 lw + 7 addi (mv) whose
+# registers are only loaded through (44 LOAD_FIELD with --loads). Data: one R_RISCV_32, the initial
+# value of .data.g_wifi_nvs = s_wifi_nvs + 0. No other archive, no C3 ROM linker script and no
+# ESP-IDF v6.1.1 source, header, ld or lf file names g_wifi_nvs or s_wifi_nvs.
+#
+# Positive control (same tool, same listings): g_ic field 440 width 4 finds both known writers,
+#   STORE_FIELD esp_wifi_unregister_wpa2_cb_internal 0x28 sw zero,440(s0)
+#   STORE_FIELD esp_wifi_register_wpa2_cb_internal   0x16 sw s0,440(a5)
+#
+# Anchor positive control (review 53 A2): g_mesh_is_started is in .dram1.2 of ieee80211_mesh_quick.o,
+# written only through .LANCHOR4.
+#   fieldflow.py --follow mq.dis=g_mesh_is_started,.LANCHOR4,.dram1.2 0 1   -> STORE_FIELD 2:
+#     ieee80211_mesh_quick_init 0x164 sb a4,0(a5); ieee80211_mesh_quick_deinit 0x80 sb zero,0(a5)
+#   negative: fieldflow.py --follow mq.dis=g_mesh_is_started 0 1           -> 0 STORE_FIELD

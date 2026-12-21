@@ -1,0 +1,165 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# romslots/run.sh output (strength-ht2)
+## rev0 11d565922e0a405b
+### every net80211_funcs slot read (rom function, pointer load, slot offset, slot load, use, use address)
+pm_dream	4003d46e	172	4003d474	call	4003d478
+pm_sleep	4003d650	176	4003d656	call	4003d65a
+pm_parse_beacon	4003db28	180	4003db32	call	4003db4a
+pm_parse_beacon	4003db68	180	4003db74	call	4003db7e
+pm_parse_beacon	4003dc00	180	4003dc0c	call	4003dc16
+pp_post	4003e374	180	4003e37e	call	4003e392
+ppTask	4003fe50	180	4003fe58	call	4003fe68
+wDevCheckBlockError	4004248a	180	40042490	call	40042494
+ieee80211_recycle_cache_eb	40043538	48	40043542	tail	40043548
+sta_input	40044434	112	4004443c	call	40044440
+ampdu_dispatch	40044960	132	4004496a	tail	40044976
+ampdu_dispatch_all	40044aa4	128	40044ab2	call	40044ac8
+ieee80211_ampdu_reorder	40044e30	152	40044e3c	call	40044e40
+ieee80211_ampdu_reorder	40044e88	112	40044e8c	call	40044e90
+ieee80211_ampdu_reorder	40044e88	148	40044ea0	call	40044eb0
+ieee80211_ampdu_reorder	40044e88	144	40044eb8	call	40044ec0
+wifi_rf_phy_enable	40044fd0	168	40044fd4	call	40044fd8
+ieee80211_decap	40045250	112	40045256	call	40045258
+### references to the jump-table stubs and ROM copies (each count includes the definition line(s))
+__call_ampdu_dispatch: 1
+__call_ampdu_dispatch_all: 1
+__call_ampdu_dispatch_as_many_as_possible: 1
+__call_ampdu_dispatch_upto: 1
+__call_ieee80211_ampdu_reorder: 1
+__call_ieee80211_ampdu_start_age_timer: 1
+ampdu_dispatch: 2
+ampdu_dispatch_all: 2
+ampdu_dispatch_as_many_as_possible: 2
+ampdu_dispatch_upto: 2
+ieee80211_ampdu_reorder: 2
+ieee80211_ampdu_start_age_timer: 2
+### data words equal to those addresses: 40001824 40001828 4000182c 40001834 40001854 40001858 40044948 40044984 40044a78 40044b02 40044c16 40044d0c
+words found: 0
+### instruction-formed references (auipc pairs, lui candidates)
+auipc pairs resolved: 7 ; lui candidates: 0
+## rev3 19ac22e08707df92
+### every net80211_funcs slot read (rom function, pointer load, slot offset, slot load, use, use address)
+pm_dream	4003df3c	172	4003df42	call	4003df46
+pm_sleep	4003e11e	176	4003e124	call	4003e128
+pm_parse_beacon	4003e5d2	180	4003e5dc	call	4003e5f4
+pm_parse_beacon	4003e612	180	4003e61e	call	4003e628
+pm_parse_beacon	4003e6aa	180	4003e6b6	call	4003e6c0
+pp_post	4003ee30	180	4003ee3a	call	4003ee4e
+ppTask	40040912	180	4004091a	call	4004092a
+wDevCheckBlockError	40042fe6	180	40042fee	call	40042ff2
+ieee80211_recycle_cache_eb	40043ce0	48	40043cea	tail	40043cf0
+sta_input	40044c4c	112	40044c54	call	40044c5a
+ampdu_dispatch	4004518c	132	40045196	tail	400451a2
+ampdu_dispatch_all	400452d0	128	400452de	call	400452f4
+ieee80211_ampdu_reorder	4004565c	152	40045668	call	4004566c
+ieee80211_ampdu_reorder	400456b4	112	400456b8	call	400456bc
+ieee80211_ampdu_reorder	400456b4	148	400456cc	call	400456dc
+ieee80211_ampdu_reorder	400456b4	144	400456e4	call	400456ec
+wifi_rf_phy_enable	400457fc	168	40045800	call	40045804
+ieee80211_decap	40045a7c	112	40045a82	call	40045a84
+### references to the jump-table stubs and ROM copies (each count includes the definition line(s))
+__call_ampdu_dispatch: 1
+__call_ampdu_dispatch_all: 1
+__call_ampdu_dispatch_as_many_as_possible: 1
+__call_ampdu_dispatch_upto: 1
+__call_ieee80211_ampdu_reorder: 1
+__call_ieee80211_ampdu_start_age_timer: 1
+ampdu_dispatch: 2
+ampdu_dispatch_all: 2
+ampdu_dispatch_as_many_as_possible: 2
+ampdu_dispatch_upto: 2
+ieee80211_ampdu_reorder: 2
+ieee80211_ampdu_start_age_timer: 2
+### data words equal to those addresses: 40001824 40001828 4000182c 40001834 40001854 40001858 40045174 400451b0 400452a4 4004532e 40045442 40045538
+words found: 0
+### instruction-formed references (auipc pairs, lui candidates)
+auipc pairs resolved: 7 ; lui candidates: 0
+## rev101 9495e1453f36f7ee
+### every net80211_funcs slot read (rom function, pointer load, slot offset, slot load, use, use address)
+pm_dream	400406cc	172	400406d2	call	400406d6
+pm_sleep	4004085c	176	40040862	call	40040866
+pm_parse_beacon	40040cce	180	40040cda	call	40040ce4
+pm_parse_beacon	40040d3e	180	40040d4a	call	40040d54
+pm_parse_beacon	40040e5e	180	40040e68	call	40040e76
+pp_post	40041662	180	4004166c	call	40041680
+ppTask	40042eb0	180	40042eb8	call	40042ec8
+wDevCheckBlockError	400451da	180	400451e4	call	400451f0
+cnx_node_is_existing	40045d60	184	40045d64	call	40045d68
+cnx_node_search	40045dba	184	40045dbe	call	40045dc2
+ieee80211_output_pending_eb	40045e48	8	40045e4c	call	40045e4e
+ieee80211_recycle_cache_eb	40045eb4	48	40045ebe	tail	40045ec4
+ieee80211_search_node	40045ee0	24	40045ee8	call	40045ef8
+ieee80211_output_process	40046152	8	4004615a	call	40046172
+ieee80211_encap_esfbuf	40046490	48	400464a4	call	400464aa
+ampdu_dispatch	40046f1a	88	40046f22	tail	40046f2a
+ampdu_dispatch	40046f1a	132	40046f2c	tail	40046f34
+ampdu_dispatch_as_many_as_possible	40046f50	140	40046f58	call	40046f62
+ampdu_dispatch_as_many_as_possible	40046f50	128	40046faa	call	40046fae
+ampdu_dispatch_all	40047032	128	40047036	call	4004703a
+ampdu_dispatch_upto	400470a0	140	400470ac	call	400470b6
+ampdu_dispatch_upto	400470a0	128	40047110	call	40047114
+ieee80211_ampdu_reorder	4004730a	152	40047316	call	4004731a
+ieee80211_ampdu_reorder	4004733e	148	40047350	call	4004735c
+ieee80211_ampdu_reorder	4004733e	144	40047364	call	4004736c
+ieee80211_ampdu_reorder	4004733e	144	400473c2	call	400473ca
+ieee80211_ampdu_reorder	400473e8	112	400473ee	call	400473f0
+ieee80211_decap	40047648	112	40047650	call	40047652
+### references to the jump-table stubs and ROM copies (each count includes the definition line(s))
+__call_ampdu_dispatch: 1
+__call_ampdu_dispatch_all: 1
+__call_ampdu_dispatch_as_many_as_possible: 1
+__call_ampdu_dispatch_upto: 1
+__call_ieee80211_ampdu_reorder: 1
+__call_ieee80211_ampdu_start_age_timer: 1
+ampdu_dispatch: 2
+ampdu_dispatch_all: 2
+ampdu_dispatch_as_many_as_possible: 2
+ampdu_dispatch_upto: 2
+ieee80211_ampdu_reorder: 2
+ieee80211_ampdu_start_age_timer: 2
+### data words equal to those addresses: 40001824 40001828 4000182c 40001834 40001854 40001858 40046efe 40046f36 40046fea 40047062 40047148 400471dc
+words found: 0
+### instruction-formed references (auipc pairs, lui candidates)
+auipc pairs resolved: 7 ; lui candidates: 0
+## flash: net80211_funcs slot reads (function, offset) in the pinned archives
+libnet80211.a:ieee80211_api.o <net80211_softap_funcs_init>: addi a5,a5,128
+libnet80211.a:ieee80211_api.o <net80211_softap_funcs_init>: sw a4,4(a5)
+libnet80211.a:ieee80211_api.o <net80211_funcs_deinit>: sw ra,12(sp)
+libnet80211.a:ieee80211_api.o <net80211_funcs_deinit>: lw a5,0(a5)
+libnet80211.a:ieee80211_api.o <net80211_funcs_deinit>: lw a5,176(a5)
+libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw a5,212(a5)
+libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw s0,8(sp)
+libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw ra,12(sp)
+libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw s1,4(sp)
+libnet80211.a:ieee80211_hostap.o <ieee80211_hostapd_beacon_txcb>: lw a5,200(a5)
+libnet80211.a:ieee80211_hostap.o <ieee80211_hostapd_beacon_txcb>: lw ra,28(sp)
+libnet80211.a:ieee80211_hostap.o <ieee80211_hostapd_beacon_txcb>: lw s0,24(sp)
+libnet80211.a:ieee80211_hostap.o <ap_rx_cb>: lw a6,132(a4)
+libnet80211.a:ieee80211_ht.o <ampdu_dispatch>: lw a5,132(a5)
+libnet80211.a:ieee80211_ioctl.o <_do_wifi_start>: lw a5,200(a5)
+libnet80211.a:ieee80211_ioctl.o <_do_wifi_stop>: lw a5,204(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw a5,204(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw a5,200(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw a5,200(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw s0,120(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw ra,124(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw s1,116(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw s2,112(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_stop_process>: lw a5,196(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_set_config_process>: lw a5,208(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_set_config_process>: addi a0,s0,20
+libnet80211.a:ieee80211_ioctl.o <wifi_restart_process>: lw a5,204(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_restart_process>: lw ra,12(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_restart_process>: lw s0,8(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw a5,204(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw a5,200(a5)
+libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw s0,8(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw ra,12(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw s1,4(sp)
+libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw s2,0(sp)
+libnet80211.a:ieee80211_nvs.o <wifi_nvs_cfg_init>: lw a5,132(a5)
+libnet80211.a:ieee80211_nvs.o <wifi_nvs_cfg_init>: addi a7,a7,4
+libnet80211.a:ieee80211.o <wifi_mode_set>: lw a5,196(a5)
+libnet80211.a:ieee80211.o <wifi_mode_set>: lw a5,196(a5)
+libnet80211.a:ieee80211.o <wifi_mode_set>: lw a5,192(a5)

@@ -1009,7 +1009,9 @@ def _w5x_stub_domain(name, arena, family):
     coupling = json.loads((here / "w5x_stub_coupling.json").read_text())
     untwinnable = set(coupling["coupled"]) | set(coupling["in_loop"].get(name, []))
     callsites = json.loads((here / "w5x_caller_args.json").read_text()).get(name)
-    live = json.loads((here / "mesh_live_args.json").read_text()).get(name)
+    # review 49 (6): screen (ii) asks which registers the body may read: the conservative table (an
+    # unknown call reads a0..a7, a return reads a0), so a register it may read is never left unchecked
+    live = json.loads((here / "mesh_live_args_conservative.json").read_text()).get(name)
     sites = []
     if callsites and not callsites["unconstrained"] and live is not None:
         regs = [k for k in live if k < 8]

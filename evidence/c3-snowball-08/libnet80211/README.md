@@ -529,3 +529,193 @@ before the first flash and restored and read back afterwards.
 
 **Promotions.** None. `ieee80211_decrypt_espnow_pkt` was not entered, so the encrypted unicast
 frames were received without it. It stays a candidate.
+
+
+## Desk A (2026-12-20): the rest of `ieee80211_api.o` and `ieee80211_ioctl.o`
+
+**Scope.** The two members have 119 ledger entries that are not `whole`. 101 of them already have a
+disposition in `dispositions.json`, which leaves 18. None of the 18 takes a terminal disposition. The
+desk checks were the regenerated `caller_census.py` output (callers and roots), the guards at each call
+site in the pinned archives, and ESP-IDF's headers and Kconfig. Each of the 18 is reached through a
+public API under the default sdkconfig, or the reach depends on a private lead:
+- 14 get a board proposal (below);
+- 4 are held (private); see coordinator: `esp_wifi_scan_sort_ap_records`,
+  `esp_wifi_scan_sort_get_cur_ap_info`, `esp_wifi_scan_sort_get_cur_ap_record` and
+  `wifi_sta_restore_default_mac`.
+
+`dispositions.json` is unchanged.
+
+**Why the mesh rounds did not count.** Rounds `meshscen-a` to `meshscen-f` were built with
+`coverage=libmesh.a` (`run.json` `workload_flags`). Their libnet80211 entries come from the probe's
+traced registry (`integration_targets.py`), plus `scan_send_probe` and `scan_add_ssid*`. They show
+nothing about the libnet80211 bodies below, including those whose libmesh callers those rounds
+entered. For example, `mesh_parent_select_done` (whole since round b) calls `esp_mesh_is_roots_found`
+unconditionally at +0xe8.
+
+**Offsets.** Offsets are call sites in the pinned `libnet80211.a` (sha256 `ce1d11b7…`) and
+`libmesh.a` (`5158635a…`). To regenerate a listing:
+`riscv32-esp-elf-objdump -dr --disassemble=FUNC MEMBER.o`, after `ar x` of the member.
+
+### Proposed board scenarios
+
+The board agent should run these with `C3_COVERAGE_ARCHIVES=libnet80211.a`, as in apih: everything
+instrumented except `ieee80211_sta_new_state`. All radio limits stay as for apii and the mesh rounds.
+
+**A. Random-MAC station.** One board and the rig AP on channel 1. No ESP-NOW, no WPS, no mesh.
+- **Init.** `wifi_init_config_t` with `privacy_enhancements = true` and `rmac_auto_reset_int = 1`, as
+  in scenario j, then STA mode.
+- **A1.** `esp_wifi_set_config` and `esp_wifi_connect` to the AP. `wifi_connect_process` calls
+  `wifi_check_and_handle_rmac_timer_pending` (+0xb0) and, for the SSID's first join,
+  `is_valid_sta_mac` (+0x27a).
+- **A2.** `esp_wifi_disconnect`, then join the same SSID again. That join enters `is_valid_sta_mac`
+  through the per-SSID path (+0x154).
+- **A3.** Disconnected: `esp_smartconfig_set_type(SC_TYPE_ESPTOUCH)`, then `esp_smartconfig_start`.
+  No phone is needed. Wait for the first scan to finish, then call `esp_smartconfig_stop`.
+  - smartconfig's `sc_system_init_done` starts an active scan with a done callback
+    (`esp_wifi_promiscuous_scan_start`).
+  - With privacy on, `wifi_scan_start_process` installs `scan_done_restore_mac_wrapper` (+0x17a).
+    At scan done the wrapper runs and calls `wifi_scan_restore_random_mac`, which calls
+    `wifi_check_and_handle_rmac_timer_pending` (+0xb8).
+  - The public `esp_wifi_scan_start` passes no callback, so it never installs the wrapper. Mesh
+    scans skip the random-MAC path.
+  - Smartconfig sniffs the channel in RAM only; record counts only.
+- **A4 (optional, about 62 min).** Stay joined past the 1 h reset. `esp_sta_reset_rmac_process` then
+  sets the pending flag instead of changing the MAC. `esp_wifi_disconnect` runs the flag's branch in
+  `wifi_check_and_handle_rmac_timer_pending`, from `ieee80211_sta_disconnect` (+0x2a).
+- **Bodies.** `is_valid_sta_mac`, `wifi_check_and_handle_rmac_timer_pending` and
+  `scan_done_restore_mac_wrapper`.
+
+**B. Mesh scenarios again, with libnet80211 coverage.**
+- **B0 (one board, mesh initialised).** `esp_mesh_set_beacon_interval(1000)` enters
+  `esp_mesh_is_roots_found` (+0x44) and `wifi_mesh_is_roots_found_progress`. Intervals of at least
+  1000 ms (300 ms with mesh PS) take this arm. The API is declared in
+  `components/esp_wifi/include/esp_mesh_internal.h`, a public include directory that is not
+  `esp_private`. This step can be added to scenario h.
+- **B1 (scenario b as before).** The same two bodies are entered from `mesh_parent_select_done`.
+  - Scenario b's child scan also runs `esp_mesh_scan_done`. That function calls the held scan-sort
+    bodies unconditionally after `esp_mesh_ie_update_rssi` (+0x1b6). The coordinator decides
+    whether b may run with them instrumented.
+- **B2 (scenario a plus a channel switch).** The board is the fixed root and the peer has joined.
+  - The board calls `esp_mesh_switch_channel(NULL, 6, 15)`. Channel 1 to 6 is within the rig limits.
+  - The network is running, so the switch is queued. `mesh_nwk_io_process` then calls
+    `mesh_switch_channel`, which enters `esp_mesh_switch_channel_internal` and
+    `wifi_mesh_switch_channel_progress`.
+- **B3 (scenarios c and e again).**
+  - `esp_wifi_get_beacon_interval` is called unconditionally (+0xc) by
+    `esp_mesh_map_change_beacon_interval`. That function is reached in two ways:
+    - from `esp_mesh_monitor_parent_ie`, when the parent's mesh-PS IE flag differs from the child's;
+    - from the beacon-build quick callback `esp_mesh_get_vnd_roots_len`, while root conflicts are
+      disallowed.
+  - `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress` come from
+    `mesh_send_roots_fixed`, `_gone` and `_stop`, and from `mesh_nwk_add_conflict_roots`.
+  - Both routes depend on `mesh_nwk_task_main` state that the desk did not resolve. Plan: run c with
+    the roles swapped (the board is the PS child) and run e as before, both with libnet80211
+    coverage, before designing anything new.
+
+**C. Three-node parent switch (lowest priority).** The route to `esp_mesh_set_parent_candidate` and
+`wifi_mesh_parent_candidate_set_progress`:
+- `esp_mesh_parent_select` (+0x1ae) calls `esp_mesh_set_parent_candidate_config` once
+  `esp_mesh_is_switch_parent` accepts a candidate other than the current parent.
+- This needs a connected node with a second candidate parent. One option is all three rig C3s: a
+  fixed root, one peer child, and the measured board re-selecting with
+  `esp_mesh_set_self_organized(true, true)`.
+- Which parent it picks is not shown at the desk, so run B first.
+
+**D. Long-range protocol.**
+- **Steps.** `esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G |
+  WIFI_PROTOCOL_11N | WIFI_PROTOCOL_LR)`, then start (and join, as in scenario p). For the SoftAP
+  side, the same call with `WIFI_IF_AP`.
+- **Expected.** `ieee80211_phy_init` calls `esp_wifi_vnd_lora_enable` (+0xca) when the
+  interface's LR flag is set. Otherwise it calls `esp_wifi_vnd_lora_disable`, which is what scenario
+  p's protocol changes did.
+- **Not shown.** Which `ieee80211_phy_init` caller passes the enabling argument has not been shown.
+  This could be folded into scenario p.
+
+**E. `esp_wifi_sta_get_negotiated_phymode_local` (a build prerequisite).**
+- Its ledger source is `targets/esp32c3/candidates/parallel-rate/`. That is outside
+  `C3_RATE_SOURCE_DIR`, so no board image links or instruments it.
+- Round apip entered the public wrapper `esp_wifi_sta_get_negotiated_phymode`, which calls it
+  unconditionally through `esp_wifi_ipc_internal`. The body that ran was retail's.
+- Once the coordinator decides how that source joins the integration, run apip step 3 again, or a
+  JTAG plain-reach run.
+
+
+## Desk A2 (2026-12-20): `disabled-by-esp-idf` re-audit under the hand-written config ruling
+
+The 2026-12-18 ruling on a hand-written `wifi_init_config_t` puts every field in domain except
+`osi_funcs` and `wpa_crypto_funcs`, including values that no Kconfig option produces. The arms those
+fields drive are in domain. This section re-checks each of the 64 `disabled-by-esp-idf` entries
+against that ruling. Each gate falls into one of two classes:
+- **K (stands):** every caller is ESP-IDF source compiled out by a non-default Kconfig option, the
+  declaration exists only under such an option or in `esp_private`, or the code that would call the
+  body is absent from the image.
+- **F (withdrawn):** the gate is a runtime value that an app sets through a public struct field.
+
+### The pinned config path
+
+`esp_wifi_init` (`components/esp_wifi/src/wifi_init.c`) passes the struct to
+`esp_wifi_init_internal`, which calls `wifi_menuconfig_init`. That function validates only these:
+- the magic number (+156);
+- the size (52) and version (1) of `wpa_crypto_funcs`;
+- the RX, TX and management buffer counts;
+- the BA window.
+
+It copies `csi_enable` (+88), `amsdu_tx_enable` (+100) and `feature_caps` (+128) into
+`g_wifi_menuconfig` unmasked, at +24, +76 and +64. `esp_wifi_init` rejects none of these values:
+- its only FTM edit is a C6 rev ≤ 1 mask under `CONFIG_ESP_WIFI_FTM_ENABLE`;
+- its only A-MSDU check is a warning under `CONFIG_SPIRAM_IGNORE_NOTFOUND`.
+
+### F: 27 dispositions withdrawn
+
+The withdrawn entries move to `withdrawn` in `dispositions.json`. Each keeps its previous gate and a
+reason. They are board candidates again.
+
+| Group | Bodies | Gate | Hand-written config that opens it |
+|---|---:|---|---|
+| FTM responder and initiator | 21 | `ftm_is_responder_supported` / `ftm_is_initiator_supported`: `feature_caps` bit 3 / bit 2 | `feature_caps \|= (1<<3)` (responder, SoftAP) and `\|= (1<<2)` (initiator, STA) |
+| CSI | 2 (`wifi_set_csi`, `wifi_csi_set_config`) | `esp_wifi_set_csi(_config)` returns early unless `csi_enable` | `csi_enable = 1` |
+| A-MSDU TX helpers | 4 | `ieee80211_encap_amsdu` returns at once unless `amsdu_tx_enable` | `amsdu_tx_enable = 1`; Kconfig pairs it with the cache-TX buffers (`cache_tx_buf_num >= 2`, `feature_caps` bit 1) |
+
+The 21 FTM entries are all of group D (the 2026-12-20 FTM ruling), including
+`cnx_is_any_node_connected` and `cnx_is_any_node_connecting`.
+
+**Proposed board scenarios** (for the coordinator to approve):
+- **FTM.** Use two of our C3s on channel 1 at 10 dBm, with a default sdkconfig and hand-written
+  `feature_caps`.
+  - **F1, responder.** The measured board runs its own SoftAP with the responder bit set. The peer, a
+    station with the initiator bit set, calls `esp_wifi_ftm_initiate_session` against it.
+  - **F2, initiator.** The roles are swapped.
+  - **F3, initiator timeout.** The initiator calls the same API against a responder whose bit is
+    clear. This covers the request timeout (`ftm_request_timeout`, `ieee80211_ftm_req_timeout*`).
+- **FTM whole entries.** The 29 FTM entries already `whole` reached the board only in the opt-in
+  `ftm-fix-01` images (`C3_FTM=ON`), and their ledger notes say so. Under this ruling, the same
+  reach is in domain with a default sdkconfig and a hand-written `feature_caps`. The coordinator can
+  decide whether those notes change after F1 and F2.
+- **CSI.** One board with `csi_enable = 1`: `esp_wifi_set_csi_config`, `esp_wifi_set_csi(true)`,
+  then a join to the rig AP. These are the same calls as scenario h, which returned at the gate.
+- **A-MSDU.** Init with `amsdu_tx_enable = 1`, `cache_tx_buf_num = 16` and `feature_caps` bit 1,
+  then join our rig AP (HT) and send the same data burst as rounds n and o.
+  - A-MSDU TX needs an ordinary BA session with our own AP. The embargo allows this only as
+    standards-conforming traffic, and no case or note may describe it.
+  - If no A-MSDU forms on this rig, that becomes a rig-gap question. The desk has not shown the
+    conditions under which `ieee80211_encap_amsdu` aggregates.
+
+### K: 37 dispositions stand
+
+| Group | Bodies | Why K |
+|---|---:|---|
+| Declared only under a non-default option (`esp_phy_apply_phy_init_data`, `esp_wifi_beacon_offset_sample_beacon`, `esp_wifi_coex_pwr_configure`) and their handlers (`wifi_sample_beacon_process`, `wifi_coex_pwr_process`) | 5 | Without the option there is no declaration, and headerless exports are not public API. No struct field reaches them. |
+| PM hooks (`esp_wifi_beacon_monitor_configure`, `esp_wifi_beacon_offset_configure`, `esp_wifi_internal_*` ×5, `esp_wifi_update_tsf_tick_interval`) and `wifi_update_tsf_tick_interval_process` | 9 | Each is declared only in `esp_private/wifi.h`. Every caller in `wifi_init.c` is compiled out by its option. |
+| Supplicant hooks: WNM/RRM/MBO/11R/DPP (`esp_wifi_is_{btm,rm,ft,mbo}_enabled_internal`, `esp_wifi_op_class_supported_internal`, `esp_wifi_sta_get_bss_channel_internal` and its handler, `esp_wifi_sta_notify_dpp_config_set_internal`), `esp_wifi_internal_ioctl` with `wifi_internal_ioctl_process` and `wifi_ioctl_ht2040_get`, and `esp_wifi_sta_disable_sae_pk_internal` (inverted gate) | 12 | The callers are supplicant source compiled out (`CONFIG_WNM`, `_RRM`, `_MBO`, `_IEEE80211R`, `_DPP`, or `#ifndef CONFIG_SAE_PK`). The STA config's `btm_enabled`, `rm_enabled`, `mbo_enabled` and `ft_enabled` fields only feed these bodies' results; they do not create a caller. |
+| WAPI (`ieee80211_register_wapi_cb`, `ieee80211_unregister_wapi_cb`, `esp_wifi_sta_is_running_internal`, `sms4_encap`, `sms4_decap`) | 5 | The WAPI supplicant runs only through `esp_wifi_internal_wapi_init` under `CONFIG_ESP_WIFI_WAPI_PSK`, and that function is not public API. Setting a WAPI authmode in the STA config installs no SMS4 key. |
+| GCMP (`gcmp_encap`, `gcmp_decap`) | 2 | Key algorithm 9 comes only from `wpa_cipher_to_alg`. Its GCMP cases are inside `#ifdef CONFIG_GCMP` (`src/common/wpa_common.c:1605`), so an app's `WIFI_CIPHER_TYPE_GCMP` (SoftAP config, `esp_hostap.c:152`) installs `WIFI_WPA_ALG_NONE`. The `feature_caps` bit 4 (`WIFI_ENABLE_GCMP`) does not change that compiled-out mapping. |
+| Coexistence callbacks (`esp_wifi_internal_on_coex_start`, `_schm_phase`, and their handlers) | 4 | The OS adapter registers them only under `CONFIG_SW_COEXIST_ENABLE \|\| CONFIG_EXTERNAL_COEX_ENABLE` (`esp_adapter.c:510-535`). No struct field registers them. |
+
+### Corrections to desk A
+
+- **B0 is public API.** `esp_mesh_set_beacon_interval` is declared in
+  `components/esp_wifi/include/esp_mesh_internal.h`, which is in a public include directory, not
+  `esp_private` (coordinator, 2026-12-20). Scenario B0 stands as proposed.
+- **The mesh rounds had no libnet80211 coverage.** Rounds `meshscen-a` to `meshscen-f` were built with
+  `coverage=libmesh.a` (desk A, above). A libnet80211 body those rounds appear not to have entered
+  is unmeasured, not unreached.
