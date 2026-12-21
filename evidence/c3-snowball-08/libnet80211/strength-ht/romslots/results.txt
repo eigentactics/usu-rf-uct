@@ -2,164 +2,1263 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # romslots/run.sh output (strength-ht2)
 ## rev0 11d565922e0a405b
-### every net80211_funcs slot read (rom function, pointer load, slot offset, slot load, use, use address)
-pm_dream	4003d46e	172	4003d474	call	4003d478
-pm_sleep	4003d650	176	4003d656	call	4003d65a
-pm_parse_beacon	4003db28	180	4003db32	call	4003db4a
-pm_parse_beacon	4003db68	180	4003db74	call	4003db7e
-pm_parse_beacon	4003dc00	180	4003dc0c	call	4003dc16
-pp_post	4003e374	180	4003e37e	call	4003e392
-ppTask	4003fe50	180	4003fe58	call	4003fe68
-wDevCheckBlockError	4004248a	180	40042490	call	40042494
-ieee80211_recycle_cache_eb	40043538	48	40043542	tail	40043548
-sta_input	40044434	112	4004443c	call	40044440
-ampdu_dispatch	40044960	132	4004496a	tail	40044976
-ampdu_dispatch_all	40044aa4	128	40044ab2	call	40044ac8
-ieee80211_ampdu_reorder	40044e30	152	40044e3c	call	40044e40
-ieee80211_ampdu_reorder	40044e88	112	40044e8c	call	40044e90
-ieee80211_ampdu_reorder	40044e88	148	40044ea0	call	40044eb0
-ieee80211_ampdu_reorder	40044e88	144	40044eb8	call	40044ec0
-wifi_rf_phy_enable	40044fd0	168	40044fd4	call	40044fd8
-ieee80211_decap	40045250	112	40045256	call	40045258
-### references to the jump-table stubs and ROM copies (each count includes the definition line(s))
-__call_ampdu_dispatch: 1
-__call_ampdu_dispatch_all: 1
-__call_ampdu_dispatch_as_many_as_possible: 1
-__call_ampdu_dispatch_upto: 1
-__call_ieee80211_ampdu_reorder: 1
-__call_ieee80211_ampdu_start_age_timer: 1
-ampdu_dispatch: 2
-ampdu_dispatch_all: 2
-ampdu_dispatch_as_many_as_possible: 2
-ampdu_dispatch_upto: 2
-ieee80211_ampdu_reorder: 2
-ieee80211_ampdu_start_age_timer: 2
-### data words equal to those addresses: 40001824 40001828 4000182c 40001834 40001854 40001858 40044948 40044984 40044a78 40044b02 40044c16 40044d0c
+### romslots.py rom (CFG dataflow, constant-tracked seeds): every event
+tdefl_optimize_huffman_table	0x40033448	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033544	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033546	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003354a	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003354e	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033552	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033556	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003355a	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003355e	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033562	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033566	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003356a	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003349a	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x400356c4	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x4003571e	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40035720	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40035724	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x4003572c	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40035742	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40035786	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40035788	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x4003577e	UNKNOWN-SP	
+pm_dream	0x4003d46e	SEED	P
+pm_dream	0x4003d474	SLOT-READ	172
+pm_dream	0x4003d478	CALL-THROUGH	S172
+pm_dream	0x4003d478	ESCAPE-ARG-a5	S172
+pm_dream	0x4003d4a6	SEED	P
+pm_dream	0x4003d4ae	SLOT-READ	164
+pm_dream	0x4003d4b2	CALL-THROUGH	S164
+pm_dream	0x4003d4b2	ESCAPE-ARG-a5	S164
+pm_dream	0x4003d4be	SEED	P
+pm_dream	0x4003d4c4	SLOT-READ	172
+pm_dream	0x4003d4c8	CALL-THROUGH	S172
+pm_dream	0x4003d4c8	ESCAPE-ARG-a5	S172
+pm_sleep	0x4003d650	SEED	P
+pm_sleep	0x4003d656	SLOT-READ	176
+pm_sleep	0x4003d65a	CALL-THROUGH	S176
+pm_sleep	0x4003d65a	ESCAPE-ARG-a5	S176
+pm_sleep	0x4003d684	SEED	P
+pm_sleep	0x4003d68c	SLOT-READ	164
+pm_sleep	0x4003d690	CALL-THROUGH	S164
+pm_sleep	0x4003d690	ESCAPE-ARG-a5	S164
+pm_sleep	0x4003d69c	SEED	P
+pm_sleep	0x4003d6a2	SLOT-READ	176
+pm_sleep	0x4003d6a6	CALL-THROUGH	S176
+pm_sleep	0x4003d6a6	ESCAPE-ARG-a5	S176
+pm_parse_beacon	0x4003db68	SEED	P
+pm_parse_beacon	0x4003db74	SLOT-READ	180
+pm_parse_beacon	0x4003db7e	CALL-THROUGH	S180
+pm_parse_beacon	0x4003db7e	ESCAPE-ARG-a5	S180
+pm_parse_beacon	0x4003dc00	SEED	P
+pm_parse_beacon	0x4003dc0c	SLOT-READ	180
+pm_parse_beacon	0x4003dc16	CALL-THROUGH	S180
+pm_parse_beacon	0x4003dc16	ESCAPE-ARG-a5	S180
+pm_parse_beacon	0x4003db28	SEED	P
+pm_parse_beacon	0x4003db32	SLOT-READ	180
+pm_parse_beacon	0x4003db4a	CALL-THROUGH	S180
+pm_parse_beacon	0x4003db4a	ESCAPE-ARG-a6	S180
+pp_post	0x4003e374	SEED	P
+pp_post	0x4003e37e	SLOT-READ	180
+pp_post	0x4003e392	CALL-THROUGH	S180
+pp_post	0x4003e392	ESCAPE-ARG-a6	S180
+wDevCheckBlockError	0x4004248a	SEED	P
+wDevCheckBlockError	0x40042490	SLOT-READ	180
+wDevCheckBlockError	0x40042494	CALL-THROUGH	S180
+cnx_node_is_existing	0x400433d0	SEED	A
+cnx_node_is_existing	0x400433e0	SEED	P
+cnx_node_is_existing	0x400433e2	SLOT-READ	184
+cnx_node_is_existing	0x400433e6	CALL-THROUGH	S184
+cnx_node_is_existing	0x400433e6	ESCAPE-ARG-a5	S184
+cnx_node_search	0x4004343a	SEED	A
+cnx_node_search	0x4004345e	SEED	P
+cnx_node_search	0x40043462	SLOT-READ	184
+cnx_node_search	0x40043466	CALL-THROUGH	S184
+cnx_node_search	0x40043466	ESCAPE-ARG-a5	S184
+ieee80211_output_pending_eb	0x400434c6	SEED	A
+ieee80211_output_pending_eb	0x400434da	SEED	P
+ieee80211_output_pending_eb	0x400434dc	SLOT-READ	8
+ieee80211_output_pending_eb	0x400434de	CALL-THROUGH	S8
+ieee80211_output_pending_eb	0x400434de	ESCAPE-ARG-a5	S8
+ieee80211_recycle_cache_eb	0x40043538	SEED	P
+ieee80211_recycle_cache_eb	0x40043542	SLOT-READ	48
+ieee80211_recycle_cache_eb	0x40043548	TAIL-THROUGH	S48
+ieee80211_recycle_cache_eb	0x40043548	ESCAPE-ARG-a5	P
+ieee80211_search_node	0x40043564	SEED	A
+ieee80211_search_node	0x40043568	SEED	P
+ieee80211_search_node	0x4004356e	SLOT-READ	24
+ieee80211_search_node	0x4004357e	CALL-THROUGH	S24
+ieee80211_search_node	0x4004357e	ESCAPE-ARG-a5	S24
+ieee80211_search_node	0x40043604	SEED	P
+ieee80211_search_node	0x40043608	SLOT-READ	4
+ieee80211_search_node	0x4004360a	CALL-THROUGH	S4
+ieee80211_search_node	0x4004360a	ESCAPE-ARG-a5	S4
+ieee80211_search_node	0x400435c0	SEED	P
+ieee80211_search_node	0x400435da	SLOT-READ	60
+ieee80211_search_node	0x400435e4	CALL-THROUGH	S60
+ieee80211_search_node	0x400435e4	ESCAPE-ARG-a4	S60
+ieee80211_output_process	0x40043862	SEED	A
+ieee80211_output_process	0x40043866	SEED	P
+ieee80211_output_process	0x4004386e	SLOT-READ	8
+ieee80211_output_process	0x4004388a	CALL-THROUGH	S8
+ieee80211_output_process	0x4004388a	ESCAPE-ARG-a5	S8
+ieee80211_output_process	0x40043956	SEED	P
+ieee80211_output_process	0x40043948	SLOT-READ	40
+ieee80211_output_process	0x4004394e	CALL-THROUGH	S40
+ieee80211_output_process	0x4004394e	ESCAPE-ARG-a4	P
+ieee80211_output_process	0x4004394e	ESCAPE-ARG-a5	S40
+ieee80211_output_process	0x4004396c	SLOT-READ	28
+ieee80211_output_process	0x40043978	CALL-THROUGH	S28
+ieee80211_output_process	0x40043978	ESCAPE-ARG-a4	P
+ieee80211_output_process	0x40043978	ESCAPE-ARG-a5	S28
+ieee80211_output_process	0x40043a0a	SEED	P
+ieee80211_output_process	0x40043a10	SLOT-READ	48
+ieee80211_output_process	0x40043a12	CALL-THROUGH	S48
+ieee80211_output_process	0x40043a12	ESCAPE-ARG-a5	S48
+ieee80211_output_process	0x400439b4	SEED	P
+ieee80211_output_process	0x400439ba	SLOT-READ	36
+ieee80211_output_process	0x400439bc	CALL-THROUGH	S36
+ieee80211_output_process	0x400439bc	ESCAPE-ARG-a5	S36
+ieee80211_output_process	0x400439be	SEED	P
+ieee80211_output_process	0x400439c6	SLOT-READ	52
+ieee80211_output_process	0x400439ca	CALL-THROUGH	S52
+ieee80211_output_process	0x400439ca	ESCAPE-ARG-a5	S52
+ieee80211_output_process	0x40043a42	SEED	P
+ieee80211_output_process	0x40043a4a	SLOT-READ	56
+ieee80211_output_process	0x40043a4c	CALL-THROUGH	S56
+ieee80211_output_process	0x40043a4c	ESCAPE-ARG-a5	S56
+ieee80211_output_process	0x400438f6	SEED	P
+ieee80211_output_process	0x40043902	SLOT-READ	44
+ieee80211_output_process	0x4004390a	CALL-THROUGH	S44
+ieee80211_output_process	0x4004390a	ESCAPE-ARG-a5	S44
+ieee80211_output_process	0x40043912	SEED	P
+ieee80211_output_process	0x40043918	SLOT-READ	12
+ieee80211_output_process	0x4004391a	CALL-THROUGH	S12
+ieee80211_output_process	0x4004391a	ESCAPE-ARG-a5	S12
+ieee80211_output_process	0x4004391c	SEED	P
+ieee80211_output_process	0x40043922	SLOT-READ	32
+ieee80211_output_process	0x40043924	CALL-THROUGH	S32
+ieee80211_output_process	0x40043924	ESCAPE-ARG-a5	S32
+ieee80211_output_process	0x40043932	SEED	P
+ieee80211_output_process	0x40043a62	SEED	P
+ieee80211_output_process	0x40043a66	SLOT-READ	20
+ieee80211_output_process	0x40043a68	CALL-THROUGH	S20
+ieee80211_output_process	0x40043a68	ESCAPE-ARG-a5	S20
+ieee80211_encap_esfbuf	0x40043b76	SEED	A
+ieee80211_encap_esfbuf	0x40043b98	SEED	P
+ieee80211_encap_esfbuf	0x4004411c	SLOT-READ	48
+ieee80211_encap_esfbuf	0x40044120	CALL-THROUGH	S48
+ieee80211_encap_esfbuf	0x40044120	ESCAPE-ARG-a5	S48
+ieee80211_encap_esfbuf	0x40043bae	SLOT-READ	64
+ieee80211_encap_esfbuf	0x40043bbc	CALL-THROUGH	S64
+ieee80211_encap_esfbuf	0x40043bbc	ESCAPE-ARG-a5	S64
+ieee80211_encap_esfbuf	0x40043c66	SEED	P
+ieee80211_encap_esfbuf	0x40043d02	SLOT-READ	68
+ieee80211_encap_esfbuf	0x40043d08	CALL-THROUGH	S68
+ieee80211_encap_esfbuf	0x40043d08	ESCAPE-ARG-a5	S68
+ieee80211_encap_esfbuf	0x40043d10	SEED	P
+ieee80211_encap_esfbuf	0x40043cb4	SLOT-READ	72
+ieee80211_encap_esfbuf	0x40043cba	CALL-THROUGH	S72
+ieee80211_encap_esfbuf	0x40043cba	ESCAPE-ARG-a5	S72
+ieee80211_encap_esfbuf	0x40043dca	SEED	P
+ieee80211_encap_esfbuf	0x40043e94	SLOT-READ	84
+ieee80211_encap_esfbuf	0x40043e9e	CALL-THROUGH	S84
+ieee80211_encap_esfbuf	0x40043e9e	ESCAPE-ARG-a5	S84
+ieee80211_encap_esfbuf	0x40043ea0	SEED	P
+ieee80211_encap_esfbuf	0x40043ea6	SLOT-READ	160
+ieee80211_encap_esfbuf	0x40043ec2	CALL-THROUGH	S160
+ieee80211_encap_esfbuf	0x40043ec2	ESCAPE-ARG-a5	S160
+ieee80211_encap_esfbuf	0x40044170	SLOT-READ	76
+ieee80211_encap_esfbuf	0x40044178	CALL-THROUGH	S76
+ieee80211_encap_esfbuf	0x40044178	ESCAPE-ARG-a5	S76
+ieee80211_encap_esfbuf	0x4004417c	SEED	P
+ieee80211_encap_esfbuf	0x40043cd8	SEED	P
+ieee80211_encap_esfbuf	0x40043cde	SLOT-READ	48
+ieee80211_encap_esfbuf	0x40043ce0	CALL-THROUGH	S48
+ieee80211_encap_esfbuf	0x40043ce0	ESCAPE-ARG-a5	S48
+sta_input	0x40044434	SEED	P
+sta_input	0x4004443c	SLOT-READ	112
+sta_input	0x40044440	CALL-THROUGH	S112
+sta_input	0x40044440	ESCAPE-ARG-a5	S112
+sta_input	0x40044468	SEED	A
+sta_input	0x40044472	SEED	P
+sta_input	0x400444d2	SLOT-READ	100
+sta_input	0x400444dc	CALL-THROUGH	S100
+sta_input	0x400444dc	ESCAPE-ARG-a5	S100
+sta_input	0x400444e4	SEED	P
+sta_input	0x400444ec	SLOT-READ	104
+sta_input	0x400444f0	CALL-THROUGH	S104
+sta_input	0x400444f0	ESCAPE-ARG-a5	S104
+sta_input	0x40044612	SEED	P
+sta_input	0x40044744	SEED	P
+sta_input	0x4004474e	SLOT-READ	108
+sta_input	0x40044758	CALL-THROUGH	S108
+sta_input	0x40044758	ESCAPE-ARG-a3	S108
+sta_input	0x40044732	SEED	P
+sta_input	0x4004473a	SLOT-READ	112
+sta_input	0x4004473c	CALL-THROUGH	S112
+sta_input	0x4004473c	ESCAPE-ARG-a5	S112
+sta_input	0x400444ae	SLOT-READ	96
+sta_input	0x400444b8	CALL-THROUGH	S96
+sta_input	0x400444b8	ESCAPE-ARG-a5	S96
+sta_input	0x400444bc	SEED	P
+sta_input	0x4004456e	SEED	A
+sta_input	0x40044576	SEED	P
+sta_input	0x40044764	SLOT-READ	124
+sta_input	0x4004476c	CALL-THROUGH	S124
+sta_input	0x4004476c	ESCAPE-ARG-a5	S124
+sta_input	0x40044770	SEED	P
+sta_input	0x4004479c	SLOT-READ	92
+sta_input	0x400447a2	CALL-THROUGH	S92
+sta_input	0x400447a2	ESCAPE-ARG-a5	S92
+sta_input	0x400447aa	SEED	P
+sta_input	0x40044664	SLOT-READ	120
+sta_input	0x40044670	CALL-THROUGH	S120
+sta_input	0x40044670	ESCAPE-ARG-a5	S120
+sta_input	0x40044674	SEED	P
+sta_input	0x4004464a	SLOT-READ	116
+sta_input	0x40044654	CALL-THROUGH	S116
+sta_input	0x40044654	ESCAPE-ARG-a5	S116
+sta_input	0x4004465c	SEED	P
+sta_input	0x40044924	SPILL	P
+sta_input	0x40044930	ESCAPE-ARG-a5	P
+sta_input	0x400445d0	SEED	A
+sta_input	0x400445d8	SEED	P
+sta_input	0x40044884	SEED	A
+sta_input	0x4004488c	SEED	P
+sta_input	0x400447f6	SEED	A
+sta_input	0x400447fe	SEED	P
+sta_input	0x400443b2	SEED	A
+sta_input	0x400443ba	SEED	P
+ampdu_dispatch	0x40044960	SEED	P
+ampdu_dispatch	0x40044978	SLOT-READ	88
+ampdu_dispatch	0x40044982	TAIL-THROUGH	S88
+ampdu_dispatch	0x40044982	ESCAPE-ARG-a4	P
+ampdu_dispatch	0x4004496a	SLOT-READ	132
+ampdu_dispatch	0x40044976	TAIL-THROUGH	S132
+ampdu_dispatch_as_many_as_possible	0x40044a28	SEED	A
+ampdu_dispatch_as_many_as_possible	0x400449f6	SEED	P
+ampdu_dispatch_as_many_as_possible	0x400449fc	SLOT-READ	140
+ampdu_dispatch_as_many_as_possible	0x40044a00	CALL-THROUGH	S140
+ampdu_dispatch_as_many_as_possible	0x40044a00	ESCAPE-ARG-a5	S140
+ampdu_dispatch_as_many_as_possible	0x40044a34	SEED	A
+ampdu_dispatch_as_many_as_possible	0x400449ac	SEED	A
+ampdu_dispatch_as_many_as_possible	0x400449ba	SEED	P
+ampdu_dispatch_as_many_as_possible	0x400449c8	SLOT-READ	128
+ampdu_dispatch_as_many_as_possible	0x400449de	CALL-THROUGH	S128
+ampdu_dispatch_as_many_as_possible	0x400449de	ESCAPE-ARG-a2	S128
+ampdu_dispatch_all	0x40044aa4	SEED	P
+ampdu_dispatch_all	0x40044ab2	SLOT-READ	128
+ampdu_dispatch_all	0x40044ac8	CALL-THROUGH	S128
+ampdu_dispatch_all	0x40044ac8	ESCAPE-ARG-a2	S128
+ampdu_dispatch_upto	0x40044b1a	SEED	A
+ampdu_dispatch_upto	0x40044b34	SEED	P
+ampdu_dispatch_upto	0x40044bc2	SLOT-READ	140
+ampdu_dispatch_upto	0x40044bc8	CALL-THROUGH	S140
+ampdu_dispatch_upto	0x40044bc8	ESCAPE-ARG-a2	P
+ampdu_dispatch_upto	0x40044bc8	ESCAPE-ARG-a5	S140
+ampdu_dispatch_upto	0x40044b54	SLOT-READ	128
+ampdu_dispatch_upto	0x40044b68	CALL-THROUGH	S128
+ampdu_dispatch_upto	0x40044b68	ESCAPE-ARG-a2	S128
+ampdu_dispatch_upto	0x40044b78	SEED	P
+ampdu_dispatch_upto	0x40044c00	SLOT-READ	140
+ampdu_dispatch_upto	0x40044c0a	CALL-THROUGH	S140
+ampdu_dispatch_upto	0x40044c0a	ESCAPE-ARG-a2	P
+ampdu_dispatch_upto	0x40044c0a	ESCAPE-ARG-a5	S140
+ieee80211_ampdu_reorder	0x40044e88	SEED	P
+ieee80211_ampdu_reorder	0x40044e8c	SLOT-READ	112
+ieee80211_ampdu_reorder	0x40044e90	CALL-THROUGH	S112
+ieee80211_ampdu_reorder	0x40044e90	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x40044e90	ESCAPE-ARG-a5	S112
+ieee80211_ampdu_reorder	0x40044f12	SEED	A
+ieee80211_ampdu_reorder	0x40044f16	SEED	P
+ieee80211_ampdu_reorder	0x40044f1e	SLOT-READ	128
+ieee80211_ampdu_reorder	0x40044f22	CALL-THROUGH	S128
+ieee80211_ampdu_reorder	0x40044f22	ESCAPE-ARG-a5	S128
+ieee80211_ampdu_reorder	0x40044f24	SEED	P
+ieee80211_ampdu_reorder	0x40044f2c	SLOT-READ	136
+ieee80211_ampdu_reorder	0x40044f30	CALL-THROUGH	S136
+ieee80211_ampdu_reorder	0x40044f30	ESCAPE-ARG-a5	S136
+ieee80211_ampdu_reorder	0x40044e30	SEED	P
+ieee80211_ampdu_reorder	0x40044e3c	SLOT-READ	152
+ieee80211_ampdu_reorder	0x40044e40	CALL-THROUGH	S152
+ieee80211_ampdu_reorder	0x40044e40	ESCAPE-ARG-a5	S152
+ieee80211_ampdu_reorder	0x40044dd6	SEED	A
+ieee80211_ampdu_reorder	0x40044dde	SEED	P
+ieee80211_ampdu_reorder	0x40044ea0	SLOT-READ	148
+ieee80211_ampdu_reorder	0x40044eb0	CALL-THROUGH	S148
+ieee80211_ampdu_reorder	0x40044eb0	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x40044eb0	ESCAPE-ARG-a5	S148
+ieee80211_ampdu_reorder	0x40044eb8	SLOT-READ	144
+ieee80211_ampdu_reorder	0x40044ec0	CALL-THROUGH	S144
+ieee80211_ampdu_reorder	0x40044ec0	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x40044ec0	ESCAPE-ARG-a5	S144
+ieee80211_ampdu_reorder	0x40044ee8	SEED	P
+ieee80211_ampdu_reorder	0x40044ef4	SLOT-READ	156
+ieee80211_ampdu_reorder	0x40044efc	CALL-THROUGH	S156
+ieee80211_ampdu_reorder	0x40044efc	ESCAPE-ARG-a5	S156
+ieee80211_ampdu_reorder	0x40044e02	SLOT-READ	144
+ieee80211_ampdu_reorder	0x40044e0a	CALL-THROUGH	S144
+ieee80211_ampdu_reorder	0x40044e0a	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x40044e0a	ESCAPE-ARG-a5	S144
+wifi_rf_phy_enable	0x40044fd0	SEED	P
+wifi_rf_phy_enable	0x40044fd4	SLOT-READ	168
+wifi_rf_phy_enable	0x40044fd8	CALL-THROUGH	S168
+wifi_rf_phy_enable	0x40044fd8	ESCAPE-ARG-a5	S168
+ieee80211_decap	0x40045250	SEED	P
+ieee80211_decap	0x40045256	SLOT-READ	112
+ieee80211_decap	0x40045258	CALL-THROUGH	S112
+ieee80211_decap	0x40045258	ESCAPE-ARG-a5	S112
+### romslots.py rom --lo12seed (over-approximate seeds): SLOT-READ events
+pm_dream	0x4003d474	SLOT-READ	172
+pm_dream	0x4003d4ae	SLOT-READ	164
+pm_dream	0x4003d4c4	SLOT-READ	172
+pm_sleep	0x4003d656	SLOT-READ	176
+pm_sleep	0x4003d68c	SLOT-READ	164
+pm_sleep	0x4003d6a2	SLOT-READ	176
+pm_parse_beacon	0x4003db74	SLOT-READ	180
+pm_parse_beacon	0x4003dc0c	SLOT-READ	180
+pm_parse_beacon	0x4003db32	SLOT-READ	180
+pp_post	0x4003e37e	SLOT-READ	180
+wDevCheckBlockError	0x40042490	SLOT-READ	180
+cnx_node_is_existing	0x400433e2	SLOT-READ	184
+cnx_node_search	0x40043462	SLOT-READ	184
+ieee80211_output_pending_eb	0x400434dc	SLOT-READ	8
+ieee80211_recycle_cache_eb	0x40043542	SLOT-READ	48
+ieee80211_search_node	0x4004356e	SLOT-READ	24
+ieee80211_search_node	0x40043608	SLOT-READ	4
+ieee80211_search_node	0x400435da	SLOT-READ	60
+ieee80211_output_process	0x4004386e	SLOT-READ	8
+ieee80211_output_process	0x40043948	SLOT-READ	40
+ieee80211_output_process	0x4004396c	SLOT-READ	28
+ieee80211_output_process	0x40043a10	SLOT-READ	48
+ieee80211_output_process	0x400439ba	SLOT-READ	36
+ieee80211_output_process	0x400439c6	SLOT-READ	52
+ieee80211_output_process	0x40043a4a	SLOT-READ	56
+ieee80211_output_process	0x40043902	SLOT-READ	44
+ieee80211_output_process	0x40043918	SLOT-READ	12
+ieee80211_output_process	0x40043922	SLOT-READ	32
+ieee80211_output_process	0x40043a66	SLOT-READ	20
+ieee80211_encap_esfbuf	0x4004411c	SLOT-READ	48
+ieee80211_encap_esfbuf	0x40043bae	SLOT-READ	64
+ieee80211_encap_esfbuf	0x40043d02	SLOT-READ	68
+ieee80211_encap_esfbuf	0x40043cb4	SLOT-READ	72
+ieee80211_encap_esfbuf	0x40043e94	SLOT-READ	84
+ieee80211_encap_esfbuf	0x40043ea6	SLOT-READ	160
+ieee80211_encap_esfbuf	0x40044170	SLOT-READ	76
+ieee80211_encap_esfbuf	0x40043cde	SLOT-READ	48
+sta_input	0x4004443c	SLOT-READ	112
+sta_input	0x400444d2	SLOT-READ	100
+sta_input	0x400444ec	SLOT-READ	104
+sta_input	0x4004474e	SLOT-READ	108
+sta_input	0x4004473a	SLOT-READ	112
+sta_input	0x400444ae	SLOT-READ	96
+sta_input	0x40044764	SLOT-READ	124
+sta_input	0x4004479c	SLOT-READ	92
+sta_input	0x40044664	SLOT-READ	120
+sta_input	0x4004464a	SLOT-READ	116
+ampdu_dispatch	0x40044978	SLOT-READ	88
+ampdu_dispatch	0x4004496a	SLOT-READ	132
+ampdu_dispatch_as_many_as_possible	0x400449fc	SLOT-READ	140
+ampdu_dispatch_as_many_as_possible	0x400449c8	SLOT-READ	128
+ampdu_dispatch_all	0x40044ab2	SLOT-READ	128
+ampdu_dispatch_upto	0x40044bc2	SLOT-READ	140
+ampdu_dispatch_upto	0x40044b54	SLOT-READ	128
+ampdu_dispatch_upto	0x40044c00	SLOT-READ	140
+ieee80211_ampdu_reorder	0x40044e8c	SLOT-READ	112
+ieee80211_ampdu_reorder	0x40044f1e	SLOT-READ	128
+ieee80211_ampdu_reorder	0x40044f2c	SLOT-READ	136
+ieee80211_ampdu_reorder	0x40044e3c	SLOT-READ	152
+ieee80211_ampdu_reorder	0x40044ea0	SLOT-READ	148
+ieee80211_ampdu_reorder	0x40044eb8	SLOT-READ	144
+ieee80211_ampdu_reorder	0x40044ef4	SLOT-READ	156
+ieee80211_ampdu_reorder	0x40044e02	SLOT-READ	144
+wifi_rf_phy_enable	0x40044fd4	SLOT-READ	168
+ieee80211_decap	0x40045256	SLOT-READ	112
+### ROM copies and __call_ stubs: ampdu_dispatch=40044948 ampdu_dispatch_all=40044a78 ampdu_dispatch_as_many_as_possible=40044984 ampdu_dispatch_upto=40044b02 __call_ampdu_dispatch=40001824 __call_ampdu_dispatch_all=40001828 __call_ampdu_dispatch_as_many_as_possible=4000182c __call_ampdu_dispatch_upto=40001834 __call_ieee80211_ampdu_reorder=40001854 __call_ieee80211_ampdu_start_age_timer=40001858 __call_ieee80211_encap_esfbuf=4000185c __call_sta_input=40001870 ieee80211_ampdu_reorder=40044d0c ieee80211_ampdu_start_age_timer=40044c16 ieee80211_encap_esfbuf=40043b5e sta_input=400442ce
+### instruction references to those addresses (romaddr.py)
+DIRECT 40001824:	1244306f          	j	40044948 <ampdu_dispatch>
+DIRECT 40001828:	2504306f          	j	40044a78 <ampdu_dispatch_all>
+DIRECT 4000182c:	1584306f          	j	40044984 <ampdu_dispatch_as_many_as_possible>
+DIRECT 40001834:	2ce4306f          	j	40044b02 <ampdu_dispatch_upto>
+DIRECT 40001854:	4b84306f          	j	40044d0c <ieee80211_ampdu_reorder>
+DIRECT 40001858:	3be4306f          	j	40044c16 <ieee80211_ampdu_start_age_timer>
+DIRECT 4000185c:	3024206f          	j	40043b5e <ieee80211_encap_esfbuf>
+DIRECT 40001870:	25f4206f          	j	400442ce <sta_input>
+direct jumps/calls/branches to the addresses: 8 ; auipc pairs resolved: 7 ; lui candidates: 0
+### data words equal to those addresses (romwords.py)
 words found: 0
-### instruction-formed references (auipc pairs, lui candidates)
-auipc pairs resolved: 7 ; lui candidates: 0
 ## rev3 19ac22e08707df92
-### every net80211_funcs slot read (rom function, pointer load, slot offset, slot load, use, use address)
-pm_dream	4003df3c	172	4003df42	call	4003df46
-pm_sleep	4003e11e	176	4003e124	call	4003e128
-pm_parse_beacon	4003e5d2	180	4003e5dc	call	4003e5f4
-pm_parse_beacon	4003e612	180	4003e61e	call	4003e628
-pm_parse_beacon	4003e6aa	180	4003e6b6	call	4003e6c0
-pp_post	4003ee30	180	4003ee3a	call	4003ee4e
-ppTask	40040912	180	4004091a	call	4004092a
-wDevCheckBlockError	40042fe6	180	40042fee	call	40042ff2
-ieee80211_recycle_cache_eb	40043ce0	48	40043cea	tail	40043cf0
-sta_input	40044c4c	112	40044c54	call	40044c5a
-ampdu_dispatch	4004518c	132	40045196	tail	400451a2
-ampdu_dispatch_all	400452d0	128	400452de	call	400452f4
-ieee80211_ampdu_reorder	4004565c	152	40045668	call	4004566c
-ieee80211_ampdu_reorder	400456b4	112	400456b8	call	400456bc
-ieee80211_ampdu_reorder	400456b4	148	400456cc	call	400456dc
-ieee80211_ampdu_reorder	400456b4	144	400456e4	call	400456ec
-wifi_rf_phy_enable	400457fc	168	40045800	call	40045804
-ieee80211_decap	40045a7c	112	40045a82	call	40045a84
-### references to the jump-table stubs and ROM copies (each count includes the definition line(s))
-__call_ampdu_dispatch: 1
-__call_ampdu_dispatch_all: 1
-__call_ampdu_dispatch_as_many_as_possible: 1
-__call_ampdu_dispatch_upto: 1
-__call_ieee80211_ampdu_reorder: 1
-__call_ieee80211_ampdu_start_age_timer: 1
-ampdu_dispatch: 2
-ampdu_dispatch_all: 2
-ampdu_dispatch_as_many_as_possible: 2
-ampdu_dispatch_upto: 2
-ieee80211_ampdu_reorder: 2
-ieee80211_ampdu_start_age_timer: 2
-### data words equal to those addresses: 40001824 40001828 4000182c 40001834 40001854 40001858 40045174 400451b0 400452a4 4004532e 40045442 40045538
+### romslots.py rom (CFG dataflow, constant-tracked seeds): every event
+tdefl_optimize_huffman_table	0x40033436	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033532	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033534	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033538	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003353c	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033540	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033544	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033548	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003354c	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033550	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033554	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033558	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40033488	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x400356b2	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x4003570c	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x4003570e	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40035712	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x4003571a	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40035730	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40035774	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40035776	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x4003576c	UNKNOWN-SP	
+pm_dream	0x4003df3c	SEED	P
+pm_dream	0x4003df42	SLOT-READ	172
+pm_dream	0x4003df46	CALL-THROUGH	S172
+pm_dream	0x4003df46	ESCAPE-ARG-a5	S172
+pm_dream	0x4003df74	SEED	P
+pm_dream	0x4003df7c	SLOT-READ	164
+pm_dream	0x4003df80	CALL-THROUGH	S164
+pm_dream	0x4003df80	ESCAPE-ARG-a5	S164
+pm_dream	0x4003df8c	SEED	P
+pm_dream	0x4003df92	SLOT-READ	172
+pm_dream	0x4003df96	CALL-THROUGH	S172
+pm_dream	0x4003df96	ESCAPE-ARG-a5	S172
+pm_sleep	0x4003e11e	SEED	P
+pm_sleep	0x4003e124	SLOT-READ	176
+pm_sleep	0x4003e128	CALL-THROUGH	S176
+pm_sleep	0x4003e128	ESCAPE-ARG-a5	S176
+pm_sleep	0x4003e152	SEED	P
+pm_sleep	0x4003e15a	SLOT-READ	164
+pm_sleep	0x4003e15e	CALL-THROUGH	S164
+pm_sleep	0x4003e15e	ESCAPE-ARG-a5	S164
+pm_sleep	0x4003e16a	SEED	P
+pm_sleep	0x4003e170	SLOT-READ	176
+pm_sleep	0x4003e174	CALL-THROUGH	S176
+pm_sleep	0x4003e174	ESCAPE-ARG-a5	S176
+pm_parse_beacon	0x4003e612	SEED	P
+pm_parse_beacon	0x4003e61e	SLOT-READ	180
+pm_parse_beacon	0x4003e628	CALL-THROUGH	S180
+pm_parse_beacon	0x4003e628	ESCAPE-ARG-a5	S180
+pm_parse_beacon	0x4003e6aa	SEED	P
+pm_parse_beacon	0x4003e6b6	SLOT-READ	180
+pm_parse_beacon	0x4003e6c0	CALL-THROUGH	S180
+pm_parse_beacon	0x4003e6c0	ESCAPE-ARG-a5	S180
+pm_parse_beacon	0x4003e5d2	SEED	P
+pm_parse_beacon	0x4003e5dc	SLOT-READ	180
+pm_parse_beacon	0x4003e5f4	CALL-THROUGH	S180
+pm_parse_beacon	0x4003e5f4	ESCAPE-ARG-a6	S180
+pp_post	0x4003ee30	SEED	P
+pp_post	0x4003ee3a	SLOT-READ	180
+pp_post	0x4003ee4e	CALL-THROUGH	S180
+pp_post	0x4003ee4e	ESCAPE-ARG-a6	S180
+wDevCheckBlockError	0x40042fe6	SEED	P
+wDevCheckBlockError	0x40042fee	SLOT-READ	180
+wDevCheckBlockError	0x40042ff2	CALL-THROUGH	S180
+cnx_node_is_existing	0x40043b78	SEED	A
+cnx_node_is_existing	0x40043b88	SEED	P
+cnx_node_is_existing	0x40043b8a	SLOT-READ	184
+cnx_node_is_existing	0x40043b8e	CALL-THROUGH	S184
+cnx_node_is_existing	0x40043b8e	ESCAPE-ARG-a5	S184
+cnx_node_search	0x40043be2	SEED	A
+cnx_node_search	0x40043c06	SEED	P
+cnx_node_search	0x40043c0a	SLOT-READ	184
+cnx_node_search	0x40043c0e	CALL-THROUGH	S184
+cnx_node_search	0x40043c0e	ESCAPE-ARG-a5	S184
+ieee80211_output_pending_eb	0x40043c6e	SEED	A
+ieee80211_output_pending_eb	0x40043c82	SEED	P
+ieee80211_output_pending_eb	0x40043c84	SLOT-READ	8
+ieee80211_output_pending_eb	0x40043c86	CALL-THROUGH	S8
+ieee80211_output_pending_eb	0x40043c86	ESCAPE-ARG-a5	S8
+ieee80211_recycle_cache_eb	0x40043ce0	SEED	P
+ieee80211_recycle_cache_eb	0x40043cea	SLOT-READ	48
+ieee80211_recycle_cache_eb	0x40043cf0	TAIL-THROUGH	S48
+ieee80211_recycle_cache_eb	0x40043cf0	ESCAPE-ARG-a5	P
+ieee80211_search_node	0x40043d0c	SEED	A
+ieee80211_search_node	0x40043d10	SEED	P
+ieee80211_search_node	0x40043d16	SLOT-READ	24
+ieee80211_search_node	0x40043d28	CALL-THROUGH	S24
+ieee80211_search_node	0x40043d28	ESCAPE-ARG-a5	S24
+ieee80211_search_node	0x40043dbc	SEED	P
+ieee80211_search_node	0x40043dc0	SLOT-READ	4
+ieee80211_search_node	0x40043dc2	CALL-THROUGH	S4
+ieee80211_search_node	0x40043dc2	ESCAPE-ARG-a5	S4
+ieee80211_search_node	0x40043d92	SEED	P
+ieee80211_search_node	0x40043d98	SLOT-READ	60
+ieee80211_search_node	0x40043d9a	CALL-THROUGH	S60
+ieee80211_search_node	0x40043d9a	ESCAPE-ARG-a5	S60
+ieee80211_output_process	0x40043ffa	SEED	A
+ieee80211_output_process	0x40043ffe	SEED	P
+ieee80211_output_process	0x40044004	SLOT-READ	8
+ieee80211_output_process	0x40044020	CALL-THROUGH	S8
+ieee80211_output_process	0x40044020	ESCAPE-ARG-a5	S8
+ieee80211_output_process	0x400440ec	SEED	P
+ieee80211_output_process	0x400440de	SLOT-READ	40
+ieee80211_output_process	0x400440e4	CALL-THROUGH	S40
+ieee80211_output_process	0x400440e4	ESCAPE-ARG-a3	P
+ieee80211_output_process	0x400440e4	ESCAPE-ARG-a4	S40
+ieee80211_output_process	0x40044102	SLOT-READ	28
+ieee80211_output_process	0x4004410e	CALL-THROUGH	S28
+ieee80211_output_process	0x4004410e	ESCAPE-ARG-a3	P
+ieee80211_output_process	0x4004410e	ESCAPE-ARG-a4	S28
+ieee80211_output_process	0x400441a8	SEED	P
+ieee80211_output_process	0x400441ac	SLOT-READ	48
+ieee80211_output_process	0x400441ae	CALL-THROUGH	S48
+ieee80211_output_process	0x400441ae	ESCAPE-ARG-a5	S48
+ieee80211_output_process	0x40044092	SEED	P
+ieee80211_output_process	0x4004409c	SLOT-READ	44
+ieee80211_output_process	0x400440a4	CALL-THROUGH	S44
+ieee80211_output_process	0x400440a4	ESCAPE-ARG-a5	S44
+ieee80211_output_process	0x400440ac	SEED	P
+ieee80211_output_process	0x400440b0	SLOT-READ	12
+ieee80211_output_process	0x400440b2	CALL-THROUGH	S12
+ieee80211_output_process	0x400440b2	ESCAPE-ARG-a5	S12
+ieee80211_output_process	0x400440b4	SEED	P
+ieee80211_output_process	0x400440b8	SLOT-READ	32
+ieee80211_output_process	0x400440ba	CALL-THROUGH	S32
+ieee80211_output_process	0x400440ba	ESCAPE-ARG-a5	S32
+ieee80211_output_process	0x400440c8	SEED	P
+ieee80211_output_process	0x4004414a	SEED	P
+ieee80211_output_process	0x40044162	SLOT-READ	52
+ieee80211_output_process	0x40044166	CALL-THROUGH	S52
+ieee80211_output_process	0x40044166	ESCAPE-ARG-a3	P
+ieee80211_output_process	0x40044166	ESCAPE-ARG-a4	S52
+ieee80211_output_process	0x400441f0	SEED	P
+ieee80211_output_process	0x400441f6	SLOT-READ	56
+ieee80211_output_process	0x400441f8	CALL-THROUGH	S56
+ieee80211_output_process	0x400441f8	ESCAPE-ARG-a5	S56
+ieee80211_output_process	0x40044156	SLOT-READ	36
+ieee80211_output_process	0x4004415a	CALL-THROUGH	S36
+ieee80211_output_process	0x4004415a	ESCAPE-ARG-a3	P
+ieee80211_output_process	0x4004415a	ESCAPE-ARG-a4	S36
+ieee80211_output_process	0x4004415e	SEED	P
+ieee80211_output_process	0x4004420e	SEED	P
+ieee80211_output_process	0x40044210	SLOT-READ	20
+ieee80211_output_process	0x40044212	CALL-THROUGH	S20
+ieee80211_output_process	0x40044212	ESCAPE-ARG-a5	S20
+ieee80211_encap_esfbuf	0x40044342	SEED	A
+ieee80211_encap_esfbuf	0x40044364	SEED	P
+ieee80211_encap_esfbuf	0x4004490a	SLOT-READ	48
+ieee80211_encap_esfbuf	0x4004490e	CALL-THROUGH	S48
+ieee80211_encap_esfbuf	0x4004490e	ESCAPE-ARG-a5	S48
+ieee80211_encap_esfbuf	0x4004437a	SLOT-READ	64
+ieee80211_encap_esfbuf	0x40044388	CALL-THROUGH	S64
+ieee80211_encap_esfbuf	0x40044388	ESCAPE-ARG-a5	S64
+ieee80211_encap_esfbuf	0x40044428	SEED	P
+ieee80211_encap_esfbuf	0x4004443a	SLOT-READ	72
+ieee80211_encap_esfbuf	0x40044440	CALL-THROUGH	S72
+ieee80211_encap_esfbuf	0x40044440	ESCAPE-ARG-a4	P
+ieee80211_encap_esfbuf	0x40044440	ESCAPE-ARG-a5	S72
+ieee80211_encap_esfbuf	0x400445bc	SEED	P
+ieee80211_encap_esfbuf	0x40044686	SLOT-READ	84
+ieee80211_encap_esfbuf	0x40044690	CALL-THROUGH	S84
+ieee80211_encap_esfbuf	0x40044690	ESCAPE-ARG-a5	S84
+ieee80211_encap_esfbuf	0x40044692	SEED	P
+ieee80211_encap_esfbuf	0x40044698	SLOT-READ	160
+ieee80211_encap_esfbuf	0x400446b4	CALL-THROUGH	S160
+ieee80211_encap_esfbuf	0x400446b4	ESCAPE-ARG-a5	S160
+ieee80211_encap_esfbuf	0x4004495e	SLOT-READ	76
+ieee80211_encap_esfbuf	0x40044966	CALL-THROUGH	S76
+ieee80211_encap_esfbuf	0x40044966	ESCAPE-ARG-a5	S76
+ieee80211_encap_esfbuf	0x4004496a	SEED	P
+ieee80211_encap_esfbuf	0x4004445e	SEED	P
+ieee80211_encap_esfbuf	0x40044464	SLOT-READ	48
+ieee80211_encap_esfbuf	0x40044466	CALL-THROUGH	S48
+ieee80211_encap_esfbuf	0x40044466	ESCAPE-ARG-a5	S48
+ieee80211_encap_esfbuf	0x400444f4	SLOT-READ	68
+ieee80211_encap_esfbuf	0x400444fa	CALL-THROUGH	S68
+ieee80211_encap_esfbuf	0x400444fa	ESCAPE-ARG-a4	P
+ieee80211_encap_esfbuf	0x400444fa	ESCAPE-ARG-a5	S68
+ieee80211_encap_esfbuf	0x40044502	SEED	P
+ieee80211_encap_esfbuf	0x4004449e	SEED	P
+sta_input	0x40044c4c	SEED	P
+sta_input	0x40044c54	SLOT-READ	112
+sta_input	0x40044c5a	CALL-THROUGH	S112
+sta_input	0x40044c5a	ESCAPE-ARG-a4	S112
+sta_input	0x40044c82	SEED	A
+sta_input	0x40044c8c	SEED	P
+sta_input	0x40044cee	SLOT-READ	100
+sta_input	0x40044cfa	CALL-THROUGH	S100
+sta_input	0x40044cfa	ESCAPE-ARG-a5	S100
+sta_input	0x40044d02	SEED	P
+sta_input	0x40044d0a	SLOT-READ	104
+sta_input	0x40044d0e	CALL-THROUGH	S104
+sta_input	0x40044d0e	ESCAPE-ARG-a5	S104
+sta_input	0x40044e44	SEED	P
+sta_input	0x40044f6e	SEED	P
+sta_input	0x40044f78	SLOT-READ	108
+sta_input	0x40044f82	CALL-THROUGH	S108
+sta_input	0x40044f82	ESCAPE-ARG-a3	S108
+sta_input	0x40044f5c	SEED	P
+sta_input	0x40044f64	SLOT-READ	112
+sta_input	0x40044f66	CALL-THROUGH	S112
+sta_input	0x40044f66	ESCAPE-ARG-a4	S112
+sta_input	0x40044cc8	SLOT-READ	96
+sta_input	0x40044cd4	CALL-THROUGH	S96
+sta_input	0x40044cd4	ESCAPE-ARG-a5	S96
+sta_input	0x40044cd8	SEED	P
+sta_input	0x40044daa	SEED	A
+sta_input	0x40044db2	SEED	P
+sta_input	0x40044f8e	SLOT-READ	124
+sta_input	0x40044f98	CALL-THROUGH	S124
+sta_input	0x40044f98	ESCAPE-ARG-a5	S124
+sta_input	0x40044f9c	SEED	P
+sta_input	0x40044fca	SLOT-READ	92
+sta_input	0x40044fd2	CALL-THROUGH	S92
+sta_input	0x40044fd2	ESCAPE-ARG-a5	S92
+sta_input	0x40044fd6	SEED	P
+sta_input	0x40044e98	SLOT-READ	120
+sta_input	0x40044ea6	CALL-THROUGH	S120
+sta_input	0x40044ea6	ESCAPE-ARG-a5	S120
+sta_input	0x40044eaa	SEED	P
+sta_input	0x40044e80	SLOT-READ	116
+sta_input	0x40044e8a	CALL-THROUGH	S116
+sta_input	0x40044e8a	ESCAPE-ARG-a4	S116
+sta_input	0x40044e90	SEED	P
+sta_input	0x40044eb0	SLOT-READ	188
+sta_input	0x40044eba	CALL-THROUGH	S188
+sta_input	0x40044eba	ESCAPE-ARG-a5	S188
+sta_input	0x40045062	SEED	P
+sta_input	0x40044ee0	SEED	P
+sta_input	0x40044e06	SEED	A
+sta_input	0x40044e0e	SEED	P
+sta_input	0x4004509a	SEED	A
+sta_input	0x4004509e	SEED	P
+sta_input	0x4004501e	SEED	A
+sta_input	0x40045026	SEED	P
+sta_input	0x40044bd2	SEED	A
+sta_input	0x40044bda	SEED	P
+ampdu_dispatch	0x4004518c	SEED	P
+ampdu_dispatch	0x400451a4	SLOT-READ	88
+ampdu_dispatch	0x400451ae	TAIL-THROUGH	S88
+ampdu_dispatch	0x400451ae	ESCAPE-ARG-a4	P
+ampdu_dispatch	0x40045196	SLOT-READ	132
+ampdu_dispatch	0x400451a2	TAIL-THROUGH	S132
+ampdu_dispatch_as_many_as_possible	0x40045254	SEED	A
+ampdu_dispatch_as_many_as_possible	0x40045222	SEED	P
+ampdu_dispatch_as_many_as_possible	0x40045228	SLOT-READ	140
+ampdu_dispatch_as_many_as_possible	0x4004522c	CALL-THROUGH	S140
+ampdu_dispatch_as_many_as_possible	0x4004522c	ESCAPE-ARG-a5	S140
+ampdu_dispatch_as_many_as_possible	0x40045260	SEED	A
+ampdu_dispatch_as_many_as_possible	0x400451d8	SEED	A
+ampdu_dispatch_as_many_as_possible	0x400451e6	SEED	P
+ampdu_dispatch_as_many_as_possible	0x400451f4	SLOT-READ	128
+ampdu_dispatch_as_many_as_possible	0x4004520a	CALL-THROUGH	S128
+ampdu_dispatch_as_many_as_possible	0x4004520a	ESCAPE-ARG-a2	S128
+ampdu_dispatch_all	0x400452d0	SEED	P
+ampdu_dispatch_all	0x400452de	SLOT-READ	128
+ampdu_dispatch_all	0x400452f4	CALL-THROUGH	S128
+ampdu_dispatch_all	0x400452f4	ESCAPE-ARG-a2	S128
+ampdu_dispatch_upto	0x40045346	SEED	A
+ampdu_dispatch_upto	0x40045360	SEED	P
+ampdu_dispatch_upto	0x400453ee	SLOT-READ	140
+ampdu_dispatch_upto	0x400453f4	CALL-THROUGH	S140
+ampdu_dispatch_upto	0x400453f4	ESCAPE-ARG-a2	P
+ampdu_dispatch_upto	0x400453f4	ESCAPE-ARG-a5	S140
+ampdu_dispatch_upto	0x40045380	SLOT-READ	128
+ampdu_dispatch_upto	0x40045394	CALL-THROUGH	S128
+ampdu_dispatch_upto	0x40045394	ESCAPE-ARG-a2	S128
+ampdu_dispatch_upto	0x400453a4	SEED	P
+ampdu_dispatch_upto	0x4004542c	SLOT-READ	140
+ampdu_dispatch_upto	0x40045436	CALL-THROUGH	S140
+ampdu_dispatch_upto	0x40045436	ESCAPE-ARG-a2	P
+ampdu_dispatch_upto	0x40045436	ESCAPE-ARG-a5	S140
+ieee80211_ampdu_reorder	0x400456b4	SEED	P
+ieee80211_ampdu_reorder	0x400456b8	SLOT-READ	112
+ieee80211_ampdu_reorder	0x400456bc	CALL-THROUGH	S112
+ieee80211_ampdu_reorder	0x400456bc	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x400456bc	ESCAPE-ARG-a5	S112
+ieee80211_ampdu_reorder	0x4004573e	SEED	A
+ieee80211_ampdu_reorder	0x40045742	SEED	P
+ieee80211_ampdu_reorder	0x4004574a	SLOT-READ	128
+ieee80211_ampdu_reorder	0x4004574e	CALL-THROUGH	S128
+ieee80211_ampdu_reorder	0x4004574e	ESCAPE-ARG-a5	S128
+ieee80211_ampdu_reorder	0x40045750	SEED	P
+ieee80211_ampdu_reorder	0x40045758	SLOT-READ	136
+ieee80211_ampdu_reorder	0x4004575c	CALL-THROUGH	S136
+ieee80211_ampdu_reorder	0x4004575c	ESCAPE-ARG-a5	S136
+ieee80211_ampdu_reorder	0x4004565c	SEED	P
+ieee80211_ampdu_reorder	0x40045668	SLOT-READ	152
+ieee80211_ampdu_reorder	0x4004566c	CALL-THROUGH	S152
+ieee80211_ampdu_reorder	0x4004566c	ESCAPE-ARG-a5	S152
+ieee80211_ampdu_reorder	0x40045602	SEED	A
+ieee80211_ampdu_reorder	0x4004560a	SEED	P
+ieee80211_ampdu_reorder	0x400456cc	SLOT-READ	148
+ieee80211_ampdu_reorder	0x400456dc	CALL-THROUGH	S148
+ieee80211_ampdu_reorder	0x400456dc	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x400456dc	ESCAPE-ARG-a5	S148
+ieee80211_ampdu_reorder	0x400456e4	SLOT-READ	144
+ieee80211_ampdu_reorder	0x400456ec	CALL-THROUGH	S144
+ieee80211_ampdu_reorder	0x400456ec	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x400456ec	ESCAPE-ARG-a5	S144
+ieee80211_ampdu_reorder	0x40045714	SEED	P
+ieee80211_ampdu_reorder	0x40045720	SLOT-READ	156
+ieee80211_ampdu_reorder	0x40045728	CALL-THROUGH	S156
+ieee80211_ampdu_reorder	0x40045728	ESCAPE-ARG-a5	S156
+ieee80211_ampdu_reorder	0x4004562e	SLOT-READ	144
+ieee80211_ampdu_reorder	0x40045636	CALL-THROUGH	S144
+ieee80211_ampdu_reorder	0x40045636	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x40045636	ESCAPE-ARG-a5	S144
+wifi_rf_phy_enable	0x400457fc	SEED	P
+wifi_rf_phy_enable	0x40045800	SLOT-READ	168
+wifi_rf_phy_enable	0x40045804	CALL-THROUGH	S168
+wifi_rf_phy_enable	0x40045804	ESCAPE-ARG-a5	S168
+ieee80211_decap	0x40045a7c	SEED	P
+ieee80211_decap	0x40045a82	SLOT-READ	112
+ieee80211_decap	0x40045a84	CALL-THROUGH	S112
+ieee80211_decap	0x40045a84	ESCAPE-ARG-a5	S112
+### romslots.py rom --lo12seed (over-approximate seeds): SLOT-READ events
+pm_dream	0x4003df42	SLOT-READ	172
+pm_dream	0x4003df7c	SLOT-READ	164
+pm_dream	0x4003df92	SLOT-READ	172
+pm_sleep	0x4003e124	SLOT-READ	176
+pm_sleep	0x4003e15a	SLOT-READ	164
+pm_sleep	0x4003e170	SLOT-READ	176
+pm_parse_beacon	0x4003e61e	SLOT-READ	180
+pm_parse_beacon	0x4003e6b6	SLOT-READ	180
+pm_parse_beacon	0x4003e5dc	SLOT-READ	180
+pp_post	0x4003ee3a	SLOT-READ	180
+wDevCheckBlockError	0x40042fee	SLOT-READ	180
+cnx_node_is_existing	0x40043b8a	SLOT-READ	184
+cnx_node_search	0x40043c0a	SLOT-READ	184
+ieee80211_output_pending_eb	0x40043c84	SLOT-READ	8
+ieee80211_recycle_cache_eb	0x40043cea	SLOT-READ	48
+ieee80211_search_node	0x40043d16	SLOT-READ	24
+ieee80211_search_node	0x40043dc0	SLOT-READ	4
+ieee80211_search_node	0x40043d98	SLOT-READ	60
+ieee80211_output_process	0x40044004	SLOT-READ	8
+ieee80211_output_process	0x400440de	SLOT-READ	40
+ieee80211_output_process	0x40044102	SLOT-READ	28
+ieee80211_output_process	0x400441ac	SLOT-READ	48
+ieee80211_output_process	0x4004409c	SLOT-READ	44
+ieee80211_output_process	0x400440b0	SLOT-READ	12
+ieee80211_output_process	0x400440b8	SLOT-READ	32
+ieee80211_output_process	0x40044162	SLOT-READ	52
+ieee80211_output_process	0x400441f6	SLOT-READ	56
+ieee80211_output_process	0x40044156	SLOT-READ	36
+ieee80211_output_process	0x40044210	SLOT-READ	20
+ieee80211_encap_esfbuf	0x4004490a	SLOT-READ	48
+ieee80211_encap_esfbuf	0x4004437a	SLOT-READ	64
+ieee80211_encap_esfbuf	0x4004443a	SLOT-READ	72
+ieee80211_encap_esfbuf	0x40044686	SLOT-READ	84
+ieee80211_encap_esfbuf	0x40044698	SLOT-READ	160
+ieee80211_encap_esfbuf	0x4004495e	SLOT-READ	76
+ieee80211_encap_esfbuf	0x40044464	SLOT-READ	48
+ieee80211_encap_esfbuf	0x400444f4	SLOT-READ	68
+sta_input	0x40044c54	SLOT-READ	112
+sta_input	0x40044cee	SLOT-READ	100
+sta_input	0x40044d0a	SLOT-READ	104
+sta_input	0x40044f78	SLOT-READ	108
+sta_input	0x40044f64	SLOT-READ	112
+sta_input	0x40044cc8	SLOT-READ	96
+sta_input	0x40044f8e	SLOT-READ	124
+sta_input	0x40044fca	SLOT-READ	92
+sta_input	0x40044e98	SLOT-READ	120
+sta_input	0x40044e80	SLOT-READ	116
+sta_input	0x40044eb0	SLOT-READ	188
+ampdu_dispatch	0x400451a4	SLOT-READ	88
+ampdu_dispatch	0x40045196	SLOT-READ	132
+ampdu_dispatch_as_many_as_possible	0x40045228	SLOT-READ	140
+ampdu_dispatch_as_many_as_possible	0x400451f4	SLOT-READ	128
+ampdu_dispatch_all	0x400452de	SLOT-READ	128
+ampdu_dispatch_upto	0x400453ee	SLOT-READ	140
+ampdu_dispatch_upto	0x40045380	SLOT-READ	128
+ampdu_dispatch_upto	0x4004542c	SLOT-READ	140
+ieee80211_ampdu_reorder	0x400456b8	SLOT-READ	112
+ieee80211_ampdu_reorder	0x4004574a	SLOT-READ	128
+ieee80211_ampdu_reorder	0x40045758	SLOT-READ	136
+ieee80211_ampdu_reorder	0x40045668	SLOT-READ	152
+ieee80211_ampdu_reorder	0x400456cc	SLOT-READ	148
+ieee80211_ampdu_reorder	0x400456e4	SLOT-READ	144
+ieee80211_ampdu_reorder	0x40045720	SLOT-READ	156
+ieee80211_ampdu_reorder	0x4004562e	SLOT-READ	144
+wifi_rf_phy_enable	0x40045800	SLOT-READ	168
+ieee80211_decap	0x40045a82	SLOT-READ	112
+### ROM copies and __call_ stubs: ampdu_dispatch=40045174 ampdu_dispatch_all=400452a4 ampdu_dispatch_as_many_as_possible=400451b0 ampdu_dispatch_upto=4004532e __call_ampdu_dispatch=40001824 __call_ampdu_dispatch_all=40001828 __call_ampdu_dispatch_as_many_as_possible=4000182c __call_ampdu_dispatch_upto=40001834 __call_ieee80211_ampdu_reorder=40001854 __call_ieee80211_ampdu_start_age_timer=40001858 __call_ieee80211_encap_esfbuf=4000185c __call_sta_input=40001870 ieee80211_ampdu_reorder=40045538 ieee80211_ampdu_start_age_timer=40045442 ieee80211_encap_esfbuf=4004432a sta_input=40044afc
+### instruction references to those addresses (romaddr.py)
+DIRECT 40001824:	1514306f          	j	40045174 <ampdu_dispatch>
+DIRECT 40001828:	27d4306f          	j	400452a4 <ampdu_dispatch_all>
+DIRECT 4000182c:	1854306f          	j	400451b0 <ampdu_dispatch_as_many_as_possible>
+DIRECT 40001834:	2fb4306f          	j	4004532e <ampdu_dispatch_upto>
+DIRECT 40001854:	4e54306f          	j	40045538 <ieee80211_ampdu_reorder>
+DIRECT 40001858:	3eb4306f          	j	40045442 <ieee80211_ampdu_start_age_timer>
+DIRECT 4000185c:	2cf4206f          	j	4004432a <ieee80211_encap_esfbuf>
+DIRECT 40001870:	28c4306f          	j	40044afc <sta_input>
+direct jumps/calls/branches to the addresses: 8 ; auipc pairs resolved: 7 ; lui candidates: 0
+### data words equal to those addresses (romwords.py)
 words found: 0
-### instruction-formed references (auipc pairs, lui candidates)
-auipc pairs resolved: 7 ; lui candidates: 0
 ## rev101 9495e1453f36f7ee
-### every net80211_funcs slot read (rom function, pointer load, slot offset, slot load, use, use address)
-pm_dream	400406cc	172	400406d2	call	400406d6
-pm_sleep	4004085c	176	40040862	call	40040866
-pm_parse_beacon	40040cce	180	40040cda	call	40040ce4
-pm_parse_beacon	40040d3e	180	40040d4a	call	40040d54
-pm_parse_beacon	40040e5e	180	40040e68	call	40040e76
-pp_post	40041662	180	4004166c	call	40041680
-ppTask	40042eb0	180	40042eb8	call	40042ec8
-wDevCheckBlockError	400451da	180	400451e4	call	400451f0
-cnx_node_is_existing	40045d60	184	40045d64	call	40045d68
-cnx_node_search	40045dba	184	40045dbe	call	40045dc2
-ieee80211_output_pending_eb	40045e48	8	40045e4c	call	40045e4e
-ieee80211_recycle_cache_eb	40045eb4	48	40045ebe	tail	40045ec4
-ieee80211_search_node	40045ee0	24	40045ee8	call	40045ef8
-ieee80211_output_process	40046152	8	4004615a	call	40046172
-ieee80211_encap_esfbuf	40046490	48	400464a4	call	400464aa
-ampdu_dispatch	40046f1a	88	40046f22	tail	40046f2a
-ampdu_dispatch	40046f1a	132	40046f2c	tail	40046f34
-ampdu_dispatch_as_many_as_possible	40046f50	140	40046f58	call	40046f62
-ampdu_dispatch_as_many_as_possible	40046f50	128	40046faa	call	40046fae
-ampdu_dispatch_all	40047032	128	40047036	call	4004703a
-ampdu_dispatch_upto	400470a0	140	400470ac	call	400470b6
-ampdu_dispatch_upto	400470a0	128	40047110	call	40047114
-ieee80211_ampdu_reorder	4004730a	152	40047316	call	4004731a
-ieee80211_ampdu_reorder	4004733e	148	40047350	call	4004735c
-ieee80211_ampdu_reorder	4004733e	144	40047364	call	4004736c
-ieee80211_ampdu_reorder	4004733e	144	400473c2	call	400473ca
-ieee80211_ampdu_reorder	400473e8	112	400473ee	call	400473f0
-ieee80211_decap	40047648	112	40047650	call	40047652
-### references to the jump-table stubs and ROM copies (each count includes the definition line(s))
-__call_ampdu_dispatch: 1
-__call_ampdu_dispatch_all: 1
-__call_ampdu_dispatch_as_many_as_possible: 1
-__call_ampdu_dispatch_upto: 1
-__call_ieee80211_ampdu_reorder: 1
-__call_ieee80211_ampdu_start_age_timer: 1
-ampdu_dispatch: 2
-ampdu_dispatch_all: 2
-ampdu_dispatch_as_many_as_possible: 2
-ampdu_dispatch_upto: 2
-ieee80211_ampdu_reorder: 2
-ieee80211_ampdu_start_age_timer: 2
-### data words equal to those addresses: 40001824 40001828 4000182c 40001834 40001854 40001858 40046efe 40046f36 40046fea 40047062 40047148 400471dc
+### romslots.py rom (CFG dataflow, constant-tracked seeds): every event
+tdefl_optimize_huffman_table	0x40036794	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40036890	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40036892	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x40036896	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003689a	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x4003689e	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x400368a2	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x400368a6	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x400368aa	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x400368ae	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x400368b2	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x400368b6	UNKNOWN-SP	
+tdefl_optimize_huffman_table	0x400367e6	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40038a10	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40038a6a	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40038a6c	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40038a70	UNKNOWN-SP	
+tinfl_decompress_mem_to_heap	0x40038a78	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40038a8e	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40038ad2	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40038ad4	UNKNOWN-SP	
+tinfl_decompress_mem_to_mem	0x40038aca	UNKNOWN-SP	
+pm_dream	0x400406cc	SEED	P
+pm_dream	0x400406d2	SLOT-READ	172
+pm_dream	0x400406d6	CALL-THROUGH	S172
+pm_dream	0x400406d6	ESCAPE-ARG-a5	S172
+pm_dream	0x40040704	SEED	P
+pm_dream	0x4004070c	SLOT-READ	164
+pm_dream	0x40040710	CALL-THROUGH	S164
+pm_dream	0x40040710	ESCAPE-ARG-a5	S164
+pm_dream	0x4004071c	SEED	P
+pm_dream	0x40040722	SLOT-READ	172
+pm_dream	0x40040726	CALL-THROUGH	S172
+pm_dream	0x40040726	ESCAPE-ARG-a5	S172
+pm_sleep	0x4004085c	SEED	P
+pm_sleep	0x40040862	SLOT-READ	176
+pm_sleep	0x40040866	CALL-THROUGH	S176
+pm_sleep	0x40040866	ESCAPE-ARG-a5	S176
+pm_sleep	0x40040890	SEED	P
+pm_sleep	0x40040898	SLOT-READ	164
+pm_sleep	0x4004089c	CALL-THROUGH	S164
+pm_sleep	0x4004089c	ESCAPE-ARG-a5	S164
+pm_sleep	0x400408a8	SEED	P
+pm_sleep	0x400408ae	SLOT-READ	176
+pm_sleep	0x400408b2	CALL-THROUGH	S176
+pm_sleep	0x400408b2	ESCAPE-ARG-a5	S176
+pm_parse_beacon	0x40040e5e	SEED	P
+pm_parse_beacon	0x40040e68	SLOT-READ	180
+pm_parse_beacon	0x40040e76	CALL-THROUGH	S180
+pm_parse_beacon	0x40040e76	ESCAPE-ARG-a6	S180
+pm_parse_beacon	0x40040d3e	SEED	P
+pm_parse_beacon	0x40040d4a	SLOT-READ	180
+pm_parse_beacon	0x40040d54	CALL-THROUGH	S180
+pm_parse_beacon	0x40040d54	ESCAPE-ARG-a5	S180
+pm_parse_beacon	0x40040cce	SEED	P
+pm_parse_beacon	0x40040cda	SLOT-READ	180
+pm_parse_beacon	0x40040ce4	CALL-THROUGH	S180
+pm_parse_beacon	0x40040ce4	ESCAPE-ARG-a5	S180
+pp_post	0x40041662	SEED	P
+pp_post	0x4004166c	SLOT-READ	180
+pp_post	0x40041680	CALL-THROUGH	S180
+pp_post	0x40041680	ESCAPE-ARG-a6	S180
+wDevCheckBlockError	0x400451da	SEED	P
+wDevCheckBlockError	0x400451e4	SLOT-READ	180
+wDevCheckBlockError	0x400451f0	CALL-THROUGH	S180
+cnx_node_is_existing	0x40045d60	SEED	P
+cnx_node_is_existing	0x40045d64	SLOT-READ	184
+cnx_node_is_existing	0x40045d68	CALL-THROUGH	S184
+cnx_node_is_existing	0x40045d68	ESCAPE-ARG-a5	S184
+cnx_node_search	0x40045dba	SEED	P
+cnx_node_search	0x40045dbe	SLOT-READ	184
+cnx_node_search	0x40045dc2	CALL-THROUGH	S184
+cnx_node_search	0x40045dc2	ESCAPE-ARG-a5	S184
+ieee80211_output_pending_eb	0x40045e48	SEED	P
+ieee80211_output_pending_eb	0x40045e4c	SLOT-READ	8
+ieee80211_output_pending_eb	0x40045e4e	CALL-THROUGH	S8
+ieee80211_output_pending_eb	0x40045e4e	ESCAPE-ARG-a5	S8
+ieee80211_recycle_cache_eb	0x40045eb4	SEED	P
+ieee80211_recycle_cache_eb	0x40045ebe	SLOT-READ	48
+ieee80211_recycle_cache_eb	0x40045ec4	TAIL-THROUGH	S48
+ieee80211_recycle_cache_eb	0x40045ec4	ESCAPE-ARG-a5	P
+ieee80211_search_node	0x40045ee0	SEED	P
+ieee80211_search_node	0x40045ee8	SLOT-READ	24
+ieee80211_search_node	0x40045ef8	CALL-THROUGH	S24
+ieee80211_search_node	0x40045ef8	ESCAPE-ARG-a5	S24
+ieee80211_search_node	0x40045f14	SEED	A
+ieee80211_search_node	0x40045f72	SEED	P
+ieee80211_search_node	0x40045f78	SLOT-READ	4
+ieee80211_search_node	0x40045f7a	CALL-THROUGH	S4
+ieee80211_search_node	0x40045f7a	ESCAPE-ARG-a5	S4
+ieee80211_search_node	0x40045fb0	SEED	P
+ieee80211_search_node	0x40045fb6	SLOT-READ	60
+ieee80211_search_node	0x40045fb8	CALL-THROUGH	S60
+ieee80211_search_node	0x40045fb8	ESCAPE-ARG-a5	S60
+ieee80211_output_process	0x40046152	SEED	P
+ieee80211_output_process	0x4004615a	SLOT-READ	8
+ieee80211_output_process	0x40046172	CALL-THROUGH	S8
+ieee80211_output_process	0x40046172	ESCAPE-ARG-a5	S8
+ieee80211_output_process	0x4004617e	SEED	A
+ieee80211_output_process	0x4004622c	SEED	P
+ieee80211_output_process	0x400462a4	SLOT-READ	28
+ieee80211_output_process	0x400462b2	CALL-THROUGH	S28
+ieee80211_output_process	0x400462b2	ESCAPE-ARG-a5	S28
+ieee80211_output_process	0x40046332	SEED	P
+ieee80211_output_process	0x40046338	SLOT-READ	52
+ieee80211_output_process	0x4004633a	CALL-THROUGH	S52
+ieee80211_output_process	0x4004633a	ESCAPE-ARG-a5	S52
+ieee80211_output_process	0x4004634e	SEED	P
+ieee80211_output_process	0x40046354	SLOT-READ	56
+ieee80211_output_process	0x40046356	CALL-THROUGH	S56
+ieee80211_output_process	0x40046356	ESCAPE-ARG-a5	S56
+ieee80211_output_process	0x40046328	SEED	P
+ieee80211_output_process	0x4004632c	SLOT-READ	36
+ieee80211_output_process	0x4004632e	CALL-THROUGH	S36
+ieee80211_output_process	0x4004632e	ESCAPE-ARG-a5	S36
+ieee80211_output_process	0x400462bc	SEED	P
+ieee80211_output_process	0x400462c0	SLOT-READ	48
+ieee80211_output_process	0x400462c2	CALL-THROUGH	S48
+ieee80211_output_process	0x400462c2	ESCAPE-ARG-a5	S48
+ieee80211_output_process	0x40046246	SLOT-READ	40
+ieee80211_output_process	0x4004624a	CALL-THROUGH	S40
+ieee80211_output_process	0x4004624a	ESCAPE-ARG-a5	S40
+ieee80211_output_process	0x400461f4	SEED	P
+ieee80211_output_process	0x400461fe	SLOT-READ	44
+ieee80211_output_process	0x40046206	CALL-THROUGH	S44
+ieee80211_output_process	0x40046206	ESCAPE-ARG-a4	S44
+ieee80211_output_process	0x4004620c	SEED	P
+ieee80211_output_process	0x40046210	SLOT-READ	12
+ieee80211_output_process	0x40046212	CALL-THROUGH	S12
+ieee80211_output_process	0x40046212	ESCAPE-ARG-a4	S12
+ieee80211_output_process	0x40046214	SEED	P
+ieee80211_output_process	0x40046218	SLOT-READ	32
+ieee80211_output_process	0x4004621a	CALL-THROUGH	S32
+ieee80211_output_process	0x4004621a	ESCAPE-ARG-a4	S32
+ieee80211_output_process	0x4004618e	SEED	P
+ieee80211_output_process	0x40046190	SLOT-READ	20
+ieee80211_output_process	0x40046192	CALL-THROUGH	S20
+ieee80211_output_process	0x40046192	ESCAPE-ARG-a5	S20
+ieee80211_encap_esfbuf	0x40046490	SEED	P
+ieee80211_encap_esfbuf	0x40046494	SEED	A
+ieee80211_encap_esfbuf	0x400464a4	SLOT-READ	48
+ieee80211_encap_esfbuf	0x400464aa	CALL-THROUGH	S48
+ieee80211_encap_esfbuf	0x400464aa	ESCAPE-ARG-a5	S48
+ieee80211_encap_esfbuf	0x400464d0	SLOT-READ	64
+ieee80211_encap_esfbuf	0x400464dc	CALL-THROUGH	S64
+ieee80211_encap_esfbuf	0x400464dc	ESCAPE-ARG-a5	S64
+ieee80211_encap_esfbuf	0x400465f6	SEED	P
+ieee80211_encap_esfbuf	0x400465fe	SLOT-READ	72
+ieee80211_encap_esfbuf	0x40046600	CALL-THROUGH	S72
+ieee80211_encap_esfbuf	0x40046600	ESCAPE-ARG-a5	S72
+ieee80211_encap_esfbuf	0x400467aa	SEED	P
+ieee80211_encap_esfbuf	0x400467b2	SLOT-READ	84
+ieee80211_encap_esfbuf	0x400467b8	CALL-THROUGH	S84
+ieee80211_encap_esfbuf	0x400467b8	ESCAPE-ARG-a5	S84
+ieee80211_encap_esfbuf	0x400467ba	SEED	P
+ieee80211_encap_esfbuf	0x400467c0	SLOT-READ	160
+ieee80211_encap_esfbuf	0x400467dc	CALL-THROUGH	S160
+ieee80211_encap_esfbuf	0x400467dc	ESCAPE-ARG-a5	S160
+ieee80211_encap_esfbuf	0x400468f6	SEED	P
+ieee80211_encap_esfbuf	0x400468fe	SLOT-READ	76
+ieee80211_encap_esfbuf	0x40046906	CALL-THROUGH	S76
+ieee80211_encap_esfbuf	0x40046906	ESCAPE-ARG-a5	S76
+ieee80211_encap_esfbuf	0x4004661c	SEED	P
+ieee80211_encap_esfbuf	0x400465b4	SEED	P
+ieee80211_encap_esfbuf	0x400465c0	SLOT-READ	68
+ieee80211_encap_esfbuf	0x400465c6	CALL-THROUGH	S68
+ieee80211_encap_esfbuf	0x400465c6	ESCAPE-ARG-a5	S68
+sta_input	0x40046a6a	SEED	A
+sta_input	0x40046e48	SEED	P
+sta_input	0x40046e4e	SLOT-READ	112
+sta_input	0x40046e50	CALL-THROUGH	S112
+sta_input	0x40046e50	ESCAPE-ARG-a3	S112
+sta_input	0x40046d54	SEED	P
+sta_input	0x40046d5a	SLOT-READ	188
+sta_input	0x40046d5e	CALL-THROUGH	S188
+sta_input	0x40046d5e	ESCAPE-ARG-a3	S188
+sta_input	0x40046c88	SEED	P
+sta_input	0x40046eec	SLOT-READ	124
+sta_input	0x40046ef4	CALL-THROUGH	S124
+sta_input	0x40046ef4	ESCAPE-ARG-a3	S124
+sta_input	0x40046e7a	SLOT-READ	92
+sta_input	0x40046e80	CALL-THROUGH	S92
+sta_input	0x40046e80	ESCAPE-ARG-a3	P
+sta_input	0x40046e80	ESCAPE-ARG-a4	S92
+sta_input	0x40046af0	SEED	P
+sta_input	0x40046af8	SLOT-READ	100
+sta_input	0x40046afe	CALL-THROUGH	S100
+sta_input	0x40046afe	ESCAPE-ARG-a4	S100
+sta_input	0x40046b06	SEED	P
+sta_input	0x40046b0e	SLOT-READ	104
+sta_input	0x40046b12	CALL-THROUGH	S104
+sta_input	0x40046b12	ESCAPE-ARG-a4	S104
+sta_input	0x40046bc8	SEED	P
+sta_input	0x40046bce	SLOT-READ	112
+sta_input	0x40046bd0	CALL-THROUGH	S112
+sta_input	0x40046bd0	ESCAPE-ARG-a4	S112
+sta_input	0x40046b4a	SEED	P
+sta_input	0x40046b4e	SLOT-READ	108
+sta_input	0x40046b50	CALL-THROUGH	S108
+sta_input	0x40046b50	ESCAPE-ARG-a4	S108
+sta_input	0x40046ace	SEED	P
+sta_input	0x40046ad6	SLOT-READ	96
+sta_input	0x40046ada	CALL-THROUGH	S96
+sta_input	0x40046ada	ESCAPE-ARG-a4	S96
+sta_input	0x40046ee2	SLOT-READ	116
+sta_input	0x40046ee6	CALL-THROUGH	S116
+sta_input	0x40046ee6	ESCAPE-ARG-a3	S116
+sta_input	0x40046cc4	SEED	P
+sta_input	0x40046ccc	SLOT-READ	120
+sta_input	0x40046cd6	CALL-THROUGH	S120
+sta_input	0x40046cd6	ESCAPE-ARG-a6	S120
+ampdu_dispatch	0x40046f1a	SEED	P
+ampdu_dispatch	0x40046f2c	SLOT-READ	132
+ampdu_dispatch	0x40046f34	TAIL-THROUGH	S132
+ampdu_dispatch	0x40046f34	ESCAPE-ARG-a5	P
+ampdu_dispatch	0x40046f22	SLOT-READ	88
+ampdu_dispatch	0x40046f2a	TAIL-THROUGH	S88
+ampdu_dispatch	0x40046f2a	ESCAPE-ARG-a5	P
+ampdu_dispatch_as_many_as_possible	0x40046f50	SEED	P
+ampdu_dispatch_as_many_as_possible	0x40046faa	SLOT-READ	128
+ampdu_dispatch_as_many_as_possible	0x40046fae	CALL-THROUGH	S128
+ampdu_dispatch_as_many_as_possible	0x40046fae	ESCAPE-ARG-a3	P
+ampdu_dispatch_as_many_as_possible	0x40046fae	ESCAPE-ARG-a5	S128
+ampdu_dispatch_as_many_as_possible	0x40046f58	SLOT-READ	140
+ampdu_dispatch_as_many_as_possible	0x40046f62	CALL-THROUGH	S140
+ampdu_dispatch_as_many_as_possible	0x40046f62	ESCAPE-ARG-a3	P
+ampdu_dispatch_as_many_as_possible	0x40046f62	ESCAPE-ARG-a5	S140
+ampdu_dispatch_all	0x40047032	SEED	P
+ampdu_dispatch_all	0x40047036	SLOT-READ	128
+ampdu_dispatch_all	0x4004703a	CALL-THROUGH	S128
+ampdu_dispatch_all	0x4004703a	ESCAPE-ARG-a5	S128
+ampdu_dispatch_upto	0x400470a0	SEED	P
+ampdu_dispatch_upto	0x40047110	SLOT-READ	128
+ampdu_dispatch_upto	0x40047114	CALL-THROUGH	S128
+ampdu_dispatch_upto	0x40047114	ESCAPE-ARG-a3	P
+ampdu_dispatch_upto	0x40047114	ESCAPE-ARG-a5	S128
+ampdu_dispatch_upto	0x400470ac	SLOT-READ	140
+ampdu_dispatch_upto	0x400470b6	CALL-THROUGH	S140
+ampdu_dispatch_upto	0x400470b6	ESCAPE-ARG-a3	P
+ampdu_dispatch_upto	0x400470b6	ESCAPE-ARG-a5	S140
+ieee80211_ampdu_reorder	0x400473e8	SEED	P
+ieee80211_ampdu_reorder	0x400473ee	SLOT-READ	112
+ieee80211_ampdu_reorder	0x400473f0	CALL-THROUGH	S112
+ieee80211_ampdu_reorder	0x400473f0	ESCAPE-ARG-a5	S112
+ieee80211_ampdu_reorder	0x4004733e	SEED	P
+ieee80211_ampdu_reorder	0x40047342	SEED	A
+ieee80211_ampdu_reorder	0x400473c2	SLOT-READ	144
+ieee80211_ampdu_reorder	0x400473ca	CALL-THROUGH	S144
+ieee80211_ampdu_reorder	0x400473ca	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x400473ca	ESCAPE-ARG-a5	S144
+ieee80211_ampdu_reorder	0x40047364	SLOT-READ	144
+ieee80211_ampdu_reorder	0x4004736c	CALL-THROUGH	S144
+ieee80211_ampdu_reorder	0x4004736c	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x4004736c	ESCAPE-ARG-a5	S144
+ieee80211_ampdu_reorder	0x40047390	SEED	P
+ieee80211_ampdu_reorder	0x4004739c	SLOT-READ	156
+ieee80211_ampdu_reorder	0x400473a6	CALL-THROUGH	S156
+ieee80211_ampdu_reorder	0x400473a6	ESCAPE-ARG-a5	S156
+ieee80211_ampdu_reorder	0x40047350	SLOT-READ	148
+ieee80211_ampdu_reorder	0x4004735c	CALL-THROUGH	S148
+ieee80211_ampdu_reorder	0x4004735c	ESCAPE-ARG-a4	P
+ieee80211_ampdu_reorder	0x4004735c	ESCAPE-ARG-a5	S148
+ieee80211_ampdu_reorder	0x4004730a	SEED	P
+ieee80211_ampdu_reorder	0x40047316	SLOT-READ	152
+ieee80211_ampdu_reorder	0x4004731a	CALL-THROUGH	S152
+ieee80211_ampdu_reorder	0x4004731a	ESCAPE-ARG-a5	S152
+ieee80211_ampdu_reorder	0x40047292	SEED	A
+ieee80211_ampdu_reorder	0x40047296	SEED	P
+ieee80211_ampdu_reorder	0x4004729c	SLOT-READ	128
+ieee80211_ampdu_reorder	0x400472a0	CALL-THROUGH	S128
+ieee80211_ampdu_reorder	0x400472a0	ESCAPE-ARG-a5	S128
+ieee80211_ampdu_reorder	0x400472a2	SEED	P
+ieee80211_ampdu_reorder	0x400472a8	SLOT-READ	136
+ieee80211_ampdu_reorder	0x400472ac	CALL-THROUGH	S136
+ieee80211_ampdu_reorder	0x400472ac	ESCAPE-ARG-a5	S136
+ieee80211_decap	0x40047648	SEED	P
+ieee80211_decap	0x40047650	SLOT-READ	112
+ieee80211_decap	0x40047652	CALL-THROUGH	S112
+ieee80211_decap	0x40047652	ESCAPE-ARG-a5	S112
+### romslots.py rom --lo12seed (over-approximate seeds): SLOT-READ events
+pm_dream	0x400406d2	SLOT-READ	172
+pm_dream	0x4004070c	SLOT-READ	164
+pm_dream	0x40040722	SLOT-READ	172
+pm_sleep	0x40040862	SLOT-READ	176
+pm_sleep	0x40040898	SLOT-READ	164
+pm_sleep	0x400408ae	SLOT-READ	176
+pm_parse_beacon	0x40040e68	SLOT-READ	180
+pm_parse_beacon	0x40040d4a	SLOT-READ	180
+pm_parse_beacon	0x40040cda	SLOT-READ	180
+pp_post	0x4004166c	SLOT-READ	180
+wDevCheckBlockError	0x400451e4	SLOT-READ	180
+cnx_node_is_existing	0x40045d64	SLOT-READ	184
+cnx_node_search	0x40045dbe	SLOT-READ	184
+ieee80211_output_pending_eb	0x40045e4c	SLOT-READ	8
+ieee80211_recycle_cache_eb	0x40045ebe	SLOT-READ	48
+ieee80211_search_node	0x40045ee8	SLOT-READ	24
+ieee80211_search_node	0x40045f78	SLOT-READ	4
+ieee80211_search_node	0x40045fb6	SLOT-READ	60
+ieee80211_output_process	0x4004615a	SLOT-READ	8
+ieee80211_output_process	0x400462a4	SLOT-READ	28
+ieee80211_output_process	0x40046338	SLOT-READ	52
+ieee80211_output_process	0x40046354	SLOT-READ	56
+ieee80211_output_process	0x4004632c	SLOT-READ	36
+ieee80211_output_process	0x400462c0	SLOT-READ	48
+ieee80211_output_process	0x40046246	SLOT-READ	40
+ieee80211_output_process	0x400461fe	SLOT-READ	44
+ieee80211_output_process	0x40046210	SLOT-READ	12
+ieee80211_output_process	0x40046218	SLOT-READ	32
+ieee80211_output_process	0x40046190	SLOT-READ	20
+ieee80211_encap_esfbuf	0x400464a4	SLOT-READ	48
+ieee80211_encap_esfbuf	0x400464d0	SLOT-READ	64
+ieee80211_encap_esfbuf	0x400465fe	SLOT-READ	72
+ieee80211_encap_esfbuf	0x400467b2	SLOT-READ	84
+ieee80211_encap_esfbuf	0x400467c0	SLOT-READ	160
+ieee80211_encap_esfbuf	0x400468fe	SLOT-READ	76
+ieee80211_encap_esfbuf	0x400465c0	SLOT-READ	68
+sta_input	0x40046e4e	SLOT-READ	112
+sta_input	0x40046d5a	SLOT-READ	188
+sta_input	0x40046eec	SLOT-READ	124
+sta_input	0x40046e7a	SLOT-READ	92
+sta_input	0x40046af8	SLOT-READ	100
+sta_input	0x40046b0e	SLOT-READ	104
+sta_input	0x40046bce	SLOT-READ	112
+sta_input	0x40046b4e	SLOT-READ	108
+sta_input	0x40046ad6	SLOT-READ	96
+sta_input	0x40046ee2	SLOT-READ	116
+sta_input	0x40046ccc	SLOT-READ	120
+ampdu_dispatch	0x40046f2c	SLOT-READ	132
+ampdu_dispatch	0x40046f22	SLOT-READ	88
+ampdu_dispatch_as_many_as_possible	0x40046faa	SLOT-READ	128
+ampdu_dispatch_as_many_as_possible	0x40046f58	SLOT-READ	140
+ampdu_dispatch_all	0x40047036	SLOT-READ	128
+ampdu_dispatch_upto	0x40047110	SLOT-READ	128
+ampdu_dispatch_upto	0x400470ac	SLOT-READ	140
+ieee80211_ampdu_reorder	0x400473ee	SLOT-READ	112
+ieee80211_ampdu_reorder	0x400473c2	SLOT-READ	144
+ieee80211_ampdu_reorder	0x40047364	SLOT-READ	144
+ieee80211_ampdu_reorder	0x4004739c	SLOT-READ	156
+ieee80211_ampdu_reorder	0x40047350	SLOT-READ	148
+ieee80211_ampdu_reorder	0x40047316	SLOT-READ	152
+ieee80211_ampdu_reorder	0x4004729c	SLOT-READ	128
+ieee80211_ampdu_reorder	0x400472a8	SLOT-READ	136
+ieee80211_decap	0x40047650	SLOT-READ	112
+### ROM copies and __call_ stubs: ampdu_dispatch=40046efe ampdu_dispatch_all=40046fea ampdu_dispatch_as_many_as_possible=40046f36 ampdu_dispatch_upto=40047062 __call_ampdu_dispatch=40001824 __call_ampdu_dispatch_all=40001828 __call_ampdu_dispatch_as_many_as_possible=4000182c __call_ampdu_dispatch_upto=40001834 __call_ieee80211_ampdu_reorder=40001854 __call_ieee80211_ampdu_start_age_timer=40001858 __call_ieee80211_encap_esfbuf=4000185c __call_sta_input=40001870 ieee80211_ampdu_reorder=400471dc ieee80211_ampdu_start_age_timer=40047148 ieee80211_encap_esfbuf=40046440 sta_input=40046a28
+### instruction references to those addresses (romaddr.py)
+DIRECT 40001824:	6da4506f          	j	40046efe <ampdu_dispatch>
+DIRECT 40001828:	7c24506f          	j	40046fea <ampdu_dispatch_all>
+DIRECT 4000182c:	70a4506f          	j	40046f36 <ampdu_dispatch_as_many_as_possible>
+DIRECT 40001834:	02f4506f          	j	40047062 <ampdu_dispatch_upto>
+DIRECT 40001854:	1894506f          	j	400471dc <ieee80211_ampdu_reorder>
+DIRECT 40001858:	0f14506f          	j	40047148 <ieee80211_ampdu_start_age_timer>
+DIRECT 4000185c:	3e54406f          	j	40046440 <ieee80211_encap_esfbuf>
+DIRECT 40001870:	1b84506f          	j	40046a28 <sta_input>
+direct jumps/calls/branches to the addresses: 8 ; auipc pairs resolved: 7 ; lui candidates: 0
+### data words equal to those addresses (romwords.py)
 words found: 0
-### instruction-formed references (auipc pairs, lui candidates)
-auipc pairs resolved: 7 ; lui candidates: 0
-## flash: net80211_funcs slot reads (function, offset) in the pinned archives
-libnet80211.a:ieee80211_api.o <net80211_softap_funcs_init>: addi a5,a5,128
-libnet80211.a:ieee80211_api.o <net80211_softap_funcs_init>: sw a4,4(a5)
-libnet80211.a:ieee80211_api.o <net80211_funcs_deinit>: sw ra,12(sp)
-libnet80211.a:ieee80211_api.o <net80211_funcs_deinit>: lw a5,0(a5)
-libnet80211.a:ieee80211_api.o <net80211_funcs_deinit>: lw a5,176(a5)
-libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw a5,212(a5)
-libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw s0,8(sp)
-libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw ra,12(sp)
-libnet80211.a:ieee80211_api.o <esp_wifi_get_config>: lw s1,4(sp)
-libnet80211.a:ieee80211_hostap.o <ieee80211_hostapd_beacon_txcb>: lw a5,200(a5)
-libnet80211.a:ieee80211_hostap.o <ieee80211_hostapd_beacon_txcb>: lw ra,28(sp)
-libnet80211.a:ieee80211_hostap.o <ieee80211_hostapd_beacon_txcb>: lw s0,24(sp)
-libnet80211.a:ieee80211_hostap.o <ap_rx_cb>: lw a6,132(a4)
-libnet80211.a:ieee80211_ht.o <ampdu_dispatch>: lw a5,132(a5)
-libnet80211.a:ieee80211_ioctl.o <_do_wifi_start>: lw a5,200(a5)
-libnet80211.a:ieee80211_ioctl.o <_do_wifi_stop>: lw a5,204(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw a5,204(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw a5,200(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw a5,200(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw s0,120(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw ra,124(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw s1,116(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_softap_set_config>: lw s2,112(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_stop_process>: lw a5,196(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_set_config_process>: lw a5,208(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_set_config_process>: addi a0,s0,20
-libnet80211.a:ieee80211_ioctl.o <wifi_restart_process>: lw a5,204(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_restart_process>: lw ra,12(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_restart_process>: lw s0,8(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw a5,204(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw a5,200(a5)
-libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw s0,8(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw ra,12(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw s1,4(sp)
-libnet80211.a:ieee80211_ioctl.o <wifi_disable_pmf_config_process>: lw s2,0(sp)
-libnet80211.a:ieee80211_nvs.o <wifi_nvs_cfg_init>: lw a5,132(a5)
-libnet80211.a:ieee80211_nvs.o <wifi_nvs_cfg_init>: addi a7,a7,4
-libnet80211.a:ieee80211.o <wifi_mode_set>: lw a5,196(a5)
-libnet80211.a:ieee80211.o <wifi_mode_set>: lw a5,196(a5)
-libnet80211.a:ieee80211.o <wifi_mode_set>: lw a5,192(a5)
+## flash: romslots.py flash over every member of the pinned archives (events only)
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x4c	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x72	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x74	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x76	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x78	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x7a	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x7c	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x7e	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	rw_le_pq_get_payload	0x80	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	ble_get_payload	0x4c	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	ble_get_payload	0x8e	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	ble_get_payload	0x90	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	ble_get_payload	0x92	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	ble_get_payload	0x94	UNKNOWN-SP	
+libbttestmode.a:bt_rw_le_pq.o	ble_get_payload	0x96	UNKNOWN-SP	
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x10	SEED	P
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x20	TABLE-WRITE	132
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x2a	TABLE-WRITE	192
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x34	TABLE-WRITE	196
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x3e	TABLE-WRITE	200
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x48	TABLE-WRITE	204
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x52	TABLE-WRITE	208
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x5e	TABLE-WRITE	212
+libnet80211.a:ieee80211_api.o	net80211_softap_funcs_init	0x68	TABLE-WRITE	184
+libnet80211.a:ieee80211_api.o	net80211_funcs_init	0x3e	WRITE-GLOBAL	sw
+libnet80211.a:ieee80211_api.o	net80211_funcs_deinit	0x8	SEED	P
+libnet80211.a:ieee80211_api.o	net80211_funcs_deinit	0x1c	ESCAPE-ARG-a0	P
+libnet80211.a:ieee80211_api.o	net80211_funcs_deinit	0x1e	WRITE-GLOBAL	sw
+libnet80211.a:ieee80211_api.o	esp_wifi_get_config	0x36	SEED	P
+libnet80211.a:ieee80211_api.o	esp_wifi_get_config	0x3a	SLOT-READ	212
+libnet80211.a:ieee80211_api.o	esp_wifi_get_config	0x4a	TAIL-THROUGH	S212
+libnet80211.a:ieee80211_api.o	esp_wifi_get_config	0x4a	ESCAPE-ARG-a5	S212
+libnet80211.a:ieee80211_hostap.o	ieee80211_hostapd_beacon_txcb	0xd4	SEED	P
+libnet80211.a:ieee80211_hostap.o	ieee80211_hostapd_beacon_txcb	0xd8	SLOT-READ	200
+libnet80211.a:ieee80211_hostap.o	ieee80211_hostapd_beacon_txcb	0xde	CALL-THROUGH	S200
+libnet80211.a:ieee80211_hostap.o	ieee80211_hostapd_beacon_txcb	0xde	ESCAPE-ARG-a5	S200
+libnet80211.a:ieee80211_hostap.o	ap_rx_cb	0x4	SEED	P
+libnet80211.a:ieee80211_hostap.o	ap_rx_cb	0x10	SLOT-READ	132
+libnet80211.a:ieee80211_hostap.o	ap_rx_cb	0x1e	TAIL-THROUGH	S132
+libnet80211.a:ieee80211_hostap.o	ap_rx_cb	0x1e	ESCAPE-ARG-a6	S132
+libnet80211.a:ieee80211_ht.o	ampdu_dispatch	0x5c	SEED	P
+libnet80211.a:ieee80211_ht.o	ampdu_dispatch	0x64	SLOT-READ	132
+libnet80211.a:ieee80211_ht.o	ampdu_dispatch	0x68	TAIL-THROUGH	S132
+libnet80211.a:ieee80211_ht.o	ampdu_dispatch	0x68	ESCAPE-ARG-a5	S132
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_start	0xa6	SEED	P
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_start	0xaa	SLOT-READ	200
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_start	0xc8	ESCAPE-ARG-a5	S200
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_start	0xb0	CALL-THROUGH	S200
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_start	0xb0	ESCAPE-ARG-a5	S200
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_stop	0x12a	SEED	P
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_stop	0x12e	SLOT-READ	204
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_stop	0x14e	ESCAPE-ARG-a5	S204
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_stop	0x134	CALL-THROUGH	S204
+libnet80211.a:ieee80211_ioctl.o	_do_wifi_stop	0x134	ESCAPE-ARG-a5	S204
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0xa64	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0xa68	SLOT-READ	200
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0xa88	TAIL-THROUGH	S200
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0xa88	ESCAPE-ARG-a5	S200
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x43e	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x442	SLOT-READ	200
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x44a	CALL-THROUGH	S200
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x44a	ESCAPE-ARG-a5	S200
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x412	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x416	SLOT-READ	204
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x41e	CALL-THROUGH	S204
+libnet80211.a:ieee80211_ioctl.o	wifi_softap_set_config	0x41e	ESCAPE-ARG-a5	S204
+libnet80211.a:ieee80211_ioctl.o	wifi_stop_process	0x60	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_stop_process	0x64	SLOT-READ	196
+libnet80211.a:ieee80211_ioctl.o	wifi_stop_process	0x70	ESCAPE-ARG-a5	S196
+libnet80211.a:ieee80211_ioctl.o	wifi_stop_process	0x6a	CALL-THROUGH	S196
+libnet80211.a:ieee80211_ioctl.o	wifi_stop_process	0x6a	ESCAPE-ARG-a5	S196
+libnet80211.a:ieee80211_ioctl.o	wifi_set_config_process	0x570	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_set_config_process	0x574	SLOT-READ	208
+libnet80211.a:ieee80211_ioctl.o	wifi_set_config_process	0x58c	CALL-THROUGH	S208
+libnet80211.a:ieee80211_ioctl.o	wifi_set_config_process	0x58c	ESCAPE-ARG-a5	S208
+libnet80211.a:ieee80211_ioctl.o	wifi_restart_process	0x30	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_restart_process	0x34	SLOT-READ	204
+libnet80211.a:ieee80211_ioctl.o	wifi_restart_process	0x3a	CALL-THROUGH	S204
+libnet80211.a:ieee80211_ioctl.o	wifi_restart_process	0x3a	ESCAPE-ARG-a5	S204
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x192	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x196	SLOT-READ	200
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x1a8	TAIL-THROUGH	S200
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x1a8	ESCAPE-ARG-a5	S200
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x11c	SEED	P
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x120	SLOT-READ	204
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x126	CALL-THROUGH	S204
+libnet80211.a:ieee80211_ioctl.o	wifi_disable_pmf_config_process	0x126	ESCAPE-ARG-a5	S204
+libnet80211.a:ieee80211_nvs.o	wifi_nvs_cfg_init	0xaa	SEED	P
+libnet80211.a:ieee80211_nvs.o	wifi_nvs_cfg_init	0xae	SLOT-READ	132
+libnet80211.a:ieee80211.o	wifi_mode_set	0xc2	SEED	P
+libnet80211.a:ieee80211.o	wifi_mode_set	0xca	SLOT-READ	192
+libnet80211.a:ieee80211.o	wifi_mode_set	0xd0	CALL-THROUGH	S192
+libnet80211.a:ieee80211.o	wifi_mode_set	0xd0	ESCAPE-ARG-a5	S192
+libnet80211.a:ieee80211.o	wifi_mode_set	0x28	SEED	P
+libnet80211.a:ieee80211.o	wifi_mode_set	0x30	SLOT-READ	196
+libnet80211.a:ieee80211.o	wifi_mode_set	0x36	CALL-THROUGH	S196
+libnet80211.a:ieee80211.o	wifi_mode_set	0x36	ESCAPE-ARG-a5	S196
+libnet80211.a:ieee80211.o	wifi_mode_set	0xae	SEED	P
+libnet80211.a:ieee80211.o	wifi_mode_set	0xb4	SLOT-READ	196
+libnet80211.a:ieee80211.o	wifi_mode_set	0xba	CALL-THROUGH	S196
+libnet80211.a:ieee80211.o	wifi_mode_set	0xba	ESCAPE-ARG-a5	S196
+libpp.a:pp.o	ppCalTkipMic	0x40	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xc8	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xca	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xcc	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xce	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xd0	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xd2	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xd4	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xd6	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xd8	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xda	UNKNOWN-SP	
+libpp.a:pp.o	ppCalTkipMic	0xdc	UNKNOWN-SP	
