@@ -12,7 +12,7 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 mkdir -p "$D/a" "$D/b"
 riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/a/esf_buf.o" c_eb.S || exit 1
 riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/b/esf_buf.o" c_esc.S || exit 1
-run() { python3 ../ptsto.py --alloc 'ebd=360:*@esf_buf_alloc_dynamic' --layout 'ebd=eb@0,lld@48,txd@60,buf@96' \
+run() { python3 ../ptsto.py ${KEEP:-} --alloc 'ebd=360:*@esf_buf_alloc_dynamic' --layout 'ebd=eb@0,lld@48,txd@60,buf@96' \
     --static-obj 'eb5=esf_buf.o:eb_space:48' --static-obj 'txd5=esf_buf.o:eb_txdesc_space:36' --field "$2" "$D/$1/esf_buf.o" 2>/dev/null \
     | awk -F'\t' '/^WRITE/{print $3}' | sort -u | xargs; }
 fail=0
@@ -24,4 +24,8 @@ check a ebd:100:4 'c_interior+0x4c'
 check a eb5:4:4   'c_static+0x70'
 check a eb5:40:4  'c_static+0x7e'
 check b ebd:4:4   'c_escape+0x32'
+check b ebd:100:4 'c_escape+0x32'
+# A-EXT (--esc-keep-offsets): the escaped eb comes back at offset 0, so the store is +4 only
+KEEP=--esc-keep-offsets check b ebd:4:4   'c_escape+0x32'
+KEEP=--esc-keep-offsets check b ebd:100:4 ''
 exit $fail

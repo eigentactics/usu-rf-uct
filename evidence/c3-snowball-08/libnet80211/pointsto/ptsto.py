@@ -209,6 +209,7 @@ def main():
     ap.add_argument('--static-obj', action='append', default=[], help='TYPE=MEMBER_SUFFIX:SYM:STRIDE: a static array of objects')
     ap.add_argument('--rom-elf', default=None, help='eb lane: analyse the mask-ROM bodies retail binds (with --rom-bound)')
     ap.add_argument('--rom-bound', default=None, help='file: names the retail link binds to ROM')
+    ap.add_argument('--esc-keep-offsets', action='store_true', help='eb lane, assumption A-EXT: code outside the model copies pointers into --layout/--static-obj objects but does not offset them')
     ap.add_argument('--writes-out', default=None, help='eb lane: every recorded write and the escape set, as JSON')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
@@ -326,7 +327,8 @@ def main():
         t = set()
         for x in tracked(v):
             b = base_of(x[1])
-            if b in LAYOUT: t |= {('T', b + '.' + n, None) for o, n in LAYOUT[b]}
+            if A.esc_keep_offsets and (b in LAYOUT or b in STRIDE): t.add(x)
+            elif b in LAYOUT: t |= {('T', b + '.' + n, None) for o, n in LAYOUT[b]}
             else: t.add(('T', x[1], None))
         if t: ESCSITES[why].add(CURLOC[0])
         if t and DEBUG == 'esc' and len(ESCSITES[why]) == 1: print('ESC-FIRST', why, CURLOC[0], file=sys.stderr)
@@ -335,7 +337,7 @@ def main():
         if t: ESCAPES[why].update(t)
         # closure (eb lane): code outside the model that holds an escaped object can load its fields
         for y in new:
-            esc_add(fm_union(y[1]), 'field-of-escaped')
+            esc_add(fm_union(y[1]) if (y[2] is None or base_of(y[1]) not in LAYOUT) else fm_union(subof(y[1], y[2])), 'field-of-escaped')
     def unk(x):
         if x[0] == 'T' and x[1] in LAYOUT: return ('T', subof(x[1], x[2]), None) if x[2] is not None else ('T', x[1], None)
         return (x[0], x[1], None)

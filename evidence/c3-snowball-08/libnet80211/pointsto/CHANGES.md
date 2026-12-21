@@ -22,6 +22,8 @@ New options (nothing changes when they are absent):
 - `--rom-elf ELF --rom-bound NAMES`: analyse the mask-ROM bodies of the names the retail link binds to
   ROM, closed under direct calls, instead of their archive copies (`load_rom`; relocations are
   synthesised from jal targets and lui+use pairs named by the ROM linker scripts).
+- `--esc-keep-offsets` (assumption A-EXT in eb/README.md): an escaped atom of a --layout or
+  --static-obj type keeps its offset instead of becoming "any offset".
 - `--writes-out FILE`: every recorded write and ESC as JSON (`eb/ebq.py` queries it).
 
 Changes in shared code paths (they affect every lane; review them):
