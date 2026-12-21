@@ -6263,10 +6263,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mesh_ps_control_set_sleep": {0x24, 0x44, 0x5a, 0x6e},  # libmesh: 4 reached only by out-of-domain cases (mesh_cases/excluded.json)
         "ieee80211_phy_init": {0x1a},  # libnet80211: (a) assert/hang exit 0x1a
         "ieee80211_setup_phy_mode": {0xa, 0x12},  # NULL node/vap assert-hang paths
-        "ieee80211_setup_basic_htrates": {0x0},  # NULL node assert-hang path
-        # NULL node/vap assert-hang paths; 0xbc is one-way because the cleared
-        # 127-entry set can first become full only while accepting MCS 126,
-        # after which the bounded loop has no next iteration to test it.
+        "ieee80211_setup_basic_htrates": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        # NULL node/vap assert-hang paths; 0xbc (count == 127) is one-way: one call clears the count and
+        # accepts at most 77 indices (0..76), so only a concurrent writer of the node's count could reach it.
+        # 0xe reviewed infeasible (infeasible-review-52); 0x16 and 0xbc are heap-field re-reads (analysis debt,
+        # evidence/c3-snowball-08/libnet80211/strength-ht/README.md).
         "ieee80211_setup_htrates": {0xe, 0x16, 0xbc},
         "ieee80211_setup_ratetable": {0x52},  # NULL VAP assert-hang: infeasible (review 53, tools/infeasible_sites.json)
         "chm_set_home_channel": {0x12},  # libnet80211: (a) assert/hang exit 0x12
@@ -6325,8 +6326,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x618, 0x820: infeasible (review 53, tools/infeasible_sites.json): the stack word is 5 or 13 at .L624; 0x716
         #   guarantees s2 > 1 whenever s5 != 0
         "scan_profile_check": {0x618, 0x820},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        "ieee80211_add_htcap": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        "ieee80211_add_htinfo": {0x0},  # libnet80211: (a) assert/hang exit 0x0
+        "ieee80211_add_htcap": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ieee80211_add_htinfo": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ampdu_dispatch": {0x0, 0x6},  # libnet80211: (a) assert/hang exit 0x0, 0x6
         "ampdu_dispatch_as_many_as_possible": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
         "ampdu_dispatch_all": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
@@ -6414,17 +6415,17 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_beacon_alloc": {0x22, 0x2a, 0x1c4},  # libnet80211: (a) assert/hang exit 0x22, 0x2a, 0x1c4
         "ht_recv_action_ba_delba": {0xa},  # libnet80211: (a) assert/hang exit 0xa
         "ampdu_alloc_rx_ba_index": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        "ieee80211_ht_deattach": {0x4},  # libnet80211: (a) assert/hang exit 0x4
+        "ieee80211_ht_deattach": {0x4},  # libnet80211: 0x4 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ieee80211_ampdu_start_age_timer": {0x18},  # libnet80211: (a) assert/hang exit 0x18
         "ieee80211_recv_bar": {0x0, 0x2},  # libnet80211: (a) assert/hang exit 0x0, 0x2
-        "ieee80211_ht_node_init": {0x8},  # libnet80211: (a) assert/hang exit 0x8
-        "ieee80211_add_htinfo_vendor": {0x0},  # libnet80211: (a) assert/hang exit 0x0
-        "ht_send_action_ba_delba": {0xc},  # libnet80211: (a) assert/hang exit 0xc
-        "ieee80211_add_htcap_body": {0xa, 0x10},  # libnet80211: (a) assert/hang exit 0xa, 0x10
+        "ieee80211_ht_node_init": {0x8},  # libnet80211: 0x8 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ieee80211_add_htinfo_vendor": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ht_send_action_ba_delba": {0xc},  # libnet80211: 0xc assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
+        "ieee80211_add_htcap_body": {0xa, 0x10},  # libnet80211: (a) assert/hang exit 0xa (reviewed infeasible, infeasible-review-52), 0x10 (heap-field re-read: analysis debt)
         # 0x4c: assert hang (wifi_log, then j .)
         # 0x172: infeasible: vap+324 is set to 0x84080000 or 0x04080000 at 0x8c (bit 19 set) and later only ORed or
         #   masked with 0xf6ffffff
-        "ieee80211_ht_attach": {0x4c, 0x172},  # libnet80211: (a) assert/hang exit 0x4c; 1 one-way, not reached by fixture cases (no case_search.py config)
+        "ieee80211_ht_attach": {0x4c, 0x172},  # libnet80211: (a) assert/hang exit 0x4c (reviewed infeasible, infeasible-review-52); 0x172 one-way (heap-field re-read: analysis debt)
         "ampdu_rx_start": {0x24},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         "ht_recv_action_ba_addba_request": {0x22},  # libnet80211: (a) assert/hang exit 0x22
         "ieee80211_ampdu_request": {0x16},  # libnet80211: (a) assert/hang exit 0x16
@@ -6441,8 +6442,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "sta_input": {0x5c, 0x49c},  # libnet80211: (a) assert/hang exit 0x5c; 1 one-way, not reached by fixture cases (no case_search.py config)
         "sta_recv_assoc": {0x22, 0x2a},  # libnet80211: (a) assert/hang exit 0x22, 0x2a
         "ieee80211_ht_updateparams": {0x1a, 0x22},  # libnet80211: (a) assert/hang exit 0x1a, 0x22
-        "ieee80211_add_htinfo_body": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
-        "ht_send_action_ba_addba": {0xc},  # libnet80211: (a) assert/hang exit 0xc
+        "ieee80211_add_htinfo_body": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa (reviewed infeasible, infeasible-review-52), 0x12 (heap-field re-read: analysis debt)
+        "ht_send_action_ba_addba": {0xc},  # libnet80211: 0xc assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ieee80211_assoc_req_construct": {0x24, 0x2c, 0x4fe},  # libnet80211: (a) assert/hang exit 0x24, 0x2c, 0x4fe
         "ieee80211_assoc_resp_construct": {0x12, 0x18, 0x35a},  # libnet80211: (a) assert/hang exit 0x12, 0x18, 0x35a
         # 0x118: infeasible: re-read of vap+312, which 0x40 found zero on the only paths into .L684; only

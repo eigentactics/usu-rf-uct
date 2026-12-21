@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# infeasible-review-52: approved one-way sites (libnet80211.a ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290)
+ieee80211_setup_basic_htrates 0x0
+ieee80211_add_htcap 0x0
+ieee80211_add_htinfo 0x0
+ieee80211_add_htinfo_vendor 0x0
+ieee80211_ht_deattach 0x4
+ieee80211_ht_node_init 0x8
+ieee80211_setup_htrates 0xe
+ieee80211_ht_attach 0x4c
+ieee80211_add_htcap_body 0xa
+ieee80211_add_htinfo_body 0xa
+ht_send_action_ba_addba 0xc
+ht_send_action_ba_delba 0xc
