@@ -647,7 +647,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "cnx_obss_scan_done_cb":
-        vap, bss, eb = arena + 0x1800, arena + 0x1a00, arena + 0x1e00
+        # Value audit (hook-audit2): the getmgtframe stub stores frm = arena+0x1e00; retail stores
+        # eb->desc->buf + 24 (the headroom this caller passes), so the returned eb's descriptor
+        # points 24 bytes below it.
+        vap, bss, eb, desc = arena + 0x1800, arena + 0x1a00, arena + 0x1d00, arena + 0x1d80
         for can, b736, b740, mret in (
             (0, 0, 0, 0), (1, 0, 0, 0), (1, 0, 1, 0),
             (1, 0x15, 0, 0), (1, 0x15, 1, eb), (1, 0x80000000, 0, eb),
@@ -655,6 +658,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             yield case((), [
                 *base, (ic + 16, pack("<I", vap)), (vap + 228, pack("<I", bss)),
                 (bss + 736, pack("<II", b736, b740)),
+                (eb + 4, pack("<I", desc)), (desc + 4, pack("<I", arena + 0x1e00 - 24)),
                 (w28.RET_MAP["cnx_can_do_obss_scan"], pack("<I", can)),
                 (w28.RET_MAP["ieee80211_getmgtframe"], pack("<I", mret)),
             ])

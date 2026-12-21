@@ -379,7 +379,8 @@ def observe(machine, name, arena, cpu, rv):
             if a1 >= 0x1000:
                 cpu.mem_write(a1, b"\x01")
             if a2 >= 0x1000:
-                cpu.mem_write(a2, b"\x02")
+                # bool *spp_req (value audit: a bool is 0 or 1; 0 keeps cap and req distinguishable)
+                cpu.mem_write(a2, b"\x00")
         # a1/a2 are set at every retail call; record them, a stack slot as "SP" (arity sweep, verifier-audit-02/arity).
         machine.band_calls.append((name, a0, ("SP" if 0x700000 <= a1 <= 0x900000 else a1), ("SP" if 0x700000 <= a2 <= 0x900000 else a2)))
     elif name == "ieee80211_phy_mode_show":

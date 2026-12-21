@@ -926,7 +926,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0, 0, arena + 0x1200, 0), (1, 0xffffffff, arena + 0x1200, 0),
             (1, 0, 0, 0), (1, 0, arena + 0x1200, 0), (1, 0, arena + 0x1200, 0x102),
         ):
-            yield case((cc, 1), [*base, (cc, b"US\x00"),
+            # Value audit (hook-audit2): the country-info hook is the retail table model, so the
+            # lookup-failure case uses a code the table lacks.
+            yield case((cc, 1), [*base, (cc, b"ZZ\x00" if rc == 0xffffffff else b"US\x00"),
                                  (w29.TRACE_CONTROL, bytes([0])),
                                  (w29.RET_MAP["wifi_init_completed"], pack("<I", init)),
                                  (w29.RET_MAP["ieee80211_regdomain_get_country_info"], pack("<I", rc)),
