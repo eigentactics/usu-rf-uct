@@ -17,6 +17,9 @@ ENCAP_HDR_MAGIC = 0x48445231
 # 0x3fb0 is free: verify.py's PROVIDEs use 0x3f20..0x3f60 (wep/tkip/ccmp/gcmp/sms4), 0x3f80 and 0x3f90,
 # no family tag or case writes 0x3fa0..0x3fbf, and 0x3fc0 is wave50's string slot (review 54).
 AMSDU_MODEL_TAG = 0x3fb0
+# Arena offset of the osi_pti_cb no-write opt-in word (ieee80211_set_tx_pti; hook audit). Same free range.
+PTI_NO_WRITE_TAG = 0x3fb4
+PTI_NO_WRITE_MAGIC = 0x30495450
 AMSDU_MODEL_MAGIC = 0x414D5344
 AUTH_LEN_UNSET = 0x5EED0001  # wpa_cb_3 slot value: auth_construct's wpa_cb_2 stub leaves *len alone
 RET_MAP = {
@@ -626,7 +629,11 @@ def observe(machine, name, arena, cpu, rv):
         cpu.mem_write(RET_MAP["ieee80211_get_cipher_mic_len"], val.to_bytes(4, "little"))
         machine.band_calls.append((name, a0))
     elif name == "osi_pti_cb":
-        if a1 >= 0x1000:
+        # PTI_NO_WRITE (opt-in, hook audit): model ESP-IDF's coex_pti_get_wrapper in the default
+        # sdkconfig (no CONFIG_SW_COEXIST_ENABLE / CONFIG_EXTERNAL_COEX_ENABLE): it returns 0 and does
+        # not write *pti. Without the tag the hook stores a pti, as coex_pti_get does with coexistence on.
+        no_write = int.from_bytes(cpu.mem_read(arena + PTI_NO_WRITE_TAG, 4), "little") == PTI_NO_WRITE_MAGIC
+        if a1 >= 0x1000 and not no_write:
             cpu.mem_write(a1, bytes([(a0 * 3 + 7) & 0xff]))
         machine.band_calls.append((name, a0))
     elif name in ("osi_lock_cb", "osi_unlock_cb", "netstack_free_cb", "ic_ebuf_recycle_tx",

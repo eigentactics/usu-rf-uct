@@ -103,8 +103,18 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         return
     if name == "ieee80211_set_tx_pti":
         eb, desc = arena + 0x1000, arena + 0x1100
+        # Hook audit (evidence/c3-snowball-08/libnet80211/hook-audit/README.md): in the default sdkconfig
+        # coexistence is off and ESP-IDF's coex_pti_get_wrapper never writes *pti, so the pti the
+        # body stored at sp+15 stays 0. The cases where the hook writes a pti are beyond domain; the
+        # PTI_NO_WRITE cases are the in-domain ones.
+        import domain_label
         for a1 in (0, 5, 12):
-            yield case((eb, a1), [*osi_base, (eb + 44, pack("<I", desc))])
+            item = case((eb, a1), [*osi_base, (eb + 44, pack("<I", desc))])
+            yield (item[0], domain_label.label(item[1], "osi_pti_cb writes *pti; with coexistence off (default "
+                   "sdkconfig) coex_pti_get_wrapper returns without writing it (hook-audit README)"))
+        for a1 in (0, 5, 12):
+            yield case((eb, a1), [*osi_base, (eb + 44, pack("<I", desc)), (desc + 32, b"\x5a\x5a\x5a\x5a"),
+                                  (arena + w27.PTI_NO_WRITE_TAG, pack("<I", w27.PTI_NO_WRITE_MAGIC))])
         return
     if name == "ieee80211_output_init":
         yield case((), [(arena + 0x3614, pack("<II", 0xdeadbeef, 0x12345678)), (arena + 0x3600, pack("<I", 0))])

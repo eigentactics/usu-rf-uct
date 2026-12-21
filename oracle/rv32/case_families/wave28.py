@@ -999,8 +999,15 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield mk_dh(mesh=1, has_rc=1, pw=b"p\x00", auth=3)
         yield mk_dh(has_rc=1, v320=3, has_wpa=1, w8=0,
                     rc671=0x11, rc672=0x22, rc894=1, rc895=0)
-        yield mk_dh(has_rc=0, v320=3, cb_state=0)
-        yield mk_dh(has_rc=0, v320=3, cb_state=2)
+        # Hook audit (evidence/c3-snowball-08/libnet80211/hook-audit/README.md): wpa_cb_16 (ESP-IDF's
+        # wpa_sta_disconnected_cb) is modelled as storing vap+320 between the body's store at +0xd2 and its
+        # re-read at +0x192. No retail writer of vap+320 inside that callback is shown. Beyond domain until one is.
+        import domain_label
+        why = ("wpa_cb_16 hook stores vap+320 between the store at +0xd2 and the re-read at +0x192; no retail "
+               "writer in that window is shown (hook-audit README)")
+        for state in (0, 2):
+            item = mk_dh(has_rc=0, v320=3, cb_state=state)
+            yield (item[0], domain_label.label(item[1], why))
         return
     if name == "cnx_sta_connect_cmd":
         vap, rc = arena + 0x1800, arena + 0x1a00
