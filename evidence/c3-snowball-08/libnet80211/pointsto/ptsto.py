@@ -53,6 +53,13 @@ ZERO = {'memset', 'bzero'}
 INS = re.compile(r'^\s*([0-9a-f]+):\t[0-9a-f ]+?\s*\t(\S+)\s*(.*)$')
 REL = re.compile(r'^\s+([0-9a-f]+): (R_RISCV_\S+)\s+(\S+)')
 X = 'X'
+NUL = ('N',)   # the NULL an allocation site returns on failure (removed on the non-NULL edge of beqz/bnez)
+# externals that neither keep nor store their arguments (libc compare/length, libgcc arithmetic)
+NOESC = {'memcmp', 'strcmp', 'strncmp', 'strlen', 'strnlen', '__bswapsi2', '__bswapdi2', '__divdi3', '__moddi3',
+         '__udivdi3', '__umoddi3', '__muldi3', '__ashldi3', '__lshrdi3', '__ashrdi3', '__clzsi2', '__ctzsi2',
+         '__popcountsi2', '__divsi3', '__udivsi3', '__modsi3', '__umodsi3', '__mulsi3'}
+# externals that write characters (no pointers) through a0: recorded as block writes, nothing escapes
+CHARW = {'strcpy', 'strncpy', 'strlcpy', 'strcat', 'strncat'}
 import os
 DEBUG = os.environ.get('PTSTO_DEBUG')
 
@@ -259,6 +266,8 @@ def main():
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
+            elif x == NUL:
+                out.add(X)
             elif isinstance(x, tuple) and x[0] == 'G':
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); out.add(X)
@@ -362,7 +371,11 @@ def main():
                                 for off in list(FM[x[1]].keys()) or [0]: setFM(x[1], off, frozenset(content))
                                 setFM(x[1], 0, frozenset(content)); smear('T', x[1], content)
                             elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if x[2] is not None else 0, frozenset(content)); smear('G', x[1], content)
+                            elif x == NUL: pass
                             else: esc_add(frozenset(content), 'copy-to-untracked')
+                    elif ext_name in NOESC: pass
+                    elif ext_name in CHARW:
+                        record_write(f, a, 'CHARW:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     elif ext_name in ZERO:
                         record_write(f, a, 'ZERO:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     else:
@@ -390,11 +403,12 @@ def main():
                     # only the slot's declared arguments are passed (variadic or unknown slot: all eight)
                     n = max((8 if (sl not in OSI or OSI[sl][2]) else OSI[sl][1]) for sl in fslots)
                     for r in ARGS[:n]:
+                        if all(OSI.get(sl, [''])[0] == '_free' for sl in fslots): break   # free keeps nothing
                         esc_add(v(r), 'osi-slot:%s' % ','.join(map(str, fslots)))
                         if any(isinstance(x, tuple) and x[0] == 'S' for x in v(r)):
                             escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     for r in CALLER: R[r] = frozenset({X})
-                    R['a0'] = frozenset({('T', t, 0) for t in born} | {X}); R['a1'] = frozenset({X})
+                    R['a0'] = frozenset({('T', t, 0) for t in born} | ({NUL} if born else {X})); R['a1'] = frozenset({X})
                     succ = [nxt[a]]
                 elif mn in ('jalr', 'jr') and prevcall:
                     name = symadd(prevcall[0])[0]; g = resolve(f.mem, name)
@@ -432,7 +446,7 @@ def main():
                         s_, k = canon(*symadd(lo[0])); base = frozenset({('G', s_, k)})
                     if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
-                    val = frozenset(x for x in val if isptr(x)) | ({X} if any(not isptr(x) for x in val) else set())
+                    val = frozenset(x for x in val if isptr(x) or x == NUL) | ({X} if any(not isptr(x) and x != NUL for x in val) else set())
                     record_write(f, a, mn, base, off, STORES[mn], val, mn + ' ' + ','.join(o))
                     for x in base:
                         if isinstance(x, tuple) and x[0] == 'T':
@@ -450,6 +464,7 @@ def main():
                                 M[x[1] + off] = val
                                 if escst: esc_add(val, 'spill-to-escaped-stack')
                             elif mn == 'sw': esc_add(val, 'stack-unknown-slot')
+                        elif x == NUL: pass   # NULL + off: no tracked object and no RAM there
                         else:
                             if tracked(val): WILD.add((f.mem, f.name, a, 'tracked-through-X', mn)); esc_add(val, 'store-through-untracked')
                     succ = [nxt[a]]
@@ -487,10 +502,14 @@ def main():
                         ptr = {x for x in srcs if isptr(x)}
                         setr(o[0], (unknown_off(frozenset(ptr)) | {X}) if ptr else {X})
                     succ = [nxt[a]]
-            ns = (R, M, escst)
+            ns = (R, M, escst); nsnn = None
+            if mn in ('beqz', 'bnez') and NUL in R.get(o[0], ()):
+                R2 = dict(R); R2[o[0]] = R[o[0]] - {NUL}; nsnn = (R2, M, escst)
             for t in succ:
                 if t is None or t not in f.ins: continue
-                old = IN.get(t); new = ns if old is None else jn(old, ns)
+                st_ = ns
+                if nsnn is not None and ((mn == 'beqz' and t == nxt[a] and t != int(o[-1], 16)) or (mn == 'bnez' and t == int(o[-1], 16) and t != nxt[a])): st_ = nsnn
+                old = IN.get(t); new = st_ if old is None else jn(old, st_)
                 if old is None or new is not old:
                     IN[t] = new
                     if t not in inq: heapq.heappush(work, t); inq.add(t)
