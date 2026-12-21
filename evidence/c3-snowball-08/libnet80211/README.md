@@ -752,8 +752,10 @@ named offsets from any base register, and relocations with a g_ic addend.
   `sta_michael_mic_failure` need crafted frames. The coordinator did not approve frame injection from
   the rig (2026-12-20).
 
-**Still a candidate:** `cnx_sta_connect_led_timer_cb`. It is armed only when a g_ic byte equals 1. The
-writer census for that byte does not close, and the detail is held (private); see coordinator.
+**Still a candidate (analysis debt):** `cnx_sta_connect_led_timer_cb`. It is armed only when the byte at
+g_ic+536 equals 1. No explicit store writes that byte. The bulk-copy census (strength-out's `copies.py`)
+leaves many copy destinations symbolically unresolved (pointer loads and arguments), and the desk did no
+escape analysis of g_ic's address, so the writer census does not close yet.
 
 **Runtime config gates are not dispositions** (coordinator 2026-12-20, under the 12-18 ruling). A gate that is
 only a `wifi_init_config_t` field, such as a `feature_caps` bit, is in domain. The BSS max idle bodies and
