@@ -110,7 +110,11 @@ static void mesh_up(void)
 #ifdef C3_PEER_MESH_ROOT
     ESP_ERROR_CHECK(esp_mesh_set_type(MESH_ROOT));  // scenario b: the peer is the fixed root
 #endif
+#ifdef C3_PEER_MESH_SELF
+    ESP_ERROR_CHECK(esp_mesh_allow_root_conflicts(true));  // scenario x: self-organised, elected root
+#else
     ESP_ERROR_CHECK(esp_mesh_fix_root(true));
+#endif
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(2));
 #ifdef C3_PEER_MESH_PS
     ESP_ERROR_CHECK(esp_mesh_enable_ps());  // scenario c: mesh power save on both nodes
@@ -217,6 +221,13 @@ static void mesh_main(void)
             } else {
                 printf("PEER mesh switch %d refused root=%d\n", ch, esp_mesh_is_root());
             }
+            continue;
+        }
+        if (strcmp((char *)buffer, "c3m waive") == 0) {
+            // Scenario x (F1 redesign, coordinator-approved 2026-12-20): the elected root hands over its role.
+            mesh_vote_t vote = {.percentage = 0.9f, .is_rc_specified = false, .config = {.attempts = 15}};
+            printf("PEER mesh waive root=%d err=0x%x\n", esp_mesh_is_root(),
+                   esp_mesh_is_root() ? (unsigned)esp_mesh_waive_root(&vote, MESH_VOTE_REASON_ROOT_INITIATED) : 0u);
             continue;
         }
         if (strncmp((char *)buffer, "c3m duty", 8) == 0) {

@@ -2383,6 +2383,70 @@ static esp_err_t mesh_scenario_u(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_X
+// Scenario x (round F1 redesign, coordinator-approved 2026-12-20): two self-organised nodes, no fixed root,
+// root conflicts allowed. The router is the rig's own hostapd WPA2 AP on channel 1 (SSID C3_MESH_SCEN_ROUTER,
+// passphrase C3_MESH_SCEN_PSK, per-round random), so the nodes elect a root by router RSSI. Then the root
+// hands its role over: this board waives if it is the root, or asks the peer root to ("c3m waive"). Finally,
+// as a non-root, it disconnects and reconnects to its known parent (esp_mesh_disconnect/esp_mesh_connect).
+// Channel 1 only; counts only.
+static void scen_x_events(const char *when)
+{
+    printf("CANDINFO scen-x %s root=%d layer=%d parent=%d child=%d total=%d events", when, esp_mesh_is_root(),
+           esp_mesh_get_layer(), scen_parent, scen_child, esp_mesh_get_total_node_num());
+    for (int i = 0; i < 48; i++) {
+        if (scen_event_count[i]) {
+            printf(" %d:%u", i, scen_event_count[i]);
+        }
+    }
+    printf("\n");
+}
+
+static bool scen_x_formed(void)
+{
+    return (esp_mesh_is_root() && scen_child) || (!esp_mesh_is_root() && scen_parent);
+}
+
+static esp_err_t mesh_scenario_x(void)
+{
+    printf("CAND scen-x self organized err=0x%x\n", (unsigned)esp_mesh_set_self_organized(true, true));
+    printf("CAND scen-x allow conflicts err=0x%x\n", (unsigned)esp_mesh_allow_root_conflicts(true));
+    bool formed = false;
+    for (int t = 0; t < 1800 && !formed; t++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+        formed = scen_x_formed();
+    }
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    printf("CAND scen-x formed=%d\n", formed);
+    scen_x_events("elected");
+    ESP_RETURN_ON_FALSE(formed, ESP_FAIL, "scen", "no two-node mesh");
+    if (esp_mesh_is_root()) {
+        mesh_vote_t vote = {.percentage = 0.9f, .is_rc_specified = false, .config = {.attempts = 15}};
+        printf("CAND scen-x waive (root) err=0x%x\n", (unsigned)esp_mesh_waive_root(&vote, MESH_VOTE_REASON_ROOT_INITIATED));
+    } else {
+        printf("CAND scen-x ask waive err=0x%x\n", (unsigned)scen_send_root("c3m waive"));
+    }
+    for (int t = 0; t < 600; t++) {  /* up to 60 s for the vote and the new topology */
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    scen_x_events("after waive");
+    for (int t = 0; t < 600 && !scen_x_formed(); t++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    if (!esp_mesh_is_root() && scen_parent) {
+        printf("CAND scen-x disconnect err=0x%x\n", (unsigned)esp_mesh_disconnect());
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        printf("CAND scen-x connect err=0x%x\n", (unsigned)esp_mesh_connect());
+        bool back = scen_wait(&scen_parent, true, 900);
+        printf("CANDINFO scen-x reconnected=%d\n", back);
+    } else {
+        printf("CANDINFO scen-x reconnect skipped root=%d parent=%d\n", esp_mesh_is_root(), scen_parent);
+    }
+    scen_x_events("end");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_W
 #include "esp_mesh_internal.h"
 // Scenario w (coordinator-approved 2026-12-20, "a + root channel switch"): this board is the fixed root
@@ -2559,10 +2623,12 @@ static esp_err_t mesh_scenario_body(void)
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");
-#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G) && !defined(C3_MESH_SCENARIO_U) && !defined(C3_MESH_SCENARIO_V)  // b, f, g, u, v: this board is the child of the peer's fixed root
+#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G) && !defined(C3_MESH_SCENARIO_U) && !defined(C3_MESH_SCENARIO_V) && !defined(C3_MESH_SCENARIO_X)  // b, f, g, u, v: this board is the child of the peer's fixed root; x: elected; this board is the child of the peer's fixed root
     SCEN_CHECK(esp_mesh_set_type(MESH_ROOT), "scen mesh root");
 #endif
+#ifndef C3_MESH_SCENARIO_X  // x: self-organised, no fixed root
     SCEN_CHECK(esp_mesh_fix_root(true), "scen mesh fix root");
+#endif
     SCEN_CHECK(esp_mesh_set_max_layer(2), "scen mesh max layer");
 #if defined(C3_MESH_SCENARIO_C) || defined(C3_MESH_SCENARIO_G) || defined(C3_MESH_SCENARIO_V)
     SCEN_CHECK(esp_mesh_enable_ps(), "scen mesh ps on");
@@ -2579,8 +2645,11 @@ static esp_err_t mesh_scenario_body(void)
 #else
     cfg.allow_channel_switch = false;
 #endif
-    cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent: no router is joined
+    cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent: no router is joined (x: the rig AP)
     memcpy(cfg.router.ssid, C3_MESH_SCEN_ROUTER, cfg.router.ssid_len);
+#ifdef C3_MESH_SCENARIO_X
+    memcpy(cfg.router.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+#endif
     SCEN_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK), "scen mesh ap authmode");
     cfg.mesh_ap.max_connection = 1;
     cfg.mesh_ap.nonmesh_max_connection = 0;
@@ -2614,6 +2683,8 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_v();
 #elif defined(C3_MESH_SCENARIO_W)
     status = mesh_scenario_w();
+#elif defined(C3_MESH_SCENARIO_X)
+    status = mesh_scenario_x();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);

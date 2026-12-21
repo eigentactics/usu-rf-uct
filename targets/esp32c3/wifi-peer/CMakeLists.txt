@@ -46,6 +46,7 @@ if(NOT C3_PEER_MESH_ID STREQUAL "" AND (NOT C3_PEER_MESH_ID MATCHES "^[0-9a-f][2
 endif()
 option(C3_PEER_MESH_PS "Mesh scenarios: mesh power save on the peer node (scenario c)" OFF)
 option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b)" OFF)
+option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the router is the rig AP (scenario x)" OFF)
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_wifi_peer)
