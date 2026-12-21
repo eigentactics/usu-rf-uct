@@ -890,3 +890,32 @@ its parent (`esp_mesh_disconnect`/`esp_mesh_connect`). Retail and source both pa
 - `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress`;
 - `esp_mesh_set_parent_candidate` and `wifi_mesh_parent_candidate_set_progress`;
 - `_cnx_start_connect_without_scan`.
+
+
+## Round apiy (2026-12-20): public-API variants, scenario y (board queue item 3)
+
+**Setup.** One C3 board and the rig's own NetworkManager AP, as in apip. The board runs, in order:
+1. a statistics dump (`WIFI_STATIS_RXTX`);
+2. country code US with 802.11d;
+3. default scan parameters;
+4. a scan for the AP's BSSID;
+5. vendor IEs in probe and association requests, with an active scan and a join;
+6. max-modem PS with listen interval 3;
+7. the LR bit on the STA, then ESP-NOW unicast to the AP's BSSID;
+8. APSTA with a beacon vendor IE, the LR bit on the SoftAP, and an encrypted ESP-NOW peer on the AP
+   interface (PMK and LMK from the per-round PSK);
+9. fast reconnect with BSSID and channel set, then the AP brought down before a last connect and
+   brought back.
+
+**Result.** Retail and source both passed. Joins use one retry, and some did not complete: retail
+joined 3 of 6, source 2 of 6. The BSSID-fixed fast connects did not join on either image. The source
+image ran the ESP-NOW unicast step; the retail image did not.
+
+**Promotions.** `promote` moved 6 bodies from candidate to whole:
+- `esp_wifi_vnd_lora_enable` and `ieee80211_add_ie_vendor_esp_head`;
+- `wl_is_ap_no_lr`;
+- `wifi_ap_pmf_enabled`, from `mt_set_lmk_impl`;
+- `scan_add_bssid`;
+- `dbg_hmac_rxtx_statis_dump`.
+
+README counts: libnet80211 whole 909 / candidate 313; total whole 2,823 / candidate 5,496.
