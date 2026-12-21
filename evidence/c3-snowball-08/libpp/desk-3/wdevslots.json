@@ -1,0 +1,51 @@
+{
+ "schema": "libpp-desk3-wdevslots/1",
+ "slots_written": 193,
+ "slots": {
+  "ppCalTkipMic": [
+   160
+  ],
+  "ppResortTxAMPDU": [
+   200
+  ],
+  "pp_timer_do_process": [
+   356
+  ],
+  "pm_on_beacon_rx": [
+   428
+  ],
+  "pm_pend_noise_check": [
+   584
+  ],
+  "pm_beacon_misc_process": [
+   644
+  ],
+  "pm_enable_sleep_delay_timer": [
+   684
+  ],
+  "pp_default_event_handler": [
+   716
+  ],
+  "pm_on_tsf_timer": [
+   740
+  ],
+  "pp_post": [
+   4
+  ],
+  "ppTxPkt": [
+   172
+  ],
+  "ppProcessTxQ": [
+   176
+  ],
+  "lmacTxFrame": [
+   128
+  ],
+  "ppReSendBar": [
+   284
+  ],
+  "ppMapWaitTxq": [
+   708
+  ]
+ }
+}
