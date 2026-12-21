@@ -55,8 +55,14 @@ The escapes are of two kinds:
    Getting ESC to exclude `node` would need tracked eb/descriptor types (claude/n80-pt-eb), external
    arities, and a model of the OS-adapter queue as a channel back to ppTask.
 
-The stage 3 run (NULL atom plus non-escaping externals) was still in pass 1 at handover. Its ESC
-also held both types after pass 1, so stage 3 alone does not remove the blocker.
+Stage 3 (the NULL atom plus non-escaping externals) does not remove the blocker. Its
+flash-only run (19 passes) still has ESC = {node, vap}, with 6,415 unknown-offset node+0 writers,
+4,893 WILD entries and node escapes under 119 reasons:
+- 65 named externals;
+- 49 OS-adapter slots;
+- the rest are store-through-untracked, stack and copy escapes.
+
+Its known-offset node+0 writers and its positive control are the same as run D's.
 
 ## Interior-pointer control (injected)
 
