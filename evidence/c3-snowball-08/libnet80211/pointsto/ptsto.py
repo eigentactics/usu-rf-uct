@@ -41,7 +41,7 @@ import argparse, collections, json, re, subprocess, sys
 
 OBJDUMP = 'riscv32-esp-elf-objdump'; READELF = 'riscv32-esp-elf-readelf'
 CAP = 48
-WIDEN = 8
+WIDEN = 4
 CALLER = ['ra', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 'a0', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7']
 ARGS = ['a0', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7']
 CBR = {'beq', 'bne', 'blt', 'bge', 'bltu', 'bgeu', 'beqz', 'bnez', 'blez', 'bgez', 'bltz', 'bgtz', 'bgt', 'ble', 'bgtu', 'bleu'}
@@ -81,13 +81,17 @@ def load_member(path, tag):
     fns = {}
     for sec, val, size, name, bind in fsyms:
         fns[(sec, val)] = Fn(tag, name, sec, val, val + size); fns[(sec, val)].bind = bind
+    bysec = collections.defaultdict(list)
+    for f in fns.values(): bysec[f.sec].append(f)
     cur_sec = None; cur = None; last = None
     for l in sh(OBJDUMP, '-dr', path).splitlines():
         if l.startswith('Disassembly of section '): cur_sec = l[len('Disassembly of section '):-1]; continue
         m = INS.match(l)
         if m and cur_sec:
             a = int(m[1], 16)
-            f = next((f for (s, v), f in fns.items() if s == cur_sec and f.lo <= a < f.hi), None) if (cur is None or not (cur.sec == cur_sec and cur.lo <= a < cur.hi)) else cur
+            if cur is None or not (cur.sec == cur_sec and cur.lo <= a < cur.hi):
+                f = next((g for g in bysec.get(cur_sec, ()) if g.lo <= a < g.hi), None)
+            else: f = cur
             cur = f
             if f is None: last = None; continue
             f.ins[a] = dict(a=a, mn=m[2], ops=ops_of(m[3]), rel=[]); last = f.ins[a]; continue
@@ -157,7 +161,11 @@ def main():
     def join(a, b):
         # widening: more than WIDEN distinct offsets of one (kind, object) collapse to an unknown offset,
         # so loops that step a pointer terminate
-        u = set(a | b)
+        if b <= a: return a
+        u = a | b
+        if len(u) <= WIDEN and not any(isinstance(x, tuple) and ((x[0] in 'TG' and x[2] is None) or (x[0] == 'S' and x[1] is None)) for x in u):
+            return u
+        u = set(u)
         groups = collections.Counter((x[0], x[1]) if x[0] in 'TG' else ('S',) for x in u if isinstance(x, tuple) and x[0] in 'TGS')
         for g, n in groups.items():
             if (g[0] == 'S' and ('S', None) in u) or (g[0] != 'S' and (g[0], g[1], None) in u):
@@ -172,7 +180,8 @@ def main():
         nv = join(RET[id(f)], val)
         if nv != RET[id(f)]: RET[id(f)] = nv; bump(('RET', id(f)))
     def esc_add(v, why):
-        t = tracked(v)
+        # an escaped object may be reached at any offset: ESC holds ('T', type, None) only
+        t = {('T', x[1], None) for x in tracked(v)}
         if t - ESC: ESC.update(t); bump(('ESC',))
         if t: ESCAPES[why].update(t)
     def shift(v, d):
@@ -230,14 +239,32 @@ def main():
         st0 = ({**{r: frozenset({X}) for r in CALLER + ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','gp','tp']}, **start, 'sp': frozenset({('S', 0)}), 'zero': frozenset({X})}, {}, False)
         IN = {addrs[0]: st0}; work = [addrs[0]]; inq = {addrs[0]}; labels = set(addrs)
         import heapq
+        EMPTY = frozenset(); XS = frozenset({X})
+        def jmap(d1, d2, dflt):
+            out = dict(d1); ch = False
+            for k, b in d2.items():
+                a_ = d1.get(k, dflt)
+                if a_ is b or b <= a_:
+                    if k not in d1: out[k] = a_; ch = True
+                    continue
+                nv = join(a_, b)
+                if k not in d1 or nv != a_: out[k] = nv; ch = True
+            for k in d1:
+                if k not in d2 and dflt is not EMPTY:
+                    nv = join(d1[k], dflt)
+                    if nv != d1[k]: out[k] = nv; ch = True
+            return out, ch
         def jn(s1, s2):
-            r = {k: join(s1[0].get(k, frozenset()), s2[0].get(k, frozenset())) for k in set(s1[0]) | set(s2[0])}
-            m = {k: join(s1[1].get(k, frozenset({X})), s2[1].get(k, frozenset({X}))) for k in set(s1[1]) | set(s2[1])}
-            return (r, m, s1[2] or s2[2])
+            r, c1 = jmap(s1[0], s2[0], EMPTY)
+            m, c2 = jmap(s1[1], s2[1], XS)
+            e = s1[2] or s2[2]
+            if not c1 and not c2 and e == s1[2]: return s1
+            return (r, m, e)
         rounds = 0
         while work:
             rounds += 1
             if rounds > 3000000: raise SystemExit('no convergence in %s' % f.name)
+            if DEBUG == 'slow' and rounds % 20000 == 0: print('SLOW', f.name, rounds, len(addrs), hex(a), {k: sorted(map(str, v_)) for k, v_ in list(st[0].items()) if len(v_) > 2}, {k: sorted(map(str, v_)) for k, v_ in st[1].items()}, file=sys.stderr)
             a = heapq.heappop(work); inq.discard(a); st = IN[a]; ins = f.ins[a]; R = dict(st[0]); M = dict(st[1]); escst = st[2]
             mn, o, rel = ins['mn'], ins['ops'], ins['rel']
             if DEBUG and f.name == DEBUG: print('DBG', f.name, hex(a), mn, o, {r: sorted(map(str, R[r])) for r in ('a0', 'a1', 'a5', 's0', 's1', 's5') if r in R}, file=sys.stderr)
@@ -393,7 +420,7 @@ def main():
             for t in succ:
                 if t is None or t not in f.ins: continue
                 old = IN.get(t); new = ns if old is None else jn(old, ns)
-                if old is None or new != old:
+                if old is None or new is not old:
                     IN[t] = new
                     if t not in inq: heapq.heappush(work, t); inq.add(t)
     it = 0
@@ -410,7 +437,7 @@ def main():
     for spec in A.field:
         t, off, size = spec.split(':'); off, size = int(off), int(size)
         print('## FIELD %s +%d..+%d' % (t, off, off + size - 1))
-        for w in sorted(WRITES):
+        for w in sorted(WRITES, key=str):
             mem, fn, a, kind, wt, wo, width, val, txt = w
             if wt != t: continue
             if wo is None or width is None or (wo < off + size and off < wo + width):
