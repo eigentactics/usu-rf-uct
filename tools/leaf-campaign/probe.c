@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2160,6 +2160,183 @@ static esp_err_t legacy_cipher_no(void)
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
     printf("CANDINFO %s connects=%u disconnects=%u\n", tag, scen_i_conn, scen_i_disc);
     printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_Y
+#include "esp_now.h"
+// Scenario y (coordinator-approved 2026-12-20, board queue item 3): more public-API variants with the rig's own
+// NetworkManager AP (as scenario p: channel 1, BSSID 02:43:33:50:52:01, per-round random C3_MESH_SCEN_ROUTER /
+// _PSK, TX capped at C3_MESH_SCEN_TX_DBM and read back). Steps: statistics dump; country code with 802.11d;
+// default scan parameters; a scan for the AP's BSSID; vendor IEs in probe and association requests with an
+// active scan and a join; max-modem PS with a listen interval; the LR protocol bit on the STA; ESP-NOW unicast
+// to the AP's BSSID; APSTA with a beacon vendor IE, the LR bit on the SoftAP and an encrypted ESP-NOW peer on
+// the AP interface; fast reconnect (scan, BSSID+channel set, connect, disconnect, connect, disconnect), then the
+// AP goes away ("CANDHOST ap-down") before a last connect (auth timeout) and comes back. Counts only.
+static const uint8_t scen_y_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x01};
+#define Y_CALL(call, what) printf("CANDINFO scen-y %s err=0x%x\n", what, (unsigned)(call))
+
+static esp_err_t scen_y_cap(const char *what)
+{
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), what);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-y %s readback_qdbm=%d cap_qdbm=%d ok=%d\n", what, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    return ESP_OK;
+}
+
+static bool scen_y_join(wifi_config_t *cfg, const char *what)
+{
+    Y_CALL(esp_wifi_set_config(WIFI_IF_STA, cfg), what);
+    unsigned conn = scen_i_conn;
+    Y_CALL(esp_wifi_connect(), what);
+    bool joined = scen_i_wait(&scen_i_conn, conn, 30);
+    printf("CAND scen-y %s joined=%d\n", what, joined);
+    return joined;
+}
+
+static void scen_y_leave(void)
+{
+    unsigned disc = scen_i_disc;
+    Y_CALL(esp_wifi_disconnect(), "disconnect");
+    scen_i_wait(&scen_i_disc, disc, 10);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+}
+
+static esp_err_t api_variants_y(void)
+{
+    ESP_RETURN_ON_ERROR(scen_y_cap("tx power"), "scen", "cap");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 1;
+
+    /* 1-3. Statistics, country code with 802.11d, default scan parameters. */
+    Y_CALL(esp_wifi_statis_dump(WIFI_STATIS_RXTX), "statis_dump rxtx");
+    Y_CALL(esp_wifi_set_country_code("US", true), "set_country_code US 11d");
+    wifi_scan_default_params_t params = {.scan_time.active = {.min = 30, .max = 80}, .scan_time.passive = 110,
+                                         .home_chan_dwell_time = 40};
+    Y_CALL(esp_wifi_set_scan_parameters(&params), "set_scan_parameters");
+
+    /* 4. A scan for the AP's BSSID on channel 1. */
+    wifi_scan_config_t scan = {.bssid = (uint8_t *)scen_y_bssid, .channel = 1, .scan_type = WIFI_SCAN_TYPE_ACTIVE};
+    Y_CALL(esp_wifi_scan_start(&scan, true), "scan bssid");
+    uint16_t found = 0;
+    esp_wifi_scan_get_ap_num(&found);
+    printf("CANDINFO scen-y bssid scan count=%u\n", (unsigned)found);
+    esp_wifi_clear_ap_list();
+
+    /* 5. Vendor IEs in probe and association requests, an active scan, then a join. */
+    static const uint8_t vnd[] = {WIFI_VENDOR_IE_ELEMENT_ID, 6, 0x02, 0x43, 0x33, 0x01, 0xc3, 0x01};
+    Y_CALL(esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_PROBE_REQ, WIFI_VND_IE_ID_0, vnd), "vendor ie probe req");
+    Y_CALL(esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_ASSOC_REQ, WIFI_VND_IE_ID_0, vnd), "vendor ie assoc req");
+    wifi_scan_config_t active = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_ACTIVE};
+    Y_CALL(esp_wifi_scan_start(&active, true), "scan active vendor ie");
+    esp_wifi_clear_ap_list();
+    if (scen_y_join(&cfg, "join vendor ie")) {
+        Y_CALL(esp_wifi_statis_dump(WIFI_STATIS_RXTX), "statis_dump rxtx connected");
+        scen_y_leave();
+    }
+    Y_CALL(esp_wifi_set_vendor_ie(false, WIFI_VND_IE_TYPE_PROBE_REQ, WIFI_VND_IE_ID_0, NULL), "vendor ie probe req off");
+    Y_CALL(esp_wifi_set_vendor_ie(false, WIFI_VND_IE_TYPE_ASSOC_REQ, WIFI_VND_IE_ID_0, NULL), "vendor ie assoc req off");
+
+    /* 6. Max-modem PS with a listen interval of 3. */
+    Y_CALL(esp_wifi_set_ps(WIFI_PS_MAX_MODEM), "set_ps max modem");
+    cfg.sta.listen_interval = 3;
+    if (scen_y_join(&cfg, "join max modem")) {
+        vTaskDelay(pdMS_TO_TICKS(10000));
+        scen_y_leave();
+    }
+    cfg.sta.listen_interval = 0;
+    Y_CALL(esp_wifi_set_ps(WIFI_PS_MIN_MODEM), "set_ps min modem");
+
+    /* 7. The LR bit on the STA (with b/g/n), a join; ESP-NOW unicast to the AP's BSSID. */
+    Y_CALL(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N | WIFI_PROTOCOL_LR),
+           "set_protocol sta bgn+lr");
+    if (scen_y_join(&cfg, "join lr bit")) {
+        Y_CALL(esp_now_init(), "espnow init");
+        esp_now_peer_info_t peer = {0};
+        memcpy(peer.peer_addr, scen_y_bssid, 6);
+        peer.ifidx = WIFI_IF_STA;
+        Y_CALL(esp_now_add_peer(&peer), "espnow add ap peer");
+        static const uint8_t body[] = "c3-scen-y-espnow";
+        unsigned ok = 0;
+        for (int i = 0; i < 5; i++) {
+            ok += esp_now_send(scen_y_bssid, body, sizeof body) == ESP_OK;
+            vTaskDelay(pdMS_TO_TICKS(200));
+        }
+        printf("CANDINFO scen-y espnow sent=%u\n", ok);
+        esp_now_deinit();
+        scen_y_leave();
+    }
+    Y_CALL(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N), "set_protocol sta bgn");
+
+    /* 8. APSTA: a beacon vendor IE, the LR bit on the SoftAP, an encrypted ESP-NOW peer on the AP interface. */
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA), "scen-y apsta");
+    wifi_config_t ap = {0};
+    static const char ap_ssid[] = C3_MESH_SCEN_ROUTER "-y";
+    memcpy(ap.ap.ssid, ap_ssid, sizeof ap_ssid - 1);
+    ap.ap.ssid_len = sizeof ap_ssid - 1;
+    memcpy(ap.ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    ap.ap.channel = 1;
+    ap.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    ap.ap.max_connection = 1;
+    SCEN_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap), "scen-y ap config");
+    ESP_RETURN_ON_ERROR(scen_y_cap("tx power apsta"), "scen", "cap");
+    Y_CALL(esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_BEACON, WIFI_VND_IE_ID_0, vnd), "vendor ie beacon");
+    Y_CALL(esp_wifi_set_protocol(WIFI_IF_AP, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N | WIFI_PROTOCOL_LR),
+           "set_protocol ap bgn+lr");
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    Y_CALL(esp_now_init(), "espnow init ap");
+    _Static_assert(sizeof C3_MESH_SCEN_PSK - 1 >= 32, "scenario y needs a 32-character C3_MESH_SCEN_PSK (PMK and LMK)");
+    Y_CALL(esp_now_set_pmk((const uint8_t *)C3_MESH_SCEN_PSK + 16), "espnow pmk");
+    esp_now_peer_info_t apeer = {0};
+    memcpy(apeer.peer_addr, scen_y_bssid, 6);
+    apeer.ifidx = WIFI_IF_AP;
+    apeer.encrypt = true;
+    memcpy(apeer.lmk, C3_MESH_SCEN_PSK, 16);
+    Y_CALL(esp_now_add_peer(&apeer), "espnow add encrypted peer on ap ifidx");
+    static const uint8_t ebody[] = "c3-scen-y-encnow";
+    Y_CALL(esp_now_send(scen_y_bssid, ebody, sizeof ebody), "espnow send encrypted ap ifidx");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    esp_now_deinit();
+    scen_y_join(&cfg, "join apsta");
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    scen_y_leave();
+    Y_CALL(esp_wifi_set_vendor_ie(false, WIFI_VND_IE_TYPE_BEACON, WIFI_VND_IE_ID_0, NULL), "vendor ie beacon off");
+    Y_CALL(esp_wifi_set_protocol(WIFI_IF_AP, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N), "set_protocol ap bgn");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-y back to sta");
+
+    /* 9. Fast reconnect, then the auth timeout with the AP gone. */
+    wifi_scan_config_t s1 = {.channel = 1};
+    Y_CALL(esp_wifi_scan_start(&s1, true), "scan before fast reconnect");
+    esp_wifi_clear_ap_list();
+    cfg.sta.bssid_set = true;
+    memcpy(cfg.sta.bssid, scen_y_bssid, 6);
+    if (scen_y_join(&cfg, "fast connect 1")) {
+        scen_y_leave();
+    }
+    if (scen_y_join(&cfg, "fast connect 2")) {
+        scen_y_leave();
+    }
+    uint8_t mac[6];
+    esp_wifi_get_mac(WIFI_IF_STA, mac);
+    scen_i_host("ap-down", mac);
+    vTaskDelay(pdMS_TO_TICKS(4000));
+    unsigned disc = scen_i_disc;
+    Y_CALL(esp_wifi_connect(), "connect ap gone");
+    printf("CANDINFO scen-y ap-gone disconnected=%d\n", scen_i_wait(&scen_i_disc, disc, 40));
+    scen_i_host("ap-up", mac);
+    vTaskDelay(pdMS_TO_TICKS(8000));
+
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO scen-y connects=%u disconnects=%u\n", scen_i_conn, scen_i_disc);
+    puts("CAND scen-y sweep done");
     return ESP_OK;
 }
 #endif
@@ -2567,6 +2744,13 @@ static esp_err_t mesh_scenario_body(void)
     if (scen_qr_only) {
         ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
         return espnow_encrypted_qr();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_Y
+    static volatile bool scen_y_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_y_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return api_variants_y();
     }
 #endif
 #ifdef C3_MESH_SCENARIO_P
