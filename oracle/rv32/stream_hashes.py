@@ -114,7 +114,7 @@ for name in sorted(v.TARGETS):
                                + repr(getattr(memory, "overlay", ())).encode())
             if hasattr(memory, "world_ranges"):
                 c.update(repr(("world_ranges", memory.world_ranges)).encode())
-            for attr in ("ret_by_cb", "fill_by_cb", "mmio_reads", "read_seq"):
+            for attr in ("ret_by_cb", "fill_by_cb", "mmio_reads", "read_seq", "log_reentry"):
                 if getattr(memory, attr, None):
                     c.update(repr((attr, getattr(memory, attr))).encode())
             digests.append(c.hexdigest()[:12])

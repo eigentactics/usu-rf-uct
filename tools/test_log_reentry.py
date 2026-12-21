@@ -1,0 +1,171 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""oracle/rv32/log_reentry.py: the opt-in re-entrant app log hook fails closed and is inert elsewhere.
+
+Pure Python with a fake CPU (no Unicorn, no ESP-IDF): tier 1."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "oracle/rv32"))
+import log_reentry as lr  # noqa: E402
+sys.path.pop(0)
+
+ARENA = 0x400000
+ENTRY, SIZE = 0x10000, 0xb80
+
+
+class Rv:
+    UC_RISCV_REG_A0, UC_RISCV_REG_A1, UC_RISCV_REG_A2 = 10, 11, 12
+    UC_RISCV_REG_RA, UC_RISCV_REG_SP, UC_RISCV_REG_PC = 1, 2, 100
+
+
+class Cpu:
+    def __init__(self):
+        self.regs = {}
+        self.mem = {}
+        self.regions = [(ARENA, ARENA + 0x3fff, 3)]
+        self.hooks = []
+
+    def reg_read(self, r):
+        return self.regs.get(r, 0)
+
+    def reg_write(self, r, v):
+        self.regs[r] = v
+
+    def mem_regions(self):
+        return list(self.regions)
+
+    def mem_map(self, address, size, prot):
+        self.regions.append((address, address + size - 1, prot))
+
+    def mem_write(self, address, data):
+        for i, b in enumerate(bytes(data)):
+            self.mem[address + i] = b
+
+    def mem_read(self, address, size):
+        return bytes(self.mem.get(address + i, 0) for i in range(size))
+
+    def hook_add(self, kind, fn, begin, end):
+        self.hooks.append((fn, begin))
+        return len(self.hooks)
+
+    def hook_del(self, handle):
+        pass
+
+
+class Machine:
+    def __init__(self, name):
+        self.name, self.entry, self.size = name, ENTRY, SIZE
+        self.cpu, self.band_calls, self.edges = Cpu(), [], {ENTRY + 0x586: set()}
+
+
+class Mem(bytes):
+    pass
+
+
+def spec(**over):
+    s = {"ordinal": 1, "api": "esp_wifi_set_config", "ifx": 1, "conf": "00" * lr.WIFI_CONFIG_BYTES}
+    s.update(over)
+    return s
+
+
+def call_log(m, level, ra=ENTRY + 0x26e, sp=0x803000):
+    m.cpu.regs.update({Rv.UC_RISCV_REG_A2: level, Rv.UC_RISCV_REG_RA: ra, Rv.UC_RISCV_REG_SP: sp})
+    lr.on_wifi_log(m, m.cpu, Rv)
+
+
+class Tests(unittest.TestCase):
+    def test_default_level_and_targets(self):
+        self.assertEqual(lr.LOG_HOOK_LEVEL, 3)
+        self.assertEqual(set(lr.TARGETS), {"wifi_softap_set_config"})
+
+    def test_unicorn_constants(self):
+        try:
+            import unicorn
+        except ImportError:
+            self.skipTest("unicorn not installed")
+        self.assertEqual(lr.UC_HOOK_CODE, unicorn.UC_HOOK_CODE)
+        self.assertEqual(lr.UC_PROT_RW, unicorn.UC_PROT_READ | unicorn.UC_PROT_WRITE)
+
+    def test_inert_without_attribute(self):
+        for name in ("wifi_connect_process", "wifi_softap_set_config"):
+            m = Machine(name)
+            lr.arm(m, Mem(bytes(16)), ARENA)
+            self.assertIsNone(m._lr)
+            call_log(m, 1)
+            lr.finish(m)
+            self.assertEqual(m.band_calls, [])
+        # only registered bodies map the request page
+        self.assertEqual(len(Machine("x").cpu.regions), 1)
+
+    def test_unregistered_body_or_api_fails_closed(self):
+        mem = Mem(bytes(16))
+        mem.log_reentry = spec()
+        with self.assertRaises(ValueError):
+            lr.arm(Machine("wifi_connect_process"), mem, ARENA)
+        mem.log_reentry = spec(api="esp_wifi_disconnect")
+        with self.assertRaises(ValueError):
+            lr.arm(Machine("wifi_softap_set_config"), mem, ARENA)
+
+    def test_debug_and_verbose_logs_do_not_run_the_hook(self):
+        m = Machine("wifi_softap_set_config")
+        mem = Mem(bytes(16))
+        mem.log_reentry = spec()
+        lr.arm(m, mem, ARENA)
+        call_log(m, 4)
+        call_log(m, 5)
+        call_log(m, 2, ra=0x2c000)  # not a call from the graded body
+        self.assertEqual(m._lr["state"], "armed")
+        with self.assertRaises(ValueError):
+            lr.finish(m)  # the ordinal was never reached: the case errors
+
+    def test_fires_enters_body_and_isolates_nested_edges(self):
+        m = Machine("wifi_softap_set_config")
+        mem = Mem(bytes(16))
+        mem.log_reentry = spec(ordinal=2)
+        lr.arm(m, mem, ARENA)
+        outer_edges = m.edges
+        call_log(m, 1)
+        self.assertEqual(m._lr["state"], "armed")
+        call_log(m, 3)
+        self.assertEqual(m.cpu.regs[Rv.UC_RISCV_REG_PC], ENTRY)
+        self.assertEqual(m.cpu.regs[Rv.UC_RISCV_REG_A0], lr.LOG_REENTRY_PAGE + 20)
+        self.assertEqual(m.cpu.regs[Rv.UC_RISCV_REG_A1], 1)  # g_ic[533] == 0
+        self.assertIn(("log_reentry", "esp_wifi_set_config", 1), m.band_calls)
+        self.assertIsNot(m.edges, outer_edges)
+        m.edges[ENTRY + 0x586].add(ENTRY + 0x59a)  # a nested edge
+        with self.assertRaises(ValueError):
+            lr.finish(m)  # still nested: did not return
+        self.assertIs(m.edges, outer_edges)
+        self.assertEqual(outer_edges[ENTRY + 0x586], set())
+
+    def test_return_restores_outer_edges(self):
+        m = Machine("wifi_softap_set_config")
+        mem = Mem(bytes(16))
+        mem.log_reentry = spec()
+        lr.arm(m, mem, ARENA)
+        outer = m.edges
+        call_log(m, 3)
+        fn, begin = m.cpu.hooks[-1]
+        self.assertEqual(begin, ENTRY + 0x26e)
+        m.cpu.regs[Rv.UC_RISCV_REG_SP] = 0x802f00  # deeper frame: not the return
+        fn(m.cpu, begin, 4, None)
+        self.assertEqual(m._lr["state"], "nested")
+        m.cpu.regs[Rv.UC_RISCV_REG_SP] = 0x803000
+        fn(m.cpu, begin, 4, None)
+        self.assertIs(m.edges, outer)
+        lr.finish(m)
+
+    def test_bad_config_length(self):
+        m = Machine("wifi_softap_set_config")
+        mem = Mem(bytes(16))
+        mem.log_reentry = spec(conf="00" * 10)
+        lr.arm(m, mem, ARENA)
+        with self.assertRaises(ValueError):
+            call_log(m, 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

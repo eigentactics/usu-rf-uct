@@ -77,6 +77,7 @@ import hiword
 import gret
 import calleeargs
 import imgref
+import log_reentry
 import mmiow
 import spmem
 import spmem_extent
@@ -1558,6 +1559,8 @@ class Machine(shared.Machine):
         self.mmio_reads = getattr(args[1], "mmio_reads", None) if TARGETS[self.name][3] == "wave53" else None
         if self.name in READ_SEQ_TARGETS:
             self.read_seq, self._read_seq_n = getattr(args[1], "read_seq", None), {}
+        # Opt-in re-entrant app log hook (log_reentry.py): read once per run, before the run.
+        log_reentry.arm(self, args[1], shared.ARENA)
         self.hang_at = None  # per run: set only by hang_check (HANG_TARGETS bodies)
         self.fault_at = None  # per run: set only by fault_check (FAULT_TARGETS bodies)
         if TARGETS[self.name][3] == "wave49":
@@ -1606,6 +1609,7 @@ class Machine(shared.Machine):
                 if getattr(self, "_w49_uaf", None) is None:
                     raise
                 value = arena = calls = None   # the run was stopped at the use after free
+        log_reentry.finish(self)
         if getattr(self, "_w49_uaf", None) is not None:
             # A recorded log-hook transition freed this block; the body touched it afterwards.
             address, pc, kind = self._w49_uaf
@@ -7484,6 +7488,8 @@ def main():
     tools.append(HERE / "altfill.py")
     tools.append(HERE / "hiword.py")
     tools.append(HERE / "gret.py")
+    if args.name in log_reentry.TARGETS:
+        tools.append(HERE / "log_reentry.py")  # opt-in re-entrant app log hook cases
     family_file = HERE / "case_families" / f"{TARGETS[args.name][3]}.py"
     if family_file.is_file():
         tools.append(family_file)  # this target's fixture cases (moved out of targets.py)
