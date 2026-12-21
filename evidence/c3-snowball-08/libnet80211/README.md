@@ -872,3 +872,21 @@ received the request to signal its duty. Retail and source both passed.
 `ieee80211_public_action_recv_mesh_awake` was not entered and stays a candidate.
 
 README counts: libnet80211 whole 903 / candidate 319; total whole 2,817 / candidate 5,502.
+
+
+## Round apif-x (2026-12-20): self-organised mesh, the F1 redesign, scenario x
+
+**Setup.** Both boards are self-organised with the same mesh ID: no fixed root, and root conflicts
+allowed. The mesh router is the rig's own hostapd WPA2 AP (`security_ap` profile `wpa2-plain`,
+channel 1, per-round random SSID and passphrase). Its config, log and keys were deleted after the
+round. The peer runs `wifi-peer` with `C3_PEER_MESH_SELF`. The other conditions are those of
+apif-e/b.
+
+**Result.** The peer was elected root, and the measured board joined as its child. At the child's
+request the root waived its role (vote 0.9, err 0). The child then disconnected and reconnected to
+its parent (`esp_mesh_disconnect`/`esp_mesh_connect`). Retail and source both passed.
+
+**Promotions.** None. These bodies were not entered and stay candidates:
+- `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress`;
+- `esp_mesh_set_parent_candidate` and `wifi_mesh_parent_candidate_set_progress`;
+- `_cnx_start_connect_without_scan`.
