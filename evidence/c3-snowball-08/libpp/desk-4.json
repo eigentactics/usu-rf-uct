@@ -1,0 +1,847 @@
+{
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
+ "archive": "libpp.a",
+ "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+ "desk": "pp-desk-4",
+ "date": "2026-12-21",
+ "scope": "libpp.a ledger entries with coverage != whole in every member except hal_tsf.o, hal_pwr.o, pp.o, pm.o and pm_beacon_offset.o: 139 entries. 63 already have a terminal disposition or group_c in libpp/dispositions.json and are listed under 'already_disposed' unchanged; the other 76 are decided here.",
+ "rulings_cited": [
+  "2026-12-18 caller set for ROM-bound bodies",
+  "2026-12-18 hand-written wifi_init_config_t",
+  "2026-12-18 received-frame fields",
+  "2026-12-18 owner: rig gaps are skipped",
+  "2026-12-19 esp_private headers are not public API",
+  "2026-12-20 Kconfig gates vs runtime config gates",
+  "2026-12-20 embargo scope (F-06/F-08)"
+ ],
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "disabled-by-esp-idf": "the only callers are ESP-IDF code compiled out (or replaced by a strong ESP-IDF definition) under a non-default Kconfig option, or code absent from the image under the default sdkconfig",
+  "group_c": "ROM-bound; retail runs the ROM copy in both images (as ppResortTxAMPDU)"
+ },
+ "categories": {
+  "proposal": "a board route through real callers (routes below)",
+  "held": "embargo or private lead; see coordinator",
+  "open": "the desk could not settle it; the reason and a proposed disposition where there is one"
+ },
+ "method": "refscan.py (anchor- and addend-aware; control ppTxPkt: 7 references) -> desk-4/refscan.json; tools/caller_census.py --archive libpp.a (roots, ESP-IDF mentions, ROM ld/ELF); romslots2.py (slot set adapted) and desk-4/fnslots.py over the rev0/rev3/rev101 ROM listings; per-call-site guards read in objdump -dr --disassemble=NAME of the pinned members (not committed).",
+ "summary": {
+  "no-c3-caller": 15,
+  "disabled-by-esp-idf": 8,
+  "group_c (rom-bound)": 1,
+  "held": 2,
+  "open (analysis)": 4,
+  "board proposal": 46,
+  "bodies": 76,
+  "already_disposed": 63
+ },
+ "routes": {
+  "P-STATIS": "One board, default sdkconfig, C3_COVERAGE=libpp.a. After esp_wifi_init (no start needed): esp_wifi_statis_dump(0x1f), then once per bit (0x1, 0x2, 0x4, 0x8, 0x10). Log output only.",
+  "P-11B": "One board, C3_COVERAGE=libpp.a. After esp_wifi_init and before esp_wifi_start: esp_wifi_config_11b_rate(WIFI_IF_STA, true), (WIFI_IF_STA, false), (WIFI_IF_AP, true), (WIFI_IF_AP, false); then start and join as usual. Can be folded into any image's init.",
+  "P-MACSLEEP": "Rerun ps-a2: light sleep with MAC/BB power-down, C3_ROM_OVERRIDE_ONLY = wdev_mac_sleep, wdev_mac_wakeup, wdev_mac_special_reg_store, wdev_mac_special_reg_load. Then either JTAG plain breakpoints on hal_beacon_ie_crc_get/_set, hal_disable_mac, hal_enable_mac and hal_ba_session_store/_restore, or a romov_reach.py change that credits callees entered from an overridden caller.",
+  "P-ROMOV-JTAG": "C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx,lmacRxDone, then the default chain with JTAG plain breakpoints, because both are uninstrumented.",
+  "P-JTAG-ASM": "JTAG plain breakpoint on ic_set_bssid during the default chain (station start, join; optionally SoftAP start).",
+  "P-CSA": "APSTA: SoftAP on channel 1, then the STA joins our rig AP on channel 6, so the SoftAP channel-switches through cnx_softap_csa. C3_COVERAGE=libpp.a.",
+  "P-6M": "An app call: esp_mesh_set_6m_rate(true/false) before esp_wifi_start, in any image.",
+  "P-KEEPALIVE-SCAN": "STA joined, idle until the keep-alive timer fires, with an off-channel passive scan in progress at that moment (long dwell).",
+  "P-LR": "Desk A scenario D (LR protocol on STA, then on AP) with C3_COVERAGE=libpp.a.",
+  "P-TKIPFRAG": "Rig AP in a WPA-TKIP profile with a low fragmentation threshold and downlink UDP above it. Rig-gap if the card does not fragment.",
+  "P-RXEXHAUST": "Hand-written wifi_init_config_t with the smallest static_rx_buf_num accepted, and a downlink UDP burst to an app that drains slowly.",
+  "P-SOFTAP-CHAN": "SoftAP with a C3 peer associated, then a SoftAP channel change; the node+172 writer is open.",
+  "P-TRC-PHYMODE": "Protocol 11b-only, then 11bg, then LR, each with sustained uplink. Waits on the open writer questions (rc+14, ic_set_trc config +25). No A-MPDU route is used.",
+  "P-CTRLFRAME": "A counting-only promiscuous control-filter probe of our AP card, for control subtypes 0-7, 14 and 15. Rig-gap if it sends none.",
+  "P-FTM-INIT": "Default sdkconfig (CONFIG_ESP_WIFI_FTM_ENABLE unset) with hand-written feature_caps bit 2. The measured board joins our rig AP (channel 1), calls esp_wifi_ftm_initiate_session toward a peer C3 on the same channel, then esp_wifi_ftm_end_session. The peer sends unicast action frames, FTM frames included (received frame fields are in domain).",
+  "P-FTM-RESP": "Hand-written feature_caps bit 3 and any uplink traffic (lmacTxDone runs on every TX completion)."
+ },
+ "bodies": {
+  "bb_intr_handl": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_bb_check_noise_init"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Transitive. Its only reference (refscan.py, anchor-aware) is the address load in ic_bb_check_noise_init, which is itself no-c3-caller in libpp/dispositions.json (0 outside references). No ROM linker entry, no ROM symbol, no ESP-IDF mention."
+  },
+  "dbg_lmac_diag_statis_dump": {
+   "member": "pp_debug.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_debug.o) .text.dbg_lmac_statis_dump"
+   ],
+   "proposal": "P-STATIS",
+   "basis": "Public route, no Kconfig gate. esp_wifi_statis_dump (esp_wifi.h:1420, not under any #if; libnet80211 whole) calls dbg_lmac_statis_dump unconditionally once wifi_init_completed. dbg_lmac_statis_dump then calls esf_buf_statis_dump, rxtx, hw, diag and ps for module bits 0x1, 0x2, 0x4, 0x8 and 0x10. The earlier entry of esp_wifi_statis_dump was in a libnet80211-coverage round, so these libpp callees were not instrumented. The 2026-12-19 classification lists them as unlinked only because that image never called the API."
+  },
+  "dbg_lmac_hw_statis_dump": {
+   "member": "pp_debug.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_debug.o) .text.dbg_lmac_statis_dump"
+   ],
+   "proposal": "P-STATIS",
+   "basis": "Public route, no Kconfig gate. esp_wifi_statis_dump (esp_wifi.h:1420, not under any #if; libnet80211 whole) calls dbg_lmac_statis_dump unconditionally once wifi_init_completed. dbg_lmac_statis_dump then calls esf_buf_statis_dump, rxtx, hw, diag and ps for module bits 0x1, 0x2, 0x4, 0x8 and 0x10. The earlier entry of esp_wifi_statis_dump was in a libnet80211-coverage round, so these libpp callees were not instrumented. The 2026-12-19 classification lists them as unlinked only because that image never called the API."
+  },
+  "dbg_lmac_ps_statis_dump": {
+   "member": "pp_debug.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_debug.o) .text.dbg_lmac_statis_dump"
+   ],
+   "proposal": "P-STATIS",
+   "basis": "Public route, no Kconfig gate. esp_wifi_statis_dump (esp_wifi.h:1420, not under any #if; libnet80211 whole) calls dbg_lmac_statis_dump unconditionally once wifi_init_completed. dbg_lmac_statis_dump then calls esf_buf_statis_dump, rxtx, hw, diag and ps for module bits 0x1, 0x2, 0x4, 0x8 and 0x10. The earlier entry of esp_wifi_statis_dump was in a libnet80211-coverage round, so these libpp callees were not instrumented. The 2026-12-19 classification lists them as unlinked only because that image never called the API."
+  },
+  "dbg_lmac_rxtx_statis_dump": {
+   "member": "pp_debug.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_debug.o) .text.dbg_lmac_statis_dump"
+   ],
+   "proposal": "P-STATIS",
+   "basis": "Public route, no Kconfig gate. esp_wifi_statis_dump (esp_wifi.h:1420, not under any #if; libnet80211 whole) calls dbg_lmac_statis_dump unconditionally once wifi_init_completed. dbg_lmac_statis_dump then calls esf_buf_statis_dump, rxtx, hw, diag and ps for module bits 0x1, 0x2, 0x4, 0x8 and 0x10. The earlier entry of esp_wifi_statis_dump was in a libnet80211-coverage round, so these libpp callees were not instrumented. The 2026-12-19 classification lists them as unlinked only because that image never called the API."
+  },
+  "dbg_lmac_statis_dump": {
+   "member": "pp_debug.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_api.o) .text.esp_wifi_statis_dump"
+   ],
+   "proposal": "P-STATIS",
+   "basis": "Public route, no Kconfig gate. esp_wifi_statis_dump (esp_wifi.h:1420, not under any #if; libnet80211 whole) calls dbg_lmac_statis_dump unconditionally once wifi_init_completed. dbg_lmac_statis_dump then calls esf_buf_statis_dump, rxtx, hw, diag and ps for module bits 0x1, 0x2, 0x4, 0x8 and 0x10. The earlier entry of esp_wifi_statis_dump was in a libnet80211-coverage round, so these libpp callees were not instrumented. The 2026-12-19 classification lists them as unlinked only because that image never called the API."
+  },
+  "esf_buf_recycle_default_handler": {
+   "member": "esf_buf.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(esf_buf.o) .wifirxiram.8",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "open": "analysis",
+   "basis": "Unchanged from the 2026-12-19 ruling: esf_buf_recycle dispatches on the buffer's type byte (+26; a 10-way table over types 1..10, with the default for any other type) and through ROM esf_buf_recycle slot +308 (rev0/rev3/rev101). Showing the default arm is never taken needs the typed buffer census, which needs a points-to lemma for +26 writers: an interior-pointer trap. This desk does not do it."
+  },
+  "esf_buf_statis_dump": {
+   "member": "esf_buf.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_debug.o) .text.dbg_lmac_statis_dump"
+   ],
+   "proposal": "P-STATIS",
+   "basis": "Public route, no Kconfig gate. esp_wifi_statis_dump (esp_wifi.h:1420, not under any #if; libnet80211 whole) calls dbg_lmac_statis_dump unconditionally once wifi_init_completed. dbg_lmac_statis_dump then calls esf_buf_statis_dump, rxtx, hw, diag and ps for module bits 0x1, 0x2, 0x4, 0x8 and 0x10. The earlier entry of esp_wifi_statis_dump was in a libnet80211-coverage round, so these libpp callees were not instrumented. The 2026-12-19 classification lists them as unlinked only because that image never called the API."
+  },
+  "esp_mesh_set_6m_rate": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [],
+   "proposal": "P-6M",
+   "basis": "Declared in components/esp_wifi/include/esp_mesh_internal.h:239, a public include directory (coordinator 2026-12-20). It has no caller in any archive, so the app calls it: esp_mesh_set_6m_rate(true), then (false), before esp_wifi_start (its documented precondition). It stores one byte and returns 0, so this can ride along in any image, e.g. desk A's B0."
+  },
+  "hal_agreement_clr_rx_ba": {
+   "member": "hal_ampdu.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_reset_rx_ba"
+   ],
+   "held": "F-08",
+   "basis": "Its only reference is ic_reset_rx_ba (rig-gap in libpp/dispositions.json), which resets a hardware RX block-ack window on a resync condition of the RX BA session. Held: BA/ADDBA handling (F-08), see coordinator. If the coordinator prefers, it can follow its caller to rig-gap."
+  },
+  "hal_ba_session_restore": {
+   "member": "hal_ampdu.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifi0iram.7"
+   ],
+   "proposal": "P-MACSLEEP",
+   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. The per-slot arms test a hardware BA-valid bit, so a valid slot needs an RX BA session from our AP. That is ordinary traffic, but any case or proof about those arms is held under F-08; see coordinator.",
+   "held_for_strength": "F-08"
+  },
+  "hal_ba_session_restore_by_hw_index": {
+   "member": "hal_ampdu.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_ht.o) .text.ampdu_process_multicast_address_qos_frame"
+   ],
+   "held": "F-08",
+   "basis": "Its only reference is libnet80211 ampdu_process_multicast_address_qos_frame (ieee80211_ht.o, candidate). The arm depends on RX BA session state (F-08). Held (embargo); see coordinator."
+  },
+  "hal_ba_session_store": {
+   "member": "hal_ampdu.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifi0iram.8"
+   ],
+   "proposal": "P-MACSLEEP",
+   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. The per-slot arms test a hardware BA-valid bit, so a valid slot needs an RX BA session from our AP. That is ordinary traffic, but any case or proof about those arms is held under F-08; see coordinator.",
+   "held_for_strength": "F-08"
+  },
+  "hal_beacon_ie_crc_get": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifi0iram.8"
+   ],
+   "proposal": "P-MACSLEEP",
+   "basis": "Callers: wdev_mac_special_reg_store/_load and wdev_mac_sleep/_wakeup (all whole, through override coverage in ps-a2). Each calls this body unconditionally, except wdev_mac_sleep, which reaches hal_disable_mac on its main path after the rx-list check. In a normal image the callers are ROM-bound, so the caller set is the override image (12-18 ruling). A2's override coverage of linked C callees was not shipped and gives no receipt. So: rerun A2 (C3_ROM_OVERRIDE_ONLY = the wdev_mac_* bodies; light sleep with MAC/BB power-down) with JTAG plain breakpoints on these callees, or let romov_reach.py credit callees entered from an overridden caller."
+  },
+  "hal_beacon_ie_crc_set": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifi0iram.7"
+   ],
+   "proposal": "P-MACSLEEP",
+   "basis": "Callers: wdev_mac_special_reg_store/_load and wdev_mac_sleep/_wakeup (all whole, through override coverage in ps-a2). Each calls this body unconditionally, except wdev_mac_sleep, which reaches hal_disable_mac on its main path after the rx-list check. In a normal image the callers are ROM-bound, so the caller set is the override image (12-18 ruling). A2's override coverage of linked C callees was not shipped and gives no receipt. So: rerun A2 (C3_ROM_OVERRIDE_ONLY = the wdev_mac_* bodies; light sleep with MAC/BB power-down) with JTAG plain breakpoints on these callees, or let romov_reach.py credit callees entered from an overridden caller."
+  },
+  "hal_crypto_is_key_valid": {
+   "member": "hal_crypto.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_obtain_key"
+   ],
+   "proposal": "P-TKIPFRAG",
+   "basis": "ppRxFragmentProc (whole) calls ic_obtain_key at +0x3c4 on the reassembly path, when the frame's cipher code is 2 (TKIP MIC check). ic_obtain_key loops hal_crypto_is_key_valid over key slots. ROM slot +492 is read only by ROM ppRxFragmentProc, which rom.ld comments out. Scenario: rig AP in a WPA-TKIP profile (as round o) with a low fragmentation threshold and a downlink UDP stream above it. Rig-gap candidate: the TX-side TKIP fragment bodies (ppTxFragmentProc, ppAssembleMicHdr) are already rig-gap, and this AP card may not fragment downlink."
+  },
+  "hal_disable_mac": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifi0iram.13"
+   ],
+   "proposal": "P-MACSLEEP",
+   "basis": "Callers: wdev_mac_special_reg_store/_load and wdev_mac_sleep/_wakeup (all whole, through override coverage in ps-a2). Each calls this body unconditionally, except wdev_mac_sleep, which reaches hal_disable_mac on its main path after the rx-list check. In a normal image the callers are ROM-bound, so the caller set is the override image (12-18 ruling). A2's override coverage of linked C callees was not shipped and gives no receipt. So: rerun A2 (C3_ROM_OVERRIDE_ONLY = the wdev_mac_* bodies; light sleep with MAC/BB power-down) with JTAG plain breakpoints on these callees, or let romov_reach.py credit callees entered from an overridden caller."
+  },
+  "hal_enable_mac": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifi0iram.11"
+   ],
+   "proposal": "P-MACSLEEP",
+   "basis": "Callers: wdev_mac_special_reg_store/_load and wdev_mac_sleep/_wakeup (all whole, through override coverage in ps-a2). Each calls this body unconditionally, except wdev_mac_sleep, which reaches hal_disable_mac on its main path after the rx-list check. In a normal image the callers are ROM-bound, so the caller set is the override image (12-18 ruling). A2's override coverage of linked C callees was not shipped and gives no receipt. So: rerun A2 (C3_ROM_OVERRIDE_ONLY = the wdev_mac_* bodies; light sleep with MAC/BB power-down) with JTAG plain breakpoints on these callees, or let romov_reach.py credit callees entered from an overridden caller."
+  },
+  "hal_mac_enable_low_rate": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .text.wDev_enable_low_rate"
+   ],
+   "proposal": "P-LR",
+   "basis": "ieee80211_phy_init (whole) calls wDev_enable_low_rate at +0xb2 when its argument is 1 and either interface's LR flag in g_wifi_nvs (+1185 or +1341) is set; wDev_enable_low_rate tail-calls hal_mac_enable_low_rate. Scenario: desk A's D, esp_wifi_set_protocol(ifx, 11B|11G|11N|LR), then start (and join), run with C3_COVERAGE=libpp.a. Desk A notes it has not shown which ieee80211_phy_init caller passes 1."
+  },
+  "hal_mac_ftm_get_t3": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .text.wDev_record_ftm_data_local"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed."
+  },
+  "hal_mac_is_low_rate_enabled": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .text.wDev_is_low_rate_enable",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "ROM-bound (esp32c3.rom.ld:678). Under the 12-18 ROM caller-set ruling the caller set is the override image's: (1) flash: wDev_is_low_rate_enable, which has 0 outside references (refscan.py); (2) ROM through slot +96: romslots2.py finds only ROM rcGetSched (rev0/rev3/rev101). rcGetSched is not bound by any esp32c3 ROM linker script (rom.ld has no line; eco3.ld and eco7.ld comment it out), and its stub 0x40001764 is never called in ROM. The per-function pass also lists +96 loads in TRC_PER_IS_GOOD, rcUpSched, rcClearCurSched, rcLowerSched, rcUpdateTxDone, rcUpdateRate, rcUpdateTxDoneAmpdu2, rcTxUpdatePer and sta_input; with register tracking (a load counts only if its base was loaded from the table pointer, mv copies followed) only rcGetSched remains, apart from TRC_PER_IS_GOOD (rev101) and sta_input (rev0/rev101). Read by hand: TRC_PER_IS_GOOD's base is its rc argument (a0/s1, reused after the slot call), and sta_input's base is loaded from net80211_funcs (0x3fcdf86c), not pp_wdev_funcs. So no caller even under override. Same shape as wDev_IndicateAmpdu; per the ruling this is open ROM-equivalence debt, not a one-site proof.",
+   "rom_equivalence_debt": true
+  },
+  "hal_mac_rx_disable": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [],
+   "disposition": "no-c3-caller",
+   "basis": "No relocation names it, its section or an anchor alias in the 11 pinned archives (refscan.py, control ppTxPkt found). No esp32c3 ROM linker-script entry, so no flash reference can bind to ROM either; the rev0/rev3 ROM ELFs carry an internal symbol of the same name, which is ROM's own copy, not this body. No ESP-IDF mention (reach-20261219T0840 classification: rom_elf_only)."
+  },
+  "hal_mac_rx_enable": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [],
+   "disposition": "no-c3-caller",
+   "basis": "No relocation names it, its section or an anchor alias in the 11 pinned archives (refscan.py, control ppTxPkt found). No esp32c3 ROM linker-script entry, so no flash reference can bind to ROM either; the rev0/rev3 ROM ELFs carry an internal symbol of the same name, which is ROM's own copy, not this body. No ESP-IDF mention (reach-20261219T0840 classification: rom_elf_only)."
+  },
+  "hal_mac_rx_read_rxdscrlast": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [],
+   "disposition": "no-c3-caller",
+   "basis": "No relocation names it, its section or an anchor alias in the 11 pinned archives (refscan.py, control ppTxPkt found). No esp32c3 ROM linker-script entry, so no flash reference can bind to ROM either; the rev0/rev3 ROM ELFs carry an internal symbol of the same name, which is ROM's own copy, not this body. No ESP-IDF mention (reach-20261219T0840 classification: rom_elf_only)."
+  },
+  "hal_mac_rx_set_base": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifislprxiram.43"
+   ],
+   "proposal": "P-RXEXHAUST",
+   "basis": "wDev_AppendRxBlocks (whole) calls it at +0xea in two cases: when the RX list head is empty (all RX buffers outstanding), or after the hardware finished the list (rxdscrnext 0, last descriptor not the appended one, and with a next pointer). Scenario: hand-written wifi_init_config_t with the smallest static_rx_buf_num esp_wifi_init accepts (12-18 ruling), plus a downlink UDP burst from our AP to an app that drains slowly."
+  },
+  "hal_rx_disable_bssid_check": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_rx_disable_bssid_check"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB."
+  },
+  "hal_rx_enable_bssid_check": {
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_rx_enable_bssid_check"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB."
+  },
+  "ic_beacon_offset_set_rx_beacon_standard": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_api.o) .text.esp_wifi_beacon_offset_set_rx_beacon_standard"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Transitive. Its only reference is esp_wifi_beacon_offset_set_rx_beacon_standard (libnet80211), which libnet80211/dispositions.json records as no-c3-caller (no relocation, no ESP-IDF declaration or use)."
+  },
+  "ic_ebuf_recycle_tx": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_api.o) .text.net80211_funcs_init",
+    "libnet80211.a(ieee80211_hostap.o) .text.ieee80211_free_beacon_eb",
+    "libnet80211.a(ieee80211_output.o) .text.ieee80211_recycle_cache_eb",
+    "libnet80211.a(ieee80211_output.o) .text.ieee80211_mgmt_output",
+    "libnet80211.a(ieee80211_output.o) .text.ieee80211_output_raw_process",
+    "libnet80211.a(ieee80211_output.o) .wifi0iram.20",
+    "libnet80211.a(ieee80211_output.o) .wifi0iram.8",
+    "libnet80211.a(ieee80211_output.o) .text.ieee80211_send_mgmt",
+    "libnet80211.a(ieee80211_output.o) .text.ieee80211_send_proberesp",
+    "libnet80211.a(ieee80211_power.o) .text.ieee80211_psq_drop_one_pkt",
+    "libnet80211.a(ieee80211_power.o) .text.ieee80211_pwrsave",
+    "libnet80211.a(ieee80211_power.o) .text.pwrsave_flushq",
+    "libnet80211.a(ieee80211_scan.o) .text.scan_flush_all_tx_buf",
+    "libnet80211.a(wl_offchan.o) .text.offchan_txop_end"
+   ],
+   "proposal": "P-ROMOV-JTAG",
+   "basis": "ROM-bound (rom.ld 887 and 700); selectable in tools/rom-override (not ROM_ONLY or PENDING). Override caller set: ic_ebuf_recycle_tx from libnet80211's management and raw TX paths (ieee80211_mgmt_output, ieee80211_send_mgmt, ieee80211_send_proberesp, pwrsave_flushq, scan_flush_all_tx_buf, ...; 16 references). lmacRxDone from flash wDev_IndicateFrame (rom.ld comments that out, so flash runs) and slot +476. coverage_sources leaves both uninstrumented (startup-hang exclusions), so use C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx,lmacRxDone with JTAG plain breakpoints on the default chain (any join: probe/auth TX and any RX)."
+  },
+  "ic_get_next_bcnoffset": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(wl_cnx.o) .text.cnx_softap_csa"
+   ],
+   "proposal": "P-CSA",
+   "basis": "cnx_softap_csa (whole) calls ic_get_next_bcnoffset twice (+0x18a, +0x1a2), and that tail-calls wDev_Get_Next_BcnOffset. This is past its gates: SoftAP running (g_ic+486), the STA's new home channel differs from the SoftAP channel, and both are in one band. Scenario: APSTA, SoftAP on channel 1, then the STA joins our rig AP on channel 6, so the SoftAP switches channel with CSA. C3_COVERAGE=libpp.a. Channels 1/6 only."
+  },
+  "ic_obtain_key": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp.o) .wifirxiram.25",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "proposal": "P-TKIPFRAG",
+   "basis": "ppRxFragmentProc (whole) calls ic_obtain_key at +0x3c4 on the reassembly path, when the frame's cipher code is 2 (TKIP MIC check). ic_obtain_key loops hal_crypto_is_key_valid over key slots. ROM slot +492 is read only by ROM ppRxFragmentProc, which rom.ld comments out. Scenario: rig AP in a WPA-TKIP profile (as round o) with a low fragmentation threshold and a downlink UDP stream above it. Rig-gap candidate: the TX-side TKIP fragment bodies (ppTxFragmentProc, ppAssembleMicHdr) are already rig-gap, and this AP card may not fragment downlink."
+  },
+  "ic_register_ftm_callbacks": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_ftm.o) .text.ieee80211_ftm_attach"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01)."
+  },
+  "ic_register_pp_tx_done_cb": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_api.o) .text.esp_wifi_set_tx_done_cb"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Transitive. Its only reference is esp_wifi_set_tx_done_cb (libnet80211), recorded no-c3-caller in libnet80211/dispositions.json: declared only in esp_private/wifi.h (not public API, 2026-12-19 ruling) and called by no ESP-IDF source."
+  },
+  "ic_rx_disable_bssid_check": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_ftm.o) .text.ftm_start_initiator_local"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB."
+  },
+  "ic_rx_enable_bssid_check": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_ftm.o) .text.ftm_initiator_session_end",
+    "libnet80211.a(ieee80211_ftm.o) .text.ftm_initiator_session_abort"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB."
+  },
+  "ic_set_bar_rate": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_api.o) .text.esp_wifi_config_11b_rate"
+   ],
+   "proposal": "P-11B",
+   "basis": "Public route: esp_wifi_config_11b_rate (esp_wifi.h:1511; documented precondition: after esp_wifi_init and before esp_wifi_start; libnet80211 whole). With ifx <= 1, and g_ic+489 <= 1 before start, it calls ic_set_bar_rate(disable) and ic_trc_update_def_rate(1, ifx, disable) unconditionally. trc_update_def_rate has 4 arms (ifx 0/1 x disable 0/1) plus the ifx>1 log arm, which the API's own check excludes."
+  },
+  "ic_set_bssid": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_supplicant.o) .text.wifi_set_rx_policy"
+   ],
+   "proposal": "P-JTAG-ASM",
+   "basis": "Its RISC-V source is a naked asm tail call (rate_helpers/ic_set_bssid.c), which -finstrument-functions cannot hook; it is the only naked source among these 76. So R1's 'linked, not entered' says nothing. Routes: wifi_station_start -> ic_set_vif(0, 0, ...) (+0x62) -> wifi_set_rx_policy(1) -> +0x92; sta_recv_assoc -> wifi_set_rx_policy(6) -> +0xd4; and policy 8 (SoftAP) -> +0x118. Use a JTAG plain breakpoint during the default chain (station start and join)."
+  },
+  "ic_trc_update_def_rate": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_api.o) .text.esp_wifi_config_11b_rate"
+   ],
+   "proposal": "P-11B",
+   "basis": "Public route: esp_wifi_config_11b_rate (esp_wifi.h:1511; documented precondition: after esp_wifi_init and before esp_wifi_start; libnet80211 whole). With ifx <= 1, and g_ic+489 <= 1 before start, it calls ic_set_bar_rate(disable) and ic_trc_update_def_rate(1, ifx, disable) unconditionally. trc_update_def_rate has 4 arms (ifx 0/1 x disable 0/1) plus the ifx>1 log arm, which the API's own check excludes."
+  },
+  "ic_update_trc_params": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_ht.o) .text.ieee80211_update_channel"
+   ],
+   "proposal": "P-SOFTAP-CHAN",
+   "basis": "ieee80211_update_channel (whole) calls it at +0x282 inside its loop over the associated nodes (up to g_wifi_nvs+1014). It needs node AID non-zero, and either g_ic+323 (40 MHz) clear with node+172 == 1 and home channel <= 9, or the +323 set arm (.L612, not traced). Scenario: SoftAP with one of our C3 peers associated, then a SoftAP channel change (P-CSA route). The writer of node+172 is not resolved; if it is the peer's HT40 state, this is a rig-gap candidate (HT40, owner ruling 12-18).",
+   "open_question": "writer and meaning of node+172"
+  },
+  "ic_update_tsf_tick_interval": {
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_ioctl.o) .text.wifi_update_tsf_tick_interval_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Transitive. Its only reference is wifi_update_tsf_tick_interval_process, recorded disabled-by-esp-idf in libnet80211/dispositions.json; its root esp_wifi_update_tsf_tick_interval is registered only under CONFIG_FREERTOS_USE_TICKLESS_IDLE (default n) in wifi_init.c:452, and is declared only in esp_private/wifi.h (desk A2: K, stands)."
+  },
+  "lmacRxDone": {
+   "member": "lmac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifislprxiram.17",
+    "libpp.a(wdev.o) .wifirxiram.19",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "proposal": "P-ROMOV-JTAG",
+   "basis": "ROM-bound (rom.ld 887 and 700); selectable in tools/rom-override (not ROM_ONLY or PENDING). Override caller set: ic_ebuf_recycle_tx from libnet80211's management and raw TX paths (ieee80211_mgmt_output, ieee80211_send_mgmt, ieee80211_send_proberesp, pwrsave_flushq, scan_flush_all_tx_buf, ...; 16 references). lmacRxDone from flash wDev_IndicateFrame (rom.ld comments that out, so flash runs) and slot +476. coverage_sources leaves both uninstrumented (startup-hang exclusions), so use C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx,lmacRxDone with JTAG plain breakpoints on the default chain (any join: probe/auth TX and any RX)."
+  },
+  "lmac_record_txtime": {
+   "member": "lmac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(lmac.o) .wifi0iram.25",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "proposal": "P-FTM-RESP",
+   "basis": "lmacTxDone (flash under the default sdkconfig; whole) calls it at +0x3a on every TX completion when g_wifi_menuconfig+64 bit 3 (feature_caps responder) is set. Hand-written feature_caps bit 3 and any uplink frame. Its inner wDev_ftm_record_t1t4 arm needs a responder session; see that body."
+  },
+  "lmac_update_tx_statistic": {
+   "member": "lmac.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Its only reference is slot +744 of pp_wdev_funcs; no flash body calls it, including libpp's lmacTxDone. The only ROM reader in any revision is rev101 ROM lmacTxDone at 0x4003f41e: both the romslots2.py census and the per-function pass agree, and the other lw-744 hits are BLE and crypto loads. ROM lmacTxDone runs only when esp32c3.rom.eco7.ld binds lmacTxDone (line 13). ESP-IDF links that script only for CONFIG_ESP32C3_REV_MIN_FULL >= 101 (esp_rom/CMakeLists.txt:246); the Kconfig default is ESP32C3_REV_MIN_3. Its stub 0x4000162c is not called from ROM. With the default sdkconfig, slot 132 holds flash lmacTxDone. Needs a ruling: the gate is a non-default Kconfig choice that changes which code is linked, not an #if in ESP-IDF source.",
+   "ruling_needed": "Is a ROM-binding linker script selected by a non-default Kconfig choice (CONFIG_ESP32C3_REV_MIN_101) 'code absent from the image' for disabled-by-esp-idf?"
+  },
+  "pm_coex_customized_wifi_time_slice": {
+   "member": "pm_coex.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_scan.o) .text.scan_op_end"
+   ],
+   "proposal": "P-KEEPALIVE-SCAN",
+   "basis": "scan_op_end (whole) calls it at +0x294 only when pm_is_force_return_home_chan() (g_pm+576) is set. Writers, anchor-aware sb ...,576(): pm_keep_alive_timeout_process +0x3c stores 1 (when g_pm+14 or +15 is 0); pm_on_channel and pm_start clear it. Scenario: STA joined to our rig AP, idle until the keep-alive timer fires (A1 did 15 s idle) while an off-channel scan is running. For example, start a passive scan with long dwell just before the keep-alive time; the scan's operation end on return then sees the flag."
+  },
+  "pm_coex_pwr_configure": {
+   "member": "pm_coex.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_ioctl.o) .text.wifi_coex_pwr_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Transitive. Its only reference is wifi_coex_pwr_process, recorded disabled-by-esp-idf in libnet80211/dispositions.json. Its root esp_wifi_coex_pwr_configure is declared only under '#if CONFIG_ESP_COEX_POWER_MANAGEMENT' (esp_wifi.h:1762-1775; default n) (desk A2: K, stands)."
+  },
+  "pp_timer_noise_check": {
+   "member": "pp_timer.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_timer.o) .data.g_pp_timer_info"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Its only reference is entry 0 of the g_pp_timer_info dispatch table, which pp_timer_do_process indexes by the index byte of a signal-8 message. Signal-8 messages are built only by ieee80211_timer_process, which stores its second argument as the index byte and pp_posts it. Every pp_timer_process call (the only signal-8 poster; it passes 8 and forwards its own argument) has a constant index in 2..13: 12 call sites, none with index 0 or 1. libnet80211's own ieee80211_timer_process callers all pass signal 7. No ROM function posts signal 8 (no 'li a0,8' before a pp_post jal or slot call in rev3/rev101). Table entry 0 is therefore never dispatched."
+  },
+  "pp_timer_resample": {
+   "member": "pp_timer.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_timer.o) .data.g_pp_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Its only reference is entry 12 of g_pp_timer_info (see pp_timer_tbtt). Index 12 is posted only by pm_beacon_offset_resample_timeout, which is referenced only from pm_beacon_offset_init, which is referenced only from libpp's pm_beacon_offset_funcs_init. That function is weak (nm: W), and components/esp_wifi/src/wifi_init.c:791-797 defines a strong replacement under '#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE' (default n) that installs pm_beacon_offset_funcs_empty_init instead. So the poster is in the image only with that option set. Consistent with the pm_beacon_offset.o desk."
+  },
+  "pp_timer_tbtt": {
+   "member": "pp_timer.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp_timer.o) .data.g_pp_timer_info"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Its only reference is entry 1 of the g_pp_timer_info dispatch table, which pp_timer_do_process indexes by the index byte of a signal-8 message. Signal-8 messages are built only by ieee80211_timer_process, which stores its second argument as the index byte and pp_posts it. Every pp_timer_process call (the only signal-8 poster; it passes 8 and forwards its own argument) has a constant index in 2..13: 12 call sites, none with index 0 or 1. libnet80211's own ieee80211_timer_process callers all pass signal 7. No ROM function posts signal 8 (no 'li a0,8' before a pp_post jal or slot call in rev3/rev101). Table entry 1 is therefore never dispatched."
+  },
+  "rc11BRate2SchedIdx": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(trc.o) .text.rcUpdatePhyMode"
+   ],
+   "proposal": "P-TRC-PHYMODE",
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are TX A-MPDU, whose session state follows a received ADDBA response (F-08; no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
+   "held_for_strength": "F-08 for the A-MPDU callers"
+  },
+  "rc11GRate2SchedIdx": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(trc.o) .text.rcUpdatePhyMode"
+   ],
+   "proposal": "P-TRC-PHYMODE",
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are TX A-MPDU, whose session state follows a received ADDBA response (F-08; no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
+   "held_for_strength": "F-08 for the A-MPDU callers"
+  },
+  "rcGet11BHighestRateIdx": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(trc.o) .text.rcGetHighestRateIdx"
+   ],
+   "proposal": "P-TRC-PHYMODE",
+   "basis": "rcGetHighestRateIdx (whole) dispatches on rc+130: 0 to 11B, 1 to 11G, 2..5 to 11N. It does so only when its third argument is non-zero; otherwise it calls rcGetDefaultHigestRateIdx, the path R1 took. That argument comes from rcUpdatePhyMode's fifth argument, which ic_set_trc loads from byte +25 of its config argument. The desk did not resolve which public setting writes +25; R1's fixed-rate steps did not set it. Board work waits on that writer.",
+   "open_question": "writer of the ic_set_trc config byte +25"
+  },
+  "rcGet11GHighestRateIdx": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(trc.o) .text.rcGetHighestRateIdx"
+   ],
+   "proposal": "P-TRC-PHYMODE",
+   "basis": "rcGetHighestRateIdx (whole) dispatches on rc+130: 0 to 11B, 1 to 11G, 2..5 to 11N. It does so only when its third argument is non-zero; otherwise it calls rcGetDefaultHigestRateIdx, the path R1 took. That argument comes from rcUpdatePhyMode's fifth argument, which ic_set_trc loads from byte +25 of its config argument. The desk did not resolve which public setting writes +25; R1's fixed-rate steps did not set it. Board work waits on that writer.",
+   "open_question": "writer of the ic_set_trc config byte +25"
+  },
+  "rcGet11NHighestRateIdx": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(trc.o) .text.rcGetHighestRateIdx"
+   ],
+   "proposal": "P-TRC-PHYMODE",
+   "basis": "rcGetHighestRateIdx (whole) dispatches on rc+130: 0 to 11B, 1 to 11G, 2..5 to 11N. It does so only when its third argument is non-zero; otherwise it calls rcGetDefaultHigestRateIdx, the path R1 took. That argument comes from rcUpdatePhyMode's fifth argument, which ic_set_trc loads from byte +25 of its config argument. The desk did not resolve which public setting writes +25; R1's fixed-rate steps did not set it. Board work waits on that writer.",
+   "open_question": "writer of the ic_set_trc config byte +25"
+  },
+  "rcLoRaRate2SchedIdx": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(trc.o) .text.rcUpdatePhyMode"
+   ],
+   "proposal": "P-TRC-PHYMODE",
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are TX A-MPDU, whose session state follows a received ADDBA response (F-08; no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
+   "held_for_strength": "F-08 for the A-MPDU callers"
+  },
+  "rcSetBarRate": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(pp.o) .text.ppSetBarRate"
+   ],
+   "proposal": "P-11B",
+   "basis": "Route: esp_wifi_config_11b_rate -> ic_set_bar_rate -> ppSetBarRate (pp.o, another desk's member) -> rcSetBarRate, once for each of the 4 trc entries; arms disable=0/1. This writes only the configured BAR rate. It is not BAR frame handling and does not touch ppReSendBar, but the coordinator may still prefer to hold it under 'BAR paths'.",
+   "note_for_coordinator": "config-only BAR-rate writer; confirm it is outside the F-08 hold"
+  },
+  "rc_get_G6M_sched": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_get_G6M_sched"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Transitive. Its only reference is the tail call in ic_get_G6M_sched, which is no-c3-caller in libpp/dispositions.json. No ROM linker entry, no ROM symbol, no ESP-IDF mention."
+  },
+  "rssi_margin": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(trc.o) .text.TRC_PER_IS_GOOD",
+    "libpp.a(trc.o) .text.TRC_AMPDU_PER_DOWN_THRESHOLD",
+    "libpp.a(trc.o) .text.TRC_AMPDU_PER_UP_THRESHOLD",
+    "libpp.a(trc.o) .text.rcUpdateRate",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "group_c": "rom-bound",
+   "basis": "Like ppResortTxAMPDU: rom.ld binds it (0x40001788), and tools/rom-override keeps it ROM_ONLY (triage-02 hazard 4: the 'no RSSI yet' sentinel is 255 in ROM and 127 in the archive). Every retail caller runs the ROM copy, flash (rcUpdateRate and the ROM-bound TRC_* thresholds) and ROM through slot +56. Proposed for libpp/dispositions.json group_c, handled with the ROM-bound bodies."
+  },
+  "trc_get_80211_tx_rate_config": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_get_80211_tx_rate_config"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Transitive. Its only reference is the tail call in ic_get_80211_tx_rate_config, which is no-c3-caller in libpp/dispositions.json. No ROM linker entry, no ROM symbol, no ESP-IDF mention."
+  },
+  "trc_update_def_rate": {
+   "member": "trc.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_trc_update_def_rate"
+   ],
+   "proposal": "P-11B",
+   "basis": "Public route: esp_wifi_config_11b_rate (esp_wifi.h:1511; documented precondition: after esp_wifi_init and before esp_wifi_start; libnet80211 whole). With ifx <= 1, and g_ic+489 <= 1 before start, it calls ic_set_bar_rate(disable) and ic_trc_update_def_rate(1, ifx, disable) unconditionally. trc_update_def_rate has 4 arms (ifx 0/1 x disable 0/1) plus the ifx>1 log arm, which the API's own check excludes."
+  },
+  "wDev_GetNoiseFloor": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [],
+   "disposition": "no-c3-caller",
+   "basis": "ROM-bound (esp32c3.rom.ld:798). No relocation in any pinned archive names it (refscan.py), and no pp_wdev_funcs slot holds it. In ROM, only its own stub (0x400017c0) jumps to it, and no ROM instruction calls the stub in rev0/rev3/rev101. Each address occurs once in the rev3 and rev101 ROM ELF files, as its symbol-table entry. The rev0 hit at 0x40001e22 is the startup clearloop's .bss end bound, which happens to equal the symbol's address. So no caller even under override: open ROM-equivalence debt per the 12-18 ruling.",
+   "rom_equivalence_debt": true
+  },
+  "wDev_Get_Next_BcnOffset": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_get_next_bcnoffset"
+   ],
+   "proposal": "P-CSA",
+   "basis": "cnx_softap_csa (whole) calls ic_get_next_bcnoffset twice (+0x18a, +0x1a2), and that tail-calls wDev_Get_Next_BcnOffset. This is past its gates: SoftAP running (g_ic+486), the STA's new home channel differs from the SoftAP channel, and both are in one band. Scenario: APSTA, SoftAP on channel 1, then the STA joins our rig AP on channel 6, so the SoftAP switches channel with CSA. C3_COVERAGE=libpp.a. Channels 1/6 only."
+  },
+  "wDev_IndicateCtrlFrame": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifislprxiram.23",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "proposal": "P-CTRLFRAME",
+   "basis": "wDev_ProcessRxSucData (whole) calls it for received control frames whose subtype is 0-7, 14 or 15 (not PS-Poll 10, BAR/BA 8/9, RTS 11, CTS/ACK 12/13). With third argument 1 (the batch index from wdevProcessRxSucDataAll), it copies the frame and runs wdev_csi_rx_process; otherwise it logs. Not the PS-Poll path (#287) and not BAR (F-08). Peer frame fields are in domain (12-18 ruling). Scenario: a counting-only promiscuous probe with the control filter, to see whether our AP card sends any such subtype (CF-End, control wrapper, trigger). If it sends none, rig-gap.",
+   "likely": "rig-gap"
+  },
+  "wDev_RxSecError": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifirxiram.19"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Transitive. Its only reference is a call in wDev_IndicateAmpdu (wdev.o .wifirxiram.19), whose libpp body is no-c3-caller (libpp/dispositions.json: rom.ld binds the name to a ROM stub that nothing calls). No ROM symbol, no ROM linker entry, no pp_wdev_funcs slot, no ESP-IDF mention."
+  },
+  "wDev_SnifferRxAmpdu": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifirxiram.19",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Its references are a call in wDev_IndicateAmpdu (no-c3-caller, above) and slot +484 of pp_wdev_funcs (wdev_funcs_init). romslots2.py finds no ROM reader of +484 in rev0/rev3/rev101. A per-function flow-insensitive pass (desk-4/fnslots.py: every lw at displacement 484 in a ROM function that loads the table pointer) finds one more: rev0 ROM wDev_IndicateAmpdu at 0x40042ea4, which romslots2's 40-instruction window misses. That ROM function is reached only through its stub __call_wDev_IndicateAmpdu (0x400017c4), and no ROM instruction calls the stub (the address occurs only on the stub's own lines in all three ROM listings); the rest of the lw-484 hits are lld_adv_end_ind_handler loads off a BLE structure. So nothing a C3 image runs can call this body. This corrects the libpp README's 'G1' note, which expected sustained downlink A-MPDU to reach it."
+  },
+  "wDev_enable_low_rate": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libnet80211.a(ieee80211_phy.o) .text.ieee80211_phy_init"
+   ],
+   "proposal": "P-LR",
+   "basis": "ieee80211_phy_init (whole) calls wDev_enable_low_rate at +0xb2 when its argument is 1 and either interface's LR flag in g_wifi_nvs (+1185 or +1341) is set; wDev_enable_low_rate tail-calls hal_mac_enable_low_rate. Scenario: desk A's D, esp_wifi_set_protocol(ifx, 11B|11G|11N|LR), then start (and join), run with C3_COVERAGE=libpp.a. Desk A notes it has not shown which ieee80211_phy_init caller passes 1."
+  },
+  "wDev_ftm_record_t1t4": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(lmac.o) .text.lmac_record_txtime"
+   ],
+   "open": "analysis",
+   "basis": "lmac_record_txtime +0x86, only for a transmitted FTM action frame (category 4, action 33) with descriptor bit 29 and ftm_get_resp_session_for_peer non-NULL. Responder sessions are created only by ftm_create_responder_session <- ftm_send_initial_resp <- public_recv_action_ftm_req, and that handler is registered only by libnet80211's ieee80211_ftm_attach, which the default sdkconfig replaces with ESP-IDF's stub (FTM-ATTACH-STUB). Proposed disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE), pending a ruling and a full writer census of the session list.",
+   "proposed": "disabled-by-esp-idf"
+  },
+  "wDev_ftm_record_t2t3": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .text.wDev_record_ftm_data_local"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "wDev_record_ftm_data_local +0xb2, for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags (byte1 & 0x48). It then calls the registered callback if there is one; under the default sdkconfig there is none (FTM-ATTACH-STUB), and the body still runs. A peer C3 sending FTM frames gives it, since received frame fields are in domain."
+  },
+  "wDev_ftm_set_t1t4": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(lmac.o) .wifi0iram.23",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "open": "analysis",
+   "basis": "lmacTxFrame +0x25c, when the TX descriptor has bit 29 (0x20000000). A lui 0x20000 scan of libnet80211 finds public_send_action_ftm_resp as the only FTM-side setter, and only ieee80211_ftm_attach registers it (stubbed under the default sdkconfig). The scan also hits non-FTM functions (ppProcTxSecFrame, mac_tx_set_plcp1, ...), and the desk has not shown that those write descriptor bit 29. ROM slot +736 is read by rev3/rev101 ROM lmacTxFrame, which rom.ld comments out. Proposed disabled-by-esp-idf (CONFIG_ESP_WIFI_FTM_ENABLE), pending a descriptor-word writer census and a ruling.",
+   "proposed": "disabled-by-esp-idf"
+  },
+  "wDev_record_ftm_data": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifislprxiram.23",
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed."
+  },
+  "wDev_record_ftm_data_local": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifislprxiram.22"
+   ],
+   "proposal": "P-FTM-INIT",
+   "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed."
+  },
+  "wdev_csi_hw_bug_check": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .text.wdev_funcs_init"
+   ],
+   "disposition": "no-c3-caller",
+   "basis": "Its only reference is slot +468 of pp_wdev_funcs. The romslots2.py census and the per-function pass find +468 readers only in rev0 ROM wDev_IndicateFrame, wDev_IndicateAmpdu and wDev_ProcessRxSucData (and a rom_phy_xpd_rf load off a PHY structure). Each of the three is reached only through its uncalled stub (0x400017c8, 0x400017c4, 0x400017f4: only the stub's own lines carry the address), and rom.ld comments out wDev_IndicateFrame and wDev_ProcessRxSucData, so the flash copies run, and they do not call it (refscan.py: no flash caller). rev0 chips also fail the default CONFIG_ESP32C3_REV_MIN_3 boot check."
+  },
+  "wdev_dump_rx_linked_list": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .wifislprxiram.43"
+   ],
+   "proposal": "P-RXEXHAUST",
+   "basis": "wDev_AppendRxBlocks +0xc8: reached only when hal_mac_rx_is_dscr_reload stays set for 99,999 polls after a reload request, i.e. the MAC never acknowledges the reload. Try P-RXEXHAUST first; it is not expected to produce this. Likely rig-gap (needs a MAC stall).",
+   "likely": "rig-gap"
+  },
+  "wdev_ftm_set_callbacks": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(if_hwctrl.o) .text.ic_register_ftm_callbacks"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01)."
+  },
+  "wdev_process_tsf_timer": {
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "references": [
+    "libpp.a(wdev.o) .iram1.36"
+   ],
+   "open": "analysis",
+   "basis": "Its only reference is wDev_ProcessFiq (whole), on interrupt-status bits 5..8 (mask 0x1e0). The TSF-timer enable helpers tsf_hal_set_timer_enable and tsf_hal_set_timer_soc_wakeup_enable are no-c3-caller, but the desk has no writer census of the MAC interrupt-enable register, so it can show neither a route nor its absence. Needs a register-writer census, or a JTAG watch on wDev_ProcessFiq's status word during the A1/A2 power-save workloads."
+  },
+  "wifi_gpio_debug_max_event_get": {
+   "member": "pp_debug.o",
+   "coverage": "candidate",
+   "references": [],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Its only caller is esp_coexist_debug_init in components/esp_coex/src/coexist_debug.c, inside '#if CONFIG_ESP_COEX_GPIO_DEBUG' (Kconfig default n); the API is declared only under the same option in esp_coexist.h, and in esp_coex/include/private/esp_coexist_debug.h. No archive references it (refscan.py: 0)."
+  },
+  "wifi_set_gpio_debug_cb": {
+   "member": "pp_debug.o",
+   "coverage": "candidate",
+   "references": [],
+   "disposition": "disabled-by-esp-idf",
+   "basis": "Its only caller is esp_coexist_debug_init in components/esp_coex/src/coexist_debug.c, inside '#if CONFIG_ESP_COEX_GPIO_DEBUG' (Kconfig default n); the API is declared only under the same option in esp_coexist.h, and in esp_coex/include/private/esp_coexist_debug.h. No archive references it (refscan.py: 0)."
+  }
+ },
+ "already_disposed": {
+  "RC_GetAckRate": "no-c3-caller",
+  "RC_GetRtsRate": "no-c3-caller",
+  "dbg_ebuf_loc_show": "no-c3-caller",
+  "dbg_his_lmac_eb_show": "no-c3-caller",
+  "dbg_his_lmac_event_show": "no-c3-caller",
+  "dbg_his_lmac_int_show": "no-c3-caller",
+  "dbg_his_lmac_rx_show": "no-c3-caller",
+  "dbg_his_lmac_tx_show": "no-c3-caller",
+  "dbg_lmac_get_acs": "no-c3-caller",
+  "dbg_perf_path_set": "no-c3-caller",
+  "dbg_perf_path_show": "no-c3-caller",
+  "dbg_perf_throughput_cal": "no-c3-caller",
+  "esf_buf_alloc_default_handler": "out-of-domain",
+  "esf_buf_alloc_dynamic_default_handler": "out-of-domain",
+  "esp_wifi_internal_get_mib": "no-c3-caller",
+  "esp_wifi_internal_get_rts": "no-c3-caller",
+  "esp_wifi_internal_set_rts": "no-c3-caller",
+  "esp_wifi_set_11b_tx_plcp": "no-c3-caller",
+  "hal_crypto_get_using_key_idx": "no-c3-caller",
+  "hal_crypto_mgmt_rx_enabled": "rig-gap",
+  "hal_enable_sta_dump_beacon": "no-c3-caller",
+  "hal_mac_clr_bssid": "no-c3-caller",
+  "hal_mac_fill_hwtxop": "rig-gap",
+  "hal_mac_interrupt_clr_watchdog": "no-c3-caller",
+  "hal_mac_is_txq_enabled": "no-c3-caller",
+  "hal_mac_rx_get_end_info": "no-c3-caller",
+  "hal_mac_rx_get_end_state": "no-c3-caller",
+  "hal_mac_tsf_get_time": "no-c3-caller",
+  "hal_now": "no-c3-caller",
+  "hal_sniffer_rx_clr_statistics": "no-c3-caller",
+  "ic_bb_check_noise_init": "no-c3-caller",
+  "ic_get_80211_tx_rate_config": "no-c3-caller",
+  "ic_get_G6M_sched": "no-c3-caller",
+  "ic_get_rssi": "no-c3-caller",
+  "ic_is_mgmt_hwdecr_enabled": "rig-gap",
+  "ic_is_pure_sta": "no-c3-caller",
+  "ic_pp_post": "no-c3-caller",
+  "ic_reset_rx_ba": "rig-gap",
+  "ic_tx_is_idle": "no-c3-caller",
+  "lmacProcessLongFrameSuccess": "no-c3-caller",
+  "lmacProcessShortFrameSuccess": "no-c3-caller",
+  "lmacProcessTBSuccess": "no-c3-caller",
+  "lmacProcessTxopQComplete": "rig-gap",
+  "lmacProcessTxopSuccess": "no-c3-caller",
+  "lmacProcessTxseckiderr": "rig-gap",
+  "lmacReachLongLimit": "no-c3-caller",
+  "lmacReachShortLimit": "no-c3-caller",
+  "lmacStopTransmit": "rig-gap",
+  "mac_rxbuf_disable": "no-c3-caller",
+  "rc_get_mask": "no-c3-caller",
+  "rc_get_sta_trc": "no-c3-caller",
+  "rc_get_trc_default": "no-c3-caller",
+  "rc_only_sta_trc": "no-c3-caller",
+  "trc_NeedRTS": "no-c3-caller",
+  "trc_isAmpduOn": "no-c3-caller",
+  "trc_onDisconnect": "no-c3-caller",
+  "trc_onScanDone": "no-c3-caller",
+  "trc_onScanStart": "no-c3-caller",
+  "wDev_FetchFirstDesc": "no-c3-caller",
+  "wDev_IndicateAmpdu": "no-c3-caller",
+  "wDev_is_low_rate_enable": "no-c3-caller",
+  "wdev_is_mgmt_hwdecr_enabled": "rig-gap",
+  "wdev_set_promis_misc_buf": "no-c3-caller"
+ },
+ "notes_for_coordinator": {
+  "FTM-ATTACH-STUB": "libnet80211's ieee80211_ftm_attach is weak. components/esp_wifi/src/wifi_init.c:593-603 replaces it with a 'return ESP_OK' stub unless CONFIG_ESP_WIFI_FTM_ENABLE (default n). So under the default sdkconfig, the FTM action send/receive handlers, the FTM TX callbacks, the FTM timer registration and the wdev FTM callbacks are not installed, whatever feature_caps says. Desk A2 withdrew the FTM dispositions on the feature_caps runtime gate; this changes what a default-sdkconfig F1/F2 can reach (no responder sessions). Bodies here follow that: ic_register_ftm_callbacks and wdev_ftm_set_callbacks are disabled-by-esp-idf, and wDev_ftm_record_t1t4 and wDev_ftm_set_t1t4 are open with that proposal.",
+  "R1-asm": "ic_set_bssid's RISC-V body is a naked asm tail call, so -finstrument-functions coverage cannot see it, and 'linked, not entered' in reach-20261219T0840 is not evidence for it.",
+  "G1-correction": "wDev_SnifferRxAmpdu has no live caller (its only callers are dead wDev_IndicateAmpdu and a slot read only by dead rev0 ROM), so the libpp README's G1 item (sustained downlink A-MPDU) cannot reach it.",
+  "romslots2-undercount": "romslots2.py missed rev0 wDev_IndicateAmpdu's +484 read (the base was loaded more than 40 instructions earlier). desk-4/fnslots.py is a flow-insensitive per-function cross-check; no conclusion here rests on romslots2 alone."
+ }
+}
