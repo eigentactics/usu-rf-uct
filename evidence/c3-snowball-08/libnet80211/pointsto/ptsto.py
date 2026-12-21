@@ -106,8 +106,10 @@ def main():
     ap.add_argument('--extern-entry', action='append', default=[])
     ap.add_argument('--rom-ld', action='append', default=[])
     ap.add_argument('--dump', default=None)
+    ap.add_argument('--osi-arity', default=None, help='osi_arity.py output: argument counts of the OS adapter slots')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
+    OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     allocs = {}
     for s in A.alloc:
         t, rest = s.split('='); slot, size = rest.split(':'); allocs[(int(slot), int(size))] = t
@@ -146,6 +148,7 @@ def main():
     RET = collections.defaultdict(frozenset)
     FM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
     GM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
+    ESCSITES = collections.defaultdict(set); CURLOC = [None]
     ESC = set(); ESCAPES = collections.defaultdict(set); WILD = set(); WRITES = []
     changed = [True]
     # dependency-driven reruns: a function reruns only when something it read changed
@@ -182,6 +185,8 @@ def main():
     def esc_add(v, why):
         # an escaped object may be reached at any offset: ESC holds ('T', type, None) only
         t = {('T', x[1], None) for x in tracked(v)}
+        if t: ESCSITES[why].add(CURLOC[0])
+        if t and DEBUG == 'esc' and len(ESCSITES[why]) == 1: print('ESC-FIRST', why, CURLOC[0], file=sys.stderr)
         if t - ESC: ESC.update(t); bump(('ESC',))
         if t: ESCAPES[why].update(t)
     def shift(v, d):
@@ -265,7 +270,7 @@ def main():
             rounds += 1
             if rounds > 3000000: raise SystemExit('no convergence in %s' % f.name)
             if DEBUG == 'slow' and rounds % 20000 == 0: print('SLOW', f.name, rounds, len(addrs), hex(a), {k: sorted(map(str, v_)) for k, v_ in list(st[0].items()) if len(v_) > 2}, {k: sorted(map(str, v_)) for k, v_ in st[1].items()}, file=sys.stderr)
-            a = heapq.heappop(work); inq.discard(a); st = IN[a]; ins = f.ins[a]; R = dict(st[0]); M = dict(st[1]); escst = st[2]
+            a = heapq.heappop(work); inq.discard(a); st = IN[a]; CURLOC[0] = (f.name, hex(a)); ins = f.ins[a]; R = dict(st[0]); M = dict(st[1]); escst = st[2]
             mn, o, rel = ins['mn'], ins['ops'], ins['rel']
             if DEBUG and f.name == DEBUG: print('DBG', f.name, hex(a), mn, o, {r: sorted(map(str, R[r])) for r in ('a0', 'a1', 'a5', 's0', 's1', 's5') if r in R}, file=sys.stderr)
             relnames = [(t, s) for t, s in rel if t != 'R_RISCV_RELAX']
@@ -286,6 +291,7 @@ def main():
                             P[r] = nv; changed[0] = True; DIRTY.add(id(g))
                     if any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r)):
                         nonlocal escst; escst = True
+                        esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                 if ext_name is not None:
                     if ext_name in COPY:
                         dst, src = v('a0'), v('a1'); content = set()
@@ -326,7 +332,12 @@ def main():
                     # a call through the OS adapter table: allocation sites (--alloc) return a fresh tracked
                     # object; every other slot is an external callee (ESP-IDF's adapter)
                     born = {allocs[(sl, sz)] for sl in fslots for sz in sizes if (sl, sz) in allocs}
-                    for r in ARGS: esc_add(v(r), 'osi-slot:%s' % ','.join(map(str, fslots)))
+                    # only the slot's declared arguments are passed (variadic or unknown slot: all eight)
+                    n = max((8 if (sl not in OSI or OSI[sl][2]) else OSI[sl][1]) for sl in fslots)
+                    for r in ARGS[:n]:
+                        esc_add(v(r), 'osi-slot:%s' % ','.join(map(str, fslots)))
+                        if any(isinstance(x, tuple) and x[0] == 'S' for x in v(r)):
+                            escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     for r in CALLER: R[r] = frozenset({X})
                     R['a0'] = frozenset({('T', t, 0) for t in born} | {X}); R['a1'] = frozenset({X})
                     succ = [nxt[a]]
@@ -364,7 +375,8 @@ def main():
                     base = v(b)
                     if lo:
                         s_, k = symadd(lo[0]); base = frozenset({('G', s_, k)})
-                    if escst is False and any(isinstance(x, tuple) and x[0] == 'S' for x in val): escst = True
+                    if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
+                        escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     val = frozenset(x for x in val if isptr(x)) | ({X} if any(not isptr(x) for x in val) else set())
                     record_write(f, a, mn, base, off, STORES[mn], val, mn + ' ' + ','.join(o))
                     for x in base:
@@ -377,7 +389,9 @@ def main():
                         elif isinstance(x, tuple) and x[0] == 'G':
                             if mn == 'sw': setGM(x[1], None if x[2] is None else x[2] + off, val)
                         elif isinstance(x, tuple) and x[0] == 'S':
-                            if mn == 'sw' and x[1] is not None: M[x[1] + off] = val
+                            if mn == 'sw' and x[1] is not None:
+                                M[x[1] + off] = val
+                                if escst: esc_add(val, 'spill-to-escaped-stack')
                             elif mn == 'sw': esc_add(val, 'stack-unknown-slot')
                         else:
                             if tracked(val): WILD.add((f.mem, f.name, a, 'tracked-through-X', mn)); esc_add(val, 'store-through-untracked')
@@ -443,7 +457,7 @@ def main():
             if wo is None or width is None or (wo < off + size and off < wo + width):
                 print('WRITE\t%s\t%s+0x%x\t%s\toff=%s\twidth=%s\tvalue=%s' % (mem.split('/')[-1], fn, a, txt, wo, width, '|'.join(val)))
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
-    for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s' % (why, sorted(map(str, ESCAPES[why]))))
+    for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:20]))
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     if A.dump:
         json.dump({t: {str(k): sorted(map(str, v)) for k, v in m.items()} for t, m in FM.items()}, open(A.dump, 'w'), indent=1)
