@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2160,6 +2160,154 @@ static esp_err_t legacy_cipher_no(void)
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
     printf("CANDINFO %s connects=%u disconnects=%u\n", tag, scen_i_conn, scen_i_disc);
     printf("CAND %s sweep done\n", tag);
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_Z1
+#include "esp_private/wifi.h"
+// Scenario z1 (coordinator-approved 2026-12-20/21, board queue item 1 (g) and bit 8; built with C3_ROM_OVERRIDE
+// it is also item 2, the ROM override list on ordinary STA traffic). The rig's own hostapd AP (security_ap
+// profile wpa2-plain: WPA2-PSK/CCMP, HT, WMM, channel 1, per-round random C3_MESH_SCEN_ROUTER/_PSK), TX capped
+// at C3_MESH_SCEN_TX_DBM and read back after every start. Wi-Fi is re-initialised with hand-written public
+// wifi_init_config_t fields (2026-12-18 and 2026-12-20 rulings) between phases:
+//   0. the booted default config: join, an uplink burst, 2 s of AP-to-board frames ("CANDHOST traffic"), leave;
+//   A. A-MSDU TX: amsdu_tx_enable = 1, ampdu_tx_enable = 0 (review 54's node premise), cache_tx_buf_num = 16 and
+//      the cached-TX bit (1<<1) in feature_caps; join, uplink bursts of short frames, AP traffic, leave;
+//   B. BSS max idle: feature_caps |= 1<<8; "CANDHOST ap-idle1" (the host restarts hostapd with bss_max_idle=1),
+//      join and stay idle past several idle periods, leave; then "CANDHOST ap-idle2" (bss_max_idle=2,
+//      protected keep-alive) and the same again.
+// Uplink frames go to the AP's BSSID with the local experimental EtherType 0x88b5 through esp_wifi_internal_tx,
+// as in scenarios n and o. Counts only.
+#define Z1_CALL(call, what) printf("CANDINFO scen-z1 %s err=0x%x\n", what, (unsigned)(call))
+
+static esp_err_t scen_z1_cap(const char *what)
+{
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), what);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-z1 %s readback_qdbm=%d cap_qdbm=%d ok=%d\n", what, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    return ESP_OK;
+}
+
+static esp_err_t scen_z1_reinit(wifi_init_config_t *init, const char *what)
+{
+    Z1_CALL(esp_wifi_stop(), "stop");
+    Z1_CALL(esp_wifi_deinit(), "deinit");
+    init->nvs_enable = 0;  /* as the diagnostic's own init: this image does not initialise NVS flash */
+    SCEN_CHECK(esp_wifi_init(init), what);
+    SCEN_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen-z1 storage");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-z1 sta");
+    SCEN_CHECK(esp_wifi_start(), "scen-z1 start");
+    return scen_z1_cap(what);
+}
+
+static bool scen_z1_join(const char *what)
+{
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 2;
+    Z1_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), what);
+    unsigned conn = scen_i_conn;
+    Z1_CALL(esp_wifi_connect(), what);
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND scen-z1 %s joined=%d\n", what, joined);
+    return joined;
+}
+
+static void scen_z1_leave(void)
+{
+    unsigned disc = scen_i_disc;
+    Z1_CALL(esp_wifi_disconnect(), "disconnect");
+    scen_i_wait(&scen_i_disc, disc, 10);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+}
+
+/* bursts x count frames of len bytes (14-byte Ethernet header included) back to back, then a pause. */
+static void scen_z1_uplink(const char *what, unsigned bursts, unsigned count, unsigned len)
+{
+    wifi_ap_record_t ap = {0};
+    uint8_t mac[6];
+    esp_wifi_get_mac(WIFI_IF_STA, mac);
+    Z1_CALL(esp_wifi_sta_get_ap_info(&ap), "ap info");
+    static uint8_t frame[1514];
+    memset(frame, 0, sizeof frame);
+    memcpy(frame, ap.bssid, 6);
+    memcpy(frame + 6, mac, 6);
+    frame[12] = 0x88;
+    frame[13] = 0xb5;
+    memcpy(frame + 14, "c3-scen-z1", 10);
+    unsigned sent = 0, busy = 0;
+    for (unsigned b = 0; b < bursts; b++) {
+        for (unsigned i = 0; i < count; i++) {
+            esp_err_t err = esp_wifi_internal_tx(WIFI_IF_STA, frame, len);
+            sent += err == ESP_OK;
+            busy += err != ESP_OK;
+        }
+        vTaskDelay(pdMS_TO_TICKS(200));
+    }
+    printf("CANDINFO scen-z1 %s uplink sent=%u not_sent=%u\n", what, sent, busy);
+}
+
+static esp_err_t ap_features_z1(void)
+{
+    ESP_RETURN_ON_ERROR(scen_z1_cap("tx power"), "scen", "cap");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+    uint8_t mac[6];
+    esp_wifi_get_mac(WIFI_IF_STA, mac);
+
+    /* 0. Ordinary STA traffic on the booted default config. */
+    if (scen_z1_join("join default")) {
+        scen_z1_uplink("default", 4, 50, 14 + 200);
+        scen_i_host("traffic", mac);
+        vTaskDelay(pdMS_TO_TICKS(6000));
+        scen_z1_leave();
+    }
+
+    /* A. A-MSDU TX from a hand-written config. */
+    wifi_init_config_t amsdu = WIFI_INIT_CONFIG_DEFAULT();
+    amsdu.amsdu_tx_enable = 1;
+    amsdu.ampdu_tx_enable = 0;
+    amsdu.cache_tx_buf_num = 16;
+    amsdu.feature_caps |= 1u << 1;  /* CONFIG_FEATURE_CACHE_TX_BUF_BIT */
+    ESP_RETURN_ON_ERROR(scen_z1_reinit(&amsdu, "init amsdu"), "scen", "init amsdu");
+    printf("CANDINFO scen-z1 amsdu feature_caps=0x%llx\n", (unsigned long long)amsdu.feature_caps);
+    if (scen_z1_join("join amsdu")) {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        scen_z1_uplink("amsdu short", 8, 32, 50);
+        scen_z1_uplink("amsdu mixed", 4, 32, 14 + 400);
+        scen_i_host("traffic", mac);
+        vTaskDelay(pdMS_TO_TICKS(6000));
+        Z1_CALL(esp_wifi_statis_dump(WIFI_STATIS_RXTX), "statis_dump amsdu");
+        scen_z1_leave();
+    }
+
+    /* B. BSS max idle from a hand-written config, against hostapd bss_max_idle=1 then =2. */
+    wifi_init_config_t idle = WIFI_INIT_CONFIG_DEFAULT();
+    idle.feature_caps |= 1u << 8;  /* CONFIG_FEATURE_BSS_MAX_IDLE_BIT */
+    ESP_RETURN_ON_ERROR(scen_z1_reinit(&idle, "init bss max idle"), "scen", "init idle");
+    printf("CANDINFO scen-z1 idle feature_caps=0x%llx\n", (unsigned long long)idle.feature_caps);
+    static const char *const idle_steps[] = {"ap-idle1", "ap-idle2"};
+    for (unsigned s = 0; s < 2; s++) {
+        scen_i_host(idle_steps[s], mac);
+        vTaskDelay(pdMS_TO_TICKS(25000));  /* the host restarts hostapd */
+        char what[32];
+        snprintf(what, sizeof what, "join %s", idle_steps[s]);
+        if (scen_z1_join(what)) {
+            unsigned disc = scen_i_disc;
+            vTaskDelay(pdMS_TO_TICKS(45000));  /* idle, connected, past several BSS max idle periods */
+            printf("CANDINFO scen-z1 %s idle disconnected=%d\n", idle_steps[s], scen_i_disc != disc);
+            scen_z1_leave();
+        }
+    }
+
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO scen-z1 connects=%u disconnects=%u\n", scen_i_conn, scen_i_disc);
+    puts("CAND scen-z1 sweep done");
     return ESP_OK;
 }
 #endif
@@ -2744,6 +2892,13 @@ static esp_err_t mesh_scenario_body(void)
     if (scen_qr_only) {
         ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
         return espnow_encrypted_qr();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_Z1
+    static volatile bool scen_z1_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_z1_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return ap_features_z1();
     }
 #endif
 #ifdef C3_MESH_SCENARIO_Y
