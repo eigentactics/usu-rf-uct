@@ -18,12 +18,12 @@
    "0xc": "proof approved: infeasible-review-58 (PROOF-ioctl-null-msg.md); tools/infeasible_sites.json"
   },
   "wifi_connect_process": {
-   "0xf6": "open (case): re-read after app-callback windows (wifi_log); needs a re-entrant log-hook fixture",
-   "0xfc": "open (case): re-read of g_ic+116 after app-callback windows; needs a re-entrant log-hook fixture",
-   "0x104": "open (case): re-read of the stored STA SSID length after app-callback windows; needs a re-entrant log-hook fixture",
+   "0xf6": "open (proof candidate): .LANCHOR7+97 re-read; the window from 0x34/0x46 to the re-read holds no hook-reaching wifi_log: wifi_log runs the app's log hook only at level (a2) <= g_log_level, 3 by default (log-reentry/README.md), and the only wifi_log calls in the window are DEBUG (level 4: 0xd0, and wifi_check_and_handle_rmac_timer_pending +0x22). Remaining callback points to check: the OSI timer slots (224/228/232/236) that wifi_check_and_handle_rmac_timer_pending reaches through wifi_set_rmac_timer",
+   "0xfc": "open (proof candidate): g_ic+116 re-read; the window from 0x34/0x46 to the re-read holds no hook-reaching wifi_log: wifi_log runs the app's log hook only at level (a2) <= g_log_level, 3 by default (log-reentry/README.md), and the only wifi_log calls in the window are DEBUG (level 4: 0xd0, and wifi_check_and_handle_rmac_timer_pending +0x22). Remaining callback points to check: the OSI timer slots (224/228/232/236) that wifi_check_and_handle_rmac_timer_pending reaches through wifi_set_rmac_timer",
+   "0x104": "open (proof candidate): the stored STA SSID length (g_wifi_nvs+4) re-read at 0x100 after 0xdc tested it; the window holds only wifi_nvs_get (a load) and a .LANCHOR7+97 load, so no call can run app code; no log-hook fixture applies (log-reentry/README.md)",
    "0x124": "analysis debt: needs a stored STA SSID length outside {-1, 0..32}; item 1 (s_wifi_nvs+4, 36-byte blob) is loaded without length validation, so closure needs a complete RAM writer census for +4..+7, not done (README)",
-   "0x26e": "open (case): as 0x104, after the cache-full wifi_log windows",
-   "0x274": "open (case): as 0x104, after the cache-full wifi_log windows"
+   "0x26e": "open (case): the cache-full WARNING wifi_log at 0x21c (level 2) does reach the app hook; the other arm needs the hook's esp_wifi_set_config(WIFI_IF_STA, empty SSID) to store length 0 through wifi_set_config_process and wifi_station_set_config_local_2.constprop.0, which this image does not link; log_reentry.py has no STA effect yet (log-reentry/README.md)",
+   "0x274": "open (proof candidate): as 0x26e, but the other arm needs a stored length > 32; wifi_station_set_config_local_2.constprop.0 clamps the length it stores to 32 (0x30..0x40), so a nested esp_wifi_set_config cannot produce it; other writers of g_wifi_nvs+4 (NVS load) still to census"
   },
   "wifi_get_sta_list_process": {
    "0xee": "proof approved: infeasible-review-57 (PROOF-sta-list-max-conn.md, approved with text changes, applied); tools/infeasible_sites.json"
@@ -61,8 +61,8 @@
    "0xa0": "proof approved: infeasible-review-51 (PROOF-dead-branches.md); tools/infeasible_sites.json"
   },
   "wifi_softap_set_config": {
-   "0x586": "open (case): the PMK-info SSID compare can differ only if the PMK info changes between entry (0xbc/0xd6/0xee require equality) and 0x586; needs a re-entrant log-hook fixture (nested esp_wifi_set_config)",
-   "0x598": "open (case): as 0x586, for the password",
+   "0x586": "two-way (case): re-entrant app log hook cases (log_reentry.py; log-reentry/README.md): the INFO log at 0x26a runs a nested esp_wifi_set_config(WIFI_IF_AP) whose 6th wifi_nvs_set fails after it stored a new SSID",
+   "0x598": "two-way (case): as 0x586, same SSID with a new password, the nested call's 7th wifi_nvs_set failing",
    "0x79e": "proof approved: infeasible-review-57 (PROOF-msg-reread.md, approved with text changes, applied); tools/infeasible_sites.json"
   },
   "wifi_station_set_config_local_2.constprop.0": {
@@ -82,8 +82,8 @@
   },
   "sta_rx_eapol": {
    "0x14c": "held (private); see coordinator",
-   "0x1e2": "open (case): not frame-driven; the other arm needs the connection authmode (g_ic+509) to change across the wifi_log at 0x1c0 after 0x108/0x116 already tested it; needs a re-entrant log-hook fixture",
-   "0x1e8": "open (case): only after 0x1e2's other arm"
+   "0x1e2": "open (proof candidate): not frame-driven; the other arm needs the connection authmode (g_ic+509) to change between 0xf8 and 0x1c8, but the only call in that window is wifi_log at 0x1c0 at level 5 (VERBOSE), which never reaches the app's log hook under the default g_log_level 3 (log-reentry/README.md); no log-hook fixture applies. Needs a proof that no other task writes g_ic+509 in the window",
+   "0x1e8": "open (proof candidate): only after 0x1e2's other arm"
   },
   "esp_wifi_op_class_supported_internal": {
    "0x27a": "disposition disabled-by-esp-idf (CONFIG_ESP_WIFI_MBO_SUPPORT, default n): no in-domain caller",

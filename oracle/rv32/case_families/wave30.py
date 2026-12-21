@@ -2417,5 +2417,24 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # BSS max idle period and protected keep-alive.
         for period, keep in ((9, 0), (10, 0), (11, 0), (1, 1), (0, 1), (20, 1)):
             yield _ap_case(auth=3, cfg_extra=((126, pack("<H", period)), (128, bytes([keep]))))
+        # Re-entrant app log hook (log_reentry.py, 12-20 ruling): the stored config matches the
+        # request and its PMK is invalid (s5 == 0), WPA3-compatible flag set, so the INFO log at
+        # 0x26a runs the app's hook, which calls esp_wifi_set_config(WIFI_IF_AP) inline: this
+        # body runs nested with another SSID or password. A nested call that completes also
+        # refreshes the PMK info (0x8de or .L443), so the outer re-read at 0x586/0x598 differs
+        # only when the nested call fails after storing the new SSID (or password) and before
+        # that refresh: its fail_at-th wifi_nvs_set fails (NVS write failure, as the fail_at
+        # cases above). The outer call's own wifi_nvs_set calls succeed.
+        # The 6th wifi_nvs_set is the nested call's (23, SSID), the 7th its (24, password).
+        for ssid, pwd, fail_at in ((b"OtherAP", b"12345678\x00", 0), (b"OtherAP", b"12345678\x00", 6),
+                                   (b"MyAP", b"abcdefgh\x00", 7)):
+            args, mem = _ap_case(auth=3, flags=4, cfg64=1, same_nvs=1, pmk_ok=0, has_pbkdf2=1, fail_at=fail_at)
+            conf = bytearray(mem[cmd - arena:cmd - arena + 160]) + bytearray(24)
+            conf[0:32] = ssid.ljust(32, b"\x00")
+            conf[32:96] = pwd.ljust(64, b"\x00")
+            conf[124:126] = b"\x00\x00"  # the nested request does not set the WPA3-compatible flag
+            mem = CaseMemory(mem)
+            mem.log_reentry = {"ordinal": 1, "api": "esp_wifi_set_config", "ifx": 1, "conf": bytes(conf).hex()}
+            yield args, mem
         return
     return FALLTHROUGH

@@ -6521,17 +6521,18 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   runs in between
         "wifi_send_mgmt_frame": {0x1c, 0x48, 0x128, 0x1a0, 0x272, 0x288, 0x2ca},  # libnet80211: (a) assert/hang exit 0x1c, 0x48; 5 one-way, not reached by fixture cases (no case_search.py config)
         "wifi_station_set_config_local_2": {0x34},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x586: infeasible: .L415 needs s5 == 0, set only at 0x232 after 0xa6-0xee found nvs+876 == cfg == nvs+1204 and
-        #   nvs+914 == cfg+32 == nvs+1236
-        # 0x598: infeasible: same, nvs+914 == nvs+1236 on the only path into .L415
+        # 0x586, 0x598: two-way through the re-entrant app log hook cases (log_reentry.py): equal at entry
+        #   on the only path into .L415, but the INFO wifi_log at 0x26a lets a nested esp_wifi_set_config
+        #   change nvs+876/+914 first (evidence/c3-snowball-08/libnet80211/log-reentry/README.md)
         # 0x79e: infeasible: 0x278 already rejected authmode > 9, and cfg+100 is rewritten only to 3 (0x24a)
-        "wifi_softap_set_config": {0x586, 0x598, 0x79e},  # libnet80211: 3 one-way, not reached by fixture cases (no case_search.py config)
+        "wifi_softap_set_config": {0x79e},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         "hal_crypto_set_key_entry": {0x3a},  # libpp: 0x3a unreached under the 0x24 entry (review 60, tools/infeasible_sites.json)
         # 0xf6: infeasible: re-read of .LANCHOR7+97, which 0x3c found non-zero on the only path to .L810
         # 0xfc: infeasible: re-read of g_ic+116, which 0x4c found zero on the same path
         # 0x104: infeasible: re-read of the SSID length nvs+4, which 0xe4 already found to be neither 0 nor -1
         # 0x124: infeasible: s5 (SSID length) lies in 1..32 after 0x104/0x10c and is not changed in the loop
-        # 0x26e: infeasible: .L820 lies inside the loop after 0x104/0x10c; the SSID length re-read is non-zero
+        # 0x26e: open, not infeasible: the WARNING wifi_log at 0x21c reaches an app log hook, whose
+        #   esp_wifi_set_config(WIFI_IF_STA) can store length 0 before the re-read (log-reentry/README.md)
         # 0x274: infeasible: same re-read, at most 32
         "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x26e, 0x274},  # libnet80211: 6 one-way, not reached by fixture cases (no case_search.py config)
         "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
