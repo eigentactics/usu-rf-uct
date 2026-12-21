@@ -14,7 +14,7 @@ coverage other than whole. This was a desk pass with no hardware. The entries ar
 |---|---|---|
 | no-c3-caller, already recorded (coordinator 2026-12-19) | 58 | Reconfirmed: no outside references, no C3 ROM entry, no ESP-IDF mention |
 | no-c3-caller, new (transitive) | 1 | `tsf_hal_set_counter_value`; its only referrer, `tsf_hal_set_time`, is dead |
-| disabled-by-esp-idf, proposed (needs ruling) | 2 | `hal_set_sta_tbtt_interval`, `hal_set_sta_tbtt_ahead_time`; gated on coexistence |
+| disabled-by-esp-idf (coordinator ruling 2026-12-21) | 2 | `hal_set_sta_tbtt_interval`, `hal_set_sta_tbtt_ahead_time`; gated on coexistence |
 | Board proposal | 0 | |
 | Held (private) | 0 | Nothing here touches the private leads or the BA/ADDBA/RSN paths |
 
@@ -36,14 +36,16 @@ differ without coexistence. It covers libpp, anchor- and addend-aware, and ROM t
 **Open debt:** a full points-to lemma for the `g_pm` interior pointers passed to timer calls
 (offsets +180 to +512).
 
-**Ruling needed.** The 2026-12-20 wording grants disabled-by-esp-idf where "the body's only callers
-are ESP-IDF code compiled out by a non-default Kconfig". Here the caller is live. Only its gate's
+**Ruling.** The coordinator approved these under COORDINATOR-NOTES "2026-12-21 ruling: gates whose
+only nonzero source is compiled-out code". The question it settled: the 2026-12-20 wording grants
+disabled-by-esp-idf where "the body's only callers are ESP-IDF code compiled out by a non-default
+Kconfig". Here the caller is live. Only its gate's
 nonzero source, the OS-adapter wrapper's body, is compiled out. The gate is not a runtime
 config-field gate: the domain pins `osi_funcs`. Precedents:
 - review 46 approved `pm_coex_tbtt_process` 0x7c as infeasible on the same wrapper argument;
 - the 2026-12-20 (G) libnet80211 coex-callback dispositions rest on the same Kconfig gate.
 
-**Alternative, if the coordinator rules coexistence images in domain: board scenario "coex-tbtt".**
+**Alternative, kept for reference if coexistence images are ever ruled in domain: board scenario "coex-tbtt".**
 - **Image:** the STA image with `CONFIG_BT_ENABLED=y` and NimBLE, which gives
   `CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y` by default. Default power save (`WIFI_PS_MIN_MODEM`).
 - **Sequence:** associate to our AP on ch1/ch6. Then start BLE advertising at 0 dBm, so that the
