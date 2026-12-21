@@ -106,6 +106,7 @@ def main():
     ap.add_argument('--extern-entry', action='append', default=[])
     ap.add_argument('--rom-ld', action='append', default=[])
     ap.add_argument('--dump', default=None)
+    ap.add_argument('--trace-args', action='append', default=[], help='FN: print the a0-a7 atoms every analysed call site passes to FN (TRACE lines)')
     ap.add_argument('--osi-arity', default=None, help='osi_arity.py output: argument counts of the OS adapter slots')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
@@ -161,22 +162,33 @@ def main():
         changed[0] = True; BUMPS[key[0]] += 1
         if DEBUG == 'bumps' and len(BUMPS) < 10**9 and BUMPS[key[0]] % 500 == 0: print('BUMP', key, file=sys.stderr)
         DIRTY.update(RDEPS.get(key, ()))
+    JCACHE = {}
     def join(a, b):
         # widening: more than WIDEN distinct offsets of one (kind, object) collapse to an unknown offset,
         # so loops that step a pointer terminate
         if b <= a: return a
+        key = (a, b); r = JCACHE.get(key)
+        if r is not None: return r
         u = a | b
         if len(u) <= WIDEN and not any(isinstance(x, tuple) and ((x[0] in 'TG' and x[2] is None) or (x[0] == 'S' and x[1] is None)) for x in u):
-            return u
-        u = set(u)
-        groups = collections.Counter((x[0], x[1]) if x[0] in 'TG' else ('S',) for x in u if isinstance(x, tuple) and x[0] in 'TGS')
-        for g, n in groups.items():
-            if (g[0] == 'S' and ('S', None) in u) or (g[0] != 'S' and (g[0], g[1], None) in u):
-                n = WIDEN + 1   # an unknown offset already covers every offset of that object
-            if n > WIDEN:
-                if g[0] == 'S': u = {x for x in u if not (isinstance(x, tuple) and x[0] == 'S')} | {('S', None)}
-                else: u = {x for x in u if not (isinstance(x, tuple) and x[0] == g[0] and x[1] == g[1])} | {(g[0], g[1], None)}
-        return frozenset(u)
+            r = u
+        else:
+            # one pass (same result as collapsing group by group): a group collapses when it has more
+            # than WIDEN members or already holds its unknown-offset atom
+            def grp(x): return ((x[0], x[1]) if x[0] in 'TG' else ('S',)) if isinstance(x, tuple) and x[0] in 'TGS' else None
+            groups = collections.Counter(); unk = set()
+            for x in u:
+                g = grp(x)
+                if g is None: continue
+                groups[g] += 1
+                if (g[0] == 'S' and x == ('S', None)) or (g[0] != 'S' and x[2] is None): unk.add(g)
+            coll = {g for g, n in groups.items() if n > WIDEN or g in unk}
+            if coll:
+                r = frozenset([x for x in u if grp(x) not in coll] + [(('S', None) if g[0] == 'S' else (g[0], g[1], None)) for g in coll])
+            else: r = u
+        if len(JCACHE) > 400000: JCACHE.clear()
+        JCACHE[key] = r
+        return r
     def tracked(v): return {x for x in v if isinstance(x, tuple) and x[0] == 'T'}
     def isptr(x): return isinstance(x, tuple) and x[0] in 'TGS'
     def setRET(f, val):
@@ -231,6 +243,7 @@ def main():
                 key = (f.mem, f.name, a, kind, x[1], x[2] if x[2] is None else x[2] + off, width, tuple(sorted(map(str, val))), txt)
                 if key not in seen_writes: seen_writes.add(key); WRITES.append(key)
     TAKEN_FNS = [f for f in funcs if id(f) in taken]
+    TRACE = collections.defaultdict(set); TRACED = set(A.trace_args)
     def callees_indirect(): return TAKEN_FNS
     def run_fn(f):
         addrs = sorted(f.ins)
@@ -277,21 +290,25 @@ def main():
             succ = []; v = lambda r: R.get(r, frozenset({X}))
             def setr(r, val):
                 if r != 'zero': R[r] = frozenset(val)
-            def do_call(target_fns, ext_name):
+            def do_call(target_fns, ext_name, indirect=False):
                 def foreign(val):
                     # the caller's stack is not the callee's: a stack address becomes X in the callee
                     # (stores of tracked atoms through it go to ESC, and the caller's escst re-reads ESC)
                     return frozenset((X if isinstance(x, tuple) and x[0] == 'S' else x) for x in val)
+                fargs = {r: foreign(v(r)) for r in ARGS}
+                stk = any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r))
                 for g in target_fns:
+                    if g.name in TRACED:
+                        for r in ARGS: TRACE[(g.name, f.name, a, 'indirect' if indirect else 'direct', r)] |= set(fargs[r])
                     P = PARAM[id(g)]
                     for r in ARGS:
-                        nv = join(P[r], foreign(v(r)))
+                        nv = join(P[r], fargs[r])
                         if nv != P[r]:
                             if DEBUG == 'bumps': print('PARAM', g.name, r, sorted(map(str, nv - P[r]))[:6], file=sys.stderr)
                             P[r] = nv; changed[0] = True; DIRTY.add(id(g))
-                    if any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r)):
-                        nonlocal escst; escst = True
-                        esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                if stk and target_fns:
+                    nonlocal escst; escst = True
+                    esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                 if ext_name is not None:
                     if ext_name in COPY:
                         dst, src = v('a0'), v('a1'); content = set()
@@ -348,10 +365,10 @@ def main():
                         setRET(f, v('a0')); succ = []
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
-                    do_call(callees_indirect(), None); succ = [nxt[a]]
+                    do_call(callees_indirect(), None, True); succ = [nxt[a]]
                 elif mn == 'jr':
                     # indirect jump: a jump table inside the function, or an indirect tail call
-                    do_call(callees_indirect(), None); setRET(f, v('a0')); succ = sorted(labels)
+                    do_call(callees_indirect(), None, True); setRET(f, v('a0')); succ = sorted(labels)
                 elif mn in ('j', 'jal') and (mn == 'j' or o[0] == 'zero' or len(o) == 1 and mn == 'j'):
                     tgt = int(o[-1], 16); jrel = [s for t, s in relnames if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
                     g = resolve(f.mem, symadd(jrel[0])[0]) if jrel and not jrel[0].startswith('.L') else None
@@ -459,6 +476,8 @@ def main():
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
     for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:20]))
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
+    for k in sorted(TRACE, key=str):
+        print('TRACE\t%s\t%s+0x%x\t%s\t%s\t%s' % (k[0], k[1], k[2], k[3], k[4], '|'.join(sorted(map(str, TRACE[k])))))
     if A.dump:
         json.dump({t: {str(k): sorted(map(str, v)) for k, v in m.items()} for t, m in FM.items()}, open(A.dump, 'w'), indent=1)
 
