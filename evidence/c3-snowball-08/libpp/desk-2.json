@@ -1,0 +1,571 @@
+{
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
+ "archive": "libpp.a",
+ "member": "hal_pwr.o",
+ "desk": "pp-desk-2",
+ "date": "2026-12-21",
+ "ruling": "coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840); all 55 hal_pwr.o bodies are among them and already recorded in libpp/dispositions.json. This file re-confirms them with an independent check; it changes no disposition.",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+ },
+ "check": "desk2_hal_pwr_check.py -> desk-2-hal_pwr-check.json",
+ "summary": {
+  "bodies": 55,
+  "no-c3-caller": 55,
+  "proposals": 0,
+  "held": 0,
+  "changed_from_existing": 0
+ },
+ "bodies": {
+  "pwr_hal_clear_intr_status": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_clear_mac_modem_beacon_miss_intr_filter": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_info": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_miss_counter": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_sleep_counter": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_clear_mac_modem_state_wakeup_protect_signal": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_get_intr_raw_signal": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_get_intr_status": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_get_mac_modem_rx_beacon_location_state": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_get_mac_modem_rx_beacon_valid_state": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_get_tbtt_target": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_reset_mac_beacon_memory_tag_start_offset": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_abort_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_abort_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_abort_length": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_broadcast_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_broadcast_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_force_dump_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_force_dump_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_force_dump_limit": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_force_sync_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_force_sync_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_force_sync_limit": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_frame_crc_state": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_unicast_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_beacon_filter_unicast_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_lpclk_cycle_time": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_lpclk_sync_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_lpclk_sync_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_start_offset": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_intr_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_intr_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_timeout": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_early_time": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_disable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_enable": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_interval": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_modem_state_interface": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  },
+  "pwr_hal_set_modem_state_rxend_exit_code": {
+   "member": "hal_pwr.o",
+   "census_callers": [],
+   "roots": [],
+   "disposition": "no-c3-caller",
+   "existing": "libpp/dispositions.json (2026-12-19): no-c3-caller",
+   "status": "re-confirmed",
+   "gate": "hal_pwr.o has no relocation at all (0 in the member; no undefined symbol), so no body calls another or takes an address, and every body is a global in its own .text section: a reference from another object must name the global. nm over every C3-linkable ESP-IDF archive (42, a superset; desk2_hal_pwr_check.py) finds no object other than hal_pwr.o naming it (positive control: the esp32c6 libpp.a pm.o filter finds 34 undefined references). No esp32c3 ROM linker-script line and no rev0/rev3/rev101 ROM symbol names it (control ppTxPkt found in all three), so it is not ROM-bound and no ROM slot can hold its address (a flash address reaches a ROM slot only through a flash-side store with a relocation, and there is none). No C3-relevant ESP-IDF .c/.h/.S/.ld/.lf file names it; only the esp32c5/c6/c61/s31 ROM pp linker scripts do. Not a Kconfig gate: no configuration of any option can link it, so neither disabled-by-esp-idf nor the PM/esp_wifi_set_ps domain question arises.",
+   "rom": false
+  }
+ }
+}
