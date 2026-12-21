@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# set field function: WRITE lines expected (any order); "none" for no WRITE lines
+a node:0:4 p_direct p_interior p_param_store p_global_get p_stack p_memset
+a node:312:4 p_interior p_memset
+b node:0:4 b_untracked
