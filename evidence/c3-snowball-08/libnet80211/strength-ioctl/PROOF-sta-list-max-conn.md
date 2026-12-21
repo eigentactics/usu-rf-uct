@@ -4,14 +4,18 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-sta-list-max-conn: wifi_get_sta_list_process +0xee
 
-Author: claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl), 2026-12-20. For independent
-review.
+Author: claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl), 2026-12-20. Reviewed by
+infeasible review 57 (APPROVED WITH CHANGES). The changes are applied here: the cfg_init clear, the
+saved-AP record writers, and citations of the two rulings.
 
 Archive: libnet80211.a, sha256 `ce1d11b7…91290`.
 
-**Domain exclusion used (coordinator ruling, 2026-12-20).** An application writing its own output
-buffer (`wifi_sta_list_t`) while the call that fills it is running is a data race on a
-caller-owned object. That is UB, and out of domain.
+**Domain exclusions used.**
+- **2026-12-20 ruling "app races on caller-owned buffers"** (COORDINATOR-NOTES). An application
+  writing its `wifi_sta_list_t` while esp_wifi_ap_get_sta_list is in progress is out of domain.
+- **2026-12-20 ruling "API message lifetime UB window"** (COORDINATOR-NOTES). It covers reuse of
+  the buffer, or of the request block, after ieee80211_ioctl has freed the request before ppTask's
+  last access: after an aborted wait, or after a take satisfied by a stale give.
 
 ## The loop
 
@@ -74,11 +78,24 @@ Writers of +1014, anchor-aware (`s_wifi_nvs` is `.LANCHOR6` in ieee80211_nvs.o):
    - **wifi_nvs_load** stores through item->ptr (+0x106, +0x228, +0x23e). When the loaded value is
      below min or above max (`10c`, `114`), it stores the default instead (+0x23e).
    - **wifi_nvs_deinit** clears only the table pointer and +1040.
+   - **wifi_nvs_cfg_init** clears all of s_wifi_nvs (`+0x6a..+0x7c`: `memset(*g_wifi_nvs, 0, 1484)`),
+     which sets +1014 = 0 until wifi_nvs_load stores item 29. It runs in wifi_init_process, on
+     ppTask (review 57).
 4. **Bulk writes** (memcpy, memset, memmove, nvs_get_*, hexstr2bin and similar) whose destination
    resolves through the CFG to a `g_wifi_nvs` load or a `wifi_nvs_get` return:
    - Destination ranges: +4..+39, +8..+39, +47..+110, +147..+152, +876..+907, +914..+977,
      +1028..+1039, +1149..+1180, +1204..+1235 and +1236..+1299. None covers +1014.
    - wifi_nvs_load's memset (+0x74) clears its own 1024-byte read buffer.
+5. **Index-scaled saved-AP record writes** (bulk writes at s_wifi_nvs + 160 + 140·i and at fields
+   inside a record, including writes through pointers that the record getters return). Review 57
+   enumerated their writers:
+   - connect and authentication handling;
+   - the record reset reached from wifi_init_process and from ieee80211_sta_new_state;
+   - the supplicant's writes through returned record pointers, made from its eloop
+     (`components/wpa_supplicant/port/eloop.c`, run on ppTask).
+
+   Every one of them runs on ppTask. This proof does not depend on their index range, only on that
+   serialisation.
 
 **When the writers run.**
 - wifi_softap_set_config is called only from wifi_set_config_process, through net80211_funcs slot
@@ -97,7 +114,8 @@ ieee80211_ioctl runs the handler in one of two ways:
 - or, when the caller is already that task (`current_task_is_wifi_task`), it calls
   ieee80211_ioctl_process directly.
 
-Either way every writer above runs on the Wi-Fi task, and so does this body. One handler can run
+Either way every writer above, including items 4 and 5, runs on the Wi-Fi task (ppTask), and so
+does this body. One handler can run
 inside another only through a call made from the first. The loop window's only call is the ROM
 memcpy, which calls nothing, so no writer can run between 0x6c and 0xe6. Therefore max_B = max_A.
 

@@ -16155,7 +16155,8 @@
       "strict_logs": true,
       "branch_coverage": "13/14",
       "evidence_strength": "partial",
-      "reach_receipt": "tools/reach-receipts/wifi_get_sta_list_process.json"
+      "reach_receipt": "tools/reach-receipts/wifi_get_sta_list_process.json",
+      "strength_hold": "2026-12-20 domain check (strength-ioctl): 0xee reviewed infeasible (review 57), but counted arms are reached only by cases not shown in domain: 0x22 taken (case 0: list pointer NULL, which esp_wifi_ap_get_sta_list rejects), 0x11c->0xdc (case 10: node phy mode 5) and 0xd8->0xdc (case 4: phy mode 0 on an associated node); node+50 writers found store 1..4, and the heap-field census needs a points-to lemma"
     },
     "wifi_get_tsf_time_process": {
       "member": "ieee80211_ioctl.o",
@@ -17096,9 +17097,12 @@
       "contract": "RV32-verified replacement for wifi_set_channel_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "22/23",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "reach_receipt": "tools/reach-receipts/wifi_set_channel_process.json",
-      "strength_hold": "2026-12-20 domain check (strength-ioctl): counted arm 0x170 taken is reached only by an out-of-domain case (band stub 2); proof PROOF-domain-arms.md section 2 pending independent review"
+      "infeasible_sites": [
+        "0x94"
+      ],
+      "notes": "2026-12-20 strength-ioctl: partial -> strong: 0x94 reviewed infeasible (review 51); counted arm 0x170 (reached only by an out-of-domain case) reviewed infeasible (review 57); per-arm domain notes in evidence/c3-snowball-08/libnet80211/strength-ioctl/DOMAIN-NOTES.md."
     },
     "wifi_set_config_process": {
       "member": "ieee80211_ioctl.o",
@@ -17332,11 +17336,14 @@
       "contract": "RV32-verified replacement for wifi_set_protocol_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 ran an image that does not link this body.",
       "strict_logs": true,
       "branch_coverage": "14/15",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wifi_set_protocol_process.json",
       "promoted": "2026-12-20 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apih-20261220T035231 (2026-12-20), caller ieee80211_ioctl_process",
-      "strength_hold": "2026-12-20 domain check (strength-ioctl): counted arms 0x14 taken and 0x22 taken are reached only by out-of-domain cases (protocol codes 0 and 5); proof PROOF-domain-arms.md section 1 pending independent review"
+      "infeasible_sites": [
+        "0xa0"
+      ],
+      "notes": "2026-12-20 strength-ioctl: partial -> strong: 0xa0 reviewed infeasible (review 51); counted arm 0x22 (reached only by an out-of-domain case) reviewed infeasible (review 57); case 0 shown in domain (review 57); per-arm domain notes in evidence/c3-snowball-08/libnet80211/strength-ioctl/DOMAIN-NOTES.md."
     },
     "wifi_set_ps_process": {
       "member": "ieee80211_ioctl.o",
@@ -17813,9 +17820,12 @@
       "contract": "RV32-verified replacement for wifi_station_set_config_local_2 in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "38/39",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "reach_receipt": "tools/reach-receipts/wifi_station_set_config_local_2.constprop.0.json",
-      "strength_hold": "2026-12-20 domain check (strength-ioctl): counted arm 0x1ca fall-through is reached only by out-of-domain cases (threshold authmode 11/12, rejected by the caller); proof PROOF-domain-arms.md section 3 pending independent review"
+      "infeasible_sites": [
+        "0x34"
+      ],
+      "notes": "2026-12-20 strength-ioctl: partial -> strong: 0x34 reviewed infeasible (review 51); counted arm 0x1ca (reached only by out-of-domain cases) reviewed infeasible (review 57); 0x44c arm gained an in-domain case; per-arm domain notes in evidence/c3-snowball-08/libnet80211/strength-ioctl/DOMAIN-NOTES.md."
     },
     "misc_nvs_restore": {
       "archive": "libcore.a",

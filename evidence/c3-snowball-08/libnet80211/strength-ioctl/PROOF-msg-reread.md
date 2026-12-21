@@ -4,8 +4,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-msg-reread: re-reads of the API-owned ioctl message
 
-Author: claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl), 2026-12-20. For independent
-review.
+Author: claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl), 2026-12-20. Reviewed by
+infeasible review 57:
+- APPROVED: wifi_send_mgmt_frame 0x128, 0x288 and 0x2ca.
+- APPROVED WITH CHANGES: 0x1a0, 0x272 and wifi_softap_set_config 0x79e. The changes (window
+  citation, ieee80211_ioctl's write set) are applied here.
 
 Archive: libnet80211.a, sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290`.
 
@@ -18,11 +21,18 @@ already decided the outcome:
 Each site's other arm needs the field to change between the two reads. The proof shows that
 nothing in domain writes those bytes in that interval.
 
-**Domain exclusion used (named, per the 2026-12-18 retail-UB ruling):** the API message's lifetime
-after an aborted wait. If the API caller's wait for the Wi-Fi task is aborted, the message's
-lifetime ends while the Wi-Fi task may still use it. Executions through that window pass through
-retail UB and are out of domain. This proof relies on that exclusion and on nothing else. The
-aborted wait's own failure arms (in ieee80211_ioctl) remain in domain. They are not covered here.
+**Domain exclusion used: the 2026-12-20 ruling "API message lifetime UB window"
+(COORDINATOR-NOTES).** That entry reads: "ieee80211_ioctl frees the request block before ppTask's
+last access to it, either after a failed take or after a take satisfied by a stale give left on
+the caller's per-task semaphore (osi+68, _wifi_thread_semphr_get) by an earlier aborted wait."
+Executions after that free are out of domain.
+
+This proof relies on that exclusion and on nothing else. The aborted wait itself, its failure
+arms, and an abort whose free comes after ppTask's last access all remain in domain. They are not
+covered here.
+
+An application callback on ppTask, such as a log hook, could itself trigger the window, for
+example by calling xTaskAbortDelay on the API caller. That is still the named window.
 
 Regenerate the listings (not committed):
 
@@ -55,16 +65,19 @@ riscv32-esp-elf-objdump -dr ieee80211_hostap.o   # hostap_*_mac_* helpers
   application's configuration into the message at +20. So the softap body's s2 (`34: mv s2,a0`) is
   message + 20.
 - **Handlers are called only with their own message.** See the signal-6 dispatcher census in
-  PROOF-scan-msg-arg.md (infeasible review 51).
-- **Who else touches the message.** ieee80211_ioctl writes only +1, +12 and +16, and frees the
-  message after its wait. ieee80211_ioctl_process writes +12. Neither runs between the handler's
-  two reads. ieee80211_ioctl_process calls the handler and writes +12 only after it returns, and
-  ieee80211_ioctl is blocked in its wait, or in the direct path is the handler's own caller.
+  PROOF-ioctl-null-msg.md, summarised in PROOF-scan-msg-arg.md.
+- **Who else touches the message.**
+  - ieee80211_ioctl writes only +1 and +16 (`2e`, `44`, `66`, `82`), all before it posts. It reads
+    +12 after its wait and then frees the message.
+  - ieee80211_ioctl_process writes +12 only after the handler returns.
+
+  So neither writes between the handler's two reads. ieee80211_ioctl is either blocked in its wait,
+  or, in the direct path, is the handler's own caller.
   No pointer to the message is stored anywhere a third party could load it. So during the handler,
   the message's bytes change only through:
   - (a) the handler's own stores;
   - (b) callees given a pointer into it;
-  - (c) the UB window named above.
+  - (c) the excluded window above.
 - **Application callbacks.** A log hook or any other application callback runs Wi-Fi APIs with
   messages of its own and holds no pointer to this one. That includes callbacks reached from
   wifi_log at wifi_send_mgmt_frame +0x11a. A re-entrant API call allocates a new message.
