@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # cnx_sta_associated 0x17c is never taken (g_ic+440 stays non-NULL across the wpa2_init call)
 
-Author: strength-cnx (claude/n80-s-cnx2), 2026-12-20. **Status: draft, not yet for review.** §2's
+Author: strength-cnx (claude/n80-s-cnx2), 2026-12-20. **Status: held (private); see coordinator.** The index-bound census (cnx3, below) reached a premise that depends on a private lead. The draft is kept for the record and is not for review. §2's
 writer census is open: see "Open premise" at the end. Sections 1 and 3–4 (including the UB window
 under the coordinator's 2026-12-20 ruling) are complete. Archive: the pinned
 C3 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `wl_cnx.o`. The ESP-IDF code cited is
@@ -20,15 +20,15 @@ Offsets are from the named function.
 - default sdkconfig;
 - concurrency, app callbacks and allocation failure are in domain.
 
-**Excluded window (coordinator ruling 2026-12-20; NOTES "retail UB" ruling, 2026-12-18).** An
-execution that has passed through either of these, and anything after it, is outside the domain:
-
-- **UB-1.** ESP-IDF's `eap_peer_sm_deinit()` runs, nested, on the EAP state machine `gEapSm` while
-  an outer `eap_peer_sm_init()` or `eap_peer_sm_deinit()` on the same task still holds that state
-  machine. The outer function then writes to, or frees, the freed object.
-
-The allocation failure or log call that triggers the nested call is itself in domain. Only the
-execution after the freed object is reused or freed again is excluded.
+**Excluded window** (COORDINATOR-NOTES, 2026-12-18 retail-UB ruling, worded as in the 2026-12-20
+"API message lifetime UB window" entry):
+- **UB-1.** ESP-IDF frees the EAP state machine `gEapSm` (a nested `eap_peer_sm_deinit()`) before
+  the last access to it by an outer `eap_peer_sm_init()` or `eap_peer_sm_deinit()` on the same
+  task. Executions after that free are outside the domain.
+- **In domain:**
+  - the allocation failure or log call that triggers the nested call, and its failure arms;
+  - a nested free after which the outer function makes no further access. Here such paths return
+    non-zero from `wpa2_init`, so they never reach 0x178 (§4).
 
 ## 1. The window
 
@@ -155,7 +155,27 @@ bound showing it cannot reach bytes 440..443:
 | `wifi_set_vnd_ie_process` +0xa0/+0xd2/+0x148, `ieee80211_set_appie` (several) | `g_ic`-relative slot, index from the request | slot range |
 
 `clear_ic_key` and `ieee80211_set_key` (320 + 4·idx with idx ≤ 24, so at most 419) are already
-bounded. Until every row is closed, the site stays partial.
+bounded.
+
+**Index-bound census (claude/n80-s-cnx3, 2026-12-20).**
+- **Closed:**
+  - `ampdu_free_rx_ba_index`: it returns early unless a0 ≤ 7 (0x4), so it writes 470..477.
+  - `ampdu_alloc_rx_ba_index`: a0 runs over 0..7 (0x4e loop, bound 8), so it writes 470..477.
+- **Not closable here.** `cnx_node_alloc` sets the node key slot to (s0 + 7) & 0xff (0xaa–0xb8).
+  s0 is a loop index that runs from 1 up to the byte `g_wifi_nvs`+1014 (the SoftAP connection
+  limit, 0x24/0x32). Slot 30, the one that would write `g_ic`+440 (`cnx_node_alloc` +0xee,
+  `cnx_node_remove` +0x98, `hostap_recv_mgmt` +0xafc), needs that byte to be at least 23.
+  - The byte has no direct store: `fieldflow.py --pointer` finds no `STORE_FIELD`. Its writers
+    are bulk and indexed writes into `s_wifi_nvs`, and the setters' and NVS validators' limits
+    alone do not bound them.
+  - One of those writers lies in the area of a private lead. So the census of this byte, and the
+    site, are held (private); see coordinator.
+- **Not pursued further for the same reason.** These rows were left unbounded:
+  - `ieee80211_set_tim`'s AID (needs the AID allocator's limit, which is also tied to the
+    connection limit);
+  - `esp_wifi_set_ap_key_internal`'s key index;
+  - the `g_ic`+720/750 interface-indexed writers;
+  - `ieee80211_set_appie` and `wifi_set_vnd_ie_process`.
 
 ## Reproduce
 
