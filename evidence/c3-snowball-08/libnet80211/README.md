@@ -853,3 +853,22 @@ The conditions are the same as in apif-e/b, and the switches use channels 1 and 
 - `ieee80211_add_csa`.
 
 README counts: libnet80211 whole 902 / candidate 320; total whole 2,816 / candidate 5,503.
+
+
+## Round apif-v (2026-12-20): mesh duty signaling under power save, scenario v
+
+**Setup.** The conditions are the same as in apif-e/b, but both boards run mesh power save. The
+peer (fixed root) requests a device duty of 25. The measured board, its child, also requests a
+duty of 25. It then signals its own duty with `esp_mesh_ps_duty_signaling(3)` three times, sending
+non-blocking requests and pings between idle stretches.
+
+The first attempt blocked the child in a `MESH_TOS_P2P` `esp_mesh_send` under PS, which is the
+behaviour scenario g documents. That attempt was stopped, and both boards were restored and read
+back. In the rerun, the non-blocking default-TOS sends all returned `0x4008`, so the root never
+received the request to signal its duty. Retail and source both passed.
+
+**Promotions.** `promote` moved 1 body from candidate to whole:
+`ieee80211_public_action_send_mesh_awake`, from the child's own duty signaling.
+`ieee80211_public_action_recv_mesh_awake` was not entered and stays a candidate.
+
+README counts: libnet80211 whole 903 / candidate 319; total whole 2,817 / candidate 5,502.

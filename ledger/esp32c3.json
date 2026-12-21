@@ -4820,15 +4820,14 @@
       "section": ".text.ieee80211_public_action_send_mesh_awake",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_public_action_send_mesh_awake.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "int ieee80211_public_action_send_mesh_awake(uint32_t, uint32_t, uint32_t)",
       "evidence": "evidence/gemini-trial-01/ieee80211_public_action_send_mesh_awake.json",
       "strict_logs": true,
       "branch_coverage": "4/4",
       "evidence_strength": "strong",
-      "candidate_class": "unlinked-not-in-image",
-      "candidate_reason": "ESP-MESH / ESP vendor IEs (libmesh app); retail callers: none listed; the cumulative diagnostic image links none of them",
-      "candidate_evidence": "evidence/candidates-04/classification.json"
+      "reach_receipt": "tools/reach-receipts/ieee80211_public_action_send_mesh_awake.json",
+      "promoted": "2026-12-20 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apif-v-20261220T160001 (2026-12-20), caller wifi_mesh_act_duty_signaling_process"
     },
     "get_iav_key": {
       "member": "ieee80211_action_vendor.o",

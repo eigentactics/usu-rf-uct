@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "318d8137fe7cdbd03eb5dcadc1f721c4f9ef1a6136b96af9b2e4b5774c626f90",
+  "retail": "c8b857e8357f34e97d82d2283afc424abf812d57f883d3d176bb9e814ca65cbc",
+  "peer": "0d2fb9c65aa1c6f50befbef77c82e0f939f919ccb5decdc6351ba6933f315552"
+ },
+ "elf_sha256": "447f43f1068a359784f75911077c610d3c79fdcc35a0d9a9de68cd66cc156b85",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=v (the measured board is a mesh-PS child of the peer's fixed root: device duty 25 request, own esp_mesh_ps_duty_signaling(3) three times, non-blocking default-TOS requests and pings; the peer board ran wifi-peer C3_PEER_MESH_ROOT and C3_PEER_MESH_PS, retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
