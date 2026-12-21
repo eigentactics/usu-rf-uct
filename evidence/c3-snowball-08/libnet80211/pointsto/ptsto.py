@@ -108,6 +108,8 @@ def main():
     ap.add_argument('--dump', default=None)
     ap.add_argument('--trace-args', action='append', default=[], help='FN: print the a0-a7 atoms every analysed call site passes to FN (TRACE lines)')
     ap.add_argument('--osi-arity', default=None, help='osi_arity.py output: argument counts of the OS adapter slots')
+    ap.add_argument('--rom', default=None, help='C3 ROM ELF: analyse its pp/net80211 code (node/romview.py)')
+    ap.add_argument('--rom-live-ld', action='append', default=[], help='linker scripts whose live names bind flash references to ROM bodies')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
@@ -119,6 +121,24 @@ def main():
         fl, gd, _ = load_member(p, p)
         funcs += fl; glob_defs |= gd
         for f in fl: byname[(p, f.name)].append(f); byname[(None, f.name)].append(f) if f.bind in ('GLOBAL', 'WEAK') else None
+    ABS = {}; ROMODD = []
+    if A.rom:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'node'))
+        import romview
+        rfns, rtaken, rlive, ABS, ROMODD = romview.load(A.rom, A.rom_live_ld, Fn)
+        # a ROM-bound name's flash copy is never linked in: drop it, and bind the name to the ROM body
+        funcs = [f for f in funcs if f.name not in rlive]
+        for k in [k for k in byname if k[1] in rlive]: del byname[k]
+        for f in rfns: byname[('ROM', f.name)].append(f)
+        for n, f in rlive.items(): byname[(None, n)] = [f]
+        funcs += rfns
+        print('# rom: %d bodies, %d address-taken, %d live names, %d out-of-function branches' % (len(rfns), len(rtaken), len(rlive), len(ROMODD)), file=sys.stderr)
+        for x in ROMODD: print('# rom odd branch', x, file=sys.stderr)
+    OSI_ABS = ABS.get('g_osi_funcs_p')
+    def canon(s_, k):
+        # flash relocations of ROM-script data names and ROM absolute addresses share the @abs object
+        if s_ in ABS and s_ != 'g_osi_funcs_p': return '@abs', ABS[s_] + k
+        return s_, k
     def resolve(mem, sym):
         r = byname.get((mem, sym)) or byname.get((None, sym))
         return r[0] if r and len(r) == 1 else (r[0] if r else None)
@@ -142,6 +162,9 @@ def main():
             if len(q) >= 5 and q[2] == 'R_RISCV_32':
                 g = resolve(p, q[4])
                 if g is not None: taken.add(id(g))
+    if A.rom:
+        for f in funcs:
+            if f.mem == 'ROM' and f.name in rtaken: taken.add(id(f))
     # Anything outside the analysed set (ESP-IDF sources, the application, the mask ROM) can call a
     # global function or an address-taken one: their parameters also get X | ESC.
     entry_ext = {id(f) for f in funcs if id(f) in taken or f.bind in ('GLOBAL', 'WEAK') or f.name in rom_names or f.name in A.extern_entry}
@@ -209,6 +232,12 @@ def main():
             else: out.add(x)
         return frozenset(out)
     def unknown_off(v): return frozenset(((x[0], x[1], None) if isinstance(x, tuple) and x[0] in 'TG' else (('S', None) if isinstance(x, tuple) and x[0] == 'S' else X)) for x in v)
+    # SMEAR[(kind, obj)]: atoms stored at an unknown offset of the object, or block-copied into it.
+    # Every load from the object sees them (a later known-offset load may read the smeared word).
+    SMEAR = collections.defaultdict(frozenset)
+    def smear(kind, obj, v):
+        old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
+        if new != old: SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
     def setFM(t, off, v):
         old = FM[t][off]; new = join(old, v)
         if new != old: FM[t][off] = new; bump(('FM', t))
@@ -225,7 +254,8 @@ def main():
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*FM[x[1]].values()) if FM[x[1]] else set(); out.add(X); out |= ESC
                 else: out |= FM[x[1]].get(x[2] + off, frozenset()) or {X}
-            elif isinstance(x, tuple) and x[0] == 'G' and x[1] == 'g_osi_funcs_p' and x[2] == 0 and width == 4:
+                out |= SMEAR[('T', x[1])]
+            elif isinstance(x, tuple) and x[0] == 'G' and ((x[1] == 'g_osi_funcs_p' and x[2] == 0) or (x[1] == '@abs' and OSI_ABS is not None and x[2] is not None and x[2] + off == OSI_ABS)) and width == 4:
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
@@ -233,6 +263,7 @@ def main():
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); out.add(X)
                 else: out |= GM[x[1]].get(x[2] + off, frozenset()) or {X}
+                out |= SMEAR[('G', x[1])]
             else:
                 out.add(X); out |= ESC
         return frozenset(out)
@@ -312,18 +343,25 @@ def main():
                 if ext_name is not None:
                     if ext_name in COPY:
                         dst, src = v('a0'), v('a1'); content = set()
+                        # a constant length n from a known source offset k copies only the words
+                        # that overlap [k, k+n), plus the object's smear
+                        n_ = {x[1] for x in v('a2') if isinstance(x, tuple) and x[0] == 'C'}
+                        n_ = next(iter(n_)) if len(n_) == 1 and all(isinstance(x, tuple) and x[0] == 'C' for x in v('a2')) else None
+                        def words(m, k):
+                            if k is None or n_ is None: return set().union(*m.values()) if m else set()
+                            return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
                         for x in src:
                             dep(('FM', x[1]) if isinstance(x, tuple) and x[0] == 'T' else ('GM', x[1]) if isinstance(x, tuple) and x[0] == 'G' else ('ESC',)); dep(('ESC',))
-                            if isinstance(x, tuple) and x[0] == 'T': content |= set().union(*FM[x[1]].values()) if FM[x[1]] else set()
-                            elif isinstance(x, tuple) and x[0] == 'G': content |= set().union(*GM[x[1]].values()) if GM[x[1]] else set()
+                            if isinstance(x, tuple) and x[0] == 'T': content |= words(FM[x[1]], x[2]); content |= SMEAR[('T', x[1])]
+                            elif isinstance(x, tuple) and x[0] == 'G': content |= words(GM[x[1]], x[2]); content |= SMEAR[('G', x[1])]
                             elif isinstance(x, tuple) and x[0] == 'S': content |= set().union(*M.values()) if M else set(); content |= ESC
                             else: content |= ESC
                         record_write(f, a, 'COPY:' + ext_name, dst, 0, None, frozenset(content), ext_name)
                         for x in dst:
                             if isinstance(x, tuple) and x[0] == 'T':
                                 for off in list(FM[x[1]].keys()) or [0]: setFM(x[1], off, frozenset(content))
-                                setFM(x[1], 0, frozenset(content))
-                            elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if x[2] is not None else 0, frozenset(content))
+                                setFM(x[1], 0, frozenset(content)); smear('T', x[1], content)
+                            elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if x[2] is not None else 0, frozenset(content)); smear('G', x[1], content)
                             else: esc_add(frozenset(content), 'copy-to-untracked')
                     elif ext_name in ZERO:
                         record_write(f, a, 'ZERO:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
@@ -391,7 +429,7 @@ def main():
                     val = v(o[0]); m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); off, b = int(m[1]), m[2]
                     base = v(b)
                     if lo:
-                        s_, k = symadd(lo[0]); base = frozenset({('G', s_, k)})
+                        s_, k = canon(*symadd(lo[0])); base = frozenset({('G', s_, k)})
                     if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     val = frozenset(x for x in val if isptr(x)) | ({X} if any(not isptr(x) for x in val) else set())
@@ -401,10 +439,12 @@ def main():
                             if mn == 'sw':
                                 if x[2] is None:
                                     for kk in list(FM[x[1]].keys()) or [0]: setFM(x[1], kk, val)
+                                    smear('T', x[1], val)
                                     WILD.add((f.mem, f.name, a, 'unknown-offset', x[1]))
                                 else: setFM(x[1], x[2] + off, val)
                         elif isinstance(x, tuple) and x[0] == 'G':
                             if mn == 'sw': setGM(x[1], None if x[2] is None else x[2] + off, val)
+                            if mn == 'sw' and x[2] is None: smear('G', x[1], val)
                         elif isinstance(x, tuple) and x[0] == 'S':
                             if mn == 'sw' and x[1] is not None:
                                 M[x[1] + off] = val
@@ -416,7 +456,7 @@ def main():
                 elif mn in LOADS:
                     m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); off, b = int(m[1]), m[2]; base = v(b)
                     if lo:
-                        s_, k = symadd(lo[0]); base = frozenset({('G', s_, k)})
+                        s_, k = canon(*symadd(lo[0])); base = frozenset({('G', s_, k)})
                     out = set()
                     for x in base:
                         if isinstance(x, tuple) and x[0] == 'S':
@@ -428,7 +468,7 @@ def main():
                         else: out |= loadfield(frozenset({x}), off, LOADS[mn])
                     setr(o[0], out); succ = [nxt[a]]
                 elif mn in ('addi', 'mv') and lo:
-                    s_, k = symadd(lo[0]); setr(o[0], {('G', s_, k)}); succ = [nxt[a]]
+                    s_, k = canon(*symadd(lo[0])); setr(o[0], {('G', s_, k)}); succ = [nxt[a]]
                 elif mn == 'li' and len(o) == 2 and re.fullmatch(r'-?\d+', o[1]):
                     setr(o[0], {('C', int(o[1]))}); succ = [nxt[a]]
                 elif mn == 'mv':
