@@ -795,7 +795,43 @@ def _family_cases(fam, *args):
 FUZZ_CASES = "fuzz_cases"  # standing fuzzer-found cases (oracle/rv32/fuzz_cases.py)
 
 
+DOMAIN_OVERRIDES = "domain_overrides.json"  # per-case beyond-domain labels (hook value audit)
+
+
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
+    oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
+    index and by the SHA-256 of its memory, and a mismatch fails closed: a label never moves to
+    another case."""
+    stream = _cases_unlabelled(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    if base_only or mesh_base_only:
+        yield from stream
+        return
+    import hashlib
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
+    table = json.loads(path.read_text()).get(name, {}) if path.is_file() else {}
+    if not table:
+        yield from stream
+        return
+    import domain_label
+    seen = set()
+    for index, (args, memory) in enumerate(stream):
+        entry = table.get(str(index))
+        if entry is not None:
+            digest = hashlib.sha256(bytes(memory)).hexdigest()
+            if digest != entry["sha256"]:
+                raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} memory changed ({digest[:12]})")
+            memory = domain_label.label(memory, entry["reason"])
+            seen.add(str(index))
+        yield args, memory
+    missing = sorted(set(table) - seen, key=int)
+    if missing:
+        raise ValueError(f"{DOMAIN_OVERRIDES}: {name} has no case {missing[0]}")
+
+
+def _cases_unlabelled(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name: its family's cases, then any standing fuzzer-found cases
     (oracle/rv32/fuzz_cases/<name>.json), each a sparse byte diff on one of those cases."""
     if TARGETS[name][3] in ("wave43", "wave44", "wave45", "wave47", "wave48") and not (base_only or mesh_base_only):

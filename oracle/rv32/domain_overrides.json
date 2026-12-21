@@ -1,0 +1,582 @@
+{
+ "addba_response_txcb": {
+  "5": {
+   "sha256": "43d053ecf113548a30ea59d6cb7bc6f67e6c655da97bed17da5ee7c21d3de76a",
+   "reason": "addba_get_rap_from_private stub returns -1 after writing a non-NULL rap; retail writes *rap only when it returns a slot 0..7 (hook-audit2)"
+  }
+ },
+ "esp_wifi_op_class_supported_internal": {
+  "2": {
+   "sha256": "98aa4128d01a743312a74a44ab6daf0719da37ffdfbd09796c51679b4f1d8fbf",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "23": {
+   "sha256": "98aa4128d01a743312a74a44ab6daf0719da37ffdfbd09796c51679b4f1d8fbf",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "24": {
+   "sha256": "4ddde97a475ab20a4803f59a266924c42f9555fb472d5b2a256e5e52c2d340ea",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "25": {
+   "sha256": "98aa4128d01a743312a74a44ab6daf0719da37ffdfbd09796c51679b4f1d8fbf",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "26": {
+   "sha256": "4ddde97a475ab20a4803f59a266924c42f9555fb472d5b2a256e5e52c2d340ea",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  }
+ },
+ "ftm_initiator_start_session": {
+  "2": {
+   "sha256": "0f029ebf3be33c8c26f26679b84adaaf08ad360b6badff8b1869abdaae9895dd",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "4": {
+   "sha256": "885be1c9154e649b06e8300190f6c3816d52b220828b21c6972ac3acb4483ffa",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "5": {
+   "sha256": "dff8e3a91a9dc47930eb67f32f0301d1f1515ea641450ce99184bd21ae2d59c8",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "9": {
+   "sha256": "f80f6bbb3a12e458688ad4fa8af5c2d80eb29fdeb1b7f28186c155bc139ad090",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "10": {
+   "sha256": "f109011ef6ed50097b2671a52d923b564e958e24a388beae7babdc26e7aaa70e",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "11": {
+   "sha256": "dc89d2283a7bc981816016522acf15a1f049126c0065afb319053418dfc5d311",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "14": {
+   "sha256": "651cb1580eadb9ffd4d0f22c0ecf7f9429a8ee96fb186ac185aa7f993dbaabbd",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "15": {
+   "sha256": "47ee62ee9c7ea1112886e5f869870720acfc7933acf87faa5dce6953f39bf23a",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "ftm_start_initiator_local": {
+  "19": {
+   "sha256": "8ba26d0598232d7d044a25b6694ef9eb7d16c3c135a6bbc4f4e0ec2ebb80918f",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "21": {
+   "sha256": "e8781f90306dfdda14c0c8cd0cf1f62002d65e47ad1493d5d822fba794b6cc23",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "25": {
+   "sha256": "a12b334d99b9b94769cdb3e75fde479b8efcb4694b83ce018425b852ce11b3e3",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "26": {
+   "sha256": "31471fcfab256e1893810353fd78c85f4bb4ee9f098ad62d169171b10e5c939c",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under any regulatory range 1..11/13/14 (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "ieee80211_encap_esfbuf": {
+  "65": {
+   "sha256": "36da0df8c9154ad1d8cd4e012efafd174b53c4e67843d2d7861950c0c18a0f36",
+   "reason": "crypto_encap stub prepends an 18-byte SMS4 header: the SMS4 (WAPI) cipher is installed only under CONFIG_ESP_WIFI_WAPI_PSK (default n) (hook-audit2)"
+  }
+ },
+ "scan_add_ssid": {
+  "76": {
+   "sha256": "9db6ba3bdcfb64a0b0c120228398c5859a87a0bd62988124ce50e664ee18c2c7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "77": {
+   "sha256": "98252d7f1fc4f5b49bca033d9ea9b4e3d55013d05facf8c72256da23a15785a8",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "79": {
+   "sha256": "346e2771ea3592d18ecaef47b5c991e7331940e6b5360a59b7aa4903ada5bd77",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "80": {
+   "sha256": "f10b7b7df74e682bc51f5f55095358cab7c07348527bc768974e39747c440377",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "scan_parse_beacon": {
+  "1081": {
+   "sha256": "fad088be2c20857884209973d39c6c63c87690b17a5dfc5ec90c61b81f1ae11f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1085": {
+   "sha256": "f2b8f535f5f1b51ae87ac15eb540d727bd0ec1f038b1f3380e5d9b206629bd58",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1089": {
+   "sha256": "ddfa440253b6b3db2843864e6265c849213f24470b6fd765980963787f5a54bd",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1093": {
+   "sha256": "00f947a8443a270280ede07f0a26582ac0c7b40bc97c53f170d57bb6e1460d67",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1097": {
+   "sha256": "35b156ebae0dd988e6db100bef3d959fd6350e3193231f69b1cc8612c2aa79fc",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1101": {
+   "sha256": "ccabd406f0aa598de064e951557425a191487909ec035ae2f71577dfbc1687a1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1105": {
+   "sha256": "8da547db6f709fc083e44a420c2bdc01e013f5616344faf21db748e48c131abe",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1109": {
+   "sha256": "f6fda47483f6f355b519183b501dfe323c987c160af438f8478bb347f3ac8ee1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1113": {
+   "sha256": "6f760ce59f312c31b98b5a58d1e4d48289d43187003cccb0a23c695f80763622",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1146": {
+   "sha256": "69a37b3f45bfb7c499e5bdd07131a9192591d5cbabde775865d35cc282a4f3c2",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1154": {
+   "sha256": "fad088be2c20857884209973d39c6c63c87690b17a5dfc5ec90c61b81f1ae11f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1158": {
+   "sha256": "9743d2b7981a1b2fe9aa9004e9ab7fc009c4b44c63251aa6b390348e8307f260",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1166": {
+   "sha256": "9a0720152e615a7822dee821e4cf19b9a414723be223551d78001db9003ab26f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1170": {
+   "sha256": "78181977e6c87339604bd4731e8f37e3dde3d0936f541e01b0e5fd03e80ff962",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1180": {
+   "sha256": "fad088be2c20857884209973d39c6c63c87690b17a5dfc5ec90c61b81f1ae11f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1193": {
+   "sha256": "f973337cd545f6474c7947be8dd3c3e0271712900409544acc885cfc1c55d5fc",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1194": {
+   "sha256": "d07f34a3df13778581f197b490ae3420f9a780697d2d9ee9c46449bac13c94cd",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1195": {
+   "sha256": "6839d54ee54090bb3ff37ed2baf5de4a1e66db829e3ff13a6960e3bebab3205b",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1196": {
+   "sha256": "453ab108643020ea8701e6e7b3518fa8735c558d18fa4cb6a22c767b789d6480",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1197": {
+   "sha256": "b957180f18b21f8406d5648efca41126b4dc2f8291157f744e3fb746038d654c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1198": {
+   "sha256": "50abe6e0c5f5beaab8fa7293af5801d5d37d53c2087d895e29f272427af643cc",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1199": {
+   "sha256": "e465c9ecf43317645448861ccc1a287255b2ccb52094b35a06d3fa39fec9f391",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1200": {
+   "sha256": "0f68dbff98d558c454a17f8d46c59e9c6bda2929c2acf1a236b83d1e2d3a8578",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1201": {
+   "sha256": "daf8a19554d83da449f903cd4a783209eae5632b0b71bf6c9cf7da3b78559f0d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1202": {
+   "sha256": "107642c79f5151c9fcd2ad5070c1cc987b8d3fecb993b711b76e8e120534ec1f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1203": {
+   "sha256": "4645730601cf0aec631a3497584199f0222556d884a25e26eead009e9297311c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1204": {
+   "sha256": "96cdcef30a3514a06e987107feb6352f674c65f73900176ae9e4e5017eba9320",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1205": {
+   "sha256": "b04d50c8bcbd3c404825e941d427ad406e264d8c0104fb15bf37bab9e9a4b688",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1206": {
+   "sha256": "76ea73532e8ec36156c5f04fbab38a6706bfbfbe31cf921fd4b8cc9a75d871c7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1207": {
+   "sha256": "815b78479f4a8608771cd99eb6960f8e60d5f613301558d44cb05c3dd05d61fb",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1208": {
+   "sha256": "7d9252a8730c2394eaef202423b0beea19d5e0ce459c511f2a9d71aa2df16fc4",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1209": {
+   "sha256": "7c2acad80c61aa82c5e77c145a2fe85181b179702f163cbd10c077cbd84bded1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1210": {
+   "sha256": "eb840af4dc421567dfebf0aa68576013b20413a8ab6b96fdd080a931c453c4b5",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1211": {
+   "sha256": "09b2f7a05652c410a5c373d46baf04ed47b442fb3f6a56cdf87c3596de9379ae",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1212": {
+   "sha256": "4d319ba34f5e48f77f0d69e14d68e2f36482394c4fb78cd90cc1f356cf03b875",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1213": {
+   "sha256": "3e6dae017701951577dc92132e09aa7eda1e9bd77c8f03d6fbc838ab82541f0b",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1214": {
+   "sha256": "17c2481357a9390ff57cc6566e8f128a3857e5b1a1b8b96eb65699ed96a6435a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1215": {
+   "sha256": "26b337201b41e44bcc6f6fb13f9b5f07c18f0d6bc8a39cd5f018fd5269fb22f4",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1216": {
+   "sha256": "5b9ccf696811c5f55b4214f3e188076d02307450cf7f1cfa28999f6794cd8752",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1217": {
+   "sha256": "273e11faa732b362c4b4d6c6703ee6bf12d1a834321684f8ae713186fc8541af",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1218": {
+   "sha256": "55973edd31ac00fb3ff52a379d39e0612c230ac08a04cfc02efcae8916eae641",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1219": {
+   "sha256": "b71389bc9e19215330cb219bf81f87dc3e08c90bd499532b40831e5653415da0",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1220": {
+   "sha256": "a75fb4a3ac00f5c858e9fef96cc7cd837ae332018cba6a240fc366480b19e56f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1221": {
+   "sha256": "f1d314b22258bd2370f5a4de39e9bc11a1a359fe89686a4a174dd0ac68357e50",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1222": {
+   "sha256": "1047cc07854f58c423366eef5fc17db712919544acfdd1cd5812bb015ca6f854",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1223": {
+   "sha256": "5a3d61f9742e83ea130792034ca7d7d615e8c567555a10f3855e81d48eea999d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1229": {
+   "sha256": "bf3cce5b18ddaed7f0fc04d099e5b906858480907aa822bb6c1015cef363a027",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1235": {
+   "sha256": "7d111b13cc9ee7d680a6559af1ea18262839d526983d3c5011f8ae0912a5970d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1242": {
+   "sha256": "352ae01d6cd77cee342b4cd0c2f5e71f5ba480ffedd920560a200e7fd7da6d13",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1243": {
+   "sha256": "066d5049186e5a9c467be5cd84b8698ae3f684868a7a95bc54308161ee92edb9",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1244": {
+   "sha256": "bc1ac7fcd56a5b97c13395da05f9baf24008e516ac122b57e0fdd0bd3ffe136c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1245": {
+   "sha256": "ff930429255475f518568d190af4cf9f68acd75b3870b7a4c56c1292fa25b5fc",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1246": {
+   "sha256": "d0fd956c6b15b71d5c464430fde3c4d79d8b1f0507a514c4b6b71b3e072072e0",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1247": {
+   "sha256": "9c23357a0cbd302d9bb14390cbf4320894d24673b2ee495e950fa883d943b8f6",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1248": {
+   "sha256": "786c41d3d6f6d00a717178936d911e96ca91f95da8e7c469499d98f623f22a7d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1249": {
+   "sha256": "25cdbbfff249ffb6c2b7b9378b1fb3bb11fdf217526e5c62e569e275cfd720db",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1250": {
+   "sha256": "913f82ed8daa48abee8660227c657755ca42476624f23763fea9c576dc858ee7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1371": {
+   "sha256": "a1767a882f15da3165f01c5d0814855c25a7c066d973dad987be3cc0690a2411",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1375": {
+   "sha256": "dfcb562e838122f41ac2e35932298cc9e2ef551ff14dbdf72705f79507e87994",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1377": {
+   "sha256": "33f4c42764a5c9013c403457beb99c0d4ba44a25aa1355834c5f2b1929c71528",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1379": {
+   "sha256": "e2532bb3a1e6dbeef3a286c2995a8028310756a570e13d5dabd3d23ad2d8a2ee",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1383": {
+   "sha256": "063f85e947c24e96561ef4f001c6706ec630d249110affba4eab2d3903ba4618",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1385": {
+   "sha256": "824947e410a727839d974ce3deb78bcdd15015ad7eb3822e44dc9efd501195d2",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1435": {
+   "sha256": "d047af7c1fd27ebb2a324e3285dc76c60a5b0cfdc92c45a1c0cd466793f8c299",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1436": {
+   "sha256": "0f9b17aa582f2aeb441c03217b3b96469a8eeeaaa250c5b9a063ed7b277da954",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1437": {
+   "sha256": "571e21730522ca1bd73e16ea56b80b915ea54ed152eb561a706196b00a727a28",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1438": {
+   "sha256": "669ec7315bd29b27df1c1f95d37b7a2932fe17402b06542bb6640f0e2696488e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1439": {
+   "sha256": "c92a4e7e241ce5c338e5c627cb101c416c16f2f1ad7e070bbb1e3fed5f24357c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1440": {
+   "sha256": "40f196dd76e77a540064064809f29d0b3ba2041285dfb788f65b2aa4811069e3",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1441": {
+   "sha256": "595c8fb0d2d333e1702f85caa43e8f7a87b5bd5d080ff1fee83a97d9219e33aa",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1442": {
+   "sha256": "2444635acee6ef5f75f9fa7fe42fab99d26a9633a372c6debfc921a3d8e8cbb9",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1443": {
+   "sha256": "16a099977112d7b97a900af430b55c3ffebdb6d54ce03a2246efae4df8635df1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1444": {
+   "sha256": "4172e161b256a6174563b383e50f19709fa547693492f936ea78d37758d2a9f0",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1445": {
+   "sha256": "8f99a9033c358a5b49a2127bd94ac47942335aaad13ec436e265c6c36328c971",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1446": {
+   "sha256": "c85b1b94ccdd7bddd7a3f096191432942b0ebe71f83d41c9a2c88b8b5bc6bfc1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1447": {
+   "sha256": "ecc2dd85ae1a56afb3b75596f021bb1b70e0b0cf7111832b5d63e79b16b85838",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1448": {
+   "sha256": "06b0278afe4309b54d9d1e0b6c9de7f2692666c42a1531143779b1aa1cf81d11",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1449": {
+   "sha256": "aa88c1ed230eb49240c531109a75e57e40673c94291740ea9102c379ccadf874",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1450": {
+   "sha256": "4ce77a19657ce62410ec29a9bc76507d2f416f8e8579b8bb23573ba388ab46f6",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1451": {
+   "sha256": "07c94496cad17ce1054a1219e12cea598931a0d03d48377f005bc874eda20b91",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1452": {
+   "sha256": "bf4f57bfcca4c2c705cd8dc04fdf0c1719751d742f23275fd310d231a8696401",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1453": {
+   "sha256": "42462466331675313cc6deb6ef2fe1e72fd42039de24036f4e6ec2c82fabaac6",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1454": {
+   "sha256": "1fecb36f855ecc7ca3990e4d789ebd27c684b5e782174f2f90cc5840388badf0",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1455": {
+   "sha256": "f1dc0123dc2191be18c6463693ef9d20b0bfe664b6d578351b91fb490bf4d30e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1456": {
+   "sha256": "cb638bf46ea2aab31c2a86ed35d64c9f9f497152f84cad06982b5a1355d96532",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1457": {
+   "sha256": "f13e4b56c5e767b4598f63223b57b5b4c1473881423d787d03538fc5e6f57261",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1458": {
+   "sha256": "65f136a408e67626862fd61967e07ea22f9e285e02d8747e9dd52f422961c3be",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1459": {
+   "sha256": "a7bdccec493c71daad7311a07a7b9a2f84d087bffcb050352c72c096a57c344b",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1460": {
+   "sha256": "8af738aed50cab534af41a9b5d9b6775bb14d115bb10f7e274ef45648a10c27f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1461": {
+   "sha256": "e5e54eda05d40846b372d0b7bb604d9a713b7fb39b1d7cf0cbee8f396b84db8f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1462": {
+   "sha256": "36f211c167171dc397989ae6376e7a0ed503f8dd3378e70b3be521592ee8994b",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1463": {
+   "sha256": "edc6b86e47c7989adcb534dedbdf8f7c71168c7e598aa6bb4f0afcade1155744",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1464": {
+   "sha256": "45e209e0d106683abe6943590f42b99e45d8a0e3994792be7c39d8d6a72aa85e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1465": {
+   "sha256": "5ae58c097d07e397ee613442ed433e60f765eda3241bfa26bb8aa35bfc9e8b40",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1466": {
+   "sha256": "27fe23c44fb5170df8c05b4c044a9c2e04f90adbbf9bf947c15b109904375855",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1467": {
+   "sha256": "15b9d6b89eb2ff1d29a183b68c8925539d86230244b3952caf7360dc8d1ea304",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1468": {
+   "sha256": "e870656c729315d7240c0000e06d895d34047c4da92514368cfaa45bb9bd1370",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1469": {
+   "sha256": "344f192cc1303e8cb2a75e0d547c3ab4c9a0e1c5c9c8d4286b4b75957336adc9",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1470": {
+   "sha256": "47df9a6a48298dfb95596e885cbd320ed605209066e9219bdeecf399cfc0e7cd",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1471": {
+   "sha256": "d6721e3937b61fc00a10a88241dd511e3ccdadc7cdcc61ecf86fcbb54114c600",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1472": {
+   "sha256": "ab72aa97f939fde0dfcde1fdab333fb3ba7a149d48feba588ce99c5f8de9462e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1473": {
+   "sha256": "b820ca1ac1deb99e70002d89c0083ecba6e10eb75c5b7ee288cf27bf6035eee7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1474": {
+   "sha256": "08f5d8a9dce5dc589e3a4d83c85ba20214881fa3643b209d711940192045e5a4",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1475": {
+   "sha256": "3e6d4e5558f739e59238e2dfa78a93b34f7b447d0d66012cddecd555e5de1394",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1476": {
+   "sha256": "07967b8fa195e2994eb7144461ecdad3208fb37f42d3dd18fbc30ac04840040d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1477": {
+   "sha256": "cfce7abe0e39fccc669b4c7e38a891c89dd2f186e245b9f9471028cf4fef2990",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1478": {
+   "sha256": "9f9048ec1019656c01475b55ff2aa72574b001feb7ccddfb9bfd3920f7073f93",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1479": {
+   "sha256": "68c32b037f3a8c99197b88d5ec5fd877a6968db93fc093397ff7060e3ae97cbb",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1480": {
+   "sha256": "f87ea1ae9cb3f92a21cc6bcf5465ca25e0076a6a5ea7627c20502b5b637742f1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1481": {
+   "sha256": "dc23fc0bf3e650a86bb4f5c465b03889c9522e2c7e22e05683a25de63e04c9c8",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1482": {
+   "sha256": "715728649f8b30e8aebdf053cf5c4680bdd24a2aaeca44b64c22adb015678643",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1492": {
+   "sha256": "69a4db555266936463048a9eb90777c3f59054a5ad5f3749ed4d86d61fd4edbb",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1493": {
+   "sha256": "2b33ac86640fb829a99c5f6f41be4835abcc4279ccaa6c473ee264be8f994179",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1494": {
+   "sha256": "62c542985c2f2c6fcca5d7891d00c30dd0844b654b1be31d1a215b6fc978d6e7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1495": {
+   "sha256": "cf9cedf2b9c55374061ecdba83c41150f009a0aafac4584381f91cd9135da8fb",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "scan_profile_check": {
+  "3": {
+   "sha256": "967c715ca06d1e685fd94c7fc2b2bcadf52fd64eb0cf02d9e5a676cf34f03d31",
+   "reason": "wave22's scan_parse_owe_opclass_chan stub (returns its word, stores *a2 = 6) disagrees with the retail function on this case's element bytes (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "37": {
+   "sha256": "76ae5f42bd1b07a5e31c6169a9abdfca00120131bbdf2ca0be1059e76c2fee33",
+   "reason": "wpa_wep_cb stub returns a WEP key length of 7; WEP keys are 5 or 13 bytes (ESP-IDF converts 10/26 hex digits) (hook-audit2)"
+  },
+  "40": {
+   "sha256": "8fb351553acf242204816a032c0e040b6d749e3b24a1bc2f76b59337e0add271",
+   "reason": "wpa_wep_cb stub returns a WEP key length of 12; WEP keys are 5 or 13 bytes (ESP-IDF converts 10/26 hex digits) (hook-audit2)"
+  }
+ }
+}
