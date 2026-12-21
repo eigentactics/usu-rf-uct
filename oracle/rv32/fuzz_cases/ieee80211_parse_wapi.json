@@ -246,7 +246,8 @@
      "fd"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 8: the parse-callback stub clears g_ic+628 between the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown (hook-audit README)"
   },
   {
    "base": 8,
@@ -259,7 +260,8 @@
      "fe"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 8: the parse-callback stub clears g_ic+628 between the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown (hook-audit README)"
   },
   {
    "base": 8,
@@ -272,7 +274,8 @@
      "ff"
     ]
    ],
-   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated"
+   "origin": "fuzz_rust campaign 3 (differs): WAPI element length 253-255; notify gets len+2 untruncated",
+   "beyond_domain": "base case 8: the parse-callback stub clears g_ic+628 between the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown (hook-audit README)"
   }
  ]
 }

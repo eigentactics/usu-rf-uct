@@ -260,7 +260,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0, w19.cb_addr("wapi_post_cb"), 0x2000),
             (0, w19.cb_addr("wapi_post_cb"), 0x3000),  # clears g_ic+628 inside parse_cb -> hits 0x4e
         ]:
-            yield case((se,), [
+            item = case((se,), [
                 (se + 56, pack("<I", ie)), (se + 124, b"\x00"),
                 (ie, bytes([0x44, 22]) + b"\x00" * 24),
                 (ic + 628, pack("<I", wops)), (ic + 508, b"\x00" * 8),
@@ -269,6 +269,16 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w19.WAPI_PARSE_RET, pack("<I", pret)),
                 (w19.WAPI_OUT_WORD, pack("<I", out_w)),
             ])
+            if out_w == 0x3000:
+                # Hook audit (evidence/c3-snowball-08/libnet80211/hook-audit/README.md): the parse
+                # callback stub clears g_ic+628 (the WAPI ops table) between the read at +0x30 and the
+                # re-read at +0x4a. Its retail writers (ieee80211_register/unregister_wapi_cb) are not
+                # shown to run inside the WAPI parse callback window. Beyond domain until one is.
+                import domain_label
+                item = (item[0], domain_label.label(item[1], "parse-callback stub clears g_ic+628 between "
+                        "the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown "
+                        "(hook-audit README)"))
+            yield item
         return
     if name == "ieee80211_parse_action":
         ni = arena + 0x1000
