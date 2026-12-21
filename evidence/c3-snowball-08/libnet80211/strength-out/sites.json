@@ -4,12 +4,11 @@
  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
  "graded_at": "origin/main bd890504 (tools/regress.py --case-edges, 22 bodies, all accepted)",
  "classes": {
-  "case": "in-domain case to add",
-  "proof": "PROOF-*.md written, for independent review",
-  "proof (not written)": "proof route identified, not written in this pass",
-  "proof (blocked)": "proof route needs a census this pass could not close",
-  "held": "not worked: embargo, private lead or a line this lane stopped",
-  "not attempted": "no route chosen"
+  "proof (approved)": "PROOF-*.md approved by an independent review; site in tools/infeasible_sites.json",
+  "analysis debt": "left one-way by coordinator ruling: needs a heap points-to lemma (deferred)",
+  "proof (not written)": "a register-only route exists; skipped because it moves no body to strong",
+  "not attempted": "frame-length asserts; not assigned",
+  "held": "held (private); see coordinator"
  },
  "bodies": {
   "ieee80211_setup_phy_mode": {
@@ -20,13 +19,13 @@
      "site": "0xa",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "callers: hostap_recv_mgmt, sta_recv_assoc, cnx_update_bss_more; argchain-style proof as in PROOF-ni-guarded-args is the next step"
+     "note": "callers: hostap_recv_mgmt, sta_recv_assoc, cnx_update_bss_more; argchain-style proof as in PROOF-ni-guarded-args is the next step; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0x12",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     }
    ]
   },
@@ -38,7 +37,7 @@
      "site": "0x6",
      "arm": "ni == NULL arm of the entry assert",
      "class": "proof (not written)",
-     "note": "address-taken: net80211_funcs_init stores it in the funcs table; caller set includes ROM readers of that slot (ROM-bound caller ruling); not attempted"
+     "note": "address-taken: net80211_funcs_init stores it in the funcs table; caller set includes ROM readers of that slot (ROM-bound caller ruling); not attempted; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     }
    ]
   },
@@ -50,7 +49,7 @@
      "site": "0x6",
      "arm": "ni == NULL arm of the entry assert",
      "class": "proof (not written)",
-     "note": "address-taken via net80211_funcs_init, as crypto_encap; not attempted"
+     "note": "address-taken via net80211_funcs_init, as crypto_encap; not attempted; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     }
    ]
   },
@@ -109,10 +108,11 @@
     {
      "site": "0x4c",
      "arm": "jump-table bound on ieee80211_output_do's return",
-     "class": "proof",
-     "note": "PROOF-esp_wifi_mesh_tx-0x4c.md"
+     "class": "proof (approved)",
+     "note": "PROOF-esp_wifi_mesh_tx-0x4c.md; approved by infeasible-review-50, in tools/infeasible_sites.json"
     }
-   ]
+   ],
+   "branch_coverage_after": "4/5, strong (0x4c infeasible)"
   },
   "ieee80211_add_extcap": {
    "member": "ieee80211_output.o",
@@ -121,10 +121,11 @@
     {
      "site": "0x1a",
      "arm": "ni (a1) == NULL arm of the entry assert",
-     "class": "proof",
-     "note": "PROOF-ni-guarded-args.md"
+     "class": "proof (approved)",
+     "note": "PROOF-ni-guarded-args.md; approved by infeasible-review-50, in tools/infeasible_sites.json"
     }
-   ]
+   ],
+   "branch_coverage_after": "9/10, strong (0x1a infeasible)"
   },
   "ieee80211_alloc_proberesp": {
    "member": "ieee80211_output.o",
@@ -134,13 +135,13 @@
      "site": "0x24",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "only caller ieee80211_send_proberesp (+guard at 0x8); same method as PROOF-ni-guarded-args"
+     "note": "only caller ieee80211_send_proberesp (+guard at 0x8); same method as PROOF-ni-guarded-args; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0x2c",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     },
     {
      "site": "0x316",
@@ -158,13 +159,13 @@
      "site": "0x24",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "only caller ieee80211_send_mgmt"
+     "note": "only caller ieee80211_send_mgmt; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0x2c",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     },
     {
      "site": "0x4fe",
@@ -182,13 +183,13 @@
      "site": "0x12",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "only caller ieee80211_send_mgmt"
+     "note": "only caller ieee80211_send_mgmt; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0x18",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     },
     {
      "site": "0x35a",
@@ -205,8 +206,8 @@
     {
      "site": "0x118",
      "arm": "re-read of vap+312 (opmode), 0 at +0xc; only the leaf sta_is_wpa3_enabled runs between",
-     "class": "proof (blocked)",
-     "note": "needs a writer census of vap+312 for live heap vaps; displacement scan done (only wifi_create_sta/softap on fresh allocations; ROM none), but ~1,100 block copies (memset/memcpy/memmove) in the Wi-Fi archives are not classified"
+     "class": "analysis debt",
+     "note": "analysis debt: re-read proof needs a heap points-to lemma for vap / TX descriptor / eb (coordinator ruling 2026-12-20, option c); block-copy survivor counts in README. needs a writer census of vap+312 for live heap vaps; displacement scan done (only wifi_create_sta/softap on fresh allocations; ROM none), but ~1,100 block copies (memset/memcpy/memmove) in the Wi-Fi archives are not classified"
     }
    ]
   },
@@ -218,13 +219,13 @@
      "site": "0x22",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "callers: ieee80211_hostap_attach (x2), ieee80211_hostap_send_beacon_process"
+     "note": "callers: ieee80211_hostap_attach (x2), ieee80211_hostap_send_beacon_process; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0x2a",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     },
     {
      "site": "0x1c4",
@@ -241,8 +242,8 @@
     {
      "site": "0xde",
      "arm": "eb->desc (eb+4) NULL re-check before the length update",
-     "class": "proof (blocked)",
-     "note": "any proof must not rest on the earlier dereferences (faults-first ruling); needs a writer census of eb+4 (libpp esf_buf) or a case; not attempted"
+     "class": "analysis debt",
+     "note": "analysis debt: re-read proof needs a heap points-to lemma for vap / TX descriptor / eb (coordinator ruling 2026-12-20, option c); block-copy survivor counts in README. any proof must not rest on the earlier dereferences (faults-first ruling); needs a writer census of eb+4 (libpp esf_buf) or a case; not attempted"
     }
    ]
   },
@@ -254,13 +255,13 @@
      "site": "0x36",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "address-taken via net80211_funcs_init (ROM slot readers); callers incl. ieee80211_encap_keep_alive_data, .wifi0iram.8"
+     "note": "address-taken via net80211_funcs_init (ROM slot readers); callers incl. ieee80211_encap_keep_alive_data, .wifi0iram.8; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0x3e",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     }
    ]
   },
@@ -271,14 +272,14 @@
     {
      "site": "0x0",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "proof",
-     "note": "PROOF-ni-guarded-args.md"
+     "class": "proof (approved)",
+     "note": "PROOF-ni-guarded-args.md; approved by infeasible-review-50, in tools/infeasible_sites.json"
     },
     {
      "site": "0x4",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     }
    ]
   },
@@ -290,15 +291,28 @@
      "site": "0x12",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "5 callers: ht_action_output, wifi_send_mgmt_frame, ieee80211_send_sa_query, ieee80211_send_mgmt, cnx_obss_scan_done_cb"
+     "note": "5 callers: ht_action_output, wifi_send_mgmt_frame, ieee80211_send_sa_query, ieee80211_send_mgmt, cnx_obss_scan_done_cb; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0x1a",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
+    },
+    {
+     "site": "0x246",
+     "arm": "taken arm: frame addr1 multicast bit set on re-read (clear at 0x1dc)",
+     "class": "analysis debt",
+     "note": "lowered 2026-12-20: previously counted only through fixture timer-arm stores in the read/re-read window; a retail writer there needs the heap points-to lemma (MGMT-OUTPUT-AUDIT.md)"
+    },
+    {
+     "site": "0x24e",
+     "arm": "fall-through: vap+312 != 1 on re-read (1 at 0x1aa)",
+     "class": "analysis debt",
+     "note": "lowered 2026-12-20: previously counted only through fixture timer-arm stores in the read/re-read window; a retail writer there needs the heap points-to lemma (MGMT-OUTPUT-AUDIT.md)"
     }
-   ]
+   ],
+   "branch_coverage_after": "19/23 (0x246, 0x24e lowered: MGMT-OUTPUT-AUDIT.md)"
   },
   "ieee80211_send_deauth_no_bss": {
    "member": "ieee80211_output.o",
@@ -313,8 +327,8 @@
     {
      "site": "0x4a",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     }
    ]
   },
@@ -331,8 +345,8 @@
     {
      "site": "0x12",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     }
    ]
   },
@@ -362,13 +376,13 @@
      "site": "0x8",
      "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "proof (not written)",
-     "note": "only caller hostap_recv_mgmt"
+     "note": "only caller hostap_recv_mgmt; skipped by coordinator ruling 2026-12-20 (moves no body to strong)"
     },
     {
      "site": "0xe",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     }
    ]
   },
@@ -385,8 +399,8 @@
     {
      "site": "0x46",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
+     "class": "analysis debt",
+     "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
     }
    ]
   },
@@ -397,14 +411,14 @@
     {
      "site": "0x6a",
      "arm": "re-read of the TX descriptor word 4 interface bit (bit 19), tested set at 0x34",
-     "class": "proof (blocked)",
-     "note": "between the reads: hostap list helpers, cnx_node_search, cnx_node_leave, create_new_bss_for_sa_query_failed_sta; needs a writer census of txdesc word 4 through those call trees (libpp, ROM)"
+     "class": "analysis debt",
+     "note": "analysis debt: re-read proof needs a heap points-to lemma for vap / TX descriptor / eb (coordinator ruling 2026-12-20, option c); block-copy survivor counts in README. between the reads: hostap list helpers, cnx_node_search, cnx_node_leave, create_new_bss_for_sa_query_failed_sta; needs a writer census of txdesc word 4 through those call trees (libpp, ROM)"
     },
     {
      "site": "0x16e",
      "arm": "same bit 19 re-read",
-     "class": "proof (blocked)",
-     "note": "as 0x6a"
+     "class": "analysis debt",
+     "note": "analysis debt: re-read proof needs a heap points-to lemma for vap / TX descriptor / eb (coordinator ruling 2026-12-20, option c); block-copy survivor counts in README. as 0x6a"
     }
    ]
   }

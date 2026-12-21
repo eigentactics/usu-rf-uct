@@ -55,12 +55,16 @@ output for every claim below is in `argchain-output.txt`.
   `ieee80211_alloc_proberesp`, `ieee80211_assoc_resp_construct` and `ieee80211_beacon_construct`,
   but only under `#ifndef CONFIG_ESP_WIFI_SOFTAP_SUPPORT`. In the default sdkconfig SoftAP support
   is on, so the stubs are not compiled. With them compiled, the caller set would only shrink.
+  These three are weak (STB_WEAK) in the archive: an application strong definition of any of
+  them is a new caller outside the domain (review 50).
 
 ## 2. Each argument is a guarded entry argument
 
-The three direct callers open with the same assert pattern:
+Three direct callers, plus beacon_alloc (the guard for beacon_construct's a3), open with the same
+assert pattern:
 
-    alloc_proberesp / assoc_req_construct     assoc_resp_construct      beacon_alloc
+    alloc_proberesp / assoc_req_construct     assoc_resp_construct      beacon_alloc (guards
+                                                                        beacon_construct's a3)
     +0x24  beqz a0,<assert>                   +0x12  beqz a0,<assert>   +0x22  beqz a0,<assert>
     +0x26  lw   s3,0(a0)                      +0x14  lw   s1,0(a0)      +0x24  lw   s4,0(a0)
     +0x2a  mv   s2,a0                         +0x16  mv   s0,a0         +0x28  mv   s2,a0

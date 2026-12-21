@@ -970,14 +970,22 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             arena + 0x2000, arena + 0x2400, arena + 0x2800,
         )
         yield case((ebp,), [*osi_base, (arena + 0x3740 + 76, pack("<I", 0))])
-        yield case((ebp,), [*osi_base, (arena + 0x3740 + 76, pack("<I", 1)), (ebp, pack("<I", eb0)), (w27.RET_MAP["ieee80211_amsdu_send_check"], pack("<I", 0))])
+        import domain_label
+        legacy = ("helper returns fixed per case, not the retail helpers' values on the case state "
+                  "(synthetic callee outputs, coordinator ruling 2026-12-19); superseded by the "
+                  "AMSDU_MODEL cases below (strength-out/AMSDU-CASES.md)")
+        def _legacy(item):
+            return (item[0], domain_label.label(item[1], legacy))
+        def _legacy_reason(item, reason):
+            return (item[0], domain_label.label(item[1], reason))
+        yield _legacy(case((ebp,), [*osi_base, (arena + 0x3740 + 76, pack("<I", 1)), (ebp, pack("<I", eb0)), (w27.RET_MAP["ieee80211_amsdu_send_check"], pack("<I", 0))]))
         # Empty queue
-        yield case((ebp,), [
+        yield _legacy(case((ebp,), [
             *osi_base, (arena + 0x3740 + 76, pack("<I", 1)), (ebp, pack("<I", eb0)),
             (eb0 + 22, pack("<H", 60)), (eb0 + 44, pack("<I", t0)), (t0, pack("<I", 0)),
             (arena + 0x3614, pack("<II", 0, arena + 0x3614)),
             (w27.RET_MAP["ieee80211_amsdu_send_check"], pack("<I", 1)),
-        ])
+        ]))
         # Queue with 1 matching node, 2 matching nodes, 3 nodes (hits s4==3), non-matching head+2nd then 2 matching, length_check=0, encap_check=0
         for q_mode in (0, 1, 2, 3, 4, 5):
             eb4, d3, d4, b3 = arena + 0x1480, arena + 0x1780, arena + 0x17c0, arena + 0x2c00
@@ -1005,7 +1013,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 writes.extend([(arena + 0x3614, pack("<II", eb1, eb1 + 40)), (eb1 + 40, pack("<I", 0))])
                 if q_mode == 3:
                     writes.append((eb1 + 22, pack("<H", 44)))
-            yield case((ebp,), writes)
+            yield _legacy(case((ebp,), writes))
         # pp-round4: a match behind a non-matching head (length 44 makes the encap_check stub
         # say no), once as the queue tail (the tail pointer moves to the head's link) and once
         # with a non-matching successor (the tail pointer stays), so `successor == 0` shows.
@@ -1027,7 +1035,54 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             else:
                 writes += [(arena + 0x3614, pack("<II", eb1, eb3 + 40)), (eb2 + 40, pack("<I", eb3)),
                            (eb3 + 40, pack("<I", 0))]
-            yield case((ebp,), writes)
+            yield _legacy(case((ebp,), writes))
+        # AMSDU_MODEL cases (evidence/c3-snowball-08/libnet80211/strength-out/AMSDU-CASES.md): the
+        # app's hand-written wifi_init_config_t sets amsdu_tx_enable = 1 (menuconfig +76, written
+        # only by wifi_menuconfig_init +0x1a0), ampdu_tx_enable = 0 (so ieee80211_ht_node_init never
+        # sets node flag 0x800; review 54), cache_tx_buf_num >= 4 and the cached-TX feature_caps bit,
+        # so ieee80211_output_process queues data frames on s_tx_cacheq (arena + 0x3614). Every queued
+        # eb is complete (lldesc, buffer, txdesc), and the three helpers return what the retail
+        # helpers return on that state (wave27_callbacks.amsdu_helper_model). The target's tid is
+        # preset to 0, the value a real send_check writes for these frames.
+        da = bytes.fromhex("02a5a5000001")
+        def model_case(target, queue, eapol=False):
+            """target: (len, tid); queue: [(len, ifx)] in s_tx_cacheq order."""
+            tx = [arena + 0x1840 + 0x40 * k for k in range(6)]
+            ebs = [eb0, eb1, eb2, eb3, arena + 0x1480]
+            descs = [d0, d1, d2, arena + 0x1780, arena + 0x17c0]
+            bufs = [b0 + 32, b1, b2, arena + 0x2c00, arena + 0x2d00]
+            w = [*osi_base, (arena + w27.AMSDU_MODEL_TAG, pack("<I", w27.AMSDU_MODEL_MAGIC)),
+                 (arena + 0x3740 + 76, pack("<I", 1)), (ebp, pack("<I", eb0))]
+            for k, (ln, ifx, tid) in enumerate([(target[0], 0, target[1])] + [(l, i, 0) for l, i in queue]):
+                hdr = bytearray(14)
+                hdr[0:6] = da
+                if eapol and k == 0:
+                    hdr[12:14] = b"\x88\x8e"
+                w += [(ebs[k] + 4, pack("<I", descs[k])), (ebs[k] + 22, pack("<H", ln)),
+                      (ebs[k] + 44, pack("<I", tx[k])), (descs[k], pack("<I", 0x100000 if k == 0 else 0)),
+                      (descs[k] + 4, pack("<I", bufs[k])), (bufs[k], bytes(hdr)),
+                      (tx[k], pack("<I", 0)), (tx[k] + 4, pack("<I", tid)), (tx[k] + 16, pack("<I", ifx << 19))]
+            q = ebs[1:1 + len(queue)]
+            for k, e in enumerate(q):
+                w.append((e + 40, pack("<I", q[k + 1] if k + 1 < len(q) else 0)))
+            w.append((arena + 0x3614, pack("<II", q[0], q[-1] + 40) if q else pack("<II", 0, arena + 0x3614)))
+            return case((ebp,), w)
+        yield model_case((60, 0), [(50, 0)], eapol=True)      # send_check 0: an EAPOL frame is never aggregated
+        yield model_case((60, 0), [])                          # empty cache queue
+        yield model_case((60, 0), [(50, 0)])                   # one match, queue tail
+        yield model_case((60, 0), [(50, 0), (46, 0)])          # two matches
+        yield model_case((60, 0), [(50, 0), (46, 0), (50, 0)]) # third frame stops at three subframes
+        yield model_case((800, 0), [(800, 0)])                 # length check fails
+        # Target tid 3 with ethertype 0: send_check would write tid 0, so this state is not producible
+        # (review 54). Kept as a check of the C, labelled; +0x128's 0 arm is also reached in domain by
+        # the SoftAP-head cases.
+        yield _legacy_reason(model_case((60, 3), [(50, 0)]), "target tid 3 with ethertype 0: ieee80211_amsdu_send_check "
+                             "writes tid 0 for such a frame, so the preset is not producible (review 54)")
+        yield model_case((60, 0), [(50, 1), (46, 0), (50, 0)]) # SoftAP frame at the head, then two matches
+        yield model_case((60, 0), [(50, 1), (46, 0)])          # match behind a non-match, as the tail
+        yield model_case((60, 0), [(50, 1), (46, 0), (50, 1)]) # match with a non-matching successor
+        yield model_case((60, 0), [(50, 1), (46, 1), (50, 0)]) # match two links behind the head
+        yield model_case((60, 0), [(1500, 0), (50, 0)])        # length check fails, then the walk stops (review 54, mutant C3)
         return
     if name == "ieee80211_mgmt_output":
         ni, ni2, vap, vap2, eb, desc, txdesc, buf = (
@@ -1073,7 +1128,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                         "sta": (vap + 312, 0), "mode2": (vap + 312, 2)}
                 tag = pack("<I", w27.MGMT_TIMER_MAGIC) + b"".join(pack("<II", *vals[k]) for k in stores)
                 extra = [(arena + w27.MGMT_TIMER_TAG, tag + bytes(28 - len(tag)))]
-            yield case((ni, eb, mtype), [*extra,
+            item = case((ni, eb, mtype), [*extra,
                 *osi_t, (ni, pack("<I", vap)), (ni + 12, pack("<I", ps)), (ni + 763, bytes([pmf])),
                 (vap + 312, pack("<I", vmode)), (vap + 236, pack("<I", ni if same_bss else ni2)),
                 (ic + 16, pack("<I", vap if is_sta else vap2)),
@@ -1086,6 +1141,17 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w27.RET_MAP["add_mic_ie_bip"], pack("<I", bip_rc)),
                 (w27.RET_MAP["chm_is_at_home_channel"], pack("<I", home)),
             ])
+            if stores:
+                # strength-out audit (2026-12-20): these stores model a writer of the frame's addr1,
+                # vap+236, txdesc+20 or vap+312 between the caller's reads and their re-reads
+                # (0x246, 0x24e). The window holds only the OS adapter's timer disarm/arm, which run
+                # no application code, and no retail writer of those fields in that window is shown
+                # (a heap points-to lemma would be needed). Beyond domain until one is.
+                import domain_label
+                item = (item[0], domain_label.label(item[1], "fixture timer-arm callback stores "
+                        + ", ".join(stores) + " between the read and the re-read; no retail writer in that "
+                        "window is shown (strength-out MGMT-OUTPUT-AUDIT.md)"))
+            yield item
         return
     if name == "ieee80211_tx_mgt_cb":
         eb, desc, txdesc, buf, vap, sta, ni1 = (

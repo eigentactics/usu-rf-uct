@@ -4,76 +4,93 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # libnet80211 strength: ieee80211_output.o, ieee80211_input.o, ieee80211_crypto.o (n80-s-out)
 
-Scope: the 22 libnet80211 ledger bodies with `evidence_strength: partial` in these three members:
-17 in output, 3 in input and 2 in crypto. Together they have 44 one-way branch sites. The goal is
-to move bodies to strong through in-domain cases or independently reviewed proofs.
+Scope: the 22 libnet80211 ledger bodies that had `evidence_strength: partial` in these three
+members: 17 in output, 3 in input, 2 in crypto. They have 44 one-way branch sites. The goal is to
+move bodies to strong through in-domain cases or proofs that pass independent review.
+
+## Result
+
+Two bodies are now strong after review 50: `esp_wifi_mesh_tx` (4/5 with 0x4c infeasible) and
+`ieee80211_add_extcap` (9/10 with 0x1a infeasible). `ieee80211_getcapinfo` 0x0 is also approved,
+but the body stays partial because 0x4 is still open. The other 19 bodies stay partial.
 
 ## Census
 
 Graded on origin/main `bd890504`:
 
-    python3 -B tools/regress.py --keys KEYS --case-edges local/so/edges --receipts local/so/rcpt
+    python3 -B tools/regress.py --keys KEYS --case-edges DIR --receipts DIR
 
-All 22 bodies were accepted, and the counts match the ledger. `sites.json` gives every one-way
-site with the arm the fixture misses and a class:
+All 22 bodies were accepted, and the counts match the ledger. `sites.json` lists every one-way site
+with the arm the fixture misses and its class. The census started at 44 sites; the mgmt_output audit added 2, for 46:
 
 | Class | Sites | Meaning |
 |---|---|---|
-| proof | 3 | a PROOF-*.md here, for independent review |
-| proof (not written) | 10 | a route exists (the guarded-argument method below); not written in this pass |
-| proof (blocked) | 4 | needs a writer census this pass could not close |
-| not attempted | 4 | frame-length asserts after the IE writers; no route chosen |
-| held | 23 | held (private); see coordinator |
+| proof (approved) | 3 | infeasible-review-50: [PROOF-esp_wifi_mesh_tx-0x4c.md](PROOF-esp_wifi_mesh_tx-0x4c.md), [PROOF-ni-guarded-args.md](PROOF-ni-guarded-args.md) |
+| analysis debt | 18 | needs a heap points-to lemma (see below; 2 of them are the mgmt_output sites lowered in [MGMT-OUTPUT-AUDIT.md](MGMT-OUTPUT-AUDIT.md)) |
+| proof (not written) | 10 | a register-only route exists; skipped because it moves no body to strong |
+| not attempted | 4 | frame-length asserts after the IE writers; not assigned |
+| held | 11 | held (private); see coordinator |
 
-No site was classed **case**. Every missing arm is one of these:
-- an assert-and-hang guard on a node pointer;
+No site was classed **case**. Every missing arm is one of four kinds:
+- an assert-and-hang guard;
 - a jump-table bound;
-- a re-read of a value an earlier branch already decided;
-- a length assert after frame construction.
+- a re-read of a heap value that an earlier branch already decided;
+- a length assert.
 
-None has an in-domain input that the fixture merely lacks. Where an arm might be reachable in
-domain, the site is held and not worked.
+None of them has an in-domain input that the fixture merely lacks.
 
-## Proofs for review
+## Analysis debt (coordinator ruling 2026-12-20, option c)
 
-| Proof | Sites | Effect if approved |
-|---|---|---|
-| [PROOF-esp_wifi_mesh_tx-0x4c.md](PROOF-esp_wifi_mesh_tx-0x4c.md) | `esp_wifi_mesh_tx` 0x4c | esp_wifi_mesh_tx 4/5 → strong |
-| [PROOF-ni-guarded-args.md](PROOF-ni-guarded-args.md) | `ieee80211_add_extcap` 0x1a, `ieee80211_getcapinfo` 0x0 | add_extcap 9/10 → strong; getcapinfo stays partial (0x4 held) |
+Each of these sites needs a heap writer census to close. A sound census needs a field-sensitive
+points-to analysis that handles interior pointers; that work is deferred.
+- **Re-read sites, 4:**
+  - `ieee80211_auth_construct` 0x118: vap+312.
+  - `ieee80211_tx_mgt_cb` 0x6a and 0x16e: TX descriptor word 4, bit 19, across the
+    `cnx_node_leave` / hostap helper window.
+  - `ieee80211_encap_amsdu` 0xde: eb+4 after the `ieee80211_recycle_cache_eb` loop. The earlier
+    "dereferenced on every path" rationale is faults-first.
+- **`ni->vap == NULL` assert arms, 12:** getcapinfo 0x4, setup_phy_mode 0x12,
+  alloc_proberesp 0x2c, assoc_req_construct 0x2c, assoc_resp_construct 0x18, beacon_alloc 0x2a,
+  encap_esfbuf 0x3e, mgmt_output 0x1a, send_deauth_no_bss 0x4a, send_mgmt 0x12,
+  send_proberesp 0xe, send_setup 0x46. These need a non-NULL lemma for ni->vap, built on the same
+  points-to work, plus an argument that the writers run on the same task.
 
-Both proofs use only registers and control flow. Neither rests on memory contents, concurrency,
-task priorities or "faults first". `argchain-output.txt` is the analysis output they cite. To
-rerun it, extract `ieee80211_output.o` from the pinned archive and run `tools/argchain.py`
-(header) for each function named in the output.
+**Why a displacement scan is not enough.** A store at +312 can come through an interior pointer
+(`addi a5,vap,k; sw x,312-k(a5)`), and block copies can cover the field. `tools/copies.py` (this
+directory) classifies the destination of every memcpy/memset/memmove/strcpy/strncpy call through
+the reaching definitions of review-05's `rd.py`. With `--cover 312` it keeps the copies a
+heap-field census would still have to attribute. These are only the copies with heap or argument
+destinations, so the count is a lower bound on the work:
 
-## Blocked routes (for whoever continues)
+| Archive | Copies | Survivors for +312 | Unanalysable functions |
+|---|---|---|---|
+| libnet80211 | 375 | 80 | 0 |
+| libpp | 82 | 25 | 1 (`lmacDebugTxDrop`) |
+| libmesh | 437 | 39 | 0 |
+| libsmartconfig | 131 | 24 | 0 |
+| libwapi | 48 | 9 | 0 |
+| libespnow | 19 | 1 | 0 |
+| libcore, libcoexist | 1, 0 | 0 | 0 |
 
-- **`ieee80211_auth_construct` 0x118.** This is a re-read of vap+312 (the opmode word). The
-  body read it as 0 at +0xc, and only the leaf `sta_is_wpa3_enabled` runs between the reads: it
-  makes no stores and no calls. A proof needs every writer of +312 of a live vap object.
-  - Displacement scan: in the Wi-Fi archives (libnet80211, libpp, libmesh, libwapi, libespnow,
-    libsmartconfig, libcoexist, libcore) and the three C3 ROMs, the only non-stack stores at
-    +312..+315 are `wifi_create_softap` +0x44 and `wifi_create_sta` +0x40. Both write a freshly
-    allocated vap before it is published to g_ic. `cnx_connect_op` +0xea/+0xee store to a node,
-    not a vap.
-  - Open: about 1,100 block copies (`memset`/`memcpy`/`memmove`) in those archives have
-    destinations a local scan cannot attribute. A dataflow attribution of those destinations would
-    close it.
-- **`ieee80211_tx_mgt_cb` 0x6a, 0x16e.** These re-read the TX descriptor's word-4 interface bit,
-  which the body found set at +0x34. `cnx_node_leave`,
-  `create_new_bss_for_sa_query_failed_sta`, `cnx_node_search` and the hostap list helpers run in
-  between. A proof needs the writers of descriptor word 4 through those call trees (libpp and ROM).
-- **`ieee80211_encap_amsdu` 0xde.** This is the `eb+4 == NULL` re-check. The earlier rationale
-  (eb+4 was dereferenced on every path) is "faults first", which the 2026-12-18 ruling does not
-  accept. A proof needs the writers of eb+4 (libpp `esf_buf`), or a case.
-- **Guarded-argument method, not yet written:** the `ni == NULL` arm (clause 1) of the entry
-  asserts in `setup_phy_mode` 0xa, `alloc_proberesp` 0x24, `assoc_req_construct` 0x24,
-  `assoc_resp_construct` 0x12, `beacon_alloc` 0x22, `mgmt_output` 0x12 and `send_proberesp` 0x8.
-  `crypto_encap`/`crypto_decap` 0x6 and `encap_esfbuf` 0x36 are address-taken through
-  `net80211_funcs_init`, so ROM slot readers join their caller set. None of these moves a body to
-  strong on its own: each body's clause-2 site (`ni->vap == NULL`) is held.
+The table does not cover:
+- the three C3 ROMs (they have no relocations);
+- ESP-IDF's own sources (wpa_supplicant, the OS adapter);
+- the application.
 
-## Ledger
+To regenerate it: extract each archive's members, then run
+`tools/copies.py --cover 312 MEMBER.o... > survivors.json`. The per-copy output stays untracked.
 
-Unchanged by this pass. Nothing is added to `tools/infeasible_sites.json` until the review
-approves the proofs. Then `tools/ledger_sync.py` moves esp_wifi_mesh_tx and add_extcap.
+## ieee80211_encap_amsdu cases
+
+[AMSDU-CASES.md](AMSDU-CASES.md) describes the new cases. With a hand-written
+`wifi_init_config_t` (`amsdu_tx_enable` and the cached-TX `feature_caps` bit, no PSRAM), they reach
+14 of 15 sites both ways. They use per-call models of the three retail A-MSDU helpers. The older
+fixed-return cases are now labelled beyond-domain. Branch coverage is unchanged.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `tools/argchain.py` | A wrapper around `rd.py` that gives reaching definitions and predecessors; `argchain-output.txt` holds its output. |
+| `tools/copies.py` | The block-copy census above. |
+| `tools/objscan.py` | Review 29's nvsscan with the object, range and pointer variables as parameters; `menuconfig76-scan.tsv` holds its output. |
