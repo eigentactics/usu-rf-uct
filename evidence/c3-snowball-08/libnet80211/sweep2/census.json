@@ -22,10 +22,10 @@
   "approved": 28,
   "debt: global-writer": 7,
   "debt: in-domain race arm": 1,
-  "debt: points-to": 62,
-  "open": 13,
+  "debt: points-to": 63,
+  "open": 11,
   "open-caller": 6,
-  "proof candidate": 1,
+  "proof candidate": 2,
   "proof for review": 5,
   "proof pending (conditional)": 13
  },
@@ -39,8 +39,8 @@
   "g_ic index rows (+628)": 17,
   "g_ic+20": 3,
   "g_ic+581/582 ordering (power-save id 0, mesh-gated ids)": 4,
-  "node": 27,
-  "vap": 9
+  "node": 28,
+  "vap": 10
  },
  "total": 200,
  "held": {
@@ -100,16 +100,17 @@
      "outcomes_reached": [
       "0x142"
      ],
-     "class": "open",
-     "note": "s6 NULL test then assert; s6 is a callee/heap-derived value (strength-cnx); not an entry argument"
+     "class": "proof candidate",
+     "note": "assert that s6 is non-NULL, where s6 = g_ic+16 (STA vap) loaded once at +0x26 (a register, so only the value at that load matters). The +16 writer census is complete and approved (ptapply/census-gic16.txt, review 68: wifi_create_sta/wifi_destroy_sta under IPC handlers); left: a lifecycle argument over the two callers, cnx_csa_fn_process (from ieee80211_csa) and cnx_do_handoff_internal (from wifi_sta_connect_internal_process), that every entry runs with the STA vap created"
     },
     "0x142": {
      "regress_class": "a",
      "outcomes_reached": [
       "0x16e"
      ],
-     "class": "open",
-     "note": "as 0x13e"
+     "class": "debt: points-to",
+     "note": "assert that the BSS node's vap (node+0, loaded at +0x12c) equals the STA vap in s6",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
     }
    }
   },
@@ -1001,7 +1002,8 @@
       "0xa"
      ],
      "class": "open-caller",
-     "note": "entry NULL-argument assert (wifi_log, then j .); hostap_recv_mgmt +0x564 NOT-NN with [P-abort-PMP] (a0 carried through a loop)"
+     "note": "entry NULL-argument assert (wifi_log, then j .); hostap_recv_mgmt +0x564 passes a0 reloaded from s2+236 (vap+236, the BSS node) with no dereference before the call (NOT-NN with [P-abort-PMP])",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)"
     },
     "0xe": {
      "regress_class": "a",

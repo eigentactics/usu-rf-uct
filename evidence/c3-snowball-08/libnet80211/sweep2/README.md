@@ -43,12 +43,12 @@ reached, any beyond-domain label reasons, its class, the lemma it waits on (`lem
 | approved | 28 | 18 | reviewed infeasible; the body is partial for other sites (or, for `wifi_get_sta_list_process`, for its strength-ioctl domain hold) |
 | proof for review | 5 | 5 | [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) (4) and [PROOF-sweep2-encap-esfbuf-open-rom.md](PROOF-sweep2-encap-esfbuf-open-rom.md) (1), below |
 | proof pending (conditional) | 13 | 5 | a1222-n80 proofs waiting on the +436 census, the +572 residue, the vap lemma or PROOF-update-channel-local; all 5 bodies carry A-1222 holds |
-| proof candidate | 1 | 1 | `cnx_update_bss_more` 0x54, route in the note |
-| debt: points-to | 62 | 37 | the `lemma` field names the lemma: node 25, g_ic index rows +628 (WAPI gate) 17 and +436 (wpa_funcs) 6, vap 7, eb 3, NVS item-table pointers 2, IPC message 1, g_cnxMgr entry 1 |
+| proof candidate | 2 | 2 | `cnx_update_bss_more` 0x54 and `cnx_connect_to_bss` 0x13e, routes below |
+| debt: points-to | 63 | 38 | the `lemma` field names the lemma: node 26, g_ic index rows +628 (WAPI gate) 17 and +436 (wpa_funcs) 6, vap 7, eb 3, NVS item-table pointers 2, IPC message 1, g_cnxMgr entry 1 |
 | debt: global-writer | 7 | 7 | the `g_ic`+20 AP-vap tests (3) and the +581/582 state masks (4) |
 | debt: in-domain race arm | 1 | 1 | `wifi_connect_process` 0xf6 (review 62) |
 | open-caller | 6 | 6 | an entry NULL test with a caller that guardnn, with [P-abort-PMP], still cannot show non-NULL |
-| open | 13 | 11 | frame-length asserts (3, memory-safety adjacent, not attempted), `chm_get_chan_info` NULL returns (2), and others |
+| open | 11 | 10 | frame and beacon length asserts (4, memory-safety adjacent, not attempted), `chm_get_chan_info` NULL returns (2), and others named in the notes |
 | held | 64 | 11 held + 8 with only held sites | held (private); see coordinator. Counts only |
 
 That is 200 sites over 60 named bodies plus 19 counted ones. The only body whose remaining
@@ -128,13 +128,19 @@ approved PROOF-refresh-decap-open-rom:
 
 The body keeps 0x3e (node debt).
 
-### Proof candidate
+### Proof candidates
 
 **`cnx_update_bss_more` 0x54** is a `g_ic`+16 NULL test on the mesh path (g_ic+116 non-NULL). Both
 writer censuses are complete: +16 in ptapply (approved, review 68) and +116 in this lane's run
 (`ieee80211_ifattach` and the mesh_quick init/deinit). What decides it is a domain question: can a
 mode change that destroys the STA vap run while the mesh quick table is set? If yes it needs a case;
 if no, a proof. This is listed in the handover as needing a ruling.
+
+**`cnx_connect_to_bss` 0x13e** asserts that the STA vap is non-NULL. The vap is `g_ic`+16, loaded once
+into a register at +0x26. The +16 writer census is complete, so what remains is a lifecycle argument
+over the two callers: `cnx_csa_fn_process` (from `ieee80211_csa`) and `cnx_do_handoff_internal` (from
+wifi_sta_connect_internal_process). The neighbouring 0x142 compares the BSS node's vap with it
+(node debt).
 
 ### In-domain witnesses
 
