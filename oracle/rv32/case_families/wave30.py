@@ -2498,5 +2498,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             mem = CaseMemory(mem)
             mem.log_reentry = {"ordinal": 1, "api": "esp_wifi_set_config", "ifx": 1, "conf": bytes(conf).hex()}
             yield args, mem
+        # Audit A-1222-full: case 11 stubs hexstr2bin to -1 on a valid 64-digit hex password, where the
+        # real function returns 0 (labelled in domain_overrides.json). Its in-domain twin: 64 characters
+        # that are not hex digits, on which hexstr2bin returns -1.
+        yield _ap_case(auth=3, pwd=b"g" * 64, hex_rc=0xffffffff)
+        # Case 22 with pbkdf2_sha1 present (case 22 is labelled: the pinned crypto table sets it).
+        yield _ap_case(auth=6, pairwise=9, cfg64=0x411, flags=7, has_ap_vif=0, has_pbkdf2=1)
         return
     return FALLTHROUGH

@@ -653,7 +653,7 @@
       "evidence": "evidence/gemini-trial-01-board/link-audit.json",
       "contract": "See the differential verification receipt for the tested ABI cases.",
       "strict_logs": true,
-      "branch_coverage": "7/8",
+      "branch_coverage": "5/8",
       "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/ieee80211_setup_ratetable.json",
       "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength strong -> partial: was strong at 8/8, but today's oracle reaches 7/8 both ways and the remaining one-way site(s) have no reviewed infeasibility proof (tools/infeasible_sites.json), so the earlier full count does not reproduce; the Rust grade of the same retail body agrees. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
@@ -1166,7 +1166,7 @@
       "contract": "Initialize VAP rate tables, TRC PHY mode, HT bit, and NVS low-rate/LoRa state.",
       "evidence": "evidence/gemini-trial-01-wave3-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "9/10",
+      "branch_coverage": "8/10",
       "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/ieee80211_phy_init.json",
       "notes": "2026-12-21 infeasible review 66 audit: evidence_strength partial -> strong: the only one-way site (0x1a, entry NULL test) is infeasible, reviewed (tools/infeasible_sites.json, evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
@@ -2266,12 +2266,15 @@
       "contract": "Dispatch inbound 802.11 action frame via registered handler table.",
       "evidence": "evidence/candidates-02/board-reach.json",
       "strict_logs": true,
-      "branch_coverage": "11/12",
-      "evidence_strength": "partial",
+      "branch_coverage": "10/12",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_recv_action.json",
       "reach_receipt": "tools/reach-receipts/ieee80211_recv_action.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x0",
+        "0x94"
+      ]
     },
     "ieee80211_register_hostap_timer": {
       "member": "ieee80211_timer.o",
@@ -2998,11 +3001,17 @@
       "contract": "Core ieee80211 attach/mode/PMF function wifi_mode_set from ieee80211.o.",
       "evidence": "evidence/gemini-trial-01-wave11-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "11/13",
-      "evidence_strength": "partial",
+      "branch_coverage": "8/13",
+      "evidence_strength": "strong",
       "reach_receipt": "tools/reach-receipts/wifi_mode_set.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x122",
+        "0x128",
+        "0x34",
+        "0xb8",
+        "0xce"
+      ]
     },
     "ieee80211_recv_sa_query_req": {
       "member": "ieee80211.o",
@@ -6974,7 +6983,7 @@
       "evidence": "evidence/gemini-trial-01-wave22-board/link-audit.json",
       "offset": 0,
       "strict_logs": true,
-      "branch_coverage": "123/125",
+      "branch_coverage": "114/125",
       "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/scan_profile_check.json",
       "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
@@ -9448,13 +9457,17 @@
       "contract": "RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
       "evidence": "evidence/candidates-03/board-reach.json",
       "strict_logs": true,
-      "branch_coverage": "4/5",
-      "evidence_strength": "partial",
+      "branch_coverage": "2/5",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/esp_wifi_mesh_tx.json",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_mesh_tx.c",
       "reach_receipt": "tools/reach-receipts/esp_wifi_mesh_tx.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x22",
+        "0x30",
+        "0x4c"
+      ]
     },
     "get_wifi_internal_state": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -9559,7 +9572,7 @@
       "contract": "RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
       "evidence": "evidence/candidates-01/board-reach.json",
       "strict_logs": true,
-      "branch_coverage": "9/10",
+      "branch_coverage": "8/10",
       "evidence_strength": "partial",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_add_extcap.json",
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_extcap.c",
@@ -10657,12 +10670,15 @@
       "contract": "Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 28, wl_cnx.o).",
       "evidence": "evidence/gemini-trial-01-wave28-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "33/34",
-      "evidence_strength": "partial",
+      "branch_coverage": "32/34",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/cnx_auth_done.c",
       "reach_receipt": "tools/reach-receipts/cnx_auth_done.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x266",
+        "0x82"
+      ]
     },
     "cnx_auth_timeout": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -11458,12 +11474,22 @@
       "contract": "Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 28, wl_cnx.o).",
       "evidence": "evidence/gemini-trial-01-wave28-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "28/29",
-      "evidence_strength": "partial",
+      "branch_coverage": "20/29",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/cnx_sta_scan_cmd.c",
       "reach_receipt": "tools/reach-receipts/cnx_sta_scan_cmd.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x280",
+        "0x284",
+        "0x288",
+        "0x28c",
+        "0x292",
+        "0x2b0",
+        "0x2b6",
+        "0x2bc",
+        "0x354"
+      ]
     },
     "cnx_start_handoff_cb": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -15444,7 +15470,7 @@
       "coverage": "whole",
       "contract": "RV32-verified replacement for ieee80211_ioctl_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "13/14",
+      "branch_coverage": "10/14",
       "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/ieee80211_ioctl_process.json",
       "notes": "2026-12-20 strength-ioctl: partial -> strong: 0xc reviewed infeasible (infeasible-review-58, PROOF-ioctl-null-msg.md). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
@@ -17053,10 +17079,11 @@
       "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_set_channel_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "22/23",
+      "branch_coverage": "21/23",
       "evidence_strength": "strong",
       "reach_receipt": "tools/reach-receipts/wifi_set_channel_process.json",
       "infeasible_sites": [
+        "0x170",
         "0x94"
       ],
       "notes": "2026-12-20 strength-ioctl: partial -> strong: 0x94 reviewed infeasible (review 51); counted arm 0x170 (reached only by an out-of-domain case) reviewed infeasible (review 57); per-arm domain notes in evidence/c3-snowball-08/libnet80211/strength-ioctl/DOMAIN-NOTES.md."
@@ -17291,12 +17318,13 @@
       "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_set_protocol_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 ran an image that does not link this body.",
       "strict_logs": true,
-      "branch_coverage": "14/15",
+      "branch_coverage": "13/15",
       "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wifi_set_protocol_process.json",
       "promoted": "2026-12-20 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apih-20261220T035231 (2026-12-20), caller ieee80211_ioctl_process",
       "infeasible_sites": [
+        "0x22",
         "0xa0"
       ],
       "notes": "2026-12-20 strength-ioctl: partial -> strong: 0xa0 reviewed infeasible (review 51); counted arm 0x22 (reached only by an out-of-domain case) reviewed infeasible (review 57); case 0 shown in domain (review 57); per-arm domain notes in evidence/c3-snowball-08/libnet80211/strength-ioctl/DOMAIN-NOTES.md."
@@ -17478,7 +17506,7 @@
       "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_softap_set_config in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "119/120",
+      "branch_coverage": "111/120",
       "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/wifi_softap_set_config.json",
       "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
@@ -17777,10 +17805,11 @@
       "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_station_set_config_local_2 in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "38/39",
+      "branch_coverage": "37/39",
       "evidence_strength": "strong",
       "reach_receipt": "tools/reach-receipts/wifi_station_set_config_local_2.constprop.0.json",
       "infeasible_sites": [
+        "0x1ca",
         "0x34"
       ],
       "notes": "2026-12-20 strength-ioctl: partial -> strong: 0x34 reviewed infeasible (review 51); counted arm 0x1ca (reached only by out-of-domain cases) reviewed infeasible (review 57); 0x44c arm gained an in-domain case; per-arm domain notes in evidence/c3-snowball-08/libnet80211/strength-ioctl/DOMAIN-NOTES.md."
