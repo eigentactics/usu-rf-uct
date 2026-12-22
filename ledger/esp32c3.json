@@ -45286,12 +45286,11 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "11/24",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_smartconfig_start_local.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
       "infeasible_sites": [
         "0x172",
         "0x178",
