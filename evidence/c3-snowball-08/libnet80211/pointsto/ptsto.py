@@ -156,7 +156,8 @@ def load_member(path, tag):
     return list(fns.values()), gdefs, und
 
 ROM_SKIP = COPY | ZERO
-ROMDNAME = [None]   # pt-types: load_rom's DRAM address -> (name, offset) map, for ('A', address) bases
+ROMDNAME = [None]
+ROMWORDS = set()    # pt-types: every word of the ROM's data segments (ROM tables of function addresses)   # pt-types: load_rom's DRAM address -> (name, offset) map, for ('A', address) bases
 
 def load_rom(elf, bound, ld_files):
     """eb lane (n80-pt-eb): the mask-ROM bodies retail runs. `bound`: the names the retail link binds to ROM
@@ -211,6 +212,13 @@ def load_rom(elf, bound, ld_files):
     for i in range(phnum):
         ptype, off, vaddr, paddr, fsz = struct.unpack_from('<5I', raw, phoff + i * phentsize)
         if ptype == 1 and fsz and 0x3ff00000 <= vaddr < 0x3ff40000: segs.append((vaddr, off, fsz))
+
+    # pt-types: every word of the ROM ELF's non-executable PROGBITS sections (ROM tables of function addresses)
+    shoff, shentsize, shnum = struct.unpack_from('<I', raw, 32)[0], struct.unpack_from('<H', raw, 46)[0], struct.unpack_from('<H', raw, 48)[0]
+    for i in range(shnum):
+        _n, stype, sflags, saddr, soff, ssz = struct.unpack_from('<6I', raw, shoff + i * shentsize)
+        if stype == 1 and ssz >= 4 and not (sflags & 4):
+            for w_ in struct.unpack_from('<%dI' % (ssz // 4), raw, soff): ROMWORDS.add(w_)
     def romword(A):
         for va, off, fsz in segs:
             if va <= A and A + 4 <= va + fsz: return struct.unpack_from('<I', raw, off + A - va)[0]
@@ -451,7 +459,7 @@ def main():
     # ROM bodies (ROM code may hold their addresses in ROM tables the model does not read)
     def xcallable(f):
         if not A.fnptr: return id(f) in taken
-        return id(f) in entry_ext or f.mem == 'ROM'
+        return id(f) in entry_ext or (f.mem == 'ROM' and f.lo in ROMWORDS)
     def fnatom(x): return isinstance(x, tuple) and x[0] == 'G' and x[2] is not None and (x[1], x[2]) in FNKEY
     PARAM = collections.defaultdict(lambda: {r: frozenset() for r in ARGS})
     RET = collections.defaultdict(frozenset)

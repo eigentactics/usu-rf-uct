@@ -33,7 +33,8 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   - an indirect call whose target holds only the address of one undefined symbol is a direct call to that
     external (COPY/ZERO/NOESC/CHARW, the escape of its arguments, and the sibling arity/retain table apply);
   - an indirect call through an unknown pointer (X) reaches only the functions an unknown pointer can name:
-    external entry points (named outside, or escaped: `FN-ESC`) and the ROM bodies (ROM tables are not read),
+    external entry points (named outside, or escaped: `FN-ESC`) and the ROM bodies whose entry address is a
+    word of the ROM ELF's data segments (a ROM table may hold it; other ROM code is outside the closure),
     not every address-taken function. A function address is never hidden in X except by escaping, the same
     invariant ESC gives tracked objects (`xcallable`; PARAM_IND/RET_IND follow it). Function atoms that the
     target also held are bound directly;
