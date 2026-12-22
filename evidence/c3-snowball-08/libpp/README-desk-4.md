@@ -113,7 +113,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
     unconditionally.
   - ps-a2's override coverage of linked callees was not shipped. So: rerun ps-a2 with JTAG
     breakpoints, or let `romov_reach.py` credit callees.
-  - Some arms of the store/restore pair are held (private); see coordinator. Reach only.
+  - Only reach is proposed for the store/restore pair.
 - **P-ROMOV-JTAG (2).** `ic_ebuf_recycle_tx` and `lmacRxDone` are ROM-bound and selectable, but
   uninstrumented. Use override plus JTAG on the default chain.
 - **P-JTAG-ASM (1).** `ic_set_bssid`'s RISC-V body is a naked asm tail call, which coverage cannot
@@ -141,8 +141,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   - **The three `Rate2SchedIdx` bodies.** `rcUpdatePhyMode` installs them at rc+116 by phymode.
     - Callers: flash `rcUpdateRate` (rc+14 == 2, more than 125 ms elapsed), ROM-bound
       `rcGetAmpduSched`, and `rcUpdateTxDoneAmpdu2`.
-    - Only the `rcUpdateRate` route is proposed. The other two callers are held (private); see
-      coordinator.
+    - Only the `rcUpdateRate` route is proposed.
     - Open question: the writer that sets rc+14 to 2.
   - **The three `rcGet11*HighestRateIdx` bodies.** They need a non-zero byte +25 in `ic_set_trc`'s
     config argument; its writer is not resolved. The `trc_onAmpduOp` write is not touched.

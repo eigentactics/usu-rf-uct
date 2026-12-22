@@ -30,12 +30,8 @@ Tier 2 adds `pm_handle_tbtt_interval` as a `case_search.py` sample (`oracle/case
 
 ## libpp gaps, batch 1: cases, proofs for review, and two withdrawn premises (2026-12-19)
 
-The open sites of libpp's 16 partial bodies were checked against the private libpp leads first. Arms
-that only a lead's trigger can reach are held (no tracked case; verify.py marks them "held
-(private); see coordinator"):
-- rcReachRetryLimit 0xa and 0x44;
-- hal_crypto_set_key_entry 0x3a;
-- ppRxFragmentProc 0x404.
+The open sites of libpp's 16 partial bodies were checked against the private libpp leads first. 4 arms
+are held (private); see coordinator (no tracked case).
 
 **Two premises turned out false.** Both came from symbol-only writer scans. Variables reached through
 a section anchor (`.LANCHORn`) were missed. Every writer claim here is now anchor- and addend-aware.
@@ -71,8 +67,6 @@ withdrawal note.
 - **`PROOF-ppTxPkt.md`:** 0x130 (every flash caller and both ROM +172 readers pass kick 1). 0x16c and
   0x1b0 (M'): `ppMapTxQueue` returns 0/1 on every path. Its mesh callback,
   `esp_mesh_quick_funcs`+0x80 = `esp_mesh_pm_tx_data_process`, stores only 0 or 1.
-- **`PROOF-ppCalTxAMPDULength.md`:** 0x46. Every caller, flash and the ROM +196 reader, tests the
-  frame's trc first.
 - **`PROOF-ppRxFragmentProc-0x66.md`:** every caller passes a dequeued frame it has already tested
   non-NULL.
 - **`PROOF-hal_crypto_set_key_entry-0x5a.md`:** the copy buffer comes from `_wifi_malloc` → malloc
@@ -127,7 +121,7 @@ controls are not shipped; `reviewer/REGENERATE.md` rebuilds them. The reviewer's
 
 ppTxPkt 0x130 was already approved by review 14 (`PROOF-kick`).
 
-**Not added:** ppCalTxAMPDULength 0x46 is held (private); see coordinator (2026-12-20).
+**Not added:** one site, held (private); see coordinator (2026-12-20).
 
 **Proof corrections made:**
 - The 0x46 ROM side now rests on ROM `ppProcessTxQ` being dead. The rev0/rev3 copies do not test
@@ -529,7 +523,6 @@ ruled:
 - **0x7c: approved** (`tools/infeasible_sites.json`). Under the default sdkconfig
   `coex_status_get_wrapper` returns 0, so the block holding 0x7c never runs.
 - **0x11e: approved.**
-- **0xf8: held (private); see coordinator.**
 
 The body stays partial (13/16).
 
@@ -581,8 +574,8 @@ never-executed sites. `strength/census.json` classifies every site:
   intraprocedural corollary of the approved 0x24 entry: on the aligned-key path, s0 and s1 both hold
   the caller's key pointer and nothing in the shared tail writes either. The proof stands or falls
   with 0x24.
-- **No body can become strong in this pass.** Every body with a caller keeps at least one held site.
-  hal_crypto_set_key_entry stays partial while 0x3a is held.
+- **No body can become strong in this pass.** Every body with a caller keeps at least one site that
+  cannot close in this pass.
 - No in-domain case is possible for any non-held site: 0x160's fall-through exists only on the
   beyond-domain unaligned-key path.
 - **Ledger:** unchanged.

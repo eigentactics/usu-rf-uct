@@ -72,7 +72,7 @@ overlaps +584 and +0x1e4) is:
 
 ## What each item needs from here
 
-- **Items 1 and 4 (+581/+582, +584).** The sites are held or open for protocol reasons (see the
+- **Items 1 and 4 (+581/+582, +584).** The remaining sites are open for protocol reasons (see the
   README), so the residual triage does not change their status today.
 - **Item 2 (+0x1e4).** PROOF-update-channel-local.md's G5 needs the same residual set triaged
   against byte +484. Each of the 14 INDEXED rows must be shown off +484, and each escape group must

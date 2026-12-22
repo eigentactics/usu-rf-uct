@@ -76,16 +76,16 @@ Status as of strength-ht2 (2026-12-20):
 | `ieee80211_ht_attach` | 0x4c; 0x172 | 0x4c P-guard (approved); 0x172 debt: heap-field |
 | `ieee80211_add_htcap_body` | 0xa; 0x10 | 0xa P-guard (approved); 0x10 debt: heap-field |
 | `ieee80211_add_htinfo_body` | 0xa; 0x12 | 0xa P-guard (approved); 0x12 debt: heap-field |
-| `ieee80211_ht_updateparams` | 0x1a; 0x22 | 0x1a held (private); see coordinator; 0x22 debt: heap-field |
+| `ieee80211_ht_updateparams` | 0x22 | debt: heap-field |
 | `ieee80211_parse_htcap` | 0xc; 0xe | open-caller (`ieee80211_ht_updatehtcap` a0/a1 and `ieee80211_ht_updateparams` a1 unguarded) |
 | `ieee80211_update_channel` | 0xf4 | debt: heap-field (frame lead refuted; local-input survey below) |
 | `ieee80211_ampdu_request` | 0x16 | P-open-rom (approved, review 56) |
 | `ieee80211_ampdu_reorder` | 0x18; 0x1c | 0x18 P-open-rom (approved, review 56); 0x1c open-caller (`a1` is `sta_input`/`hostap_input`'s entry `a1`, reached through ROM/libpp rx slots) |
 | `ieee80211_ampdu_start_age_timer` | 0x18 | debt: global state |
-| `ampdu_dispatch` | 0x0; 0x6 | 0x0 held (private); see coordinator; 0x6 debt: heap-field |
+| `ampdu_dispatch` | 0x6 | debt: heap-field |
 | `ampdu_dispatch_as_many_as_possible` | 0xa; 0x12 | P-open-rom (approved, review 56) |
 | `ampdu_dispatch_all` | 0xa; 0x12 | P-open-rom (approved, review 56) |
-| 6 more bodies (names not tracked) | 8 sites | held (private); see coordinator |
+| further sites (names not tracked) | 10 sites | held (private); see coordinator |
 
 Through `tools/ledger_sync.py`, 11 bodies are now `strong`:
 - from review 52: setup_basic_htrates, add_htcap, add_htinfo, add_htinfo_vendor, ht_deattach,

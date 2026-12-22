@@ -80,8 +80,8 @@ Command (inputs extracted under ignored `local/`):
   removes writes from the census; no branch site is decided by it.
 - **A-LIVE.** No use after free or double ownership of an eb. A writer that the census attributes to
   the allocator's own initialisation runs on a fresh object before any other code can hold it. This is
-  the residual that withdrew Lemma D (`../../../../c3-snowball-07/strength/ebdesc/PROOF-ebdesc.md`,
-  "held (private)"): **a site whose proof needs more than this (an eb owned by two parties) stays held.**
+  the residual that withdrew an earlier lemma: **a site whose proof needs more than this (an eb owned
+  by two parties) stays held (private); see coordinator.**
 - **A-EXT** (`--esc-keep-offsets`). Code outside the model (ESP-IDF's adapter and netif glue,
   FreeRTOS queues, lwIP, the application) copies eb, lldesc and descriptor pointers but never offsets
   them: the netif API passes the eb as an opaque `void *` handle, and queue sends copy message bytes.
@@ -134,18 +134,7 @@ checked by hand:
 - **Ownership.** `s1` is allocated by `ieee80211_output_process` in the same task and is not handed on
   until after the call (+0x124 onwards), so no other party holds it during the body (A-LIVE only).
 
-**`ieee80211_tx_mgt_cb` +0x6a and +0x16e** (re-reads of descriptor word 4 bit 19, `lw a4,16(desc)`,
-after +0x34 found it set). Needed lemma L-TXD16: the writers of `ebd+76` and `txd5+16`. Known writers
-from the disassembly: ROM `ieee80211_set_tx_desc` (rev3 0x400449ee and 0x40044a08 `sw a5,16(a4)`
-through `lw a4,44(s2)`; 0x40044a42 clears bit 16), `ieee80211_copy_eb_header` (archive copy: +0x22 copies bit 19
-from the old eb's descriptor, +0x58 `memcpy(new desc, old desc, 36)`; retail binds the ROM body, which
-the ROM runs analyse), the allocator memsets, and
-`esf_buf_recycle` +0x48 `memset(desc, 0, 36)`. The window between the reads calls
-`hostap_query_mac_in_list`, `hostap_del_mac_info_from_list`, `create_new_bss_for_sa_query_failed_sta`,
-`offchan_*` and (through them) node teardown. **A proof also needs the eb in the callback to be
-unreachable from every writer in that window and from other tasks.** That is an ownership claim about
-the TX-completion path, which touches held (private) material, so these two sites
-stay **held (private); see coordinator**, whatever L-TXD16 says.
+**Two further sites:** held (private); see coordinator.
 
 **Descriptor word 1 (`ebd+64`, `txd5+4`).** Lemma L-TXD4: its writers. The hand census in
 sig6-verify (loads through +44 only) found `ieee80211_set_tx_desc`, `ppMapTxQueue` ×3,
@@ -154,8 +143,7 @@ sig6-verify (loads through +44 only) found `ieee80211_set_tx_desc`, `ppMapTxQueu
 `ppAssembleAMPDU`, `ppAMPDU2Normal`, `ppFillAMPDUBar`, `ieee80211_amsdu_send_check` and
 `esf_buf_alloc`. It missed two block writers this lane found by reading: `ieee80211_copy_eb_header`
 +0x58 (the 36-byte descriptor copy, ROM-bound) and `esf_buf_recycle` +0x48 (memset). The ptsto run
-is what closes the census against interior pointers and copies. BAR paths (`ppPrepareBarFrame`,
-`ppFillAMPDUBar`, `ppReSendBar`) are held per the brief.
+is what closes the census against interior pointers and copies.
 
 ## Status at handover
 

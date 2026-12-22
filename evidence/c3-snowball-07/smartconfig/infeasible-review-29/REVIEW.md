@@ -81,9 +81,9 @@ All 109 members of the 7 Wi-Fi archives were scanned. The results are in
 | `wifi_nvs_cfg_init` `memset(s_wifi_nvs, 0, 1484)` | 0, at init only. `wifi_nvs_load` runs next in the same task. |
 | `wifi_nvs_load` for key 62 | Raw byte at 0x106, then clamped at 0x10c and 0x114 to default 1. `loadclamp` reports 0 unclamped paths. NVS disabled or restore gives the default. |
 | `wifi_set_band_mode_process` at 0x56 and 0x84, plus `wifi_nvs_set(62)` | The only `wifi_nvs_set(62)` callers. Every `wifi_nvs_set` site has a constant key. `esp_wifi_set_band_mode` admits only mode 1: 0 fails `mode-1 <= 2`, and 2 and 3 fail `andi 2`. |
-| (redacted) | **0** on a further libnet80211 path, missed by the proof (see coordinator for the 0 path). |
+| (redacted) | held (private); see coordinator |
 
-_The path to 0, and the trigger conditions, are held privately (see coordinator for the 0 path)._
+_Held (private); see coordinator._
 
 The other index-based writers never cover the word.
 
@@ -142,7 +142,7 @@ with it there.
 - `wifi_nvs_cfg_init` memset 1484 (`BULK-HIT`).
 - The real neighbouring direct stores, the closest at +1349 (`wifi_softap_set_config` 0x2de).
 - The table neighbour key 60, +1369..+1476.
-- The writer that zeroes the word (`BULK-UNK`), which is the finding above (see coordinator for the 0 path).
+- One more writer (`BULK-UNK`): held (private); see coordinator.
 
 **The author's tool against the controls.**
 
@@ -158,7 +158,7 @@ with it there.
 
 1. **§2 is wrong.** It says `wifi_set_band_mode_process` holds "the only instructions in the archive
    that store at +1480..+1483". The basis is an immediate-offset grep plus a bulk scan, and both
-   miss computed-address writers. A further writer zeroes the word (see coordinator for the 0 path).
+   miss computed-address writers (held (private); see coordinator).
 2. **§2 item 4.** The bulk-write scan the author flagged as approximate is materially incomplete.
    It finds 1 of 10 bulk writers into `s_wifi_nvs`, and misses the one that matters.
 3. **§3, `TOUCH_Deal_with`: the target is misnamed.** The proof says 0x1388's target block is
@@ -172,13 +172,12 @@ with it there.
 
 ## Suggested restatement
 
-Replace the claim that the word is exactly 1 with this: **the word is in {0, 1} on the C3** (see coordinator for the 0 path).
+Replace the claim that the word is exactly 1 with this: **the word is never 3 on the C3**.
 
 Under that statement, `sc_recv_completed` 0x3ae can be re-proposed as **never falls through**,
 since the word is never 3.
 
-0x228 and 0x1388 are feasible: held (private); see coordinator. No tracked case may exercise them.
+Two further sites: held (private); see coordinator. No tracked case may exercise them.
 
-_Redacted for the public tree, on coordinator instruction: the mechanism behind the 0 value, its
-trigger conditions, a workload to reach the held arms, and a related retail write, which are held
-privately._
+_Part of this review is redacted for the public tree, on coordinator instruction: held (private);
+see coordinator._

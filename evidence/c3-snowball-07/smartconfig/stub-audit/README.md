@@ -60,10 +60,9 @@ object.
   tabled stub (`w49_stub_callers.json`, from the archive's relocations) with a result outside its
   table is labelled beyond domain. The label names the callee and the value. Such a case still runs
   and is compared, but its outcomes do not count.
-- **Band-mode label.** For `TOUCH_Deal_with` and `sc_recv_completed`, a case whose band word (read
-  through its own `g_wifi_nvs` pointer) is not 1 is labelled. A word outside {0, 1} is beyond
-  domain. A word of 0 is in domain but reaches held arms, so it is labelled "held (private); see
-  coordinator", and no tracked case counts toward those arms. Searched-pool diffs and one hand case
+- **Band-mode label.** For two bodies, a case whose band word (read through its own `g_wifi_nvs`
+  pointer) is not 1 is labelled, and its outcomes do not count (held (private); see coordinator,
+  or beyond domain). Searched-pool diffs and one hand case
   had overwritten the fixture's 1, with 3 or 0xffffff97: 7 cases, found by the spot check; none has 0.
   The pools stay byte-identical; only their grading changes.
 - **In-domain twins.** Each labelled case also yields an in-domain twin: every out-of-table result is
@@ -82,8 +81,8 @@ object.
 - **Band mode.** `g_wifi_nvs->+1480` is set to 1 for `TOUCH_Deal_with` and `sc_recv_completed`,
   the only libsmartconfig bodies that read a `g_wifi_nvs` field (6 references, all to +1480).
   Review 29 (`infeasible-review-29/`) found the word is in {0, 1} on the C3, not "exactly 1" as
-  proof revision 1 had it (see coordinator for the 0 path). 1 is an in-domain value, so the fixture
-  is right; the arms only 0 reaches (`sc_recv_completed` 0x228, `TOUCH_Deal_with` 0x1388) are held.
+  proof revision 1 had it. 1 is an in-domain value, so the fixture
+  is right.
   - For the cross-wave audit: the fixture's NVS object (arena+0x1600) is 0x400 bytes, while the real
     struct is 0x5cc. So the band word, at arena+0x1bc8, lies outside the fixture's object, in memory
     other fixtures use. `sc_get_ssid_passwd`'s config buffer covers it, which is why the word is
@@ -91,7 +90,7 @@ object.
   - A read/write watch over every case of both bodies showed no access to +0x1bc4..+0x1bcf other
     than the band loads (`TOUCH_Deal_with` 0x10da and 0x1382, `sc_recv_completed` 0x220).
   - The pipeline heap skips the word (`sc_pipeline.BAND_OFF`), and `pristine()` sets it to 1.
-- **Held base cases.** `sc_get_ssid_passwd` base cases 24 and 25 are held out of grading:
+- **Held base cases.** 2 base cases of one body are held out of grading:
   held (private); see coordinator. They stay in the base list, because searched cases diff against
   base indexes; `case_search` skips them without counting them.
 - **Pipeline:**

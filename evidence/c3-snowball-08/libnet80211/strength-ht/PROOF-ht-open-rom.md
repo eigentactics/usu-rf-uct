@@ -150,9 +150,8 @@ In every in-domain execution, each body is entered with the tested parameter non
 
 ## Not claimed (recorded in README.md)
 
-- `ampdu_dispatch` 0x0: held (private); see coordinator. The body stays `partial` anyway because of
-  0x6, a heap-field re-read.
-- One more body (2 sites): held (private); see coordinator.
+- Three further sites: held (private); see coordinator.
+- `ampdu_dispatch` 0x6: a heap-field re-read; the body stays `partial`.
 - `ieee80211_ampdu_reorder` 0x1c: `a1` is the entry `a1` of `sta_input` and `hostap_input`, which the
   rx path reaches through `net80211_funcs` slots 88 and 132 from ROM and libpp. Open-caller.
 - `ieee80211_ampdu_start_age_timer` 0x18 tests the global byte `g_ic`+584, not an argument. Its

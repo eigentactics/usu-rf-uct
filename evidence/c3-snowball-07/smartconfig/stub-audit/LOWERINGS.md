@@ -16,7 +16,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 | Body | Before → after | Sites no longer two-way in domain | Why |
 |---|---|---|---|
 | `KISS_Deal_with_ht20` | 50/84 → 45/84 | 0x54e 0x568 0x57e 0x59c 0x5ea 0x666 0x6c6 0x708 0x712 0x79a 0x802 | reached before only through the constant `esp_crc8` stub; it gains 0x6c 0x286 0x2da 0x2f2 0x484 0x49c |
-| `TOUCH_Find_sync_ht20` | 53/77 → 52/77 | 0x1a2 | the stored chain that reached it is not kept: held (private); see coordinator |
+| one more body | 1 site | 1 site | held (private); see coordinator |
 | `sc_cmp_bssid_crc` | 18/29 → 16/29 | 0x194 0x1ec | `chm_get_band_from_chan` returns 1 (proofs/PROOF-band-mode.md, for review) |
 
 ## Raised branch_coverage (ledger_sync; coordinator exception requested)

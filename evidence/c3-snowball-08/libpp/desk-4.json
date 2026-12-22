@@ -141,8 +141,7 @@
     "libpp.a(wdev.o) .wifi0iram.7"
    ],
    "proposal": "P-MACSLEEP",
-   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. Some arms are held (private); see coordinator.",
-   "held_for_strength": "held (private); see coordinator"
+   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. Only reach is proposed."
   },
   "hal_ba_session_store": {
    "member": "hal_ampdu.o",
@@ -151,8 +150,7 @@
     "libpp.a(wdev.o) .wifi0iram.8"
    ],
    "proposal": "P-MACSLEEP",
-   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. Some arms are held (private); see coordinator.",
-   "held_for_strength": "held (private); see coordinator"
+   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. Only reach is proposed."
   },
   "hal_beacon_ie_crc_get": {
    "member": "hal_mac.o",
@@ -499,9 +497,8 @@
     "libpp.a(trc.o) .text.rcUpdatePhyMode"
    ],
    "proposal": "P-TRC-PHYMODE",
-   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are held (private); see coordinator (no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
-   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
-   "held_for_strength": "held (private) for two of the callers; see coordinator"
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route. Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)"
   },
   "rc11GRate2SchedIdx": {
    "member": "trc.o",
@@ -510,9 +507,8 @@
     "libpp.a(trc.o) .text.rcUpdatePhyMode"
    ],
    "proposal": "P-TRC-PHYMODE",
-   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are held (private); see coordinator (no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
-   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
-   "held_for_strength": "held (private) for two of the callers; see coordinator"
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route. Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)"
   },
   "rcGet11BHighestRateIdx": {
    "member": "trc.o",
@@ -551,9 +547,8 @@
     "libpp.a(trc.o) .text.rcUpdatePhyMode"
    ],
    "proposal": "P-TRC-PHYMODE",
-   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are held (private); see coordinator (no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
-   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
-   "held_for_strength": "held (private) for two of the callers; see coordinator"
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route. Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)"
   },
   "rcSetBarRate": {
    "member": "trc.o",

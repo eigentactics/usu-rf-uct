@@ -53,9 +53,9 @@ Archive sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290
   wifi_set_protocol_process and wifi_station_set_config_local_2.constprop.0.
 - **wifi_get_sta_list_process** stays partial, with a new `strength_hold`. 0xee is approved, but
   three counted arms are reached only by cases not shown in domain (DOMAIN-NOTES.md).
-- **wifi_send_mgmt_frame and wifi_softap_set_config** stay partial. Their remaining sites are held
-  or open.
-- sta_input stays partial (0x5c is held).
+- **wifi_send_mgmt_frame and wifi_softap_set_config** stay partial. Their remaining sites are
+  not covered here.
+- sta_input stays partial (one site is not covered here).
 - After review 58: ieee80211_ioctl_process and ieee80211_set_gtk partial → strong (their only
   one-way sites, 0xc and 0x6).
 

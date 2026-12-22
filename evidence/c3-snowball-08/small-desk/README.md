@@ -41,9 +41,6 @@ no referrer outside the ones the recorded dispositions already account for:
   - `sc_recv_completed` at +0x8a, which is `whole`.
 - A reach receipt would need a trace probe on `.part.0` during a snowball-06-style ESP-Touch v2
   provisioning round. That would be a board proposal.
-- The body is ESP-Touch v2 decoding, so it falls inside the scope of the private ESP-Touch leads.
-  The ruling "2026-12-21 ruling: reach-only receipts in private-lead areas" allows a reach-only
-  receipt from ordinary ESP-Touch v2 provisioning, but case and proof work on it stays held.
 - **Rig-gap (coordinator, 2026-12-21).** Ordinary provisioning needs a real phone running ESP-Touch v2.
   The snowball-06 method injects frames, which the current board rules do not allow, and the board
   bench has no AR9271 attached. The disposition is recorded in
