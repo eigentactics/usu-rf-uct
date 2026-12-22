@@ -50,4 +50,8 @@ libpp.a hal_mac_set_csi USE 8 lw a5,24(a5)
 #  - ic_set_interrupt_handler 58 / esf_buf_setup 1d2: callee-saved register restores;
 #  - wdev_data_init 6c 'sw a5,0(a4)': stores the ADDRESS into the ROM cell g_wifi_menuconfig_ptr (a4 = HI20/LO12_S
 #    g_wifi_menuconfig_ptr); no write to the object.
+#  - ic_init 70 'lbu a5,72(a5)' and esp_now_init c8 'lbu a5,97(a5)' address the object with an addend
+#    (HI20/LO12_I g_wifi_menuconfig+0x48 / +0x61; not listed by mcuse.py, which follows the plain symbol): loads.
+#  - No R_RISCV_LO12_S (direct store) relocation names g_wifi_menuconfig in any pinned archive; the only
+#    LO12_S near it names g_wifi_menuconfig_ptr (wdev_data_init 6c).
 # Result: no store to g_wifi_menuconfig and no call argument derived from it outside libnet80211.
