@@ -4,7 +4,18 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mt_get_key_idx.constprop.0 0x3a -> 0x3e, v2: all 25 key indices masked through a mask-bit leak
 
-Status: **for review**. Author: keyidx-construct (Claude), 2026-12-22. This replaces the rejected
+Status: **approved** by review 70's re-review (`../REVIEW-70.md`, "Re-review: item 4 v2"), with its three
+text notes folded in. Author: keyidx-construct (Claude), 2026-12-22.
+
+**Timing reliance (2026-12-22 keyidx ruling).** The construction relies on timing that is possible but
+not typical:
+- one interrupt taken with mepc in {0x18, 0x1a} of `ieee80211_mt_key_set_mask`;
+- no tick time-slice in the few instructions between H being selected (step 7) and its disinherit.
+
+The coordinator's 2026-12-22 (keyidx) ruling says that the existence of such a schedule suffices for
+in-domain reachability.
+
+This replaces the rejected
 `CONSTRUCTION-mt_get_key_idx-0x3a.md` (review 70 item 4: its lost-increment schedule reaches at most 23
 adds with the default encrypt limit 7). It writes out review 70's route (c), the mask-bit leak. Route (a)
 is discussed at the end and is not claimed. Checker: `keyidx_leak_sim.py` (this directory).
@@ -85,6 +96,10 @@ R7. **No application callback points on the path.** The success paths of `esp_no
 - `wpa_crypto_funcs+16`, ESP-IDF's own `aes_128_encrypt`;
 - `ic_set_key` and `ic_del_key`. These reach `wDev_Insert_KeyEntry` / `wDev_remove_KeyEntry` and
   `hal_crypto_*`, which do register writes, memcpy and `hal_crypto_enable`.
+- `hal_crypto_set_key_entry`, when the key pointer is not word-aligned (0x24..0x52). It allocates a
+  word-aligned copy through adapter +360, memsets and copies into it, and continues. If the allocation
+  fails, it logs and continues. This does not block, and the execution chosen here has no allocation
+  failure.
 
 `ieee80211_regdomain_check_channel` is skipped for channel 0. Every log call (+332/+340) sits on an
 error branch. None of these callees blocks, takes the ESP-NOW lock, or touches `g_mt` or the mask
@@ -169,16 +184,22 @@ answer 0, 1, 0, 1, …
   H's failed give is defined behaviour (R4). There is no deinit, no call before init and no app race
   on argument memory.
 - **Interfaces.** Every `ifidx` is 0 or 1. The construction does not use any other `ifidx`.
-- **Other writers of the mask words.**
-  - By name, the writers are `set_mask` and `clear_mask`. Their only callers are `mt_set_lmk` and
-    `mt_clear_lmk` (R1).
-  - I scanned the six C3 Wi-Fi archives (net80211, espnow, mesh, pp, core, wapi) for stores at
-    displacement 456..463. The one hit with a `g_ic` base is `ieee80211_action_vendor_spec_attach`
-    (called by `ieee80211_ifattach`, at init), which zeroes both words. The other hits are stack
-    slots or other structures.
-  - This scan is supporting evidence only. It is not anchor- or points-to-complete. The claim needs
-    only that the schedule's execution runs no other writer: it makes no Wi-Fi call besides
-    `esp_now_add_peer` and `esp_now_del_peer`, and the execution chosen has no ESP-NOW traffic.
+- **Other writers of the mask words.** By name, the writers are `set_mask` and `clear_mask`. Their only
+  callers are `mt_set_lmk` and `mt_clear_lmk` (R1). Re-review 70 ran three checks over net80211,
+  espnow, pp, core, mesh, wapi and smartconfig:
+  - **(i) Addend-resolved references** to g_ic+0x1c0..0x1df. The hits are +448 (a store), +452 (a
+    callback slot) and +464 (the ESP-NOW init flag). None falls in 456..463.
+  - **(ii) Functions that reference g_ic and also use the `addi …,112` index idiom.** Only the four
+    `ieee80211_mt_key_*` helpers.
+  - **(iii) Non-stack stores at displacement 456..463.** `ieee80211_action_vendor_spec_attach` (base
+    g_ic; called by `ieee80211_ifattach` at init, where it zeroes both words) and libpp `pm_*`
+    (bases g_pm / g_pm_cfg).
+
+  **Blind spot.** A displacement-only scan misses the indexed form the helpers themselves use (base
+  g_ic plus a computed (112+i)*4, displacement 8). The checks do not exclude a store through an
+  escaped `ic` pointer with a variable index. That is acceptable for an existence claim: the schedule
+  calls only `esp_now_add_peer` and `esp_now_del_peer`, and the execution chosen has no ESP-NOW traffic,
+  so any other writer would have to write the ESP-NOW key mask unprompted.
 
 ## Checker
 
