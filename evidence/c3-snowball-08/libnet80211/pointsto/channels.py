@@ -98,6 +98,23 @@ class Channels:
                 if m and 0x3fc80000 <= int(m[2], 16) < 0x3fce0000: s.ROMDATA.add(m[1])
         for f in k.funcs:
             s.FKEY.setdefault(k.canon(f.mem, f.name, 0), f)
+        # n80-proofs2 (ruling "n80-proofs2 contexts" (1)): dispatcher sites resolved to a census-complete
+        # handler set (dispatch/1 JSON), and (ruling "contexts 2" (d)) call sites that run only in one context
+        s.DISPATCH, s.DSTAT, s.GUARD, s.GSITE, s.GHIT = {}, {}, {}, collections.defaultdict(set), collections.defaultdict(set)
+        dp = getattr(k, 'dispatch', None)
+        if dp:
+            D = json.load(open(dp))
+            assert D.get('schema') == 'dispatch/1', 'dispatch schema'
+            byname = {f.name: f for f in k.funcs}
+            for e in D['sites']:
+                if 'table' in e: s.DISPATCH[e['site']] = ('table', e['table'], None)
+                else:
+                    miss = [n for n in e['handlers'] if n not in byname]
+                    assert not miss, ('--dispatch handlers not analysed', e['site'], miss)
+                    s.DISPATCH[e['site']] = ('census', None, [byname[n] for n in e['handlers']])
+        for g in getattr(k, 'ctx_guard', None) or []:
+            site, c = g.split('=', 1)
+            s.GUARD[site] = c if c in ('ext', 'esp_timer', 'isr') else ('task', c[5:]) if c.startswith('task:') else c
         # address formation the model does not follow
         for f in k.funcs:
             for ins in f.ins.values():
@@ -125,15 +142,53 @@ class Channels:
         return s.is_entry_name(f) or id(f) in s.UNFOLLOWED or id(f) in s.FESC or f.name in s.k.rom_names or f.name in s.k.extern_entry
     def resolve(s, f, val):
         """jalr/jr target atoms -> list of Fn, or k.INDIRECT if any atom is not a function or NULL"""
-        out = []
+        out, other = [], False
         for x in val:
             if isnull(x): continue
             g = s.fn_of(x)
-            if g is None: s.UNRES.add(id(f)); return s.k.INDIRECT
+            if g is None: other = True; continue
             out.append(g)
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        if site in s.DISPATCH and s.DSTAT.get(site, ('',))[0] != 'void':
+            r = s.dispatch(site, out, other)
+            if r is not None: return r
+        if other: s.UNRES.add(id(f)); return s.k.INDIRECT
         return out
+    def dispatch(s, site, out, other):
+        """n80-proofs2: a census-listed dispatcher. Its targets are the census set when the value also holds
+        non-function atoms (X), else the observed function atoms. In-run checks, which void the site for the rest
+        of the run (it then falls back to an unresolved call): every observed function is in the census; in table
+        mode the table global holds only function atoms and NULL (no X, nothing smeared into it)."""
+        mode, tab, cen = s.DISPATCH[site]
+        if mode == 'table':
+            key, base = s.k.canon(None, tab, 0)
+            if ':' not in key:
+                # a local symbol: its own -fdata-sections section (MEMBER:.data.SYM and similar)
+                ks = sorted({g for g in s.k.GM if g.split(':', 1)[-1] in ('.data.' + tab, '.sdata.' + tab, '.bss.' + tab, '.sbss.' + tab)})
+                if len(ks) != 1: s.DSTAT[site] = ('void', 'table %s not found as one section (%s)' % (tab, ks)); return None
+                key, base = ks[0], 0
+            if base != 0: s.DSTAT[site] = ('void', 'table %s does not start its section' % tab); return None
+            s.k.dep(('GM', key))
+            atoms = set().union(*s.k.GM[key].values()) if s.k.GM[key] else set()
+            atoms |= set(s.k.SMEAR.get(('G', key), ()))
+            bad = [x for x in atoms if not isnull(x) and s.fn_of(x) is None]
+            if bad:
+                s.DSTAT[site] = ('void', 'table %s holds %s' % (tab, sorted(map(str, bad))[:3])); return None
+            cen = sorted({s.fn_of(x) for x in atoms if s.fn_of(x) is not None}, key=lambda g: g.name)
+        extra = [g.name for g in out if g not in cen]
+        if extra:
+            s.DSTAT[site] = ('void', 'observed outside the census: %s' % sorted(extra)[:5]); return None
+        res = list(cen) if other else out
+        old = s.DSTAT.get(site)
+        s.DSTAT[site] = ('applied', '%d handlers%s' % (len(res), ', X replaced by the census' if other else ''))
+        return res
     def edge(s, f, targets):
-        for g in targets: s.EDGES[id(f)].add(id(g))
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        for g in targets:
+            s.EDGES[id(f)].add(id(g))
+            # n80-proofs2 guard model: an edge counts as guarded only while every site creating it is guarded
+            s.GSITE[(id(f), id(g))].add(s.GUARD.get(site))
+            if site in s.GUARD: s.GHIT[site].add(g.name)
     def unresolved_call(s, args):
         # the arguments themselves escape through ptsto.py's `indirect-ext` (pt-arity); here only the
         # function atoms among them become leaky (an outside callee may keep and call them)
@@ -383,7 +438,13 @@ class Channels:
         while work:
             i = work.pop()
             for j in s.EDGES.get(i, ()):
-                for c in list(ctx[i]): add(j, c, byid[i].name)
+                gs = s.GSITE.get((i, j), {None})
+                for c in list(ctx[i]):
+                    if None in gs: add(j, c, byid[i].name)
+                    # a guarded site runs only in its context: reached when the caller can run there
+                    # (in it, or 'ext', any task); other contexts do not pass
+                    for gc in gs - {None}:
+                        if c == gc or c == 'ext': add(j, gc, byid[i].name)
         out = {}
         for f in funcs:
             cs = sorted((c if isinstance(c, str) else 'task:' + c[1]) for c in ctx[id(f)])
@@ -392,6 +453,11 @@ class Channels:
 
     def report(s, funcs, entry_ext, taken, path=None):
         lines = []
+        for site, (st, why) in sorted(s.DSTAT.items()): lines.append('DISPATCH\t%s\t%s\t%s' % (site, st, why))
+        for site in sorted(set(s.DISPATCH) - set(s.DSTAT)): lines.append('DISPATCH\t%s\tnot reached' % site)
+        for site, c in sorted(s.GUARD.items()):
+            hit = sorted(s.GHIT.get(site, ()))
+            lines.append('GUARD\t%s\t%s\t%s' % (site, c if isinstance(c, str) else 'task:' + c[1], '|'.join(hit) if hit else '(no call recorded at this site)'))
         for (kind, site), callees in sorted(s.DELIV.items()):
             lines.append('DELIVER\t%s\t%s\t%s' % (kind, site, '|'.join(sorted(callees))))
         for q in sorted(set(s.SENDS) | set(s.RECVS) | set(s.QSIZE)):

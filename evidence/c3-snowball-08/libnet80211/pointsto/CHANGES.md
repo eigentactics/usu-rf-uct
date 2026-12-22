@@ -540,3 +540,45 @@ The command line and output format are unchanged. Model changes:
   with its contexts recomputed as if no function were leaky (only the entry list is `ext`), plus a
   count line. Diagnostic only: it sizes what removing leaky escapes could settle. Results and
   contexts are unchanged; controls-chan passes.
+
+## n80-proofs2: dispatcher census, ppTask guard, C3 ROM-overridden entries (rulings "n80-proofs2 contexts", "contexts 2")
+
+- **`--dispatch FILE`** (dispatch/1 JSON, with `--channels`). For each listed call site `FN+0xADDR` (the
+  `jalr`), the indirect call resolves to a census-complete handler set instead of becoming an unresolved
+  call. When the target value also holds non-function atoms (X), the targets are the whole census;
+  otherwise they are the observed function atoms. Two modes:
+  - `"handlers"`: an explicit census (every name must be an analysed function);
+  - `"table": SYM`: every function atom of the global table SYM (its own section; initial relocations
+    and stores).
+  Each handler then runs in the dispatcher's contexts (a resolved edge). In-run checks void the site
+  for the rest of the run, after which it is an ordinary unresolved call:
+  - any observed function outside the census;
+  - in table mode, any non-function, non-NULL atom in the table, smeared stores included.
+  A `DISPATCH` line reports each site as applied or void (with the reason) or not reached.
+- **`--ctx-guard FN+0xADDR=CTX`.** A call site that runs only in context CTX (ruling (d): the inline
+  `ieee80211_ioctl` → `ieee80211_ioctl_process` call at +0x1d4, taken only when
+  `current_task_is_wifi_task()` is true). The edge passes only CTX, and only from callers that can
+  run in CTX (CTX itself, or `ext`, which is any task). An edge that also has an unguarded site
+  passes everything. `GUARD` lines name the callees seen at each site.
+- **Relation to pt-stack's `--cb-tables`.** `--cb-tables` needs `--fnptr`, which `--channels` refuses
+  (controls-chan). It models outside tables whose slots hold outside functions. `--dispatch` keeps
+  the same contract (a census file with provenance, checked during the run, void on a
+  contradiction) for analysed handlers under `--channels`. The two do not overlap; nothing in
+  ptsto's `--cb-tables` path changed.
+- **`entries.py --rom-overridden tools/rom-override/bodies.json`** (ruling (c)). A C3 ROM-script name
+  makes the flash body an entry only when bodies.json lists it with a non-empty `table_init`, i.e.
+  ROM reaches it through a table the flash code fills. Otherwise the name binds the ROM copy, and
+  the name is dropped with that reason. Ruling (b): the 18 names that only `coexist_debug.c` /
+  `esp_coexist_debug.h` mention (CONFIG_ESP_COEX_GPIO_DEBUG, default n) are reviewed `--exclude`s;
+  `ppTask`'s exclusion now cites the same Kconfig.
+- **Controls.**
+  - `controls-dispatch/run.sh`:
+    - without options, h1, t1, t2 and g_callee are `ext`;
+    - with the census and table sites, both apply, ESC is empty, and the handlers run only on the
+      receiving task;
+    - an entry that stores X into the table voids that site;
+    - a census missing an observed handler voids its site;
+    - the guard keeps g_callee task-only while the unguarded ng_callee stays `ext`;
+    - a mutant whose guard passes every context is caught.
+  - `controls-entries` gains the ROM-overridden cases (one name with `table_init`, one without).
+  - All earlier controls pass: chan, conv, entries, stack.

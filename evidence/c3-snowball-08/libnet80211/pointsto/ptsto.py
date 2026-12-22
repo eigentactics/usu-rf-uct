@@ -389,6 +389,8 @@ def main():
     ap.add_argument('--entry-list', default=None, help='pt-channels: entries.py output; only these names (not every GLOBAL) are external entries')
     ap.add_argument('--rom-data-ld', action='append', default=[], help='pt-channels: ROM linker scripts; their DRAM names are ROM data read only through analysed flash twins')
     ap.add_argument('--slots-out', default=None, help='pt-channels (with --channels): function-pointer slot table (what each global or heap field holding a function address can hold), as JSON')
+    ap.add_argument('--dispatch', default=None, help='n80-proofs2, with --channels: dispatch/1 JSON, dispatcher call sites resolved to a census-complete handler set (in-run checks; DISPATCH lines)')
+    ap.add_argument('--ctx-guard', action='append', default=[], help="n80-proofs2, with --channels: FN+0xADDR=CTX, a call site that runs only in context CTX (e.g. task:ppTask); GUARD lines")
     ap.add_argument('--contexts-out', default=None, help='pt-channels (with --channels): execution contexts per function, as JSON')
     ap.add_argument('--ext-table', default=None, help='ext_table.json: arity, retain, write and return model of every named external (pt-arity); replaces the built-in COPY/ZERO/NOESC/CHARW sets')
     ap.add_argument('--indirect-ext', choices=('escape', 'ignore'), default='escape',
@@ -1883,7 +1885,8 @@ def main():
             entry_names=ENTRY, retkind=RETKIND, rom_names=rom_names, extern_entry=set(A.extern_entry), INDIRECT=INDIRECT, bump=bump, dep=dep,
             DIRTY=DIRTY, changed=changed, PARAM=PARAM, PARAM_IND=PARAM_IND, join=join, esc_add=esc_add, ESC=ESC, unk=unk,
             loadfield=loadfield, record_write=record_write, fm_keys=fm_keys, setFM=setFM, setGM=setGM, smear=smear,
-            base_of=base_of, STRIDE=STRIDE, CURLOC=CURLOC, objs=A.objs, OBJDUMP=OBJDUMP, rom_data_ld=A.rom_data_ld, GM=GM, FM=FM, SMEAR=SMEAR))
+            base_of=base_of, STRIDE=STRIDE, CURLOC=CURLOC, objs=A.objs, OBJDUMP=OBJDUMP, rom_data_ld=A.rom_data_ld, GM=GM, FM=FM, SMEAR=SMEAR,
+            dispatch=A.dispatch, ctx_guard=A.ctx_guard))
         for p in A.objs: CHN.seed_data(p, setGM, gatom)
     if A.fnptr:
         # pt-types --fnptr: initial contents. Every R_RISCV_32 data relocation is a pointer the word holds

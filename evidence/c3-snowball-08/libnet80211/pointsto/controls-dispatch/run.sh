@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Dispatch (--dispatch) and guard (--ctx-guard) controls (n80-proofs2). See d.S and dbad.S.
+#  without either option: h1 is leaky (the message escapes into the unresolved table call), so ext;
+#    g_callee is ext (called from the entry c_g); t1/t2 are ext.
+#  --dispatch dispatch.json: both sites applied, ESC empty; h1, h2, t1, t2 run only on task_main.
+#  with dbad.S (an entry stores X into g_tab+4): the table site is void and t1/t2 are ext again.
+#  dispatch-short.json (census lacks h1, which the run observes): the site is void.
+#  --ctx-guard c_g+0x12=task:task_main: g_callee only task:task_main; ng_callee (unguarded) stays ext.
+# Needs riscv32-esp-elf binutils on PATH.
+set -uo pipefail
+cd "$(dirname "$0")"
+D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
+for s in d dbad; do riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/$s.o" $s.S || exit 1; done
+PT=${PT:-..}
+run() { python3 "$PT/ptsto.py" --osi-arity osi.json --entry-list entries.txt --alloc msg=372:24 --channels --contexts-out "$D/c.json" "$@" 2>/dev/null; }
+ctx() { python3 -c "import json; c=json.load(open('$D/c.json'))['contexts']; print(' '.join('%s=%s' % (n, ','.join(c.get(n, []))) for n in '$1'.split()))"; }
+fail=0
+check() { if [[ $2 == "$3" ]]; then echo "ok   $1: [$2]"; else echo "FAIL $1: got [$2] want [$3]"; fail=1; fi; }
+run "$D/d.o" >/dev/null
+check 'plain' "$(ctx 'h1 t1 g_callee ng_callee')" 'h1=ext t1=ext g_callee=ext ng_callee=ext'
+out=$(run --dispatch dispatch.json "$D/d.o")
+check 'dispatch status' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'd_msg+0x2=applied d_tab+0x12=applied'
+check 'dispatch ESC' "$(sed -n 's/^## ESC (tracked atoms that reached untracked memory): //p' <<<"$out")" '[]'
+check 'dispatch contexts' "$(ctx 'h1 h2 t1 t2')" 'h1=task:task_main h2=task:task_main t1=task:task_main t2=task:task_main'
+out=$(run --dispatch dispatch.json "$D/d.o" "$D/dbad.o")
+check 'table void' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'd_msg+0x2=applied d_tab+0x12=void'
+check 'table void contexts' "$(ctx 't1 t2')" 't1=ext,task:task_main t2=ext,task:task_main'
+out=$(run --dispatch dispatch-short.json "$D/d.o")
+check 'census void' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'd_msg+0x2=void'
+out=$(run --ctx-guard c_g+0x12=task:task_main "$D/d.o")
+check 'guard' "$(awk -F'\t' '/^GUARD/{print $2"="$4}' <<<"$out" | xargs)" 'c_g+0x12=g_callee'
+check 'guard contexts' "$(ctx 'g_callee ng_callee')" 'g_callee=task:task_main ng_callee=ext'
+# mutant: a guard model that lets every context through must fail the guard check
+mkdir -p "$D/m"; cp ../ptsto.py ../channels.py "$D/m/"
+sed -i 's/                        if c == gc or c == .ext.: add(j, gc, byid\[i\].name)/                        add(j, c, byid[i].name)/' "$D/m/channels.py"
+if cmp -s ../channels.py "$D/m/channels.py"; then echo "FAIL mutant: sed did not apply"; fail=1
+else PT="$D/m" run --ctx-guard c_g+0x12=task:task_main "$D/d.o" >/dev/null
+     got=$(ctx 'g_callee'); [[ $got == 'g_callee=task:task_main' ]] && { echo "FAIL mutant not caught: [$got]"; fail=1; } || echo "ok   mutant (guard passes every context) caught: [$got]"; fi
+exit $fail
