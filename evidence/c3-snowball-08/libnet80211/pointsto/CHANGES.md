@@ -178,6 +178,8 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   argument registers (ptsto and stackuse.py); each run reports every entry as used or unused. C3 files:
   `stack/ind_arity.json` (`coex_schm_change_phase+0x126`, 1) and `cb_tables.json`'s two coex-scheme holders
   (NULL in the default configuration).
+- Step 17 (data): `ind_arity.json` covers the libpp rate-control calls through `+116` (one argument);
+  `cb_tables.json` declares `wpa_funcs` slot 28 (`hostap_init`, untracked result).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
