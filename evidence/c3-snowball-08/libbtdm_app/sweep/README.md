@@ -125,7 +125,7 @@ Of the 66 case-debt sites, 22 need no fixture hook for a coupled callee: 2 uncou
 15 real call sites' arguments or global values no twin used, and 5 HCI parameter bytes. Each was
 taken through the hand-fixture generator (`oracle/rv32/btdm_app_fixtures/<body>.py`, replayed after the
 generic and searched cases, so no stored case moves) and the 8 affected bodies were regraded at
-`a3c9e7fd` and again at `3b58d3ca` after a fixture wording change (8/8 accepted, identical arms). Witnesses were checked per arm from `--case-edges`: an arm counts only if a
+`a3c9e7fd`, again at `3b58d3ca` after a fixture wording change and at `3db969f8` after dropping `r_lld_adv_ext_pkt_prepare`'s stale `verify.py` exemption (0xe0, 0xf8; both two-way now) (8/8 accepted each time, identical arms; the receipts are the last run's). Witnesses were checked per arm from `--case-edges`: an arm counts only if a
 case no screen labels reaches it, which is also what the receipt's branch figure counts.
 
 | Body | Sites closed (case debt) | How | Branch coverage | Strength |
@@ -170,7 +170,7 @@ README recount: libbtdm_app 839 strong, 360 partial.
 
     # bt-cases regrade (build host, the btdm_cases pools and generated tables as above)
     python3 -B tools/regress.py --keys K8 -j 8 --case-edges CE --receipts RC --report R.json
-    python3 -B tools/grade_reproduce.py R.json --raw-receipts RC --commit 3b58d3ca4c5c20ac60127dffe5beee04aef1d504 --out S.json --write
+    python3 -B tools/grade_reproduce.py R.json --raw-receipts RC --commit 3db969f82bea2afc217b2a9c122817425dc429e6 --out S.json --write
     python3 -B tools/ledger_sync.py R.json --apply --without-evidence
 
 ## Files
