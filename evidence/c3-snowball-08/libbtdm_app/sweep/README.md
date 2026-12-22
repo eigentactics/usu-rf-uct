@@ -144,13 +144,15 @@ The same regrade also made 17 analysis-debt sites two-way through screen-unlabel
 1/4 → 3/4. In the census those 27 sites are class `closed: case` and keep their old class in `class_before`.
 
 Not closed (12 of the 22):
-- **Path-infeasible, a proof rather than a case (6).** The builder evaluates the tested register alone
+- **Path-infeasible, a proof rather than a case (7).** The builder evaluates the tested register alone
   over the screens' value sets; on the paths that reach these sites the value is fixed otherwise, so no
   in-domain case can take the arm. `r_hci_evt_mask_set` 0x16 and 0x3e (callers pass 2, 3 or 4; 3 leaves
   before 0x16), `r_llc_llcp_state_set` 0x2c and 0x72 (state 3 only with selector 2; selectors 0..2),
   `f_hci_le_set_per_adv_param_cmd_handler` 0x8c (a second test of the handle byte that the first test
   already bounded, nothing storing to the command buffer between) and `f_hci_le_set_ext_adv_data_cmd_handler`
-  0x260 (the legacy length check earlier on the path; the body's fixture notes this). New census class
+  0x260 (the legacy length check earlier on the path; the body's fixture notes this) and
+  `r_sch_plan_offset_req` 0x12c (its other arm needs a mode above 1, mode 1 branching away first; every
+  real call site passes mode 0 or 1; the cases that reach it pass mode 2 or 5). New census class
   `path-infeasible (needs proof)`; each needs a PROOF-*.md for independent review.
 - **A coupled callee on the path (5).** The tested value is screened, but every path to the arm calls a
   coupled callee whose labelled fill the witness cases used: `btdm_controller_init` 0x638
@@ -159,11 +161,9 @@ Not closed (12 of the 22):
   r_ip_funcs_p[1316/4] to clear the enable byte; the 0x44 arm is now witnessed) and `r_rwip_sleep` 0x86
   (behind the sleep-mode configuration byte, whose in-domain values were not settled here). These join
   the coupled-callee case debt.
-- **`r_sch_plan_offset_req` 0x12c (1).** Its 0x136 arm is reached only by mode-2 and mode-5 cases; every
-  real call site passes mode 0 or 1. Not attempted further.
 
 The census table above is the base-commit census; after bt-cases the classes read: closed by case 27,
-approved 32, case debt 50, path-infeasible 6, constant-args F 7, guarded-args 1, domain-excluded 51,
+approved 32, case debt 49, path-infeasible 7, constant-args F 7, guarded-args 1, domain-excluded 51,
 analysis debt 774 (`counts` in [census.json](census.json)). `build_census.py` does not yet know the
 `closed: case` overlay or the path-infeasible class: a regeneration must carry them over.
 README recount: libbtdm_app 839 strong, 360 partial.

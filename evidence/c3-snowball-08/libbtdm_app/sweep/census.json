@@ -31,8 +31,8 @@
    "bodies": 24
   },
   "case debt": {
-   "sites": 50,
-   "bodies": 44
+   "sites": 49,
+   "bodies": 43
   },
   "closed: case": {
    "sites": 27,
@@ -51,8 +51,8 @@
    "bodies": 1
   },
   "path-infeasible (needs proof)": {
-   "sites": 6,
-   "bodies": 4
+   "sites": 7,
+   "bodies": 5
   }
  },
  "total_sites": 948,
@@ -11333,11 +11333,12 @@
      "outcomes_reached": [
       "0x12e"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "path-infeasible (needs proof)",
+     "note": "the missing arm needs a mode above 1 (mode 1 branches away before the site); every real call site passes mode 0 or 1 (bt-cases 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x5, a1 = 0x8000, a2 = 0x42d801, a3 = 0x402c80: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x144": {
      "regress_class": "b",
@@ -12301,7 +12302,7 @@
   }
  },
  "bt_cases": {
-  "note": "2026-12-22 bt-cases: in-domain hand cases for the case-debt sites that need no coupled-callee hook; regrade at a3c9e7fd and 3b58d3ca (8 bodies, 8 accepted). Sites closed by case keep class_before; six case-debt sites were path-infeasible (class above). See README.",
+  "note": "2026-12-22 bt-cases: in-domain hand cases for the case-debt sites that need no coupled-callee hook; regrade at a3c9e7fd and 3b58d3ca (8 bodies, 8 accepted). Sites closed by case keep class_before; seven case-debt sites were path-infeasible (class above). See README.",
   "commit": "3b58d3ca4c5c20ac60127dffe5beee04aef1d504"
  }
 }
