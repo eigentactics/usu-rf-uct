@@ -52,10 +52,18 @@ option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's ch
 # or SAE as the SoftAP offers, LR protocol bit on) that sends a frame every 200 ms to C3_PEER_RELAY_MAC (the rig
 # card, also a station of that SoftAP) and rejoins whenever it is dropped.
 option(C3_PEER_STA_RELAY "Station on the board's SoftAP, relaying to C3_PEER_RELAY_MAC (scenario z5)" OFF)
+# Scenario z8 (n80-triage Q2): with C3_PEER_STA_RELAY, the lead station also sends every fifth frame to the broadcast
+# address, sends 10 ESP-NOW frames to C3_PEER_TARGET_AP_MAC (the board's SoftAP) 5 s after its first join, runs
+# max-modem power save with listen interval 10, and 75 s after its first join resets once without deauthentication.
+option(C3_PEER_Q2_LEAD "Scenario z8 lead station (needs C3_PEER_STA_RELAY and C3_PEER_TARGET_AP_MAC)" OFF)
+set(C3_PEER_TARGET_AP_MAC "$ENV{C3_PEER_TARGET_AP_MAC}" CACHE STRING "The board's SoftAP MAC (scenario z8)")
 set(C3_PEER_RELAY_MAC "$ENV{C3_PEER_RELAY_MAC}" CACHE STRING "Unicast destination of the relayed frames (scenario z5)")
 if(C3_PEER_STA_RELAY AND (C3_PEER_ROUTER_SSID STREQUAL "" OR C3_PEER_ROUTER_PSK STREQUAL "" OR
                           NOT C3_PEER_RELAY_MAC MATCHES "^[0-9a-f][02468ace]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$"))
     message(FATAL_ERROR "C3_PEER_STA_RELAY needs C3_PEER_ROUTER_SSID/_PSK and a unicast lower-case C3_PEER_RELAY_MAC")
+endif()
+if(C3_PEER_Q2_LEAD AND (NOT C3_PEER_STA_RELAY OR NOT C3_PEER_TARGET_AP_MAC MATCHES "^[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$"))
+    message(FATAL_ERROR "C3_PEER_Q2_LEAD needs C3_PEER_STA_RELAY and a lower-case C3_PEER_TARGET_AP_MAC")
 endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_wifi_peer)
