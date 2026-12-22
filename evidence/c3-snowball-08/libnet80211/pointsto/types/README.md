@@ -13,13 +13,21 @@ Embargo handling: the BA/ADDBA/BAR state (F-08) and the TX pending list (private
 like every other heap or static structure, by allocation site or by symbol. This document and the
 controls say nothing about their contents, their writers or their bugs.
 
+## Verdict
+
+Step 2's types are in place: eb, its lldesc and TX descriptor, the static containers and every heap
+container are tracked, and the two recorded first escapes are no longer escapes. The lemmas still do not
+close: vap, node and every eb sub-object stay in ESC from the first pass, now through other root escapes
+(listed below by the lane that owns each kind). So every debt site that needs these lemmas stays analysis
+debt, no PROOF file is written, and no per-site A-SUB proof is written (none is needed while eb is in ESC).
+
 ## What step 2 asked for, and what blocked it
 
 DEBT-pointsto.md recorded the first escapes as vap at `ieee80211_recycle_cache_eb`+0x14 and node at
 `ieee80211_empty_txq`+0x42: stores into an eb, its lldesc and the net80211 TX cache queue through bases
 the model did not track. Making eb (`ebd`, `eb5`), its lldesc and TX descriptor (`--layout` sub-objects
 `lld`, `txd`) and the libpp/net80211 containers tracked turned out to need more than naming types, because
-the bases were untracked for four separate reasons, each fixed here behind an opt-in option
+the bases were untracked for five separate reasons, each fixed here behind an opt-in option
 (`../CHANGES.md`, "claude/pt-types"):
 
 | Why the base was X | Option | Effect |
@@ -49,7 +57,7 @@ entry points, escaped functions and the one closure ROM body whose address is in
 
 The pt-arity merge (6c666238) is in this branch; its `--ext-table` is used in every run below.
 
-Two shared-path fixes, not opt-in: every `--rom-elf` run of the merged tool crashed at the first indirect
+One shared-path fix, not opt-in: every `--rom-elf` run of the merged tool crashed at the first indirect
 `jr` in a ROM body (no `.jt`); ROM switch dispatches now follow the switch tables read from the ROM ELF,
 and other indirect `jr` are tail calls.
 
@@ -73,12 +81,19 @@ of each field (all at an unknown offset except the few named in DEBT-pointsto.md
 | ebd+64 (desc word 1) | 3,825 | 1,150 | 1,311 | 497 |
 | ebd+76 (desc word 4) | 3,824 | 1,149 | 1,307 | 493 |
 
+(The pt-types diag column was measured before `--copy-exact` was added; with it, ebd+4 is also 497.)
+
 "diag" is `--diag-no-cascade` (unsound, never evidence): loads from untracked memory do not return ESC, so
 what remains is the writers the root escapes alone cause. In every configuration ESC still holds vap, node
 and all four eb sub-objects after the first pass, so none of the lemmas can be stated; the types cut the
 candidate lists by roughly 60 to 70 % but do not close them.
 
-CONVERGED-PLACEHOLDER
+**Fixpoint: not reached in this lane's time.** Full runs (pt-types options, with and without
+`--diag-no-cascade`, and the baseline) were still in global pass 2 after 20 to 35 minutes each, at 16 to
+23 GB resident even with `PTSTO_JCACHE=30000` and `--merge-writes`; three were stopped to keep the shared
+build host's memory free for the sibling lanes. The one-pass counts above are therefore lower bounds, as
+in DEBT-pointsto.md. Since all tracked types are already in ESC after pass 1, further passes can only add
+writers; they cannot make a lemma provable.
 
 Root escape sites of vap after one pass (diag, pt-types; `PTSTO_DEBUG=escsites`), by reason, and the lane
 that owns each kind:
