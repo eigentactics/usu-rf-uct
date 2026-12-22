@@ -10,9 +10,10 @@ a body is its last record, with the files taken in (date, path) order. A body li
 `withdrawn` table loses that file's earlier disposition.
 
 Used by tools/test_readme_figures.py: under the coordinator's revised A-1222-full N ruling
-(2026-12-22), bodies whose terminal disposition is no-c3-caller keep their graded
+(2026-12-22, extended the same day to disabled-by-esp-idf), bodies whose terminal disposition
+puts them outside the default domain (no-c3-caller or disabled-by-esp-idf) keep their graded
 evidence_strength, but the README's C3 strength columns count only bodies with an in-domain
-caller and give the no-c3-caller bodies their own column.
+caller and give the others their own column.
 
     python3 -B tools/c3_dispositions.py [DISPOSITION]   (per-archive counts of ledger entries)
 """
@@ -24,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NO_CALLER = "no-c3-caller"
+NOT_DEFAULT = (NO_CALLER, "disabled-by-esp-idf")  # no caller in a default-configuration build
 
 
 def _records(data):
@@ -76,9 +78,14 @@ def terminal(key, entry, table):
     return recs[-1][0] if recs else None
 
 
-def no_caller_keys(ledger, table=None):
+def no_caller_keys(ledger, table=None, dispositions=(NO_CALLER,)):
     table = load() if table is None else table
-    return {k for k, e in ledger["entries"].items() if terminal(k, e, table) == NO_CALLER}
+    return {k for k, e in ledger["entries"].items() if terminal(k, e, table) in dispositions}
+
+
+def not_default_keys(ledger, table=None):
+    """Entries whose terminal disposition is no-c3-caller or disabled-by-esp-idf."""
+    return no_caller_keys(ledger, table, NOT_DEFAULT)
 
 
 def main(argv):
