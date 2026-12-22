@@ -7643,7 +7643,8 @@ def main():
         tools += [HERE / "btdm_stub_returns.json", HERE / "btdm_stub_callers.json", HERE / "btdm_stub_coupling.json",
                   HERE / "label_realize.py"]
         if btdm_app_fixtures.path(args.name):
-            tools += [btdm_app_fixtures.HERE / "__init__.py", btdm_app_fixtures.path(args.name)]
+            # the body's module and every sibling module it imports, transitively (ruling 2026-12-22)
+            tools += [btdm_app_fixtures.HERE / "__init__.py", *btdm_app_fixtures.paths(args.name)]
     if TARGETS[args.name][3] == "wave48":
         # libespnow (evidence/c3-snowball-02): the family's callback models and the searched
         # cases this body replays (espnow_cases/<name>.json, case_search.py).
