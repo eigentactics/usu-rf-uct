@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# lmk_census.py output (espnow-refresh; relocation census from review 69's tools/census.py)
+## symbols, sections and relocations (17 pinned archives; section-symbol and addend aware)
+SYM libespnow.a manatick.o mt_get_lmk STB_LOCAL STT_FUNC 12 0x0 114
+SYM libespnow.a manatick.o register_ieee80211_action_vendor_get_key_cb STB_GLOBAL STT_NOTYPE SHN_UNDEF 0x0 0
+SYM libespnow.a manatick.o unregister_ieee80211_action_vendor_get_key_cb STB_GLOBAL STT_NOTYPE SHN_UNDEF 0x0 0
+SEC libespnow.a manatick.o 11 .rodata.mt_get_lmk.str1.4 30
+SEC libespnow.a manatick.o 12 .text.mt_get_lmk 114
+SEC libespnow.a manatick.o 13 .rela.text.mt_get_lmk 336
+REL libespnow.a manatick.o .text.mt_get_lmk 0x26 26 '.LC3' in .rodata.mt_get_lmk.str1.4 + 0x0 addend 0 -> .rodata.mt_get_lmk.str1.4
+REL libespnow.a manatick.o .text.mt_get_lmk 0x30 27 '.LC3' in .rodata.mt_get_lmk.str1.4 + 0x0 addend 0 -> .rodata.mt_get_lmk.str1.4
+REL libespnow.a manatick.o .text.mt_get_lmk 0xa 44 '.L28' in .text.mt_get_lmk + 0x48 addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_get_lmk 0x14 44 '.L29' in .text.mt_get_lmk + 0x3c addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_get_lmk 0x1a 44 '.L29' in .text.mt_get_lmk + 0x3c addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_get_lmk 0x52 44 '.L32' in .text.mt_get_lmk + 0x58 addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_get_lmk 0x56 45 '.L29' in .text.mt_get_lmk + 0x3c addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_get_lmk 0x68 44 '.L31' in .text.mt_get_lmk + 0x6e addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_get_lmk 0x6c 45 '.L29' in .text.mt_get_lmk + 0x3c addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_get_lmk 0x70 45 '.L30' in .text.mt_get_lmk + 0x52 addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_init 0xa2 26 'mt_get_lmk' in .text.mt_get_lmk + 0x0 addend 0 -> .text.mt_get_lmk
+REL libespnow.a manatick.o .text.mt_init 0xa6 27 'mt_get_lmk' in .text.mt_get_lmk + 0x0 addend 0 -> .text.mt_get_lmk
+SYM libnet80211.a ieee80211_crypto_ccmp.o get_iav_key STB_GLOBAL STT_NOTYPE SHN_UNDEF 0x0 0
+SYM libnet80211.a ieee80211_hostap.o get_iav_key STB_GLOBAL STT_NOTYPE SHN_UNDEF 0x0 0
+SYM libnet80211.a ieee80211_action_vendor.o get_iav_key STB_GLOBAL STT_FUNC 4 0x0 18
+SYM libnet80211.a ieee80211_action_vendor.o register_ieee80211_action_vendor_get_key_cb STB_GLOBAL STT_FUNC 6 0x0 18
+SYM libnet80211.a ieee80211_action_vendor.o unregister_ieee80211_action_vendor_get_key_cb STB_GLOBAL STT_FUNC 8 0x0 10
+SEC libnet80211.a ieee80211_action_vendor.o 6 .text.register_ieee80211_action_vendor_get_key_cb 18
+SEC libnet80211.a ieee80211_action_vendor.o 7 .rela.text.register_ieee80211_action_vendor_get_key_cb 60
+SEC libnet80211.a ieee80211_action_vendor.o 8 .text.unregister_ieee80211_action_vendor_get_key_cb 10
+SEC libnet80211.a ieee80211_action_vendor.o 9 .rela.text.unregister_ieee80211_action_vendor_get_key_cb 48
+SEC libnet80211.a ieee80211_action_vendor.o 34 .bss.get_key_cb 4
+REL libnet80211.a ieee80211_action_vendor.o .text.get_iav_key 0x2 26 '.LANCHOR0' in .bss.get_key_cb + 0x0 addend 0 -> .bss.get_key_cb
+REL libnet80211.a ieee80211_action_vendor.o .text.get_iav_key 0x6 27 '.LANCHOR0' in .bss.get_key_cb + 0x0 addend 0 -> .bss.get_key_cb
+REL libnet80211.a ieee80211_action_vendor.o .text.register_ieee80211_action_vendor_get_key_cb 0x2 26 '.LANCHOR0' in .bss.get_key_cb + 0x0 addend 0 -> .bss.get_key_cb
+REL libnet80211.a ieee80211_action_vendor.o .text.register_ieee80211_action_vendor_get_key_cb 0x6 28 '.LANCHOR0' in .bss.get_key_cb + 0x0 addend 0 -> .bss.get_key_cb
+REL libnet80211.a ieee80211_action_vendor.o .text.register_ieee80211_action_vendor_get_key_cb 0x0 44 '.L10' in .text.register_ieee80211_action_vendor_get_key_cb + 0xe addend 0 -> .text.register_ieee80211_action_vendor_get_key_cb
+REL libnet80211.a ieee80211_action_vendor.o .text.unregister_ieee80211_action_vendor_get_key_cb 0x0 26 '.LANCHOR0' in .bss.get_key_cb + 0x0 addend 0 -> .bss.get_key_cb
+REL libnet80211.a ieee80211_action_vendor.o .text.unregister_ieee80211_action_vendor_get_key_cb 0x4 28 '.LANCHOR0' in .bss.get_key_cb + 0x0 addend 0 -> .bss.get_key_cb
+SYM libnet80211.a ieee80211_sta.o get_iav_key STB_GLOBAL STT_NOTYPE SHN_UNDEF 0x0 0
+## C3 ROM linker scripts
+none
+## ROM ELFs (nm)
+rev0 0 matching symbols
+rev3 0 matching symbols
+rev101 0 matching symbols
+## ESP-IDF sources naming mt_get_lmk (components/, excluding .a)
+none

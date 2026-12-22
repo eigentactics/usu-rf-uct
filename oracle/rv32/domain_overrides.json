@@ -357,6 +357,12 @@
    ]
   }
  },
+ "mt_get_lmk": {
+  "15": {
+   "sha256": "8f69898dd1331a146fb584d92b29ebf41923ecb8ba8015fa6c4eea94bf605e92",
+   "reason": "searched case with a0 NULL: mt_get_lmk has no direct caller; its only caller is libnet80211 get_iav_key, reached through the get_key_cb slot that mt_init registers, and get_iav_key tail-calls it only after its own a0 != NULL test (espnow-refresh, PROOF-mt_get_lmk-a0.md)"
+  }
+ },
  "r_lld_per_adv_dynamic_pti_process": {
   "16": {
    "sha256": "e1a407fa7e96b3eeb488d17f8a3aa32c2a9e25328919e1bf6154693435e52d9d",

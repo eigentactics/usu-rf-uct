@@ -1343,3 +1343,17 @@ R-A/R-B (`screen-dyn/report.json`).
 
 README: libmesh 115 strong, 400 partial, 43 unreproduced, 2 revoked, 3,054 both-ways; totals 6,128 strong,
 1,789 partial, 300 unreproduced, 7 revoked.
+
+## libespnow refresh: census, hook audit, value check; mt_get_lmk 0xa proven (2026-12-21/22)
+
+The libnet80211 refresh and fixture-hook-audit method, applied to libespnow (`libespnow-refresh/`).
+- **One-way sites.** All 196 at the base are approved. No body was partial.
+- **Hook audit.** 0 hits in 1,053 tracked runs. A deliberate hook mutation was caught (positive
+  control).
+- **Value check.** No arm takes a value retail cannot produce. 2 counted arms in 2 bodies, and 1 more
+  site, are held (private); see coordinator.
+- **Pool-only arms.** 25 counted arms are reached only by the searched pools. 24 are in domain: lazy
+  lock creation and public arguments. One is not: `mt_get_lmk` 0xa with a0 NULL, whose only caller
+  tests a0 first. That case is labelled in `oracle/rv32/domain_overrides.json`.
+- **Ledger.** `mt_get_lmk` went from 3/5 strong to 2/5 partial. Review 69 (2026-12-22) then approved
+  `PROOF-mt_get_lmk-a0.md`, and the body is strong again at 2/5. libespnow is 51/51 strong.
