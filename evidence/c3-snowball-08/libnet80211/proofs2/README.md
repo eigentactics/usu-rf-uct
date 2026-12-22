@@ -21,7 +21,7 @@ Nothing here changes the ledger or `tools/infeasible_sites.json`.
 
 | Site | Field re-read | Outcome |
 |---|---|---|
-| `wifi_connect_process` 0xf6 | `g_wifi_menuconfig`+97 | **Proof for review**: [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md). Two items need acceptance or a ruling: **[P-abort]** (the failed-allocation hook inside the timer slot is followed by `ESP_ERROR_CHECK` → `abort()`) and **[UB-Z]** (a proposed named UB window: a ppTask left alive after an aborted `pp_delete_task` wait) |
+| `wifi_connect_process` 0xf6 | `g_wifi_menuconfig`+97 | **Proof for review**: [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md). One item needs acceptance or a ruling: **[P-abort]** (the failed-allocation hook inside the timer slot is followed by `ESP_ERROR_CHECK` → `abort()`). The proof also covers a ppTask that outlives an aborted `pp_delete_task` wait (Corollary P1), with no new UB window |
 | `wifi_connect_process` 0xfc | `g_ic`+116 | **Conditional proof**: [PROOF-wcp-gic116.md](PROOF-wcp-gic116.md). Every direct, indexed and bulk writer is settled (by address bound or by running only on ppTask). Premise E, the 30-group escape residue of the `g_ic` census, is open |
 | `wifi_connect_process` 0x104 | stored STA SSID length (`s_wifi_nvs`+4) | **Analysis debt.** The window holds no call that can run application code (only `wifi_nvs_get`), so the question is other tasks. The writer census of this field includes stores through the NVS item table, whose destination pointers `wifi_nvs_cfg_item_init` keeps in heap memory (ESC_MEM). Closing it needs a heap points-to lemma, which this brief skips. Some census rows for this field are also withheld (private) |
 | `wifi_connect_process` 0x274 | stored STA SSID length | **Held (private); see coordinator.** The window contains the hook-reaching WARNING at 0x21c, so nested public-API calls on ppTask are in scope. The value bound of the field under those calls depends on writers in the area of a private lead |
@@ -49,6 +49,8 @@ So the windows of 0xf6, 0xfc and 0x104 run no application code that can return i
   roots and root classes (IPC handler, ieee80211 timer, `net80211_funcs` slot, other
   address-takers). Outputs: [roots-menuconfig.txt](roots-menuconfig.txt),
   [roots-gic116.txt](roots-gic116.txt).
+- [mcuse.py](mcuse.py): the uses of `g_wifi_menuconfig` in the other archives. Output and triage:
+  [other-archives-menuconfig.txt](other-archives-menuconfig.txt).
 - [romscan.py](romscan.py): the ROM users of `g_wifi_menuconfig_ptr`, in rev0, rev3 and rev101.
   Output and triage: [rom-menuconfig.txt](rom-menuconfig.txt).
 - `globflow.py` and `report.py` (in `../globals/`): [census-p2.txt](census-p2.txt) (libnet80211 +
@@ -62,8 +64,8 @@ So the windows of 0xf6, 0xfc and 0x104 run no application code that can return i
 
 The same `globflow.py` targets were also started over all 17 archives, with and without the
 rev0/rev3/rev101 ROM bodies. Their status at handover is recorded at the end of this section.
-The libnet80211-only census and the manual relocation listing of the other archives'
-`g_wifi_menuconfig` users (PROOF-wcp-menuconfig97.md §2) are what the 0xf6 proof cites.
+The 0xf6 proof cites the libnet80211-only census plus `mcuse.py` with its triage
+(PROOF-wcp-menuconfig97.md §2).
 
 Status at commit: the four all-archive runs (`g_wifi_menuconfig:97-97` alone, and the combined
 targets) had not finished.

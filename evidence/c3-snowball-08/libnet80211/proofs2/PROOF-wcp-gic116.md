@@ -6,7 +6,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
 Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. **Status: conditional, for review of its
 closed parts. Premise E (the escape residue, §4) is open, so the site is not proposed for
-`tools/infeasible_sites.json` yet.** It shares the window, Lemma E, **[P-abort]** and **[UB-Z]**
+`tools/infeasible_sites.json` yet.** It shares the window, Lemma E, Corollary P1 and **[P-abort]**
 with [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md) (cited below as M§n).
 
 Archive and conventions: as in M. The domain, Kconfig boundaries and named windows are the same.
@@ -52,8 +52,8 @@ Root classes are as in the reviewed PROOF-started §C (`evidence/c3-snowball-07/
 Interrupt handlers reach none of these rows.
 
 So every writer that can reach +116..119 runs only on ppTask. While ppTask is inside W', such a
-writer runs only nested inside W', i.e. through application code in W' (**[P-abort]**), or on a
-second ppTask instance (**[UB-Z]**). This needs no bound on the unbounded indices in the last three
+writer runs only nested inside W', i.e. through application code in W' (**[P-abort]**); M's
+Corollary P1 excludes a second ppTask instance while W' is live. This needs no bound on the unbounded indices in the last three
 rows: they are settled by task, not by address.
 
 ## 3. ROM

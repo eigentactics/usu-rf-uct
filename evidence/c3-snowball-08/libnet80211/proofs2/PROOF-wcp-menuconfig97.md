@@ -4,12 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # wifi_connect_process 0xf6 is never taken (g_wifi_menuconfig+97 does not change inside the entry window)
 
-Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. For independent review. Two items need a
-ruling or the reviewer's explicit acceptance; they are marked **[P-abort]** and **[UB-Z]**.
+Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. For independent review. One item needs the
+reviewer's explicit acceptance or a ruling: **[P-abort]** (§4).
 
 Archive: the pinned C3 `libnet80211.a`, sha256 `ce1d11b7…1290`, member `ieee80211_ioctl.o`
 (`wifi_connect_process`), with `ieee80211_api.o` (init/deinit), `ieee80211_debug.o` (`wifi_log`)
-and libpp `if_hwctrl.o`/`pp.o` (`pp_delete_task`, `pp_post`). ESP-IDF v6.1.1 for the cited C.
+and libpp `if_hwctrl.o`/`pp.o` (`pp_delete_task`, `pp_create_task`, `pp_post`, `ppTask`). ESP-IDF v6.1.1 for the cited C.
 Offsets are from the named function.
 
 | Site | Instruction | Observed | Claim |
@@ -26,7 +26,7 @@ default OS adapter), the default sdkconfig, concurrency (app tasks at any priori
 
 **Named UB window used:** COORDINATOR-NOTES, "2026-12-20 ruling: API message lifetime UB window"
 (a stale give on the caller's per-task semaphore lets `ieee80211_ioctl` return before ppTask has
-taken the request block, and frees it). Plus **[UB-Z]** below, proposed here.
+taken the request block, and frees it). No other UB window is used.
 
 ## 1. The window
 
@@ -74,10 +74,12 @@ rows (all three writers go through `.LANCHOR7`); with `--no-interproc` it still 
 `pp_create_task`, `esf_buf_alloc`, `esf_buf_recycle`, `esf_buf_setup`, `lmacTxDone`,
 `wDev_Rxbuf_Init`, `wDev_ProcessRxSucData`, `wdev_data_init`, `hal_mac_set_csi`), libcore
 (`misc_nvs_load`, `misc_nvs_deinit`) and libespnow (`esp_now_init`, `mt_add_peer`,
-`mt_mod_peer`). The all-archive `globflow.py` run of this target is reported in
-[census-p2.txt](census-p2.txt) (section "17 archives"); see the README for its status.
-`wdev_data_init` +0x6c stores `&g_wifi_menuconfig` into the ROM cell `g_wifi_menuconfig_ptr`
-(0x3fcdf91c).
+`mt_mod_peer`). Every use of the formed address in those functions is a field load, except
+`wdev_data_init` +0x6c, which stores the address itself into the ROM cell `g_wifi_menuconfig_ptr`
+(0x3fcdf91c). No store to the object and no call argument derived from it
+([other-archives-menuconfig.txt](other-archives-menuconfig.txt): raw `mcuse.py` rows, then the triage
+of each one). An all-archive `globflow.py` run of the same target was started as a cross-check;
+its status is in the README.
 
 **ROM.** ROM code reaches the object only through `g_wifi_menuconfig_ptr`. `romscan.py` lists
 every ROM instruction that forms or loads 0x3fcdf91c (`lui r,0x3fce0` then `-1764(r)`), per
@@ -132,9 +134,11 @@ and then calls `ieee80211_ioctl` with a type-3 request.
   posted from another task is queued and runs only after H returns.
 
 **Lemma E.** In domain, no frame of `wifi_connect_process` is live on any task when either writer
-runs, except through (a) inline application code inside W, or (b) the named windows.
+runs, except through (a) inline application code inside W, or (b) the named 12-20 window.
 
-- A writer needs state 1, which the deinit stores only after its request returned 0. Outside the
+- Before the first `esp_wifi_init` (initial state 1) no ppTask exists: it is created only by
+  `pp_create_task`, after `wifi_menuconfig_init`.
+- Otherwise, a writer needs state 1, which the deinit stores only after its request returned 0. Outside the
   12-20 window, that return means ppTask has run `wifi_deinit_process`, which it reaches only after
   every earlier queued request (every connect posted while state was 3) has returned, including any
   connect nested inline in an earlier handler. While the state is 4 or 1, `esp_wifi_connect_internal`
@@ -143,17 +147,39 @@ runs, except through (a) inline application code inside W, or (b) the named wind
 - An aborted wait in the deinit's own `ieee80211_ioctl` gives a failure return (state back to 3, no
   writer can follow) or the 12-20 stale-give return (the request block is freed before ppTask's last
   access: out of domain from that free, which precedes both writers).
-- **[UB-Z].** `wifi_deinit_in_caller_task` → `ic_delete_wifi_task` → `pp_delete_task` posts signal
-  15 and waits on `s_pp_task_del_sem` with `portMAX_DELAY` (+0x84..+0x90). If that wait is aborted
-  (`xTaskAbortDelay`, in domain), it deletes the semaphore (+0x6c..+0x72) and returns 0 while the
-  old ppTask may still be alive; that ppTask's later give on the deleted semaphore is a
-  use-after-delete. By the argument above, the old ppTask holds no live connect frame at that point.
-  But it stays alive until it takes signal 15, and if a later epoch's ppTask shares the queue, either
-  task could run a later connect before the give executes. **Proposed named window:** "the stale
-  ppTask after an aborted `pp_delete_task` wait: from the deletion of `s_pp_task_del_sem` while the
-  deleted-to-be ppTask has not yet given it, until that ppTask's give". Executions in which a second
-  ppTask instance runs Wi-Fi handlers lie inside it. This needs a ruling: the UB is the give, which a
-  starved ppTask might execute only after the site.
+- **A ppTask that outlives its deinit.** `wifi_deinit_in_caller_task` → `ic_delete_wifi_task` →
+  `pp_delete_task` posts signal 15 and waits on `s_pp_task_del_sem` with `portMAX_DELAY`
+  (+0x84..+0x90). If that wait is aborted (`xTaskAbortDelay`, in domain), it deletes the semaphore,
+  zeroes `s_pp_task_del_sem` (+0x6c..+0x76) and returns 0. The deinit then completes (state 1) while
+  the old ppTask may still be alive. (When it later takes signal 15, ppTask +0xd4..+0xe4 skips the
+  give because the pointer is zero, then deletes `s_wifi_queue`, clears `pp_task_hdl` and deletes
+  itself: no UB.) Such a surviving ppTask never holds a live connect frame when a writer runs:
+  - It ran the deinit handler after every earlier connect had returned (FIFO, above).
+  - After that handler no connect can start on it: the state is 4, 1 or 2, so both
+    `esp_wifi_connect_internal` (inline) and `ieee80211_ioctl` (posted) refuse.
+  - It cannot outlive the next init: `wifi_init_in_caller_task` calls `ic_create_wifi_task` →
+    `pp_create_task`, which finds `pp_task_hdl` ≠ 0 and deletes that task (+0x30..+0x5a, slot 152)
+    before it creates the new queue and ppTask. That is after `wifi_menuconfig_init` but before
+    `wifi_init_process` is posted and before state 3.
+
+  So the old task is idle with respect to `wifi_connect_process` while the memset runs, and gone
+  before `wifi_init_process` or any later connect runs. No UB window is needed here.
+
+**Corollary P1 (one ppTask).** While a `wifi_connect_process` frame is live, exactly one ppTask
+instance exists. The frame starts in a state-3 epoch, whose init deleted any survivor of the
+previous deinit (`pp_create_task`) before state 3. The current ppTask can leave a survivor only
+after its own deinit handler, which runs after the frame has returned. So a function that runs
+only on ppTask cannot run concurrently with W. It can run during W only nested inside it, i.e.
+through application code in W.
+
+The supporting facts for P1:
+
+- `pp_task_hdl` is stored by three functions:
+  - `pp_create_task`, through the task-create slot, and zeroed on its failure path;
+  - `ppTask` +0xfc, just before deleting itself;
+  - `pp_delete_task_manually` +0x1e, after deleting that task.
+- `pp_create_task`'s only caller is `ic_create_wifi_task`, whose only caller is
+  `wifi_init_in_caller_task` +0x8c.
 
 ## 4. Inline application code inside W
 
@@ -186,8 +212,12 @@ runs, except through (a) inline application code inside W, or (b) the named wind
   - Still, it is an "execution ends before the site" argument. If the reviewer or coordinator wants
     it graded, the residual is one case: failed `esp_timer_create` allocation inside
     `wifi_set_rmac_timer` with a hook that calls Wi-Fi APIs, terminal outcome = abort.
-  - The hook's effect would also need state 1, i.e. a nested deinit on ppTask. That deadlocks in
-    `pp_delete_task` (ppTask waiting for itself) unless the wait is aborted (**[UB-Z]**).
+  - Independently of the abort, the hook could reach a writer only through `esp_wifi_init`, which
+    needs state 1, i.e. a nested `esp_wifi_stop` + `esp_wifi_deinit` on ppTask first. That
+    deinit's `pp_delete_task` waits for ppTask itself and returns only if the wait is aborted. The
+    nested `esp_wifi_init` then runs `wifi_menuconfig_init`, and its `pp_create_task` finds
+    `pp_task_hdl` = the current ppTask and deletes it (`vTaskDelete` of the running task does not
+    return). So that route cannot return to 0xf0 either.
 
 Interrupt handlers do not reach either writer: their only roots are `esp_wifi_init_internal`
 (application task, from ESP-IDF `esp_wifi_init`) and the IPC handler `wifi_init_process`.
@@ -197,11 +227,11 @@ Interrupt handlers do not reach either writer: their only roots are `esp_wifi_in
 Given §2's writer set, the taken arm at 0xf6 needs one of the following:
 
 - `wifi_init_process` or `wifi_menuconfig_init` running while a `wifi_connect_process` frame is live
-  between 0x34 and 0xf0. Lemma E excludes this outside the 12-20 window and **[UB-Z]**.
+  between 0x34 and 0xf0. Lemma E excludes this outside the 12-20 window.
 - One of them running inline inside W, which only the failed-allocation hook can do, and
   **[P-abort]** shows control never returns to 0xf0 after it.
 
-So 0xf6 taken is infeasible in domain, subject to the two marked items.
+So 0xf6 taken is infeasible in domain, subject to the reviewer accepting **[P-abort]**.
 
 ## Reproduce
 
@@ -218,7 +248,7 @@ for f in esp_wifi_init_internal esp_wifi_deinit_internal esp_wifi_connect_intern
 riscv32-esp-elf-objdump -dr --no-show-raw-insn --disassemble=ieee80211_ioctl $A
 riscv32-esp-elf-objdump -s -j .data.s_wifi_init_state $D/ieee80211_api.o
 P=$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a
-for f in pp_delete_task pp_post ppTask; do riscv32-esp-elf-objdump -dr --no-show-raw-insn --disassemble=$f $P; done
+for f in pp_delete_task pp_create_task pp_post ppTask; do riscv32-esp-elf-objdump -dr --no-show-raw-insn --disassemble=$f $P; done
 # census (globals/README.md "Commands" for the listing layout; run_n = libnet80211 + esp32c3.rom.ld)
 G=evidence/c3-snowball-08/libnet80211/globals
 python3 -B $G/globflow.py --lst lst --archives $A --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.ld \
@@ -226,6 +256,7 @@ python3 -B $G/globflow.py --lst lst --archives $A --rom-ld $IDF_PATH/components/
 # ROM scan and call-graph roots (this directory)
 python3 -B romscan.py lst/rom_rev0.s lst/rom_rev3.s lst/rom_rev101.s
 python3 -B cg.py lst anc wifi_menuconfig_init wifi_init_process
+python3 -B mcuse.py lst/*libcore.a.s lst/*libespnow.a.s lst/*libpp.a.s
 ```
 
 ## Effect
