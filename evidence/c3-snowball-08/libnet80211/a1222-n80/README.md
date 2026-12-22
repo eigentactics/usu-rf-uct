@@ -1,0 +1,147 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# Audit A-1222-full fixes: 14 libnet80211 bodies (a1222-n80)
+
+Lane: claude/a1222-n80, 2026-12-22. Input: audit A-1222-full (11 WRONG, 3 DOUBT plus root cause B in
+libnet80211). The fixes follow the audit's table and the two 2026-12-22 A-1222 rulings:
+- cases outside the domain are labelled beyond domain (`oracle/rv32/domain_overrides.json`, fail-closed);
+- in-domain twins are added where a real value exists;
+- the arms the labels leave one-way get a proof for review (files below) or stay analysis debt.
+
+No proof here is in `tools/infeasible_sites.json` yet. Each entry stays partial until its review
+approves it. No `strength_hold` was added or lifted in this lane: no WRONG body regrades strong with
+in-domain witnesses only.
+
+## Before and after
+
+Regrade: `tools/regress.py --keys` over the 14 keys, with `--case-edges`. "Before" is origin/main
+`c4a78311`; "after" is this branch. Both runs accept all 14 bodies. Counts are both-way sites over
+all sites.
+
+| Key | Before | After | Strength after | New one-way sites | Labelled / cases |
+|---|---|---|---|---|---|
+| scan_profile_check | 123/125 strong | 114/125 | partial | 0x1e6 0x1ec 0x2a0 0x2a4 0x47c 0x4fc 0x502 0x582 0x586 | 14 / 157 |
+| wifi_softap_set_config | 119/120 strong | 111/120 | partial | 0x24 0x146 0x41a 0x430 0x446 0x51e 0x8da 0xa6c | 11 / 151 |
+| ieee80211_phy_init | 9/10 strong | 8/10 | partial | 0x9a | 33 / 67 |
+| ieee80211_setup_ratetable | 7/8 strong | 5/8 | partial | 0xa6 0xe2 | 114 / 121 |
+| ieee80211_recv_action | 11/12 strong | 10/12 | partial | 0x94 | 1 / 18 |
+| esp_wifi_mesh_tx | 4/5 strong | 2/5 | partial | 0x22 0x30 | 5 / 15 |
+| ieee80211_add_extcap | 9/10 strong | 8/10 | partial | 0x7e | 1 / 10 |
+| ieee80211_ioctl_process | 13/14 strong | 10/14 | partial | 0x5c 0x62 0xee | 3 / 10 |
+| wifi_mode_set | 11/13 strong | 8/13 | partial | 0x34 0xb8 0xce | 3 / 10 |
+| cnx_auth_done | 33/34 strong | 32/34 | partial | 0x266 | 1 / 41 |
+| cnx_sta_scan_cmd | 28/29 strong | 20/29 | partial | 0x280 0x284 0x288 0x28c 0x292 0x2b0 0x2b6 0x2bc | 7 / 23 |
+| wifi_set_channel_process | 22/23 strong | 21/23 | strong | 0x170 (approved, review 57) | 1 / 22 |
+| wifi_set_protocol_process | 14/15 strong | 13/15 | strong | 0x22 (approved, review 57) | 1 / 15 |
+| wifi_station_set_config_local_2.constprop.0 | 38/39 strong | 37/39 | strong | 0x1ca (approved, review 57) | 2 / 43 |
+
+The twins recover arms the audit counted as out of domain:
+- cnx_auth_done: 5 arms (audit: 27/34 in domain; now 32/34);
+- cnx_sta_scan_cmd: 9 arms (audit: 11/29; now 20/29);
+- wifi_softap_set_config 0x3a4 (non-hex password) and 0xa5c (AP not started, crypto table set);
+- ieee80211_add_extcap 0x6e (g_ic+572 = 0).
+
+The three DOUBT bodies keep strong: their labelled cases reach only sites that approved proofs cover.
+
+## What changed
+
+**Labels** (`oracle/rv32/domain_overrides.json`, keyed by case index and case digest; each reason is in
+the file):
+
+| Body | Cases | Reason (short) |
+|---|---|---|
+| wifi_set_channel_process | 5 | band stub 2 (real: constant 1) |
+| wifi_set_protocol_process | 1 | protocol code 5 (wrappers post 0..4) |
+| wifi_station_set_config_local_2 | 2, 3 | threshold authmode 11/12 (caller rejects) |
+| ieee80211_phy_init | 17–32, 49–64, 66 | band ≠ 1 |
+| ieee80211_setup_ratetable | 1–30, 61–120 | band ≠ 1 |
+| ieee80211_setup_ratetable | 33–40, 43–50, 53–60 | vap+416 ≠ 0 |
+| ieee80211_recv_action | 4 | NULL action-table slot |
+| wifi_mode_set | 1, 4, 6 | SoftAP slots +192/+196 NULL |
+| ieee80211_ioctl_process | 0 | op > 116 |
+| ieee80211_ioctl_process | 1 | handler NULL: not shown in domain (fail-closed; debt) |
+| ieee80211_ioctl_process | 4 | flags & 3 == 3 with a NULL semaphore |
+| esp_wifi_mesh_tx | 1, 3, 5, 9, 12 | ieee80211_output_do result outside its return set |
+| ieee80211_add_extcap | 3 | g_ic+572 bit 0 (esp_private-only writer) |
+| cnx_auth_done | 9 | coex status ≠ 0 (compiled out) |
+| cnx_sta_scan_cmd | 6, 7, 9, 10, 13, 14 | coex status ≠ 0 |
+| cnx_sta_scan_cmd | 12 | coex ≠ 0 and scan_bitmap_to_channel_list = 1 (real: 0 or −1) |
+| wifi_softap_set_config | 0 | NULL config |
+| wifi_softap_set_config | 5, 104 | wpa_funcs+80 NULL |
+| wifi_softap_set_config | 11 | hexstr2bin −1 on valid hex |
+| wifi_softap_set_config | 18 | band stub 2 |
+| wifi_softap_set_config | 22, 41, 138 | pbkdf2_sha1 NULL |
+| wifi_softap_set_config | 33, 34, 44 | net80211_funcs +200/+204 NULL |
+| scan_profile_check | 17, 23, 35 | wpa_funcs slot +56/+60 NULL |
+| scan_profile_check | 16, 22, 34, 144–149 | g_ic+436 NULL: needs a ruling (below) |
+| scan_profile_check | 80 | strength stub inconsistent with the table |
+
+**Twins**, appended after every existing case so no index moves:
+- cnx_auth_done: case 9 with coex 0 (`twin_zero`);
+- ieee80211_add_extcap: case 3 with g_ic+572 = 0 (`twin_zero`);
+- cnx_sta_scan_cmd (wave28.py): the 7 coex cases with coex 0. Case 12's twin gets the bitmap call's real
+  −1. The band-mode word is set to 1 where the channel check is stubbed to accept channel 6, because
+  `chm_check_channel_is_valid` reads that word;
+- esp_wifi_mesh_tx (wave27.py): output_do results 258 and 0x300f, which it does return;
+- wifi_softap_set_config (wave30.py): a 64-character non-hex password (hexstr2bin −1), and case 22
+  with pbkdf2_sha1 set;
+- scan_profile_check (wave22.py): a received SSID element of length 0, on which retail
+  scan_check_hidden returns 1, as the stub does. Also case 80 with a consistent threshold: authmode 3
+  (strength 4) under threshold 6 (strength 7).
+
+**Negative controls** (`oracle/rv32/catalog.py`): the old mutants of ieee80211_recv_action (0x96) and
+ieee80211_ioctl_process (0x5a) sat on paths that only the now-labelled cases reach, so the verifier
+refused both bodies (no mutant detection). Each was moved to a site that in-domain cases reach:
+recv_action 0x32 `li a4,7` → `li a4,6` (HT category), and ioctl_process 0xac `mv s1,a0` →
+`li s1,0` (handler result). Both are detected.
+
+## Proofs for review
+
+| File | Sites |
+|---|---|
+| [PROOF-a1222-band.md](PROOF-a1222-band.md) | phy_init 0x9a; setup_ratetable 0xa6 (conditional, see §3) |
+| [PROOF-a1222-vap416.md](PROOF-a1222-vap416.md) | setup_ratetable 0xe2 (heap points-to caveat) |
+| [PROOF-a1222-action-tables.md](PROOF-a1222-action-tables.md) | recv_action 0x94 |
+| [PROOF-a1222-output-do.md](PROOF-a1222-output-do.md) | mesh_tx 0x22, 0x30 |
+| [PROOF-a1222-extcap.md](PROOF-a1222-extcap.md) | add_extcap 0x7e |
+| [PROOF-a1222-ioctl-prepost.md](PROOF-a1222-ioctl-prepost.md) | ioctl_process 0x5c, 0xee (0x62 stays debt) |
+| [PROOF-a1222-softap-slots.md](PROOF-a1222-softap-slots.md) | wifi_mode_set 0x34, 0xb8, 0xce; softap_set_config 0x41a, 0x446, 0xa6c |
+| [PROOF-a1222-softap-config.md](PROOF-a1222-softap-config.md) | softap_set_config 0x24, 0x146, 0x430, 0x8da, 0x51e |
+| [PROOF-a1222-coex.md](PROOF-a1222-coex.md) | cnx_auth_done 0x266; cnx_sta_scan_cmd 0x280, 0x284, 0x288, 0x28c, 0x292, 0x2b0, 0x2b6, 0x2bc |
+| [PROOF-a1222-scan-profile-slots.md](PROOF-a1222-scan-profile-slots.md) | scan_profile_check 0x1ec, 0x2a4, 0x502, 0x586 |
+
+If every proof is approved, the bodies grade strong except:
+- ieee80211_ioctl_process (0x62 debt);
+- scan_profile_check: hold (below), 5 table-NULL sites pending a ruling, and the no-op reset stub;
+- setup_ratetable and phy_init, if the reviewer does not accept the conditional parts.
+
+## Open items
+
+- **Ruling needed (scan_profile_check, table NULL).** g_ic+436 is NULL only before
+  esp_supplicant_init or after esp_supplicant_deinit. The question is whether a scan result can be
+  profiled in that window (fork n80a, DOUBT). The cases are labelled fail-closed. Sites 0x1e6, 0x2a0,
+  0x47c, 0x4fc and 0x582 depend on the answer.
+- **scan_profile_check stays held.** Its parse-output value check is held (see coordinator). The
+  scan_reset_cipher_and_akm stub is still a no-op, so the 16 sites the audit lists under the real reset
+  keep their credit only from preset state. That is the next fix for this body: model the reset's
+  stores, or twin each site through a writer that survives it.
+- **ieee80211_ioctl_process 0x62.** A NULL handler needs a census of the msg+4 stores at the 123
+  ieee80211_ioctl call sites. Case 1 is labelled fail-closed until then.
+- **Consistency.** cnx_sta_scan_cmd case 6 stubs `chm_check_channel_is_valid` to 1 with the band-mode
+  word 0, on which the real function returns 0. The audit did not flag this; it is labelled anyway (coex).
+
+## Reproduce
+
+From the repository root, with ESP-IDF v6.1.1 sourced and the generated tables in place
+(oracle/README.md):
+
+```sh
+printf '%s\n' scan_profile_check wifi_softap_set_config ieee80211_phy_init ieee80211_setup_ratetable \
+  ieee80211_recv_action esp_wifi_mesh_tx ieee80211_add_extcap ieee80211_ioctl_process wifi_mode_set \
+  cnx_auth_done cnx_sta_scan_cmd wifi_set_channel_process wifi_set_protocol_process \
+  wifi_station_set_config_local_2.constprop.0 > /tmp/keys.txt
+python3 -B tools/regress.py --keys /tmp/keys.txt --report local/a1222.json --case-edges local/a1222-edges
+python3 -B tools/ledger_sync.py local/a1222.json --without-evidence
+```
