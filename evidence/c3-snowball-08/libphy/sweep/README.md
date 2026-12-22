@@ -69,7 +69,8 @@ The hook cases no longer set slot-40 returns, one set of which lay outside what 
 the clamp's input, and some are outside its range. For this body they are now unused (the model
 replaces them). Other wave43/wave44 bodies that call slot 40 with constant returns, such as
 `get_power_atten`, `rfcal_txcap` and `pbus_rx_dco_cal_1step_new` (its `lim` return), have the same
-pattern and are not changed here.
+pattern and are not changed here. The family audit is in [../clamp/](../clamp/README.md) (phy-clamp):
+the clamp model now applies to every target, and no body lost a site.
 
 **`register_chipv7_phy` 0xa2.** Review 65 rejected the single-threaded proof with a schedule: an
 application task's public `esp_phy_load_cal_and_init()` completes `register_chipv7_phy` (setting

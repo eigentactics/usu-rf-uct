@@ -1,0 +1,153 @@
+functions: 293 loading g_phyFuns: 109
+slot 40 (10 words) tracked 15 sites in 12 functions
+  tracked phy_track.o:rom1_txpwr_cal_track+0x5a
+  tracked phy_track.o:rom2_ulp_code_track+0x3e
+  tracked phy_api.o:phy_get_rx_gain+0x12
+  tracked phy_api.o:phy_get_rx_gain+0x28
+  tracked phy_api.o:phy_rx_band_set+0x62
+  tracked phy_hw_freq.o:get_rf_freq_init+0x130
+  tracked phy_feature.o:phy_txtone_start+0xaa
+  tracked phy_rfpll.o:ram2_rfpll_cap_correct+0x76
+  tracked phy_rfpll.o:ram2_rfpll_cap_correct+0x17a
+  tracked phy_tx_gain.o:rom1_bt_get_tx_gain_new+0x5e
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x1ee
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x1fe
+  tracked phy_rx_cal.o:phy_rx_gain_check+0x168
+  tracked phy_tx_cal.o:get_power_atten+0xca
+  tracked phy_tx_cal.o:tx_pwctrl_init_cal+0x120
+slot 256 (64 words) tracked 44 sites in 10 functions
+  tracked phy_track.o:rom1_txpwr_cal_track+0x40
+  tracked phy_track.o:rom1_txpwr_cal_track+0x76
+  tracked phy_track.o:ram2_rfpll_cap_track+0x38
+  tracked phy_track.o:rfcal_track+0x38
+  tracked phy_init.o:phy_rfcal_data_check_value+0x128
+  tracked phy_init.o:phy_rfcal_data_check_value+0x14a
+  tracked phy_init.o:phy_rfcal_data_check_value+0x178
+  tracked phy_init.o:phy_rfcal_data_check_value+0x196
+  tracked phy_init.o:phy_rfcal_data_check_value+0x1e4
+  tracked phy_init.o:phy_rfcal_data_check_value+0x202
+  tracked phy_init.o:phy_rfcal_data_check_value+0x250
+  tracked phy_init.o:phy_rfcal_data_check_value+0x26e
+  tracked phy_init.o:phy_rfcal_data_check_value+0x2b4
+  tracked phy_init.o:phy_rfcal_data_check_value+0x2d4
+  tracked phy_init.o:phy_rfcal_data_check_value+0x300
+  tracked phy_init.o:phy_rfcal_data_check_value+0x32c
+  tracked phy_init.o:phy_rfcal_data_check_value+0x358
+  tracked phy_rx_cal.o:get_rfcal_rxiq_data+0xfc
+  tracked phy_rx_cal.o:get_rfcal_rxiq_data+0x112
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x176
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x190
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x1a8
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x1c0
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x1fc
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x20e
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x226
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x2e8
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x386
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x11e
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x13c
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x15a
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x186
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x1c2
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x1d6
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x216
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x228
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x32c
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x350
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x370
+  tracked phy_rx_cal.o:rx_chan_dc_sort+0x88
+  tracked phy_rx_cal.o:phy_rx_gain_check+0x1c6
+  tracked phy_rx_cal.o:phy_rx_gain_check+0x1d6
+  tracked phy_tx_cal.o:txiq_cover+0x10a
+  tracked phy_tx_cal.o:txiq_cover+0x140
+slot 272 (68 words) tracked 3 sites in 2 functions
+  tracked phy_rx_gain.o:set_rx_gain_param+0xa
+  tracked phy_rx_gain.o:set_rx_gain_param+0x26
+  tracked phy_tx_gain.o:rom1_wifi_get_tx_gain+0x4a
+  any     phy_init.o:ram1_phy_wakeup_init+0x176(untracked base)
+  any     phy_init.o:ram1_phy_wakeup_init+0x23e(untracked base)
+  any     phy_init.o:rf_init+0x78(untracked base)
+  any     phy_basic.o:set_adc_rand+0x48(untracked base)
+  any     phy_rx_gain.o:set_rx_gain_param+0xf2(untracked base)
+slot 336 (84 words) tracked 4 sites in 4 functions
+  tracked phy_feature.o:phy_dig_ldo_cal+0xb2
+  tracked phy_analog_cal.o:phy_delay_cal_phase+0x4c
+  tracked phy_debug.o:get_bias_ref_code+0x42
+  tracked phy_debug.o:phy_get_vdd33+0x50
+slot 428 (107 words) tracked 35 sites in 14 functions
+  tracked phy_track.o:rom2_ulp_ext_code_set+0x10
+  tracked phy_init.o:register_chipv7_phy+0x1a0
+  tracked phy_hw_freq.o:freq_get_i2c_data+0x50
+  tracked phy_hw_freq.o:freq_get_i2c_data+0x64
+  tracked phy_rfpll.o:rom2_read_pll_cap+0x10
+  tracked phy_rfpll.o:ram2_rfpll_cap_correct+0x36
+  tracked phy_rfpll.o:ram2_rfpll_cap_correct+0xb0
+  tracked phy_rfpll.o:ram2_rfpll_cap_correct+0x1ae
+  tracked phy_rfpll.o:rfpll_cap_init_cal+0x76
+  tracked phy_tsens.o:tsens_temp_read1+0x10
+  tracked phy_debug.o:phy_i2c_check+0x26
+  tracked phy_debug.o:phy_i2c_check+0x58
+  tracked phy_debug.o:phy_i2c_check+0x8a
+  tracked phy_debug.o:phy_i2c_check+0xbc
+  tracked phy_debug.o:phy_i2c_check+0xf0
+  tracked phy_debug.o:phy_i2c_check+0x122
+  tracked phy_debug.o:phy_i2c_check+0x154
+  tracked phy_debug.o:phy_i2c_check+0x186
+  tracked phy_debug.o:phy_i2c_check+0x1b8
+  tracked phy_debug.o:phy_i2c_check+0x1ea
+  tracked phy_debug.o:phy_i2c_check+0x21c
+  tracked phy_i2c.o:phy_i2c_bbtop_wakeup+0x422
+  tracked phy_i2c.o:phy_i2c_bbtop_wakeup+0x438
+  tracked phy_i2c.o:bias_reg_set+0x3c
+  tracked phy_i2c.o:i2c_bbpll_set+0x76
+  tracked phy_i2c.o:i2c_bbpll_set+0x90
+  tracked phy_i2c.o:i2c_bbpll_set+0xa8
+  tracked phy_i2c.o:i2c_bbpll_set+0xe2
+  tracked phy_tx_cal.o:txdc_cal_init+0x3a
+  tracked phy_tx_cal.o:bt_txiq_cal+0x32
+  tracked phy_tx_cal.o:bt_txiq_cal+0x44
+  tracked phy_tx_cal.o:bt_tx_pwctrl_init+0x44
+  tracked phy_tx_cal.o:bt_tx_pwctrl_init+0x52
+  tracked phy_tx_cal.o:bt_tx_pwctrl_init+0x66
+  tracked phy_tx_cal.o:bt_tx_pwctrl_init+0x7a
+slot 440 (110 words) tracked 15 sites in 9 functions
+  tracked phy_hw_freq.o:get_rf_freq_cap+0x2e
+  tracked phy_hw_freq.o:get_rf_freq_cap+0x48
+  tracked phy_hw_freq.o:get_rf_freq_cap+0x5e
+  tracked phy_hw_freq.o:get_rf_freq_init+0x76
+  tracked phy_rfpll.o:wait_rfpll_cal_end+0x32
+  tracked phy_rfpll.o:rom2_read_pll_cap+0x26
+  tracked phy_analog_cal.o:get_rc_dout+0xe4
+  tracked phy_rx_cal.o:set_rx_gain_cal_iq+0x5a
+  tracked phy_rx_cal.o:set_rx_gain_cal_dc+0x78
+  tracked phy_rx_cal.o:rfrx_sat_check+0x40
+  tracked phy_rx_cal.o:rfrx_sat_check+0x56
+  tracked phy_rx_cal.o:rfrx_sat_check+0x6e
+  tracked phy_rx_cal.o:rfrx_sat_check+0x86
+  tracked phy_rx_cal.o:rfrx_sat_check+0x9e
+  tracked phy_i2c.o:rom1_phy_i2c_init1+0x3e2
+slot 464 (116 words) tracked 22 sites in 9 functions
+  tracked phy_rx_gain.o:set_rx_gain_param+0x60
+  tracked phy_rx_gain.o:set_rx_gain_param+0xac
+  tracked phy_debug.o:pbus_print+0x26
+  tracked phy_debug.o:pbus_print+0x34
+  tracked phy_debug.o:pbus_print+0x58
+  tracked phy_debug.o:pbus_print+0x66
+  tracked phy_debug.o:pbus_print+0x76
+  tracked phy_debug.o:pbus_print+0x9c
+  tracked phy_debug.o:pbus_print+0xaa
+  tracked phy_debug.o:pbus_print+0xce
+  tracked phy_debug.o:pbus_print+0xdc
+  tracked phy_debug.o:pbus_print+0xec
+  tracked phy_debug.o:pbus_print+0xfc
+  tracked phy_rx_cal.o:pbus_rx_dco_cal+0x10
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x56
+  tracked phy_rx_cal.o:pbus_rx_dco_cal_1step_new+0x6e
+  tracked phy_rx_cal.o:set_rx_gain_cal_iq+0x1c2
+  tracked phy_rx_cal.o:set_rx_gain_cal_iq+0x1d0
+  tracked phy_tx_cal.o:bt_txdc_cal+0x70
+  tracked phy_tx_cal.o:txdc_cal_init+0x86
+  tracked phy_tx_cal.o:rfcal_txiq+0x8e
+  tracked phy_tx_cal.o:bt_tx_pwctrl_init+0x10c
+passes-table: none
+g_phyFuns aliases: {'phy_init.o': ['.LANCHOR0', '.bss.g_phyFuns', 'g_phyFuns']}
