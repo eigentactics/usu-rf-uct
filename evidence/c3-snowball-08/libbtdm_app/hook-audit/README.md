@@ -134,6 +134,9 @@ README "What the table does not show").
 
 ## 3. Counted arms reached only by searched or hand-written cases (`counted-arms.json`)
 
+**Update (bt-audit-2).** BT domain screen (i), stub results, is now applied to every case; see
+`SCREEN-1.md`. The census below predates it.
+
 The 2026-12-18 audit standard requires every counted arm to be reached by an in-domain case. Here
 each case is tagged by where it comes from (`tools/case_sources.py`):
 - generic `base` cases;
