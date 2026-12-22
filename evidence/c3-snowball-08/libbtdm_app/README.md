@@ -343,3 +343,24 @@ Evidence: `vhci-extadv-20261222T074803/`.
 
 **Promoted candidate → whole:** 3 libbtdm_app bodies, none held or disposed. Round 1's sweep had already
 reached most of this round's routes.
+
+## BLE VHCI round 4 (connection, both roles): 35 bodies whole (2026-12-22)
+
+Round 4 of `ROUNDS.md` used two of our own boards. The peer runs the other role's peer image (retail
+controller). Each image runs two sessions: LE Create Connection, then LE Extended Create Connection.
+- **Links.** Directed advertising and an initiator that names only the test addresses, so neither board scans.
+- **Channels.** Data channels 22–34 (Wi-Fi channel 11's band) are never in the map.
+- **Keys.** A per-session LTK from LE Rand, never stored or printed.
+- **Power.** -12 dBm on both boards.
+- **Held bodies.** Held receive-path bodies run only as ordinary traffic (reach-only ruling) and are left
+  uninstrumented.
+
+Evidence: `vhci-conn-central-20261222T081731/` (4a, measured central) and
+`vhci-conn-peripheral-20261222T085011/` (4b, measured peripheral).
+- In each role, retail, removed and removed-romov passed with identical BLE HCI, PASS and VALUE lines, and
+  all 8 coverage shards passed.
+- The override shards are registered as in rounds 1–3.
+- The measured board was restored to factory and the peer to as-found after every session, both read back.
+
+**Promoted candidate → whole:** 35 libbtdm_app bodies (33 in 4a, 2 more in 4b), none held or disposed.
+Round 3b (`peradv`) stays unrun, per the BLE ruling.
