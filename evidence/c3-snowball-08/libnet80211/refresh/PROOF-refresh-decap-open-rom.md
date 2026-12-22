@@ -4,10 +4,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-refresh-decap-open-rom: ieee80211_crypto_decap 0x6, with its slot and ROM readers counted
 
-Author: n80-refresh (libnet80211 fan-out), 2026-12-21. **For independent review.** Same method as
+Author: n80-refresh (libnet80211 fan-out), 2026-12-21. **Approved by independent review 66**
+(2026-12-21; text nit T2 applied). The entry is in `tools/infeasible_sites.json`. Same method as
 PROOF-ht-open-rom (strength-ht2, approved by review 56): guardnn for the flash callers, and review
 56's own CFG dataflow tool (`infeasible-review-56/tools/taint56.py`, unmodified) for the
-`net80211_funcs` slot readers, flash and ROM. Nothing here is in `tools/infeasible_sites.json` yet.
+`net80211_funcs` slot readers, flash and ROM.
 
 Archive: `libnet80211.a` sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290`,
 member `ieee80211_crypto.o`.
@@ -50,8 +51,9 @@ In every in-domain execution, `ieee80211_crypto_decap` is entered with `a0` (the
 4. **ROM reads of slot 96 are in ROM `sta_input` only, which is unreachable.** `taint56.py rom` over
    rev0, rev3 and rev101, both with objdump's comments and comment-stripped with `LO12SEED=1`
    (review 56's comment-independent mode), finds exactly one slot-96 read per revision, in the ROM
-   copy of `sta_input` (rev0 0x400444ae, rev3 0x40044cc8, rev101 0x40046ad6). The per-revision totals
-   (66/67/61, and 64 for rev101 comment-stripped) are review 56's. Review 56 F2 (approved) showed the
+   copy of `sta_input` (rev0 0x400444ae, rev3 0x40044cc8, rev101 0x40046ad6). The per-revision event
+   totals (66/67/61, and 64 for rev101 comment-stripped) are review 56's de-duplicated counts; only the
+   slot-96 row is load-bearing. Review 56 F2 (approved) showed the
    ROM `sta_input` copy cannot run in any image: no instruction, constant or data word in any
    revision references it or its `__call_` stub, `sta_input = rom_sta_input` is commented out in the
    eco3 and eco7 scripts, nothing in the archives or IDF references `rom_sta_input`, and

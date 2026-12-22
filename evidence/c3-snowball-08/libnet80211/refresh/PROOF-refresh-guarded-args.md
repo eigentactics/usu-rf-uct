@@ -4,9 +4,10 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-refresh-guarded-args: entry NULL-argument asserts whose callers all pass a guarded pointer
 
-Author: n80-refresh (libnet80211 fan-out), 2026-12-21. **For independent review.** Same method as
+Author: n80-refresh (libnet80211 fan-out), 2026-12-21. **Approved by independent review 66**
+(2026-12-21, all 8 sites; text nits T1 and the SoftAP-off note applied). The entries are in
+`tools/infeasible_sites.json`. Same method as
 PROOF-ht-guarded-args (review 52, approved) and the same tool (`strength-ht/guardnn/`, unmodified).
-Nothing here is in `tools/infeasible_sites.json` yet.
 
 Archive: `libnet80211.a` sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290`.
 Callers searched in all 17 archives of `tools/c3-radio-archives.sha256`.
@@ -23,7 +24,7 @@ before it are prologue stores (`addi sp`, `sw`, `sb zero,…(sp)`) and loads int
 | `chm_set_home_channel` | wl_chm.o | 0x12 | `bnez a0` | `addi sp`, eight `sw` | none |
 | `ieee80211_phy_init` | ieee80211_phy.o | 0x1a | `bnez a0` | `lui`/`addi a5,g_ic`, six `sw`, `lw s4,16(a5)` | none |
 | `ieee80211_recv_action` | ieee80211_action.o | 0x0 | `bnez a0` | nothing | none |
-| `hostap_recv_mgmt` | ieee80211_hostap.o | 0x2c | `beqz a0` | `addi sp`, thirteen `sw` | 0x34, 0x686, 0x68c, and others (census.json) |
+| `hostap_recv_mgmt` | ieee80211_hostap.o | 0x2c | `beqz a0` | `addi sp`, thirteen `sw` | 0x34, 0x686, 0x68c, and withheld sites (counts in census.json) |
 | `cnx_node_join` | wl_cnx.o | 0x1c | `beqz a0` | `addi sp`, nine `sw`, two `sb zero,(sp)` | 0x24 (open) |
 | `ieee80211_alloc_proberesp` | ieee80211_output.o | 0x24 | `beqz a0` | `addi sp`, `lui s9`, `lw s8,0(s9)`, `sw` | 0x2c (debt), 0x316 (not attempted) |
 | `ieee80211_assoc_req_construct` | ieee80211_output.o | 0x24 | `beqz a0` | `addi sp`, `lui s5`, `lw s4,0(s5)`, `sw` | 0x2c (debt), 0x3a2/0x3a6 (WAPI gate, CANDIDATE-wapi-gate.md), 0x4fe (not attempted) |
@@ -55,7 +56,8 @@ taken.
      `hostap_recv_mgmt` or `cnx_node_join`. `ieee80211_alloc_proberesp` and
      `ieee80211_assoc_resp_construct` are named only in `components/esp_wifi/src/wifi_init.c`, in the
      `#ifndef CONFIG_ESP_WIFI_SOFTAP_SUPPORT` stub block review 52 already examined (it removes
-     callers in a non-default build and calls nothing). The other hits are the ESP32-C2 ROM linker
+     callers in a non-default build and calls nothing; in that build the stubs replace these weak
+     bodies, so there is no flash body at all). The other hits are the ESP32-C2 ROM linker
      script, which a C3 build does not use.
 2. **At every call, `a0` is non-NULL on every path.** The verdicts are guardnn's edge-sensitive
    must-analysis over each caller's CFG (review 05's `rd.py`): the non-NULL arm of a `beqz`/`bnez`,
