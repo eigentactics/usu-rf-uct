@@ -163,6 +163,24 @@ FN f_zblock                     # --zero-init negative: a block copy of unknown 
         ret
         .size f_zblock, .-f_zblock
 
+FN f_extcall                    # --fnptr: the table holds an external's address: a direct call to ext_sink2
+        addi sp,sp,-16
+        sw ra,12(sp)
+        call f_mk
+        lui a5,%hi(f_table2)
+        lw a5,%lo(f_table2)(a5)
+        jalr a5
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size f_extcall, .-f_extcall
+
+        .section .data.f_table2,"aw"
+        .p2align 2
+        .type f_table2,@object
+f_table2:
+        .word ext_sink2
+        .size f_table2, 4
         .section .data.f_table,"aw"
         .p2align 2
         .type f_table,@object

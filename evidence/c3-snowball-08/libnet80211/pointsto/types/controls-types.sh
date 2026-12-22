@@ -17,7 +17,7 @@ fail=0
 run() { python3 ../ptsto.py --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:0:4 "$@" "$D/c_fp.o" 2>"$D/err"; }
 # escape sites (function names) of the run, and the functions with a node+0..3 WRITE
 # escape reasons and the functions of their sites, as words
-esc() { run "$@" | awk -F'\t' '/^ESCAPE/{print $2; print $4}' | grep -o "^[a-z:_-]*\|'f_[a-z0-9_]*'" | tr -d "'" | sort -u | xargs; }
+esc() { run "$@" | awk -F'\t' '/^ESCAPE/{print $2; print $4}' | grep -o "^[a-z0-9:_-]*\|'f_[a-z0-9_]*'" | tr -d "'" | sort -u | xargs; }
 writes() { run "$@" | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs; }
 has()  { [[ " $2 " == *" $3 "* ]] && echo "ok   $1: has $3" || { echo "FAIL $1: [$2] lacks $3"; fail=1; }; }
 lacks(){ [[ " $2 " != *" $3 "* ]] && echo "ok   $1: no $3" || { echo "FAIL $1: [$2] has $3"; fail=1; }; }
@@ -30,6 +30,7 @@ has fnptr "$e" indirect-unresolved; has fnptr "$e" f_unresolved      # target fr
 has fnptr "$e" f_cb2                                                 # address handed to ext_register
 has fnptr "$e" return-to-external; has fnptr "$e" f_ret              # f_ret named outside, returns g_keep's node
 lacks fnptr "$e" f_exact; lacks fnptr "$e" f_heap; lacks fnptr "$e" f_cb
+has fnptr-ext "$e" extern:ext_sink2                               # table slot naming an external: that external's escape
 grep -q 'FN-ESC' "$D/err" || true
 e=$(esc $F --entry-refs "$D/refs_void.txt"); lacks fnptr-void "$e" f_ret
 e=$(esc $F --entry-refs "$D/refs.txt");      has zero-init-off "$e" f_zcall; has zero-init-off "$e" f_zblock

@@ -30,6 +30,8 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   - a function address is the G atom of its defining section and offset (`FNKEY`); an indirect call or
     indirect tail jump whose target register holds only function atoms (and NULL, which faults) calls
     exactly those functions, binding their parameters directly;
+  - an indirect call whose target holds only the address of one undefined symbol is a direct call to that
+    external (COPY/ZERO/NOESC/CHARW, the escape of its arguments, and the sibling arity/retain table apply);
   - an unresolved indirect target may be code outside the model (an application or ESP-IDF callback):
     its arguments and their contents escape (`indirect-unresolved`; before, nothing escaped there), and
     its result includes ESC;
@@ -66,10 +68,15 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   memset with a non-zero or unknown value) falls back to X. A load through an allocation's NULL (`('N',)`)
   reads nothing (A-NULL), like a load through `('C', 0)`; before, it read X. With `--fnptr`, an indirect call
   whose target holds only NULL calls nothing.
-- Fix (shared path, not opt-in): a ROM body from `load_rom` has no `.jt`, so its first indirect `jr` crashed
-  the run (`AttributeError`; every `--rom-elf` run of the merged tool did). A body without jump-table data now
-  treats an indirect `jr` as an indirect tail call and also as a jump to every instruction of the function
-  (its jump tables are unknown). Archive bodies are unchanged.
+- Fix (shared path, not opt-in): a ROM body from `load_rom` had no `.jt`, so its first indirect `jr` crashed
+  the run (`AttributeError`; every `--rom-elf` run of the merged tool did). `load_rom` now classifies each
+  indirect `jr`: a switch dispatch (the target register's last definition is `lw rX,0(rY)` and rY's is an
+  `add`) follows the switch tables found in the body (lui+addi addresses in the ROM's read-only data, read
+  from the ELF while the words point into the function; rev3 and rev101 each have 4 such dispatches, in
+  `ppTask`, `rssi_margin` and `TRC_AMPDU_PER_{UP,DOWN}_THRESHOLD`; with no table found, every instruction of
+  the function); every other indirect `jr` (40 of 44, e.g. `ic_ebuf_alloc` through `pp_wdev_funcs`) is an
+  indirect tail call, as for archive bodies. Bodies from node/romview.py (`--rom`), which carry neither
+  attribute, take both. Archive bodies are unchanged.
 - `--diag-no-cascade`: DIAGNOSTIC ONLY, unsound. Loads from untracked memory do not return ESC, so each
   ESCAPE line is a root escape. The output says so; it is never evidence.
 

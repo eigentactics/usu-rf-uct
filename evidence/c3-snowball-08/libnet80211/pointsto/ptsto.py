@@ -200,6 +200,26 @@ def load_rom(elf, bound, ld_files):
     def jtarget(ops):
         m = re.search(r'([0-9a-f]{8})\s*<([^>+]+)', ops)
         return (int(m[1], 16), m[2]) if m else (None, None)
+    # pt-types: ROM jump tables. Words of the ROM's read-only data (LOAD segments in 0x3ff00000..0x3ff40000), read
+    # from the ELF, so an indirect jr in a ROM body can follow its switch table instead of being unknown
+    import struct
+    segs = []
+    with open(elf, 'rb') as fh: raw = fh.read()
+    phoff, phentsize, phnum = struct.unpack_from('<I', raw, 28)[0], struct.unpack_from('<H', raw, 42)[0], struct.unpack_from('<H', raw, 44)[0]
+    for i in range(phnum):
+        ptype, off, vaddr, paddr, fsz = struct.unpack_from('<5I', raw, phoff + i * phentsize)
+        if ptype == 1 and fsz and 0x3ff00000 <= vaddr < 0x3ff40000: segs.append((vaddr, off, fsz))
+    def romword(A):
+        for va, off, fsz in segs:
+            if va <= A and A + 4 <= va + fsz: return struct.unpack_from('<I', raw, off + A - va)[0]
+        return None
+    def jtable(A, lo, hi):
+        out = set()
+        while len(out) < 1024:
+            w = romword(A)
+            if w is None or not (lo <= w < hi): break
+            out.add(w); A += 4
+        return out
     roots = [a for a, (n, sz) in fstart.items() if n in bound and 0x40001d80 <= a]
     todo, seen = list(roots), set()
     fns = []
@@ -213,9 +233,29 @@ def load_rom(elf, bound, ld_files):
             if mn in CBR or mn in ('j', 'jal'):
                 t, _ = jtarget(ops)
                 if t is not None: targets.add(t)
-        lui = {}
+        lui = {}; jts = set(); switch_jr = set(); luiany = {}; prev = []
         for b, mn, ops in body(a):
             o = ops_of(ops); rel = []
+            # a switch dispatch: jr rX right after `lw rX,0(rY)` that follows `add rY,..` (table + index); any
+            # other indirect jr (`lw t1,N(slot table)`) is an indirect tail call
+            if mn == 'jr' and o and o[0] != 'ra':
+                def lastdef(r, k):
+                    for j in range(k - 1, max(-1, k - 12), -1):
+                        mj, oj = prev[j]
+                        if mj in STORES or mj in CBR or not oj: continue
+                        if oj[0] == r: return j
+                    return None
+                j = lastdef(o[0], len(prev))
+                if j is not None and prev[j][0] == 'lw' and len(prev[j][1]) == 2:
+                    mm = re.fullmatch(r'0\((\w+)\)', prev[j][1][1])
+                    k = lastdef(mm[1], j) if mm else None
+                    if k is not None and prev[k][0] == 'add': switch_jr.add(b)
+            # table addresses for the switch search: lui+addi pairs anywhere in the body (not reset at labels)
+            if mn == 'lui' and len(o) == 2: luiany[o[0]] = int(o[1], 16) << 12
+            elif mn == 'addi' and len(o) == 3 and o[1] in luiany:
+                A2 = (luiany[o[1]] + int(o[2])) & 0xffffffff
+                if 0x3ff00000 <= A2 < 0x3ff40000: jts |= jtable(A2, a, a + fstart[a][1])
+            prev = (prev + [(mn, o)])[-12:]
             if b in targets: lui = {}
             if mn in ('jal', 'j'):
                 t, tn = jtarget(ops)
@@ -250,6 +290,8 @@ def load_rom(elf, bound, ld_files):
                 lui.pop(o[0], None)
             if mn in ('jal', 'jalr'): lui = {}
             f.ins[b] = dict(a=b, mn=mn, ops=ops_of(ops), rel=rel)
+        # switch dispatches and the targets of the tables found (empty: unknown, every instruction)
+        f.jr_switch = switch_jr; f.jt = jts if switch_jr else set()
         fns.append(f)
     return fns
 
@@ -706,12 +748,15 @@ def main():
                 # pt-types --fnptr: an indirect call whose target register holds only function atoms (and
                 # NULL, which faults) calls exactly those functions
                 if not A.fnptr: return None
-                out = []
+                out = []; ext = set()
                 for x in val:
                     if fnatom(x): out.append(FNKEY[(x[1], x[2])])
                     elif isnull(x) or x == NUL: continue
+                    elif isinstance(x, tuple) and x[0] == 'G' and x[2] == 0 and ':' not in x[1] and x[1] not in GDEF and x[1] != '@abs':
+                        ext.add(x[1])   # the address of an undefined symbol: a call to that external
                     else: return None
-                return out   # [] when every atom is NULL: the call faults, nothing is called
+                if ext and (out or len(ext) > 1): return None
+                return ('ext', next(iter(ext))) if ext else out   # [] when every atom is NULL: nothing is called
             def ind_unresolved():
                 # pt-types --fnptr: an unresolved target may be code outside the model (an application or
                 # ESP-IDF callback): the arguments and what they point to escape
@@ -845,22 +890,25 @@ def main():
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
                     tg = resolve_ind(v(o[-1]))
-                    if tg is not None: do_call(tg, None)
+                    if isinstance(tg, tuple): do_call([], tg[1])
+                    elif tg is not None: do_call(tg, None)
                     else: ind_unresolved(); do_call(callees_indirect(), None, True)
                     succ = [nxt[a]]
                 elif mn == 'jr':
                     # indirect jump: a jump table of this function (R_RISCV_32 to its labels), else an
                     # indirect tail call
-                    jt_ = getattr(f, 'jt', None)
-                    if jt_: succ = sorted(t for t in jt_ if t in f.ins)
+                    jt_ = getattr(f, 'jt', None); sw_ = getattr(f, 'jr_switch', None)
+                    if sw_ is not None and a in sw_: succ = sorted(t for t in jt_ if t in f.ins) if jt_ else sorted(f.ins)
+                    elif jt_ and sw_ is None: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
                         tg = resolve_ind(v(o[0]))
-                        if tg is not None: do_call(tg, None)
+                        if isinstance(tg, tuple): do_call([], tg[1])
+                        elif tg is not None: do_call(tg, None)
                         else: ind_unresolved(); do_call(callees_indirect(), None, True)
                         setRET(f, v('a0'), v('a1') if A.exact_ret else None); succ = []
                         # pt-types fix: a ROM body (load_rom/romview) has no relocations, so its jump tables are
                         # unknown (no .jt): an indirect jump may also go to any instruction of the function
-                        if jt_ is None: succ = sorted(f.ins)
+                        if jt_ is None and sw_ is None: succ = sorted(f.ins)
                 elif mn in ('j', 'jal') and (mn == 'j' or o[0] == 'zero' or len(o) == 1 and mn == 'j'):
                     tgt = int(o[-1], 16); jrel = [s for t, s in relnames if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
                     g = resolve(f.mem, symadd(jrel[0])[0]) if jrel and not jrel[0].startswith('.L') else None
