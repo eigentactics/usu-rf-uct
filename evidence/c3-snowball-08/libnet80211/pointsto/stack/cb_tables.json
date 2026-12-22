@@ -26,6 +26,20 @@
    "null_in_default_config": true,
    "slots": {},
    "provenance": "g_ic+628 holds the WAPI callback table: ieee80211_register_wapi_cb (libnet80211) stores its argument there and ieee80211_unregister_wapi_cb stores 0 (census: no other flash store to g_ic+628..631 in the objdump scan of the C3 archives; romflow.py finds no ROM store to +628..631 in rev0/rev3/rev101). The register function's only caller is wapi_sm_init in libwapi.a, reached only through esp_wifi_internal_wapi_init, which ESP-IDF v6.1.1 calls only under #if CONFIG_ESP_WIFI_WAPI_PSK (esp_wpa_main.c:584-586; default n). Ruling 2026-12-21 (claims audit): libwapi is archive-level disabled-by-esp-idf. So in the default configuration the holder stays NULL and cnx_sta_leave+0x156 calls nothing."
+  },
+  {
+   "name": "wps_funcs",
+   "holder": "g_ic:444",
+   "writers": [
+    "wifi_set_wps_cb_process"
+   ],
+   "slots": {
+    "0": "wps_parse_scan_result",
+    "4": null,
+    "8": "wps_sm_rx_eapol",
+    "12": "wps_start_pending"
+   },
+   "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 wifi_set_wps_cb_process (the ieee80211_ioctl handler that esp_wifi_set_wps_cb_internal queues with its argument) frees the old table and stores the argument to g_ic+444. Its only callers are in components/wpa_supplicant/esp_supplicant/src/esp_wps.c: :1330 with wps_cb, os_zalloc'd at :1316, and :749 and :1401 with NULL. It is declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Census of other writers: globflow.py target g_ic:444-447 over libnet80211, libpp and libespnow (README step 12); romflow.py on the rev0/rev3/rev101 ROM listings finds no ROM store to g_ic+444..447; the in-run writer check. Table: struct wps_funcs (esp_wifi_driver.h:177), 4 pointers, each assigned once at esp_wps.c:1320-1323 before registration: slot 0 wps_parse_scan_result, slot 4 NULL (wifi_station_wps_start), slot 8 wps_sm_rx_eapol, slot 12 wps_start_pending. No whole-struct writes to wps_cb besides the zeroing allocation."
   }
  ],
  "ext": {
@@ -72,6 +86,41 @@
    "ret": "scalar",
    "basis": "source",
    "provenance": "int wpa_parse_wpa_ie_wrapper(const u8 *wpa_ie, size_t wpa_ie_len, wifi_wpa_ie_t *data), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:301 (ESP-IDF v6.1.1): fills the 36-byte wifi_wpa_ie_t (esp_wifi_driver.h:111-121) from a local struct; data->pmkid may point into wpa_ie, so wpa_ie is modelled as retained (conservative) and the written words as possibly pointers. Interface only; three arguments."
+  },
+  "wps_parse_scan_result": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static bool wps_parse_scan_result(struct wps_scan_ie *scan), components/wpa_supplicant/esp_supplicant/src/esp_wps.c:240 (ESP-IDF v6.1.1). Reads scan and the IEs its fields point to; copies their contents (wpabuf_alloc_copy :289, os_memcpy :309 and :316) into WPS state and never stores scan or a pointer loaded from it, and never writes through scan. The libnet80211 functions it calls (esp_wifi_get_mode, esp_wifi_enable_sta_privacy_internal, and through wps_build_ic_appie_wps_ar esp_wifi_set_appie_internal) are already entry roots of the run. One argument."
+  },
+  "wps_sm_rx_eapol": {
+   "nargs": 3,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {}
+   ],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int wps_sm_rx_eapol(u8 *src_addr, u8 *buf, u32 len), esp_wps.c:872 (ESP-IDF v6.1.1): both pointers modelled as retained (conservative). Three arguments."
+  },
+  "wps_start_pending": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int wps_start_pending(void), esp_wps.c:652 (ESP-IDF v6.1.1). No arguments."
   }
  }
 }

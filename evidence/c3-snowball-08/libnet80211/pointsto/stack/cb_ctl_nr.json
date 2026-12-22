@@ -1,0 +1,4 @@
+{"schema": "cb-tables/1",
+ "tables": [{"name": "ctl_funcs", "holder": "g_holder:4", "writers": ["reg_cb", "unreg_cb"],
+             "slots": {"8": "ctl_slot_fn"}, "provenance": "control (c_cb.S CASE=7)"}],
+ "ext": {"ctl_slot_fn": {"nargs": 1, "args": [{"ptr": true}], "ret": "scalar", "basis": "control", "provenance": "control: reads a0, retains nothing"}}}

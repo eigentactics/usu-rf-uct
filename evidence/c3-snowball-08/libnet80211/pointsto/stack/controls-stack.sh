@@ -15,16 +15,18 @@ for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sa$c.o" c_sobj2.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rt$c.o" c_ret.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/osi$c.o" c_osi.S || exit 1; done
 echo '{"228": ["_timer_disarm", 1, false], "400": ["_queue_send", 3, false]}' > "$D/osi_t.json"
+echo '{"180": ["_event_post", 5, false]}' > "$D/osi_e.json"
 riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/tmr.o" c_tmr.S || exit 1
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ec$c.o" c_ecopy.S || exit 1; done
 echo '{"224": ["_timer_arm", 3, false], "228": ["_timer_disarm", 1, false], "236": ["_timer_setfn", 3, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi_tmr.json"
-for c in 1 2 3 4 5 6; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/cb$c.o" c_cb.S || exit 1; done
+for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/cb$c.o" c_cb.S || exit 1; done
 checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL lines
     local PT=$1
     run() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 "$@" 2>/dev/null; }
@@ -93,6 +95,8 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     e=$(cbg --cb-tables cb_ctl_sc.json "$D/cb6.o"); [[ -z $e ]] && echo "ok   cb-smear-census: g_obj does not escape" || echo "FAIL cb-smear-census: escapes [$e]"
     e=$(cbg --cb-tables cb_ctl_nd.json "$D/cb1.o"); [[ -z $e ]] && echo "ok   cb-null-default: g_obj does not escape" || echo "FAIL cb-null-default: escapes [$e]"
     [[ $(cbl "$D/cb5.o") == applied ]] && echo "ok   cb-null: an unlisted NULL store keeps the table" || echo "FAIL cb-null: CBTABLE not applied"
+    e=$(cbg --cb-tables cb_ctl_nr.json "$D/cb7.o"); [[ -z $e ]] && echo "ok   cb-frame-read: a frame passed to a non-retaining slot keeps g_obj" || echo "FAIL cb-frame-read: escapes [$e]"
+    has  'cb-frame-retain' "$(cbg --cb-tables cb_ctl.json "$D/cb7.o")" stack-escape
     [[ $(cbl --index "$D/cb4.o") == applied ]] && echo "ok   cb-zext: indexed store (zext.b) leaves the holder" || echo "FAIL cb-zext: CBTABLE not applied"
     # --osi-tail: an adapter call made as a tail jump
     ot() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi_t.json" --fnptr "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_|-]*' | awk '{print $NF}' | xargs; }
@@ -168,6 +172,13 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     lacks 'rcopy-bound'  "$(rcw --index --range-copies "$D/rc2.o")" rc_copy
     has  'rcopy-unbound' "$(rcw --range-copies "$D/rc2.o")" rc_copy
     has  'rcopy-hit'     "$(rcw --index --range-copies "$D/rc3.o")" rc_copy
+    # --osi-event-copy (c_evt.S): _event_post copies size bytes of its data argument
+    evg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi_e.json" --fnptr "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_-]*' | awk '{print $NF}' | xargs; }
+    has  'evt base'      "$(evg "$D/ev1.o")" stack-escape
+    e=$(evg --osi-event-copy "$D/ev1.o"); [[ -z $e ]] && echo "ok   evt: a frame scalar posted, g_obj does not escape" || echo "FAIL evt: escapes [$e]"
+    has  'evt-copied'    "$(evg --osi-event-copy "$D/ev2.o")" osi-event-copy:_event_post
+    has  'evt-unbounded' "$(evg --osi-event-copy "$D/ev3.o")" stack-escape
+    e=$(evg --osi-event-copy "$D/ev4.o"); [[ -z $e ]] && echo "ok   evt-8: sp+8..15 posted, g_obj does not escape" || echo "FAIL evt-8: escapes [$e]"
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -213,5 +224,7 @@ mutant ret-uses-ignore-addr ptsto.py "s.replace('(f.name in RETNULL and f.name n
 mutant cb-smear-always  ptsto.py   "s.replace('if CBHOLD[(x[1], x[2] + off)][3]:', 'if True:')" || fail=1
 mutant cb-nd-table     ptsto.py    "s.replace(\"None if nd_ else '@cb:' + t_['name']\", \"'@cb:' + t_['name']\")" || fail=1
 mutant rcopy-no-write  ptsto.py    "s.replace('for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))', 'pass')" || fail=1
+mutant ext-retain-no-frame ptsto.py "s.replace(\"if hasS: escst = True; esc_add(stackvals, 'stack-escape')\", 'pass')" || fail=1
+mutant evt-no-range     ptsto.py    "s.replace('for k_ in [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + ev_n]:', 'for k_ in []:')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 91 checks and 30 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 98 checks and 32 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -155,6 +155,12 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     element set writes the overlapping words (`setGM` on each key `o-3 .. o+n-1`) instead of smearing the object.
   - Diagnostics `PTSTO_DEBUG=smear:SUBSTR` and `gunk:SUBSTR` print the sites that smear a global, or that turn a
     global address into an unknown-offset one.
+- Step 12:
+  - `--cb-tables` C3 file: the `wps_funcs` table (holder `g_ic+444`, writer `wifi_set_wps_cb_process`; slot 0
+    `wps_parse_scan_result` reads its argument only).
+  - `--osi-event-copy`: the adapter `_event_post` copies `size` bytes of its data argument; a frame argument with
+    a bounded size escapes only the overlapping frame words.
+  - Diagnostic `PTSTO_DEBUG=gleak:SUBSTR:OFF` prints the sites that store a global's address `SUBSTR+OFF`.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
