@@ -89,7 +89,12 @@ REACHED = {
     "evidence/rom-override-02/bt-reached.json": "btdm",  # fail-then-pass on p1 (Bug #57)
     "evidence/romov-cov-01/reached.json": "wifi",  # C3_COVERAGE app-ab runs on p6 (coord-3)
     "evidence/romov-cov-02/reached-bt-healthy.json": "btdm",  # BLE soak, coverage shard 1/2 (healthy run c3s1)
-    "evidence/romov-cov-04/reached-bt-union.json": "btdm",  # six healthy BLE coverage shards (coord-4)
+    "evidence/romov-cov-04/reached-bt-union.json": "btdm",
+    "evidence/c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011/reached-bt.json": "btdm",  # snowball 08 BLE VHCI connection round, measured peripheral (round 4b), four C3_ROM_OVERRIDE coverage shards (board-3)
+    "evidence/c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731/reached-bt.json": "btdm",  # snowball 08 BLE VHCI connection round, measured central (round 4a), four C3_ROM_OVERRIDE coverage shards (board-3)
+    "evidence/c3-snowball-08/libbtdm_app/vhci-extadv-20261222T074803/reached-bt.json": "btdm",  # snowball 08 BLE VHCI extadv (round 3), four C3_ROM_OVERRIDE coverage shards (board-3)
+    "evidence/c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/reached-bt.json": "btdm",
+    "evidence/c3-snowball-08/libbtdm_app/vhci-dtm-20261222T065718/reached-bt.json": "btdm",  # snowball 08 BLE VHCI DTM (round 2), four C3_ROM_OVERRIDE coverage shards (board-3)  # snowball 08 BLE VHCI sweep (round 1), four C3_ROM_OVERRIDE coverage shards (board-3)  # six healthy BLE coverage shards (coord-4)
     "evidence/romov-board-01/reached-p6-restarts.json": "wifi",  # AP-restart soak, p6
     "evidence/romov-board-01/reached-k6b-modem-ba.json": "wifi",  # modem-sleep + BA, k6b
     "evidence/romov-board-01/reached-k6b-modem-ba-c.json": "wifi",  # same, C table image
@@ -105,6 +110,7 @@ REACHED = {
     "evidence/c3-snowball-08/libpp/dl-dl2-20261219T164751/reached.json": "wifi",
     "evidence/c3-snowball-08/libpp/pm-p1-20261219T190028/reached.json": "wifi",
     "evidence/c3-snowball-08/libnet80211/apiz1r-20261221T154834/reached.json": "wifi",  # snowball 08 libnet80211 round apiz1r: scenario z1 on the rig hostapd AP, C3_ROM_OVERRIDE_ONLY the 11 queue-item-2 bodies, tables rom, coverage
+    "evidence/c3-snowball-08/libnet80211/apiqs3-20261222T040458/reached.json": "wifi",  # libnet80211 round apiqs3 (QUEUE-2 S3): scenario qs3, remain-on-channel while streaming, C3_ROM_OVERRIDE_ONLY ieee80211_output_pending_eb, tables c, coverage
     "evidence/c3-snowball-08/libnet80211/apiz7r-20261221T214923/reached.json": "wifi",  # libnet80211 round apiz7r (n80-triage Q1r): scenario z7, C3_ROM_OVERRIDE_ONLY the three Q1r bodies, tables c, coverage
     "evidence/c3-snowball-08/libpp/meshg-gover-20261219T233930/reached.json": "wifi",  # snowball 08 libpp mesh scenario g (non-root, mesh PS), C3_ROM_OVERRIDE_ONLY pm_is_waked, tables rom, coverage  # snowball 08 libpp p1: modem-sleep broadcast probe, C3_ROM_OVERRIDE_ONLY pm_disable_dream_timer, tables rom, coverage  # snowball 08 libpp DL2: legacy TXOP, downlink stream, busy stop; C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group D2: TXOP/AMPDU/aging/retry workload, C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group A2: power save with MAC/BB power-down, C3_ROM_OVERRIDE_ONLY the 13 class-A bodies, coverage
 }

@@ -44,7 +44,7 @@ mt_mod_peer are only the `R_RISCV_CALL`s listed in the table (no data relocation
 formation, no ROM alias in any `esp32c3.rom*.ld`, no ESP-IDF source reference). esp_now_add_peer
 and esp_now_unregister_send_cb are public (`esp_now.h`) and have no archive caller.
 
-## Entry sequence (retail disassembly, `objdump -dr`, relocations resolved)
+## Entry sequence (paraphrased from the retail code, relocations resolved)
 
 All seven public wrappers involved (esp_now_add_peer, esp_now_unregister_send_cb,
 esp_now_register_send_cb, esp_now_register_recv_cb, esp_now_get_user_oui, esp_now_mod_peer, and
@@ -52,23 +52,16 @@ esp_now_set_peer_rate_config for the other audit item) begin the same way (offse
 esp_now_add_peer; esp_now_unregister_send_cb is 2 bytes earlier, esp_now_set_peer_rate_config
 2..8 bytes later):
 
-```
-0x0e  lw   a4, 0(%lo .LANCHOR0)        ; g_espnow_lock
-0x1c  lw   a5, 0(%lo g_osi_funcs_p)    ; P
-0x26  bnez a4, L                      ; lock exists
-0x28  lw   a5, 76(a5)                 ; P->_mutex_create   (address P+76)
-0x2a  jalr a5
-0x2c  sw   a0, 0(.LANCHOR0)
-0x30  bnez a0, L
-0x32  lw   a5, 0(%lo g_osi_funcs_p)    ; class A site 0x3e tests this reload
-...
-L: 0x78 lw a5, 0(%lo g_osi_funcs_p)    ; reload P
-   0x7e lw a5, 84(a5)                  ; P->_mutex_lock    (address P+84)
-   0x80 jalr a5
-```
+- 0x0e: load the lock handle `g_espnow_lock` (`.LANCHOR0`).
+- 0x1c: load P = `g_osi_funcs_p`.
+- 0x26: if the lock handle is non-NULL, branch to L.
+- 0x28: load the adapter word at P+76 (`_recursive_mutex_create`); 0x2a calls it.
+- 0x2c: store the result to `g_espnow_lock`; 0x30: if it is non-NULL, branch to L.
+- 0x32: reload P (class A site 0x3e tests this reload).
+- L, 0x78: reload P. 0x7e: load the adapter word at P+84 (`_mutex_lock`); 0x80 calls it.
 
-Every path from entry to a listed site, or to the call into an mt_ body, executes `lw a5,76(P)` (lock
-absent) or `lw a5,84(P)` (at L) first, where P is the value of `g_osi_funcs_p` read at entry or at L.
+Every path from entry to a listed site, or to the call into an mt_ body, loads the adapter word at P+76
+(lock absent) or at P+84 (at L) first, where P is the value of `g_osi_funcs_p` read at entry or at L.
 
 ## Lemma
 
@@ -77,8 +70,8 @@ esp_wifi_deinit), no listed class A site takes its NULL arm and no listed class 
 NULL-slot arm.
 
 Proof. Take the first `lw` of `g_osi_funcs_p` on the path (0x1c), value P0.
-1. P0 = 0. The next adapter access on either path is `lw 76(0)` = 0x4c or (at L, reloaded value P1)
-   `lw 84(P1)`. If P1 = 0 that is address 0x54. Both are below 0x20000000, so by [P-abort-PMP] the
+1. P0 = 0. The next adapter access on either path is the load of the word at 0+76 = 0x4c or
+   (at L, reloaded value P1) the load at P1+84. If P1 = 0 that is address 0x54. Both are below 0x20000000, so by [P-abort-PMP] the
    execution ends there, before any listed site and before any mt_ call. If P1 ≠ 0, see case 2 with
    P1 in place of P0 (the lock path starts at L).
 2. P0 ≠ 0 (or P1 ≠ 0). By W1 the pointer is never stored again, so every later load of

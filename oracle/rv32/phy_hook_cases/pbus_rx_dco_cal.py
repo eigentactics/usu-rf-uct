@@ -11,7 +11,7 @@ residual grew relative to the previous iteration: |I - I_prev| against |3I/2|
 The stub's {I, Q} were one function of the constant return, the same every
 iteration, so I - I_prev was always 0 (0x1cc, 0x232 one way) and Q could not be large
 while I was small (0x2ee one way).  Two OUT entries store I and Q per call; slot 256 is
-already |x| for this target (wave43_callbacks.ABS_MODEL_TARGETS).  Residuals are
+|x| (ROM abs, wave43_callbacks).  Residuals are
 signed DC readings within +/-512 that shrink and overshoot as a real loop does."""
 import struct
 

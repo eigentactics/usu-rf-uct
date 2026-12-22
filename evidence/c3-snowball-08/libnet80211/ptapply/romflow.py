@@ -4,7 +4,7 @@
 """Flow-sensitive ROM g_ic tracker (adopted from review 68's romflow3.py, 2026-12-22, unchanged except
 this header; it replaces pt-apply's romgic.py, which review 68 showed unsound).
 
-    python3 -B romflow.py ROM_LISTING LO HI
+    python3 -B romflow.py ROM_LISTING LO HI [CELL_ADDR_HEX] [--elf ROM_ELF]
 
 ROM_LISTING is `objdump -d --no-show-raw-insn` of a C3 ROM ELF. Per function that contains a
 `lui r,0x3fce0`, a forward may-analysis over the function's CFG tracks &g_ic_ptr+k (from lui/addi), and
@@ -18,10 +18,22 @@ Intraprocedural: a g_ic value that reaches a callee is reported as a call row, t
 Controls: controls/romflow-control.s (controls/run-romflow.sh): three store forms found, a
 different-global load through a recycled lui register rejected; on the real ROM listings the known
 writers of g_ic+582 (wifi_rf_phy_enable/disable) and +583 (ieee80211_ampdu_start_age_timer) found."""
-import re, sys
+import os, re, sys
 from collections import defaultdict
-GP = 0x3fcdf860
+_ELF = None
+if '--elf' in sys.argv:   # romjr (2026-12-22): the ROM ELF for jump-table words; removed before the positional args
+    _k = sys.argv.index('--elf'); _ELF = sys.argv[_k + 1]; del sys.argv[_k:_k + 2]
+GP = int(sys.argv[4], 16) if len(sys.argv) > 4 else 0x3fcdf860   # optional 4th arg: another ROM pointer cell (espnow-res: g_chm 0x3fcdf864)
 lo, hi = int(sys.argv[2]), int(sys.argv[3])
+# romjr fix (2026-12-22): a `jr rX` other than `jr ra` used to end the path with no row. It is now
+# classified by ../globals/romjr.py: a proven local jump table continues at the table's targets (before,
+# the switch cases were never analysed); anything else is an indirect tail call and gets a call row
+# ("tail jr") like jal/jalr. --elf ROM_ELF supplies the table words; without it no jr is a proven table, so
+# every one is reported as a tail call and its path also continues at every instruction (fails closed).
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location('romjr', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'globals', 'romjr.py'))
+romjr = _ilu.module_from_spec(_sp); _sp.loader.exec_module(romjr)
+_img = romjr.RomImage(_ELF) if _ELF else None
 FN = re.compile(r'^([0-9a-f]{8}) <([^>]+)>:')
 INS = re.compile(r'^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$')
 body, cur = {}, None
@@ -54,12 +66,21 @@ for f, ins in body.items():
         a, mn, o = ins[i]
         s = []
         if mn in ('j', 'c.j'): t = target(o); return [idx[t]] if t in idx else []
+        if mn in ('jr', 'c.jr') and ops(o) and ops(o)[0] != 'ra':
+            c, tg = jrclass(i)
+            if c == 'table': return [] if tg is None else sorted(idx[t] for t in tg if t in idx)
+            return [] if _img is not None else list(range(len(ins)))
         if mn in ('ret', 'jr', 'c.jr', 'mret') or (mn == 'jalr' and o.split(',')[0] in ('zero', 'x0')): return []
         if mn.startswith('b') or mn in ('c.beqz', 'c.bnez'):
             t = target(o)
             if t in idx: s.append(idx[t])
         if i + 1 < len(ins): s.append(i + 1)
         return s
+    _jr = {}
+    def jrclass(i):
+        if i not in _jr:
+            _jr[i] = romjr.classify(ins[:i + 1], ins[0][0], ins[-1][0], _img.read_word if _img else (lambda a: None))
+        return _jr[i]
     IN = [None] * len(ins); IN[0] = {}
     work = [0]; hits = set()
     def transfer(i, st):
@@ -96,6 +117,10 @@ for f, ins in body.items():
                     if k is None: hits.add('%x %s g_ic+? (unknown index)' % (a, mn))
                     elif k + imm <= hi and k + imm + W[mn] > lo: hits.add('%x %s g_ic+%d' % (a, mn, k + imm))
                 if any(t == 'G' for t, k in st.get(p[0], ())): hits.add('%x %s stores g_ic+%s value to %s' % (a, mn, sorted(str(k) for t, k in st[p[0]] if t == 'G'), p[1]))
+            return st
+        if mn in ('jr', 'c.jr') and p and p[0] != 'ra' and jrclass(i)[0] == 'tail':
+            g = [r for r in ARGS if any(t == 'G' for t, k in st.get(r, ()))]
+            if g: hits.add('%x tail jr %s with g_ic in %s' % (a, p[0], ','.join('%s=%s' % (r, sorted(str(k) for t, k in st[r] if t == 'G')) for r in g)))
             return st
         if mn in ('jal', 'jalr', 'c.jal', 'c.jalr', 'call') and not (mn == 'jalr' and p and p[0] in ('zero', 'x0')):
             g = [r for r in ARGS if any(t == 'G' for t, k in st.get(r, ()))]

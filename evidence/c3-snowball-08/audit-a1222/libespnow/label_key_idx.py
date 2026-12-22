@@ -4,7 +4,11 @@
 # /// script
 # dependencies = ["pyelftools==0.33", "unicorn==2.1.4"]
 # ///
-"""Audit A-1222 / review 70 item 4: label mt_get_key_idx.constprop.0's cases 1, 5, 9, 15, 16 and 17.
+"""SUPERSEDED (2026-12-22): review 70's re-review approved CONSTRUCTION-mt_get_key_idx-0x3a-v2.md, so these
+labels were removed from oracle/rv32/domain_overrides.json. `--check` now verifies that no label for the body
+remains; running without --check refuses to write. The original purpose, kept for the record:
+
+Audit A-1222 / review 70 item 4: label mt_get_key_idx.constprop.0's cases 1, 5, 9, 15, 16 and 17.
 
 These are the only witnesses of arm 0x3a->0x3e (every one of the 25 key indices masked on interface 0
 or 1): each answers 1 to every ieee80211_mt_key_is_mask call (audit A-1222 arms.json). Review 70 found
@@ -36,6 +40,15 @@ TABLE = ROOT / "oracle/rv32" / T.DOMAIN_OVERRIDES
 
 
 def main():
+    table = json.loads(TABLE.read_text())
+    if "--check" in sys.argv:
+        ok = NAME not in table
+        print(NAME, "labels", "absent (superseded by construction v2)" if ok else "PRESENT")
+        return 0 if ok else 1
+    raise SystemExit("superseded by CONSTRUCTION-mt_get_key_idx-0x3a-v2.md (review 70 re-review): not relabelling")
+
+
+def _original_main():  # kept for the record; no longer called
     table = json.loads(TABLE.read_text())
     stream = list(T._cases_unlabelled(NAME, ARENA, NVS, IC, case))
     entries = {}

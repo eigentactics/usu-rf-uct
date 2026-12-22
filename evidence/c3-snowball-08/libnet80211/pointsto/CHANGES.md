@@ -38,6 +38,14 @@ output is unchanged (the diagnostics only print under `PTSTO_DEBUG`).
   smear, `PARAM`, `PIND` or `RET` to receive a tracked atom of a type containing SUBSTR).
 - `stack/cb_tables.json`: `wpa_funcs` slot 88 (`wpa_config_done`) and a new `wpa2_funcs` table at `g_ic+440`
   (ROM census `stack/romflow440.txt`).
+- Review 88 (shared copy path, so also step 11's `--range-copies` and the frame branch):
+  - The copy length comes from the ext entry's `len_args`; built-in `memcpy`/`memmove` keep `a2`. A copy with no
+    length argument, such as `strcpy`, has no length and keeps the old rule, and `--copy-bounds` needs a length
+    register. This is a soundness fix; the C3 pass-1 output is byte-identical before and after it.
+  - `--range-copies-heap` also requires `0 <= o` and `o + n <=` the type's smallest constant allocation size
+    (`HSIZE`, monotone).
+  - `RCHEAP` lines now read `site len N off O size S`.
+  - Controls: `stack/c_r88.S` and `stack/c_r88g.S`. Mutants: `hcopy-no-lowpad`, `hcopy-any-len`, `hcopy-no-size`.
 - `stack/cb_tables.json`: `wpa_funcs` slots 12 (`wpa_sta_connected_cb`) and 0 (`wpa_attach`), pt-getie's entries, committed here.
 
 ## claude/pt-stack (stack-address escape refinement): one opt-in option, one shared-path fix
@@ -224,6 +232,34 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     only);
   - a callee's loads from its caller's outgoing-argument area read the default X.
   No C3 function was checked for either.
+- pt-getie (claude/pt-getie, on step 16; `stack/RETM.md`), two opt-in additions marked `pt-getie` in the source:
+  - `--null-edges`: on the zero edge of `beqz`/`bnez r`, r is exactly `{C 0}` (pointer atoms dropped; byte tags
+    kept);
+  - `--ret-uses` use `read-bytes` {max: N} (needs `--fnptr --exact-ret`): the outside callers only read
+    `[p, p + N)` of the returned a0. The contents of the overlapping words escape (`ret-read-content`), p does
+    not. a1 escapes as before, and the claim is void once the function's address escapes. C3 entry:
+    `esp_wifi_sta_get_ie`, 257.
+
+  - follow-up, both `--index` add transfers: `--null-index` (a scalar base plus a bounded index stays an exact R
+    below 0x1000, so A-NULL applies, instead of X) and `--const-add` (a pointer set plus an exact constant is
+    shifted, as `addi` does, instead of an unknown offset plus X).
+
+  Review 82 fix: a `--layout` sub-object view escapes its whole base's contents.
+
+  Review 83: `--const-add` keeps a shifted offset only inside its object (`GSIZE`, or a fixed `--alloc` size), and
+  otherwise falls back; each run prints a `## CONSTADD` summary.
+
+  - follow-up 2 (stackuse.py and ptsto.py, all with `--stack-summaries`):
+    - `--a1-live` (with `--exact-ret`): A-RET32 as a checked fact. Interprocedural a1 liveness at returns, X for a
+      dead a1 after calls, and no PARAM binding of a register that is dead into the callee.
+    - `--su-quiet-frame`: an own-frame address handed to an `OSI_QUIET` slot, or word-stored at a known own-frame
+      offset, does not leak the frame (wifi_log's va_list).
+    - `--su-copy-bounds` (with `--copy-bounds`): the summaries use the reviewed copy bounds. C3 entry
+      `ieee80211_phy_mode_show+0x3a`, 6.
+
+  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`, `c_r83.S`, `c_r83b.S`, `c_a1.S`,
+  `c_qf.S`), 92 checks and 37 mutants.
+  `stack/controls-stack.sh` passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 
 Branched from claude/pt-index (8cc7400c). Sibling claude/pt-stack (stack rule) changes the stack/escape path; nothing
@@ -635,3 +671,88 @@ The command line and output format are unchanged. Model changes:
   entry (positive); one assigned only in esp32c2's ROM script does not (negative); eco3 counts at the
   default revision and eco7 only with `--rev-min 101`; a linker-fragment-only and a comment-only name are
   dropped; a PROVIDE alias stays. The loose rule keeps all seven, so the test discriminates.
+
+## n80-proofs2: context diagnostic (PTSTO_CTX_DIAG)
+
+- `PTSTO_CTX_DIAG=fn,fn,...` with `--channels --contexts-out` prints, for each named function, a `CTXWHY`
+  line per context (origin: root, entry or leaky; one call chain back to it) and a `CTXNOLEAK` line
+  with its contexts recomputed as if no function were leaky (only the entry list is `ext`), plus a
+  count line. Diagnostic only: it sizes what removing leaky escapes could settle. Results and
+  contexts are unchanged; controls-chan passes.
+
+## n80-proofs2: dispatcher census, ppTask guard, C3 ROM-overridden entries (rulings "n80-proofs2 contexts", "contexts 2")
+
+- **`--dispatch FILE`** (dispatch/1 JSON, with `--channels`). For each listed call site `FN+0xADDR` (the
+  `jalr`), the indirect call resolves to a census-complete handler set instead of becoming an unresolved
+  call. When the target value also holds non-function atoms (X), the targets are the whole census;
+  otherwise they are the observed function atoms. Two modes:
+  - `"handlers"`: an explicit census (every name must be an analysed function);
+  - `"table": SYM`: every function atom of the global table SYM (its own section; initial relocations
+    and stores).
+  Each handler then runs in the dispatcher's contexts (a resolved edge). In-run checks void the site
+  for the rest of the run, after which it is an ordinary unresolved call:
+  - any observed function outside the census;
+  - in table mode, any non-function, non-NULL atom in the table, smeared stores included.
+  A `DISPATCH` line reports each site as applied or void (with the reason) or not reached.
+- **`--ctx-guard FN+0xADDR=CTX`.** A call site that runs only in context CTX (ruling (d): the inline
+  `ieee80211_ioctl` → `ieee80211_ioctl_process` call at +0x1d4, taken only when
+  `current_task_is_wifi_task()` is true). The edge passes only CTX, and only from callers that can
+  run in CTX (CTX itself, or `ext`, which is any task). An edge that also has an unguarded site
+  passes everything. `GUARD` lines name the callees seen at each site.
+- **Relation to pt-stack's `--cb-tables`.** `--cb-tables` needs `--fnptr`, which `--channels` refuses
+  (controls-chan). It models outside tables whose slots hold outside functions. `--dispatch` keeps
+  the same contract (a census file with provenance, checked during the run, void on a
+  contradiction) for analysed handlers under `--channels`. The two do not overlap; nothing in
+  ptsto's `--cb-tables` path changed.
+- **`entries.py --rom-overridden tools/rom-override/bodies.json`** (ruling (c)). A C3 ROM-script name
+  makes the flash body an entry only when bodies.json lists it with a non-empty `table_init`, i.e.
+  ROM reaches it through a table the flash code fills. Otherwise the name binds the ROM copy, and
+  the name is dropped with that reason. Ruling (b): the 18 names that only `coexist_debug.c` /
+  `esp_coexist_debug.h` mention (CONFIG_ESP_COEX_GPIO_DEBUG, default n) are reviewed `--exclude`s;
+  `ppTask`'s exclusion now cites the same Kconfig.
+- **Controls.**
+  - `controls-dispatch/run.sh`:
+    - without options, h1, t1, t2 and g_callee are `ext`;
+    - with the census and table sites, both apply, ESC is empty, and the handlers run only on the
+      receiving task;
+    - an entry that stores X into the table voids that site;
+    - a census missing an observed handler voids its site;
+    - the guard keeps g_callee task-only while the unguarded ng_callee stays `ext`;
+    - a mutant whose guard passes every context is caught.
+  - `controls-entries` gains the ROM-overridden cases (one name with `table_init`, one without).
+  - All earlier controls pass: chan, conv, entries, stack.
+- **Registration tables (ruling (3)), `"registered"` sites in the same dispatch/1 file.** A site entry
+  `{"site": DISPATCHER, "registered": NAME, "writers": [FN+0xADDR, ...]}` names a table by its census
+  writer store sites. Function atoms stored at a writer site are registered in NAME, whether or not
+  the table object has escaped (`reg_store`, called from `setFM`/`setGM`). In `note_escape`, a
+  writer's store of a function does not make it leaky. The dispatcher sites resolve to the
+  registered set when the loaded value holds X, else to the observed functions. In-run check: a
+  function observed at a dispatcher but not registered voids the table. Its registered functions
+  then become leaky (`registration-void`), and the site is unresolved from then on. Writer sites are
+  reviewed store instructions into the table. That outside code does not write or call the table
+  is the census assumption the ruling accepts.
+  Controls (`controls-dispatch`, dreg.S/dregbad.S/reg.json):
+  - r1, stored into an escaped table at its census writer, is `ext` without the census and
+    task-only with it;
+  - a store of r2 at a non-writer site voids the table, and both are `ext`;
+  - a mutant that never registers writer stores is caught.
+- **Outside registrations.** A writer site that stores something other than an analysed function
+  (outside code's handler, X) marks the table. Its dispatchers then return `(INDIRECT, registered)`:
+  an outside call (the arguments escape; `ind_ext_of` now accepts that form) plus a resolved edge to
+  every registered function (`do_call` now adds `CHN.edge` for the known part). Control `dregx.S`: r1
+  keeps `task:task_reg` and also gets `ext`, because the outside call receives a5, which holds the
+  target.
+- **Named tables in registration entries.** A `"registered"` entry may also name its table global
+  (`"table": SYM`, its own section). Its exact-offset contents (initial relocations and stores) are
+  registered as well. An exact-offset non-function store into it voids the table (constants, i.e. id
+  and flag words, are allowed). At such a site the loaded value's other functions come from the
+  model's untracked-pointer or smear fallback, since the load itself is from the table by review; they
+  are replaced like X. Control: `reg-tab.json` registers g_tab by its initial relocations (t1/t2
+  task-only), and dbad.S's exact-offset X voids it.
+- Table census helper: `proofs2/regcensus.py` (writer, dispatcher and load-only rows from fieldflow
+  JSON).
+- **pt-stack's OS-adapter fix (195fa0f7), taken for step 3.** The `OSI_RETAIN` line is copied verbatim
+  from 195fa0f7, so the later merge is identical text. The step-3 run uses `osi.json` regenerated by
+  195fa0f7's osi_arity.py (`proofs2/pt/osi-fixed.json`: slots 456 `_coex_schm_register_cb` with 2
+  arguments, and 460 `_coex_register_start_cb`). Steps 0-2 used the old table. pt-stack's impact
+  check found no tracked conclusion that changes.

@@ -13,16 +13,16 @@ Claim: in the default domain, sites 0x3a, 0x5a, 0x78, 0xb4, 0x19e, 0x1c8, 0x202 
 one outcome, and 0x1cc and 0x206 are never reached (their reviewed infeasible-review-04 proofs, which
 hold for every int8 argument, are unaffected).
 
-| site | instruction | only outcome in domain | why |
+| site | branch (paraphrased) | only outcome in domain | why |
 |---|---|---|---|
-| 0x3a | `bnez s0` | taken (0x13e) | s0 = a0 ≠ 0 |
-| 0x5a | `bnez s0` | taken (0x152) | s0 ≠ 0 |
-| 0x78 | `bnez s0` | taken (0x168) | s0 ≠ 0 |
-| 0xb4 | `beqz s0` | fall-through (0xb6) | s0 ≠ 0 |
-| 0x19e | `beqz s0` | fall-through (0x1a2) | s0 ≠ 0 |
-| 0x22a | `beqz s0` | fall-through (0x22c) | s0 ≠ 0 |
-| 0x1c8 | `bgeu 680, a5` | taken (0x1ce) | a5 ≤ 654 on every path to 0x1a4 |
-| 0x202 | `bge 32, a4` | taken (0x208) | a4 < -1 on every path to 0x1ee |
+| 0x3a | branch if s0 ≠ 0 | taken (0x13e) | s0 = a0 ≠ 0 |
+| 0x5a | branch if s0 ≠ 0 | taken (0x152) | s0 ≠ 0 |
+| 0x78 | branch if s0 ≠ 0 | taken (0x168) | s0 ≠ 0 |
+| 0xb4 | branch if s0 = 0 | fall-through (0xb6) | s0 ≠ 0 |
+| 0x19e | branch if s0 = 0 | fall-through (0x1a2) | s0 ≠ 0 |
+| 0x22a | branch if s0 = 0 | fall-through (0x22c) | s0 ≠ 0 |
+| 0x1c8 | branch if 680 ≥ a5 (unsigned) | taken (0x1ce) | a5 ≤ 654 on every path to 0x1a4 |
+| 0x202 | branch if 32 ≥ a4 (signed) | taken (0x208) | a4 < -1 on every path to 0x1ee |
 
 ## Premise 1: the argument (a0 = s0) is in [-99, -65]
 
@@ -31,8 +31,8 @@ hold for every int8 argument, are unaffected).
   `wifi.o`+0x1c42. No other archive, no ESP-IDF source or header and no C3 ROM linker script names it,
   and no data relocation takes its address. ESP-IDF links librftest only with
   `CONFIG_ESP_PHY_ENABLE_CERT_TEST` (esp_phy/CMakeLists.txt; Kconfig default n): out of the default domain.
-- `reset_cs_thres` passes `li a0,-99`.
-- `update_cs_thres` passes `lb a0, 8(g_dynamic_cs)` after storing v = (int8)(x - g[3]) there and then,
+- `reset_cs_thres` passes the constant -99 in a0.
+- `update_cs_thres` passes the signed byte at `g_dynamic_cs`+8 after storing v = (int8)(x - g[3]) there and then,
   if v < g[0], g[0], else if g[1] < v, g[1] (0x54..0x66). The result is in [g[0], g[1]] when g[0] ≤ g[1].
 - `g_dynamic_cs` is `.data.g_dynamic_cs` in ieee80211_sta.o (12 bytes, initialised `9d bf 00 0f 00 00 00 00 9d 00 00 00`):
   g[0] = -99, g[1] = -65. Its references, anchor-aware: `.LANCHOR18` (= `.data.g_dynamic_cs`+0, symbol 13 of
@@ -68,11 +68,11 @@ s0 = s is never written after 0x6.
 
 - 0x3a, 0x5a, 0x78, 0xb4, 0x19e, 0x22a test s0 against zero; s ≠ 0.
 - 0x1c8 is reached only from 0x1a4, which is entered from 0xb0 when 654 ≥ a5 (unsigned) or from 0xb4 when
-  s0 = 0 (impossible). So a5 ≤ 654 < 680 at 0x1c8 and `bgeu 680, a5` is taken; 0x1cc (its fall-through) is
+  s0 = 0 (impossible). So a5 ≤ 654 < 680 at 0x1c8 and its branch (680 ≥ a5, unsigned) is taken; 0x1cc (its fall-through) is
   never reached.
 - 0x202 is reached only from 0x1ee, which is entered from 0x100 when a4 < -1, from 0x1ea's fall-through when
-  a4 < -1 (the `bge a4, -1` was not taken), or from 0x22a when s0 = 0 (impossible). a4 is not written in
-  between. So a4 < -1 ≤ 32 at 0x202 and `bge 32, a4` is taken; 0x206 is never reached.
+  a4 < -1 (the a4 ≥ -1 branch was not taken), or from 0x22a when s0 = 0 (impossible). a4 is not written in
+  between. So a4 < -1 ≤ 32 at 0x202 and its branch (32 ≥ a4) is taken; 0x206 is never reached.
 
 No other state feeds these branches: the MMIO loads at 0x42, 0x60, 0x7e, 0x9c, 0xba, 0xe4, 0x108, 0x122,
 0x142, 0x156, 0x16c, 0x18a, 0x1a8, 0x1d2, 0x1f2 and 0x20c only feed stores. The body calls only

@@ -1,0 +1,591 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# txcbflow2.py (espnow-res, 2026-12-22) --no-cells --osi-arity proofs2/osi_arity.txt over the 12 Wi-Fi/PHY/BT flash listings
+# (objdump -dr) plus one C3 ROM (esp-rom-elfs 20260528, objdump -d), ROM-bound names from esp32c3.rom.ld + rom.eco3.ld.
+# Summary of the residue (what the tool does not follow). Rows naming a held body are counted, not listed.
+# "stale-a1" rows: the only tracked value is P+0+48k in a1 (a 48-byte TX-queue pointer left in a1), in ret-ent, esc-ind or esc-ext rows: counted per kind.
+
+## flash + ROM rev3: txcbflow2: 7614 functions (3760 flash, 3854 rom)
+# rows by kind: {'cell-store': 47, 'entry': 517, 'esc-ext': 29, 'esc-ind': 153, 'esc-osi': 2, 'esc-store': 1, 'frame-esc': 14, 'jalr': 2, 'load888': 20, 'ret-ent': 584, 'store-to-pTxRx+0': 1}
+count flash cell-store ppInitTxq loop (P+32+48k -> P+36+48k): 22
+count flash esc-ext stale-a1: 27
+count flash esc-ind stale-a1: 55
+count flash ret-ent stale-a1: 207
+count rom esc-ind stale-a1: 67
+count rom ret-ent stale-a1: 332
+count rom esc-ind held (private); see coordinator: 5
+count rom frame-esc held (private); see coordinator: 6
+count rom load888 held (private); see coordinator: 1
+### flash cell-store (17)
+  ppCalTxAMPDULength +0x2d4 {P+any} at {P+36+48k}
+  ppCalTxopDur +0x104 {P+0+16k} at {P+36+48k}
+  ppClearAlldataTxq_ifx +0xba {P+0+4k} at {P+0+8k}
+  ppDequeueRxq_Locked +0x1a {P+844} at {P+848}
+  ppDequeueTxDone_Locked +0x1a {P+836} at {P+840}
+  ppDequeueTxQ +0x2a {P+0+16k} at {P+36+48k}
+  ppDisableQueue +0x1a {C@12} at {P+0+4k}
+  ppEnableQueue +0x3a {C@30} at {P+0+4k}
+  ppFetchTxQFirstAvail +0x4a {P+0+16k} at {P+36+48k}
+  ppGetTxframe +0x7a {P+0+16k} at {P+36+48k}
+  ppMapWaitTxq +0x50 {P+0+4k} at {P+0+8k}
+  pp_attach +0x84 {P+820} at {P+824}
+  pp_attach +0x8e {P+828} at {P+832}
+  pp_attach +0x98 {P+836} at {P+840}
+  pp_attach +0xa2 {P+844} at {P+848}
+  pp_stop_sw_txq +0x30 {P+820} at {P+824}
+  pp_stop_sw_txq +0x42 {P+828} at {P+832}
+### flash esc-ext (2)
+  lmacDiscardMSDU +0x6e lmacDebugTxDrop a3={P+0+48k}
+  lmacDiscardMSDU +0x6e lmacDebugTxDrop a1={P+0+48k} a3={P+0+48k}
+### flash esc-ind (4)
+  esf_buf_recycle +0x32 a0={C@20} a1={P+0+48k}
+  pm_on_sample_beacon +0x2c a0={C@20} a1={P+0+48k}
+  pm_on_sample_beacon +0x36 a0={C@20} a1={P+0+48k}
+  ppProcTxCallback +0x5e a1={P+0+48k} a4={P+0+4k} a5={C@58}
+### flash esc-osi (2)
+  esf_buf_recycle +0xce +176 a0={C@20}
+  pm_coex_pwr_update +0x54 +464 a1={P+0+48k}
+### flash esc-store (1)
+  esf_buf_recycle +0x86 {C@20}
+### flash frame-esc (8)
+  ppCalTxAMPDULength +0xbc to ppCheckTxAMPDUlength via a5
+  ppCalTxAMPDULength +0x104 to ppEmptyDelimiterLength via a0
+  ppCalTxAMPDULength +0x13c frame address stored
+  ppCalTxAMPDULength +0x182 to ppEmptyDelimiterLength via a0,a2
+  ppCalTxAMPDULength +0x1aa to ppAssembleAMPDU via a1
+  ppCalTxAMPDULength +0x202 to ppCalSubFrameLength via a2,a5
+  ppCalTxAMPDULength +0x250 to lmacAdjustTimestamp via a2
+  ppCalTxAMPDULength +0x2b0 to ppEmptyDelimiterLength via a0
+### flash jalr (1)
+  ppProcTxCallback +0x5e through load(s) 58
+### flash load888 (11)
+  ppDisableQueue +0x12 {P+0+4k}
+  ppEnableQueue +0x30 {P+0+4k}
+  ppMapWaitTxq +0x104 {P+0+8k}
+  ppProcTxCallback +0x58 {P+0+4k}
+  ppSearchTxQueue +0x14 {P+0+4k}
+  ppSearchTxframe +0x4c {P+0+4k}
+  ppSelectNextQueue +0x24 {P+0+4k}
+  ppSelectNextQueue +0x5e {P+0+4k}
+  ppSetBarRate +0x22 {P+0+4k}
+  ppTxPkt +0x194 {P+0+8k}
+  pp_deattach +0x20 {P+0+4k}
+### flash ret-ent (35)
+  esf_buf_recycle +0x0 a0={C@20} a1={P+0+48k}
+  wifi_destroy_softap +0x0 a0={C@20} a1={P+0+48k}
+  wifi_recycle_rx_pkt +0x0 a0={C@20}
+  ieee80211_hostapd_beacon_txcb +0x0 a0={C@20} a1={P+0+48k}
+  wifi_coex_pwr_process +0x0 a0={C@20} a1={P+0+48k}
+  wifi_force_wakeup_process +0x0 a0={C@20} a1={P+0+48k}
+  wifi_update_listen_interval_process +0x0 a0={C@20} a1={P+0+48k}
+  ieee80211_recycle_cache_eb +0x0 a0={C@20} a1={P+0+48k}
+  scan_op_end +0x0 a0={C@20} a1={P+0+48k}
+  esp_wifi_internal_free_rx_buffer +0x0 a0={C@20}
+  ic_ebuf_recycle_rx +0x0 a0={C@20} a1={P+0+48k}
+  ic_ebuf_recycle_tx +0x0 a0={C@20} a1={P+0+48k}
+  lmacEndFrameExchangeSequence +0x0 a0={P+0+16k} a1={P+0+48k}
+  lmacEndRetryAMPDUFail +0x0 a0={P+0+16k} a1={P+0+48k}
+  lmacProcessCollisions_task +0x0 a0={P+0+16k} a1={P+0+48k}
+  lmacProcessTBSuccess +0x0 a0={P+0+16k}
+  pm_clear_wakeup_signal +0x0 a0={C@20}
+  pm_coex_tbtt_process +0x0 a0={C@20} a1={P+0+48k}
+  pm_on_tbtt +0x0 a0={C@20} a1={P+0+48k}
+  pm_on_tsf_timer +0x0 a0={C@20} a1={P+0+48k}
+  pm_process_tim +0x0 a0={C@20} a1={P+0+48k}
+  pm_scale_listen_interval +0x0 a0={C@20} a1={P+0+48k}
+  pm_set_beacon_filter +0x0 a0={C@20} a1={P+0+48k}
+  pm_set_next_tbtt +0x0 a0={C@20} a1={P+0+48k}
+  pm_sleep +0x0 a0={C@20} a1={P+0+48k}
+  pm_tbtt_process +0x0 a0={C@20} a1={P+0+48k}
+  pm_update_by_connectionless_status +0x0 a0={C@20} a1={P+0+48k}
+  pm_update_next_tbtt +0x0 a0={C@20} a1={P+0+48k}
+  pm_beacon_offset_resample_timeout_process +0x0 a0={C@20} a1={P+0+48k}
+  ppRecycleRxPkt +0x0 a0={C@20} a1={P+0+48k}
+  ppRegressAmpdu +0x0 a0={P+0+16k} a1={P+0+48k}
+  ppSelectNextQueue +0x0 a0={C@5e} a1={P+0+48k}
+  cnx_probe_rc_tx_cb +0x0 a0={C@20} a1={P+0+48k}
+  cnx_start_handoff_cb +0x0 a0={C@20} a1={P+0+48k}
+  sta_reset_beacon_timeout +0x0 a0={C@20} a1={P+0+48k}
+### flash store-to-pTxRx+0 (1)
+  wdev_data_init +0xc {P+0}
+### rom cell-store (8)
+  ppCalTxAMPDULength +0x4004026a {P+any} at {P+4+16k}
+  ppDequeueRxq_Locked +0x400414c8 {P+844} at {P+848}
+  ppDequeueTxDone_Locked +0x40041606 {P+836} at {P+840}
+  ppDequeueTxQ +0x4003d916 {P+0+16k} at {P+4+16k}
+  ppDisableQueue +0x40041840 {C@40041830} at {P+0+4k}
+  ppGetTxframe +0x4003f572 {P+0+16k} at {P+4+16k}
+  ppMapWaitTxq +0x40041922 {P+0+4k} at {P+0+8k}
+  ppSearchTxQueue +0x4003f858 {C@4003f7a4} at {P+0+4k}
+### rom esc-ind (22)
+  lmacDiscardMSDU +0x4003d7ce a7={P+0}
+  lmacDiscardMSDU +0x4003d80a a7={P+0}
+  lmacDiscardMSDU +0x4003d848 a7={P+0}
+  lmacEndFrameExchangeSequence +0x4003dbfe a6={P+0}
+  lmacSetTxFrame +0x4003d512 a1={P+0}
+  lmacSetTxFrame +0x4003d5dc a1={P+0}
+  memset +0x40058914 a5={P+844}
+  ppCalTxAMPDULength +0x4004008a a5={P+0+16k}
+  ppCalTxAMPDULength +0x40040116 a3={P+0+16k}
+  ppCalTxAMPDULength +0x400401b2 a5={P+0+16k}
+  ppCalTxAMPDULength +0x400401b2 a3={P+0+16k} a5={P+0+16k}
+  ppCalTxAMPDULength +0x4004024c a4={P+0+16k}
+  ppDisableQueue +0x40041850 a1={P+0+4k} a4={P+0}
+  ppGetTxframe +0x4003f546 a3={P+0} a4={P+0+16k}
+  ppMapWaitTxq +0x4004196e a3={P+0} a5={P+0+16k}
+  ppProcTxCallback +0x40041656 a1={P+0+48k} a4={P+0} a5={C@40041650}
+  ppProcessTxQ +0x4003fcb0 a1={P+0+16k} a4={P+0+16k}
+  ppRecycleAmpdu +0x4003d6c2 a4={P+0} a5={P+0+16k}
+  ppSelectNextQueue +0x4003f780 a4={C@4003f70a}
+  ppTxPkt +0x4003f3ee a3={P+0}
+  wDev_IndicateFrame +0x400434ac a4={P+0}
+  wDev_IndicateFrame +0x40043656 a4={P+0}
+### rom jalr (1)
+  ppProcTxCallback +0x40041656 through load(s) 40041650
+### rom load888 (8)
+  ppDisableQueue +0x40041830 {P+0+4k}
+  ppMapWaitTxq +0x400419be {P+0+8k}
+  ppProcTxCallback +0x40041650 {P+0+4k}
+  ppSearchTxQueue +0x4003f7a4 {P+0+4k}
+  ppSearchTxframe +0x4003f5ec {P+0+4k}
+  ppSelectNextQueue +0x4003f70a {P+0+4k}
+  ppSelectNextQueue +0x4003f788 {P+0+4k}
+  ppTxPkt +0x4003f48e {P+0+8k}
+### rom ret-ent (10)
+  __call_ppProcTxCallback +0x0 a0={P+0+4k} a1={P+0+48k}
+  __call_ppRecordBarRRC +0x0 a0={P+0+16k}
+  __call_ppResumeTxAMPDU +0x0 a0={P+0+16k} a1={P+0+48k}
+  __call_ppSelectNextQueue +0x0 a0={C@4003f70a,C@4003f788} a1={P+0+48k}
+  __call_ppTxqUpdateBitmap +0x0 a0={P+0+16k}
+  ppProcTxCallback +0x0 a0={P+0+4k} a1={P+0+48k}
+  ppRecordBarRRC +0x0 a0={P+0+16k}
+  ppResumeTxAMPDU +0x0 a0={P+0+16k} a1={P+0+48k}
+  ppSelectNextQueue +0x0 a0={C@4003f70a,C@4003f788} a1={P+0+48k}
+  ppTxqUpdateBitmap +0x0 a0={P+0+16k}
+
+## flash + ROM rev101: txcbflow2: 7801 functions (3760 flash, 4041 rom)
+# rows by kind: {'cell-store': 48, 'entry': 426, 'esc-ext': 17, 'esc-ind': 92, 'esc-osi': 2, 'esc-store': 1, 'frame-esc': 8, 'jalr': 2, 'load888': 19, 'ret-ent': 342, 'store-to-pTxRx+0': 1}
+count flash cell-store ppInitTxq loop (P+32+48k -> P+36+48k): 22
+count flash ret-ent stale-a1: 3
+count rom ret-ent a1 only: 97
+count rom ret-ent stale-a1: 2
+count flash esc-ind held (private); see coordinator: 1
+count flash ret-ent held (private); see coordinator: 4
+count rom esc-ind held (private); see coordinator: 1
+count rom ret-ent held (private); see coordinator: 1
+### flash cell-store (17)
+  ppCalTxAMPDULength +0x2d4 {P+any} at {P+36+48k}
+  ppCalTxopDur +0x104 {P+0+16k} at {P+36+48k}
+  ppClearAlldataTxq_ifx +0xba {P+0+4k} at {P+0+8k}
+  ppDequeueRxq_Locked +0x1a {P+844} at {P+848}
+  ppDequeueTxDone_Locked +0x1a {P+836} at {P+840}
+  ppDequeueTxQ +0x2a {P+0+16k} at {P+36+48k}
+  ppDisableQueue +0x1a {C@12} at {P+0+4k}
+  ppEnableQueue +0x3a {C@30} at {P+0+4k}
+  ppFetchTxQFirstAvail +0x4a {P+0+16k} at {P+36+48k}
+  ppGetTxframe +0x7a {P+0+16k} at {P+36+48k}
+  ppMapWaitTxq +0x50 {P+0+4k} at {P+0+8k}
+  pp_attach +0x84 {P+820} at {P+824}
+  pp_attach +0x8e {P+828} at {P+832}
+  pp_attach +0x98 {P+836} at {P+840}
+  pp_attach +0xa2 {P+844} at {P+848}
+  pp_stop_sw_txq +0x30 {P+820} at {P+824}
+  pp_stop_sw_txq +0x42 {P+828} at {P+832}
+### flash esc-ext (17)
+  tx_a_frame +0xcc phy_printf a1={P+0+4k,P+0+48k}
+  fcc_le_v9_tx_hoope +0xe8 phy_printf a1={P+0+4k,P+0+48k}
+  cali_phase_match_p +0x13e phy_printf a1={P+0+4k,P+0+48k}
+  lmacDiscardMSDU +0x6e lmacDebugTxDrop a1={P+0+4k,P+0+48k} a3={P+0+48k}
+  lmacDiscardMSDU +0x6e lmacDebugTxDrop a3={P+0+48k}
+  mesh_set_ie_crypto_funcs +0x16 esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  mesh_set_parent +0x418 esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  mesh_set_type +0x14a esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  esp_mesh_nwk_task_deinit +0x38 esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  esp_mesh_parent_reselect +0x84 esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  esp_mesh_sta_connect +0x19c esp_wifi_connect a1={P+0+4k,P+0+48k}
+  mesh_connect_to_candidate +0x238 esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  mesh_parent_select_done +0x7de esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  esp_smartconfig_start_local +0x122 esp_wifi_disconnect a1={P+0+4k,P+0+48k}
+  burnin_test_func +0x44 rtc_wdt_feed a1={P+0+4k,P+0+48k}
+  crystal_test +0xb0 phy_printf a1={P+0+4k,P+0+48k}
+  esp_phy_getstopcmd +0x10 UartGetCmdLn a1={P+0+4k,P+0+48k}
+### flash esc-ind (58)
+  esf_buf_recycle +0x32 a0={C@20} a1={P+0+4k,P+0+48k}
+  wifi_mode_set +0xd0 a1={P+0+4k,P+0+48k}
+  esp_wifi_get_config +0x4a a1={P+0+4k,P+0+48k}
+  esp_wifi_scan_get_ap_records +0x64 a1={P+0+4k,P+0+48k}
+  esp_wifi_set_protocol +0x74 a1={P+0+4k,P+0+48k}
+  hostap_recv_mgmt +0x456 a1={P+0+4k,P+0+48k}
+  ieee80211_hostap_attach +0xca a1={P+0+4k,P+0+48k}
+  ieee80211_hostap_send_beacon_process +0x7a a1={P+0+4k,P+0+48k}
+  ieee80211_hostapd_beacon_txcb +0xde a1={P+0+4k,P+0+48k}
+  _do_wifi_start +0xb0 a1={P+0+4k,P+0+48k}
+  _do_wifi_stop +0x134 a1={P+0+4k,P+0+48k}
+  ieee80211_ioctl_process +0xa6 a1={P+0+4k,P+0+48k}
+  wifi_disable_pmf_config_process +0x126 a1={P+0+4k,P+0+48k}
+  wifi_restart_process +0x3a a1={P+0+4k,P+0+48k}
+  wifi_set_config_process +0x592 a1={P+0+4k,P+0+48k}
+  wifi_softap_set_config +0x44a a1={P+0+4k,P+0+48k}
+  wifi_softap_set_config +0xa88 a1={P+0+4k,P+0+48k}
+  ieee80211_alloc_proberesp +0x96 a1={P+0+4k,P+0+48k}
+  ieee80211_beacon_alloc +0x90 a1={P+0+4k,P+0+48k}
+  ieee80211_output_process +0x122 a1={P+0+4k,P+0+48k}
+  ieee80211_recycle_cache_eb +0x20 a1={P+0+4k,P+0+48k}
+  sta_input +0x194 a1={P+0+4k,P+0+48k}
+  sta_retry_assoc +0x54 a1={P+0+4k,P+0+48k}
+  wifi_station_start +0x4c a1={P+0+4k,P+0+48k}
+  ic_beacon_offset_configure +0xc a1={P+0+4k,P+0+48k}
+  ic_beacon_offset_set_rx_beacon_standard +0xc a1={P+0+4k,P+0+48k}
+  adctrig +0x2b0 a1={P+0+4k,P+0+48k}
+  adctrig +0x2ce a1={P+0+4k,P+0+48k}
+  esp_mesh_nvs_operate +0xac a1={P+0+4k,P+0+48k}
+  phy_dig_ldo_cal +0xba a1={P+0+4k,P+0+48k}
+  ram1_phy_close_rf +0x2de a1={P+0+4k,P+0+48k}
+  ram1_phy_wakeup_init +0x294 a1={P+0+4k,P+0+48k}
+  txcal_work_mode +0x1c a1={P+0+4k,P+0+48k}
+  get_tone_sar_dout +0x48 a1={P+0+4k,P+0+48k}
+  chip_v7_set_chan +0x76 a1={P+0+4k,P+0+48k}
+  chip_v7_set_chan +0xe4 a1={P+0+4k,P+0+48k}
+  chip_v7_set_chan_offset +0x78 a1={P+0+4k,P+0+48k}
+  get_rfcal_rxiq_data +0x104 a1={P+0+4k,P+0+48k}
+  set_rx_gain_cal_dc +0x1ea a1={P+0+4k,P+0+48k}
+  set_rx_gain_cal_iq +0x2c8 a1={P+0+4k,P+0+48k}
+  tx_2400_opt +0xd0 a1={P+0+4k,P+0+48k}
+  txdc_stable_sub +0xb6 a1={P+0+4k,P+0+48k}
+  ram2_rfpll_cap_track +0x3e a1={P+0+4k,P+0+48k}
+  rfcal_track +0x3e a1={P+0+4k,P+0+48k}
+  rfcal_track +0xc8 a1={P+0+4k,P+0+48k}
+  pm_on_sample_beacon +0x2c a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_on_sample_beacon +0x36 a0={C@20} a1={P+0+4k,P+0+48k}
+  ppProcTxCallback +0x5e a1={P+0+4k,P+0+48k} a4={P+0+4k} a5={C@58}
+  ppRxPkt +0xca a1={P+0+4k,P+0+48k}
+  ppTxFragmentProc +0x90 a1={P+0+4k,P+0+48k}
+  pp_process_hmac_waiting_txq +0x1a a1={P+0+4k,P+0+48k}
+  wDev_ftm_set_t1t4 +0xa a1={P+0+4k,P+0+48k}
+  WifiTxStart +0xe2 a1={P+0+4k,P+0+48k}
+  WifiTxStart +0x10c a1={P+0+4k,P+0+48k}
+  force_txtone +0x64 a1={P+0+4k,P+0+48k}
+  get_iq_est_pwr +0x12 a1={P+0+4k,P+0+48k}
+  rx_gain_comp +0x10a a1={P+0+4k,P+0+48k}
+  cnx_node_remove +0x60 a1={P+0+4k,P+0+48k}
+### flash esc-osi (2)
+  esf_buf_recycle +0xce +176 a0={C@20}
+  pm_coex_pwr_update +0x54 +464 a1={P+0+4k,P+0+48k}
+### flash esc-store (1)
+  esf_buf_recycle +0x86 {C@20}
+### flash frame-esc (8)
+  ppCalTxAMPDULength +0xbc to ppCheckTxAMPDUlength via a5
+  ppCalTxAMPDULength +0x104 to ppEmptyDelimiterLength via a0
+  ppCalTxAMPDULength +0x13c frame address stored
+  ppCalTxAMPDULength +0x182 to ppEmptyDelimiterLength via a0,a2
+  ppCalTxAMPDULength +0x1aa to ppAssembleAMPDU via a1
+  ppCalTxAMPDULength +0x202 to ppCalSubFrameLength via a2,a5
+  ppCalTxAMPDULength +0x250 to lmacAdjustTimestamp via a2
+  ppCalTxAMPDULength +0x2b0 to ppEmptyDelimiterLength via a0
+### flash jalr (1)
+  ppProcTxCallback +0x5e through load(s) 58
+### flash load888 (11)
+  ppDisableQueue +0x12 {P+0+4k}
+  ppEnableQueue +0x30 {P+0+4k}
+  ppMapWaitTxq +0x104 {P+0+8k}
+  ppProcTxCallback +0x58 {P+0+4k}
+  ppSearchTxQueue +0x14 {P+0+4k}
+  ppSearchTxframe +0x4c {P+0+4k}
+  ppSelectNextQueue +0x24 {P+0+4k}
+  ppSelectNextQueue +0x5e {P+0+4k}
+  ppSetBarRate +0x22 {P+0+4k}
+  ppTxPkt +0x194 {P+0+8k}
+  pp_deattach +0x20 {P+0+4k}
+### flash ret-ent (229)
+  esf_buf_recycle +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ieee80211_send_sa_query_req +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_send_sa_query_resp +0x0 a1={P+0+4k,P+0+48k}
+  wifi_destroy_softap +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  wifi_recycle_rx_pkt +0x0 a0={C@20}
+  esp_wifi_ftm_end_session_local +0x0 a1={P+0+4k,P+0+48k}
+  esp_wifi_get_inactive_time_local +0x0 a1={P+0+4k,P+0+48k}
+  esp_wifi_get_mode +0x0 a1={P+0+4k,P+0+48k}
+  esp_wifi_internal_on_coex_schm_phase +0x0 a1={P+0+4k,P+0+48k}
+  esp_wifi_internal_on_coex_start +0x0 a1={P+0+4k,P+0+48k}
+  esp_wifi_send_deauth_local +0x0 a1={P+0+4k,P+0+48k}
+  ftm_record_t1t4_cb +0x0 a1={P+0+4k,P+0+48k}
+  ftm_set_t1t4_cb +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_ftm_request_txcb +0x0 a1={P+0+4k,P+0+48k}
+  public_recv_action_ftm_req +0x0 a1={P+0+4k,P+0+48k}
+  public_recv_action_ftm_resp +0x0 a1={P+0+4k,P+0+48k}
+  public_send_action_ftm_req +0x0 a1={P+0+4k,P+0+48k}
+  public_send_action_ftm_resp +0x0 a1={P+0+4k,P+0+48k}
+  hostap_input +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_hostapd_beacon_txcb +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ieee80211_hostapd_data_txcb +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_hostapd_ps_txcb +0x0 a1={P+0+4k,P+0+48k}
+  wifi_softap_start +0x0 a1={P+0+4k,P+0+48k}
+  ampdu_dispatch +0x0 a1={P+0+4k,P+0+48k}
+  ht_send_action_ba_addba +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_ampdu_reorder +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_decap_amsdu +0x0 a1={P+0+4k,P+0+48k}
+  public_recv_action_ht2040_coex +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_decap +0x0 a1={P+0+4k,P+0+48k}
+  config_is_cache_tx_buf_enabled +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_ioctl_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_action_tx_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_ap_remove_sta_node_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_coex_pwr_process +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  wifi_configure_wake_interval_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_configure_wake_window_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_connect_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_deauth_sta_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_deinit_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_disable_pmf_config_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_disconnect_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_force_wakeup_process +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  wifi_ftm_start_initiator_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_get_channel_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_get_country +0x0 a1={P+0+4k,P+0+48k}
+  wifi_get_home_channel_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_get_tsf_time_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_init_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_mesh_act_duty_signaling_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_mesh_ie_crypto_funcs_set_progress +0x0 a1={P+0+4k,P+0+48k}
+  wifi_mesh_ie_crypto_key_set_progress +0x0 a1={P+0+4k,P+0+48k}
+  wifi_mesh_roots_ie_set_progress +0x0 a1={P+0+4k,P+0+48k}
+  wifi_mesh_set_beacon_interval_progress +0x0 a1={P+0+4k,P+0+48k}
+  wifi_mesh_sta_disassoc_progress +0x0 a1={P+0+4k,P+0+48k}
+  wifi_mesh_switch_channel_progress +0x0 a1={P+0+4k,P+0+48k}
+  wifi_offchan_cancel_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_on_coex_schm_phase_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_on_coex_start_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_restart_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_rf_phy_disable +0x0 a1={P+0+4k,P+0+48k}
+  wifi_rf_phy_enable +0x0 a1={P+0+4k,P+0+48k}
+  wifi_roc_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_sample_beacon_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_scan_start_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_send_mgmt_frame +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_auto_connect_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_band_mode_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_band_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_bw_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_channel_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_config_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_country +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_home_channel_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_mac_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_mode_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_promis_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_protocol_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_set_ps_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_softap_set_config +0x0 a1={P+0+4k,P+0+48k}
+  wifi_start_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_stop_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_update_listen_interval_process +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ieee80211_encap_amsdu +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_encap_esfbuf +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_output_pending_eb +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_output_raw_process +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_pm_tx_null_process +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_recycle_cache_eb +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ieee80211_search_node +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_tx_mgt_cb +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_pwrsave +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_gettid +0x0 a1={P+0+4k,P+0+48k}
+  scan_op_end +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  scan_op_start +0x0 a1={P+0+4k,P+0+48k}
+  sta_input +0x0 a1={P+0+4k,P+0+48k}
+  sta_recv_mgmt +0x0 a1={P+0+4k,P+0+48k}
+  sta_rx_cb +0x0 a1={P+0+4k,P+0+48k}
+  wifi_sta_connect_internal_process +0x0 a1={P+0+4k,P+0+48k}
+  wifi_sta_get_bss_channel_process +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_ftm_req_timeout +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_ftm_sess_timeout +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_hostap_handle +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_send_beacon +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_tx_ftm_msmt +0x0 a1={P+0+4k,P+0+48k}
+  esp_wifi_internal_free_rx_buffer +0x0 a0={C@20}
+  ic_ebuf_recycle_rx +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ic_ebuf_recycle_tx +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ic_interface_enabled +0x0 a1={P+0+4k,P+0+48k}
+  ic_mac_deinit +0x0 a1={P+0+4k,P+0+48k}
+  GetAccess +0x0 a1={P+0+4k,P+0+48k}
+  is_lmac_idle +0x0 a1={P+0+4k,P+0+48k}
+  lmacDiscardAgedMSDU +0x0 a1={P+0+4k,P+0+48k}
+  lmacDiscardMSDU +0x0 a1={P+0+4k,P+0+48k}
+  lmacEndFrameExchangeSequence +0x0 a1={P+0+4k,P+0+48k}
+  lmacEndRetryAMPDUFail +0x0 a1={P+0+4k,P+0+48k}
+  lmacIsIdle +0x0 a1={P+0+4k,P+0+48k}
+  lmacIsLongFrame +0x0 a1={P+0+4k,P+0+48k}
+  lmacProcessCollisions_task +0x0 a1={P+0+4k,P+0+48k}
+  lmacRecycleMPDU +0x0 a1={P+0+4k,P+0+48k}
+  lmacReleaseTxopQueue +0x0 a1={P+0+4k,P+0+48k}
+  lmacRequestTxopQueue +0x0 a1={P+0+4k,P+0+48k}
+  lmacRetryTxFrame +0x0 a1={P+0+4k,P+0+48k}
+  lmacTxDone +0x0 a1={P+0+4k,P+0+48k}
+  lmac_record_txtime +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_channel_enable_jp +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_check_vnd_ie +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_get_vnd_roots_len +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_get_vnd_ssid_len +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_map_change_beacon_interval +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_map_probe_response +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_map_stop_beacon +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_monitor_parent_ie +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_parse_beacon +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_ps_duty_cycle_get_process +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_ps_duty_cycle_set_process +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_root_process_duty_duration_expire +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_add_mesh_roots_ie +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_add_mesh_ssid_ie +0x0 a1={P+0+4k,P+0+48k}
+  ieee80211_recv_mesh_duty_signaling +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_is_start_pm_now +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_pm_go_to_sleep +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_pm_go_to_wake +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_pm_tbtt_timeout_process +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_pm_tx_data_process +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_pm_tx_null_process +0x0 a1={P+0+4k,P+0+48k}
+  esp_mesh_wifi_recv_cb +0x0 a1={P+0+4k,P+0+48k}
+  ram1_phy_dis_hw_set_freq +0x0 a1={P+0+4k,P+0+48k}
+  ram_pbus_force_mode +0x0 a1={P+0+4k,P+0+48k}
+  ram_pkdet_vol_start +0x0 a1={P+0+4k,P+0+48k}
+  rom1_txpwr_cal_track +0x0 a1={P+0+4k,P+0+48k}
+  pm_check_state +0x0 a1={P+0+4k,P+0+48k}
+  pm_clear_wakeup_signal +0x0 a0={C@20}
+  pm_coex_tbtt_process +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_dream +0x0 a1={P+0+4k,P+0+48k}
+  pm_enable_disconnected_sleep_delay_timer +0x0 a1={P+0+4k,P+0+48k}
+  pm_go_to_wake +0x0 a1={P+0+4k,P+0+48k}
+  pm_is_waked +0x0 a1={P+0+4k,P+0+48k}
+  pm_mesh_set_next_tbtt +0x0 a1={P+0+4k,P+0+48k}
+  pm_noise_check +0x0 a1={P+0+4k,P+0+48k}
+  pm_on_data_rx +0x0 a1={P+0+4k,P+0+48k}
+  pm_on_data_tx +0x0 a1={P+0+4k,P+0+48k}
+  pm_on_tbtt +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_on_tsf_timer +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_process_tim +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_rx_data_process +0x0 a1={P+0+4k,P+0+48k}
+  pm_scale_listen_interval +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_send_sleep_null_cb +0x0 a1={P+0+4k,P+0+48k}
+  pm_send_wake_null_cb +0x0 a1={P+0+4k,P+0+48k}
+  pm_set_beacon_filter +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_set_next_tbtt +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_sleep +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_tbtt_process +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_tx_data_done_process +0x0 a1={P+0+4k,P+0+48k}
+  pm_update_by_connectionless_status +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_update_next_tbtt +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  pm_beacon_offset_get_average +0x0 a1={P+0+4k,P+0+48k}
+  pm_beacon_offset_get_expect +0x0 a1={P+0+4k,P+0+48k}
+  pm_beacon_offset_resample_timeout_process +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ppAssembleMicHdr +0x0 a1={P+0+4k,P+0+48k}
+  ppCheckTxIdle +0x0 a1={P+0+4k,P+0+48k}
+  ppDequeueRxq_Locked +0x0 a1={P+0+4k,P+0+48k}
+  ppDequeueTxDone_Locked +0x0 a1={P+0+4k,P+0+48k}
+  ppDequeueTxQ +0x0 a1={P+0+4k,P+0+48k}
+  ppDisableQueue +0x0 a1={P+0+4k,P+0+48k}
+  ppEnqueueTxDone +0x0 a1={P+0+4k,P+0+48k}
+  ppMapTxQueue +0x0 a1={P+0+4k,P+0+48k}
+  ppMapWaitTxq +0x0 a1={P+0+4k,P+0+48k}
+  ppProcTxCallback +0x0 a1={P+0+4k,P+0+48k}
+  ppProcTxDone +0x0 a1={P+0+4k,P+0+48k}
+  ppProcessTxQ +0x0 a1={P+0+4k,P+0+48k}
+  ppProcessWaitingQueue +0x0 a1={P+0+4k,P+0+48k}
+  ppRecycleAmpdu +0x0 a1={P+0+4k,P+0+48k}
+  ppRecycleRxPkt +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  ppRegressAmpdu +0x0 a1={P+0+4k,P+0+48k}
+  ppResumeTxAMPDU +0x0 a1={P+0+4k,P+0+48k}
+  ppRxFragmentProc +0x0 a1={P+0+4k,P+0+48k}
+  ppRxPkt +0x0 a1={P+0+4k,P+0+48k}
+  ppRxProtoProc +0x0 a1={P+0+4k,P+0+48k}
+  ppSearchTxQueue +0x0 a1={P+0+4k,P+0+48k}
+  ppSearchTxframe +0x0 a1={P+0+4k,P+0+48k}
+  ppSelectNextQueue +0x0 a0={C@5e} a1={P+0+4k,P+0+48k}
+  ppTxFragmentProc +0x0 a1={P+0+4k,P+0+48k}
+  ppTxPkt +0x0 a1={P+0+4k,P+0+48k}
+  pp_coex_tx_release +0x0 a1={P+0+4k,P+0+48k}
+  pp_coex_tx_request +0x0 a1={P+0+4k,P+0+48k}
+  pp_hdrsize +0x0 a1={P+0+4k,P+0+48k}
+  pp_process_hmac_waiting_txq +0x0 a1={P+0+4k,P+0+48k}
+  restart_delay_cb +0x0 a1={P+0+4k,P+0+48k}
+  esp_esptouch_set_timeout_local +0x0 a1={P+0+4k,P+0+48k}
+  esp_smartconfig_set_type_local +0x0 a1={P+0+4k,P+0+48k}
+  esp_smartconfig_start_local +0x0 a1={P+0+4k,P+0+48k}
+  sc_PackCallback +0x0 a1={P+0+4k,P+0+48k}
+  sc_channel_timer_cb +0x0 a1={P+0+4k,P+0+48k}
+  sc_smartconfig_restart +0x0 a1={P+0+4k,P+0+48k}
+  sc_smartconfig_restart_local +0x0 a1={P+0+4k,P+0+48k}
+  sc_wifi_scan_done +0x0 a1={P+0+4k,P+0+48k}
+  trc_isTxAmpduOperational +0x0 a1={P+0+4k,P+0+48k}
+  wapi_sm_rx_pkt +0x0 a1={P+0+4k,P+0+48k}
+  wDevCheckBlockError +0x0 a1={P+0+4k,P+0+48k}
+  wDev_ftm_set_t1t4 +0x0 a1={P+0+4k,P+0+48k}
+  chm_is_at_home_channel +0x0 a1={P+0+4k,P+0+48k}
+  cnx_connect_op +0x0 a1={P+0+4k,P+0+48k}
+  cnx_node_search +0x0 a1={P+0+4k,P+0+48k}
+  cnx_probe_rc +0x0 a1={P+0+4k,P+0+48k}
+  cnx_probe_rc_tx_cb +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  cnx_start_handoff_cb +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  sta_reset_beacon_timeout +0x0 a0={C@20} a1={P+0+4k,P+0+48k}
+  offchan_txop_start +0x0 a1={P+0+4k,P+0+48k}
+  roc_op_start +0x0 a1={P+0+4k,P+0+48k}
+### flash store-to-pTxRx+0 (1)
+  wdev_data_init +0xc {P+0}
+### rom cell-store (9)
+  ppCalTxAMPDULength +0x40042878 {P+any} at {P+36+48k}
+  ppDequeueRxq_Locked +0x40043a2c {P+844} at {P+848}
+  ppDequeueTxDone_Locked +0x40043b54 {P+836} at {P+840}
+  ppDequeueTxQ +0x400401d2 {P+0+16k} at {P+36+48k}
+  ppDisableQueue +0x40043d86 {C@40043d7e} at {P+0+4k}
+  ppGetTxframe +0x40041c2c {P+0+16k} at {P+36+48k}
+  ppMapWaitTxq +0x40043e66 {P+0+4k} at {P+0+8k}
+  ppSearchTxQueue +0x40041fa4 {C@40041e68} at {P+0+4k}
+  ppSearchTxQueue +0x40042004 {C@40041e68} at {P+0+4k}
+### rom esc-ind (32)
+  __divdf3 +0x40055eee a1={P+0+4k,P+0+48k}
+  __divsf3 +0x400578dc a1={P+0+4k,P+0+48k}
+  ic_ebuf_recycle_rx +0x40046a26 a1={P+0+4k,P+0+48k}
+  ic_ebuf_recycle_tx +0x400460c6 a1={P+0+4k,P+0+48k}
+  ieee80211_output_pending_eb +0x40045e4e a1={P+0+4k,P+0+48k}
+  ieee80211_recycle_cache_eb +0x40045eae a1={P+0+4k,P+0+48k}
+  ieee80211_recycle_cache_eb +0x40045ec4 a1={P+0+4k,P+0+48k}
+  lmacDiscardMSDU +0x400400a6 a2={P+0}
+  lmacDiscardMSDU +0x400400e6 a2={P+0}
+  lmacSetTxFrame +0x4003fe4c a1={P+0}
+  lmacSetTxFrame +0x4003fee6 a1={P+0}
+  memset +0x40058d36 a5={P+844}
+  ppCalTxAMPDULength +0x40042762 a2={P+0+48k} a3={P+0+48k}
+  ppCalTxAMPDULength +0x40042762 a2={P+0+48k}
+  ppCalTxAMPDULength +0x400427f2 a2={P+0+48k}
+  ppDisableQueue +0x40043d9a a1={P+0+4k} a4={P+0}
+  ppGetTxframe +0x40041c3a a4={P+0+48k}
+  ppMapWaitTxq +0x40043eea a3={P+0}
+  ppProcTxCallback +0x40043bc0 a1={P+0+4k,P+0+48k} a4={P+0} a5={C@40043bba}
+  ppProcessTxQ +0x4004233c a2={P+0} a4={P+0+48k}
+  ppProcessWaitingQueue +0x40043dd0 a1={P+0+4k,P+0+48k}
+  ppRecycleRxPkt +0x400439f4 a1={P+0+4k,P+0+48k}
+  ppSearchTxframe +0x40041c8a a1={P+0+4k,P+0+48k}
+  ppSearchTxframe +0x40041c96 a1={P+0+4k,P+0+48k}
+  ppSearchTxframe +0x40041d40 a1={P+0+4k,P+0+48k}
+  ppSearchTxframe +0x40041d86 a1={P+0+4k,P+0+48k}
+  pp_process_hmac_waiting_txq +0x40042cac a1={P+0+4k,P+0+48k}
+  r_ke_event_schedule +0x4000a11a a1={P+0+4k,P+0+48k}
+  r_sch_slice_compute +0x400342ea a1={P+0+4k,P+0+48k}
+  wDev_IndicateFrame +0x40045668 a5={P+0}
+  wDev_IndicateFrame +0x400456a2 a4={P+0}
+  wifi_rf_phy_disable +0x400474c2 a1={P+0+4k,P+0+48k}
+### rom jalr (1)
+  ppProcTxCallback +0x40043bc0 through load(s) 40043bba
+### rom load888 (8)
+  ppDisableQueue +0x40043d7e {P+0+4k}
+  ppMapWaitTxq +0x40043f1c {P+0+8k}
+  ppProcTxCallback +0x40043bba {P+0+4k}
+  ppSearchTxQueue +0x40041e68 {P+0+4k}
+  ppSearchTxframe +0x40041cb6 {P+0+4k}
+  ppSelectNextQueue +0x40041dca {P+0+4k}
+  ppSelectNextQueue +0x40041e0e {P+0+4k}
+  ppTxPkt +0x40041b7a {P+0+8k}
+### rom ret-ent (6)
+  __call_ppProcTxCallback +0x0 a0={P+0+4k} a1={P+0+4k,P+0+48k}
+  __call_ppSelectNextQueue +0x0 a0={C@40041e0e} a1={P+0+4k,P+0+48k}
+  __call_ppTxqUpdateBitmap +0x0 a0={P+0+48k}
+  ppProcTxCallback +0x0 a0={P+0+4k} a1={P+0+4k,P+0+48k}
+  ppSelectNextQueue +0x0 a0={C@40041e0e} a1={P+0+4k,P+0+48k}
+  ppTxqUpdateBitmap +0x0 a0={P+0+48k}

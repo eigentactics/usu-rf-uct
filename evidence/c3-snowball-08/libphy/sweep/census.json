@@ -1,0 +1,489 @@
+{
+ "schema": "c3-strength-census/1",
+ "archive": "libphy.a",
+ "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+ "lane": "claude/phy-sweep",
+ "date": "2026-12-22",
+ "scope": "every one-way site of every libphy.a entry with evidence_strength partial at main 34bc2a2d (15 bodies); none held, none with a strength_hold",
+ "graded_at": "before: main 34bc2a2d; after: 69572025, with review 84 applied (tools/regress.py --keys --case-edges on a build host; 15/15 passed both times)",
+ "classes": {
+  "closed: case": "two-way in RC's receipt through in-domain cases added by this lane (phy_hook_cases)",
+  "approved": "in tools/infeasible_sites.json (independently reviewed)",
+  "proof for review": "claimed by PROOF-constant-args.md in this directory, submitted for independent review",
+  "case debt": "the missing arm is reachable in domain; an in-domain case via the existing generators would close it",
+  "guarded-args (review 78)": "entry NULL test whose callers are all non-NULL under guardnn with [P-abort-PMP]",
+  "domain-excluded (ruling)": "the missing arm needs an execution an existing ruling puts out of the default domain",
+  "analysis debt": "no route with an approved rule or a short lemma"
+ },
+ "counts": {
+  "approved": 30,
+  "closed: case": 3
+ },
+ "total": 33,
+ "held": {
+  "note": "held (private); see coordinator. Counts only.",
+  "bodies": 0,
+  "sites": 0
+ },
+ "bodies": {
+  "freq_get_i2c_data": {
+   "branch_coverage_before": "1/2",
+   "branch_coverage": "1/2",
+   "evidence_strength": "strong",
+   "sites": {
+    "0xec": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0xf0"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a7 = 0xe8 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "freq_i2c_write_set": {
+   "branch_coverage_before": "16/19",
+   "branch_coverage": "16/19",
+   "evidence_strength": "strong",
+   "sites": {
+    "0xd4": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x116"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a7 = 0x11 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x152": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x156"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a7 = 0x13 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x300": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x376"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a7 = 0x11 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "gen_rx_gain_table": {
+   "branch_coverage_before": "7/9",
+   "branch_coverage": "7/9",
+   "evidence_strength": "strong",
+   "sites": {
+    "0xd8": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x108"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a1 = 0x0, a5 = 0x1, a6 = 0x2 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x10c": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x122"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a1 = 0x0, a5 = 0x1, a6 = 0x2 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "get_power_atten": {
+   "branch_coverage_before": "8/9",
+   "branch_coverage": "8/9",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x98": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0xb6"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a1 = 0x1, a2 = 0x1, a4 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "get_rfcal_rxiq_data": {
+   "branch_coverage_before": "8/9",
+   "branch_coverage": "8/9",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x4a": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x64"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "pbus_rx_dco_cal": {
+   "branch_coverage_before": "21/25",
+   "branch_coverage": "21/25",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x140": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x170"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1, a3 = 0x1, a4 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x2f2": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x314"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1, a3 = 0x1, a4 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x314": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x328"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1, a3 = 0x1, a4 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x330": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x344"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1, a3 = 0x1, a4 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "phy_rfcal_data_sub": {
+   "branch_coverage_before": "2/3",
+   "branch_coverage": "2/3",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x2c": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x2e"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a1 = 0x0 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "ram2_rfpll_cap_correct": {
+   "branch_coverage_before": "12/16",
+   "branch_coverage": "14/16",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x8e": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x162"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a1 = 0x0 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0xc6": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0xca",
+      "0xe6"
+     ],
+     "class": "closed: case",
+     "note": "oracle/rv32/phy_hook_cases/ram2_rfpll_cap_correct.py: use_saved 1 with phy_param+801 clear and the family's status sequences"
+    },
+    "0xd4": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0xd8",
+      "0xe6"
+     ],
+     "class": "closed: case",
+     "note": "as 0xc6"
+    },
+    "0x108": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x10c"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a1 = 0x0 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "register_chipv7_phy": {
+   "branch_coverage_before": "10/11",
+   "branch_coverage": "11/11",
+   "evidence_strength": "strong",
+   "sites": {
+    "0xa2": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0xa4",
+      "0xfa"
+     ],
+     "class": "closed: case",
+     "note": "oracle/rv32/phy_hook_cases/register_chipv7_phy.py: review 65's race schedule (a racing esp_phy_load_cal_and_init sets phy_param+229 during register_chipv7_phy_init_param), modelled with a phy_hooks OUT entry"
+    }
+   }
+  },
+  "rfcal_pwrctrl": {
+   "branch_coverage_before": "18/22",
+   "branch_coverage": "18/22",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x82": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x8e"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x0, a2 = 0x2, a3 = 0x0, a7 = 0x7 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x9e": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0xa4"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x3, a2 = 0x3, a3 = 0x1, a7 = 0x4 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x12c": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x15a"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a3 = 0x1, a7 = 0x4 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x1ee": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x1f2"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x2, a3 = 0x0, a7 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "rfcal_txcap": {
+   "branch_coverage_before": "9/11",
+   "branch_coverage": "9/11",
+   "evidence_strength": "strong",
+   "sites": {
+    "0xa2": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0xba"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0xf0": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x106"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "rxiq_get_mis": {
+   "branch_coverage_before": "1/2",
+   "branch_coverage": "1/2",
+   "evidence_strength": "strong",
+   "sites": {
+    "0xfe": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x136"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a2 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "set_rx_gain_cal_dc": {
+   "branch_coverage_before": "14/16",
+   "branch_coverage": "14/16",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x110": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x114"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a1 = 0x1, a2 = 0xe8, a7 = 0x2 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x15e": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x17a"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x3, a1 = 0x1, a7 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "set_rx_gain_cal_iq": {
+   "branch_coverage_before": "9/14",
+   "branch_coverage": "9/14",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x50": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x82"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a1 = 0x1, a3 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x1b6": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x206"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a1 = 0x1, a3 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x23e": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x246"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer, review 65, 2026-12-21, 2026-12-21)"
+    },
+    "0x264": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x286"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a1 = 0x1, a3 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    },
+    "0x2a4": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x2c0"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a1 = 0x1, a3 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  },
+  "txdc_cal_init": {
+   "branch_coverage_before": "2/3",
+   "branch_coverage": "2/3",
+   "evidence_strength": "strong",
+   "sites": {
+    "0x76": {
+     "regress_class": null,
+     "outcomes_reached": [
+      "0x9a"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22, 2026-12-22)",
+     "beyond_domain": [
+      "arguments a0 = 0x1, a1 = 0x1, a2 = 0x1, a3 = 0x1 match no default-build call site (phy_caller_args.json)"
+     ]
+    }
+   }
+  }
+ }
+}

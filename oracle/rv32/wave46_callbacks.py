@@ -80,5 +80,11 @@ def observe(machine, callback, arena, cpu, rv_mod):
     regs = [a0, a1, a2, a3][:n]
     regs = ["SP" if 0x700000 <= r <= 0x900000 else r for r in regs]
     machine.band_calls.append((callback, *regs))
-    if callback in RET_MAP:
+    if callback == "phyfun_slot_40":
+        # ROM rom_get_data_sat clamp (v, hi, lo), as in wave43/wave44 (phy-clamp family audit):
+        # bt_bb_get_tx_pwr_table stores clamp(v, 20, -24) per entry, which a RET_MAP constant
+        # cannot stand for
+        v, hi, lo = (x - (1 << 32) if x & 0x80000000 else x for x in (a0, a1, a2))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, (hi if v > hi else (lo if v < lo else v)) & 0xFFFFFFFF)
+    elif callback in RET_MAP:
         cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP[callback]))

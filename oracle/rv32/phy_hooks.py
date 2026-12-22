@@ -19,8 +19,8 @@ Entry kinds (each entry: kind, key, spec, next position, count, values[HOOK_VALU
         (argument `arg`) + offset, when that pointer is in fixture RAM; this models a
         ROM/PHY helper that fills its caller's out-parameter.
   ABS   key = callback index: the callback returns |a0| (a0 as signed 32-bit), what
-        g_phyFuns slot 256 computes in ROM (wave43_callbacks.ABS_MODEL_TARGETS applies
-        the same model to whole targets); values are unused (give [0]).
+        g_phyFuns slot 256 computes in ROM (wave43_callbacks and wave44_callbacks now apply
+        the same model to every target); values are unused (give [0]).
   SNAP  key = callback index, spec = arg | length << 8 | offset << 16: on each call
         the `length` bytes at (argument `arg`) + offset, as they are when the call is
         made, are added to the call log as ("snap", callback, arg, bytes), when that

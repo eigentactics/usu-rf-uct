@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# n80-sweep2: review 56's taint56.py (net80211_funcs slot dataflow) and romref56.py (references to a ROM range): slot 52 for PROOF-sweep2-encap-esfbuf-open-rom.md, slot 92 for PROOF-sweep2-pmp-guarded-args.md; commands in those files
+## rev0 sha256 11d565922e0a405b
+### commented seeds: SLOT-READ events 66; slot-52 reads:
+ieee80211_output_process	0x400439c6	SLOT-READ	52
+### comment-stripped, LO12SEED=1: SLOT-READ events 66; slot-52 reads:
+ieee80211_output_process	0x400439c6	SLOT-READ	52
+### romref56.py ieee80211_output_process
+ranges {'ieee80211_output_process': ('0x4004385a', '0x40043a9e'), '__call_ieee80211_output_process': ('0x40001868', '0x4000186c')}
+DIRECT 0x40001868 (__call_ieee80211_output_process, the stub's own jump) -> ['ieee80211_output_process']
+direct 1 const 0 words 0
+## rev3 sha256 19ac22e08707df92
+### commented seeds: SLOT-READ events 67; slot-52 reads:
+ieee80211_output_process	0x40044162	SLOT-READ	52
+### comment-stripped, LO12SEED=1: SLOT-READ events 67; slot-52 reads:
+ieee80211_output_process	0x40044162	SLOT-READ	52
+### romref56.py ieee80211_output_process
+ranges {'ieee80211_output_process': ('0x40043ff2', '0x40044264'), '__call_ieee80211_output_process': ('0x40001868', '0x4000186c')}
+DIRECT 0x40001868 (__call_ieee80211_output_process, the stub's own jump) -> ['ieee80211_output_process']
+direct 1 const 0 words 0
+## rev101 sha256 9495e1453f36f7ee
+### commented seeds: SLOT-READ events 61; slot-52 reads:
+ieee80211_output_process	0x40046338	SLOT-READ	52
+### comment-stripped, LO12SEED=1: SLOT-READ events 64; slot-52 reads:
+ieee80211_output_process	0x40046338	SLOT-READ	52
+### romref56.py ieee80211_output_process
+ranges {'ieee80211_output_process': ('0x4004614a', '0x4004639a'), '__call_ieee80211_output_process': ('0x40001868', '0x4000186c')}
+DIRECT 0x40001868 (__call_ieee80211_output_process, the stub's own jump) -> ['ieee80211_output_process']
+direct 1 const 0 words 0
+## flash: taint56.py flash over objdump -dr of each of the 17 pinned archives
+libnet80211.a slotreads=18 slots: 132 192 196 200 204 208 212 
+## slot 92 (ieee80211_ampdu_reorder; PROOF-sweep2-pmp-guarded-args.md, re-check of PROOF-ht-open-rom's ROM side)
+### rev0 commented: sta_input 0x4004479c;
+### rev0 comment-stripped LO12SEED=1: sta_input 0x4004479c;
+### rev3 commented: sta_input 0x40044fca;
+### rev3 comment-stripped LO12SEED=1: sta_input 0x40044fca;
+### rev101 commented: sta_input 0x40046e7a;
+### rev101 comment-stripped LO12SEED=1: sta_input 0x40046e7a;

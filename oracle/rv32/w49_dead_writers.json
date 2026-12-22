@@ -1,0 +1,7 @@
+{
+ "about": "Dead writers excluded from the libsmartconfig global census (w49_global_writers.json; tools/mesh_global_writers.py --dead-writers). Coordinator ruling 2026-12-22 (a1222-fix): a function with no caller anywhere is not an in-domain writer; censuses may exclude it with the reference scan cited. The census re-runs tools/dead_writers.py's reference scan over the 17 pinned archives and ESP-IDF and fails if any listed function is referenced. Proof and scan: evidence/c3-snowball-08/libsmartconfig/sweep/PROOF-dead-writer-set_encrypt.md.",
+ "functions": [
+  {"name": "esp_smartconfig_internal_set_encrypt",
+   "why": "headerless export (no ESP-IDF declaration, not public API); no relocation in any pinned archive outside its own section; no ESP-IDF source, header, linker script or fragment names it; no C3 ROM script names it. Its stores (g_encrypt_enable, g_pwd_max_len, g_sync_min, g_sync_len_min) are excluded."}
+ ]
+}

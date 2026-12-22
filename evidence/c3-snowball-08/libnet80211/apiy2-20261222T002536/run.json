@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "1c3dcb14479c370502d524b7eed5648b0166c0ceaff291c8bbb734c7c837b08e",
+  "retail": "7beb8066db313fc866d07bc166bb3bcfadfea85792625b86e4c23f7afd0e08e0"
+ },
+ "elf_sha256": "a6ab1ac5b7790c492af146903a6d69f0d7806942990288f2b8414e0b1783194a",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=y (rerun of round apiy on the image with the coverage-instrumentation fix ddfd0dd1)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

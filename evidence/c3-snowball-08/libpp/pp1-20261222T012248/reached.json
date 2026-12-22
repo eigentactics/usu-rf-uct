@@ -1,0 +1,25 @@
+{
+ "listing": "plain",
+ "method": "jtag-hardware-breakpoints",
+ "bodies": 2,
+ "reached_count": 1,
+ "runs": {
+  "pp1": {
+   "elf": "build/removed/c3_diagnostic.elf",
+   "log": "gdb.log",
+   "reached": 1,
+   "armed": true,
+   "not_counted": {
+    "pm_enable_send_wake_null_on_channel": "no hit"
+   }
+  }
+ },
+ "reached": {
+  "ic_set_bssid": {
+   "caller_pp1": "wifi_set_rx_policy"
+  }
+ },
+ "unreached": [
+  "pm_enable_send_wake_null_on_channel"
+ ]
+}

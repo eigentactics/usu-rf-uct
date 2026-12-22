@@ -98,6 +98,21 @@ JTAG_PLAIN_RUNS = {
         "tw1": ("fe81bc9f2b5c4aa74fc0522b9c926a72181fadff82185e94e226ea600339068b",
                 "c3-snowball-08/libpp/tw1-20261219T121447", "pass"),
     },
+    # libpp triage PP1 (scenario pp1, 2026-12-22): naked ic_set_bssid
+    "evidence/c3-snowball-08/libpp/pp1-20261222T012248/reached.json": {
+        "pp1": ("783a2a7bb087f711e8c43aae03495fcb108cf32304e245dde39463f9fd688308",
+                "c3-snowball-08/libpp/pp1-20261222T012248", "pass"),
+    },
+    # libpp triage PP2 (2026-12-22): the default STA chain (scenario pp1) on a ROM-override image,
+    # C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx;lmacRxDone (tables rom), breakpoints on the linked C (IRAM)
+    "evidence/c3-snowball-08/libpp/pp2-20261222T013715/reached.json": {
+        "pp2": ("80f607cf44f8721ae9cfdb79ffcc1de20e7a97b7d215b734b09ef1dd8de902e2",
+                "c3-snowball-08/libpp/pp2-20261222T013715", "pass"),
+    },
+    "evidence/c3-snowball-08/libpp/pp2b-20261222T014851/reached.json": {
+        "pp2b": ("1d86b9e7e3cc6bc5c68cb09d1eb379dd19caa0628ab11f84f44efa14f18efa5a",
+                 "c3-snowball-08/libpp/pp2b-20261222T014851", "pass"),
+    },
     # libnet80211 main/ bodies outside C3_COVERAGE (round apjt, 2026-12-20)
     "evidence/c3-snowball-08/libnet80211/apjt-20261220T090422/reached.json": {
         "apjt": ("baebfd9a7dbb1343243ec2984e89a0b1b2d97b174c31f66042f2cb337ed76828",
@@ -174,6 +189,11 @@ OVERRIDE_RUNS = {
         "z1r": ("1b7ae95fd234d605de0e95dac5cad5268f10397ca3bd6d3bb66b9f1e611488cc",
                 "c3-snowball-08/libnet80211/apiz1r-20261221T154834", "pass"),
     },
+    # libnet80211 round apiqs3 (QUEUE-2 S3): scenario qs3, C3_ROM_OVERRIDE_ONLY=ieee80211_output_pending_eb, tables c.
+    "evidence/c3-snowball-08/libnet80211/apiqs3-20261222T040458/reached.json": {
+        "qs3r": ("849f20d2076d8f075c287ee6e8121515be9b5683d39a36fc7bc8c89cd0b60b69",
+                 "c3-snowball-08/libnet80211/apiqs3-20261222T040458", "pass"),
+    },
     # libnet80211 round apiz7r (n80-triage Q1r): scenario z7, C3_ROM_OVERRIDE_ONLY the three Q1r bodies, tables c.
     "evidence/c3-snowball-08/libnet80211/apiz7r-20261221T214923/reached.json": {
         "z7r": ("3c8d65c7f1d028d070a99b53d51043db993ba8bfa670736dec835412a0f31c59",
@@ -189,6 +209,61 @@ OVERRIDE_RUNS = {
     },
     "evidence/romov-cov-02/reached-bt-healthy.json": {
         "c3s1": ("8910b2b91a47c829995230e804be78fdb64e85e6cc9d289f12753aa08f39aa4e", "romov-cov-02/c3s1-cov1of2", "pass"),
+    },
+    # snowball 08 BLE VHCI sweep (round 1): the four ROM-override coverage shards (romov_reach.py --bt).
+    "evidence/c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/reached-bt.json": {
+        "c1of4": ("2bdd2540585b65466fe8766de6c094b214623772915ed00a6c89fec55c2783f4",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+        "c2of4": ("a7700fc1205731f74f79d6895118125da750b44b91ddb14b3853c5b9e300cf59",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+        "c3of4": ("a9b02f37f42e8f166f3d95a61cf6baf2bb38cb2a5861c189ef3d7771682b40de",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+        "c4of4": ("47fe4fdef57b32581247b6c504c9a069c3da1c583ab7b235dffc11b0894759d4",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+    },
+    # snowball 08 BLE VHCI DTM (round 2): the four ROM-override coverage shards (romov_reach.py --bt).
+    "evidence/c3-snowball-08/libbtdm_app/vhci-dtm-20261222T065718/reached-bt.json": {
+        "c1of4": ("2078fb443a1e5f751605266df9bc60ef751a94bf038babaab5b345d787c33974",
+                   "c3-snowball-08/libbtdm_app/vhci-dtm-20261222T065718", "pass"),
+        "c2of4": ("bc57f037af9c9f0aa5a8182af31a687e333486d7a644045ee558b6d400830dd1",
+                   "c3-snowball-08/libbtdm_app/vhci-dtm-20261222T065718", "pass"),
+        "c3of4": ("0d79c3aae2d24ab22e70e4dbdcd541b4891582c911a945f3cadeadd3d1ffb33a",
+                   "c3-snowball-08/libbtdm_app/vhci-dtm-20261222T065718", "pass"),
+        "c4of4": ("551b3d50d02dc90b7af85db09835e08156915ab7adabfd987675dcddaa00968c",
+                   "c3-snowball-08/libbtdm_app/vhci-dtm-20261222T065718", "pass"),
+    },
+    # snowball 08 BLE VHCI extadv (round 3), four C3_ROM_OVERRIDE coverage shards (board-3)
+    "evidence/c3-snowball-08/libbtdm_app/vhci-extadv-20261222T074803/reached-bt.json": {
+        "c1of4": ("453f59b0f331aff48c5845adc460095238bcc5def90f0caf261519dbfaa8b152",
+                   "c3-snowball-08/libbtdm_app/vhci-extadv-20261222T074803", "pass"),
+        "c2of4": ("1fc94733fda8d2bd9a2a4d3828d248ffbaca4e44615e9cfe5a6daf52c4ba9b1b",
+                   "c3-snowball-08/libbtdm_app/vhci-extadv-20261222T074803", "pass"),
+        "c3of4": ("d61669d7d603fb0f173d2c1c6fc947ee534c194c0062c7ab9736deb5dcede24b",
+                   "c3-snowball-08/libbtdm_app/vhci-extadv-20261222T074803", "pass"),
+        "c4of4": ("63fde1741641f83260472f45b9dde5a0cb6757f3c824a2f792a311b274b75612",
+                   "c3-snowball-08/libbtdm_app/vhci-extadv-20261222T074803", "pass"),
+    },
+    # snowball 08 BLE VHCI connection round, measured central (round 4a), four C3_ROM_OVERRIDE coverage shards (board-3)
+    "evidence/c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731/reached-bt.json": {
+        "c1of4": ("1f10efd3e84d36be91175462e3653d297eba45d51e155d09d07b2ce566476aef",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731", "pass"),
+        "c2of4": ("4b9ae2a36ad410f99dfe38dd9ccb40597e2841800c7b0cc9cb478435a394d9f9",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731", "pass"),
+        "c3of4": ("ac7d6f31b3d8c361e0e199d8a221fb6566e613b7a1539e6a8dbc113b1959ccd7",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731", "pass"),
+        "c4of4": ("48ee90fa90bce441e875a3276a8c3fae19097aee16c07ca429baec81345c1777",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731", "pass"),
+    },
+    # snowball 08 BLE VHCI connection round, measured peripheral (round 4b), four C3_ROM_OVERRIDE coverage shards (board-3)
+    "evidence/c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011/reached-bt.json": {
+        "c1of4": ("697c679a7f24a0def6f7c3a74261cb01f2cdeb1db8beff103067ee3d4c7d3629",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
+        "c2of4": ("343e3062edea5b76c04810429c4292a836bc881e6da479ce3b7053141943e092",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
+        "c3of4": ("44cef0ea97acae5e98e8ab4c06bbf485c61b67ad123ff5d84ada74c40b807b6c",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
+        "c4of4": ("71b135a386689286ef2171e24d072f61d9411bf9f234d939ab54db5e9c2c7fb8",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
     },
     "evidence/romov-cov-04/reached-bt-union.json": {
         "fixed1of2": ("bee7edf949b8bfefc80c5d741fef38850530a359b0eca2b8b7915267d3d11255", "romov-cov-04/fixed-half-1of2", "pass"),

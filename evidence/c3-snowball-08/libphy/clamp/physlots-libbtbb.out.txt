@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# python3 -I physlots.py libbtbb.dis libbtbb.syms 40 256 272 336 428 440 464 (pinned libbtbb.a, sdk/c3-radio-archives.sha256)
+functions: 35 loading g_phyFuns: 1
+slot 40 (10 words) tracked 1 sites in 1 functions
+  tracked bt_bb_v2.o:bt_bb_get_tx_pwr_table+0x2e
+slot 256 (64 words) tracked 0 sites in 0 functions
+slot 272 (68 words) tracked 0 sites in 0 functions
+slot 336 (84 words) tracked 0 sites in 0 functions
+slot 428 (107 words) tracked 0 sites in 0 functions
+slot 440 (110 words) tracked 0 sites in 0 functions
+slot 464 (116 words) tracked 0 sites in 0 functions
+passes-table: none
+g_phyFuns aliases: {}

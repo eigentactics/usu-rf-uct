@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# fieldflow.py (evidence/c3-snowball-07/strength/lemma-Q/) --loads --follow meshq.dis=esp_mesh_quick_funcs,.LANCHOR0,.bss.esp_mesh_quick_funcs all.dis=esp_mesh_quick_funcs,.bss.esp_mesh_quick_funcs 16 4
+# (meshq.dis = objdump -dr --no-show-raw-insn of libnet80211 ieee80211_mesh_quick.o, where .LANCHOR0 is the table; all.dis = the 17 pinned archives).
+# esp_mesh_quick_funcs is a 0xb0-byte .bss struct of ieee80211_mesh_quick.o; slot +16 is the one CONTEXT-census section 1 needs.
+# Rows kept: everything except the 775 INDIRECT_JUMP notes (switch sites; fieldflow takes every local label as a successor, which over-approximates).
+  BULK         1
+  DERIVED      2
+  ESCAPE_MEM   1
+  ESCAPE_RET   1
+  INDIRECT_JUMP 774
+  LOAD_FIELD   1
+  STORE        42
+  STORE_FIELD  1
+STORE_FIELD  esp_mesh_quick_funcs_init                0x38     sw a4,16(a5)  (struct+16) 
+BULK         esp_mesh_quick_funcs_deinit              0x12     jr t1 -> memset with {'a0': [0]} 
+LOAD_FIELD   ieee80211_hostap_send_beacon_process     0x78     lw a5,16(a5)  (struct+16) 
+DERIVED      ieee80211_parse_beacon                   0x148    ori s0,s0,8 
+DERIVED      ieee80211_parse_beacon                   0x546    ori s0,s0,128 
+ESCAPE_RET   ieee80211_parse_beacon                   0x80     ret  
+ESCAPE_MEM   net80211_data_ptr_init                   0x8a     sw a4,0(a3)  (struct+[0]) 
+#
+# --pointer run over the ROM-data cell that holds the table address: fieldflow.py --loads --pointer --follow all.dis=g_esp_mesh_quick_funcs_ptr meshq.dis=g_esp_mesh_quick_funcs_ptr 16 4
+#   INDIRECT_JUMP 774
+#   STORE        1
+#
+# The ieee80211_parse_beacon rows (DERIVED 0x148/0x546, ESCAPE_RET 0x80) with its switch tables resolved:
+# jtcheck.py ieee80211_input.o ieee80211_parse_beacon 0xfe s0 [--all-labels] (s0 holds the table from 0xfe)
+# ieee80211_input.o ieee80211_parse_beacon: 11 jump-table targets, 334 instructions reached from 0xfe with s0 live
+# field accesses through s0: 0x34a lw a5,8(s0), 0x354 lw a5,76(s0), 0x3b0 lw a5,84(s0), 0x3c2 lw a5,88(s0), 0x3d0 lw a5,92(s0), 0x3de lw a5,96(s0), 0x3ec lw a5,100(s0), 0x3fa lw a5,80(s0), 0x408 lw a5,104(s0)
+# other reads of s0: none
+# ieee80211_input.o ieee80211_parse_beacon: 65 jump-table targets, 451 instructions reached from 0xfe with s0 live
+# field accesses through s0: 0x34a lw a5,8(s0), 0x354 lw a5,76(s0), 0x3b0 lw a5,84(s0), 0x3c2 lw a5,88(s0), 0x3d0 lw a5,92(s0), 0x3de lw a5,96(s0), 0x3ec lw a5,100(s0), 0x3fa lw a5,80(s0), 0x408 lw a5,104(s0)
+# other reads of s0: 0x64 mv a0,s0, 0x148 ori s0,s0,8, 0x546 ori s0,s0,128
+# # positive control: from 0x118 (s0 = flag word) the return read is found
+# other reads of s0: 0x64 mv a0,s0, 0x148 ori s0,s0,8, 0x546 ori s0,s0,128
+# With the 11 real jump-table targets, s0 (the table) is only a load base at +8, +76 and +80..+104, never +16, and never
+# reaches the return. Taking every label as a jr target (fieldflow's rule) reproduces the three rows: they are artefacts.

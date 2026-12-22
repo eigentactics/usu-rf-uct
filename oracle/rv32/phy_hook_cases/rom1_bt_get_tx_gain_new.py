@@ -7,7 +7,8 @@ quarter-dB (s16, sp+44); retail clamps power - reference to [-64, 24] (0xc2, 0xd
 The stub wrote none of them, so the power was stack fill and the lower clamp
 (0xd2 not taken) was never reached.  OUT entries store per-call results: powers
 from -96 to +80 quarter-dB (the slot-40 clamp range this body itself uses), small
-indices and gain words."""
+indices and gain words.  Slot 40 is the ROM clamp (wave43_callbacks.slot40_clamp,
+phy-clamp); these cases no longer set a constant slot-40 return."""
 import phy_hooks
 from phy_hook_cases import rets
 
@@ -25,5 +26,5 @@ def cases(ctx):
         ref = bufs[0] + 0x20
         yield case((ref, 4 + k, 20, 3, 1, 2, bufs[1] + 0x20, bufs[2] + 0x20), [
             *ctx["phy_base"], (ref, bytes([0x10, (8 * k - 8) & 0xff, 0x20, 0x30])),
-            *rets(w43, k, phyfun_slot_40=5 * k - 4),
+            *rets(w43, k),
             *phy_hooks.writes(arena, entries, w43.CALLBACKS)])

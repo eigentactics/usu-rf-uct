@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# mqslots.py over fieldflow.py --loads --follow (whole table, 0 176); see the script's docstring for the commands.
+# offset	contents (writer esp_mesh_quick_funcs_init)	readers (function+offset)
++0	esp_mesh_parse_beacon	sta_recv_mgmt+0x464
++4	esp_mesh_monitor_parent_ie	sta_recv_assoc+0x394
++8	esp_mesh_check_vnd_ie	hostap_recv_mgmt+0x45a hostap_recv_mgmt+0x5ec hostap_recv_mgmt+0xe8e ieee80211_parse_beacon+0x34a sta_recv_assoc+0x5be
++12	esp_mesh_map_change_beacon_interval	cnx_update_bss_more+0x84
++16	esp_mesh_map_stop_beacon	ieee80211_hostap_send_beacon_process+0x78
++20	esp_mesh_parse_ext_assoc_ie	sta_recv_assoc+0x3a0 sta_recv_mgmt+0x454
++24	esp_mesh_parse_ps_ie	hostap_recv_mgmt+0xf3c sta_recv_assoc+0x3aa
++28	esp_mesh_sta_monitor_rssi	sta_input+0x346
++32	esp_mesh_map_reject_connection	hostap_recv_mgmt+0x5f6 hostap_recv_mgmt+0xc66
++36	esp_mesh_map_probe_response	hostap_recv_mgmt+0x57a
++40	esp_mesh_get_ap_assoc_expire	hostap_handle_timer_process+0xd4 sta_input+0x192 sta_recv_mgmt+0x60a
++44	esp_mesh_get_vnd_ssid_len	ieee80211_beacon_alloc+0x100
++48	esp_mesh_get_vnd_roots_len	ieee80211_beacon_alloc+0x116 wifi_mesh_is_roots_found_progress+0xa
++52	esp_mesh_get_vnd_ext_assoc_len	-
++56	ieee80211_add_mesh_roots_ie	ieee80211_beacon_construct+0x24a
++60	ieee80211_add_mesh_assoc_ie	ieee80211_alloc_proberesp+0x2ae ieee80211_assoc_req_construct+0x48c ieee80211_assoc_resp_construct+0x2d6 ieee80211_auth_construct+0x2ee ieee80211_beacon_construct+0x230 ieee80211_send_probereq+0x1d2
++64	ieee80211_add_mesh_ext_assoc_ie	ieee80211_assoc_resp_construct+0x2de ieee80211_beacon_construct+0x252
++68	ieee80211_add_mesh_ssid_ie	ieee80211_beacon_construct+0x23e
++72	ieee80211_add_mesh_ps_ie	ieee80211_assoc_req_construct+0x4a4 ieee80211_assoc_resp_construct+0x2f4 ieee80211_beacon_construct+0x266
++76	is_esp_mesh_assoc	hostap_recv_mgmt+0x450 hostap_recv_mgmt+0xe98 ieee80211_parse_beacon+0x354 sta_recv_assoc+0x5cc
++80	is_esp_mesh_ext_assoc	ieee80211_parse_beacon+0x3fa sta_recv_assoc+0x5d6
++84	is_esp_mesh_ssid	ieee80211_parse_beacon+0x3b0
++88	is_esp_mesh_roots_announce	ieee80211_parse_beacon+0x3c2
++92	is_esp_mesh_roots_yield	ieee80211_parse_beacon+0x3d0
++96	is_esp_mesh_roots_fixed	ieee80211_parse_beacon+0x3de
++100	is_esp_mesh_roots_gone	ieee80211_parse_beacon+0x3ec
++104	is_esp_mesh_ps	hostap_recv_mgmt+0xeac ieee80211_parse_beacon+0x408 sta_recv_assoc+0x5e0
++108	esp_mesh_channel_enable_jp	-
++112	esp_mesh_is_scan_allowed	esp_wifi_scan_get_ap_records+0x62
++116	esp_mesh_sync_interface_tsf	cnx_update_bss_more+0x2a2
++120	esp_mesh_pm_tbtt_timeout_process	pm_mesh_set_next_tbtt+0x34
++124	esp_mesh_pm_rx_beacon_process	-
++128	esp_mesh_pm_tx_data_process	pm_tx_data_process+0x3a
++132	esp_mesh_pm_tx_null_process	pm_tx_null_data_done_process+0x44
++136	esp_mesh_pm_go_to_sleep	pm_go_to_sleep+0x58
++140	esp_mesh_pm_go_to_wake	pm_go_to_wake+0x8e
++144	esp_mesh_is_start_pm_now	cnx_update_bss_more+0x2c4
++148	esp_mesh_root_process_duty_duration_expire	pm_on_beacon_rx+0x78
++152	esp_mesh_ps_duty_cycle_get_process	wifi_mesh_ps_duty_cycle_get_process+0x10
++156	esp_mesh_ps_duty_cycle_set_process	wifi_mesh_ps_duty_cycle_set_process+0x10
++160	(never stored: .bss zero)	-
++164	esp_mesh_ps_duty_ext_get_process	wifi_mesh_ps_duty_ext_get_process+0x10
++168	ieee80211_add_mesh_duty_signaling	ieee80211_public_action_send_mesh_awake+0xac ieee80211_public_action_send_mesh_awake+0xc
++172	ieee80211_recv_mesh_duty_signaling	ieee80211_public_action_recv_mesh_awake+0x4
+# unaligned or out-of-range offsets: none
+# other row: BULK esp_mesh_quick_funcs_deinit 0x12 jr t1 -> memset with {'a0': [0]}
+# other row: DERIVED ieee80211_parse_beacon 0x148 ori s0,s0,8
+# other row: DERIVED ieee80211_parse_beacon 0x546 ori s0,s0,128
+# other row: ESCAPE_RET ieee80211_parse_beacon 0x80 ret 
+# other row: ESCAPE_MEM net80211_data_ptr_init 0x8a sw a4,0(a3)  (struct+[0])

@@ -1,0 +1,395 @@
+{
+ "serial": "removed-cov3of4-serial.log (not shipped)",
+ "elf": "removed-cov3of4/c3_diagnostic.elf (sha256 66d4aa037f4220a130b69270bf10b65d17ba791a5d756e517eb6777c72aa4522)",
+ "probe": {
+  "functions": 86,
+  "overflow": 0
+ },
+ "entered": 75,
+ "reached": 50,
+ "reached_by_status": {
+  "candidate": 8,
+  "whole": 42
+ },
+ "reached_by_member": {
+  "arch_main.o": 12,
+  "lld.o": 6,
+  "lld_con.o": 4,
+  "llm_hci.o": 4,
+  "rf_txpwr.o": 3,
+  "llc_llcp.o": 3,
+  "vhci.o": 2,
+  "llm_init.o": 2,
+  "ke_task.o": 2,
+  "lld_init.o": 1,
+  "ble_util_buf.o": 1,
+  "task.o": 1,
+  "llc_hci.o": 1,
+  "sch_arb.o": 1,
+  "rf_coexist.o": 1,
+  "llm.o": 1,
+  "rwble.o": 1,
+  "sch_prog.o": 1,
+  "sdk_config.o": 1,
+  "hci_msg.o": 1,
+  "vshci_task.o": 1
+ },
+ "candidates_with_board_caller": [
+  {
+   "key": "r_lld_init_start_hack",
+   "member": "lld_init.o",
+   "coverage": "candidate",
+   "caller": "f_hci_le_create_con_cmd_handler"
+  },
+  {
+   "key": "f_hci_le_create_con_cmd_handler",
+   "member": "llm_init.o",
+   "coverage": "candidate",
+   "caller": "hci_le_create_con_cmd_handler"
+  },
+  {
+   "key": "f_hci_le_ext_create_con_cmd_handler",
+   "member": "llm_init.o",
+   "coverage": "candidate",
+   "caller": "hci_le_ext_create_con_cmd_handler"
+  },
+  {
+   "key": "r_sch_arb_event_start_isr_hack",
+   "member": "sch_arb.o",
+   "coverage": "candidate",
+   "caller": "r_rwip_timer_hus_handler_hack"
+  },
+  {
+   "key": "r_lld_con_count_get",
+   "member": "lld_con.o",
+   "coverage": "candidate",
+   "caller": "r_llc_pref_param_compute_eco"
+  },
+  {
+   "key": "r_lld_res_list_clear_hack",
+   "member": "lld.o",
+   "coverage": "candidate",
+   "caller": "r_lld_core_init"
+  },
+  {
+   "key": "hci_le_set_host_ch_class_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "llc_llcp_phy_update_ind_ack",
+   "member": "llc_llcp.o",
+   "coverage": "candidate",
+   "caller": "0x4001118a"
+  }
+ ],
+ "reached_bodies": [
+  {
+   "key": "r_lld_init_start_hack",
+   "member": "lld_init.o",
+   "coverage": "candidate",
+   "caller": "f_hci_le_create_con_cmd_handler"
+  },
+  {
+   "key": "API_vhci_host_send_packet",
+   "member": "vhci.o",
+   "coverage": "whole",
+   "caller": "esp_vhci_host_send_packet"
+  },
+  {
+   "key": "f_hci_le_create_con_cmd_handler",
+   "member": "llm_init.o",
+   "coverage": "candidate",
+   "caller": "hci_le_create_con_cmd_handler"
+  },
+  {
+   "key": "f_hci_le_ext_create_con_cmd_handler",
+   "member": "llm_init.o",
+   "coverage": "candidate",
+   "caller": "hci_le_ext_create_con_cmd_handler"
+  },
+  {
+   "key": "r_ble_util_buf_init",
+   "member": "ble_util_buf.o",
+   "coverage": "whole",
+   "caller": "r_rwble_init"
+  },
+  {
+   "key": "r_btdm_task_post_hack",
+   "member": "task.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_init"
+  },
+  {
+   "key": "r_ke_task_handler_pre",
+   "member": "ke_task.o",
+   "coverage": "whole",
+   "caller": "r_ke_task_schedule_hack"
+  },
+  {
+   "key": "r_ke_task_schedule_hack",
+   "member": "ke_task.o",
+   "coverage": "whole",
+   "caller": "0x40009dbc"
+  },
+  {
+   "key": "r_llc_hci_command_handler_hack",
+   "member": "llc_hci.o",
+   "coverage": "whole",
+   "caller": "r_ke_task_schedule_hack"
+  },
+  {
+   "key": "r_sch_arb_event_start_isr_hack",
+   "member": "sch_arb.o",
+   "coverage": "candidate",
+   "caller": "r_rwip_timer_hus_handler_hack"
+  },
+  {
+   "key": "r_vhci_check_packet_allow",
+   "member": "vhci.o",
+   "coverage": "whole",
+   "caller": "API_vhci_host_send_packet"
+  },
+  {
+   "key": "bt_rf_coex_cfg_overwrite",
+   "member": "rf_coexist.o",
+   "coverage": "whole",
+   "caller": "btdm_rom_ref_init"
+  },
+  {
+   "key": "lld_rpa_res_list_init",
+   "member": "lld.o",
+   "coverage": "whole",
+   "caller": "r_lld_init"
+  },
+  {
+   "key": "r_bt_rtp_get_txpwr_idx_by_act_hack",
+   "member": "rf_txpwr.o",
+   "coverage": "whole",
+   "caller": "ble_txpwr_get"
+  },
+  {
+   "key": "r_lld_con_count_get",
+   "member": "lld_con.o",
+   "coverage": "candidate",
+   "caller": "r_llc_pref_param_compute_eco"
+  },
+  {
+   "key": "r_lld_con_stop_hack",
+   "member": "lld_con.o",
+   "coverage": "whole",
+   "caller": "0x4000d8a6"
+  },
+  {
+   "key": "r_lld_con_tx_prog_new_packet_hack",
+   "member": "lld_con.o",
+   "coverage": "whole",
+   "caller": "0x4001c244"
+  },
+  {
+   "key": "r_lld_conn_dynamic_pti_process_hack",
+   "member": "lld_con.o",
+   "coverage": "whole",
+   "caller": "0x4001ad44"
+  },
+  {
+   "key": "r_lld_env_init",
+   "member": "lld.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_init"
+  },
+  {
+   "key": "r_lld_init",
+   "member": "lld.o",
+   "coverage": "whole",
+   "caller": "r_rwble_init"
+  },
+  {
+   "key": "r_lld_res_list_clear_hack",
+   "member": "lld.o",
+   "coverage": "candidate",
+   "caller": "r_lld_core_init"
+  },
+  {
+   "key": "r_lld_res_list_peer_update_hack",
+   "member": "lld.o",
+   "coverage": "whole",
+   "caller": "0x4002bc5e"
+  },
+  {
+   "key": "r_lld_rxdesc_check_hack",
+   "member": "lld.o",
+   "coverage": "whole",
+   "caller": "0x4001ded6"
+  },
+  {
+   "key": "r_llm_deinit",
+   "member": "llm.o",
+   "coverage": "whole",
+   "caller": "r_rwble_init"
+  },
+  {
+   "key": "r_rf_pwr_tbl_get",
+   "member": "rf_txpwr.o",
+   "coverage": "whole",
+   "caller": "rtp_pwr_tbl_desc_init"
+  },
+  {
+   "key": "r_rwble_hw_disable",
+   "member": "rwble.o",
+   "coverage": "whole",
+   "caller": "r_rwble_init"
+  },
+  {
+   "key": "r_sch_prog_end_isr_handler",
+   "member": "sch_prog.o",
+   "coverage": "whole",
+   "caller": "r_sch_prog_end_isr_hack"
+  },
+  {
+   "key": "rtp_pwr_tbl_desc_init",
+   "member": "rf_txpwr.o",
+   "coverage": "whole",
+   "caller": "r_rwip_init"
+  },
+  {
+   "key": "sdk_config_set_derived_opts",
+   "member": "sdk_config.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_init"
+  },
+  {
+   "key": "ble_base_funcs_reset",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_funcs_table_ready_wrapper"
+  },
+  {
+   "key": "ble_con_funcs_reset",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_funcs_table_ready_wrapper"
+  },
+  {
+   "key": "ble_init_funcs_reset",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_funcs_table_ready_wrapper"
+  },
+  {
+   "key": "ble_min_conn_interval_enable",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_funcs_table_ready_wrapper"
+  },
+  {
+   "key": "btdm_controller_enable",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "esp_bt_controller_enable"
+  },
+  {
+   "key": "btdm_controller_get_mode",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "esp_bt_controller_enable"
+  },
+  {
+   "key": "btdm_controller_on_reset",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_task"
+  },
+  {
+   "key": "btdm_lpclk_select_src",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_low_power_mode_init"
+  },
+  {
+   "key": "esp_ble_dis_privacy_err_report",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "esp_ble_internal_test_reset"
+  },
+  {
+   "key": "esp_ble_enable_scan_forever",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "esp_ble_internal_test_reset"
+  },
+  {
+   "key": "esp_ble_switch_phy_coded",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "esp_ble_internal_test_reset"
+  },
+  {
+   "key": "hci_le_set_host_ch_class_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_reset_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "whole",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "llc_llcp_phy_update_ind_ack",
+   "member": "llc_llcp.o",
+   "coverage": "candidate",
+   "caller": "0x4001118a"
+  },
+  {
+   "key": "llm_hci_env_init",
+   "member": "llm_hci.o",
+   "coverage": "whole",
+   "caller": "r_llm_env_init"
+  },
+  {
+   "key": "r_hci_register_vendor_desc_tab_hack",
+   "member": "hci_msg.o",
+   "coverage": "whole",
+   "caller": "r_hci_init"
+  },
+  {
+   "key": "r_llc_enc_state_get",
+   "member": "llc_llcp.o",
+   "coverage": "whole",
+   "caller": "r_llc_init"
+  },
+  {
+   "key": "r_llc_llcp_tx_check_hack",
+   "member": "llc_llcp.o",
+   "coverage": "whole",
+   "caller": "0x40010dd0"
+  },
+  {
+   "key": "r_llm_hci_command_handler",
+   "member": "llm_hci.o",
+   "coverage": "whole",
+   "caller": "r_ke_task_schedule_hack"
+  },
+  {
+   "key": "rw_schedule",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_rw_run"
+  },
+  {
+   "key": "scan_stack_enableAdvFlowCtrlVsCmd",
+   "member": "vshci_task.o",
+   "coverage": "whole",
+   "caller": "esp_bt_controller_init"
+  }
+ ],
+ "ambiguous": [],
+ "unreached_by_status": {
+  "whole": 2831,
+  "candidate": 5438,
+  "unverified": 2
+ }
+}

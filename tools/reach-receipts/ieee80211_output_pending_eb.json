@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ieee80211_output_pending_eb",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_output.o",
+  "section": ".text.ieee80211_output_pending_eb",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "849f20d2076d8f075c287ee6e8121515be9b5683d39a36fc7bc8c89cd0b60b69",
+   "caller": "ieee80211_output_process",
+   "site": null,
+   "workload": "c3-snowball-08/libnet80211/apiqs3-20261222T040458",
+   "result": "pass",
+   "date": "2026-12-22",
+   "evidence": "evidence/c3-snowball-08/libnet80211/apiqs3-20261222T040458/reached.json"
+  }
+ ],
+ "observations_total": 1
+}
