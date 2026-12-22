@@ -6663,7 +6663,7 @@
     "scan_owe_pref_chan": {
       "member": "ieee80211_scan.o",
       "section": ".text.scan_owe_pref_chan",
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/rate_helpers/scan_owe_pref_chan.c",
       "contract": "independent RV32 differential pass on Wave 22 scan oracle",
       "evidence": "evidence/candidates-04/classification.json",
@@ -6672,11 +6672,10 @@
       "branch_coverage": "10/10",
       "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/scan_owe_pref_chan.json",
-      "notes": "candidates-04: RV32 oracle accepted in normal and strict mode, and the cumulative removed image links this ledger source (graded_built_audit 'linked'); board reach not shown.",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "notes": "candidates-04: RV32 oracle accepted in normal and strict mode, and the cumulative removed image links this ledger source (graded_built_audit 'linked'); board reach was not yet shown before 2026-12-22. 2026-12-22 c3-reach: reached on a board; see reach_receipt.",
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/scan_owe_pref_chan.json",
+      "promoted": "2026-12-22 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiqr1h-20261222T131800 (2026-12-22), caller scan_prefer_chan"
     },
     "scan_add_probe_ssid": {
       "member": "ieee80211_scan.o",

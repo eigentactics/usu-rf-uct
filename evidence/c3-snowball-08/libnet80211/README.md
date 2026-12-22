@@ -1694,3 +1694,28 @@ hostapd BSS. Results were the same in retail and source.
 - The R1 target was still not entered. Recorded as an attempt.
 
 All boards were restored and read back after every round.
+
+## R1 redesigned on the hidden-BSS rig: scan_owe_pref_chan whole (2026-12-22)
+
+`security_ap`'s owe and owe-td profiles now take an `owe_transition=(open_ssid, open_bssid)` option. The OWE
+BSS is then the hidden half of a transition pair, with `owe_transition_ssid`/`owe_transition_bssid` naming the
+open BSS. `tools/test_security_ap.py` covers it.
+
+**Round apiqr1h (`apiqr1h-20261222T131800/`, reach-only, ordinary connections only).**
+- The rig was that hidden pair on channel 1, with the peer C3's open BSS advertising the OWE Transition Mode
+  element back.
+- Wi-Fi ran with NVS on. The board joined the open SSID with OWE enabled and no channel set, and joined over
+  OWE.
+- Then twice: Wi-Fi was re-initialised from NVS. The config was set with `esp_wifi_set_config` to the OWE
+  SSID and back to the stored open-SSID config, both with channel 0. An update to the same SSID keeps the
+  stored channel, so a connect skips choosing its first scan channel from the station's own state. The board
+  then connected, and joined over OWE.
+- Retail and source behaved the same. Nothing was written to NVS by hand.
+
+**Promoted candidate → whole (1):** `scan_owe_pref_chan` (first recorded caller `scan_prefer_chan`). This is
+a reach-only receipt.
+
+The earlier qr1 rounds set channel 1 in every station config, so the connect never chose a channel this way.
+Scans with an SSID set do not take this route, because they register a probe SSID first.
+
+All boards were restored and read back after every round.
