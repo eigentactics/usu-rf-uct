@@ -92,7 +92,7 @@ class Pinned(unittest.TestCase):
     def test_live_functions_are_refused(self):
         with self.assertRaisesRegex(self.dw.DeadWriterRefused, r"esp_smartconfig_start_local"):
             self.dw.check(["sc_set_key"], self.idf)
-        with self.assertRaisesRegex(self.dw.DeadWriterRefused, r"esp_smartconfig\.h"):
+        with self.assertRaisesRegex(self.dw.DeadWriterRefused, r"esp_smartconfig_get_version is named in ESP-IDF "):
             self.dw.check(["esp_smartconfig_get_version"], self.idf)
 
 

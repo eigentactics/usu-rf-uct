@@ -96,8 +96,8 @@ def check(names, idf, archives=None):
     # definitions and relocations the archive pass above already read.
     rx = re.compile(pat.pattern.encode())
     for root, dirs, files in os.walk(idf):
-        dirs[:] = [d for d in dirs if d != ".git"]
-        for f in files:
+        dirs[:] = sorted(d for d in dirs if d != ".git")
+        for f in sorted(files):
             p = Path(root, f)
             if p.is_symlink() or not p.is_file():
                 continue
