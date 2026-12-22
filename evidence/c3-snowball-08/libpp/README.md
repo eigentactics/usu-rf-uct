@@ -742,3 +742,58 @@ carry `strength_hold` "re-review pending: g_pm escape rows (2026-12-22)" in the 
 dated note. Both were already `partial` (held sites), so strength and the README counts do not
 change; the hold keeps `tools/ledger_sync.py` from raising them on the 0x24 and 0x11e approvals
 until the re-review.
+
+agrees with the reviewed arguments. The `g_pm` escape rows were not re-run, because globflow did not
+finish (see the refresh README).
+
+## libpp board round pp1 (triage PP1): 15 bodies whole (2026-12-22)
+
+Round PP1 of the libpp triage board queue (`triage-20261221.json` on `claude/pp-triage-2`), run as
+probe scenario `pp1` (`tools/leaf-campaign/probe.c`, `C3_MESH_SCENARIO=pp1`). Evidence:
+`pp1-20261222T012248/` (`run.json`, `outcome.json`, `coverage.json`, `reached.json`, `round.json`); the JTAG
+run is registered in `tools/reach_receipts.py` `JTAG_PLAIN_RUNS`.
+
+**Conditions.** One board (c3-120c) and our own hostapd AP (`security_ap` wpa2-plain) on channel 6 at the
+bench card's floor (reported 3.0 dBm). The board's SoftAP ran on channel 1 (phase C) or 6 (phase P) only.
+After every init the board sets a manual country of channels 1-6, and every scan names channels 1 and/or
+6. C3 TX is capped at 10 dBm and read back after every start and mode change (40 quarter-dBm each time).
+AP-to-board traffic is ordinary EtherType 0x88b5 frames through the AP's data path (`rig_traffic.py`,
+10 s). Nothing is crafted or injected; counts only. The SSID and passphrase were per-round random and
+deleted with the builds and build logs. The factory image was read back before the round and written
+back and read back afterwards (factory-ok).
+
+**Image.** One image carries both `C3_COVERAGE_ARCHIVES=libpp.a;libnet80211.a;!ieee80211_sta_new_state`
+(1,161,264 bytes), so phase C's libnet80211 gate is visible without a second run. JTAG plain breakpoints
+(`jtag_breakpoints.py --attach`) on `ic_set_bssid` and `pm_enable_send_wake_null_on_channel`, source
+image only. Retail and source both passed every phase (8 joins each).
+
+**JTAG note.** The halt on `ic_set_bssid` (phase J, first pass) was followed by two software system resets
+(`RTC_SW_SYS_RST`). The board then ran the whole scenario again from phase I and passed. The coverage
+dump comes from that complete second pass. gdb lost the target at the reset, so
+`pm_enable_send_wake_null_on_channel` was armed during phases I and J of the first pass only. Its caller
+`send_wake_null_timeout_process` was not entered in the complete second pass either.
+
+**Promoted candidate → whole (15, libpp):**
+- I (P-STATIS): `dbg_lmac_statis_dump` (caller `esp_wifi_statis_dump`), `dbg_lmac_rxtx_statis_dump`,
+  `dbg_lmac_hw_statis_dump`, `dbg_lmac_diag_statis_dump`, `dbg_lmac_ps_statis_dump`, `esf_buf_statis_dump`
+  (caller `dbg_lmac_statis_dump`);
+- I (P-11B): `ic_set_bar_rate`, `ic_trc_update_def_rate` (caller `esp_wifi_config_11b_rate`), `ppSetBarRate`,
+  `rcSetBarRate`, `trc_update_def_rate`;
+- I (P-6M): `esp_mesh_set_6m_rate` (the app's call);
+- P (P-LR): `wDev_enable_low_rate` (caller `ieee80211_phy_init`), `hal_mac_enable_low_rate`;
+- J: `ic_set_bssid` (JTAG, caller `wifi_set_rx_policy`).
+
+**Ran, not entered (9 of the 24 PP1 bodies):**
+- C: `cnx_softap_csa` ran, but `ic_get_next_bcnoffset` and `wDev_Get_Next_BcnOffset` were not entered.
+  No station was associated with the SoftAP, which is what Q2+pp adds.
+- B and C: `wifi_set_band_mode_process` ran, but `is_off_channel` was not entered.
+  `send_wake_null_timeout_process` did not run, so `pm_enable_send_wake_null_on_channel` was not
+  reached either (see the JTAG note). Both go next to Q3+pp (M4).
+- K: `pm_keep_alive_timeout_process` and `scan_op_end` both ran (25 scans of 1,500 ms on channel 6 across
+  the keep-alive time), but `pm_coex_customized_wifi_time_slice` was not entered.
+- R: with `static_rx_buf_num` 2 (the Kconfig minimum; no smaller value was tried), `rx_ba_win` 4 and 10 s
+  of AP-to-board frames (3,000 sent), `wDev_AppendRxBlocks` ran but `hal_mac_rx_set_base` was not entered.
+  `wdev_dump_rx_linked_list` was not entered either; the triage makes that rig-gap (a MAC stall the
+  rig cannot induce).
+- P: neither `rc11BRate2SchedIdx` (11b-only join, 10 s of uplink) nor `rc11GRate2SchedIdx` (11b/g) was
+  entered. `rcUpdateRate` ran, so the rc+14 == 2 arm is left to the PP-D1 census, as the triage planned.
