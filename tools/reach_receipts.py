@@ -189,6 +189,11 @@ OVERRIDE_RUNS = {
         "z1r": ("1b7ae95fd234d605de0e95dac5cad5268f10397ca3bd6d3bb66b9f1e611488cc",
                 "c3-snowball-08/libnet80211/apiz1r-20261221T154834", "pass"),
     },
+    # libnet80211 round apiqs3 (QUEUE-2 S3): scenario qs3, C3_ROM_OVERRIDE_ONLY=ieee80211_output_pending_eb, tables c.
+    "evidence/c3-snowball-08/libnet80211/apiqs3-20261222T040458/reached.json": {
+        "qs3r": ("849f20d2076d8f075c287ee6e8121515be9b5683d39a36fc7bc8c89cd0b60b69",
+                 "c3-snowball-08/libnet80211/apiqs3-20261222T040458", "pass"),
+    },
     # libnet80211 round apiz7r (n80-triage Q1r): scenario z7, C3_ROM_OVERRIDE_ONLY the three Q1r bodies, tables c.
     "evidence/c3-snowball-08/libnet80211/apiz7r-20261221T214923/reached.json": {
         "z7r": ("3c8d65c7f1d028d070a99b53d51043db993ba8bfa670736dec835412a0f31c59",

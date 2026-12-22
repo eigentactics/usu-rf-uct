@@ -105,6 +105,7 @@ REACHED = {
     "evidence/c3-snowball-08/libpp/dl-dl2-20261219T164751/reached.json": "wifi",
     "evidence/c3-snowball-08/libpp/pm-p1-20261219T190028/reached.json": "wifi",
     "evidence/c3-snowball-08/libnet80211/apiz1r-20261221T154834/reached.json": "wifi",  # snowball 08 libnet80211 round apiz1r: scenario z1 on the rig hostapd AP, C3_ROM_OVERRIDE_ONLY the 11 queue-item-2 bodies, tables rom, coverage
+    "evidence/c3-snowball-08/libnet80211/apiqs3-20261222T040458/reached.json": "wifi",  # libnet80211 round apiqs3 (QUEUE-2 S3): scenario qs3, remain-on-channel while streaming, C3_ROM_OVERRIDE_ONLY ieee80211_output_pending_eb, tables c, coverage
     "evidence/c3-snowball-08/libnet80211/apiz7r-20261221T214923/reached.json": "wifi",  # libnet80211 round apiz7r (n80-triage Q1r): scenario z7, C3_ROM_OVERRIDE_ONLY the three Q1r bodies, tables c, coverage
     "evidence/c3-snowball-08/libpp/meshg-gover-20261219T233930/reached.json": "wifi",  # snowball 08 libpp mesh scenario g (non-root, mesh PS), C3_ROM_OVERRIDE_ONLY pm_is_waked, tables rom, coverage  # snowball 08 libpp p1: modem-sleep broadcast probe, C3_ROM_OVERRIDE_ONLY pm_disable_dream_timer, tables rom, coverage  # snowball 08 libpp DL2: legacy TXOP, downlink stream, busy stop; C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group D2: TXOP/AMPDU/aging/retry workload, C3_ROM_OVERRIDE_ONLY the 9 group-D bodies, tables c, coverage  # snowball 08 libpp group A2: power save with MAC/BB power-down, C3_ROM_OVERRIDE_ONLY the 13 class-A bodies, coverage
 }
