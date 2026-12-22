@@ -16,5 +16,5 @@
  },
  "result": "pass (retail and source)",
  "reached": "coverage: 14 libpp candidates with a board caller; JTAG: ic_set_bssid from wifi_set_rx_policy; pm_enable_send_wake_null_on_channel not hit",
- "jtag_note": "The JTAG halt on ic_set_bssid (phase J, first pass) was followed by two software system resets (RTC_SW_SYS_RST); the board rebooted and ran the whole scenario again from phase I and passed. The coverage dump is from that complete second pass. gdb lost the target at the reset, so pm_enable_send_wake_null_on_channel was armed only during the first pass (phases I and J); its caller send_wake_null_timeout_process was not entered in the complete second pass either (coverage)."
+ "jtag_note": "openocd reset the target when it attached (its log: 'Memory protection is enabled. Reset target to disable it', reset cause 3, software core reset), so the first boot of the source image stopped in phase J (two RTC_SW_SYS_RST lines in the serial log) and the board ran the whole scenario again from phase I with the breakpoints armed; that complete second pass passed and gave both the coverage dump and the ic_set_bssid hit (phase J). After that hit gdb's batch script ended and detached, so pm_enable_send_wake_null_on_channel was armed only until phase J; its caller send_wake_null_timeout_process was not entered in the pass either (coverage)."
 }

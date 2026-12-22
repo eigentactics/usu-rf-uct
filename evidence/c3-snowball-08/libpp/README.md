@@ -767,11 +767,12 @@ back and read back afterwards (factory-ok).
 (`jtag_breakpoints.py --attach`) on `ic_set_bssid` and `pm_enable_send_wake_null_on_channel`, source
 image only. Retail and source both passed every phase (8 joins each).
 
-**JTAG note.** The halt on `ic_set_bssid` (phase J, first pass) was followed by two software system resets
-(`RTC_SW_SYS_RST`). The board then ran the whole scenario again from phase I and passed. The coverage
-dump comes from that complete second pass. gdb lost the target at the reset, so
-`pm_enable_send_wake_null_on_channel` was armed during phases I and J of the first pass only. Its caller
-`send_wake_null_timeout_process` was not entered in the complete second pass either.
+**JTAG note.** openocd reset the target when it attached (its log: "Memory protection is enabled. Reset
+target to disable it"; reset cause 3). The source image's first boot therefore stopped in phase J, and the
+board ran the whole scenario again from phase I with the breakpoints armed. That complete second pass passed;
+the coverage dump and the `ic_set_bssid` hit (phase J) both come from it. After that hit gdb's batch script
+ended and detached, so `pm_enable_send_wake_null_on_channel` was armed only until phase J. Its caller
+`send_wake_null_timeout_process` was not entered in the pass either (coverage).
 
 **Promoted candidate → whole (15, libpp):**
 - I (P-STATIS): `dbg_lmac_statis_dump` (caller `esp_wifi_statis_dump`), `dbg_lmac_rxtx_statis_dump`,
