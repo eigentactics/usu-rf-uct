@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/c_idx.o" c_idx.S || exit 1
 echo '{"372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
-printf 'f_guard\tcontrol\tvoid\nf_wrong\tcontrol\tvoid\nf_inverted\tcontrol\tvoid\nf_mask3\tcontrol\tvoid\nf_mask7\tcontrol\tvoid\nf_byte\tcontrol\tvoid\nf_loop\tcontrol\tvoid\nf_loop5\tcontrol\tvoid\nf_store\tcontrol\tvoid\n' > "$D/refs.txt"
+printf 'f_guard\tcontrol\tvoid\nf_wrong\tcontrol\tvoid\nf_inverted\tcontrol\tvoid\nf_mask3\tcontrol\tvoid\nf_mask7\tcontrol\tvoid\nf_byte\tcontrol\tvoid\nf_loop\tcontrol\tvoid\nf_loop5\tcontrol\tvoid\nf_swap\tcontrol\tvoid\nf_store\tcontrol\tvoid\n' > "$D/refs.txt"
 echo 'f_byte+0x32' > "$D/tidx.txt"
 fail=0
 F="--osi-arity $D/osi.json --alloc node=372:1008 --exact-ret --fnptr --entry-refs $D/refs.txt --zero-init"
@@ -21,9 +21,9 @@ has()  { [[ " $2 " == *" $3 "* ]] && echo "ok   $1: has $3" || { echo "FAIL $1: 
 lacks(){ [[ " $2 " != *" $3 "* ]] && echo "ok   $1: no $3" || { echo "FAIL $1: [$2] has $3"; fail=1; }; }
 T="--gtable g_ic2:8:4:4 --gtable g_neg:8:4:4 --gtable g_byte:8:4:4 --gtable g_st:16:4:4"
 u=$(unres)
-for f in f_guard f_wrong f_inverted f_mask3 f_mask7 f_byte f_loop f_loop5; do has base "$u" $f; done
+for f in f_guard f_wrong f_inverted f_mask3 f_mask7 f_byte f_loop f_loop5 f_swap; do has base "$u" $f; done
 u=$(unres --index $T)
-for f in f_guard f_mask3 f_loop f_byte; do lacks index "$u" $f; done
+for f in f_guard f_mask3 f_loop f_byte f_swap; do lacks index "$u" $f; done
 for f in f_wrong f_inverted f_mask7 f_loop5; do has index "$u" $f; done
 u=$(unres --index $T --tidx-sites /dev/null)
 lacks tidx-none "$u" f_guard; has tidx-none "$u" f_byte          # f_byte needs A-TIDX: refused, so unresolved

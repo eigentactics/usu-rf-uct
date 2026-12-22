@@ -148,6 +148,25 @@ FN f_store                      # element-set store: node into g_st[i], i <= 3 (
         EPI
         .size f_store, .-f_store
 
+FN f_swap                       # POSITIVE (decap's .L36): base and index arrive in a5/a4 on one edge, a4/a5 on the other
+        PRO
+        li a5,3
+        bltu a5,s1,9f
+        lui a4,%hi(g_ic2)
+        addi a4,a4,%lo(g_ic2)
+        addi a5,s1,2
+        slli a5,a5,2
+        bnez s1,1f
+        mv a3,a5
+        mv a5,a4
+        mv a4,a3
+1:      add a5,a5,a4
+        lw a5,0(a5)
+        mv a0,s0
+        jalr a5
+        EPI
+        .size f_swap, .-f_swap
+
         .section .data.g_ic2,"aw",@progbits
         .globl g_ic2
         .type g_ic2,@object

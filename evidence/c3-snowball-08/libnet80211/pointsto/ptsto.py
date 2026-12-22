@@ -764,6 +764,9 @@ def main():
     def scal(sv): return bool(sv) and all(sc(y) is not None or y == X for y in sv)   # scalars or X, no pointer atom
     def idx_op(mn, o, v):
         """pt-index: transfer of andi/slli/srli/mul/add on ranges. None: the instruction keeps the old transfer."""
+        # an operand with no value yet (bottom: not reached, e.g. a parameter before its callers ran) gives bottom;
+        # the function reruns when it changes. (The old transfer turns bottom into X, which then sticks.)
+        if any(not v(r) for r in o[1:] if re.fullmatch(r'[a-z][a-z0-9]*', r) and r != 'zero'): return frozenset()
         if mn == 'andi' and len(o) == 3 and re.fullmatch(r'0x[0-9a-f]+|\d+', o[2]) and int(o[2], 0) < 0x1000:
             # the result is at most the mask (< 0x1000: no object address, A-NULL), whatever the operand was
             imm = int(o[2], 0); hi = 0
@@ -1044,7 +1047,7 @@ def main():
             dep(('ESC',))
             for r in ARGS: start[r] = start[r] | frozenset({X}) | frozenset(EV())
         st0 = ({**{r: frozenset({X}) for r in CALLER + ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','gp','tp']}, **start, 'sp': frozenset({('S', 0)}), 'zero': frozenset({('C', 0)})}, {}, False)
-        IN = {addrs[0]: st0}; work = [addrs[0]]; inq = {addrs[0]}; labels = set(addrs)
+        IN = {addrs[0]: st0}; work = [addrs[0]]; inq = {addrs[0]}; labels = set(addrs); EDG = {addrs[0]: {None: st0}}
         import heapq
         EMPTY = frozenset(); XS = frozenset({X})
         def jmap(d1, d2, dflt):
@@ -1080,6 +1083,20 @@ def main():
             succ = []; v = lambda r: (frozenset({('C', 0)}) if r == 'zero' else R.get(r, frozenset({X})))
             def setr(r, val):
                 if r != 'zero': R[r] = frozenset(val)
+            def idx_split(o):
+                # pt-index: the join at a block head loses which incoming edge brought which register (decap's .L36
+                # receives base and index in a5/a4 from one edge and a4/a5 from the other). An add that is the first
+                # instruction of a join block is evaluated on each incoming edge's state and the results joined (the
+                # union of the edge states is the joined state, so this is the same transfer, edge by edge).
+                res = frozenset()
+                for est in list(EDG[a].values()):
+                    ve = (lambda r, R_=est[0]: frozenset({('C', 0)}) if r == 'zero' else R_.get(r, frozenset({X})))
+                    rv = idx_op('add', o, ve)
+                    if rv is None:
+                        ptr = {x for x in ve(o[1]) | ve(o[2]) if isptr(x)}
+                        rv = (unknown_off(frozenset(ptr)) | {X}) if ptr else frozenset({X})
+                    res = join(res, frozenset(rv))
+                return res
             def resolve_ind(val):
                 # pt-types --fnptr: an indirect call whose target register holds only function atoms (and
                 # NULL, which faults) calls exactly those functions
@@ -1453,6 +1470,8 @@ def main():
                     setr(o[0], v(o[1])); succ = [nxt[a]]
                 elif mn == 'addi':
                     setr(o[0], shift(v(o[1]), int(o[2]))); succ = [nxt[a]]
+                elif A.index and mn == 'add' and len(EDG.get(a, ())) > 1 and (ixv := idx_split(o)) is not None:
+                    setr(o[0], ixv); succ = [nxt[a]]   # pt-index: an add at a join point, once per incoming edge
                 elif A.index and mn in ('andi', 'slli', 'srli', 'mul', 'add') and (ixv := idx_op(mn, o, v)) is not None:
                     setr(o[0], ixv); succ = [nxt[a]]   # pt-index: ranges and element offsets
                 elif mn in ('add', 'sub', 'or', 'xor', 'and'):
@@ -1493,6 +1512,7 @@ def main():
                         R3[r_] = nv_
                     st_ = (R3, st_[1], st_[2])
                 WR[0] = t <= a
+                if A.index: EDG.setdefault(t, {})[a] = st_   # pt-index: the latest state on each edge (idx_split)
                 old = IN.get(t); new = st_ if old is None else jn(old, st_)
                 WR[0] = True
                 if old is None or new is not old:
