@@ -1,0 +1,9 @@
+{
+ "schema": "copy-bounds/1",
+ "sites": {
+  "scan_profile_check+0x644": {
+   "max": 13,
+   "provenance": "memcpy(g_ic+492, s2, a2) at +0x640/+0x644. a2 is reloaded from frame slot sp+56 at +0x60e. The only path to +0x60e is +0x5ca..+0x5d6: s5 = *(sp+56) & ~8 and beq s5,5 (else the function logs, frees and returns), so *(sp+56) is 5 or 13. Between +0x5ca and +0x60e the only store-capable instruction is the call to scan_reset_cipher_and_akm (+0x606), which takes no arguments and writes only g_ic (+508..+518, +656); no frame address is live in an argument register there. Of the function's five sp+56 accesses (+0xf6 sb, +0x104 lbu, +0x580 sw, +0x5ca lw, +0x60e lw), none lies between +0x5ca and +0x60e. So the copy is at most 13 bytes (g_ic+492..+504)."
+  }
+ }
+}

@@ -457,6 +457,8 @@ def main():
                     'of a global or plain heap object writes the copied content to the overlapping words instead of smearing the object')
     ap.add_argument('--osi-event-copy', action='store_true', help='pt-stack: the adapter _event_post copies size bytes of its '
                     'data argument (esp_event_post): only those bytes\' contents escape, nothing is written through it')
+    ap.add_argument('--copy-bounds', default=None, help='pt-stack: JSON {"sites": {"FN+0xADDR": {"max": N, "provenance": ...}}}: '
+                    'a reviewed bound on a block copy\'s length at that call (used by --range-copies)')
     ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
                     'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
     ap.add_argument('objs', nargs='+')
@@ -491,6 +493,12 @@ def main():
         for n_ in CBEXT: assert n_ not in EXT, ('--cb-tables ext entry already in the ext table', n_)
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
+    COPYB, COPYB_USED = None, set()
+    if A.copy_bounds:
+        cbj_ = json.load(open(A.copy_bounds)); assert cbj_.get('schema') == 'copy-bounds/1', 'copy-bounds schema'
+        COPYB = {k: int(e['max']) for k, e in cbj_['sites'].items()}
+        assert all(e.get('provenance') for e in cbj_['sites'].values()), 'copy-bounds: every site needs a provenance'
+        if not A.range_copies: ap.error('--copy-bounds needs --range-copies')
     if A.coa_arity: OSI.update({COA_BASE + int(k): v for k, v in json.load(open(A.coa_arity)).items()})   # pt-stack
     allocs = {}
     for s in A.alloc:
@@ -1649,6 +1657,11 @@ def main():
                         rc_a2_ = nobl(v)('a2')
                         rc_len_ = n_ if n_ is not None else (max(sc(y)[2] for y in rc_a2_) if (A.index and rc_a2_ and all(sc(y) is not None and sc(y)[2] is not None for y in rc_a2_)) else None)
                         if rc_len_ is not None and not (0 <= rc_len_ <= 4096): rc_len_ = None
+                        # pt-stack --copy-bounds: a reviewed per-site bound on the copy length (the file's provenance)
+                        cb_key_ = '%s+0x%x' % (f.name, a)
+                        if COPYB is not None and cb_key_ in COPYB:
+                            COPYB_USED.add(cb_key_)
+                            rc_len_ = COPYB[cb_key_] if rc_len_ is None else min(rc_len_, COPYB[cb_key_])
                         def words(m, k):
                             if k is None or n_ is None: return set().union(*m.values()) if m else set()
                             return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
@@ -2284,6 +2297,8 @@ def main():
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
+    if COPYB is not None:
+        for k_ in sorted(COPYB): print('COPYBOUND\t%s\t%d\t%s' % (k_, COPYB[k_], 'used' if k_ in COPYB_USED else 'unused'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
     if SU is not None and A.stack_ires:

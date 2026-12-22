@@ -14,7 +14,7 @@ for c in 1 2 3 4 5 6; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym C
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/so$c.o" c_sobj.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sa$c.o" c_sobj2.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rt$c.o" c_ret.S || exit 1; done
-for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
 for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/coa$c.o" c_coa.S || exit 1; done
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
@@ -179,6 +179,10 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     lacks 'rcopy-bound'  "$(rcw --index --range-copies "$D/rc2.o")" rc_copy
     has  'rcopy-unbound' "$(rcw --range-copies "$D/rc2.o")" rc_copy
     has  'rcopy-hit'     "$(rcw --index --range-copies "$D/rc3.o")" rc_copy
+    # --copy-bounds: a reviewed per-site length bound (cb_len_ctl.json names the call; the _wrong file names the auipc)
+    has  'cbound base'   "$(rcw --index --range-copies "$D/rc4.o")" rc_copy
+    lacks 'cbound'       "$(rcw --index --range-copies --copy-bounds cb_len_ctl.json "$D/rc4.o")" rc_copy
+    has  'cbound-site'   "$(rcw --index --range-copies --copy-bounds cb_len_ctl_wrong.json "$D/rc4.o")" rc_copy
     # --osi-event-copy (c_evt.S): _event_post copies size bytes of its data argument
     evg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi_e.json" --fnptr "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_-]*' | awk '{print $NF}' | xargs; }
     has  'evt base'      "$(evg "$D/ev1.o")" stack-escape
@@ -246,5 +250,6 @@ mutant evt-no-range     ptsto.py    "s.replace('for k_ in [k for k in M if isins
 mutant evt-vreads-dropped ptsto.py  "s.replace('for (o_, j_) in u.vreads:', 'for (o_, j_) in ():')" || fail=1
 mutant bcoff-no-write    ptsto.py    "s.replace('for k in range(A_ - 3, A_ + STORES[mn]): setGM(x[1], k, cont)', 'pass')" || fail=1
 mutant coa-off-by-base  ptsto.py    "s.replace(\"out.add(('F', COA_BASE + off))\", \"out.add(('F', off))\")" || fail=1
+mutant cbound-max-ignored ptsto.py  "s.replace('rc_len_ = COPYB[cb_key_] if rc_len_ is None else min(rc_len_, COPYB[cb_key_])', 'pass')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

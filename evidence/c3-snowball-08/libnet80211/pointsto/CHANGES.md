@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 109 checks and 35 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 112 checks and 36 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -169,6 +169,9 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     instead of smearing the object.
   - `--coa-arity FILE` (`osi_arity.py IDF_PATH --coex`): `g_coa_funcs_p` is an adapter table like
     `g_osi_funcs_p` (slots at offset + 0x10000).
+- Step 15: `--copy-bounds FILE` (copy-bounds/1): a reviewed per-site bound on a block copy's length, used by
+  `--range-copies`; each run reports every entry as used or unused. C3 file: `stack/copy_bounds.json`
+  (`scan_profile_check+0x644`, at most 13).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

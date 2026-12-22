@@ -935,10 +935,50 @@ retain sets apply. Its slots keep their own key space (offset + 0x10000).
   - pp/net80211 ROM eb bodies: `ppAMPDU2Normal`, `ppSubFromAMPDU`, `ppResortTxAMPDU`, `ppEnqueueRxq`,
     `ieee80211_recycle_cache_eb`, `ieee80211_align_eb`.
 
+## Step 15: a reviewed copy-length bound (scan_profile_check+0x644)
+
+The first site in pass order that put pointers into `g_ic`'s smear was `scan_profile_check+0x644`: a memcpy into
+`g_ic+492` whose length is reloaded from a frame word. ptsto is path-insensitive on frame memory, so the
+length was unbounded and the copy smeared `g_ic` with whatever the source (the unresolved `wpa_funcs` slot 56
+result) could hold. That fed the `cnx_sta_leave+0x156` escape, which fed the rest.
+
+**`--copy-bounds FILE`** (opt-in, with `--range-copies`; C3 file [copy_bounds.json](copy_bounds.json)). It holds
+a reviewed bound on the length at one call site, each with its argument as provenance. `--range-copies` then
+writes only the overlapping words. Each run reports `COPYBOUND SITE MAX used|unused`, so a stale address shows
+up.
+
+- The C3 entry: at `scan_profile_check+0x644` the length is at most 13. The only path to the reload at +0x60e
+  passes `beq ((*(sp+56)) & ~8), 5` at +0x5d6 (else the function returns), so the word is 5 or 13. Nothing
+  between +0x5ca and +0x60e writes the frame: the one call, `scan_reset_cipher_and_akm`, takes no arguments and
+  writes only `g_ic`. The full argument is in the file.
+- Control (`c_rcopy.S` CASE=4, an unbounded caller length):
+  - without a bound the copy smears and the far word's reload is a writer;
+  - with `cb_len_ctl.json` (naming the call) it is not;
+  - with `cb_len_ctl_wrong.json` (naming the auipc) the bound is reported unused and the writer stays;
+  - mutant `cbound-max-ignored` is caught.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy --bytecopy-offsets
+--coa-arity coa_arity.json --copy-bounds copy_bounds.json`):
+
+| | vap+312 | vap+324 | node+0 | `g_ic+16` | `g_ic+436` | eb +4/+64/+76 |
+|---|---|---|---|---|---|---|
+| step 14 | 299 | 297 | 297 | 105 | 110 | 24/23/20 |
+| step 15 | 258 | 256 | 256 | 18 | 22 | 24/23/20 |
+
+- All three tables apply, and `COPYBOUND scan_profile_check+0x644 13 used`.
+- **vap and node no longer first escape in the held function.** They now first escape at
+  `esp_wifi_sta_get_ie+0x70` (`return-to-external`): it returns a pointer into the node (`node+830`, or IE
+  buffers loaded from `node+824/952/956`) to ESP-IDF's `rsn_supp/wpa.c`. Modelling those callers is left to
+  the coordinator.
+- **`g_ic` no longer first escapes at `cnx_sta_leave+0x156`.** It now first escapes at
+  `coex_schm_change_phase+0x126` (libcoexist): a coex-scheme phase callback loaded from `*(s0+52)` is called with
+  `a0 = 0`, and as an unresolved call it escapes all eight argument registers, of which stale ones hold `g_ic`.
+  Next: the callback's registration (the arity of the coex scheme callbacks) or per-site argument liveness.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 109 checks and 35 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 112 checks and 36 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -1023,6 +1063,7 @@ without and with the option where both matter.
 - Range-limited copies (step 11, `c_rcopy.S`): see step 11.
 - A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (steps 12 and 13, `c_evt.S`): see steps 12 and 13.
 - Byte copies at known offsets (step 14, `c_bcopy.S` CASE=5, 6) and the coexistence adapter (step 14, `c_coa.S`): see step 14.
+- Reviewed copy-length bounds (step 15, `c_rcopy.S` CASE=4): see step 15.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
