@@ -328,3 +328,39 @@ Evidence: `vhci-dtm-20261222T065718/`.
 - The board's factory image was read back before every session and restored afterwards (factory-ok).
 
 **Promoted candidate → whole:** 20 libbtdm_app bodies, none held or disposed.
+
+## BLE VHCI round 3 (extadv, legacy PDUs): 3 bodies whole (2026-12-22)
+
+Round 3 of `ROUNDS.md` on one board with no peer:
+- non-connectable, non-scannable legacy advertising on channels 37–39, about 5 s at -12 dBm;
+- no scanning, no AUX or periodic advertising (round 3b stays unrun).
+
+Evidence: `vhci-extadv-20261222T074803/`.
+- Retail, removed and removed-romov passed with identical BLE HCI, PASS and VALUE lines, and all 8 coverage
+  shards passed.
+- The override shards are registered as in rounds 1–2.
+- The board was restored and read back (factory-ok).
+
+**Promoted candidate → whole:** 3 libbtdm_app bodies, none held or disposed. Round 1's sweep had already
+reached most of this round's routes.
+
+## BLE VHCI round 4 (connection, both roles): 35 bodies whole (2026-12-22)
+
+Round 4 of `ROUNDS.md` used two of our own boards. The peer runs the other role's peer image (retail
+controller). Each image runs two sessions: LE Create Connection, then LE Extended Create Connection.
+- **Links.** Directed advertising and an initiator that names only the test addresses, so neither board scans.
+- **Channels.** Data channels 22–34 (Wi-Fi channel 11's band) are never in the map.
+- **Keys.** A per-session LTK from LE Rand, never stored or printed.
+- **Power.** -12 dBm on both boards.
+- **Held bodies.** Held receive-path bodies run only as ordinary traffic (reach-only ruling) and are left
+  uninstrumented.
+
+Evidence: `vhci-conn-central-20261222T081731/` (4a, measured central) and
+`vhci-conn-peripheral-20261222T085011/` (4b, measured peripheral).
+- In each role, retail, removed and removed-romov passed with identical BLE HCI, PASS and VALUE lines, and
+  all 8 coverage shards passed.
+- The override shards are registered as in rounds 1–3.
+- The measured board was restored to factory and the peer to as-found after every session, both read back.
+
+**Promoted candidate → whole:** 35 libbtdm_app bodies (33 in 4a, 2 more in 4b), none held or disposed.
+Round 3b (`peradv`) stays unrun, per the BLE ruling.

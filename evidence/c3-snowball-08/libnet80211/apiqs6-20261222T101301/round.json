@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs6",
+ "image": {
+  "bin_sha256": "c1dac45a08ebcb05cc6f781fc32da6ccc93857369edaecf636e1560e2a5a3469",
+  "elf_sha256": "3cef6a587dd366ea1aecc248039aaf88a949c4932fc8fc2c0fb154391278d486"
+ },
+ "conditions": "one C3 board, the fixed mesh root, joined to our own hostapd AP (wpa2-plain, channel 1, the bench card at its floor) as its router; then esp_mesh_set_self_organized(0, 0) returned 0, esp_wifi_set_mode(WIFI_MODE_AP) returned 0, TX re-capped and read back (40 quarter-dBm), and five blocking passive scans of channel 1 each returned ESP_FAIL (0xffffffff), so no scan ran in AP-only mode with the mesh started; no fault in retail or source; per-round random mesh ID and router credentials deleted with the builds and build logs; the board's factory image read back before the round and written back and read back afterwards (factory-ok)",
+ "result": "attempt: cnx_update_bss_more's 0x54 NULL arm not reached (the AP-mode scan is refused); no promotion",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
