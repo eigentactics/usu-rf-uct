@@ -41,20 +41,25 @@ marked `pt-types` in the source; with none of them given the output is unchanged
     or code outside the set names it) escapes its stored and initial contents, and later stores into it;
     a load from it also returns X | ESC (outside code may have stored there);
   - what an external entry point returns (a0 and a1) escapes (`return-to-external`; before, nothing
-    escaped there), unless every C declaration of it is `void` (`--entry-refs` third column) and its
-    address has not escaped;
+    escaped there), unless every C declaration of it returns `void` or a non-pointer scalar
+    (`--entry-refs` third column; assumption A-PROTO: outside callers follow the C declarations, which
+    needs a ruling) and its address has not escaped;
   - store-through-untracked also escapes G atoms (function and global addresses), not only T atoms.
 - `--entry-refs FILE` (with `--fnptr`; FILE from `types/entry_refs.py IDF_PATH OBJ...`): the closed world.
   Only functions that code outside the analysed archives names (ESP-IDF sources and headers, other
-  prebuilt archives' undefined symbols), ROM bodies under `--rom-elf` with ROM-script names, and
-  `--extern-entry` are external entry points from the start; others become entry points only when their
+  prebuilt archives' undefined symbols) and `--extern-entry` are external entry points from the start (ROM
+  bodies under `--rom-elf` too: ROM code outside the analysed closure does not run); others become entry points only when their
   address escapes. Without it every global or address-taken function is an entry point, as before.
-  Globals named by FILE or by `--rom-ld` scripts start escaped.
+  Globals named by FILE start escaped; so do globals named by `--rom-ld` scripts in a flash-only run (with
+  `--rom-elf` or `--rom`, the ROM code that runs is the analysed closure: the eb lane's ROM-closure
+  assumption).
 - `--asub-sites FILE|all`: A-SUB (an unknown-offset pointer into a `--layout` sub-object, or one moved by a
   known amount, stays in that sub-object) applies only at the arithmetic sites FILE lists (`FN+0xADDR`); at
   every other site the pointer becomes "anywhere in the object". `all` applies it everywhere (the old
   behaviour) but still reports. Each site that needed A-SUB gets an `ASUB site sub applied|refused` line,
   so the ruling's per-site proofs have an exact list. Without the option, A-SUB is applied silently as before.
+- `PTSTO_DEBUG=escsites` prints `ESCSITE type why site` (stderr) for every site where a tracked type entered
+  ESC, and `fnesc`/`esc`/`esctype` print `FN-ESC` and `G-ESC` (escaped function addresses and globals).
 - `--diag-no-cascade`: DIAGNOSTIC ONLY, unsound. Loads from untracked memory do not return ESC, so each
   ESCAPE line is a root escape. The output says so; it is never evidence.
 

@@ -10,7 +10,7 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/c_fp.o" c_fp.S || exit 1
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 printf 'f_ret\tcontrol\t-\n' > "$D/refs.txt"
-printf 'f_ret\tcontrol\tvoid\n' > "$D/refs_void.txt"
+printf 'f_ret\tcontrol\tscalar\n' > "$D/refs_void.txt"
 : > "$D/refs_none.txt"
 printf 'g_keep\tcontrol\t-\n' > "$D/refs_global.txt"
 fail=0

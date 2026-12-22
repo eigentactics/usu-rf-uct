@@ -382,7 +382,8 @@ def main():
     FNKEY = {}
     ENTRY_REFS = {l.split()[0] for l in open(A.entry_refs) if l.strip() and not l.startswith('#')} if A.entry_refs else None
     # functions every C declaration declares `void`: an outside caller never reads what the body leaves in a0/a1
-    ENTRY_VOID = {l.split('\t')[0] for l in open(A.entry_refs) if l.rstrip('\n').endswith('\tvoid')} if A.entry_refs else set()
+    # (or a non-pointer scalar: entry_refs.py's `scalar`; assumption A-PROTO, outside callers follow the C declarations)
+    ENTRY_VOID = {l.split('\t')[0] for l in open(A.entry_refs) if l.rstrip('\n').endswith(('\tvoid', '\tscalar'))} if A.entry_refs else set()
     if A.fnptr:
         for (m_, n_), fl_ in list(byname.items()):
             g_ = resolve(m_, n_) if m_ is not None else (fl_[0] if fl_ else None)
@@ -394,8 +395,9 @@ def main():
             # closed world: only functions something outside the analysed set names (or a ROM linker script
             # names, or --extern-entry) are entered from outside; address-taken functions are entered from
             # outside only once their address escapes (FNESC below)
-            # (ROM bodies analysed by --rom-elf keep ROM-script names as entries: unanalysed ROM code may call them)
-            entry_ext = {id(f) for f in funcs if f.name in ENTRY_REFS or (f.mem == 'ROM' and f.name in rom_names) or f.name in A.extern_entry}
+            # (ROM bodies analysed by --rom-elf/--rom are entered from outside only like archive bodies: under the
+            # ROM-closure assumption, ROM code outside the analysed closure does not run)
+            entry_ext = {id(f) for f in funcs if f.name in ENTRY_REFS or f.name in A.extern_entry}
     FNESC = set(); GESC = set()
     def fnatom(x): return isinstance(x, tuple) and x[0] == 'G' and x[2] is not None and (x[1], x[2]) in FNKEY
     PARAM = collections.defaultdict(lambda: {r: frozenset() for r in ARGS})
@@ -404,6 +406,7 @@ def main():
     GM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
     ESCSITES = collections.defaultdict(set); CURLOC = [None]
     ESC = set(); ESCAPES = collections.defaultdict(set); WILD = set(); WRITES = []
+    ESCTYPESITES = collections.defaultdict(set)   # pt-types, PTSTO_DEBUG=escsites: (type, why) -> sites
     # pt-types --diag-no-cascade (DIAGNOSTIC ONLY, unsound): loads from untracked memory do not return ESC, so
     # each escape listed is a root escape of its type, not one reached through an earlier escape
     NOESC_VIEW = set()
@@ -498,6 +501,8 @@ def main():
                 for x in sorted(new, key=str): print('ESC-TYPE', x[1], 'first escapes at', CURLOC[0], why, file=sys.stderr)
             ESC.update(new); bump(('ESC',))
         if t: ESCAPES[why].update(t)
+        if t and DEBUG == 'escsites':
+            for x in t: ESCTYPESITES[(base_of(x[1]), why)].add(CURLOC[0])
         # closure (eb lane): code outside the model that holds an escaped object can load its fields
         for y in new:
             esc_add(fm_union(y[1]) if (y[2] is None or base_of(y[1]) not in LAYOUT) else fm_union(subof(y[1], y[2])), 'field-of-escaped')
@@ -513,6 +518,7 @@ def main():
                     if DEBUG in ('esc', 'esctype', 'fnesc'): print('FN-ESC', g.name, 'at', CURLOC[0], why, file=sys.stderr)
             elif x[1] not in GESC:
                 GESC.add(x[1]); bump(('GESC',))
+                if DEBUG in ('esc', 'esctype', 'fnesc'): print('G-ESC', x[1], 'at', CURLOC[0], why, file=sys.stderr)
                 esc_add(frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset(), 'global-content-escaped')
                 esc_add(SMEAR[('G', x[1])], 'global-content-escaped')
     # pt-types --asub-sites: A-SUB (an unknown-offset or offset pointer into a --layout sub-object stays in that
@@ -939,7 +945,9 @@ def main():
                     GM[sec_][base_] = join(GM[sec_][base_], frozenset({gatom(p, q[4], add_)}))
         # globals that code outside the analysed set names (entry refs, ROM linker scripts) are escaped:
         # outside code may read the pointers they hold and call the functions they point to
-        named = (ENTRY_REFS or set()) | rom_names
+        # ROM-script data names escape only in a flash-only run: with --rom-elf the ROM code retail runs is the
+        # analysed closure (the eb lane's ROM-closure assumption), and other ROM code does not run
+        named = (ENTRY_REFS or set()) | (rom_names if not (A.rom_elf or A.rom) else set())
         used_ = {symadd(s_)[0] for f in funcs for ins in f.ins.values() for t_, s_ in ins['rel']}
         for nm_ in sorted(named):
             k_ = canon(None, nm_, 0)
@@ -987,6 +995,8 @@ def main():
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
     for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:20]))
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
+    for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
+        for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
     for site in sorted(ASUBSITES):
         for sub, ok in sorted(ASUBSITES[site]): print('ASUB\t%s\t%s\t%s' % (site, sub, 'applied' if ok else 'refused'))
     for k in sorted(TRACE, key=str):
