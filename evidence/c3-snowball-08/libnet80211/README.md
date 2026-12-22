@@ -1466,3 +1466,37 @@ the same in every round, and no board logged an assert or panic.
 M5 (three boards, lowest priority) was not run.
 
 README counts: libnet80211 whole 955 / candidate 267; total whole 2,873 / candidate 5,446.
+
+
+## Rounds apiy2 and apip2 (2026-12-22): scenarios y and p rerun on the coverage-instrumentation fix
+
+**Setup.** Scenarios y and p unchanged, with their conditions as in rounds apiy and apip. The images are
+rebuilt from origin/main with ddfd0dd1, which instruments bodies that apiy and apip linked but could not
+measure. Retail and source passed in both rounds.
+
+**Promotions.** `promote` moved 3 bodies from candidate to whole:
+- from apiy2:
+  - `scan_set_max_offchan_duration`, from `scan_set_default_params`;
+  - `ieee80211_add_ie_vendor_esp_now`, from `ieee80211_alloc_action_vendor_spec`;
+- from apip2: `esp_wifi_sta_get_negotiated_phymode_local`, from `wifi_ipc_process`.
+
+The other two bodies the fix made visible were promoted in round apiz7.
+
+
+## Round apiz9 (2026-12-22): n80-triage Q4 attempt, OWE transition from two of our devices, scenario z9
+
+**Setup.** Two of our own devices plus the rig card, on channel 1:
+- The rig's hostapd runs an OWE BSS. `owe_transition_ssid` and `owe_transition_bssid` name the peer's open
+  BSS.
+- The peer C3 (`wifi-peer` `C3_PEER_OWE_OPEN`) runs an open SoftAP. Its beacons and probe responses carry a
+  standard OWE Transition Mode element (OUI 50:6F:9A, type 0x1C) naming the hostapd BSS, set through
+  `esp_wifi_set_vendor_ie`. The coordinator ruled this peer configuration, not injection.
+
+**Result.** The board's passive scan saw both of our BSSes: OWE (authmode 9) and open.
+- A plain open join of the open SSID worked.
+- Both joins of the open SSID with `owe_enabled` ended in "no suitable AP", on both images. A first try with
+  the OWE joins only gave the same result.
+- No candidate was entered: `scan_owe_pref_chan` and `cnx_owe_resync_data` stay candidates. This is recorded
+  as an attempt (coordinator 2026-12-22).
+
+README counts: libnet80211 whole 958 / candidate 264; total whole 2,876 / candidate 5,443.
