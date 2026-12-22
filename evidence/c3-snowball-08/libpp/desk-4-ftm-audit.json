@@ -1,0 +1,746 @@
+{
+ "schema": "c3-ftm-attach-audit/1",
+ "desk": "pp-desk-4b",
+ "date": "2026-12-21",
+ "ruling": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies",
+ "method": "desk-4/ftm_graph.py (refscan.py referrers attributed to functions) -> desk-4/ftm-graph.json; desk-4/ftm_reach.py (forward reach from non-FTM referrers and the public esp_wifi_ftm_* APIs, not through the stubbed bodies or ieee80211_register_ftm_timer, not across responder-session or descriptor-bit-29 gates)",
+ "summary": {
+  "entries": 80,
+  "in-domain": 33,
+  "disabled-by-esp-idf": 43,
+  "no-c3-caller": 3,
+  "open": 1
+ },
+ "libnet80211_dispositions": {
+  "moved_back_from_withdrawn": [
+   "cnx_is_any_node_connecting",
+   "ftm_add_resp_session",
+   "ftm_create_responder_session",
+   "ftm_free_resp_session",
+   "ftm_get_resp_session_by_cookie",
+   "ftm_resp_allocate_para",
+   "ftm_resp_get_burst_inst_delay",
+   "ftm_resp_get_burst_slot",
+   "ftm_send_initial_resp",
+   "ftm_send_msmt_pkt",
+   "ftm_session_timeout",
+   "ieee80211_ftm_req_timeout",
+   "ieee80211_ftm_req_timeout_process",
+   "ieee80211_ftm_sess_timeout",
+   "ieee80211_ftm_sess_timeout_process",
+   "ieee80211_tx_ftm_msmt",
+   "ieee80211_tx_ftm_msmt_process",
+   "public_send_action_ftm_resp"
+  ],
+  "stay_withdrawn_board_candidates": [],
+  "added_disabled": [
+   "ftm_record_t1t4_cb",
+   "ftm_set_t1t4_cb",
+   "ieee80211_ftm_measurement_txcb",
+   "public_recv_action_ftm_req"
+  ],
+  "moved_after_link_ruling": [
+   "cnx_is_any_node_connected",
+   "ftm_initiator_offchan_negotiate_sess",
+   "ftm_request_timeout"
+  ]
+ },
+ "whole_but_attach_only": [
+  "ftm_initiator_cleanup",
+  "ftm_initiator_process_resp",
+  "ftm_record_t2t3_cb",
+  "ftm_send_request",
+  "ieee80211_ftm_attach",
+  "ieee80211_ftm_request_txcb",
+  "ieee80211_register_ftm_timer",
+  "ieee80211_send_ftmr",
+  "ieee80211_send_ftmr_process",
+  "public_recv_action_ftm_resp",
+  "public_send_action_ftm_req"
+ ],
+ "whole_in_domain": [
+  "esp_wifi_ftm_end_session",
+  "esp_wifi_ftm_end_session_local",
+  "esp_wifi_ftm_get_report",
+  "esp_wifi_ftm_get_report_local",
+  "esp_wifi_ftm_initiate_session",
+  "esp_wifi_ftm_resp_set_offset",
+  "esp_wifi_ftm_resp_set_offset_local",
+  "ftm_burst_dur_to_usec",
+  "ftm_get_phy_comp",
+  "ftm_get_resp_session_for_peer",
+  "ftm_initiator_end_session_local",
+  "ftm_initiator_get_report_local",
+  "ftm_initiator_negotiate_session",
+  "ftm_initiator_on_disconnect",
+  "ftm_initiator_post_event",
+  "ftm_initiator_session_abort",
+  "ftm_initiator_session_end",
+  "ftm_initiator_start_session",
+  "ftm_is_initiator_supported",
+  "ftm_is_responder_supported",
+  "ftm_parse_data",
+  "ftm_responder_cleanup",
+  "ftm_responder_on_peer_leave",
+  "ftm_responder_set_offset",
+  "ftm_start_initiator_local",
+  "ftm_validate_initiator_config",
+  "ieee80211_ftm_detach",
+  "wifi_ftm_start_initiator_process"
+ ],
+ "candidates_in_domain": [
+  "hal_mac_ftm_get_t3",
+  "lmac_record_txtime",
+  "wDev_ftm_record_t2t3",
+  "wDev_record_ftm_data",
+  "wDev_record_ftm_data_local"
+ ],
+ "entries": {
+  "cnx_is_any_node_connected": {
+   "archive": "libnet80211.a",
+   "member": "wl_cnx.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: cnx_is_any_node_connected <- ftm_get_phy_comp <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "cnx_is_any_node_connecting": {
+   "archive": "libnet80211.a",
+   "member": "wl_cnx.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_send_initial_resp."
+  },
+  "esp_wifi_ftm_end_session": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_api.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: esp_wifi_ftm_end_session"
+  },
+  "esp_wifi_ftm_end_session_local": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_api.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: esp_wifi_ftm_end_session_local <- esp_wifi_ftm_end_session"
+  },
+  "esp_wifi_ftm_get_report": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_api.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: esp_wifi_ftm_get_report"
+  },
+  "esp_wifi_ftm_get_report_local": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_api.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: esp_wifi_ftm_get_report_local <- esp_wifi_ftm_get_report"
+  },
+  "esp_wifi_ftm_initiate_session": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_api.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: esp_wifi_ftm_initiate_session"
+  },
+  "esp_wifi_ftm_resp_set_offset": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_api.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: esp_wifi_ftm_resp_set_offset"
+  },
+  "esp_wifi_ftm_resp_set_offset_local": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_api.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: esp_wifi_ftm_resp_set_offset_local <- esp_wifi_ftm_resp_set_offset"
+  },
+  "ftm_add_resp_session": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_create_responder_session."
+  },
+  "ftm_burst_dur_to_usec": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_burst_dur_to_usec <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "ftm_create_responder_session": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_send_initial_resp."
+  },
+  "ftm_free_resp_session": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_record_t1t4_cb, ftm_responder_on_peer_leave, ftm_set_t1t4_cb, ieee80211_ftm_sess_timeout_process, public_recv_action_ftm_req. The non-attach referrer (ftm_responder_on_peer_leave / lmac_record_txtime) reaches it only with a responder session for the peer; sessions are added only by ftm_add_resp_session <- ftm_create_responder_session <- ftm_send_initial_resp <- public_recv_action_ftm_req, which only the attach registers."
+  },
+  "ftm_get_estimated_dist": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "no-c3-caller",
+   "class": "no-c3-caller",
+   "basis": "no reference (already no-c3-caller)"
+  },
+  "ftm_get_phy_comp": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_get_phy_comp <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "ftm_get_resp_session_by_cookie": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_add_resp_session, ieee80211_ftm_sess_timeout_process, ieee80211_tx_ftm_msmt_process."
+  },
+  "ftm_get_resp_session_for_peer": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_get_resp_session_for_peer <- ftm_responder_on_peer_leave <- cnx_node_leave"
+  },
+  "ftm_initiator_cleanup": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies; this libnet80211 body is not linked in the default build."
+  },
+  "ftm_initiator_end_session_local": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_end_session_local <- esp_wifi_ftm_end_session_local <- esp_wifi_ftm_end_session"
+  },
+  "ftm_initiator_get_report_local": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_get_report_local <- esp_wifi_ftm_get_report_local <- esp_wifi_ftm_get_report"
+  },
+  "ftm_initiator_negotiate_session": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_negotiate_session <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "ftm_initiator_offchan_negotiate_sess": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ftm_initiator_offchan_negotiate_sess <- roc_op_start"
+  },
+  "ftm_initiator_on_disconnect": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_on_disconnect <- cnx_sta_leave"
+  },
+  "ftm_initiator_post_event": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_post_event <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+  },
+  "ftm_initiator_process_resp": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: public_recv_action_ftm_resp."
+  },
+  "ftm_initiator_session_abort": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_session_abort <- ftm_initiator_end_session_local <- esp_wifi_ftm_end_session_local <- esp_wifi_ftm_end_session"
+  },
+  "ftm_initiator_session_end": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+  },
+  "ftm_initiator_start_session": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "ftm_is_initiator_supported": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_is_initiator_supported <- esp_wifi_ftm_initiate_session"
+  },
+  "ftm_is_responder_supported": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_is_responder_supported <- ieee80211_add_extcap"
+  },
+  "ftm_is_supported": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "no-c3-caller",
+   "class": "no-c3-caller",
+   "basis": "no reference (already no-c3-caller)"
+  },
+  "ftm_map_bw_param_to_phybw": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "no-c3-caller",
+   "class": "no-c3-caller",
+   "basis": "no reference (already no-c3-caller)"
+  },
+  "ftm_parse_data": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_parse_data <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+  },
+  "ftm_record_t1t4_cb": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "ftm_record_t2t3_cb": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "ftm_request_timeout": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ftm_request_timeout <- ftm_initiator_negotiate_session <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "ftm_resp_allocate_para": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_create_responder_session."
+  },
+  "ftm_resp_get_burst_inst_delay": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: public_send_action_ftm_resp."
+  },
+  "ftm_resp_get_burst_slot": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_resp_allocate_para."
+  },
+  "ftm_responder_cleanup": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_responder_cleanup <- wifi_destroy_softap"
+  },
+  "ftm_responder_on_peer_leave": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_responder_on_peer_leave <- cnx_node_leave"
+  },
+  "ftm_responder_set_offset": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_responder_set_offset <- esp_wifi_ftm_resp_set_offset_local <- esp_wifi_ftm_resp_set_offset"
+  },
+  "ftm_send_initial_resp": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: public_recv_action_ftm_req."
+  },
+  "ftm_send_msmt_pkt": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_send_initial_resp, ieee80211_tx_ftm_msmt_process, public_recv_action_ftm_req."
+  },
+  "ftm_send_request": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_initiator_process_resp, ieee80211_send_ftmr_process."
+  },
+  "ftm_session_timeout": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ftm_send_initial_resp, public_recv_action_ftm_req."
+  },
+  "ftm_set_t1t4_cb": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "ftm_start_initiator_local": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "ftm_validate_initiator_config": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ftm_validate_initiator_config <- esp_wifi_ftm_initiate_session"
+  },
+  "hal_mac_ftm_get_t3": {
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "in-domain",
+   "basis": "reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+  },
+  "hal_rx_disable_bssid_check": {
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_disable_bssid_check <- ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "hal_rx_enable_bssid_check": {
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_enable_bssid_check <- ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+  },
+  "ic_register_ftm_callbacks": {
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "ic_rx_disable_bssid_check": {
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  },
+  "ic_rx_enable_bssid_check": {
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+  },
+  "ieee80211_ftm_attach": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies; this libnet80211 body is not linked in the default build."
+  },
+  "ieee80211_ftm_detach": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: ieee80211_ftm_detach <- ieee80211_ifdetach"
+  },
+  "ieee80211_ftm_measurement_txcb": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "ieee80211_ftm_req_timeout": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_timer.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_register_ftm_timer."
+  },
+  "ieee80211_ftm_req_timeout_process": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_req_timeout."
+  },
+  "ieee80211_ftm_request_txcb": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "ieee80211_ftm_sess_timeout": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_timer.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_register_ftm_timer."
+  },
+  "ieee80211_ftm_sess_timeout_process": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_sess_timeout."
+  },
+  "ieee80211_register_ftm_timer": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_timer.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "ieee80211_send_ftmr": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_timer.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_register_ftm_timer."
+  },
+  "ieee80211_send_ftmr_process": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_send_ftmr."
+  },
+  "ieee80211_tx_ftm_msmt": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_timer.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_register_ftm_timer."
+  },
+  "ieee80211_tx_ftm_msmt_process": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_tx_ftm_msmt."
+  },
+  "lmac_record_txtime": {
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "in-domain",
+   "basis": "reachable without the attach: lmac_record_txtime <- lmacTxDone",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+  },
+  "public_recv_action_ftm_req": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "public_recv_action_ftm_resp": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "public_send_action_ftm_req": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "public_send_action_ftm_resp": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ftm.o",
+   "coverage": "candidate",
+   "previous": "withdrawn",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ieee80211_ftm_attach."
+  },
+  "wDev_ftm_record_t1t4": {
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: lmac_record_txtime. The non-attach referrer (ftm_responder_on_peer_leave / lmac_record_txtime) reaches it only with a responder session for the peer; sessions are added only by ftm_add_resp_session <- ftm_create_responder_session <- ftm_send_initial_resp <- public_recv_action_ftm_req, which only the attach registers."
+  },
+  "wDev_ftm_record_t2t3": {
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "in-domain",
+   "basis": "reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+  },
+  "wDev_ftm_set_t1t4": {
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "open",
+   "basis": "lmacTxFrame calls it only for a TX descriptor (eb+44 word 0) with bit 29 set. The desk found no setter of that bit: lui 0x20000 + or/sw and byte-3 ori 0x20 scans of libnet80211/libpp hit only other words (ppProcTxSecFrame eb+4, MAC registers), and public_send_action_ftm_resp (attach-only) only tests it. ROM slot +736 readers are rev3/rev101 ROM lmacTxFrame, which rom.ld comments out. The callback it forwards to (ftm_set_t1t4_cb) is installed only by the attach. Proposed disabled-by-esp-idf once a descriptor-word writer census shows bit 29 is set only for attach-installed FTM sends."
+  },
+  "wDev_record_ftm_data": {
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "in-domain",
+   "basis": "reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+  },
+  "wDev_record_ftm_data_local": {
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "in-domain",
+   "basis": "reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+  },
+  "wdev_ftm_set_callbacks": {
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "previous": "libpp desk-4",
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: ic_register_ftm_callbacks."
+  },
+  "wifi_ftm_start_initiator_process": {
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ioctl.o",
+   "coverage": "whole",
+   "previous": null,
+   "class": "in-domain",
+   "basis": "reachable without the attach: wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+  }
+ },
+ "ruling_2026_12_21b": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2)"
+}

@@ -2,7 +2,7 @@
  "schema": "c3-dispositions/1",
  "archive": "libpp.a",
  "date": "2026-12-19",
- "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c). Coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840). Coordinator 2026-12-19: esf_buf_alloc_default_handler and esf_buf_alloc_dynamic_default_handler out of domain (caller type provenance); esf_buf_recycle_default_handler waits for the typed buffer census. Coordinator 2026-12-19: pp_delete_task_manually rig-gap after the heap-exhaustion attempt (downlink image step iv). Coordinator 2026-12-19 (group C): rig-gap for lmacStopTransmit, ppDirectRecycleAmpdu, lmacProcessTxseckiderr, ppTxFragmentProc, ppAssembleMicHdr, getle32, putle32, xswap and the three management hardware-decrypt checks. Coordinator 2026-12-19: lmacReachLongLimit and lmacReachShortLimit no-c3-caller (dead ROM slot readers, no ROM-internal callers in rev0/rev3/rev101). Coordinator 2026-12-19: ic_reset_rx_ba rig-gap after a bounded writer trace (open question recorded). Coordinator 2026-12-19: ppRecycleAmpdu rig-gap (open question and the untried other-AP route recorded). Coordinator 2026-12-19: hal_mac_fill_hwtxop and lmacProcessTxopQComplete rig-gap after the saturating legacy AC_VI round.",
+ "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c). Coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840). Coordinator 2026-12-19: esf_buf_alloc_default_handler and esf_buf_alloc_dynamic_default_handler out of domain (caller type provenance); esf_buf_recycle_default_handler waits for the typed buffer census. Coordinator 2026-12-19: pp_delete_task_manually rig-gap after the heap-exhaustion attempt (downlink image step iv). Coordinator 2026-12-19 (group C): rig-gap for lmacStopTransmit, ppDirectRecycleAmpdu, lmacProcessTxseckiderr, ppTxFragmentProc, ppAssembleMicHdr, getle32, putle32, xswap and the three management hardware-decrypt checks. Coordinator 2026-12-19: lmacReachLongLimit and lmacReachShortLimit no-c3-caller (dead ROM slot readers, no ROM-internal callers in rev0/rev3/rev101). Coordinator 2026-12-19: ic_reset_rx_ba rig-gap after a bounded writer trace (open question recorded). Coordinator 2026-12-19: ppRecycleAmpdu rig-gap (open question and the untried other-AP route recorded). Coordinator 2026-12-19: hal_mac_fill_hwtxop and lmacProcessTxopQComplete rig-gap after the saturating legacy AC_VI round. Coordinator 2026-12-21 (libpp desk 4): 15 no-c3-caller and 9 disabled-by-esp-idf from libpp/desk-4.json (FTM attach compiled out by default; rev101-only ROM binding is disabled-by-esp-idf); rssi_margin to group_c. Coordinator 2026-12-21 (FTM initiator API does not link): ic/hal_rx_disable/enable_bssid_check disabled-by-esp-idf.",
  "dispositions": {
   "ppAddTimCount": {
    "member": "pp.o (libpp.a)",
@@ -1096,10 +1096,179 @@
    "gate": "The only nonzero source for the gate is the OS-adapter slot `_coex_status_get` (`g_osi_funcs`+400; offset from offsetof(wifi_osi_funcs_t, _coex_status_get) under ESP-IDF v6.1.1). On the C3 that slot is `coex_status_get_wrapper` (components/esp_wifi/esp32c3/esp_adapter.c:406-413), which returns `coex_status_get(...)` only under `#if CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE` (renamed CONFIG_ESP_COEX_SW_COEXIST_ENABLE / CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE) and otherwise returns 0. Software coexistence depends on Wi-Fi with CONFIG_BT_ENABLED or CONFIG_IEEE802154_ENABLED (BT has no default, so n; no 802.15.4 on the C3); external coexistence defaults to n (components/esp_coex/Kconfig). The domain pins osi_funcs to &g_wifi_osi_funcs (2026-12-17/18 rulings), so no app can supply another table. Same argument as review 46's approved pm_coex_tbtt_process 0x7c (strength/PROOF-started-lemmafree.md) and the 2026-12-20 (G) coex-callback dispositions in libnet80211/dispositions.json.",
    "reason_and_attempts": "Only caller: pm_update_params +0x98 (refscan-61.json; no slot, ROM or ESP-IDF reference). The arm (+0x94) runs when g_pm+44 != X or g_pm+48 != g_pm_cfg+16, with X = g_pm_cfg+8 when `_coex_status_get()` (+0x7c) returns 0, or cfg+12 / cfg+32 on the coex path. With coex 0 (every in-domain build; see gate) the pairs stay equal. The anchor-aware writer census over libpp (g_pm = pm.o .LANCHOR0, g_pm_cfg = pm.o .LANCHOR4, both by symbol and addend elsewhere) finds these writers. g_pm+44: pm_attach (= cfg+8, after its memset), pm_update_next_tbtt +0x58 (= cfg+8 on the coex-0 path), and pm_update_params itself. g_pm+48: pm_attach (= cfg+16), pm_update_next_tbtt +0x56 (= cfg+16), pm_update_params, and if_hwctrl.o ic_update_light_sleep_wake_ahead_time (+0x1a and +0x1e store the same value to g_pm+48 and cfg+16). cfg+8 (data 3000): pm_update_modem_sleep_default_params and pm_update_light_sleep_default_params, both storing 220. Their only ESP-IDF callers are in wifi_init.c under CONFIG_ESP_WIFI_SLP_IRAM_OPT (default y only with SOC_WIFI_HE_SUPPORT, so n on the C3), and the init call runs before esp_wifi_init_internal -> ic_init -> pm_attach copies the value. cfg+16 (data 1500): only ic_update_light_sleep_wake_ahead_time, which writes g_pm+48 to the same value. Its ESP-IDF registration is under CONFIG_FREERTOS_USE_TICKLESS_IDLE (default n). ROM writers: none. The comment-free census of loads through g_pm_ptr (0x3fcdf8f8) and g_pm_cfg_ptr (0x3fcdf8f4) in rev0/rev3/rev101 finds no store at these offsets (positive control: 19/19/33 g_pm_ptr stores at other offsets; hal-tsf-desk/rom-census.txt). Of the flow-insensitive candidates, the ROM pm_dream stores at +44/+48 go through g_pm_cnt_ptr, and ROM pm_tbtt_process +44 is the MAC register 0x6003502c. Callees that receive a g_pm-derived register (13 checked, e.g. pm_set_state, pm_go_to_wake, pm_parse_beacon, pm_beacon_offset_*) contain no sw/sh at +44/+48 off a non-sp base. Open debt: a full points-to lemma for the g_pm interior pointers passed to OS-adapter timer calls (+180..+512) is not written. Their offsets lie beyond +48, but the timer callee bodies were not traced. Caller set: flash pm_tbtt_process +0x176 (whole) and pp_wdev_funcs+616, read only by ROM pm_tbtt_process (rom-census.txt). pm_update_params is whole, yet this body was linked but not entered in reach-20261219T0840, which fits.",
    "ruling": "coordinator 2026-12-21: COORDINATOR-NOTES \"2026-12-21 ruling: gates whose only nonzero source is compiled-out code\""
+  },
+  "bb_intr_handl": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Transitive. Its only reference (refscan.py, anchor-aware) is the address load in ic_bb_check_noise_init, which is itself no-c3-caller in libpp/dispositions.json (0 outside references). No ROM linker entry, no ROM symbol, no ESP-IDF mention.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "hal_mac_is_low_rate_enabled": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "ROM-bound (esp32c3.rom.ld:678). Under the 12-18 ROM caller-set ruling the caller set is the override image's: (1) flash: wDev_is_low_rate_enable, which has 0 outside references (refscan.py); (2) ROM through slot +96: romslots2.py finds only ROM rcGetSched (rev0/rev3/rev101). rcGetSched is not bound by any esp32c3 ROM linker script (rom.ld has no line; eco3.ld and eco7.ld comment it out), and its stub 0x40001764 is never called in ROM. The per-function pass also lists +96 loads in TRC_PER_IS_GOOD, rcUpSched, rcClearCurSched, rcLowerSched, rcUpdateTxDone, rcUpdateRate, rcUpdateTxDoneAmpdu2, rcTxUpdatePer and sta_input; with register tracking (a load counts only if its base was loaded from the table pointer, mv copies followed) only rcGetSched remains, apart from TRC_PER_IS_GOOD (rev101) and sta_input (rev0/rev101). Read by hand: TRC_PER_IS_GOOD's base is its rc argument (a0/s1, reused after the slot call), and sta_input's base is loaded from net80211_funcs (0x3fcdf86c), not pp_wdev_funcs. So no caller even under override. Same shape as wDev_IndicateAmpdu; per the ruling this is open ROM-equivalence debt, not a one-site proof.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "hal_mac_rx_disable": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No relocation names it, its section or an anchor alias in the 11 pinned archives (refscan.py, control ppTxPkt found). No esp32c3 ROM linker-script entry, so no flash reference can bind to ROM either; the rev0/rev3 ROM ELFs carry an internal symbol of the same name, which is ROM's own copy, not this body. No ESP-IDF mention (reach-20261219T0840 classification: rom_elf_only).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "hal_mac_rx_enable": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No relocation names it, its section or an anchor alias in the 11 pinned archives (refscan.py, control ppTxPkt found). No esp32c3 ROM linker-script entry, so no flash reference can bind to ROM either; the rev0/rev3 ROM ELFs carry an internal symbol of the same name, which is ROM's own copy, not this body. No ESP-IDF mention (reach-20261219T0840 classification: rom_elf_only).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "hal_mac_rx_read_rxdscrlast": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No relocation names it, its section or an anchor alias in the 11 pinned archives (refscan.py, control ppTxPkt found). No esp32c3 ROM linker-script entry, so no flash reference can bind to ROM either; the rev0/rev3 ROM ELFs carry an internal symbol of the same name, which is ROM's own copy, not this body. No ESP-IDF mention (reach-20261219T0840 classification: rom_elf_only).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "ic_beacon_offset_set_rx_beacon_standard": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Transitive. Its only reference is esp_wifi_beacon_offset_set_rx_beacon_standard (libnet80211), which libnet80211/dispositions.json records as no-c3-caller (no relocation, no ESP-IDF declaration or use).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "ic_register_ftm_callbacks": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "ic_register_pp_tx_done_cb": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Transitive. Its only reference is esp_wifi_set_tx_done_cb (libnet80211), recorded no-c3-caller in libnet80211/dispositions.json: declared only in esp_private/wifi.h (not public API, 2026-12-19 ruling) and called by no ESP-IDF source.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "ic_update_tsf_tick_interval": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Transitive. Its only reference is wifi_update_tsf_tick_interval_process, recorded disabled-by-esp-idf in libnet80211/dispositions.json; its root esp_wifi_update_tsf_tick_interval is registered only under CONFIG_FREERTOS_USE_TICKLESS_IDLE (default n) in wifi_init.c:452, and is declared only in esp_private/wifi.h (desk A2: K, stands).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "lmac_update_tx_statistic": {
+   "member": "lmac.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Its only reference is slot +744 of pp_wdev_funcs; no flash body calls it, including libpp's lmacTxDone. The only ROM reader in any revision is rev101 ROM lmacTxDone at 0x4003f41e: both the romslots2.py census and the per-function pass agree, and the other lw-744 hits are BLE and crypto loads. ROM lmacTxDone runs only when esp32c3.rom.eco7.ld binds lmacTxDone (line 13). ESP-IDF links that script only for CONFIG_ESP32C3_REV_MIN_FULL >= 101 (esp_rom/CMakeLists.txt:246); the Kconfig default is ESP32C3_REV_MIN_3. Its stub 0x4000162c is not called from ROM. With the default sdkconfig, slot 132 holds flash lmacTxDone. Needs a ruling: the gate is a non-default Kconfig choice that changes which code is linked, not an #if in ESP-IDF source.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "pm_coex_pwr_configure": {
+   "member": "pm_coex.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Transitive. Its only reference is wifi_coex_pwr_process, recorded disabled-by-esp-idf in libnet80211/dispositions.json. Its root esp_wifi_coex_pwr_configure is declared only under '#if CONFIG_ESP_COEX_POWER_MANAGEMENT' (esp_wifi.h:1762-1775; default n) (desk A2: K, stands).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "pp_timer_noise_check": {
+   "member": "pp_timer.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Its only reference is entry 0 of the g_pp_timer_info dispatch table, which pp_timer_do_process indexes by the index byte of a signal-8 message. Signal-8 messages are built only by ieee80211_timer_process, which stores its second argument as the index byte and pp_posts it. Every pp_timer_process call (the only signal-8 poster; it passes 8 and forwards its own argument) has a constant index in 2..13: 12 call sites, none with index 0 or 1. libnet80211's own ieee80211_timer_process callers all pass signal 7. No ROM function posts signal 8 (no 'li a0,8' before a pp_post jal or slot call in rev3/rev101). Table entry 0 is therefore never dispatched.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "pp_timer_resample": {
+   "member": "pp_timer.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Its only reference is entry 12 of g_pp_timer_info (see pp_timer_tbtt). Index 12 is posted only by pm_beacon_offset_resample_timeout, which is referenced only from pm_beacon_offset_init, which is referenced only from libpp's pm_beacon_offset_funcs_init. That function is weak (nm: W), and components/esp_wifi/src/wifi_init.c:791-797 defines a strong replacement under '#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE' (default n) that installs pm_beacon_offset_funcs_empty_init instead. So the poster is in the image only with that option set. Consistent with the pm_beacon_offset.o desk.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "pp_timer_tbtt": {
+   "member": "pp_timer.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Its only reference is entry 1 of the g_pp_timer_info dispatch table, which pp_timer_do_process indexes by the index byte of a signal-8 message. Signal-8 messages are built only by ieee80211_timer_process, which stores its second argument as the index byte and pp_posts it. Every pp_timer_process call (the only signal-8 poster; it passes 8 and forwards its own argument) has a constant index in 2..13: 12 call sites, none with index 0 or 1. libnet80211's own ieee80211_timer_process callers all pass signal 7. No ROM function posts signal 8 (no 'li a0,8' before a pp_post jal or slot call in rev3/rev101). Table entry 1 is therefore never dispatched.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "rc_get_G6M_sched": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Transitive. Its only reference is the tail call in ic_get_G6M_sched, which is no-c3-caller in libpp/dispositions.json. No ROM linker entry, no ROM symbol, no ESP-IDF mention.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "trc_get_80211_tx_rate_config": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Transitive. Its only reference is the tail call in ic_get_80211_tx_rate_config, which is no-c3-caller in libpp/dispositions.json. No ROM linker entry, no ROM symbol, no ESP-IDF mention.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wDev_GetNoiseFloor": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "ROM-bound (esp32c3.rom.ld:798). No relocation in any pinned archive names it (refscan.py), and no pp_wdev_funcs slot holds it. In ROM, only its own stub (0x400017c0) jumps to it, and no ROM instruction calls the stub in rev0/rev3/rev101. Each address occurs once in the rev3 and rev101 ROM ELF files, as its symbol-table entry. The rev0 hit at 0x40001e22 is the startup clearloop's .bss end bound, which happens to equal the symbol's address. So no caller even under override: open ROM-equivalence debt per the 12-18 ruling.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wDev_RxSecError": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Transitive. Its only reference is a call in wDev_IndicateAmpdu (wdev.o .wifirxiram.19), whose libpp body is no-c3-caller (libpp/dispositions.json: rom.ld binds the name to a ROM stub that nothing calls). No ROM symbol, no ROM linker entry, no pp_wdev_funcs slot, no ESP-IDF mention.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wDev_SnifferRxAmpdu": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Its references are a call in wDev_IndicateAmpdu (no-c3-caller, above) and slot +484 of pp_wdev_funcs (wdev_funcs_init). romslots2.py finds no ROM reader of +484 in rev0/rev3/rev101. A per-function flow-insensitive pass (desk-4/fnslots.py: every lw at displacement 484 in a ROM function that loads the table pointer) finds one more: rev0 ROM wDev_IndicateAmpdu at 0x40042ea4, which romslots2's 40-instruction window misses. That ROM function is reached only through its stub __call_wDev_IndicateAmpdu (0x400017c4), and no ROM instruction calls the stub (the address occurs only on the stub's own lines in all three ROM listings); the rest of the lw-484 hits are lld_adv_end_ind_handler loads off a BLE structure. So nothing a C3 image runs can call this body. This corrects the libpp README's 'G1' note, which expected sustained downlink A-MPDU to reach it.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wDev_ftm_record_t1t4": {
+   "member": "wdev.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "coordinator 2026-12-21 ruling 'FTM attach is compiled out by default': components/esp_wifi/src/wifi_init.c:593-603 defines strong ieee80211_ftm_attach (return ESP_OK) and ftm_initiator_cleanup stubs under #ifndef CONFIG_ESP_WIFI_FTM_ENABLE (default n), replacing libnet80211's weak bodies. Every referrer path runs through what the real attach installs (registered handlers, TX callbacks, the timers of ieee80211_register_ftm_timer, wdev callbacks); referrers: lmac_record_txtime. The non-attach referrer (ftm_responder_on_peer_leave / lmac_record_txtime) reaches it only with a responder session for the peer; sessions are added only by ftm_add_resp_session <- ftm_create_responder_session <- ftm_send_initial_resp <- public_recv_action_ftm_req, which only the attach registers.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wdev_csi_hw_bug_check": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Its only reference is slot +468 of pp_wdev_funcs. The romslots2.py census and the per-function pass find +468 readers only in rev0 ROM wDev_IndicateFrame, wDev_IndicateAmpdu and wDev_ProcessRxSucData (and a rom_phy_xpd_rf load off a PHY structure). Each of the three is reached only through its uncalled stub (0x400017c8, 0x400017c4, 0x400017f4: only the stub's own lines carry the address), and rom.ld comments out wDev_IndicateFrame and wDev_ProcessRxSucData, so the flash copies run, and they do not call it (refscan.py: no flash caller). rev0 chips also fail the default CONFIG_ESP32C3_REV_MIN_3 boot check.",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wdev_ftm_set_callbacks": {
+   "member": "wdev.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Transitive. Its only route is libnet80211's ieee80211_ftm_attach, called from ieee80211_ifattach. ieee80211_ftm_attach is weak (nm: W), and components/esp_wifi/src/wifi_init.c:593-603 defines a strong 'return ESP_OK' stub under '#ifndef CONFIG_ESP_WIFI_FTM_ENABLE' (Kconfig default n). So with the default sdkconfig the libnet80211 body, and its calls to ic_register_ftm_callbacks and wdev_ftm_set_callbacks, are not in the image. No struct field changes which definition links (12-20 Kconfig-vs-runtime ruling, class K). ieee80211_ftm_attach is whole only through the opt-in C3_FTM=ON images (ftm-fix-01).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wifi_gpio_debug_max_event_get": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Its only caller is esp_coexist_debug_init in components/esp_coex/src/coexist_debug.c, inside '#if CONFIG_ESP_COEX_GPIO_DEBUG' (Kconfig default n); the API is declared only under the same option in esp_coexist.h, and in esp_coex/include/private/esp_coexist_debug.h. No archive references it (refscan.py: 0).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "wifi_set_gpio_debug_cb": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Its only caller is esp_coexist_debug_init in components/esp_coex/src/coexist_debug.c, inside '#if CONFIG_ESP_COEX_GPIO_DEBUG' (Kconfig default n); the API is declared only under the same option in esp_coexist.h, and in esp_coex/include/private/esp_coexist_debug.h. No archive references it (refscan.py: 0).",
+   "source": "libpp/desk-4.json (pp-desk-4)"
+  },
+  "hal_rx_disable_bssid_check": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_disable_bssid_check <- ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "source": "libpp/desk-4.json (pp-desk-4b)"
+  },
+  "hal_rx_enable_bssid_check": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_enable_bssid_check <- ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave",
+   "source": "libpp/desk-4.json (pp-desk-4b)"
+  },
+  "ic_rx_disable_bssid_check": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "source": "libpp/desk-4.json (pp-desk-4b)"
+  },
+  "ic_rx_enable_bssid_check": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave",
+   "source": "libpp/desk-4.json (pp-desk-4b)"
   }
  },
  "group_c": {
-  "ppResortTxAMPDU": "rom-bound: rom.ld binds it to the ROM copy (0x400016fc), and tools/rom-override keeps the ROM copy (PENDING, triage-02 hazard 5), so it runs from ROM in both images (wdevslots/NO-CALLER.md). Handled with the ROM-bound bodies (group c), not as a branch-gap body."
+  "ppResortTxAMPDU": "rom-bound: rom.ld binds it to the ROM copy (0x400016fc), and tools/rom-override keeps the ROM copy (PENDING, triage-02 hazard 5), so it runs from ROM in both images (wdevslots/NO-CALLER.md). Handled with the ROM-bound bodies (group c), not as a branch-gap body.",
+  "rssi_margin": "rom-bound: Like ppResortTxAMPDU: rom.ld binds it (0x40001788), and tools/rom-override keeps it ROM_ONLY (triage-02 hazard 4: the 'no RSSI yet' sentinel is 255 in ROM and 127 in the archive). Every retail caller runs the ROM copy, flash (rcUpdateRate and the ROM-bound TRC_* thresholds) and ROM through slot +56. Proposed for libpp/dispositions.json group_c, handled with the ROM-bound bodies. Ruled coordinator 2026-12-21."
  },
  "legend": {
   "rig-gap": "terminal: reachable on the C3, but needs conditions this rig cannot produce (owner ruling via the coordinator 2026-12-18, evidence/c3-snowball-07/smartconfig/dispositions-supersede-06.json); reason and attempts per body"
