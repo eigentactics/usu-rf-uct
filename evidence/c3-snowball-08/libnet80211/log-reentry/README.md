@@ -6,7 +6,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
 **Question.** Nine one-way sites in the strength-ioctl census waited on a "re-entrant log-hook
 fixture": an application log hook (`esp_log_set_vprintf`) that runs inside `wifi_log` on the
-Wi-Fi task and calls a Wi-Fi API inline (in domain, coordinator rulings 2026-12-20). Which of them
+Wi-Fi task and calls a Wi-Fi API inline (in domain: COORDINATOR-NOTES, "2026-12-21 rulings: log-hook re-entry cases"). Which of them
 can such a hook reach, and what does retail do there?
 
 **Answer.** Two of the nine are now two-way through real nested executions:
@@ -35,6 +35,10 @@ from `esp_wifi_init` → `esp_wifi_set_log_level()` (wifi_init.c), with `WIFI_LO
 default `CONFIG_LOG_MAXIMUM_LEVEL` (3). Before `esp_wifi_init` the BSS value 0 suppresses every
 call. So in domain, only `wifi_log` calls at level 1 to 3 (ERROR, WARNING, INFO) run the hook.
 DEBUG (4) and VERBOSE (5) calls never do.
+
+This is a Kconfig boundary. A non-default `CONFIG_LOG_MAXIMUM_LEVEL` of 4 or 5 would make DEBUG or
+VERBOSE calls hook-reaching. Such a build is outside the domain under the Kconfig-gates ruling
+(2026-12-20), and every "no hook-reaching wifi_log" disposition below rests on it.
 
 ## Mechanism: `oracle/rv32/log_reentry.py`
 
@@ -74,8 +78,9 @@ The plumbing around the handler touches no state the fixture compares:
 - After success, `wifi_set_config_process` calls `wpa_funcs+88` = `wpa_config_done` →
   `esp_set_scan_ie`. That sets the scan IEs; wifi_softap_set_config does not read them.
 
-**Fail-closed.** Each of the following raises `ValueError`, so the case errors and is never graded
-as a normal outcome:
+**Fail-closed.** Each of the following raises `LogReentryError`, a `ValueError`, so the case errors
+and is never graded as a normal outcome. In the negative-control (mutant) run it is reported as an
+infrastructure failure, never as a catch (review 61 C2):
 
 - a case that names a body or API not in `log_reentry.TARGETS`;
 - an ordinal that the run does not reach;
@@ -91,7 +96,8 @@ stores by the graded body, not as foreign writes. Each such window is a retail r
 construction, so it needs no (a)/(b) class.
 
 **Isolation.** Bodies and cases without `log_reentry` run as before. `arm()` maps the request page
-only for registered bodies. `verify.py` hashes `log_reentry.py` into `oracle_files` only for them.
+only for registered bodies. `verify.py` hashes `log_reentry.py` and `wave30_callbacks.py` into every
+body's `oracle_files`, because `arm` and `finish` run for every body (review 61 C1).
 `stream_hashes.py` hashes the case attribute. `tools/test_log_reentry.py` (tier 1) covers the
 level gate, the ordinal, the fail-closed paths and edge isolation with a fake CPU.
 
