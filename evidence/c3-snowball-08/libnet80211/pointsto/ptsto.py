@@ -482,6 +482,9 @@ def main():
                     '(wifi_log\'s va_list)')
     ap.add_argument('--su-copy-bounds', action='store_true', help='pt-getie, with --stack-summaries and --copy-bounds: the summaries '
                     'use the reviewed copy-bounds entries for copy-kind externals (e.g. strcpy of constant strings)')
+    ap.add_argument('--event-types', default=None, help='pt-getie, with --stack-summaries: event-types/1 JSON: the event-post '
+                    'wrapper and the event ids whose declared payload type has no pointer member: a frame payload it reads '
+                    'for such an id (constant id, size within the type) does not escape its contents')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -535,6 +538,12 @@ def main():
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     COPYB, COPYB_USED = None, set()
+    EVT, EVT_USED = None, set()
+    if A.event_types:
+        EVT = json.load(open(A.event_types)); assert EVT.get('schema') == 'event-types/1', 'event-types schema'
+        assert all(e.get('pointer_free') is True and isinstance(e.get('size'), int) and e.get('provenance') for e in EVT['ids'].values()), \
+            'event-types: every id needs pointer_free true, a size and a provenance'
+        if not A.stack_summaries: ap.error('--event-types needs --stack-summaries')
     INDAR, INDAR_USED = {}, set()
     if A.ind_arity:
         iaj_ = json.load(open(A.ind_arity)); assert iaj_.get('schema') == 'ind-arity/1', 'ind-arity schema'
@@ -1666,7 +1675,16 @@ def main():
                 site = (f.name, a); names = ','.join(sorted({g.name for g in target_fns})) or '?'
                 def fb(why): STACKSITES[site].add((names, 'fallback:' + why)); return False
                 if indirect: return fb('indirect')
-                reads, writes = [], []; rets = frozenset()
+                reads, writes = [], []; rets = frozenset(); treads = []
+                # pt-getie --event-types: the event-post wrapper's data argument, for an event id whose declared payload
+                # type has no pointer member and a size within it: the bytes it reads reach event handlers only as that
+                # type's scalar fields, so their contents do not escape (stack addresses in them still fall back)
+                evt_ = None
+                if EVT is not None and len(target_fns) == 1 and target_fns[0].name == EVT['wrapper']:
+                    ids_ = {sc(y) for y in nobl(v)(ARGS[EVT['id_arg']])}; szs_ = {sc(y) for y in nobl(v)(ARGS[EVT['size_arg']])}
+                    if ids_ and szs_ and None not in ids_ and None not in szs_ and all(y[1] == y[2] and str(y[1]) in EVT['ids'] for y in ids_) \
+                            and all(y[2] is not None and y[2] <= min(EVT['ids'][str(z[1])]['size'] for z in ids_) for y in szs_):
+                        evt_ = EVT['data_arg']; EVT_USED.add('%s+0x%x' % (f.name, a))
                 for i_, r in enumerate(ARGS):
                     for x in v(r):
                         if not (isinstance(x, tuple) and x[0] == 'S'): continue
@@ -1679,19 +1697,21 @@ def main():
                             if not u.reads and not u.writes and not u.ret and not u.vreads: continue
                             if x[1] is None and (u.reads or u.writes or u.vreads): return fb('unknown-offset:%s:%s' % (g.name, r))
                             rets = rets | u.ret
-                            for (o_, w_) in u.reads: reads.append((x[1] + o_, x[1] + o_ + w_, g.name))
+                            rd_ = treads if i_ == evt_ else reads   # pt-getie --event-types
+                            for (o_, w_) in u.reads: rd_.append((x[1] + o_, x[1] + o_ + w_, g.name))
                             for (o_, j_) in u.vreads:
                                 # pt-stack --osi-event-copy: a read whose length is our argument j_ (bounded or constant)
                                 ls_ = [sc(y) for y in nobl(v)(ARGS[j_])]
                                 if not ls_ or any(y is None or y[2] is None for y in ls_): return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
                                 n_ = max(y[2] for y in ls_)
                                 if n_ > 4096: return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
-                                if n_: reads.append((x[1] + o_, x[1] + o_ + n_, g.name))
+                                if n_: rd_.append((x[1] + o_, x[1] + o_ + n_, g.name))
                             for (o_, w_) in u.writes: writes.append((x[1] + o_, x[1] + o_ + w_, g.name))
-                for lo_, hi_, gn in reads + writes:
+                for lo_, hi_, gn in reads + writes + treads:
                     if hi_ > 0: return fb('outside-frame:%s:%d..%d' % (gn, lo_, hi_))
                 rk = [(k, gn) for lo_, hi_, gn in reads for k in list(M) if k + 4 > lo_ and k < hi_]
-                for k, gn in rk:
+                tk = [(k, gn) for lo_, hi_, gn in treads for k in list(M) if k + 4 > lo_ and k < hi_]
+                for k, gn in rk + tk:
                     if any(isinstance(y, tuple) and y[0] == 'S' for y in M[k]): return fb('stack-address-in-read-slot:%d' % k)
                 for k, gn in rk: esc_add(M[k], 'stack-read:' + gn)
                 if writes:
@@ -1699,7 +1719,7 @@ def main():
                     for lo_, hi_, gn in writes:
                         for k in range(lo_ - 3, hi_): M[k] = join(M.get(k, frozenset({X})), wv)
                 STACKSITES[site].add((names, 'refined:reads=%s:writes=%s%s' % (
-                    ','.join('%d..%d' % (l_, h_) for l_, h_, _ in sorted(reads)) or '-', ','.join('%d..%d' % (l_, h_) for l_, h_, _ in sorted(writes)) or '-',
+                    ','.join(['%d..%d' % (l_, h_) for l_, h_, _ in sorted(reads)] + ['typed:%d..%d' % (l_, h_) for l_, h_, _ in sorted(treads)]) or '-', ','.join('%d..%d' % (l_, h_) for l_, h_, _ in sorted(writes)) or '-',
                     (':ret=' + '/'.join(sorted(rets))) if rets else '')))
                 return rets or True
             def do_call(target_fns, ext_name, indirect=False, ind_ext=False):
@@ -2441,6 +2461,8 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    if EVT is not None:
+        print('## EVTYPES %s: typed payload reads at %d sites: %s' % (EVT['wrapper'], len(EVT_USED), ' '.join(sorted(EVT_USED))))
     if A.const_add:
         print('## CONSTADD %d exact shifts in bounds; %d fallbacks (out of bounds, unknown size, stack or unknown offset) at %d sites: %s' % (
             CADD[0], CADD[1], len(CADDOOB), ' '.join(sorted(CADDOOB)[:40])))
