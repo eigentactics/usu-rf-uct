@@ -206,6 +206,12 @@ FAULT_TARGETS = frozenset({
     # region then loads through it (review 33: that path stays outside PROOF-broadcast-slot-flag.md's
     # basis). Cases: stored sc_chains captures with log_hook and fault_at (coordinator 2026-12-19).
     "sc_recv_callback_broadcast",
+    # A public esp_now_* call before esp_wifi_init: g_osi_funcs_p and g_espnow_lock are both NULL, and
+    # the entry loads the mutex-create slot from 76(NULL) = 0x4c. On the C3 that load is a precise
+    # load access fault (locked PMP entry 0, no permissions below 0x20000000; [P-abort] citation:
+    # evidence/c3-snowball-08/audit-a1222/libespnow/PROOF-P-abort-pmp-null.md). Audit A-1222.
+    "esp_now_add_peer",
+    "esp_now_unregister_send_cb",
 })
 FAULT_REGION = 0x10000
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a

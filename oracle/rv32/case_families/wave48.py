@@ -137,6 +137,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         return (w48.RET_MAP[callback], pack("<I", value & 0xffffffff))
     inited = [ret("ieee80211_espnow_get_init_flag", 1), ret("wifi_init_completed", 1)]
     extra = []
+    if name in ("esp_now_add_peer", "esp_now_unregister_send_cb"):
+        # Audit A-1222, pre-init entry (evidence/c3-snowball-08/audit-a1222/libespnow): before
+        # esp_wifi_init registers the OS adapter, g_osi_funcs_p is NULL and g_espnow_lock is NULL, so
+        # the entry loads the mutex-create slot from address 0x4c (76(NULL)). PMP entry 0 makes that
+        # a load access fault on the C3 (PROOF-P-abort-pmp-null.md); verify.FAULT_TARGETS grades it.
+        extra.append(((bufs[0],) if name == "esp_now_add_peer" else (),
+                      [(osi_ptr, pack("<I", 0)), (lock_addr, pack("<I", 0)),
+                       ret("ieee80211_espnow_get_init_flag", 0), ret("wifi_init_completed", 0)]))
     if name == "esp_now_send":
         # broadcast: fetch ok + send fails, fetch finds nothing, malloc fails; unicast
         for fetch, send, alloc in ((0, 5, 1), (1, 0, 1), (0, 5, 0)):

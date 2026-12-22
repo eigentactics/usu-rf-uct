@@ -31,12 +31,15 @@ ROOT = Path(__file__).resolve().parent.parent
 RV = ROOT / "oracle/rv32"
 CHANGED = {"oracle/rv32/verify.py", "tools/leaf-campaign/verify.py", "oracle/rv32/case_families/wave47.py",
            "tools/test_fault_outcome.py", "tools/test_hang_outcome.py"}
-FAULT_FAMILIES = {"wave47", "wave49"}
+FAULT_FAMILIES = {"wave47", "wave48", "wave49"}
 # Opted-in bodies, each by a coordinator ruling: wapi_sm_rx_pkt (2026-12-18); sc_init_sniffer_glob and
 # TOUCH_Init_guide_glob (libsmartconfig allocation failure, 2026-12-18; review 27 cases).
 APPROVED = {"wapi_sm_rx_pkt", "sc_init_sniffer_glob", "TOUCH_Init_guide_glob",
             "KISS_Find_channel_end", "KISS_Find_channel_trans", "KISS_Find_channel_direct",
-            "sc_channel_timer_cb_local", "sc_recv_callback_broadcast"}
+            "sc_channel_timer_cb_local", "sc_recv_callback_broadcast",
+            # libespnow pre-init entry (audit A-1222; coordinator ruling 2026-12-22 on [P-abort] with a
+            # hardware citation: evidence/c3-snowball-08/audit-a1222/libespnow/PROOF-P-abort-pmp-null.md)
+            "esp_now_add_peer", "esp_now_unregister_send_cb"}
 
 
 def fault_targets():
