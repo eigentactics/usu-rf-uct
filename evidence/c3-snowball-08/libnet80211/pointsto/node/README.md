@@ -64,6 +64,11 @@ flash-only run (19 passes) still has ESC = {node, vap}, with 6,415 unknown-offse
 
 Its known-offset node+0 writers and its positive control are the same as run D's.
 
+The ROM runs (stage 3, flash + ROM, 15 passes each) give the same picture:
+- E (rev3): 8,616 node+0 writers, 8,608 of them at an unknown offset, 1,433 in ROM.
+- F (rev101): 8,622 writers, 8,614 at an unknown offset, 1,440 in ROM.
+- Both have the same five known-offset writers and ESC = {node, vap}.
+
 ## Interior-pointer control (injected)
 
 `inj.S` gets a node from the retail `cnx_node_search`. It stores node+50 in a global and passes
@@ -71,8 +76,13 @@ node+171 as a parameter. The expected result is WRITE lines for node+0 in `inj_g
 `-50`) and in `inj_param_w` (through `-171`). The real-archive run with `inj.o` (run G) had not
 converged at handover.
 
-So the injected control is **not verified** on the real archive. The real-archive run with `inj.o` still needs
-to finish (command below).
+Run G (stage 3 tool, ROM rev3, with `inj.o`; 15 passes) gave this:
+- Both positives are reported: `inj_glob_w`+0x8 and `inj_param_w`+0x0.
+- They come back at an unknown offset, because ESC holds node.
+- So the negative `inj_neg` (node+8) is reported too.
+
+The control therefore shows completeness (interior pointers through a global and through a parameter
+are not lost). It does not show precision.
 
 The interior-pointer controls in `../controls` (set A: `p_interior`) and here (set C) pass.
 
