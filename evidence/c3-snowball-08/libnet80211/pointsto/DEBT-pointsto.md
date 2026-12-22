@@ -35,7 +35,7 @@ is field-sensitive and interior-pointer aware:
 
 The full set is the 8 Wi-Fi/coex archives (libnet80211, libpp, libmesh, libespnow,
 libsmartconfig, libwapi, libcore, libcoexist), with `--osi-arity`, allocation sites
-node=372:1008 and vap=372:580. The merged tool ran under PyPy on vathek.
+node=372:1008 and vap=372:580. The merged tool ran under PyPy on a build host.
 
 - **Snapshot.** `--max-passes 1` gives a lower bound. The fixpoint needs many passes: a run
   stopped in pass 2 after more than 20 minutes. By then, after one pass, 2,773 functions were still
