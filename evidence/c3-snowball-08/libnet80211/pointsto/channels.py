@@ -50,7 +50,7 @@ contexts that can run it: 'ext' (any task: external entries and leaky functions)
 each task body delivered by _task_create, 'esp_timer' for timer callbacks and 'isr' for _set_isr
 handlers, closed under direct and resolved indirect call edges. A function whose set is exactly
 {('task', T)} runs only on task T."""
-import collections, json, re
+import collections, os, json, re
 
 X = 'X'
 QUEUE_CREATE = {'_queue_create'}
@@ -98,6 +98,29 @@ class Channels:
                 if m and 0x3fc80000 <= int(m[2], 16) < 0x3fce0000: s.ROMDATA.add(m[1])
         for f in k.funcs:
             s.FKEY.setdefault(k.canon(f.mem, f.name, 0), f)
+        # n80-proofs2 (ruling "n80-proofs2 contexts" (1)): dispatcher sites resolved to a census-complete
+        # handler set (dispatch/1 JSON), and (ruling "contexts 2" (d)) call sites that run only in one context
+        s.DISPATCH, s.DSTAT, s.GUARD, s.GSITE, s.GHIT = {}, {}, {}, collections.defaultdict(set), collections.defaultdict(set)
+        s.REGW, s.REGC, s.REGVOID, s.REGX = {}, collections.defaultdict(set), set(), set()   # writer site -> tables; table -> {id(fn)}; voided tables
+        dp = getattr(k, 'dispatch', None)
+        if dp:
+            D = json.load(open(dp))
+            assert D.get('schema') == 'dispatch/1', 'dispatch schema'
+            byname = {f.name: f for f in k.funcs}
+            for e in D['sites']:
+                if 'table' in e: s.DISPATCH[e['site']] = ('table', e['table'], None)
+                elif 'registered' in e:
+                    # ruling "n80-proofs2 contexts" (3): a registration table. Its contents are the function atoms its
+                    # census writers store (in-run); those stores do not make the functions leaky
+                    s.DISPATCH[e['site']] = ('reg', e['registered'], None)
+                    for w in e['writers']: s.REGW.setdefault(w, set()).add(e['registered'])
+                else:
+                    miss = [n for n in e['handlers'] if n not in byname]
+                    assert not miss, ('--dispatch handlers not analysed', e['site'], miss)
+                    s.DISPATCH[e['site']] = ('census', None, [byname[n] for n in e['handlers']])
+        for g in getattr(k, 'ctx_guard', None) or []:
+            site, c = g.split('=', 1)
+            s.GUARD[site] = c if c in ('ext', 'esp_timer', 'isr') else ('task', c[5:]) if c.startswith('task:') else c
         # address formation the model does not follow
         for f in k.funcs:
             for ins in f.ins.values():
@@ -111,8 +134,31 @@ class Channels:
     def fn_of(s, x):
         if isinstance(x, tuple) and x[0] == 'G' and x[2] is not None: return s.FKEY.get((x[1], x[2]))
         return None
+    def reg_store(s, v):
+        """n80-proofs2: a store at a registration table's census writer site registers its function atoms there"""
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        for t in s.REGW.get(site, ()):
+            for x in v:
+                g = s.fn_of(x)
+                if g is not None and id(g) not in s.REGC[t]: s.REGC[t].add(id(g)); s.k.bump(('REG', t))
+                elif g is None and not isnull(x) and t not in s.REGX:
+                    # a writer stored something other than an analysed function (outside code's handler): the
+                    # dispatchers then also call outside code
+                    s.REGX.add(t); s.k.bump(('REG', t))
     def note_escape(s, v, why=None):
         """atoms that reached outside code: function atoms make their function leaky"""
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        live = [t for t in s.REGW.get(site, ()) if t not in s.REGVOID]
+        if live and why in ('field-of-escaped', 'store-through-untracked', 'global-content-escaped', 'store-to-outside-global'):
+            # n80-proofs2 registration table: a census writer's store of a function into the table registers it there
+            # (its dispatchers run it); it does not leak it. Other atoms of the stored value still go the usual way.
+            rest = []
+            for x in v:
+                g = s.fn_of(x)
+                if g is None: rest.append(x); continue
+                for t in live:
+                    if id(g) not in s.REGC[t]: s.REGC[t].add(id(g)); s.k.bump(('REG', t))
+            v = rest
         for x in v:
             g = s.fn_of(x)
             if g is not None and id(g) not in s.FESC:
@@ -125,15 +171,70 @@ class Channels:
         return s.is_entry_name(f) or id(f) in s.UNFOLLOWED or id(f) in s.FESC or f.name in s.k.rom_names or f.name in s.k.extern_entry
     def resolve(s, f, val):
         """jalr/jr target atoms -> list of Fn, or k.INDIRECT if any atom is not a function or NULL"""
-        out = []
+        out, other = [], False
         for x in val:
             if isnull(x): continue
             g = s.fn_of(x)
-            if g is None: s.UNRES.add(id(f)); return s.k.INDIRECT
+            if g is None: other = True; continue
             out.append(g)
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        if site in s.DISPATCH and s.DSTAT.get(site, ('',))[0] != 'void':
+            r = s.dispatch(site, out, other)
+            if r is not None: return r
+        if other: s.UNRES.add(id(f)); return s.k.INDIRECT
         return out
+    def dispatch(s, site, out, other):
+        """n80-proofs2: a census-listed dispatcher. Its targets are the census set when the value also holds
+        non-function atoms (X), else the observed function atoms. In-run checks, which void the site for the rest
+        of the run (it then falls back to an unresolved call): every observed function is in the census; in table
+        mode the table global holds only function atoms and NULL (no X, nothing smeared into it)."""
+        mode, tab, cen = s.DISPATCH[site]
+        if mode == 'reg':
+            s.k.dep(('REG', tab))
+            byid = {id(g): g for g in s.k.funcs}
+            cen = sorted((byid[i] for i in s.REGC[tab]), key=lambda g: g.name)
+            extra = [g.name for g in out if g not in cen]
+            if extra or tab in s.REGVOID:
+                # void: the table holds something its census writers did not register; what they did register leaks again
+                s.DSTAT[site] = ('void', 'observed outside the registered set: %s' % sorted(extra)[:5]); s.REGVOID.add(tab)
+                for g in cen: s.note_escape(frozenset({('G',) + next(k for k, f in s.FKEY.items() if f is g)}), 'registration-void')
+                return None
+            if other and tab in s.REGX:
+                # outside handlers are registered too: an outside call (arguments escape) plus every registered function
+                s.DSTAT[site] = ('applied', '%d registered, plus outside handlers' % len(cen))
+                return (s.k.INDIRECT, list(cen))
+            res = list(cen) if other else out
+            s.DSTAT[site] = ('applied', '%d registered%s' % (len(res), ', X replaced by the registered set' if other else ''))
+            return res
+        if mode == 'table':
+            key, base = s.k.canon(None, tab, 0)
+            if ':' not in key:
+                # a local symbol: its own -fdata-sections section (MEMBER:.data.SYM and similar)
+                ks = sorted({g for g in s.k.GM if g.split(':', 1)[-1] in ('.data.' + tab, '.sdata.' + tab, '.bss.' + tab, '.sbss.' + tab)})
+                if len(ks) != 1: s.DSTAT[site] = ('void', 'table %s not found as one section (%s)' % (tab, ks)); return None
+                key, base = ks[0], 0
+            if base != 0: s.DSTAT[site] = ('void', 'table %s does not start its section' % tab); return None
+            s.k.dep(('GM', key))
+            atoms = set().union(*s.k.GM[key].values()) if s.k.GM[key] else set()
+            atoms |= set(s.k.SMEAR.get(('G', key), ()))
+            bad = [x for x in atoms if not isnull(x) and s.fn_of(x) is None]
+            if bad:
+                s.DSTAT[site] = ('void', 'table %s holds %s' % (tab, sorted(map(str, bad))[:3])); return None
+            cen = sorted({s.fn_of(x) for x in atoms if s.fn_of(x) is not None}, key=lambda g: g.name)
+        extra = [g.name for g in out if g not in cen]
+        if extra:
+            s.DSTAT[site] = ('void', 'observed outside the census: %s' % sorted(extra)[:5]); return None
+        res = list(cen) if other else out
+        old = s.DSTAT.get(site)
+        s.DSTAT[site] = ('applied', '%d handlers%s' % (len(res), ', X replaced by the census' if other else ''))
+        return res
     def edge(s, f, targets):
-        for g in targets: s.EDGES[id(f)].add(id(g))
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        for g in targets:
+            s.EDGES[id(f)].add(id(g))
+            # n80-proofs2 guard model: an edge counts as guarded only while every site creating it is guarded
+            s.GSITE[(id(f), id(g))].add(s.GUARD.get(site))
+            if site in s.GUARD: s.GHIT[site].add(g.name)
     def unresolved_call(s, args):
         # the arguments themselves escape through ptsto.py's `indirect-ext` (pt-arity); here only the
         # function atoms among them become leaky (an outside callee may keep and call them)
@@ -369,7 +470,7 @@ class Channels:
         return out
 
     # ---- contexts
-    def contexts(s, funcs, entry_ext, taken):
+    def contexts(s, funcs, entry_ext, taken, noleak=False):
         byid = {id(f): f for f in funcs}
         ctx = collections.defaultdict(set); why = {}
         work = []
@@ -377,13 +478,19 @@ class Channels:
             if c not in ctx[i]:
                 ctx[i].add(c); why.setdefault((i, c), frm); work.append(i)
         for f in funcs:
-            if id(f) in entry_ext or (id(f) in taken and s.leaky(f)): add(id(f), 'ext', 'entry' if id(f) in entry_ext else 'leaky')
+            if id(f) in entry_ext or (not noleak and id(f) in taken and s.leaky(f)): add(id(f), 'ext', 'entry' if id(f) in entry_ext else 'leaky')
         for c, ids in s.ROOTS.items():
             for i in ids: add(i, c, 'root')
         while work:
             i = work.pop()
             for j in s.EDGES.get(i, ()):
-                for c in list(ctx[i]): add(j, c, byid[i].name)
+                gs = s.GSITE.get((i, j), {None})
+                for c in list(ctx[i]):
+                    if None in gs: add(j, c, byid[i].name)
+                    # a guarded site runs only in its context: reached when the caller can run there
+                    # (in it, or 'ext', any task); other contexts do not pass
+                    for gc in gs - {None}:
+                        if c == gc or c == 'ext': add(j, gc, byid[i].name)
         out = {}
         for f in funcs:
             cs = sorted((c if isinstance(c, str) else 'task:' + c[1]) for c in ctx[id(f)])
@@ -392,6 +499,11 @@ class Channels:
 
     def report(s, funcs, entry_ext, taken, path=None):
         lines = []
+        for site, (st, why) in sorted(s.DSTAT.items()): lines.append('DISPATCH\t%s\t%s\t%s' % (site, st, why))
+        for site in sorted(set(s.DISPATCH) - set(s.DSTAT)): lines.append('DISPATCH\t%s\tnot reached' % site)
+        for site, c in sorted(s.GUARD.items()):
+            hit = sorted(s.GHIT.get(site, ()))
+            lines.append('GUARD\t%s\t%s\t%s' % (site, c if isinstance(c, str) else 'task:' + c[1], '|'.join(hit) if hit else '(no call recorded at this site)'))
         for (kind, site), callees in sorted(s.DELIV.items()):
             lines.append('DELIVER\t%s\t%s\t%s' % (kind, site, '|'.join(sorted(callees))))
         for q in sorted(set(s.SENDS) | set(s.RECVS) | set(s.QSIZE)):
@@ -421,4 +533,22 @@ class Channels:
                            unresolved_callbacks=sorted(c[1] for c in s.UNRES if isinstance(c, tuple))),
                       open(path, 'w'), indent=0)
             for c, v in sorted(only.items()): lines.append('## ONLY %s: %d functions' % (c, len(v)))
+            # n80-proofs2 DIAGNOSTIC (PTSTO_CTX_DIAG=fn,fn,...): for each named function, the call chain behind each of its
+            # contexts (back to a root, an entry or a leaky function), and its contexts if no function were leaky (only
+            # entries ext): an upper bound on what removing leaky escapes could settle. Not evidence by itself.
+            diag = [n for n in os.environ.get('PTSTO_CTX_DIAG', '').split(',') if n]
+            if diag:
+                out2, ctx2, why2, _ = s.contexts(funcs, entry_ext, taken, noleak=True)
+                byname = {}
+                for i, g in byid.items(): byname.setdefault(g.name, i)
+                for n in diag:
+                    i = byname.get(n)
+                    if i is None: lines.append('CTXWHY\t%s\t(not analysed)' % n); continue
+                    for c in sorted(ctx[i], key=str):
+                        cs = c if isinstance(c, str) else 'task:' + c[1]
+                        p = chain(i, c); root = why.get((byname.get(p[0], i), c)) if p else None
+                        lines.append('CTXWHY\t%s\t%s\t%s\t%s' % (n, cs, root, ' <- '.join(reversed(p))))
+                    lines.append('CTXNOLEAK\t%s\t%s' % (n, ','.join(sorted(out2.get(n, ())))))
+                only2 = sum(1 for n, cs in out2.items() if len(cs) == 1 and next(iter(cs)).startswith('task:'))
+                lines.append('## CTXNOLEAK: %d functions ext, %d single-task-only (diagnostic)' % (sum(1 for cs in out2.values() if 'ext' in cs), only2))
         return lines

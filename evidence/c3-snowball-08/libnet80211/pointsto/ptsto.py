@@ -389,6 +389,8 @@ def main():
     ap.add_argument('--entry-list', default=None, help='pt-channels: entries.py output; only these names (not every GLOBAL) are external entries')
     ap.add_argument('--rom-data-ld', action='append', default=[], help='pt-channels: ROM linker scripts; their DRAM names are ROM data read only through analysed flash twins')
     ap.add_argument('--slots-out', default=None, help='pt-channels (with --channels): function-pointer slot table (what each global or heap field holding a function address can hold), as JSON')
+    ap.add_argument('--dispatch', default=None, help='n80-proofs2, with --channels: dispatch/1 JSON, dispatcher call sites resolved to a census-complete handler set (in-run checks; DISPATCH lines)')
+    ap.add_argument('--ctx-guard', action='append', default=[], help="n80-proofs2, with --channels: FN+0xADDR=CTX, a call site that runs only in context CTX (e.g. task:ppTask); GUARD lines")
     ap.add_argument('--contexts-out', default=None, help='pt-channels (with --channels): execution contexts per function, as JSON')
     ap.add_argument('--ext-table', default=None, help='ext_table.json: arity, retain, write and return model of every named external (pt-arity); replaces the built-in COPY/ZERO/NOESC/CHARW sets')
     ap.add_argument('--indirect-ext', choices=('escape', 'ignore'), default='escape',
@@ -1132,12 +1134,14 @@ def main():
         b = base_of(t); dep(('FM', b))
         return frozenset().union(*[FM[b].get(k, frozenset()) for k in fm_keys(t)])
     def setFM(t, off, v):
+        if CHN is not None and CHN.REGW: CHN.reg_store(v)   # n80-proofs2: registration-table census writers
         old = FM[t][off]; new = join(old, v)
         if new != old:
             FM[t][off] = new; bump(('FM', t))
             if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC): esc_add(v, 'field-of-escaped')
     def setGM(s, off, v):
         if CHN is not None: CHN.gstore(s, v)   # pt-channels: stores to globals outside code reads
+        if CHN is not None and CHN.REGW: CHN.reg_store(v)   # n80-proofs2: registration-table census writers
         if (s, off) in CBHOLD and (s, off) not in CBBAD:
             # pt-stack --cb-tables: a store into a holder word voids the table unless it stores only NULL (the holder then
             # still holds NULL or the outside table) or comes from a function the table permits
@@ -1495,7 +1499,7 @@ def main():
                 return not all(isinstance(x, tuple) and x[0] == 'G' and (x[1], x[2]) in FNKEYS for x in v(treg))
             def ind_ext_of(tg, o):
                 # pt-channels: with --channels the target may be outside exactly when it did not resolve
-                if CHN is not None: return A.indirect_ext == 'escape' and tg is INDIRECT
+                if CHN is not None: return A.indirect_ext == 'escape' and (tg is INDIRECT or (isinstance(tg, tuple) and len(tg) == 2 and tg[0] is INDIRECT))   # n80-proofs2: (INDIRECT, known) too
                 return ind_may_ext(o[-1])
             def ires_note(tg):
                 # pt-stack: report what this indirect call site resolved to (stackuse.Summaries.note_indirect); a
@@ -1559,7 +1563,9 @@ def main():
                 if isinstance(target_fns, tuple) and target_fns[0] is INDIRECT: extra = list(target_fns[1]); target_fns = INDIRECT
                 was_indirect = target_fns is INDIRECT
                 if CHN is not None:   # pt-channels: call edges; an unresolved target may be outside code
-                    if was_indirect: CHN.unresolved_call(fargs)
+                    if was_indirect:
+                        CHN.unresolved_call(fargs)
+                        if extra: CHN.edge(f, extra)   # n80-proofs2: a registration table with outside entries: also its known handlers
                     elif ext_name is None: CHN.edge(f, target_fns)
                 if was_indirect:
                     # every address-taken function reads PARAM_IND as well as its own parameters
@@ -2056,7 +2062,8 @@ def main():
             entry_names=ENTRY, retkind=RETKIND, rom_names=rom_names, extern_entry=set(A.extern_entry), INDIRECT=INDIRECT, bump=bump, dep=dep,
             DIRTY=DIRTY, changed=changed, PARAM=PARAM, PARAM_IND=PARAM_IND, join=join, esc_add=esc_add, ESC=ESC, unk=unk,
             loadfield=loadfield, record_write=record_write, fm_keys=fm_keys, setFM=setFM, setGM=setGM, smear=smear,
-            base_of=base_of, STRIDE=STRIDE, CURLOC=CURLOC, objs=A.objs, OBJDUMP=OBJDUMP, rom_data_ld=A.rom_data_ld, GM=GM, FM=FM, SMEAR=SMEAR))
+            base_of=base_of, STRIDE=STRIDE, CURLOC=CURLOC, objs=A.objs, OBJDUMP=OBJDUMP, rom_data_ld=A.rom_data_ld, GM=GM, FM=FM, SMEAR=SMEAR,
+            dispatch=A.dispatch, ctx_guard=A.ctx_guard))
         for p in A.objs: CHN.seed_data(p, setGM, gatom)
     if A.fnptr:
         # pt-types --fnptr: initial contents. Every R_RISCV_32 data relocation is a pointer the word holds

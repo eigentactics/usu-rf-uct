@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# romslotscan.py --cell -1808 over rev0/rev3/rev101: slot reads through g_esp_mesh_quick_funcs_ptr (0x3fcdf8f0). Cross-check grade (linear scan).
+# One more -1808 load in rev101 (r_lld_llcp_rx_ind_handler) is an indexed BLE table load (add a5,a5,s5 first), not this cell.
+rom_rev0.s.txt pm_on_beacon_rx 4003e120 +148
+rom_rev0.s.txt sta_input 400446f4 +40
+rom_rev0.s.txt sta_input 400447be +28
+rom_rev3.s.txt pm_on_beacon_rx 4003ebdc +148
+rom_rev3.s.txt sta_input 40044f1e +40
+rom_rev3.s.txt sta_input 40044fea +28
+rom_rev101.s.txt pm_on_beacon_rx 40041306 +148
+rom_rev101.s.txt sta_input 40046b86 +40
+rom_rev101.s.txt sta_input 40046cf2 +28
