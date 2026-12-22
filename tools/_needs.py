@@ -63,6 +63,7 @@ NEEDS = {
     # tests evidence/search-btapp/mesh_streams.py, which is not published (its case file now is)
     "test_mesh_streams": [("MeshStreams", "private", ["evidence/search-btapp/mesh_streams.py"])],
     "test_btdm_world": [("*", "sdk", []), ("*", "romelf", [])],
+    "test_dead_writers": [("*", "sdk", [])],
     "test_amsdu_helper_model": [("*", "sdk", []), ("*", "uv", [])],
     "test_caller_domain": [("*", "uv", [])],
     "test_regdomain_model": [("AgainstEspIdf", "sdk", [])],
