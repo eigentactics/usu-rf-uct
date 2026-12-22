@@ -1,0 +1,70 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# PROOF (for review): the MIE_CHANGE payload that mesh_nwk_process_ie_change receives
+
+Author: a1222-scmesh fork M-C, 2026-12-22. Audit A-1222-full, DOUBT for `mesh_nwk_process_ie_change`
+(libmesh.a `mesh_parent.o`): "65/72 arms rest only on searched message words; message senders not
+traced". This is the sender census. It bounds two payload fields for the screen
+(`oracle/rv32/w5x_msg_fields.json`); no site becomes one-way through it.
+
+## Claim
+
+When `mesh_nwk_process_ie_change(a0, a1, a2)` is entered, the word at a0+0 (the change mask) is one of
+{1, 2, 3, 8, 9, 10, 11} ∪ {4, 16, 20, 32, 36, 48, 52} ∪ {64} (never 0), and the byte at a0+19 is 0 or 1
+(0 when the mask is 64).
+
+## The chain
+
+1. **Caller.** One CALL relocation: `mesh_nwk_task_main` +0x13c0, with a0 = sp+436, a1 = sp+208,
+   a2 = sp+616. The function's address is not taken.
+2. **The record at sp+436.** `mesh_nwk_task_main` receives each 184-byte nwk message into sp+432 (the OS
+   adapter's queue-receive slot, +116, at +0x162); the word at sp+432 is the nwk event id and sp+436 is the
+   payload. The call at +0x13c0 is reached only through the event-id switch (+0x22a: id-1 indexes the
+   44-entry table `.L3086`); entry 19 (`.rela.rodata.mesh_nwk_task_main` offset 0x4c) is `.L3109`, so the
+   id is 20, which `nwk_event_id2str` names `MESH_NWK_MIE_CHANGE`. Nothing between the receive and the call
+   writes sp+436..sp+455 (the handler only reads it; +0x13b6 stores to `g_is_root_fixed`).
+3. **Who posts nwk event 20.** `esp_mesh_push_to_nwk_queue` is called at 40 sites in 7 libmesh.a members (no
+   other archive references the symbol). Two scans of each site: the item's word 0 store before the call, and
+   every `li reg,20` in the 40 listing lines before it. The only store of 20 is `mesh_wifi_event_cb` +0x30a
+   (`li a5,20`, `sw a5,40(sp)`), on its branch for event id 54 (+0x1ea: id-54 ≤ 14, then +0x1d0: id-55
+   unsigned > 13). That branch copies 20 bytes of the event data into the payload (+0x30e `li a2,20`, memcpy
+   to sp+44), after the whole 180-byte payload was zeroed (+0x8 memset). Every other `li reg,20` near a site
+   is a length (`mesh_set_io_process` +0xa2). `mesh_nwk_task_main` also reposts its own out-item (sp+616) at
+   +0x2be; the ids it stores there itself are constants other than 20 (48 on each receive, then 6, 8, 17, 32 or 34). Callees that receive
+   sp+616 (for example this body's a2) were not traced for a store of 20 at its word 0: see Open.
+4. **Who posts wifi mesh event 54.** `wifi_mesh_event_post` (libnet80211 `ieee80211_api.o`) posts through the
+   OS adapter's event-post slot (+180) on the base held at `.LANCHOR63`. Its calls with a0 = 54, over every
+   caller in the 17 pinned archives (callers in libmesh `mesh_quick.o` and libnet80211 `ieee80211_hostap.o`,
+   `ieee80211_scan.o`, `wl_cnx.o`, `ieee80211_sta.o`), are exactly three, all in libmesh `mesh_quick.o`, each
+   with a 20-byte buffer `{word mask; 16 bytes of the mesh sub-IE; ...}` whose byte 19 is overwritten:
+   - `esp_mesh_monitor_parent_ie` +0x1b6: mask s2 is built from 0 or 16 (+0xca/+0xee), `| 32` (+0x106),
+     `| 4` (+0x15c), and the post happens only when bit 16 is set or s2 ≠ 0 (+0x164, +0x1ce): a non-empty
+     subset of {4, 16, 32}. Byte 19 = `seqz((a0 & ~32) - 16)` (+0x1a0..+0x1b2): 0 or 1.
+   - `esp_mesh_monitor_parent_ie` +0x354: s2 starts at 0 (+0x244/+0x25c) or 8 (+0x414), then `| 1` (+0x2fa),
+     `| 2` (+0x326); posted only when s2 ≠ 0 (+0x42c): a non-empty subset of {1, 2, 8}. Byte 19 as above.
+   - `_mesh_set_flag_roots_found` +0x98: mask `li a5,64` (+0x78), byte 19 `sb zero` (+0x94).
+   The 16 copied bytes (payload +4..+18) are the sub-IE record `mesh_get_sub_ie` returns, as updated from the
+   received parent IE in the same function; the body's other reads (+4, +6, +9, +10..+15, +17, +18) are taken
+   as any value (parent-IE contents).
+
+## Not claimed / Open
+
+- **Other posters of nwk event 20.** A callee given `mesh_nwk_task_main`'s out-item (sp+616) could in principle
+  store 20 at its word 0 and copy other bytes; that would be a repost by `mesh_nwk_task_main` (+0x2be) of a
+  payload this census does not cover. Not traced (same open shape as A-1222's premise P-39).
+- **An app posting the event itself.** The mesh handler is registered on an event base an app can post to
+  with the public `esp_event_post`; whether forging id 54 counts as an in-domain input is a domain question
+  (needs a ruling). Under this proof it is out of domain (fail-closed).
+- Joint constraints (byte 19 = 0 with mask 64; mask bits vs the flag bits at +9 compared with
+  `g_mesh_ie`+30) are not screened, only the two fields' own value sets.
+
+## Where it is used
+
+- `oracle/rv32/w5x_msg_fields.json`: `mesh_nwk_process_ie_change` a0+0 (4 bytes) and a0+19 (1 byte).
+- `domain_overrides.json` twins (generated by `mc_overrides.py`): each case whose payload fields are out of set
+  gets twins with the mask split into what each sender can post (mask & 0x34, mask & 0x0b, 64), byte 19
+  clamped, and, for masks with bit 2, a twin whose byte 18 differs from `g_mesh_ie`+57 (the change that
+  sender reports).
+- Control: `tools/test_w5x_a1222full_mc.py`.
