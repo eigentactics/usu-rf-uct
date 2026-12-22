@@ -1057,6 +1057,58 @@
   "3": {
    "sha256": "11d2a7b1a97ea7291b6b1607b723f62b0c975d0013a2a88d00c4be0965120004",
    "reason": "wave22's scan_parse_owe_opclass_chan stub (returns its word, stores *a2 = 6) disagrees with the retail function on this case's element bytes (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "16": {
+   "sha256": "730da903d86faa6c1261c1b53da2c40b47f13d8bb260c5a3fee71a723a8500af",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "17": {
+   "sha256": "1c78a3fe5224e2cea7660f4ce5633056ec12b2b100a57881f4299e92cc8c556a",
+   "reason": "wpa_funcs slot +56 or +60 NULL: esp_supplicant_init's table fills both unconditionally (esp_wpa_main.c), the fact the body's own approved proof (site 0x618, review 53) states"
+  },
+  "22": {
+   "sha256": "54cd9e77fadc37b002cac1e4cac8e38495757cf5345951c6ff284f04eb3254e8",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "23": {
+   "sha256": "db39ea54f18d03aa467ca8e0958d5248454ed8929b07695e78532ace7706cb09",
+   "reason": "wpa_funcs slot +56 or +60 NULL: esp_supplicant_init's table fills both unconditionally (esp_wpa_main.c), the fact the body's own approved proof (site 0x618, review 53) states"
+  },
+  "34": {
+   "sha256": "33dc2b15a530e900473ea99e8afe5e92a7e47cb37c646954a4714b26196a797e",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "35": {
+   "sha256": "0adb4d9b90fc6276acdd6373e19223d614ce2debe368c8a16dc95443d708396b",
+   "reason": "wpa_funcs slot +56 or +60 NULL: esp_supplicant_init's table fills both unconditionally (esp_wpa_main.c), the fact the body's own approved proof (site 0x618, review 53) states"
+  },
+  "80": {
+   "sha256": "cc3dbda6068a9f9bb39b8eca803da4de0388409d6900bdb53681bc5a11f09edf",
+   "reason": "cnx_get_authtype_strength stubbed 2 and 5 where the retail table gives 4 (AP authmode 3) and 0 (threshold 0); consistent twin appended"
+  },
+  "144": {
+   "sha256": "f781d47741ee41ff03e3dfab4272ee6d9dc0659d538469ca3895737baa1e115d",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "145": {
+   "sha256": "7e642c1f150234d9a75e9e37bd63d46dda90f7c88c627db2a63c042001e94a6a",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "146": {
+   "sha256": "853470a4f47d22c76fda758a83fcbe9bd15c7c0fda8c03e287107074e72ebb0b",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "147": {
+   "sha256": "986502fc9007416b4ab6d95082b984a5ee0fd7cd6f8b44e0e2122157e271a971",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "148": {
+   "sha256": "7b9b31319a27c42271cd66e67984c736f78fab7ab35f789aa48cddd0385b40b5",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+  },
+  "149": {
+   "sha256": "90b167aebd7aab519f7a5612a335f7ce841a702a160b1577fde5a4966443e5ea",
+   "reason": "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
   }
  },
  "sta_rx_eapol": {
@@ -1099,6 +1151,776 @@
      4
     ]
    ]
+  }
+ },
+ "wifi_set_channel_process": {
+  "5": {
+   "sha256": "5977b65c95355ca7038a84873c5cad54f908ced70bbaf528e0a088da68429b11",
+   "reason": "chm_get_band_from_chan stubbed to return 2; the real function is 'li a0,1; ret' (wl_chm.o, not ROM-bound), so the bands never differ (approved infeasible site 0x170, PROOF-domain-arms; audit A-1222-full root cause B)"
+  }
+ },
+ "wifi_set_protocol_process": {
+  "1": {
+   "sha256": "869109942dcc320aa61e264cc66cb02ff0a456154a7f26ddd66ab6815d1cce85",
+   "reason": "protocol code 5: both wrappers post only codes 0..4 (approved infeasible site 0x22, PROOF-domain-arms section 1; audit A-1222-full root cause B)"
+  }
+ },
+ "wifi_station_set_config_local_2": {
+  "2": {
+   "sha256": "18bdc8c7ab196047fb5fca1649e4b756643656358098af2463040c3402df178e",
+   "reason": "threshold authmode 11/12: the only caller, wifi_set_config_process, rejects authmode > 16 and 11..12 before both calls (approved infeasible site 0x1ca, PROOF-domain-arms section 3; audit A-1222-full root cause B)"
+  },
+  "3": {
+   "sha256": "2dd7a07757046d8b9c00498d5acc69018daf843c4483c348e9a33b5c5f991b84",
+   "reason": "threshold authmode 11/12: the only caller, wifi_set_config_process, rejects authmode > 16 and 11..12 before both calls (approved infeasible site 0x1ca, PROOF-domain-arms section 3; audit A-1222-full root cause B)"
+  }
+ },
+ "ieee80211_phy_init": {
+  "17": {
+   "sha256": "4ffe660095d07b9377f8582f4eb537acfd79bbb614b614a74d12667bc560ef65",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "18": {
+   "sha256": "982158f6eed43d24c30477abf2062b9d4dcb631928ead936fc1dec55ded113d6",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "19": {
+   "sha256": "838b41865967fccbb3a495ddcb8bca83697712a7bb220c35cbf2bd5506ed19f3",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "20": {
+   "sha256": "11aea4748def36e0e900fb6a7c6a6a36846e9bf392989613c6d87fedb5b9575c",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "21": {
+   "sha256": "0a0f3d29402d02094fee697a462f80e15bead809d2f0d59f1c46dc3d85cf0c1c",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "22": {
+   "sha256": "1bcf514cb46bff3132c1727459299fe8b0d4f2eede1efce2004f77b4fc8e3da1",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "23": {
+   "sha256": "9fe6f0affd1d672197fe5bee44cafe4a3f1b00e5db6d0cbf2bf350d7324e40cc",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "24": {
+   "sha256": "70aa3fe2dc8a544dcd870a404dcf656463f514db568949bfda194b4a8e36c62e",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "25": {
+   "sha256": "b40b1de81266cb4251efae6a2579de7d6b2c70b00a82c6a56be5a9012479a3a2",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "26": {
+   "sha256": "60b81b92af0a412f06d7c18eb34d418e95173befaf114e2b3c57d0ea0f0c977b",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "27": {
+   "sha256": "122683761a75c265e13341e837e826d75010f62f484107e0972b9c9bc6ba9f83",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "28": {
+   "sha256": "4f0201579807bf7495b389fe26ee6836f2d96b319326bfab778aedacb013bafd",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "29": {
+   "sha256": "344f906e4e7bcea46f0d53efee13682af3ade238cbf2b2567019596b5a7bd2c8",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "30": {
+   "sha256": "93eeff109a41df0acfd79da1c5833a40f35db1a9f58697ba2d195735057b350c",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "31": {
+   "sha256": "837b6b3dba802569da4239b0d783fa1b11276d5ecf32ccbb147c46f61de4ac70",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "32": {
+   "sha256": "d774d29c309939a5fbffdf017f6c2ae3c7c5e04a5b78c846d00d68cb7537fb58",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "49": {
+   "sha256": "9e7c5f5de7affebf3d4709dd95019e8274879e6d87d0355f37aefa54b38de094",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "50": {
+   "sha256": "5c9d17c262927c373e5d0c21efd4d698733d43153a1e5269d27984841d7bc841",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "51": {
+   "sha256": "7ba7518ac7cb78f0ac8b541a185d86d9e8f78aa07da99e211e8fa6cd5e0d9a61",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "52": {
+   "sha256": "d09e843ff75f13c6afe3bf1e2707eb96b414cd921d8642f55611f9b55b118f51",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "53": {
+   "sha256": "b503c9930543fd7dc27fbc4ad528b10f34f55dfe52a47f1de069592cc2e139e1",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "54": {
+   "sha256": "9bcb795d6c2944efb2920a82c313e3d50d1af23dea72afec294bf878d6541afd",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "55": {
+   "sha256": "c4d8cd6ba7b29b4bf9436aae203b5d27cf0617a4a85ba6edde9e5dbe91f2a2d2",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "56": {
+   "sha256": "65569f1ecfefd76e5d23217057317c275d8038cf1df26eb80e58f6df66565266",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "57": {
+   "sha256": "6a369d095f56ecc7e2e51fffc69af540ca2385f964929c9316511260304cf8d1",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "58": {
+   "sha256": "29bf311a1a1630675ae0a39f846821b12e17692484cc2743caf540425f60965a",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "59": {
+   "sha256": "22a8ebec5f975567368833bf9a4841c3f77c85bc1e7480ba02f3957a7130e7d5",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "60": {
+   "sha256": "f9ee20076e58bcb12f068a30e36785f254332268c78feebf4545690f8bcb7410",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "61": {
+   "sha256": "951143ecb538624072685047a37d610514c6e7784b329ef8bae47b6d70a46040",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "62": {
+   "sha256": "df98433e710caf769b14b9090db6d586ae318adcf798f0132abc55156b148000",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "63": {
+   "sha256": "83b89b4e062cd6d7c0a61d15e65220f3c211b1e9a20570429e617b24b2477f6b",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "64": {
+   "sha256": "1f92c2e056fb6f52f8173d7c0a86552ff315ca908e1f517bc79b36c6e6b4305a",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  },
+  "66": {
+   "sha256": "9b055635eef1c31bd25ecc17ec14fdc40cf70fce159873f4852ee5363e8d5111",
+   "reason": "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+  }
+ },
+ "ieee80211_setup_ratetable": {
+  "1": {
+   "sha256": "eb47bf7ad7f2cee90994aa1d36d5ea39fce8daadec5c2531d4e94104a0c179e8",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "2": {
+   "sha256": "4880ca6f2c4a3cfa9b3f0ccd9e0692b200ad4f5bb9483fa4b00a309aec0b45de",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "3": {
+   "sha256": "fd6251affe8e8718997fb44c0aaff488c1db497c15960432c471cd2a4751c50b",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "4": {
+   "sha256": "65fdd0b410ae37108f14e10f31833d6cb341884277e101226e0433f94400c240",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "5": {
+   "sha256": "032f40925f7ab9452ab9727f182cc5aa2d0936f6df334cd2f973df923243783f",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "6": {
+   "sha256": "55749421c46819ec04a9e5a30182331652f4a04d06a5ad3e57196ad34274ea8b",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "7": {
+   "sha256": "3ce1176142cf4354e14ad24ba0e07964865c34ce9027ba565eab064ebf2fcdf8",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "8": {
+   "sha256": "22a705977e1fe07a33261e24d948874437b35124b236ea5960cb39b9d5587aad",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "9": {
+   "sha256": "23af056c01e5cb1d9d93284160902c22ef7f5d6817d8fd3454b1b048d7985fd3",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "10": {
+   "sha256": "ebfe15dd63ee4facc27ea3b2acc462b2deddaec5d326e66102005c63f67f4567",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "11": {
+   "sha256": "2e5471ec950355e78ae00d8a5a5528d205d28941da674447a90b5266cdb074e4",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "12": {
+   "sha256": "36ae8b02a599e961239e99d838971bf3d82404ce8b9e776f6dec876f0250376f",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "13": {
+   "sha256": "c1daf09ff19f4b7e7b4150761d4993a131101a850fe07a9f942f9abdf555723e",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "14": {
+   "sha256": "809e3219b9073b2bf96dc85dd8b396c13048988133c0a895323e6b60379fcd77",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "15": {
+   "sha256": "3762f000c394f12563ab4a8b4a77e467b2de30c12c8b3ea7f49ee7d303800c3e",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "16": {
+   "sha256": "b6e81bcaba65d79298b9f98d21436bc50cbb402613bf9244a2e30e09b3e35c92",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "17": {
+   "sha256": "52aa4a1f2cd8e38fe7dcb27aacdf37133e27de2e023f21044d778e972d91f5f6",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "18": {
+   "sha256": "e1cdc2e582a9636a5a3b1d759323e81c318b15add123e8e5cc21c935a42ce243",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "19": {
+   "sha256": "686d4d0f8cd2a3473f28b253eb4e95435b48d288d0a8487c5d5c381e4a1694b5",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "20": {
+   "sha256": "f18b5a06b1a655c2259a15214e77ee18d26e9b64492efa626bedbaed4a507d25",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "21": {
+   "sha256": "a6c312090a0523564890e307e07eb6335ae1ce16b72cddac55458f936ef397d8",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "22": {
+   "sha256": "a5d75c98a9a73e42b1b1055ce6807cdd548a05bebf425ebeb5b07c4bd1b94b6f",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "23": {
+   "sha256": "727c316e19d2f681b5559368508c8c7540789e7bdd08ac7bb89b195191efc8dc",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "24": {
+   "sha256": "2a2abdaa656aae774cf56bfe6160f6ad8879e906ad873f544f5574daf82575c2",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "25": {
+   "sha256": "0362e5458e93bd34346ae5548bf897eb94419efdfc3b8efb219a31d24f9d0adc",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "26": {
+   "sha256": "cca7ee8ee7366c6ee846eba852b5ba2d869542c36100bcd7fad212b2bebfef1b",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "27": {
+   "sha256": "e1fcfeff20cf6c8f7d83b343980762cc7596da6491ca41f665c0223e5ed344a9",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "28": {
+   "sha256": "e15e9e57b4530dd948dfd0e77ad4367aa50b68f25a9c612dbcebb5962035cec4",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "29": {
+   "sha256": "e23919aaa51172bd17f0209a79643415263d26af46706c181cd96d164f6884e6",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "30": {
+   "sha256": "dc8403da341365f4fe695a5aba27fa2862abbad22442c5551f116d5a5b53f387",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "33": {
+   "sha256": "c96ae6eb7f5046db9c3af82339997f8f3a9a480f2c5b2a20a8c88a378127a9ff",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "34": {
+   "sha256": "4885e15fa9fe0230b3915e928ed34a75d0973529bd1ce2bd4f43324a0762c65f",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "35": {
+   "sha256": "7cede022c86d598037f3cc54c5edeb50e7f12e52a154dfa05582d5eae98d0737",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "36": {
+   "sha256": "829437f66529a33aff4dbfad613257980616787d4422b7165e34e1111f2e9792",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "37": {
+   "sha256": "6be0b230a8995e3cded43e6ee59ee62a99e074bcf7ca3ad876c7fee17e7920c0",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "38": {
+   "sha256": "f37a851e6325f733789a8efa39fa4ee4471be1ced64c31b64db59f94238018c0",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "39": {
+   "sha256": "474db9adf4218b7082d1e63c1a19294f5fce4c8e10d037ca213533d609742676",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "40": {
+   "sha256": "65af87d670cb3fd0289e9cd1197e24d4fd228458408b98375b5ea6ffe522736b",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "43": {
+   "sha256": "9cbc97607f36fd692b754de7db7166ea74a1605b453e575fdee9109a87549928",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "44": {
+   "sha256": "0bf414353e22a981f602c372a9d486cf400b9f021a7066f0cc7a4097a156fa33",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "45": {
+   "sha256": "183edd8c53ad4dc3a265a42ac2a6b7b502fb6730807bd1b2a50a26f008855252",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "46": {
+   "sha256": "ccb8bf97d70cb144b6a6b6c17b0019e5a20b17246bce5eb7675e878eb967989a",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "47": {
+   "sha256": "512a04edf3c5fb14b3f2b728af712783e532a13e3db08005bdd699982d38a2e9",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "48": {
+   "sha256": "ad9a97899654bd5e73c21c1db22be9cae031f28df3046ddae12fa080b2a22c01",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "49": {
+   "sha256": "c3012d30be62f19a92ec35faf18b569be0ce354cfe549b45e24a530da0d6660c",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "50": {
+   "sha256": "7ab02f351a730dc64294b1235d2f782d75cd6776df0a31f0015a31c83025e02f",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "53": {
+   "sha256": "53f7cd432075fb2d328b48a1869e102bacf68f5aede1192ec0fd9876e804bfa2",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "54": {
+   "sha256": "fc839ff408847a98709b6616061857a0d2561eb2979e7f830e02afc814a5f73b",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "55": {
+   "sha256": "cfe6066889ed3b7dfd5f8979f22694afb19c1876a72ca752080d036805709fe1",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "56": {
+   "sha256": "e52e021e02a5c1300ac79deaa69b8c97292e8b65397fa0ca3ef1f91a5a63ac83",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "57": {
+   "sha256": "009659eed58e67e9dcf2d56d380536ef6d716bef5ea21139e32c5a0d7a573e2d",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "58": {
+   "sha256": "fcc7ef1e3d58ee459cdfe64f1334d0bfa82158d80a8d1a4f6ad36e3360afd2e1",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "59": {
+   "sha256": "754f72992ea7d53a01bb9c453e675833d8ee59118503b7c4148e536f82e3a62d",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "60": {
+   "sha256": "ffc4f95fe4a9944d859a5faf2c60d534a1da2714d73107fdb108388297af0d17",
+   "reason": "vap+416 (user rate mask) nonzero: its only store, in ieee80211_set_user_sup_rate, never runs (no referrer) and vaps are zero-allocated; PROOF-a1222-vap416 (for review; heap points-to caveat)"
+  },
+  "61": {
+   "sha256": "f4b1ba839386b883f1f6f556cde398a85290fa553dc18848a86ac097ba739a0a",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "62": {
+   "sha256": "f96888d5c0f7b7067b0187975fda966d55fa25d42392deda4c18bbff1aaa5624",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "63": {
+   "sha256": "e4e27fd2f32c8fe2332290c9518d233d9dde23b08229f15cf90d566134cd5528",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "64": {
+   "sha256": "66fd8296c8bb5f37a0c30b9c9de03058670d356ea1a4c421737670553706c181",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "65": {
+   "sha256": "7f7fde5ddd3f37c214c769b454264526d543d1eafa56dd61ae766dc7bde892a3",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "66": {
+   "sha256": "4d221d6d92063c89be43216986aa59e002d63d9a0c6afb9a0b166a3d2ed272b2",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "67": {
+   "sha256": "99ae4ac298caa992448b65c3301be842a92b9eaa242e30ef2ef1e71797c78f70",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "68": {
+   "sha256": "739aa6704b8b0976dcbf2674a8c5b96b9b375811e324624ebb9849f2fa39b3ed",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "69": {
+   "sha256": "4593a76e503035ff4366c110ad4149be6a395ceb9640606f773aa736cb16845d",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "70": {
+   "sha256": "9b74303c89b186ae33621308e40c19c1659b36df6111080dfb0777c952f01801",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "71": {
+   "sha256": "bb699d3a43945a7861d5b09290baa6d44509fa17e5b4d937c0058acc92c80067",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "72": {
+   "sha256": "0cfb9d06bc9131eb5887bff517d235a410b69ab0e3a5d72753290bb0884bb26d",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "73": {
+   "sha256": "db478e493eafc4ac4818f6e4a97c6f42c847e45208f63c70fb13dc04358a22c9",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "74": {
+   "sha256": "ec4f480130cff6b1397d2af29eb65e2b0d8e0f09368967e9cd37a49cbd941689",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "75": {
+   "sha256": "1ebd21d0d640ac96d0d97aafe6fcff42f0e1f965f426ea5eaa661c05927c6f50",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "76": {
+   "sha256": "6779a092444f428453d0091818e6da03a8f5c00d10197e486fa742e816787d6a",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "77": {
+   "sha256": "f93e4d44aeb5684bbcaf37c7c6633d310337bf80fc5f21ec1b84c2ceed7c8567",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "78": {
+   "sha256": "f8061dad74c4a7beda478f944c547c9c75b55bae336b7a50104e09fa9996b957",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "79": {
+   "sha256": "c343484745335154ce4a3899cccb78c12d2fc577126b8dbede2a5313f21b3d5b",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "80": {
+   "sha256": "87144d1d33144d2aabd34e44b5bc29759f48a3fa26b9dc92c733fb2e1fd78adc",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "81": {
+   "sha256": "aff7bb256e1f3feb81809484eccdf84a093870325e8c23b9244fe61744d014fe",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "82": {
+   "sha256": "7a5fee17e281f77ab607ecee088f5bc62a0a8f3211cf1c69ce46c45de95bd590",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "83": {
+   "sha256": "5646c4ad6bf0a48a668811f4464ad5b46e10a6a76e3bcad9a65f149597e545a8",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "84": {
+   "sha256": "60900f06a8605a2fabfae68e0e88c31f582febb69bb5fedaf9341e03f0df1d24",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "85": {
+   "sha256": "aae333b70cc32d1f61897d18b09300123bd145b18ec53b7a7844693fa97aba23",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "86": {
+   "sha256": "b373438123fe1d4fca92f91da9d54c6bcc8ab4a848844f34c0ed49a7316240c1",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "87": {
+   "sha256": "aac5ffa2096f1f2affed58e67928d0578179ed7ea50473a8ca0345f6d8d5eae3",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "88": {
+   "sha256": "4cb7f5c4e248b30163e394f96d186ebcc6327e5cb3e6c38c1ea5fed888aba87a",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "89": {
+   "sha256": "606a8b3403cc31a0606e9cd960ba8b74bd60040f21397ac8ae6fea1389d76c59",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "90": {
+   "sha256": "1cdbfc49bbb3962af9830c61a81827136024e6b4004dcc4e9f4fa035bebdbcb5",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "91": {
+   "sha256": "c85f86a8f076bba8037e8053b6b79622c3db889030dc705ec029c98449119b1c",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "92": {
+   "sha256": "b85e0a4674a06eba5b2e6849654c3079491784ca63a21eab55a5dd13b8eac085",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "93": {
+   "sha256": "cf8e8d8c4eadc2434ebe2557099da4cd34bc33e0b189fd12d8a5687d762bf130",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "94": {
+   "sha256": "85ba71692c5df5e203ceecde67ac1a0959f530360dfb10f486d230fa3fa32917",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "95": {
+   "sha256": "b41112b075ec2ac3cf04c5457e7ad5bd4d4ed5e36ed4a6dc4f7f21be3378bb07",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "96": {
+   "sha256": "ab712037af3b0f76d5bd20b6c36ff1222008fe5d756d1506d20999f9322d98f2",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "97": {
+   "sha256": "fd7726b2c527c37d8ee7203708151334868d45cd1962239b11efe0ff0f075dc1",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "98": {
+   "sha256": "cfb1b42260b2b3004fd672e957a0990dd63f094c96037a0d4d4906ad86a9f782",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "99": {
+   "sha256": "84debd24b5be2b8237d42712aef8b1dc1c170bc6741fe5ab7a79a96ca6098384",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "100": {
+   "sha256": "8a8ae3a0eab5888c1bb88d8407f64e8f1a6d19c35d451ce10a6f958f7e12c3ed",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "101": {
+   "sha256": "d2271695069082f72579dc9d55bc0388e4d34c12e0088ab6d7f3bd73c7f50c85",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "102": {
+   "sha256": "ced6b9b24f9bd5e0f24baa42cb1ae09cd437d6b0bbae82e03b56b844db631e45",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "103": {
+   "sha256": "8b20face0fba153b9b6f2f5d003ba9f129f496e45740a8809994926f0c40b92a",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "104": {
+   "sha256": "733c6df19a74ed7a09e7c7552d93c5faceab17921f275a114886a4554227869e",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "105": {
+   "sha256": "9a2e889c746c0288cc9bfe064ecd9664897ebe4610e197b7bc2e6c14a02a8aee",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "106": {
+   "sha256": "f7a36e922f0092ace616b126c2d6660f94f0820fe4c762183295715dd04861a2",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "107": {
+   "sha256": "e50a0c3f94fc142b4ece23be816458a3cc53887577452ddae9cb6ecd55b8ee8d",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "108": {
+   "sha256": "6bd640f71e5e3f1e69d07634a38d6cd17bc6aa09a8bb78ab79687d8a3b86e5b0",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "109": {
+   "sha256": "2d368657634f739ed267d00ac437e1ae7d8a7d9db6c05b542c9c391cd96b6c1a",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "110": {
+   "sha256": "8d6cf68cf747d93866a9a3d6444fa4edc7e1334002390396765c7a1d536660d0",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "111": {
+   "sha256": "0e9f9b5cbe446382512a420a66176aa700cc9abf27a13b8db97b1b3f21aa06a0",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "112": {
+   "sha256": "b8419ea0f42786de718a92423dfc275c8abafa514d9f2389e3c7d47f3691d654",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "113": {
+   "sha256": "b87ff7e4775b85f83b59364f9f5f19d63abd2e3100a7412c4598d0d90d8767e3",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "114": {
+   "sha256": "8c3eea17039c26170e3356f9c57eb6a8d26bb20fb13883ab9cc14439f10048bd",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "115": {
+   "sha256": "3e0aa969da39eb2f7971b0e13b78331ec8b8706fdafa670c1f0ff6c8696ba262",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "116": {
+   "sha256": "10f01e004fd30e0165be2529b4bebe7894cae488aeccd84a72dd86a6ca0dbaac",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "117": {
+   "sha256": "d86b781ede00bb68a8918c69c1dd25ddd30cdf04223b00df3e0b7e8b197ff142",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "118": {
+   "sha256": "0cb2fc0cd82dd1ce2ce5c5ac940f8424623042b40c019f38ed1559a6aff26182",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "119": {
+   "sha256": "9fa60fc650bea856776812e422aeeb27cf1da9ac9f6c7323bb69e5465a121143",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  },
+  "120": {
+   "sha256": "a09d8ae7d948c5ad8ff7639f2817ea545c09c464517cf29617866b9828de4929",
+   "reason": "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+  }
+ },
+ "ieee80211_recv_action": {
+  "4": {
+   "sha256": "948aba2c4b75e00efae2b11ce08cc3c761451a159b86f83211e2e45cf3e51785",
+   "reason": "a handler table slot is NULL: the five action tables are static, initialised to recv_inval, and written only by ieee80211_recv_action_register, whose 11 call sites all pass a defined function address; PROOF-a1222-action-tables (for review)"
+  }
+ },
+ "wifi_mode_set": {
+  "1": {
+   "sha256": "153ab7eddaf781d2b56ad6a408e774b47b608dd1d11cc3f72f61ce0098dbfd17",
+   "reason": "net80211_funcs SoftAP slot +192/+196 NULL: net80211_funcs_init always calls net80211_softap_funcs_init, which fills them (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); no other store reaches +192..+208 (flash and ROM census); PROOF-a1222-softap-slots (for review)"
+  },
+  "4": {
+   "sha256": "7fbda3ab7385f26bb224866957bb7c9fab53ecbbfc3a9a29f08671ea1fbccb2e",
+   "reason": "net80211_funcs SoftAP slot +192/+196 NULL: net80211_funcs_init always calls net80211_softap_funcs_init, which fills them (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); no other store reaches +192..+208 (flash and ROM census); PROOF-a1222-softap-slots (for review)"
+  },
+  "6": {
+   "sha256": "d506ceb9beebfd3d56f8161e11271d02ed9a7c652972d86b491e55d39152c6fd",
+   "reason": "net80211_funcs SoftAP slot +192/+196 NULL: net80211_funcs_init always calls net80211_softap_funcs_init, which fills them (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); no other store reaches +192..+208 (flash and ROM census); PROOF-a1222-softap-slots (for review)"
+  }
+ },
+ "ieee80211_ioctl_process": {
+  "0": {
+   "sha256": "871efe4122ee6fbff9e3f1976b4c341917f696f92c3afa2dbeb4d215dc8bc31b",
+   "reason": "op byte > 116: ieee80211_ioctl, the only source of messages (PROOF-ioctl-null-msg census), rejects op > 116 at +0x16 before any post or direct call; PROOF-a1222-ioctl-prepost (for review)"
+  },
+  "1": {
+   "sha256": "64401e7b940c3d9a2582019a835cc48a472d16c59398fae5dc8b0c29b7c5edf4",
+   "reason": "handler pointer (msg+4) NULL: not shown in domain; needs a census of the msg+4 stores at the 123 ieee80211_ioctl call sites (fail-closed label; analysis debt)"
+  },
+  "4": {
+   "sha256": "7753b37ab4e9001a79fe8d9468a9fc2528aa19fdef38c30131e589023cffbd57",
+   "reason": "flags & 3 == 3 with a NULL semaphore: ieee80211_ioctl stores the osi+68 semaphore at msg+16 when flags & 3 == 3 and frees the message without posting when it is NULL (+0x72..+0x94); PROOF-a1222-ioctl-prepost (for review)"
+  }
+ },
+ "esp_wifi_mesh_tx": {
+  "1": {
+   "sha256": "918b30dc1761af8eebc9fdfb19474f0fb0acbca7e94439203e3eef67e41cbe3d",
+   "reason": "ieee80211_output_do result outside its return set {0, 257, 258, 0x300f, 0x3002, 0x3004, 0x3006, 0x3007, 0x3015, 0x3016} (flash body and the ROM body retail binds); PROOF-a1222-output-do (for review)"
+  },
+  "3": {
+   "sha256": "8f67c6f13fb942ecb0c89e421de4ab867877f88b2f28a2031b3ef3cc46b3f73c",
+   "reason": "ieee80211_output_do result outside its return set {0, 257, 258, 0x300f, 0x3002, 0x3004, 0x3006, 0x3007, 0x3015, 0x3016} (flash body and the ROM body retail binds); PROOF-a1222-output-do (for review)"
+  },
+  "5": {
+   "sha256": "30e0657edef1e54a41dd468256940d4d3d94f6144be79c70e6322db4ba4e8c99",
+   "reason": "ieee80211_output_do result outside its return set {0, 257, 258, 0x300f, 0x3002, 0x3004, 0x3006, 0x3007, 0x3015, 0x3016} (flash body and the ROM body retail binds); PROOF-a1222-output-do (for review)"
+  },
+  "9": {
+   "sha256": "2b69476bbe6f442579b8dd694e6df5dd4cee8dd1345e8aa0b0981e98912dd0b3",
+   "reason": "ieee80211_output_do result outside its return set {0, 257, 258, 0x300f, 0x3002, 0x3004, 0x3006, 0x3007, 0x3015, 0x3016} (flash body and the ROM body retail binds); PROOF-a1222-output-do (for review)"
+  },
+  "12": {
+   "sha256": "348f48809e8389bd887da54b53cdd4362c50f923ac3059faf3be26d2f31c24ce",
+   "reason": "ieee80211_output_do result outside its return set {0, 257, 258, 0x300f, 0x3002, 0x3004, 0x3006, 0x3007, 0x3015, 0x3016} (flash body and the ROM body retail binds); PROOF-a1222-output-do (for review)"
+  }
+ },
+ "ieee80211_add_extcap": {
+  "3": {
+   "sha256": "f5f24a7bea4046db25f100c11b1abca75902fdba85dfab745810d5a61d6b9f9f",
+   "reason": "g_ic+572 bit 0 (STA HT20/40 coexistence) set: its only writer, wifi_ioctl_ht2040_set, is reached only through esp_private WIFI_IOCTL_SET_STA_HT2040_COEX (12-19 ruling); PROOF-a1222-extcap (for review); twin with g_ic+572 = 0 appended",
+   "twin_zero": [
+    [
+     4194908,
+     4
+    ]
+   ]
+  }
+ },
+ "cnx_sta_scan_cmd": {
+  "6": {
+   "sha256": "86caaf9ad171691fb364a1f97cd0a4886c05bc9636c1648b32ac7e9dfa4e45a4",
+   "reason": "coex status (osi+400, _coex_status_get) nonzero: 0 in the default Wi-Fi-only build (coex_status_get_wrapper returns 0 without CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE; 12-21 compiled-out-gate ruling); in-domain twin appended"
+  },
+  "7": {
+   "sha256": "2e83dbab33fbffc92131f1879b80b2f3e70602fc41801740f0eb7bb4558bc400",
+   "reason": "coex status (osi+400, _coex_status_get) nonzero: 0 in the default Wi-Fi-only build (coex_status_get_wrapper returns 0 without CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE; 12-21 compiled-out-gate ruling); in-domain twin appended"
+  },
+  "9": {
+   "sha256": "53a9743828d49968cc27cdadd7eb5e0dd1040392c69d6a7058e34b9822a13258",
+   "reason": "coex status (osi+400, _coex_status_get) nonzero: 0 in the default Wi-Fi-only build (coex_status_get_wrapper returns 0 without CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE; 12-21 compiled-out-gate ruling); in-domain twin appended"
+  },
+  "10": {
+   "sha256": "e2631187b80e51ddb06d16c07a2ebf0fe616f395912f5bf39606fc02f2b0298e",
+   "reason": "coex status (osi+400, _coex_status_get) nonzero: 0 in the default Wi-Fi-only build (coex_status_get_wrapper returns 0 without CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE; 12-21 compiled-out-gate ruling); in-domain twin appended"
+  },
+  "12": {
+   "sha256": "6f919eb946ef5dde51811d182c8e327ee3c93c69731397e88c7ba5aeca76ae11",
+   "reason": "coex status nonzero (default Wi-Fi-only build: 0) and scan_bitmap_to_channel_list stubbed to 1 (it returns only 0 or -1); in-domain twin appended"
+  },
+  "13": {
+   "sha256": "d0745b3e95d54dcd4a27da8d79e5b4b08ad3b0efbe901f4ac4d6ed3d53331629",
+   "reason": "coex status (osi+400, _coex_status_get) nonzero: 0 in the default Wi-Fi-only build (coex_status_get_wrapper returns 0 without CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE; 12-21 compiled-out-gate ruling); in-domain twin appended"
+  },
+  "14": {
+   "sha256": "64107008498f4afd53eb0b52716f1b05d6afe9bb145d4cb6c3b2ad105e1a5e93",
+   "reason": "coex status (osi+400, _coex_status_get) nonzero: 0 in the default Wi-Fi-only build (coex_status_get_wrapper returns 0 without CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE; 12-21 compiled-out-gate ruling); in-domain twin appended"
+  }
+ },
+ "cnx_auth_done": {
+  "9": {
+   "sha256": "7637f18372396d01f618106137bab6eaa86d9f39b99ef75d804ed85d12bf65ea",
+   "reason": "coex status (osi+400, _coex_status_get) nonzero: 0 in the default Wi-Fi-only build (12-21 compiled-out-gate ruling); twin with the coex result 0 appended",
+   "twin_zero": [
+    [
+     4196932,
+     4
+    ]
+   ]
+  }
+ },
+ "wifi_softap_set_config": {
+  "0": {
+   "sha256": "e67ab4e3f5e390a0ed832ec9fe93efe1953e47c7fbccce09d5b4e39db51972a7",
+   "reason": "NULL message config: the only caller, wifi_set_config_process via net80211_funcs+208, passes msg+20 of a message it dereferenced at entry; PROOF-a1222-softap-config (for review)"
+  },
+  "5": {
+   "sha256": "f1cf0f6d015e94c624ed586aa6e5b32390cdf1e20c37aa929f386a47a32053a6",
+   "reason": "wpa_funcs+80 NULL: esp_supplicant_init sets it (wpa3_hostap_handle_auth) under CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT, default y; PROOF-a1222-softap-config (for review)"
+  },
+  "11": {
+   "sha256": "b84dd2a4e87b734ce2b4cc9a31713da404443787c8348932d0d92e6a895e9a4b",
+   "reason": "hexstr2bin stubbed to -1 on a valid 64-digit hex password (the real function returns 0); in-domain twin with a non-hex password appended"
+  },
+  "18": {
+   "sha256": "578a52ebe86cfae4c16962cedff31f27d1013adf51431d02b27b99d024d27db6",
+   "reason": "chm_get_band_from_chan stubbed to 2; the real function is 'li a0,1; ret' (wl_chm.o, not ROM-bound); PROOF-a1222-softap-config (for review)"
+  },
+  "22": {
+   "sha256": "ade2d83b271f8224f3f9f1ddf1a964910d167321de7fa2e0024e198746da743e",
+   "reason": "wpa_crypto_funcs.pbkdf2_sha1 NULL: the domain pins ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (12-18); PROOF-a1222-softap-config (for review)"
+  },
+  "33": {
+   "sha256": "72e199350f5cd3e4f699691d82a388ce5fc5e8474f8e441c77fe00a96dc05245",
+   "reason": "net80211_funcs SoftAP slot +200/+204 NULL: net80211_softap_funcs_init fills them together with this body's own slot +208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); PROOF-a1222-softap-slots (for review)"
+  },
+  "34": {
+   "sha256": "66997cc16788ceacbc98dd27d9db15479cda0e27e58b4a2aafc83bfa339c1db0",
+   "reason": "net80211_funcs SoftAP slot +200/+204 NULL: net80211_softap_funcs_init fills them together with this body's own slot +208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); PROOF-a1222-softap-slots (for review)"
+  },
+  "41": {
+   "sha256": "214e8670d8435287378ef9ef7fd73050165202086af8a5c9488f09fe33763271",
+   "reason": "wpa_crypto_funcs.pbkdf2_sha1 NULL: the domain pins ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (12-18); PROOF-a1222-softap-config (for review)"
+  },
+  "44": {
+   "sha256": "2e004ebe9eb3556cb075ee8e40363ff46a194558d3171303e45868055ee83054",
+   "reason": "net80211_funcs SoftAP slot +200/+204 NULL: net80211_softap_funcs_init fills them together with this body's own slot +208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); PROOF-a1222-softap-slots (for review)"
+  },
+  "104": {
+   "sha256": "be503340f43c46ccf2f87cab8ed4570ec3d779901623147394d63ebe137acbd5",
+   "reason": "wpa_funcs+80 NULL: esp_supplicant_init sets it (wpa3_hostap_handle_auth) under CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT, default y; PROOF-a1222-softap-config (for review)"
+  },
+  "138": {
+   "sha256": "2bd55b76a3076442aee4a07a63d7181a632d353835b43fd9fa59b1a42a630fdd",
+   "reason": "wpa_crypto_funcs.pbkdf2_sha1 NULL: the domain pins ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (12-18); PROOF-a1222-softap-config (for review)"
   }
  }
 }
