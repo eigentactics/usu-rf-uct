@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "cf09ebdf8058b00fdb6af6798651bc7c7fa2bd7a13ac17e4aeeec90d649a89fa",
+  "retail": "e5a3dfbf78623b8f220bb69b25f24a30d3ddcd2bcce3d6ebb0c606011a03e0ea",
+  "peer": "164f6320377b37b7ba3f8a401b14dfc79b610b806e603bfb36c5ffc22a02c009"
+ },
+ "elf_sha256": "a827b1ab7d704dbc066ee948f9118091bffd52b1d62df6cbd50af0507520e57c",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z5 (queue item 5: the board's own SoftAP with our own stations: the peer C3 relaying to the rig card, the rig card in power save with a downlink burst, SAE joins, LR on both ends); peer: targets/esp32c3/wifi-peer with C3_PEER_STA_RELAY (retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
