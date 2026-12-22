@@ -877,6 +877,21 @@ def _cases_unlabelled(name, arena, nvs, ic, case, mesh_base_only=False, base_onl
                 "wave47": _w47_stub_domain, "wave48": _w48_stub_domain}[TARGETS[name][3]](name, arena)
         yield from map(stub, _cases_with_fuzz(name, arena, nvs, ic, case, mesh_base_only, base_only))
         yield from stub.twins
+        if TARGETS[name][3] in ("wave43", "wave44"):
+            # libphy in-domain cases (audit A-1222): explicit arguments and stub results that real
+            # callers and callees produce, on the first base case (phy_stub_returns.DOMAIN_CASES).
+            import importlib
+            import phy_stub_returns as phy
+            rows = phy.DOMAIN_CASES.get(name, ())
+            if rows:
+                module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+                _, first = next(iter(_cases_with_fuzz(name, arena, nvs, ic, case, base_only=True)))
+                for row_args, results in rows:
+                    mem = bytearray(first)
+                    for cb, value in results.items():
+                        off = module.RET_MAP[cb] - arena
+                        mem[off:off + 4] = (value & 0xFFFFFFFF).to_bytes(4, "little")
+                    yield tuple(a & 0xFFFFFFFF for a in row_args), bytes(mem)
         return
     yield from _cases_with_fuzz(name, arena, nvs, ic, case, mesh_base_only, base_only)
 
@@ -962,36 +977,70 @@ def _phy_stub_domain(name, arena):
     (phy_stub_callers.json) with a result outside phy_stub_returns.STUB_RETURNS is labelled beyond
     domain, naming the stub and the value, and gets an in-domain twin (an impossible non-zero result
     becomes the smallest real non-zero result, an impossible zero the smallest real result). Bodies
-    whose stubs use sequence models (SEQUENCE_MODEL_BODIES) are not checked."""
+    whose stubs use sequence models (SEQUENCE_MODEL_BODIES) are not checked.
+
+    Audit A-1222 (2026-12-22): callees whose result set is a bounded range (phy_stub_returns
+    result_ranges: STUB_RANGES generated from the retail markers, HAND_RANGES proven by hand) are
+    checked the same way, the twin taking the nearest in-range value; and a body with an argument
+    domain (phy_stub_returns.ARG_DOMAIN: every in-domain caller passes a bounded value) has a case
+    whose argument lies outside it labelled, the twin taking the nearest in-domain argument."""
     import importlib
     import json
     from pathlib import Path
     import domain_label
+    import phy_hooks
     import phy_stub_returns as phy
     module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
     called = json.loads((Path(__file__).resolve().parent / "phy_stub_callers.json").read_text()).get(name, [])
-    checks = [] if name in phy.SEQUENCE_MODEL_BODIES else \
+    seq = name in phy.SEQUENCE_MODEL_BODIES
+    checks = [] if seq else \
         [(cb, module.RET_MAP[cb] - arena) for cb in called if cb in phy.STUB_RETURNS and cb in module.RET_MAP]
+    ranged = [] if seq else \
+        [(cb, module.RET_MAP[cb] - arena, phy.result_ranges(cb)) for cb in called
+         if cb not in phy.STUB_RETURNS and phy.result_ranges(cb) and cb in module.RET_MAP
+         and (name, cb) not in phy.RANGE_UNSCREENED]
+    argdom = phy.ARG_DOMAIN.get(name, {})
     twins = []
 
     def label(item):
         args, memory = item
-        if not checks or domain_label.reason_of(memory):
+        if not (checks or ranged or argdom) or domain_label.reason_of(memory):
             return item
-        bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
+        # The words the stub really hands back: its RET_MAP slot, or a phy_hooks RET/RUNS sequence.
+        hook = phy_hooks.HOOK_OFFSET   # memory is the arena from its base
+        bad = [(cb, off, v) for cb, slot in checks
+               for off, v in (phy.delivered(memory, hook, module.CALLBACKS, cb, slot) or ())]
         bad = [b for b in bad if b[2] not in phy.STUB_RETURNS[b[0]]]
-        if not bad:
+        bad_r = [(cb, off, v, rg) for cb, slot, rg in ranged
+                 for off, v in (phy.delivered(memory, hook, module.CALLBACKS, cb, slot) or ())]
+        bad_r = [b for b in bad_r if not phy.in_ranges(b[2], b[3])]
+        bad_a = [(i, args[i], rg) for i, rg in sorted(argdom.items())
+                 if i < len(args) and not phy.in_ranges(args[i], rg)]
+        if not (bad or bad_r or bad_a):
             return item
         mem = bytearray(memory)
         for cb, off, v in bad:
             real = phy.STUB_RETURNS[cb]
             nonzero = [r for r in real if r]
             mem[off:off + 4] = (min(nonzero) if v and nonzero else min(real)).to_bytes(4, "little")
+        for cb, off, v, rg in bad_r:
+            mem[off:off + 4] = phy.twin_value(v, rg).to_bytes(4, "little")
+        twin_args = list(args)
+        for i, v, rg in bad_a:
+            twin_args[i] = phy.nearest(v, rg)
         twin = CaseMemory(bytes(mem))
         twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
-        twins.append((args, twin))
-        cb, _, v = bad[0]
-        return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+        twins.append((type(args)(twin_args) if isinstance(args, tuple) else twin_args, twin))
+        if bad:
+            cb, _, v = bad[0]
+            why = f"{cb} result {v:#x} is not one the callee returns"
+        elif bad_r:
+            cb, _, v, rg = bad_r[0]
+            why = f"{cb} result {phy.signed32(v)} is outside the callee's range {list(rg)}"
+        else:
+            i, v, rg = bad_a[0]
+            why = f"argument a{i} = {phy.signed32(v)} is outside what in-domain callers pass {list(rg)}"
+        return args, domain_label.label(memory, why)
     label.twins = twins
     return label
 

@@ -2432,7 +2432,7 @@
 {"file":"phy_cases/register_chipv7_phy.json","function":"register_chipv7_phy","generator":"case_search.py","seed":2},
 {"file":"phy_cases/rom1_wifi_get_tx_gain.json","function":"rom1_wifi_get_tx_gain","generator":"case_search.py","seed":2},
 {"file":"phy_cases/set_rx_gain_cal_dc.json","function":"set_rx_gain_cal_dc","generator":"case_search.py","seed":2},
-{"file":"phy_cases/set_rx_sense.json","function":"set_rx_sense","generator":"case_search.py","seed":2},
+{"file":"phy_cases/set_rx_sense.json","function":"set_rx_sense","generator":"case_search.py","seed":2,"args":["--iters","5144","--seconds","7200","--require-iteration-bound"]},
 {"file":"phy_cases/tsens_dac_cal1.json","function":"tsens_dac_cal1","generator":"case_search.py","seed":2},
 {"file":"pp_cases/pm_handle_tbtt_interval.json","function":"pm_handle_tbtt_interval","generator":"case_search.py","seed":2,"args":["--iters","6","--seconds","7200","--require-iteration-bound"]},
 {"file":"pp_cases/ppTxFragmentProc.json","function":"ppTxFragmentProc","generator":"case_search.py","seed":2,"args":["--iters","2668","--seconds","7200","--require-iteration-bound"]},
