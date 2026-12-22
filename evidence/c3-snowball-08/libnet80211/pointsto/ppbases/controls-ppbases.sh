@@ -59,7 +59,9 @@ python3 "$PT" --count-loops "$D/c_pp.o" >/dev/null 2>&1 && { echo "FAIL guard: -
 if [ "${MUTANTS:-0}" = 1 ] && [ -z "${INNER:-}" ]; then
   set +o pipefail
   echo "== mutant 1: the old load_rom addend (k - imm); expect FAIL addend lines"
-  sed "s/'%s%+#x' % (nm, k) if k else nm))/'%s%+#x' % (nm, k - int(mm[1])) if k - int(mm[1]) else nm))/" ../ptsto.py > "$D/m1.py"
+  # only the load/store line (pt-recheck: the addi line below it has the same text and was always NAME+k)
+  sed "/if mn in STORES else 'R_RISCV_LO12_I', '%s%+#x' % (nm, k) if k else nm))/s/'%s%+#x' % (nm, k) if k else nm))/'%s%+#x' % (nm, k - int(mm[1])) if k - int(mm[1]) else nm))/" ../ptsto.py > "$D/m1.py"
+  [ "$(diff ../ptsto.py "$D/m1.py" | grep -c '^>')" = 1 ] || echo "MUTANT 1 CHANGES OTHER LINES"
   cp ../channels.py "$D/"; PT="$D/m1.py" INNER=1 bash "$SELF" | grep -E '^FAIL' || echo "MUTANT 1 NOT CAUGHT"
   echo "== mutant 2: count_loop accepts every loop; expect FAIL cl-on lines"
   sed "s/        ok = ok and incs == 1/        ok = True/" ../ptsto.py > "$D/m2.py"

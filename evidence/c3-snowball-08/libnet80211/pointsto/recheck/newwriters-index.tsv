@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+## known-offset writes in index-new, not in index-mut: 40 ROM, 0 flash; held rows withheld (count only): 0 ROM, 0 flash
+G	ROM	coex_schm_interval_set	0x40045f1e	coexist_scheme.o:.data.coex_schm_env	12	4
+G	ROM	lmacRequestTxopQueue	0x4003c866	lmac.o:.data.g_txop_queue_status	0	1
+G	ROM	lmacRequestTxopQueue	0x4003c866	lmac.o:.data.g_txop_queue_status	1	1
+G	ROM	lmacRequestTxopQueue	0x4003c866	lmac.o:.data.g_txop_queue_status	2	1
+G	ROM	pm_local_tsf_process	0x4003e3d2	pm.o:.bss.g_pm	18	1
+G	ROM	pm_local_tsf_process	0x4003e3d6	pm.o:.bss.g_pm	104	4
+G	ROM	pm_local_tsf_process	0x4003e3d8	pm.o:.bss.g_pm	108	4
+G	ROM	pm_local_tsf_process	0x4003e3e8	pm.o:.bss.g_pm	104	4
+G	ROM	pm_local_tsf_process	0x4003e3ea	pm.o:.bss.g_pm	108	4
+G	ROM	ppDequeueRxq_Locked	0x400414b8	pp.o:.data.TxRxCxt	844	4
+G	ROM	ppDequeueRxq_Locked	0x400414c8	pp.o:.data.TxRxCxt	848	4
+G	ROM	ppDequeueTxDone_Locked	0x400415f6	pp.o:.data.TxRxCxt	836	4
+G	ROM	ppDequeueTxDone_Locked	0x40041606	pp.o:.data.TxRxCxt	840	4
+G	ROM	ppDisableQueue	0x40041840	pp.o:.data.TxRxCxt	12	4
+G	ROM	ppDisableQueue	0x40041840	pp.o:.data.TxRxCxt	16	4
+G	ROM	ppDisableQueue	0x40041840	pp.o:.data.TxRxCxt	20	4
+G	ROM	ppDisableQueue	0x4004184e	pp.o:.data.TxRxCxt	0	4
+G	ROM	ppEnqueueRxq	0x400414a2	pp.o:.data.TxRxCxt	848	4
+G	ROM	ppEnqueueTxDone	0x4003c9c6	pp.o:.data.TxRxCxt	840	4
+G	ROM	ppEnqueueTxDone	0x4003c9d2	pp.o:.data.TxRxCxt	31	1
+G	ROM	ppSearchTxQueue	0x4003f864	pp.o:.data.TxRxCxt	0	4
+G	ROM	ppSearchTxQueue	0x4003f958	pp.o:.data.TxRxCxt	0	4
+G	ROM	ppTask	0x40040872	pp_task_hdl	0	4
+G	ROM	wDev_DiscardFrame	0x4004302c	wdev.o:.data.wDevCtrl	0	4
+G	ROM	wDev_DiscardFrame	0x40043030	pm.o:.bss.g_pm	8	4
+G	ROM	wdev_mac_special_reg_store	0x4004320a	wdev.o:.bss.wDevMacSleep	16	4
+G	ROM	wdev_mac_special_reg_store	0x4004321a	wdev.o:.bss.wDevMacSleep	20	4
+G	ROM	wdev_mac_special_reg_store	0x4004321a	wdev.o:.bss.wDevMacSleep	24	4
+G	ROM	wdev_mac_special_reg_store	0x4004321a	wdev.o:.bss.wDevMacSleep	28	4
+G	ROM	wdev_mac_special_reg_store	0x4004321a	wdev.o:.bss.wDevMacSleep	32	4
+G	ROM	wdev_mac_special_reg_store	0x4004321e	wdev.o:.bss.wDevMacSleep	52	4
+G	ROM	wdev_mac_special_reg_store	0x4004321e	wdev.o:.bss.wDevMacSleep	56	4
+G	ROM	wdev_mac_special_reg_store	0x4004321e	wdev.o:.bss.wDevMacSleep	60	4
+G	ROM	wdev_mac_special_reg_store	0x4004321e	wdev.o:.bss.wDevMacSleep	64	4
+G	ROM	wdev_mac_special_reg_store	0x40043222	wdev.o:.bss.wDevMacSleep	84	4
+G	ROM	wdev_mac_special_reg_store	0x40043222	wdev.o:.bss.wDevMacSleep	88	4
+G	ROM	wdev_mac_special_reg_store	0x40043222	wdev.o:.bss.wDevMacSleep	92	4
+G	ROM	wdev_mac_special_reg_store	0x40043222	wdev.o:.bss.wDevMacSleep	96	4
+G	ROM	wifi_rf_phy_disable	0x4004584a	ieee80211.o:.bss.g_ic	582	1
+T	ROM	ppEnqueueRxq	0x40041494	ebd	40	4
+## known-offset writes in index-mut, not in index-new: 2523 ROM, 0 flash; held rows withheld (count only): 0 ROM, 0 flash
