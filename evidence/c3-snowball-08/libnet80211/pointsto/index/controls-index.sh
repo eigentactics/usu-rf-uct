@@ -23,7 +23,10 @@ T="--gtable g_ic2:8:4:4 --gtable g_neg:8:4:4 --gtable g_byte:8:4:4 --gtable g_st
 u=$(unres)
 for f in f_guard f_wrong f_inverted f_mask3 f_mask7 f_byte f_loop f_loop5 f_swap; do has base "$u" $f; done
 u=$(unres --index $T)
-for f in f_guard f_mask3 f_loop f_byte f_swap; do lacks index "$u" $f; done
+for f in f_guard f_mask3 f_loop f_swap; do lacks index "$u" $f; done
+has index-default "$u" f_byte                                     # default: A-TIDX nowhere (ruling 2026-12-21)
+u=$(unres --index $T --tidx-sites all); lacks tidx-all "$u" f_byte
+run --index $T --tidx-sites all | grep -q '^## DIAGNOSTIC --tidx-sites all' && echo "ok   tidx-all: DIAGNOSTIC line" || { echo "FAIL tidx-all: no DIAGNOSTIC line"; fail=1; }
 for f in f_wrong f_inverted f_mask7 f_loop5; do has index "$u" $f; done
 u=$(unres --index $T --tidx-sites /dev/null)
 lacks tidx-none "$u" f_guard; has tidx-none "$u" f_byte          # f_byte needs A-TIDX: refused, so unresolved
@@ -42,4 +45,13 @@ has store-index-elt "$(gw --index $T --gfield g_st:20:4)" f_store
 # resolved calls bind the node: f_k0 and f_k1 are node+0 writers
 w=$(run --index $T --field node:0:4 | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs)
 has resolved-writer "$w" f_k0; has resolved-writer "$w" f_k1
+# the same table checks under pt-channels' function-pointer model (--channels instead of --fnptr): coexistence
+cut -f1 "$D/refs.txt" > "$D/entries.txt"
+cun() { python3 ../ptsto.py --channels --entry-list "$D/entries.txt" --osi-arity "$D/osi.json" --alloc node=372:1008 --exact-ret --zero-init "$@" "$D/c_idx.o" 2>/dev/null |
+        awk -F'\t' '$1=="ESCAPE" && $2=="indirect-ext"{print $4}' | grep -o "'f_[a-z0-9_]*'" | tr -d "'" | sort -u | xargs; }
+u=$(cun)
+for f in f_guard f_wrong f_inverted f_mask3 f_mask7 f_byte f_loop f_loop5 f_swap; do has chan-base "$u" $f; done
+u=$(cun --index $T)
+for f in f_guard f_mask3 f_loop f_swap; do lacks chan-index "$u" $f; done
+for f in f_wrong f_inverted f_mask7 f_loop5 f_byte; do has chan-index "$u" $f; done
 exit $fail

@@ -1,0 +1,12 @@
+{
+ "16": ["_set_isr", 3, false],
+ "92": ["_queue_create", 2, false],
+ "100": ["_queue_send", 3, false],
+ "104": ["_queue_send_from_isr", 3, false],
+ "116": ["_queue_recv", 3, false],
+ "148": ["_task_create", 6, false],
+ "176": ["_free", 1, false],
+ "180": ["_event_post", 5, false],
+ "236": ["_timer_setfn", 3, false],
+ "372": ["_wifi_zalloc", 1, false]
+}

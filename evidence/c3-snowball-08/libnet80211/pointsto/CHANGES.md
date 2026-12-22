@@ -49,9 +49,64 @@ without it the output is unchanged (`controls/run.sh`, `node/controls/run.sh`, `
   range that starts in element 0 and that the guards bound inside the table is `bounded` (no assumption). One
   that the guards do not bound inside the object (e.g. a byte index, 0..255) stays inside the table only under
   A-TIDX (an index used to address a table lies inside it); otherwise it is clipped to the object.
-- `--tidx-sites FILE|all`: A-TIDX only at the listed `FN+0xADDR` sites (the `add` that forms the address); the
-  default is all. Every table site prints `TIDX site table bounded|applied|refused`, so a ruling or per-site proof
-  has the exact list. `--tidx-sites /dev/null` is the configuration with no A-TIDX.
+- `--tidx-sites none|FILE|all`: A-TIDX only at the listed `FN+0xADDR` sites (the `add` that forms the address).
+  The default is `none` (ruling 2026-12-21, "A-TIDX": not a bare premise). `all` is a DIAGNOSTIC mode and prints a
+  `## DIAGNOSTIC --tidx-sites all` line. A FILE lists the sites whose own proof keeps the index inside the table.
+  Every table site prints `TIDX site table bounded|applied|refused`.
+- Coexistence with claude/pt-channels (merged into this lane at 654bb3da):
+  - `--index` works with either function-pointer model, `--channels` or `--fnptr`;
+  - the element-set load also applies channels' `zero_word` (a zero, unrelocated `.data` word reads NULL) to
+    each element;
+  - `channels.py` writes a channel message into a global at an element-set offset as an unknown-offset write
+    (two lines, marked `pt-index`);
+  - `index/controls-index.sh` repeats the table checks under `--channels`.
+
+## claude/pt-channels (step 3 of the unblock plan): channels, resolved calls, entry list, contexts
+
+Coexistence with pt-types (merged at 4773341c): `--channels` and pt-types' `--fnptr` are alternative
+function-pointer models (both resolve indirect calls through function atoms, seed data words and use a
+closed entry list) and are refused together. pt-types' other options (`--exact-ret`, `--auto-alloc`,
+`--zero-init`, `--copy-exact`, `--merge-writes`, `--asub-sites`) combine with `--channels`. For pt-index:
+channels.py reads FM/GM/SMEAR through the namespace passed at construction; element-level indexing that
+keeps those maps' shape needs no change here. The largest remaining source of leaky functions under
+`--channels` is indexed tables: ieee80211_timer_do_process (a 28-entry `{u8 id; fn}` table at
+ieee80211_timer.o .LANCHOR36, stride 8, indexed by the message id) and pp_timer_do_process. A load at an
+unknown offset of a global returns every word of it plus X, so the call is unresolved and the 40
+handlers' addresses (passed on as arguments) leak. Element-level indexing that drops that X makes those
+calls resolve, and channels.py's resolution then applies unchanged.
+
+Coordination note for claude/pt-arity and claude/pt-types: everything here is opt-in (`--channels`,
+`--entry-list`, `--contexts-out`) and lives in `channels.py` and `entries.py`. `ptsto.py` gains only
+hook lines, each marked `pt-channels`: the OS-adapter branch asks `CHN.osi_call` first and skips the
+argument registers it handled (the OSI_RETAIN/OSI_NOWRITE tables and the `extern:` branch are
+untouched, so an arity/retain table can replace them); `do_call` records call edges; the two indirect
+call sites ask `CHN.resolve`; `loadfield`, `esc_add`, `setRET` and the store path have one hook each;
+`entry_ext` reads `--entry-list`. With `--channels` the OS-adapter slots `_queue_create`,
+`_wifi_create_queue`, `_queue_send*`, `_queue_recv`, `_timer_setfn`, `_task_create*`, `_set_isr` and
+`_event_post` belong to channels.py; an arity table should leave those eight to it (or keep their
+argument counts only).
+
+New options:
+- `--channels`: queue handles are atoms `('Q', site)` (`('QB', site)` for `_wifi_create_queue`'s box,
+  whose word +0 is the handle); send copies the item's words into the channel of each handle; receive
+  writes them back (with X and ESC). A timer, task or ISR callback's argument binds to the callback's
+  a0 (contexts `esp_timer`, `('task', fn)`, `isr`). Event data is copied: its words escape
+  (`event-copy`), the pointer does not. jalr/jr through function atoms call exactly those functions;
+  any other target is unresolved: its arguments escape through pt-arity's `indirect-ext` (with
+  `--channels`, "may be outside" means "did not resolve"), and function atoms among them become leaky. PARAM_IND reaches
+  only leaky address-taken functions (named by the entry list, an unfollowed relocation, or a function
+  atom that reached outside code). R_RISCV_32 data words seed GM, so initialised function-pointer
+  tables are followed. Returns of entry and escaped functions escape (`return-to-outside`).
+- `--entry-list FILE` (`entries.py`): only these names are external entries, instead of every GLOBAL
+  or WEAK function.
+- With `--channels`, a never-stored word of initialised data (.data/.sdata/.rodata/.dram*) whose
+  initial bytes are 0 and that has no relocation reads NULL instead of X (`zero_word`; the section
+  bytes are read from the object). pt-types' `--zero-init` covers .bss; this covers DRAM_ATTR pointer
+  variables such as `ptr_beacon_offset_funcs`.
+- `--contexts-out FILE`: execution contexts per function, the task-only sets and an evidence chain.
+- New output lines: `DELIVER kind site callees`, `CHANNEL site size senders receivers contents`,
+  `## FESC`, `## leaky`, `## ONLY`.
+- Controls: `controls-chan/run.sh` (including two mutants of channels.py that must fail).
 
 ## claude/pt-types (step 2 of the unblock plan): additions, all opt-in
 

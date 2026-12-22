@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # pt-index controls (index/controls-index.sh): calls through an indexed table of function pointers.
 # g_ic2 (.data, 64 bytes): +8..+23 is a table of 4 function pointers (f_k0, f_k1, f_k0, f_k1); every other word
-# is data the model reads as X. The negative controls use g_neg and f_byte uses g_byte, copies of g_ic2. A call whose target may be one of those other words is unresolved, and the node
+# is non-zero data without a relocation, which the model reads as X (also under --channels, where zero data reads NULL). The negative controls use g_neg and f_byte uses g_byte, copies of g_ic2. A call whose target may be one of those other words is unresolved, and the node
 # it passes escapes there (indirect-unresolved). f_k0/f_k1 write node+0.
         .option nopic
         .macro OSI slot
@@ -170,23 +170,23 @@ FN f_swap                       # POSITIVE (decap's .L36): base and index arrive
         .section .data.g_ic2,"aw",@progbits
         .globl g_ic2
         .type g_ic2,@object
-g_ic2:  .word 0x12345, 0
+g_ic2:  .word 0x12345, 0x12345
         .word f_k0, f_k1, f_k0, f_k1
-        .word 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        .word 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345
         .size g_ic2, .-g_ic2
         .section .data.g_neg,"aw",@progbits     # the same table, for the negative controls (their unresolved
         .globl g_neg                            # calls receive the table's address, so it escapes)
         .type g_neg,@object
-g_neg:  .word 0x12345, 0
+g_neg:  .word 0x12345, 0x12345
         .word f_k0, f_k1, f_k0, f_k1
-        .word 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        .word 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345
         .size g_neg, .-g_neg
         .section .data.g_byte,"aw",@progbits    # the same table, for f_byte
         .globl g_byte
         .type g_byte,@object
-g_byte: .word 0x12345, 0
+g_byte:  .word 0x12345, 0x12345
         .word f_k0, f_k1, f_k0, f_k1
-        .word 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        .word 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345, 0x12345
         .size g_byte, .-g_byte
         .section .bss.g_st,"aw",@nobits
         .globl g_st

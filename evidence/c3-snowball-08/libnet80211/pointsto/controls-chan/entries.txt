@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# external entry list for the controls (format: entries.py output)
+c_init
+c_post
+c_rogue
+c_other_q
+c_event
+c_unres
+c_outside
+c_retp	ret=ptr
+c_rets	ret=scalar
+c_zero
+c_nonzero

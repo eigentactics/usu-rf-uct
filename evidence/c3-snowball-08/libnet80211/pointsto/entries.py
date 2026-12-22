@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""External entry list for ptsto.py --entry-list (pt-channels, 2026-12-21).
+
+A global function of the analysed archives is an external entry (code outside the analysed set may
+call it, from any task) when its name appears as an identifier anywhere in ESP-IDF's source tree
+(*.c, *.h, *.S, *.cpp, *.ld, *.lf, *.in, *.inc, *.cmake, CMakeLists.txt, Kconfig*), or when the
+cross-reference table of a link map shows an object outside the analysed archives referencing it.
+The source-text test is deliberately loose: a name in a comment, a header declaration (public or
+esp_private), a linker fragment or any Kconfig-guarded file counts, whatever the sdkconfig, so it
+over-approximates every configuration's callers. It misses only names built by token pasting; the
+script reports every `##` paste site in esp_wifi/esp_coex/esp_rom/esp_phy for review.
+
+Names that ROM linker scripts give (ROM bodies) stay entries in ptsto.py itself (rom_names).
+
+Each name also gets the return kind its ESP-IDF header declarations give (`ret=scalar` when every
+declaration found returns void, an integer type, bool, float or an enum/integer typedef; `ret=ptr`
+when one returns a pointer or another type; `ret=unknown` with no declaration). ptsto.py --channels
+lets an outside caller's a0 escape unless the kind is scalar, and never a1 (no entry returns 64-bit
+pointers in a0/a1; 64-bit integers are scalar).
+
+  python3 entries.py IDF_PATH [--map APP.map] [--outside OTHER.a]... [--exclude NAME=REASON]... ARCHIVE.a... > entries.txt
+Output: one `name<TAB>ret=KIND` line per entry, then `# ` comment lines with the counts and paste sites."""
+import argparse, collections, os, re, subprocess, sys
+
+EXT = ('.c', '.h', '.S', '.s', '.cpp', '.hpp', '.ld', '.lf', '.in', '.inc', '.cmake')
+IDENT = re.compile(rb'[A-Za-z_][A-Za-z0-9_]*')
+SCALAR = {'void', 'int', 'unsigned', 'signed', 'char', 'short', 'long', 'bool', '_Bool', 'float', 'double', 'size_t',
+          'ssize_t', 'esp_err_t', 'BaseType_t', 'UBaseType_t', 'TickType_t'} | {'%sint%d_t' % (u, n) for u in ('', 'u') for n in (8, 16, 32, 64)}
+QUAL = {'extern', 'static', 'inline', '__inline', 'const', 'volatile', 'IRAM_ATTR', 'FORCE_INLINE_ATTR', 'ESP_EVENT_DECLARE_BASE'}
+DECL = re.compile(r'(?:^|[;{}]|\*/|\n\s*#[^\n]*\n)([^;{}()#=]*?)\b(\w+)\s*\(', re.S)
+
+def ret_kinds(text, want, kinds, enum_like):
+    text = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', text, flags=re.S)
+    for m in DECL.finditer(text):
+        name = m[2]
+        if name not in want: continue
+        pre = re.sub(r'__attribute__\s*\(\(.*?\)\)', ' ', re.sub(r'/\*.*?\*/|//[^\n]*', ' ', m[1], flags=re.S))
+        if 'return' in pre.split() or not pre.strip(): continue
+        toks = [t for t in re.findall(r'\w+|\*', pre) if t not in QUAL]
+        if not toks: continue
+        k = 'ptr' if '*' in toks else ('scalar' if toks[-1] in SCALAR or toks[-1] in enum_like else 'ptr')
+        old = kinds.get(name)
+        kinds[name] = 'ptr' if 'ptr' in (old, k) else 'scalar'
+
+
+def defined_globals(archives):
+    out = {}
+    for a in archives:
+        for l in subprocess.run(['riscv32-esp-elf-nm', '-g', '--defined-only', a], capture_output=True, text=True, check=True).stdout.splitlines():
+            q = l.split()
+            if len(q) == 3 and q[1] in 'TtWw': out.setdefault(q[2], os.path.basename(a))
+    return out
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('idf'); ap.add_argument('archives', nargs='+'); ap.add_argument('--map', action='append', default=[])
+    ap.add_argument('--outside', action='append', default=[], help='ARCHIVE.a outside the analysed set: every symbol it leaves undefined is an entry')
+    ap.add_argument('--exclude', action='append', default=[], help='NAME=REASON: not an entry, with the reviewed reason (printed)')
+    A = ap.parse_args()
+    names = defined_globals(A.archives)
+    want = set(names)
+    seen = {}; pastes = []; kinds = {}; headers = []
+    for root, dirs, files in os.walk(os.path.join(A.idf, 'components')):
+        dirs[:] = [d for d in dirs if d not in ('.git',)]
+        for fn in files:
+            if not (fn.endswith(EXT) or fn == 'CMakeLists.txt' or fn.startswith('Kconfig')): continue
+            p = os.path.join(root, fn)
+            try: b = open(p, 'rb').read()
+            except OSError: continue
+            if fn.endswith(('.h', '.hpp')): headers.append(b.decode(errors='replace'))
+            for m in IDENT.findall(b):
+                s = m.decode()
+                if s in want and s not in seen: seen[s] = os.path.relpath(p, A.idf)
+            if b'##' in b and any(k in p for k in ('/esp_wifi/', '/esp_coex/', '/esp_rom/', '/esp_phy/')):
+                for i, l in enumerate(b.split(b'\n')):
+                    if re.search(rb'\w\s*##|##\s*\w', l): pastes.append('%s:%d' % (os.path.relpath(p, A.idf), i + 1))
+    enum_like = set()
+    for h in headers:
+        enum_like.update(re.findall(r'typedef\s+enum\b[^;]*?\}\s*(\w+)\s*;', h, re.S))
+        enum_like.update(n for t, n in re.findall(r'typedef\s+((?:unsigned\s+)?\w+)\s+(\w+)\s*;', h) if t in SCALAR)
+    for h in headers: ret_kinds(h, want, kinds, enum_like)
+    arch = {os.path.basename(a) for a in A.archives}
+    cref = set()
+    for mp in A.map:
+        lines = open(mp, errors='replace').read().split('\n')
+        try: i = lines.index('Cross Reference Table')
+        except ValueError: sys.exit('no cross reference table in ' + mp)
+        cur = None; refs = []
+        def flush():
+            if cur in want and any(not any(('/' + a + '(') in r or r.startswith(a + '(') for a in arch) for r in refs[1:]): cref.add(cur)
+        for l in lines[i + 1:]:
+            if not l.strip(): continue
+            if not l[0].isspace():
+                flush(); q = l.split(None, 1); cur = q[0]; refs = [q[1].strip()] if len(q) > 1 else []
+            else: refs.append(l.strip())
+        flush()
+    for a in A.outside:
+        for l in subprocess.run(['riscv32-esp-elf-nm', '-u', a], capture_output=True, text=True, check=True).stdout.splitlines():
+            q = l.split()
+            if len(q) == 2 and q[0] == 'U' and q[1] in want: cref.add(q[1])
+    excl = dict(e.split('=', 1) for e in A.exclude)
+    for n in excl:
+        if n in cref: sys.exit('%s is referenced from outside in a link map; it cannot be excluded' % n)
+    ent = sorted((set(seen) | cref) - set(excl))
+    for n in ent: print('%s\tret=%s' % (n, kinds.get(n, 'unknown')))
+    print('# %d global functions defined in %d archives; %d named in ESP-IDF sources, %d referenced from outside in %d map(s) or %d outside archive(s); %d entries'
+          % (len(names), len(A.archives), len(seen), len(cref), len(A.map), len(A.outside), len(ent)))
+    print('# return kinds: %s' % dict(collections.Counter(kinds.get(n, 'unknown') for n in ent)))
+    for n, r in sorted(excl.items()): print('# excluded %s (named at %s): %s' % (n, seen.get(n, '-'), r))
+    for p in pastes: print('# token-paste site (review):', p)
+
+if __name__ == '__main__':
+    main()

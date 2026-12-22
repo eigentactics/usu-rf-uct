@@ -25,12 +25,15 @@ With `--index --gtable g_ic:320:4:25`:
 - the range starts at element 0 of the declared key table (`g_ic+320`, 25 words). The table's size comes from the
   `idx <= 24` guards in `ieee80211_get_key`, `ieee80211_set_key` and `clear_ic_key`. The range runs past `g_ic`
   (760 bytes), so it stays inside the table only under A-TIDX at this site.
-- the load returns only what the 25 slots hold, and `g_ic` no longer escapes at `ieee80211_crypto_decap+0x9e`.
+- under A-TIDX, the load returns only what the 25 slots hold, and `g_ic` no longer escapes at
+  `ieee80211_crypto_decap+0x9e`. By the 2026-12-21 ruling, A-TIDX is not a bare premise, so that result is
+  diagnostic only (`--tidx-sites all`). In the default configuration this site is refused (see "Results").
 
-## Assumption A-TIDX (needs a ruling, per site)
+## Assumption A-TIDX (ruling 2026-12-21: not a bare premise)
 
-A-TIDX: an index that addresses a declared table stays inside that table. `--tidx-sites FILE` applies it only at
-the listed sites, and every site prints a `TIDX site table bounded|applied|refused` line. On the C3 run, the
+A-TIDX: an index that addresses a declared table stays inside that table. By default it is applied nowhere.
+`--tidx-sites FILE` applies it only at the listed sites, each of which needs its own proof; `all` is a diagnostic
+mode. Either way, and every site prints a `TIDX site table bounded|applied|refused` line. On the C3 run, the
 `g_ic+320` sites are:
 
 | Site | Index | Status |
@@ -42,7 +45,7 @@ the listed sites, and every site prints a `TIDX site table bounded|applied|refus
 The vap-byte sites could be proved by a census of the writers of those bytes. That census is a heap-field lemma
 about vap, which is itself in ESC (see below), so it cannot be written yet.
 The decap site is held (private); see coordinator.
-Until a ruling, the `--tidx-sites /dev/null` numbers are the evidence-grade ones. The `all` numbers show what the
+The default (`none`) numbers are the evidence-grade ones. The `all` numbers are diagnostic: they show what the
 assumption would buy.
 
 ## Results
@@ -60,7 +63,11 @@ All runs use the pt-types option set and inputs (`../types/README.md`, "Reproduc
 | node | `wifi_create_softap+0x6c` field-of-escaped | the same |
 | ebd.eb | `ppTxFragmentProc+0x28e` store-through-untracked | `pp_attach+0xe6` store-through-untracked |
 
-The decap call now resolves through the key table, so `g_ic` escapes there no more. Its new first escape is
+The index runs above applied A-TIDX everywhere (the default before the ruling), so the decap result is diagnostic.
+The `g_ic`, vap, node and eb first escapes are the same in the default configuration (`none`). The pass-1 first
+escapes are identical, and `g_ic` already escapes at `hostap_input+0x64` in pass 1, before decap is reached. Under
+`all` the decap call resolves through the key table. Under `none` the byte index is clipped to `g_ic` (offsets
+320..756) and is expected to stay unresolved; this was not measured past pass 1. Its new first escape is
 `hostap_input+0x64` (`sw a5,24(sp)` with a5 = `&g_ic`). The frame counts as escaped because `sp+40` was passed
 at `+0x56` to `wifi_get_macaddr`, an analysed function. The model's existing rule is that a stack address passed
 to any callee escapes the whole frame (`stack-escape`, then `spill-to-escaped-stack`). That root belongs to the
@@ -94,10 +101,11 @@ sub-object are still in ESC from the first pass, so no lemma closes.
 
 ## Verdict
 
-Element-level precision does what step 2 needed: the decap call resolves, and `g_ic`'s root escape moves to a
-stack-model root that another lane owns. No lemma closes yet. vap and node still enter ESC through `g_ic` at
-`wifi_create_softap`, and eb through `pp_attach`. No PROOF file is written. A-TIDX needs a ruling at the five
-vap-byte sites. The decap site stays held.
+Element-level precision works where the guards bound the index (key-table get/set/clear; controls). The decap call
+resolves only under A-TIDX, which is diagnostic by ruling. `g_ic`'s first escape is now a stack-model root,
+`hostap_input+0x64`, in both configurations. No lemma closes yet. vap and node still enter ESC through `g_ic` at
+`wifi_create_softap`, and eb through `pp_attach`. No PROOF file is written. A-TIDX at the five vap-byte sites
+would need per-site proofs. The decap site stays held.
 
 ## Controls
 
@@ -108,7 +116,7 @@ vap-byte sites. The decap site stays held.
   - `f_mask3`: `andi 3`;
   - `f_loop`: `for i < 4`, which needs the forward-edge non-widening;
   - `f_swap`: base and index swapped between the edges;
-  - `f_byte`: byte index; resolves only with A-TIDX applied at its site.
+  - `f_byte`: byte index; resolves only with A-TIDX applied at its site (listed, or `all`). It stays unresolved by default.
 - Negatives stay unresolved:
   - `f_wrong`: an injected wrong index, the same guard but the base off by 3 elements;
   - `f_inverted`: inverted guard;

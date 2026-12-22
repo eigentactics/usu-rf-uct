@@ -80,6 +80,7 @@ NOESC = {'memcmp', 'strcmp', 'strncmp', 'strlen', 'strnlen', '__bswapsi2', '__bs
 CHARW = {'strcpy', 'strncpy', 'strlcpy', 'strcat', 'strncat'}
 import os
 DEBUG = os.environ.get('PTSTO_DEBUG')
+ROOTS_ONLY = bool(os.environ.get('PTSTO_ROOTS'))   # pt-channels diagnostic: root escapes only (unsound; not evidence)
 
 def sh(*a): return subprocess.run(a, capture_output=True, text=True, check=True).stdout
 def ops_of(s): s = re.sub(r'\s*<[^>]*>', '', s.split('#')[0]).strip(); return [o.strip() for o in s.split(',')] if s else []
@@ -348,6 +349,11 @@ def main():
     ap.add_argument('--rom-bound', default=None, help='file: names the retail link binds to ROM')
     ap.add_argument('--esc-keep-offsets', action='store_true', help='eb lane, assumption A-EXT: code outside the model copies pointers into --layout/--static-obj objects but does not offset them')
     ap.add_argument('--writes-out', default=None, help='eb lane: every recorded write and the escape set, as JSON')
+    ap.add_argument('--channels', action='store_true', help='pt-channels: OS-adapter queue/timer/task/isr/event slots as channels, resolved indirect calls, leaky-only PARAM_IND (channels.py)')
+    ap.add_argument('--entry-list', default=None, help='pt-channels: entries.py output; only these names (not every GLOBAL) are external entries')
+    ap.add_argument('--rom-data-ld', action='append', default=[], help='pt-channels: ROM linker scripts; their DRAM names are ROM data read only through analysed flash twins')
+    ap.add_argument('--slots-out', default=None, help='pt-channels (with --channels): function-pointer slot table (what each global or heap field holding a function address can hold), as JSON')
+    ap.add_argument('--contexts-out', default=None, help='pt-channels (with --channels): execution contexts per function, as JSON')
     ap.add_argument('--ext-table', default=None, help='ext_table.json: arity, retain, write and return model of every named external (pt-arity); replaces the built-in COPY/ZERO/NOESC/CHARW sets')
     ap.add_argument('--indirect-ext', choices=('escape', 'ignore'), default='escape',
                     help='an indirect call whose target may lie outside the analysed set (its target register holds anything but analysed function addresses): '
@@ -373,9 +379,13 @@ def main():
     ap.add_argument('--gtable', action='append', default=[], help='pt-index, with --index: SYM:OFF:STRIDE:N, a table of N elements of '
                     'STRIDE bytes at SYM+OFF (anchor-aware); an index the guards do not bound stays in the table only under A-TIDX')
     ap.add_argument('--tidx-sites', default=None, help="pt-index: apply A-TIDX (an unbounded index into a --gtable stays in the table) "
-                    "only at the sites listed in this file (FN+0xADDR), or 'all' (the default when absent); every site is printed (TIDX)")
+                    "only at the sites listed in this file (FN+0xADDR); 'none' (the default) nowhere; 'all' everywhere, a DIAGNOSTIC "
+                    "mode (ruling 2026-12-21: A-TIDX is not a bare premise); every site is printed (TIDX)")
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
+    if A.channels and A.fnptr:
+        # pt-channels and pt-types both model function pointers (channels.py / --fnptr); one at a time
+        ap.error('--channels and --fnptr are alternative function-pointer models: use one')
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     allocs = {}
@@ -480,7 +490,20 @@ def main():
     # Anything outside the analysed set (ESP-IDF sources, the application, the mask ROM) can call a
     # global function or an address-taken one: their parameters also get X | ESC.
     FNKEYS = {canon(f.mem, f.name, 0) for f in funcs} | {canon(None, f.name, 0) for f in funcs if f.bind in ('GLOBAL', 'WEAK')}
-    entry_ext = {id(f) for f in funcs if id(f) in taken or f.bind in ('GLOBAL', 'WEAK') or f.name in rom_names or f.name in A.extern_entry}
+    ENTRY = None
+    RETKIND = {}
+    if A.entry_list:
+        # entries.py lines: NAME [TAB ret=scalar|ptr|unknown]
+        for l in open(A.entry_list):
+            q = l.split()
+            if q and not l.startswith('#'): RETKIND[q[0]] = next((x[4:] for x in q[1:] if x.startswith('ret=')), 'unknown')
+        ENTRY = set(RETKIND)
+    def is_entry(f): return (f.bind in ('GLOBAL', 'WEAK')) if ENTRY is None else (f.name in ENTRY)
+    # pt-channels: with --channels an address-taken function is an entry only while it is leaky (run_fn)
+    if A.channels:
+        entry_ext = {id(f) for f in funcs if is_entry(f) or f.name in rom_names or f.name in A.extern_entry}
+    else:
+        entry_ext = {id(f) for f in funcs if id(f) in taken or f.bind in ('GLOBAL', 'WEAK') or f.name in rom_names or f.name in A.extern_entry}
     # pt-types --fnptr: function atoms. A function's address is the G atom of its defining section and
     # offset (gatom/canon), so FNKEY maps that key back to the analysed body (ROM-bound names map to the
     # ROM body that replaces the dropped archive copy).
@@ -593,6 +616,7 @@ def main():
             elif isinstance(x, tuple) and x[0] == 'G': esc_add(frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset(), why); dep(('GM', x[1]))
     RET1 = collections.defaultdict(frozenset)
     def setRET(f, val, val1=None):
+        if CHN is not None: CHN.ret(f, val if val1 is None else join(val, val1))   # pt-channels: returns to outside callers escape
         # pt-types --exact-ret: a1 is kept apart from a0 (RET1); without it a1 joins a0 as before
         if val1 is not None:
             if A.exact_ret:
@@ -614,6 +638,7 @@ def main():
     def esc_add(v, why):
         if A.fnptr: g_escape(v, why)
         # an escaped object may be reached at any offset: ESC holds ('T', type, None) only
+        if CHN is not None: CHN.note_escape(v, why)   # pt-channels: function atoms reaching outside code
         t = set()
         for x in tracked(v):
             b = base_of(x[1])
@@ -622,6 +647,10 @@ def main():
             else: t.add(('T', x[1], None))
         if t: ESCSITES[why].add(CURLOC[0])
         if t and DEBUG == 'esc' and len(ESCSITES[why]) == 1: print('ESC-FIRST', why, CURLOC[0], file=sys.stderr)
+        if t and ROOTS_ONLY:
+            # pt-channels diagnostic (PTSTO_ROOTS=1, not evidence): record the escape but keep ESC empty,
+            # so nothing is fed back and ESCAPE lines list only root escapes
+            ESCAPES[why].update(t); return
         new = t - ESC
         if new:
             if DEBUG in ('esc', 'esctype'):
@@ -725,8 +754,10 @@ def main():
         for r in rs: g = math.gcd(g, rstep(r)); g = math.gcd(g, r[1] - lo)
         return mkR(lo, hi, g or 1)
     TIDXSITES = collections.defaultdict(set)
-    TIDX_ALL = A.tidx_sites in (None, 'all')
-    TIDX_OK = set() if TIDX_ALL else {l.split()[0] for l in open(A.tidx_sites) if l.strip() and not l.startswith('#')}
+    # ruling 2026-12-21 (A-TIDX): not a bare premise. Default: applied nowhere; 'all' is a DIAGNOSTIC mode; a file
+    # lists the sites whose own proof makes the index stay in the table
+    TIDX_ALL = A.tidx_sites == 'all'
+    TIDX_OK = set() if (TIDX_ALL or A.tidx_sites in (None, 'none')) else {l.split()[0] for l in open(A.tidx_sites) if l.strip() and not l.startswith('#')}
     def index_g(x, rs):
         # a global atom plus a ranged index: the element offsets it can reach. Inside the object (its section),
         # as for the unknown-offset atom. A range that starts in element 0 of a --gtable table (index >= 0 counted
@@ -948,6 +979,7 @@ def main():
             FM[t][off] = new; bump(('FM', t))
             if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC): esc_add(v, 'field-of-escaped')
     def setGM(s, off, v):
+        if CHN is not None: CHN.gstore(s, v)   # pt-channels: stores to globals outside code reads
         old = GM[s][off]; new = join(old, v)
         if new != old:
             GM[s][off] = new; bump(('GM', s))
@@ -955,6 +987,8 @@ def main():
     def loadfield(base, off, width):
         out = set()
         for x in base:
+            if CHN is not None and isinstance(x, tuple) and x[0] in ('Q', 'QB'): out |= CHN.load(x, off, width); continue   # pt-channels
+            if CHN is not None and isinstance(x, tuple) and x[0] == 'G' and CHN.outside(x[1]): dep(('ESC',)); out.add(X); out |= ESC   # pt-channels: outside writers
             if isinstance(x, tuple) and x[0] == 'T': dep(('FM', base_of(x[1]))); dep(('ESC',))
             elif isinstance(x, tuple) and x[0] == 'G': dep(('GM', x[1]))
             elif isnull(x): continue   # A-NULL: no value (pt-index: also an R below 0x1000)
@@ -981,8 +1015,8 @@ def main():
                 if x[2] is None: out |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); out.add(X)
                 elif isE(x[2]):
                     # pt-index: an element set reads each element's word
-                    for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if zdefault('G', x[1]) else {X})
-                else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if zdefault('G', x[1]) else {X})
+                    for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], o_ + off))) else {X})
+                else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], x[2] + off))) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
                 if A.fnptr and x[1] in GESC: dep(('GESC',)); out.add(X); out |= EV()
@@ -1034,16 +1068,21 @@ def main():
     def callees_indirect(): return INDIRECT
     INDIRECT = object()   # sentinel: an indirect call binds the shared PARAM_IND / RET_IND summaries
     PARAM_IND = {r: frozenset() for r in ARGS}; RET_IND = [frozenset()]
+    CHN = None   # pt-channels (channels.py), set before the fixpoint when --channels is given
+    def jreg(o):
+        # the target register of jalr/jr: `jalr a5`, `jalr ra,a5`, `jalr ra,0(a5)`
+        m = re.search(r'\((\w+)\)', o[-1]); return m[1] if m else o[-1]
     def run_fn(f):
         addrs = sorted(f.ins)
         if not addrs: return
         nxt = {addrs[i]: (addrs[i + 1] if i + 1 < len(addrs) else None) for i in range(len(addrs))}
         prv = {addrs[i]: (addrs[i - 1] if i > 0 else None) for i in range(len(addrs))}
         start = dict(PARAM[id(f)])
-        if xcallable(f):
+        lk = xcallable(f) if CHN is None else (id(f) in taken and CHN.leaky(f))   # pt-channels: only leaky functions
+        if lk:
             dep(('PIND',))
             for r in ARGS: start[r] = join(start[r], PARAM_IND[r])
-        if id(f) in entry_ext:
+        if id(f) in entry_ext or (CHN is not None and lk):
             dep(('ESC',))
             for r in ARGS: start[r] = start[r] | frozenset({X}) | frozenset(EV())
         st0 = ({**{r: frozenset({X}) for r in CALLER + ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','gp','tp']}, **start, 'sp': frozenset({('S', 0)}), 'zero': frozenset({('C', 0)})}, {}, False)
@@ -1206,6 +1245,10 @@ def main():
                 if A.indirect_ext == 'ignore': return False
                 m_ = re.fullmatch(r'(?:-?\d+)?\(?(\w+)\)?', treg); treg = m_[1] if m_ else treg
                 return not all(isinstance(x, tuple) and x[0] == 'G' and (x[1], x[2]) in FNKEYS for x in v(treg))
+            def ind_ext_of(tg, o):
+                # pt-channels: with --channels the target may be outside exactly when it did not resolve
+                if CHN is not None: return A.indirect_ext == 'escape' and tg is INDIRECT
+                return ind_may_ext(o[-1])
             def do_call(target_fns, ext_name, indirect=False, ind_ext=False):
                 def foreign(val):
                     # the caller's stack is not the callee's: a stack address becomes X in the callee
@@ -1216,6 +1259,9 @@ def main():
                 extra = []
                 if isinstance(target_fns, tuple) and target_fns[0] is INDIRECT: extra = list(target_fns[1]); target_fns = INDIRECT
                 was_indirect = target_fns is INDIRECT
+                if CHN is not None:   # pt-channels: call edges; an unresolved target may be outside code
+                    if was_indirect: CHN.unresolved_call(fargs)
+                    elif ext_name is None: CHN.edge(f, target_fns)
                 if was_indirect:
                     # every address-taken function reads PARAM_IND as well as its own parameters
                     for r in ARGS:
@@ -1342,7 +1388,10 @@ def main():
                     n = max((8 if (sl not in OSI or OSI[sl][2]) else OSI[sl][1]) for sl in fslots)
                     names = {OSI[sl][0] if sl in OSI else '?' for sl in fslots}
                     retain = bool(names & OSI_RETAIN) or '?' in names
+                    chan = CHN.osi_call(f, a, names, v, M, escst) if CHN is not None else None   # pt-channels
+                    if chan is not None: escst = chan[2]
                     for r in ARGS[:n]:
+                        if chan is not None and r in chan[0]: continue
                         if not (names <= OSI_NOWRITE):
                             # the adapter may write through a pointer argument (unknown length, no tracked values)
                             record_write(f, a, 'EXTW:' + '|'.join(sorted(names)), v(r), 0, None, frozenset({X}), 'osi ' + '|'.join(sorted(names)))
@@ -1355,6 +1404,7 @@ def main():
                     for r in CALLER: R[r] = frozenset({X})
                     # an allocation returns the new object or NULL (NUL: removed on the non-NULL edge of beqz/bnez)
                     R['a0'] = frozenset({('T', t, 0) for t in born} | ({NUL} if born else {X}) | realloc_old); R['a1'] = frozenset({X})
+                    if chan is not None and chan[1] is not None: R['a0'] = chan[1]
                     succ = [nxt[a]]
                 elif mn in ('jalr', 'jr') and prevcall:
                     name = symadd(prevcall[0])[0]; g = resolve(f.mem, name)
@@ -1363,8 +1413,11 @@ def main():
                         setRET(f, v('a0'), v('a1') if A.exact_ret else None); succ = []
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
-                    tg = resolve_ind(v(o[-1]))
-                    if isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
+                    if CHN is not None:   # pt-channels
+                        tg = CHN.resolve(f, v(jreg(o))); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); succ = [nxt[a]]; tg = 'done'
+                    else: tg = resolve_ind(v(o[-1]))
+                    if tg == 'done': pass
+                    elif isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
                     elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
                     elif tg is not None: do_call(tg, None)
                     else: ind_unresolved(); do_call(callees_indirect(), None, True, ind_ext=(not A.fnptr) and ind_may_ext(o[-1]))
@@ -1376,8 +1429,11 @@ def main():
                     if sw_ is not None and a in sw_: succ = sorted(t for t in jt_ if t in f.ins) if jt_ else sorted(f.ins)
                     elif jt_ and sw_ is None: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
-                        tg = resolve_ind(v(o[0]))
-                        if isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
+                        if CHN is not None:   # pt-channels
+                            tg = CHN.resolve(f, v(jreg(o))); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); tg = 'done'
+                        else: tg = resolve_ind(v(o[0]))
+                        if tg == 'done': pass
+                        elif isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
                         elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
                         elif tg is not None: do_call(tg, None)
                         else: ind_unresolved(); do_call(callees_indirect(), None, True, ind_ext=(not A.fnptr) and ind_may_ext(o[0]))
@@ -1416,7 +1472,7 @@ def main():
                     if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     # stored values keep pointers, NULL and small constants (li immediates); anything else is X
-                    keep = lambda x: isptr(x) or x == NUL or (isinstance(x, tuple) and x[0] == 'C')
+                    keep = lambda x: isptr(x) or x == NUL or (isinstance(x, tuple) and x[0] in ('C', 'Q', 'QB'))
                     val = frozenset(x for x in val if keep(x)) | ({X} if any(not keep(x) for x in val) else set())
                     record_write(f, a, mn, base, off, STORES[mn], val, mn + ' ' + ','.join(o))
                     for x in base:
@@ -1440,6 +1496,7 @@ def main():
                         elif x == NUL or isnull(x): pass   # NULL + off (A-NULL): no object memory there
                         else:
                             if tracked(val): WILD.add((f.mem, f.name, a, 'tracked-through-X', mn)); esc_add(val, 'store-through-untracked')
+                            elif CHN is not None: CHN.note_escape(val, 'store-through-untracked')   # pt-channels: function atoms
                             elif A.fnptr and any(isinstance(y, tuple) and y[0] == 'G' for y in val): esc_add(val, 'store-through-untracked')
                     succ = [nxt[a]]
                 elif mn in LOADS:
@@ -1518,6 +1575,15 @@ def main():
                 if old is None or new is not old:
                     IN[t] = new
                     if t not in inq: heapq.heappush(work, t); inq.add(t)
+    if A.channels:
+        import types, channels
+        CHN = channels.Channels(types.SimpleNamespace(
+            funcs=funcs, canon=canon, resolve=resolve, symadd=symadd, sh=sh, READELF=READELF, LOADS=LOADS, STORES=STORES,
+            entry_names=ENTRY, retkind=RETKIND, rom_names=rom_names, extern_entry=set(A.extern_entry), INDIRECT=INDIRECT, bump=bump, dep=dep,
+            DIRTY=DIRTY, changed=changed, PARAM=PARAM, PARAM_IND=PARAM_IND, join=join, esc_add=esc_add, ESC=ESC, unk=unk,
+            loadfield=loadfield, record_write=record_write, fm_keys=fm_keys, setFM=setFM, setGM=setGM, smear=smear,
+            base_of=base_of, STRIDE=STRIDE, CURLOC=CURLOC, objs=A.objs, OBJDUMP=OBJDUMP, rom_data_ld=A.rom_data_ld, GM=GM, FM=FM, SMEAR=SMEAR))
+        for p in A.objs: CHN.seed_data(p, setGM, gatom)
     if A.fnptr:
         # pt-types --fnptr: initial contents. Every R_RISCV_32 data relocation is a pointer the word holds
         # before any store (function tables, callback structs); the load model otherwise only sees stores.
@@ -1585,9 +1651,11 @@ def main():
                     print('GWRITE\t%s\t%s+0x%x\t%s\toff=E%d..%d/%d\twidth=%s\tvalue=%s' % (mem.split('/')[-1], fn, a, txt, wo[1] - base, wo[2] - base, wo[3], width, '|'.join(val)))
             elif wo is None or width is None or (wo < lo_ + size and lo_ < wo + width):
                 print('GWRITE\t%s\t%s+0x%x\t%s\toff=%s\twidth=%s\tvalue=%s' % (mem.split('/')[-1], fn, a, txt, None if wo is None else wo - base, width, '|'.join(val)))
+    if ROOTS_ONLY: print('## ROOTS ONLY (PTSTO_ROOTS=1): escapes are not fed back; ESCAPE lines are root escapes; not evidence')
     if A.diag_no_cascade: print('## DIAGNOSTIC --diag-no-cascade: unsound, root escapes only; not evidence')
+    if A.index and TIDX_ALL: print('## DIAGNOSTIC --tidx-sites all: A-TIDX applied at every table site without a proof; not evidence')
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
-    for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:20]))
+    for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:None if ROOTS_ONLY else 20]))
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
@@ -1597,6 +1665,9 @@ def main():
         for sub, ok in sorted(ASUBSITES[site]): print('ASUB\t%s\t%s\t%s' % (site, sub, 'applied' if ok else 'refused'))
     for k in sorted(TRACE, key=str):
         print('TRACE\t%s\t%s+0x%x\t%s\t%s\t%s' % (k[0], k[1], k[2], k[3], k[4], '|'.join(sorted(map(str, TRACE[k])))))
+    if CHN is not None:
+        for l in CHN.report(funcs, entry_ext, taken, A.contexts_out): print(l)
+        for l in CHN.slots(A.slots_out): print(l)
     if A.writes_out:
         json.dump(dict(writes=[[w[0].split('/')[-1], w[1], w[2], w[3], w[4], w[5], w[6], list(w[7]), w[8]] for w in sorted(WRITES, key=str)],
                        esc=sorted(map(str, ESC)), layout={k: v for k, v in LAYOUT.items()}, subrange=SUBRANGE),
