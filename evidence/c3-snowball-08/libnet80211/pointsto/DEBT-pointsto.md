@@ -114,6 +114,62 @@ node=372:1008 and vap=372:580. The merged tool ran under PyPy on a build host.
   - A-EXT (`--esc-keep-offsets`) and A-SUB are not acceptable as bare premises. Results that use
     them are not evidence.
 
+## Step 1 done: arity and retain table (pt-arity, 2026-12-21)
+
+`ext/ext_table.json` has an entry for each of the 79 named externals the 8 archives call (80
+entries). Every entry has its provenance, 61 entries are machine-checked against the bodies a
+default build runs, and two entries are conservative. The format, the bindings, the checker rules
+and the controls are in `ext/EXT-TABLE.md`. This discharges A-EXT for named externals, per
+function. Indirect calls are not covered (see below).
+
+Measurements: the same 8-archive vap/node run as above, `--max-passes 1` snapshots (lower bounds),
+PyPy on a build host. The table runs B and C use the new ptsto.py. Run D uses the new ptsto.py
+without a table, to separate the fixes from the table.
+
+| run | ESC | escape reasons | named-external reasons | WILD | vap+312 writers (unknown off) | vap+324 | node+0 | g_ic+16 |
+|---|---|---|---|---|---|---|---|---|
+| A: before (old tool) | {node, vap} | 50 | 31 `extern:*` | 3,260 | 2,930 (2,819) | 2,934 (2,819) | 2,822 (2,817) | 1,124 (1,076) |
+| D: new tool, no table, `--indirect-ext ignore` | {node, vap} | 81 | 62 (`extern:` + `extern-content:`) | 3,260 | 2,930 (2,819) | 2,934 (2,819) | 2,822 (2,817) | 1,124 (1,076) |
+| B: table, `--indirect-ext ignore` | {node, vap} | 22 | 3 | 3,255 | 2,905 (2,794) | 2,909 (2,794) | 2,797 (2,792) | 1,130 (1,081) |
+| C: table, indirect fix (sound default) | {node, vap} | 24 | 3 | 3,316 | 2,946 (2,835) | 2,950 (2,835) | 2,840 (2,835) | 1,187 (1,137) |
+
+- **Named externals.** With the table, all 31 `extern:` escapes of run A disappear. Three named
+  reasons remain, all real:
+  - `ext-content:esp_mesh_send_event_internal`: esp_event_post copies the event data to the
+    handlers (mesh_nwk_*);
+  - `ext-xfer-to-untracked:hexstr2bin` at `wifi_softap_set_config`+0x39c;
+  - `ext-xfer-to-untracked:sprintf` at `esp_mesh_set_config`+0x364.
+
+  In the last two, the destination buffer is untracked memory, and the source carries ESC.
+  The conservative entries (`phy_change_channel`, `ets_backup_dma_copy`) cause no escape in pass 1.
+- **ESC is unchanged.** vap and node still escape in pass 1, through `store-through-untracked`,
+  `copy-to-untracked` and the OS-adapter channels:
+  - run B: the first escape of both is `copy-to-untracked` at `ieee80211_ccmp_encrypt`+0xc4, as
+    before;
+  - run C: vap first escapes at `ieee80211_crypto_encap`+0x72 through `indirect-ext` (the cipher's
+    function pointer), and node follows through field-of-escaped.
+
+  Steps 2 and 3 of the plan are therefore still what stands between these lemmas and a proof.
+- **The indirect fix is a soundness fix**, and it is the next blocker. Almost every indirect call
+  loads its target from memory, so `indirect-ext` fires at hundreds of sites:
+  - the cipher ops and the `net80211_funcs`/`pp_wdev_funcs` ROM tables;
+  - the RX callbacks into esp_netif, `s_netstack_free`, coex adapter tables.
+
+  Removing it needs slot tables (which routine is in each slot) in the same form as this table.
+  That work belongs with step 3 (OS-adapter channels).
+
+Open items that need a ruling are listed in `ext/EXT-TABLE.md`:
+- the printf and console contract entries;
+- `free` content escape against the OS-adapter `_free` slot, which does not content-escape;
+- the checker's A-MASK rule.
+
+Reproduction (extracted members under ignored `local/`):
+
+    ptsto.py --ext-table ext/ext_table.json [--indirect-ext ignore] --osi-arity osi_arity.json \
+        --alloc node=372:1008 --alloc vap=372:580 --field vap:312:4 --field vap:324:4 \
+        --field node:0:4 --gfield g_ic:16:4 --max-passes 1 <pp net80211 mesh espnow core smartconfig wapi coexist members>
+    ext/run.sh
+
 ## Unblock plan (three items) and effort
 
 1. **Arity and retain table for every named external** (≈1–2 days).

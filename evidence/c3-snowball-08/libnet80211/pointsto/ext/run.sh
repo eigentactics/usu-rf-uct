@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # pt-arity controls for ptsto.py --ext-table and the indirect-call fix. Positives and negatives with
 # ctl_table.json, then each entry of ctl_table_wrong.json swapped in alone: every one of those
-# deliberately wrong entries must change the result in the stated way. Needs riscv32-esp-elf
-# binutils on PATH.
+# deliberately wrong entries must change the result in the stated way. Then the real table
+# (ext_table.json) is validated against the schema. Needs riscv32-esp-elf binutils on PATH.
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
@@ -50,4 +50,8 @@ line=$(grep $'^ESCAPE\tindirect-ext\t' "$D/r.txt")
 [[ $line == *i_unknown* && $line != *i_local* ]] && ok "indirect: i_unknown escapes, i_local does not" || bad "indirect: [$line]"
 run ctl_table.json ctl_ind --indirect-ext ignore > "$D/w.txt"
 check "indirect --indirect-ext ignore: nothing escapes" "$(esc "$D/w.txt")" " []"
+# the real table must load (schema asserts in load_ext_table)
+python3 -c "import sys; sys.path.insert(0, '..'); import ptsto; t = ptsto.load_ext_table('ext_table.json'); print('ok   ext_table.json loads: %d entries' % len(t))" || fail=1
+# ext_check.py against the pinned bodies: committed entries pass, deliberately wrong ones fail
+bash check_controls.sh || fail=1
 exit $fail

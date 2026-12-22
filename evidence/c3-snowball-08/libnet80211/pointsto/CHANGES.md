@@ -8,6 +8,41 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## pt-arity (claude/pt-arity): --ext-table, and four soundness fixes in shared paths
+
+New options:
+- `--ext-table FILE` (`ext/ext_table.json`; format in `ext/EXT-TABLE.md`). Every named external is
+  modelled by its entry:
+  - only `nargs` registers are passed;
+  - each argument has the flags retain, cesc, xfer, write/wval, wdeep;
+  - the return is void, scalar, untracked, unknown or derived.
+  With a table, the built-in NOESC/COPY/ZERO/CHARW sets apply only through an entry's `kind`. A name
+  the table lacks escapes all eight registers (`extern-untabled:NAME`). Without the option nothing
+  changes, apart from the fixes below.
+- `--indirect-ext escape|ignore` (default escape).
+
+New escape reasons: `ext-retain:NAME`, `ext-retain-content:NAME`, `ext-content:NAME`,
+`ext-xfer-to-untracked:NAME`, `extern-untabled:NAME`, `extern-content:NAME`, `indirect-ext` and
+`indirect-ext-content`. New write kinds: `EXTW:`, `EXTWD:` and `EXTX:` (`ext NAME`, `ext-deep NAME`,
+`ext-xfer NAME`).
+
+Soundness fixes in shared code (they only add escapes, writes and returns):
+- **Indirect calls.** An indirect `jalr`/`jr` whose target register may hold anything other than
+  the address of an analysed function may reach code outside the set. Its arguments and their
+  contents escape (`indirect-ext`), and it returns X | ESC. Before this, such a call bound only the
+  analysed address-taken functions, so a call through an esp_netif/coex/ROM function-pointer table
+  escaped nothing. `--indirect-ext ignore` restores the old behaviour, so the table's effect can be
+  measured on its own.
+- **Unknown externals.** One that receives a caller stack address escapes the frame's contents
+  (`stack-escape`, which before applied only to calls into the set). Its arguments' contents escape
+  too (`extern-content:NAME`): a global passed to it is readable by outside code.
+- **External tail calls.** A tail jump (`j`) to an external now sets the function's return. Before,
+  RET missed the external's X | ESC.
+- **smear.** What is smeared into an escaped object escapes with it (as `setFM` already did).
+
+Controls: `ext/run.sh`, which also runs `ext/check_controls.sh` (ext_check.py against the pinned
+bodies). `controls/run.sh`, `node/controls/run.sh` and `eb/controls-eb.sh` pass unchanged.
+
 ## claude/n80-pt-eb (eb lane): additions, all opt-in except two soundness fixes
 
 New options (nothing changes when they are absent):
