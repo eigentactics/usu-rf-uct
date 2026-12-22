@@ -469,12 +469,20 @@ def main():
                     'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
     ap.add_argument('--null-edges', action='store_true', help='pt-getie: on the zero edge of beqz/bnez r (taken for beqz, '
                     'fall-through for bnez), r holds exactly 0: its pointer atoms are dropped on that edge')
+    ap.add_argument('--null-index', action='store_true', help='pt-getie, with --index: in an add of a pointer set and a bounded '
+                    'index, a scalar base (NULL) plus the index stays an exact R when it is below 0x1000 (A-NULL), instead of X')
+    ap.add_argument('--const-add', action='store_true', help='pt-getie, with --index: add of a pointer set and an exact constant '
+                    '(absolute lui value or constant) moves each pointer by it (as addi) instead of giving unknown offset plus X')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
         ap.error('--data-zero needs --zero-init')
     if A.ctz_range and not A.index:
         ap.error('--ctz-range needs --index')
+    if A.null_index and not A.index:
+        ap.error('--null-index needs --index')
+    if A.const_add and not A.index:
+        ap.error('--const-add needs --index')
     if A.count_loops and not A.index:
         ap.error('--count-loops needs --index')
     if A.rom_init and not (A.rom_elf and A.zero_init):
@@ -781,7 +789,9 @@ def main():
                 b = base_of(x[1]); dep(('FM', b))
                 if isinstance(x[2], int) and x[1] == b and b not in STRIDE and b not in LAYOUT:
                     c = frozenset().union(*[vv for o, vv in FM[b].items() if o is None or not isinstance(o, int) or x[2] - 3 <= o < x[2] + n]) if FM[b] else frozenset()
-                else: c = fm_union(x[1])
+                # a sub-object view (or a strided/unknown-offset one): N bytes from it may run past the sub-object,
+                # so the whole base's contents escape (review 82)
+                else: dep(('FM', b)); c = frozenset().union(*FM[b].values()) if FM[b] else frozenset()
                 esc_add(c | SMEAR[('T', b)], why)
             elif x[0] == 'G' and not fnatom(x):
                 dep(('GM', x[1]))
@@ -1031,12 +1041,33 @@ def main():
                             out.add(mkR(r1[1] + r2[1], r1[2] + r2[2], math.gcd(rstep(r1), rstep(r2)) or 1))
                         else: out.add(mkR(r1[1] + r2[1], None, math.gcd(rstep(r1), rstep(r2))))
                 return frozenset(out)
+            if A.const_add:
+                # pt-getie --const-add: a pointer set plus an exact constant (an absolute lui value, a constant or a
+                # one-value range) is each pointer moved by that constant, as addi does (shift); no X is added
+                for ps, cs in ((l1, l2), (l2, l1)):
+                    if not (ps and all(isptr(y) for y in ps)): continue
+                    ds = set()
+                    for y in cs:
+                        r = sc(y) if y != NUL else None
+                        if isinstance(y, tuple) and y[0] == 'A': ds.add(y[1])
+                        elif r is not None and r[1] == r[2]: ds.add(r[1])
+                        else: ds = None; break
+                    if not ds: continue
+                    out = set()
+                    for d in ds: out |= shift(frozenset(ps), d - (1 << 32) if d >= (1 << 31) else d)
+                    return frozenset(out)
             for ps, ix in ((l1, l2), (l2, l1)):
                 if not (pure(ix) and any(isptr(y) for y in ps)): continue
                 rs = [sc(y) for y in ix]; out = set()
                 for y in ps:
                     if isinstance(y, tuple) and y[0] == 'G' and isinstance(y[2], int) and y[1] in GSIZE: out |= index_g(y, rs)
                     elif isptr(y): out |= unknown_off(frozenset({y}))
+                    elif A.null_index and sc(y) is not None and sc(y)[2] is not None and all(r is not None and r[2] is not None for r in rs) \
+                            and sc(y)[2] + max(r[2] for r in rs) < 0x1000:
+                        # pt-getie --null-index: a scalar (NULL, or a constant/range) of the base set plus a bounded index
+                        # is the exact sum; below 0x1000 it stays an R, a no-access address (isnull, A-NULL), not X
+                        y_ = sc(y)
+                        for r in rs: out.add(mkR(y_[1] + r[1], y_[2] + r[2], math.gcd(rstep(y_), rstep(r)) or 1))
                     else: out.add(X)
                 return frozenset(out)
         return None

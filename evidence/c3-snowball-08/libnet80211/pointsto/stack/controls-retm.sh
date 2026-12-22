@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# pt-getie controls: ptsto.py --ret-uses with use 'read-bytes' and --null-edges (RETM.md; scenarios in c_retm.S). Needs
+# pt-getie controls: ptsto.py --ret-uses with use 'read-bytes', --null-edges, --null-index and --const-add (RETM.md;
+# scenarios in c_retm.S, c_nidx.S and c_cadd.S). Needs
 # riscv32-esp-elf-as on PATH. Each check runs without and with the option; every mutant of the implementation must
 # fail at least one check.
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; fail=0
-for c in 1 2 3 4 5 6 7 8; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r$c.o" c_retm.S || exit 1; done
+for c in 1 2 3 4 5 6 7 8 9 10 11 12; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r$c.o" c_retm.S || exit 1; done
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/n$c.o" c_nidx.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ca$c.o" c_cadd.S || exit 1; done
+printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
+printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_n.txt"
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
 echo '{"372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
@@ -50,11 +55,49 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     # CASE=8: a1 is outside the claim (A-PROTO is not assumed for a1): the node in a1 escapes
     e=$(esc $R "$D/r8.o")
     has   'a1'            "$e" node:return-to-external
+    # review 82 (CASE=9..12): unaligned k, a --layout sub-object view, a global, the node's smear
+    e=$(esc $R "$D/r9.o")
+    has   'r82 unaligned'     "$e" g_ov:ret-read-content
+    lacks 'r82 unaligned'     "$e" g_lo:
+    lacks 'r82 unaligned'     "$e" node:
+    has   'r82 layout base'   "$(esc --layout node=a@0,b@512 "$D/r10.o")" g_sub:field-of-escaped
+    e=$(esc $R --layout node=a@0,b@512 "$D/r10.o")
+    has   'r82 layout'        "$e" g_sub:ret-read-content
+    lacks 'r82 layout'        "$e" node.a:
+    e=$(esc $R "$D/r11.o")
+    has   'r82 global'        "$e" g_y:ret-read-content
+    lacks 'r82 global'        "$e" g_x:
+    lacks 'r82 global'        "$e" g_tab:
+    e=$(esc $R --index "$D/r12.o")
+    has   'r82 smear'         "$e" g_sm:ret-read-content
+    lacks 'r82 smear'         "$e" node:
     # --null-edges (CASE=5..7): the register a beqz/bnez found zero holds 0 on that edge only
     for c in 5 6 7; do has "null-edges base $c" "$(esc "$D/r$c.o")" node:return-to-external; done
     lacks 'null-edges beqz'    "$(esc --null-edges "$D/r5.o")" node:
     lacks 'null-edges bnez'    "$(esc --null-edges "$D/r6.o")" node:
     has   'null-edges nonzero' "$(esc --null-edges "$D/r7.o")" node:return-to-external
+    # --null-index (c_nidx.S): NULL plus a bounded index below 0x1000 is a no-access address, not X
+    nesc() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs_n.txt" \
+               --index "$@" 2>&1 >/dev/null | awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF}' | sort -u | xargs; }
+    for c in 1 2 3 4; do has "null-index base $c" "$(nesc "$D/n$c.o")" g_obj:store-through-untracked; done
+    lacks 'null-index bounded'   "$(nesc --null-index "$D/n1.o")" g_obj:
+    has   'null-index unbounded' "$(nesc --null-index "$D/n2.o")" g_obj:store-through-untracked
+    has   'null-index past-page' "$(nesc --null-index "$D/n3.o")" g_obj:store-through-untracked
+    has   'null-index unknown-base' "$(nesc --null-index "$D/n4.o")" g_obj:store-through-untracked
+    if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --null-index "$D/n1.o" >/dev/null 2>&1; then echo "FAIL null-index without --index: accepted"
+    else echo "ok   null-index without --index: refused"; fi
+    # --const-add (c_cadd.S): a pointer plus an exact constant is the pointer moved by it (as addi)
+    cesc() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs_c.txt" \
+               --index --gfield g_big:4068:4 --gfield g_big:4:4 "$@" 2>&1 |
+             awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF} /^GWRITE/{print "w@" $6}' | sort -u | xargs; }
+    for c in 1 2 3; do has "const-add base $c" "$(cesc "$D/ca$c.o")" g_obj:store-through-untracked; done
+    e=$(cesc --const-add "$D/ca1.o")
+    lacks 'const-add'            "$e" g_obj:
+    has   'const-add offset'     "$e" w@off=4068
+    has   'const-add non-const'  "$(cesc --const-add "$D/ca2.o")" g_obj:store-through-untracked
+    e=$(cesc --const-add "$D/ca3.o")
+    lacks 'const-add signed'     "$e" g_obj:
+    has   'const-add signed'     "$e" w@off=4
     # the schema refuses a read-bytes entry without a bound
     echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
     if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
@@ -81,10 +124,22 @@ mutant retread-ptr-escapes  "s.replace(\"esc_add(c | SMEAR[('T', b)], why)\", 'e
 mutant retread-no-content   "s.replace('ret_read(val, RETREAD[f.name])', 'pass')" || fail=1
 mutant retread-fnaddr-kept  "s.replace('f.name in RETREAD and f.name not in FNADDR: ret_read', 'f.name in RETREAD: ret_read')" || fail=1
 mutant retread-short-range  "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] - 3 <= o < x[2] + n - 1]) if FM[b]\")" || fail=1
+mutant retread-no-low-overlap "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] <= o < x[2] + n]) if FM[b]\")" || fail=1
+mutant retread-no-smear-T   "s.replace(\"esc_add(c | SMEAR[('T', b)], why)\", 'esc_add(c, why)')" || fail=1
+mutant retread-G-no-content "s.replace(\"esc_add(c | SMEAR[('G', x[1])], why)\", 'pass')" || fail=1
+mutant retread-G-ptr-escapes "s.replace(\"esc_add(c | SMEAR[('G', x[1])], why)\", 'esc_add(frozenset({x}), why)')" || fail=1
+mutant retread-sub-narrow   "s.replace(\"else: dep(('FM', b)); c = frozenset().union(*FM[b].values()) if FM[b] else frozenset()\", 'else: c = fm_union(x[1])')" || fail=1
 mutant retread-low-overlap  "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] - 4 <= o < x[2] + n]) if FM[b]\")" || fail=1
 mutant retread-a1-covered   "s.replace(\"(f.name in RETNULL and f.name not in FNADDR)): esc_add(val1, 'return-to-external')\", \"(f.name in RETNULL and f.name not in FNADDR) or f.name in RETREAD): esc_add(val1, 'return-to-external')\")" || fail=1
 mutant retread-no-exact-ret "s.replace(\"if RETREAD and not (A.fnptr and A.exact_ret):\", \"if False:\")" || fail=1
 mutant retread-no-max-check "s.replace(\"assert isinstance(e_.get('max'), int) and 0 < e_['max'] <= 4096, ('ret-uses read-bytes max', n_)\", \"e_.setdefault('max', 4096)\")" || fail=1
 mutant null-edge-swapped    "s.replace(\"((mn == 'beqz' and t == int(o[-1], 16) and t != nxt[a]) or (mn == 'bnez' and t == nxt[a] and t != int(o[-1], 16))): st_ = nsz\", \"((mn == 'bnez' and t == int(o[-1], 16) and t != nxt[a]) or (mn == 'beqz' and t == nxt[a] and t != int(o[-1], 16))): st_ = nsz\")" || fail=1
 mutant null-edge-off        "s.replace('if A.null_edges and mn in', 'if False and mn in')" || fail=1
+# (Dropping the < 0x1000 guard is an equivalent mutant: an R base past the page is untracked at its use, like X;
+# the guard only keeps the rule's scope to the A-NULL page. Not listed.)
+mutant null-index-x-as-null "s.replace('y_ = sc(y)\n', 'y_ = sc(y) or (\\'R\\', 0, 0, 1)\n').replace('elif A.null_index and sc(y) is not None and sc(y)[2] is not None', 'elif A.null_index and (sc(y) or (\\'R\\', 0, 0, 1))[2] is not None')" || fail=1
+mutant null-index-off       "s.replace('elif A.null_index and sc(y) is not None', 'elif False and sc(y) is not None')" || fail=1
+mutant const-add-unsigned   "s.replace('d - (1 << 32) if d >= (1 << 31) else d)', 'd)')" || fail=1
+mutant const-add-no-shift   "s.replace('for d in ds: out |= shift(frozenset(ps), d - (1 << 32) if d >= (1 << 31) else d)', 'for d in ds: out |= shift(frozenset(ps), 0)')" || fail=1
+mutant const-add-off        "s.replace('            if A.const_add:\n', '            if False:\n')" || fail=1
 exit $fail

@@ -4,10 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # The returned IE pointer at esp_wifi_sta_get_ie (pt-getie)
 
-Lane: claude/pt-getie, based on pt-stack step 16 (d66e299e). This adds two opt-in options to `ptsto.py`:
+Lane: claude/pt-getie, based on pt-stack step 16 (d66e299e). This adds four opt-in options to `ptsto.py`:
 
 - `--null-edges`;
-- a second `--ret-uses` use kind, `read-bytes`.
+- a second `--ret-uses` use kind, `read-bytes`;
+- `--null-index` and `--const-add`, two `--index` add transfers added later for the next sites; see "Follow-up:
+  cnx_node_alloc and cnx_sta_leave" at the end.
 
 It also adds one entry to [ret_uses.json](ret_uses.json). It is written for independent review. Nothing here goes
 into `tools/infeasible_sites.json`, and there is no PROOF file.
@@ -44,7 +46,7 @@ archives (`nm`; the only definition is libnet80211's, and no other archive refer
 | Caller | Default build | Use of the result p |
 |---|---|---|
 | `wpa_supplicant/src/rsn_supp/wpa.c:2779, 2781, 2785, 2787` (`wpa_set_bss`) | yes (`ESP_WIFI_WPA3_COMPATIBLE_SUPPORT` default y for the last two) | Passed with length `p[1] + 2` to `wpa_sm_set_ap_rsn_ie`, `_rsnxe`, `_rsne_override` or `_rsnxe_override`. Each of these runs `os_memdup(p, len)` (and a debug hexdump of the same range) and keeps only the copy. |
-| `wpa.c:2808` | yes (same option) | Tests p against NULL. Reads `p[0]` and `p[1]`, and `p[2..5]` only after a `p[1] >= 4` check. |
+| `wpa.c:2808` | yes (same option) | Tests p against NULL. Reads `p[0]` and `p[1]`, and `p[2..5]` (at 2816) only after a `p[1] >= 4` check (at 2813). |
 | `esp_supplicant/src/esp_wpa3.c:57, 64` | yes (`ESP_WIFI_ENABLE_WPA3_SAE`, `_SAE_H2E`, `_WPA3_COMPATIBLE_SUPPORT` default y) | Tests p against NULL and reads one byte, `p[2]` or `p[6]`. |
 | `esp_wifi/wifi_apps/roaming_app/src/roaming_app.c:392, 396, 1655` | no (`ESP_WIFI_ENABLE_ROAMING_APP` default n; out of the default domain) | Not counted. |
 
@@ -84,8 +86,10 @@ place of `return-to-external` on a0:
   overlap `[k, k + N)` escape (keys `k - 3 .. k + N - 1`, plus keys of unknown offset), with the object's smear.
   The reason is `ret-read-content`. The object itself does not escape.
 - **Global, known offset:** the same over its words, with its smear.
-- **Unknown offset, strided or sub-object view:** the whole object's contents escape, as `content_escape` does,
-  plus the smear. The object itself still does not escape.
+- **Unknown offset, strided or sub-object view:** the whole base object's contents escape, plus the smear. The
+  object itself still does not escape. For a `--layout` sub-object view this is the whole base, not the
+  sub-object's range: N bytes may run past the sub-object's end. Review 82 found the committed c3c1ad9f narrowing
+  to the sub-object; this commit fixes it, with no effect on the C3 figures, where only ebd has a layout.
 - **Anything else** (a stack pointer, a function address): it escapes as before (`return-to-external`).
 
 The claim is limited in three ways:
@@ -95,7 +99,7 @@ The claim is limited in three ways:
 - It covers a0 only. a1 is handled by `--exact-ret` and still escapes as before, so A-PROTO for a1 is **not** used
   here. `read-bytes` refuses to run without `--fnptr --exact-ret`: without `--exact-ret`, a1 would join a0 under the
   claim.
-- It is a `--fnptr`-mode rule. Under `--channels`, `CHN.ret` still escapes the return, so the claim doesn't apply.
+- It needs `--fnptr`, which excludes `--channels`, so a run combining `read-bytes` with `--channels` is refused.
 
 Premises a reviewer should check:
 
@@ -112,7 +116,7 @@ Premises a reviewer should check:
 
 ## Controls
 
-[controls-retm.sh](controls-retm.sh) ([c_retm.S](c_retm.S)) has 28 checks and 10 mutants. It is standalone,
+[controls-retm.sh](controls-retm.sh) ([c_retm.S](c_retm.S)) has 39 checks and 15 mutants. It is standalone,
 because pt-stack owns `controls-stack.sh`. A node (1008 bytes) holds global addresses around the read window
 `[600, 857)`:
 
@@ -134,6 +138,14 @@ The checks:
   the node do not.
 - **CASE=4, an unknown offset:** every word's contents escape (g_lo, g_past, the buffer), but the node does not.
 - **CASE=8, the node also in a1:** it escapes. a1 is not covered.
+- **Review 82's cases** (after its `ctl/c_r82.S`):
+  - CASE=9, node+602, an unaligned k like the real +830: g_ov at +600 overlaps bytes 602..603 and escapes, and g_lo
+    does not;
+  - CASE=10, node+8 plus an unknown offset under `--layout node=a@0,b@512`: g_sub at +520, in sub-object b,
+    escapes, and node.a does not;
+  - CASE=11, `&g_tab+8`, a global at a known offset: g_y at +12 escapes, and g_x at +4 and g_tab do not;
+  - CASE=12, node+600 with g_sm stored at an unknown offset before the other fields exist, so only the node's
+    smear holds it (under `--index`): g_sm escapes.
 - **Schema:** a `read-bytes` entry without `max` is refused, and so is `read-bytes` without `--exact-ret`.
 - **`--null-edges`:**
   - CASE=5 (beqz) and CASE=6 (bnez): returning the register on its zero edge escapes nothing with the option, and
@@ -147,6 +159,10 @@ The mutants, each caught:
 - `retread-fnaddr-kept`: the claim is kept after the address escapes;
 - `retread-short-range`: the range is one byte short;
 - `retread-low-overlap`: the lower overlap is one key too wide;
+- `retread-no-low-overlap` (review 82): the lower overlap is dropped (k-3 → k);
+- `retread-no-smear-T`: the object's smear is not escaped;
+- `retread-G-no-content` and `retread-G-ptr-escapes`: the global branch does nothing, or escapes the pointer;
+- `retread-sub-narrow`: a sub-object view escapes only the sub-object's range;
 - `retread-a1-covered`: a1 is put under the claim;
 - `retread-no-exact-ret`: the `--exact-ret` check is dropped;
 - `retread-no-max-check`: the max check is dropped;
@@ -191,3 +207,78 @@ See the handover report. In the d66e299e configuration `g_ic` escapes in pass 2 
 The evidence command line is pt-stack's step-16 one (README, step 16; `go2.sh` there), plus
 `--ret-uses ret_uses.json --null-edges`, with this directory's `ret_uses.json`. Pass 1 takes about 30 s under
 CPython.
+
+## Follow-up: cnx_node_alloc and cnx_sta_leave (`--null-index`, `--const-add`)
+
+These two rules came after the first handover (c3c1ad9f) and review 82's changes (18e3d9be), at the coordinator's request. Both change only the
+`--index` transfer of `add` (`idx_op`), and both need `--index`.
+
+**`--null-index` (A-NULL, already accepted).**
+
+- At `cnx_node_alloc+0x6c` the base is the word at `g_ic+20` (the AP vap) plus a scaled loop index. The index is
+  bounded to at most 10, so the offset is at most a few hundred bytes. The word may also be 0: it is never
+  stored in pass 1, and `--zero-init` reads that as 0.
+- Before, a scalar member of the pointer set (here the 0) plus any index became X, and the store through X escaped
+  the new node (`store-through-untracked`).
+- Now, in an add of a pointer set and a bounded index, each scalar member with a known upper bound gives the exact
+  sum as an R, provided the sum's upper end is below 0x1000. That R is a no-access address (`isnull`, A-NULL, the
+  2026-12-21 ruling), so the store writes no object memory, as the existing NULL-plus-small-offset rule already
+  says for `addi`.
+- Pointer members, unbounded indices and unknown scalars (X) are unchanged.
+- The 0x1000 guard only keeps the rule to the A-NULL page. An R above it is untracked at its use, as X is, so
+  dropping the guard is an equivalent mutant. It is not listed.
+
+**`--const-add` (no assumption beyond the model's own).**
+
+- At `cnx_sta_leave+0x192` the base of a store is `&g_cnxMgr` plus the absolute `lui` value 0x1000. The store lands
+  at `g_cnxMgr+4068`, inside the 4104-byte object.
+- The generic `add` transfer gave the pointer an unknown offset and added X, and the X escaped the node.
+- Now, when one operand set is all pointers and the other is all exact constants (an absolute `lui` value, a
+  constant, or a one-value R), the result is each pointer moved by each constant, as `addi` does (`shift`). The
+  constant is read as signed 32-bit.
+- This is the arithmetic itself. A pointer that leaves its object would break the model's existing in-bounds
+  premise, which `addi` already relies on. That premise is not new.
+
+**Controls** (`controls-retm.sh`):
+
+- `c_nidx.S` covers `--null-index`:
+  - CASE=1, NULL or `&g_tab` plus an index bounded to 28: g_obj does not escape with the option;
+  - CASE=2, an unbounded index: it still escapes;
+  - CASE=3, an index up to 0x1ffc, past the page: it still escapes;
+  - CASE=4, an unknown scalar instead of 0: it still escapes;
+  - `--null-index` without `--index` is refused.
+- `c_cadd.S` covers `--const-add`:
+  - CASE=1, `&g_big + 0x1000` and a store at -28: g_obj does not escape, and the store is a `g_big+4068` writer;
+  - CASE=2, a non-constant addend: it still escapes;
+  - CASE=3, `(&g_big+4100) + 0xfffff000`: the store is a `g_big+4` writer, so the constant is read as signed.
+- The new mutants, each caught:
+  - `null-index-x-as-null` (X treated as 0);
+  - `null-index-off`;
+  - `const-add-unsigned`;
+  - `const-add-no-shift` (moved by 0);
+  - `const-add-off`.
+- Totals, with the review-82 additions: 56 checks and 20 mutants.
+
+**Results** (C3, pass 1, seeded; same configuration as above):
+
+| Options | vap+312 | vap+324 | node+0 | `g_ic+16` | `g_ic+436` | eb +4/+64/+76 | vap/node first escape |
+|---|---|---|---|---|---|---|---|
+| read-bytes + `--null-edges` | 228 | 226 | 227 | 18 | 22 | 24/23/20 | `cnx_node_alloc+0x6c` (store-through-untracked) |
+| + `--null-index` | 226 | 224 | 238 | 18 | 22 | 24/23/20 | `cnx_sta_leave+0x192` (store-through-untracked) |
+| + `--null-index --const-add` | 209 | 207 | 209 | 18 | 22 | 24/23/20 | `cnx_auth_done+0x23e` (spill-to-escaped-stack) |
+
+- One-pass counts are lower bounds and need not be monotone. With `--null-index`, node+0 gains 12 writers (11
+  net), all of them ESP-MESH getters that memcpy into their app out-parameter, and loses `cnx_node_remove+0x18a`.
+  The out-parameter is X plus ESC, so whether it counts as a node writer depends on whether node is already in
+  ESC when the getter is analysed in this pass. Moving node's escape later in the pass changed that order.
+- With `--const-add` the count falls to 209.
+
+**Next first escape** (`cnx_auth_done+0x23e`, `spill-to-escaped-stack`): vap is spilled into a frame that already
+counts as escaped. The fallbacks, in order (`STACK` lines):
+
+- `+0x10a`: `ieee80211_phy_mode_show` on a1. The callee returns with a1 unchanged (`reta0/a1`), so a frame address
+  left in a1 counts as returned. This is the per-site a1 liveness check of the A-RET32 ruling (pt-stack).
+- `+0x184` and `+0x208`: `wifi_log` retains through its variadic spill (`spilled to a leaked frame`).
+
+Either one escapes the frame, so both need settling before the spill stops escaping.
+
