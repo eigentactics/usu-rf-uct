@@ -1728,3 +1728,7 @@ All boards were restored and read back after every round.
 - All starts and stops returned 0, and every pair completed.
 - `scan_inter_channel_timeout` and `ieee80211_scan_inter_chan` were not entered. They stay candidates.
 - Retail and source behaved the same.
+- Follow-up round `apiqs2d2-20261222T141200/` added step 3d: an `esp_wifi_connect` issued 0–57 ms after a
+  non-blocking passive scan start, 20 times. The connect path cancels the running scan and starts its own.
+  - All 20 scans started and all 20 connects returned 0 and joined over OWE, in retail and source.
+  - The pair was still not entered.
