@@ -193,7 +193,7 @@ what each still needs is listed below.
 > that the tool's CFG treated every indirect `jr` other than `ret` as an exit, so jump-table case blocks (36 rev3
 > ROM functions, including ROM `ppTask`, and 19 flash functions) were never analysed. The R2b never-run list below
 > is withdrawn. The fixed tool and its results are in the next section ("Review-85 fixes"), which supersedes the
-> results here; class (a) there rests on new rules that are for review.
+> results here; class (a) is closed there (review 93).
 
 ### What was added to `txcbflow2.py`
 
@@ -416,7 +416,8 @@ and the PHY/BT tables are not done.
 
 ## Review-85 fixes (espnow-ranges2, 2026-12-22)
 
-Author: espnow-ranges2 (Claude). For independent review. Review 85 found that `txcbflow2.py`'s CFG gave an
+Author: espnow-ranges2 (Claude). Reviewed by review 93 (2026-12-22): rules (1), (3), (4) and the IPA-RA residue
+accepted; rule (2) accepted with the stride fix below, which this section now includes. Review 85 found that `txcbflow2.py`'s CFG gave an
 indirect `jr` that is not a return no successor, so jump-table case blocks were never analysed, and asked for the
 changes below. **0x24 stays one-way. No entry is added to `tools/infeasible_sites.json`.**
 
@@ -541,6 +542,12 @@ labels of its own function as intra-function successors (kind `labels`), and kee
 rule every flash function's code is reachable from its entry, all case blocks included. The rule over-approximates:
 a function with two switches gives each `jr` both tables' labels.
 
+Both steps fail closed (review 93): `rangeopen.py` counts every relocation line it cannot read or whose symbol it
+cannot find (symbols undefined in the member are not labels) and exits if there is any (0 today); `txcbflow2.py`
+refuses a label inside a function that is not an instruction start, instead of dropping it (none today; control
+`flash label not at an instruction start`). Review 93's independent census (pyelftools, every relocation section)
+found the same 528 targets.
+
 The ROM keeps the mandated rule (romjr tables, slot tail calls, computed jumps, else every instruction): ROM code
 is not relocatable, so no label census is available there. 470 rev3 ROM `jr`s stay `any`, nearly all tail calls
 through BT/PHY tables; of the functions the P tracker follows, only `pp_process_hmac_waiting_txq` has one.
@@ -558,12 +565,23 @@ interval lies inside its own function gets the instructions in that interval as 
 is not a call (registers survive), keeps its fall-through, and every `ret` of the function also gets that
 fall-through as successor (the return to the link). The interval is computed by `Ranges` (entry any, calls return
 any; `auipc` is exact in ROM) by iteration: start such jumps with no successor, read their target intervals, give
-each the instructions in its interval, repeat until stable; a jump whose interval is unbounded or leaves the
+each the instructions its interval can reach, repeat until stable; a jump whose interval is unbounded or leaves the
 function falls back (to every instruction, or to an ordinary call). Soundness by induction over the executions of
 these jumps: up to the n-th one, execution follows CFG edges, so the state at it is inside the fixpoint state,
-so its target is inside its interval. In rev3 and rev101 exactly two jumps are so classified, both in memset.
-Controls: `cj` (guarded computed `jr`: computed; guard removed: every instruction) and `ms` (memset-like: the
-`jr` computed and the `jalr` intracall).
+so its target is inside its interval.
+
+**Stride (review 93).** An interval carries no stride, and a `jr`/`jalr` target can be any even address, so "the
+instructions in the interval" can miss a target that is not an instruction start. The set is accepted only if every
+even address in the interval is an instruction start. Otherwise the jump falls back, except at the two ROM memset
+sites, which are pinned (`COMPUTED_PINS`) with review 93's hand check: `jr 10(a3)` at memset+0x36 reaches
+memset+0x3a+4k, k = 0..15 (the 15 byte stores and the `ret`; a2 is in 0..15 on all three paths), and `jalr -88(a3)`
+at memset+0x96 reaches memset+0x3a+4k, k = 0..14 (a5 = a4 & 15 in 1..15). For a pinned site the interval `Ranges`
+computes must equal the hand-checked one and every stride point must be an instruction start; the bodies are the
+same in rev3 and rev101 apart from addresses. In rev3 and rev101 exactly these two jumps are so classified.
+Controls: `cj` (2-byte instructions, every even address a start: computed; guard removed: every instruction;
+review 93's stride mutant, the same shift into 4-byte stores: every instruction) and `ms` (memset-like 4-byte
+stores: pinned, the `jr` computed and the `jalr` intracall; not pinned, or pinned with another interval: both fall
+back).
 
 ### Slot value in the call's own target register
 
@@ -572,7 +590,13 @@ functions stored in slot k only (on every path where r holds that value the call
 first-violation argument), not against every target of the site. In rev101 `ppTask` one `jalr` has two paths
 (slot 356 and the `g_timer_func` word), so the site is not exact; the old filter took every argument register as
 read, which made slot 356 bad. The same filter clears rev3's slot 688 (a tail `jr` through `g_net80211_tx_func`
-in ROM `pp_process_hmac_waiting_txq` gives its slot-688 site a second, unknown path).
+in ROM `pp_process_hmac_waiting_txq` gives its slot-688 site a second, unknown path), and slot 404 in rev101. It
+changes no row (review 93's run with it off: rows identical; bad slots rev3 [688], v11 [108, 356, 688], rev101
+[108, 356, 404, 688]); it only shrinks the bad-slot set.
+
+ABI premise (the same as R5 premise 2): a callee reads no caller-saved register other than a0..a7 at entry
+(liveness tracks only a0..a7, so a target in a t-register is filtered out). A target in an s-register is saved
+and restored by the callee, a copy, not a use.
 
 ### Tail-merged slot calls: per-edge entry states
 
@@ -582,8 +606,8 @@ the slot-176 paths pass the dispatch value, 0..29, or 4). Joined at the `jalr`, 
 (`ppProcessTxQ`) got a0 in 0..255, and its queue index reached +888 in `ppSearchTxframe`, `ppSelectNextQueue`
 and `ppDisableQueue` (8 load888 rows, flash and ROM). Now, when every predecessor edge of such a site carries
 exactly one slot value in the target register, `Ranges` takes each slot's callee entry state from the edges that
-carry that slot only (`_wpreds`, `Ranges.edge_state`). The edge state is the caller's state after the predecessor,
-so this is the join over exactly the paths on which that callee is called.
+carry that slot only (`_wpreds`, `Ranges.edge_state`, recomputed on every census pass). The edge state is the
+caller's state after the predecessor, so this is the join over exactly the paths on which that callee is called.
 
 ### R1, R2a, R2b and R4 with the fixes
 
@@ -630,12 +654,13 @@ fixes `PYTHONHASHSEED`.
 | `esc-ext` (`lmacDiscardMSDU` a3 to `lmacDebugTxDrop`) | 1 | 1 | 1 |
 | `ret-ent` listed (not stale-a1 only; flash; ROM) | 6; 8 | 0; 6 | 0; 6 |
 
-**Class (a) closes on the fixed CFG in all three configurations**: the only `load888` rows are the invoker
-`ppProcTxCallback` itself, flash and ROM (the positive control), plus one held row in rev3 (counted only). It
-rests on this section's rules, which are new and for review: P-LABEL (flash `jr` successors), the computed-jump
-rule (memset), the target-register filter and the per-edge entry states. Without the last two, v1.1 and rev101
-keep 8 load888 rows (the `ppTask` tail-merged call above), so class (a) in the default configuration depends on
-them. Without P-LABEL or the computed-jump rule the runs do not get that far (next paragraph).
+**Class (a) is closed (review 93)** in all three configurations, i.e. in the default configuration on v0.3/v0.4
+and v1.1 silicon and in rev-min 101: the only `load888` rows are the invoker `ppProcTxCallback` itself, flash and
+ROM (the positive control), plus one held row in rev3 (counted only). It rests on P-LABEL (flash `jr`
+successors), the computed-jump rule with the stride check (memset) and the per-edge entry states, all accepted by
+review 93. The 8 v1.1/rev101 rows (the `ppTask` tail-merged call above) depend on the per-edge entry states
+alone; the target-register filter changes no row. Without P-LABEL or the computed-jump rule the runs do not get
+that far (next paragraph). 0x24 stays one-way: (b) to (d) remain open.
 
 **The mandated rule alone.** With every instruction as the successor of every unclassified `jr` (flash too) the
 rev3, v1.1 and rev101 runs did not reach a fixpoint in 65 minutes (stopped). A profile showed flash functions
@@ -660,12 +685,16 @@ unclassified ROM `jr`s, 19 after noreturn calls (`abort`, `__assert_func`, and i
 (`__umodsi3`/`__modsi3` calling `__udivsi3` with the return address in t0), and 2 others: data disassembled as
 code after `_data_end`, and flash `cnx_auth_done`, whose path goes from one switch's `jr` to the other switch's
 case label (P-LABEL gives each `jr` both tables' labels); the case block is only reached from its own switch,
-whose path sets the register first. v1.1 and rev101: the same classes, `cnx_auth_done` only.
+whose path sets the register first. v1.1 and rev101: the same classes, `cnx_auth_done` only. Review 93 checked
+both by hand. The bulk read through every-instruction edges assumes those ROM `jr`s are tail calls: of rev3's ROM
+non-`ra` `jr`s, 364 follow a frame teardown and 176 are in frameless functions; of the 40 with a live frame the
+tool reads most as tables, and the remaining `any` ones are BT and boot code (`r_ecc_init`, `r_llc_*`, `r_lld_*`,
+`r_sch_slice_*`, `r_rwip_lpcycles_2_hus`, `UartDwnLdProc`, `esp_rom_spiflash_*`, `spi_slave_download`), none on
+the Wi-Fi P path (review 93's `romjr_scan.py`).
 
-### For review
+### Review status
 
-- the CFG rule, P-LABEL and `rangeopen.py --labels-out`;
-- the computed-jump/intracall rule and its iteration;
-- the target-register census filter and the per-edge slot entry states;
-- the R5 argument above with the premise checks;
-- R1 (per-image roots, v1.1 run), R2a control, R2b list, R4 check as above.
+Review 93 (2026-12-22) accepted P-LABEL, the target-register filter, the per-edge entry states and the IPA-RA
+residue, and the computed-jump rule's induction; its requested changes (the stride check and the memset pins, the
+P-LABEL fail-closed checks, the per-pass reset of `_wpreds`, and this section's wording) are in. With them it
+rules class (a) closed. The results file was re-run with these changes: the same rows in all three configurations.

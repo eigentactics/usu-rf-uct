@@ -65,6 +65,9 @@ Review-85 fixes (espnow-ranges2, 2026-12-22):
   value on every path is a tail call to a function start (no intra-function successor; the run refuses if such a
   slot's contents are not only wdev_funcs_init's function values); every other indirect jr gets every instruction
   of its function as successor (globflow's ROM jr rule), and keeps its tail-call reading.
+- Review 93: a computed target set is accepted only if every even address in its interval is an instruction start,
+  or at the two pinned ROM memset sites (COMPUTED_PINS, hand-checked stride); --flash-labels refuses a label that is
+  not an instruction start; per-edge slot sets are reset each census pass.
 - R4: a NULL-only slot site calls nothing only if the call is behind a NULL test of the same value on every path
   (checked; else unresolved).
 - divu by an interval containing 0 gives any (RISC-V: 0xffffffff); canon() guards I(0).
@@ -286,6 +289,27 @@ def romjr_classify(insns, lo, hi, read_word):
     """insns: [(addr, mnemonic, operands)] up to and including the jr. ('table', [targets]) or ('unknown', None)."""
     c, tg = romjr.classify(insns, lo, hi, read_word)
     return ('table', tg) if c == 'table' and tg else ('unknown', None)
+
+
+# Review 93: an interval has no stride, and a jr/jalr target can be any even address (RV32IMC). A computed target
+# set is accepted only if every even address in the interval is an instruction start, or for the two ROM memset
+# sites pinned below, whose stride review 93 checked by hand (both ROM images; same offsets): `jr 10(a3)` reaches
+# +0x3a + 4k (the 15 byte stores and the ret), `jalr -88(a3)` reaches +0x3a + 4k (the 15 byte stores). For a pinned
+# site the interval Ranges computes must equal the hand-checked one, and every stride point must be an instruction
+# start.
+COMPUTED_PINS = {('memset', 0x36): (4, 0x3a, 0x76), ('memset', 0x96): (4, 0x3a, 0x72)}
+
+
+def computed_targets(f, off, u, idx):
+    """instruction indices a computed jump at function offset off with target interval u may reach, or None"""
+    lo = u[0] & ~1
+    if all(a in idx for a in range(lo, u[1] + 1, 2)):
+        return [idx[a] for a in range(lo, u[1] + 1, 2)]
+    pin = COMPUTED_PINS.get((f.name, off))
+    if f.unit != 'flash' and pin and (u[0] - f.addr, u[1] - f.addr) == pin[1:] and \
+            all(a in idx for a in range(u[0], u[1] + 1, pin[0])):
+        return [idx[a] for a in range(u[0], u[1] + 1, pin[0])]
+    return None
 
 
 def is_ijr(mn, p, ct):
@@ -1169,6 +1193,7 @@ class World:
         register rows that liveness shows are not read"""
         self._wraw = []
         self.wdev_bad = set()
+        self._wpreds = {}                     # review 93: per-edge slot sets are recomputed each pass
         for f in self.fns:
             sites, rows = self._wdev_fn(f)
             self._wsites[f.key] = sites
@@ -1491,8 +1516,12 @@ class World:
             # compiled code forms one only through a relocation (a jump table's words, a label address); the
             # jr's intra-function successors are the labels of this function that some relocation forms
             last = ins[-1][0]
-            labs = sorted({idx[o] for o in self.flash_labels.get((f.member, f.section), ())
-                           if f.addr < o <= last and o in idx})
+            mine = [o for o in self.flash_labels.get((f.member, f.section), ()) if f.addr < o <= last]
+            bad = [o for o in mine if o not in idx]
+            if bad:                                # review 93: a label that is not an instruction start
+                raise SystemExit('--flash-labels: %s %s: labels %s are not instruction starts; refusing (fail closed)'
+                                 % (f.member, f.name, ' '.join('%x' % o for o in bad)))
+            labs = sorted({idx[o] for o in mine})
             for i in ij:
                 tables[i] = labs
         if f.unit != 'flash' and self.rom_img is not None:
@@ -1633,11 +1662,13 @@ class World:
                     v = RIN[i].get(r)
                     u = None if v is None else inorm(v[0] + k, v[1] + k)
                     u = None if u is None else uview(u)
-                    if u is None or not (lo_f <= u[0] and u[1] <= hi_f):
+                    pts = None if u is None or not (lo_f <= u[0] and u[1] <= hi_f) else \
+                        computed_targets(f, ins[i][0] - f.addr, u, idx)
+                    if pts is None:
                         del cur[i]
                         ch = True
                         continue
-                    new = sorted(set(cur[i]) | {j for j, x in enumerate(ins) if u[0] <= x[0] <= u[1]})
+                    new = sorted(set(cur[i]) | set(pts))
                     if new != cur[i]:
                         cur[i] = new
                         ch = True
@@ -3051,11 +3082,15 @@ R85_WANT = {
     'global stores': [(0x3fcdf2fc, 'g_wr', 0x40000204, (1, 1), True), (0x3fcdf2fc, 'g_wr', 0x40000208, (0, 9), False),
                       (0x3fcdf2fc, 'g_wr', 0x4000020c, (0, 0), True), (0x3fcdf2fc, 'g_wr', 0x40000210, (1, 1), False)],
     'no global-init ELF': False,
-    'computed jump': ('computed', [0x40000318, 0x4000031c, 0x40000320]),
+    'computed jump': ('computed', [0x40000318, 0x4000031a, 0x4000031c]),
     'computed jump, guard removed (mutant)': ('any', None),
-    'computed call (memset-like)': [('computed', [0x40000430, 0x40000434, 0x40000438, 0x4000043c]),
-                                    ('intracall', [0x40000430, 0x40000434, 0x40000438])],
+    'computed jump, stride mutant (review 93)': ('any', None),
+    'computed call (memset-like), pinned': [('computed', [0x40000430, 0x40000434, 0x40000438, 0x4000043c]),
+                                            ('intracall', [0x40000430, 0x40000434, 0x40000438])],
+    'computed call (memset-like), not pinned': [('any', None)],
+    'computed call (memset-like), pin interval differs': [('any', None)],
     'tail-merged slot call': {'jt_cb': []}, 'tail-merged slot call, one slot (mutant)': {'jt_cb': [0x14]},
+    'flash label not at an instruction start': 'refused',
     'flash labels': ({'fl_sw': ['labels'], 'fl_tail': ['labels']}, {'fl_sw': [0x1c]}, [[4]]),
     'flash labels, label set empty (mutant)': ({'fl_sw': ['labels'], 'fl_tail': ['labels']}, {'fl_sw': []}, [[]]),
     'flash no labels file': ({'fl_sw': ['any'], 'fl_tail': ['any']}, {'fl_sw': [0x1c]}, [[0, 1, 2, 3, 4, 5, 6, 7, 8]]),
@@ -3152,25 +3187,31 @@ def self_test_r85():
     out['global stores'] = r.global_stores()
     r.run = orig
     out['no global-init ELF'] = globals_shown(r, [])[0]
-    # computed jump (ROM, like memset): target = auipc + 4 * (2 - a2) + 16 with a2 <= 2 guarded; the mutant drops
-    # the guard, so the target interval is unbounded and the jr keeps every instruction
+    # computed jump (ROM): target = auipc + 2 * (2 - a2) + 8 with a2 <= 2 guarded, into 2-byte instructions (every
+    # even address in the interval is an instruction start). Mutants: the guard dropped (unbounded interval), and
+    # review 93's stride mutant (the same shift into 4-byte stores: 0x4000031a is inside a store, so the interval
+    # alone does not give the targets; the jr keeps every instruction).
     cj = """
 40000300 <cj>:
 40000300:	li	t1,2
 40000304:	bgeu	t1,a2,4000030c <cj+0xc>
 40000308:	ret
 4000030c:	sub	a3,t1,a2
-4000030e:	slli	a3,a3,0x2
+4000030e:	slli	a3,a3,0x1
 40000310:	auipc	t0,0x0
 40000314:	add	a3,a3,t0
 40000316:	jr	8(a3)
-40000318:	sb	a1,2(a4)
-4000031c:	sb	a1,1(a4)
-40000320:	sb	a1,0(a4)
-40000324:	ret
+40000318:	mv	a5,a1
+4000031a:	mv	a5,a1
+4000031c:	mv	a5,a1
+4000031e:	ret
 """
+    cjs = cj.replace('40000318:\tmv\ta5,a1\n4000031a:\tmv\ta5,a1\n4000031c:\tmv\ta5,a1\n4000031e:\tret',
+                     '40000318:\tsb\ta1,2(a4)\n4000031c:\tsb\ta1,1(a4)\n40000320:\tsb\ta1,0(a4)\n40000324:\tret')
+    assert cjs != cj
     for tag, txt in (('computed jump', cj), ('computed jump, guard removed (mutant)',
-                                            cj.replace('40000304:\tbgeu\tt1,a2,4000030c <cj+0xc>', '40000304:\tnop'))):
+                                            cj.replace('40000304:\tbgeu\tt1,a2,4000030c <cj+0xc>', '40000304:\tnop')),
+                     ('computed jump, stride mutant (review 93)', cjs)):
         with tempfile.NamedTemporaryFile('w', suffix='.lst', delete=False) as fc:
             fc.write(txt)
         w = World(parse(fc.name, 'rom'), set(), True)
@@ -3210,9 +3251,20 @@ def self_test_r85():
 40000464:	bgeu	t1,a2,4000041c <ms+0x1c>
 40000468:	ret
 """)
-    w = World(parse(fc.name, 'rom'), set(), True)
-    f = w.fns[0]
-    out['computed call (memset-like)'] = [(k, [f.ins[j][0] for j in ex]) for i, (k, ex) in sorted(w._jrclass(f).items())]
+    # 4-byte stores with stride 4: accepted only through a pin (as ROM memset's two sites); without it both fall back
+    for tag, pins in (('computed call (memset-like), pinned', {('ms', 0x2c): (4, 0x30, 0x3c), ('ms', 0x50): (4, 0x30, 0x38)}),
+                      ('computed call (memset-like), not pinned', {}),
+                      ('computed call (memset-like), pin interval differs', {('ms', 0x2c): (4, 0x30, 0x38)})):
+        saved = dict(COMPUTED_PINS)
+        COMPUTED_PINS.clear()
+        COMPUTED_PINS.update(pins)
+        try:
+            w = World(parse(fc.name, 'rom'), set(), True)
+            f = w.fns[0]
+            out[tag] = [(k, None if ex is None else [f.ins[j][0] for j in ex]) for i, (k, ex) in sorted(w._jrclass(f).items())]
+        finally:
+            COMPUTED_PINS.clear()
+            COMPUTED_PINS.update(saved)
     # tail-merged slot call: two paths load slots 4 and 8 and jump to one jalr; slot 4's callee indexes P by a0,
     # which is 3 on its own path and 221 on slot 8's. Per-edge entry states: no row. Mutant: both paths load slot 4.
     tm = """
@@ -3279,6 +3331,14 @@ Disassembly of section .text.fl_tail:
         sw = [f for f in w.fns if f.name == 'fl_sw'][0]
         out[tag] = (kinds, {'fl_sw': sorted(int(r.split()[0], 16) for r in res.get('fl_sw', ()) if 'jalr through' in r)},
                     [w._cfg(sw)[1]])
+    # review 93: a label that is not an instruction start is refused, not dropped
+    w = World(parse(fl.name, 'flash'), set(), True)
+    w.flash_labels = defaultdict(set, {('y.o', '.text.fl_sw'): {0x12}})
+    try:
+        w._cfg([f for f in w.fns if f.name == 'fl_sw'][0])
+        out['flash label not at an instruction start'] = 'accepted'
+    except SystemExit:
+        out['flash label not at an instruction start'] = 'refused'
     return out
 
 

@@ -118,6 +118,7 @@ def code_labels(readelf, path):
     secs, syms, rels = blocks('-S'), blocks('-s'), blocks('-r')
     assert len(secs) == len(syms) == len(rels)
     found = set()
+    code_labels.skipped = getattr(code_labels, 'skipped', [])
     for (mem, sl), (_, yl), (_, rl) in zip(secs, syms, rels):
         sec = {}
         for line in sl:
@@ -130,6 +131,8 @@ def code_labels(readelf, path):
             q = line.split()
             if len(q) >= 8 and q[0].endswith(':') and q[6].isdigit():
                 sym.setdefault(q[7], (int(q[6]), int(q[1], 16), q[3]))
+            elif len(q) >= 8 and q[0].endswith(':') and q[6] in ('UND', 'ABS', 'COM'):
+                sym.setdefault(q[7], (None, 0, q[3]))      # not defined in a section of this member: not a label
         rsec = None
         for line in rl:
             m = re.match(r"^Relocation section '\.rela(\S+)'", line)
@@ -141,15 +144,20 @@ def code_labels(readelf, path):
                 continue
             if rsec == '.eh_frame' or 'A' not in sec.get(byname.get(rsec, -1), ('', 'A'))[1]:
                 continue
-            m = re.match(r'^(\S+)\s+\+\s+([0-9a-f]+)$', ' '.join(q[4:])) if len(q) >= 5 else None
+            # review 93: a relocation line that cannot be read, or whose symbol is not found, is counted (fail closed)
+            m = re.match(r'^(\S+)\s+([+-])\s+([0-9a-f]+)$', ' '.join(q[4:])) if len(q) >= 5 else None
             if not m:
+                code_labels.skipped.append((mem, rsec, line.strip()))
                 continue
-            name, add = m[1], int(m[2], 16)
+            name, add = m[1], int(m[3], 16) * (1 if m[2] == '+' else -1)
             if name in sym:
                 ndx, val, typ = sym[name]
             elif name in byname:
                 ndx, val, typ = byname[name], 0, 'SECTION'
             else:
+                code_labels.skipped.append((mem, rsec, line.strip()))
+                continue
+            if ndx is None:
                 continue
             sn, fl = sec.get(ndx, ('', ''))
             if 'X' not in fl:
@@ -265,7 +273,10 @@ def main():
             fh.write('# rangeopen.py code labels formed by relocations: member section offset (hex)\n')
             for mem, sn, off in sorted(labs):
                 fh.write('%s %s %x\n' % (mem, sn, off))
-        print('code labels %d' % len(labs))
+        sk = getattr(code_labels, 'skipped', [])
+        print('code labels %d; relocation lines not read: %d' % (len(labs), len(sk)))
+        if sk:
+            raise SystemExit('rangeopen: %d relocation lines could not be read (fail closed): %s' % (len(sk), sk[:5]))
     for elf, lst, lddir, out in a.rom:
         starts = set()
         for line in open(lst, errors='replace'):
