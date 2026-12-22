@@ -1,0 +1,229 @@
+{
+ "bodies": {
+  "bt_rf_coex_hooks_p_set": {
+   "rev0": {
+    "body": "0x4002dec2",
+    "calls": [],
+    "entry": "0x400008e0",
+    "pairs": [],
+    "words": []
+   },
+   "rev101": {
+    "body": "0x40030d26",
+    "calls": [],
+    "entry": "0x400008e0",
+    "pairs": [],
+    "words": []
+   },
+   "rev3": {
+    "body": "0x4002de7e",
+    "calls": [],
+    "entry": "0x400008e0",
+    "pairs": [],
+    "words": []
+   }
+  },
+  "btdm_con_maxevtime_cal_impl": {
+   "rev0": {
+    "body": "0x4001959c",
+    "calls": [],
+    "entry": "0x400008e4",
+    "pairs": [],
+    "words": []
+   },
+   "rev101": {
+    "body": "0x4001aba6",
+    "calls": [],
+    "entry": "0x400008e4",
+    "pairs": [],
+    "words": []
+   },
+   "rev3": {
+    "body": "0x400192ce",
+    "calls": [],
+    "entry": "0x400008e4",
+    "pairs": [],
+    "words": []
+   }
+  },
+  "btdm_controller_get_compile_version_impl": {
+   "rev0": {
+    "body": "0x40002d8c",
+    "calls": [],
+    "entry": "0x400008e8",
+    "pairs": [],
+    "words": []
+   },
+   "rev101": {
+    "body": "0x4000308c",
+    "calls": [],
+    "entry": "0x400008e8",
+    "pairs": [],
+    "words": []
+   },
+   "rev3": {
+    "body": "0x40002e96",
+    "calls": [],
+    "entry": "0x400008e8",
+    "pairs": [],
+    "words": []
+   }
+  },
+  "btdm_enable_scan_continue_impl": {
+   "rev0": {
+    "body": "0x4002065e",
+    "calls": [],
+    "entry": "0x400008f8",
+    "pairs": [],
+    "words": []
+   },
+   "rev101": {
+    "body": "0x40022734",
+    "calls": [],
+    "entry": "0x400008f8",
+    "pairs": [],
+    "words": []
+   },
+   "rev3": {
+    "body": "0x4002048c",
+    "calls": [],
+    "entry": "0x400008f8",
+    "pairs": [],
+    "words": []
+   }
+  },
+  "btdm_get_prevent_sleep_flag_impl": {
+   "rev0": {
+    "body": "0x4002f664",
+    "calls": [],
+    "entry": "0x40000904",
+    "pairs": [],
+    "words": []
+   },
+   "rev101": {
+    "body": "0x40032576",
+    "calls": [],
+    "entry": "0x40000904",
+    "pairs": [],
+    "words": []
+   },
+   "rev3": {
+    "body": "0x4002f622",
+    "calls": [],
+    "entry": "0x40000904",
+    "pairs": [],
+    "words": []
+   }
+  },
+  "hci_le_con_upd_cmd_handler": {
+   "rev0": {
+    "body": "0x4000c79c",
+    "calls": [],
+    "entry": "0x40000918",
+    "pairs": [],
+    "words": [
+     "0x3ff1a7f0"
+    ]
+   },
+   "rev101": {
+    "body": "0x4000ce4a",
+    "calls": [],
+    "entry": "0x40000918",
+    "pairs": [],
+    "words": [
+     "0x3ff1abbc"
+    ]
+   },
+   "rev3": {
+    "body": "0x4000c8ce",
+    "calls": [],
+    "entry": "0x40000918",
+    "pairs": [],
+    "words": [
+     "0x3ff1a8f4"
+    ]
+   }
+  },
+  "lld_con_evt_sd_evt_time_set": {
+   "rev0": {
+    "body": "0x4001d394",
+    "calls": [],
+    "entry": "0x40000a64",
+    "pairs": [],
+    "words": []
+   },
+   "rev101": {
+    "body": "0x4001f28a",
+    "calls": [],
+    "entry": "0x40000a64",
+    "pairs": [],
+    "words": []
+   },
+   "rev3": {
+    "body": "0x4001d168",
+    "calls": [],
+    "entry": "0x40000a64",
+    "pairs": [],
+    "words": []
+   }
+  },
+  "r_ke_msg_send": {
+   "rev0": {
+    "body": "0x4000a274",
+    "calls": [],
+    "entry": "0x40000e44",
+    "pairs": [],
+    "words": []
+   },
+   "rev101": {
+    "body": "0x4000a706",
+    "calls": [],
+    "entry": "0x40000e44",
+    "pairs": [],
+    "words": []
+   },
+   "rev3": {
+    "body": "0x4000a3a6",
+    "calls": [],
+    "entry": "0x40000e44",
+    "pairs": [],
+    "words": []
+   }
+  },
+  "vnd_hci_command_handler_wrapper": {
+   "rev0": {
+    "body": "0x400317d6",
+    "calls": [],
+    "entry": "0x400015ac",
+    "pairs": [],
+    "words": [
+     "0x3ff1b56c"
+    ]
+   },
+   "rev101": {
+    "body": "0x40034a70",
+    "calls": [],
+    "entry": "0x400015ac",
+    "pairs": [],
+    "words": [
+     "0x3ff1b824"
+    ]
+   },
+   "rev3": {
+    "body": "0x400317c4",
+    "calls": [],
+    "entry": "0x400015ac",
+    "pairs": [],
+    "words": [
+     "0x3ff1b580"
+    ]
+   }
+  }
+ },
+ "control_pairs_any_symbol": {
+  "rev0": 20,
+  "rev101": 22,
+  "rev3": 21
+ },
+ "rom_elfs": "20260528"
+}
