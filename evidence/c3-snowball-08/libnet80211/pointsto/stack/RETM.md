@@ -44,7 +44,7 @@ archives (`nm`; the only definition is libnet80211's, and no other archive refer
 | Caller | Default build | Use of the result p |
 |---|---|---|
 | `wpa_supplicant/src/rsn_supp/wpa.c:2779, 2781, 2785, 2787` (`wpa_set_bss`) | yes (`ESP_WIFI_WPA3_COMPATIBLE_SUPPORT` default y for the last two) | Passed with length `p[1] + 2` to `wpa_sm_set_ap_rsn_ie`, `_rsnxe`, `_rsne_override` or `_rsnxe_override`. Each of these runs `os_memdup(p, len)` (and a debug hexdump of the same range) and keeps only the copy. |
-| `wpa.c:2808` | yes (same option) | Tests p against NULL. Reads `p[0]` and `p[1]`, and `p[2..5]` only after a `p[1] >= 4` check. |
+| `wpa.c:2808` | yes (same option) | Tests p against NULL. Reads `p[0]` and `p[1]`, and `p[2..5]` (at 2816) only after a `p[1] >= 4` check (at 2813). |
 | `esp_supplicant/src/esp_wpa3.c:57, 64` | yes (`ESP_WIFI_ENABLE_WPA3_SAE`, `_SAE_H2E`, `_WPA3_COMPATIBLE_SUPPORT` default y) | Tests p against NULL and reads one byte, `p[2]` or `p[6]`. |
 | `esp_wifi/wifi_apps/roaming_app/src/roaming_app.c:392, 396, 1655` | no (`ESP_WIFI_ENABLE_ROAMING_APP` default n; out of the default domain) | Not counted. |
 
@@ -84,8 +84,10 @@ place of `return-to-external` on a0:
   overlap `[k, k + N)` escape (keys `k - 3 .. k + N - 1`, plus keys of unknown offset), with the object's smear.
   The reason is `ret-read-content`. The object itself does not escape.
 - **Global, known offset:** the same over its words, with its smear.
-- **Unknown offset, strided or sub-object view:** the whole object's contents escape, as `content_escape` does,
-  plus the smear. The object itself still does not escape.
+- **Unknown offset, strided or sub-object view:** the whole base object's contents escape, plus the smear. The
+  object itself still does not escape. For a `--layout` sub-object view this is the whole base, not the
+  sub-object's range: N bytes may run past the sub-object's end. Review 82 found the committed c3c1ad9f narrowing
+  to the sub-object; this commit fixes it, with no effect on the C3 figures, where only ebd has a layout.
 - **Anything else** (a stack pointer, a function address): it escapes as before (`return-to-external`).
 
 The claim is limited in three ways:
@@ -95,7 +97,7 @@ The claim is limited in three ways:
 - It covers a0 only. a1 is handled by `--exact-ret` and still escapes as before, so A-PROTO for a1 is **not** used
   here. `read-bytes` refuses to run without `--fnptr --exact-ret`: without `--exact-ret`, a1 would join a0 under the
   claim.
-- It is a `--fnptr`-mode rule. Under `--channels`, `CHN.ret` still escapes the return, so the claim doesn't apply.
+- It needs `--fnptr`, which excludes `--channels`, so a run combining `read-bytes` with `--channels` is refused.
 
 Premises a reviewer should check:
 
@@ -112,7 +114,7 @@ Premises a reviewer should check:
 
 ## Controls
 
-[controls-retm.sh](controls-retm.sh) ([c_retm.S](c_retm.S)) has 28 checks and 10 mutants. It is standalone,
+[controls-retm.sh](controls-retm.sh) ([c_retm.S](c_retm.S)) has 39 checks and 15 mutants. It is standalone,
 because pt-stack owns `controls-stack.sh`. A node (1008 bytes) holds global addresses around the read window
 `[600, 857)`:
 
@@ -134,6 +136,14 @@ The checks:
   the node do not.
 - **CASE=4, an unknown offset:** every word's contents escape (g_lo, g_past, the buffer), but the node does not.
 - **CASE=8, the node also in a1:** it escapes. a1 is not covered.
+- **Review 82's cases** (after its `ctl/c_r82.S`):
+  - CASE=9, node+602, an unaligned k like the real +830: g_ov at +600 overlaps bytes 602..603 and escapes, and g_lo
+    does not;
+  - CASE=10, node+8 plus an unknown offset under `--layout node=a@0,b@512`: g_sub at +520, in sub-object b,
+    escapes, and node.a does not;
+  - CASE=11, `&g_tab+8`, a global at a known offset: g_y at +12 escapes, and g_x at +4 and g_tab do not;
+  - CASE=12, node+600 with g_sm stored at an unknown offset before the other fields exist, so only the node's
+    smear holds it (under `--index`): g_sm escapes.
 - **Schema:** a `read-bytes` entry without `max` is refused, and so is `read-bytes` without `--exact-ret`.
 - **`--null-edges`:**
   - CASE=5 (beqz) and CASE=6 (bnez): returning the register on its zero edge escapes nothing with the option, and
@@ -147,6 +157,10 @@ The mutants, each caught:
 - `retread-fnaddr-kept`: the claim is kept after the address escapes;
 - `retread-short-range`: the range is one byte short;
 - `retread-low-overlap`: the lower overlap is one key too wide;
+- `retread-no-low-overlap` (review 82): the lower overlap is dropped (k-3 → k);
+- `retread-no-smear-T`: the object's smear is not escaped;
+- `retread-G-no-content` and `retread-G-ptr-escapes`: the global branch does nothing, or escapes the pointer;
+- `retread-sub-narrow`: a sub-object view escapes only the sub-object's range;
 - `retread-a1-covered`: a1 is put under the claim;
 - `retread-no-exact-ret`: the `--exact-ret` check is dropped;
 - `retread-no-max-check`: the max check is dropped;

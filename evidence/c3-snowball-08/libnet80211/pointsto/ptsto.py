@@ -779,7 +779,9 @@ def main():
                 b = base_of(x[1]); dep(('FM', b))
                 if isinstance(x[2], int) and x[1] == b and b not in STRIDE and b not in LAYOUT:
                     c = frozenset().union(*[vv for o, vv in FM[b].items() if o is None or not isinstance(o, int) or x[2] - 3 <= o < x[2] + n]) if FM[b] else frozenset()
-                else: c = fm_union(x[1])
+                # a sub-object view (or a strided/unknown-offset one): N bytes from it may run past the sub-object,
+                # so the whole base's contents escape (review 82)
+                else: dep(('FM', b)); c = frozenset().union(*FM[b].values()) if FM[b] else frozenset()
                 esc_add(c | SMEAR[('T', b)], why)
             elif x[0] == 'G' and not fnatom(x):
                 dep(('GM', x[1]))

@@ -198,7 +198,9 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     not. a1 escapes as before, and the claim is void once the function's address escapes. C3 entry:
     `esp_wifi_sta_get_ie`, 257.
 
-  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`), 28 checks and 10 mutants. `stack/controls-stack.sh`
+  Review 82 fix: a `--layout` sub-object view escapes its whole base's contents.
+
+  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`), 39 checks and 15 mutants. `stack/controls-stack.sh`
   passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 

@@ -7,7 +7,7 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; fail=0
-for c in 1 2 3 4 5 6 7 8; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r$c.o" c_retm.S || exit 1; done
+for c in 1 2 3 4 5 6 7 8 9 10 11 12; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r$c.o" c_retm.S || exit 1; done
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
 echo '{"372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
@@ -50,6 +50,22 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     # CASE=8: a1 is outside the claim (A-PROTO is not assumed for a1): the node in a1 escapes
     e=$(esc $R "$D/r8.o")
     has   'a1'            "$e" node:return-to-external
+    # review 82 (CASE=9..12): unaligned k, a --layout sub-object view, a global, the node's smear
+    e=$(esc $R "$D/r9.o")
+    has   'r82 unaligned'     "$e" g_ov:ret-read-content
+    lacks 'r82 unaligned'     "$e" g_lo:
+    lacks 'r82 unaligned'     "$e" node:
+    has   'r82 layout base'   "$(esc --layout node=a@0,b@512 "$D/r10.o")" g_sub:field-of-escaped
+    e=$(esc $R --layout node=a@0,b@512 "$D/r10.o")
+    has   'r82 layout'        "$e" g_sub:ret-read-content
+    lacks 'r82 layout'        "$e" node.a:
+    e=$(esc $R "$D/r11.o")
+    has   'r82 global'        "$e" g_y:ret-read-content
+    lacks 'r82 global'        "$e" g_x:
+    lacks 'r82 global'        "$e" g_tab:
+    e=$(esc $R --index "$D/r12.o")
+    has   'r82 smear'         "$e" g_sm:ret-read-content
+    lacks 'r82 smear'         "$e" node:
     # --null-edges (CASE=5..7): the register a beqz/bnez found zero holds 0 on that edge only
     for c in 5 6 7; do has "null-edges base $c" "$(esc "$D/r$c.o")" node:return-to-external; done
     lacks 'null-edges beqz'    "$(esc --null-edges "$D/r5.o")" node:
@@ -81,6 +97,11 @@ mutant retread-ptr-escapes  "s.replace(\"esc_add(c | SMEAR[('T', b)], why)\", 'e
 mutant retread-no-content   "s.replace('ret_read(val, RETREAD[f.name])', 'pass')" || fail=1
 mutant retread-fnaddr-kept  "s.replace('f.name in RETREAD and f.name not in FNADDR: ret_read', 'f.name in RETREAD: ret_read')" || fail=1
 mutant retread-short-range  "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] - 3 <= o < x[2] + n - 1]) if FM[b]\")" || fail=1
+mutant retread-no-low-overlap "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] <= o < x[2] + n]) if FM[b]\")" || fail=1
+mutant retread-no-smear-T   "s.replace(\"esc_add(c | SMEAR[('T', b)], why)\", 'esc_add(c, why)')" || fail=1
+mutant retread-G-no-content "s.replace(\"esc_add(c | SMEAR[('G', x[1])], why)\", 'pass')" || fail=1
+mutant retread-G-ptr-escapes "s.replace(\"esc_add(c | SMEAR[('G', x[1])], why)\", 'esc_add(frozenset({x}), why)')" || fail=1
+mutant retread-sub-narrow   "s.replace(\"else: dep(('FM', b)); c = frozenset().union(*FM[b].values()) if FM[b] else frozenset()\", 'else: c = fm_union(x[1])')" || fail=1
 mutant retread-low-overlap  "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] - 4 <= o < x[2] + n]) if FM[b]\")" || fail=1
 mutant retread-a1-covered   "s.replace(\"(f.name in RETNULL and f.name not in FNADDR)): esc_add(val1, 'return-to-external')\", \"(f.name in RETNULL and f.name not in FNADDR) or f.name in RETREAD): esc_add(val1, 'return-to-external')\")" || fail=1
 mutant retread-no-exact-ret "s.replace(\"if RETREAD and not (A.fnptr and A.exact_ret):\", \"if False:\")" || fail=1
