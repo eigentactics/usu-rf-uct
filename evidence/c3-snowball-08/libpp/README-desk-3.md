@@ -17,8 +17,8 @@ Per-body text, with its callers, is in `desk-3.json`.
 | no-c3-caller | 15 | 6 `empty_func_*` slot fillers, `pm_beacon_offset_set_rx_beacon_standard`, `pm_tbtt_quick_wake_configure`, `ppRegisterTxDoneUserActionCallback`, `esp_wifi_enable_easy_fragment`, `rotr`, `ppGetTxQFirstAvail_Locked`, `pm_beacon_misc_process`, `pm_pend_noise_check`, `pm_noise_check_process` |
 | disabled-by-esp-idf | 11 | 7 real `pm_beacon_offset_*` bodies, `pm_update_tsf_tick_interval`, `pm_update_modem_sleep_default_params`, `wifi_pm_sleep_lock_acquire`/`_release` |
 | board | 6 | `pm_coex_go_to_sleep`, `pm_is_dream`, `pm_on_probe_resp_rx`, `is_off_channel`, `pm_enable_send_wake_null_on_channel`, `ppSetBarRate` |
-| rig-gap | 2 | `pm_on_tsf_timer`, `pm_illegal_beacon_logger` (ruled) |
-| ruling | 1 | `pm_enable_sleep_delay_timer` (ruled: stays ROM-equivalence debt) |
+| rig-gap | 2 | `pm_on_tsf_timer`, `pm_illegal_beacon_logger` (ruled; carried into `dispositions.json`) |
+| rom-equiv-debt | 1 | `pm_enable_sleep_delay_timer` (ruled: stays ROM-equivalence debt) |
 | held | 4 | `ppCalTkipMic`, `pp_gettid`, `ppResortTxAMPDU`, `pp_default_event_handler` |
 
 ## pm_beacon_offset.o: the Kconfig gate

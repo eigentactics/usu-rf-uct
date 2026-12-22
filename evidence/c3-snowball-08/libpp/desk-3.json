@@ -9,10 +9,11 @@
   "no-c3-caller": "dispositions.json meaning",
   "disabled-by-esp-idf": "dispositions.json meaning (code absent from the image or every caller compiled out by a non-default Kconfig; not runtime gates)",
   "board": "a proposed board route with its callers",
-  "ruling": "needs a coordinator ruling before any route",
+  "ruling": "needs a coordinator ruling before any route (none left after the 2026-12-21 rulings)",
   "held": "private lead or embargo area; no tracked route",
   "rig-gap": "dispositions.json meaning (reachable on the C3, but needs conditions this rig cannot produce)",
-  "existing": "already disposed in libpp/dispositions.json; unchanged"
+  "existing": "already disposed in libpp/dispositions.json; unchanged",
+  "rom-equiv-debt": "ROM-bound and kept on mask ROM (ROM_ONLY); open ROM-equivalence debt, no board route (coordinator 2026-12-21)"
  },
  "entries": {
   "DefFreqCalTimerCB": {
@@ -339,7 +340,7 @@
     "branch_coverage": null,
     "evidence_strength": "strong"
    },
-   "status": "ruling",
+   "status": "rom-equiv-debt",
    "reason": "ROM-bound (esp32c3.rom.ld:715, active) and in rom_override.ROM_ONLY (triage-02 hazard 2: the archive copy, and our C, also set g_pm+440, which ROM's does not), so its C runs in no image we build. Callers: six flash sites in pm.o (bound to the ROM stub in retail) and pp_wdev_funcs+684 (ROM pm_rx_data_process all revisions, eco7-bound only; ROM pm_tx_data_done_process rev101). No board proposal is possible while it stays ROM_ONLY; it is open ROM-equivalence debt. Ruled: stays debt (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\").",
    "callers": [
     "pm.o x6 (ROM stub in retail)",
@@ -843,8 +844,8 @@
   "no-c3-caller": 15,
   "board": 6,
   "disabled-by-esp-idf": 11,
-  "ruling": 1,
   "rig-gap": 2,
-  "held": 4
+  "held": 4,
+  "rom-equiv-debt": 1
  }
 }
