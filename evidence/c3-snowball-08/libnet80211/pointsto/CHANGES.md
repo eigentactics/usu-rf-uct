@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 91 checks and 30 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 98 checks and 32 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -155,6 +155,12 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     element set writes the overlapping words (`setGM` on each key `o-3 .. o+n-1`) instead of smearing the object.
   - Diagnostics `PTSTO_DEBUG=smear:SUBSTR` and `gunk:SUBSTR` print the sites that smear a global, or that turn a
     global address into an unknown-offset one.
+- Step 12:
+  - `--cb-tables` C3 file: the `wps_funcs` table (holder `g_ic+444`, writer `wifi_set_wps_cb_process`; slot 0
+    `wps_parse_scan_result` reads its argument only).
+  - `--osi-event-copy`: the adapter `_event_post` copies `size` bytes of its data argument; a frame argument with
+    a bounded size escapes only the overlapping frame words.
+  - Diagnostic `PTSTO_DEBUG=gleak:SUBSTR:OFF` prints the sites that store a global's address `SUBSTR+OFF`.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
@@ -578,3 +584,74 @@ The command line and output format are unchanged. Model changes:
   entry (positive); one assigned only in esp32c2's ROM script does not (negative); eco3 counts at the
   default revision and eco7 only with `--rev-min 101`; a linker-fragment-only and a comment-only name are
   dropped; a PROVIDE alias stays. The loose rule keeps all seven, so the test discriminates.
+
+## n80-proofs2: context diagnostic (PTSTO_CTX_DIAG)
+
+- `PTSTO_CTX_DIAG=fn,fn,...` with `--channels --contexts-out` prints, for each named function, a `CTXWHY`
+  line per context (origin: root, entry or leaky; one call chain back to it) and a `CTXNOLEAK` line
+  with its contexts recomputed as if no function were leaky (only the entry list is `ext`), plus a
+  count line. Diagnostic only: it sizes what removing leaky escapes could settle. Results and
+  contexts are unchanged; controls-chan passes.
+
+## n80-proofs2: dispatcher census, ppTask guard, C3 ROM-overridden entries (rulings "n80-proofs2 contexts", "contexts 2")
+
+- **`--dispatch FILE`** (dispatch/1 JSON, with `--channels`). For each listed call site `FN+0xADDR` (the
+  `jalr`), the indirect call resolves to a census-complete handler set instead of becoming an unresolved
+  call. When the target value also holds non-function atoms (X), the targets are the whole census;
+  otherwise they are the observed function atoms. Two modes:
+  - `"handlers"`: an explicit census (every name must be an analysed function);
+  - `"table": SYM`: every function atom of the global table SYM (its own section; initial relocations
+    and stores).
+  Each handler then runs in the dispatcher's contexts (a resolved edge). In-run checks void the site
+  for the rest of the run, after which it is an ordinary unresolved call:
+  - any observed function outside the census;
+  - in table mode, any non-function, non-NULL atom in the table, smeared stores included.
+  A `DISPATCH` line reports each site as applied or void (with the reason) or not reached.
+- **`--ctx-guard FN+0xADDR=CTX`.** A call site that runs only in context CTX (ruling (d): the inline
+  `ieee80211_ioctl` → `ieee80211_ioctl_process` call at +0x1d4, taken only when
+  `current_task_is_wifi_task()` is true). The edge passes only CTX, and only from callers that can
+  run in CTX (CTX itself, or `ext`, which is any task). An edge that also has an unguarded site
+  passes everything. `GUARD` lines name the callees seen at each site.
+- **Relation to pt-stack's `--cb-tables`.** `--cb-tables` needs `--fnptr`, which `--channels` refuses
+  (controls-chan). It models outside tables whose slots hold outside functions. `--dispatch` keeps
+  the same contract (a census file with provenance, checked during the run, void on a
+  contradiction) for analysed handlers under `--channels`. The two do not overlap; nothing in
+  ptsto's `--cb-tables` path changed.
+- **`entries.py --rom-overridden tools/rom-override/bodies.json`** (ruling (c)). A C3 ROM-script name
+  makes the flash body an entry only when bodies.json lists it with a non-empty `table_init`, i.e.
+  ROM reaches it through a table the flash code fills. Otherwise the name binds the ROM copy, and
+  the name is dropped with that reason. Ruling (b): the 18 names that only `coexist_debug.c` /
+  `esp_coexist_debug.h` mention (CONFIG_ESP_COEX_GPIO_DEBUG, default n) are reviewed `--exclude`s;
+  `ppTask`'s exclusion now cites the same Kconfig.
+- **Controls.**
+  - `controls-dispatch/run.sh`:
+    - without options, h1, t1, t2 and g_callee are `ext`;
+    - with the census and table sites, both apply, ESC is empty, and the handlers run only on the
+      receiving task;
+    - an entry that stores X into the table voids that site;
+    - a census missing an observed handler voids its site;
+    - the guard keeps g_callee task-only while the unguarded ng_callee stays `ext`;
+    - a mutant whose guard passes every context is caught.
+  - `controls-entries` gains the ROM-overridden cases (one name with `table_init`, one without).
+  - All earlier controls pass: chan, conv, entries, stack.
+- **Registration tables (ruling (3)), `"registered"` sites in the same dispatch/1 file.** A site entry
+  `{"site": DISPATCHER, "registered": NAME, "writers": [FN+0xADDR, ...]}` names a table by its census
+  writer store sites. Function atoms stored at a writer site are registered in NAME, whether or not
+  the table object has escaped (`reg_store`, called from `setFM`/`setGM`). In `note_escape`, a
+  writer's store of a function does not make it leaky. The dispatcher sites resolve to the
+  registered set when the loaded value holds X, else to the observed functions. In-run check: a
+  function observed at a dispatcher but not registered voids the table. Its registered functions
+  then become leaky (`registration-void`), and the site is unresolved from then on. Writer sites are
+  reviewed store instructions into the table. That outside code does not write or call the table
+  is the census assumption the ruling accepts.
+  Controls (`controls-dispatch`, dreg.S/dregbad.S/reg.json):
+  - r1, stored into an escaped table at its census writer, is `ext` without the census and
+    task-only with it;
+  - a store of r2 at a non-writer site voids the table, and both are `ext`;
+  - a mutant that never registers writer stores is caught.
+- **Outside registrations.** A writer site that stores something other than an analysed function
+  (outside code's handler, X) marks the table. Its dispatchers then return `(INDIRECT, registered)`:
+  an outside call (the arguments escape; `ind_ext_of` now accepts that form) plus a resolved edge to
+  every registered function (`do_call` now adds `CHN.edge` for the known part). Control `dregx.S`: r1
+  keeps `task:task_reg` and also gets `ext`, because the outside call receives a5, which holds the
+  target.

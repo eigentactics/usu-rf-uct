@@ -48,7 +48,13 @@ option(C3_PEER_MESH_PS "Mesh scenarios: mesh power save on the peer node (scenar
 option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b)" OFF)
 option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the router is the rig AP (scenario x)" OFF)
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
+option(C3_PEER_MESH_BI1000 "Mesh scenarios: esp_mesh_set_beacon_interval(1000) before esp_mesh_start (QUEUE-2 S4)" OFF)
 option(C3_PEER_MESH_ROUTER_BSSID "Mesh scenarios: the mesh config carries the rig AP's BSSID as router BSSID (scenario m4)" OFF)
+# Scenario z9 (n80-triage Q4): an open SoftAP (SSID C3_PEER_SSID, MAC C3_PEER_AP_MAC, rig channel) whose beacons and probe
+# responses carry a standard OWE Transition Mode element (esp_wifi_set_vendor_ie, OUI 50:6F:9A type 0x1C) naming
+# the rig's OWE BSS (C3_PEER_OWE_BSSID, C3_PEER_ROUTER_SSID). Peer configuration through a public API, not injection.
+option(C3_PEER_OWE_OPEN "Open SoftAP advertising an OWE Transition Mode element (scenario z9)" OFF)
+set(C3_PEER_OWE_BSSID "$ENV{C3_PEER_OWE_BSSID}" CACHE STRING "The rig OWE BSS's BSSID (scenario z9)")
 # Scenario z5 (board queue item 5): a station on the board's own SoftAP (SSID/PSK C3_PEER_ROUTER_SSID/_PSK, WPA2
 # or SAE as the SoftAP offers, LR protocol bit on) that sends a frame every 200 ms to C3_PEER_RELAY_MAC (the rig
 # card, also a station of that SoftAP) and rejoins whenever it is dropped.
@@ -57,6 +63,9 @@ option(C3_PEER_STA_RELAY "Station on the board's SoftAP, relaying to C3_PEER_REL
 # address, sends 10 ESP-NOW frames to C3_PEER_TARGET_AP_MAC (the board's SoftAP) 5 s after its first join, runs
 # max-modem power save with listen interval 10, and 75 s after its first join resets once without deauthentication.
 option(C3_PEER_Q2_LEAD "Scenario z8 lead station (needs C3_PEER_STA_RELAY and C3_PEER_TARGET_AP_MAC)" OFF)
+# n80 QUEUE-2 S1: with C3_PEER_STA_RELAY, the station sends nothing, sets max-modem power save (listen interval 10)
+# 10 s after joining, and 45 s after its first join resets once without deauthentication and rejoins (SAE where offered).
+option(C3_PEER_S1 "QUEUE-2 S1 power-save station (needs C3_PEER_STA_RELAY; not with C3_PEER_Q2_LEAD)" OFF)
 set(C3_PEER_TARGET_AP_MAC "$ENV{C3_PEER_TARGET_AP_MAC}" CACHE STRING "The board's SoftAP MAC (scenario z8)")
 set(C3_PEER_RELAY_MAC "$ENV{C3_PEER_RELAY_MAC}" CACHE STRING "Unicast destination of the relayed frames (scenario z5)")
 if(C3_PEER_STA_RELAY AND (C3_PEER_ROUTER_SSID STREQUAL "" OR C3_PEER_ROUTER_PSK STREQUAL "" OR
@@ -65,6 +74,9 @@ if(C3_PEER_STA_RELAY AND (C3_PEER_ROUTER_SSID STREQUAL "" OR C3_PEER_ROUTER_PSK 
 endif()
 if(C3_PEER_Q2_LEAD AND (NOT C3_PEER_STA_RELAY OR NOT C3_PEER_TARGET_AP_MAC MATCHES "^[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$"))
     message(FATAL_ERROR "C3_PEER_Q2_LEAD needs C3_PEER_STA_RELAY and a lower-case C3_PEER_TARGET_AP_MAC")
+endif()
+if(C3_PEER_S1 AND (NOT C3_PEER_STA_RELAY OR C3_PEER_Q2_LEAD))
+    message(FATAL_ERROR "C3_PEER_S1 needs C3_PEER_STA_RELAY and excludes C3_PEER_Q2_LEAD")
 endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_wifi_peer)

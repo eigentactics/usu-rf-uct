@@ -1,0 +1,10660 @@
+{
+"contexts": {
+"DefFreqCalTimerCB": [],
+"GetAccess": [
+"ext",
+"task:ppTask"
+],
+"RC_GetAckRate": [],
+"RC_GetAckTime": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"RC_GetBlockAckTime": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"RC_GetCtsTime": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"RC_GetDuration": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"RC_GetRtsRate": [],
+"RC_SetBasicRate": [
+"ext",
+"task:ppTask"
+],
+"RxNodeNum": [],
+"SigSpaceFree": [],
+"SigSpaceMalloc": [],
+"TRC_AMPDU_PER_DOWN_THRESHOLD": [
+"ext",
+"task:ppTask"
+],
+"TRC_AMPDU_PER_UP_THRESHOLD": [
+"ext",
+"task:ppTask"
+],
+"TRC_PER_IS_GOOD": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"TxNodeNum": [],
+"_cnx_start_connect_without_scan": [
+"ext",
+"task:ppTask"
+],
+"_do_wifi_disconnect": [
+"ext",
+"task:ppTask"
+],
+"_do_wifi_start": [
+"ext",
+"task:ppTask"
+],
+"_do_wifi_stop": [
+"ext",
+"task:ppTask"
+],
+"_mesh_check_roots_gone": [
+"ext"
+],
+"_mesh_check_window_close_expire": [
+"ext"
+],
+"_mesh_check_window_open_expire": [
+"ext"
+],
+"_mesh_find_root_competitor": [
+"task:mesh_nwk_task_main"
+],
+"_mesh_remove_gone": [
+"ext",
+"task:ppTask"
+],
+"_mesh_reset_window_open_time": [
+"ext",
+"task:ppTask"
+],
+"_mesh_roots_num_reach_max": [],
+"_mesh_roots_process_announce": [
+"ext",
+"task:ppTask"
+],
+"_mesh_roots_process_conflict_table": [
+"ext",
+"task:ppTask"
+],
+"_mesh_roots_process_fixed": [],
+"_mesh_roots_process_fixed.part.0": [
+"ext",
+"task:ppTask"
+],
+"_mesh_roots_process_gone": [
+"ext",
+"task:ppTask"
+],
+"_mesh_roots_process_stop": [
+"ext",
+"task:ppTask"
+],
+"_mesh_roots_process_yield": [
+"ext",
+"task:ppTask"
+],
+"_mesh_set_flag_roots_found": [
+"ext"
+],
+"_mesh_timer_process_announce": [
+"ext"
+],
+"_mesh_timer_process_conflict_root": [
+"ext"
+],
+"_mesh_timer_process_fixed": [
+"ext"
+],
+"_mesh_timer_process_gone": [
+"ext"
+],
+"_mesh_timer_process_yield": [
+"ext"
+],
+"_print_roots_count": [],
+"_wifi_vnd_ext_mesh_roots_free": [
+"ext",
+"task:ppTask"
+],
+"_wifi_vnd_ext_mesh_roots_free.part.0": [
+"ext",
+"task:ppTask"
+],
+"_wifi_vnd_ext_mesh_roots_malloc": [
+"ext",
+"task:ppTask"
+],
+"adc2_wifi_acquire": [
+"ext",
+"task:ppTask"
+],
+"adc2_wifi_release": [
+"ext",
+"task:ppTask"
+],
+"add_appie": [
+"ext",
+"task:ppTask"
+],
+"add_mic_ie_bip": [
+"ext",
+"task:ppTask"
+],
+"addba_get_rap_from_private": [
+"ext"
+],
+"addba_response_txcb": [
+"ext"
+],
+"addba_stop_timeout": [
+"ext",
+"task:ppTask"
+],
+"addba_timeout": [
+"esp_timer"
+],
+"addba_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"ampdu_alloc_rx_ba_index": [
+"ext"
+],
+"ampdu_dispatch": [
+"ext",
+"task:ppTask"
+],
+"ampdu_dispatch_all": [
+"ext",
+"task:ppTask"
+],
+"ampdu_dispatch_as_many_as_possible": [
+"ext",
+"task:ppTask"
+],
+"ampdu_dispatch_movement": [
+"ext",
+"task:ppTask"
+],
+"ampdu_dispatch_upto": [
+"ext",
+"task:ppTask"
+],
+"ampdu_free_rx_ba_index": [
+"ext",
+"task:ppTask"
+],
+"ampdu_process_multicast_address_qos_frame": [
+"ext",
+"task:ppTask"
+],
+"ampdu_rx_start.constprop.0": [
+"ext"
+],
+"ampdu_rx_stop.constprop.0": [
+"ext",
+"task:ppTask"
+],
+"ampdu_tx_stop": [
+"ext",
+"task:ppTask"
+],
+"ap_rx_cb": [
+"ext"
+],
+"ap_sa_query_timeout": [
+"esp_timer"
+],
+"ap_sa_query_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"ap_try_sa_query": [
+"esp_timer"
+],
+"ap_try_sa_query_process": [
+"ext",
+"task:ppTask"
+],
+"band2str": [
+"ext",
+"task:ppTask"
+],
+"bb_intr_handl": [
+"isr"
+],
+"candidate_monitor_timer_start": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"candidate_monitor_timer_stop": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"cannel_scan_connect_state": [],
+"ccmp_decap": [
+"ext"
+],
+"ccmp_encap": [
+"ext"
+],
+"check_bss_queue": [
+"ext",
+"task:ppTask"
+],
+"chip_disable": [
+"ext",
+"task:ppTask"
+],
+"chip_enable": [
+"ext",
+"task:ppTask"
+],
+"chip_post_deinit": [],
+"chm_acquire_lock": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_cancel_op": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_change_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_check_channel_is_valid": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"chm_deinit": [
+"ext",
+"task:ppTask"
+],
+"chm_end_op": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_end_op_timeout": [
+"esp_timer"
+],
+"chm_end_op_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"chm_get_band_from_chan": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"chm_get_chan_info": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_get_channel_index": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_get_current_band": [
+"ext",
+"task:ppTask"
+],
+"chm_get_current_channel": [
+"ext",
+"task:ppTask"
+],
+"chm_get_home_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_get_snd_chan_mode": [
+"ext",
+"task:ppTask"
+],
+"chm_init": [
+"ext",
+"task:ppTask"
+],
+"chm_is_at_home_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_mhz2num": [
+"ext",
+"task:ppTask"
+],
+"chm_phy_change_channel.constprop.0": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_release_lock": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_return_home_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_set_current_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"chm_set_home_channel": [
+"ext",
+"task:ppTask"
+],
+"chm_set_snd_chan": [
+"ext",
+"task:ppTask"
+],
+"chm_start_op": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"cipher_map_net80211_to_public_cipher": [
+"ext",
+"task:ppTask"
+],
+"cipher_type_map_public_to_internal": [
+"ext"
+],
+"clear_bss_queue": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"clear_ic_key": [
+"ext",
+"task:ppTask"
+],
+"clear_mac_queue": [
+"ext",
+"task:ppTask"
+],
+"cnx_add_rc": [
+"ext",
+"task:ppTask"
+],
+"cnx_add_to_blacklist": [
+"ext",
+"task:ppTask"
+],
+"cnx_assoc_timeout": [
+"esp_timer"
+],
+"cnx_assoc_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"cnx_auth_done": [
+"ext",
+"task:ppTask"
+],
+"cnx_auth_timeout": [
+"esp_timer"
+],
+"cnx_auth_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"cnx_beacon_timeout": [
+"esp_timer"
+],
+"cnx_beacon_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"cnx_bss_alloc": [
+"ext",
+"task:ppTask"
+],
+"cnx_bss_init": [
+"ext",
+"task:ppTask"
+],
+"cnx_cal_rc_util": [
+"ext",
+"task:ppTask"
+],
+"cnx_can_do_obss_scan": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"cnx_check_bssid_in_blacklist": [
+"ext",
+"task:ppTask"
+],
+"cnx_choose_rc": [
+"ext",
+"task:ppTask"
+],
+"cnx_clear_blacklist": [
+"ext",
+"task:ppTask"
+],
+"cnx_connect_next_ap": [
+"ext",
+"task:ppTask"
+],
+"cnx_connect_next_ap_timeout": [
+"esp_timer"
+],
+"cnx_connect_next_ap_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"cnx_connect_op": [
+"ext",
+"task:ppTask"
+],
+"cnx_connect_to_bss": [
+"ext",
+"task:ppTask"
+],
+"cnx_csa_cancel_pending_connect": [
+"ext",
+"task:ppTask"
+],
+"cnx_csa_fn": [
+"esp_timer"
+],
+"cnx_csa_fn_process": [
+"ext",
+"task:ppTask"
+],
+"cnx_do_handoff": [
+"ext",
+"task:ppTask"
+],
+"cnx_do_handoff_internal": [
+"ext"
+],
+"cnx_get_authtype_strength": [
+"ext",
+"task:ppTask"
+],
+"cnx_get_next_rc": [
+"ext"
+],
+"cnx_handshake_timeout": [
+"esp_timer"
+],
+"cnx_handshake_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"cnx_is_any_node_connected": [
+"ext",
+"task:ppTask"
+],
+"cnx_is_any_node_connecting": [
+"ext"
+],
+"cnx_node_alloc": [
+"ext",
+"task:ppTask"
+],
+"cnx_node_is_existing": [
+"ext",
+"task:ppTask"
+],
+"cnx_node_join": [
+"ext",
+"task:ppTask"
+],
+"cnx_node_leave": [
+"ext",
+"task:ppTask"
+],
+"cnx_node_remove": [
+"ext",
+"task:ppTask"
+],
+"cnx_node_search": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"cnx_obss_scan": [
+"esp_timer"
+],
+"cnx_obss_scan_done_cb": [
+"ext"
+],
+"cnx_obss_scan_timeout": [
+"esp_timer"
+],
+"cnx_owe_resync_data": [
+"ext",
+"task:ppTask"
+],
+"cnx_probe_rc": [
+"ext"
+],
+"cnx_probe_rc_tx_cb": [
+"ext"
+],
+"cnx_rc_search": [
+"ext",
+"task:ppTask"
+],
+"cnx_rc_update_age": [
+"ext",
+"task:ppTask"
+],
+"cnx_rc_update_rssi": [
+"ext",
+"task:ppTask"
+],
+"cnx_rc_update_state_metric": [
+"ext",
+"task:ppTask"
+],
+"cnx_remove_all_rc": [
+"ext",
+"task:ppTask"
+],
+"cnx_remove_from_blacklist": [
+"ext",
+"task:ppTask"
+],
+"cnx_remove_rc": [
+"ext",
+"task:ppTask"
+],
+"cnx_remove_rc_except": [
+"ext",
+"task:ppTask"
+],
+"cnx_softap_csa": [
+"ext",
+"task:ppTask"
+],
+"cnx_sta_associated": [
+"ext",
+"task:ppTask"
+],
+"cnx_sta_connect_cmd": [
+"ext",
+"task:ppTask"
+],
+"cnx_sta_connect_led_timer_cb": [
+"esp_timer"
+],
+"cnx_sta_leave": [
+"ext",
+"task:ppTask"
+],
+"cnx_sta_pm": [],
+"cnx_sta_pm.part.0": [
+"ext",
+"task:ppTask"
+],
+"cnx_sta_scan_cmd": [
+"ext",
+"task:ppTask"
+],
+"cnx_start_handoff_cb": [
+"ext"
+],
+"cnx_start_obss_scan": [
+"ext",
+"task:ppTask"
+],
+"cnx_stop_obss_scan": [
+"ext",
+"task:ppTask"
+],
+"cnx_traverse_rc_lis_done": [
+"ext"
+],
+"cnx_update_bss": [
+"ext",
+"task:ppTask"
+],
+"cnx_update_bss_more": [
+"ext",
+"task:ppTask"
+],
+"cnx_validate_owe_bss": [
+"ext",
+"task:ppTask"
+],
+"config_get_wifi_task_stack_size": [
+"ext"
+],
+"config_is_cache_tx_buf_enabled": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"create_new_bss_for_sa_query_failed_sta": [
+"ext",
+"task:ppTask"
+],
+"current_task_is_wifi_task": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"dbg_cnt_lmac_drop": [],
+"dbg_ebuf_loc_show": [],
+"dbg_his_lmac_eb_show": [],
+"dbg_his_lmac_event_show": [],
+"dbg_his_lmac_int_show": [],
+"dbg_his_lmac_rx_show": [],
+"dbg_his_lmac_tx_show": [],
+"dbg_hmac_rxtx_statis_dump": [
+"ext"
+],
+"dbg_hmac_statis_dump": [
+"ext"
+],
+"dbg_lmac_diag_statis_dump": [
+"ext"
+],
+"dbg_lmac_get_acs": [],
+"dbg_lmac_hw_statis_dump": [
+"ext"
+],
+"dbg_lmac_init": [
+"ext",
+"task:ppTask"
+],
+"dbg_lmac_ps_statis_dump": [
+"ext"
+],
+"dbg_lmac_ps_statis_reset": [
+"ext",
+"task:ppTask"
+],
+"dbg_lmac_rxtx_statis_dump": [
+"ext"
+],
+"dbg_lmac_statis_dump": [
+"ext"
+],
+"dbg_perf_path_set": [],
+"dbg_perf_path_show": [],
+"dbg_perf_throughput_cal": [],
+"discnx_reason_id2str": [
+"task:mesh_nwk_task_main"
+],
+"dutytype2str": [
+"ext",
+"task:ppTask"
+],
+"empty_func_p_pconfg_r_void": [
+"ext"
+],
+"empty_func_p_ptsf_u32_r_void": [
+"ext"
+],
+"empty_func_p_pvoid_r_void": [
+"ext"
+],
+"empty_func_p_u32_r_void": [
+"ext"
+],
+"empty_func_p_u8_r_void": [
+"ext"
+],
+"empty_func_p_u8_u8_float_float_pparams_r_void": [
+"ext"
+],
+"empty_func_p_u8_u8_pu16_pfloat_r_void": [
+"ext"
+],
+"empty_func_p_void_r_bool": [
+"ext"
+],
+"empty_func_p_void_r_float": [
+"ext"
+],
+"empty_func_p_void_r_void": [
+"ext"
+],
+"emul_timeout": [],
+"esf_buf_alloc": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esf_buf_alloc_default_handler": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esf_buf_alloc_dynamic": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esf_buf_alloc_dynamic_default_handler": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esf_buf_free_static": [
+"ext",
+"task:ppTask"
+],
+"esf_buf_recycle": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esf_buf_recycle_default_handler": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esf_buf_setdown": [
+"ext",
+"task:ppTask"
+],
+"esf_buf_setup": [
+"ext",
+"task:ppTask"
+],
+"esf_buf_setup_for_mesh": [
+"ext",
+"task:ppTask"
+],
+"esf_buf_setup_static": [
+"ext",
+"task:ppTask"
+],
+"esf_buf_statis_dump": [
+"ext"
+],
+"esp_mesh_add_conflict_root": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_allow_root_conflicts": [
+"ext"
+],
+"esp_mesh_ap_enqueue": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ap_list_clear": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ap_list_clear_expire": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ap_list_clear_invalid": [],
+"esp_mesh_ap_list_find": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ap_list_find_expire": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ap_list_find_invalid": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ap_list_update_invalid": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_available_txupQ_num": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_best_effort_tx": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_channel_enable_jp": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_check_multi_redundant_ack": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_check_nonassociated_children": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_check_vnd_ie": [
+"ext"
+],
+"esp_mesh_clear_parent": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_clear_parent.constprop.0.isra.0": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_clear_parent.part.0": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_clear_parent_candidate": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_combine_multi_redundant_ack": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_compute_my_votes": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_compute_votes": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_conn_deinit": [
+"ext"
+],
+"esp_mesh_conn_init": [
+"ext"
+],
+"esp_mesh_connect": [
+"ext"
+],
+"esp_mesh_copy_mgmt_announce": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_create_context": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_create_mbox": [
+"ext"
+],
+"esp_mesh_decrypt_vnd_ie": [
+"ext"
+],
+"esp_mesh_deinit": [
+"ext"
+],
+"esp_mesh_delete_group_addr": [
+"ext"
+],
+"esp_mesh_delete_group_id": [
+"ext"
+],
+"esp_mesh_delete_sub_children": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_delivery_toDS": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_delivery_toSelf": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_disable_ps": [
+"ext"
+],
+"esp_mesh_discard_context": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_disconnect": [
+"ext"
+],
+"esp_mesh_enable_ps": [
+"ext"
+],
+"esp_mesh_encrypt_vnd_ie": [
+"ext"
+],
+"esp_mesh_find_conflict_root": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_fix_root": [
+"ext"
+],
+"esp_mesh_flush_scan_result": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_flush_tcpip_queue": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_flush_upstream_packets": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_force_txupQ_pending": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_forward_check_active": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_forward_packet": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_free_context": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_free_mbox": [
+"ext",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main"
+],
+"esp_mesh_get_active_duty_cycle": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_get_announce_interval": [
+"ext"
+],
+"esp_mesh_get_ap_assoc_expire": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"esp_mesh_get_ap_authmode": [
+"ext"
+],
+"esp_mesh_get_ap_connections": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_get_attempts": [
+"ext"
+],
+"esp_mesh_get_beacon_interval": [
+"ext"
+],
+"esp_mesh_get_capacity_num": [
+"ext"
+],
+"esp_mesh_get_child_idx": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_get_child_idx_lock": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_get_child_num": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_get_config": [
+"ext"
+],
+"esp_mesh_get_conflict_root_state": [
+"ext"
+],
+"esp_mesh_get_group_list": [
+"ext"
+],
+"esp_mesh_get_group_num": [
+"ext"
+],
+"esp_mesh_get_id": [
+"ext"
+],
+"esp_mesh_get_ie_crypto_key": [
+"ext"
+],
+"esp_mesh_get_layer": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_get_max_layer": [
+"ext"
+],
+"esp_mesh_get_network_duty_cycle": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_get_non_mesh_connections": [
+"ext"
+],
+"esp_mesh_get_optlen": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_get_parent_bssid": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_get_parent_candidate": [],
+"esp_mesh_get_parent_monitor_config": [],
+"esp_mesh_get_passive_scan_time": [
+"ext"
+],
+"esp_mesh_get_root_addr": [],
+"esp_mesh_get_root_healing_delay": [
+"ext"
+],
+"esp_mesh_get_router": [
+"ext"
+],
+"esp_mesh_get_router_bssid": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_get_routing_table": [
+"ext"
+],
+"esp_mesh_get_routing_table_size": [
+"ext"
+],
+"esp_mesh_get_rssi_threshold": [
+"ext"
+],
+"esp_mesh_get_rssi_threshold_internal": [
+"ext"
+],
+"esp_mesh_get_running_active_duty_cycle": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_get_rx_pending": [
+"ext"
+],
+"esp_mesh_get_self_organized": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_get_storage": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_get_sub_capacity": [],
+"esp_mesh_get_subnet_nodes_list": [
+"ext"
+],
+"esp_mesh_get_subnet_nodes_num": [
+"ext"
+],
+"esp_mesh_get_switch_parent_paras": [
+"ext"
+],
+"esp_mesh_get_topology": [
+"ext"
+],
+"esp_mesh_get_total_children_num": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_get_total_node_num": [
+"ext"
+],
+"esp_mesh_get_tsf_time": [
+"ext"
+],
+"esp_mesh_get_tx_pending": [
+"ext"
+],
+"esp_mesh_get_type": [
+"ext"
+],
+"esp_mesh_get_vnd_ext_assoc_len": [
+"ext"
+],
+"esp_mesh_get_vnd_roots_len": [
+"ext"
+],
+"esp_mesh_get_vnd_ssid_len": [
+"ext"
+],
+"esp_mesh_get_vote_percentage": [
+"ext"
+],
+"esp_mesh_get_xon_qsize": [
+"ext"
+],
+"esp_mesh_ie_init": [
+"ext"
+],
+"esp_mesh_ie_monitor": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ie_update_capacity": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_ie_update_rssi": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_init": [
+"ext"
+],
+"esp_mesh_insert_child": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_insert_group_addr": [
+"ext"
+],
+"esp_mesh_io_sem_signal": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_io_sem_wait": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_is_device_active": [
+"ext"
+],
+"esp_mesh_is_my_group": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_is_my_ie_encrypted": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_is_nwk_inited": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_is_nwk_running": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_is_ps_enabled": [
+"ext"
+],
+"esp_mesh_is_root": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_is_root_conflicts_allowed": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"esp_mesh_is_root_fixed": [
+"ext"
+],
+"esp_mesh_is_roots_found": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_is_rt_change_debug": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_is_same_router": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_is_scan_allowed": [
+"ext"
+],
+"esp_mesh_is_start_pm_now": [
+"ext"
+],
+"esp_mesh_is_switch_parent": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_look_for_network": [],
+"esp_mesh_lookup_route": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_lookup_sub_route": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_map_change_beacon_interval": [
+"ext"
+],
+"esp_mesh_map_deauth": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_map_probe_response": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_map_reject_connection": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_map_stop_beacon": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_match_self": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_mcast_cover_node": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_monitor_nonassociated_children": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_monitor_parent_candidate_ie": [
+"ext"
+],
+"esp_mesh_monitor_parent_ie": [
+"ext"
+],
+"esp_mesh_monitor_vote_candidate_rssi": [
+"ext"
+],
+"esp_mesh_nvs_deinit": [
+"ext"
+],
+"esp_mesh_nvs_init": [
+"ext"
+],
+"esp_mesh_nvs_operate": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_nvs_set_assoc": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_nvs_set_layer": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_nwk_redundant_route": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_nwk_task_deinit": [
+"ext"
+],
+"esp_mesh_nwk_task_init": [
+"ext"
+],
+"esp_mesh_operation_rxseqno": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_pack_multi_routing_table": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_pack_rmv_announcement": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_parent_reselect": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_parent_select": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_parse_beacon": [
+"ext"
+],
+"esp_mesh_parse_conflict_assoc_ie": [
+"ext"
+],
+"esp_mesh_parse_conflict_roots_ie": [
+"ext"
+],
+"esp_mesh_parse_ext_assoc_ie": [
+"ext"
+],
+"esp_mesh_parse_ps_ie": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_pm_go_to_sleep": [
+"ext"
+],
+"esp_mesh_pm_go_to_wake": [
+"ext"
+],
+"esp_mesh_pm_rx_beacon_process": [
+"ext"
+],
+"esp_mesh_pm_tbtt_timeout_process": [
+"ext"
+],
+"esp_mesh_pm_tx_data_process": [
+"ext"
+],
+"esp_mesh_pm_tx_null_process": [
+"ext"
+],
+"esp_mesh_post_toDS_state": [
+"ext"
+],
+"esp_mesh_print_route_table": [],
+"esp_mesh_print_rxQ_waiting": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_print_scan_result": [
+"ext"
+],
+"esp_mesh_print_txQ_waiting": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_process_bcast": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_process_mcast": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_process_options": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_process_ps_awake": [],
+"esp_mesh_process_ps_type": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_process_redundant_subchildren": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_process_txupQ_pending": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_process_ucast": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_ps_control_check_awake": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_ps_duty_cycle_get_process": [
+"ext"
+],
+"esp_mesh_ps_duty_cycle_set_process": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_ps_duty_ext_get_process": [
+"ext"
+],
+"esp_mesh_ps_duty_signaling": [
+"ext"
+],
+"esp_mesh_ps_get_duties": [
+"ext"
+],
+"esp_mesh_ps_get_ext_duty": [],
+"esp_mesh_push_to_ack_state_queue": [
+"ext"
+],
+"esp_mesh_push_to_myself_queue": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_push_to_nwk_queue": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_push_to_ps_tx_queue": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_push_to_rx_queue": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_push_to_tcpip_queue": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_push_to_tx_queue": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_push_to_wnd_queue": [
+"task:mesh_rx_task_main"
+],
+"esp_mesh_push_to_xmit_state_queue": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_quick_funcs_deinit": [
+"ext"
+],
+"esp_mesh_quick_funcs_init": [
+"ext"
+],
+"esp_mesh_recv": [
+"ext"
+],
+"esp_mesh_recv_release": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_recv_toDS": [
+"ext"
+],
+"esp_mesh_recv_xon": [
+"task:mesh_rx_task_main"
+],
+"esp_mesh_refresh_routing_table": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_remove_child": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_remove_children": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_remove_conflict_root": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_remove_nonassociated_children": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_revote_root": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_root_process_duty_duration_expire": [
+"ext"
+],
+"esp_mesh_route_deinit": [
+"ext"
+],
+"esp_mesh_route_init": [
+"ext"
+],
+"esp_mesh_rt_change_debug": [],
+"esp_mesh_rx_task_deinit": [
+"ext"
+],
+"esp_mesh_rx_task_init": [
+"ext"
+],
+"esp_mesh_scan_done": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_scan_done_get_channel": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_scan_done_vote": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_scan_get_ap_ie_len": [
+"ext"
+],
+"esp_mesh_scan_get_ap_record": [
+"ext"
+],
+"esp_mesh_send": [
+"ext"
+],
+"esp_mesh_send_add_announcement": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_send_block_deinit": [
+"ext"
+],
+"esp_mesh_send_block_event": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_send_block_init": [
+"ext"
+],
+"esp_mesh_send_block_start": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_send_block_time": [
+"ext"
+],
+"esp_mesh_send_mgmt": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_send_rmv_announcement": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_send_root_switch": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"esp_mesh_send_rtable_ack": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_send_rtable_request": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_send_sem_signal": [
+"task:mesh_send_block_main"
+],
+"esp_mesh_send_sem_wait": [
+"ext"
+],
+"esp_mesh_send_stop_vote": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_send_xon": [
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_set_6m_rate": [
+"ext"
+],
+"esp_mesh_set_active_duty_cycle": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_announce_interval": [
+"ext"
+],
+"esp_mesh_set_ap_assoc_expire": [
+"ext"
+],
+"esp_mesh_set_ap_authmode": [
+"ext"
+],
+"esp_mesh_set_ap_connections": [
+"ext"
+],
+"esp_mesh_set_ap_password": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_attempts": [
+"ext"
+],
+"esp_mesh_set_beacon_interval": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_capacity_num": [
+"ext"
+],
+"esp_mesh_set_config": [
+"ext"
+],
+"esp_mesh_set_group_id": [
+"ext"
+],
+"esp_mesh_set_id": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_ie": [],
+"esp_mesh_set_ie.constprop.0.isra.0": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_ie_crypto_funcs": [
+"ext"
+],
+"esp_mesh_set_ie_crypto_funcs_internal": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_ie_crypto_key": [
+"ext"
+],
+"esp_mesh_set_ie_crypto_key_internal": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_max_layer": [
+"ext"
+],
+"esp_mesh_set_network_duty_cycle": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_network_duty_internal": [],
+"esp_mesh_set_non_mesh_connections": [
+"ext"
+],
+"esp_mesh_set_parent": [
+"ext"
+],
+"esp_mesh_set_parent_candidate": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_parent_candidate_config": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_parent_monitor_config": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_passive_scan_time": [
+"ext"
+],
+"esp_mesh_set_root_healing_delay": [
+"ext"
+],
+"esp_mesh_set_router": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_router_bssid": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_set_rssi_threshold": [
+"ext"
+],
+"esp_mesh_set_rssi_threshold_internal": [
+"ext"
+],
+"esp_mesh_set_self_organized": [
+"ext"
+],
+"esp_mesh_set_switch_parent_paras": [
+"ext"
+],
+"esp_mesh_set_topology": [
+"ext"
+],
+"esp_mesh_set_type": [
+"ext"
+],
+"esp_mesh_set_vote_percentage": [
+"ext"
+],
+"esp_mesh_set_xon_qsize": [
+"ext"
+],
+"esp_mesh_sta_connect": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_sta_disassoc": [
+"ext"
+],
+"esp_mesh_sta_disconnect": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_sta_monitor_rssi": [
+"ext"
+],
+"esp_mesh_start": [
+"ext"
+],
+"esp_mesh_stop": [
+"ext"
+],
+"esp_mesh_stop_parent_reconnection": [],
+"esp_mesh_switch_channel": [
+"ext"
+],
+"esp_mesh_switch_channel_internal": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_sync_interface_tsf": [
+"ext"
+],
+"esp_mesh_tx_task_deinit": [
+"ext"
+],
+"esp_mesh_tx_task_init": [
+"ext"
+],
+"esp_mesh_tx_tid_flush": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"esp_mesh_txupQ_pending": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_txupQ_pending_clear_xonseq": [
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_txupQ_pending_delete_child": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_txupQ_pending_get_cidx": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_mesh_txupQ_pending_get_xonseq": [
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_txupQ_pending_insert_child": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_mesh_update_conflict_root": [
+"ext",
+"task:ppTask"
+],
+"esp_mesh_waive_root": [
+"ext"
+],
+"esp_mesh_wifi_recv_cb": [
+"ext",
+"task:ppTask"
+],
+"esp_phy_apply_phy_init_data": [
+"ext"
+],
+"esp_sta_reset_rmac_process": [
+"ext",
+"task:ppTask"
+],
+"esp_test_ap_create_addba": [],
+"esp_test_sta_create_addba": [],
+"esp_wifi_80211_tx": [
+"ext"
+],
+"esp_wifi_action_tx_req": [
+"ext"
+],
+"esp_wifi_ap_deauth_internal": [
+"ext"
+],
+"esp_wifi_ap_get_gtk_rekeying_config_internal": [
+"ext"
+],
+"esp_wifi_ap_get_max_sta_conn": [
+"ext"
+],
+"esp_wifi_ap_get_owe_config_internal": [
+"ext"
+],
+"esp_wifi_ap_get_prof_ap_ssid_internal": [
+"ext"
+],
+"esp_wifi_ap_get_prof_authmode_internal": [
+"ext"
+],
+"esp_wifi_ap_get_prof_pairwise_cipher_internal": [
+"ext"
+],
+"esp_wifi_ap_get_prof_password_internal": [
+"ext"
+],
+"esp_wifi_ap_get_prof_pmk_internal": [
+"ext"
+],
+"esp_wifi_ap_get_sae_ext_config_internal": [
+"ext"
+],
+"esp_wifi_ap_get_sta_aid": [
+"ext"
+],
+"esp_wifi_ap_get_sta_aid_local": [
+"ext"
+],
+"esp_wifi_ap_get_sta_list": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_ap_get_transition_disable_internal": [
+"ext"
+],
+"esp_wifi_ap_is_sta_sae_reauth_node": [
+"ext"
+],
+"esp_wifi_ap_notify_node_sae_auth_done": [
+"ext"
+],
+"esp_wifi_ap_set_group_mgmt_cipher_internal": [
+"ext"
+],
+"esp_wifi_auth_done_internal": [
+"ext"
+],
+"esp_wifi_band_get_config_channel_local": [
+"ext"
+],
+"esp_wifi_beacon_monitor_configure": [
+"ext"
+],
+"esp_wifi_beacon_offset_configure": [
+"ext"
+],
+"esp_wifi_beacon_offset_sample_beacon": [
+"ext"
+],
+"esp_wifi_beacon_offset_set_rx_beacon_standard": [],
+"esp_wifi_clear_ap_list": [
+"ext"
+],
+"esp_wifi_clear_fast_connect": [
+"ext"
+],
+"esp_wifi_coex_pwr_configure": [
+"ext"
+],
+"esp_wifi_config_11b_rate": [
+"ext"
+],
+"esp_wifi_config_80211_tx": [
+"ext"
+],
+"esp_wifi_config_80211_tx_rate": [
+"ext"
+],
+"esp_wifi_connect_internal": [
+"ext"
+],
+"esp_wifi_connectionless_module_set_wake_interval": [
+"ext"
+],
+"esp_wifi_deauth_sta": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_deauthenticate_internal": [
+"ext"
+],
+"esp_wifi_deinit_internal": [
+"ext"
+],
+"esp_wifi_del_key_internal": [],
+"esp_wifi_disable_pmf_config": [
+"ext"
+],
+"esp_wifi_disarm_sta_connection_timer_internal": [
+"ext"
+],
+"esp_wifi_disconnect_internal": [
+"ext"
+],
+"esp_wifi_eb_tx_status_success_internal": [
+"ext"
+],
+"esp_wifi_enable_easy_fragment": [
+"ext"
+],
+"esp_wifi_enable_sae_pk_only_mode_internal": [
+"ext"
+],
+"esp_wifi_enable_sta_privacy_internal": [
+"ext"
+],
+"esp_wifi_force_wakeup_acquire": [
+"ext"
+],
+"esp_wifi_force_wakeup_release": [
+"ext"
+],
+"esp_wifi_ftm_end_session": [
+"ext"
+],
+"esp_wifi_ftm_end_session_local": [
+"ext"
+],
+"esp_wifi_ftm_get_report": [
+"ext"
+],
+"esp_wifi_ftm_get_report_local": [
+"ext"
+],
+"esp_wifi_ftm_initiate_session": [
+"ext"
+],
+"esp_wifi_ftm_resp_set_offset": [
+"ext"
+],
+"esp_wifi_ftm_resp_set_offset_local": [
+"ext"
+],
+"esp_wifi_get_appie_internal": [
+"ext"
+],
+"esp_wifi_get_assoc_bssid_internal": [
+"ext"
+],
+"esp_wifi_get_auto_connect": [],
+"esp_wifi_get_band": [
+"ext"
+],
+"esp_wifi_get_band_mode": [
+"ext"
+],
+"esp_wifi_get_bandwidth": [
+"ext"
+],
+"esp_wifi_get_bandwidths": [
+"ext"
+],
+"esp_wifi_get_beacon_interval": [
+"ext"
+],
+"esp_wifi_get_channel": [
+"ext"
+],
+"esp_wifi_get_config": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"esp_wifi_get_config_channel_local": [
+"ext"
+],
+"esp_wifi_get_config_sae_pwe_h2e_internal": [
+"ext"
+],
+"esp_wifi_get_country": [
+"ext"
+],
+"esp_wifi_get_country_code": [
+"ext"
+],
+"esp_wifi_get_event_mask": [
+"ext",
+"task:ppTask"
+],
+"esp_wifi_get_home_channel": [
+"ext"
+],
+"esp_wifi_get_hostap_private_internal": [
+"ext"
+],
+"esp_wifi_get_inactive_time": [
+"ext"
+],
+"esp_wifi_get_inactive_time_local": [
+"ext"
+],
+"esp_wifi_get_key_internal": [],
+"esp_wifi_get_mac": [
+"ext"
+],
+"esp_wifi_get_macaddr_internal": [
+"ext"
+],
+"esp_wifi_get_max_tx_power": [
+"ext"
+],
+"esp_wifi_get_mode": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"esp_wifi_get_negotiated_bw_local": [
+"ext"
+],
+"esp_wifi_get_negotiated_channel_local": [
+"ext"
+],
+"esp_wifi_get_pmf_config_internal": [
+"ext"
+],
+"esp_wifi_get_promiscuous": [
+"ext"
+],
+"esp_wifi_get_promiscuous_ctrl_filter": [
+"ext"
+],
+"esp_wifi_get_promiscuous_filter": [
+"ext"
+],
+"esp_wifi_get_protocol": [
+"ext"
+],
+"esp_wifi_get_protocols": [
+"ext"
+],
+"esp_wifi_get_ps": [
+"ext"
+],
+"esp_wifi_get_scan_parameters": [
+"ext"
+],
+"esp_wifi_get_spp_attrubute_internal": [
+"ext"
+],
+"esp_wifi_get_sta_hw_key_idx_internal": [
+"ext"
+],
+"esp_wifi_get_sta_key_internal": [
+"ext"
+],
+"esp_wifi_get_tsf_time": [
+"ext"
+],
+"esp_wifi_get_user_init_flag_internal": [
+"ext"
+],
+"esp_wifi_get_wps_status_internal": [
+"ext"
+],
+"esp_wifi_get_wps_type_internal": [
+"ext"
+],
+"esp_wifi_improve_contention_ability": [],
+"esp_wifi_init_internal": [
+"ext"
+],
+"esp_wifi_internal_band_get_config_channel": [],
+"esp_wifi_internal_configure_wake_window": [
+"ext"
+],
+"esp_wifi_internal_crypto_funcs_md5_check": [
+"ext"
+],
+"esp_wifi_internal_esp_wifi_he_md5_check": [
+"ext"
+],
+"esp_wifi_internal_esp_wifi_md5_check": [
+"ext"
+],
+"esp_wifi_internal_free_rx_buffer": [
+"ext"
+],
+"esp_wifi_internal_get_config_channel": [
+"ext"
+],
+"esp_wifi_internal_get_fix_rate": [],
+"esp_wifi_internal_get_log": [
+"ext"
+],
+"esp_wifi_internal_get_mac_clock_time": [
+"ext"
+],
+"esp_wifi_internal_get_mib": [],
+"esp_wifi_internal_get_negotiated_bandwidth": [
+"ext"
+],
+"esp_wifi_internal_get_negotiated_channel": [
+"ext"
+],
+"esp_wifi_internal_get_rts": [],
+"esp_wifi_internal_ioctl": [
+"ext"
+],
+"esp_wifi_internal_is_tsf_active": [
+"ext"
+],
+"esp_wifi_internal_issue_disconnect": [
+"ext"
+],
+"esp_wifi_internal_offchan_cancel": [
+"ext"
+],
+"esp_wifi_internal_on_coex_schm_phase": [],
+"esp_wifi_internal_on_coex_start": [],
+"esp_wifi_internal_osi_funcs_md5_check": [
+"ext"
+],
+"esp_wifi_internal_reg_netstack_buf_cb": [
+"ext"
+],
+"esp_wifi_internal_reg_netstack_buf_cb_local": [
+"ext"
+],
+"esp_wifi_internal_reg_rxcb": [
+"ext"
+],
+"esp_wifi_internal_set_baw": [],
+"esp_wifi_internal_set_fix_rate": [
+"ext"
+],
+"esp_wifi_internal_set_log_level": [
+"ext"
+],
+"esp_wifi_internal_set_log_mod": [
+"ext"
+],
+"esp_wifi_internal_set_mac_sleep": [
+"ext"
+],
+"esp_wifi_internal_set_msdu_lifetime": [
+"ext",
+"task:ppTask"
+],
+"esp_wifi_internal_set_retry_counter": [
+"ext",
+"task:ppTask"
+],
+"esp_wifi_internal_set_rts": [],
+"esp_wifi_internal_set_spp_amsdu": [
+"ext"
+],
+"esp_wifi_internal_set_sta_ip": [
+"ext"
+],
+"esp_wifi_internal_supplicant_header_md5_check": [
+"ext"
+],
+"esp_wifi_internal_tx": [
+"ext"
+],
+"esp_wifi_internal_tx_by_ref": [
+"ext"
+],
+"esp_wifi_internal_tx_is_stop": [],
+"esp_wifi_internal_update_light_sleep_default_params": [
+"ext"
+],
+"esp_wifi_internal_update_light_sleep_wake_ahead_time": [
+"ext"
+],
+"esp_wifi_internal_update_modem_sleep_default_params": [
+"ext"
+],
+"esp_wifi_internal_wifi_he_type_md5_check": [
+"ext"
+],
+"esp_wifi_internal_wifi_type_md5_check": [
+"ext"
+],
+"esp_wifi_ipc_internal": [
+"ext"
+],
+"esp_wifi_is_btm_enabled_internal": [
+"ext"
+],
+"esp_wifi_is_ft_enabled_internal": [
+"ext"
+],
+"esp_wifi_is_mbo_enabled_internal": [
+"ext"
+],
+"esp_wifi_is_rm_enabled_internal": [
+"ext"
+],
+"esp_wifi_is_wpa3_compatible_mode_enabled": [
+"ext"
+],
+"esp_wifi_mesh_reg_rxcb": [
+"ext"
+],
+"esp_wifi_mesh_tx": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"esp_wifi_op_class_supported_internal": [
+"ext"
+],
+"esp_wifi_promiscuous_scan_start": [
+"ext"
+],
+"esp_wifi_register_80211_tx_cb": [
+"ext"
+],
+"esp_wifi_register_eapol_txdonecb_internal": [
+"ext"
+],
+"esp_wifi_register_mgmt_frame_internal": [
+"ext"
+],
+"esp_wifi_register_tx_cb_internal": [
+"ext"
+],
+"esp_wifi_register_wpa2_cb_internal": [
+"ext"
+],
+"esp_wifi_register_wpa_cb_internal": [
+"ext"
+],
+"esp_wifi_remain_on_channel": [
+"ext"
+],
+"esp_wifi_restart": [],
+"esp_wifi_restore": [
+"ext"
+],
+"esp_wifi_scan_get_ap_num": [
+"ext"
+],
+"esp_wifi_scan_get_ap_record": [
+"ext"
+],
+"esp_wifi_scan_get_ap_records": [
+"ext"
+],
+"esp_wifi_scan_get_cur_ap_info": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_scan_get_cur_ap_record": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_scan_sort_ap_records": [
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_scan_sort_get_cur_ap_info": [
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_scan_sort_get_cur_ap_record": [
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_scan_start": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_scan_stop": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_send_deauth_local": [
+"ext"
+],
+"esp_wifi_send_mgmt_frm_internal": [
+"ext"
+],
+"esp_wifi_set_11b_tx_plcp": [],
+"esp_wifi_set_ap_key_internal": [
+"ext"
+],
+"esp_wifi_set_appie_internal": [
+"ext"
+],
+"esp_wifi_set_auto_connect": [],
+"esp_wifi_set_band": [
+"ext"
+],
+"esp_wifi_set_band_mode": [
+"ext"
+],
+"esp_wifi_set_bandwidth": [
+"ext"
+],
+"esp_wifi_set_bandwidths": [
+"ext"
+],
+"esp_wifi_set_beacon_interval": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_set_channel": [
+"ext"
+],
+"esp_wifi_set_config": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_set_country": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_set_country_code": [
+"ext"
+],
+"esp_wifi_set_csi": [
+"ext"
+],
+"esp_wifi_set_csi_config": [
+"ext"
+],
+"esp_wifi_set_csi_rx_cb": [
+"ext"
+],
+"esp_wifi_set_dynamic_cs": [
+"ext"
+],
+"esp_wifi_set_event_mask": [
+"ext"
+],
+"esp_wifi_set_home_channel": [],
+"esp_wifi_set_igtk_internal": [
+"ext"
+],
+"esp_wifi_set_inactive_time": [
+"ext"
+],
+"esp_wifi_set_inactive_time_local": [
+"ext"
+],
+"esp_wifi_set_keep_alive_time": [
+"ext"
+],
+"esp_wifi_set_key_internal": [],
+"esp_wifi_set_mac": [
+"ext"
+],
+"esp_wifi_set_max_tx_power": [
+"ext"
+],
+"esp_wifi_set_mode": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_set_non_mesh_connections": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_set_promiscuous": [
+"ext"
+],
+"esp_wifi_set_promiscuous_ctrl_filter": [
+"ext"
+],
+"esp_wifi_set_promiscuous_filter": [
+"ext"
+],
+"esp_wifi_set_promiscuous_rx_cb": [
+"ext"
+],
+"esp_wifi_set_protocol": [
+"ext"
+],
+"esp_wifi_set_protocols": [
+"ext"
+],
+"esp_wifi_set_ps": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_set_rssi_threshold": [
+"ext"
+],
+"esp_wifi_set_scan_parameters": [
+"ext"
+],
+"esp_wifi_set_sigma_internal": [
+"ext"
+],
+"esp_wifi_set_sleep_min_active_time": [
+"ext"
+],
+"esp_wifi_set_sleep_wait_broadcast_data_time": [
+"ext"
+],
+"esp_wifi_set_sta_key_internal": [
+"ext"
+],
+"esp_wifi_set_sta_rx_probe_req": [],
+"esp_wifi_set_storage": [
+"ext"
+],
+"esp_wifi_set_tx_done_cb": [
+"ext"
+],
+"esp_wifi_set_vendor_ie": [
+"ext"
+],
+"esp_wifi_set_vendor_ie_cb": [
+"ext"
+],
+"esp_wifi_set_vendor_ie_with_ret_cb": [
+"ext"
+],
+"esp_wifi_set_wpa2_ent_state_internal": [
+"ext"
+],
+"esp_wifi_set_wps_cb_internal": [
+"ext"
+],
+"esp_wifi_set_wps_start_flag_internal": [
+"ext"
+],
+"esp_wifi_set_wps_status_internal": [
+"ext"
+],
+"esp_wifi_set_wps_type_internal": [
+"ext"
+],
+"esp_wifi_softap_set_obss_overlap": [
+"ext"
+],
+"esp_wifi_sta_connect_internal": [
+"ext"
+],
+"esp_wifi_sta_disable_owe_trans_internal": [
+"ext"
+],
+"esp_wifi_sta_disable_sae_pk_internal": [
+"ext"
+],
+"esp_wifi_sta_disable_wpa2_authmode_internal": [
+"ext"
+],
+"esp_wifi_sta_get_aid": [
+"ext"
+],
+"esp_wifi_sta_get_aid_local": [
+"ext"
+],
+"esp_wifi_sta_get_ap_info": [
+"ext"
+],
+"esp_wifi_sta_get_ap_info_prof_pmk_internal": [
+"ext"
+],
+"esp_wifi_sta_get_bss_channel_internal": [
+"ext"
+],
+"esp_wifi_sta_get_config_sae_pk_internal": [
+"ext"
+],
+"esp_wifi_sta_get_group_cipher_internal": [
+"ext"
+],
+"esp_wifi_sta_get_ie": [
+"ext"
+],
+"esp_wifi_sta_get_mgmt_group_cipher": [
+"ext"
+],
+"esp_wifi_sta_get_negotiated_phymode": [
+"ext"
+],
+"esp_wifi_sta_get_negotiated_phymode_local": [
+"ext"
+],
+"esp_wifi_sta_get_pairwise_cipher_internal": [
+"ext"
+],
+"esp_wifi_sta_get_prof_authmode_internal": [
+"ext"
+],
+"esp_wifi_sta_get_prof_password_internal": [
+"ext"
+],
+"esp_wifi_sta_get_prof_pmk_internal": [],
+"esp_wifi_sta_get_prof_ssid_internal": [
+"ext"
+],
+"esp_wifi_sta_get_reset_nvs_pmk_internal": [
+"ext"
+],
+"esp_wifi_sta_get_rssi": [
+"ext"
+],
+"esp_wifi_sta_get_sae_identifier_internal": [
+"ext"
+],
+"esp_wifi_sta_is_ap_notify_completed_rsne_internal": [
+"ext"
+],
+"esp_wifi_sta_is_running_internal": [
+"ext"
+],
+"esp_wifi_sta_notify_dpp_config_set_internal": [
+"ext"
+],
+"esp_wifi_sta_pmf_enabled": [
+"ext"
+],
+"esp_wifi_sta_prof_is_rsn_internal": [
+"ext"
+],
+"esp_wifi_sta_prof_is_wapi_internal": [
+"ext"
+],
+"esp_wifi_sta_prof_is_wpa2_internal": [
+"ext"
+],
+"esp_wifi_sta_prof_is_wpa_internal": [
+"ext",
+"task:ppTask"
+],
+"esp_wifi_sta_set_reset_nvs_pmk_internal": [
+"ext"
+],
+"esp_wifi_sta_update_ap_info_internal": [
+"ext"
+],
+"esp_wifi_sta_wpa2_ent_disable_internal": [
+"ext"
+],
+"esp_wifi_sta_wpa2_ent_enable_internal": [
+"ext"
+],
+"esp_wifi_start": [
+"ext"
+],
+"esp_wifi_statis_dump": [
+"ext"
+],
+"esp_wifi_stop": [
+"ext"
+],
+"esp_wifi_tbtt_quick_wake_configure": [],
+"esp_wifi_unregister_wpa2_cb_internal": [
+"ext"
+],
+"esp_wifi_unregister_wpa_cb_internal": [
+"ext"
+],
+"esp_wifi_unset_appie_internal": [
+"ext"
+],
+"esp_wifi_update_listen_interval": [],
+"esp_wifi_update_tsf_tick_interval": [
+"ext"
+],
+"esp_wifi_use_supp_pmk_cache": [
+"ext"
+],
+"esp_wifi_vnd_lora_disable": [
+"ext",
+"task:ppTask"
+],
+"esp_wifi_vnd_lora_enable": [
+"ext",
+"task:ppTask"
+],
+"esp_wifi_vnd_mesh_deinit": [
+"ext"
+],
+"esp_wifi_vnd_mesh_get": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_vnd_mesh_init": [
+"ext"
+],
+"esp_wifi_vnd_mesh_set": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_vnd_roots_get": [],
+"esp_wifi_vnd_roots_set": [
+"task:mesh_nwk_task_main"
+],
+"esp_wifi_wpa_ptk_init_done_internal": [
+"ext"
+],
+"free_bss_info": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"free_mac_info": [
+"ext",
+"task:ppTask"
+],
+"ftm_add_resp_session": [
+"ext"
+],
+"ftm_burst_dur_to_usec": [
+"ext",
+"task:ppTask"
+],
+"ftm_create_responder_session": [
+"ext"
+],
+"ftm_free_resp_session": [
+"ext",
+"task:ppTask"
+],
+"ftm_get_estimated_dist": [],
+"ftm_get_phy_comp": [
+"ext",
+"task:ppTask"
+],
+"ftm_get_resp_session_by_cookie": [
+"ext",
+"task:ppTask"
+],
+"ftm_get_resp_session_for_peer": [
+"ext",
+"task:ppTask"
+],
+"ftm_initiator_cleanup": [
+"ext",
+"task:ppTask"
+],
+"ftm_initiator_end_session_local": [
+"ext"
+],
+"ftm_initiator_get_report_local": [
+"ext"
+],
+"ftm_initiator_negotiate_session": [
+"ext",
+"task:ppTask"
+],
+"ftm_initiator_offchan_negotiate_sess": [
+"ext"
+],
+"ftm_initiator_on_disconnect": [
+"ext",
+"task:ppTask"
+],
+"ftm_initiator_post_event": [
+"ext",
+"task:ppTask"
+],
+"ftm_initiator_process_resp": [
+"ext"
+],
+"ftm_initiator_session_abort": [
+"ext",
+"task:ppTask"
+],
+"ftm_initiator_session_end": [
+"ext",
+"task:ppTask"
+],
+"ftm_initiator_start_session": [
+"ext",
+"task:ppTask"
+],
+"ftm_is_initiator_supported": [
+"ext",
+"task:ppTask"
+],
+"ftm_is_responder_supported": [
+"ext",
+"task:ppTask"
+],
+"ftm_is_supported": [],
+"ftm_map_bw_param_to_phybw": [],
+"ftm_parse_data": [
+"ext",
+"task:ppTask"
+],
+"ftm_record_t1t4_cb": [
+"ext",
+"task:ppTask"
+],
+"ftm_record_t2t3_cb": [
+"ext",
+"task:ppTask"
+],
+"ftm_request_timeout": [
+"esp_timer"
+],
+"ftm_resp_allocate_para": [
+"ext"
+],
+"ftm_resp_get_burst_inst_delay": [
+"ext"
+],
+"ftm_resp_get_burst_slot": [
+"ext"
+],
+"ftm_responder_cleanup": [
+"ext",
+"task:ppTask"
+],
+"ftm_responder_on_peer_leave": [
+"ext",
+"task:ppTask"
+],
+"ftm_responder_set_offset": [
+"ext"
+],
+"ftm_send_initial_resp": [
+"ext"
+],
+"ftm_send_msmt_pkt": [
+"esp_timer"
+],
+"ftm_send_request": [
+"esp_timer"
+],
+"ftm_session_timeout": [
+"esp_timer"
+],
+"ftm_set_t1t4_cb": [
+"ext",
+"task:ppTask"
+],
+"ftm_start_initiator_local": [
+"ext",
+"task:ppTask"
+],
+"ftm_validate_initiator_config": [
+"ext"
+],
+"gcmp_decap": [
+"ext"
+],
+"gcmp_encap": [
+"ext"
+],
+"get_channel_max_bandwidth": [
+"ext",
+"task:ppTask"
+],
+"get_iav_key": [
+"ext",
+"task:ppTask"
+],
+"get_total_scan_time": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"get_wifi_internal_state": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"getle32": [
+"ext",
+"task:ppTask"
+],
+"hal_agreement_add_rx_ba": [
+"ext"
+],
+"hal_agreement_clr_rx_ba": [
+"ext",
+"task:ppTask"
+],
+"hal_agreement_del_rx_ba": [
+"ext",
+"task:ppTask"
+],
+"hal_attenna_init": [
+"ext",
+"task:ppTask"
+],
+"hal_ba_session_restore": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_ba_session_restore_by_hw_index": [
+"ext",
+"task:ppTask"
+],
+"hal_ba_session_store": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_beacon_ie_crc_get": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_beacon_ie_crc_set": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_clear_rx_beacon_pti": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_clear_sta_tsf_active_state": [
+"ext",
+"task:ppTask"
+],
+"hal_coex_pti_init": [
+"ext",
+"task:ppTask"
+],
+"hal_crypto_clr_key_entry": [
+"ext",
+"task:ppTask"
+],
+"hal_crypto_disable": [
+"ext",
+"task:ppTask"
+],
+"hal_crypto_enable": [
+"ext",
+"task:ppTask"
+],
+"hal_crypto_get_key_entry": [
+"ext",
+"task:ppTask"
+],
+"hal_crypto_get_using_key_idx": [],
+"hal_crypto_init": [
+"ext",
+"task:ppTask"
+],
+"hal_crypto_is_key_valid": [
+"task:ppTask"
+],
+"hal_crypto_mgmt_rx_enabled": [
+"ext",
+"task:ppTask"
+],
+"hal_crypto_set_key_entry": [
+"ext",
+"task:ppTask"
+],
+"hal_deinit": [
+"ext",
+"task:ppTask"
+],
+"hal_disable_mac": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_disable_softap_tsf": [
+"ext",
+"task:ppTask"
+],
+"hal_disable_sta_beacon_filter": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_disable_sta_tbtt": [
+"ext",
+"task:ppTask"
+],
+"hal_disable_sta_tsf": [
+"ext",
+"task:ppTask"
+],
+"hal_disable_tsf_timer": [],
+"hal_disable_tsf_timer_wakeup": [],
+"hal_enable_mac": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_enable_sta_beacon_filter": [
+"task:ppTask"
+],
+"hal_enable_sta_dump_beacon": [],
+"hal_enable_sta_tbtt": [
+"ext",
+"task:ppTask"
+],
+"hal_enable_sta_tsf": [
+"ext",
+"task:ppTask"
+],
+"hal_enable_tsf_timer": [],
+"hal_enable_tsf_timer_wakeup": [],
+"hal_get_sta_next_tbtt": [],
+"hal_get_sta_tsf": [
+"ext",
+"task:ppTask"
+],
+"hal_get_time_to_sta_next_tbtt": [
+"ext",
+"task:ppTask"
+],
+"hal_get_tsf_time": [
+"ext",
+"task:ppTask"
+],
+"hal_init": [
+"ext",
+"task:ppTask"
+],
+"hal_is_sta_tsf_active": [
+"ext"
+],
+"hal_mac_clr_bssid": [],
+"hal_mac_clr_txq_state": [
+"task:ppTask"
+],
+"hal_mac_deinit": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_mac_disable_low_rate": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_enable_low_rate": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_fill_hwtxop": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_ftm_get_t3": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_get_txq_pmd": [
+"task:ppTask"
+],
+"hal_mac_get_txq_state": [
+"task:ppTask"
+],
+"hal_mac_init": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_mac_interrupt_clr_event": [
+"isr"
+],
+"hal_mac_interrupt_clr_watchdog": [],
+"hal_mac_interrupt_get_event": [
+"isr"
+],
+"hal_mac_is_dma_enable": [
+"ext",
+"isr"
+],
+"hal_mac_is_low_rate_enabled": [
+"ext"
+],
+"hal_mac_is_txq_enabled": [],
+"hal_mac_is_txq_valid": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_rate_autoack_init": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_rx_disable": [],
+"hal_mac_rx_enable": [],
+"hal_mac_rx_get_end_info": [],
+"hal_mac_rx_get_end_state": [],
+"hal_mac_rx_get_last_dscr": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_mac_rx_is_dscr_reload": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_rx_read_rxdscrlast": [],
+"hal_mac_rx_read_rxdscrnext": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_rx_set_base": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_rx_set_dscr_reload": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_rx_set_policy": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_mac_set_addr": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_mac_set_bssid": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_mac_set_csi": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_set_rxq_policy": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_mac_set_txq_invalid": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_tsf_get_time": [],
+"hal_mac_tsf_reset": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_tsf_set_time": [
+"ext"
+],
+"hal_mac_tx_config_edca": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_tx_config_timeout": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_tx_get_blockack": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_tx_is_cbw40": [
+"task:ppTask"
+],
+"hal_mac_tx_set_cca": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_tx_set_ppdu": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_txq_disable": [
+"ext",
+"task:ppTask"
+],
+"hal_mac_txq_enable": [
+"ext",
+"task:ppTask"
+],
+"hal_now": [],
+"hal_pm_unblock_txq": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_pwr_interrupt_clr_event": [
+"isr"
+],
+"hal_pwr_interrupt_get_event": [
+"isr"
+],
+"hal_random": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"hal_rx_disable_bssid_check": [
+"ext",
+"task:ppTask"
+],
+"hal_rx_enable_bssid_check": [
+"ext",
+"task:ppTask"
+],
+"hal_set_rx_ack_pti": [
+"ext",
+"task:ppTask"
+],
+"hal_set_rx_active_pti": [
+"ext",
+"task:ppTask"
+],
+"hal_set_rx_beacon_pti": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"hal_set_rx_beacon_time": [
+"ext",
+"task:ppTask"
+],
+"hal_set_sta_beacon_filter": [
+"task:ppTask"
+],
+"hal_set_sta_light_sleep_wake_ahead_time": [
+"ext",
+"task:ppTask"
+],
+"hal_set_sta_tbtt": [
+"ext",
+"task:ppTask"
+],
+"hal_set_sta_tbtt_ahead_time": [
+"ext",
+"task:ppTask"
+],
+"hal_set_sta_tbtt_interval": [
+"ext",
+"task:ppTask"
+],
+"hal_set_sta_tsf": [
+"ext",
+"task:ppTask"
+],
+"hal_set_sta_tsf_wakeup": [
+"ext",
+"task:ppTask"
+],
+"hal_set_tx_pti": [
+"ext",
+"task:ppTask"
+],
+"hal_set_wifi_default_pti": [
+"ext",
+"task:ppTask"
+],
+"hal_sniffer_disable": [
+"ext",
+"task:ppTask"
+],
+"hal_sniffer_enable": [
+"ext",
+"task:ppTask"
+],
+"hal_sniffer_rx_clr_statistics": [],
+"hal_sniffer_rx_set_promis": [
+"ext",
+"task:ppTask"
+],
+"hal_sniffer_set_promis_misc_pkt": [
+"ext",
+"task:ppTask"
+],
+"hal_timer_update_by_rtc": [
+"ext",
+"task:ppTask"
+],
+"hal_tsf_clear_soc_wakeup_request": [],
+"hal_tsf_get_tbttstart": [
+"ext",
+"task:ppTask"
+],
+"hal_tsf_timer_get_target": [],
+"hal_tsf_timer_set_target": [],
+"hostap_add_in_mac_list": [
+"ext",
+"task:ppTask"
+],
+"hostap_auth_open": [
+"ext",
+"task:ppTask"
+],
+"hostap_del_mac_info_from_list": [
+"ext",
+"task:ppTask"
+],
+"hostap_delete_ptk": [
+"ext",
+"task:ppTask"
+],
+"hostap_deliver_data": [
+"ext",
+"task:ppTask"
+],
+"hostap_handle_timer": [
+"esp_timer"
+],
+"hostap_handle_timer_process": [
+"ext",
+"task:ppTask"
+],
+"hostap_ht_operation_update": [
+"ext",
+"task:ppTask"
+],
+"hostap_input": [
+"ext",
+"task:ppTask"
+],
+"hostap_query_mac_in_list": [
+"ext",
+"task:ppTask"
+],
+"hostap_recv_ctl": [
+"ext",
+"task:ppTask"
+],
+"hostap_recv_mgmt": [
+"ext",
+"task:ppTask"
+],
+"ht_action_output": [
+"ext"
+],
+"ht_recv_action_ba_addba_request": [
+"ext"
+],
+"ht_recv_action_ba_addba_response": [
+"ext"
+],
+"ht_recv_action_ba_delba": [
+"ext"
+],
+"ht_send_action_ba_addba": [
+"ext"
+],
+"ht_send_action_ba_delba": [
+"ext"
+],
+"ic_add_rx_ba": [
+"ext"
+],
+"ic_ampdu_op": [
+"ext",
+"task:ppTask"
+],
+"ic_bb_check_noise_init": [],
+"ic_beacon_monitor_configure": [
+"ext"
+],
+"ic_beacon_offset_configure": [
+"ext"
+],
+"ic_beacon_offset_set_rx_beacon_standard": [],
+"ic_clear_data_ifx_tx_queue": [
+"ext"
+],
+"ic_clear_interrupt_handler": [
+"ext",
+"task:ppTask"
+],
+"ic_create_wifi_task": [
+"ext"
+],
+"ic_csi_set_config": [
+"ext",
+"task:ppTask"
+],
+"ic_deinit": [
+"ext",
+"task:ppTask"
+],
+"ic_del_key": [
+"ext",
+"task:ppTask"
+],
+"ic_del_key_all": [
+"ext",
+"task:ppTask"
+],
+"ic_del_ptk_and_gtk_alg": [
+"ext",
+"task:ppTask"
+],
+"ic_del_rx_ba": [
+"ext",
+"task:ppTask"
+],
+"ic_delete_wifi_task": [
+"ext"
+],
+"ic_disable_crypto": [
+"ext",
+"task:ppTask"
+],
+"ic_disable_rx": [
+"ext",
+"task:ppTask"
+],
+"ic_disable_sniffer": [
+"ext",
+"task:ppTask"
+],
+"ic_ebuf_alloc": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ic_ebuf_recycle_rx": [
+"ext",
+"task:ppTask"
+],
+"ic_ebuf_recycle_tx": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ic_enable_rx": [
+"ext",
+"task:ppTask"
+],
+"ic_enable_sniffer": [
+"ext",
+"task:ppTask"
+],
+"ic_get_80211_tx_rate": [
+"ext"
+],
+"ic_get_80211_tx_rate_config": [],
+"ic_get_G6M_sched": [],
+"ic_get_addr": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_get_default_sched": [
+"ext"
+],
+"ic_get_espnow_rate": [
+"ext"
+],
+"ic_get_fix_rate": [],
+"ic_get_keep_alive_time": [
+"ext",
+"task:ppTask"
+],
+"ic_get_key": [
+"ext",
+"task:ppTask"
+],
+"ic_get_next_bcnoffset": [
+"ext",
+"task:ppTask"
+],
+"ic_get_next_tbtt": [
+"ext",
+"task:ppTask"
+],
+"ic_get_pp_hdl": [
+"ext"
+],
+"ic_get_promis_ctrl_filter": [
+"ext"
+],
+"ic_get_promis_filter": [
+"ext"
+],
+"ic_get_ptk_alg": [
+"ext",
+"task:ppTask"
+],
+"ic_get_random": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ic_get_rssi": [],
+"ic_get_trc": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_init": [
+"ext",
+"task:ppTask"
+],
+"ic_interface_enabled": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_is_mgmt_hwdecr_enabled": [
+"ext",
+"task:ppTask"
+],
+"ic_is_pure_sta": [],
+"ic_is_sta_tsf_active": [
+"ext"
+],
+"ic_mac_deinit": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_mac_init": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_obtain_key": [
+"task:ppTask"
+],
+"ic_pp_post": [],
+"ic_register_config_cb": [
+"ext"
+],
+"ic_register_csi_rx_cb": [
+"ext"
+],
+"ic_register_ftm_callbacks": [
+"ext",
+"task:ppTask"
+],
+"ic_register_michael_mic_failure_cb": [
+"ext",
+"task:ppTask"
+],
+"ic_register_net80211_tx_cb": [
+"ext",
+"task:ppTask"
+],
+"ic_register_pm_tx_null_cb": [
+"ext",
+"task:ppTask"
+],
+"ic_register_pp_tx_done_cb": [
+"ext"
+],
+"ic_register_promis_rx_cb": [
+"ext"
+],
+"ic_register_rx_cb": [
+"ext",
+"task:ppTask"
+],
+"ic_register_timer_cb": [
+"ext",
+"task:ppTask"
+],
+"ic_register_timer_post_cb": [
+"ext"
+],
+"ic_register_tx_cb": [
+"ext",
+"task:ppTask"
+],
+"ic_reset_rx_ba": [
+"ext",
+"task:ppTask"
+],
+"ic_reset_tbtt": [
+"ext",
+"task:ppTask"
+],
+"ic_rx_disable_bssid_check": [
+"ext",
+"task:ppTask"
+],
+"ic_rx_enable_bssid_check": [
+"ext",
+"task:ppTask"
+],
+"ic_set_80211_tx_rate": [
+"ext"
+],
+"ic_set_80211_tx_rate_config": [
+"ext"
+],
+"ic_set_ac_param": [
+"ext",
+"task:ppTask"
+],
+"ic_set_bar_rate": [
+"ext"
+],
+"ic_set_beacon_int": [
+"ext",
+"task:ppTask"
+],
+"ic_set_bssid": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_set_csi": [
+"ext",
+"task:ppTask"
+],
+"ic_set_current_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_set_fix_rate": [
+"ext",
+"task:ppTask"
+],
+"ic_set_interface": [
+"ext",
+"task:ppTask"
+],
+"ic_set_interrupt_handler": [
+"ext",
+"task:ppTask"
+],
+"ic_set_keep_alive_time": [
+"ext"
+],
+"ic_set_key": [
+"ext",
+"task:ppTask"
+],
+"ic_set_mac": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_set_promis_ctrl_filter": [
+"ext",
+"task:ppTask"
+],
+"ic_set_promis_filter": [
+"ext",
+"task:ppTask"
+],
+"ic_set_rx_policy": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_set_rx_policy_ubssid_check": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_set_sleep_min_active_time": [
+"ext"
+],
+"ic_set_sleep_wait_broadcast_data_time": [
+"ext"
+],
+"ic_set_sta": [
+"ext",
+"task:ppTask"
+],
+"ic_set_trc": [
+"ext",
+"task:ppTask"
+],
+"ic_set_vif": [
+"ext",
+"task:ppTask"
+],
+"ic_stop_hw_txq": [
+"ext",
+"task:ppTask"
+],
+"ic_stop_sw_txq": [
+"ext",
+"task:ppTask"
+],
+"ic_trc_set_per_pkt_rate": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_trc_update_def_rate": [
+"ext"
+],
+"ic_trc_update_ifx_phy_mode": [
+"ext",
+"task:ppTask"
+],
+"ic_tx_is_idle": [],
+"ic_tx_pkt": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ic_txq_empty": [
+"ext",
+"task:ppTask"
+],
+"ic_update_light_sleep_default_params": [
+"ext"
+],
+"ic_update_light_sleep_wake_ahead_time": [
+"ext"
+],
+"ic_update_listen_interval": [
+"ext",
+"task:ppTask"
+],
+"ic_update_modem_sleep_default_params": [
+"ext"
+],
+"ic_update_sta_tsf": [
+"ext",
+"task:ppTask"
+],
+"ic_update_trc_params": [
+"ext",
+"task:ppTask"
+],
+"ic_update_tsf_tick_interval": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_action_vendor_reset_seq_state": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_action_vendor_spec_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_action_vendor_spec_esp": [
+"ext"
+],
+"ieee80211_add_assoc_req_ies": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_assoc_resp_ies": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_beacon_app_ies": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_bss_max_idle": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_countryie": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_csa": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_dh_param": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_dsparams": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_extcap": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_htcap": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_htcap_body": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_htcap_vendor": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_htinfo": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_htinfo_body": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_htinfo_vendor": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_ie_esp_mesh_head": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_ie_vendor_esp_freq_annon": [],
+"ieee80211_add_ie_vendor_esp_head": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_ie_vendor_esp_manufacturer": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_ie_vendor_esp_mesh_group": [],
+"ieee80211_add_ie_vendor_esp_now": [
+"ext"
+],
+"ieee80211_add_ie_vendor_esp_now_head": [],
+"ieee80211_add_ie_vendor_esp_simple_pair": [],
+"ieee80211_add_ie_vendor_esp_ssid": [],
+"ieee80211_add_mesh_assoc_ie": [
+"ext"
+],
+"ieee80211_add_mesh_duty_signaling": [
+"ext"
+],
+"ieee80211_add_mesh_ext_assoc_ie": [
+"ext"
+],
+"ieee80211_add_mesh_ps_ie": [
+"ext"
+],
+"ieee80211_add_mesh_roots_ie": [
+"ext"
+],
+"ieee80211_add_mesh_ssid_ie": [
+"ext"
+],
+"ieee80211_add_probe_req_ies": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_probe_resp_app_ies": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_rates": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_supportedchannels": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_tie_param": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_wme_param": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_add_xrates": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_addba": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_adjust_2nd_chan": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_align_eb": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_alloc_action_vendor_spec": [
+"ext"
+],
+"ieee80211_alloc_challenge": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_alloc_deauth": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_alloc_proberesp": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_alloc_tx_buf": [
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_ampdu_age_all": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_age_bss.isra.0": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_age_handle": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_enable": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_reorder": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_request": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_start_age_timer": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_stop": [],
+"ieee80211_ampdu_stop_age_timer.isra.0": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ampdu_timeout": [
+"esp_timer"
+],
+"ieee80211_amsdu_adjust_head": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_amsdu_adjust_last_length": [],
+"ieee80211_amsdu_encap_check": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_amsdu_length_check": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_amsdu_negotiate": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_amsdu_send_check": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_ap_sa_query_timeout": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ap_try_sa_query": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_assoc": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_assoc_req_construct": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_assoc_resp_construct": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_auth": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_auth_construct": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_beacon": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_beacon_alloc": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_beacon_construct": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_better_rsn_pairwise_cipher": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_cal_tx_pps": [],
+"ieee80211_ccmp_decrypt": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ccmp_encrypt": [],
+"ieee80211_chm_dwell": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_cipher_name": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_classify": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_cnx_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_cnx_connect_next_ap": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_construct_action_vendor_spec": [
+"ext"
+],
+"ieee80211_copy_eb_header": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_crypto_aes_128_cmac_decrypt": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_crypto_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_crypto_available": [],
+"ieee80211_crypto_bip_encrypt": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_crypto_bip_encrypt_with_key": [],
+"ieee80211_crypto_bip_verify_with_key": [],
+"ieee80211_crypto_decap": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_crypto_encap": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_crypto_gmac_decrypt": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_crypto_setkey": [],
+"ieee80211_csa": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_deauth_construct": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_decap": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_decap1": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_decap_amsdu": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_decrypt_espnow_pkt": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_deliver_data": [],
+"ieee80211_disassoc_construct": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_empty_txq": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_encap_amsdu": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_encap_esfbuf": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_encap_keep_alive_data": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_encap_null_data": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_espnow_get_init_flag": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_espnow_set_init_flag": [
+"ext"
+],
+"ieee80211_find_elem": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_find_elem_match": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_find_ext_elem": [],
+"ieee80211_find_ext_ie": [],
+"ieee80211_find_ie": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_find_ie_match": [],
+"ieee80211_free_beacon_eb": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_freedom_deinit": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_freedom_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_freedom_inside_cb": [
+"ext"
+],
+"ieee80211_ftm_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ftm_detach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ftm_measurement_txcb": [
+"ext"
+],
+"ieee80211_ftm_req_timeout": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ftm_req_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ftm_request_txcb": [
+"ext"
+],
+"ieee80211_ftm_sess_timeout": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ftm_sess_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_get_cipher_mic_len": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_get_key": [
+"ext"
+],
+"ieee80211_get_mac_addr_from_frame": [],
+"ieee80211_get_nvs_he_dcm_max_constellation_tx": [],
+"ieee80211_get_nvs_sta_inactive_time": [],
+"ieee80211_get_ptk": [
+"ext"
+],
+"ieee80211_get_regdomain": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_get_robustmgtframe": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_get_spp": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_get_sta_gtk_index": [],
+"ieee80211_get_tx_info_from_eb": [
+"ext"
+],
+"ieee80211_getbcnframe": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_getcapinfo": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_getmgtframe": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_gettid": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_gpsq_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_handshake": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_has_ht40_bss": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_hostap_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_hostap_handle": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_hostap_send_beacon": [
+"esp_timer"
+],
+"ieee80211_hostap_send_beacon_process": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_hostapd_beacon_txcb": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_hostapd_data_txcb": [
+"ext"
+],
+"ieee80211_hostapd_ps_txcb": [
+"ext"
+],
+"ieee80211_ht_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ht_deattach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ht_node_cleanup": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ht_node_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ht_updatehtcap": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ht_updateparams": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ifattach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ifdetach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_init_mesh_assoc_ie": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_ioctl": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_ioctl_deinit": [
+"ext"
+],
+"ieee80211_ioctl_init": [
+"ext"
+],
+"ieee80211_ioctl_process": [
+"task:ppTask"
+],
+"ieee80211_is_11b_rate": [],
+"ieee80211_is_40mhz_valid_bw": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_is_action_category_robust": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_is_bufferable_mmpdu": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_is_ht_cipher": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_is_lr_only": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_is_mesh_roots_announce": [
+"ext"
+],
+"ieee80211_is_mesh_roots_announce_used": [],
+"ieee80211_is_mesh_roots_fixed": [
+"ext"
+],
+"ieee80211_is_mesh_roots_gone": [
+"ext"
+],
+"ieee80211_is_mesh_roots_valid": [
+"ext"
+],
+"ieee80211_is_mesh_roots_yield": [
+"ext"
+],
+"ieee80211_is_mesh_roots_yield_used": [],
+"ieee80211_is_robust_mgmt_frm": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_is_support_rate": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_is_tx_allowed": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_iserp_rateset": [],
+"ieee80211_max_bandwidth_negotiation_process": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_mesh_quick_deinit": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_mesh_quick_get": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_mesh_quick_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_mesh_quick_set": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_mgmt_output": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_mlme_connect_bss": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_mt_key_clear_mask": [
+"ext"
+],
+"ieee80211_mt_key_is_mask": [
+"ext"
+],
+"ieee80211_mt_key_is_mask_zero": [
+"ext"
+],
+"ieee80211_mt_key_set_mask": [
+"ext"
+],
+"ieee80211_node_pwrsave": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_nvs_set_default_ssid": [],
+"ieee80211_output": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_output_do": [
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_output_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_output_pending_eb": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_output_process": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_output_raw_process": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_action": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_beacon": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_htcap": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_obss_scan_param": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_rsn": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_wapi": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_wmeparams": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_parse_wpa": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_phy_2nd_chan_is_valid": [],
+"ieee80211_phy_deinit": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_phy_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_phy_mode_show": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_phy_type_get": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_pm_tx_null_process": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_post_hmac_tx": [
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_probe_send": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_process_bar_info": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_proto_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_protocol_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_psq_cleanup": [],
+"ieee80211_psq_drop_one_pkt": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_psq_find_max_bss": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_psq_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_psq_is_buff_pkt": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_psq_send_one_pkt": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_psq_take_head": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_psq_take_tail": [],
+"ieee80211_public_action_recv_mesh_awake": [
+"ext"
+],
+"ieee80211_public_action_send_mesh_awake": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_pwrsave": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_pwrsave_node_cleanup": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_pwrsave_txcb": [
+"ext"
+],
+"ieee80211_rate_ref_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_raw_frame_sanity_check": [
+"ext"
+],
+"ieee80211_recv_action": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_recv_action_register": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_recv_action_unregister": [],
+"ieee80211_recv_action_vendor_esp_now": [
+"ext"
+],
+"ieee80211_recv_action_vendor_spec": [
+"ext"
+],
+"ieee80211_recv_bar": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_recv_mesh_duty_signaling": [
+"ext"
+],
+"ieee80211_recv_sa_query_req": [
+"ext"
+],
+"ieee80211_recv_sa_query_resp": [
+"ext"
+],
+"ieee80211_recycle_cache_eb": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_reg_encap_amsdu_cb": [],
+"ieee80211_reg_netstack_buf_cb": [
+"ext"
+],
+"ieee80211_regdomain_ap_max_chan": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_ap_min_chan": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_chan_in_range": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_chan_num": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"ieee80211_regdomain_check_ap_channel": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_check_channel": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_get_country": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_get_country_info": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_regdomain_is_active_scan": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_regdomain_max_chan": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_max_tx_power": [],
+"ieee80211_regdomain_min_chan": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"ieee80211_regdomain_policy": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"ieee80211_regdomain_update": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_regdomain_update_in_connect": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_regdomain_update_in_scan": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_register_ftm_timer": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_register_hostap_timer": [
+"ext"
+],
+"ieee80211_register_wapi_cb": [
+"ext"
+],
+"ieee80211_rfid_locp_recv": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_rfid_locp_recv_close": [],
+"ieee80211_rfid_locp_recv_open": [],
+"ieee80211_rfid_locp_recv_reset": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_rsn_cipher_priority": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_scan_attach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_scan_deattach": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_scan_enter_op_chan": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_scan_inter_chan": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_search_node": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_send_action": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_action_register": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_action_unregister": [],
+"ieee80211_send_action_vendor_spec": [
+"ext"
+],
+"ieee80211_send_beacon": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_deauth_no_bss": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_ftmr": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_ftmr_process": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_mgmt": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_nulldata": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_probereq": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_proberesp": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_sa_query": [
+"ext"
+],
+"ieee80211_send_sa_query_req": [
+"ext"
+],
+"ieee80211_send_sa_query_resp": [
+"ext"
+],
+"ieee80211_send_setup": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_send_wake_null": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_appie": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_bss_max_idle_period": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_gtk": [
+"ext"
+],
+"ieee80211_set_hmac_stop": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_key": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_max_rate": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_phy_2nd_chan": [],
+"ieee80211_set_phy_bw": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_phy_mode": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_shortslottime": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_sta_gtk_index": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_tim": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_tx_desc": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_tx_pti": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_set_user_sup_rate": [],
+"ieee80211_setup_basic_htrates": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_htrates": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_lr_rates": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_phy_mode": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_pmf": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_rates": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_rateset": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_ratetable": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_setup_robust_mgmtframe": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_connect": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_disconnect": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_is_connected": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_new_state": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_reset_rmac": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_retry_assoc": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_sa_query_timeout": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_scan": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_try_sa_query": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_sta_tx_disconnect_cb": [
+"ext"
+],
+"ieee80211_timer_connect": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_timer_do_process": [
+"task:ppTask"
+],
+"ieee80211_timer_process": [
+"esp_timer",
+"ext"
+],
+"ieee80211_tx_ftm_msmt": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_tx_ftm_msmt_process": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_tx_mgt_cb": [
+"ext"
+],
+"ieee80211_unregister_wapi_cb": [
+"ext"
+],
+"ieee80211_update_channel": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_update_phy_country": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_user_ie_init": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_ie_set": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_ie_size": [],
+"ieee80211_vnd_ie_size.part.0": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_lora_ie_set": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_lora_ie_size": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_mesh_fully_associated": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_mesh_quick_get": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_mesh_quick_set": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_mesh_roots_get": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_mesh_roots_set": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_vnd_mesh_update_beacon": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_wapi_alloc_tx_buf": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"ieee80211_wme_initparams": [],
+"ieee80211_wme_standard_ac_to_esp_ac": [
+"ext",
+"task:ppTask"
+],
+"ieee80211_wme_updateparams": [
+"ext",
+"task:ppTask"
+],
+"ieee80211w_get_active_igtk_key_id": [
+"ext",
+"task:ppTask"
+],
+"ieee80211w_get_igtk_from_keyidx": [
+"ext",
+"task:ppTask"
+],
+"io_cfg2str": [
+"task:mesh_nwk_task_main"
+],
+"is_esp_manufacturer_oui": [
+"ext",
+"task:ppTask"
+],
+"is_esp_mesh_assoc": [
+"ext",
+"task:ppTask"
+],
+"is_esp_mesh_duty_signaling": [
+"ext"
+],
+"is_esp_mesh_ext_assoc": [
+"ext"
+],
+"is_esp_mesh_ps": [
+"ext",
+"task:ppTask"
+],
+"is_esp_mesh_roots_announce": [
+"ext"
+],
+"is_esp_mesh_roots_fixed": [
+"ext"
+],
+"is_esp_mesh_roots_gone": [
+"ext"
+],
+"is_esp_mesh_roots_yield": [
+"ext"
+],
+"is_esp_mesh_ssid": [
+"ext"
+],
+"is_fragmented_pkt": [
+"task:ppTask"
+],
+"is_lmac_idle": [
+"ext",
+"task:ppTask"
+],
+"is_mesh_child": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"is_mesh_last_parent": [
+"task:mesh_nwk_task_main"
+],
+"is_my_ie_encrypted": [
+"ext",
+"task:ppTask"
+],
+"is_non_esp_oui": [
+"ext",
+"task:ppTask"
+],
+"is_off_channel": [
+"ext",
+"task:ppTask"
+],
+"is_rsne_override_oui": [
+"ext",
+"task:ppTask"
+],
+"is_self_mac_greater": [
+"task:mesh_nwk_task_main"
+],
+"is_valid_sta_mac": [
+"ext",
+"task:ppTask"
+],
+"is_wapi_alloc_tx_buf": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"is_zero_addr": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"lmacAdjustTimestamp": [
+"ext",
+"task:ppTask"
+],
+"lmacDisableTransmit": [
+"task:ppTask"
+],
+"lmacDiscardAgedMSDU": [
+"ext",
+"task:ppTask"
+],
+"lmacDiscardFrameExchangeSequence": [
+"task:ppTask"
+],
+"lmacDiscardMSDU": [
+"ext",
+"task:ppTask"
+],
+"lmacEndFrameExchangeSequence": [
+"task:ppTask"
+],
+"lmacEndRetryAMPDUFail": [
+"task:ppTask"
+],
+"lmacGetTxFrame": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"lmacInit": [
+"ext",
+"task:ppTask"
+],
+"lmacInitAc": [
+"ext",
+"task:ppTask"
+],
+"lmacIsIdle": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"lmacIsLongFrame": [
+"ext",
+"task:ppTask"
+],
+"lmacMSDUAged": [
+"ext",
+"task:ppTask"
+],
+"lmacPostTxComplete": [
+"isr"
+],
+"lmacProcessAckTimeout": [
+"task:ppTask"
+],
+"lmacProcessAllTxTimeout": [
+"isr"
+],
+"lmacProcessCollision": [
+"task:ppTask"
+],
+"lmacProcessCollisions": [
+"isr"
+],
+"lmacProcessCollisions_task": [
+"task:ppTask"
+],
+"lmacProcessCtsTimeout": [
+"task:ppTask"
+],
+"lmacProcessLongFrameSuccess": [],
+"lmacProcessLongRetryFail": [
+"task:ppTask"
+],
+"lmacProcessRxSucData": [
+"isr"
+],
+"lmacProcessShortFrameSuccess": [],
+"lmacProcessShortRetryFail": [
+"task:ppTask"
+],
+"lmacProcessTBSuccess": [],
+"lmacProcessTxComplete": [
+"task:ppTask"
+],
+"lmacProcessTxError": [
+"task:ppTask"
+],
+"lmacProcessTxRtsError": [
+"task:ppTask"
+],
+"lmacProcessTxSuccess": [
+"task:ppTask"
+],
+"lmacProcessTxTimeout": [
+"task:ppTask"
+],
+"lmacProcessTxopQComplete": [
+"task:ppTask"
+],
+"lmacProcessTxopSuccess": [],
+"lmacProcessTxseckiderr": [
+"task:ppTask"
+],
+"lmacReachLongLimit": [
+"ext"
+],
+"lmacReachShortLimit": [
+"ext"
+],
+"lmacRecycleMPDU": [
+"ext",
+"task:ppTask"
+],
+"lmacReleaseTxopQueue": [
+"ext",
+"task:ppTask"
+],
+"lmacRequestTxopQueue": [
+"ext",
+"task:ppTask"
+],
+"lmacRetryTxFrame": [
+"task:ppTask"
+],
+"lmacRxDone": [
+"ext",
+"task:ppTask"
+],
+"lmacSetAcParam": [
+"ext",
+"task:ppTask"
+],
+"lmacSetTxFrame": [
+"ext",
+"task:ppTask"
+],
+"lmacStopTransmit": [
+"ext",
+"task:ppTask"
+],
+"lmacTxDone": [
+"ext",
+"task:ppTask"
+],
+"lmacTxFrame": [
+"ext",
+"task:ppTask"
+],
+"lmac_record_txtime": [
+"ext",
+"task:ppTask"
+],
+"lmac_stop_hw_txq": [
+"ext",
+"task:ppTask"
+],
+"lmac_update_tx_statistic": [],
+"mac_last_rxbuf_init": [
+"ext",
+"task:ppTask"
+],
+"mac_rxbuf_disable": [],
+"mac_rxbuf_init": [
+"ext",
+"task:ppTask"
+],
+"mac_tx_set_duration": [
+"ext",
+"task:ppTask"
+],
+"mac_tx_set_htsig": [
+"ext",
+"task:ppTask"
+],
+"mac_tx_set_plcp0": [
+"ext",
+"task:ppTask"
+],
+"mac_tx_set_plcp1": [
+"ext",
+"task:ppTask"
+],
+"mac_tx_set_plcp2": [
+"ext",
+"task:ppTask"
+],
+"mac_tx_set_pti": [
+"ext",
+"task:ppTask"
+],
+"mac_tx_set_txop_q": [
+"ext",
+"task:ppTask"
+],
+"mac_txrx_init": [
+"ext",
+"task:ppTask"
+],
+"map_wifi_config_sae_pwe_to_supp": [
+"ext",
+"task:ppTask"
+],
+"mesh_add_invalid_rc": [
+"task:mesh_nwk_task_main"
+],
+"mesh_add_option": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"mesh_adjust_passive_scan_time": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_bcn_change_timeout": [
+"esp_timer"
+],
+"mesh_bcn_change_timeout_process": [
+"ext"
+],
+"mesh_bcn_change_timer_start": [
+"task:mesh_nwk_task_main"
+],
+"mesh_candidate_monitor_timeout": [
+"esp_timer"
+],
+"mesh_candidate_monitor_timeout_process": [
+"ext"
+],
+"mesh_chain_header_add_ttl": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"mesh_check_conflict_beacon": [
+"ext"
+],
+"mesh_check_last_rcandidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_check_rc_expire": [
+"task:mesh_nwk_task_main"
+],
+"mesh_check_tid_mbox_full": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"mesh_child_clr_ps_duty": [
+"task:mesh_nwk_task_main"
+],
+"mesh_child_set_ps_duty": [
+"task:mesh_nwk_task_main"
+],
+"mesh_clear_parent_candidate": [
+"ext",
+"task:ppTask"
+],
+"mesh_coding_ie_key": [
+"ext"
+],
+"mesh_connect_to_candidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_connect_to_router": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_construct_rmv_announcement": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_create_task": [],
+"mesh_csa_set_bssid": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_deinit_cb": [
+"ext"
+],
+"mesh_disable_parent_switch_monitor": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_encrypt_ie_plain_key": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_fill_rmv_sub_child": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_find_root_competitor": [
+"task:mesh_nwk_task_main"
+],
+"mesh_flush_txQ": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_flush_upstream_packets": [],
+"mesh_free": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_get_parent_candidate": [
+"ext",
+"task:ppTask"
+],
+"mesh_get_parent_monitor_config": [
+"ext",
+"task:ppTask"
+],
+"mesh_get_rssi_threshold": [
+"ext",
+"task:ppTask"
+],
+"mesh_get_sub_ie": [
+"ext",
+"task:ppTask"
+],
+"mesh_get_subnet_nodes_list": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_get_subnet_nodes_num": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_get_tx_pending": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_get_vnd_roots_len": [
+"ext",
+"task:ppTask"
+],
+"mesh_ie_monitor_timeout": [
+"esp_timer"
+],
+"mesh_ie_monitor_timeout_process": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_ie_type2str": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_init_cb": [
+"ext"
+],
+"mesh_init_rcandidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_is_better_parent": [
+"task:mesh_nwk_task_main"
+],
+"mesh_is_ie_ignored": [
+"ext"
+],
+"mesh_is_last_rc_existing": [
+"task:mesh_nwk_task_main"
+],
+"mesh_is_new_found_conflict_root": [
+"ext",
+"task:ppTask"
+],
+"mesh_is_new_root_found": [
+"ext"
+],
+"mesh_is_new_root_invalid": [
+"ext"
+],
+"mesh_is_yield_root": [
+"task:mesh_nwk_task_main"
+],
+"mesh_look_for_network": [
+"task:mesh_nwk_task_main"
+],
+"mesh_malloc": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_malloc_rmv_announcement": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_mutex_lock": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_mutex_unlock": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_node_process_cycle": [
+"task:mesh_nwk_task_main"
+],
+"mesh_node_process_disconnect": [
+"task:mesh_nwk_task_main"
+],
+"mesh_node_process_healing": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_add_conflict_roots": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_change_layer": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_check_conflict_roots": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_check_layer": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_check_no_parent_found": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_delete_timers": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_duty_check_allowed": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_duty_check_duration_expire": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_duty_clr_master_identity": [
+"ext"
+],
+"mesh_nwk_duty_clr_remaining": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_duty_master_is_root": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_duty_post_event": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_duty_process_remaining": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_duty_set_master_identity": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_duty_set_remaining": [
+"ext",
+"task:ppTask"
+],
+"mesh_nwk_find_conflict_roots": [],
+"mesh_nwk_find_conflict_roots.part.0": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_io_process": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_manual_networking": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_allow_switch": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_child_event": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_conflict_discnx": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_disconnected": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_ie_change": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_leaf": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_look_for_network": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_no_parent": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_nvs_settings": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_reselect": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_rootless": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_scan_done": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_scan_request": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_vote_done": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_yield_roots_announce": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_process_yield_roots_monitor": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_remove_conflict_roots": [
+"task:mesh_nwk_task_main"
+],
+"mesh_nwk_task_deinit": [
+"ext"
+],
+"mesh_nwk_task_main": [
+"task:mesh_nwk_task_main"
+],
+"mesh_pack_rmv_announcement": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_parent_check_root_conflict": [
+"task:mesh_nwk_task_main"
+],
+"mesh_parent_insert_candidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_parent_select_done": [
+"task:mesh_nwk_task_main"
+],
+"mesh_parse_conflict_roots_ie": [
+"ext"
+],
+"mesh_parse_option": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_parse_ps_entire_rule": [
+"ext",
+"task:ppTask"
+],
+"mesh_parse_ps_uplink_rule": [
+"ext",
+"task:ppTask"
+],
+"mesh_pm_set_null": [],
+"mesh_pm_tbtt_start": [
+"ext"
+],
+"mesh_post_parent_assoc_ie": [
+"ext"
+],
+"mesh_post_parent_switch_candidate": [
+"ext"
+],
+"mesh_post_parent_weak_rssi": [
+"ext"
+],
+"mesh_print_txQ_waiting": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_process_child_macconnected": [
+"task:mesh_nwk_task_main"
+],
+"mesh_process_mcast_cover_node": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_process_mgmt_announce": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_process_mgmt_root_switch": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_process_mgmt_root_waive": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_process_mgmt_routing_table": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_process_parent_organized": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_process_root_candidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_process_roots_ie": [
+"ext"
+],
+"mesh_process_roots_ie_ttl": [
+"ext"
+],
+"mesh_process_same_root_candidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_ps_control_get_min_duty": [
+"ext"
+],
+"mesh_ps_control_set_awake": [],
+"mesh_ps_control_set_sleep": [
+"ext"
+],
+"mesh_ps_control_timeout": [
+"esp_timer"
+],
+"mesh_ps_control_timeout_process": [
+"ext"
+],
+"mesh_ps_get_duties": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_ps_set_new_duty": [
+"ext",
+"task:ppTask"
+],
+"mesh_ps_tx": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"mesh_recv": [
+"ext"
+],
+"mesh_recv_add_option": [
+"ext"
+],
+"mesh_recv_process_flag": [
+"ext"
+],
+"mesh_register_timer_cb": [],
+"mesh_remove_myself_from_forwarding": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_root_connect_timeout": [
+"esp_timer"
+],
+"mesh_root_connect_timeout_process": [
+"ext"
+],
+"mesh_root_connect_timer_start": [],
+"mesh_root_process_connect": [
+"task:mesh_nwk_task_main"
+],
+"mesh_root_process_disconnect": [
+"task:mesh_nwk_task_main"
+],
+"mesh_root_process_roots_ie": [
+"ext"
+],
+"mesh_route_announce_timeout": [
+"esp_timer"
+],
+"mesh_rt_change_timeout": [
+"esp_timer"
+],
+"mesh_rt_change_timeout_process": [
+"ext"
+],
+"mesh_rt_change_timer_start": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_rx_task_deinit": [
+"ext",
+"task:mesh_rx_task_main"
+],
+"mesh_rx_task_main": [
+"task:mesh_rx_task_main"
+],
+"mesh_scan_done_process_weak": [
+"task:mesh_nwk_task_main"
+],
+"mesh_select_is_better_parent": [
+"task:mesh_nwk_task_main"
+],
+"mesh_select_parent": [
+"task:mesh_nwk_task_main"
+],
+"mesh_select_parent_compute_rank": [],
+"mesh_select_parent_limit_layer2_cap": [],
+"mesh_select_parent_try_layer": [],
+"mesh_select_parent_try_rssi": [
+"task:mesh_nwk_task_main"
+],
+"mesh_select_router": [
+"task:mesh_nwk_task_main"
+],
+"mesh_select_set_ignore": [
+"task:mesh_nwk_task_main"
+],
+"mesh_send_block_deinit": [
+"ext",
+"task:mesh_send_block_main"
+],
+"mesh_send_block_main": [
+"task:mesh_send_block_main"
+],
+"mesh_send_process_flag": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"mesh_send_process_topo": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main"
+],
+"mesh_send_roots_fixed": [
+"task:mesh_nwk_task_main"
+],
+"mesh_send_roots_gone": [
+"task:mesh_nwk_task_main"
+],
+"mesh_send_roots_stop": [
+"task:mesh_nwk_task_main"
+],
+"mesh_send_stop_vote": [
+"task:mesh_nwk_task_main"
+],
+"mesh_set_default_rssi_threshold": [
+"ext"
+],
+"mesh_set_id": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_ie_crypto_config": [
+"ext",
+"task:ppTask"
+],
+"mesh_set_ie_crypto_funcs": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_ie_crypto_key": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_io_process": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_parent": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_parent_candidate": [
+"ext",
+"task:ppTask"
+],
+"mesh_set_parent_monitor_config": [
+"ext",
+"task:ppTask"
+],
+"mesh_set_root_candidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_set_root_candidate_ie": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_router": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_rssi_threshold": [
+"ext",
+"task:ppTask"
+],
+"mesh_set_self_organized": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_set_type": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_sta_auth_expire_time": [
+"ext",
+"task:ppTask"
+],
+"mesh_stop_recv": [
+"ext"
+],
+"mesh_switch_channel": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_timer_bcn_change": [
+"ext"
+],
+"mesh_timer_candidate_monitor": [
+"ext"
+],
+"mesh_timer_do_process": [
+"task:mesh_nwk_task_main"
+],
+"mesh_timer_mie_monitor": [
+"ext"
+],
+"mesh_timer_ps_control": [
+"ext"
+],
+"mesh_timer_root_connect": [
+"ext"
+],
+"mesh_timer_route_announce": [
+"ext"
+],
+"mesh_timer_rt_change": [
+"ext"
+],
+"mesh_topo_get_ttl": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"mesh_tx_cb": [
+"ext"
+],
+"mesh_tx_task_deinit": [
+"ext"
+],
+"mesh_tx_task_main": [
+"task:mesh_tx_task_main"
+],
+"mesh_tx_tid_stop": [
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"mesh_update_current_parent": [
+"task:mesh_nwk_task_main"
+],
+"mesh_update_ie_rssi": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_update_rcandidate_rssi": [
+"task:mesh_nwk_task_main"
+],
+"mesh_update_route_table": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_vote_root_candidate": [
+"task:mesh_nwk_task_main"
+],
+"mesh_waive_root": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"mesh_wifi_event_cb": [
+"ext"
+],
+"mesh_wifi_event_deinit": [
+"ext"
+],
+"mesh_wifi_event_init": [
+"ext"
+],
+"mesh_xon_deliver_packet": [
+"task:mesh_xon_task_main"
+],
+"mesh_xon_flush_packets": [
+"task:mesh_xon_task_main"
+],
+"mesh_xon_process_disconnected": [
+"task:mesh_xon_task_main"
+],
+"mesh_xon_process_expired": [
+"task:mesh_xon_task_main"
+],
+"mesh_xon_process_no_wnd": [
+"task:mesh_xon_task_main"
+],
+"mesh_xon_task_main": [
+"task:mesh_xon_task_main"
+],
+"mgd_probe_send_timeout": [
+"esp_timer"
+],
+"mgd_probe_send_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"net80211_data_ptr_init": [
+"ext"
+],
+"net80211_funcs_deinit": [
+"ext"
+],
+"net80211_funcs_init": [
+"ext"
+],
+"net80211_softap_funcs_init": [
+"ext"
+],
+"nvs_op2str": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"nwk_event_id2str": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"offchan_action_tx_req": [
+"ext",
+"task:ppTask"
+],
+"offchan_action_tx_sess_handler": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"offchan_in_progress": [
+"ext",
+"task:ppTask"
+],
+"offchan_recv_action": [
+"ext",
+"task:ppTask"
+],
+"offchan_roc_in_progress": [],
+"offchan_roc_req": [
+"ext",
+"task:ppTask"
+],
+"offchan_send_action_tx_status": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"offchan_trigger_in_progress": [
+"ext",
+"task:ppTask"
+],
+"offchan_tx_in_progress": [],
+"offchan_txop_end": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"offchan_txop_start": [
+"ext"
+],
+"opt_type2str": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main"
+],
+"optype2str": [],
+"owe_trans_data_del": [
+"ext",
+"task:ppTask"
+],
+"phymode2str": [],
+"pm_active_timeout": [
+"esp_timer"
+],
+"pm_active_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_allow_to_enable_bcn_filter": [],
+"pm_allow_tx": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_attach": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_add_loss_counter": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_add_total_counter": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_loss_info_clean": [],
+"pm_beacon_loss_info_get": [],
+"pm_beacon_misc_process": [],
+"pm_beacon_miss_exceeded_wakeup_disabled": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_monitor_configure": [
+"ext"
+],
+"pm_beacon_monitor_init": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_monitor_tbtt_allowed": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_monitor_tbtt_start": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_monitor_tbtt_stop": [
+"task:ppTask"
+],
+"pm_beacon_monitor_tbtt_timeout": [
+"ext"
+],
+"pm_beacon_monitor_tbtt_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_monitor_timeout": [
+"esp_timer"
+],
+"pm_beacon_monitor_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_beacon_offset_add_loss_counter": [
+"ext"
+],
+"pm_beacon_offset_add_total_counter": [
+"ext"
+],
+"pm_beacon_offset_check": [
+"ext"
+],
+"pm_beacon_offset_configure": [
+"ext"
+],
+"pm_beacon_offset_deinit": [
+"ext"
+],
+"pm_beacon_offset_funcs_empty_init": [
+"ext"
+],
+"pm_beacon_offset_funcs_init": [
+"ext"
+],
+"pm_beacon_offset_get_average": [
+"ext"
+],
+"pm_beacon_offset_get_expect": [
+"ext"
+],
+"pm_beacon_offset_get_params": [
+"ext"
+],
+"pm_beacon_offset_get_rx_beacon_success_rate": [
+"ext"
+],
+"pm_beacon_offset_init": [
+"ext"
+],
+"pm_beacon_offset_is_enabled": [
+"ext"
+],
+"pm_beacon_offset_is_sampling": [
+"ext"
+],
+"pm_beacon_offset_resample_timeout": [
+"ext"
+],
+"pm_beacon_offset_resample_timeout_process": [
+"ext"
+],
+"pm_beacon_offset_reset": [
+"ext"
+],
+"pm_beacon_offset_sample": [
+"ext"
+],
+"pm_beacon_offset_sample_start": [
+"ext"
+],
+"pm_beacon_offset_set_rx_beacon_standard": [
+"ext"
+],
+"pm_beacon_timestamp_statistic": [
+"task:ppTask"
+],
+"pm_check_state": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_clear_wakeup_signal": [],
+"pm_coex_customized_wifi_time_slice": [
+"ext"
+],
+"pm_coex_go_to_sleep": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_pwr_configure": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_pwr_update": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_recalculate_wifi_time_slice": [
+"ext"
+],
+"pm_coex_reconnect_policy": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_restart_timeout": [
+"esp_timer"
+],
+"pm_coex_restart_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_schm_overall_period_get": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_schm_process": [
+"ext"
+],
+"pm_coex_schm_process_restart": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_coex_separate_connectionless_window": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_set_reconnect_policy": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_slice_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_slice_wifi_timeout": [
+"esp_timer"
+],
+"pm_coex_tbtt_process": [
+"ext",
+"task:ppTask"
+],
+"pm_coex_update_rx_beacon_pti": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_coex_update_wifi_time_slice_state": [
+"ext"
+],
+"pm_connectionless_module_set_wake_interval": [
+"ext",
+"task:ppTask"
+],
+"pm_connectionless_wake_interval_timeout": [
+"esp_timer"
+],
+"pm_connectionless_wake_interval_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_connectionless_wake_window_timeout": [
+"esp_timer"
+],
+"pm_connectionless_wake_window_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_deattach": [
+"ext",
+"task:ppTask"
+],
+"pm_disable_active_timer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_disable_beacon_monitor_timer": [
+"task:ppTask"
+],
+"pm_disable_disconnected_sleep_delay_timer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_disable_dream_timer": [
+"ext",
+"task:ppTask"
+],
+"pm_disable_keep_alive_timer": [
+"ext",
+"task:ppTask"
+],
+"pm_disable_sleep_delay_timer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_disconnected_sleep": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_disconnected_sleep_delay_timeout": [
+"esp_timer"
+],
+"pm_disconnected_sleep_delay_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_disconnected_start": [
+"ext",
+"task:ppTask"
+],
+"pm_disconnected_stop": [
+"ext",
+"task:ppTask"
+],
+"pm_disconnected_wake": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_dream": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_dream_timeout": [
+"esp_timer"
+],
+"pm_dream_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_enable_active_timer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_enable_beacon_monitor_timer": [
+"ext",
+"task:ppTask"
+],
+"pm_enable_disconnected_sleep_delay_timer": [
+"ext",
+"task:ppTask"
+],
+"pm_enable_dream_timer": [
+"ext",
+"task:ppTask"
+],
+"pm_enable_keep_alive_timer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_enable_send_wake_null_on_channel": [
+"ext",
+"task:ppTask"
+],
+"pm_enable_sleep_delay_timer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_enable_sta_disconnected_power_management": [
+"ext",
+"task:ppTask"
+],
+"pm_force_scan_unlock": [
+"ext",
+"task:ppTask"
+],
+"pm_funcs_deinit": [
+"ext"
+],
+"pm_funcs_init": [
+"ext"
+],
+"pm_get_beacon_duration": [],
+"pm_get_connectionless_status": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_get_idle_wait_time": [],
+"pm_get_keep_alive_time": [
+"ext",
+"task:ppTask"
+],
+"pm_get_null_max_tx_time": [
+"ext",
+"task:ppTask"
+],
+"pm_get_sleep_type": [
+"ext"
+],
+"pm_get_tbtt_count": [
+"ext",
+"task:ppTask"
+],
+"pm_get_tx_blocks_retention_mask": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_go_to_sleep": [
+"ext",
+"task:ppTask"
+],
+"pm_go_to_wake": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_handle_tbtt_interval": [
+"ext",
+"task:ppTask"
+],
+"pm_hmac_rx_data_process": [
+"ext",
+"task:ppTask"
+],
+"pm_illegal_beacon_logger": [
+"task:ppTask"
+],
+"pm_incr_coex_active_cnt": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_is_dream": [
+"ext"
+],
+"pm_is_force_return_home_chan": [
+"ext"
+],
+"pm_is_hw_beacon_filter_active": [],
+"pm_is_in_wifi_slice_threshold": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_is_open": [
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"pm_is_sending_keep_alive": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_is_sleeping": [
+"ext",
+"task:ppTask"
+],
+"pm_is_waked": [
+"ext",
+"task:ppTask"
+],
+"pm_keep_alive_timeout": [
+"esp_timer"
+],
+"pm_keep_alive_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_local_tsf_process": [
+"ext",
+"task:ppTask"
+],
+"pm_mac_sleep": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_mac_sleep_deinit": [
+"ext"
+],
+"pm_mac_sleep_init": [
+"ext"
+],
+"pm_mac_wakeup": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_mesh_set_next_tbtt": [
+"ext",
+"task:ppTask"
+],
+"pm_noise_check": [
+"ext",
+"task:ppTask"
+],
+"pm_noise_check_disable": [
+"ext",
+"task:ppTask"
+],
+"pm_noise_check_enable": [
+"ext",
+"task:ppTask"
+],
+"pm_noise_check_process": [
+"ext",
+"task:ppTask"
+],
+"pm_off_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_offchan_execute_ready_cb": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_offchan_is_waiting": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_offchan_ready_or_defer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_on_beacon_rx": [
+"task:ppTask"
+],
+"pm_on_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_on_coex_schm_process_restart": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_on_coex_schm_status_config": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_on_coex_start": [
+"ext"
+],
+"pm_on_data_rx": [
+"ext",
+"task:ppTask"
+],
+"pm_on_data_tx": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_on_data_tx_done": [
+"ext",
+"task:ppTask"
+],
+"pm_on_probe_resp_rx": [
+"ext",
+"task:ppTask"
+],
+"pm_on_sample_beacon": [
+"ext",
+"task:ppTask"
+],
+"pm_on_tbtt": [
+"ext",
+"task:ppTask"
+],
+"pm_on_tsf_timer": [
+"task:ppTask"
+],
+"pm_parse_beacon": [
+"task:ppTask"
+],
+"pm_parse_beacon_trace": [],
+"pm_pend_noise_check": [],
+"pm_process_tim": [
+"task:ppTask"
+],
+"pm_register_connectionless_wake_window": [
+"ext",
+"task:ppTask"
+],
+"pm_register_pm_tx_null_cb": [
+"ext",
+"task:ppTask"
+],
+"pm_rx_beacon_process": [
+"task:ppTask"
+],
+"pm_rx_data_process": [
+"ext",
+"task:ppTask"
+],
+"pm_save_tbtt_info": [
+"ext",
+"task:ppTask"
+],
+"pm_scale_listen_interval": [
+"ext",
+"task:ppTask"
+],
+"pm_scan_lock": [],
+"pm_scan_unlock": [],
+"pm_send_nullfunc": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_send_probe_start": [
+"ext",
+"task:ppTask"
+],
+"pm_send_probe_stop": [
+"ext",
+"task:ppTask"
+],
+"pm_send_sleep_null_cb": [
+"ext"
+],
+"pm_send_wake_null_cb": [
+"ext"
+],
+"pm_set_beacon_duration": [
+"task:ppTask"
+],
+"pm_set_beacon_filter": [
+"task:ppTask"
+],
+"pm_set_bss_max_idle": [
+"ext",
+"task:ppTask"
+],
+"pm_set_keep_alive_time": [
+"ext"
+],
+"pm_set_next_tbtt": [
+"ext",
+"task:ppTask"
+],
+"pm_set_sleep_min_active_time": [
+"ext"
+],
+"pm_set_sleep_type": [
+"ext",
+"task:ppTask"
+],
+"pm_set_sleep_wait_broadcast_data_time": [
+"ext"
+],
+"pm_set_state": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_sleep": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_sleep_delay_timeout": [
+"esp_timer"
+],
+"pm_sleep_delay_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"pm_sleep_for": [
+"ext",
+"task:ppTask"
+],
+"pm_start": [
+"ext",
+"task:ppTask"
+],
+"pm_stop": [
+"ext",
+"task:ppTask"
+],
+"pm_tbtt_process": [
+"ext",
+"task:ppTask"
+],
+"pm_tbtt_quick_wake_configure": [
+"ext",
+"task:ppTask"
+],
+"pm_try_scan_unlock": [],
+"pm_tx_data_done_process": [
+"ext",
+"task:ppTask"
+],
+"pm_tx_data_process": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_tx_null_data_done_process": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_tx_null_data_done_quick_wake_process": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_unregister_connectionless_wake_window": [
+"ext",
+"task:ppTask"
+],
+"pm_update_at_next_beacon": [
+"ext",
+"task:ppTask"
+],
+"pm_update_by_connectionless_status": [
+"ext",
+"task:ppTask"
+],
+"pm_update_light_sleep_default_params": [
+"ext"
+],
+"pm_update_modem_sleep_default_params": [
+"ext"
+],
+"pm_update_next_tbtt": [
+"ext",
+"task:ppTask"
+],
+"pm_update_params": [
+"ext",
+"task:ppTask"
+],
+"pm_update_tsf_tick_interval": [
+"ext",
+"task:ppTask"
+],
+"pm_wake_done": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pm_wake_up": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppAMPDU2Normal": [
+"ext",
+"task:ppTask"
+],
+"ppAdd2AMPDUTail": [],
+"ppAddTimCount": [],
+"ppAssembleAMPDU": [
+"ext",
+"task:ppTask"
+],
+"ppAssembleMicHdr": [
+"ext",
+"task:ppTask"
+],
+"ppCalFrameTimes": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppCalSubFrameLength": [
+"ext",
+"task:ppTask"
+],
+"ppCalTkipMic": [
+"task:ppTask"
+],
+"ppCalTxAMPDULength": [
+"ext",
+"task:ppTask"
+],
+"ppCalTxopDur": [
+"ext",
+"task:ppTask"
+],
+"ppCheckIsConnTraffic": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppCheckTxAMPDUlength": [
+"ext",
+"task:ppTask"
+],
+"ppCheckTxConnTrafficIdle": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppCheckTxIdle": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppCheckTxQIdle": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppClearAlldataTxq_ifx": [
+"ext"
+],
+"ppClearRxFragment": [
+"ext",
+"task:ppTask"
+],
+"ppClearTxq": [
+"ext",
+"task:ppTask"
+],
+"ppDequeueRxq_Locked": [
+"ext",
+"task:ppTask"
+],
+"ppDequeueTxDone_Locked": [
+"ext",
+"task:ppTask"
+],
+"ppDequeueTxQ": [
+"ext",
+"task:ppTask"
+],
+"ppDirectRecycleAmpdu": [
+"ext",
+"task:ppTask"
+],
+"ppDisableQueue": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppDiscardMPDU": [],
+"ppEmptyDelimiterLength": [
+"ext",
+"task:ppTask"
+],
+"ppEnableQueue": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppEnqueueRxq": [
+"ext",
+"task:ppTask"
+],
+"ppEnqueueTxDone": [
+"ext",
+"task:ppTask"
+],
+"ppFetchTxQFirstAvail": [],
+"ppFillAMPDUBar": [
+"ext",
+"task:ppTask"
+],
+"ppGetTaskHdl": [
+"ext"
+],
+"ppGetTxQFirstAvail_Locked": [],
+"ppGetTxframe": [
+"ext",
+"task:ppTask"
+],
+"ppInitTxq": [
+"ext",
+"task:ppTask"
+],
+"ppInstallKey": [
+"ext",
+"task:ppTask"
+],
+"ppMapTxQueue": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppMapWaitTxq": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppMessageInQ": [],
+"ppPauseTxAMPDU": [
+"ext",
+"task:ppTask"
+],
+"ppPrepareBarFrame": [
+"ext",
+"task:ppTask"
+],
+"ppProcTxCallback": [
+"ext",
+"task:ppTask"
+],
+"ppProcTxDone": [
+"ext",
+"task:ppTask"
+],
+"ppProcTxSecFrame": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppProcessLifeTime": [
+"ext",
+"task:ppTask"
+],
+"ppProcessRxPktHdr": [
+"ext",
+"task:ppTask"
+],
+"ppProcessTxQ": [
+"ext",
+"task:ppTask"
+],
+"ppProcessWaitQ": [],
+"ppProcessWaitingQueue": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppReSendBar": [
+"ext",
+"task:ppTask"
+],
+"ppRecordBarRRC": [
+"ext",
+"task:ppTask"
+],
+"ppRecycleAmpdu": [
+"ext",
+"task:ppTask"
+],
+"ppRecycleRxPkt": [
+"ext",
+"task:ppTask"
+],
+"ppRecycleTxBuf": [],
+"ppRegisterPromisRxCallback": [
+"ext"
+],
+"ppRegisterRxCallback": [
+"ext",
+"task:ppTask"
+],
+"ppRegisterTxCallback": [
+"ext",
+"task:ppTask"
+],
+"ppRegisterTxDoneUserActionCallback": [
+"ext"
+],
+"ppRegressAmpdu": [
+"task:ppTask"
+],
+"ppResortTxAMPDU": [
+"ext",
+"task:ppTask"
+],
+"ppResumeTxAMPDU": [
+"ext",
+"task:ppTask"
+],
+"ppRollBackTxQ": [],
+"ppRxFragmentProc": [
+"task:ppTask"
+],
+"ppRxPkt": [
+"task:ppTask"
+],
+"ppRxProtoProc": [
+"task:ppTask"
+],
+"ppSearchTxQueue": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppSearchTxframe": [
+"ext",
+"task:ppTask"
+],
+"ppSelectNextQueue": [
+"ext",
+"task:ppTask"
+],
+"ppSetBarRate": [
+"ext"
+],
+"ppSetInterface": [
+"ext",
+"task:ppTask"
+],
+"ppSubFromAMPDU": [
+"ext",
+"task:ppTask"
+],
+"ppTask": [
+"task:ppTask"
+],
+"ppTxFragmentProc": [
+"ext",
+"task:ppTask"
+],
+"ppTxPkt": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppTxProtoProc": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"ppTxqEmpty": [
+"ext",
+"task:ppTask"
+],
+"ppTxqUpdateBitmap": [
+"ext",
+"task:ppTask"
+],
+"ppUnregisterTxCallback": [
+"ext",
+"task:ppTask"
+],
+"pp_attach": [
+"ext",
+"task:ppTask"
+],
+"pp_can_cut_evt": [],
+"pp_can_cut_sevt": [],
+"pp_coex_tx_release": [
+"ext",
+"task:ppTask"
+],
+"pp_coex_tx_request": [
+"ext",
+"task:ppTask"
+],
+"pp_create_task": [
+"ext"
+],
+"pp_deattach": [
+"ext",
+"task:ppTask"
+],
+"pp_default_event_handler": [
+"task:ppTask"
+],
+"pp_delete_task": [
+"ext"
+],
+"pp_delete_task_manually": [
+"ext"
+],
+"pp_gettid": [
+"ext",
+"task:ppTask"
+],
+"pp_hdrsize": [
+"ext",
+"task:ppTask"
+],
+"pp_post": [
+"esp_timer",
+"ext",
+"isr",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"pp_process_hmac_waiting_txq": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"pp_register_config_cb": [
+"ext"
+],
+"pp_register_michael_mic_failure_cb": [
+"ext",
+"task:ppTask"
+],
+"pp_register_net80211_tx_cb": [
+"ext",
+"task:ppTask"
+],
+"pp_register_timer_cb": [
+"ext",
+"task:ppTask"
+],
+"pp_register_tx_cb": [
+"ext",
+"task:ppTask"
+],
+"pp_set_cut_evt": [],
+"pp_set_cut_rx": [],
+"pp_stop_sw_txq": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_active": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_beacon_monitor": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_beacon_monitor_tbtt": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_coex_restart": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_coex_slice": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_connectionless_wake_interval": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_connectionless_wake_window": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_disconnected_sleep_delay": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_do_process": [
+"task:ppTask"
+],
+"pp_timer_dream": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_keep_alive": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_noise_check": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_process": [
+"esp_timer",
+"ext"
+],
+"pp_timer_register_post_cb": [
+"ext"
+],
+"pp_timer_resample": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_sleep_delay": [
+"ext",
+"task:ppTask"
+],
+"pp_timer_tbtt": [
+"ext",
+"task:ppTask"
+],
+"pp_unregister_tx_cb": [
+"ext",
+"task:ppTask"
+],
+"print_rc_info": [],
+"print_roots_ie": [],
+"print_sta_pmk": [],
+"print_txupQ_pending": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"public_recv_action_ftm_req": [
+"ext"
+],
+"public_recv_action_ftm_resp": [
+"ext"
+],
+"public_recv_action_ht2040_coex": [
+"ext"
+],
+"public_send_action_ftm_req": [
+"ext"
+],
+"public_send_action_ftm_resp": [
+"ext"
+],
+"putle32": [
+"ext",
+"task:ppTask"
+],
+"pwr_hal_clear_intr_status": [],
+"pwr_hal_clear_mac_modem_beacon_miss_intr_filter": [],
+"pwr_hal_clear_mac_modem_rx_beacon_info": [],
+"pwr_hal_clear_mac_modem_rx_beacon_miss_counter": [],
+"pwr_hal_clear_mac_modem_rx_beacon_sleep_counter": [],
+"pwr_hal_clear_mac_modem_state_wakeup_protect_signal": [],
+"pwr_hal_get_intr_raw_signal": [],
+"pwr_hal_get_intr_status": [],
+"pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status": [],
+"pwr_hal_get_mac_modem_rx_beacon_location_state": [],
+"pwr_hal_get_mac_modem_rx_beacon_valid_state": [],
+"pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status": [],
+"pwr_hal_get_tbtt_target": [],
+"pwr_hal_reset_mac_beacon_memory_tag_start_offset": [],
+"pwr_hal_set_beacon_filter_abort_disable": [],
+"pwr_hal_set_beacon_filter_abort_enable": [],
+"pwr_hal_set_beacon_filter_abort_length": [],
+"pwr_hal_set_beacon_filter_broadcast_wakeup_disable": [],
+"pwr_hal_set_beacon_filter_broadcast_wakeup_enable": [],
+"pwr_hal_set_beacon_filter_disable": [],
+"pwr_hal_set_beacon_filter_enable": [],
+"pwr_hal_set_beacon_filter_force_dump_disable": [],
+"pwr_hal_set_beacon_filter_force_dump_enable": [],
+"pwr_hal_set_beacon_filter_force_dump_limit": [],
+"pwr_hal_set_beacon_filter_force_sync_disable": [],
+"pwr_hal_set_beacon_filter_force_sync_enable": [],
+"pwr_hal_set_beacon_filter_force_sync_limit": [],
+"pwr_hal_set_beacon_filter_frame_crc_state": [],
+"pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable": [],
+"pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable": [],
+"pwr_hal_set_beacon_filter_unicast_wakeup_disable": [],
+"pwr_hal_set_beacon_filter_unicast_wakeup_enable": [],
+"pwr_hal_set_lpclk_cycle_time": [],
+"pwr_hal_set_lpclk_sync_disable": [],
+"pwr_hal_set_lpclk_sync_enable": [],
+"pwr_hal_set_mac_beacon_memory_tag_disable": [],
+"pwr_hal_set_mac_beacon_memory_tag_enable": [],
+"pwr_hal_set_mac_beacon_memory_tag_start_offset": [],
+"pwr_hal_set_mac_modem_beacon_miss_intr_disable": [],
+"pwr_hal_set_mac_modem_beacon_miss_intr_enable": [],
+"pwr_hal_set_mac_modem_beacon_miss_limit": [],
+"pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable": [],
+"pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable": [],
+"pwr_hal_set_mac_modem_beacon_miss_timeout": [],
+"pwr_hal_set_mac_modem_state_sleep_limit": [],
+"pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable": [],
+"pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable": [],
+"pwr_hal_set_mac_modem_state_wakeup_protect_disable": [],
+"pwr_hal_set_mac_modem_state_wakeup_protect_early_time": [],
+"pwr_hal_set_mac_modem_state_wakeup_protect_enable": [],
+"pwr_hal_set_mac_modem_tbtt_auto_period_disable": [],
+"pwr_hal_set_mac_modem_tbtt_auto_period_enable": [],
+"pwr_hal_set_mac_modem_tbtt_auto_period_interval": [],
+"pwr_hal_set_modem_state_interface": [],
+"pwr_hal_set_modem_state_rxend_exit_code": [],
+"pwrsave_flushq": [
+"ext",
+"task:ppTask"
+],
+"rc11BRate2SchedIdx": [
+"ext"
+],
+"rc11GRate2SchedIdx": [
+"ext"
+],
+"rc11NRate2SchedIdx": [
+"ext"
+],
+"rcAmpduLowerRate": [
+"ext",
+"task:ppTask"
+],
+"rcAttach": [
+"ext",
+"task:ppTask"
+],
+"rcBuildIndex": [
+"ext",
+"task:ppTask"
+],
+"rcClearCurAMPDUSched": [
+"ext",
+"task:ppTask"
+],
+"rcClearCurSched": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"rcClearCurStat": [
+"ext"
+],
+"rcGet11BHighestRateIdx": [
+"ext",
+"task:ppTask"
+],
+"rcGet11GHighestRateIdx": [
+"ext",
+"task:ppTask"
+],
+"rcGet11NHighestRateIdx": [
+"ext",
+"task:ppTask"
+],
+"rcGetAmpduSched": [
+"ext",
+"task:ppTask"
+],
+"rcGetDefaultHigestRateIdx": [
+"ext",
+"task:ppTask"
+],
+"rcGetHighestRateIdx": [
+"ext",
+"task:ppTask"
+],
+"rcGetRate": [
+"ext",
+"task:ppTask"
+],
+"rcGetSched": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"rcLoRaRate2SchedIdx": [
+"ext"
+],
+"rcLowerSched": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"rcReachRetryLimit": [
+"task:ppTask"
+],
+"rcSetBarRate": [
+"ext"
+],
+"rcSetTxAmpduLimit": [
+"ext",
+"task:ppTask"
+],
+"rcTxUpdatePer": [
+"ext",
+"task:ppTask"
+],
+"rcUpSched": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"rcUpdateAMPDUParam": [
+"ext",
+"task:ppTask"
+],
+"rcUpdateAckSnr": [
+"ext",
+"task:ppTask"
+],
+"rcUpdatePhyMode": [
+"ext",
+"task:ppTask"
+],
+"rcUpdateRate": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"rcUpdateRxDone": [
+"ext",
+"task:ppTask"
+],
+"rcUpdateTxDone": [
+"ext",
+"task:ppTask"
+],
+"rcUpdateTxDoneAmpdu2": [
+"ext",
+"task:ppTask"
+],
+"rc_disable_trc": [
+"ext",
+"task:ppTask"
+],
+"rc_disable_trc_by_interface": [
+"ext",
+"task:ppTask"
+],
+"rc_enable_trc": [
+"ext",
+"task:ppTask"
+],
+"rc_get_G6M_sched": [],
+"rc_get_default_sched": [
+"ext"
+],
+"rc_get_fix_rate": [],
+"rc_get_mask": [],
+"rc_get_sta_trc": [],
+"rc_get_trc": [
+"ext",
+"task:ppTask"
+],
+"rc_get_trc_by_index": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"rc_get_trc_default": [],
+"rc_only_sta_trc": [],
+"rc_set_fix_rate": [
+"ext",
+"task:ppTask"
+],
+"rc_set_per_conn_fix_rate": [
+"ext",
+"task:ppTask"
+],
+"reconnect_type2str": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"recv_inval": [
+"ext",
+"task:ppTask"
+],
+"register_ieee80211_action_vendor_get_key_cb": [
+"ext"
+],
+"register_ieee80211_action_vendor_spec_cb": [
+"ext"
+],
+"register_ieee80211_rfid_locp_recv_cb": [],
+"reset_cs_thres": [
+"ext",
+"task:ppTask"
+],
+"roc_op_end": [
+"ext"
+],
+"roc_op_start": [
+"ext"
+],
+"roc_sess_handler": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"roots_type2str": [
+"ext",
+"task:ppTask"
+],
+"rotl": [],
+"rotr": [
+"ext"
+],
+"route_announce_timeout_process": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"route_announce_timer_start": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_tx_task_main"
+],
+"route_announce_timer_stop": [
+"task:mesh_nwk_task_main"
+],
+"routetype2str": [],
+"rsn_cipher": [
+"ext",
+"task:ppTask"
+],
+"rssi_margin": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"rx11NRate2AMPDULimit": [
+"ext",
+"task:ppTask"
+],
+"scan_add_bssid": [
+"ext",
+"task:ppTask"
+],
+"scan_add_owe_channel": [
+"ext",
+"task:ppTask"
+],
+"scan_add_probe_ssid": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_add_ssid.isra.0": [
+"ext",
+"task:ppTask"
+],
+"scan_add_ssid_do.constprop.0": [
+"ext",
+"task:ppTask"
+],
+"scan_bitmap_to_channel_list": [
+"ext",
+"task:ppTask"
+],
+"scan_build_chan_list": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_cancel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_check_hidden": [
+"ext",
+"task:ppTask"
+],
+"scan_connect_state": [],
+"scan_done": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_done_restore_mac_wrapper": [
+"ext"
+],
+"scan_enter_oper_channel": [
+"esp_timer"
+],
+"scan_enter_oper_channel_handler": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_enter_oper_channel_process": [
+"ext",
+"task:ppTask"
+],
+"scan_fill_wps_scan_ie": [
+"ext",
+"task:ppTask"
+],
+"scan_flush_all_tx_buf": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_get_apnum": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"scan_get_scan_id": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"scan_get_type": [
+"ext",
+"task:ppTask"
+],
+"scan_inter_channel_timeout": [
+"esp_timer"
+],
+"scan_inter_channel_timeout_process": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_next_channel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_op_end": [
+"ext"
+],
+"scan_op_start": [
+"ext"
+],
+"scan_owe_pref_chan": [
+"ext",
+"task:ppTask"
+],
+"scan_owe_trans_bssid_valid": [
+"ext",
+"task:ppTask"
+],
+"scan_parse_beacon": [
+"ext",
+"task:ppTask"
+],
+"scan_parse_ht2040_coex": [
+"ext",
+"task:ppTask"
+],
+"scan_parse_owe_opclass_chan.constprop.0.isra.0": [
+"ext",
+"task:ppTask"
+],
+"scan_pm_channel_op_cb": [],
+"scan_pm_offchan": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_prefer_chan": [
+"ext",
+"task:ppTask"
+],
+"scan_profile_check": [
+"ext",
+"task:ppTask"
+],
+"scan_remove_bssid": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_remove_probe_ssid": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_reset_cipher_and_akm": [
+"ext",
+"task:ppTask"
+],
+"scan_reset_default_app_params": [
+"ext",
+"task:ppTask"
+],
+"scan_reset_offchan_duration": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_result_print": [
+"task:mesh_nwk_task_main"
+],
+"scan_send_probe": [
+"ext",
+"task:ppTask"
+],
+"scan_set_act_duration": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_set_current_scan_times": [
+"ext",
+"task:ppTask"
+],
+"scan_set_default_params": [
+"ext",
+"task:ppTask"
+],
+"scan_set_desChan": [
+"ext",
+"task:ppTask"
+],
+"scan_set_global_scan_times.constprop.0": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_set_home_chan_dwell_time": [],
+"scan_set_max_offchan_duration": [
+"ext",
+"task:ppTask"
+],
+"scan_set_pas_duration": [
+"ext",
+"task:ppTask"
+],
+"scan_set_scan_id": [
+"ext",
+"task:mesh_nwk_task_main"
+],
+"scan_start": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_start_handler": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"scan_status2str": [
+"ext"
+],
+"scan_update_scan_history": [
+"ext",
+"task:ppTask"
+],
+"send_ap_probe": [
+"ext",
+"task:ppTask"
+],
+"send_inval": [
+"ext"
+],
+"send_wake_null_timeout": [
+"esp_timer"
+],
+"send_wake_null_timeout_process": [
+"ext",
+"task:ppTask"
+],
+"sms4_decap": [
+"ext"
+],
+"sms4_encap": [
+"ext"
+],
+"sta_assoc_comeback": [
+"esp_timer"
+],
+"sta_auth_ft": [
+"ext",
+"task:ppTask"
+],
+"sta_auth_open": [
+"ext",
+"task:ppTask"
+],
+"sta_auth_sae": [
+"ext",
+"task:ppTask"
+],
+"sta_auth_shared": [
+"ext",
+"task:ppTask"
+],
+"sta_bip_check": [
+"ext",
+"task:ppTask"
+],
+"sta_eapol_txdone_cb": [
+"ext"
+],
+"sta_get_beacon_timeout": [],
+"sta_get_owe_data": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"sta_input": [
+"ext",
+"task:ppTask"
+],
+"sta_is_11r_enabled": [
+"ext",
+"task:ppTask"
+],
+"sta_is_bss_max_idle_enabled": [
+"ext",
+"task:ppTask"
+],
+"sta_is_wifi_ent_enabled": [
+"ext",
+"task:ppTask"
+],
+"sta_is_wpa3_enabled": [
+"ext",
+"task:ppTask"
+],
+"sta_michael_mic_failure": [
+"task:ppTask"
+],
+"sta_recv_assoc": [
+"ext",
+"task:ppTask"
+],
+"sta_recv_ctl": [
+"ext",
+"task:ppTask"
+],
+"sta_recv_mgmt": [
+"ext",
+"task:ppTask"
+],
+"sta_reset_beacon_timeout": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"sta_retry_assoc": [
+"ext",
+"task:ppTask"
+],
+"sta_rx_cb": [
+"ext"
+],
+"sta_rx_csa": [
+"ext",
+"task:ppTask"
+],
+"sta_rx_eapol": [
+"ext",
+"task:ppTask"
+],
+"sta_sa_query_process_timeout": [
+"ext",
+"task:ppTask"
+],
+"sta_sa_query_timeout": [
+"esp_timer"
+],
+"sta_set_rmac_restart": [
+"esp_timer"
+],
+"sta_support_auto_mode_connect_passive_channel_hidden_ap": [
+"ext",
+"task:ppTask"
+],
+"sta_try_sa_query": [
+"esp_timer"
+],
+"sta_try_sa_query_process": [
+"ext",
+"task:ppTask"
+],
+"sta_update_power_off_reset_flag": [
+"ext",
+"task:ppTask"
+],
+"tkip_decap": [
+"ext"
+],
+"tkip_encap": [
+"ext"
+],
+"trcAmpduSetState": [
+"ext",
+"task:ppTask"
+],
+"trcResumeAmpdu.constprop.0": [
+"ext",
+"task:ppTask"
+],
+"trcStopAmpdu.constprop.0": [
+"ext",
+"task:ppTask"
+],
+"trc_NeedRTS": [],
+"trc_SetTxAmpduState": [
+"ext"
+],
+"trc_calc_duration": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"trc_deinit": [
+"ext",
+"task:ppTask"
+],
+"trc_get_80211_tx_rate": [
+"ext"
+],
+"trc_get_80211_tx_rate_config": [],
+"trc_get_espnow_rate": [
+"ext"
+],
+"trc_init": [
+"ext",
+"task:ppTask"
+],
+"trc_isAmpduOn": [],
+"trc_isTxAmpduOperational": [
+"ext",
+"task:ppTask"
+],
+"trc_onAmpduOp": [
+"ext",
+"task:ppTask"
+],
+"trc_onDisconnect": [],
+"trc_onPPTxDone": [
+"ext",
+"task:ppTask"
+],
+"trc_onScanDone": [],
+"trc_onScanStart": [],
+"trc_set_80211_tx_rate": [
+"ext"
+],
+"trc_set_80211_tx_rate_config": [
+"ext"
+],
+"trc_set_per_pkt_rate": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"trc_tid_isTxAmpduOperational": [
+"ext",
+"task:ppTask"
+],
+"trc_update_def_rate": [
+"ext"
+],
+"trc_update_ifx_phy_mode": [
+"ext",
+"task:ppTask"
+],
+"tsf_hal_clear_mac_modem_rf_power_state": [],
+"tsf_hal_clear_soc_wakeup_request": [],
+"tsf_hal_get_counter_value": [
+"ext",
+"task:ppTask"
+],
+"tsf_hal_get_mac_modem_rf_power_state": [],
+"tsf_hal_get_tbtt_interval": [
+"ext",
+"task:ppTask"
+],
+"tsf_hal_get_time": [
+"ext",
+"task:ppTask"
+],
+"tsf_hal_get_timer_target": [],
+"tsf_hal_is_tsf_enabled": [],
+"tsf_hal_map_tbtt_target_to_rx_frame": [],
+"tsf_hal_select_rx_start_default_tsf": [],
+"tsf_hal_set_counter_value": [],
+"tsf_hal_set_modem_close_rf_delay_cycles": [],
+"tsf_hal_set_modem_wakeup_early_time": [],
+"tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable": [],
+"tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable": [],
+"tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable": [],
+"tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable": [],
+"tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable": [],
+"tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable": [],
+"tsf_hal_set_rx_control_timestamp_use_tsf_disable": [],
+"tsf_hal_set_rx_control_timestamp_use_tsf_enable": [],
+"tsf_hal_set_tbtt_disable": [],
+"tsf_hal_set_tbtt_early_time": [],
+"tsf_hal_set_tbtt_enable": [],
+"tsf_hal_set_tbtt_interval": [],
+"tsf_hal_set_tbtt_intr_disable": [],
+"tsf_hal_set_tbtt_intr_enable": [],
+"tsf_hal_set_tbtt_modem_wakeup_disable": [],
+"tsf_hal_set_tbtt_modem_wakeup_enable": [],
+"tsf_hal_set_tbtt_rf_ctrl_disable": [],
+"tsf_hal_set_tbtt_rf_ctrl_enable": [],
+"tsf_hal_set_tbtt_rf_ctrl_wait_cycles": [],
+"tsf_hal_set_tbtt_soc_wakeup_disable": [],
+"tsf_hal_set_tbtt_soc_wakeup_enable": [],
+"tsf_hal_set_tbtt_start_time": [],
+"tsf_hal_set_time": [],
+"tsf_hal_set_timer_disable": [],
+"tsf_hal_set_timer_enable": [],
+"tsf_hal_set_timer_intr_disable": [],
+"tsf_hal_set_timer_intr_enable": [],
+"tsf_hal_set_timer_modem_wakeup_disable": [],
+"tsf_hal_set_timer_modem_wakeup_enable": [],
+"tsf_hal_set_timer_rf_ctrl_disable": [],
+"tsf_hal_set_timer_rf_ctrl_enable": [],
+"tsf_hal_set_timer_rf_ctrl_wait_cycles": [],
+"tsf_hal_set_timer_soc_wakeup_disable": [],
+"tsf_hal_set_timer_soc_wakeup_enable": [],
+"tsf_hal_set_timer_target": [],
+"tsf_hal_set_tsf_disable": [],
+"tsf_hal_set_tsf_enable": [],
+"tsf_hal_set_tsf_time_deviation": [],
+"tsf_hal_set_tsf_time_deviation_sync_disable": [],
+"tsf_hal_set_tsf_time_deviation_sync_enable": [],
+"tsf_hal_unmap_tbtt_target_to_rx_frame": [],
+"tx_msg_id2str": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_xon_task_main"
+],
+"tx_state_id2str": [
+"ext"
+],
+"tx_task_main": [
+"task:mesh_tx_task_main"
+],
+"tx_wifi_err2str": [],
+"txq_opr2str": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_send_block_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main"
+],
+"unregister_ieee80211_action_vendor_get_key_cb": [
+"ext"
+],
+"unregister_ieee80211_action_vendor_spec_cb": [
+"ext"
+],
+"unregister_ieee80211_rfid_locp_recv_cb": [],
+"update_cs_thres": [
+"ext",
+"task:ppTask"
+],
+"update_ic_params_using_bss.part.0": [
+"ext",
+"task:ppTask"
+],
+"vote_done2str": [
+"task:mesh_nwk_task_main"
+],
+"vote_start2str": [
+"task:mesh_nwk_task_main"
+],
+"wDevCheckBlockError": [
+"ext",
+"task:ppTask"
+],
+"wDev_AppendRxBlocks": [
+"ext",
+"task:ppTask"
+],
+"wDev_Crypto_Disable": [
+"ext",
+"task:ppTask"
+],
+"wDev_DiscardFrame": [
+"ext",
+"task:ppTask"
+],
+"wDev_FetchFirstDesc": [],
+"wDev_GetNoiseFloor": [],
+"wDev_Get_Next_BcnOffset": [
+"ext",
+"task:ppTask"
+],
+"wDev_Get_Next_TBTT": [
+"ext",
+"task:ppTask"
+],
+"wDev_IndicateAmpdu": [],
+"wDev_IndicateCtrlFrame": [
+"ext",
+"task:ppTask"
+],
+"wDev_IndicateFrame": [
+"ext",
+"task:ppTask"
+],
+"wDev_Insert_KeyEntry": [
+"ext",
+"task:ppTask"
+],
+"wDev_Mesh_Disable_Tsf": [
+"ext",
+"task:ppTask"
+],
+"wDev_Mesh_Enable_Tsf": [
+"ext",
+"task:ppTask"
+],
+"wDev_Mesh_Set_TBTT": [
+"ext"
+],
+"wDev_ProcessFiq": [
+"isr"
+],
+"wDev_ProcessRxSucData": [
+"ext",
+"task:ppTask"
+],
+"wDev_Reset_TBTT": [
+"ext",
+"task:ppTask"
+],
+"wDev_RxSecError": [],
+"wDev_Rxbuf_Deinit": [
+"ext",
+"task:ppTask"
+],
+"wDev_Rxbuf_Init": [
+"ext",
+"task:ppTask"
+],
+"wDev_SetCurChannel": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wDev_Set_Beacon_Int": [
+"ext",
+"task:ppTask"
+],
+"wDev_SnifferRxAmpdu": [],
+"wDev_SnifferRxData": [
+"ext",
+"task:ppTask"
+],
+"wDev_disable_low_rate": [
+"ext",
+"task:ppTask"
+],
+"wDev_enable_low_rate": [
+"ext",
+"task:ppTask"
+],
+"wDev_ftm_record_t1t4": [
+"ext",
+"task:ppTask"
+],
+"wDev_ftm_record_t2t3": [
+"ext",
+"task:ppTask"
+],
+"wDev_ftm_set_t1t4": [
+"ext",
+"task:ppTask"
+],
+"wDev_is_low_rate_enable": [],
+"wDev_record_ftm_data": [
+"ext",
+"task:ppTask"
+],
+"wDev_record_ftm_data_local": [
+"ext",
+"task:ppTask"
+],
+"wDev_remove_KeyEntry": [
+"ext",
+"task:ppTask"
+],
+"wDev_remove_KeyEntry_all_cnx": [
+"ext",
+"task:ppTask"
+],
+"wDev_reset_bcnSendTick": [
+"ext",
+"task:ppTask"
+],
+"wdevProcessRxSucDataAll": [
+"ext",
+"task:ppTask"
+],
+"wdev_bank_load": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_bank_store": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_csi_hw_bug_check": [],
+"wdev_csi_len_align": [
+"ext",
+"task:ppTask"
+],
+"wdev_csi_rx_process": [
+"ext",
+"task:ppTask"
+],
+"wdev_data_init": [
+"ext"
+],
+"wdev_dump_rx_linked_list": [
+"ext",
+"task:ppTask"
+],
+"wdev_ftm_set_callbacks": [
+"ext",
+"task:ppTask"
+],
+"wdev_funcs_deinit": [
+"ext"
+],
+"wdev_funcs_init": [
+"ext"
+],
+"wdev_get_promis_ctrl_filter": [
+"ext"
+],
+"wdev_get_promis_filter": [
+"ext"
+],
+"wdev_is_data_in_rxlist": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_is_mgmt_hwdecr_enabled": [
+"ext",
+"task:ppTask"
+],
+"wdev_mac_reg_load": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_mac_reg_store": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_mac_sleep": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_mac_sleep_deinit": [
+"ext"
+],
+"wdev_mac_sleep_init": [
+"ext"
+],
+"wdev_mac_special_reg_load": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_mac_special_reg_store": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_mac_wakeup": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wdev_process_beacon_filter": [
+"isr"
+],
+"wdev_process_tbtt": [
+"isr"
+],
+"wdev_process_tsf_timer": [
+"isr"
+],
+"wdev_record_rx_linked_list": [
+"ext",
+"task:ppTask"
+],
+"wdev_set_csi_rx_cb": [
+"ext"
+],
+"wdev_set_promis": [
+"ext",
+"task:ppTask"
+],
+"wdev_set_promis_ctrl_filter": [
+"ext",
+"task:ppTask"
+],
+"wdev_set_promis_ctrl_pkt": [
+"ext",
+"task:ppTask"
+],
+"wdev_set_promis_filter": [
+"ext",
+"task:ppTask"
+],
+"wdev_set_promis_misc_buf": [],
+"wdev_set_promis_misc_pkt": [
+"ext",
+"task:ppTask"
+],
+"wep_decap": [
+"ext"
+],
+"wep_encap": [
+"ext"
+],
+"wifi_action_tx_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_ant_config_check": [],
+"wifi_ant_to_ant_type": [
+"ext",
+"task:ppTask"
+],
+"wifi_ant_update": [],
+"wifi_ant_update_empty_func": [],
+"wifi_ap_pmf_enabled": [
+"ext"
+],
+"wifi_ap_reg_rxcb": [
+"ext",
+"task:ppTask"
+],
+"wifi_ap_remove_sta_node_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_ap_sta_sae_auth_done_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_api_lock": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"wifi_api_unlock": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"wifi_assert": [
+"ext",
+"task:ppTask"
+],
+"wifi_check_and_handle_rmac_timer_pending": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_check_chan_param": [
+"ext",
+"task:ppTask"
+],
+"wifi_check_home_channel": [
+"ext",
+"task:ppTask"
+],
+"wifi_clear_ap_list_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_coex_pwr_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_configure_wake_interval_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_configure_wake_window_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_connect_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_copy_ap_record": [
+"ext",
+"task:ppTask"
+],
+"wifi_create_softap": [
+"ext",
+"task:ppTask"
+],
+"wifi_create_sta": [
+"ext",
+"task:ppTask"
+],
+"wifi_crypto_deinit": [],
+"wifi_crypto_init": [
+"ext",
+"task:ppTask"
+],
+"wifi_csi_set_config": [
+"ext",
+"task:ppTask"
+],
+"wifi_deauth_sta_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_deinit": [
+"ext",
+"task:ppTask"
+],
+"wifi_deinit_in_caller_task": [
+"ext"
+],
+"wifi_deinit_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_destroy_softap": [
+"ext",
+"task:ppTask"
+],
+"wifi_destroy_sta": [
+"ext",
+"task:ppTask"
+],
+"wifi_disable_pmf_config_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_disconnect_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_event_id2str": [
+"ext"
+],
+"wifi_event_post": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_force_wakeup_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_ftm_start_initiator_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_ap_info_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_ap_list_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_ap_record_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_bw_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_channel_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_country": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_home_channel_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_init_state": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"wifi_get_macaddr": [
+"esp_timer",
+"ext",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"wifi_get_partial_ru_max_txpwr_process": [],
+"wifi_get_protocol_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_protocols_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_rand_macaddr": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_scan_params_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_sta_list_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_tsf_time_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_get_user_ie": [],
+"wifi_gpio_debug": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_gpio_debug_max_event_get": [],
+"wifi_hmac_deinit": [],
+"wifi_hmac_init": [
+"ext",
+"task:ppTask"
+],
+"wifi_hw_mode_switch": [
+"ext",
+"task:ppTask"
+],
+"wifi_hw_start": [
+"ext",
+"task:ppTask"
+],
+"wifi_hw_stop": [
+"ext",
+"task:ppTask"
+],
+"wifi_init_completed": [
+"esp_timer",
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"wifi_init_in_caller_task": [
+"ext"
+],
+"wifi_init_key": [
+"ext",
+"task:ppTask"
+],
+"wifi_init_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_internal_ioctl_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_ioctl_ht2040_get": [
+"ext",
+"task:ppTask"
+],
+"wifi_ioctl_ht2040_set": [
+"ext",
+"task:ppTask"
+],
+"wifi_ipc_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_is_started": [
+"ext"
+],
+"wifi_is_stop_in_progress": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"wifi_lmac_deinit": [],
+"wifi_lmac_init": [
+"ext",
+"task:ppTask"
+],
+"wifi_log": [
+"esp_timer",
+"ext",
+"isr",
+"task:mesh_nwk_task_main",
+"task:mesh_rx_task_main",
+"task:mesh_tx_task_main",
+"task:mesh_xon_task_main",
+"task:ppTask"
+],
+"wifi_menuconfig_init": [
+"ext"
+],
+"wifi_mesh_act_duty_signaling_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_assoc_expire_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_event_post": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ie_crypto_funcs_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ie_crypto_key_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ie_deinit_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ie_get_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ie_init_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ie_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_is_roots_found_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_map_deauth_progress": [],
+"wifi_mesh_parent_candidate_clear_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_parent_candidate_get_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_parent_candidate_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_parent_monitor_get_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_parent_monitor_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ps_duty_cycle_get_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ps_duty_cycle_set_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_ps_duty_ext_get_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_root_conflicts_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_roots_ie_get_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_roots_ie_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_router_bssid_get_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_router_bssid_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_rssi_threshold_get_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_rssi_threshold_set_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_set_beacon_interval_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_sta_disassoc": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_sta_disassoc_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mesh_switch_channel_progress": [
+"ext",
+"task:ppTask"
+],
+"wifi_mode_set": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_ap_restore": [],
+"wifi_nvs_cfg_init": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_cfg_item_init": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_commit": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_compare_cfg_diff": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_deinit": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_get": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"wifi_nvs_get_low_rate_enable": [],
+"wifi_nvs_get_sta_listen_interval": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_init": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_load": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_reset_current_ap_info": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_restore": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_set": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_set_sta_listen_interval": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_sta_restore": [],
+"wifi_nvs_validate_ap_chan": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_ap_num": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_ap_password": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_ap_ssid": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_country": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_lr_info": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_phymode": [],
+"wifi_nvs_validate_sta_listen_interval": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_sta_password": [
+"ext",
+"task:ppTask"
+],
+"wifi_nvs_validate_sta_sae_identifier": [
+"ext",
+"task:ppTask"
+],
+"wifi_offchan_cancel_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_on_coex_schm_phase_process": [
+"ext"
+],
+"wifi_on_coex_start_process": [
+"ext"
+],
+"wifi_osi_funcs_register": [
+"ext"
+],
+"wifi_osi_ready": [],
+"wifi_phy_bw_is_valid": [
+"ext",
+"task:ppTask"
+],
+"wifi_pm_sleep_lock_acquire": [
+"ext"
+],
+"wifi_pm_sleep_lock_release": [
+"ext"
+],
+"wifi_pmk_is_valid": [
+"ext",
+"task:ppTask"
+],
+"wifi_recycle_rx_pkt": [],
+"wifi_register_mgmt_frame": [
+"ext",
+"task:ppTask"
+],
+"wifi_register_user_ie_manufacturer_recv_cb": [],
+"wifi_reset_mac": [
+"ext",
+"task:ppTask"
+],
+"wifi_restart_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_restore_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_rf_phy_disable": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_rf_phy_enable": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_roc_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_sample_beacon_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_scan_restore_random_mac": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_scan_start_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_scan_stop_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_send_mgmt_frame": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_appie_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_auto_connect_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_band_mode_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_band_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_bw_nvs": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_bw_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_channel_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_config_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_country": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_csi": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_default_ssid": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"wifi_set_dynamic_cs_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_event_mask": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_fix_rate_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_gpio_debug_cb": [],
+"wifi_set_home_channel_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_log_mod_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_mac_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_max_tpw": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_mode_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_partial_ru_max_txpwr_process": [],
+"wifi_set_phy_2nd_chan_process": [],
+"wifi_set_promis_ctrl_filter_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_promis_filter_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_promis_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_protocol_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_ps_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_rmac_timer": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_set_rssi_threshold": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_rx_policy": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_set_rxcb_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_scan_params_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_user_ie": [],
+"wifi_set_vnd_ie_cb_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_vnd_ie_cb_with_ret_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_vnd_ie_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_wps_cb_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_wps_start_flag": [
+"ext"
+],
+"wifi_set_wps_status_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_set_wps_type_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_softap_cacl_mac": [],
+"wifi_softap_cur_max_ap_bss_num": [
+"ext"
+],
+"wifi_softap_get_config": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"wifi_softap_get_station_num": [],
+"wifi_softap_max_support_num": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"wifi_softap_set_config": [
+"ext",
+"task:ppTask"
+],
+"wifi_softap_set_obss_overlap_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_softap_staconnected_event_policy": [],
+"wifi_softap_start": [
+"ext",
+"task:ppTask"
+],
+"wifi_softap_stop": [
+"ext",
+"task:ppTask"
+],
+"wifi_softap_toomany_deny": [],
+"wifi_sta_change_mac_internal": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wifi_sta_connect_internal_process": [
+"ext"
+],
+"wifi_sta_disconnect": [],
+"wifi_sta_get_bss_channel_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_sta_get_prof_password": [
+"ext",
+"task:ppTask"
+],
+"wifi_sta_reg_eapol_txdone_cb": [
+"ext"
+],
+"wifi_sta_reg_rxcb": [
+"ext",
+"task:ppTask"
+],
+"wifi_sta_restore_default_mac": [
+"ext",
+"task:ppTask"
+],
+"wifi_sta_set_random_macaddr": [
+"ext",
+"task:ppTask"
+],
+"wifi_sta_set_scan_default_params": [
+"ext",
+"task:ppTask"
+],
+"wifi_start_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_station_ap_check": [],
+"wifi_station_get_config": [],
+"wifi_station_get_config_local": [
+"ext",
+"task:mesh_nwk_task_main",
+"task:ppTask"
+],
+"wifi_station_save_ap_channel": [
+"ext",
+"task:ppTask"
+],
+"wifi_station_set_config_local_2.constprop.0": [
+"ext",
+"task:ppTask"
+],
+"wifi_station_start": [
+"ext",
+"task:ppTask"
+],
+"wifi_station_stop": [
+"ext",
+"task:ppTask"
+],
+"wifi_stop_old_mode": [
+"ext",
+"task:ppTask"
+],
+"wifi_stop_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_stop_sw_txq": [
+"ext",
+"task:ppTask"
+],
+"wifi_tbtt_quick_wake_configure_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_txq_empty": [
+"ext",
+"task:ppTask"
+],
+"wifi_unregister_user_ie_manufacturer_recv_cb": [],
+"wifi_update_listen_interval_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_update_tsf_tick_interval_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_wpa2_ent_disable_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_wpa2_ent_enable_process": [
+"ext",
+"task:ppTask"
+],
+"wifi_wpa2_is_started": [
+"ext",
+"task:ppTask"
+],
+"wifi_wps_is_started": [
+"ext",
+"task:ppTask"
+],
+"wifi_wps_start": [
+"ext"
+],
+"wifi_wps_stop": [
+"ext"
+],
+"wl_clear_ap_no_lr": [
+"ext",
+"task:ppTask"
+],
+"wl_is_ap_no_lr": [
+"esp_timer",
+"ext",
+"task:ppTask"
+],
+"wpa_cipher": [
+"ext",
+"task:ppTask"
+],
+"wpa_crypto_funcs_init": [
+"ext",
+"task:ppTask"
+],
+"xon_task_main": [
+"task:mesh_xon_task_main"
+],
+"xswap": [
+"ext",
+"task:ppTask"
+]
+},
+"only": {
+"task:mesh_nwk_task_main": [
+"_mesh_find_root_competitor",
+"discnx_reason_id2str",
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_clear_expire",
+"esp_mesh_ap_list_find",
+"esp_mesh_ap_list_find_expire",
+"esp_mesh_ap_list_find_invalid",
+"esp_mesh_ap_list_update_invalid",
+"esp_mesh_check_multi_redundant_ack",
+"esp_mesh_check_nonassociated_children",
+"esp_mesh_clear_parent_candidate",
+"esp_mesh_combine_multi_redundant_ack",
+"esp_mesh_compute_my_votes",
+"esp_mesh_compute_votes",
+"esp_mesh_insert_child",
+"esp_mesh_io_sem_signal",
+"esp_mesh_is_my_ie_encrypted",
+"esp_mesh_is_rt_change_debug",
+"esp_mesh_is_switch_parent",
+"esp_mesh_monitor_nonassociated_children",
+"esp_mesh_nwk_redundant_route",
+"esp_mesh_pack_multi_routing_table",
+"esp_mesh_parent_reselect",
+"esp_mesh_parent_select",
+"esp_mesh_process_redundant_subchildren",
+"esp_mesh_refresh_routing_table",
+"esp_mesh_remove_nonassociated_children",
+"esp_mesh_revote_root",
+"esp_mesh_scan_done",
+"esp_mesh_scan_done_get_channel",
+"esp_mesh_scan_done_vote",
+"esp_mesh_send_rmv_announcement",
+"esp_mesh_send_rtable_ack",
+"esp_mesh_send_rtable_request",
+"esp_mesh_send_stop_vote",
+"esp_mesh_set_parent_candidate",
+"esp_mesh_set_parent_candidate_config",
+"esp_mesh_sta_disconnect",
+"esp_mesh_txupQ_pending_delete_child",
+"esp_mesh_txupQ_pending_get_xonseq",
+"esp_wifi_scan_sort_ap_records",
+"esp_wifi_scan_sort_get_cur_ap_info",
+"esp_wifi_scan_sort_get_cur_ap_record",
+"esp_wifi_vnd_roots_set",
+"io_cfg2str",
+"is_mesh_last_parent",
+"is_self_mac_greater",
+"mesh_add_invalid_rc",
+"mesh_bcn_change_timer_start",
+"mesh_check_last_rcandidate",
+"mesh_check_rc_expire",
+"mesh_child_clr_ps_duty",
+"mesh_child_set_ps_duty",
+"mesh_connect_to_candidate",
+"mesh_find_root_competitor",
+"mesh_init_rcandidate",
+"mesh_is_better_parent",
+"mesh_is_last_rc_existing",
+"mesh_is_yield_root",
+"mesh_look_for_network",
+"mesh_node_process_cycle",
+"mesh_node_process_disconnect",
+"mesh_node_process_healing",
+"mesh_nwk_add_conflict_roots",
+"mesh_nwk_change_layer",
+"mesh_nwk_check_conflict_roots",
+"mesh_nwk_check_layer",
+"mesh_nwk_check_no_parent_found",
+"mesh_nwk_delete_timers",
+"mesh_nwk_find_conflict_roots.part.0",
+"mesh_nwk_io_process",
+"mesh_nwk_process_allow_switch",
+"mesh_nwk_process_child_event",
+"mesh_nwk_process_conflict_discnx",
+"mesh_nwk_process_disconnected",
+"mesh_nwk_process_ie_change",
+"mesh_nwk_process_leaf",
+"mesh_nwk_process_look_for_network",
+"mesh_nwk_process_no_parent",
+"mesh_nwk_process_nvs_settings",
+"mesh_nwk_process_reselect",
+"mesh_nwk_process_rootless",
+"mesh_nwk_process_scan_done",
+"mesh_nwk_process_scan_request",
+"mesh_nwk_process_vote_done",
+"mesh_nwk_process_yield_roots_announce",
+"mesh_nwk_process_yield_roots_monitor",
+"mesh_nwk_remove_conflict_roots",
+"mesh_nwk_task_main",
+"mesh_parent_check_root_conflict",
+"mesh_parent_insert_candidate",
+"mesh_parent_select_done",
+"mesh_process_child_macconnected",
+"mesh_process_root_candidate",
+"mesh_process_same_root_candidate",
+"mesh_root_process_connect",
+"mesh_root_process_disconnect",
+"mesh_scan_done_process_weak",
+"mesh_select_is_better_parent",
+"mesh_select_parent",
+"mesh_select_parent_try_rssi",
+"mesh_select_router",
+"mesh_select_set_ignore",
+"mesh_send_roots_fixed",
+"mesh_send_roots_gone",
+"mesh_send_roots_stop",
+"mesh_send_stop_vote",
+"mesh_set_root_candidate",
+"mesh_timer_do_process",
+"mesh_update_current_parent",
+"mesh_update_rcandidate_rssi",
+"mesh_vote_root_candidate",
+"route_announce_timer_stop",
+"scan_result_print",
+"vote_done2str",
+"vote_start2str"
+],
+"task:mesh_send_block_main": [
+"esp_mesh_send_sem_signal",
+"mesh_send_block_main"
+],
+"task:mesh_rx_task_main": [
+"esp_mesh_push_to_wnd_queue",
+"esp_mesh_recv_xon",
+"mesh_rx_task_main"
+],
+"task:mesh_tx_task_main": [
+"mesh_tx_task_main",
+"tx_task_main"
+],
+"task:mesh_xon_task_main": [
+"mesh_xon_deliver_packet",
+"mesh_xon_flush_packets",
+"mesh_xon_process_disconnected",
+"mesh_xon_process_expired",
+"mesh_xon_process_no_wnd",
+"mesh_xon_task_main",
+"xon_task_main"
+],
+"task:ppTask": [
+"hal_crypto_is_key_valid",
+"hal_enable_sta_beacon_filter",
+"hal_mac_clr_txq_state",
+"hal_mac_get_txq_pmd",
+"hal_mac_get_txq_state",
+"hal_mac_tx_is_cbw40",
+"hal_set_sta_beacon_filter",
+"ic_obtain_key",
+"ieee80211_ioctl_process",
+"ieee80211_timer_do_process",
+"is_fragmented_pkt",
+"lmacDisableTransmit",
+"lmacDiscardFrameExchangeSequence",
+"lmacEndFrameExchangeSequence",
+"lmacEndRetryAMPDUFail",
+"lmacProcessAckTimeout",
+"lmacProcessCollision",
+"lmacProcessCollisions_task",
+"lmacProcessCtsTimeout",
+"lmacProcessLongRetryFail",
+"lmacProcessShortRetryFail",
+"lmacProcessTxComplete",
+"lmacProcessTxError",
+"lmacProcessTxRtsError",
+"lmacProcessTxSuccess",
+"lmacProcessTxTimeout",
+"lmacProcessTxopQComplete",
+"lmacProcessTxseckiderr",
+"lmacRetryTxFrame",
+"pm_beacon_monitor_tbtt_stop",
+"pm_beacon_timestamp_statistic",
+"pm_disable_beacon_monitor_timer",
+"pm_illegal_beacon_logger",
+"pm_on_beacon_rx",
+"pm_on_tsf_timer",
+"pm_parse_beacon",
+"pm_process_tim",
+"pm_rx_beacon_process",
+"pm_set_beacon_duration",
+"pm_set_beacon_filter",
+"ppCalTkipMic",
+"ppRegressAmpdu",
+"ppRxFragmentProc",
+"ppRxPkt",
+"ppRxProtoProc",
+"ppTask",
+"pp_default_event_handler",
+"pp_timer_do_process",
+"rcReachRetryLimit",
+"sta_michael_mic_failure"
+]
+},
+"roots": {
+"task:mesh_nwk_task_main": [
+"mesh_nwk_task_main"
+],
+"esp_timer": [
+"addba_timeout",
+"ap_sa_query_timeout",
+"ap_try_sa_query",
+"chm_end_op_timeout",
+"cnx_assoc_timeout",
+"cnx_auth_timeout",
+"cnx_beacon_timeout",
+"cnx_connect_next_ap_timeout",
+"cnx_csa_fn",
+"cnx_handshake_timeout",
+"cnx_obss_scan_timeout",
+"cnx_sta_connect_led_timer_cb",
+"ftm_request_timeout",
+"ftm_send_msmt_pkt",
+"ftm_send_request",
+"ftm_session_timeout",
+"hostap_handle_timer",
+"ieee80211_ampdu_timeout",
+"ieee80211_hostap_send_beacon",
+"mesh_bcn_change_timeout",
+"mesh_candidate_monitor_timeout",
+"mesh_ie_monitor_timeout",
+"mesh_ps_control_timeout",
+"mesh_root_connect_timeout",
+"mesh_route_announce_timeout",
+"mesh_rt_change_timeout",
+"mgd_probe_send_timeout",
+"pm_active_timeout",
+"pm_beacon_monitor_timeout",
+"pm_coex_restart_timeout",
+"pm_coex_slice_wifi_timeout",
+"pm_connectionless_wake_interval_timeout",
+"pm_connectionless_wake_window_timeout",
+"pm_disconnected_sleep_delay_timeout",
+"pm_dream_timeout",
+"pm_keep_alive_timeout",
+"pm_sleep_delay_timeout",
+"scan_enter_oper_channel",
+"scan_inter_channel_timeout",
+"send_wake_null_timeout",
+"sta_assoc_comeback",
+"sta_sa_query_timeout",
+"sta_set_rmac_restart",
+"sta_try_sa_query"
+],
+"task:mesh_tx_task_main": [
+"mesh_tx_task_main"
+],
+"task:mesh_xon_task_main": [
+"mesh_xon_task_main"
+],
+"task:mesh_send_block_main": [
+"mesh_send_block_main"
+],
+"task:mesh_rx_task_main": [
+"mesh_rx_task_main"
+],
+"isr": [
+"bb_intr_handl",
+"wDev_ProcessFiq"
+],
+"task:ppTask": [
+"ppTask"
+]
+},
+"evidence": {
+"esp_mesh_ap_list_find_expire": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"_mesh_find_root_competitor",
+"esp_mesh_ap_list_find_expire"
+],
+"esp_mesh_ap_list_clear_expire": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"esp_mesh_ap_list_clear_expire"
+],
+"esp_mesh_ap_list_find_invalid": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"esp_mesh_ap_list_find_invalid"
+],
+"esp_mesh_ap_list_update_invalid": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"esp_mesh_ap_list_update_invalid"
+],
+"esp_mesh_ap_list_find": [
+"mesh_nwk_task_main",
+"mesh_node_process_cycle",
+"esp_mesh_ap_enqueue",
+"esp_mesh_ap_list_find"
+],
+"esp_mesh_ap_enqueue": [
+"mesh_nwk_task_main",
+"mesh_node_process_cycle",
+"esp_mesh_ap_enqueue"
+],
+"esp_mesh_io_sem_signal": [
+"mesh_nwk_task_main",
+"esp_mesh_io_sem_signal"
+],
+"mesh_look_for_network": [
+"mesh_nwk_task_main",
+"mesh_nwk_io_process",
+"mesh_look_for_network"
+],
+"mesh_nwk_io_process": [
+"mesh_nwk_task_main",
+"mesh_nwk_io_process"
+],
+"esp_mesh_scan_done_get_channel": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_scan_done",
+"esp_mesh_scan_done_get_channel"
+],
+"mesh_nwk_process_reselect": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_reselect"
+],
+"mesh_nwk_process_look_for_network": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_look_for_network"
+],
+"mesh_nwk_process_allow_switch": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_no_parent",
+"mesh_nwk_process_allow_switch"
+],
+"mesh_send_stop_vote": [
+"mesh_nwk_task_main",
+"esp_mesh_send_stop_vote",
+"mesh_send_stop_vote"
+],
+"esp_mesh_send_stop_vote": [
+"mesh_nwk_task_main",
+"esp_mesh_send_stop_vote"
+],
+"esp_mesh_is_my_ie_encrypted": [
+"mesh_nwk_task_main",
+"esp_mesh_is_my_ie_encrypted"
+],
+"mesh_nwk_find_conflict_roots.part.0": [
+"mesh_nwk_task_main",
+"mesh_nwk_find_conflict_roots.part.0"
+],
+"is_mesh_last_parent": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"mesh_scan_done_process_weak",
+"is_mesh_last_parent"
+],
+"esp_mesh_is_switch_parent": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"esp_mesh_is_switch_parent"
+],
+"esp_mesh_compute_my_votes": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_nwk_process_nvs_settings",
+"esp_mesh_compute_my_votes"
+],
+"mesh_nwk_change_layer": [
+"mesh_nwk_task_main",
+"mesh_root_process_disconnect",
+"mesh_nwk_change_layer"
+],
+"esp_mesh_set_parent_candidate_config": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"esp_mesh_set_parent_candidate_config"
+],
+"mesh_parent_check_root_conflict": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_parent_check_root_conflict"
+],
+"route_announce_timer_stop": [
+"mesh_nwk_task_main",
+"route_announce_timer_stop"
+],
+"mesh_bcn_change_timer_start": [
+"mesh_nwk_task_main",
+"mesh_bcn_change_timer_start"
+],
+"mesh_nwk_remove_conflict_roots": [
+"mesh_nwk_task_main",
+"mesh_nwk_remove_conflict_roots"
+],
+"is_self_mac_greater": [
+"mesh_nwk_task_main",
+"mesh_nwk_add_conflict_roots",
+"mesh_is_yield_root",
+"is_self_mac_greater"
+],
+"mesh_is_yield_root": [
+"mesh_nwk_task_main",
+"mesh_nwk_add_conflict_roots",
+"mesh_is_yield_root"
+],
+"mesh_nwk_add_conflict_roots": [
+"mesh_nwk_task_main",
+"mesh_nwk_add_conflict_roots"
+],
+"mesh_nwk_process_yield_roots_announce": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_yield_roots_announce"
+],
+"mesh_nwk_process_yield_roots_monitor": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_yield_roots_monitor"
+],
+"mesh_nwk_delete_timers": [
+"mesh_nwk_task_main",
+"mesh_nwk_delete_timers"
+],
+"mesh_send_roots_gone": [
+"mesh_nwk_task_main",
+"mesh_nwk_check_conflict_roots",
+"mesh_send_roots_gone"
+],
+"mesh_send_roots_fixed": [
+"mesh_nwk_task_main",
+"mesh_send_roots_fixed"
+],
+"mesh_send_roots_stop": [
+"mesh_nwk_task_main",
+"mesh_send_roots_stop"
+],
+"mesh_nwk_check_conflict_roots": [
+"mesh_nwk_task_main",
+"mesh_nwk_check_conflict_roots"
+],
+"esp_mesh_send_rmv_announcement": [
+"mesh_nwk_task_main",
+"esp_mesh_send_rmv_announcement"
+],
+"esp_mesh_is_rt_change_debug": [
+"mesh_nwk_task_main",
+"esp_mesh_refresh_routing_table",
+"esp_mesh_is_rt_change_debug"
+],
+"mesh_nwk_process_disconnected": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_disconnected"
+],
+"mesh_nwk_process_scan_request": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_scan_request"
+],
+"mesh_nwk_check_no_parent_found": [
+"mesh_nwk_task_main",
+"mesh_nwk_check_no_parent_found"
+],
+"mesh_root_process_connect": [
+"mesh_nwk_task_main",
+"mesh_root_process_connect"
+],
+"mesh_child_set_ps_duty": [
+"mesh_nwk_task_main",
+"mesh_child_set_ps_duty"
+],
+"mesh_child_clr_ps_duty": [
+"mesh_nwk_task_main",
+"mesh_child_clr_ps_duty"
+],
+"mesh_is_better_parent": [
+"mesh_nwk_task_main",
+"mesh_is_better_parent"
+],
+"mesh_nwk_process_scan_done": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_scan_done"
+],
+"scan_result_print": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"scan_result_print"
+],
+"mesh_scan_done_process_weak": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"mesh_scan_done_process_weak"
+],
+"mesh_parent_insert_candidate": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"mesh_parent_insert_candidate"
+],
+"esp_mesh_scan_done_vote": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done_vote"
+],
+"esp_mesh_scan_done": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done"
+],
+"mesh_update_current_parent": [
+"mesh_nwk_task_main",
+"mesh_connect_to_candidate",
+"mesh_update_current_parent"
+],
+"mesh_set_root_candidate": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_set_root_candidate"
+],
+"mesh_check_rc_expire": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_process_root_candidate",
+"mesh_check_rc_expire"
+],
+"mesh_nwk_process_vote_done": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_vote_done"
+],
+"mesh_nwk_process_rootless": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_rootless"
+],
+"mesh_node_process_disconnect": [
+"mesh_nwk_task_main",
+"mesh_node_process_disconnect"
+],
+"esp_mesh_compute_votes": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"_mesh_find_root_competitor",
+"esp_mesh_compute_votes"
+],
+"mesh_process_root_candidate": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_process_root_candidate"
+],
+"mesh_process_same_root_candidate": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"_mesh_find_root_competitor",
+"mesh_process_same_root_candidate"
+],
+"mesh_add_invalid_rc": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"_mesh_find_root_competitor",
+"mesh_add_invalid_rc"
+],
+"_mesh_find_root_competitor": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"_mesh_find_root_competitor"
+],
+"mesh_is_last_rc_existing": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"mesh_check_last_rcandidate",
+"mesh_is_last_rc_existing"
+],
+"mesh_update_rcandidate_rssi": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"mesh_update_rcandidate_rssi"
+],
+"mesh_init_rcandidate": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"mesh_init_rcandidate"
+],
+"mesh_check_last_rcandidate": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor",
+"mesh_check_last_rcandidate"
+],
+"mesh_find_root_competitor": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate",
+"mesh_find_root_competitor"
+],
+"mesh_vote_root_candidate": [
+"mesh_nwk_task_main",
+"mesh_vote_root_candidate"
+],
+"mesh_select_router": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_select_router"
+],
+"mesh_nwk_process_nvs_settings": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_nwk_process_nvs_settings"
+],
+"mesh_select_is_better_parent": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_select_parent",
+"mesh_select_is_better_parent"
+],
+"mesh_select_set_ignore": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_select_parent",
+"mesh_select_set_ignore"
+],
+"mesh_select_parent_try_rssi": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_select_parent",
+"mesh_select_parent_try_rssi"
+],
+"mesh_select_parent": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_select_parent"
+],
+"mesh_nwk_process_child_event": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_child_event"
+],
+"mesh_process_child_macconnected": [
+"mesh_nwk_task_main",
+"mesh_process_child_macconnected"
+],
+"esp_mesh_insert_child": [
+"mesh_nwk_task_main",
+"esp_mesh_insert_child"
+],
+"mesh_nwk_process_leaf": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_leaf"
+],
+"mesh_nwk_process_no_parent": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_no_parent"
+],
+"esp_mesh_revote_root": [
+"mesh_nwk_task_main",
+"mesh_node_process_healing",
+"esp_mesh_revote_root"
+],
+"mesh_node_process_healing": [
+"mesh_nwk_task_main",
+"mesh_node_process_healing"
+],
+"mesh_connect_to_candidate": [
+"mesh_nwk_task_main",
+"mesh_connect_to_candidate"
+],
+"mesh_root_process_disconnect": [
+"mesh_nwk_task_main",
+"mesh_root_process_disconnect"
+],
+"esp_mesh_sta_disconnect": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_conflict_discnx",
+"esp_mesh_sta_disconnect"
+],
+"esp_mesh_parent_reselect": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_reselect"
+],
+"mesh_nwk_check_layer": [
+"mesh_nwk_task_main",
+"mesh_nwk_check_layer"
+],
+"mesh_nwk_process_ie_change": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_ie_change"
+],
+"mesh_nwk_process_conflict_discnx": [
+"mesh_nwk_task_main",
+"mesh_nwk_process_conflict_discnx"
+],
+"mesh_node_process_cycle": [
+"mesh_nwk_task_main",
+"mesh_node_process_cycle"
+],
+"mesh_nwk_task_main": [
+"mesh_nwk_task_main"
+],
+"mesh_parent_select_done": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"mesh_parent_select_done"
+],
+"esp_mesh_parent_select": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select"
+],
+"esp_mesh_pack_multi_routing_table": [
+"mesh_nwk_task_main",
+"esp_mesh_nwk_redundant_route",
+"esp_mesh_send_rtable_ack",
+"esp_mesh_pack_multi_routing_table"
+],
+"esp_mesh_check_nonassociated_children": [
+"mesh_nwk_task_main",
+"esp_mesh_insert_child",
+"esp_mesh_check_nonassociated_children"
+],
+"esp_mesh_monitor_nonassociated_children": [
+"mesh_nwk_task_main",
+"esp_mesh_monitor_nonassociated_children"
+],
+"esp_mesh_remove_nonassociated_children": [
+"mesh_nwk_task_main",
+"esp_mesh_remove_nonassociated_children"
+],
+"esp_mesh_process_redundant_subchildren": [
+"mesh_nwk_task_main",
+"esp_mesh_refresh_routing_table",
+"esp_mesh_process_redundant_subchildren"
+],
+"esp_mesh_combine_multi_redundant_ack": [
+"mesh_nwk_task_main",
+"esp_mesh_refresh_routing_table",
+"esp_mesh_combine_multi_redundant_ack"
+],
+"esp_mesh_check_multi_redundant_ack": [
+"mesh_nwk_task_main",
+"esp_mesh_refresh_routing_table",
+"esp_mesh_check_multi_redundant_ack"
+],
+"esp_mesh_refresh_routing_table": [
+"mesh_nwk_task_main",
+"esp_mesh_refresh_routing_table"
+],
+"esp_mesh_send_rtable_request": [
+"mesh_nwk_task_main",
+"esp_mesh_nwk_redundant_route",
+"esp_mesh_send_rtable_request"
+],
+"esp_mesh_send_rtable_ack": [
+"mesh_nwk_task_main",
+"esp_mesh_nwk_redundant_route",
+"esp_mesh_send_rtable_ack"
+],
+"esp_mesh_nwk_redundant_route": [
+"mesh_nwk_task_main",
+"esp_mesh_nwk_redundant_route"
+],
+"esp_mesh_txupQ_pending_delete_child": [
+"mesh_nwk_task_main",
+"esp_mesh_insert_child",
+"esp_mesh_txupQ_pending_delete_child"
+],
+"esp_mesh_txupQ_pending_get_xonseq": [
+"mesh_nwk_task_main",
+"esp_mesh_insert_child",
+"esp_mesh_txupQ_pending_get_xonseq"
+],
+"mesh_timer_do_process": [
+"mesh_nwk_task_main",
+"mesh_timer_do_process"
+],
+"discnx_reason_id2str": [
+"mesh_nwk_task_main",
+"discnx_reason_id2str"
+],
+"vote_done2str": [
+"mesh_nwk_task_main",
+"vote_done2str"
+],
+"vote_start2str": [
+"mesh_nwk_task_main",
+"vote_start2str"
+],
+"io_cfg2str": [
+"mesh_nwk_task_main",
+"mesh_nwk_io_process",
+"io_cfg2str"
+],
+"esp_wifi_vnd_roots_set": [
+"mesh_nwk_task_main",
+"mesh_nwk_add_conflict_roots",
+"esp_wifi_vnd_roots_set"
+],
+"esp_wifi_scan_sort_ap_records": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"esp_wifi_scan_sort_ap_records"
+],
+"esp_wifi_scan_sort_get_cur_ap_info": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"esp_wifi_scan_sort_get_cur_ap_info"
+],
+"esp_wifi_scan_sort_get_cur_ap_record": [
+"mesh_nwk_task_main",
+"esp_mesh_scan_done",
+"esp_wifi_scan_sort_get_cur_ap_record"
+],
+"esp_mesh_set_parent_candidate": [
+"mesh_nwk_task_main",
+"esp_mesh_parent_select",
+"esp_mesh_set_parent_candidate_config",
+"esp_mesh_set_parent_candidate"
+],
+"esp_mesh_clear_parent_candidate": [
+"mesh_nwk_task_main",
+"esp_mesh_clear_parent_candidate"
+],
+"esp_mesh_send_sem_signal": [
+"mesh_send_block_main",
+"esp_mesh_send_sem_signal"
+],
+"mesh_send_block_main": [
+"mesh_send_block_main"
+],
+"esp_mesh_push_to_wnd_queue": [
+"mesh_rx_task_main",
+"esp_mesh_recv_xon",
+"esp_mesh_push_to_wnd_queue"
+],
+"esp_mesh_recv_xon": [
+"mesh_rx_task_main",
+"esp_mesh_recv_xon"
+],
+"mesh_rx_task_main": [
+"mesh_rx_task_main"
+],
+"tx_task_main": [
+"mesh_tx_task_main",
+"tx_task_main"
+],
+"mesh_tx_task_main": [
+"mesh_tx_task_main"
+],
+"mesh_xon_deliver_packet": [
+"mesh_xon_task_main",
+"mesh_xon_deliver_packet"
+],
+"mesh_xon_flush_packets": [
+"mesh_xon_task_main",
+"xon_task_main",
+"mesh_xon_flush_packets"
+],
+"mesh_xon_process_disconnected": [
+"mesh_xon_task_main",
+"mesh_xon_process_disconnected"
+],
+"mesh_xon_process_expired": [
+"mesh_xon_task_main",
+"mesh_xon_process_expired"
+],
+"xon_task_main": [
+"mesh_xon_task_main",
+"xon_task_main"
+],
+"mesh_xon_process_no_wnd": [
+"mesh_xon_task_main",
+"mesh_xon_process_no_wnd"
+],
+"mesh_xon_task_main": [
+"mesh_xon_task_main"
+],
+"ieee80211_ioctl_process": [
+"ppTask",
+"ieee80211_ioctl_process"
+],
+"sta_michael_mic_failure": [
+"ppTask",
+"ppRxPkt",
+"sta_michael_mic_failure"
+],
+"ieee80211_timer_do_process": [
+"ppTask",
+"ieee80211_timer_do_process"
+],
+"hal_crypto_is_key_valid": [
+"ppTask",
+"ppRxPkt",
+"ppRxFragmentProc",
+"ic_obtain_key",
+"hal_crypto_is_key_valid"
+],
+"hal_enable_sta_beacon_filter": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_set_beacon_filter",
+"hal_enable_sta_beacon_filter"
+],
+"hal_set_sta_beacon_filter": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_set_beacon_filter",
+"hal_set_sta_beacon_filter"
+],
+"hal_mac_tx_is_cbw40": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail",
+"lmacEndFrameExchangeSequence",
+"hal_mac_tx_is_cbw40"
+],
+"hal_mac_get_txq_state": [
+"ppTask",
+"lmacProcessTxComplete",
+"hal_mac_get_txq_state"
+],
+"hal_mac_clr_txq_state": [
+"ppTask",
+"lmacProcessTxComplete",
+"hal_mac_clr_txq_state"
+],
+"hal_mac_get_txq_pmd": [
+"ppTask",
+"lmacProcessTxComplete",
+"hal_mac_get_txq_pmd"
+],
+"ic_obtain_key": [
+"ppTask",
+"ppRxPkt",
+"ppRxFragmentProc",
+"ic_obtain_key"
+],
+"lmacEndRetryAMPDUFail": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail",
+"lmacEndRetryAMPDUFail"
+],
+"lmacRetryTxFrame": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail",
+"lmacRetryTxFrame"
+],
+"lmacDiscardFrameExchangeSequence": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail",
+"lmacDiscardFrameExchangeSequence"
+],
+"lmacProcessTxopQComplete": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessTxopQComplete"
+],
+"lmacEndFrameExchangeSequence": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail",
+"lmacEndFrameExchangeSequence"
+],
+"lmacProcessTxSuccess": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessTxSuccess"
+],
+"lmacProcessShortRetryFail": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail"
+],
+"lmacProcessCtsTimeout": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessCtsTimeout"
+],
+"lmacProcessLongRetryFail": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessLongRetryFail"
+],
+"lmacProcessCollision": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessTxError",
+"lmacProcessCollision"
+],
+"lmacProcessCollisions_task": [
+"ppTask",
+"lmacProcessCollisions_task"
+],
+"lmacProcessAckTimeout": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout"
+],
+"lmacProcessTxRtsError": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessTxRtsError"
+],
+"lmacProcessTxseckiderr": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessTxError",
+"lmacProcessTxseckiderr"
+],
+"lmacProcessTxError": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessTxError"
+],
+"lmacProcessTxComplete": [
+"ppTask",
+"lmacProcessTxComplete"
+],
+"lmacDisableTransmit": [
+"ppTask",
+"lmacProcessTxTimeout",
+"lmacDisableTransmit"
+],
+"lmacProcessTxTimeout": [
+"ppTask",
+"lmacProcessTxTimeout"
+],
+"pm_illegal_beacon_logger": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_parse_beacon",
+"pm_illegal_beacon_logger"
+],
+"pm_beacon_monitor_tbtt_stop": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_beacon_monitor_tbtt_stop"
+],
+"pm_disable_beacon_monitor_timer": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_disable_beacon_monitor_timer"
+],
+"pm_set_beacon_filter": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_set_beacon_filter"
+],
+"pm_beacon_timestamp_statistic": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_beacon_timestamp_statistic"
+],
+"pm_process_tim": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_rx_beacon_process",
+"pm_process_tim"
+],
+"pm_rx_beacon_process": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_rx_beacon_process"
+],
+"pm_parse_beacon": [
+"ppTask",
+"pm_on_beacon_rx",
+"pm_parse_beacon"
+],
+"pm_on_beacon_rx": [
+"ppTask",
+"pm_on_beacon_rx"
+],
+"pm_set_beacon_duration": [
+"ppTask",
+"ppRxPkt",
+"ppRxProtoProc",
+"pm_set_beacon_duration"
+],
+"pm_on_tsf_timer": [
+"ppTask",
+"pm_on_tsf_timer"
+],
+"pp_default_event_handler": [
+"ppTask",
+"pp_default_event_handler"
+],
+"ppRxProtoProc": [
+"ppTask",
+"ppRxPkt",
+"ppRxProtoProc"
+],
+"ppCalTkipMic": [
+"ppTask",
+"ppRxPkt",
+"ppRxFragmentProc",
+"ppCalTkipMic"
+],
+"ppRxFragmentProc": [
+"ppTask",
+"ppRxPkt",
+"ppRxFragmentProc"
+],
+"is_fragmented_pkt": [
+"ppTask",
+"ppRxPkt",
+"is_fragmented_pkt"
+],
+"ppRxPkt": [
+"ppTask",
+"ppRxPkt"
+],
+"ppTask": [
+"ppTask"
+],
+"ppRegressAmpdu": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail",
+"lmacEndFrameExchangeSequence",
+"ppRegressAmpdu"
+],
+"pp_timer_do_process": [
+"ppTask",
+"pp_timer_do_process"
+],
+"rcReachRetryLimit": [
+"ppTask",
+"lmacProcessTxComplete",
+"lmacProcessAckTimeout",
+"lmacProcessShortRetryFail",
+"rcReachRetryLimit"
+]
+},
+"unresolved_callers": [
+"_do_wifi_stop",
+"_mesh_timer_process_conflict_root",
+"addba_stop_timeout",
+"candidate_monitor_timer_stop",
+"chm_cancel_op",
+"chm_change_channel",
+"chm_deinit",
+"chm_end_op",
+"chm_set_current_channel",
+"clear_bss_queue",
+"clear_mac_queue",
+"cnx_add_to_blacklist",
+"cnx_auth_done",
+"cnx_connect_op",
+"cnx_do_handoff",
+"cnx_handshake_timeout_process",
+"cnx_node_join",
+"cnx_node_remove",
+"cnx_owe_resync_data",
+"cnx_sta_associated",
+"cnx_sta_leave",
+"cnx_update_bss_more",
+"esf_buf_free_static",
+"esp_mesh_best_effort_tx",
+"esp_mesh_decrypt_vnd_ie",
+"esp_mesh_encrypt_vnd_ie",
+"esp_mesh_io_sem_signal",
+"esp_mesh_io_sem_wait",
+"esp_mesh_pack_multi_routing_table",
+"esp_mesh_process_redundant_subchildren",
+"esp_mesh_scan_done_get_channel",
+"esp_mesh_send_sem_signal",
+"esp_mesh_send_sem_wait",
+"esp_mesh_txupQ_pending",
+"esp_wifi_mesh_reg_rxcb",
+"esp_wifi_scan_get_ap_records",
+"free_bss_info",
+"free_mac_info",
+"ftm_free_resp_session",
+"get_iav_key",
+"hostap_deliver_data",
+"hostap_handle_timer_process",
+"hostap_input",
+"hostap_recv_mgmt",
+"ic_bb_check_noise_init",
+"ic_beacon_offset_configure",
+"ic_beacon_offset_set_rx_beacon_standard",
+"ic_set_interrupt_handler",
+"ieee80211_add_dh_param",
+"ieee80211_alloc_proberesp",
+"ieee80211_alloc_tx_buf",
+"ieee80211_ampdu_stop_age_timer.isra.0",
+"ieee80211_assoc_req_construct",
+"ieee80211_assoc_resp_construct",
+"ieee80211_auth_construct",
+"ieee80211_beacon_alloc",
+"ieee80211_beacon_construct",
+"ieee80211_ccmp_encrypt",
+"ieee80211_crypto_aes_128_cmac_decrypt",
+"ieee80211_crypto_bip_encrypt",
+"ieee80211_crypto_bip_encrypt_with_key",
+"ieee80211_crypto_bip_verify_with_key",
+"ieee80211_crypto_decap",
+"ieee80211_crypto_encap",
+"ieee80211_crypto_gmac_decrypt",
+"ieee80211_decap_amsdu",
+"ieee80211_freedom_inside_cb",
+"ieee80211_hostap_attach",
+"ieee80211_hostap_send_beacon_process",
+"ieee80211_ht_deattach",
+"ieee80211_mesh_quick_deinit",
+"ieee80211_mesh_quick_init",
+"ieee80211_parse_beacon",
+"ieee80211_parse_wapi",
+"ieee80211_public_action_recv_mesh_awake",
+"ieee80211_public_action_send_mesh_awake",
+"ieee80211_recv_action",
+"ieee80211_recv_action_vendor_esp_now",
+"ieee80211_recycle_cache_eb",
+"ieee80211_rfid_locp_recv",
+"ieee80211_scan_deattach",
+"ieee80211_send_action",
+"ieee80211_send_ftmr_process",
+"ieee80211_send_probereq",
+"ieee80211_set_hmac_stop",
+"ieee80211_sta_new_state",
+"ieee80211_timer_do_process",
+"ieee80211_vnd_mesh_update_beacon",
+"mesh_bcn_change_timer_start",
+"mesh_encrypt_ie_plain_key",
+"mesh_fill_rmv_sub_child",
+"mesh_free",
+"mesh_mutex_lock",
+"mesh_mutex_unlock",
+"mesh_nwk_delete_timers",
+"mesh_ps_control_timeout_process",
+"mesh_root_connect_timeout_process",
+"mesh_root_connect_timer_start",
+"mesh_rt_change_timer_start",
+"mesh_timer_do_process",
+"mesh_tx_task_main",
+"mesh_xon_task_main",
+"mgd_probe_send_timeout_process",
+"offchan_action_tx_sess_handler",
+"offchan_recv_action",
+"pm_beacon_add_loss_counter",
+"pm_beacon_add_total_counter",
+"pm_beacon_monitor_init",
+"pm_beacon_monitor_tbtt_allowed",
+"pm_beacon_monitor_tbtt_start",
+"pm_beacon_monitor_tbtt_stop",
+"pm_beacon_offset_init",
+"pm_beacon_offset_sample_start",
+"pm_coex_customized_wifi_time_slice",
+"pm_coex_recalculate_wifi_time_slice",
+"pm_coex_schm_process_restart",
+"pm_coex_update_wifi_time_slice_state",
+"pm_disable_active_timer",
+"pm_disable_disconnected_sleep_delay_timer",
+"pm_disable_dream_timer",
+"pm_disable_keep_alive_timer",
+"pm_disable_sleep_delay_timer",
+"pm_enable_active_timer",
+"pm_enable_beacon_monitor_timer",
+"pm_enable_dream_timer",
+"pm_enable_keep_alive_timer",
+"pm_go_to_sleep",
+"pm_go_to_wake",
+"pm_mesh_set_next_tbtt",
+"pm_on_beacon_rx",
+"pm_on_coex_schm_status_config",
+"pm_on_sample_beacon",
+"pm_start",
+"pm_stop",
+"pm_tbtt_quick_wake_configure",
+"pm_tx_data_process",
+"pm_tx_null_data_done_process",
+"pm_update_by_connectionless_status",
+"pm_update_next_tbtt",
+"ppMessageInQ",
+"ppProcTxCallback",
+"ppProcTxDone",
+"ppProcessRxPktHdr",
+"ppRxPkt",
+"pp_coex_tx_release",
+"pp_timer_do_process",
+"pp_timer_resample",
+"print_txupQ_pending",
+"rcGetAmpduSched",
+"rcUpdateRate",
+"rcUpdateTxDoneAmpdu2",
+"roc_op_end",
+"roc_sess_handler",
+"route_announce_timer_start",
+"route_announce_timer_stop",
+"scan_add_ssid.isra.0",
+"scan_add_ssid_do.constprop.0",
+"scan_done",
+"scan_done_restore_mac_wrapper",
+"scan_inter_channel_timeout_process",
+"scan_parse_beacon",
+"scan_pm_channel_op_cb",
+"scan_profile_check",
+"sta_auth_sae",
+"sta_eapol_txdone_cb",
+"sta_input",
+"sta_michael_mic_failure",
+"sta_recv_assoc",
+"sta_recv_mgmt",
+"sta_reset_beacon_timeout",
+"sta_retry_assoc",
+"sta_rx_eapol",
+"wDev_ProcessRxSucData",
+"wDev_SnifferRxAmpdu",
+"wDev_SnifferRxData",
+"wdevProcessRxSucDataAll",
+"wdev_csi_rx_process",
+"wdev_mac_sleep",
+"wifi_internal_ioctl_process",
+"wifi_ipc_process",
+"wifi_mesh_is_roots_found_progress",
+"wifi_mesh_ps_duty_cycle_get_process",
+"wifi_mesh_ps_duty_cycle_set_process",
+"wifi_mesh_ps_duty_ext_get_process",
+"wifi_nvs_commit",
+"wifi_rf_phy_disable",
+"wifi_set_config_process",
+"wifi_set_rmac_timer",
+"wifi_softap_set_config",
+"wifi_softap_stop",
+"wifi_station_start",
+"wifi_station_stop",
+"wifi_wpa2_ent_disable_process",
+"wifi_wpa2_ent_enable_process",
+"xon_task_main"
+],
+"unresolved_callbacks": []
+}

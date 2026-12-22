@@ -1144,7 +1144,7 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     is twinnable. Twin j answers each of them through ret_by_cb with the j-th value of its set (cycling),
     j < min(BTDM_TWINS_MAX, the largest set), so both a zero and a non-zero result can appear. A twin
     carries the conditions too: one that realizes is recorded (verify.py twins_realized) and labelled."""
-    stream = _cases_overridden(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    stream = _cases_caller_domain(name, arena, nvs, ic, case, mesh_base_only, base_only)
     conds, twinnable = ([], {}) if (base_only or mesh_base_only) else btdm_stub_screen(name)
     sites, gconds = ([], []) if (base_only or mesh_base_only) else btdm_screen2(name)
     prows = {} if (base_only or mesh_base_only) else btdm_ptr_rows(name)
@@ -1253,6 +1253,22 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     yield from twins
     yield from arg_twins
     yield from ptr_twins
+
+
+def _cases_caller_domain(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
+    oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
+    index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
+    never moves to another case. A missing table raises for every caller. Labels on searched-pool
+    cases name their pool and apply only while it is present (override_entries). Then the per-body
+    caller-domain screen (caller_domain.py, audit A-1222-full) labels cases a real caller cannot
+    pass and appends its in-domain cases (not for base_only streams)."""
+    stream = _cases_overridden(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    if base_only or mesh_base_only:
+        yield from stream
+        return
+    import caller_domain
+    yield from caller_domain.apply(name, arena, stream)
 
 
 def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
@@ -1407,17 +1423,21 @@ def _w48_stub_domain(name, arena):
     checks = [(cb, w48.RET_MAP[cb] - arena) for cb in called if cb in w48.STUB_RETURNS]
     twins = []
 
+    def returns(cb):
+        # A (caller, callee) pair whose call arguments exclude some of the callee's codes.
+        return w48.CALL_RETURNS.get((name, cb), w48.STUB_RETURNS[cb])
+
     def label(item):
         args, memory = item
         if not checks or domain_label.reason_of(memory):
             return item
         bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
-        bad = [b for b in bad if b[2] >> 16 not in w48.MODEL_TAGS and b[2] not in w48.STUB_RETURNS[b[0]]]
+        bad = [b for b in bad if b[2] >> 16 not in w48.MODEL_TAGS and b[2] not in returns(b[0])]
         if not bad:
             return item
         mem = bytearray(memory)
         for cb, off, v in bad:
-            real = w48.STUB_RETURNS[cb]
+            real = returns(cb)
             nonzero = [r for r in real if r]
             pick = min(nonzero) if v and nonzero else min(real)
             mem[off:off + 4] = pick.to_bytes(4, "little")

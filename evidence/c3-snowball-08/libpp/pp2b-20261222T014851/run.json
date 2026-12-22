@@ -1,0 +1,20 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 6,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "1d86b9e7e3cc6bc5c68cb09d1eb379dd19caa0628ab11f84f44efa14f18efa5a",
+  "retail": "675893a05dd81d0ee1b10d0a614b7e14467400045181548ac92a5d457252b682"
+ },
+ "elf_sha256": "3b2b484b9d35c13e8aee68d4fd796ec79eb7e952de4cf472ee5989eae612be1e",
+ "workload_flags": [
+  "c3 + our own hostapd AP (security_ap wpa2-plain, bench card, channel 6, TX reported 3.0 dBm)",
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=pp1 (station start, joins, uplink and AP-to-board frames on channels 1/6 only; used here as the default STA chain)",
+  "C3_ROM_OVERRIDE, C3_ROM_OVERRIDE_TABLES=rom, C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx;lmacRxDone; no coverage instrumentation; no light sleep; no opt-in Kconfig",
+  "wifi-tx<=10dBm (read back after every start and mode change)",
+  "JTAG plain breakpoints (jtag_breakpoints.py --attach) on ic_ebuf_recycle_tx only, source image only",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

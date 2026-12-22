@@ -9,7 +9,9 @@
 # whose index is zext.b of a parameter (--index: offsets 8..; never the holder word). CASE=5: an unlisted function
 # stores only NULL into the holder (the holder still holds NULL or the table: applied). CASE=6: an unknown-index store
 # smears g_holder: without smear_census the holder load also reads the smear and the call is unresolved; with it
-# (cb_ctl_sc.json: the census covers unknown-offset writes) the table applies.
+# (cb_ctl_sc.json: the census covers unknown-offset writes) the table applies. CASE=7: user stores &g_obj in its
+# frame and passes the frame address in a0 (the wps_funcs slot-0 shape): with cb_ctl_nr.json (the slot function
+# reads a0 but does not retain it) g_obj does not escape; with cb_ctl.json (retained) it escapes via the frame.
         .option nopic
         .macro FN name
         .section .text.\name,"ax",@progbits
@@ -45,6 +47,9 @@ FN user                         # g_holder.cb->slot8(x), with &g_obj in a5
         addi a5,a5,%lo(g_obj)
         .if CASE == 2
         mv a0,a5
+        .elseif CASE == 7
+        sw a5,4(sp)
+        addi a0,sp,4
         .else
         li a0,7
         .endif

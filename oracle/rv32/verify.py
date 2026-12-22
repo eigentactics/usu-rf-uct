@@ -7656,6 +7656,7 @@ def main():
     # Per-case beyond-domain labels (targets.cases()) change which cases count: verifier input
     # (coordinator ruling 2026-12-20, "domain overrides are verifier input").
     tools.append(HERE / "domain_overrides.json")
+    tools.append(HERE / "caller_domain.py")  # per-body caller-domain screen, applied in targets.cases()
     if TARGETS[args.name][3] == "rate_tail":
         tools.append(HERE / "rate_tail_callbacks.py")
     tools.append(REMOVE)

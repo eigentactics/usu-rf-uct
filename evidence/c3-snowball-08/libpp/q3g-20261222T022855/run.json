@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "a8f4a76f0ef03916432e7c844331618cf5938d3bf46a37c7f4222b67303a8693",
+  "retail": "d4bb618d3df65e3a124c5fc26df5f10ec0975740bc26756ba46802e0317760b1",
+  "peer": "51ae66f3872ad1a0211fd918498c59c774a99ed9ab22e0c89f9e3389f64cd7de"
+ },
+ "elf_sha256": "79c5a3e06aa5e4f51265b93f47ec33bb38d3a769e1a9e0d998feea3eab53d45b",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=g (the measured board is a non-root child under mesh power save of the peer's fixed PS root: device duty 10, non-blocking sends, TX idle at TBTT; as round meshg-gnorm); peer: targets/esp32c3/wifi-peer with C3_PEER_MESH, C3_PEER_MESH_ROOT, C3_PEER_MESH_PS, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state;libpp.a (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

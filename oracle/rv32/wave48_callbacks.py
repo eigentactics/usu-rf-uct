@@ -304,5 +304,30 @@ STUB_RETURNS = {
     "register_ieee80211_action_vendor_spec_cb": frozenset({0x0, 0xffffffff}),
     "wifi_init_completed": frozenset({0x0, 0x1}),
     "wifi_sta_restore_default_mac": frozenset({0x0, 0x3005}),
+    # Audit A-1222-full (evidence/c3-snowball-08/audit-a1222-full/libespnow/README.md):
+    # esp_wifi_ipc_internal(&{the +0xfa wrapper}, 1), esp_now_init's only call:
+    # 0x3001 (wifi_init_completed 0, +0x22), 0x101 (24-byte _wifi_malloc fails, +0x3a), else the
+    # tail-called ieee80211_ioctl: wifi_api_lock's 0x101/0x3001, init state 0x3001, stop in
+    # progress 0x3014, pp_post failure 0x3012, an aborted semaphore wait 0, or the handler's result
+    # (wifi_ipc_process -> the wrapped function's result, its STUB_RETURNS set above: 0, 0x3005).
+    # 0x102 needs a NULL argument
+    # or function, which the call excludes.
+    "esp_wifi_ipc_internal": frozenset({0x0, 0x101, 0x3001, 0x3005, 0x3012, 0x3014}),
+    # mt_get_peer: 0x3066 (NULL address or out pointer, +0xc/+0x10), 0x3069 (no list match,
+    # +0x6a), 0 (match; mt_copy_peer's result is not returned).
+    "mt_get_peer": frozenset({0x0, 0x3066, 0x3069}),
+    # pp_register_tx_cb -> ppRegisterTxCallback: 1 when the slot's bit is already set in
+    # pTxRx+852 or +956, else 0.
+    "pp_register_tx_cb": frozenset({0x0, 0x1}),
+    # The default wpa_crypto_funcs table's aes_128_encrypt (+16) / aes_128_decrypt (+20):
+    # aes_128_cbc_encrypt / aes_128_cbc_decrypt return 0 or -1 (crypto_mbedtls.c and aes-cbc.c).
+    "mt_fp_16": frozenset({0x0, 0xffffffff}),
+    "mt_fp_20": frozenset({0x0, 0xffffffff}),
+}
+# Narrower result sets for one (caller, callee) pair: codes the call's own arguments exclude
+# (2026-12-18 ruling, rule 1). esp_now_set_peer_rate_config passes mt_get_peer a peer address it
+# tested non-NULL (+0xd6) and a _wifi_malloc result it tested non-NULL (+0x198): no 0x3066.
+CALL_RETURNS = {
+    ("esp_now_set_peer_rate_config", "mt_get_peer"): frozenset({0x0, 0x3069}),
 }
 MODEL_TAGS = frozenset({ALLOC_SEQ_TAG >> 16, FETCH_SEQ_TAG >> 16, CALLBITS_TAG >> 16, PEERFILL_TAG >> 16})
