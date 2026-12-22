@@ -4015,12 +4015,6 @@ static void scen_qr1_connect(const char *what)
     vTaskDelay(pdMS_TO_TICKS(1000));
 }
 
-#ifdef C3_QR1_DIAG
-#include "qr1_diag.h"  /* local, untracked diagnostics */
-#else
-#define QR1_DIAG(what) ((void)0)
-#endif
-
 static esp_err_t stored_records_qr1(void)
 {
     ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qr1_on_wifi, NULL), "scen", "events");
@@ -4036,7 +4030,6 @@ static esp_err_t stored_records_qr1(void)
     cfg.sta.pmf_cfg.capable = true;
     cfg.sta.failure_retry_cnt = 1;
     QR1_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config open owe");
-    QR1_DIAG("before join 1");
     scen_qr1_connect("join 1");
     for (unsigned n = 0; n < 2; n++) {
         ESP_RETURN_ON_ERROR(scen_qr1_start("reinit from nvs"), "scen", "reinit");
@@ -4051,10 +4044,8 @@ static esp_err_t stored_records_qr1(void)
         memcpy(other.sta.ssid, owe_ssid, sizeof owe_ssid - 1);
         other.sta.channel = 0;
         QR1_CALL(esp_wifi_set_config(WIFI_IF_STA, &other), "config other ssid channel 0");
-        QR1_DIAG(n ? "reinit 2 other" : "reinit 1 other");
         stored.sta.channel = 0;
         QR1_CALL(esp_wifi_set_config(WIFI_IF_STA, &stored), "config stored ssid channel 0");
-        QR1_DIAG(n ? "reinit 2" : "reinit 1");
         scen_qr1_connect(n ? "join 3 stored" : "join 2 stored");
     }
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qr1_on_wifi);
