@@ -26,6 +26,16 @@
 # Usage: tools/check-ble-workload.sh [VARIANT...]   (default: the four GATT variants)
 # C3_COVERAGE=ON (with C3_COVERAGE_ARCHIVES, e.g. "rom-override;rom-override-bt") instruments those
 # sources and links rom-override/app_coverage.c, which prints COVER lines for coverage_report.py.
+# C3_BLE_COV_SHARDS=N (with C3_COVERAGE=ON): each reconstructed variant is built N times instead,
+# <variant>-cov<K>of<N>, the K-th instrumenting shard K of libbtdm_app.a's reconstructed sources
+# (coverage_sources.py libbtdm_app.a@K/N; romov variants also rom-override-bt@K/N), plus
+# C3_COVERAGE_ARCHIVES only when it is set: the controller's C runs from IRAM, and the hooks of all of it do not fit.
+# Shards need C3_BT_HELD_JSON (the coordinator's untracked BT held list): held bodies stay uninstrumented.
+# C3_BLE_VHCI=ROUND (opt-in; evidence/c3-snowball-08/libbtdm_app/ROUNDS.md): the GATT variants run
+# the VHCI board round ROUND (sweep, dtm, extadv, peradv, conn-central, conn-peripheral;
+# targets/esp32c3/baseline/main/ble_vhci_rounds.c) with sdkconfig.ble-vhci (the default host,
+# Bluedroid, linked but idle) in place of sdkconfig.ble; C3_BLE_VHCI_PEER=ON builds the peer
+# board's looping image for the conn-* rounds. Images land in local/ble-check/vhci-ROUND[-peer]/.
 # Each reconstructed (*removed*) variant must pass link_owners.py (no ledger body from retail),
 # blob_bytes.py --require-no-code (no retail radio code byte) and placement_audit.py, and then
 # tools/graded_built_audit.py (every linked body built from the ledger's source); exit 1 otherwise.
@@ -36,6 +46,35 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out="$PWD/local/ble-check"
+# C3_BLE_VHCI (see the header): validated before anything is built.
+ble_vhci=${C3_BLE_VHCI:-}
+ble_vhci_peer=${C3_BLE_VHCI_PEER:-OFF}
+if [[ -n $ble_vhci && ! $ble_vhci =~ ^(sweep|dtm|extadv|peradv|conn-central|conn-peripheral)$ ]]; then
+    echo "C3_BLE_VHCI must be one of sweep dtm extadv peradv conn-central conn-peripheral" >&2
+    exit 2
+fi
+[[ $ble_vhci_peer == ON || $ble_vhci_peer == OFF ]] || { echo "C3_BLE_VHCI_PEER must be ON or OFF" >&2; exit 2; }
+if [[ $ble_vhci_peer == ON && $ble_vhci != conn-* ]]; then
+    echo "C3_BLE_VHCI_PEER=ON needs C3_BLE_VHCI=conn-central or conn-peripheral" >&2
+    exit 2
+fi
+if [[ -n $ble_vhci ]]; then
+    out+="/vhci-$ble_vhci"
+    [[ $ble_vhci_peer == ON ]] && out+="-peer"
+fi
+cov_shards=${C3_BLE_COV_SHARDS:-}
+if [[ -n $cov_shards ]]; then
+    if [[ ! $cov_shards =~ ^[1-9][0-9]?$ || ${C3_COVERAGE:-OFF} != ON ]]; then
+        echo "C3_BLE_COV_SHARDS must be 1-99 and needs C3_COVERAGE=ON" >&2
+        exit 2
+    fi
+    # The coordinator's BT held list (untracked): its bodies stay uninstrumented in every shard
+    # (coverage_sources.py held=PATH), so no shard can record reach for them.
+    if [[ -z ${C3_BT_HELD_JSON:-} || ! -f ${C3_BT_HELD_JSON:-} ]]; then
+        echo "C3_BLE_COV_SHARDS needs C3_BT_HELD_JSON, the coordinator's BT held list (a file outside the repository)" >&2
+        exit 2
+    fi
+fi
 mkdir -p "$out"
 variants=("$@")
 [[ ${#variants[@]} == 0 ]] && variants=(retail retail-flash removed removed-flash)
@@ -96,10 +135,34 @@ phy_local=${C3_PHY_LOCAL:-OFF}
 # rom1_phy_i2c_init1 call (the ADC_SAR2_INITIAL_CODE HIGH field, and whether rom_i2c_sar2_init_code ran).
 sar2_probe=${C3_SAR2_PROBE:-OFF}
 [[ $sar2_probe == ON || $sar2_probe == OFF ]] || { echo "C3_SAR2_PROBE must be ON or OFF" >&2; exit 2; }
-failed=()
+# Coverage shards: each reconstructed variant becomes <variant>-cov<K>of<N>, K = 1..N.
+builds=()
 for variant in "${variants[@]}"; do
-    build_dir="$out/$variant"
-    defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble"
+    if [[ -n $cov_shards && $variant == *removed* ]]; then
+        for ((k = 1; k <= cov_shards; k++)); do builds+=("$variant-cov${k}of$cov_shards"); done
+    else
+        builds+=("$variant")
+    fi
+done
+failed=()
+for build in "${builds[@]}"; do
+    variant=${build%-cov*}
+    build_dir="$out/$build"
+    coverage_archives=${C3_COVERAGE_ARCHIVES:-libnet80211.a}
+    if [[ $build != "$variant" ]]; then
+        # Only the shard, unless C3_COVERAGE_ARCHIVES names more (its libnet80211.a default would
+        # instrument Wi-Fi code these images never start).
+        shard=${build#"$variant"-cov}; shard=${shard/of//}
+        coverage_archives="${C3_COVERAGE_ARCHIVES:+$C3_COVERAGE_ARCHIVES;}libbtdm_app.a@$shard;held=$C3_BT_HELD_JSON"
+        [[ $variant == *romov* ]] && coverage_archives+=";rom-override-bt@$shard"
+    fi
+    if [[ -n $ble_vhci && $variant == mesh* ]]; then
+        echo "C3_BLE_VHCI does not apply to the mesh variants" >&2
+        exit 2
+    fi
+    ble_layer="$PWD/targets/esp32c3/baseline/sdkconfig.ble"
+    [[ -n $ble_vhci ]] && ble_layer="$PWD/targets/esp32c3/baseline/sdkconfig.ble-vhci"
+    defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$ble_layer"
     helpers=
     mesh=OFF
     mesh_main=
@@ -164,7 +227,7 @@ for variant in "${variants[@]}"; do
         -D "SDKCONFIG_DEFAULTS=$defaults" -D C3_BLE_WORKLOAD=ON -D "C3_BLE_VARIANT=$variant" -D "C3_BLE_MESH=$mesh" -D "C3_BLE_MESH_MAIN=$mesh_main" -D "C3_BLE_MESH_RETAIL=$mesh_retail" \
         -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
-        -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
+        -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_BLE_VHCI=$ble_vhci" -D "C3_BLE_VHCI_PEER=$ble_vhci_peer" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
         -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" -D "C3_ESPNOW_LOCAL=$espnow_local" -D "C3_WAPI_LOCAL=$wapi_local" -D "C3_PHY_LOCAL=$phy_local" -D "C3_SAR2_PROBE=$sar2_probe" "${extra[@]}" build
     if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
@@ -183,6 +246,12 @@ for variant in "${variants[@]}"; do
     fi
     if [[ $phy_local == ON ]] && ! grep -qx "CONFIG_ESP_WIFI_CSI_ENABLED=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_PHY_LOCAL=ON but $build_dir/sdkconfig does not set CONFIG_ESP_WIFI_CSI_ENABLED=y" >&2
+        rm -f "$build_dir/c3_diagnostic.bin"
+        exit 1
+    fi
+    if [[ -n $ble_vhci ]] && { ! grep -qx "CONFIG_BT_BLUEDROID_ENABLED=y" "$build_dir/sdkconfig" ||
+                               grep -qx "CONFIG_BT_NIMBLE_ENABLED=y" "$build_dir/sdkconfig"; }; then
+        echo "$variant: C3_BLE_VHCI needs the default host (Bluedroid) and no NimBLE in $build_dir/sdkconfig" >&2
         rm -f "$build_dir/c3_diagnostic.bin"
         exit 1
     fi
@@ -208,17 +277,17 @@ for variant in "${variants[@]}"; do
     fi
     # Reconstructed variants: every linked ledger body from the C, no retail code byte from any
     # radio archive (only retail data/rodata/bss members remain), and retail's IRAM/flash placement.
-    echo "audits: $variant"
+    echo "audits: $build"
     python3 -B tools/link_owners.py "$build_dir" --json "$build_dir/link-owners.json" | grep -v '^  IDF' ||
-        failed+=("$variant link_owners")
+        failed+=("$build link_owners")
     python3 -B bench/app-ab/blob_bytes.py "$build_dir" --json "$build_dir/blob-bytes.json" --require-no-code ||
-        failed+=("$variant blob_bytes")
+        failed+=("$build blob_bytes")
     python3 -B tools/placement_audit.py "$build_dir" --json "$build_dir/placement.json" ||
-        failed+=("$variant placement")
+        failed+=("$build placement")
     if [[ -n $archive_out ]]; then
         IFS=';' read -r -a out_archives <<< "$archive_out"
         python3 -B bench/app-ab/blob_bytes.py "$build_dir" --require-out "${out_archives[@]}" \
-            --json "$build_dir/archive-out.json" || failed+=("$variant archive-out")
+            --json "$build_dir/archive-out.json" || failed+=("$build archive-out")
     fi
     # C definitions of retail data objects (data_entries) must match retail byte for byte and
     # relocation for relocation; the retail build of the same variant, if built, checks placement.
@@ -226,22 +295,22 @@ for variant in "${variants[@]}"; do
     [[ $variant == removed-romov ]] && retail_dir="$out/retail"
     python3 -B tools/data_verify.py "$build_dir" --quiet --json "$build_dir/data-verify.json" \
         $([[ -f $retail_dir/c3_diagnostic.elf ]] && echo --retail "$retail_dir") | grep -v '^  RETAIL-DATA' ||
-        failed+=("$variant data_verify")
+        failed+=("$build data_verify")
     # The BT SURROUND regions esp_bt_controller_mem_release()/esp_bt_mem_release() free: every
     # retail controller data object in retail's region, nothing else inside a freed range.
     if [[ -f $retail_dir/c3_diagnostic.elf ]]; then
         python3 -B tools/bt_regions.py "$build_dir" --retail "$retail_dir" --json "$build_dir/bt-regions.json" ||
-            failed+=("$variant bt_regions")
+            failed+=("$build bt_regions")
     else
         python3 -B tools/bt_regions.py "$build_dir" --json "$build_dir/bt-regions.json" ||
-            failed+=("$variant bt_regions")
+            failed+=("$build bt_regions")
     fi
 done
 # Every reconstructed variant must compile and link the source the ledger grades: for the flash
 # build that is btdm_flash_helpers/NAME.c where one exists (bugs #45-#47 shipped the shared copy).
 audited=()
-for variant in "${variants[@]}"; do
-    [[ $variant == *removed* ]] && audited+=("$out/$variant")
+for build in "${builds[@]}"; do
+    [[ $build == *removed* ]] && audited+=("$out/$build")
 done
 if [[ ${#audited[@]} != 0 ]]; then
     python3 -B tools/graded_built_audit.py "${audited[@]}" --json "$out/graded-built.json"

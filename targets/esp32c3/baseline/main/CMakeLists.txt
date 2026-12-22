@@ -38,6 +38,24 @@ if(C3_BLE_WORKLOAD)
         target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt idf::nvs_flash)
         return()
     endif()
+    if(C3_BLE_VHCI)
+        # VHCI board rounds (ble_vhci_rounds.c): the default host linked but idle, the app drives the
+        # controller through esp_vhci_host_send_packet. C3_BLE_VHCI names the round.
+        set(vhci_rounds sweep dtm extadv peradv conn-central conn-peripheral)
+        list(FIND vhci_rounds "${C3_BLE_VHCI}" vhci_round)
+        if(vhci_round LESS 0)
+            message(FATAL_ERROR "C3_BLE_VHCI=${C3_BLE_VHCI}: expected one of ${vhci_rounds}")
+        endif()
+        math(EXPR vhci_round "${vhci_round} + 1")
+        idf_component_register(SRCS "ble_vhci_rounds.c"
+                               PRIV_REQUIRES bt esp_hw_support nvs_flash
+                               LDFRAGMENTS ${ble_fragments})
+        target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt idf::nvs_flash)
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_BLE_VARIANT=\"${C3_BLE_VARIANT}\""
+                                   "C3_BLE_VHCI_ROUND=${vhci_round}"
+                                   $<$<BOOL:${C3_BLE_VHCI_PEER}>:C3_BLE_VHCI_PEER=1>)
+        return()
+    endif()
     set(ble_sources "ble_diagnostic.c")
     if(C3_BLE_HCI_REACH)
         list(APPEND ble_sources "ble_reach_hci.c")

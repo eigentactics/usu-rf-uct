@@ -194,6 +194,8 @@ Proposed rounds, in yield order (board agent only):
 6. **ROM-override BT rounds** (`C3_ROM_OVERRIDE_BT`, as reach-10) for the 355 ROM-bound bodies, with
    the same workloads.
 
+Rounds 1-4 are prepared (images, runbook and expected bodies per round): `ROUNDS.md`, `rounds.json`.
+
 ## libbtdm_app_flash.a (second pass)
 
 ESP-IDF links `libbtdm_app_flash.a` instead of `libbtdm_app.a` only with
