@@ -9,11 +9,12 @@ fixture": an application log hook (`esp_log_set_vprintf`) that runs inside `wifi
 Wi-Fi task and calls a Wi-Fi API inline (in domain: COORDINATOR-NOTES, "2026-12-21 rulings: log-hook re-entry cases"). Which of them
 can such a hook reach, and what does retail do there?
 
-**Answer.** Two of the nine are now two-way through real nested executions:
-wifi_softap_set_config 0x586 and 0x598 (117/120 → 119/120). One more, wifi_connect_process 0x26e,
-has a hook-reaching window, but its effect needs two bodies this image does not link. The other six
-cannot be reached by a log hook at all: no hook-reaching `wifi_log` lies in their windows. They are
-proof candidates now.
+**Answer.** Three of the nine are now two-way through real nested executions:
+wifi_softap_set_config 0x586 and 0x598 (117/120 → 119/120), and wifi_connect_process 0x26e
+(17/23 → 18/23), whose effect runs retail wifi_set_config_process and
+wifi_station_set_config_local_2.constprop.0 linked into its image (second effect, below). The other
+six cannot be reached by a log hook at all: no hook-reaching `wifi_log` lies in their windows. They
+are proof candidates now.
 
 ## When does `wifi_log` run the app's hook?
 
@@ -78,6 +79,49 @@ The plumbing around the handler touches no state the fixture compares:
 - After success, `wifi_set_config_process` calls `wpa_funcs+88` = `wpa_config_done` →
   `esp_set_scan_ie`. That sets the scan IEs; wifi_softap_set_config does not read them.
 
+**`esp_wifi_set_config(WIFI_IF_STA, conf)` in wifi_connect_process's image (second effect).** The
+same request (type 11, handler `wifi_set_config_process`, ifx 0, config at request+20) reaches
+`wifi_set_config_process` through the same inline path. With ifx 0 it takes the STA arm
+(request+8 == 0), which calls `wifi_station_set_config_local_2.constprop.0`; that body stores the
+new SSID length at `g_wifi_nvs+4` (+0x40, `strnlen` clamped to 32), copies the SSID and password and
+writes each field through `wifi_nvs_set`. Neither function is the graded body, and the image did not
+hold them, so the verifier links them (`log_reentry.NESTED`):
+
+- `verify.build` keeps `wifi_station_set_config_local_2` out of the wave30 stubs for this body,
+  roots `wifi_set_config_process` (`--undefined`) and places both functions, the read-only data
+  only they reference and the support helpers only they call (`memset`, `strlen`, `strnlen`) in an
+  output section `.log_reentry_nested` at 0x2a000, ahead of the generic rules. The retail image
+  takes them from `retail.o`; the candidate image from `log_reentry_nested.o`, a copy of those
+  sections and of the two data sections they use (`.bss.g_wifi_menuconfig`,
+  `.bss.overwrite_save_ap_id.0`), which the family's fixed-address rules place at the same arena
+  addresses in both images.
+- With this, `.text`, `.rodata` and `.wave30_callbacks` of both images are byte-identical to the
+  base build: the graded body, its strings and its callees keep their addresses.
+- `build` enforces that on every build (review 63 C1, `log_reentry_layout_check`): it relinks each
+  image without the nested root and `log_reentry_nested.o`, so the nested sections are collected
+  away, and requires the graded symbol's address and size and every allocated PROGBITS output
+  section other than `.log_reentry_nested` to be byte-identical. A mismatch is a ValueError
+  (infrastructure failure). One consequence: a future candidate that itself calls one of the moved
+  helpers (`memset`, `strlen`, `strnlen`) fails this check closed instead of being graded; the
+  helper list would then need the candidate's references too. A tier-2 test
+  (`tools/test_log_reentry.py`, `NestedLayoutCheck`) builds wifi_connect_process, sees the check
+  pass, and sees it name `.text` when a rule also moves `memcpy`, which the body calls.
+- Helper patterns are emitted only for names a support object defines in its own `.text.NAME`
+  section; stub and data names get none.
+- `log_reentry.attach` resolves the nested functions when the machine is made. The effect writes
+  the request (with the real handler address at +4) to the request page and enters retail
+  `wifi_set_config_process` with a0 = the request, on both sides. Every store the nested call makes
+  is a retail instruction's store on the outer machine's state; there are no modelled stores.
+- `build` fails closed (ValueError) if a nested function calls another function defined in the
+  object (it would need the same treatment), uses read-only data shared with other code (it would
+  move), or uses a data section no fixed-address rule places. `attach` fails closed if a nested
+  function is missing from an image or lies outside `.log_reentry_nested`.
+
+The plumbing is left out as for the AP effect (ruling 2026-12-21): the heap request,
+`ieee80211_ioctl_process`'s `pm_wake_up`/`pm_wake_done` and its free of the request (OS adapter
++176). After success `wifi_set_config_process` calls `wpa_funcs+88` (`wpa_config_done`), which the
+cases register as a stub, so that call is recorded and compared.
+
 **Fail-closed.** Each of the following raises `LogReentryError`, a `ValueError`, so the case errors
 and is never graded as a normal outcome. In the negative-control (mutant) run it is reported as an
 infrastructure failure, never as a catch (review 61 C2):
@@ -91,14 +135,18 @@ infrastructure failure, never as a catch (review 61 C2):
 **Coverage.** Branch edges that the nested call executes go to a scratch table and are dropped.
 Only the outer frame's edges credit coverage.
 
-**Hook audit.** `tools/hook_audit.py` attributes stores by pc. It sees the nested call's stores as
-stores by the graded body, not as foreign writes. Each such window is a retail re-entry by
-construction, so it needs no (a)/(b) class.
+**Hook audit.** `tools/hook_audit.py` attributes stores by pc. For the AP effect it sees the nested
+call's stores as stores by the graded body, not as foreign writes. For the STA effect it reports
+them as guest writes by the nested retail body (for example
+`wifi_station_set_config_local_2+0x40` writing `g_wifi_nvs+4` between 0x100 and 0x264 in cases 20
+and 21). Each such window is a retail re-entry by construction, so it needs no (a)/(b) class.
 
 **Isolation.** Bodies and cases without `log_reentry` run as before. `arm()` maps the request page
 only for registered bodies. `verify.py` hashes `log_reentry.py` and `wave30_callbacks.py` into every
 body's `oracle_files`, because `arm` and `finish` run for every body (review 61 C1).
-`stream_hashes.py` hashes the case attribute. `tools/test_log_reentry.py` (tier 1) covers the
+`stream_hashes.py` hashes the case attribute. The STA effect adds no file: its code is in
+`log_reentry.py`, `verify.py` and the wave30 case family, which every wave30 receipt already hashes,
+and the nested bodies come from the pinned archive member. `tools/test_log_reentry.py` (tier 1) covers the
 level gate, the ordinal, the fail-closed paths and edge isolation with a fake CPU.
 
 ## Per-site results
@@ -107,7 +155,7 @@ level gate, the ordinal, the fail-closed paths and edge isolation with a fake CP
 |---|---|---|---|
 | wifi_softap_set_config | 0x586 | 0x26a INFO (level 3) | **two-way**: case 147 |
 | wifi_softap_set_config | 0x598 | 0x26a INFO | **two-way**: case 148 |
-| wifi_connect_process | 0x26e | 0x21c WARNING (level 2) | open (case): needs a STA effect, see below |
+| wifi_connect_process | 0x26e | 0x21c WARNING (level 2) | **two-way**: case 20 |
 | wifi_connect_process | 0x274 | 0x21c WARNING | open (proof candidate): a nested `esp_wifi_set_config` cannot store a length > 32 |
 | wifi_connect_process | 0xf6, 0xfc | none: 0xd0 and the rmac-timer helper's log are DEBUG (4) | open (proof candidate): OSI timer slots in the window still to check |
 | wifi_connect_process | 0x104 | none: the window holds only `wifi_nvs_get`, a load | open (proof candidate) |
@@ -169,12 +217,32 @@ mutation, the family's negative control, is still caught.
 The cache-full WARNING at 0x21c reaches the hook. From there, `.L818` finds an empty cache slot,
 `.L853`/`.L820` follow, and the body re-reads the stored STA SSID length at 0x264.
 
-**0x26e (length 0).** The hook would call `esp_wifi_set_config(WIFI_IF_STA)` with an empty SSID.
-`wifi_set_config_process`'s STA arm stores the length through
-`wifi_station_set_config_local_2.constprop.0` (+0x40: `strnlen`, clamped to 32). Neither body is
-linked in wifi_connect_process's image, so this needs a sibling-image effect: run those retail
-bodies on the outer machine's state and copy back their writes. `log_reentry.py` fails closed
-for this API on this body until that exists.
+**0x26e (length 0): two-way.** On the path to 0x21c the stored STA SSID ("Test", length 4) is in
+no saved-AP slot, so the WARNING runs the app's hook (ordinal 1: no earlier call on the path is at
+level ≤ 3). The hook calls `esp_wifi_set_config(WIFI_IF_STA)`, and retail's chain runs through the
+second effect: `wifi_set_config_process`'s STA arm, then `wifi_station_set_config_local_2.constprop.0`,
+which stores the new SSID length at `g_wifi_nvs+4` (+0x40: `strnlen`, clamped to 32). Back in the
+outer body, `.L818` finds an empty slot and 0x264 re-reads that length.
+
+The fixture state is the family's no-match, free-slot case, plus what the nested chain reads after
+`esp_wifi_init`/`esp_wifi_start` in STA mode: `wpa_funcs` (`g_ic+436`) registered with stub slots
++88 and +104, the STA interface present (`g_ic+16`) and not connecting (+320 ≠ 1, so the STA arm
+does not refuse at 0x3c), `g_ic+533` = 0, and the nested callees' stubs answering normally (NVS
+writes succeed, no SAE/WPA3, no valid saved PMK).
+
+| Case | Nested request | Nested path | 0x26e | Outer result |
+|---|---|---|---|---|
+| 20 | empty SSID (the app clears the STA config) | matches empty slot 0 → local_2(slot 0) stores length 0, 25 `wifi_nvs_set`, commit, `wpa_config_done` | **taken** | no MAC saved; `wifi_sta_set_random_macaddr` |
+| 21 | SSID `Other` (control) | no slot matches → free slot 0 → local_2 stores length 5 and slot 0's SSID | falls through | `.L818` skips slot 0 (now length 5), MAC stored for slot 1 |
+
+Cases 0..19 are unchanged (`regrade.md`, second run). Both new cases return normally on retail and
+C; neither nested call hung or faulted.
+
+**Hidden check that catches a wrong answer.** A writer who "knows" the length cannot change between
+0x100 and 0x264 would reuse the first read (`wifi_connect_process.c:129`,
+`len = (int32_t)len_bits;`). That mutant is accepted on the base's 20 cases and fails on the
+branch: behavior_failure at case 20, 7 arena bytes differ (first at arena+752, the slot's rmac
+valid flag and cached MAC), call trace differs.
 
 **0x274 (length > 32).** The same clamp means a nested `esp_wifi_set_config` cannot produce it.
 Other writers of `g_wifi_nvs+4` (the NVS load) still need a census.
@@ -201,12 +269,14 @@ ordinary writer-census work, not a log hook.
 
 ## No retail hang or fault
 
-All three new cases return normally on retail and C. No nested re-entry hung or faulted.
+All five new cases (wifi_softap_set_config 146..148, wifi_connect_process 20..21) return normally on
+retail and C. No nested re-entry hung or faulted.
 
 ## Reproduce
 
     . $IDF_PATH/export.sh
     python3 -B tools/regress.py wifi_softap_set_config         # 149 cases, 119/120 two-way
+    python3 -B tools/regress.py wifi_connect_process           # 22 cases, 18/23 two-way
     python3 -B -m unittest tools.test_log_reentry
 
 The regrade proof that existing grading is unchanged is in [`regrade.md`](regrade.md).

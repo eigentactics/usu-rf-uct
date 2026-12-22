@@ -1897,6 +1897,65 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w30.RET_MAP["is_valid_sta_mac2"], pack("<I", 1)),
                 (w30.RET_MAP["ieee80211_sta_connect"], pack("<I", 0)),
             ])
+        # Re-entrant app log hook (log_reentry.py; COORDINATOR-NOTES "2026-12-21 rulings: log-hook
+        # re-entry cases"). The stored STA SSID ("Test", length 4) is in no saved-AP slot, so the
+        # WARNING log at 0x21c (level 2) runs the app's hook, which calls
+        # esp_wifi_set_config(WIFI_IF_STA) inline. Retail's handler chain runs: wifi_set_config_process
+        # (STA arm) -> wifi_station_set_config_local_2.constprop.0, both retail bodies linked into the
+        # image (log_reentry.NESTED), on this machine's state. local_2 stores the new SSID length at
+        # g_wifi_nvs+4 (+0x40, strnlen clamped to 32); after the hook, .L818 finds the empty slot 0
+        # and 0x264 re-reads that length:
+        #   - an empty SSID (the app clears the STA config) stores 0: 0x26e taken, no MAC is saved;
+        #   - the control, SSID "Other" (length 5): 0x26e falls through and slot 0 is stored.
+        # wpa_funcs (g_ic+436) is registered, as after esp_wifi_init; its +88 (wpa_config_done) and
+        # +104 slots are stubs. The STA interface exists (g_ic+16) and is not connecting (+320 is
+        # not 1, so the STA arm does not refuse at 0x3c). Plumbing not executed (ruling 2026-12-21, log_reentry.py): the heap
+        # request, pm_wake_up/pm_wake_done and the request's free touch no state this body reads.
+        wpa = arena + 0x1900
+        vif = arena + 0x1800
+        for ssid in (b"", b"Other"):
+            nvs_mem = bytearray(1280)
+            nvs_mem[0] = 1
+            nvs_mem[4:8] = pack("<I", 4)
+            nvs_mem[8:12] = b"Test"
+            args, mem = case((), [
+                *base,
+                (nvs_ptr, pack("<I", nvs)),
+                (nvs, bytes(nvs_mem)),
+                (w30.RET_MAP["wifi_nvs_get"], pack("<I", nvs)),
+                (arena + 0x3740 + 64, pack("<I", 0)),
+                (arena + 0x3740 + 97, bytes([1, 15])),
+                (ic + 16, pack("<I", vif)),
+                (vif + 320, b"\x00"),
+                (ic + 116, pack("<I", 0)),
+                (ic + 436, pack("<I", wpa)),
+                (ic + 533, b"\x00"),
+                (wpa + 88, pack("<I", _cb("wpa_cb_88"))),
+                (wpa + 104, pack("<I", _cb("wpa_cb_104"))),
+                (ic + 491, b"\x02"),
+                (ic + 526, b"\x11\x22\x33\x44\x55\x66"),
+                (ic + 720, b"\x02\x11\x22\x33\x44\x55" * 5),
+                (ic + 750, bytes(5)),
+                (arena + 0x349c, bytes([0])),
+                (arena + 0x3408, bytes([0])),
+                (w30.RET_MAP["ieee80211_espnow_get_init_flag"], pack("<I", 0)),
+                (w30.RET_MAP["is_valid_sta_mac"], pack("<I", 1)),
+                (w30.RET_MAP["is_valid_sta_mac2"], pack("<I", 1)),
+                (w30.RET_MAP["ieee80211_sta_connect"], pack("<I", 0)),
+                # the nested call's callees: NVS writes succeed, no SAE/WPA3, no valid saved PMK
+                (w30.RET_MAP["wifi_nvs_set"], pack("<I", 0)),
+                (w30.RET_MAP["wifi_nvs_set2"], pack("<I", 0)),
+                (w30.RET_MAP["wifi_nvs_set_fail_at"], pack("<I", 0)),
+                (w30.RET_MAP["wifi_nvs_commit"], pack("<I", 0)),
+                (w30.RET_MAP["map_wifi_config_sae_pwe_to_supp"], pack("<I", 0)),
+                (w30.RET_MAP["sta_is_wpa3_enabled"], pack("<I", 0)),
+                (w30.RET_MAP["wifi_pmk_is_valid"], pack("<I", 0)),
+            ])
+            conf = bytearray(184)  # wifi_sta_config_t: esp_wifi_set_config copies 184 bytes
+            conf[0:len(ssid)] = ssid
+            mem = CaseMemory(mem)
+            mem.log_reentry = {"ordinal": 1, "api": "esp_wifi_set_config", "ifx": 0, "conf": bytes(conf).hex()}
+            yield args, mem
         return
     if name == "wifi_station_set_config_local_2":
         nvs = arena + 0x2000

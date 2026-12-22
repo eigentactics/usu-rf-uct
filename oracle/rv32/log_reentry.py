@@ -43,11 +43,28 @@ value it writes is what retail writes:
   IEs) act outside the body's fixture state. The nested call's own callees go
   to the family's stubs and are recorded and compared like any other call.
 
+- "esp_wifi_set_config", ifx 0 (WIFI_IF_STA), in wifi_connect_process's image:
+  the same esp_wifi_set_config request (type 11, handler wifi_set_config_process,
+  ifx 0, config at request+20) reaches wifi_set_config_process on the Wi-Fi task,
+  whose STA arm (request+8 == 0) runs and calls
+  wifi_station_set_config_local_2.constprop.0. Neither body is the graded one, so
+  the verifier links both retail bodies into the retail and the candidate image
+  (NESTED; verify.build places them in their own output section at NESTED_TEXT,
+  so the graded body's layout is unchanged) and enters retail
+  wifi_set_config_process with a0 = the request. Every store the nested call
+  makes is a retail instruction's store on the outer machine's state; the
+  callees go to the family's stubs and are recorded like any other call. The
+  plumbing around the handler is left out as for the AP effect (ruling
+  2026-12-21): the heap request, ieee80211_ioctl_process's pm_wake_up/
+  pm_wake_done and its free of the request (OS adapter +176) touch no state the
+  graded body reads.
+
 Fail-closed (LogReentryError, a ValueError the negative-control run reports
 as an infrastructure failure rather than a catch): a case naming a body or API not in TARGETS, an ordinal that the
 run does not reach, or a nested call that does not return to its wifi_log call
 raises ValueError (the case errors,
-it is never graded as a normal outcome). Branch edges the nested call executes
+it is never graded as a normal outcome). A body in NESTED whose image lacks a
+nested function, or holds it outside NESTED_TEXT, fails when its machine is made. Branch edges the nested call executes
 are not counted: only the outer frame's edges credit the body's coverage.
 Bodies and cases without `log_reentry` run exactly as before.
 """
@@ -76,6 +93,21 @@ def _softap_set_config(machine, cpu, rv, arena, spec):
     return machine.entry, (msg + 20, flag)
 
 
+def _sta_set_config(machine, cpu, rv, arena, spec):
+    if spec.get("ifx") != 0:
+        raise LogReentryError("log re-entry: esp_wifi_set_config here models only WIFI_IF_STA (ifx 0)")
+    conf = bytes.fromhex(spec["conf"])
+    if len(conf) != WIFI_CONFIG_BYTES:
+        raise LogReentryError(f"log re-entry: config must be {WIFI_CONFIG_BYTES} bytes")
+    handler = machine._log_reentry_symbols["wifi_set_config_process"]
+    msg = LOG_REENTRY_PAGE
+    # esp_wifi_set_config (ieee80211_api.o +0x36..+0x62): type 11 at +0, the handler at +4,
+    # ifx at +8, zero bytes at +9 and +10, a zero word at +12, then memcpy(request + 20, conf, 184).
+    header = bytes([11, 0, 0, 0]) + handler.to_bytes(4, "little") + bytes([0, 0, 0, 0]) + bytes(8)
+    cpu.mem_write(msg, header + conf)
+    return handler, (msg,)
+
+
 class LogReentryError(ValueError):
     """A requested re-entry could not run as specified: an infrastructure failure, never a catch."""
 
@@ -83,7 +115,39 @@ class LogReentryError(ValueError):
 # body -> {api: effect(machine, cpu, rv, arena, spec) -> (entry pc, argument registers)}
 TARGETS = {
     "wifi_softap_set_config": {"esp_wifi_set_config": _softap_set_config},
+    "wifi_connect_process": {"esp_wifi_set_config": _sta_set_config},
 }
+
+# body -> the retail functions (in the body's own archive member) that its effects run and that
+# its image would not otherwise hold. verify.build keeps them out of the family's stubs, roots
+# them (--undefined) and places their code and their own read-only data in one output section at
+# NESTED_TEXT, in the retail image from retail.o and in the candidate image from a copy of those
+# sections. attach() resolves their addresses when the machine is made.
+NESTED = {
+    "wifi_connect_process": ("wifi_set_config_process", "wifi_station_set_config_local_2"),
+}
+NESTED_TEXT = 0x2a000        # below wave30's stubs (0x2c000), inside the 0x10000..0x30000 code window
+NESTED_TEXT_END = 0x2c000
+
+
+def attach(machine, image):
+    """At machine creation: the addresses of NESTED functions in this image (fail-closed)."""
+    names = NESTED.get(machine.name, ())
+    machine._log_reentry_symbols = {}
+    if not names:
+        return
+    from elftools.elf.elffile import ELFFile
+    with open(image, "rb") as stream:
+        table = ELFFile(stream).get_section_by_name(".symtab")
+        for name in names:
+            found = [s for s in (table.get_symbol_by_name(name) or ())
+                     if s["st_info"]["type"] == "STT_FUNC" and s["st_shndx"] != "SHN_UNDEF"]
+            if len(found) != 1:
+                raise LogReentryError(f"log re-entry: {name} is not linked in {machine.name}'s image")
+            address = found[0]["st_value"]
+            if not NESTED_TEXT <= address < NESTED_TEXT_END:
+                raise LogReentryError(f"log re-entry: {name} at {address:#x} is outside the nested section")
+            machine._log_reentry_symbols[name] = address
 
 
 def arm(machine, memory, arena):
