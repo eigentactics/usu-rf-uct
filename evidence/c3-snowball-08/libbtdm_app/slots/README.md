@@ -1,0 +1,196 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# libbtdm_app: BT function-pointer table slot-reader census (bt-slots)
+
+Lane: bt-slots (Claude fan-out), 2026-12-21/22, from main `046e03f5` plus `claude/bt-strength`
+(`1f3e8ce1`, merged here for its `census.json`).
+
+**Question.** bt-strength's census (`../strength/`) put 100 one-way sites in class
+`debt-rom-callers`: the tested value depends on the caller, and the body is entered through mask
+ROM, an `r_*_funcs_ro` table, or a flash installer. This lane builds the slot-reader census those
+sites were waiting for and applies it.
+
+**Result.** The tool, its controls and the census are here. **No site becomes provable; all 100
+stay debt**, now with a specific reason each (`census.json`). No PROOF file is written and no ledger
+or `infeasible_sites.json` entry changes.
+
+| Residual | Sites | What is missing |
+|---|---:|---|
+| `not-an-argument` | 80 | Re-derived on the body itself, the tested register is not only an entry argument (a load, a callee return, a constant on another path, or arithmetic on an argument). The callers' NZ facts do not decide it. 42 of these tests are not zero tests either. These sites belong with `debt-heap`/`debt-global` (field or points-to lemmas), not here. 10 mix an entry argument with other values. |
+| `reader-passes-possibly-zero` | 8 | The tested value is an argument, but at least one reachable reader passes a value the must-analysis cannot show non-zero (counts in `census.json`, e.g. `r_ke_free` 0x18: 60 of 120 ROM reader calls over the three revisions; `r_co_list_push_back` 0xc: 42 of 57). |
+| `handler-table` | 8 | The body has no funcs slot and no direct caller; it is entered through an HCI or LLCP handler table (an `R_RISCV_32` word outside the funcs tables). A handler-table dispatch census is a different job. |
+| `escape-closure` | 4 | Every reachable reader passes a non-zero value, but the table pointer escapes (below). |
+| **Total** | **100** | |
+
+### The 4 near misses
+
+| Site | Slot | Readers (flash / ROM rev0, rev3, rev101; all reachable) | Tested |
+|---|---|---|---|
+| `r_co_list_extract_after` 0x10 | `modules+32` | 2 / 2, 2, 2 | `a0` NZ at all 8 |
+| `r_co_list_extract_after` 0x2a | `modules+32` | 2 / 2, 2, 2 | `a2` NZ at all 8 |
+| `r_co_list_extract_sublist` 0x10 | `modules+36` | 1 / 1, 1, 1 | `a0` NZ at all 4 |
+| `r_co_util_read_array_size` 0x8 | `modules+20` | 2 / 2, 2, 2 | `a0` NZ at all 8 (stack addresses in flash) |
+
+All four bodies are ROM-bound (`runs_from: rom`), have no direct flash caller and no address
+formation outside the funcs table, and no installer overwrites their slots. What stops a proof is
+that the `r_modules_funcs_p` table pointer reaches callees in argument registers:
+- per revision, 5 escapes go into opaque callbacks (the H4 transport's read/write callbacks);
+- 14 to 15 go into callees whose live-in set contains the register. This is conservative: passing
+  the register on to any call counts as a read.
+- In flash, 11 are conservative reads and 6 are unresolved.
+
+The base-agnostic check (below) finds no call of a word loaded at offset 20, 32 or 36 from an
+entry-argument (or unknown) base. That holds in any reachable ROM function of all three revisions
+(133/133/132 such calls, all through the table pointer, a loaded or returned pointer, or a
+constant) and in flash (138). That points towards closure. It does not yet
+exclude a slot value read through an escaped pointer, stored, and called later. The next step is an
+interprocedural pass-through closure of the live-in sets, plus a decision on the H4 transport's
+reachability under VHCI (the default HCI mode). Both are recorded here as analysis debt.
+
+## Tool (`btslots.py`, `btslots_apply.py`, `btslots_selftest.py`)
+
+**One engine for ROM and flash.** For each function it runs a forward dataflow over the CFG.
+
+May-sets of tags, per register and per sp-relative stack slot:
+- constants;
+- `&T_p` and `T_p + k` (table pointer plus offset);
+- `S(T,k)`, the value of slot k;
+- `PI(T)`, the pointer plus a non-constant;
+- entry argument, callee return, load, stack address, flash symbol address.
+
+Must-NZ facts:
+- from non-zero constants, stack addresses, and the non-zero arm of zero tests;
+- propagated to every location holding a copy of the tested value. Copy tokens are killed at each
+  redefinition and dropped at joins when they differ.
+
+Calls clobber `ra`, `t*` and `a*` (ABI). objdump `#`/`<sym>` comments are stripped and never read.
+
+**Seeds.**
+- ROM: constant tracking (`lui`/`auipc`/`addi`/`add`/`mv`/`li`) to the five pointer addresses
+  `0x3fcdff80`..`0x3fcdff90`. Constants that fold within 2 KB of them are counted (`folded_near_table`:
+  14 per revision).
+- ROM, second run (`lo12`): any `lw rd,LO(rX)` with LO the low 12 bits of a pointer address is a
+  table-pointer load, and any `addi rd,rX,LO` gives `&T_p`, whatever rX holds (base-agnostic).
+- Flash: the `R_RISCV_HI20`/`LO12` relocations naming `r_*_funcs_p`, and `R_RISCV_CALL` for direct
+  calls.
+
+**Indirect jumps.** An indirect jump that is not a return and not a slot call takes its targets from:
+- jump-table words (ROM data words; in flash, `R_RISCV_32` words into the section);
+- addresses formed in code.
+
+With no target, it is a tail call. A control run (`BTSLOTS_ALLEDGES=1`, every instruction a target)
+gave spurious slot reads at negative offsets. That is why the restricted rule is used.
+Unreached instruction runs are analysed as unnamed function entries and counted (`UNREACHED`
+events). In rev3 these are `__mtvec_base` (vectors), `__umodsi3`, `memset` and `__errno`.
+
+**Events recorded** (no instruction text):
+- `SLOT-READ`, `CALL` (with per-argument NZ and tags), `SLOT-WRITE`;
+- `SLOT-READ-INDEXED` and `CALL-INDEXED`;
+- `ESC-ARG`/`ESC-STORE`/`ESC-RET`, with the callee for `ESC-ARG`;
+- `DIRECT`;
+- `LWCALL`: any `lw rd,k(base)` whose value reaches a `jalr`/`jr`, with the base's tags. This is the
+  base-agnostic cross-check, as review 66 did for `net80211_funcs`.
+
+Live-in sets per function (the `ENTRY-READ` reads of entry argument values) resolve escapes.
+
+**Reachability (ROM, per revision).** A ROM function is reachable if it is the closure of any of:
+- roots: every uncommented address assignment in the C3 ROM linker scripts except eco7 (a superset
+  of what a default minimum-revision-3 BT image links);
+- roots: every function whose start address is a 32-bit word at any byte offset of any ROM section;
+- edges: direct `jal`/`j`/branch targets, and addresses formed in code (`lui`/`auipc` + `addi`/`jalr`).
+
+Over-approximating reachability is the safe direction here: a reachable reader must be counted.
+
+Result: 3,512 of 3,712 (rev0), 3,658 of 3,854 (rev3) and 3,735 of 4,041 (rev101) functions are
+reachable. So "unreachable ROM copy" rarely helps BT sites: the BT ROM script binds almost every
+`r_*` name.
+
+**Slot map.** Slots come from the `R_RISCV_32` words of `r_{plf,modules,ip,cca}_funcs_ro`, plus the
+flash installers' `SLOT-WRITE` events (`ble_*_funcs_reset` and two option setters: 119 writes).
+`btdm_controller_init` copies the three tables into `malloc` blocks (280, 976 and 2,532 bytes) and
+stores the pointers. ESP-IDF's C3 sources name none of the five pointers. Of the 17 pinned
+archives, only `libbtdm_app.a` and `libbtdm_app_flash.a` reference them (`readelf -r` count, 8,210
+and 665; the other 15 have 0). `libbtdm_app_flash.a` is the alternative to `libbtdm_app.a` and is
+excluded from the default caller set.
+
+**Apply (`btslots_apply.py`), per site.**
+1. Re-derive the tested value with the same engine on the body. The site is `pure-arg` only if every
+   tag is an entry argument.
+2. Collect every relocation naming the body in the 16 default archives: direct calls; address
+   formation, accepted only inside a slot installer; data words, accepted only in a funcs table.
+3. Collect the readers of each slot the body occupies, in flash and in each ROM revision, with
+   reachability and NZ for the argument register.
+4. Collect the table-wide hazards: indexed reads and writes, ROM slot writes, `lo12`-only calls,
+   slot reads whose value is not called, and unresolved escapes.
+
+`provable` needs all four clean.
+
+**Held bodies.** Output passes through a scrub that replaces every held name (held bodies, any
+symbol defined in a held member, held substrings; Claude-only list) with `(held)`. Without the list
+the tool refuses to write. Load-site tags are dropped.
+
+## Numbers (per revision; `census.json` `inputs`)
+
+| | rev0 | rev3 | rev101 | flash `libbtdm_app.a` |
+|---|---:|---:|---:|---:|
+| table-pointer loads | 4,086 | 4,066 | 4,386 | 5,753 |
+| slot reads | 4,209 | 4,188 | 4,514 | 5,882 |
+| slot calls | 4,056 | 4,034 | 4,357 | 5,693 |
+| indexed reads | 0 | 0 | 0 | 0 |
+| `lo12`-only calls (base-agnostic run, beyond constant tracking) | 0 | 0 | 0 | n/a |
+| pointer escapes into argument registers | 415 | 420 | 450 | 157 |
+
+For comparison, objdump's symbol comments mark only 1,602 table-pointer loads in rev3. That is the
+review-56 undercount again: most loads go through a base register set earlier.
+
+## Controls
+
+**Synthetic** (`btslots.py selftest`, 17/17 pass):
+- constant seed;
+- review 56's spilled address-of shape;
+- pointer plus constant rebase and tail call;
+- a switch through the all-edges and the jump-table rule; empty target set means tail call;
+- pointer kept in an s-register across a call;
+- NZ through a copy, with a guard-removal mutation;
+- loop copies;
+- stack, constant and entry NZ;
+- the `lo12` seed found only with `lo12` on;
+- `LWCALL`;
+- escapes, slot writes, and indexed reads;
+- a low-12-bit mutation that loses the call;
+- live-in, including tail calls through `j`.
+
+**On retail inputs (build host, nothing committed but the outcomes):**
+- **Injection, rev3** (`BTSLOTS_INJECT`). A synthetic function appended to the ROM forms
+  `&r_modules_funcs_p` with `lui`+`addi`, spills it, reloads it, loads the pointer, and calls slot
+  32. The census reports `CALL modules+32` in it, with an `ESC-ARG`, an `LWCALL k=32` and its
+  reachability. The main-run total rises by exactly one (4,034 to 4,035).
+- **Guard mutation, ROM rev3** (`BTSLOTS_NOP=rom::4002fa40=j`). `r_sch_arb_elt_cancel`'s `bnez s0`
+  is made unconditional. The `modules+32` and `+48` reader calls at `0x4002fabc`/`0x4002face`
+  flip `a2` from NZ to possibly-zero; no call is lost.
+- **Guard mutation, flash** (`sch_arb.o:.text.r_sch_arb_elt_cancel:40=j`). The same guard in flash:
+  the calls at +0xbe/+0xd0 flip `a2` from NZ to possibly-zero.
+- **Rejected variant.** A plain `nop` mutation left the guarded block unreached, and the
+  unnamed-entry rule then lost the table pointer. That is why `=j` is used. It also shows that
+  unreached runs inside real functions would hide readers; in the retail ROMs the unreached runs
+  are only the vector table and three libc routines.
+
+## Reproduce
+
+```sh
+. $IDF_PATH/export.sh   # cross binutils; ROM ELFs esp-rom-elfs/20260528 (rev0 11d565922e0a405b,
+                        # rev3 19ac22e08707df92, rev101 9495e1453f36f7ee)
+cd evidence/c3-snowball-08/libbtdm_app/slots
+python3 -B btslots.py selftest
+for r in 0 3 101; do nice python3 -I btslots.py rom $ROMDIR/esp32c3_rev${r}_rom.elf RUN/rom-rev$r.json; done   # ~1-4 min each
+nice python3 -I btslots.py flash RUN/flash.json $IDF_PATH/components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app{,_flash}.a
+BTSLOTS_HELD=<held list> python3 -B btslots.py apply ../strength/census.json RUN census.json
+# controls
+BTSLOTS_INJECT=inject.txt BTSLOTS_NOP=rom::4002fa40=j python3 -I btslots.py rom $ROMDIR/esp32c3_rev3_rom.elf RUN/mut-rev3.json
+BTSLOTS_NOP=sch_arb.o:.text.r_sch_arb_elt_cancel:40=j python3 -I btslots.py flash RUN/mut-flash.json .../libbtdm_app.a
+```
+
+The per-revision event files (`RUN/`) are several MB each. They hold addresses and tags, not
+instructions, but they name held functions, so they stay on the build host.
