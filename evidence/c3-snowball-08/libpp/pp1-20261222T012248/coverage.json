@@ -1177,7 +1177,7 @@
    "key": "rsn_cipher",
    "member": "ieee80211_input.o",
    "coverage": "whole",
-   "caller": "ieee80211_parse_rsn"
+   "caller": "(held body)"
   },
   {
    "key": "ieee80211_decap",
@@ -1195,7 +1195,7 @@
    "key": "ieee80211_better_rsn_pairwise_cipher",
    "member": "ieee80211_input.o",
    "coverage": "whole",
-   "caller": "ieee80211_parse_rsn"
+   "caller": "(held body)"
   },
   {
    "key": "ieee80211_amsdu_negotiate",
@@ -1220,18 +1220,6 @@
    "member": "ieee80211_input.o",
    "coverage": "whole",
    "caller": "cnx_update_bss"
-  },
-  {
-   "key": "ieee80211_parse_beacon",
-   "member": "ieee80211_input.o",
-   "coverage": "whole",
-   "caller": "sta_recv_mgmt"
-  },
-  {
-   "key": "ieee80211_parse_rsn",
-   "member": "ieee80211_input.o",
-   "coverage": "whole",
-   "caller": "parse_rsn_and_update_flag"
   },
   {
    "key": "wifi_nvs_cfg_item_init",
@@ -1708,12 +1696,6 @@
    "caller": "ieee80211_ht_node_cleanup"
   },
   {
-   "key": "ampdu_alloc_rx_ba_index",
-   "member": "ieee80211_ht.o",
-   "coverage": "whole",
-   "caller": "ampdu_rx_start"
-  },
-  {
    "key": "ieee80211_ht_deattach",
    "member": "ieee80211_ht.o",
    "coverage": "whole",
@@ -1765,13 +1747,7 @@
    "key": "ampdu_rx_start.constprop.0",
    "member": "ieee80211_ht.o",
    "coverage": "whole",
-   "caller": "ht_recv_action_ba_addba_request"
-  },
-  {
-   "key": "ht_recv_action_ba_addba_request",
-   "member": "ieee80211_ht.o",
-   "coverage": "whole",
-   "caller": "ieee80211_recv_action"
+   "caller": "(held body)"
   },
   {
    "key": "ieee80211_ampdu_request",
@@ -1879,7 +1855,7 @@
    "key": "sta_is_wifi_ent_enabled",
    "member": "ieee80211_sta.o",
    "coverage": "whole",
-   "caller": "ieee80211_parse_rsn"
+   "caller": "(held body)"
   },
   {
    "key": "sta_is_wpa3_enabled",
@@ -1921,7 +1897,7 @@
    "key": "sta_update_power_off_reset_flag",
    "member": "ieee80211_sta.o",
    "coverage": "whole",
-   "caller": "ieee80211_sta_new_state"
+   "caller": "(held body)"
   },
   {
    "key": "wifi_sta_reg_eapol_txdone_cb",
@@ -2107,7 +2083,7 @@
    "key": "ieee80211_send_mgmt",
    "member": "ieee80211_output.o",
    "coverage": "whole",
-   "caller": "ieee80211_sta_new_state"
+   "caller": "(held body)"
   },
   {
    "key": "ieee80211_send_probereq",
@@ -2311,7 +2287,7 @@
    "key": "cnx_sta_associated",
    "member": "wl_cnx.o",
    "coverage": "whole",
-   "caller": "ieee80211_sta_new_state"
+   "caller": "(held body)"
   },
   {
    "key": "cnx_sta_connect_cmd",
@@ -2323,7 +2299,7 @@
    "key": "cnx_sta_leave",
    "member": "wl_cnx.o",
    "coverage": "whole",
-   "caller": "ieee80211_sta_new_state"
+   "caller": "(held body)"
   },
   {
    "key": "cnx_sta_pm.part.0",
@@ -2389,7 +2365,7 @@
    "key": "wl_clear_ap_no_lr",
    "member": "wl_cnx.o",
    "coverage": "whole",
-   "caller": "ieee80211_sta_new_state"
+   "caller": "(held body)"
   },
   {
    "key": "wl_is_ap_no_lr",
@@ -5096,5 +5072,7 @@
   "whole": 2066,
   "candidate": 5431,
   "unverified": 2
- }
+ },
+ "held_entries_scrubbed": 13,
+ "held_note": "held bodies are recorded as counts only (coordinator 2026-12-21 claims-audit rule)"
 }
