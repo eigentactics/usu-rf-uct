@@ -13,7 +13,7 @@
      "reached": [
       "0x6d6"
      ],
-     "status": "analysis debt: the taken arm needs the AP-list node's stored length, written earlier in the same call with this frame's length (already checked against g_sync_len_min 574), to read 573 or less; closing needs write-set summaries for the callees in between and a points-to bound on the node (same class as TOUCH_Find_sync_ht40 0x21c, review 77)"
+     "status": "analysis debt: the missing (fall-through) arm needs the AP-list node's stored length, written earlier in the same call with this frame's length (already checked against g_sync_len_min 574), to read 573 or less; closing needs write-set summaries for the callees in between and a points-to bound on the node (same class as TOUCH_Find_sync_ht40 0x21c, review 77)"
     }
    },
    "sc_fixture": "2026-12-22 sc-fixture (TOUCH_Init_glob stub models the real allocation, allocation-failure path not modelled; chains regenerated): closed 0xc6, 0x11a, 0x174, 0x230, 0x368, 0x4a2, 0x4f6, 0x500, 0x53a, 0x54a, 0x704, 0x73a, 0x854, 0x904, 0x984; 0xce, 0x37e and 0x4aa are now reached one way (never executed before)",

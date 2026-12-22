@@ -213,8 +213,8 @@ option above: the chain search now generates frames at the thresholds the bodies
    Every chain stored here was searched with it.
 4. **Runs** (a build host, nice 15): seeds 521-526 at 3000 iterations and max length 80, 531-534 at
    500 iterations and max length 500 (the TOUCH_Find_sync_ht20 0x89a arm needs the decoder to
-   have reached its final state first), and, against TOUCH_Find_sync_ht40 0x1c6 alone, seeds 541-548 at 4000 iterations and
-   max length 120 (seed 543 found it). Converted: seeds 533, 534 and 543. After prune:
+   have reached its final state first), and, against TOUCH_Find_sync_ht40 0x1c6 alone, seeds
+   541-548 at 4000 iterations and max length 120 (seed 543 found it). Converted: seeds 533, 534 and 543. After prune:
    TOUCH_Find_sync_ht20 keeps its 11 stored cases and gains 4 (15); TOUCH_Find_sync_ht40 goes from
    3 to 8. All replay (`verify`), `vendor-check` finds 0 matching windows.
 5. **A C fix the new cases forced.** A TOUCH_Find_sync_ht40 case whose sum is in class but whose
@@ -224,9 +224,9 @@ option above: the chain search now generates frames at the thresholds the bodies
    the body passes.
 6. **Regrade** of all 102 libsmartconfig keys: every key passes.
    - **TOUCH_Find_sync_ht20: 46/77 -> 50/77.** 0xce, 0x37e, 0x4aa and 0x89a are now two-way.
-     0x6a0 stays one-way and is analysis debt: its taken arm needs the length the body stored in
-     the AP-list node earlier in the same call (this frame's length, already checked against
-     g_sync_len_min, now 574) to read 573 or less when it is reloaded. Only a write by a callee in
+     0x6a0 stays one-way and is analysis debt: its missing arm (the fall-through) needs the length
+     the body stored in the AP-list node earlier in the same call (this frame's length, already
+     checked against g_sync_len_min, now 574) to read 573 or less when it is reloaded. Only a write by a callee in
      between (timer adapter slots, esp_wifi_set_channel, TOUCH_Init_glob, log callbacks) could do
      that, so closing it needs their write-set summaries and a points-to bound on the node, as for
      TOUCH_Find_sync_ht40 0x21c. Its old witnesses were twins at the dead writer's 474.
