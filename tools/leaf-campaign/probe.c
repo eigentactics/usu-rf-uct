@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4) || defined(C3_MESH_SCENARIO_Z5) || defined(C3_MESH_SCENARIO_Z6)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4) || defined(C3_MESH_SCENARIO_Z5) || defined(C3_MESH_SCENARIO_Z6) || defined(C3_MESH_SCENARIO_Z7)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2983,6 +2983,195 @@ static esp_err_t csi_z6(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_Z7
+#include "esp_private/wifi.h"
+#include "freertos/semphr.h"
+// Scenario z7 (n80-triage board queue Q1, coordinator-approved 2026-12-21; phase C is round apiz6, phase A is left out). The rig's own
+// hostapd AP on channel 1 (per-round random SSID C3_MESH_SCEN_ROUTER and passphrase C3_MESH_SCEN_PSK), reconfigured
+// by the host before phases H, W and B ("CANDHOST ap-<profile>"). TX capped at C3_MESH_SCEN_TX_DBM and read back after
+// every start. Counts only.
+//   (Q1 phase A is left out: coordinator decision, 2026-12-21.)
+//   S. Re-init with the default config; join; a normal-priority task streams uplink frames while the board runs a
+//      passive scan of channels 1 and 6 with a 30 ms home-channel dwell, three times.
+//   H. hostapd with ieee80211d, ieee80211h and spectrum management required (channel 1); join.
+//   W. hostapd SAE; one join with a wrong (throwaway) passphrase: the SAE authentication times out.
+//   B. hostapd WPA2; APSTA: the station joins, then a manual country US channels 1-5, then a SoftAP config on
+//      channel 6.
+#define Z7_CALL(call, what) printf("CANDINFO scen-z7 %s err=0x%x\n", what, (unsigned)(call))
+static uint8_t scen_z7_frame[14 + 36];
+static volatile bool scen_z7_stream;
+static volatile unsigned scen_z7_sent, scen_z7_busy;
+static SemaphoreHandle_t scen_z7_done;
+
+static esp_err_t scen_z7_start(wifi_init_config_t *init, const char *what)
+{
+    Z7_CALL(esp_wifi_stop(), "stop");
+    Z7_CALL(esp_wifi_deinit(), "deinit");
+    init->nvs_enable = 0;  /* as the diagnostic's own init: this image does not initialise NVS flash */
+    SCEN_CHECK(esp_wifi_init(init), what);
+    SCEN_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen-z7 storage");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-z7 sta");
+    SCEN_CHECK(esp_wifi_start(), "scen-z7 start");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), what);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-z7 %s readback_qdbm=%d cap_qdbm=%d ok=%d\n", what, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    return ESP_OK;
+}
+
+static bool scen_z7_join(const char *psk, const char *what, uint8_t retries)
+{
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    strncpy((char *)cfg.sta.password, psk, sizeof cfg.sta.password - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = retries;
+    cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+    cfg.sta.pmf_cfg.capable = true;
+    Z7_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), what);
+    unsigned conn = scen_i_conn;
+    Z7_CALL(esp_wifi_connect(), what);
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND scen-z7 %s joined=%d\n", what, joined);
+    return joined;
+}
+
+static void scen_z7_leave(void)
+{
+    unsigned disc = scen_i_disc;
+    Z7_CALL(esp_wifi_disconnect(), "disconnect");
+    scen_i_wait(&scen_i_disc, disc, 10);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+}
+
+static void scen_z7_frame_init(void)
+{
+    wifi_ap_record_t ap = {0};
+    uint8_t mac[6];
+    esp_wifi_sta_get_ap_info(&ap);
+    esp_wifi_get_mac(WIFI_IF_STA, mac);
+    memcpy(scen_z7_frame, ap.bssid, 6);
+    memcpy(scen_z7_frame + 6, mac, 6);
+    scen_z7_frame[12] = 0x88;
+    scen_z7_frame[13] = 0xb5;
+}
+
+static void scen_z7_streamer(void *arg)
+{
+    (void)arg;
+    while (scen_z7_stream) {
+        if (esp_wifi_internal_tx(WIFI_IF_STA, scen_z7_frame, sizeof scen_z7_frame) == ESP_OK)
+            scen_z7_sent++;
+        else
+            scen_z7_busy++;
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+    xSemaphoreGive(scen_z7_done);
+    vTaskDelete(NULL);
+}
+
+static void scen_z7_host(const char *action)
+{
+    uint8_t mac[6];
+    esp_wifi_get_mac(WIFI_IF_STA, mac);
+    scen_i_host(action, mac);
+    vTaskDelay(pdMS_TO_TICKS(20000));  /* the host rewrites the hostapd config and restarts it */
+}
+
+static esp_err_t triage_q1_z7(void)
+{
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+    scen_z7_done = xSemaphoreCreateBinary();
+    ESP_RETURN_ON_FALSE(scen_z7_done, ESP_ERR_NO_MEM, "scen", "semaphore");
+
+    /* S. Passive scans of channels 1 and 6 with a home-channel dwell while streaming. */
+    wifi_init_config_t plain = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_RETURN_ON_ERROR(scen_z7_start(&plain, "init default"), "scen", "init s");
+    if (scen_z7_join(C3_MESH_SCEN_PSK, "join s", 2)) {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        scen_z7_frame_init();
+        scen_z7_sent = scen_z7_busy = 0;
+        scen_z7_stream = true;
+        xTaskCreate(scen_z7_streamer, "z7stream", 3072, NULL, tskIDLE_PRIORITY + 2, NULL);
+        wifi_scan_config_t scan = {.scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 120,
+                                   .home_chan_dwell_time = 30,
+                                   .channel_bitmap.ghz_2_channels = (1u << 1) | (1u << 6)};
+        for (unsigned n = 0; n < 3; n++) {
+            Z7_CALL(esp_wifi_scan_start(&scan, true), "scan passive ch1+6 dwell 30 while streaming");
+            uint16_t found = 0;
+            esp_wifi_scan_get_ap_num(&found);
+            printf("CANDINFO scen-z7 s scan %u count=%u\n", n, (unsigned)found);
+            esp_wifi_clear_ap_list();
+        }
+        scen_z7_stream = false;
+        xSemaphoreTake(scen_z7_done, pdMS_TO_TICKS(5000));
+        printf("CANDINFO scen-z7 s stream sent=%u not_sent=%u\n", scen_z7_sent, scen_z7_busy);
+        scen_z7_leave();
+    }
+
+    /* H. 802.11d/h with spectrum management required. */
+    scen_z7_host("ap-h");
+    if (scen_z7_join(C3_MESH_SCEN_PSK, "join h", 2)) {
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        scen_z7_leave();
+    }
+
+    /* W. SAE with a wrong passphrase, one attempt. */
+    scen_z7_host("ap-sae");
+    {
+        unsigned disc = scen_i_disc;
+        bool joined = scen_z7_join("wrong-" C3_MESH_SCEN_PSK, "join w wrong sae", 0);
+        printf("CANDINFO scen-z7 w disconnected=%d\n", scen_i_wait(&scen_i_disc, disc, 30));
+        if (joined)
+            scen_z7_leave();
+        else
+            Z7_CALL(esp_wifi_disconnect(), "disconnect w");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+
+    /* B. APSTA: the station in RUN, a manual country US 1-5, then a SoftAP config on channel 6. */
+    scen_z7_host("ap-plain");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA), "scen-z7 apsta");
+    wifi_config_t ap = {0};
+    static const char ap_ssid[] = C3_MESH_SCEN_ROUTER "-7";
+    memcpy(ap.ap.ssid, ap_ssid, sizeof ap_ssid - 1);
+    ap.ap.ssid_len = sizeof ap_ssid - 1;
+    memcpy(ap.ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    ap.ap.channel = 1;
+    ap.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    ap.ap.max_connection = 1;
+    SCEN_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap), "scen-z7 ap config ch1");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-z7 tx power apsta");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-z7 tx power apsta readback_qdbm=%d ok=%d\n", power, power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    if (scen_z7_join(C3_MESH_SCEN_PSK, "join b apsta", 2)) {
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        wifi_country_t us15 = {.cc = "US", .schan = 1, .nchan = 5, .policy = WIFI_COUNTRY_POLICY_MANUAL};
+        Z7_CALL(esp_wifi_set_country(&us15), "set_country US 1-5 manual");
+        ap.ap.channel = 6;
+        Z7_CALL(esp_wifi_set_config(WIFI_IF_AP, &ap), "ap config ch6 under US 1-5");
+        uint8_t primary = 0;
+        wifi_second_chan_t second;
+        esp_wifi_get_channel(&primary, &second);
+        printf("CANDINFO scen-z7 b channel=%u\n", primary);
+        vTaskDelay(pdMS_TO_TICKS(2000));
+        scen_z7_leave();
+    }
+    wifi_country_t us = {.cc = "US", .schan = 1, .nchan = 11, .policy = WIFI_COUNTRY_POLICY_MANUAL};
+    Z7_CALL(esp_wifi_set_country(&us), "set_country US manual");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-z7 back to sta");
+
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO scen-z7 connects=%u disconnects=%u\n", scen_i_conn, scen_i_disc);
+    puts("CAND scen-z7 sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_Y
 #include "esp_now.h"
 // Scenario y (coordinator-approved 2026-12-20, board queue item 3): more public-API variants with the rig's own
@@ -3563,6 +3752,13 @@ static esp_err_t mesh_scenario_body(void)
     if (scen_qr_only) {
         ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
         return espnow_encrypted_qr();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_Z7
+    static volatile bool scen_z7_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_z7_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return triage_q1_z7();
     }
 #endif
 #ifdef C3_MESH_SCENARIO_Z6
