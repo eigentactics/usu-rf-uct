@@ -1458,6 +1458,7 @@ static esp_err_t mesh_scenario_b(void)
 //         non-blocking esp_mesh_send packets to the root; then wait for the rejoin.
 //   qs4b: the peer is self-organised (C3_PEER_MESH_SELF) and becomes root first; this board starts later as a
 //         designated root (esp_mesh_fix_root(true), MESH_ROOT); 90 s of root conflict handling, events logged.
+static void scen_events(const char *when);
 static esp_err_t mesh_scenario_qs4(void)
 {
 #ifdef C3_MESH_SCENARIO_QS4A
@@ -1482,17 +1483,30 @@ static esp_err_t mesh_scenario_qs4(void)
             continue;
         }
         vTaskDelay(pdMS_TO_TICKS(3000));
-        esp_err_t cue = scen_send_root("c3m deauth");
+        /* 15 queued, then the cue (also non-blocking, default TOS: P2P TOS would block), then 15 more. */
         unsigned ok = 0, refused = 0;
-        for (unsigned i = 0; i < 30; i++) {
+        esp_err_t first_refusal = ESP_OK, cue = ESP_OK;
+        for (unsigned i = 0; i < 31; i++) {
+            esp_err_t err;
+            if (i == 15) {
+                static const char cue_text[] = "c3m deauth";
+                mesh_data_t c = {.data = (uint8_t *)cue_text, .size = sizeof cue_text, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_DEF};
+                cue = esp_mesh_send(NULL, &c, MESH_DATA_P2P | MESH_DATA_NONBLOCK, NULL, 0);
+                continue;
+            }
             mesh_data_t data = {.data = (uint8_t *)text, .size = sizeof text, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_DEF};
-            if (esp_mesh_send(NULL, &data, MESH_DATA_P2P | MESH_DATA_NONBLOCK, NULL, 0) == ESP_OK)
+            err = esp_mesh_send(NULL, &data, MESH_DATA_P2P | MESH_DATA_NONBLOCK, NULL, 0);
+            if (err == ESP_OK) {
                 ok++;
-            else
+            } else {
                 refused++;
+                if (first_refusal == ESP_OK)
+                    first_refusal = err;
+            }
         }
         bool lost = scen_wait(&scen_parent, false, 100);
-        printf("CANDINFO scen-qs4 a3 round %u cue=0x%x queued=%u refused=%u lost=%d\n", round, (unsigned)cue, ok, refused, lost);
+        printf("CANDINFO scen-qs4 a3 round %u cue=0x%x queued=%u refused=%u first_refusal=0x%x lost=%d\n", round,
+               (unsigned)cue, ok, refused, (unsigned)first_refusal, lost);
     }
     bool back = scen_wait(&scen_parent, true, 1200);
     printf("CAND scen-qs4 a3 rejoined=%d\n", back);
@@ -1505,8 +1519,8 @@ static esp_err_t mesh_scenario_qs4(void)
         printf("CANDINFO scen-qs4b root=%d layer=%d total=%d\n", esp_mesh_is_root(), esp_mesh_get_layer(),
                esp_mesh_get_total_node_num());
     }
-    printf("CANDINFO scen-qs4b asked_yield=%u root_conflict=%u\n", scen_event_count[MESH_EVENT_ROOT_ASKED_YIELD],
-           scen_event_count[MESH_EVENT_ROOT_CONFLICT]);
+    printf("CANDINFO scen-qs4b asked_yield=%u root_fixed=%u\n", scen_event_count[MESH_EVENT_ROOT_ASKED_YIELD],
+           scen_event_count[MESH_EVENT_ROOT_FIXED]);
 #endif
     puts("CAND scen-qs4 sweep done");
     return ESP_OK;

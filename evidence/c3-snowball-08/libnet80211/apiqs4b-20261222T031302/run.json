@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "bb4db2d04206ee9b1510e09e3c6e2780e5f0bf188a7d66702194d1a7a8cc4115",
+  "retail": "daacdc94ed87b4f402bcaaa5c043bb4f6774597450dc4a72034203248f435e64",
+  "peer": "81eaac86157f80d126352f2c495cfdf7cc5afb0e7a6b82655700ad9f10b572c7"
+ },
+ "elf_sha256": "bf1958fd6e733088ccb9265f403a034c3c800533b653c2c8d491ddb7ca2b34b6",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs4b (n80 QUEUE-2 S4 B: the peer is self-organised and root first, connected to our hostapd router; the measured board starts 45 s later as a designated root on the same mesh ID); peer: targets/esp32c3/wifi-peer with C3_PEER_MESH, C3_PEER_MESH_SELF, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
