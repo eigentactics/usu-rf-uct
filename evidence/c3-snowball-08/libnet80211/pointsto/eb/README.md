@@ -113,3 +113,59 @@ Command (inputs extracted under ignored `local/`):
   `--esc-keep-offsets` it is not reported for `ebd+100`).
 
 `../controls/run.sh` (the vap lane's) still passes with the shared changes.
+
+## The debt sites and what each lemma must say
+
+**`ieee80211_encap_amsdu` +0xde** (`beqz a4`, `a4 = lw 4(s1)` at +0xd6; `s1 = *a0`). Needed lemma
+L-EB4: *every store that can write `ebd+4` is `esf_buf_alloc_dynamic` +0xe8 (`eb+48`, non-NULL) or the
+same function's +0xca memset of the fresh object before that store.* Plus three facts already
+checked by hand:
+- **Provenance of `s1`.** The body's only reference is `ieee80211_output_init` +0x2c, which stores it in
+  `s_encap_amsdu_func`. The only loader of that slot in the archives is `ieee80211_output_process`
+  +0x11a, which calls it with `a0 = sp+28`. That slot holds the eb returned by `ic_ebuf_alloc(…, 1)`
+  (+0x144) or `ieee80211_wapi_alloc_tx_buf` (+0xfa, which also calls `ic_ebuf_alloc(…, 1)`), tested
+  non-NULL at +0x104. In ROM, `rom_equiv.py users s_encap_amsdu_func` finds only ROM
+  `ieee80211_output_process` (rev3 and rev101), which retail does not bind and the ROM closure does not
+  reach.
+- **Type.** A type-1 eb comes from `esf_buf_alloc_dynamic` or from list 1, which esf_buf_setup_static
+  fills from the same creator (PROOF-esf-types). An `eb5` (eb+4 = 0) could reach list 1 only if its
+  type byte +26 were rewritten; L-EB4 must therefore come with the census of `eb5+26` (only
+  `esf_buf_setup` .L124, value 5, and `esf_buf_free_static`'s memset of a buffer it has popped).
+- **Ownership.** `s1` is allocated by `ieee80211_output_process` in the same task and is not handed on
+  until after the call (+0x124 onwards), so no other party holds it during the body (A-LIVE only).
+
+**`ieee80211_tx_mgt_cb` +0x6a and +0x16e** (re-reads of descriptor word 4 bit 19, `lw a4,16(desc)`,
+after +0x34 found it set). Needed lemma L-TXD16: the writers of `ebd+76` and `txd5+16`. Known writers
+from the disassembly: ROM `ieee80211_set_tx_desc` (rev3 0x400449ee and 0x40044a08 `sw a5,16(a4)`
+through `lw a4,44(s2)`; 0x40044a42 clears bit 16), `ieee80211_copy_eb_header` (archive copy: +0x22 copies bit 19
+from the old eb's descriptor, +0x58 `memcpy(new desc, old desc, 36)`; retail binds the ROM body, which
+the ROM runs analyse), the allocator memsets, and
+`esf_buf_recycle` +0x48 `memset(desc, 0, 36)`. The window between the reads calls
+`hostap_query_mac_in_list`, `hostap_del_mac_info_from_list`, `create_new_bss_for_sa_query_failed_sta`,
+`offchan_*` and (through them) node teardown. **A proof also needs the eb in the callback to be
+unreachable from every writer in that window and from other tasks.** That is an ownership claim about
+the TX-completion path, which touches the pending-list material held under #287, so these two sites
+stay **held (private); see coordinator**, whatever L-TXD16 says.
+
+**Descriptor word 1 (`ebd+64`, `txd5+4`).** Lemma L-TXD4: its writers. The hand census in
+sig6-verify (loads through +44 only) found `ieee80211_set_tx_desc`, `ppMapTxQueue` ×3,
+`ieee80211_output_raw_process`, `public_send_action_ftm_req`/`_resp`,
+`ieee80211_construct_action_vendor_spec`, `ppPrepareBarFrame`, `ppTxFragmentProc`, `ppReSendBar`,
+`ppAssembleAMPDU`, `ppAMPDU2Normal`, `ppFillAMPDUBar`, `ieee80211_amsdu_send_check` and
+`esf_buf_alloc`. It missed two block writers this lane found by reading: `ieee80211_copy_eb_header`
++0x58 (the 36-byte descriptor copy, ROM-bound) and `esf_buf_recycle` +0x48 (memset). The ptsto run
+is what closes the census against interior pointers and copies. BAR paths (`ppPrepareBarFrame`,
+`ppFillAMPDUBar`, `ppReSendBar`) are held per the brief.
+
+## Status at handover
+
+The full runs (archives + ROM rev3, archives + ROM rev101, with and without A-EXT) did not converge
+within this lane's time. The flash-only run without A-EXT finished its first pass with ESC holding
+every eb sub-object and 16,885 recorded writes; that is the imprecision A-EXT removes. **No lemma
+above is claimed yet, and no PROOF file is written.** To finish:
+
+    run/run.sh NAME --esc-keep-offsets --rom-elf esp32c3_rev3_rom.elf --rom-bound rom_bound_wifi.txt
+    eb/ebq.py run/NAME.writes.json ebd:4:4 eb5:4:4 eb5:26:1 ebd:26:1 ebd:64:4 txd5:4:4 ebd:76:4 txd5:16:4
+
+(the same for rev101), then classify each reported site. PyPy 3.11 (`uv python install pypy@3.11`)
+runs ptsto.py unchanged and faster than CPython.
