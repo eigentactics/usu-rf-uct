@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# gpm_stores.py over libpp.a (cc2a0cf5...), offsets 11 and 15 (pp-refresh, 2026-12-21)
+g_pm+11	pm.o:pm_attach	0x56	sb s2,11(s0)
+g_pm+11	pm.o:pm_parse_beacon	0x12a	sb s2,11(s0)
+g_pm+11	pm.o:pm_parse_beacon	0x1a2	sb s2,11(s0)
+g_pm+11	pm.o:pm_parse_beacon	0x1ae	sb a5,11(s0)
+g_pm+11	pm.o:pm_start	0x120	sb s2,11(s0)
+g_pm+11	pm.o:pm_stop	0x106	sb a5,11(s0)
+g_pm+15	pm.o:pm_attach	0x80	sb s2,15(s0)
+g_pm+15	pm.o:pm_disconnected_start	0x52	sb a5,15(s0)
+g_pm+15	pm.o:pm_off_channel	0x2c	sb zero,15(s0)
+g_pm+15	pm.o:pm_off_channel	0xc8	sb zero,15(s0)
+g_pm+15	pm.o:pm_on_channel	0x2c	sb a5,15(s0)
+g_pm+15	pm.o:pm_on_channel	0x38	sb a5,15(s0)
+g_pm+15	pm.o:pm_start	0x66	sb a5,15(s0)
