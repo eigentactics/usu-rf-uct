@@ -7486,8 +7486,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "hci_le_set_ext_scan_param_cmd_upk": {0x12a},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "hci_vs_ble_qa_set_scan_aa_cmd_handler": {0x52},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "hci_vs_ble_qa_set_txpwr_lvl_enhanced_cmd_handler": {0x66},  # libbtdm_app: 1 one-way, not reached by case_search.py search
-        "llm_scan_check_mesh_adv_data": {0x68, 0x6c},  # libbtdm_app: 2 one-way, not reached by case_search.py search
-        "r_hci_pack_bytes": {0x20},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_lld_llcp_rx_ind_handler_hack": {0xf4, 0x100, 0x14a, 0x14c, 0x182, 0x186, 0x18e, 0x1b6, 0x1be, 0x1f6},  # libbtdm_app: 6 never executed; 4 one-way, not reached by case_search.py search
         "r_nvds_browse_tag": {0x32, 0x38, 0x42},  # libbtdm_app: 2 never executed; 1 one-way, not reached by case_search.py search
         "btdm_controller_init": {0x28e, 0x6da, 0x6f2},  # libbtdm_app: 3 one-way, not reached by case_search.py search
@@ -7533,9 +7531,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "r_lld_scan_process_pkt_rx_hack": {0x1ac, 0x1d8, 0x1e6},  # libbtdm_app: (a) assert/hang exit 0x1d8, 0x1e6; 1 one-way, not reached by case_search.py search
         "r_lld_scan_process_pkt_rx_legacy_adv": {0x8e, 0x100, 0x10a},  # libbtdm_app: 1 never executed; 2 one-way, not reached by case_search.py search
         "r_llm_link_disc": {0x6a, 0xd8, 0xdc},  # libbtdm_app: 3 one-way, not reached by case_search.py search
-        "r_sch_prog_rx_isr": {0x8e},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_sch_prog_skip_isr": {0xac, 0xb4, 0xc6},  # libbtdm_app: 2 never executed; 1 one-way, not reached by case_search.py search
-        "r_sch_prog_tx_isr": {0x8e},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "ble_txpwr_set": {0x42, 0x4a, 0xa0, 0xa8},  # libbtdm_app: 1 never executed; 3 one-way, not reached by case_search.py search
         "ble_txpwr_set_inter": {0x28},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "llm_util_flush_list": {0x1a},  # libbtdm_app: 1 one-way, not reached by case_search.py search
@@ -7575,7 +7571,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "r_rwip_sleep": {0x7c, 0xb6, 0x17a, 0x20e, 0x224, 0x234},  # libbtdm_app: 6 one-way, not reached by case_search.py search
         "r_rwip_wakeup": {0x1e, 0x94},  # libbtdm_app: (a) assert/hang exit 0x94; 1 one-way, not reached by case_search.py search
         "r_rwip_wakeup_end_hack": {0x18},  # libbtdm_app: 1 one-way, not reached by case_search.py search
-        "r_sch_prog_end_isr_handler": {0x94},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_sch_prog_et_state_reset": {0x58, 0x9e, 0xca, 0xd0, 0xd4, 0x114},  # libbtdm_app: 5 never executed; 1 one-way, not reached by case_search.py search
         # NAT64 sends: the inlined IP_IS_V6(&dst) test reads the type byte of a local
         # ip_addr_t that the body has just set to IPADDR_TYPE_V4 (sb zero,44(sp)); only
