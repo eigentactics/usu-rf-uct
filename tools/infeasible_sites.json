@@ -20067,6 +20067,28 @@
         "reviewed": "2026-12-22",
         "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
       }
+    ],
+    "r_lld_test_start": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x342",
+        "argument": "bne against 1 after the zero test at 0xb8: the taken arm needs the first byte of the a0 object outside {0, 1}; every default-build caller (the four DTM test-command handlers) stores 0 or 1 there and nothing writes it before the load; never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/ptrscreen/PROOF-r_lld_test_start-0x342-0x69e.md",
+        "author": "agent/bt-ptrscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-79, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 79 (evidence/c3-snowball-08/libbtdm_app/ptrscreen/REVIEW-79.md) re-derived the caller set: its own relocation scan of all 102 libbtdm_app.a members (one funcs-table word, slot 134 of r_ip_funcs_ro), a forward trace of every r_ip_funcs_p load in flash (4 readers of the slot, the four DTM test-command handlers) and in ROM rev3/rev101 (none), no ROM word or formed address naming the body or its trampoline; each handler's store of the constant 0 or 1 to the object's first byte after its last call and with no join or call before the slot call; s1 unchanged to both sites; single predecessors. Mutation control (a handler storing the HCI channel byte instead) caught by the reviewer's checker and by btptr.py frames. Sound. Scope: default BT domain (DTM enabled, RUN_IN_FLASH_ONLY=n)."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x69e",
+        "argument": "zero test of the first byte of the a0 object, reached only when it differs from 1 (0x32e): the taken arm needs it outside {0, 1}; every default-build caller stores 0 or 1 there and nothing writes it before the load; never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/ptrscreen/PROOF-r_lld_test_start-0x342-0x69e.md",
+        "author": "agent/bt-ptrscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-79, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 79 (evidence/c3-snowball-08/libbtdm_app/ptrscreen/REVIEW-79.md) re-derived the caller set: its own relocation scan of all 102 libbtdm_app.a members (one funcs-table word, slot 134 of r_ip_funcs_ro), a forward trace of every r_ip_funcs_p load in flash (4 readers of the slot, the four DTM test-command handlers) and in ROM rev3/rev101 (none), no ROM word or formed address naming the body or its trampoline; each handler's store of the constant 0 or 1 to the object's first byte after its last call and with no join or call before the slot call; s1 unchanged to both sites; single predecessors. Mutation control (a handler storing the HCI channel byte instead) caught by the reviewer's checker and by btptr.py frames. Sound. Scope: default BT domain (DTM enabled, RUN_IN_FLASH_ONLY=n)."
+      }
     ]
   }
 }

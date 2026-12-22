@@ -192,9 +192,10 @@ field.
 The census already classified the 32 registers that way and never screened them, so no table row, case or
 grade changes, and nothing is regraded.
 
-**Proof for review.** `PROOF-r_lld_test_start-0x342-0x69e.md` argues, from the census, that the two newly
-one-way sites are infeasible in domain (ruling (4)). If it is approved, both sites go into
-`tools/infeasible_sites.json`; the entry would still be partial (17/21).
+**Proof (approved).** `PROOF-r_lld_test_start-0x342-0x69e.md` argues, from the census, that the two newly
+one-way sites are infeasible in domain (ruling (4)). Review 79 (`REVIEW-79.md`) approved both, and they are in
+`tools/infeasible_sites.json`. `ledger_sync` changes nothing: with 15 sites two-way and 2 proven, 17 of 21 are
+settled, so the entry stays partial.
 
 **Ledger.** `tools/ledger_sync.py --without-evidence --apply` on the report restricted to the two changed keys
 changes one entry: `r_lld_test_start` `branch_coverage` 17/21 → 15/21 (partial, unchanged), with a dated note
@@ -242,6 +243,7 @@ The run files (`RUN/`) name held functions, so they stay on the build host.
 |---|---|
 | `btptr.py`, `btptr_selftest.py` | the engine (body mode, caller mode, ROM uses) and its synthetic controls |
 | `btptr_build.py` | classification, object census, escape refinement, publish |
+| `PROOF-r_lld_test_start-0x342-0x69e.md`, `REVIEW-79.md` | infeasibility proof for the two sites, and its review |
 | `census.json` | per non-held body: each address register's class, body loads, census verdict, objects, exact bytes; refinement records; summary |
 | `regrade.json` | before/after of the libbtdm_app regrade |
 | `oracle/rv32/btdm_ptr_fields.json` | screen table |

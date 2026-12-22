@@ -45,8 +45,10 @@ The coordinator asked for this proof on 2026-12-22 (bt-ptrscreen ruling 4). It r
   - So the body never writes through the pointer and never hands it to a callee. The byte at +0 keeps its entry
     value for the whole run.
 - **P4. The register holding the pointer.**
-  - The body copies a0 into s1 once, before its first call, and writes s1 nowhere else before both sites. The
-    next write to s1 comes after 0x69e, on the shared path at 0x6ac.
+  - The body copies a0 into s1 once, before its first call, and writes s1 nowhere else before both sites.
+    - The only other writes to s1 are the epilogue restore at 0x662, which leads only to the return, and a write
+      after 0x69e on the shared path at 0x6ac.
+    - (Review 79 corrected the original wording, which named only 0x6ac.)
   - s1 is callee-saved (RV32 ABI). The fixture's callees and the real ROM/OS callees respect that.
 
 ## Argument
@@ -86,7 +88,20 @@ The coordinator asked for this proof on 2026-12-22 (bt-ptrscreen ruling 4). It r
 - **Not covered.** A fifth caller that the screen (ii) census missed would break P1. The census was reviewed
   with bt-screen2.
 
-## If approved
+## The ROM copy (review 79 note)
+
+In the retail default image, `esp32c3.rom.bt_funcs.ld` binds `r_lld_test_start` to the ROM trampoline. The funcs
+slot therefore enters the mask-ROM copy, not the flash body.
+- Under the 12-18 override ruling the flash body is the ledger unit, and its callers are the same four slot
+  calls.
+- The caller argument, and so byte +0, is the same either way.
+- The offsets in this proof are the flash body's.
+
+## Review
+
+Approved by review 79 (`REVIEW-79.md`, 2026-12-22): both sites. They are listed in `tools/infeasible_sites.json`.
+
+## If approved (as written before review)
 
 Add `r_lld_test_start` 0x342 and 0x69e to `tools/infeasible_sites.json`, citing this file and the review. The
 entry would then have 17 of 21 sites settled, so it still stays partial.
