@@ -701,8 +701,12 @@ static void sweep_vendor(void)
     /* Advertising report flow control (OCF 0x109 enable/num/threshold, 0x10a update) */
     const uint8_t fc[5] = {0x01, 0x64, 0x00, 0x14, 0x00};
     cmd("vs_adv_flow_ctrl_on", VS(0x0109), fc, 5);
-    const uint8_t upd[2] = {0x0a, 0x00};
-    cmd("vs_adv_flow_ctrl_update", VS(0x010a), upd, 2);
+    /* ESP-IDF's host sends this one without waiting for a completion (btsnd_hcic_ble_update_adv_report_flow_control:
+     * HCI_CMD_MSG_F_SRC_NOACK) and the controller sends none, so it is sent raw here and the queue drained. */
+    const uint8_t upd_pkt[6] = {0x01, (uint8_t)VS(0x010a), (uint8_t)(VS(0x010a) >> 8), 2, 0x0a, 0x00};
+    send_raw(upd_pkt, sizeof upd_pkt);
+    pump(100);
+    printf("BLE HCI vs_adv_flow_ctrl_update sent_noack\n");
     const uint8_t fc_off[5] = {0x00, 0x64, 0x00, 0x14, 0x00};
     cmd("vs_adv_flow_ctrl_off", VS(0x0109), fc_off, 5);
     cmd("vs_clear_legacy_adv", VS(0x010c), NULL, 0);
