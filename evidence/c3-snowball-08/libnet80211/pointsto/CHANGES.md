@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`), 27 checks and 9 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`), 33 checks and 10 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -76,6 +76,13 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   - `--stack-ires FILE`: reads seeds (if the file exists) and writes the resolutions at the end, keyed by member,
     function, function address and site. A seed is a value the site already reached, so seeding is sound. It
     removes the pass-1 optimism for sites in functions analysed later in the same pass.
+- Step 3, after merging claude/pt-recheck (52b97b7d, which holds pt-ppbases' load_rom addend fix):
+  - An OS-adapter slot in a summary now retains only its declared arguments (arity from `--osi-arity`; 8 for a
+    variadic or unknown slot). Before, any slot outside `OSI_QUIET` retained all eight registers. A stale a1 at
+    `_free` (arity 1) was what kept `ic_ebuf_recycle_rx` at `hostap_input+0x532` a fallback once
+    `pp_wdev_funcs` resolved.
+  - The `pp_wdev_funcs` table's escape at `lmacDiscardAgedMSDU` was the addend bug, not pass-1 ordering. The
+    controls cover the ordering case (CASE 16/17).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

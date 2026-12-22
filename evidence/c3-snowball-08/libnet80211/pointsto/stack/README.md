@@ -149,9 +149,80 @@ first escapes at `hostap_input+0x682` (indirect-unresolved), which is not a stac
   - `pp_attach+0xe6`.
 - No PROOF file is written.
 
+## Step 3: the `pp_wdev_funcs` table (merged with pt-ppbases/pt-recheck)
+
+After step 2 the first stack fallback in `hostap_input` was at `+0x532`: `ic_ebuf_recycle_rx` (ROM) tail-calls
+through `pp_wdev_funcs` slot +436. The wdev function table (`@wdev_funcs_init+0x3c`, zalloc'd and filled by
+`wdev_funcs_init`) escaped at `lmacDiscardAgedMSDU`, a ROM body that tail-calls through slot +260.
+
+**Cause: the load_rom addend bug, not pass-1 ordering.**
+
+- Both ROM bodies load `pp_wdev_funcs` with lui + a negative immediate. Before pt-ppbases' fix (1643343c),
+  load_rom named that load `pp_wdev_funcs + 1704` instead of `pp_wdev_funcs + 0`. That word is never stored, so
+  the slot load gave X, the call was unresolved, and its argument registers escaped. a5, which still held the
+  table pointer, is one of them.
+- With the fix, this lane merges claude/pt-recheck (52b97b7d, which contains pt-ppbases 208184e5). The table
+  no longer enters ESC, and both slots resolve:
+  - `ic_ebuf_recycle_rx` reaches `ppRecycleRxPkt`;
+  - `ppRecycleRxPkt` reaches `wDev_AppendRxBlocks` and `esf_buf_recycle`.
+- Ordering is not the cause. A new control builds the same shape with the init function analysed after the call
+  site: a table pointer in a `.bss` global, the table zalloc'd and filled later (CASE 16/17). With
+  `--fnptr --auto-alloc --zero-init` it resolves at the fixpoint. The first read gives NULL (calls nothing) and
+  the init's stores then grow it.
+
+**One more stack fallback, fixed here.** With the table resolved, `ic_ebuf_recycle_rx` still retained a1. The chain
+runs `ppRecycleRxPkt` -> `esf_buf_recycle` -> `_free` through the OS adapter, and the summaries treated every
+OS-adapter slot outside `OSI_QUIET` as retaining all eight argument registers. That slot has arity 1, so the stale
+a1 never reaches it. Now:
+
+- a slot retains only its declared arguments (osi_arity; 8 for a variadic or unknown slot);
+- liveness already used that arity.
+
+The new control is CASE 18/19: a stale a1 at an arity-1 slot does not escape; the address in a0 does.
+
+**Pass-1 results** (the step-2 configuration, `--stack-summaries --stack-ires`, seeded; resolutions stable).
+"ppbases" adds `--rom-init --data-zero --count-loops --ctz-range`, the pt-ppbases options (A-ROMBSS accepted
+with its mechanical check). "unseeded" is optimistic and not evidence.
+
+| Field | addend fix only | + stack (seeded) | + stack, unseeded | ppbases only | ppbases + stack (seeded) |
+|---|---|---|---|---|---|
+| vap+312 | 684 | 656 | 652 | 680 | 652 |
+| vap+324 | 682 | 654 | 650 | 678 | 650 |
+| node+0 | 620 | 592 | 588 | 616 | 588 |
+| g_ic+16 | 500 | 488 | 488 | 496 | 484 |
+| ebd+4 (eb+4) | 873 | 830 | 826 | 24 | 24 |
+| ebd+64 | 872 | 829 | 825 | 23 | 23 |
+| ebd+76 | 870 | 827 | 823 | 20 | 20 |
+
+First escapes:
+
+| | addend fix only | + stack (seeded) | ppbases only | ppbases + stack (seeded) |
+|---|---|---|---|---|
+| `G-ESC g_ic` | `hostap_input+0x64` spill-to-escaped-stack | `hostap_input+0x682` indirect-unresolved | `hostap_input+0x64` spill-to-escaped-stack | `hostap_input+0x682` indirect-unresolved |
+| vap | `wifi_create_softap+0x4c` | the same | the same | the same |
+| node | `wifi_create_softap+0x6c` | the same | the same | the same |
+| ebd.eb | `pp_attach+0xe6` | the same | `ppEnqueueRxq+0x400414a0` (ROM) global-content-escaped | the same as ppbases only |
+
+With the stack summaries, every stack call site in `hostap_input` is now refined:
+
+- `wifi_get_macaddr` at `+0x56`;
+- `cnx_node_search` (twice);
+- `ieee80211_gettid`;
+- `ic_ebuf_recycle_rx` at `+0x532`.
+
+`g_ic` no longer first escapes from a stack root. Its first escape is `hostap_input+0x682`: an indirect call
+through a function pointer loaded from offset 48 of a structure. That site resolves to `TOP` (unresolved), and its
+arguments carry `&g_ic`. That is the next root, and it is a function-pointer question, not a stack question.
+
+The `STACK` lines in the seeded ppbases + stack run: 511 refined, 173 refined copies and 322 fallbacks. At step 2
+the figures were 430 refined and 394 fallbacks.
+
+vap and node still first escape at `wifi_create_softap` through `g_ic`, so no lemma closes and no PROOF file is
+written.
+
 ## Controls
 
-`controls-stack.sh` (`c_stack.S`, one scenario per `--defsym CASE=n`) has 27 checks and 9 mutants. Each check runs
+`controls-stack.sh` (`c_stack.S`, one scenario per `--defsym CASE=n`) has 33 checks and 10 mutants. Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -175,6 +246,11 @@ without and with the option where both matter.
 - Indirect calls (step 2): a tail call through an initialised function table.
   - Without `--fnptr` the frame escapes.
   - With `--fnptr`, a table entry that only writes 4 bytes is refined; an entry that keeps the pointer escapes.
+- Heap function table (step 3): a table pointer in a global, the table zalloc'd and filled by an init function
+  that the analysis reaches after the call site. Without `--fnptr` the frame escapes. With `--fnptr
+  --auto-alloc --zero-init`, an entry that only writes is refined; an entry that keeps the pointer escapes.
+- OS-adapter arity (step 3): a stale address in a1 at an arity-1 slot does not escape under `--fnptr`. The
+  address in a0 at a slot outside `OSI_QUIET` does escape.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -186,10 +262,12 @@ without and with the option where both matter.
   - resolved indirect calls calling nothing;
   - ptsto not reporting resolutions (every site unreached);
   - callees reading no registers;
+  - OS-adapter slots never retaining;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,
-`../ext/run.sh`, `../index/controls-index.sh` and `../controls-chan/run.sh` pass unchanged.
+`../ext/run.sh`, `../index/controls-index.sh`, `../controls-chan/run.sh`, `../ppbases/controls-ppbases.sh` and
+`../recheck/controls-othertools.sh` pass unchanged.
 
 ## Reproduction
 

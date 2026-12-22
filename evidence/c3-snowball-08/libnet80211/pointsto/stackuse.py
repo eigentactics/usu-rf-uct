@@ -526,10 +526,13 @@ def _analyse(f, ctx):
                             continue
                         r2 = apply_callee(g, R, site); rets = (rets[0] | r2[0], rets[1] | r2[1])
                 elif r_ != TOP and r_[0] == 'ext': rets = apply_ext(r_[1], R)
-                elif r_ != TOP and r_[0] == 'osi' and r_[2] <= OSI_QUIET:
+                elif r_ != TOP and r_[0] == 'osi':
+                    # the adapter receives only the slot's declared arguments (osi_arity.py; variadic or unknown: 8)
                     rets = (E, E)
                     for r in ARGS[:r_[1]]:
                         if hassp(v(r)): leak[0] = leak[0] or ('own-frame-osi at ' + site)
+                        if not r_[2] <= OSI_QUIET:
+                            for i in params(v(r)): retain(i, 'osi %s at %s' % ('|'.join(sorted(r_[2])), site))
                 else:
                     for r in ARGS:
                         for i in params(v(r)): retain(i, 'indirect at ' + site)

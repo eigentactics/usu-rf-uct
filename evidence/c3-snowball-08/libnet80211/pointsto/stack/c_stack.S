@@ -19,6 +19,11 @@
 #          keeps it (escape).
 #   CASE=14,15 an indirect tail call through a function table (--fnptr resolves it): 14 to wr4, which only writes
 #          4 bytes (no escape with --fnptr; the old frame escape without it); 15 to keep (escape).
+#   CASE=16,17 the same through a heap table (zalloc'd and filled by tinit, which the analysis reaches after the
+#          call site; the wdev_funcs_init/pp_wdev_funcs shape): 16 wr4 (no escape with --fnptr --auto-alloc
+#          --zero-init), 17 keep (escape).
+#   CASE=18,19 an OS-adapter slot passes only its declared arguments: 18 a stale address in a1 at a slot of arity 1
+#          (no escape with --fnptr); 19 the address in a0 (escape).
 #   CASE=8 an unknown-offset stack address in a register the callee never uses: refined, no escape.
 #   CASE=6 write join: wr() stores a word loaded through an untracked pointer (X | ESC, and ESC holds the node
 #          because leak() hands one to an external) into p; the caller reloads it and writes node+40 through it.
@@ -107,6 +112,17 @@ FN caller                       # spill a node at SPILL(sp), pass sp+24 to the c
         mv a0,a1
         li a1,0
         call via_tbl            # calls g_tbl[0] = keep: the frame escapes
+        .elseif CASE == 16 || CASE == 17
+        mv a0,a1
+        li a1,0
+        call via_heap           # calls g_tptr[1], set by tinit (analysed after this function): 16 wr4, 17 keep
+        .elseif CASE == 18
+        li a0,16                # a1 = sp+24 stays in a1 ...
+        call osicall            # ... into an OS-adapter slot of arity 1 (a0 only): no escape
+        .elseif CASE == 19
+        mv a0,a1
+        li a1,0
+        call osicall            # the address in a0 reaches a non-quiet adapter slot: escape
         .elseif CASE == 8
         li a2,4
         add a1,a1,a2            # a stack address at an unknown offset (as a stale a1 after a call that may return it)
@@ -197,6 +213,50 @@ g_tbl:
         .word keep
         .endif
 .endif
+
+.if CASE == 16 || CASE == 17
+FN via_heap                     # (*g_tptr[1])(p): a table pointer in a global, the table on the heap
+        lui a5,%hi(g_tptr)
+        lw a5,%lo(g_tptr)(a5)
+        lw t1,4(a5)
+        jr t1
+        .size via_heap, .-via_heap
+
+FN tinit                        # g_tptr = zalloc(16); g_tptr[1] = wr4 (16) or keep (17)
+        addi sp,sp,-16
+        sw ra,12(sp)
+        li a0,16
+        OSI 372
+        lui a5,%hi(g_tptr)
+        sw a0,%lo(g_tptr)(a5)
+        beqz a0,1f
+        .if CASE == 16
+        lui a4,%hi(wr4)
+        addi a4,a4,%lo(wr4)
+        .else
+        lui a4,%hi(keep)
+        addi a4,a4,%lo(keep)
+        .endif
+        sw a4,4(a0)
+1:      li a0,0                 # returns nothing (an entry's return escapes)
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size tinit, .-tinit
+        .globl tinit
+        .section .bss.g_tptr,"aw",@nobits
+g_tptr: .zero 4
+.endif
+
+FN osicall                      # _wifi_malloc(a0) through g_osi_funcs_p slot 360 (arity 1); a1 untouched
+        addi sp,sp,-16
+        sw ra,12(sp)
+        OSI 360
+        li a0,0
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size osicall, .-osicall
 
 FN wr4                          # *(int *)p = 0
         sw zero,0(a0)

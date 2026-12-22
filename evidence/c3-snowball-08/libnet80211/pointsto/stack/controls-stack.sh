@@ -7,7 +7,7 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
-for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
+for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -o "$D/c3b.o" c_stack.S || exit 1
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL lines
@@ -56,6 +56,15 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'ind base'     "$(cesc $S "$D/c14.o")" stack-escape
     lacks 'ind-fnptr'   "$(cesc $S --fnptr "$D/c14.o")" stack-escape
     has  'ind-keep'     "$(cesc $S --fnptr "$D/c15.o")" stack-escape
+    # the same through a heap table filled by an init function analysed later (pp_wdev_funcs shape)
+    H="--fnptr --auto-alloc --zero-init"
+    has  'heap base'    "$(cesc $S "$D/c16.o")" stack-escape
+    lacks 'heap-fnptr'  "$(cesc $S $H "$D/c16.o")" stack-escape
+    has  'heap-keep'    "$(cesc $S $H "$D/c17.o")" stack-escape
+    # OS-adapter slots pass only their declared arguments
+    has  'osi base'     "$(cesc $S "$D/c18.o")" stack-escape
+    lacks 'osi-arity'   "$(cesc $S --fnptr "$D/c18.o")" stack-escape
+    has  'osi-a0'       "$(cesc $S --fnptr "$D/c19.o")" stack-escape
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -80,5 +89,6 @@ mutant dead-ret        stackuse.py "s.replace('return s.LA.get(id(f), {}).get(a,
 mutant ind-calls-nothing stackuse.py "s.replace('r2 = apply_callee(g, R, site); rets = (rets[0] | r2[0], rets[1] | r2[1])', 'pass')" || fail=1
 mutant no-ind-report   ptsto.py    "s.replace('if SU.note_indirect(f, a, r_): bump((\\'SU\\',))', 'pass')" || fail=1
 mutant callees-read-nothing stackuse.py "s.replace('return S.USE[id(g)], S.PASS[id(g)]', 'return frozenset(), frozenset()')" || fail=1
+mutant osi-no-retain   stackuse.py "s.replace(\"for i in params(v(r)): retain(i, 'osi %s at %s'\", \"for i in (): retain(i, 'osi %s at %s'\")" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail
