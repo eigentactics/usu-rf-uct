@@ -53,15 +53,14 @@ Other screen and model changes:
 
 | Change | Count |
 |---|---:|
-| strong → partial | 9 |
-| strong, fewer both-ways, still strong (each new one-way site has an approved proof) | 12 |
+| strong → partial | 8 |
+| strong, fewer both-ways, still strong (each new one-way site has an approved proof) | 13 |
 | partial, fewer both-ways | 91 |
 
 Strong → partial:
 
 | Key | Archive | Before | After | Back to strong when |
 |---|---|---|---|---|
-| `esp_smartconfig_start_local` | libsmartconfig | 12/24 | 10/24 | the revised 0xee proof is re-reviewed (0x222 approved) |
 | `mt_get_key_idx.constprop.0` | libespnow | 3/5 | 2/5 | an in-domain construction for 0x3a is approved (review 70 names three) |
 | `mesh_get_subnet_nodes_num` | libmesh | 8/10 | 4/10 | P-39 closed (three items in the proof) and in-domain twins |
 | `mesh_nwk_process_scan_done` | libmesh | 18/22 | 6/22 | sender-id census, out-parameter model, twins |
@@ -72,7 +71,8 @@ Strong → partial:
 | `esp_mesh_ps_duty_cycle_get_process` | libmesh | 12/13 | 10/13 | in-domain twins |
 
 Still strong with fewer both-ways sites: `set_rx_sense` 18/20 → 10/20, `mt_set_peer_rate_config`
-36/52 → 34/52 and `sc_PackCallback` 12/12 → 11/12 (new one-way sites approved by review 70), and nine
+36/52 → 34/52 and `sc_PackCallback` 12/12 → 11/12 (new one-way sites approved by review 70),
+`esp_smartconfig_start_local` 12/24 → 11/24 (0x222 approved by review 70; 0xee witnessed, review 75), and nine
 libmesh entries whose new one-way sites are approved class A/B sites (`mesh_wifi_event_init` 3/6 → 2/6
 among them; see `libmesh/lowering.json`).
 
@@ -97,7 +97,7 @@ separate branch (a1222-scmesh), not here; the libmesh figures above still use th
 
 | # | Finding | Now |
 |---|---|---|
-| WRONG 1 | `esp_smartconfig_start_local` 0x222, plus the 0xee DOUBT | Fill-pattern cases are labelled. The start-while-active case is labelled under the precondition ruling. Two proofs are written for review. Partial. After review 70: 0x222 approved, 0xee revised and pending; partial. |
+| WRONG 1 | `esp_smartconfig_start_local` 0x222, plus the 0xee DOUBT | Fill-pattern cases are labelled. The start-while-active case is labelled under the precondition ruling. Two proofs are written for review. Partial. After review 70: 0x222 approved. Review 75 rejected the 0xee proof (the library's own restart reaches it); a status-1 twin now witnesses it; strong at 11/24. |
 | WRONG 2 | `set_rx_sense` | The screen now covers it. All 43 old cases are labelled, and 43 twins and 12 in-domain cases are added. A domain proof is written for review (`srx_domain.py` is an exhaustive machine check). Partial. After review 70: approved; strong at 10/20. |
 | WRONG 3 | `mt_set_peer_rate_config` | 20 cases are labelled and 11 cases a real caller could pass are added. The 5 "legal input" arms are witnessed again. The NULL-argument proof is for review. Partial. After review 70: approved; strong at 34/52. |
 | WRONG 4 | `mt_get_key_idx.constprop.0` 0x3a | The ≤20-bit invariant fails in domain, but review 70 rejected the construction (at most 23 adds). Cases 1, 5, 9, 15, 16, 17 are labelled; partial at 2/5. |
@@ -115,14 +115,30 @@ Yes, deterministically, per `libespnow/PROOF-P-abort-pmp-null.md`:
 
 **Board test.** The author judges the citations sufficient. If the reviewer wants silicon evidence, the note gives a one-line board test; this lane ran none.
 
+## Review 75 (2026-12-22, item 1)
+
+- `PROOF-esp_smartconfig_start_local-0xee.md` is rejected and withdrawn. `sc_smartconfig_restart_local`
+  (Wi-Fi task) calls `esp_smartconfig_internal_stop`, ignores its result, then calls
+  `esp_smartconfig_internal_start`. A failed stop IPC `malloc(24)` (in domain) leaves the run active, and
+  `smartconfig_get_status` returns 1 at start_local's entry. The documented precondition binds the app,
+  not this restart.
+- The wave49 entry-state check (`targets._W49_PRECONDITIONS`) now admits {0, 1}. Results not shown
+  reachable at entry (2, 3) stay labelled, and their twin takes 1. Wave49 case 16 (status 3) stays labelled;
+  its status-1 twin is the in-domain witness for 0xee → 0xf0. Controls: `tools/test_wave49_globals.py`
+  (1 unlabelled, 3 labelled, twin 1), `tools/test_wave49_domain.py`.
+- 0x222 (review 70) still holds on the restart route: it depends only on `g_SC_Select` loaded at 0x206, whose
+  census is route-independent, and `sc_smartconfig_restart_local` stores nothing but its own stack frame
+  (its config: enable_log from SnifGlob+24, crypt 0, key NULL).
+- Regrade: all 102 libsmartconfig bodies pass; only `esp_smartconfig_start_local` changed (10/24 partial →
+  11/24 strong).
+
 ## Proofs and notes: status
 
 Approved by review 70: `libespnow/PROOF-P-abort-pmp-null.md`, `libespnow/PROOF-pre-init-espnow.md`,
 `libespnow/PROOF-mt_set_peer_rate_config-null-args.md`, `libphy/PROOF-set_rx_sense-domain.md`,
 `libsmartconfig/PROOF-w49-global-facts.md`, `libsmartconfig/PROOF-esp_smartconfig_start_local-0x222.md`,
 `libsmartconfig/PROOF-sc_PackCallback-0x82.md`.
-Pending re-review: `libsmartconfig/PROOF-esp_smartconfig_start_local-0xee.md` (revised).
-Rejected: `libespnow/CONSTRUCTION-mt_get_key_idx-0x3a.md`. Debt: `libmesh/PROOF-mesh_get_subnet_nodes_num-nonnull.md`.
+Rejected: `libespnow/CONSTRUCTION-mt_get_key_idx-0x3a.md` (review 70) and `libsmartconfig/PROOF-esp_smartconfig_start_local-0xee.md` (review 75). Debt: `libmesh/PROOF-mesh_get_subnet_nodes_num-nonnull.md`.
 
 ## Not done here
 
