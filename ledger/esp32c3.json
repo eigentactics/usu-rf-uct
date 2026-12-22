@@ -654,12 +654,10 @@
       "contract": "See the differential verification receipt for the tested ABI cases.",
       "strict_logs": true,
       "branch_coverage": "7/8",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/ieee80211_setup_ratetable.json",
-      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength strong -> partial: was strong at 8/8, but today's oracle reaches 7/8 both ways and the remaining one-way site(s) have no reviewed infeasibility proof (tools/infeasible_sites.json), so the earlier full count does not reproduce; the Rust grade of the same retail body agrees.",
-      "infeasible_sites": [
-        "0x52"
-      ]
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength strong -> partial: was strong at 8/8, but today's oracle reaches 7/8 both ways and the remaining one-way site(s) have no reviewed infeasibility proof (tools/infeasible_sites.json), so the earlier full count does not reproduce; the Rust grade of the same retail body agrees. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "phymode2str": {
       "member": "ieee80211_phy.o",
@@ -1169,12 +1167,10 @@
       "evidence": "evidence/gemini-trial-01-wave3-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "9/10",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/ieee80211_phy_init.json",
-      "notes": "2026-12-21 infeasible review 66 audit: evidence_strength partial -> strong: the only one-way site (0x1a, entry NULL test) is infeasible, reviewed (tools/infeasible_sites.json, evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md).",
-      "infeasible_sites": [
-        "0x1a"
-      ]
+      "notes": "2026-12-21 infeasible review 66 audit: evidence_strength partial -> strong: the only one-way site (0x1a, entry NULL test) is infeasible, reviewed (tools/infeasible_sites.json, evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "ieee80211_regdomain_max_tx_power": {
       "member": "ieee80211_regdomain.o",
@@ -2271,12 +2267,11 @@
       "evidence": "evidence/candidates-02/board-reach.json",
       "strict_logs": true,
       "branch_coverage": "11/12",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_recv_action.json",
       "reach_receipt": "tools/reach-receipts/ieee80211_recv_action.json",
-      "infeasible_sites": [
-        "0x0"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "ieee80211_register_hostap_timer": {
       "member": "ieee80211_timer.o",
@@ -3004,12 +2999,10 @@
       "evidence": "evidence/gemini-trial-01-wave11-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "11/13",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/wifi_mode_set.json",
-      "infeasible_sites": [
-        "0x122",
-        "0x128"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "ieee80211_recv_sa_query_req": {
       "member": "ieee80211.o",
@@ -6982,12 +6975,10 @@
       "offset": 0,
       "strict_logs": true,
       "branch_coverage": "123/125",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/scan_profile_check.json",
-      "infeasible_sites": [
-        "0x618",
-        "0x820"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "scan_set_global_scan_times.constprop.0": {
       "member": "ieee80211_scan.o",
@@ -9458,13 +9449,12 @@
       "evidence": "evidence/candidates-03/board-reach.json",
       "strict_logs": true,
       "branch_coverage": "4/5",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "oracle_evidence": "evidence/gemini-trial-01/esp_wifi_mesh_tx.json",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_mesh_tx.c",
       "reach_receipt": "tools/reach-receipts/esp_wifi_mesh_tx.json",
-      "infeasible_sites": [
-        "0x4c"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "get_wifi_internal_state": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -9570,13 +9560,12 @@
       "evidence": "evidence/candidates-01/board-reach.json",
       "strict_logs": true,
       "branch_coverage": "9/10",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_add_extcap.json",
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_extcap.c",
       "reach_receipt": "tools/reach-receipts/ieee80211_add_extcap.json",
-      "infeasible_sites": [
-        "0x1a"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "ieee80211_add_probe_req_ies": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -10669,12 +10658,11 @@
       "evidence": "evidence/gemini-trial-01-wave28-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "33/34",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/cnx_auth_done.c",
       "reach_receipt": "tools/reach-receipts/cnx_auth_done.json",
-      "infeasible_sites": [
-        "0x82"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "cnx_auth_timeout": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -11471,12 +11459,11 @@
       "evidence": "evidence/gemini-trial-01-wave28-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "28/29",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/cnx_sta_scan_cmd.c",
       "reach_receipt": "tools/reach-receipts/cnx_sta_scan_cmd.json",
-      "infeasible_sites": [
-        "0x354"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "cnx_start_handoff_cb": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -15458,12 +15445,10 @@
       "contract": "RV32-verified replacement for ieee80211_ioctl_process in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "13/14",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/ieee80211_ioctl_process.json",
-      "infeasible_sites": [
-        "0xc"
-      ],
-      "notes": "2026-12-20 strength-ioctl: partial -> strong: 0xc reviewed infeasible (infeasible-review-58, PROOF-ioctl-null-msg.md)."
+      "notes": "2026-12-20 strength-ioctl: partial -> strong: 0xc reviewed infeasible (infeasible-review-58, PROOF-ioctl-null-msg.md). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "ieee80211_phy_2nd_chan_is_valid": {
       "member": "ieee80211_ioctl.o",
@@ -17494,11 +17479,10 @@
       "contract": "RV32-verified replacement for wifi_softap_set_config in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "119/120",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/wifi_softap_set_config.json",
-      "infeasible_sites": [
-        "0x79e"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
     },
     "wifi_softap_set_obss_overlap_process": {
       "member": "ieee80211_ioctl.o",
@@ -18427,17 +18411,12 @@
       "contract": "RV32-verified replacement for hal_crypto_set_key_entry in libpp.a(hal_crypto.o) (Wave 32); the paired ESP32-C3 board run of wave32 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "5/9",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/hal_crypto_set_key_entry.json",
       "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller wDev_Insert_KeyEntry",
-      "notes": "2026-12-18 reproduction: branch_coverage 8/9 -> 5/9 (today's oracle, raw receipt). 2026-12-21 infeasible review 60 audit: 0x160 infeasible and 0x3a unreached under the 0x24 entry, evidence_strength partial -> strong (see tools/infeasible_sites.json and evidence/c3-snowball-08/libpp/strength/PROOF-hal_crypto_set_key_entry-0x160.md).",
-      "infeasible_sites": [
-        "0x160",
-        "0x24",
-        "0x3a",
-        "0x5a"
-      ]
+      "notes": "2026-12-18 reproduction: branch_coverage 8/9 -> 5/9 (today's oracle, raw receipt). 2026-12-21 infeasible review 60 audit: 0x160 infeasible and 0x3a unreached under the 0x24 entry, evidence_strength partial -> strong (see tools/infeasible_sites.json and evidence/c3-snowball-08/libpp/strength/PROOF-hal_crypto_set_key_entry-0x160.md). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "hal_crypto_is_key_valid": {
       "archive": "libpp.a",
@@ -38865,18 +38844,15 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/set_rx_sense.c",
       "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(set_rx_sense)(int32_t input in a0; full 32-bit value read: input != 0 enables, 16-bit sense = 2*input - (noise+1)/2 with noise from read_hw_noisefloor, level = 4*(input+256)) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-06). 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 C3 snowball 05: partial -> strong (pool regenerated, 18/20 both ways; 0x1cc/0x206 reviewed infeasible, infeasible-review-04; evidence/c3-snowball-05).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-06). 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 C3 snowball 05: partial -> strong (pool regenerated, 18/20 both ways; 0x1cc/0x206 reviewed infeasible, infeasible-review-04; evidence/c3-snowball-05). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "18/20",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/set_rx_sense.json",
       "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-libphy-naked-20261207T003806 (2026-12-07), caller reset_cs_thres",
-      "infeasible_sites": [
-        "0x1cc",
-        "0x206"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "start_tx_tone": {
       "archive": "libphy.a",
@@ -42131,15 +42107,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi_glue.o(wapi_supplicant_key_neg_complete) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_supplicant_key_neg_complete.c; 0 remaining exec sections in libwapi.a. 2026-12-18 c3-snowball-08: the cipher-word arms (0x26, 0x40: pairwise / group = 1, from the AP's WAPI IE) are in domain (coordinator ruling 2026-12-18; nothing on the association / WAI path rejects a non-1024 value) and covered by wave47 cases. Board reach shown only under the opt-in CONFIG_ESP_WIFI_WAPI_PSK (sdkconfig.wapi, C3_WAPI_LOCAL=ON; the default sdkconfig leaves WAPI off, so no libwapi body runs) (coordinator 2026-12-21, claims-audit rulings; evidence/c3-snowball-08/libwapi/dispositions-supersede-wapi-psk.json).",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_supplicant_key_neg_complete.c; 0 remaining exec sections in libwapi.a. 2026-12-18 c3-snowball-08: the cipher-word arms (0x26, 0x40: pairwise / group = 1, from the AP's WAPI IE) are in domain (coordinator ruling 2026-12-18; nothing on the association / WAI path rejects a non-1024 value) and covered by wave47 cases. Board reach shown only under the opt-in CONFIG_ESP_WIFI_WAPI_PSK (sdkconfig.wapi, C3_WAPI_LOCAL=ON; the default sdkconfig leaves WAPI off, so no libwapi body runs) (coordinator 2026-12-21, claims-audit rulings; evidence/c3-snowball-08/libwapi/dispositions-supersede-wapi-psk.json). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "4/4",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_supplicant_key_neg_complete.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_supplicant_key_neg_complete.json",
-      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_txcb"
+      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_txcb",
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "wapi_txcb": {
       "archive": "libwapi.a",
@@ -42393,25 +42370,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_init) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_init.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_init.c; 0 remaining exec sections in libespnow.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "6/14",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_init.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_init.json",
       "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
-      "infeasible_sites": [
-        "0x11c",
-        "0x122",
-        "0x38",
-        "0x3e",
-        "0x8c",
-        "0x92",
-        "0xd2",
-        "0xd8"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_now_is_peer_exist": {
       "archive": "libespnow.a",
@@ -42561,31 +42529,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_set_peer_rate_config) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_set_peer_rate_config.c; 0 remaining exec sections in libespnow.a. 2026-12-06 audit: oracle cases never executed 1 of 31 branch sites",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_set_peer_rate_config.c; 0 remaining exec sections in libespnow.a. 2026-12-06 audit: oracle cases never executed 1 of 31 branch sites 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "17/31",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_set_peer_rate_config.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_set_peer_rate_config.json",
       "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
-      "infeasible_sites": [
-        "0x13e",
-        "0x144",
-        "0x16a",
-        "0x170",
-        "0x19e",
-        "0x1a4",
-        "0x204",
-        "0x20a",
-        "0x42",
-        "0x48",
-        "0x98",
-        "0x9e",
-        "0xec",
-        "0xf2"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_now_set_pmk": {
       "archive": "libespnow.a",
@@ -42800,19 +42753,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_copy_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_copy_peer.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_copy_peer.c; 0 remaining exec sections in libespnow.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_copy_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_copy_peer.json",
       "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller mt_get_peer",
-      "infeasible_sites": [
-        "0x84",
-        "0x8a"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mt_deinit": {
       "archive": "libespnow.a",
@@ -42896,19 +42846,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_get_key_idx.constprop.0) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_key_idx.constprop.0.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_key_idx.constprop.0.c; 0 remaining exec sections in libespnow.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_key_idx.constprop.0.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_key_idx.constprop.0.json",
       "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller mt_set_lmk_impl",
-      "infeasible_sites": [
-        "0x4a",
-        "0x56"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mt_get_lmk": {
       "archive": "libespnow.a",
@@ -42963,19 +42910,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_get_peer_info) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_info.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_info.c; 0 remaining exec sections in libespnow.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_info.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_peer_info.json",
       "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_switch_channel_tx",
-      "infeasible_sites": [
-        "0x12",
-        "0x18"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mt_get_peer_num": {
       "archive": "libespnow.a",
@@ -43185,22 +43129,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_send) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send.c; 0 remaining exec sections in libespnow.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "10/15",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_send.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_send.json",
       "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_send",
-      "infeasible_sites": [
-        "0x10e",
-        "0x32",
-        "0x38",
-        "0xbe",
-        "0xc4"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mt_send_cb": {
       "archive": "libespnow.a",
@@ -43210,21 +43148,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send_cb.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send_cb.c; 0 remaining exec sections in libespnow.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/7",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_send_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_send_cb.json",
       "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller 0x40041658",
-      "infeasible_sites": [
-        "0x2e",
-        "0x34",
-        "0x6c",
-        "0x72"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mt_set_lmk": {
       "archive": "libespnow.a",
@@ -43234,7 +43167,7 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_set_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c; 0 remaining exec sections in libespnow.a.. 2026-12-22 espnow-refresh: 6/8 strong -> 5/8 partial (coordinator-granted exception): 14 cases labelled beyond domain under the 2026-12-22 rulings; held (private); see coordinator",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c; 0 remaining exec sections in libespnow.a.. 2026-12-22 espnow-refresh: 6/8 strong -> 5/8 partial (coordinator-granted exception): 14 cases labelled beyond domain under the 2026-12-22 rulings; held (private); see coordinator 2026-12-22 audit A-1222: strength_hold set (already partial): strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "5/8",
@@ -43242,7 +43175,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_set_lmk.json",
-      "promoted": "2026-12-17 c3-snowball-02-reach: candidate -> whole: trace observation in c3-snowball-02-reach/ble-espnow-local-trace-20261217T190717 (2026-12-17), caller mt_add_peer"
+      "promoted": "2026-12-17 c3-snowball-02-reach: candidate -> whole: trace observation in c3-snowball-02-reach/ble-espnow-local-trace-20261217T190717 (2026-12-17), caller mt_add_peer",
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mt_set_peer_rate_config": {
       "archive": "libespnow.a",
@@ -43252,33 +43186,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_set_peer_rate_config) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c; 0 remaining exec sections in libespnow.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "36/52",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_set_peer_rate_config.json",
       "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_set_peer_rate_config",
-      "infeasible_sites": [
-        "0x134",
-        "0x14a",
-        "0x152",
-        "0x184",
-        "0x1a6",
-        "0x1ae",
-        "0x1ee",
-        "0x1f6",
-        "0x23c",
-        "0x244",
-        "0x282",
-        "0x28a",
-        "0x86",
-        "0x8c",
-        "0xc8",
-        "0xce"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mt_set_pmk": {
       "archive": "libespnow.a",
@@ -43397,23 +43314,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Get_sequ_data) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Get_sequ_data.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Get_sequ_data.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "47/53",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Get_sequ_data.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/KISS_Get_sequ_data.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Deal_with_ht20",
-      "infeasible_sites": [
-        "0x194",
-        "0x19a",
-        "0x348",
-        "0x350",
-        "0x45c",
-        "0x462"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "KISS_Deal_with_ht20": {
       "archive": "libsmartconfig.a",
@@ -43423,40 +43333,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Deal_with_ht20) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 2 of 84 branch sites 2026-12-19 reproduction: branch_coverage 50/84 -> 45/84 (today's oracle, raw receipt).",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 2 of 84 branch sites 2026-12-19 reproduction: branch_coverage 50/84 -> 45/84 (today's oracle, raw receipt). 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "61/84",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/KISS_Deal_with_ht20.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Deal_with",
-      "infeasible_sites": [
-        "0x15c",
-        "0x162",
-        "0x1d8",
-        "0x1de",
-        "0x37a",
-        "0x380",
-        "0x3c4",
-        "0x3ca",
-        "0x5a8",
-        "0x5ae",
-        "0x68e",
-        "0x694",
-        "0x6d2",
-        "0x6d8",
-        "0x71e",
-        "0x724",
-        "0x758",
-        "0x75e",
-        "0x79a",
-        "0x7c4",
-        "0x7ca",
-        "0xf4",
-        "0xfa"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "KISS_Init_guide_glob": {
       "archive": "libsmartconfig.a",
@@ -43799,26 +43685,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_broadcast.o(sc_recv_callback_broadcast) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_broadcast.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_broadcast.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "46/55",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_broadcast.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_recv_callback_broadcast.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback",
-      "infeasible_sites": [
-        "0x16c",
-        "0x172",
-        "0x410",
-        "0x416",
-        "0x5fa",
-        "0x600",
-        "0x69a",
-        "0xc0",
-        "0xc6"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "sc_get_encrypt_type": {
       "archive": "libsmartconfig.a",
@@ -43828,7 +43704,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_crypt.o(sc_get_encrypt_type) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_encrypt_type.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_encrypt_type.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -43863,19 +43739,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_crypt.o(sc_set_key) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_set_key.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_set_key.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/4",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_set_key.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_set_key.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local",
-      "infeasible_sites": [
-        "0x1e",
-        "0x24"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "sc_get_key": {
       "archive": "libsmartconfig.a",
@@ -43987,7 +43860,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_esptouch.o(set_delay_restart_flag) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/set_delay_restart_flag.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/set_delay_restart_flag.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -44202,7 +44075,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_get_status) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_status.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_status.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/2",
@@ -44256,7 +44129,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_recv_callback_wps) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_wps.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_wps.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -44274,7 +44147,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_recv_callback_action) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_action.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_action.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -44583,60 +44456,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_get_ssid_passwd) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_ssid_passwd.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 3 of 110 branch sites",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_ssid_passwd.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 3 of 110 branch sites 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "67/110",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_ssid_passwd.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_get_ssid_passwd.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast",
-      "infeasible_sites": [
-        "0x224",
-        "0x22a",
-        "0x2b0",
-        "0x2b6",
-        "0x3a4",
-        "0x3aa",
-        "0x3f4",
-        "0x3fa",
-        "0x474",
-        "0x484",
-        "0x4a2",
-        "0x4bc",
-        "0x530",
-        "0x536",
-        "0x68a",
-        "0x692",
-        "0x7e8",
-        "0x7f0",
-        "0x874",
-        "0x87c",
-        "0x974",
-        "0x97a",
-        "0xa5a",
-        "0xa62",
-        "0xb4a",
-        "0xb50",
-        "0xba6",
-        "0xbac",
-        "0xc0e",
-        "0xc3a",
-        "0xc40",
-        "0xce8",
-        "0xcf0",
-        "0xd2a",
-        "0xd32",
-        "0xe94",
-        "0xe9c",
-        "0xf3a",
-        "0xf56",
-        "0xf6",
-        "0xf64",
-        "0xf6a",
-        "0xfc"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "sc_time_elapsed_ms_since": {
       "archive": "libsmartconfig.a",
@@ -44646,7 +44475,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_time_elapsed_ms_since) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_time_elapsed_ms_since.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_time_elapsed_ms_since.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -44721,7 +44550,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_is_invalid_pkg) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_is_invalid_pkg.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_is_invalid_pkg.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -44779,7 +44608,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_ht40.o(ht40_init) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ht40_init.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ht40_init.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -44797,7 +44626,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_ht40.o(ht40_lock_channel) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ht40_lock_channel.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ht40_lock_channel.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/3",
@@ -44816,7 +44645,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_ht40.o(ht40_scanning_sync_frame) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ht40_scanning_sync_frame.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ht40_scanning_sync_frame.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "13/20",
@@ -44844,7 +44673,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_ht40.o(sc_ht40_get_qos_auth_group_info) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ht40_get_qos_auth_group_info.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ht40_get_qos_auth_group_info.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "14/18",
@@ -44869,7 +44698,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_ht40.o(sc_recv_callback_ht40_ctrl) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_ht40_ctrl.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 3 of 56 branch sites",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_ht40_ctrl.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 3 of 56 branch sites 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "38/56",
@@ -44963,7 +44792,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_ieee80211.o(sc_get_apinfo_by_ssid) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_apinfo_by_ssid.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_apinfo_by_ssid.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/2",
@@ -44982,7 +44811,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_ieee80211.o(sc_ieee80211_aplist_process) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ieee80211_aplist_process.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ieee80211_aplist_process.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -45000,19 +44829,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_ieee80211.o(sc_ieee80211_data_extract) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ieee80211_data_extract.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 8 of 28 branch sites",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ieee80211_data_extract.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 8 of 28 branch sites 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "26/28",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_ieee80211_data_extract.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_ieee80211_data_extract.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback",
-      "infeasible_sites": [
-        "0x138",
-        "0x13e"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_smartconfig_fast_mode_local": {
       "archive": "libsmartconfig.a",
@@ -45173,23 +44999,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_stop_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_stop_local.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 8 of 16 branch sites",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_stop_local.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 8 of 16 branch sites 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "10/16",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_stop_local.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_smartconfig_stop_local.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process",
-      "infeasible_sites": [
-        "0x22",
-        "0x28",
-        "0x286",
-        "0x31a",
-        "0x70",
-        "0x76"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "sc_listen_next_channel": {
       "archive": "libsmartconfig.a",
@@ -45217,19 +45036,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_add_bss) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_add_bss.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_add_bss.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "4/6",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_add_bss.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_add_bss.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_wifi_scan_done",
-      "infeasible_sites": [
-        "0x2c",
-        "0x32"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "sc_system_init_done": {
       "archive": "libsmartconfig.a",
@@ -45310,29 +45126,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_start_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 9 of 24 branch sites",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 9 of 24 branch sites 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "12/24",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_smartconfig_start_local.json",
       "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process",
-      "infeasible_sites": [
-        "0x172",
-        "0x178",
-        "0x1c8",
-        "0x1ce",
-        "0x1e",
-        "0x24",
-        "0x78",
-        "0x7e",
-        "0xb4",
-        "0xba",
-        "0xf6",
-        "0xfc"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_smartconfig_internal_stop": {
       "archive": "libsmartconfig.a",
@@ -45464,7 +45267,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_get_type) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_type.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_type.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
@@ -45522,7 +45325,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_internal_set_encrypt) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_internal_set_encrypt.c; 0 remaining exec sections in libsmartconfig.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_internal_set_encrypt.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/1",
@@ -45731,20 +45534,17 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 50: retired whole mesh.o(mesh_send_process_flag) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_send_process_flag.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_send_process_flag.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "14/16",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_send_process_flag.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x2c",
-        "0x8e"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_send_sem_wait": {
       "archive": "libmesh.a",
@@ -46644,19 +46444,17 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_attempts) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_attempts.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_attempts.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, infeasible site 0x26 withdrawn under the esp_wifi_init window ruling (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "11/12",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_attempts.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x2c"
-      ]
+      "strength_hold": "audit A-1222: infeasible site 0x26 withdrawn (esp_wifi_init window, 2026-12-22 ruling); assert_hangs keeps it as one-way, not reached; pending fix (2026-12-22)"
     },
     "esp_mesh_get_attempts": {
       "archive": "libmesh.a",
@@ -47672,31 +47470,17 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 50: retired whole mesh_config.o(esp_mesh_nvs_operate) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_nvs_operate.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_nvs_operate.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "16/29",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_nvs_operate.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x10c",
-        "0x112",
-        "0x190",
-        "0x198",
-        "0x1dc",
-        "0x1e4",
-        "0x27c",
-        "0x284",
-        "0x2ec",
-        "0x2f4",
-        "0x320",
-        "0x328",
-        "0x44"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_nvs_set_layer": {
       "archive": "libmesh.a",
@@ -49003,19 +48787,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 50: retired whole mesh_route.o(mesh_get_subnet_nodes_num) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_get_subnet_nodes_num.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_get_subnet_nodes_num.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "8/10",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_get_subnet_nodes_num.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mesh_get_subnet_nodes_num.json",
       "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-a-20261218T174628 (2026-12-18), caller mesh_nwk_io_process",
-      "infeasible_sites": [
-        "0x30",
-        "0x80"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mesh_get_subnet_nodes_list": {
       "archive": "libmesh.a",
@@ -49025,19 +48806,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 50: retired whole mesh_route.o(mesh_get_subnet_nodes_list) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_get_subnet_nodes_list.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_get_subnet_nodes_list.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "12/14",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_get_subnet_nodes_list.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mesh_get_subnet_nodes_list.json",
       "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-d-20261218T203607 (2026-12-18), caller mesh_nwk_io_process",
-      "infeasible_sites": [
-        "0x34",
-        "0x84"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_send_rtable_request": {
       "archive": "libmesh.a",
@@ -49105,18 +48883,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 50: retired whole mesh_schedule.o(mesh_print_txQ_waiting) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_print_txQ_waiting.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_print_txQ_waiting.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "9/10",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_print_txQ_waiting.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mesh_print_txQ_waiting.json",
       "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller esp_mesh_print_txQ_waiting",
-      "infeasible_sites": [
-        "0x36"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_print_txQ_waiting": {
       "archive": "libmesh.a",
@@ -49145,23 +48921,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 50: retired whole mesh_schedule.o(mesh_get_tx_pending) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_get_tx_pending.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_get_tx_pending.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "18/24",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_get_tx_pending.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mesh_get_tx_pending.json",
       "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller esp_mesh_tx_tid_flush",
-      "infeasible_sites": [
-        "0x106",
-        "0x13c",
-        "0x174",
-        "0x2e",
-        "0x9a",
-        "0xd0"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_get_tx_pending": {
       "archive": "libmesh.a",
@@ -49802,7 +49571,7 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 50: retired whole mesh_schedule.o(mesh_flush_upstream_packets) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_flush_upstream_packets.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_flush_upstream_packets.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22: terminal no-c3-caller; graded evidence_strength kept and counted in the README's no-c3-caller column, not in the strength columns (coordinator's revised A-1222-full N ruling; evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/4",
@@ -50010,23 +49779,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 50: retired whole mesh_schedule.o(esp_mesh_flush_upstream_packets) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_flush_upstream_packets.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_flush_upstream_packets.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "9/15",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_flush_upstream_packets.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_flush_upstream_packets.json",
       "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller mesh_nwk_task_main",
-      "infeasible_sites": [
-        "0x15e",
-        "0x164",
-        "0x42",
-        "0xb0",
-        "0xd8",
-        "0xde"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_send_block_time": {
       "archive": "libmesh.a",
@@ -51487,19 +51249,17 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 51: retired whole mesh_parent.o(mesh_ps_control_get_min_duty) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_ps_control_get_min_duty.c; 0 remaining exec sections in entire libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_ps_control_get_min_duty.c; 0 remaining exec sections in entire libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "18/19",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_ps_control_get_min_duty.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x124"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mesh_ps_control_timeout_process": {
       "archive": "libmesh.a",
@@ -52016,21 +51776,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 51: retired whole mesh_parent.o(mesh_nwk_process_scan_done) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_scan_done.c; 0 remaining exec sections in entire libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_scan_done.c; 0 remaining exec sections in entire libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "18/22",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_scan_done.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mesh_nwk_process_scan_done.json",
       "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-b-20261218T183611 (2026-12-18), caller mesh_nwk_task_main",
-      "infeasible_sites": [
-        "0x102",
-        "0x1b2",
-        "0x4e",
-        "0x8a"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "scan_result_print": {
       "archive": "libmesh.a",
@@ -52571,19 +52326,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 51: retired whole mesh_parent.o(mesh_nwk_process_nvs_settings) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_nvs_settings.c; 0 remaining exec sections in entire libmesh.a. 2026-12-20 review-47 audit: code reached only by over-realized labels; re-grade after R-A/R-B.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_nvs_settings.c; 0 remaining exec sections in entire libmesh.a. 2026-12-20 review-47 audit: code reached only by over-realized labels; re-grade after R-A/R-B. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "20/22",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_nvs_settings.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mesh_nwk_process_nvs_settings.json",
       "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-b-20261218T183611 (2026-12-18), caller esp_mesh_parent_select",
-      "infeasible_sites": [
-        "0x17c",
-        "0xd8"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mesh_select_is_better_parent": {
       "archive": "libmesh.a",
@@ -52801,22 +52553,17 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 51: retired whole mesh_parent.o(print_txupQ_pending) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/print_txupQ_pending.c; 0 remaining exec sections in entire libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/print_txupQ_pending.c; 0 remaining exec sections in entire libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "12/16",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/print_txupQ_pending.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x1d2",
-        "0x26a",
-        "0x30",
-        "0xf8"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_get_child_idx": {
       "archive": "libmesh.a",
@@ -52938,19 +52685,17 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 51: retired whole mesh_parent.o(mesh_nwk_process_no_parent) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_no_parent.c; 0 remaining exec sections in entire libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_no_parent.c; 0 remaining exec sections in entire libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "8/9",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_no_parent.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x40"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_clear_parent": {
       "archive": "libmesh.a",
@@ -55224,18 +54969,16 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 51: retired whole mesh_quick.o(esp_mesh_ps_duty_cycle_get_process) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_ps_duty_cycle_get_process.c; 0 remaining exec sections in entire libmesh.a. 2026-12-20 review-47 audit: code reached only by over-realized labels; re-grade after R-A/R-B.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_ps_duty_cycle_get_process.c; 0 remaining exec sections in entire libmesh.a. 2026-12-20 review-47 audit: code reached only by over-realized labels; re-grade after R-A/R-B. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "12/13",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_ps_duty_cycle_get_process.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_ps_duty_cycle_get_process.json",
       "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-c-20261218T193922 (2026-12-18), caller wifi_mesh_ps_duty_cycle_get_process",
-      "infeasible_sites": [
-        "0x4e"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "mesh_is_new_root_found": {
       "archive": "libmesh.a",
@@ -55685,24 +55428,17 @@
       "offset": 0,
       "coverage": "candidate",
       "contract": "Wave 51: retired whole mesh_quick.o(mesh_parse_conflict_roots_ie) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_parse_conflict_roots_ie.c; 0 remaining exec sections in entire libmesh.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_parse_conflict_roots_ie.c; 0 remaining exec sections in entire libmesh.a. 2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md).",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "20/26",
-      "evidence_strength": "strong",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_parse_conflict_roots_ie.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0x120",
-        "0x206",
-        "0x20e",
-        "0x2c4",
-        "0x3b4",
-        "0x92"
-      ]
+      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)"
     },
     "esp_mesh_parse_conflict_roots_ie": {
       "archive": "libmesh.a",
