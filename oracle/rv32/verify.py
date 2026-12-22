@@ -1663,7 +1663,7 @@ class Machine(shared.Machine):
         return None if self.void else value, arena, calls
 
 
-def log_reentry_nested(directory, name, nested, sections):
+def log_reentry_nested(directory, name, nested, sections, support):
     """Opt-in re-entrant app log hook (log_reentry.NESTED): link retail functions a nested API call
     runs into both images without moving anything else.
 
@@ -1718,10 +1718,16 @@ def log_reentry_nested(directory, name, nested, sections):
             data.append(section)
     keep = [secname[i] for i in sorted(text)] + rodata
     # Support-object helpers (support.S: strlen, strnlen, memset, ...) that only the nested code
-    # calls go to the nested section too, so the body's own callees keep their addresses. A
-    # pattern naming a stub or an absent section matches nothing.
+    # calls go to the nested section too, so the body's own callees keep their addresses. Only
+    # names a support object defines in its own .text.NAME section get a pattern (stubs, data
+    # symbols and anything else resolve as before). log_reentry_layout_check verifies the result.
     helpers = set().union(*(externs.get(i, set()) for i in text)) - set().union(*(externs.get(i, set()) for i in body))
-    helper_rules = [f"*(.text.{n})" for n in sorted(helpers)]
+    support_text = set()
+    for obj_name in support:
+        with (directory / obj_name).open("rb") as stream:
+            support_text |= {sec.name for sec in shared.ELFFile(stream).iter_sections()
+                             if sec.name.startswith(".text.")}
+    helper_rules = [f"*(.text.{n})" for n in sorted(helpers) if f".text.{n}" in support_text]
     wanted = set(keep + data) | {".rela" + n for n in keep + data}
     drop = [n for i, n in secname.items() if i and n not in wanted
             and n not in (".symtab", ".strtab", ".shstrtab")]
@@ -1729,6 +1735,38 @@ def log_reentry_nested(directory, name, nested, sections):
                     obj, directory / "log_reentry_nested.o"], check=True)
     return (f".log_reentry_nested {log_reentry.NESTED_TEXT:#x} : "
             f"{{ {' '.join([*(f'*({n})' for n in keep), *helper_rules])} }}")
+
+
+def log_reentry_layout_check(directory, name, command, nested, out):
+    """Review 63 C1: the nested link (log_reentry.NESTED) must not move anything the graded body
+    sees. Relink COMMAND (which wrote OUT) without the nested root and log_reentry_nested.o, so
+    the nested sections are collected away, and require the graded symbol's address and size and
+    every allocated PROGBITS output section other than .log_reentry_nested to be byte-identical.
+    Returns an error string, or "" when they match."""
+    control = [a for a in command if a != f"--undefined={nested[0]}" and a != "log_reentry_nested.o"]
+    control[control.index("-o") + 1] = "layout-control.elf"
+    result = subprocess.run(control, cwd=directory, capture_output=True, text=True)
+    if result.returncode:
+        return f"log re-entry layout control link failed: {result.stderr.strip()}"
+
+    def image(path):
+        with (directory / path).open("rb") as stream:
+            elf = shared.ELFFile(stream)
+            sections = {sec.name: (sec["sh_addr"], sec.data()) for sec in elf.iter_sections()
+                        if sec["sh_flags"] & 2 and sec["sh_type"] == "SHT_PROGBITS"
+                        and sec.name != ".log_reentry_nested"}
+            syms = [(sym["st_value"], sym["st_size"]) for sym in
+                    (elf.get_section_by_name(".symtab").get_symbol_by_name(name) or ())
+                    if sym["st_shndx"] != "SHN_UNDEF"]
+        return sections, syms
+
+    got, want = image(out), image("layout-control.elf")
+    if got[1] != want[1] or not got[1]:
+        return f"log re-entry: {name} moved ({got[1]} vs {want[1]} without the nested link)"
+    if got[0] != want[0]:
+        moved = sorted(n for n in set(got[0]) | set(want[0]) if got[0].get(n) != want[0].get(n))
+        return f"log re-entry: the nested link changed output sections {moved} of {out}"
+    return ""
 
 
 def build(directory, name, candidate, candidate_object=None, retail_object=None, keep_real=frozenset(),
@@ -2403,7 +2441,8 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
         ])
         if nested:
             # After the fixed-address rules above, which log_reentry_nested checks its data against.
-            sections.insert(0, log_reentry_nested(directory, name, nested, sections))
+            sections.insert(0, log_reentry_nested(directory, name, nested, sections,
+                                                  [o for o in support if (directory / o).is_file()]))
             extra_roots = (*extra_roots, nested[0])  # the entry; the others are its callees
             candidate_only.append("log_reentry_nested.o")
     if family == "wave31":
@@ -5457,6 +5496,12 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
           "-e", name, "-T", "layout.ld"]
     ld += [f"--undefined={root}" for root in extra_roots]
     subprocess.run([*ld, "retail.o", *support, "-o", "retail.elf"], cwd=directory, check=True)
+    nested = log_reentry.NESTED.get(name, ()) if family == "wave30" else ()
+    if nested:
+        error = log_reentry_layout_check(directory, name, [*ld, "retail.o", *support, "-o", "retail.elf"],
+                                         nested, "retail.elf")
+        if error:
+            raise ValueError(error)
     if candidate is None and candidate_object is None:
         return 0, ""
     cc = None
@@ -5508,6 +5553,10 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
         result = subprocess.run(command, cwd=directory, capture_output=True, text=True)
         if result.returncode:
             return code, result.stderr.strip()
+    if nested:
+        error = log_reentry_layout_check(directory, name, commands[-1][0], nested, "candidate.elf")
+        if error:
+            raise ValueError(error)
     # spmem's extents come from a -g build of the same source (spmem_twin), made only for a body
     # that passes a stack pointer.
     SPMEM_TWIN[str(directory)] = None if cc is None else (

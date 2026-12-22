@@ -3,6 +3,7 @@
 """oracle/rv32/log_reentry.py: the opt-in re-entrant app log hook fails closed and is inert elsewhere.
 
 Pure Python with a fake CPU (no Unicorn, no ESP-IDF): tier 1."""
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -238,6 +239,46 @@ class Tests(unittest.TestCase):
         finally:
             sys.path.pop(0)
         self.assertEqual(lr.NESTED_TEXT_END, w30.CALLBACK_BASE)
+
+
+@unittest.skipUnless(os.environ.get("C3_CHECK_TIER") == "2", "tier 2: needs the pinned SDK and toolchain")
+class NestedLayoutCheck(unittest.TestCase):
+    """Review 63 C1: the build-time layout check passes on the real wifi_connect_process link and
+    catches a nested rule that moves one of the graded body's callees."""
+
+    def test_layout_check(self):
+        import subprocess
+        import tempfile
+        source = ROOT / "targets/esp32c3/baseline/main/rate_helpers/wifi_connect_process.c"
+        code = f"""
+import sys
+from pathlib import Path
+import importlib.util
+sys.path.insert(0, {str(ROOT / "oracle/rv32")!r})
+spec = importlib.util.spec_from_file_location("rv32verify", {str(ROOT / "oracle/rv32/verify.py")!r})
+verify = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(verify)
+d = Path(sys.argv[1])
+print(verify.build(d, "wifi_connect_process", Path({str(source)!r})))
+ld = d / "layout.ld"
+text = ld.read_text()
+assert "*(.text.memcpy)" not in text
+ld.write_text(text.replace("*(.text.memset)", "*(.text.memset) *(.text.memcpy)", 1))
+import subprocess
+cmd = [verify.shared.tool("ld"), "-melf32lriscv", "--no-relax", "--gc-sections", "--require-defined",
+       "wifi_connect_process", "-e", "wifi_connect_process", "-T", "layout.ld",
+       "--undefined=wifi_set_config_process", "retail.o", "extra.o", "libc.o", "w30callbacks.o", "-o", "moved.elf"]
+subprocess.run(cmd, cwd=d, check=True)
+print("MOVED:", verify.log_reentry_layout_check(d, "wifi_connect_process", cmd,
+      ("wifi_set_config_process",), "moved.elf"))
+"""
+        with tempfile.TemporaryDirectory() as work:
+            out = subprocess.run(["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33",
+                                  "--with", "unicorn==2.1.4", "python", "-B", "-c", code, work],
+                                 capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(out.returncode, 0, out.stderr[-2000:])
+        self.assertIn("(0, '')", out.stdout)
+        self.assertIn("MOVED: log re-entry: the nested link changed output sections", out.stdout)
 
 
 if __name__ == "__main__":

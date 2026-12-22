@@ -97,6 +97,17 @@ hold them, so the verifier links them (`log_reentry.NESTED`):
   addresses in both images.
 - With this, `.text`, `.rodata` and `.wave30_callbacks` of both images are byte-identical to the
   base build: the graded body, its strings and its callees keep their addresses.
+- `build` enforces that on every build (review 63 C1, `log_reentry_layout_check`): it relinks each
+  image without the nested root and `log_reentry_nested.o`, so the nested sections are collected
+  away, and requires the graded symbol's address and size and every allocated PROGBITS output
+  section other than `.log_reentry_nested` to be byte-identical. A mismatch is a ValueError
+  (infrastructure failure). One consequence: a future candidate that itself calls one of the moved
+  helpers (`memset`, `strlen`, `strnlen`) fails this check closed instead of being graded; the
+  helper list would then need the candidate's references too. A tier-2 test
+  (`tools/test_log_reentry.py`, `NestedLayoutCheck`) builds wifi_connect_process, sees the check
+  pass, and sees it name `.text` when a rule also moves `memcpy`, which the body calls.
+- Helper patterns are emitted only for names a support object defines in its own `.text.NAME`
+  section; stub and data names get none.
 - `log_reentry.attach` resolves the nested functions when the machine is made. The effect writes
   the request (with the real handler address at +4) to the request page and enters retail
   `wifi_set_config_process` with a0 = the request, on both sides. Every store the nested call makes

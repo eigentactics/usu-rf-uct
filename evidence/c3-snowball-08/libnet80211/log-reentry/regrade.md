@@ -97,6 +97,7 @@ Base: 91027c3a, from a `git archive` copy. Branch: 827ee8f6.
 The branch was then rebased onto ba0df29b (claude/n80-loghook after its own rebase). On the
 rebased tree the same 246-key sample grades identically to the pre-rebase branch, key by key
 (outcome, cases, branch totals, one-way sites, negative control, exit).
+With the review 63 C1 layout check added, the sample again grades identically.
 
 ## 1. Images
 
@@ -138,10 +139,17 @@ the rest.
   digests and first 20 retail-observation digests equal the base's: the stream only gained cases
   20 and 21.
 
-| File (kept under ignored `local/regrade/`) | sha256 |
-|---|---|
-| sh-base.json | a1fe9be2ca6efd8b2095dbae0a4bc3d7daa222b5e55aeccb15255643d473cdb0 |
-| sh-new.json | 7e6cfbd45abed17ad0ae640c9be595a4203faad614858e471a69fa52a24faa65 |
+| Run | File | sha256 |
+|---|---|---|
+| pre-rebase base 91027c3a (author, ignored `local/regrade/`) | sh-base.json | a1fe9be2ca6efd8b2095dbae0a4bc3d7daa222b5e55aeccb15255643d473cdb0 |
+| pre-rebase branch 827ee8f6 (author) | sh-new.json | 7e6cfbd45abed17ad0ae640c9be595a4203faad614858e471a69fa52a24faa65 |
+| rebased base ba0df29b (review 63) | sh-base.json | 876c12d30c742ff76d135683c06497bbe4ea5995921df325c32953a56fee491f |
+| rebased branch ec65b5e8 (review 63) | sh-new.json | 395889adcc24eff51629e298a22b522c0de0ebf816a83a2d0eb0b563974f222f |
+
+The rebased pair gives the same result: only wifi_connect_process differs in all four maps, and its
+first 20 case and retail digests equal the base's. The review 63 C1 layout check changes no case
+stream or observation: on the branch with it, `stream_hashes.py --retail wave30` writes a file
+byte-identical to review 63's rebased-branch file (sha256 395889ad…222f).
 
 ## 4. Mutant
 
