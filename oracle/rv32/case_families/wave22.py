@@ -1157,5 +1157,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield mk_prof(rsn_p=rsn_ie, pwd_p=pwd_empty, ic440=0x01000000, b124=3)  # enterprise, PSK AKM
         yield mk_prof(rsn_p=rsn_ie, rates_p=rates_ie, rates_b=b"\x01\x7b" + b"\x00" * 123,
                       nvs1047=0, b124=6)                                # rate count 0x7b, no H2E rate
+        # n80-refresh (2026-12-21): case 3 again, with OWE transition element bytes on which the
+        # retail scan_parse_owe_opclass_chan agrees with the wave22 stub (tools/hook_value_check.py):
+        # length 17, SSID length 4, so two bytes remain; it returns 1 and writes (0, 6) to the two
+        # zeroed stack bytes, as the stub does (return 1, *a2 = 6, *a1 left 0). Case 3 is labelled
+        # beyond-domain in domain_overrides.json because its element is all zero bytes. The element
+        # is received-frame content (any bytes in domain). Appended last so indices stay stable.
+        yield mk_prof(nvs1045=1, ic665=1, cap=0, owe_ie_p=owe_ie, owe_len=5, opcl_r=1,
+                      extra=((owe_ie, b"\xdd\x11\x50\x6f\x9a\x1c\x02\x11\x22\x33\x44\x55"
+                                      b"\x04MyAP\x00\x06"),))
         return
     return FALLTHROUGH

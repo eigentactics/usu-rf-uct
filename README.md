@@ -60,7 +60,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 945 | 277 | 1,140 | 80 | 0 | 0 | 0 | 6,736 / 6,969 |
+| libnet80211 | 1,222 | 945 | 277 | 1,141 | 79 | 0 | 0 | 0 | 6,739 / 6,969 |
 | libpp | 920 | 592 | 328 | 906 | 14 | 0 | 0 | 0 | 2,188 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 193 | 100 | 293 | 0 | 0 | 0 | 0 | 711 / 716 |

@@ -6973,9 +6973,13 @@
       "evidence": "evidence/gemini-trial-01-wave22-board/link-audit.json",
       "offset": 0,
       "strict_logs": true,
-      "branch_coverage": "120/125",
-      "evidence_strength": "partial",
-      "reach_receipt": "tools/reach-receipts/scan_profile_check.json"
+      "branch_coverage": "123/125",
+      "evidence_strength": "strong",
+      "reach_receipt": "tools/reach-receipts/scan_profile_check.json",
+      "infeasible_sites": [
+        "0x618",
+        "0x820"
+      ]
     },
     "scan_set_global_scan_times.constprop.0": {
       "member": "ieee80211_scan.o",
