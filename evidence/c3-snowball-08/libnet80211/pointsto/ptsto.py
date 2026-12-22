@@ -170,14 +170,19 @@ ROMINIT = {'on': False, 'ZERO': [], 'ADDR': {}, 'RO': {}}
 CTZ_NAMES = {'__ctzsi2', 'rom:__ctzsi2'}   # pt-ppbases --ctz-range
 ROMWORDS = set()    # pt-types: every word of the ROM's data segments (ROM tables of function addresses)   # pt-types: load_rom's DRAM address -> (name, offset) map, for ('A', address) bases
 
-def load_rom(elf, bound, ld_files):
+def load_rom(elf, bound, ld_files, luiflow=False):
     """eb lane (n80-pt-eb): the mask-ROM bodies retail runs. `bound`: the names the retail link binds to ROM
     (their archive copies are dropped). Functions: the bodies behind the bound names, closed under direct
     jal/j targets and under ROM function addresses formed in included code (lui+addi). Relocations are
     synthesised: jal/j targets by name (bound names keep their name, other ROM functions get 'rom:NAME',
     memcpy/memset & co. stay external names), lui+use pairs on absolute DRAM addresses by the name the ROM
-    linker scripts (or the ROM symbol table) give them, so ROM and archive code share one global model."""
+    linker scripts (or the ROM symbol table) give them, so ROM and archive code share one global model.
+    pt-rompp `luiflow` (--rom-lui-flow): a lui base is tracked by a must-constant dataflow over the body (a register
+    holds the value at an instruction only if every path there sets it the same way; calls keep the callee-saved
+    registers s0-s11/sp/gp/tp, as the psABI and the main loop's call rule do) instead of being dropped at every
+    branch target and call. Without it, the old per-label tracking."""
     syms, fstart, objs = {}, {}, []
+    ROMWORDLOC, JTLOC = [], set()   # pt-rompp --rom-lui-flow: (word, location) of ROM data words; switch-table word locations
     for l in sh(READELF, '-sW', elf).splitlines():
         q = l.split()
         if len(q) >= 8 and q[0].endswith(':') and q[0][:-1].isdigit() and q[7]:
@@ -233,7 +238,9 @@ def load_rom(elf, bound, ld_files):
     for i in range(shnum):
         _n, stype, sflags, saddr, soff, ssz = struct.unpack_from('<6I', raw, shoff + i * shentsize)
         if stype == 1 and ssz >= 4 and not (sflags & 4):
-            for w_ in struct.unpack_from('<%dI' % (ssz // 4), raw, soff): ROMWORDS.add(w_)
+            for j_, w_ in enumerate(struct.unpack_from('<%dI' % (ssz // 4), raw, soff)):
+                ROMWORDS.add(w_)
+                if luiflow: ROMWORDLOC.append((w_, saddr + 4 * j_))   # pt-rompp: value and location
     def romword(A):
         for va, off, fsz in segs:
             if va <= A and A + 4 <= va + fsz: return struct.unpack_from('<I', raw, off + A - va)[0]
@@ -260,10 +267,24 @@ def load_rom(elf, bound, ld_files):
         while len(out) < 1024:
             w = romword(A)
             if w is None or not (lo <= w < hi): break
-            out.add(w); A += 4
+            out.add(w); JTLOC.add(A); A += 4
         return out
     roaddr = {a_: n_ for n_, (a_, w_) in ROMINIT['RO'].items()} if ROMINIT['on'] else {}
     roots = [a for a, (n, sz) in fstart.items() if n in bound and 0x40001d80 <= a]
+    # pt-rompp --rom-lui-flow: instructions inside a body that something outside it may enter (a branch, j or jal of
+    # any other ROM code, or a word of the ROM ELF's data), where the flow assumes nothing
+    MIDIN = []
+    if luiflow:
+        for b_, (mn_, ops_) in dis.items():
+            if mn_ in CBR or mn_ in ('j', 'jal'):
+                t_, _ = jtarget(ops_)
+                if t_ is not None: MIDIN.append((t_, b_))
+        # a word of the body's own switch table (found by jtable, read while it points into the body) is the switch
+        # jr's edge, which the flow already has; every other data word pointing into a body is an outside entry
+        # (checked when the body's flow runs, after its own scan has read its tables)
+        MIDIN += [(w_, ('loc', l_)) for w_, l_ in ROMWORDLOC]
+    def midin(lo, hi):
+        return {t_ for t_, b_ in MIDIN if lo < t_ < hi and not (isinstance(b_, int) and lo <= b_ < hi) and not (isinstance(b_, tuple) and b_[1] in JTLOC)}
     todo, seen = list(roots), set()
     fns = []
     while todo:
@@ -276,9 +297,13 @@ def load_rom(elf, bound, ld_files):
             if mn in CBR or mn in ('j', 'jal'):
                 t, _ = jtarget(ops)
                 if t is not None: targets.add(t)
-        lui = {}; jts = set(); switch_jr = set(); luiany = {}; prev = []
-        for b, mn, ops in body(a):
+        def scan(IN):
+          # IN (luiflow): instruction -> the lui values every path into it carries; None: the old per-label tracking
+          f.ins = {}
+          lui = {}; jts = set(); switch_jr = set(); luiany = {}; prev = []
+          for b, mn, ops in body(a):
             o = ops_of(ops); rel = []
+            if IN is not None: lui = dict(IN.get(b) or {})
             # a switch dispatch: jr rX right after `lw rX,0(rY)` that follows `add rY,..` (table + index); any
             # other indirect jr (`lw t1,N(slot table)`) is an indirect tail call
             if mn == 'jr' and o and o[0] != 'ra':
@@ -299,7 +324,7 @@ def load_rom(elf, bound, ld_files):
                 A2 = (luiany[o[1]] + int(o[2])) & 0xffffffff
                 if 0x3ff00000 <= A2 < 0x3ff40000: jts |= jtable(A2, a, a + fstart[a][1])
             prev = (prev + [(mn, o)])[-12:]
-            if b in targets: lui = {}
+            if IN is None and b in targets: lui = {}
             if mn in ('jal', 'j'):
                 t, tn = jtarget(ops)
                 if t is not None and not (a <= t < a + fstart[a][1]):
@@ -339,10 +364,59 @@ def load_rom(elf, bound, ld_files):
                 lui.pop(o[0], None)
             if mn in ('jal', 'jalr'): lui = {}
             f.ins[b] = dict(a=b, mn=mn, ops=ops_of(ops), rel=rel)
+          return switch_jr, jts
+        switch_jr, jts = scan(None)
+        if luiflow:
+            nold = sum(len(i['rel']) for i in f.ins.values())
+            switch_jr, jts = scan(rom_lui_flow(body(a), a, a + fstart[a][1], switch_jr, jts, jtarget, midin(a, a + fstart[a][1])))
+            ROMLUI[0] += nold; ROMLUI[1] += sum(len(i['rel']) for i in f.ins.values())
         # switch dispatches and the targets of the tables found (empty: unknown, every instruction)
         f.jr_switch = switch_jr; f.jt = jts if switch_jr else set()
         fns.append(f)
     return fns
+
+ROMLUI = [0, 0]   # pt-rompp: synthesised ROM relocations without / with --rom-lui-flow (only counted with it)
+CALLEE_SAVED = {'sp', 'gp', 'tp'} | {'s%d' % i for i in range(12)} | {'fp'}
+def rom_lui_flow(insns, lo, hi, switch_jr, jts, jtarget, midin=()):
+    """pt-rompp --rom-lui-flow: must-constant lui values per instruction of one ROM body. The transfer is
+    load_rom's: `lui rd` sets rd; any other instruction whose first operand is a register it writes (not a store,
+    branch or j) kills it; a call (jal/jalr) kills every register except the callee-saved ones. Edges: fall-through,
+    branch targets and j targets inside the body, a switch jr's table targets (every instruction when no table was
+    found), no successor after ret or any other jr (a tail call). Extra edges only lose values, so the edge set is an
+    over-approximation. Unreached instructions get nothing; so do `midin` instructions (entered from outside the body)."""
+    order = [b for b, _, _ in insns]; at = {b: (mn, ops) for b, mn, ops in insns}
+    nxt = {order[i]: order[i + 1] for i in range(len(order) - 1)}
+    def succs(b):
+        mn, ops = at[b]; o = ops_of(ops); n = [nxt[b]] if b in nxt else []
+        if mn in CBR:
+            t, _ = jtarget(ops); return n + ([t] if t is not None and t in at else [])
+        if mn == 'j':
+            t, _ = jtarget(ops); return [t] if t is not None and t in at else []
+        if mn == 'ret' or (mn == 'jr' and o == ['ra']): return []
+        if mn == 'jr':
+            if b in switch_jr: return sorted(t for t in jts if t in at) if jts else list(order)
+            return []
+        if mn == 'jal':
+            t, _ = jtarget(ops); return n + ([t] if t is not None and t in at else [])
+        return n
+    def transfer(mn, ops, s):
+        s = dict(s); o = ops_of(ops)
+        if mn == 'lui' and len(o) == 2:
+            v = int(o[1], 16) << 12; s[o[0]] = v - (1 << 32) if v >= 1 << 31 else v
+        elif o and re.fullmatch(r'[a-z][a-z0-9]*', o[0]) and mn not in STORES and mn not in CBR and mn != 'j':
+            s.pop(o[0], None)
+        if mn in ('jal', 'jalr'): s = {r: v for r, v in s.items() if r in CALLEE_SAVED}
+        return s
+    IN = {b: {} for b in [lo] + sorted(midin) if b in at}
+    work = list(IN)
+    while work:
+        b = work.pop(); out = transfer(at[b][0], at[b][1], IN[b])
+        for t in succs(b):
+            if t not in IN: IN[t] = out; work.append(t)
+            else:
+                m = {r: v for r, v in IN[t].items() if out.get(r) == v}
+                if m != IN[t]: IN[t] = m; work.append(t)
+    return IN
 
 EXT_FLAGS = {'ptr', 'retain', 'cesc', 'write', 'wval', 'wdeep', 'note', 'narrow_store', 'xfer'}
 def load_ext_table(path):
@@ -387,6 +461,9 @@ def main():
     ap.add_argument('--static-obj', action='append', default=[], help='TYPE=MEMBER_SUFFIX:SYM:STRIDE: a static array of objects')
     ap.add_argument('--rom-elf', default=None, help='eb lane: analyse the mask-ROM bodies retail binds (with --rom-bound)')
     ap.add_argument('--rom-bound', default=None, help='file: names the retail link binds to ROM')
+    ap.add_argument('--rom-lui-flow', action='store_true', help='pt-rompp, with --rom-elf: track ROM lui bases by a must-constant '
+                    'dataflow over each body (kept across labels where every path agrees, and in callee-saved registers '
+                    'across calls) instead of dropping them at every branch target and call (see CHANGES.md)')
     ap.add_argument('--esc-keep-offsets', action='store_true', help='eb lane, assumption A-EXT: code outside the model copies pointers into --layout/--static-obj objects but does not offset them')
     ap.add_argument('--writes-out', default=None, help='eb lane: every recorded write and the escape set, as JSON')
     ap.add_argument('--channels', action='store_true', help='pt-channels: OS-adapter queue/timer/task/isr/event slots as channels, resolved indirect calls, leaky-only PARAM_IND (channels.py)')
@@ -485,6 +562,7 @@ def main():
         ap.error('--const-add needs --index')
     if A.count_loops and not A.index:
         ap.error('--count-loops needs --index')
+    if A.rom_lui_flow and not A.rom_elf: ap.error('--rom-lui-flow needs --rom-elf')
     if A.rom_init and not (A.rom_elf and A.zero_init):
         ap.error('--rom-init needs --rom-elf and --zero-init')
     ROMINIT['on'] = bool(A.rom_init)
@@ -569,7 +647,8 @@ def main():
         funcs += fl; glob_defs |= gd
         for f in fl: byname[(p, f.name)].append(f); byname[(None, f.name)].append(f) if f.bind in ('GLOBAL', 'WEAK') else None
     if A.rom_elf:
-        fl = load_rom(A.rom_elf, BOUND, A.rom_ld)
+        fl = load_rom(A.rom_elf, BOUND, A.rom_ld, luiflow=A.rom_lui_flow)
+        if A.rom_lui_flow: print('# rom-lui-flow: %d synthesised ROM relocations (per-label tracking: %d)' % (ROMLUI[1], ROMLUI[0]), file=sys.stderr)
         funcs += fl
         for f in fl: byname[('ROM', f.name)].append(f); byname[(None, f.name)].append(f)
         print('# ROM: %d functions (%d bound roots)' % (len(fl), len([f for f in fl if f.name in BOUND])), file=sys.stderr)
