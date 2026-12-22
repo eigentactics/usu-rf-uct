@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# python3 -B datawords.py 'encap|decap' <the 17 pinned archives> (pt-apply, 2026-12-22)
+WORD libnet80211.a ieee80211_crypto_sms4.o .data.sms4 0x10 sms4_encap 0 sms4_encap
+WORD libnet80211.a ieee80211_crypto_sms4.o .data.sms4 0x14 sms4_decap 0 sms4_decap
+WORD libnet80211.a ieee80211_crypto_ccmp.o .data.ccmp 0x10 ccmp_encap 0 ccmp_encap
+WORD libnet80211.a ieee80211_crypto_ccmp.o .data.ccmp 0x14 ccmp_decap 0 ccmp_decap
+WORD libnet80211.a ieee80211_crypto_tkip.o .data.tkip 0x10 tkip_encap 0 tkip_encap
+WORD libnet80211.a ieee80211_crypto_tkip.o .data.tkip 0x14 tkip_decap 0 tkip_decap
+WORD libnet80211.a ieee80211_crypto_wep.o .data.wep 0x10 wep_encap 0 wep_encap
+WORD libnet80211.a ieee80211_crypto_wep.o .data.wep 0x14 wep_decap 0 wep_decap
+WORD libnet80211.a ieee80211_crypto_gcmp.o .data.gcmp 0x10 gcmp_encap 0 gcmp_encap
+WORD libnet80211.a ieee80211_crypto_gcmp.o .data.gcmp 0x14 gcmp_decap 0 gcmp_decap
