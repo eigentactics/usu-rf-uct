@@ -194,3 +194,110 @@ BTSLOTS_NOP=sch_arb.o:.text.r_sch_arb_elt_cancel:40=j python3 -I btslots.py flas
 
 The per-revision event files (`RUN/`) are several MB each. They hold addresses and tags, not
 instructions, but they name held functions, so they stay on the build host.
+
+## Read-set / write-set census for the BT screen's stub callees (`btrw.py`, `coupling.json`; 2026-12-22)
+
+**Question.** COORDINATOR-NOTES "2026-12-22 rulings: BT domain screen" item 2 allows a ROM-table
+callee to be treated as uncoupled only when a census shows two things:
+- it reads no state the case otherwise determines (other stub results, globals the case sets,
+  argument memory);
+- it stores through no argument pointer.
+
+The callees are the 172 that the bt-audit-2 screen (i) meets with an exact result set. They come
+from `oracle/rv32/btdm_stub_returns.json` and `btdm_stub_callers.json` on `claude/bt-audit-2`
+(d2be43e4), which this lane reads but does not edit.
+
+**For the bt-audit agent.** `coupling.json` is the file to consume:
+- `pairs["<body> <callee>"]` gives `verdict` (`uncoupled` or `coupled`) and `reasons`.
+- `uncoupled_pairs` is the list to accept.
+- `callees[cb].callee_only_uncoupled` gives the verdict without a body's state.
+
+Callee keys are the stub names in `btdm_stub_returns.json`. Body names are its caller keys.
+
+**Result.** 253 pairs are listed; 5 more are held and counted only (held (private); see
+coordinator).
+- 17 pairs are `uncoupled`; the other 236 stay `coupled`.
+- 30 of the 167 callees are uncoupled on their own. 22 pairs with such a callee are coupled only
+  because the callee reads a global that the body's own code touches.
+
+Reasons for coupling (one pair can have several):
+
+| Reason | Pairs |
+|---|---:|
+| reads state the body's case sets | 157 |
+| reads argument memory | 149 |
+| opaque indirect call (mostly ROM `ets_printf`'s output callback on assert and log paths) | 148 |
+| reads memory the census cannot name (pointers from unknown memory) | 141 |
+| stores through an argument pointer | 83 |
+| unresolved call (an empty slot, a high-level-interrupt slot) | 66 |
+| OS-adapter call with a result or effect (malloc, free, queue, semaphore, rand, ...) | 48 |
+| callee or body not found (hook names the archive does not define) | 13 |
+| calls another callee the body stubs | 7 |
+
+Rev3 and rev101 decide the verdict. rev0 disagrees on 3 pairs, all dynamic-PTI callees
+(`r_lld_adv_dynamic_pti_process` with `mod_slot_396`/`404`, `r_lld_per_adv_dynamic_pti_process`
+with `mod_slot_408`). rev0 is not a default target.
+
+**Method.** The `btslots.py` engine runs with `RWMODE` on. Each load and store is classified by
+its base register's tags:
+- argument memory: derived from an entry argument, or a pointer loaded from argument memory;
+- a global: a DRAM constant or a relocation to a non-constant symbol. `*G` means memory reached
+  through a pointer loaded from G;
+- the value returned by call site `pc`: resolved later through the callee's return summary;
+- MMIO, by 4 KB page;
+- not state: constant data (ROM DROM/IROM, flash `.rodata`, indexed ROM tables), the stack, and
+  the funcs tables and their pointers;
+- unknown: anything else.
+
+Calls are recorded with every argument register's tags. The transitive closure (a fixpoint) maps
+each of the following through the call site's argument tags:
+- the callee's argument reads and writes;
+- reads through returned pointers;
+- tail-call returns.
+
+Calls resolve through the slot map and the C3 ROM linker scripts. A name bound to ROM runs that
+revision's ROM copy. Names `ble_cca.ld`/`ble_test.ld` bind to 0 are never called. Anything else
+runs the flash body.
+
+The OS-adapter slots use `struct osi_funcs_t` in `components/bt/controller/esp32c3/bt.c`:
+- these are taken as stateless: interrupt disable/restore (+20/+24), yields (+28/+32) and
+  `_assert` (+248);
+- every other OS-adapter slot couples.
+
+**The body's state.** This is the transitive read and write set of the body's archive copy, with
+its own stubbed calls cut: the state its case sets. A pair is `uncoupled` only if all of these hold
+in rev3 and in rev101:
+- the callee's transitive summary has no argument read and no argument store;
+- it has no unknown read, and no opaque, unresolved or stateful OS-adapter call;
+- it reads no global that the body's state contains;
+- it calls no other callee the body stubs.
+
+**Controls.**
+- **Synthetic** (`btrw.py selftest`, 11/11):
+  - a global read; a read through a loaded pointer (`*G`);
+  - argument reads and stores; reading through a callee's return;
+  - a callee that reads a global the body writes is coupled (ruling control 1);
+  - a status reader of its own state is uncoupled, including across a critical-section OS call
+    (ruling control 2);
+  - an argument read through a sub-callee is coupled;
+  - mutation: when the body stops writing the global, the pair turns uncoupled.
+- **Retail rev3** (`coupling.json` `controls`):
+  - (a) 22 pairs are coupled only by shared state, each naming the global (e.g.
+    `ble_txpwr_get`/`adv_itf_version_is_legacy` on `p_llm_env`);
+  - (b) mutation: for each of the 6 uncoupled pairs whose callee reads a global, making the body
+    write that global turns the pair coupled (6/6).
+
+**Limits.**
+- The pointer tags track one level of `*` (deeper loads keep the same identity), and argument
+  memory is not split by depth.
+- A global the body never names, but which a case could reach through memory the body only
+  reaches through an unknown pointer, is not counted as case state.
+- Log and assert paths count in full. A coordinator ruling that treats ROM `ets_printf` output
+  plumbing as state-free would uncouple more pairs; that is not applied.
+
+Reproduce (build host):
+
+    for r in 0 3 101; do nice python3 -I btrw.py scan-rom $ROMDIR/esp32c3_rev${r}_rom.elf RUN/rom-rw-rev$r.json; done
+    nice python3 -I btrw.py scan-flash RUN/flash-rw.json $IDF_PATH/components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a
+    BTSLOTS_HELD=<held list> python3 -B btrw.py verdict <bt-audit-2>/oracle/rv32/btdm_stub_returns.json \
+        <bt-audit-2>/oracle/rv32/btdm_stub_callers.json RUN coupling.json   # RUN also needs flash.json

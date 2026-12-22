@@ -72,7 +72,48 @@ NOWRITE = STORES | BR1 | BR2 | {"j", "jr", "ret", "fence", "fence.i", "ecall", "
 X = ("X",)
 TOOL = "objdump"
 ALLEDGES = os.environ.get("BTSLOTS_ALLEDGES") == "1"
-TRACK_ENTRY = False   # set by the 'livein' command: report reads of entry argument values   # control: every indirect jump to every instruction
+TRACK_ENTRY = False   # set by the 'livein' command: report reads of entry argument values
+RWMODE = False        # set by btrw.py: memory read/write classification (argument, global, unknown)
+DRAM = (0x3fc80000, 0x3fd00000)
+
+
+def rw_base(t, d, lorel_sym=None):
+    """Classify one base tag of a memory access for RWMODE -> (class, ident, result tag)."""
+    k = t[0]
+    if k in ("E", "ED", "EP"):
+        return "arg", t[1], ("EP", t[1])
+    if k == "G":
+        return "glob", t[1], ("GP", t[1])
+    if k == "GP":
+        return "glob", "*" + (hex(t[1]) if isinstance(t[1], int) else str(t[1])), ("GP", t[1])
+    if k == "F":
+        return ("const", t[1], None) if _is_const_sym(t[1]) else ("glob", t[1], ("GP", t[1]))
+    if k == "C":
+        a = (t[1] + (d or 0)) & 0xffffffff
+        if DRAM[0] <= a < DRAM[1]:
+            return "glob", a, ("GP", a)
+        if 0x60000000 <= a < 0x60100000:
+            return "mmio", a & ~0xfff, None
+        if 0x3ff00000 <= a < 0x40060000:
+            return "const", a, None
+        return "unknown", a, None
+    if k == "SP":
+        return "stack", None, None
+    if k == "K":
+        return "const", None, None
+    if k in ("A", "AK", "P", "PI", "S", "SI", "H"):
+        return "table", t[1] if len(t) > 1 else None, None
+    if k in ("LK", "CP"):
+        return "ignore", None, None
+    if k == "R" and len(t) > 1:
+        return "ret", hex(t[1]), ("RP", t[1])
+    if k == "RP":
+        return "ret", "*" + hex(t[1]), ("RP", t[1])
+    return "unknown", k, None
+
+
+def _is_const_sym(sym):
+    return sym.startswith((".rodata", ".srodata", ".LC")) or sym.endswith("_ro")   # control: every indirect jump to every instruction
 
 
 def tool(name):
@@ -395,9 +436,10 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                 mm = MEM.match(src)
                 tr = mm.group(2) if mm else src
                 tv = val(tr)
-                if ("CP",) in tv and link:
+                cps = [t for t in tv if t[0] == "CP"]
+                if cps and link:
                     for r in CALLER:
-                        st.may[r] = frozenset([("R",)]) if r in ("a0", "a1") else frozenset([X])
+                        st.may[r] = frozenset([_rtag(cps[0][1] if len(cps[0]) > 1 else pc)]) if r in ("a0", "a1") else frozenset([X])
                         st.nz.discard(r)
                         st.tok[r] = ("call", pc, r)
                     return st, None, None
@@ -413,6 +455,14 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                             emit("LWCALL", pc, k=t[1], load_pc=hex(t[2]), tail=not link)
                     if not slot and record and not any(t[0] in ("SI", "LK") for t in tv):
                         emit("OPAQUE-CALL", pc, tail=not link)
+                    is_switch = (not link and jt is not None and any(t in idx for t in jt))
+                    if RWMODE and record and not slot and not is_switch:
+                        cs = [t[1] for t in tv if t[0] == "C"]
+                        if cs and all(t[0] == "C" for t in tv):
+                            for c in cs:
+                                emit("JAL", pc, target=hex(c), tail=not link, args=argfacts())
+                        else:
+                            emit("RW-OPAQUE", pc, tail=not link, args=argfacts())
                     if not link:
                         # tail call through a register, or a switch jump: be conservative
                         if not slot:
@@ -434,11 +484,13 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                              callee=sorted(_tagstr(t) for t in tv if t[0] in ("S", "SI", "F", "C")) or ["opaque"])
                 if link:
                     for r in CALLER:
-                        st.may[r] = frozenset([("R",)]) if r in ("a0", "a1") else frozenset([X])
+                        st.may[r] = frozenset([_rtag(pc)]) if r in ("a0", "a1") else frozenset([X])
                         st.nz.discard(r)
                         st.tok[r] = ("call", pc, r)
                 return st, ([] if not fall else None), succ_extra
             if is_ret:
+                if RWMODE and record:
+                    emit("RET", pc, a0=sorted(_tagstr(t) for t in val("a0") if t[0] != "LK"))
                 for r in ("a0", "a1"):
                     if record and tags_of_tables(val(r)):
                         emit("ESC-RET", pc, reg=r, tags=sorted(_tagstr(t) for t in tags_of_tables(val(r))))
@@ -451,15 +503,19 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                         if tags_of_tables(val(r)):
                             emit("ESC-ARG", pc, reg=r, tags=sorted(_tagstr(t) for t in tags_of_tables(val(r))),
                                  callee=["jal:" + (hex(tgt) if tgt is not None else "?")])
+                if RWMODE and record and (link or tgt not in idx):
+                    emit("JAL", pc, target=hex(tgt) if tgt is not None else "?", tail=not link, args=argfacts())
                 if not link:
                     return st, ([tgt] if tgt in idx else []), None
                 for r in CALLER:
-                    st.may[r] = frozenset([("R",)]) if r in ("a0", "a1") else frozenset([X])
+                    st.may[r] = frozenset([_rtag(pc)]) if r in ("a0", "a1") else frozenset([X])
                     st.nz.discard(r)
                     st.tok[r] = ("call", pc, r)
                 return st, None, None
             if mn == "j":
                 tgt = imm("0x" + o[-1]) if o and re.fullmatch(r"[0-9a-f]+", o[-1]) else None
+                if RWMODE and record and tgt not in idx:
+                    emit("JAL", pc, target=hex(tgt) if tgt is not None else "?", tail=True, args=argfacts())
                 return st, ([tgt] if tgt in idx else []), None
         # ---- flash direct calls (auipc ra + jalr ra with R_RISCV_CALL on the auipc)
         callrel = [r for r in rels if r[0] in ("R_RISCV_CALL", "R_RISCV_CALL_PLT")]
@@ -471,7 +527,7 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                         emit("ESC-ARG", pc, reg=r, tags=sorted(_tagstr(t) for t in tags_of_tables(val(r))),
                              callee=["F:" + callrel[0][1]])
             # the paired jalr ra makes the call; mark ra so it is not taken for an indirect call
-            st.may["ra"] = frozenset([("CP",)])
+            st.may["ra"] = frozenset([("CP", pc)])
             return st, None, None
         # ---- branches (must facts)
         if mn in BR1 or mn in BR2:
@@ -561,6 +617,10 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                             out.add(("SP",))
                         elif t[0] == "A":
                             out.add(("AK", t[1], k) if k else t)
+                        elif RWMODE and t[0] in ("E", "ED"):
+                            out.add(("ED", t[1]))
+                        elif RWMODE and t[0] in ("EP", "G", "GP", "F", "R", "RP"):
+                            out.add(t)
                         else:
                             out.add(X)
                     if lo12 and mode == "rom" and k in LO12 and dst != "sp":
@@ -585,6 +645,16 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                         out.add(("PI", t[1]))
             if all(x[0] == "C" for x in va) and all(x[0] == "C" for x in vb) and len(va) * len(vb) <= CAP:
                 out |= {("C", (x[1] + y[1]) & 0xffffffff) for x in va for y in vb}
+            elif RWMODE:
+                for t in va | vb:
+                    if t[0] in ("E", "ED"):
+                        out.add(("ED", t[1]))
+                    elif t[0] in ("EP", "G", "GP", "F", "R", "RP"):
+                        out.add(t)
+                    elif t[0] == "C" and DRAM[0] <= t[1] < DRAM[1]:
+                        out.add(("G", t[1]))
+                    elif t[0] == "C" and 0x3ff00000 <= t[1] < 0x40060000:
+                        out.add(("K",))          # indexed constant data (ROM DROM/IROM)
             if not out:
                 out = {X}
             new = out
@@ -656,6 +726,9 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                 if mn == "lw" and d is not None:
                     out.add(("LK", d, pc))
                 out.add(("L",))
+                if RWMODE:
+                    out.discard(("L",))
+                    out |= _rw_access(emit if record else None, pc, "R", bv, d, lorel)
             new = out
         elif mn in STORES and len(o) == 2:
             m = MEM.match(o[1])
@@ -700,6 +773,8 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                     emit("PTR-WRITE", pc, table=TNAME[lorel[0][1]], value=sorted(_tagstr(x) for x in sv))
                 if record and tags_of_tables(sv) and base != "sp":
                     emit("ESC-STORE", pc, tags=sorted(_tagstr(t) for t in tags_of_tables(sv)))
+                if RWMODE and base != "sp":
+                    _rw_access(emit if record else None, pc, "W", bv, d, lorel)
             return st, None, None
         if new == "done":
             return st, None, None
@@ -801,6 +876,35 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
             e["base"] = sorted(_tagstr(t) for t in bv if t[0] != "LK")[:12]
             e["base_reloc"] = [r[1] for r in rels if r[0].startswith("R_RISCV_LO12")]
     return stats
+
+
+def _rtag(pc):
+    return ("R", pc) if RWMODE else ("R",)
+
+
+def _rw_access(emit, pc, op, bv, d, lorel):
+    """RWMODE: record one memory access (op R/W) per base class; return result tags for loads."""
+    res = set()
+    seen = set()
+    if lorel and lorel[0][1] not in TNAME:
+        sym = lorel[0][1]
+        cls = "const" if _is_const_sym(sym) else "glob"
+        seen.add((cls, sym))
+        if cls == "glob":
+            res.add(("GP", sym))
+    else:
+        for t in bv:
+            cls, ident, rt = rw_base(t, d)
+            seen.add((cls, ident))
+            if rt:
+                res.add(rt)
+    if emit:
+        for cls, ident in sorted(seen, key=str):
+            if cls not in ("stack", "table", "const", "ignore"):
+                emit("RW", pc, op=op, cls=cls, ident=hex(ident) if isinstance(ident, int) else ident)
+    if any(c in ("unknown", "stack", "const", "mmio") for c, _ in seen) or (not res and not any(c == "table" for c, _ in seen)):
+        res.add(("L",))
+    return res
 
 
 def _tagstr(t):
@@ -1126,6 +1230,7 @@ def _flash_faddr(s):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # siblings under python3 -I
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     c = sys.argv[1]
