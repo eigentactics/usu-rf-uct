@@ -378,6 +378,32 @@ Escapes happen only at reads, so this changes values only in dead registers.
 Mutants: `a1-bind-always`, `a1-no-pass`, `a1-site-always-dead`, `a1-tail-dead`, `a1-entry-unforced`,
 `a1-taken-unforced` (the taken set and the indirect hook) and `a1-tail-a1-not-propagated`.
 
+**Review 86 (2026-12-22).**
+
+`--su-quiet-frame` and `--su-copy-bounds` are approved, with the reviewer's two extra controls. `--a1-live` was
+returned with CHANGES. All of the following is applied (its own commit):
+
+- **The fixpoint re-scan.** `_run` records every function whose call-site liveness changed (`la_dirty`), and
+  `_a1_fix` re-checks their call sites too, not only the newly grown functions'. Before, an indirect site that ptsto
+  resolved later grew a callee's USE/PASS, and with it the liveness at an earlier call in the caller. That reader
+  was missed.
+  - `c_r86.S` CASE 1 is that cascade: g_obj escaped without the option but not with it.
+  - The reviewer's verifier found no instance in C3 pass 1, so the figures are unchanged.
+- **`note_indirect` ordering.** It reads the version before growing A1, so an A1-only change is reported to ptsto.
+- **Seeded indirect sites.** The targets of seeded indirect-call resolutions (`--stack-ires`) are forced at
+  initialisation, as indirect callees; seeds never pass through `note_indirect`.
+- **A-PROTO at TOP sites.** An entry declared void/scalar is not forced. Under `--fnptr` an unresolved (TOP) indirect
+  call may reach such an entry, and an *analysed* caller that reads a1 after that call then relies on A-PROTO for
+  an inside caller too: its call type must match the entry's declared type, which returns nothing in a1. This
+  extends the A-PROTO use stated above (outside callers) to inside indirect callers.
+- **New controls** (`c_r86.S`):
+  - CASE 1, the indirect cascade: g_obj escapes;
+  - CASE 2, the non-tail chain `c1 → mid2 → pass1`, with the reader in c1: escapes;
+  - CASE 3, a va_list address stored at an *unknown* own-frame offset, then reloaded: escapes;
+  - CASE 4, a second function whose strcpy jr is at the same offset as pm's: the bound must not apply, so it
+    escapes.
+- **New mutants:** `r86-a1-fix-no-rerun`, `r86-qf-unknown-offset` and `r86-cb-addr-only`.
+
 ### The cnx_auth_done blockers
 
 The earlier reading of `+0x10a` (above: "the per-site a1 liveness check") was wrong.
@@ -437,7 +463,8 @@ scope:
 
 Mutants: `qf-any-slot-quiet`, `qf-any-store` and `cb-any-site`.
 
-`controls-retm.sh` totals, with review 83's re-check controls: 92 checks and 37 mutants, all caught.
+`controls-retm.sh` totals: 92 checks and 37 mutants at 59a12a0f; with review 86's controls, 97 checks and 40
+mutants, all caught.
 `controls-stack.sh` passes unchanged (the new options are off by default).
 
 **C3 pass 1** (step-16 evidence configuration with read-bytes, `--null-edges`, `--null-index`, `--const-add`,

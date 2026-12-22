@@ -158,7 +158,7 @@ class Summaries:
         s.sets = (set(copy), set(zero), set(charw), set(noesc))
         s.SUM = {id(f): [Use() for _ in ARGS] for f in funcs}
         s.USE = {id(f): frozenset() for f in funcs}; s.PASS = {id(f): frozenset() for f in funcs}
-        s.LA = {}; s.IRES = dict(seeds or {}); s.version = 0; s.runs = 0
+        s.LA = {}; s.IRES = dict(seeds or {}); s.version = 0; s.runs = 0; s.la_dirty = set()
         s.byid = {id(f): f for f in funcs}
         s.callers, s.callees = {}, {}
         for f in funcs:
@@ -177,6 +177,12 @@ class Summaries:
                 nx = next((h for h in it if id(h) not in s.order and id(h) in s.callees), None)
                 if nx is None: stack.pop(); s.order[id(g)] = next(post); continue
                 s.order[id(nx)] = None; stack.append((nx, iter(sorted(s.callees[id(nx)], key=lambda h: (h.mem, h.name)))))
+        if s.A1 is not None:
+            # review 86: targets of seeded indirect-call resolutions (--stack-ires) are indirect callees too; seeds never
+            # pass through note_indirect, so force them here
+            for r_ in s.IRES.values():
+                if isinstance(r_, tuple) and r_[0] == 'fns':
+                    for g in r_[1]: s.A1[id(g)] = True
         s._run(list(funcs))
         if s.A1 is not None:
             s.SITES = {id(f): _call_sites(f, s) for f in funcs}
@@ -195,20 +201,20 @@ class Summaries:
         """the caller reached the indirect call at f+a and resolved it to r; True when a summary changed"""
         k = (id(f), a); old = s.IRES.get(k); new = ires_join(old, r)
         if new == old: return False
-        s.IRES[k] = new
+        s.IRES[k] = new; v0 = s.version
         if isinstance(new, tuple) and new[0] == 'fns':
             for g in new[1]:
                 if id(g) in s.order: s.callers.setdefault(id(g), set()).add(f); s.callees[id(f)].add(g)
                 # pt-getie --a1-live: an indirect callee's return may be read by any caller (not tracked per site)
                 if s.A1 is not None and not s.A1.get(id(g), True): s.A1[id(g)] = True; s.version += 1; s._run([g]); s._a1_fix([g])
-        v0 = s.version; s._run([f])
+        s._run([f])
         if s.A1 is not None: s._a1_fix([f])
         return s.version != v0
 
     def _a1_fix(s, todo):
         """pt-getie --a1-live: grow A1 to its least fixpoint from the call sites of the functions in todo (whose liveness
         changed), rerunning the liveness of every function whose A1 becomes True"""
-        work = list(todo)
+        work = list({id(x): x for x in list(todo) + [s.byid[i] for i in s.la_dirty]}.values()); s.la_dirty.clear()
         while work:
             grow = set()
             for c in work:
@@ -220,6 +226,7 @@ class Summaries:
             s.version += 1
             work = [s.byid[gid] for gid in grow]
             s._run(work)
+            work = list({id(x): x for x in work + [s.byid[i] for i in s.la_dirty]}.values()); s.la_dirty.clear()
 
     def _run(s, todo):
         work = [(s.order[id(f)], id(f)) for f in todo]; heapq.heapify(work); queued = {id(f) for f in todo}
@@ -231,7 +238,7 @@ class Summaries:
             if s.LA.get(id(f)) is not None:
                 la = {a: (x[0] or y[0], x[1] or y[1]) for a in la for x, y in [(la[a], s.LA[id(f)].get(a, (False, False)))]}
             ch_la = la != s.LA.get(id(f)); s.LA[id(f)] = la
-            if ch_la: s.version += 1
+            if ch_la: s.version += 1; s.la_dirty.add(id(f))
             new = _analyse(f, s)
             if DEBUG and (time.time() - t0 > 1 or s.runs % 2000 == 0):
                 print('STACKUSE run %d queue %d %s %d insns %.1fs' % (s.runs, len(work), f.name, len(f.ins), time.time() - t0), file=sys.stderr, flush=True)

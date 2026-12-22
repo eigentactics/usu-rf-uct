@@ -19,6 +19,8 @@ for c in 1 2 3 4 5; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CAS
 printf 'cad\tcontrol\tscalar\n' > "$D/refs_qf.txt"
 echo '{"336": ["_log_writev", 4, false], "400": ["_queue_send", 3, false]}' > "$D/osi_qf.json"
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/b$c.o" c_r83b.S || exit 1; done
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/x$c.o" c_r86.S || exit 1; done
+printf 'c\tcontrol\tscalar\ninit\tcontrol\tvoid\nc1\tcontrol\tscalar\ncad\tcontrol\tscalar\n' > "$D/refs86.txt"
 printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
 printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_n.txt"
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
@@ -155,6 +157,15 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     has   'r83b G negative'     "$(bq --const-add "$D/b1.o")" g_obj:store-through-untracked
     has   'r83b T past alloc'   "$(bq --const-add "$D/b2.o")" g_obj:store-through-untracked
     lacks 'r83b T in alloc'     "$(bq --const-add "$D/b3.o")" g_obj:
+    # review 86 (c_r86.S)
+    x86() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi_qf.json" --fnptr --exact-ret --stack-summaries \
+              --ext-table ../ext/ext_table.json --entry-refs "$D/refs86.txt" "$@" 2>&1 |
+            awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF} /^COPYBOUND/{print "cb:" $2 ":" $4}' | sort -u | xargs; }
+    has   'r86 a1 indirect cascade base' "$(x86 "$D/x1.o")" g_obj:extern-untabled:ext_sink
+    has   'r86 a1 indirect cascade'      "$(x86 --a1-live "$D/x1.o")" g_obj:extern-untabled:ext_sink
+    has   'r86 a1 chain'          "$(x86 --a1-live "$D/x2.o")" g_obj:extern-untabled:ext_sink
+    has   'r86 qf unknown-offset' "$(x86 --su-quiet-frame "$D/x3.o")" g_obj:spill-to-escaped-stack
+    has   'r86 cb other fn'       "$(x86 --range-copies --copy-bounds qf_ctl.json --su-copy-bounds "$D/x4.o")" g_obj:spill-to-escaped-stack
     # the schema refuses a read-bytes entry without a bound
     echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
     if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
@@ -223,4 +234,7 @@ mutant cb-any-site          - stackuse.py "s.replace('if ln is None and at is no
 mutant r83b-G-neg-ok        "s.replace('(z[0] == \\'G\\' and z[1] in GSIZE and 0 <= z[2] <= GSIZE[z[1]])', '(z[0] == \\'G\\' and z[1] in GSIZE and z[2] <= GSIZE[z[1]])')" || fail=1
 mutant r83b-T-no-upper      "s.replace('TSIZE.get(z[1]) is not None and 0 <= z[2] <= TSIZE[z[1]]', '0 <= z[2]')" || fail=1
 mutant r83b-G-no-upper      "s.replace('0 <= z[2] <= GSIZE[z[1]])', '0 <= z[2])')" || fail=1
+mutant r86-a1-fix-no-rerun   - stackuse.py "s.replace('            work = [s.byid[gid] for gid in grow]\n            s._run(work)', '            work = [s.byid[gid] for gid in grow]')" || fail=1
+mutant r86-qf-unknown-offset - stackuse.py "s.replace(\"and mn == 'sw' and sps and not others and all(x[1] is not None for x in sps))\", \"and mn == 'sw' and sps and not others)\")" || fail=1
+mutant r86-cb-addr-only     - stackuse.py "s.replace('if ln is None and at is not None and at in ctx.copy_bounds: ln = ctx.copy_bounds[at]', 'if ln is None and at is not None and any(k_[1] == at[1] for k_ in ctx.copy_bounds): ln = next(v_ for k_, v_ in ctx.copy_bounds.items() if k_[1] == at[1])')" || fail=1
 exit $fail

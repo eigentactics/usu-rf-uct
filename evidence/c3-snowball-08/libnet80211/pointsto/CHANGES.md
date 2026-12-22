@@ -216,7 +216,8 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
       `ieee80211_phy_mode_show+0x3a`, 6.
 
   Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`, `c_r83.S`, `c_r83b.S`, `c_a1.S`,
-  `c_qf.S`), 92 checks and 37 mutants.
+  `c_qf.S`, `c_r86.S`), 97 checks and 40 mutants. Review 86: the `--a1-live` re-scan of functions whose liveness
+  changed (`la_dirty`), the `note_indirect` version order, and seeded `--stack-ires` targets forced.
   `stack/controls-stack.sh` passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 
