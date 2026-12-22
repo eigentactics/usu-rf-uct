@@ -511,3 +511,25 @@ the bytes those stores may leave there, and a call through anything loaded from 
 bound. The zero stores at E320..756/4 (cnx_node_alloc, cnx_node_remove, esp_wifi_set_ap_key_internal) only write 0
 and are harmless here.
 
+### Follow-up 4: what blocks cnx_auth_done+0x4fc (correction), and the set_tim lemma
+
+**Correction to Follow-up 3.** The X in the `g_ic+436` holder load is **not** from `ieee80211_set_tim`'s byte
+stores. ptsto writes the global word map (`setGM`) only for `sw`; sub-word stores into a global are recorded as
+candidate writers (`GWRITE`) but never reach a loaded word. The holder load adds X | ESC because the pseudo-table
+`@cb:wpa_funcs` itself has escaped.
+
+- The escape happens at `wifi_station_start+0x4c` (`G-ESC @cb:wpa_funcs ... indirect-unresolved`). That is a call
+  through wpa_funcs slot 0, `wpa_sta_init` = `wpa_attach(void)` (esp_wpa_main.c:136, :537), which no cb-tables
+  entry declares.
+- The unresolved call escapes all argument registers. One of them, a4, holds the table pointer.
+- With slot 0 declared as well (nargs 0, measured with a local table copy), the table does not escape in pass 1:
+  - the counts are unchanged at 205 / 203 / 207;
+  - the next vap/node first escape is `cnx_auth_done+0x520` (`stack-read:wifi_event_post`).
+- libnet80211 loads about 23 distinct wpa_funcs slots. Each undeclared one that is reached escapes the table in
+  the same way. The slot data belongs to the cb-tables owner (pt-maclist); slots 0 and 12 have been proposed there.
+
+**The set_tim index.** The lemma is [../settim/LEMMA-settim-aid.md](../settim/LEMMA-settim-aid.md), with the
+mechanical check [../settim/settim_check.py](../settim/settim_check.py) (`--controls`). It bounds the TIM-bitmap
+index to 0..1 (`g_ic+431..432`), which closes review 71's "TIM bitmap from +431" row. It does not change the
+points-to figures.
+
