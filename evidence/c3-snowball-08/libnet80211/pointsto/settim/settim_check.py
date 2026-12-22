@@ -7,19 +7,21 @@ libnet80211.a with objdump and compared with the reviewed site lists in settim_s
     python3 -B settim_check.py [--controls] [--list] [--write-expected] [path/to/libnet80211.a]
         (default archive: $IDF_PATH/components/esp_wifi/lib/esp32c3/libnet80211.a)
 
-C1  AID-halfword writers: every store (sb/sh/sw) whose bytes overlap offsets 38..39 of a non-sp base register,
-    directly (`sw x,36(b)`, `sh x,38(b)`, `sb x,39(b)`, ...) or through a register set by `addi r,b,K` earlier in the
-    function (K + displacement), equals the reviewed list (the two AID writers, the zero stores, and the non-node
-    bases classified in review 89).
+C1  AID-halfword writers: every store (sb/sh/sw) whose bytes may overlap offsets 38..39 of a non-sp base register,
+    directly (`sw x,36(b)`, `sh x,38(b)`, `sb x,39(b)`, ...) or through an addi-derived base: the reaching `addi`'s
+    constant when it reaches with no join point or call in between, otherwise every addi constant that defines the
+    base register in the function, and 0. The set is pinned.
 C2  ieee80211_set_tim is called (R_RISCV_CALL) from exactly 6 sites in 6 functions (count and a hash of the sorted
     caller names, so no name is printed); no other relocation names it.
-C3  node-flag writers that may set bit 4: every non-sp store (sb/sh/sw) to offset 12 (directly or through addi
-    tracking as in C1), classified by the stored register's last definition in the function (li/ori/or with a
-    constant, andi/and, load, other). Sites whose value may have bit 4 set (a constant with bit 4, or any value not a
-    bit-4-free constant or a mask) must equal the reviewed list; the only one on a node is ieee80211_node_pwrsave's.
+C3  node-flag writers that may set bit 4: every non-sp store (sb/sh/sw) to offset 12 (directly or through an addi
+    base as in C1). A value is bit-4-free only through a single reaching definition (no join point and no call between
+    it and the store) that is a bit-4-free constant, a mask without bit 4, ori/or with bit-4-free constants over such a
+    value, or a reload of the flag word through the same base register (review 92: join- and call-aware). Every other
+    site may set bit 4; the set is pinned. ieee80211_node_pwrsave's two stores must be in it.
 C4  wifi_softap_max_support_num's clamp shape: its result is at most 15.
 
---controls appends review 89's mutation objects (ctl/m_*.S) to a copy of the archive; each must be detected.
+--controls appends each mutation object in ctl/ (review 89's m_caught/m_addr, review 92's single patterns s1-s5 and
+o1/o2/o3/o5) to its own copy of the archive; each must be detected.
 --list prints the current C1 and C3 site lists (untracked output, for a reviewer).
 --write-expected rewrites settim_sites.json (counts and set hashes) from the archive (review the --list output first).
 """
@@ -37,74 +39,119 @@ def tool(name):
     return 'riscv32-esp-elf-' + name
 
 
+def parse(txt, o):
+    """per function: [(address, mnemonic, operands)], plus set_tim relocations"""
+    funcs, refs, fn = {}, [], None
+    for l in txt.split('\n'):
+        m = re.match(r'^([0-9a-f]+) <([^>]+)>:$', l)
+        if m and not m[2].startswith('.L'): fn = m[2]; funcs[fn] = (int(m[1], 16), []); continue
+        m = re.match(r'^\s+([0-9a-f]+):\s+(R_RISCV_\w+)\s+(\S+)', l)
+        if m:
+            if m[3] == 'ieee80211_set_tim': refs.append((m[2], o, fn))
+            continue
+        m = re.match(r'^\s+([0-9a-f]+):\s+(\S+)\s*(.*)$', l)
+        if m and fn is not None:
+            funcs[fn][1].append((int(m[1], 16), m[2], [x.strip() for x in m[3].split('#')[0].split(',')]))
+    return funcs, refs
+
+
+def is_call(mn, ops): return mn == 'jal' and not (ops and ops[0] == 'zero') or mn == 'jalr' and not (ops and ops[0] in ('zero', ''))
+
+
+def targets(ins):
+    """branch and jump targets inside the function (join points)"""
+    t = set()
+    for a, mn, ops in ins:
+        if (mn.startswith('b') or mn in ('j', 'c.j')) and ops:
+            m = re.match(r'([0-9a-f]+)\b', ops[-1])
+            if m: t.add(int(m[1], 16))
+    return t
+
+
+def writes(mn, ops, r): return bool(ops) and ops[0] == r and mn not in STORES and not mn.startswith('b') and mn not in ('j', 'jr', 'ret')
+
+
+def clean_between(ins, i, j, tg):
+    """no join point and no call strictly after instruction i up to and including instruction j"""
+    return not any(ins[k][0] in tg or is_call(ins[k][1], ins[k][2]) for k in range(i + 1, j + 1))
+
+
+def lastdef(ins, j, r):
+    for i in range(j - 1, -1, -1):
+        if writes(ins[i][1], ins[i][2], r) or (is_call(ins[i][1], ins[i][2]) and r.startswith(('a', 't'))): return i
+    return None
+
+
+def constval(ins, j, r, tg, depth=0):
+    i = lastdef(ins, j, r)
+    if i is None or not clean_between(ins, i, j, tg) or depth > 3: return None
+    a, mn, ops = ins[i]
+    if mn == 'li' and len(ops) == 2: return int(ops[1], 0)
+    if mn == 'lui' and len(ops) == 2 and re.fullmatch(r'0x[0-9a-f]+|\d+', ops[1]): return int(ops[1], 0) << 12
+    if mn == 'addi' and len(ops) == 3 and re.fullmatch(r'-?\d+', ops[2]):
+        b = constval(ins, i, ops[1], tg, depth + 1)
+        return None if b is None else b + int(ops[2])
+    return None
+
+
+def maybit4(ins, j, r, base, tg, depth=0):
+    """may r have bit 4 (0x10) set at instruction j? Only a single reaching definition (no join point, no call in
+    between) that is a bit-4-free constant, a mask without bit 4, ori/or with bit-4-free constants over such a value,
+    or a reload of the flag word from the same base register counts as bit-4-free"""
+    i = lastdef(ins, j, r)
+    if i is None or not clean_between(ins, i, j, tg) or depth > 4: return True
+    a, mn, ops = ins[i]
+    if is_call(mn, ops): return True
+    if mn == 'li' and len(ops) == 2: return bool(int(ops[1], 0) & 16)
+    if mn == 'andi' and len(ops) == 3: return bool(int(ops[2], 0) & 16) and maybit4(ins, i, ops[1], base, tg, depth + 1)
+    if mn == 'ori' and len(ops) == 3: return bool(int(ops[2], 0) & 16) or maybit4(ins, i, ops[1], base, tg, depth + 1)
+    if mn == 'or' and len(ops) == 3:
+        for x, y in ((ops[1], ops[2]), (ops[2], ops[1])):
+            k = constval(ins, i, y, tg)
+            if k is not None and not (k & 16): return maybit4(ins, i, x, base, tg, depth + 1)
+        return True
+    if mn in ('lw', 'lh', 'lhu', 'lb', 'lbu') and len(ops) == 2:
+        mm = re.fullmatch(r'12\((\w+)\)', ops[1])
+        # a reload of the flag word through the same base register, not redefined before the store
+        if mm and mm[1] == base and not any(writes(ins[k][1], ins[k][2], base) for k in range(i + 1, j)): return False
+    return True
+
+
 def census(ar):
     d = tempfile.mkdtemp()
     subprocess.check_call(['ar', 'x', os.path.abspath(ar)], cwd=d)
     c1, c3, callers, refs, maxsup = set(), set(), [], [], []
     for o in sorted(os.listdir(d)):
         txt = subprocess.run([tool('objdump'), '-dr', '--no-show-raw-insn', os.path.join(d, o)], capture_output=True, text=True).stdout
-        fn, fstart, hist, addk = None, 0, [], {}
-        for l in txt.split('\n'):
-            m = re.match(r'^([0-9a-f]+) <([^>]+)>:$', l)
-            if m and not m[2].startswith('.L'): fn, fstart, hist, addk = m[2], int(m[1], 16), [], {}; continue
-            m = re.match(r'^\s+([0-9a-f]+):\s+(R_RISCV_\w+)\s+(\S+)', l)
-            if m:
-                if m[3] == 'ieee80211_set_tim': (callers if m[2] == 'R_RISCV_CALL' else refs).append((o, fn))
-                continue
-            m = re.match(r'^\s+([0-9a-f]+):\s+(\S+)\s*(.*)$', l)
-            if not m or fn is None: continue
-            a, mn, ops = int(m[1], 16) - fstart, m[2], [x.strip() for x in m[3].split('#')[0].split(',')]
-            key = '%s:%s+0x%x' % (o, fn, a)
-            if mn in STORES and len(ops) == 2:
+        funcs, rl = parse(txt, o)
+        for t, o_, fn in rl: (callers if t == 'R_RISCV_CALL' else refs).append((o_, fn))
+        for fn, (fstart, ins) in funcs.items():
+            tg = targets(ins)
+            addis = {}
+            for a, mn, ops in ins:
+                if mn == 'addi' and len(ops) == 3 and re.fullmatch(r'-?\d+', ops[2]) and ops[1] != 'sp': addis.setdefault(ops[0], set()).add(int(ops[2]))
+            for j, (a, mn, ops) in enumerate(ins):
+                if fn == 'wifi_softap_max_support_num': maxsup.append((mn, ops))
+                if mn not in STORES or len(ops) != 2: continue
                 mm = re.fullmatch(r'(-?\d+)\((\w+)\)', ops[1])
-                if mm and mm[2] != 'sp':
-                    off = int(mm[1]) + addk.get(mm[2], 0)
-                    if off < 40 and off + STORES[mn] > 38: c1.add(key)
-                    if off <= 12 < off + STORES[mn] or (mn == 'sw' and off == 12):
-                        if ops[0] != 'zero' and maybit4(hist, ops[0]): c3.add(key)
-            if mn == 'addi' and len(ops) == 3 and re.fullmatch(r'-?\d+', ops[2]) and ops[1] != 'sp': addk[ops[0]] = addk.get(ops[1], 0) + int(ops[2])
-            elif ops and re.fullmatch(r'[a-z][a-z0-9]*', ops[0] or '') and mn not in STORES and not mn.startswith('b') and mn not in ('j', 'jr', 'ret'):
-                addk.pop(ops[0], None)
-                if mn in ('jal', 'jalr', 'call'):
-                    for r in list(addk):
-                        if not r.startswith('s'): addk.pop(r, None)
-            hist.append((mn, ops)); hist = hist[-64:]
-            if fn == 'wifi_softap_max_support_num': maxsup.append((mn, ops))
+                if not mm or mm[2] == 'sp': continue
+                disp, b = int(mm[1]), mm[2]
+                # possible offsets from the base: the reaching addi's constant when it reaches cleanly; otherwise every
+                # addi constant that defines b in the function, and 0 (b itself may be the base)
+                i = lastdef(ins, j, b)
+                if i is not None and ins[i][1] == 'addi' and len(ins[i][2]) == 3 and re.fullmatch(r'-?\d+', ins[i][2][2]) \
+                        and ins[i][2][1] != 'sp' and clean_between(ins, i, j, tg):
+                    offs = {int(ins[i][2][2])}
+                elif i is not None and clean_between(ins, i, j, tg):
+                    offs = {0}
+                else:
+                    offs = {0} | addis.get(b, set())
+                key = '%s:%s+0x%x' % (o, fn, a - fstart)
+                w = STORES[mn]
+                if any(k + disp < 40 and k + disp + w > 38 for k in offs): c1.add(key)
+                if any(k + disp <= 12 < k + disp + w for k in offs) and ops[0] != 'zero' and maybit4(ins, j, ops[0], b, tg): c3.add(key)
     shutil.rmtree(d)
     return c1, c3, callers, refs, maxsup
-
-
-def constval(hist, r, depth=0):
-    """the constant r holds at the end of hist, from li / lui+addi, or None"""
-    for mn, ops in reversed(hist):
-        if not ops or ops[0] != r or mn in STORES or mn.startswith('b'): continue
-        if mn == 'li' and len(ops) == 2: return int(ops[1], 0)
-        if mn == 'lui' and len(ops) == 2 and re.fullmatch(r'0x[0-9a-f]+|\d+', ops[1]): return int(ops[1], 0) << 12
-        if mn == 'addi' and len(ops) == 3 and ops[1] == r and depth < 2:
-            i = hist.index((mn, ops)) if (mn, ops) in hist else None
-            b = constval(hist[:i] if i is not None else [], r, depth + 1)
-            return None if b is None else b + int(ops[2], 0)
-        return None
-    return None
-
-
-def maybit4(hist, r):
-    """may the value in r (at a store) have bit 4 (0x10) set? False only for bit-4-free constants and masks"""
-    for i in range(len(hist) - 1, -1, -1):
-        mn, ops = hist[i]
-        if not ops or ops[0] != r or mn in STORES or mn.startswith('b'): continue
-        if mn == 'li': return bool(int(ops[1], 0) & 16)
-        if mn in ('andi',) and len(ops) == 3 and not (int(ops[2], 0) & 16): return False
-        if mn == 'ori' and len(ops) == 3:
-            return bool(int(ops[2], 0) & 16) or maybit4(hist[:i], ops[1])
-        if mn == 'or' and len(ops) == 3:
-            k = constval(hist[:i], ops[2]); k2 = constval(hist[:i], ops[1])
-            if k is not None and not (k & 16): return maybit4(hist[:i], ops[1])
-            if k2 is not None and not (k2 & 16): return maybit4(hist[:i], ops[2])
-            return True
-        if mn in ('lw', 'lh', 'lhu', 'lb', 'lbu') and len(ops) == 2 and re.fullmatch(r'12\((\w+)\)', ops[1]): return False   # a copy of the flag word itself
-        return True
-    return True
 
 
 def sethash(keys):
@@ -153,13 +200,15 @@ def main():
     exp = json.load(open(sp))
     fail = compare(cen, exp)
     if '--controls' in sys.argv:
-        for m in ('missed', 'caught', 'addr'):
-            d = tempfile.mkdtemp(); lib = os.path.join(d, 'lib.a'); obj = os.path.join(d, 'r89_%s.o' % m)
+        # one mutation object at a time (review 92: a combined object passes if any one check fails)
+        for src in sorted(glob.glob(os.path.join(HERE, 'ctl', '*.S'))):
+            m = os.path.basename(src)[:-2]
+            d = tempfile.mkdtemp(); lib = os.path.join(d, 'lib.a'); obj = os.path.join(d, 'ctl_%s.o' % m)
             shutil.copy(ar, lib)
-            subprocess.check_call([tool('as'), '-march=rv32imc', '-mno-relax', '-o', obj, os.path.join(HERE, 'ctl', 'm_%s.S' % m)])
+            subprocess.check_call([tool('as'), '-march=rv32imc', '-mno-relax', '-o', obj, src])
             subprocess.check_call(['ar', 'q', lib, obj])
             f_ = compare(census(lib), exp, quiet=True); shutil.rmtree(d)
-            print(('ok   ' if f_ else 'FAIL ') + 'control r89_%s: %s' % (m, 'detected' if f_ else 'not detected')); fail |= not f_
+            print(('ok   ' if f_ else 'FAIL ') + 'control %s: %s' % (m, 'detected' if f_ else 'not detected')); fail |= not f_
     sys.exit(fail)
 
 

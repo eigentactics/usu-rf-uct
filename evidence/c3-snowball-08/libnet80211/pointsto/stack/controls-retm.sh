@@ -22,7 +22,7 @@ echo '{"336": ["_log_writev", 4, false], "400": ["_queue_send", 3, false]}' > "$
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/b$c.o" c_r83b.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/x$c.o" c_r86.S || exit 1; done
 printf 'c\tcontrol\tscalar\ninit\tcontrol\tvoid\nc1\tcontrol\tscalar\ncad\tcontrol\tscalar\n' > "$D/refs86.txt"
-for c in 1 2 3 4 5; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evtype.S || exit 1; done
+for c in 1 2 3 4 5 6; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evtype.S || exit 1; done
 echo '{"180": ["_event_post", 5, false]}' > "$D/osi_ev.json"
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/bl$c.o" c_blarith.S || exit 1; done
 printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
@@ -179,6 +179,9 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     has   'evt too large'    "$(evt --event-types evt_ctl.json "$D/ev3.o")" g_obj:stack-read:wep
     has   'evt unknown id'   "$(evt --event-types evt_ctl.json "$D/ev4.o")" g_obj:stack-read:wep
     has   'evt frame addr'   "$(evt --event-types evt_ctl.json "$D/ev5.o")" g_obj2:spill-to-escaped-stack
+    # review 92: a non-wrapper callee with the same body, and a file whose data_arg is not the payload register
+    has   'evt not the wrapper' "$(evt --event-types evt_ctl.json "$D/ev6.o")" g_obj:stack-read:wep2
+    has   'evt data_arg'     "$(evt --event-types evt_ctl_d2.json "$D/ev1.o")" g_obj:stack-read:wep
     # --bl-arith-clears (c_blarith.S): a loaded halfword plus a constant is not a copy of memory bytes
     bla() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 "$@" 2>&1 |
               awk '/^ESC-TYPE/{print $2 ":" $NF}' | sort -u | xargs; }
@@ -261,6 +264,8 @@ mutant r86-cb-addr-only     - stackuse.py "s.replace('if ln is None and at is no
 mutant evt-any-id           "s.replace(\"and str(y[1]) in EVT['ids'] for y in ids_)\", 'for y in ids_)')" || fail=1
 mutant evt-no-size          "s.replace(\"and all(y[2] is not None and y[2] <= min(EVT['ids'][str(z[1])]['size'] for z in ids_) for y in szs_)\", '')" || fail=1
 mutant evt-no-addr-check    "s.replace('for k, gn in rk + tk:', 'for k, gn in rk:')" || fail=1
+mutant m92-any-wrapper      "s.replace(\"target_fns[0].name == EVT['wrapper']\", 'True')" || fail=1
+mutant m92-data-any-arg     "s.replace('rd_ = treads if i_ == evt_ else reads', 'rd_ = treads if evt_ is not None else reads')" || fail=1
 mutant blarith-off          "s.replace('if A.bl_arith_clears and int(o[2]) != 0:', 'if False:')" || fail=1
 mutant blarith-source-cleared "s.replace(\"                    setr(o[0], r_); succ = [nxt[a]]\", \"                    setr(o[0], r_); succ = [nxt[a]]\\n                    if A.bl_arith_clears and int(o[2]) != 0: setr(o[1], frozenset(x for x in v(o[1]) if not (isinstance(x, tuple) and x[0] == 'BL')) or frozenset({X}))\")" || fail=1
 exit $fail

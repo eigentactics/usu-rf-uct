@@ -583,6 +583,15 @@ Using bytes of a non-pointer field as a pointer, or keeping the payload pointer 
 Mutants: `evt-any-id`, `evt-no-size` and `evt-no-addr-check`. `controls-retm.sh` totals: 106 checks and 43 mutants,
 all caught.
 
+**Review 92: approved**, once two controls were added (done):
+
+- CASE 6: the same call goes to `wep2`, a body identical to the wrapper but not the declared wrapper. It escapes.
+- `evt_ctl_d2.json` declares `data_arg` 2 (the size register), so the real payload in a1 is not typed. It escapes.
+
+Their mutants are `m92-any-wrapper` (any callee counts as the wrapper) and `m92-data-any-arg` (every frame argument
+counts as typed), and both are caught (`controls-retm.sh`: 116 checks and 47 mutants). Review 92's non-blocking note: the size check uses only the upper bound. A
+negative size, as an unsigned `size_t`, is far above any type size, so it already fails the bound.
+
 **C3 pass 1** (Follow-up 2 configuration plus `--event-types`):
 
 | cb_tables | vap+312 / vap+324 / node+0 | g_ic+16 / +436, eb | vap/node first escape |
