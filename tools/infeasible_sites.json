@@ -1484,6 +1484,17 @@
     "mt_get_lmk": [
       {
         "archive": "libespnow.a",
+        "site": "0xa",
+        "argument": "bnez a0 at 0xa not taken (fall-through to 0xc) needs mt_get_lmk entered with a0 == NULL. mt_get_lmk is STB_LOCAL in manatick.o; the only references to its section in the 17 pinned archives (section-symbol and addend aware census) are mt_init +0xa2/+0xa6 (HI20/LO12_I, addend 0), which pass its address only as a0 to register_ieee80211_action_vendor_get_key_cb; that function stores a non-NULL a0 into the local static get_key_cb (.bss.get_key_cb, anchor .LANCHOR0), unregister stores zero, and the slot's only reader is get_iav_key +0x6, which runs after `beqz a0` at +0x0 and tail-calls (`jr a5`) with a0 unchanged; mt_get_lmk +0..+8 do not write a0. No address of the slot or of mt_get_lmk escapes; no C3 ROM script or ROM ELF (rev0/3/101) names any of these; no ESP-IDF source names mt_get_lmk. No faults-first, scheduling, Kconfig or points-to premise.",
+        "evidence": "evidence/c3-snowball-08/libespnow-refresh/PROOF-mt_get_lmk-a0.md; evidence/c3-snowball-08/libespnow-refresh/lmk-census.txt (lmk_census.py); evidence/c3-snowball-08/libespnow-refresh/REVIEW-69.md",
+        "author": "claude/espnow-refresh",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-69, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Re-derived independently with the reviewer's own section-symbol and addend aware census (adopted as lmk_census.py); its mutation control (a second slot reader by section symbol, a data word .text.mt_get_lmk+0, a data word mt_get_lmk+4) is flagged. Corrections folded in: mt_get_lmk is STB_LOCAL (the exported-but-undeclared step is dropped), and the name-only lmk-census.sh is replaced.",
+        "note": "Dependency (refactoring policy): the proof rests on get_iav_key's addr == NULL guard before the tail call (targets/esp32c3/baseline/main/rate_helpers/get_iav_key.c) and on the get_key_cb slot having a single reader (get_iav_key.c; the slot is defined in ieee80211_action_vendor_data.c). An edit to that guard, a new reader of get_key_cb, or another reference to mt_get_lmk (only mt_init.c names it) invalidates this site."
+      },
+      {
+        "archive": "libespnow.a",
         "site": "0x14",
         "argument": "Class A logging guard: every reaching definition of the tested register is a load of g_osi_funcs_p (lw at 0x10); the never-taken arm needs g_osi_funcs_p == NULL after esp_wifi_init() returned ESP_OK. g_osi_funcs_p is ROM-owned bss zeroed at reset whose only writer, wifi_osi_funcs_register (libnet80211), is write-once and stores only a validated non-NULL table; esp_wifi_init fails if it fails.",
         "evidence": "evidence/c3-snowball-02/README.md; evidence/c3-snowball-02/infeasible-sites.tsv",

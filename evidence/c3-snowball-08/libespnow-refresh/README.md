@@ -25,20 +25,20 @@ iteration budget, `PYTHONHASHSEED=0`). Regraded at the base, they reproduce the 
 |---|---:|---:|
 | Bodies accepted | 51 / 51 | 51 / 51 |
 | Branch sites both ways | 227 / 423 | 226 / 423 |
-| One-way sites: approved / proof for review | 196 / 0 | 196 / 1 |
-| `strong` / `partial` | 51 / 0 | 50 / 1 |
+| One-way sites approved | 196 | 197 (review 69 adds `mt_get_lmk` 0xa) |
+| `strong` / `partial` | 51 / 0 | 51 / 0 |
 | Hook-audit hits (read, foreign write, re-read) | | 0 in 1,053 runs |
 
-The one change is that `mt_get_lmk` goes from 3/5 strong to 2/5 partial. Its 0xa arm was reached only by a
-searched case that no real caller can produce, so that case is now labelled. The proof that would
-make it strong again is submitted for review (below).
+The one change is to `mt_get_lmk`. Its 0xa arm was reached only by a searched case that no real caller
+can produce, so that case is now labelled, and the body went to 2/5 partial. The proof that the arm is
+infeasible was then approved by review 69 (2026-12-22), so `mt_get_lmk` is strong again at 2/5.
 
 ### 1. One-way sites (`census.json`, part 1)
 
 | Class | Sites | Bodies |
 |---|---:|---:|
 | approved (`tools/infeasible_sites.json`: reviews 02 and 31) | 196 | 43 |
-| proof for review (`PROOF-mt_get_lmk-a0.md`) | 1 | 1 |
+| approved (review 69, `PROOF-mt_get_lmk-a0.md`) | 1 | 1 (`mt_get_lmk`, already counted above) |
 
 Every one-way site the base had is already approved. The log guards are reviews 02 and 31, and the
 assertion arms of `mt_deinit` and `mt_add_peer` are hang cases. The only new one-way site is the one
@@ -118,19 +118,20 @@ Scope: this screens the arms that depend on the searched pools only. Family (han
 were screened for callee results by the 2026-12-19 stub audit. A full global-writer screen of the
 family cases, of the libmesh `w5x` kind, is not done here.
 
-## Proof for review
+## Proof (approved by review 69, 2026-12-22, [REVIEW-69.md](REVIEW-69.md))
 
-| Proof | Site | Body strong if approved |
+| Proof | Site | Body strong |
 |---|---|---|
-| [PROOF-mt_get_lmk-a0.md](PROOF-mt_get_lmk-a0.md) | `mt_get_lmk` 0xa (entry a0 NULL test), with census [lmk-census.txt](lmk-census.txt) | `mt_get_lmk` (2/5 with 0xa, 0x14 and 0x1a approved) |
+| [PROOF-mt_get_lmk-a0.md](PROOF-mt_get_lmk-a0.md) | `mt_get_lmk` 0xa (entry a0 NULL test), with census [lmk-census.txt](lmk-census.txt) from `lmk_census.py` (the review's section-symbol and addend aware census, adopted with credit; it replaces the name-only `lmk-census.sh`) | `mt_get_lmk` (2/5 with 0xa, 0x14 and 0x1a approved) |
 
-## Ledger effect (a lowering exception is needed)
+## Ledger effect
 
-| Key | Before | After |
-|---|---|---|
-| `mt_get_lmk` | 3/5, strong (infeasible 0x14, 0x1a) | 2/5, **partial** |
+| Key | Before | Labelled (7d859196) | After review 69 |
+|---|---|---|---|
+| `mt_get_lmk` | 3/5, strong (infeasible 0x14, 0x1a) | 2/5, partial | 2/5, **strong** (infeasible 0xa, 0x14, 0x1a) |
 
-README C3 table, libespnow row: strong 50, partial 1, both ways 226 / 423.
+The coordinator approved the return to strong. README C3 table, libespnow row: strong 51, both ways
+226 / 423.
 
 ## Commands
 
@@ -143,7 +144,7 @@ README C3 table, libespnow row: strong 50, partial 1, both ways 226 / 423.
     python3 -B evidence/c3-snowball-08/libespnow-refresh/build_census.py RC CE CE0 > census.json
     uv run --script tools/hook_audit.py KEYS... --out DIR          # KEYS: the libespnow ledger keys
     uv run --script evidence/c3-snowball-08/libespnow-refresh/hook_events.py KEYS... --out DIR
-    bash evidence/c3-snowball-08/libespnow-refresh/lmk-census.sh > lmk-census.txt
+    uv run --script evidence/c3-snowball-08/libespnow-refresh/lmk_census.py $IDF_PATH ROM_ELF_DIR > lmk-census.txt
     python3 -B tools/ledger_sync.py R.json --apply --without-evidence
 
 `build_census.py` needs the untracked held list `local/embargo/espnow-refresh-held.json` (from the
