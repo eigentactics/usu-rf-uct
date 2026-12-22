@@ -50,6 +50,7 @@ pm_tbtt_process	0x4003e24c	DEAD
 # 5. ESC_ROMJR and the unchanged base: gpm_close_flow.py with no --resolve/--seed, full scope (17 archives + ROM rev0/rev3/rev101), default order.
 #    Its escape sites other than ESC_ROMJR equal escapes-gpm.tsv's 155 sites exactly (diff of kind/arch/function/site/text: empty);
 #    the 15 ESC_ROMJR sites are the only addition (plain globflow.py reports no ROM jr rows).
+#    (This control is from gpm_close_flow.py's first version; since the romjr fix globflow.py itself reports these sites as ESC_IND 'jr rX (rom tail) aN'; controls in ../../libnet80211/globals/ROMJR.md.)
 
 # 6. Classifier argument register (review 81): controls-gpm-close/run-classify-control.sh osi.json
 classifier: jr a0 -> timer-extent, jr a2 -> setfn parg open, call a5 to a 0-arity slot -> not-passed

@@ -177,7 +177,8 @@ is settled, and the writers of +11 and +15 are unchanged. The two holds stay unt
 re-review accepts the addendum.
 
 New tools:
-- [gpm_close_flow.py](gpm_close_flow.py): globflow.py with `--resolve`, `--seed` and ESC_ROMJR rows;
+- [gpm_close_flow.py](gpm_close_flow.py): globflow.py with `--resolve` and `--seed` (ROM tail calls are
+  reported by globflow.py itself since the romjr fix, `../../libnet80211/globals/ROMJR.md`);
 - [romlive.py](romlive.py): ROM body entry census;
 - [table_uses.py](table_uses.py): uses of a table pointer loaded from a global.
 

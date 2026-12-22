@@ -216,8 +216,11 @@ def main():
                 cls = "settled:rom-dead"
             elif live == "NON-DEFAULT":
                 cls = "settled:rom-nondefault"
-            elif live == "ENTERABLE" and kind in ROM_SLOTS.get(fn, {}):
-                disp, argn = ROM_SLOTS[fn][kind]
+            # a ROM tail call: ESC_ROMJR (gpm_close_flow.py's first version) or globflow's own
+            # ESC_IND "jr rX (rom tail) aN" (romjr fix, 2026-12-22)
+            tk = "ESC_ROMJR" if kind == "ESC_ROMJR" or "(rom tail)" in text else kind
+            if live == "ENTERABLE" and tk in ROM_SLOTS.get(fn, {}):
+                disp, argn = ROM_SLOTS[fn][tk]
                 callee = f"osi+{disp} {TIMER.get(disp, '?')}"
                 if argreg(text) == argn and disp in TIMER and lowest >= 16:
                     cls = "settled:rom-timer-extent"

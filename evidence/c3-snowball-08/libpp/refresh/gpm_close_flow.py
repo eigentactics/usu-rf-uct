@@ -18,9 +18,8 @@ Runs ../../libnet80211/globals/globflow.py unchanged, after two edits to its mod
       and FUNC is queued. Use it for a value that reaches FUNC through memory the model does not follow
       (the README gives the chain). Every row reached from there is reported like any other row.
 
-It also reports ESC_ROMJR rows: a target-derived address in a0-a7 at a ROM `jr` that is not a return
-(globflow.py follows those jumps inside the function and reports nothing; a tail call through a slot
-hands the registers on). Everything else, including the JSON layout, is globflow.py's; the JSON gains "resolved" and "seeded".
+(Its first version also reported ESC_ROMJR rows for ROM `jr` tail calls; since the romjr fix of
+2026-12-22 globflow.py itself reports them, as ESC_IND 'jr rX (rom tail) aN'.) Everything else, including the JSON layout, is globflow.py's; the JSON gains "resolved" and "seeded".
 order_sweep.py can drive this script in place of globflow.py (it passes the remaining arguments on).
 Controls: see controls-gpm-close.txt."""
 import importlib.util
@@ -101,20 +100,7 @@ def main():
             done['seeded'].append([arch, name, reg, sym, int(off or '0', 0)])
         return run0(self, targets)
 
-    step0 = gf.World.step
-
-    def step(self, f, i, op, a, regs, stack, rels):
-        # ROM `jr rX` that is not a return: globflow follows it as an intra-function jump to every
-        # instruction (a switch or a tail call through a slot) and reports nothing. A target-derived
-        # register there may be handed to the tail-called function, so it is reported as ESC_ROMJR
-        # (an escape row like ESC_IND; classed by hand: switch or tail call, and the slot).
-        if f.rom is not None and op in ('jr', 'c.jr') and a and a[0] != 'ra':
-            for r in gf.AREGS:
-                if r in regs and gf.ptrs(regs[r]):
-                    self.note('ESC_ROMJR', f, f.insns[i][0], 'jr %s %s' % (a[0], r), gf.ptrs(regs[r]))
-        return step0(self, f, i, op, a, regs, stack, rels)
-
-    gf.World.__init__, gf.World.run, gf.World.step = init, run, step
+    gf.World.__init__, gf.World.run = init, run
     sys.argv = [GF] + rest
     gf.main()
     if '--json' in rest:

@@ -13,7 +13,7 @@ libpp `pm.o`). The order-independent census ([README](README.md), "g_pm escape c
 writer rows reviews 43 and 46 list, and 155 escape sites. Of those, 48 were open (1 timer argument,
 5 mesh-quick, 42 ROM) and 7 were candidates (4 empty-stub, 3 gpio-debug). That count missed one more
 open row, a second timer argument (review 81: the classifier misread flash `jr` rows; see "Revision
-after review 81" below). This addendum closes all of them. It also adds 15 ROM tail-call sites the census tool did not report (item 4b). Each item below
+after review 81" below). This addendum closes all of them. It also covers 15 ROM tail-call sites that the census tool did not report before its romjr fix (item 4b). Each item below
 says what it rests on.
 
 **Result.** Over the census with the three mesh-quick sites resolved and both timer arguments seeded
@@ -24,7 +24,7 @@ are unchanged: the six flash writers of +11 that review 43 lists, the seven +15 
 
 | Class | Rows | Basis |
 |---|---:|---|
-| not-passed | 36 | declared OS-adapter prototypes (A-PROTO): the row's **argument register** is at or above the slot's arity. Both were checked: the register is parsed from the row text (`argreg()`; a flash tail call's text is `jr rX (tail or switch) aN`, and aN is the argument; controls in `controls-gpm-close/run-classify-control.sh`), and the slots are 176, 228, 236, 240, 252, 264, 400, 424 and 444. None is 456/460 or another prototype with a function-pointer parameter (the osi_arity.py parsing bug, coordinator 2026-12-22); checked by hand against `esp_private/wifi_os_adapter.h` |
+| not-passed | 37 (36 before the romjr fix; +1 `pm_check_state` 0x50, item 4b) | declared OS-adapter prototypes (A-PROTO): the row's **argument register** is at or above the slot's arity. Both were checked: the register is parsed from the row text (`argreg()`; a flash tail call's text is `jr rX (tail or switch) aN`, and aN is the argument; controls in `controls-gpm-close/run-classify-control.sh`), and the slots are 176, 228, 236, 240, 252, 264, 400, 424 and 444. None is 456/460 or another prototype with a function-pointer parameter (the osi_arity.py parsing bug, coordinator 2026-12-22); checked by hand against `esp_private/wifi_os_adapter.h` |
 | settled:timer-extent | 62 | item 1 (10 of these were labelled not-passed before review 81) |
 | settled:console | 1 | unchanged (wifi_log, ruling 2026-12-21) |
 | settled:timer-arg-chain | 2 | item 2 (two sites) |
@@ -171,7 +171,7 @@ rev0 is also outside the default image (REV_MIN 3 refuses to boot on it). It is 
 
 globflow follows a ROM `jr rX` that is not a return as a jump to every instruction of the function,
 and records no escape. A tail call through a slot with a target address in a0-a7 was therefore
-invisible. `gpm_close_flow.py` reports these as ESC_ROMJR rows. There are 15 sites (5 functions × 3
+invisible. The first version of `gpm_close_flow.py` reported these as ESC_ROMJR rows. There are 15 sites (5 functions × 3
 revisions):
 
 - **DEAD:** `pm_enable_active_timer` `jr t1` a0.
@@ -183,11 +183,16 @@ revisions):
 
   Read from all three listings; the classifier's `ROM_SLOTS` table.
 
-**For the coordinator:** this gap applies to every globflow census that includes ROM ELFs (census-gic
-family, census-nvs, census-p2). Those censuses' ROM tail calls through slots were never rows.
-`../../libnet80211/ptapply/romflow.py`, which ESCAPES-rom.md cites, has the same gap. It ends the path
-at `jr`/`c.jr` (line 57) and reports call rows only for jal/jalr (line 100), so a slot tail call
-`jr t1` with a g_ic-derived a0-a7 is not a row there either. This lane did not re-run those censuses.
+**Fixed since (romjr, 2026-12-22).** globflow.py and romflow.py now classify every non-return ROM
+`jr`. One that is not a proven local jump table is an indirect tail call: in globflow these 15 sites are
+ESC_IND rows `jr t1 (rom tail) aN`, and the classifier reads them as above. The census files here are
+from the fixed tool and `gpm_close_flow.py` no longer adds rows of its own. Re-running every other
+tracked census over ROM bodies found no new row and no changed conclusion; see
+[`../../libnet80211/globals/ROMJR.md`](../../libnet80211/globals/ROMJR.md).
+
+The fixed tool also reports one more flash site, `pm_check_state` 0x50. There, a ROM tail call's a0
+(`g_pm`+260) comes back as a return value and reaches slot 400 `_coex_status_get(void)`, so it is
+not-passed.
 
 ## 5. Candidates
 
@@ -250,7 +255,7 @@ before.
     C3 ROM, and the count is printed.
 - **The two hand chains:** item 2 (timer argument through the heap message) and item 5a (table
   writers).
-- **Item 4b:** a gap in globflow, fixed here only by reporting the rows.
+- **Item 4b:** a gap in globflow and romflow, now fixed in both tools (ROMJR.md has its own controls).
 
 ## Reproduce
 
