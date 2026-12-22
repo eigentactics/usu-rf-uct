@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "f61b84db05a443861d3769f34c67f1b19b94d2200cc758f2b6239ebc3202859d",
+  "retail": "338ad8f84cd97b9b1b7a741d7870147ed7090cf484bdaf446fd05be539887b99",
+  "peer": "1c4556c62b24aaf77a8993a21c4b9016f64e36d1a0e485ff839121796d1abe17"
+ },
+ "elf_sha256": "5b57b28b7237f8440dcbc5c317d97934b7ee62a2b97d0ffc50685830327ae286",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs1 (n80 QUEUE-2 S1: the board's WPA3-SAE SoftAP, PMF required, with one of our C3 stations in power save; unicast and broadcast bursts to the first refusal; the station's reset rejoin); peer: targets/esp32c3/wifi-peer with C3_PEER_STA_RELAY and C3_PEER_S1, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs4a",
+ "image": {
+  "bin_sha256": "db06ae43f6593e60af68f2f298df63b1b5cf7e272c75b531a2cc254eefb7194b",
+  "elf_sha256": "e1e675145641f920123f7e4173bd8f14c5fd9c1d7cbc94ca158019c6c131740b"
+ },
+ "conditions": "two of our own C3 boards and our own hostapd AP (wpa2-plain, channel 1, the bench card at its floor, reported 3.0 dBm) as the mesh router: the peer is the fixed mesh root with esp_mesh_set_beacon_interval(1000) before start, connected to the router; the measured board joins as its child (A1: 60 s in RUN, then one passive scan of channel 1; A2: the root calls esp_mesh_ps_duty_signaling(1) once a second for 30 s (30 of 30 returned 0; mesh PS off); A3: five times the child cues the root, which deauthenticates it by AID, while the child queues non-blocking sends (all refused in this run); the child rejoined each time); no A-MSDU sender; TX capped at 10 dBm and read back on both boards; per-round random mesh ID and router credentials, deleted with the builds and build logs; nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

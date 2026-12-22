@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "a9d354fbb578cb45604070ed6173d45aee1569692cd37e0542bdfda6234a3b2e",
+  "retail": "91bcbf3f698adfd7435228f0ce8cff86523386e4b4b359fd15b7a5497638e194",
+  "peer": "56f07097e92b37e6567272d51e0bf9ac5644c696f16f5d9e35176154ad1a959a"
+ },
+ "elf_sha256": "cd262645f863f986c7c5b6e10aa8de3a7cb4ebedd3f2dff6ba012c0095f68897",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qr1 (n80 QUEUE-2 R1, reach-only: Wi-Fi NVS on, an OWE-transition connect stored by the stack, then two reconnects after re-initialising Wi-Fi from NVS; the round-z9 rig); peer: targets/esp32c3/wifi-peer with C3_PEER_OWE_OPEN, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

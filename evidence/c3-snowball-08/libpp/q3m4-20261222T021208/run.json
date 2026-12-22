@@ -1,0 +1,14 @@
+{
+ "images": {
+  "source": "77b06117e19a60c28369e4e792f307c3f3923b32af2f41be4509ddee5da92baf",
+  "retail": "a5d26142c22296139ad43443b47374d9b5ec1c2bd00d33975f3440a2a6db68f8",
+  "peer": "f9d079e74a5b16db6cc5d655579d03b91a8d99c872df1fe35c4d3e24417b7917"
+ },
+ "elf_sha256": "2c9463ffff7d634c52b5fd0c553339053672a96e0a36ef26074f5644b3eb156c",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=m4 (n80-triage Q3 M4: the measured board is the child of the peer's fixed root, which has a router BSSID and no router; the child streams across a root reset); peer: targets/esp32c3/wifi-peer with C3_PEER_MESH, C3_PEER_MESH_ROOT, C3_PEER_MESH_ROUTER_BSSID, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state;libpp.a (measured board only)",
+  "a JTAG plain breakpoint on pm_enable_send_wake_null_on_channel was attached to the source run (jtag_breakpoints.py --attach) but did not stay armed (see round.json); no JTAG result is claimed",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

@@ -143,6 +143,9 @@ static void mesh_up(void)
     cfg.allow_channel_switch = false;
 #endif
     ESP_ERROR_CHECK(esp_mesh_set_config(&cfg));
+#ifdef C3_PEER_MESH_BI1000
+    printf("PEER mesh beacon interval 1000 err=0x%x\n", (unsigned)esp_mesh_set_beacon_interval(1000));  /* QUEUE-2 S4 A1 */
+#endif
     ESP_ERROR_CHECK(esp_mesh_start());
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
 #ifdef C3_PEER_MESH_PS
@@ -234,6 +237,26 @@ static void mesh_main(void)
                    esp_mesh_is_root() ? (unsigned)esp_mesh_waive_root(&vote, MESH_VOTE_REASON_ROOT_INITIATED) : 0u);
             continue;
         }
+        if (strcmp((char *)buffer, "c3m duty30") == 0) {
+            // QUEUE-2 S4 A2: duty signaling once a second for 30 s (one forwarding attempt each).
+            unsigned ok = 0;
+            esp_err_t last = ESP_OK;
+            for (int i = 0; i < 30; i++) {
+                last = esp_mesh_ps_duty_signaling(1);
+                ok += last == ESP_OK;
+                vTaskDelay(pdMS_TO_TICKS(1000));
+            }
+            printf("PEER mesh duty30 ok=%u last=0x%x ps=%d\n", ok, (unsigned)last, esp_mesh_is_ps_enabled());
+            continue;
+        }
+        if (strcmp((char *)buffer, "c3m deauth") == 0) {
+            // QUEUE-2 S4 A3: deauthenticate the asking child by its AID on this node's mesh AP.
+            uint16_t aid = 0;
+            esp_err_t aerr = esp_wifi_ap_get_sta_aid(from.addr, &aid);
+            printf("PEER mesh deauth aid err=0x%x deauth=0x%x\n", (unsigned)aerr,
+                   aerr == ESP_OK ? (unsigned)esp_wifi_deauth_sta(aid) : 0u);
+            continue;
+        }
         if (strncmp((char *)buffer, "c3m duty", 8) == 0) {
             // Round F2 (coordinator-approved 2026-12-20), scenario v: duty signaling under mesh PS
             // ("c3m duty N", N in 1..5 forwarding attempts).
@@ -294,7 +317,7 @@ static void relay_main(void)
     cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     cfg.sta.pmf_cfg.capable = true;
     cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
-#ifdef C3_PEER_Q2_LEAD
+#if defined(C3_PEER_Q2_LEAD) || defined(C3_PEER_S1)
     cfg.sta.listen_interval = 10;
 #endif
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
@@ -307,6 +330,14 @@ static void relay_main(void)
     printf("PEER q2 lead after_reset=%d\n", q2_after_reset);
     int64_t q2_first_join_us = 0;
     bool q2_espnow_done = q2_after_reset;
+#endif
+#ifdef C3_PEER_S1
+    static RTC_NOINIT_ATTR uint32_t s1_reset_magic;
+    bool s1_after_reset = s1_reset_magic == 0xc3a5e6f7u;
+    s1_reset_magic = 0;
+    printf("PEER s1 after_reset=%d\n", s1_after_reset);
+    int64_t s1_first_join_us = 0;
+    bool s1_ps = false;
 #endif
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
     int8_t power = 0;
@@ -353,11 +384,68 @@ static void relay_main(void)
         }
         memcpy(frame, (ticks % 5 == 4) ? (const uint8_t *)"\xff\xff\xff\xff\xff\xff" : relay, 6);
 #endif
+#ifdef C3_PEER_S1
+        if (s1_first_join_us == 0)
+            s1_first_join_us = esp_timer_get_time();
+        int64_t s1_since = esp_timer_get_time() - s1_first_join_us;
+        if (!s1_ps && s1_since > 10000000) {
+            printf("PEER s1 ps max modem err=0x%x\n", (unsigned)esp_wifi_set_ps(WIFI_PS_MAX_MODEM));
+            s1_ps = true;
+        }
+        if (!s1_after_reset && s1_since > 45000000) {
+            printf("PEER s1 reset without deauth\n");
+            fflush(stdout);
+            vTaskDelay(pdMS_TO_TICKS(200));
+            s1_reset_magic = 0xc3a5e6f7u;
+            esp_rom_software_reset_system();
+        }
+        vTaskDelay(pdMS_TO_TICKS(200));
+        if (++ticks % 50 == 0)
+            printf("PEER s1 joins=%u drops=%u\n", relay_joins, relay_drops);
+        continue;  /* S1: the station sends nothing */
+#endif
         sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK;
         vTaskDelay(pdMS_TO_TICKS(200));
         if (++ticks % 50 == 0)
             printf("PEER relay sent=%u joins=%u drops=%u\n", sent, relay_joins, relay_drops);
     }
+}
+#endif
+
+#ifdef C3_PEER_OWE_OPEN
+// Scenario z9 (n80-triage Q4): an open SoftAP on the rig channel whose beacons and probe responses carry a standard
+// OWE Transition Mode element (Wi-Fi Alliance OUI 50:6F:9A, type 0x1C: BSSID, SSID length, SSID) naming the rig's
+// OWE BSS. Nobody needs to send data; the board only joins.
+static void owe_open_main(void)
+{
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP));
+    const uint8_t ap_mac[6] = {C3_PEER_AP_MAC_BYTES};
+    ESP_ERROR_CHECK(esp_wifi_set_mac(WIFI_IF_AP, ap_mac));
+    wifi_config_t ap = {.ap = {.ssid = C3_PEER_SSID, .ssid_len = sizeof C3_PEER_SSID - 1, .channel = C3_PEER_CHANNEL,
+                               .authmode = WIFI_AUTH_OPEN, .max_connection = 1}};
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap));
+    ESP_ERROR_CHECK(esp_wifi_start());
+    ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
+    static uint8_t buf[sizeof(vendor_ie_data_t) + 6 + 1 + 32];
+    vendor_ie_data_t *ie = (vendor_ie_data_t *)buf;
+    static const uint8_t owe_bssid[6] = {C3_PEER_OWE_BSSID_BYTES};
+    const size_t ssid_len = sizeof C3_PEER_ROUTER_SSID - 1;
+    ie->element_id = WIFI_VENDOR_IE_ELEMENT_ID;
+    ie->vendor_oui[0] = 0x50;
+    ie->vendor_oui[1] = 0x6f;
+    ie->vendor_oui[2] = 0x9a;
+    ie->vendor_oui_type = 0x1c;
+    memcpy(ie->payload, owe_bssid, 6);
+    ie->payload[6] = (uint8_t)ssid_len;
+    memcpy(ie->payload + 7, C3_PEER_ROUTER_SSID, ssid_len);
+    ie->length = (uint8_t)(4 + 6 + 1 + ssid_len);
+    printf("PEER owe beacon ie err=0x%x\n", (unsigned)esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_BEACON, WIFI_VND_IE_ID_0, ie));
+    printf("PEER owe probe resp ie err=0x%x\n", (unsigned)esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_PROBE_RESP, WIFI_VND_IE_ID_0, ie));
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("PEER owe open ap started power_qdbm=%d\n", power);
+    for (;;)
+        vTaskDelay(pdMS_TO_TICKS(30000));
 }
 #endif
 
@@ -375,6 +463,9 @@ void app_main(void)
 #endif
 #ifdef C3_PEER_STA_RELAY
     relay_main();
+#endif
+#ifdef C3_PEER_OWE_OPEN
+    owe_open_main();
 #endif
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
     const uint8_t ap_mac[6] = {C3_PEER_AP_MAC_BYTES}, sta_mac[6] = {C3_PEER_STA_MAC_BYTES};

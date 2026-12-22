@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# rows_r3.py output, 2026-12-22
+SLOT	esp_mesh_scan_done+0x39a	scan_result_print slot=(-308, 4)
+SLOT	esp_mesh_scan_done+0x3ae	mesh_parent_insert_candidate slot=(-308, 4)
+SLOT	esp_mesh_scan_done+0x430	mesh_parent_insert_candidate slot=(-308, 4)
+SLOT	esp_mesh_scan_done+0x4ba	scan_result_print slot=(-308, 4)
+SLOT	esp_mesh_scan_done+0x51e	mesh_parent_insert_candidate slot=(-308, 4)
+SLOT	esp_mesh_scan_done+0x5f4	mesh_parent_insert_candidate slot=(-308, 4)
+SLOT	esp_mesh_scan_done_vote+0x222	mesh_parent_insert_candidate slot=(-180, 4)
+SLOT	esp_mesh_scan_done_vote+0x222	mesh_parent_insert_candidate slot=(-184, 4)
+SLOT	esp_mesh_scan_done_vote+0x270	mesh_parent_insert_candidate slot=(-180, 4)
+SLOT	esp_mesh_scan_done_vote+0x270	mesh_parent_insert_candidate slot=(-184, 4)
+ARG	mesh_parent_insert_candidate+0xee	memcmp	a1	{&g_mesh_ext_cfg+0x6,a0+?}	negative=none	callee-unknown-reads=-
+ARG	mesh_parent_insert_candidate+0xee	memcmp	a2	{X,a0+?}	negative=none	callee-unknown-reads=-
+ARG	mesh_parent_insert_candidate+0x114	strnlen	a0	{a0+1086,a0+114,a0+1194,a0+1302,a0+1410,a0+1518,a0+1626,a0+1734,a0+1842,a0+1950,a0+2058,a0+2166,a0+222,a0+2274,a0+2382,a	negative=none	callee-unknown-reads=-
+ARG	mesh_parent_insert_candidate+0x136	memcmp	a1	{a0+0,a0+108,a0+1080,a0+1188,a0+1296,a0+1404,a0+1512,a0+1620,a0+1728,a0+1836,a0+1944,a0+2052,a0+216,a0+2160,a0+2268,a0+2	negative=none	callee-unknown-reads=-
+ARG	mesh_parent_insert_candidate+0x15a	memcpy	a0	{a0+1086,a0+114,a0+1194,a0+1302,a0+1410,a0+1518,a0+1626,a0+1734,a0+1842,a0+1950,a0+2058,a0+2166,a0+222,a0+2274,a0+2382,a	negative=none	callee-unknown-reads=-
+ARG	mesh_parent_insert_candidate+0x168	esp_mesh_ap_list_find	a1	{a0+0,a0+108,a0+1080,a0+1188,a0+1296,a0+1404,a0+1512,a0+1620,a0+1728,a0+1836,a0+1944,a0+2052,a0+216,a0+2160,a0+2268,a0+2	negative=none	callee-unknown-reads=none
+ARG	mesh_parent_insert_candidate+0x176	esp_mesh_ap_enqueue	a1	{a0+0,a0+108,a0+1080,a0+1188,a0+1296,a0+1404,a0+1512,a0+1620,a0+1728,a0+1836,a0+1944,a0+2052,a0+216,a0+2160,a0+2268,a0+2	negative=none	callee-unknown-reads=none
+ARG	scan_result_print+0x3a	osi:_log_timestamp	a1	{a1+0}	negative=none	callee-unknown-reads=-
+ARG	scan_result_print+0xaa	osi:_log_timestamp	a1	{a1+0}	negative=none	callee-unknown-reads=-
+ARG	scan_result_print+0xf2	mesh_ie_type2str	a3	{a1+6}	negative=none	callee-unknown-reads=none
+ARG	scan_result_print+0x152	mesh_printf	a3	{a1+6}	negative=none	callee-unknown-reads=-
+ARG	scan_result_print+0x1d4	memcmp	a0	{a1+0}	negative=none	callee-unknown-reads=-

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "pm_is_dream",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "section": ".text.pm_is_dream",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "a8f4a76f0ef03916432e7c844331618cf5938d3bf46a37c7f4222b67303a8693",
+   "caller": "esp_mesh_pm_tbtt_timeout_process",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/q3g-20261222T022855",
+   "result": "pass",
+   "date": "2026-12-22",
+   "evidence": "evidence/c3-snowball-08/libpp/q3g-20261222T022855/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

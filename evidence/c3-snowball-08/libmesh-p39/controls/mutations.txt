@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# retail-listing mutations for p39flow.py --mutate (one per run): archive|function|address|old|new
+M1|libmesh|mesh_nwk_process_reselect|2c6|li	a5,43|li	a5,39
+M2|libmesh|mesh_nwk_task_main|3144|sw	a5,616(sp)|sw	a5,620(sp)
+M3|libmesh|mesh_nwk_remove_conflict_roots|8e|li	s6,10|li	s6,90
+M4|libmesh|mesh_nwk_task_main|30d4|sw	a2,616(sp)|sw	a2,612(sp)

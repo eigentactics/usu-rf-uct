@@ -1466,3 +1466,147 @@ the same in every round, and no board logged an assert or panic.
 M5 (three boards, lowest priority) was not run.
 
 README counts: libnet80211 whole 955 / candidate 267; total whole 2,873 / candidate 5,446.
+
+
+## Rounds apiy2 and apip2 (2026-12-22): scenarios y and p rerun on the coverage-instrumentation fix
+
+**Setup.** Scenarios y and p unchanged, with their conditions as in rounds apiy and apip. The images are
+rebuilt from origin/main with ddfd0dd1, which instruments bodies that apiy and apip linked but could not
+measure. Retail and source passed in both rounds.
+
+**Promotions.** `promote` moved 3 bodies from candidate to whole:
+- from apiy2:
+  - `scan_set_max_offchan_duration`, from `scan_set_default_params`;
+  - `ieee80211_add_ie_vendor_esp_now`, from `ieee80211_alloc_action_vendor_spec`;
+- from apip2: `esp_wifi_sta_get_negotiated_phymode_local`, from `wifi_ipc_process`.
+
+The other two bodies the fix made visible were promoted in round apiz7.
+
+
+## Round apiz9 (2026-12-22): n80-triage Q4 attempt, OWE transition from two of our devices, scenario z9
+
+**Setup.** Two of our own devices plus the rig card, on channel 1:
+- The rig's hostapd runs an OWE BSS. `owe_transition_ssid` and `owe_transition_bssid` name the peer's open
+  BSS.
+- The peer C3 (`wifi-peer` `C3_PEER_OWE_OPEN`) runs an open SoftAP. Its beacons and probe responses carry a
+  standard OWE Transition Mode element (OUI 50:6F:9A, type 0x1C) naming the hostapd BSS, set through
+  `esp_wifi_set_vendor_ie`. The coordinator ruled this peer configuration, not injection.
+
+**Result.** The board's passive scan saw both of our BSSes: OWE (authmode 9) and open.
+- A plain open join of the open SSID worked.
+- Both joins of the open SSID with `owe_enabled` ended in "no suitable AP", on both images. A first try with
+  the OWE joins only gave the same result.
+- No candidate was entered: `scan_owe_pref_chan` and `cnx_owe_resync_data` stay candidates. This is recorded
+  as an attempt (coordinator 2026-12-22).
+
+README counts: libnet80211 whole 958 / candidate 264; total whole 2,876 / candidate 5,443.
+
+## Board round apiqs1 (QUEUE-2 S1): 4 bodies whole (2026-12-22)
+
+S1 of `QUEUE-2.md`, run as probe scenario `qs1` with wifi-peer `C3_PEER_S1`. The board's own SoftAP runs on
+channel 1 with WPA3-SAE and PMF required. One of our C3 stations joins with SAE and enters max-modem power
+save 10 s later. It sends nothing, and 45 s after joining it resets without deauthentication and rejoins.
+The board sends with `esp_wifi_internal_tx` on the AP interface (the z8 precedent), in four steps:
+- unicast to the dozing station until the first refusal: 15 accepted, then 0x101;
+- one broadcast frame;
+- 3 s later, broadcast until the first refusal: 16 accepted, then 0x101;
+- one unicast frame.
+
+There is no A-MSDU sender. Retail and source passed with the same counts. TX was 10 dBm, read back on both
+boards, and both boards were restored and read back. Evidence: `apiqs1-20261222T024034/`.
+
+**Promoted candidate → whole (4):**
+- `ieee80211_psq_find_max_bss`, `ieee80211_psq_drop_one_pkt` and `ieee80211_psq_send_one_pkt` (caller
+  `ieee80211_psq_is_buff_pkt`);
+- `ieee80211_psq_take_head` (first recorded caller `ieee80211_psq_drop_one_pkt`).
+
+**Not entered:** `ieee80211_is_robust_mgmt_frm`. The station's rejoin went through the SoftAP's SAE
+reauthentication ("WPA3 SAE … start reauthentication" in the board log), and no SA Query lines were logged.
+`wifi_send_mgmt_frame` ran (first recorded caller `ieee80211_ioctl_process`), but the PMF-node arm at +0x1c8
+was not shown.
+
+## Board rounds apiqs4a, apiqs4a2 and apiqs4b (QUEUE-2 S4): 2 bodies whole (2026-12-22)
+
+These are S4 of `QUEUE-2.md`: probe scenarios `qs4a`/`qs4b` with wifi-peer `C3_PEER_MESH_BI1000` and the
+`c3m duty30` / `c3m deauth` commands. Our hostapd AP (wpa2-plain, channel 1, the bench card at its floor)
+is the mesh router. TX was 10 dBm, read back on both boards. Both boards were restored and read back after
+every round.
+
+- **apiqs4a** (`apiqs4a-20261222T025106/`) ran A1–A3. The peer is the fixed root, connected to the router,
+  and beacons at 1000 TU. The board is its child.
+  - A2: the root's `esp_mesh_ps_duty_signaling(1)` returned 0 for 30 of 30 calls (mesh PS off).
+  - A3: the cue went out as a blocking send, the root deauthenticated the child each time, and the
+    child's 30 non-blocking sends that followed were all refused.
+- **apiqs4a2** (`apiqs4a2-20261222T032411/`) repeated A1–A3 with A3 reworked: 15 non-blocking sends, a
+  non-blocking cue, then 15 more. Every non-blocking `esp_mesh_send` to the root (default TOS) returned
+  `ESP_ERR_MESH_ARGUMENT` (0x4008), so the cue never reached the root and no deauthentication happened.
+  A blocking P2P-TOS send is the only form the root received. That is the blocking form that stalled
+  scenario g's first run when the parent dropped, so A3 was not iterated further.
+- **apiqs4b** (`apiqs4b-20261222T031302/`, attempt) ran B.
+  - The peer is self-organised and root first. 45 s later the board starts as a designated root on the
+    same mesh ID and router.
+  - Over 90 s both stayed root (total nodes 1 each), and neither posted `MESH_EVENT_ROOT_ASKED_YIELD` or
+    `MESH_EVENT_ROOT_FIXED`.
+  - No candidate was entered.
+
+**Promoted candidate → whole (2):**
+- `ieee80211_public_action_recv_mesh_awake` (apiqs4a, caller `ieee80211_recv_action`; A2);
+- `esp_wifi_get_beacon_interval` (apiqs4a2, caller `esp_mesh_map_change_beacon_interval`; A1). apiqs4a ran
+  the same A1 without entering it.
+
+**Not entered:**
+- `get_wifi_internal_state` (A3; see above);
+- `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress` (B).
+
+The mirror step was not run.
+
+## Board rounds apiqs2 and apiqr1 (QUEUE-2 S2 and R1): attempts, no promotion (2026-12-22)
+
+S2 was specified with `tools/owe_pair.py`, but its two-BSS hostapd configuration does not start on the
+bench card: hostapd reports "Could not set channel for kernel driver" and the card returned to idle. Both
+rounds therefore used the round-z9 rig, on channel 1:
+- our hostapd OWE BSS (`security_ap` owe), whose transition element names the peer's open BSS;
+- the peer C3's open SoftAP (wifi-peer `C3_PEER_OWE_OPEN`), advertising a standard OWE Transition Mode
+  element that names the hostapd BSS.
+
+Both boards were restored and read back after each round.
+
+- **apiqs2** (`apiqs2-20261222T034220/`) ran S2's three steps:
+  - Steps 1–2 connected with OWE enabled and `bssid_set`, first to the open BSS, then to the OWE BSS.
+    Neither joined, and no authentication was attempted, in retail or source. `cnx_choose_rc` ran
+    without entering `cnx_owe_resync_data`.
+  - Step 3: 20 pairs of non-blocking passive scans of channels 1 and 6, started 5–40 ms apart. All 40
+    starts returned 0, and 20 of 20 scan-done events arrived. `scan_inter_channel_timeout` and
+    `ieee80211_scan_inter_chan` were not entered.
+- **apiqr1** (`apiqr1-20261222T035253/`) is reach-only:
+  - Wi-Fi NVS was on (`nvs_enable` 1, `WIFI_STORAGE_FLASH`). The board connected once with OWE enabled,
+    and the stack stored the configuration.
+  - The board then re-initialised Wi-Fi from NVS and connected twice with the stored configuration.
+  - No connect joined. The target was not entered. Nothing was written to NVS by hand.
+
+Both rounds depend on an OWE-transition join that never starts authentication on this rig, the same
+failure as round apiz9 (Q4). It is still undiagnosed.
+
+**S5 (three-board mesh) was not run.** Its step 3 restores a free slot on the root with
+`esp_mesh_set_ap_connections`, which esp_mesh.h documents as "shall be called before mesh is started".
+Calling it on the running root is outside the domain (documented API preconditions). The fallback, lowering
+the root's TX power, does not force the measured board under the peer child. S5 needs a redesign.
+
+## Board round apiqs3 (QUEUE-2 S3): ieee80211_output_pending_eb whole (2026-12-22)
+
+S3 of `QUEUE-2.md`, run as probe scenario `qs3` on the ROM-override image: `C3_ROM_OVERRIDE_ONLY` set to
+`ieee80211_output_pending_eb` with `C3_ROM_OVERRIDE_TABLES=c`, as in round apiz7r.
+
+The board joins our hostapd AP (wpa2-plain, channel 1). A normal-priority task streams uplink frames
+(1,300 sent, none refused) while, five times, the station remains on channel 6 for 200 ms with
+`esp_wifi_remain_on_channel` (`WIFI_ROC_REQ`, listen only; 5 of 5 accepted and done). After each request
+it streams for 2 s.
+
+Retail and source passed. TX was 10 dBm, read back. The board was restored and read back (factory-ok).
+`romov_reach.py` pooled the source run into `apiqs3-20261222T040458/reached.json`. The run is registered in
+`rom_override.REACHED` and `reach_receipts.OVERRIDE_RUNS`. The override image's linked-C coverage is not
+shipped.
+
+**Promoted candidate → whole (1):** `ieee80211_output_pending_eb` (method `override`; caller
+`ieee80211_output_process`). This is the route QUEUE-2 predicted: `roc_op_end` returns to the home channel
+without flushing the off-channel list, unlike the scans in apiz7r.
