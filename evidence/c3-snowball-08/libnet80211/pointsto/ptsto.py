@@ -453,7 +453,8 @@ def main():
     ap.add_argument('--scalar-rodata-strings', action='store_true', help='pt-stack: mergeable string sections without relocations are '
                     'pointer-free objects (as --scalar-objects, no writers)')
     ap.add_argument('--ret-uses', default=None, help='pt-stack, with --fnptr: ret-uses/1 JSON: entry points whose outside callers '
-                    '(by a source census) only test the returned value against NULL; their returns do not escape while their address has not')
+                    '(by a source census) only test the returned value against NULL (use null-test), or only read bytes [p, p+max) of it '
+                    '(use read-bytes, pt-getie: those words\' contents escape, p does not); claims hold while the address has not escaped')
     ap.add_argument('--bytecopy-offsets', action='store_true', help='pt-stack: a byte-copy-guarded sub-word store at a known offset '
                     'of a global or plain heap object writes the copied content to the overlapping words instead of smearing the object')
     ap.add_argument('--osi-event-copy', action='store_true', help='pt-stack: the adapter _event_post copies size bytes of its '
@@ -464,6 +465,8 @@ def main():
                     'a reviewed bound on a block copy\'s length at that call (used by --range-copies)')
     ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
                     'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
+    ap.add_argument('--null-edges', action='store_true', help='pt-getie: on the zero edge of beqz/bnez r (taken for beqz, '
+                    'fall-through for bnez), r holds exactly 0: its pointer atoms are dropped on that edge')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -480,13 +483,23 @@ def main():
         ap.error('--channels and --fnptr are alternative function-pointer models: use one')
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
     RETNULL, FNADDR = set(), set()
+    RETREAD = {}   # pt-getie: ret-uses 'read-bytes' entries: name -> bytes read
     if A.ret_uses:
         # pt-stack --ret-uses: only 'null-test' is defined: every outside call site compares the result with NULL and uses
         # it no other way, so the returned pointer reaches no outside code
         ru_ = json.load(open(A.ret_uses)); assert ru_.get('schema') == 'ret-uses/1', 'ret-uses schema'
         for n_, e_ in ru_['functions'].items():
+            # pt-getie: 'read-bytes' {max: N}: every outside call site only reads bytes [p, p + N) of the result p (no
+            # store through it, no pointer derived from it kept or passed on beyond those reads); the read bytes may be
+            # copied into outside memory, so the contents of the words overlapping [p, p + N) escape, p itself does not
+            if e_.get('use') == 'read-bytes':
+                assert isinstance(e_.get('max'), int) and 0 < e_['max'] <= 4096, ('ret-uses read-bytes max', n_)
+                RETREAD[n_] = e_['max']; continue   # (needs --exact-ret: otherwise a1 joins a0, checked below)
             assert e_.get('use') == 'null-test', ('ret-uses', n_)
             RETNULL.add(n_)
+    if RETREAD and not (A.fnptr and A.exact_ret):
+        # pt-getie: without --exact-ret a1 joins a0 at returns and would be covered by the read-bytes claim too
+        ap.error('--ret-uses read-bytes needs --fnptr and --exact-ret')
     CBT = json.load(open(A.cb_tables)) if A.cb_tables else None
     if CBT is not None:
         # pt-stack --cb-tables: the slot functions' ext-table entries join the table
@@ -755,6 +768,25 @@ def main():
         for x in v:
             if isinstance(x, tuple) and x[0] == 'T': esc_add(frozenset().union(*FM[x[1]].values()) if FM[x[1]] else frozenset(), why); dep(('FM', x[1]))
             elif isinstance(x, tuple) and x[0] == 'G': esc_add(frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset(), why); dep(('GM', x[1]))
+    def ret_read(v, n):
+        # pt-getie: outside code reads bytes [p, p + n) of each returned pointer p and may copy them into its own memory:
+        # the contents of the words overlapping that range (and the object's smear) escape, p does not. An unknown offset,
+        # a strided/sub-object view or a stack pointer falls back (whole contents, or the pointer itself escapes).
+        why = 'ret-read-content'
+        for x in v:
+            if not isptr(x): continue
+            if x[0] == 'T':
+                b = base_of(x[1]); dep(('FM', b))
+                if isinstance(x[2], int) and x[1] == b and b not in STRIDE and b not in LAYOUT:
+                    c = frozenset().union(*[vv for o, vv in FM[b].items() if o is None or not isinstance(o, int) or x[2] - 3 <= o < x[2] + n]) if FM[b] else frozenset()
+                else: c = fm_union(x[1])
+                esc_add(c | SMEAR[('T', b)], why)
+            elif x[0] == 'G' and not fnatom(x):
+                dep(('GM', x[1]))
+                if isinstance(x[2], int): c = frozenset().union(*[vv for o, vv in GM[x[1]].items() if o is None or not isinstance(o, int) or x[2] - 3 <= o < x[2] + n]) if GM[x[1]] else frozenset()
+                else: c = frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset()
+                esc_add(c | SMEAR[('G', x[1])], why)
+            else: esc_add(frozenset({x}), 'return-to-external')
     RET1 = collections.defaultdict(frozenset)
     def setRET(f, val, val1=None):
         if CHN is not None: CHN.ret(f, val if val1 is None else join(val, val1))   # pt-channels: returns to outside callers escape
@@ -769,7 +801,10 @@ def main():
                     if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
             else: val = join(val, val1)
         # pt-types --fnptr: what an external entry point returns reaches its outside caller
-        if A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val, 'return-to-external')
+        # pt-getie --ret-uses read-bytes: the outside callers read only [p, p + N) of the returned p (claim voided, as for
+        # null-test, once the function's address escapes). Only a0 is covered: a1 (above) escapes as before.
+        if A.fnptr and id(f) in entry_ext and f.name in RETREAD and f.name not in FNADDR: ret_read(val, RETREAD[f.name])
+        elif A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val, 'return-to-external')
         nv = join(RET[id(f)], val)
         if nv != RET[id(f)]:
             RET[id(f)] = nv; bump(('RET', id(f)))
@@ -813,7 +848,7 @@ def main():
                 if g.name not in FNADDR:
                     # pt-stack --ret-uses: an escaped address voids a null-test claim (outside code may call it anywhere)
                     FNADDR.add(g.name)
-                    if g.name in RETNULL: DIRTY.add(id(g)); changed[0] = True
+                    if g.name in RETNULL or g.name in RETREAD: DIRTY.add(id(g)); changed[0] = True
                 if id(g) not in entry_ext:
                     entry_ext.add(id(g)); FNESC.add(g.name); DIRTY.add(id(g)); changed[0] = True
                     # it now reads PARAM_IND and returns into RET_IND (xcallable)
@@ -2093,6 +2128,12 @@ def main():
             ns = (R, M, escst); nsnn = None
             if mn in ('beqz', 'bnez') and NUL in R.get(o[0], ()):
                 R2 = dict(R); R2[o[0]] = R[o[0]] - {NUL}; nsnn = (R2, M, escst)
+            # pt-getie --null-edges: on the edge where beqz/bnez found r == 0, r holds exactly 0 (its pointer atoms are
+            # dropped; byte tags kept, as for the --index edge narrowing)
+            nsz = None
+            if A.null_edges and mn in ('beqz', 'bnez') and o[0] != 'zero':
+                R4 = dict(R); R4[o[0]] = frozenset({('C', 0)}) | frozenset(x for x in R.get(o[0], ()) if isinstance(x, tuple) and x[0] == 'BL')
+                nsz = (R4, M, escst)
             # pt-index: a compare against a constant narrows the compared register on each edge
             edge_ov = {}
             if A.index and mn in CBR and len(succ) == 2 and succ[0] != succ[1]:
@@ -2120,9 +2161,11 @@ def main():
                 if t is None or t not in f.ins: continue
                 st_ = ns
                 if nsnn is not None and ((mn == 'beqz' and t == nxt[a] and t != int(o[-1], 16)) or (mn == 'bnez' and t == int(o[-1], 16) and t != nxt[a])): st_ = nsnn
+                if nsz is not None and ((mn == 'beqz' and t == int(o[-1], 16) and t != nxt[a]) or (mn == 'bnez' and t == nxt[a] and t != int(o[-1], 16))): st_ = nsz
                 if t in edge_ov:
                     R3 = dict(st_[0])
                     for r_, nv_ in edge_ov[t].items():
+                        if st_ is nsz and r_ == o[0]: continue   # pt-getie --null-edges: already exact
                         if st_ is nsnn and r_ == o[0]: nv_ = (nv_ - {NUL}) or R3.get(r_, nv_)   # keep the non-NULL edge's removal
                         R3[r_] = nv_ | frozenset(x for x in st_[0].get(r_, ()) if isinstance(x, tuple) and x[0] == 'BL')   # pt-stack: keep byte tags
                     st_ = (R3, st_[1], st_[2])

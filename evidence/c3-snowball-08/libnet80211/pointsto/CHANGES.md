@@ -190,6 +190,16 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     only);
   - a callee's loads from its caller's outgoing-argument area read the default X.
   No C3 function was checked for either.
+- pt-getie (claude/pt-getie, on step 16; `stack/RETM.md`), two opt-in additions marked `pt-getie` in the source:
+  - `--null-edges`: on the zero edge of `beqz`/`bnez r`, r is exactly `{C 0}` (pointer atoms dropped; byte tags
+    kept);
+  - `--ret-uses` use `read-bytes` {max: N} (needs `--fnptr --exact-ret`): the outside callers only read
+    `[p, p + N)` of the returned a0. The contents of the overlapping words escape (`ret-read-content`), p does
+    not. a1 escapes as before, and the claim is void once the function's address escapes. C3 entry:
+    `esp_wifi_sta_get_ie`, 257.
+
+  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`), 28 checks and 10 mutants. `stack/controls-stack.sh`
+  passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 
 Branched from claude/pt-index (8cc7400c). Sibling claude/pt-stack (stack rule) changes the stack/escape path; nothing
