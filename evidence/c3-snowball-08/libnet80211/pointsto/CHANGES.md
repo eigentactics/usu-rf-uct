@@ -736,3 +736,8 @@ The command line and output format are unchanged. Model changes:
 - Side note: without the option, `rom_lf_mid` and `rom_lf_dw` *are* named (the per-label tracking does not see
   entries from outside the body). No such entry exists in the analysed rev3 closure (check above), so no earlier
   conclusion is affected; the option closes it.
+- **Scoped measurement** (`rompp/README.md`; libnet80211 + libpp, step-2 options): with the option ROM `ppTask`
+  is a root and not leaky, 49 functions run only on ppTask (flash-only run: 50; the difference is
+  `pm_on_tsf_timer`, which no rev3 ROM body reaches), and every FESC atom is one the flash-only run also has
+  (it lacks the 8 `net80211_softap_funcs_init` atoms step 2 targeted). The same scope without the option was
+  stopped at pass 5 after 2 h and 27 GB; with it, 56 min and 15.6 GB.
