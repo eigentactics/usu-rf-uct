@@ -19,7 +19,7 @@ stand on the current tools? This applies the libnet80211 refresh method
   flash. It generalises desk-4's `fnslots.py` to any slot and also scans the flash archives. This
   follows the 2026-12-21 note that window-based slot scans undercount.
 - `gpm_stores.py` (this directory) and `proofs2/cg.py`: the writers of `g_pm`+11 and `g_pm`+15 and
-  the contexts they run in. `globals/globflow.py` was also started, but did not finish (below).
+  the contexts they run in. `globals/globflow.py` (with a termination fix, below) for the escape rows.
 - A full regrade, `tools/regress.py --archive libpp.a`, on the same host: 920/920 accepted, after
   regenerating the `ppTxFragmentProc` search pool from `oracle/case-manifest.json`. A
   `tools/ledger_sync.py` dry run on that report has nothing to apply. So the 14 bodies are exactly
@@ -35,7 +35,7 @@ receipts. It fails if any site is unclassified.
 | Class | Sites | What it means here |
 |---|---:|---|
 | closed: case | 0 | none (below) |
-| approved | 7 | reviewed infeasible (reviews 14, 34, 43, 46). This pass re-checks 5 of them (below). ppTxPkt 0x16c and 0x1b0 rest on `ppMapTxQueue`'s return set (M') and were not re-run. |
+| approved | 7 | reviewed infeasible (reviews 14, 34, 43, 46). This pass re-checks 5 of them (below); 0x24 and 0x11e need a re-review (g_pm escape census). ppTxPkt 0x16c and 0x1b0 rest on `ppMapTxQueue`'s return set (M') and were not re-run. |
 | no-c3-caller (body) | 4 | `ppAddTimCount` (3 sites) and `wDev_IndicateAmpdu` (1): terminal dispositions, re-confirmed |
 | proof for review / proof candidate | 0 | none |
 | debt: heap points-to / debt: global writer census | 0 | none |
@@ -91,20 +91,87 @@ a held site. No body can become strong in this pass.
   `CONFIG_ESP_COEX_GPIO_DEBUG` (as in the 2026-12-21 pt-channels ruling). This matches review 46's
   premise, "ppTask or the esp_timer task". (The root list names held bodies, so it is not shipped;
   the command is below.)
-- **globflow, not finished.** `globals/globflow.py` over libpp.a with the ROM linker-script names,
-  targets `g_pm:11-11` and `g_pm:15-15`, ran for 60 minutes on a build host without reaching its
-  fixpoint and was stopped. A second run over all 17 archives plus the ROM ELFs ran for 62 minutes
-  and was also stopped. The globals lane's all-archive run did not finish either. So this pass
-  re-checks the direct writer lists but not the escape rows (addresses of `g_pm` fields passed to
-  calls or stored in memory, including `g_pm_ptr`, which `wdev_data_init` sets for ROM).
-  Review 43's reviewer ran its own may-dataflow scan, with escapes, seeded callee arguments and ROM
-  through `g_pm_ptr`, so the approvals stand as reviewed. A finished globflow run is the remaining
-  independent check. Under the 2026-12-21 A-EXT ruling it would also show whether any of those
-  escapes reach code outside the model (OS-adapter timer calls on interior `g_pm` timers are
-  candidates).
+- **globflow.** See the next section.
+
+## g_pm escape census (2026-12-22, coordinator request)
+
+**The tool did not terminate; fixed.** `globals/globflow.py` never reached a fixpoint on libpp (stopped after 1 h on one build host and 1.5 h on another). Instrumenting it showed why: a P atom's
+fifth field, the "hint" (the base offset that report.py prints as `base=` on INDEXED/BULK rows),
+keeps decreasing when a pointer is stepped down in a loop or through memory, and `rcells`
+appended one entry per distinct value, so `ppTxFragmentProc`'s analysis slowed every round. The
+fix (three edits in globflow.py, each commented):
+- `widen()` widens the hint too (once unknown it stays unknown; a hint below every old one becomes
+  unknown);
+- `store_cell()` stores values without hints;
+- `rcells` keeps one entry per (lo, hi) holding the union of the values stored there, which is what
+  `load_cell()` computed from the appended entries anyway.
+
+The hint never feeds a range, so no STORE/INDEXED/BULK/ESC decision depends on it. The globals
+lane's controls still hold with the fixed tool ([controls-globflow-fix.txt](controls-globflow-fix.txt)):
+the anchor positive (`g_mesh_is_started`, 2 writers), the anchor negative (0 with `--no-anchors`)
+and the interprocedural negative (`s_wifi_nvs`+4 lost with `--no-interproc`).
+
+**Later fixes (same day).** The coordinator's follow-up found and fixed why globflow's results
+depended on the hash seed, and two more soundness gaps (untracked values dropped at joins; target
+addresses handed out through the frame). The method and controls are in
+[`../../libnet80211/globals/rerun-20261222/README.md`](../../libnet80211/globals/rerun-20261222/README.md).
+Everything below is from that tool.
+
+**Run.** All 17 pinned archives, the C3 ROM rev0/rev3/rev101 ELFs and the ROM ld names, targets
+`g_pm:11-11` and `g_pm:15-15`, through `order_sweep.py`: 12 runs (PYTHONHASHSEED 0-3, `--order-seed`
+0-7). The writers and the escape sites are identical in every run, and the default run is
+reproducible byte for byte. Output: [census-gpm.txt](census-gpm.txt) (default run) and
+[escapes-gpm.tsv](escapes-gpm.tsv) (every escape site, offsets = union over the 12 runs).
+- **STORE:** the six flash writers of +11 that review 43 lists, plus the ROM `pm_parse_beacon` copies
+  (rev0, rev3, rev101; review 43: unbound, no reference); the seven +15 stores of gpm-stores.txt.
+  BULK: the `pm_attach` memset. No INDEXED row, no ESC_MEM row (the `g_pm_ptr` store is to a
+  tracked ROM-data cell).
+- **Escapes:** 155 escape sites, the same for +11 and +15: 154 function-pointer calls (ESC_IND) and
+  one ESC_STK (`wifi_log`'s va_list handed to the log hook). No direct call leaves the model.
+
+**Classification** ([escapes-gpm.tsv](escapes-gpm.tsv), `classify_gpm_escapes.py`; one row per site;
+the call target is the load that defines the jalr/jr register, read from the libpp listing; three
+calls at branch targets were read by hand and are listed in the script):
+
+| Class | Sites | Settled without a bare A-EXT? |
+|---|---:|---|
+| not-passed: the register is at or above the OS-adapter slot's declared arity (`osi_arity.py`), e.g. `_coex_status_get(void)` | 47 | yes (declared C prototype, A-PROTO) |
+| timer object: `g_pm`+180..+512 passed as the timer to `_timer_setfn/_timer_arm_us/_timer_disarm/_timer_done` | 52 | **yes, new**: see below |
+| console: `wifi_log`'s arguments | 1 | yes (ruling 2026-12-21: console text, no `%n`) |
+| timer argument: `_timer_setfn`'s parg = `&g_pm` (`pm_attach` 0x178, callback `pm_beacon_monitor_timeout`) | 1 | **no**: the callback hands the pointer on (`pp_timer_process(9, arg)`, then a function pointer in `.LANCHOR3` of pp.o); that chain must be followed with the argument |
+| `esp_mesh_quick_funcs` slots +120, +136, +140 (`&g_pm`, `+21`, `+22`) | 5 | **no**: resolved (below), callees not analysed |
+| ROM copies (rev0/rev3/rev101 `pm_*`) | 42 | **no**: slots and liveness not classified. Of the 9 functions, `pm_enable_sleep_delay_timer` and `pm_rx_data_process` are bound by esp32c3.rom.ld; the other 7 are commented out there |
+| `ptr_beacon_offset_funcs` slots +0, +12, +16 | 4 | candidate: with `CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=n` (default) wifi_init.c's `pm_beacon_offset_funcs_init` installs empty stubs (`ret`, `li a0,0; ret`); needs a census of the table's writers |
+| `wifi_gpio_debug`'s registered callback | 3 | candidate: set only by `coexist_debug.c` under the non-default `CONFIG_ESP_COEX_GPIO_DEBUG`; needs a writer census of the pointer |
+
+**Timer slots (item 1 toward the re-review, done).** The C3 adapter's `_timer_setfn`, `_timer_arm_us`,
+`_timer_disarm` and `_timer_done` are `esp_coex_common_timer_*_wrapper`
+(`esp_coex/esp32c3/esp_coex_adapter.c` 102-120), each a direct call of ESP-IDF's `ets_timer_*`
+(`esp_timer/src/ets_timer_legacy.c` 43-99, not bound to ROM by the C3 ld scripts). Those write only
+the 20-byte `ETSTimer` at the pointer: `setfn` memsets it once and writes +4 and +16 (the latter
+through `esp_timer_create`'s out-parameter); `done` writes +4 and +16; `arm_us` and `disarm` only read.
+None keeps a pointer to the `ETSTimer` (the `esp_timer` keeps the callback and `parg`). This is
+pt-stack step 5's `--osi-timer-extent` basis, re-read here. Every timer object in these rows is at
+`g_pm`+180 or higher, so the writes cover +180.. and never +11 or +15.
+
+**esp_mesh_quick_funcs (item 3, resolved, not closed).** `esp_mesh_quick_funcs_init` installs
++120 `esp_mesh_pm_tbtt_timeout_process`, +136 `esp_mesh_pm_go_to_sleep` and +140
+`esp_mesh_pm_go_to_wake`; the only other writer is `esp_mesh_quick_funcs_deinit`. Those three must be
+analysed with the passed `g_pm` addresses.
+
+**Answer.** For `pm_handle_tbtt_interval` 0x24 (`g_pm`+11) and `pm_coex_tbtt_process` 0x11e
+(`g_pm`+15), not every escape site is classed without a bare A-EXT: 48 sites are open (1 timer
+argument, 5 mesh-quick, 42 ROM) and 7 are candidates with a short census missing. Both bodies hold
+their `strength_hold` until the re-review. Still to do, in order:
+1. the `_timer_setfn` callback chain with `&g_pm` as its argument;
+2. the three mesh-quick callees with their `g_pm` arguments;
+3. the ROM rows: liveness of the 9 ROM `pm_*` copies, then the same slot classes;
+4. the two short censuses for the candidate rows.
 
 ## Notes for the coordinator
-
+- **globflow order dependence: found and fixed** (2026-12-22). See
+  `../../libnet80211/globals/rerun-20261222/README.md` for the cause, the fixes and the rows the
+  committed censuses lacked.
 - **A stale verifier comment.** `oracle/rv32/case_families/wave41.py` (`ppRxFragmentProc`) says that
   no ROM revision calls through `pp_wdev_funcs`+432, and its NULL-argument label text says "no ROM
   caller of the table slot". In fact ROM `ppRxPkt` reads +432 and calls it (`lw a5,432(a5)`,
@@ -132,8 +199,13 @@ a held site. No body can become strong in this pass.
     riscv32-esp-elf-objdump -dr $IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a > libpp.dis
     python3 -I evidence/c3-snowball-08/libpp/refresh/gpm_stores.py libpp.dis 11 15
     python3 -B evidence/c3-snowball-08/libnet80211/proofs2/cg.py LSTDIR ctx pm_attach pm_disconnected_start pm_off_channel pm_on_channel pm_start
+    # LST as in globals/README.md (objdump -dr of the 17 archives, objdump -d of the 3 ROM ELFs)
     python3 -B evidence/c3-snowball-08/libnet80211/globals/globflow.py --lst LST --idf $IDF_PATH \
-      --archives $IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/*.ld \
-      --target g_pm:11-11 --target g_pm:15-15 --json gpm.json    # did not finish in 60 min
+      --archives $(awk -v i=$IDF_PATH '{print i"/"$2}' sdk/c3-radio-archives.sha256) \
+      --rom-elf ~/.espressif/tools/esp-rom-elfs/20260528/esp32c3_rev{0,3,101}_rom.elf \
+      --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/*.ld --target g_pm:11-11 --target g_pm:15-15 --json gpm.json
+    python3 -B evidence/c3-snowball-08/libnet80211/globals/report.py gpm.json > census-gpm.txt
+    python3 evidence/c3-snowball-08/libnet80211/pointsto/osi_arity.py $IDF_PATH > osi.json
+    python3 -I evidence/c3-snowball-08/libpp/refresh/classify_gpm_escapes.py gpm.json libpp.dis osi.json > escapes-gpm.tsv
     # dispositions
     python3 -B evidence/c3-snowball-08/libpp/refresh/../refscan.py OUT.json ppAddTimCount wDev_IndicateAmpdu ppTxPkt

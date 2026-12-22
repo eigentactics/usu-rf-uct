@@ -282,6 +282,7 @@ def rom_ld_symbols(paths):
 
 MAXC = 4
 MAXP = 8
+MAXR = 16
 INF = None
 
 
@@ -301,6 +302,26 @@ def isptr(t):
 
 def ptrs(v):
     return frozenset(t for t in (v or ()) if t[0] in ('P', 'H'))
+
+
+# Unknown values (pp-refresh 2026-12-22). U is "may also be a value the model does not track" (a heap
+# pointer, a value loaded from memory, an outside caller's argument, a callee's untracked return). Before,
+# an unknown value was a missing register, and a join with a known value dropped it, so a store through
+# "heap or g_ic" counted only the g_ic part: the ESC_MEM row was recorded only if the store was first
+# analysed while the base was still unknown, which depended on the worklist order. SP is the stack pointer
+# plus an offset, so that a frame address handed to a call or stored can carry the frame's pointer slots
+# out (ESC_STK).
+U = ('U',)
+
+
+def unk(v):
+    """The may-be-untracked part of a value, as a set ({U} or empty)."""
+    return frozenset([U]) if (not v or U in v) else frozenset()
+
+
+def uptrs(v):
+    """Pointer atoms plus U when the value may be untracked: what a call or return passes on."""
+    return ptrs(v) | unk(v)
 
 
 def ints(v):
@@ -329,6 +350,10 @@ def add_b(a, b):
 
 
 def norm(u):
+    # stack offsets: more than MAXP distinct frame offsets collapse to an unknown offset (finite)
+    sps = [t for t in u if t[0] == 'SP']
+    if len(sps) > MAXP:
+        u = frozenset([t for t in u if t[0] != 'SP'] + [('SP', None)])
     # one atom per (obj, lo, hi): keep the smallest hint, so loop-carried hints cannot grow forever
     seen = {}
     dup = False
@@ -368,12 +393,38 @@ def norm(u):
     return frozenset(out)
 
 
+def _covered(t, old):
+    """Is atom t already described by some atom of old (ranges contain it; hints ignored)?"""
+    if t in old:
+        return True
+    k = t[0]
+    for o in old:
+        if k == 'P' and o[0] == 'P' and o[1] == t[1] \
+                and (o[2] is None or (t[2] is not None and o[2] <= t[2])) \
+                and (o[3] is None or (t[3] is not None and t[3] <= o[3])):
+            return True
+        if k in ('C', 'R') and o[0] == 'R':
+            lo, hi = (t[1], t[1]) if k == 'C' else (t[1], t[2])
+            if (o[1] is None or (lo is not None and o[1] <= lo)) and (o[2] is None or (hi is not None and hi <= o[2])):
+                return True
+        if k == 'SP' and o[0] == 'SP' and o[1] is None:
+            return True
+    return False
+
+
+def covers(old, new):
+    """Semantic order (pp-refresh 2026-12-22): new adds nothing old does not already describe. norm()
+    hulls more than MAXP atoms of one object into one range, so the same value can be written two
+    ways; comparing representations made joins and widening oscillate between the two forms."""
+    return old is not None and new is not None and all(_covered(t, old) for t in new)
+
+
 def join(a, b):
     if a is None:
         return b
     if b is None:
         return a
-    if a == b or b <= a:
+    if a == b or b <= a or covers(a, b):
         return a
     return norm(a | b)
 
@@ -395,7 +446,16 @@ def widen(old, new):
                 lo, hi = hull([(x[2], x[3]) for x in o])
                 nlo = t[2] if (lo is not None and t[2] is not None and t[2] >= lo) else (None if t[2] != lo else lo)
                 nhi = t[3] if (hi is not None and t[3] is not None and t[3] <= hi) else (None if t[3] != hi else hi)
-                out.add(('P', t[1], nlo, nhi, t[4]))
+                # The hint is informational (the INDEXED/BULK "base"), but a loop that steps a pointer
+                # down gives a new, smaller hint every pass, and norm() keeps the smallest, so the
+                # state never stabilises (pp-refresh 2026-12-22: libpp ppTxFragmentProc). Widen the
+                # hint too: once unknown (None) it stays unknown, and a hint below every old one
+                # becomes unknown. Ranges, and so every STORE/INDEXED/ESC decision, are unchanged.
+                nh = t[4]
+                oh = [x[4] for x in o]
+                if nh is not None and (None in oh or nh < min(oh)):
+                    nh = None
+                out.add(('P', t[1], nlo, nhi, nh))
             else:
                 out.add(t)
         elif t[0] in ('R', 'C') and t not in old and oldr:
@@ -449,11 +509,33 @@ class World:
         self.callers = defaultdict(set)
         self.cellreaders = defaultdict(set)
         self.fkey = {f.key: f for f in self.fns}
+        # Functions an outside caller can enter (ROM bodies; global or weak flash symbols; functions whose
+        # address is taken in code or data) start with every argument register unknown (pp-refresh
+        # 2026-12-22); direct callers in the model only add to that.
+        taken = set()
+        for g in self.fns:
+            if g.rom is not None:
+                continue
+            for rl in g.rel.values():
+                for (t, sym, add) in rl:
+                    if t in ('R_RISCV_HI20', 'R_RISCV_LO12_I', 'R_RISCV_PCREL_HI20', 'R_RISCV_32'):
+                        taken.add(self.flash.resolve(g.arch, g.member, sym, add, self.romsyms)[0])
+        for (a, mem, sec, off, typ, sym, add) in self.flash.datarel:
+            if typ == 'R_RISCV_32':
+                taken.add(self.flash.resolve(a, mem, sym, add, self.romsyms)[0])
+        for g in self.fns:
+            b = None if g.rom is not None else self.flash.syms.get((g.arch, g.member), {}).get(g.name)
+            outside = g.rom is not None or (b and b[4] in ('GLOBAL', 'WEAK')) or \
+                ('S', g.arch, g.member, g.section) in taken
+            if outside:
+                self.entry[g.key] = {r: frozenset([U]) for r in AREGS}
         self.romjr = set()
         self._refs = {}
         self.nanal = defaultdict(int)
         self.total = 0
         self.queue = set()
+        self.upd = defaultdict(int)
+        self.order_rng = None if getattr(args, 'order_seed', None) is None else __import__('random').Random(args.order_seed)
         self.coarse = False
         self.NO_INTERPROC = args.no_interproc
         Flash.NO_ANCHORS = args.no_anchors
@@ -526,7 +608,7 @@ class World:
                             ov = oldd.get(r)
                             if r not in src or r not in oldd:
                                 # untracked on one side: keep the may-point-to atoms, drop integer facts
-                                keep = ptrs(ov if r in oldd else src.get(r))
+                                keep = ptrs(ov if r in oldd else src.get(r)) | {U}
                                 prev = dst.get(r)
                                 if keep:
                                     if prev != keep:
@@ -575,6 +657,39 @@ class World:
                 out.add(P(obj, off))
         return frozenset(out)
 
+    def grow(self, key, old, new):
+        """Interprocedural join with widening (pp-refresh 2026-12-22): entry states, returns and memory
+        cells were joined without widening, so a range carried round a call or memory cycle could grow
+        by a constant every pass and never settle (libpp lmacDiscardMSDU/mac_tx_set_htsig). After six
+        updates of the same slot the join widens, as _analyse does at its loop heads."""
+        n = join(old, new)
+        if n != old:
+            self.upd[key] += 1
+            if self.upd[key] > 6:
+                n = widen(old, n)
+        return n
+
+    def unknown_base(self, regs, base, imm):
+        """May a register-based address also point to memory the model does not track?"""
+        v = regs.get(base)
+        if not v:
+            return True
+        for at in v:
+            if at[0] in ('U', 'R', 'SP', 'X'):
+                return True
+            if at[0] == 'C' and not (0x3f000000 <= (at[1] + imm) & 0xffffffff < 0x60000000):
+                return True
+        return False
+
+    def stack_escape(self, f, o, regs, stack, why, force=False):
+        """A frame address in an argument register (or stored, force) lets the callee or a later reader
+        load the frame's pointer slots: note those slots' target pointers as ESC_STK."""
+        if not force and not any(t[0] == 'SP' for r in AREGS for t in regs.get(r, ())):
+            return
+        for off, v in stack.items():
+            if ptrs(v):
+                self.note('ESC_STK', f, o, '%s (frame slot %d)' % (why, off), ptrs(v))
+
     def load_cell(self, f, addr):
         out = frozenset()
         for at in addr:
@@ -589,20 +704,43 @@ class World:
         return out
 
     def store_cell(self, f, addr, val):
+        # Memory keeps no hints (pp-refresh 2026-12-22). A hint is only the reported "base", but a
+        # pointer stepped through memory (load p, store p-8, ...) gives a new hint every round, so
+        # cells never stabilise. Ranges are kept, so every STORE/INDEXED/ESC decision is unchanged.
+        val = frozenset(('P', t[1], t[2], t[3], None) if t[0] == 'P' else t for t in val)
         for at in addr:
             obj, lo, hi = at[1], at[2], at[3]
             changed = False
             if lo is not None and lo == hi:
                 c = self.cells[obj]
-                n = c.get(lo, frozenset()) | val
+                n = self.grow(('cell', obj, lo), c.get(lo), val)
                 if n != c.get(lo):
                     c[lo] = n
                     changed = True
             else:
-                ent = (lo, hi, val)
-                if not any(e[0] == lo and e[1] == hi and val <= e[2] for e in self.rcells[obj]):
-                    self.rcells[obj].append(ent)
+                # one entry per (lo, hi), holding the union of every value stored there (the
+                # same may-contents as appending entries, which load_cell unions anyway); past
+                # MAXR keys an object's range stores collapse into one unbounded entry, so a store
+                # range that moves every pass (lo or hi growing) cannot add entries forever
+                lst = self.rcells[obj]
+                top = [k for k, e in enumerate(lst) if e[0] is None and e[1] is None]
+                if not top and len(lst) >= MAXR:
+                    merged = frozenset()
+                    for e in lst:
+                        merged = merged | e[2]
+                    lst[:] = [(None, None, norm(merged))]
+                    top = [0]
                     changed = True
+                key = top[0] if top else next((k for k, e in enumerate(lst) if e[0] == lo and e[1] == hi), None)
+                if key is None:
+                    lst.append((lo, hi, norm(val)))
+                    changed = True
+                else:
+                    e = lst[key]
+                    n = self.grow(('rcell', obj, e[0], e[1]), e[2], val)
+                    if n != e[2]:
+                        lst[key] = (e[0], e[1], n)
+                        changed = True
             if changed:
                 for g in self.cellreaders.get(obj, ()):
                     self.queue.add(g)
@@ -613,7 +751,7 @@ class World:
                 self.findings.add((kind, f.arch, f.name, hex(o), text, repr(at)))
 
     def set_ret(self, f, v):
-        n = self.ret[f.key] | ptrs(v)
+        n = self.grow(('ret', f.key), self.ret[f.key] or None, uptrs(v)) or frozenset()
         if n != self.ret[f.key]:
             self.ret[f.key] = n
             for c in self.callers.get(f.key, ()):
@@ -628,7 +766,9 @@ class World:
         def g(r):
             if r == 'zero':
                 return frozenset([('C', 0)])
-            return regs.get(r, frozenset())
+            if r == 'sp':
+                return frozenset([('SP', 0)])
+            return regs.get(r, frozenset([U]))
 
         def setr(r, v):
             if r in ('zero', 'sp'):
@@ -644,6 +784,9 @@ class World:
 
         def do_call(targets, external, symname, tail):
             argst = {r: ptrs(regs[r]) for r in AREGS if r in regs and ptrs(regs[r])}
+            uarg = {r: uptrs(regs.get(r)) for r in AREGS}
+            if symname not in READONLY:
+                self.stack_escape(f, o, regs, stack, 'call %s' % symname)
             ret = frozenset()
             if symname in BULK and not rom:
                 d = ptrs(regs.get('a0'))
@@ -655,7 +798,7 @@ class World:
                     for r, v in argst.items():
                         if r != 'a0':
                             self.note('ESC_EXT', f, o, '%s %s' % (symname, r), v)
-                ret = d
+                ret = d | unk(regs.get('a0'))
             elif external:
                 if symname not in READONLY:
                     for r, v in argst.items():
@@ -665,8 +808,8 @@ class World:
                     self.callers[t.key].add(f.key)
                     e = self.entry[t.key]
                     ch = False
-                    for r, v in argst.items():
-                        n = join(e.get(r), v)
+                    for r, v in uarg.items():
+                        n = self.grow(('entry', t.key, r), e.get(r), v)
                         if n != e.get(r):
                             e[r] = n
                             ch = True
@@ -712,6 +855,7 @@ class World:
             for r in AREGS:
                 if r in regs and ptrs(regs[r]):
                     self.note('ESC_IND', f, o, '%s via %s' % (r, rr), ptrs(regs[r]))
+            self.stack_escape(f, o, regs, stack, 'indirect via %s' % rr)
             saved = {r: regs[r] for r in regs if r not in CALLER_SAVED}
             regs.clear()
             regs.update(saved)
@@ -727,6 +871,7 @@ class World:
             for r in AREGS:
                 if r in regs and ptrs(regs[r]):
                     self.note('ESC_IND', f, o, 'jr %s (tail or switch) %s' % (a[0], r), ptrs(regs[r]))
+            self.stack_escape(f, o, regs, stack, 'jr %s' % a[0])
             self.set_ret(f, regs.get('a0', frozenset()))
             return sorted(f.labels)
         if op == 'j':
@@ -760,7 +905,7 @@ class World:
                 return None
             ad = self.addr_of(f, regs, base, imm, rels)
             if op == 'lw':
-                v = self.load_cell(f, ad)
+                v = self.load_cell(f, ad) | {U}
             else:
                 v = {'lbu': {('R', 0, 255)}, 'lhu': {('R', 0, 65535)}, 'lb': {('R', -128, 127)}, 'lh': {('R', -32768, 32767)}}[op]
             setr(a[0], v)
@@ -786,8 +931,10 @@ class World:
             if pv:
                 if ad:
                     self.store_cell(f, ad, pv)
-                else:
+                if not ad or (not rels and self.unknown_base(regs, base, imm)):
                     self.note('ESC_MEM', f, o, '%s %s,%s' % (op, a[0], a[1]), pv)
+            if any(t[0] == 'SP' for t in val):
+                self.stack_escape(f, o, regs, stack, 'store of a frame address %s' % a[1], force=True)
             return None
         if op in ('addi', 'mv'):
             src = a[1]
@@ -838,6 +985,9 @@ class World:
                 for at in ptrs(x):
                     if at[0] == 'P':
                         out.add(Pany(at[1], at[4]))
+            if (U in x or any(t[0] == 'SP' for t in x)) and op in ('ori', 'xori', 'slli', 'srai') \
+                    or (op == 'andi' and k < 0 and (U in x or any(t[0] == 'SP' for t in x))):
+                out.add(U)
             setr(a[0], out)
             return None
         if op in ('snez', 'seqz', 'sltu', 'slt', 'sltz', 'sgtz'):
@@ -857,11 +1007,21 @@ class World:
                 out.add(('C', s32(at[1] + k)))
             elif at[0] == 'R':
                 out.add(('R', add_b(at[1], k), add_b(at[2], k)))
-            elif at[0] == 'H':
+            elif at[0] == 'H' or at[0] == 'U':
                 out.add(at)
+            elif at[0] == 'SP':
+                out.add(('SP', add_b(at[1], k)))
         return out
 
     def binop(self, op, x, y):
+        if U in x or U in y or any(t[0] == 'SP' for t in tuple(x) + tuple(y)):
+            if op in ('add', 'sub', 'or', 'xor', 'and'):
+                # an untracked (or stack) operand may still be an address: keep the result unknown
+                return self._binop(op, frozenset(t for t in x if t[0] not in ('U', 'SP')),
+                                   frozenset(t for t in y if t[0] not in ('U', 'SP'))) | {U}
+        return self._binop(op, x, y)
+
+    def _binop(self, op, x, y):
         px, py = ptrs(x), ptrs(y)
         ix, iy = ints(x), ints(y)
         out = set()
@@ -921,6 +1081,9 @@ class World:
         """Refine an integer register against a constant on each edge (unsigned and signed compares)."""
         if self.coarse:
             return nxt + [tgt]
+        # A wholly unknown value ({U}) refines like a missing register did before U existed: on each edge
+        # it satisfies the compare, so the refined range is sound for it.
+        regs = {r: v for r, v in regs.items() if v != frozenset([U])}
         if op in ('beqz', 'bnez', 'blez', 'bgez', 'bltz', 'bgtz'):
             r = a[0]
             iv = ints(regs.get(r)) if r in regs else None
@@ -1041,7 +1204,15 @@ class World:
             if not self.queue:
                 break
             while self.queue:
-                k = self.queue.pop()
+                # Deterministic order (pp-refresh 2026-12-22): set.pop() followed the hash seed, so
+                # the rows recorded on the way to the fixpoint varied between runs. --order-seed
+                # pops in a seeded random order instead, to test that per-site coverage does not
+                # depend on the order (README, "Order independence").
+                if self.order_rng is None:
+                    k = min(self.queue, key=repr)
+                else:
+                    k = self.order_rng.choice(sorted(self.queue, key=repr))
+                self.queue.remove(k)
                 t0 = time.time()
                 self.analyse(self.fkey[k])
                 self.nanal[k] += 1
@@ -1070,6 +1241,27 @@ def abs_target(v):
     return obj, off
 
 
+def coverage(rows):
+    """Per row site (kind, archive, function, offset, text): the union of the reported offset ranges,
+    as sorted disjoint [lo, hi] intervals (None = unbounded). Rows of one site that differ only in
+    an exact offset already covered by a wider range of the same site add nothing here; this is the
+    order-independent form of a census (README, "Order independence")."""
+    by = defaultdict(list)
+    for kind, arch, fn, off, text, rng, _ in rows:
+        by[(kind, arch, fn, off, text)].append(rng)
+    out = []
+    for k in sorted(by):
+        iv = sorted(((-1 << 62) if a is None else a, (1 << 62) if b is None else b) for a, b in by[k])
+        merged = []
+        for a, b in iv:
+            if merged and a <= merged[-1][1] + 1:
+                merged[-1][1] = max(merged[-1][1], b)
+            else:
+                merged.append([a, b])
+        out.append(list(k) + [[[None if a == -1 << 62 else a, None if b == 1 << 62 else b] for a, b in merged]])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lst', required=True)
@@ -1081,6 +1273,7 @@ def main():
     ap.add_argument('--json')
     ap.add_argument('--no-anchors', action='store_true', help='negative control: symbol-name resolution only')
     ap.add_argument('--no-interproc', action='store_true', help='negative control: do not follow calls')
+    ap.add_argument('--order-seed', type=int, help='test only: analyse queued functions in a seeded random order')
     args = ap.parse_args()
     import time
     t0 = time.time()
@@ -1096,7 +1289,7 @@ def main():
         lo, hi = (int(x, 0) for x in rng.split('-')) if rng else (0, (r[2] if len(r) > 2 else 4) - 1)
         tg.append((name, obj, base, lo, hi))
     w.run([t[1] for t in tg])
-    rep = {}
+    rep, cov = {}, {}
     for name, obj, base, lo, hi in tg:
         rows = []
         for (kind, arch, fn, off, text, atom) in sorted(w.findings):
@@ -1115,8 +1308,9 @@ def main():
             else:
                 rows.append((kind, os.path.basename(arch), fn, off, text, rng, rel(at[4]) if at[0] == 'P' else None))
         rep['%s:%d-%d' % (name, lo, hi)] = rows
+        cov['%s:%d-%d' % (name, lo, hi)] = coverage(rows)
     limits = [x for x in w.findings if x[0] in ('LIMIT', 'COARSE')]
-    out = {'targets': rep, 'interesting_objects': sorted(map(repr, w.interesting)),
+    out = {'targets': rep, 'coverage': cov, 'interesting_objects': sorted(map(repr, w.interesting)),
            'limits': sorted(limits), 'rom_jr': sorted(w.romjr),
            'functions_analysed': sum(1 for k in w.entry),
            'cells': {repr(o): {str(k): sorted(map(repr, v)) for k, v in sorted(w.cells[o].items(), key=lambda kv: str(kv[0]))}
