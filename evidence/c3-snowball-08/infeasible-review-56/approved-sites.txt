@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# infeasible-review-56: approved one-way sites (libnet80211.a ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290)
+ampdu_dispatch_as_many_as_possible 0xa
+ampdu_dispatch_as_many_as_possible 0x12
+ampdu_dispatch_all 0xa
+ampdu_dispatch_all 0x12
+ieee80211_ampdu_request 0x16
+ieee80211_ampdu_reorder 0x18

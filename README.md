@@ -60,7 +60,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 878 | 344 | 1,135 | 85 | 0 | 0 | 0 | 6,772 / 6,969 |
+| libnet80211 | 1,222 | 878 | 344 | 1,138 | 82 | 0 | 0 | 0 | 6,772 / 6,969 |
 | libpp | 920 | 588 | 332 | 905 | 15 | 0 | 0 | 0 | 2,188 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 193 | 100 | 293 | 0 | 0 | 0 | 0 | 711 / 716 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,792** | **5,527** | **6,162** | **1,760** | **95** | **297** | **5** | |
+| **Total** | **8,321** | **2,792** | **5,527** | **6,165** | **1,757** | **95** | **297** | **5** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`

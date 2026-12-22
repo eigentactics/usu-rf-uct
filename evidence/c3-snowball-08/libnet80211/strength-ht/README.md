@@ -34,9 +34,11 @@ Status as of strength-ht2 (2026-12-20):
 - **P-dispatch (approved).** Entered only through `ieee80211_send_action`'s `a0`-guarded `jr`:
   [PROOF-ht-send-action-dispatch.md](PROOF-ht-send-action-dispatch.md). Approved by review 52, and the
   sites are in `tools/infeasible_sites.json`.
-- **P-open-rom (submitted).** The same guarded-argument method, with the ROM callers enumerated
-  across rev0/rev3/rev101 `net80211_funcs` slot reads, stub and copy references, and data words:
-  [PROOF-ht-open-rom.md](PROOF-ht-open-rom.md). Submitted for review.
+- **P-open-rom (approved).** The same guarded-argument method, with the ROM callers enumerated
+  across rev0/rev3/rev101: `net80211_funcs` slot reads, plus stub and copy references and data
+  words, showing every ROM reader unreachable: [PROOF-ht-open-rom.md](PROOF-ht-open-rom.md).
+  Approved by review 56 with changes C1–C4, which are applied. The sites are in
+  `tools/infeasible_sites.json`.
 - **held (private); see coordinator.** The body is on the BA receive or parse path (embargo area), or
   the site depends on a private lead or on a BAR-path caller. No case or proof work was done.
 - **debt: heap-field re-read.** The tested value is loaded from a heap object field, or rests on
@@ -58,6 +60,47 @@ Status as of strength-ht2 (2026-12-20):
   analysis.
 - **open-caller.** At least one caller passes an unguarded value (verdict lines in `guardnn/`).
   Not attempted.
+
+## Census
+
+| Body | Sites (one-way) | Class |
+|---|---|---|
+| `ieee80211_setup_basic_htrates` | 0x0 | P-guard (approved, review 52) |
+| `ieee80211_add_htcap` | 0x0 | P-guard (approved, review 52) (chained through `ieee80211_beacon_construct` a3) |
+| `ieee80211_add_htinfo` | 0x0 | P-guard (approved, review 52) (same chain) |
+| `ieee80211_add_htinfo_vendor` | 0x0 | P-guard (approved, review 52) |
+| `ieee80211_ht_deattach` | 0x4 | P-guard (approved, review 52) |
+| `ieee80211_ht_node_init` | 0x8 | P-guard (approved, review 52) |
+| `ht_send_action_ba_addba` | 0xc | P-dispatch (approved, review 52) |
+| `ht_send_action_ba_delba` | 0xc | P-dispatch (approved, review 52) |
+| `ieee80211_setup_htrates` | 0xe; 0x16; 0xbc | 0xe P-guard (approved); 0x16 and 0xbc debt: heap-field |
+| `ieee80211_ht_attach` | 0x4c; 0x172 | 0x4c P-guard (approved); 0x172 debt: heap-field |
+| `ieee80211_add_htcap_body` | 0xa; 0x10 | 0xa P-guard (approved); 0x10 debt: heap-field |
+| `ieee80211_add_htinfo_body` | 0xa; 0x12 | 0xa P-guard (approved); 0x12 debt: heap-field |
+| `ieee80211_ht_updateparams` | 0x1a; 0x22 | 0x1a held (private): its unguarded caller is `cnx_update_bss_more` from the scan beacon parser; 0x22 debt: heap-field |
+| `ieee80211_parse_htcap` | 0xc; 0xe | open-caller (`ieee80211_ht_updatehtcap` a0/a1 and `ieee80211_ht_updateparams` a1 unguarded) |
+| `ieee80211_update_channel` | 0xf4 | debt: heap-field (frame lead refuted; local-input survey below) |
+| `ieee80211_ampdu_request` | 0x16 | P-open-rom (approved, review 56) |
+| `ieee80211_ampdu_reorder` | 0x18; 0x1c | 0x18 P-open-rom (approved, review 56); 0x1c open-caller (`a1` is `sta_input`/`hostap_input`'s entry `a1`, reached through ROM/libpp rx slots) |
+| `ieee80211_ampdu_start_age_timer` | 0x18 | debt: global state |
+| `ampdu_dispatch` | 0x0; 0x6 | 0x0 held: every caller is NN, but one path runs through `ampdu_dispatch_upto`, which the BAR handler also calls; 0x6 debt: heap-field |
+| `ampdu_dispatch_as_many_as_possible` | 0xa; 0x12 | P-open-rom (approved, review 56) |
+| `ampdu_dispatch_all` | 0xa; 0x12 | P-open-rom (approved, review 56) |
+| `ampdu_dispatch_upto` | 0x18; 0x1c | held: `ieee80211_process_bar_info` (BAR receive path) is a caller, and 0x18's `a0` is NOT-NN there |
+| `ht_recv_action_ba_addba_request` | 0x22 | held (private); see coordinator |
+| `ht_recv_action_ba_delba` | 0xa | held (private); see coordinator |
+| `ieee80211_recv_bar` | 0x0; 0x2 | held (private); see coordinator |
+| `ampdu_rx_start.constprop.0` | 0x24 | held (private); see coordinator |
+| `ampdu_alloc_rx_ba_index` | 0x0 | held (private); see coordinator (only caller is `ampdu_rx_start`) |
+
+Through `tools/ledger_sync.py`, 11 bodies are now `strong`:
+- from review 52: setup_basic_htrates, add_htcap, add_htinfo, add_htinfo_vendor, ht_deattach,
+  ht_node_init, ht_send_action_ba_addba and ht_send_action_ba_delba;
+- from review 56: ampdu_dispatch_as_many_as_possible, ampdu_dispatch_all and
+  ieee80211_ampdu_request.
+
+Five more have reviewed sites but stay `partial`: setup_htrates, ht_attach, add_htcap_body,
+add_htinfo_body and ieee80211_ampdu_reorder.
 
 ### update_channel 0xf4: local inputs (survey; not a proof)
 
@@ -92,9 +135,12 @@ sites, a proof needs a writer census with interior pointers. RESULT.md's census 
   `../../infeasible-review-16/argaddr_verify/`.
 
 `romslots/` holds the ROM-side tools for PROOF-ht-open-rom:
-- `romslots.py` lists `net80211_funcs` slot reads in a ROM disassembly;
+- `romslots.py` is a comment-free CFG dataflow of the `net80211_funcs` pointer. Its `rom` mode uses
+  constant-tracked seeds (optionally `--lo12seed`) and its `flash` mode relocation seeds. It reports
+  slot reads, calls through slot values, and escapes;
 - `romwords.py` finds data words equal to given addresses;
-- `romaddr.py` finds `auipc`/`lui`-formed references;
+- `romaddr.py` finds direct jump, call and branch targets and `auipc`/`lui`-formed references,
+  ignoring objdump comments;
 - `run.sh` regenerates `results.txt`, including the flash slot-read listing.
 
 Usage is in each file's docstring. Retail disassembly is not committed; the proofs give the

@@ -4,8 +4,10 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-ht-open-rom: guarded-argument sites of the "open-ROM" bodies, with their ROM callers counted
 
-Author: strength-ht2 (libnet80211 fan-out), 2026-12-20. For independent review; nothing here is in
-`tools/infeasible_sites.json` yet.
+Author: strength-ht2 (libnet80211 fan-out), 2026-12-20. Approved by independent review 56
+(2026-12-20, all 6 sites; changes C1–C4 applied here: the true ROM read sets, the ROM `sta_input`
+and `ieee80211_encap_esfbuf` copies, a comment-free CFG `romslots.py`, the complete flash list).
+The entries are in `tools/infeasible_sites.json`.
 
 Archive: `libnet80211.a` sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290`,
 member `ieee80211_ht.o`. ROM ELFs: C3 rev0, rev3 and rev101 from esp-rom-elfs (first 16 hex digits of
@@ -56,40 +58,78 @@ In every in-domain execution, each body is entered with the tested parameter non
 
    There are no `MID` references, meaning none from another section into any body at a non-zero
    offset (the review-52 C2 extension).
-2. **No flash code reads those slots.** Every flash relocation that names `net80211_funcs` is listed
-   in `romslots/results.txt` ("flash" block), with the instructions that follow it. Apart from the
-   stores in `net80211_funcs_init`, the reads are of slots 132, 176 and 192–212. None reads 76, 92,
-   136 or 144. `net80211_softap_funcs_init` writes slot 132 only.
-3. **ROM reads of the slots.** `romslots/romslots.py` follows every load of the `net80211_funcs`
-   pointer in each ROM revision to the slot read and its use. No load is `UNRESOLVED`, which the
-   tool reports when it can't follow a load to a slot read. Results:
-   - Slots 76 and 92 are never read in any revision. So `ieee80211_ampdu_request` and
-     `ieee80211_ampdu_reorder` have no ROM callers in any image, and step 1 is their whole caller set.
-   - Slots 136 and 144 are read only inside the ROM copy of `ieee80211_ampdu_reorder`:
-     - rev0: slot 144 at 0x40044eb8;
-     - rev3: slot 144 at 0x400456e4;
-     - rev101: slot 144 at 0x40047364 and 0x400473c2;
-     - no revision reads slot 136.
-4. **That ROM copy never runs.** In each revision, the ROM copies of `ieee80211_ampdu_reorder`,
-   `ampdu_dispatch`, `ampdu_dispatch_all`, `ampdu_dispatch_as_many_as_possible`,
-   `ampdu_dispatch_upto` and `ieee80211_ampdu_start_age_timer` are referenced only by their own
-   `__call_<name>` jump-table stubs (`romslots/results.txt`, reference counts). No ROM instruction
-   reaches the stubs:
-   - no annotated jump or call;
-   - no `auipc` pair resolving to a stub or a copy (`romaddr.py`);
-   - no `lui` that could form the high part of one.
+2. **No flash code reads those slots.** `romslots/romslots.py flash` runs over every member of the
+   17 pinned archives (`romslots/results.txt`, "flash" block). It seeds on the 20
+   `R_RISCV_LO12_I net80211_funcs` pointer loads and follows them over each function's CFG.
+   - The slot reads are 132, 192, 196, 200, 204, 208 and 212, in these functions:
+     - `ampdu_dispatch`, `ap_rx_cb` and `wifi_nvs_cfg_init` (132);
+     - `wifi_mode_set` (192, 196);
+     - `wifi_stop_process` (196);
+     - `_do_wifi_start` and `ieee80211_hostapd_beacon_txcb` (200);
+     - `_do_wifi_stop` and `wifi_restart_process` (204);
+     - `wifi_disable_pmf_config_process` (200 and 204, two loads);
+     - `wifi_softap_set_config` (200, 204);
+     - `wifi_set_config_process` (208);
+     - `esp_wifi_get_config` (212).
+   - The only other escape of the pointer is `net80211_funcs_deinit` passing it to `free`.
+   - `net80211_softap_funcs_init` writes slots 132 and 184–212. `net80211_funcs_init` stores the
+     table pointer (LO12_S).
+   - No flash code reads 76, 92, 136 or 144. This agrees with review 56 (F4).
+3. **ROM reads of the slots.** `romslots/romslots.py rom` is a may-dataflow over each ROM function's
+   CFG, using no objdump comments. It finds the table address 0x3fcdf86c by constant tracking
+   (lui/auipc/addi/mv), so both forms are covered: `lw rX,-1940(rB)` and `addi rA,rB,-1940`
+   followed by `lw rX,0(rA)`. It follows the pointer through registers, stack spills and loops.
+   With `--lo12seed`, any `lw ...,-1940(·)` or `addi ...,-1940` is also seeded, whatever its base;
+   that run finds the same reads of these slots. The reads, identical to review 56's F1, are:
 
-   No ROM data word equals any of these addresses (`romwords.py`), in all three revisions. A stub
-   therefore runs only if image code links to its address through `esp32c3.rom.ld`:
-   - For `ieee80211_ampdu_reorder` that never happens: its line in `esp32c3.rom.ld` is commented
-     out, so every image links the flash body.
-   - For the ROM-bound bodies, the caller set by the 2026-12-18 ruling is the `C3_ROM_OVERRIDE`
-     image. `tools/rom-override/bodies.json` lists all of them, so the filtered ROM scripts bind
-     those names to the image's bodies, and nothing in the image refers to the ROM stubs. This
-     assumes the default override set, with `C3_ROM_OVERRIDE_ONLY`/`_EXCLUDE` unset.
+   | Slot (body) | rev0 | rev3 | rev101 | ROM reader (copy) |
+   |---|---|---|---|---|
+   | 76 (`ieee80211_ampdu_request`) | 0x40044170 | 0x4004495e | 0x400468fe | `ieee80211_encap_esfbuf` |
+   | 92 (`ieee80211_ampdu_reorder`) | 0x4004479c | 0x40044fca | 0x40046e7a | `sta_input` |
+   | 136 (`ampdu_dispatch_as_many_as_possible`) | 0x40044f2c | 0x40045758 | 0x400472a8 | `ieee80211_ampdu_reorder` |
+   | 144 (`ampdu_dispatch_all`) | 0x40044e02, 0x40044eb8 | 0x4004562e, 0x400456e4 | 0x40047364, 0x400473c2 | `ieee80211_ampdu_reorder` |
 
-   So the slot 144 reads in step 3 are dead code, and the ROM adds no caller to any of the four
-   bodies.
+   Each read is followed by a `CALL-THROUGH` of the loaded value. So every one of the four bodies has
+   ROM callers *in code*. The argument therefore rests on step 4: none of those ROM readers can run.
+
+   The tool also reports where the pointer escapes into argument registers at calls. In every case
+   the escaping register is the base of a slot load just before an indirect call. Review 56 (F1)
+   checked the flash callees for those registers and found none that reads them as a value. No other
+   tool here repeats that check, and it does not affect the conclusion, because every reader in the
+   table is unreachable.
+4. **The ROM readers never run.** In each revision, `romslots/results.txt` covers the ROM copies of
+   `sta_input`, `ieee80211_encap_esfbuf`, `ieee80211_ampdu_reorder`, `ampdu_dispatch`,
+   `ampdu_dispatch_all`, `ampdu_dispatch_as_many_as_possible`, `ampdu_dispatch_upto` and
+   `ieee80211_ampdu_start_age_timer`, and their `__call_` stubs:
+   - **Instruction references** (`romaddr.py`, ignoring objdump comments): the only direct
+     jump/call/branch to any of these addresses is each stub's own `j` to its copy. No `auipc` pair
+     resolves to one, and no `lui` could form the high part of one.
+   - **Data references** (`romwords.py`): no 32-bit word in any loaded section, at any 2-byte
+     alignment, equals any of these addresses.
+
+   So a copy runs only if image code links to its stub address through the C3 ROM linker scripts:
+   - `sta_input`:
+     - ESP-IDF binds only `rom_sta_input = 0x40001870` (`esp32c3.rom.ld`).
+     - `sta_input = rom_sta_input` is commented out in `esp32c3.rom.eco3.ld`, and
+       `sta_input = 0x40001870` is commented out in `esp32c3.rom.eco7.ld`.
+     - No pinned archive member (`nm` over all 17) and no ESP-IDF source, header or linker file
+       (`grep -rlw` outside the C3 ROM scripts) names `rom_sta_input`.
+     - `net80211_funcs_init` stores the flash `sta_input` into slot 88, so ROM pp code reaches the
+       flash body.
+   - `ieee80211_encap_esfbuf` and `ieee80211_ampdu_reorder`: their lines are commented out in
+     `esp32c3.rom.ld` (and `ieee80211_encap_esfbuf` also in `esp32c3.rom.eco7.ld`). Every image
+     links the flash bodies.
+   - `ampdu_dispatch_all` and `ampdu_dispatch_as_many_as_possible` are ROM-bound. The caller set by
+     the 2026-12-18 ruling is the `C3_ROM_OVERRIDE` image, where `tools/rom-override/bodies.json`
+     binds both names to the image's bodies. Their ROM copies don't read the slots at issue. The
+     readers of 136 and 144 are in the ROM copy of `ieee80211_ampdu_reorder`, which no override
+     setting binds. So review 56 (F6) found the earlier `ONLY`/`EXCLUDE` caveat unnecessary.
+
+   So none of the ROM readers in step 3 can run in any image:
+   - `ieee80211_ampdu_request` and `ieee80211_ampdu_reorder` have no ROM caller that can run;
+   - `ampdu_dispatch_as_many_as_possible` and `ampdu_dispatch_all` have none either.
+
+   Step 1 is the whole caller set of each body.
 5. **ESP-IDF sources.** `grep -rlwI` over `components/`, `examples/` and `tools/` (excluding `.a`)
    finds the dispatch and reorder names only in ROM linker scripts. For C3 that is
    `esp32c3.rom.ld`, already covered by step 4; S3's script is irrelevant. It finds
@@ -104,8 +144,9 @@ In every in-domain execution, each body is entered with the tested parameter non
 - **Embargo.** The `ampdu_dispatch*` and `ieee80211_ampdu_reorder` arguments are reorder-state
   pointers, tested for NULL. No frame field is involved, and the callers here are on the data
   receive path (`sta_input`, `hostap_input`, through `ieee80211_ampdu_reorder`), not the BA/ADDBA/BAR
-  action path. `ieee80211_ampdu_request` is the send-side request; the coordinator's 2026-12-20
-  ruling on send-side entry NULL tests applies to it.
+  action path. `ieee80211_ampdu_request` is the send-side request. Both are covered by the
+  coordinator's ruling recorded in `COORDINATOR-NOTES.md` as "2026-12-20 ruling: embargo scope for
+  entry NULL tests and data-path sites".
 
 ## Not claimed (recorded in README.md)
 

@@ -6329,10 +6329,10 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_add_htcap": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ieee80211_add_htinfo": {0x0},  # libnet80211: 0x0 assert/hang exit, reviewed infeasible (infeasible-review-52, tools/infeasible_sites.json)
         "ampdu_dispatch": {0x0, 0x6},  # libnet80211: (a) assert/hang exit 0x0, 0x6
-        "ampdu_dispatch_as_many_as_possible": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
-        "ampdu_dispatch_all": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12
+        "ampdu_dispatch_as_many_as_possible": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12, reviewed infeasible (infeasible-review-56, tools/infeasible_sites.json)
+        "ampdu_dispatch_all": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12, reviewed infeasible (infeasible-review-56, tools/infeasible_sites.json)
         "ampdu_dispatch_upto": {0x18, 0x1c},  # libnet80211: (a) assert/hang exit 0x18, 0x1c
-        "ieee80211_ampdu_reorder": {0x18, 0x1c},  # libnet80211: (a) assert/hang exit 0x18, 0x1c
+        "ieee80211_ampdu_reorder": {0x18, 0x1c},  # libnet80211: (a) assert/hang exit 0x18 (reviewed infeasible, infeasible-review-56), 0x1c (open caller)
         # 0x240: uninit: the ic116 arm (unexpected state, mesh on) reaches .L275 with the reason byte sp+59 never
         #   written; retail passes stack garbage to the wpa callback and event (C uses the reason code, see source
         #   comment)
@@ -6428,7 +6428,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_ht_attach": {0x4c, 0x172},  # libnet80211: (a) assert/hang exit 0x4c (reviewed infeasible, infeasible-review-52); 0x172 one-way (heap-field re-read: analysis debt)
         "ampdu_rx_start": {0x24},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         "ht_recv_action_ba_addba_request": {0x22},  # libnet80211: (a) assert/hang exit 0x22
-        "ieee80211_ampdu_request": {0x16},  # libnet80211: (a) assert/hang exit 0x16
+        "ieee80211_ampdu_request": {0x16},  # libnet80211: (a) assert/hang exit 0x16, reviewed infeasible (infeasible-review-56, tools/infeasible_sites.json)
         "ieee80211_parse_htcap": {0xc, 0xe},  # libnet80211: (a) assert/hang exit 0xc, 0xe
         "ieee80211_update_channel": {0xf4},  # libnet80211: (a) assert/hang exit 0xf4
         # 0x14c: infeasible: re-read of g_ic+440, checked non-NULL at 0x11c; only the supplicant rx hook (440->[0]) runs

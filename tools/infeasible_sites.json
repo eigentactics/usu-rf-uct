@@ -19036,6 +19036,74 @@
         "reviewer": "infeasible-review-55",
         "reviewed": "2026-12-20"
       }
+    ],
+    "ampdu_dispatch_as_many_as_possible": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht2 (strength-ht2)",
+        "reviewer": "infeasible-review-56",
+        "reviewed": "2026-12-20",
+        "site": "0xa",
+        "argument": "Entry NULL test (beqz a0 on the entry value; NULL arm = wifi_log then j .) never taken: its only caller ieee80211_ampdu_reorder +0x162 passes a guarded a0. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
+        "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      },
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht2 (strength-ht2)",
+        "reviewer": "infeasible-review-56",
+        "reviewed": "2026-12-20",
+        "site": "0x12",
+        "argument": "Entry NULL test (bnez a1 on the entry value; NULL arm = wifi_log then j .) never taken: its only caller ieee80211_ampdu_reorder +0x162 passes a guarded a1. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
+        "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      }
+    ],
+    "ampdu_dispatch_all": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht2 (strength-ht2)",
+        "reviewer": "infeasible-review-56",
+        "reviewed": "2026-12-20",
+        "site": "0xa",
+        "argument": "Entry NULL test (beqz a0 on the entry value; NULL arm = wifi_log then j .) never taken: its callers ieee80211_ampdu_reorder +0x1f4/+0x256 pass a guarded a0. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
+        "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      },
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht2 (strength-ht2)",
+        "reviewer": "infeasible-review-56",
+        "reviewed": "2026-12-20",
+        "site": "0x12",
+        "argument": "Entry NULL test (bnez a1 on the entry value; NULL arm = wifi_log then j .) never taken: its callers ieee80211_ampdu_reorder +0x1f4/+0x256 pass a guarded a1. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
+        "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      }
+    ],
+    "ieee80211_ampdu_request": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht2 (strength-ht2)",
+        "reviewer": "infeasible-review-56",
+        "reviewed": "2026-12-20",
+        "site": "0x16",
+        "argument": "Entry NULL test (bnez a0 on the entry value; NULL arm = wifi_log then j .) never taken: its callers ieee80211_encap_esfbuf +0x502 and esp_test_{sta,ap}_create_addba pass a guarded a0. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
+        "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      }
+    ],
+    "ieee80211_ampdu_reorder": [
+      {
+        "archive": "libnet80211.a",
+        "author": "claude/n80-s-ht2 (strength-ht2)",
+        "reviewer": "infeasible-review-56",
+        "reviewed": "2026-12-20",
+        "site": "0x18",
+        "argument": "Entry NULL test (beqz a0 on the entry value; NULL arm = wifi_log then j .) never taken: its callers hostap_input +0x5de and sta_input +0x510 pass a guarded a0. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
+        "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      }
     ]
   }
 }
