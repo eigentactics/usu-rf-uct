@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# python3 -I physlots.py libphy.dis libphy.syms 40 256 272 336 428 440 464 (pinned libphy.a, sdk/c3-radio-archives.sha256)
 functions: 293 loading g_phyFuns: 109
 slot 40 (10 words) tracked 15 sites in 12 functions
   tracked phy_track.o:rom1_txpwr_cal_track+0x5a
