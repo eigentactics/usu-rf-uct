@@ -499,7 +499,8 @@ def main():
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     COPYB, COPYB_USED = None, set()
-    RCHEAP = {}   # pt-maclist --range-copies-heap: (fn, addr) -> length of each heap copy written by range
+    RCHEAP = {}; TSIZE = {}   # pt-maclist --range-copies-heap: (fn, addr) -> (length, offset, object size) of each heap copy written by
+    # range; TSIZE: type -> the constant sizes of its allocation sites (None once a birth has no constant size; review 88)
     INDAR, INDAR_USED = {}, set()
     if A.ind_arity:
         iaj_ = json.load(open(A.ind_arity)); assert iaj_.get('schema') == 'ind-arity/1', 'ind-arity schema'
@@ -1683,11 +1684,14 @@ def main():
                         n_ = next(iter(n_)) if len(n_) == 1 and all(isinstance(x, tuple) and x[0] == 'C' for x in v('a2')) else None
                         # pt-stack --range-copies: the copy length, or its bound under --index
                         rc_a2_ = nobl(v)('a2')
+                        # review 88: only an entry with a length argument has a length (strcpy has none: a2 is stale)
+                        rc_lreg_ = ('a%d' % e['len_args'][0]) if (e is not None and e.get('len_args')) else ('a2' if (e is None and ext_name in ('memcpy', 'memmove')) else None)
+                        if rc_lreg_ != 'a2': n_ = None; rc_a2_ = frozenset()
                         rc_len_ = n_ if n_ is not None else (max(sc(y)[2] for y in rc_a2_) if (A.index and rc_a2_ and all(sc(y) is not None and sc(y)[2] is not None for y in rc_a2_)) else None)
                         if rc_len_ is not None and not (0 <= rc_len_ <= 4096): rc_len_ = None
                         # pt-stack --copy-bounds: a reviewed per-site bound on the copy length (the file's provenance)
                         cb_key_ = '%s+0x%x' % (f.name, a)
-                        if COPYB is not None and cb_key_ in COPYB:
+                        if COPYB is not None and cb_key_ in COPYB and rc_lreg_ is not None:
                             COPYB_USED.add(cb_key_)
                             rc_len_ = COPYB[cb_key_] if rc_len_ is None else min(rc_len_, COPYB[cb_key_])
                         def words(m, k):
@@ -1724,13 +1728,14 @@ def main():
                         record_write(f, a, 'COPY:' + ext_name, dst, 0, None, frozenset(content), ext_name)
                         for x in dst:
                             if isinstance(x, tuple) and x[0] == 'T' and A.range_copies_heap and rc_len_ is not None and isinstance(x[2], int) \
-                                    and x[1] == base_of(x[1]) and x[1] not in LAYOUT and x[1] not in STRIDE and x[1] not in SUBRANGE:
+                                    and x[1] == base_of(x[1]) and x[1] not in LAYOUT and x[1] not in STRIDE and x[1] not in SUBRANGE \
+                                    and TSIZE.get(x[1]) and 0 <= x[2] and x[2] + rc_len_ <= min(TSIZE[x[1]]):
                                 # pt-maclist --range-copies-heap: as --range-copies for globals, a copy of a known (or bounded) length
                                 # into a heap type at a known offset writes only the words that overlap [o, o + n): no smear. Before,
                                 # it smeared the whole type, so the 6-byte MAC copy into a MAC-list element (+4) reached its link
                                 # word (+0), and the list code's loads and stores through that word then reached every pointer the
                                 # source buffer may hold
-                                RCHEAP[(f.name, a)] = rc_len_
+                                dep(('FM', x[1])); RCHEAP[(f.name, a)] = (rc_len_, x[2], min(TSIZE[x[1]]))
                                 for k in range(x[2] - 3, x[2] + rc_len_): setFM(x[1], k, frozenset(content))
                             elif isinstance(x, tuple) and x[0] == 'T':
                                 tt = subof(x[1], x[2]) if (x[1] in LAYOUT and x[2] is not None) else x[1]
@@ -1887,6 +1892,10 @@ def main():
                             if retain: esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     for r in CALLER: R[r] = frozenset({X})
                     # an allocation returns the new object or NULL (NUL: removed on the non-NULL edge of beqz/bnez)
+                    for t in born:   # review 88: a type's allocation sizes (None: some birth has no constant size)
+                        sz_ = frozenset(sizes) if (len(sizes) == len(v('a0')) and sizes) else None
+                        nsz_ = None if (t in TSIZE and TSIZE[t] is None) or sz_ is None else (TSIZE.get(t, frozenset()) | sz_)
+                        if t not in TSIZE or nsz_ != TSIZE[t]: TSIZE[t] = nsz_; bump(('FM', t))
                     R['a0'] = frozenset({('T', t, 0) for t in born} | ({NUL} if born else {X}) | realloc_old); R['a1'] = frozenset({X})
                     if chan is not None and chan[1] is not None: R['a0'] = chan[1]
                     succ = [nxt[a]]
@@ -2346,7 +2355,7 @@ def main():
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     if A.range_copies_heap:
         print('## RCHEAP %d heap copies written by range' % len(RCHEAP))
-        for k_ in sorted(RCHEAP): print('RCHEAP\t%s+0x%x\t%d' % (k_[0], k_[1], RCHEAP[k_]))
+        for k_ in sorted(RCHEAP): print('RCHEAP\t%s+0x%x\tlen %d\toff %d\tsize %d' % ((k_[0], k_[1]) + RCHEAP[k_]))
     if COPYB is not None:
         for k_ in sorted(COPYB): print('COPYBOUND\t%s\t%d\t%s' % (k_, COPYB[k_], 'used' if k_ in COPYB_USED else 'unused'))
     for k_ in sorted(INDAR): print('INDARITY\t%s+0x%x\t%d\t%s' % (k_[0], k_[1], INDAR[k_], 'used' if k_ in INDAR_USED else 'unused'))

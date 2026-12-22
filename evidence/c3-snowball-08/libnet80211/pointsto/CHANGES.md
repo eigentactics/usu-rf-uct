@@ -22,6 +22,14 @@ output is unchanged (the diagnostics only print under `PTSTO_DEBUG`).
   smear, `PARAM`, `PIND` or `RET` to receive a tracked atom of a type containing SUBSTR).
 - `stack/cb_tables.json`: `wpa_funcs` slot 88 (`wpa_config_done`) and a new `wpa2_funcs` table at `g_ic+440`
   (ROM census `stack/romflow440.txt`).
+- Review 88 (shared copy path, so also step 11's `--range-copies` and the frame branch):
+  - The copy length comes from the ext entry's `len_args`; built-in `memcpy`/`memmove` keep `a2`. A copy with no
+    length argument, such as `strcpy`, has no length and keeps the old rule, and `--copy-bounds` needs a length
+    register. This is a soundness fix; the C3 pass-1 output is byte-identical before and after it.
+  - `--range-copies-heap` also requires `0 <= o` and `o + n <=` the type's smallest constant allocation size
+    (`TSIZE`, monotone).
+  - `RCHEAP` lines now read `site len N off O size S`.
+  - Controls: `stack/c_r88.S` and `stack/c_r88g.S`. Mutants: `hcopy-no-lowpad`, `hcopy-any-len`, `hcopy-no-size`.
 - `stack/cb_tables.json`: `wpa_funcs` slots 12 (`wpa_sta_connected_cb`) and 0 (`wpa_attach`), pt-getie's entries, committed here.
 
 ## claude/pt-stack (stack-address escape refinement): one opt-in option, one shared-path fix

@@ -16,6 +16,10 @@ for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rt$c.o" c_ret.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/hc$c.o" c_hcopy.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SZ=16 -o "$D/r88_$c.o" c_r88.S || exit 1; done
+riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=4 --defsym SZ=8 -o "$D/r88_4.o" c_r88.S || exit 1
+riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=5 --defsym SZ=12 -o "$D/r88_5.o" c_r88.S || exit 1
+for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r88g$c.o" c_r88g.S || exit 1; done
 for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/coa$c.o" c_coa.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ind$c.o" c_ind.S || exit 1; done
@@ -194,6 +198,16 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'hcopy-word4'     "$(hcw --index --range-copies --range-copies-heap "$D/hc2.o")" hc_use
     has  'hcopy-word8'     "$(hcw --index --range-copies --range-copies-heap "$D/hc3.o")" hc_use
     has  'hcopy-unbounded' "$(hcw --index --range-copies --range-copies-heap "$D/hc4.o")" hc_use
+    # review 88 (c_r88.S, c_r88g.S): the copy length comes from the ext entry's len_args (strcpy has none, its a2 is
+    # stale), the o-3 lower pad, and the object-size check (copy inside [0, size) only)
+    rgw() { local sz=$1; shift; python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --alloc elem=372:$sz --field node:40:4 --ext-table ../ext/ext_table.json --index --range-copies "$@" 2>/dev/null | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs; }
+    has  'r88-1 lowpad'        "$(rgw 16 --range-copies-heap "$D/r88_1.o")" hc_use
+    has  'r88-2 strcpy stale a2' "$(rgw 16 --range-copies-heap "$D/r88_2.o")" hc_use
+    lacks 'r88-3 memcpy n=2'   "$(rgw 16 --range-copies-heap "$D/r88_3.o")" hc_use
+    has  'r88-4 past the end'  "$(rgw 8 --range-copies-heap "$D/r88_4.o")" hc_use
+    lacks 'r88-5 inside'       "$(rgw 12 --range-copies-heap "$D/r88_5.o")" hc_use
+    has  'r88g-1 global strcpy stale a2' "$(rgw 16 "$D/r88g1.o")" hc_use
+    lacks 'r88g-2 global memcpy n=2'     "$(rgw 16 "$D/r88g2.o")" hc_use
     # --osi-event-copy (c_evt.S): _event_post copies size bytes of its data argument
     evg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi_e.json" --fnptr "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_-]*' | awk '{print $NF}' | xargs; }
     has  'evt base'      "$(evg "$D/ev1.o")" stack-escape
@@ -265,6 +279,9 @@ mutant cb-nd-table     ptsto.py    "s.replace(\"None if nd_ else '@cb:' + t_['na
 mutant rcopy-no-write  ptsto.py    "s.replace('for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))', 'pass')" || fail=1
 mutant hcopy-first-word  ptsto.py    "s.replace('for k in range(x[2] - 3, x[2] + rc_len_): setFM(x[1], k, frozenset(content))', 'for k in range(x[2], x[2] + 1): setFM(x[1], k, frozenset(content))')" || fail=1
 mutant hcopy-unbounded  ptsto.py    "s.replace('A.range_copies_heap and rc_len_ is not None and isinstance(x[2], int)', 'A.range_copies_heap and (rc_len_ := 4 if rc_len_ is None else rc_len_) is not None and isinstance(x[2], int)')" || fail=1
+mutant hcopy-no-lowpad   ptsto.py    "s.replace('for k in range(x[2] - 3, x[2] + rc_len_): setFM(x[1], k, frozenset(content))', 'for k in range(x[2], x[2] + rc_len_): setFM(x[1], k, frozenset(content))')" || fail=1
+mutant hcopy-any-len     ptsto.py    "s.replace(\"if rc_lreg_ != 'a2': n_ = None; rc_a2_ = frozenset()\", 'pass')" || fail=1
+mutant hcopy-no-size     ptsto.py    "s.replace('and TSIZE.get(x[1]) and 0 <= x[2] and x[2] + rc_len_ <= min(TSIZE[x[1]]):', ':')" || fail=1
 mutant ext-retain-no-frame ptsto.py "s.replace(\"if hasS: escst = True; esc_add(stackvals, 'stack-escape')\", 'pass')" || fail=1
 mutant evt-no-range     ptsto.py    "s.replace('for k_ in [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + ev_n]:', 'for k_ in []:')" || fail=1
 mutant evt-vreads-dropped ptsto.py  "s.replace('for (o_, j_) in u.vreads:', 'for (o_, j_) in ():')" || fail=1

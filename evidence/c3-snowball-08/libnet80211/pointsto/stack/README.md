@@ -1099,8 +1099,10 @@ independent review.
   `--auto-alloc` they form one type, `@hostap_add_in_mac_list+0x98`. Layout: `+0` link word, `+4..+9` the MAC,
   copied from the caller's argument by a 6-byte `memcpy`. The element is appended with the usual STAILQ tail
   insert and unlinked with STAILQ_REMOVE (the store at `+0x104` writes the successor into the predecessor's link
-  word). ESP-IDF's weak overrides of these three functions (`esp_wifi/src/wifi_init.c:680-696`, inside the `#ifndef CONFIG_ESP_WIFI_SOFTAP_SUPPORT` at `:606`) are compiled only
-  without `CONFIG_ESP_WIFI_SOFTAP_SUPPORT` (default y), so the retail bodies are the ones linked.
+  word). The retail definitions of these three functions are weak symbols. ESP-IDF has strong stubs for them
+  (`esp_wifi/src/wifi_init.c:680-696`), but they sit inside the `#ifndef CONFIG_ESP_WIFI_SOFTAP_SUPPORT` at `:606`,
+  so they are compiled only without SoftAP support (default y). In the default build the retail bodies are the
+  ones linked (wording fixed after review 88).
 
 **The seed: two imprecisions, found with `PTSTO_DEBUG=fm:`, `val:` and `smear:`.**
 
@@ -1138,7 +1140,8 @@ into a tracked heap type `t` at a known offset `o` writes the copied content to 
 - Unchanged: the copy's source side (`--copy-exact`, the escaped-source X | ESC), the record of the write
   (`COPY:` writes, `ZBLOCK`, so never-stored words of a zero-allocated type read X after any copy), and the
   `field-of-escaped` escape of what is copied into an escaped type (through `setFM`).
-- Each run prints `## RCHEAP N` and one `RCHEAP site length` line per call site the rule applied at.
+- Each run prints `## RCHEAP N` and one `RCHEAP site len N off O size S` line per call site the rule applied at
+  (the size field was added after review 88).
 
 **Data: two `cb_tables.json` additions** (the `--cb-tables` mechanism of step 4, with its in-run writer check).
 
@@ -1173,6 +1176,50 @@ reader loads one word of the element and writes `node+40` through it.
 Mutants: `hcopy-first-word` (only the first overlapping key written: case 3 fails) and `hcopy-unbounded` (an
 unknown length taken as 4: case 4 fails). The other control scripts are unaffected: the option is off by default
 and the diagnostics only print.
+
+**Review 88 changes** (review 88 approved the tables and the element; for `--range-copies-heap` it asked for the
+changes below, which come from its diff, `~/scratch/review-88/r88-fix.diff`):
+
+- **The copy length comes from the external's `len_args`.** Before, the length register was always `a2`, for
+  every `kind: copy` external. `strcpy` (`kind: copy`, two arguments, no `len_args`) copies strlen(src)+1 bytes,
+  and its `a2` is a stale register, so a small stale `a2` let the rule drop words the copy reaches. The same code
+  serves step 11's `--range-copies` for globals and the frame-copy branch, so the defect was in the approved
+  step-11 option too. Now:
+  - the length is the register named by the entry's `len_args`;
+  - without an ext table, only `memcpy` and `memmove` take `a2`;
+  - with no length register, the copy has no length and keeps the old whole-object rule;
+  - a `--copy-bounds` entry applies only where there is a length register.
+- **The object-size check.** `TSIZE[t]` holds the constant sizes of every allocation site born as type `t`.
+  - It is monotone: any birth whose size is not a constant makes it unknown for good, with a `bump` on every change.
+  - The rule applies only where the size is known and `0 <= o` and `o + n <= min(size)`; otherwise the old rule
+    applies.
+  - The MAC-list element passes (12 bytes; the copy covers 4..10).
+- Controls: `c_r88.S` cases 1-5 and `c_r88g.S` (the reviewer's, in `controls-stack.sh`).
+
+  | Control | What it does | Expected |
+  |---|---|---|
+  | r88-1 | 6 bytes to `elem+6`, the aligned word at `+4` loaded (the `o-3` pad) | writer |
+  | r88-2 | `strcpy` with a stale `a2 = 2` | writer |
+  | r88-3 | `memcpy`, n = 2 | no writer |
+  | r88-4 | a copy past the end of an 8-byte element | writer |
+  | r88-5 | the same copy inside a 12-byte element | no writer |
+  | `c_r88g.S` 1 / 2 | the globals path: `strcpy` with a stale `a2` / `memcpy` | writer / no writer |
+
+  New mutants `hcopy-no-lowpad`, `hcopy-any-len` and `hcopy-no-size` each fail at least one check.
+- `romflow440.txt` was regenerated with main's jr-fixed `romflow.py`. Its rows are unchanged.
+
+**Impact on the approved step-11 `--range-copies` (globals).** C3 pass 1 with step 17's option set, which includes
+`--range-copies` but not `--range-copies-heap`, plus this branch's `cb_tables.json`, was run with the tool before
+the fix (61c331b7) and after it, from the same seeds. The figures do not change:
+
+- the `.txt` output (every FIELD and GFIELD writer list, ESC, CBTABLE, COPYBOUND and INDARITY line) is
+  byte-identical;
+- the written stack resolutions are identical;
+- the stderr escape lines are the same set; only the order of two lines and the reason printed for one first
+  escape differ;
+- counts: vap+312 257, vap+324 255, node+0 255, `g_ic+16` 18, `g_ic+436` 22, eb 24/23/20, ESC 24.
+
+C3's only `strcpy`, in `ieee80211_phy_mode_show`, copies into a frame buffer whose figures the fix does not move.
 
 **Diagnostics** (print only): `PTSTO_DEBUG=fm:SUBSTR`, exact-offset growth of a heap type's words, and
 `PTSTO_DEBUG=val:SUBSTR`, the first memory word, smear, parameter, indirect parameter or return that receives a
@@ -1244,7 +1291,7 @@ committed on this branch to avoid a JSON conflict. Their provenance is in the fi
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 124 checks and 40 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S`, `c_hcopy.S` added). Each check runs
+has 131 checks and 43 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S`, `c_hcopy.S`, `c_r88.S`, `c_r88g.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and

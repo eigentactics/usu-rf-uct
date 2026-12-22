@@ -1,8 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# romflow.py (../../ptapply/romflow.py) LO=440 HI=443 over `objdump -d --no-show-raw-insn` of the esp-rom-elfs 20260528
-# esp32c3_rev{0,3,101}_rom.elf listings (pt-maclist, the wpa2_funcs holder g_ic+440). Every row: no store to g_ic+440..443,
-# no store through g_ic at an unknown offset. Positive control: the same listings with 580 584 list the g_ic+582/+583 writers.
+# romflow.py LO=440 HI=443, regenerated with main's jr-fixed romflow (origin/main 3e4bc322: evidence/c3-snowball-08/libnet80211/ptapply/romflow.py
+# with ../globals/romjr.py, --elf for the jump-table words; ROM jr fix 435eae58c) over `objdump -d --no-show-raw-insn` of the
+# esp-rom-elfs 20260528 esp32c3_rev{0,3,101}_rom.elf listings (pt-maclist, the wpa2_funcs holder g_ic+440). The rows are
+# identical to the pre-fix tool's output committed at 631b3508 and to review 88's re-run. Every row: no store to
+# g_ic+440..443, no store through g_ic at an unknown offset. Positive control: the same tool and listings with 580 584
+# list the g_ic+582/+583 writers in all three revisions.
 ## rev0
 cnx_node_is_existing             -
 cnx_node_search                  -
