@@ -50,7 +50,7 @@ One source, `targets/esp32c3/baseline/main/ble_vhci_rounds.c`, built by
 ### Build (no board needed)
 
 ```sh
-. ~/esp/esp-idf/export.sh            # vathek: export PATH=$HOME/.local/bin:$PATH; . ~/.cargo/env first
+. ~/esp/esp-idf/export.sh            # over non-login ssh: put the toolchain on PATH first
 python3 -B targets/esp32c3/gen/regen-data.py
 for r in sweep extadv peradv conn-central conn-peripheral; do
     C3_BLE_VHCI=$r C3_BLE_TX_DBM=-12 tools/check-ble-workload.sh retail removed removed-romov
@@ -83,10 +83,10 @@ Bench rules as in the fan-out brief: full 4 MB read-back and verify against the 
 and after every round, restore afterwards; C3 TX read back (the images print it); no Wi-Fi is
 started by these images; our own boards only; kill by recorded PID.
 
-**Single-board rounds (1, 2, 3).** On c3-120c, for each round, retail first:
+**Single-board rounds (1, 2, 3).** On the measured board, for each round, retail first:
 
 ```sh
-python -B tools/ble-board-pair.py --port /dev/serial/by-id/<c3-120c> --adv-only --pass-marker vhci_sweep \
+python -B tools/ble-board-pair.py --port /dev/serial/by-id/<measured board> --adv-only --pass-marker vhci_sweep \
     --image retail=local/ble-check/vhci-sweep/retail/c3_diagnostic.bin \
     --image removed=local/ble-check/vhci-sweep/removed/c3_diagnostic.bin \
     --image removed-romov=local/ble-check/vhci-sweep/removed-romov/c3_diagnostic.bin \
@@ -97,10 +97,10 @@ Pass: every scenario `passed`, `hci_lines_match` and `pass_markers_match` true. 
 shards (`--image removed-cov1of4=...` and so on, with `--linger 10`) and
 `tools/coverage_report.py <shard ELF> <serial log>` per shard.
 
-**Connection round (4).** Two boards. Flash the peer (c3-7f64 or c3-a3a8, after its own read-back)
-with the *other* role's peer image and leave it running, then run the measured role on c3-120c as
+**Connection round (4).** Two boards. Flash the peer board (after its own read-back)
+with the *other* role's peer image and leave it running, then run the measured role on the measured board as
 above with `--pass-marker vhci_conn_central` (or `vhci_conn_peripheral`). The peer repeats its role,
-so one flash serves every scenario of a role. Then swap: peer gets the other peer image, c3-120c the
+so one flash serves every scenario of a role. Then swap: peer gets the other peer image, the measured board the
 other role. Restore the peer's as-found image afterwards. Each measured image runs two sessions
 (the central's first with LE Create Connection, the second with LE Extended Create Connection).
 
