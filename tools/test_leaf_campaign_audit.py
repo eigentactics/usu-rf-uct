@@ -66,5 +66,31 @@ class ObservationTest(unittest.TestCase):
                 "other", 0x4004094C, Path(temporary)))
 
 
+class TrustedUnitTest(unittest.TestCase):
+    """C3_COVERAGE keeps static helpers out of line (fill_disconnect_event -> wl_clear_ap_no_lr)."""
+    OWNER = "esp-idf/main/libmain.a(ieee80211_sta_new_state.c.obj)"
+    UNITS = {"ieee80211_sta_new_state", "wl_clear_ap_no_lr"}
+
+    def test_static_helper_of_trusted_unit_is_attributed_to_the_unit(self):
+        self.assertEqual(audit.trusted_unit(self.OWNER, "fill_disconnect_event", True, self.UNITS),
+                         "ieee80211_sta_new_state")
+
+    def test_global_symbol_is_not_attributed(self):
+        self.assertIsNone(audit.trusted_unit(self.OWNER, "fill_disconnect_event", False, self.UNITS))
+
+    def test_untrusted_unit_is_not_attributed(self):
+        self.assertIsNone(audit.trusted_unit(self.OWNER, "fill_disconnect_event", True, {"wl_clear_ap_no_lr"}))
+
+    def test_function_in_its_own_unit_is_not_attributed(self):
+        owner = "esp-idf/main/libmain.a(ieee80211_sta_new_state.c.obj)"
+        self.assertIsNone(audit.trusted_unit(owner, "ieee80211_sta_new_state", True, self.UNITS))
+
+    def test_non_c_objects_are_not_attributed(self):
+        for owner in ("esp-idf/main/libmain.a(ieee80211_sta_new_state.o)",
+                      "/sdk/libnet80211.a(ieee80211_sta_new_state.c.obj)",
+                      "esp-idf/main/libmain.a(probe.c.obj)"):
+            self.assertIsNone(audit.trusted_unit(owner, "fill_disconnect_event", True, self.UNITS), owner)
+
+
 if __name__ == "__main__":
     unittest.main()

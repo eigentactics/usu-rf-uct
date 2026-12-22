@@ -37,6 +37,25 @@ def replacement_owner(owner, name, rust, extra_source_callers=()):
             (name in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)")))
 
 
+def trusted_unit(owner, caller, local, units):
+    """The trusted C function whose translation unit holds a static caller, or None.
+
+    A file-local helper of a reconstructed C file (fill_disconnect_event, static in
+    ieee80211_sta_new_state.c) is usually inlined into that file's own function, which the audit
+    then sees as the caller. A build that keeps it out of line (C3_COVERAGE's
+    -finstrument-functions does) shows the helper instead, whose object is not named after it.
+    Attribute such a call to the unit's function when that function is itself trusted (a traced
+    body, a helper or a --source-caller), exactly as if the helper had been inlined; the linked
+    path check then continues from that function. Global symbols, Rust objects and units of
+    untrusted C are not attributed."""
+    if not local:
+        return None
+    match = re.search(r"/libmain\.a\(([^()/]+)\.c\.obj\)$", owner)
+    if not match or match[1] == caller or match[1] not in units:
+        return None
+    return match[1]
+
+
 def direct_transfer(line):
     """Return (pc, instruction bytes, opcode, target, callee) for an annotated transfer."""
     patterns = (
@@ -95,19 +114,23 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
         # Archive-out (tools/archive-out/archive_out.cmake): libnet80211.a is not on the link
         # line, so no retail body can be linked from it (blob_bytes.py --require-out proves the map).
         selected = None
-    defined = re.findall(r"^([0-9a-f]+)\s+[TtWw]\s+(\S+)$",
+    defined = re.findall(r"^([0-9a-f]+)\s+([TtWw])\s+(\S+)$",
                          subprocess.check_output([tool("nm"), "--defined-only", elf], text=True), re.M)
-    addresses = {name: int(addr, 16) for addr, name in defined}
+    addresses = {name: int(addr, 16) for addr, _, name in defined}
+    local = {name for _, kind, name in defined if kind == "t"} - \
+        {name for _, kind, name in defined if kind != "t"}
     definitions = {}
-    for _, name in defined:
+    for _, _, name in defined:
         definitions[name] = definitions.get(name, 0) + 1
     sections = {member: (object_sections(stock, member),
                          object_sections(selected, member, allow_missing=True) if selected else {})
                 for member in {MEMBERS[name] for name in names}}
     observation_callers = set(observation_callers)
     source_symbols = set(names) | set(helpers) | set(extra_source_callers) | observation_callers
+    units = (set(names) | set(helpers) | set(extra_source_callers)) - rust
     traced = list(names) + [name for name in helpers if name not in names]
     callers = {name: {} for name in traced}
+    unit_of = {}  # static C caller -> the trusted function of its unit (trusted_unit)
     dump = subprocess.check_output([tool("objdump"), "-d", elf], text=True)
     caller = None
     return_sites = {}
@@ -137,7 +160,11 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
                 retail = owner.endswith((".o)", ".obj)")) and any(lib in owner for lib in ("libnet80211.a(", "libwpa_supplicant.a(", "libpp.a(", "libcore.a(", "libesp_wifi.a("))
                 replacement = replacement_owner(owner, caller, rust, extra_source_callers)
                 observation = caller in observation_callers and owner.endswith("/libmain.a(probe.c.obj)")
-                if retail or replacement or observation:
+                unit = None if retail or replacement or observation else \
+                    trusted_unit(owner, caller, caller in local and definitions[caller] == 1, units)
+                if unit:
+                    unit_of[caller] = unit
+                if retail or replacement or observation or unit:
                     callers[callee][pc] = (caller, pc + size if opcode in ("jal", "jalr") else None)
     application_sha256 = digest(build / "c3_diagnostic.bin")
     observed = {}
@@ -221,14 +248,14 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
         owner = linked_owner(source_map, section, address)
         if not replacement_owner(owner, name, rust) or name + "_retail" in addresses:
             raise ValueError(f"unexpected final owner or surviving retail alias for {name}")
-        origins = {origin for origin, _ in callers[name].values()}
+        origins = {unit_of.get(origin, origin) for origin, _ in callers[name].values()}
         # The composed setup_rates replaces the only immediate retail caller
         # of is_support_rate. Verify there is still a path from retail into it.
         ancestors = set(origins)
         pending = list(origins.intersection(traced))
         while pending:
             parent = pending.pop()
-            upstream = {origin for origin, _ in callers[parent].values()} - ancestors
+            upstream = {unit_of.get(origin, origin) for origin, _ in callers[parent].values()} - ancestors
             pending.extend(upstream.intersection(traced))
             ancestors.update(upstream)
         if not ancestors.difference(source_symbols) and not ancestors.intersection(extra_source_callers):
@@ -237,6 +264,8 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
                       retail_callers=sorted(origins.difference(source_symbols)))
         if origins.intersection(source_symbols):
             record["source_callers"] = sorted(origins.intersection(source_symbols))
+        if static := {origin: unit_of[origin] for origin, _ in callers[name].values() if origin in unit_of}:
+            record["static_callers"] = dict(sorted(static.items()))
         if log and observed[name]:
             record.update(attribute(name, observed[name]))
             record["observed_return_address"] = hex(observed[name])
