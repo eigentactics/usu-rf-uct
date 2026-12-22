@@ -488,6 +488,9 @@ def main():
         # eb lane: more than WIDEN distinct constants collapse to X (NULL is kept: A-NULL)
         if sum(1 for x in u if isinstance(x, tuple) and x[0] == 'C') > WIDEN:
             u = frozenset(x for x in u if not (isinstance(x, tuple) and x[0] == 'C' and x[1] != 0)) | {X}
+        # pt-types: the same for absolute addresses ('A'), so a loop stepping one terminates
+        if sum(1 for x in u if isinstance(x, tuple) and x[0] == 'A') > WIDEN:
+            u = frozenset(x for x in u if not (isinstance(x, tuple) and x[0] == 'A')) | {X}
         if len(u) <= WIDEN and not any(isinstance(x, tuple) and ((x[0] in 'TG' and x[2] is None) or (x[0] == 'S' and x[1] is None)) for x in u):
             r = u
         else:
