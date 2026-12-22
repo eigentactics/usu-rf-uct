@@ -125,7 +125,7 @@ Every site stays as recorded. None is closable without ESC ∌ node.
 | strength-ht | update_channel 0xf4 | node+171 | debt: the known-offset census finds no `sb …,171(node)` store in libnet80211/libpp (all writers are at unknown offset); not closable while ESC ∋ node |
 | strength-ioctl | wifi_get_sta_list_process 0x11c→0xdc, 0xd8→0xdc | node+50 | debt: the known writers (setup_phy_mode, set_max_rate) reach node+50 only at unknown offset in the model |
 | strength-cnx | cnx_sta_associated 0x17c | node+308 (key slot) | held (private); see coordinator. The writer `cnx_node_alloc`+0xb8 is the only known-offset one |
-| skipped as instructed | sta_recv_assoc node+228/+232; #287 hostap_recv_ctl; #291; #298 | — | held |
+| skipped as instructed | sta_recv_assoc node+228/+232 and other held (private) sites; see coordinator | — | held |
 
 ## Reproduce
 

@@ -647,7 +647,7 @@
     "libpp.a(wdev.o) .text.wdev_funcs_init"
    ],
    "proposal": "P-CTRLFRAME",
-   "basis": "wDev_ProcessRxSucData (whole) calls it for received control frames whose subtype is 0-7, 14 or 15 (not PS-Poll 10, BAR/BA 8/9, RTS 11, CTS/ACK 12/13). With third argument 1 (the batch index from wdevProcessRxSucDataAll), it copies the frame and runs wdev_csi_rx_process; otherwise it logs. Not the PS-Poll path (#287) and not BAR (F-08). Peer frame fields are in domain (12-18 ruling). Scenario: a counting-only promiscuous probe with the control filter, to see whether our AP card sends any such subtype (CF-End, control wrapper, trigger). If it sends none, rig-gap.",
+   "basis": "wDev_ProcessRxSucData (whole) calls it for received control frames whose subtype is 0-7, 14 or 15 (not PS-Poll 10, BAR/BA 8/9, RTS 11, CTS/ACK 12/13). With third argument 1 (the batch index from wdevProcessRxSucDataAll), it copies the frame and runs wdev_csi_rx_process; otherwise it logs. Not a held path. Peer frame fields are in domain (12-18 ruling). Scenario: a counting-only promiscuous probe with the control filter, to see whether our AP card sends any such subtype (CF-End, control wrapper, trigger). If it sends none, rig-gap.",
    "likely": "rig-gap"
   },
   "wDev_RxSecError": {

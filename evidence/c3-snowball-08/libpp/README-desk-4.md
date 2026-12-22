@@ -147,7 +147,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   - **The three `rcGet11*HighestRateIdx` bodies.** They need a non-zero byte +25 in `ic_set_trc`'s
     config argument; its writer is not resolved. The `trc_onAmpduOp` write is not touched.
 - **P-CTRLFRAME (1).** `wDev_IndicateCtrlFrame`, the CSI copy for control subtypes 0-7, 14 and 15.
-  It is neither the PS-Poll path (#287) nor BAR.
+  It is not a held path.
   - First, a counting-only probe for whether our AP card sends any such subtype.
   - If it sends none: rig-gap.
 - **P-FTM-INIT and P-FTM-RESP (9).** Default sdkconfig with hand-written `feature_caps`.

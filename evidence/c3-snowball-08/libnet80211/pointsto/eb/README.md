@@ -144,7 +144,7 @@ the ROM runs analyse), the allocator memsets, and
 `hostap_query_mac_in_list`, `hostap_del_mac_info_from_list`, `create_new_bss_for_sa_query_failed_sta`,
 `offchan_*` and (through them) node teardown. **A proof also needs the eb in the callback to be
 unreachable from every writer in that window and from other tasks.** That is an ownership claim about
-the TX-completion path, which touches the pending-list material held under #287, so these two sites
+the TX-completion path, which touches held (private) material, so these two sites
 stay **held (private); see coordinator**, whatever L-TXD16 says.
 
 **Descriptor word 1 (`ebd+64`, `txd5+4`).** Lemma L-TXD4: its writers. The hand census in
