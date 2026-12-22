@@ -1,0 +1,56 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs2owet2",
+ "image": {
+  "bin_sha256": "d71cc651d05b57c8f6b473cf511b579ba4cd3aa88254cb44bb7dfd3e64af0415",
+  "elf_sha256": "162a46cb100e743515f7ce7566337a9b8d8463ac1a6c2867bbe2a64416011e8a"
+ },
+ "conditions": "one measured C3, one peer C3 (open SoftAP with an OWE Transition Mode element naming the hostapd BSS) and our own hostapd OWE BSS on channel 1 (hostapd OWE BSS hidden (ignore_broadcast_ssid=1) WITH owe_transition lines naming the peer's open BSS: the canonical OWE transition pair); a count-only scan of our own two BSSIDs, then the join matrix below with disconnect reasons; manual country channels 1-6; TX capped at 10 dBm and read back on both boards; counts only; SSIDs deleted with the builds; both boards read back before the first flash and written back and read back afterwards (hash equal)",
+ "joins_source": {
+  "join control open no-owe no-bssid": {
+   "joined": 1,
+   "authmode": 0,
+   "last_reason": 0
+  },
+  "join control owe ssid-only": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  },
+  "join control owe ssid-only threshold owe": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  },
+  "join matrix a owe pmf-required threshold-owe": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  },
+  "join matrix b open owe threshold-open": {
+   "joined": 1,
+   "authmode": 9,
+   "last_reason": 36
+  },
+  "join matrix c open owe threshold-open pmf-required": {
+   "joined": 1,
+   "authmode": 9,
+   "last_reason": 8
+  },
+  "join open bssid_set": {
+   "joined": 1,
+   "authmode": 9,
+   "last_reason": 8
+  },
+  "join owe bssid_set": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  }
+ },
+ "result": "OWE transition joins work on this rig (open SSID with OWE on -> OWE BSS, authmode 9); cnx_owe_resync_data entered from finish_choice",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

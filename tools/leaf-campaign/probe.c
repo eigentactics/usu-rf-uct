@@ -3679,6 +3679,7 @@ static bool scen_qs2_wait(volatile unsigned *counter, unsigned from, unsigned te
 }
 
 static wifi_auth_mode_t scen_qs2_threshold = WIFI_AUTH_OPEN;
+static bool scen_qs2_pmf_required;
 static void scen_qs2_join(const char *ssid, size_t len, const uint8_t bssid[6], bool owe, const char *what)
 {
     wifi_config_t cfg = {0};
@@ -3690,6 +3691,7 @@ static void scen_qs2_join(const char *ssid, size_t len, const uint8_t bssid[6], 
     if (bssid)
         memcpy(cfg.sta.bssid, bssid, 6);
     cfg.sta.pmf_cfg.capable = true;
+    cfg.sta.pmf_cfg.required = scen_qs2_pmf_required;
     cfg.sta.failure_retry_cnt = 1;
     QS2_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), what);
     unsigned conn = scen_qs2_conn;
@@ -3733,13 +3735,14 @@ static esp_err_t owe_bssid_qs2(void)
             esp_wifi_scan_get_ap_records(&got, recs);
         for (unsigned w = 0; w < 2; w++) {
             const uint8_t *want = w ? owe_bssid : open_bssid;
-            int seen = 0, auth = -1, ch = -1, hidden = -1;
+            int seen = 0, auth = -1, ch = -1, hidden = -1, pairwise = -1, group = -1;
             for (uint16_t i = 0; recs && i < got; i++)
                 if (memcmp(recs[i].bssid, want, 6) == 0) {
                     seen = 1; auth = recs[i].authmode; ch = recs[i].primary; hidden = recs[i].ssid[0] == 0;
+                    pairwise = recs[i].pairwise_cipher; group = recs[i].group_cipher;
                 }
-            printf("CANDINFO scen-qs2 diag scan err=0x%x %s seen=%d authmode=%d channel=%d hidden=%d\n", (unsigned)serr,
-                   w ? "owe" : "open", seen, auth, ch, hidden);
+            printf("CANDINFO scen-qs2 diag scan err=0x%x %s seen=%d authmode=%d channel=%d hidden=%d pairwise=%d group=%d\n",
+                   (unsigned)serr, w ? "owe" : "open", seen, auth, ch, hidden, pairwise, group);
         }
         free(recs);
         esp_wifi_clear_ap_list();
@@ -3751,6 +3754,19 @@ static esp_err_t owe_bssid_qs2(void)
     scen_qs2_threshold = WIFI_AUTH_OWE;
     scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, NULL, true, "join control owe ssid-only threshold owe");
     scen_qs2_threshold = WIFI_AUTH_OPEN;
+
+    /* Diagnosis matrix (2026-12-22, coordinator): (a) the OWE SSID with PMF required and threshold OWE, the station
+     * config that joined round apim/k4's OWE BSS; (b) the open SSID with OWE on and threshold OPEN (ESP-IDF's documented
+     * transition setup), PMF capable; (c) as (b) with PMF required. */
+    scen_qs2_pmf_required = true;
+    scen_qs2_threshold = WIFI_AUTH_OWE;
+    scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, NULL, true, "join matrix a owe pmf-required threshold-owe");
+    scen_qs2_threshold = WIFI_AUTH_OPEN;
+    scen_qs2_pmf_required = false;
+    scen_qs2_join(open_ssid, sizeof open_ssid - 1, NULL, true, "join matrix b open owe threshold-open");
+    scen_qs2_pmf_required = true;
+    scen_qs2_join(open_ssid, sizeof open_ssid - 1, NULL, true, "join matrix c open owe threshold-open pmf-required");
+    scen_qs2_pmf_required = false;
 
     /* 1 and 2: joins with bssid_set to the open, then the OWE BSS. */
     scen_qs2_join(open_ssid, sizeof open_ssid - 1, open_bssid, true, "join open bssid_set");

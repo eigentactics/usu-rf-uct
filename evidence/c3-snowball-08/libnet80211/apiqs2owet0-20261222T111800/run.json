@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "310175fde51d4534f285666c487a6da527d6c3932aefe3f49ccdcdb1a4a25e57",
+  "retail": "7e061483da695a657b619c3559556a50545738ebf1e98eefbb7a7d05136e94b7",
+  "peer": "a57ec9f9c07a6f55107f80f14d923536700b14ce4c23d2bb6aebf0c0e22228a7"
+ },
+ "elf_sha256": "a043c6d8e29fcdb8046cb60cbffa4d057b7d7b6859f1146fab7a8d276ad39cf2",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs2 (OWE join diagnosis matrix, coordinator 2026-12-22); hostapd OWE BSS WITHOUT the owe_transition lines (plain security_ap owe profile); peer: targets/esp32c3/wifi-peer with C3_PEER_OWE_OPEN, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
