@@ -56,6 +56,9 @@ So the windows of 0xf6, 0xfc and 0x104 run no application code that can return i
 - [CONTEXT-census.md](CONTEXT-census.md): the task context of ESP-IDF hostapd →
   `esp_wifi_set_ap_key_internal` (settled, pending review) and of transmit →
   `ieee80211_crypto_encap` (narrowed, still open).
+- [ff-gic436.txt](ff-gic436.txt): writers and readers of the `wpa_funcs` pointer `g_ic`+436
+  (fieldflow census). [ptsto-npm.sh](ptsto-npm.sh) and [entries-npm.txt](entries-npm.txt): the
+  pt-channels run that will give the slot and context tables (CONTEXT-census.md §3).
 - [romslotscan.py](romslotscan.py): `net80211_funcs` slot reads in ROM (a cross-check). Output:
   [rom-n80slots.txt](rom-n80slots.txt).
 - `cg.py ctx F…`: the roots of F with their invocation classes (used for the "runs only on ppTask" rows).

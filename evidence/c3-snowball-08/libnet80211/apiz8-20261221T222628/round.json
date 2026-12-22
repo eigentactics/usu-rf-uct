@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz8",
+ "image": {
+  "bin_sha256": "eb66317bcceb4c1ee698dbb49982069e5aa94dc71e19f793c46972fe7dd20494",
+  "elf_sha256": "7075caecf4cb73f39bc9c070386a0cb16da24bff5c80ae16b2bff64c824361b6"
+ },
+ "conditions": "three of our own C3 boards, no rig AP: the measured board runs its own SoftAP on channel 1 (WPA2-PSK, PMF required, LR protocol bit, max 4 stations, default AP netif attached; per-round random SSID and passphrase); two peer C3 stations (LR bit, PMF capable) each send a frame every 200 ms to the other station through the SoftAP; the lead also sends every fifth frame to broadcast, 10 ESP-NOW frames to the SoftAP 5 s after joining, runs max-modem power save with listen interval 10, and 75 s after joining resets without deauthentication and rejoins; the SoftAP queued a 300-frame downlink to the sleeping lead (15 accepted, 285 refused by the queue); Q2's A-MSDU sender on the lead (amsdu_tx_enable with a configMAX_PRIORITIES-1 task) left out by coordinator decision after the z7 safety stop; TX capped at 10 dBm and read back on all three boards; counts only, nothing foreign logged; the passphrase deleted with the builds and build logs; the measured board's full 4 MB factory image and both peers' as-found images read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

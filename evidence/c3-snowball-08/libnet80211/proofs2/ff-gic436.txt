@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# fieldflow.py (evidence/c3-snowball-07/strength/lemma-Q/) --loads --follow ieee80211.dis=g_ic,.LANCHOR5,.bss.g_ic all.dis=g_ic,.bss.g_ic 436 4
+# (all.dis = objdump -dr of the 17 pinned archives). g_ic+436 holds the ESP-IDF wpa_funcs table pointer.
+# Rows kept: STORE_FIELD (writers of the pointer), LOAD_FIELD (readers), LOAD_ANY_OFFSET (indexed g_ic loads that may overlap).
+  LOAD_ANY_OFFSET 48
+  LOAD_FIELD   73
+  STORE_FIELD  2
+LOAD_ANY_OFFSET ieee80211_crypto_encap                   0x5a     lw s0,0(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_crypto_encap                   0x90     lw s0,0(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_crypto_decap                   0x92     lw s0,0(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_vnd_ie_size.part.0             0x10     lw a3,0(a3)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_vnd_ie_size.part.0             0x28     lw a5,164(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET is_wapi_alloc_tx_buf                     0x1a     lw a5,0(a5)  (struct+unknown) 
+LOAD_FIELD   ieee80211_add_dh_param                   0x4      lw a5,436(a5)  (struct+436) 
+LOAD_ANY_OFFSET ieee80211_vnd_ie_set                     0x28     lw a5,0(s3)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_vnd_ie_set                     0x42     lw a5,0(s3)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_vnd_ie_set                     0x50     lw a5,164(s1)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_vnd_ie_set                     0x68     lw a5,164(s1)  (struct+unknown) 
+LOAD_FIELD   ieee80211_auth_construct                 0x7c     lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   ieee80211_alloc_proberesp                0x8e     lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   ieee80211_beacon_construct               0x1ac    lw a5,436(s2)  (struct+436) 
+LOAD_FIELD   ieee80211_beacon_alloc                   0x88     lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   ieee80211_hostap_attach                  0x6c     lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   wifi_softap_stop                         0x11c    lw a5,436(s1)  (struct+436) 
+LOAD_ANY_OFFSET hostap_recv_mgmt                         0xaea    lw a0,0(a5)  (struct+unknown) 
+LOAD_FIELD   hostap_recv_mgmt                         0x7ca    lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   hostap_recv_mgmt                         0x85a    lw a5,436(s1)  (struct+436) 
+LOAD_ANY_OFFSET hostap_recv_mgmt                         0x1242   lw a1,0(s1)  (struct+unknown) 
+LOAD_ANY_OFFSET hostap_recv_mgmt                         0x1148   lw a1,0(a5)  (struct+unknown) 
+LOAD_FIELD   hostap_input                             0x668    lw a4,436(a5)  (struct+436) 
+LOAD_FIELD   hostap_input                             0x6bc    lw a4,436(a5)  (struct+436) 
+LOAD_ANY_OFFSET ieee80211_set_tim                        0x24     lbu a3,0(a4)  (struct+unknown) 
+LOAD_ANY_OFFSET offchan_txop_start                       0x1e0    lw s4,0(s1)  (struct+unknown) 
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0xf8     lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0x134    lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0x178    lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0x30c    lw a4,436(a5)  (struct+436) 
+LOAD_FIELD   scan_profile_check                       0x4f8    lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   scan_profile_check                       0x57c    lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   scan_profile_check                       0x1e2    lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   scan_profile_check                       0x29c    lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   scan_parse_beacon                        0x86e    lw a5,436(s1)  (struct+436) 
+LOAD_ANY_OFFSET ampdu_alloc_rx_ba_index                  0x60     lbu a2,470(a3)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_get_key                        0x16     lw a0,0(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_set_key                        0x28     lw a0,0(a4)  (struct+unknown) 
+LOAD_FIELD   esp_wifi_unregister_wpa_cb_internal      0x8      lw a0,436(a4)  (struct+436) 
+STORE_FIELD  esp_wifi_unregister_wpa_cb_internal      0x28     sw zero,436(s0)  (struct+436) 
+STORE_FIELD  esp_wifi_register_wpa_cb_internal        0x16     sw s0,436(a5)  (struct+436) 
+LOAD_ANY_OFFSET ieee80211_mt_key_is_mask                 0x10     lw a5,8(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_mt_key_is_mask_zero            0x10     lw a0,8(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_mt_key_set_mask                0x16     lw a1,8(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_mt_key_clear_mask              0x10     lw a3,8(a4)  (struct+unknown) 
+LOAD_ANY_OFFSET clear_ic_key                             0x1a     lw a0,0(s0)  (struct+unknown) 
+LOAD_ANY_OFFSET esp_wifi_set_ap_key_internal             0x54     lw a0,0(s0)  (struct+unknown) 
+LOAD_ANY_OFFSET esp_wifi_get_appie_internal              0x14     lw a0,8(a5)  (struct+unknown) 
+LOAD_FIELD   wifi_softap_set_config                   0x140    lw a5,436(a5)  (struct+436) 
+LOAD_ANY_OFFSET wifi_connect_process                     0x140    lbu a5,750(a5)  (struct+unknown) 
+LOAD_FIELD   wifi_set_config_process                  0x4a8    lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   wifi_set_config_process                  0x4d6    lw a5,436(s3)  (struct+436) 
+LOAD_ANY_OFFSET wifi_set_vnd_ie_process                  0x74     lw a5,0(s0)  (struct+unknown) 
+LOAD_ANY_OFFSET wifi_set_vnd_ie_process                  0xbe     lw a0,0(s0)  (struct+unknown) 
+LOAD_ANY_OFFSET wifi_set_vnd_ie_process                  0xe6     lw a5,0(s0)  (struct+unknown) 
+LOAD_ANY_OFFSET wifi_set_vnd_ie_process                  0x114    lw a4,0(a4)  (struct+unknown) 
+LOAD_ANY_OFFSET wifi_set_vnd_ie_process                  0x144    lw a0,0(s0)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_set_appie                      0x40     lbu a5,652(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_set_appie                      0x50     lw a0,12(s6)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_set_appie                      0xe8     lw a5,12(s1)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_set_appie                      0xfa     lbu a5,84(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_set_appie                      0x10e    lw a0,8(s6)  (struct+unknown) 
+LOAD_ANY_OFFSET ieee80211_set_appie                      0x17e    lw a5,8(s1)  (struct+unknown) 
+LOAD_FIELD   cnx_do_handoff                           0x114    lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   cnx_do_handoff                           0x28c    lw a5,436(s1)  (struct+436) 
+LOAD_ANY_OFFSET cnx_node_alloc                           0xbe     lw a5,0(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET cnx_node_alloc                           0xda     lw a0,0(a5)  (struct+unknown) 
+LOAD_FIELD   cnx_node_remove                          0x54     lw a5,436(s3)  (struct+436) 
+LOAD_ANY_OFFSET cnx_node_remove                          0x86     lw a0,0(a5)  (struct+unknown) 
+LOAD_FIELD   cnx_sta_leave                            0x20e    lw a5,436(s2)  (struct+436) 
+LOAD_FIELD   cnx_node_join                            0x24a    lw a5,436(s5)  (struct+436) 
+LOAD_FIELD   cnx_node_join                            0x25a    lw a5,436(s5)  (struct+436) 
+LOAD_FIELD   cnx_auth_done                            0x4f6    lw a5,436(s0)  (struct+436) 
+LOAD_FIELD   sta_rx_eapol                             0x15a    lw a5,436(s4)  (struct+436) 
+LOAD_FIELD   sta_rx_eapol                             0x1fa    lw a5,436(s3)  (struct+436) 
+LOAD_FIELD   sta_michael_mic_failure                  0x4      lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   wifi_station_start                       0x28     lw a4,436(s0)  (struct+436) 
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) 
+LOAD_FIELD   sta_is_wpa3_enabled                      0x4      lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   ieee80211_sta_new_state                  0xc36    lw a5,436(s2)  (struct+436) 
+LOAD_FIELD   ieee80211_sta_new_state                  0x3f2    lw a5,436(s2)  (struct+436) 
+LOAD_FIELD   sta_auth_sae                             0x66     lw a5,436(s5)  (struct+436) 
+LOAD_FIELD   sta_retry_assoc                          0x4e     lw a5,436(s1)  (struct+436) 
+LOAD_FIELD   sta_recv_assoc                           0x462    lw a5,436(s3)  (struct+436) 
+LOAD_FIELD   sta_recv_mgmt                            0xd8     lw a5,436(a4)  (struct+436) 
+LOAD_FIELD   sta_recv_mgmt                            0x6ae    lw a5,436(a5)  (struct+436) 
+LOAD_FIELD   sta_recv_mgmt                            0x9fc    lw a5,436(s6)  (struct+436) 
+LOAD_ANY_OFFSET sta_recv_mgmt                            0xa82    lw a1,0(a5)  (struct+unknown) 
+LOAD_ANY_OFFSET sta_recv_mgmt                            0x7f4    lw a1,0(a4)  (struct+unknown) 
+LOAD_ANY_OFFSET sta_recv_mgmt                            0x914    lw a1,0(a4)  (struct+unknown) 
+LOAD_FIELD   ieee80211_sta_new_state                  0xc36    lw a5,436(s2)  (struct+436) entry {'a0': [0], 'a5': [0]}
+LOAD_FIELD   ieee80211_sta_new_state                  0x3f2    lw a5,436(s2)  (struct+436) entry {'a0': [0], 'a5': [0]}
+LOAD_ANY_OFFSET is_valid_sta_mac                         0x12     lbu a2,0(a2)  (struct+unknown) entry {'a0': [None]}
+LOAD_ANY_OFFSET is_valid_sta_mac                         0x2a     lbu a0,0(a5)  (struct+unknown) entry {'a0': [None]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, None], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786, 792, 798, 804, 810, 816, 822, None]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786, 792, 798, 804, 810, 816, 822]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786, 792, 798, 804, 810, 816]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786, 792, 798, 804, 810]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786, 792, 798, 804]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786, 792, 798]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786, 792]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780, 786]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774, 780]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8, 9], 'a5': [726, 732, 738, 744, 750, 756, 762, 768, 774]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7, 8], 'a5': [726, 732, 738, 744, 750, 756, 762, 768]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6, 7], 'a5': [726, 732, 738, 744, 750, 756, 762]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5, 6], 'a5': [726, 732, 738, 744, 750, 756]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4, 5], 'a5': [726, 732, 738, 744, 750]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3, 4], 'a5': [726, 732, 738, 744]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2, 3], 'a5': [726, 732, 738]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1, 2], 'a5': [726, 732]}
+LOAD_FIELD   wifi_station_stop                        0xb8     lw a5,436(s0)  (struct+436) entry {'a3': [750], 'a4': [1], 'a5': [726]}
+LOAD_FIELD   wifi_station_start                       0x28     lw a4,436(s0)  (struct+436) entry {'a0': [526]}
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0xf8     lw a5,436(a5)  (struct+436) entry {'a0': [208]}
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0x134    lw a5,436(a5)  (struct+436) entry {'a0': [208]}
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0x178    lw a5,436(a5)  (struct+436) entry {'a0': [208]}
+LOAD_FIELD   scan_add_ssid_do.constprop.0             0x30c    lw a4,436(a5)  (struct+436) entry {'a0': [208]}
+LOAD_ANY_OFFSET ieee80211_crypto_decap                   0x92     lw s0,0(a5)  (struct+unknown) entry {'a5': [0]}
+LOAD_ANY_OFFSET cnx_node_alloc                           0xbe     lw a5,0(a5)  (struct+unknown) entry {'a5': [0]}
+LOAD_ANY_OFFSET cnx_node_alloc                           0xda     lw a0,0(a5)  (struct+unknown) entry {'a5': [0]}
+LOAD_FIELD   ieee80211_hostap_attach                  0x6c     lw a5,436(a5)  (struct+436) entry {'a0': [0]}
+LOAD_FIELD   ieee80211_sta_new_state                  0xc36    lw a5,436(s2)  (struct+436) entry {'a0': [0]}
+LOAD_FIELD   ieee80211_sta_new_state                  0x3f2    lw a5,436(s2)  (struct+436) entry {'a0': [0]}

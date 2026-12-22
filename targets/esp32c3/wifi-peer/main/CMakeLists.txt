@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: Apache-2.0
-idf_component_register(SRCS "peer.c" PRIV_REQUIRES esp_wifi esp_event nvs_flash esp_netif)
+idf_component_register(SRCS "peer.c" PRIV_REQUIRES esp_wifi esp_event nvs_flash esp_netif esp_timer)
 foreach(name IN ITEMS AP_MAC STA_MAC BOARD_MAC)
     string(REPLACE ":" ",0x" bytes "0x${C3_PEER_${name}}")
     target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_PEER_${name}_BYTES=${bytes}")
@@ -32,4 +32,8 @@ if(C3_PEER_STA_RELAY)
     string(REPLACE ":" ",0x" relay "0x${C3_PEER_RELAY_MAC}")
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_STA_RELAY "C3_PEER_RELAY_MAC_BYTES=${relay}"
         "C3_PEER_ROUTER_SSID=\"${C3_PEER_ROUTER_SSID}\"" "C3_PEER_ROUTER_PSK=\"${C3_PEER_ROUTER_PSK}\"")
+endif()
+if(C3_PEER_Q2_LEAD)
+    string(REPLACE ":" ",0x" target "0x${C3_PEER_TARGET_AP_MAC}")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_Q2_LEAD "C3_PEER_TARGET_AP_MAC_BYTES=${target}")
 endif()

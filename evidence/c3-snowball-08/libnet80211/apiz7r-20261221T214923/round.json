@@ -1,0 +1,22 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz7r (n80-triage Q1r: z7 on the ROM-override image)",
+ "image": {
+  "bin_sha256": "3c8d65c7f1d028d070a99b53d51043db993ba8bfa670736dec835412a0f31c59",
+  "elf_sha256": "a2312dccb9141c860e51cff494da59047b6d7d96c35577e0f63209865dd540ed"
+ },
+ "conditions": "as round apiz7 (one C3 board, the rig's own hostapd AP on channel 1 reconfigured for phases H, W and B, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm; board TX capped at 10 dBm and read back after every Wi-Fi start; Q1 phase A left out); the source image overrides the three listed ROM-bound libnet80211 bodies with their C, with C3_ROM_OVERRIDE_TABLES=c: before flashing, the override ELF was checked to show net80211_funcs_init storing the C addresses of all three bodies (with tables=rom, wifi_is_started and ieee80211_is_tx_allowed were not linked at all); nothing foreign logged; the passphrases, hostapd config and log deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ },
+ "override": {
+  "only": [
+   "wifi_is_started",
+   "ieee80211_is_tx_allowed",
+   "ieee80211_output_pending_eb"
+  ],
+  "tables": "c",
+  "note": "the override image's linked-C coverage is not shipped and gives no receipt"
+ }
+}

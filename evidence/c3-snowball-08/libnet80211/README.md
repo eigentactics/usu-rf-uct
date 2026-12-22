@@ -1341,3 +1341,94 @@ about 1,100 per image.
 `withdrawn` group (CSI).
 
 README counts: libnet80211 whole 944 / candidate 278; total whole 2,862 / candidate 5,457.
+
+
+## Round apiz7 (2026-12-21): n80-triage Q1 phases S, H, W and B, scenario z7
+
+**Setup.** One C3 board and the rig's own hostapd AP on channel 1, with a per-round random SSID and
+passphrase. Board TX is capped at 10 dBm and read back after every Wi-Fi start. The image is built from
+origin/main and includes the coverage-instrumentation fix (ddfd0dd1). The phases:
+- **S:** default config. A normal-priority task streams uplink frames while three passive scans of channels
+  1 and 6 run with a 30 ms home-channel dwell.
+- **H:** hostapd with `ieee80211d=1`, `ieee80211h=1` and `spectrum_mgmt_required=1`; the board joins.
+- **W:** hostapd SAE; one join with a wrong (throwaway) passphrase. The board did not join and was
+  disconnected.
+- **B:** APSTA. The station joins, then the board sets a manual country of US channels 1–5 and a SoftAP config
+  on channel 6. The SoftAP stayed on channel 1.
+
+Q1 phase A (A-MSDU with a high-priority sender) is left out by coordinator decision (2026-12-21). Phase C is
+round apiz6. The passphrases, hostapd config and log were deleted after the round. The board's image was read
+back before the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed.
+
+**Promotions.** `promote` moved 4 bodies from candidate to whole:
+- `wifi_nvs_get_sta_listen_interval`, from `pm_scale_listen_interval`;
+- `ieee80211_regdomain_get_country_info`, from `wifi_set_country`. This body and the previous one were
+  linked but uninstrumented before ddfd0dd1.
+- `band2str`, from `wifi_softap_set_config`;
+- 1 held body reached (reach-only), by ordinary traffic from our own AP. It stays held for cases and proofs.
+
+Not entered: `ieee80211_scan_inter_chan`, `scan_inter_channel_timeout`, `ieee80211_add_supportedchannels`,
+`ieee80211_auth`, `cnx_auth_timeout` and `cnx_auth_timeout_process`.
+
+
+## Round apiz7r (2026-12-21): n80-triage Q1r, scenario z7 on the ROM-override image
+
+**Setup.** Round apiz7's scenario and conditions. The source image is built with `C3_ROM_OVERRIDE`,
+`C3_ROM_OVERRIDE_ONLY` set to `wifi_is_started`, `ieee80211_is_tx_allowed` and `ieee80211_output_pending_eb`,
+and `C3_ROM_OVERRIDE_TABLES=c`.
+
+**ELF precheck.** I checked the override ELF before flashing:
+- With `tables=rom`, `net80211_funcs` keeps the ROM addresses. The C `wifi_is_started` and
+  `ieee80211_is_tx_allowed` were not linked at all: they have no flash caller.
+- With `tables=c`, `net80211_funcs_init` stores the C addresses of all three bodies. That is the image this
+  round ran.
+
+`romov_reach.py` pooled the source run's coverage into `reached.json`. The override image's linked-C
+coverage is not shipped and gives no receipt.
+
+**Result.** Retail and source both passed.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole (method `override`; the run is registered in
+`rom_override.REACHED` and `reach_receipts.OVERRIDE_RUNS`). Both were called from mask ROM through the C slot:
+- `wifi_is_started`, from ROM address 0x40043d28;
+- `ieee80211_is_tx_allowed`, from ROM address 0x40043d9a.
+
+`ieee80211_output_pending_eb` was not entered.
+
+README counts: libnet80211 whole 951 / candidate 271; total whole 2,869 / candidate 5,450.
+
+
+## Round apiz8 (2026-12-21): n80-triage Q2, the board's SoftAP with two C3 stations, scenario z8
+
+**Setup.** Three of our own C3 boards; there is no rig AP. The measured board runs its own SoftAP on channel 1:
+WPA2-PSK with PMF required, the LR protocol bit, at most 4 stations, and the default AP netif attached. The
+SSID and passphrase are per-round random. Two peer C3 stations run `wifi-peer` with `C3_PEER_STA_RELAY` (retail
+images; LR bit on, PMF capable). Each sends a frame every 200 ms to the other through the SoftAP. The lead
+(`C3_PEER_Q2_LEAD`) also:
+- sends every fifth frame to the broadcast address;
+- sends 10 ESP-NOW frames to the SoftAP 5 s after joining;
+- runs max-modem power save with listen interval 10;
+- resets without deauthentication 75 s after joining, then rejoins.
+
+The SoftAP queued a 300-frame downlink to the sleeping lead. The queue accepted 15 and refused 285.
+
+Q2's A-MSDU sender on the lead (`amsdu_tx_enable` with a `configMAX_PRIORITIES - 1` task) is left out by
+coordinator decision after the z7 safety stop. The two A-MSDU receive bodies Q2 targeted therefore stay
+candidates.
+
+TX was capped at 10 dBm and read back on all three boards. The passphrase was deleted after the round. All three
+boards' images were read back before the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed. Both stations joined, the lead rejoined after its reset, and the
+boards logged no asserts or panics.
+
+**Promotions.** `promote` moved 1 body from candidate to whole: `ieee80211_output`, from `hostap_deliver_data`.
+
+Not entered:
+- the power-save queue bodies Q2 targeted (the downlink burst was mostly refused at the queue);
+- `ieee80211_is_action_category_robust` (hostap copy) and `ieee80211_is_robust_mgmt_frm`;
+- `ieee80211_decap_amsdu` and `ieee80211_decap1`.
+
+README counts: libnet80211 whole 952 / candidate 270; total whole 2,870 / candidate 5,449.

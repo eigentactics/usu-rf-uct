@@ -254,6 +254,9 @@ static void mesh_main(void)
 
 #ifdef C3_PEER_STA_RELAY
 #include "esp_private/wifi.h"
+#include "esp_attr.h"
+#include "esp_rom_sys.h"
+#include "esp_timer.h"
 // Scenario z5 (board queue item 5): a station of the board's SoftAP. LR protocol bit on; WPA2 or SAE as the SoftAP
 // offers (PMF capable, SAE PWE both). Rejoins 1 s after any disconnect; while connected, sends one frame every
 // 200 ms to C3_PEER_RELAY_MAC (local experimental EtherType 0x88b5), which the board's SoftAP relays.
@@ -287,8 +290,20 @@ static void relay_main(void)
     cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     cfg.sta.pmf_cfg.capable = true;
     cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+#ifdef C3_PEER_Q2_LEAD
+    cfg.sta.listen_interval = 10;
+#endif
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
     ESP_ERROR_CHECK(esp_wifi_start());
+#ifdef C3_PEER_Q2_LEAD
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_MAX_MODEM));
+    static RTC_NOINIT_ATTR uint32_t q2_reset_magic;
+    bool q2_after_reset = q2_reset_magic == 0xc3a4e5f6u;
+    q2_reset_magic = 0;
+    printf("PEER q2 lead after_reset=%d\n", q2_after_reset);
+    int64_t q2_first_join_us = 0;
+    bool q2_espnow_done = q2_after_reset;
+#endif
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
     int8_t power = 0;
     esp_wifi_get_max_tx_power(&power);
@@ -306,6 +321,34 @@ static void relay_main(void)
             vTaskDelay(pdMS_TO_TICKS(3000));
             continue;
         }
+#ifdef C3_PEER_Q2_LEAD
+        if (q2_first_join_us == 0)
+            q2_first_join_us = esp_timer_get_time();
+        int64_t since = esp_timer_get_time() - q2_first_join_us;
+        if (!q2_espnow_done && since > 5000000) {
+            static const uint8_t ap[6] = {C3_PEER_TARGET_AP_MAC_BYTES};
+            esp_now_init();
+            esp_now_peer_info_t p = {.ifidx = WIFI_IF_STA};
+            memcpy(p.peer_addr, ap, 6);
+            esp_now_add_peer(&p);
+            unsigned ok = 0;
+            for (int i = 0; i < 10; i++) {
+                ok += esp_now_send(ap, (const uint8_t *)"c3-q2-espnow", 13) == ESP_OK;
+                vTaskDelay(pdMS_TO_TICKS(100));
+            }
+            esp_now_deinit();
+            printf("PEER q2 espnow sent=%u\n", ok);
+            q2_espnow_done = true;
+        }
+        if (!q2_after_reset && since > 75000000) {
+            printf("PEER q2 reset without deauth\n");
+            fflush(stdout);
+            vTaskDelay(pdMS_TO_TICKS(200));
+            q2_reset_magic = 0xc3a4e5f6u;
+            esp_rom_software_reset_system();
+        }
+        memcpy(frame, (ticks % 5 == 4) ? (const uint8_t *)"\xff\xff\xff\xff\xff\xff" : relay, 6);
+#endif
         sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK;
         vTaskDelay(pdMS_TO_TICKS(200));
         if (++ticks % 50 == 0)

@@ -100,6 +100,31 @@ P1, like the other ppTask-only rows, and no index bound is needed. Proposed clas
 transmit only queues work. The open part is whether every root of `pp_process_hmac_waiting_txq`
 and of the action-send table runs on ppTask.
 
+## 3. Census-grade replacement of the slot scans (in progress)
+
+The coordinator ruled that, for proof use, the register-tracked slot scans in §1 and §2 must be
+replaced by pt-channels' slot and context tables (`ptsto.py --channels --slots-out
+--contexts-out`). Status at this commit:
+
+- **The `wpa_funcs` pointer, `g_ic`+436.** [ff-gic436.txt](ff-gic436.txt) gives an anchor-aware,
+  CFG-based census of every store and load of the word (`fieldflow.py --loads --follow`, the
+  reviewed lemma-Q tool):
+  - 2 writers, `esp_wifi_register_wpa_cb_internal` and `esp_wifi_unregister_wpa_cb_internal`;
+  - 73 field loads in 30 functions;
+  - 48 indexed `g_ic` loads in 25 functions that may overlap the word.
+
+  The table it points to is ESP-IDF's, outside every analysed set. So the slot table cannot name
+  its readers; the census of loads of the pointer stands in for that. Each reader's task context
+  comes from the context table.
+- **`net80211_funcs` and `esp_mesh_quick_funcs` fillers.** pt-channels' run D (libnet80211 +
+  libpp) and this lane's run (libnet80211 + libpp + libmesh) are both still running; neither
+  table had been written at this commit. Run D can only show the `net80211_funcs` table: the mesh
+  quick-funcs table is filled in libmesh. The libmesh run is needed for that table.
+  - This lane's run: [ptsto-npm.sh](ptsto-npm.sh), with the entry list
+    [entries-npm.txt](entries-npm.txt). It uses pt-channels' run-D options and ptsto.py/channels.py
+    at claude/pt-channels af299e1b.
+- **Until then, §1 stays at cross-check grade.**
+
 ## Reproduce
 
 ```sh
