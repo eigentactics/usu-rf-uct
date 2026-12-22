@@ -1626,3 +1626,25 @@ directly at layer 2. Turning self-organised selection on and setting the high pa
 returned 0, but no parent switch followed. None of `esp_mesh_set_parent_candidate`,
 `wifi_mesh_parent_candidate_set_progress` or `_cnx_start_connect_without_scan` was entered. All three boards
 were restored and read back. Evidence: `apiqs5-20261222T092453/`.
+
+## OWE join diagnosis: rounds apiqs2d, apiqs2c and apiqs2c2 (2026-12-22)
+
+These rounds diagnose why no OWE-transition join starts authentication on the round-z9 rig (rounds apiz9,
+apiqs2 and apiqr1). The rig is our hostapd OWE BSS plus the peer C3's open BSS with an OWE Transition Mode
+element, on channel 1. Each round first runs a count-only passive scan of channel 1 for our own two BSSIDs,
+and every connect logs its disconnect reason.
+
+Results, the same in retail and source:
+- Both BSSes are visible: open with authmode 0, OWE with authmode 9; both on channel 1, neither hidden.
+- The control join to the open BSS with OWE off and no `bssid_set` joined.
+- Every OWE-enabled connect ended with reason 201 (no AP found) without an authentication attempt:
+  - the open SSID with `bssid_set`;
+  - the OWE SSID with `bssid_set`;
+  - the OWE SSID alone, with scan threshold `WIFI_AUTH_OPEN` (ESP-IDF's documented setting for transition
+    mode);
+  - the OWE SSID alone, with scan threshold `WIFI_AUTH_OWE`.
+
+So the station never selects this hostapd OWE BSS as a candidate. The blocker is in OWE candidate selection
+against this hostapd configuration, not in discovery, `bssid_set` or the transition element. The next step
+needs a look at hostapd's OWE/RSN settings (`security_ap` owe profile) or verbose station logs. No promotion.
+Evidence: `apiqs2d-20261222T094115/`, `apiqs2c-20261222T095200/`, `apiqs2c2-20261222T100051/`.

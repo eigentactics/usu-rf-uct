@@ -1605,6 +1605,41 @@ static esp_err_t mesh_scenario_qs5(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_QS6
+// Scenario qs6 (the cnx_update_bss_more 0x54 witness proposed in sweep2/README.md; in domain per review 78; requested by
+// the coordinator 2026-12-22): one board, the fixed mesh root, connected to the rig's own hostapd router on channel 1.
+// Joined, it turns self-organised networking off (esp_mesh_set_self_organized(0, 0)), switches Wi-Fi to AP-only mode
+// (esp_wifi_set_mode(WIFI_MODE_AP), which destroys the STA vap while the mesh quick table stays set) and runs passive
+// scans of channel 1 while our AP beacons. If a beacon then reaches cnx_update_bss_more, its g_ic+16 test takes the
+// NULL arm; the function dereferences the STA vap again right after, so retail would fault there (the observable).
+// TX capped and read back after the mode change. Counts only.
+static esp_err_t mesh_scenario_qs6(void)
+{
+    bool joined = scen_wait(&scen_parent, true, 1200);
+    printf("CAND scen-qs6 router joined=%d root=%d\n", joined, esp_mesh_is_root());
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no router");
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    printf("CAND scen-qs6 self_organized off err=0x%x\n", (unsigned)esp_mesh_set_self_organized(false, false));
+    printf("CAND scen-qs6 set_mode ap err=0x%x\n", (unsigned)esp_wifi_set_mode(WIFI_MODE_AP));
+    printf("CANDINFO scen-qs6 tx power err=0x%x\n", (unsigned)esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4));
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-qs6 tx power readback_qdbm=%d ok=%d\n", power, power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 400};
+    unsigned ok = 0;
+    for (unsigned n = 0; n < 5; n++) {
+        esp_err_t err = esp_wifi_scan_start(&scan, true);
+        ok += err == ESP_OK;
+        printf("CANDINFO scen-qs6 ap-mode scan %u err=0x%x\n", n, (unsigned)err);
+        esp_wifi_clear_ap_list();
+    }
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    printf("CAND scen-qs6 survived scans_ok=%u\n", ok);
+    return ESP_OK;
+}
+#endif
+
 // Scenario c: mesh power save. Both nodes enable PS before start; this board (fixed root) sets its
 // device duty and the network duty (the root is the NWK-DUTY-MASTER), the peer child joins with a
 // requested device duty; data both ways under PS, then the network duty changes (duty signaling to
@@ -5156,7 +5191,7 @@ static esp_err_t mesh_scenario_body(void)
 #endif
     cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent: no router is joined (x: the rig AP)
     memcpy(cfg.router.ssid, C3_MESH_SCEN_ROUTER, cfg.router.ssid_len);
-#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3) || defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS5)
+#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3) || defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS5) || defined(C3_MESH_SCENARIO_QS6)
     memcpy(cfg.router.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
 #endif
 #ifdef C3_MESH_SCENARIO_M4
@@ -5213,6 +5248,8 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_qs4();
 #elif defined(C3_MESH_SCENARIO_QS5)
     status = mesh_scenario_qs5();
+#elif defined(C3_MESH_SCENARIO_QS6)
+    status = mesh_scenario_qs6();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);
