@@ -814,11 +814,26 @@ def case_digest(args, memory):
     return h.hexdigest()
 
 
+def override_entries(name, table):
+    """The domain_overrides.json entries of name that apply to this tree.
+
+    An entry may name the untracked searched-case pool its case comes from ("pool": a directory
+    under oracle/rv32/, e.g. "espnow_cases"). Such a case exists only while <pool>/<name>.json is
+    present (tier 3 data, oracle/README.md); without the file the case is not in the stream at all,
+    so its label is skipped. With the file present the entry is enforced like any other: its index
+    must exist and its case digest must match (fail closed)."""
+    from pathlib import Path
+    here = Path(__file__).resolve().parent
+    return {index: entry for index, entry in table.items()
+            if "pool" not in entry or (here / entry["pool"] / f"{name}.json").is_file()}
+
+
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
     oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
     index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
-    never moves to another case. A missing table raises for every caller."""
+    never moves to another case. A missing table raises for every caller. Labels on searched-pool
+    cases name their pool and apply only while it is present (override_entries)."""
     import json
     from pathlib import Path
     path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
@@ -828,7 +843,7 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     if base_only or mesh_base_only:
         yield from stream
         return
-    table = json.loads(path.read_text()).get(name, {})
+    table = override_entries(name, json.loads(path.read_text()).get(name, {}))
     if not table:
         yield from stream
         return
