@@ -24,22 +24,25 @@
   },
   "chan14_mic_cfg": {
    "was": "no-c3-caller",
-   "now": "analysis-debt (not terminal)",
+   "now": "no-c3-caller (snowball-05 disposition restored; proposal, phy-summaries 2026-12-21)",
    "why_the_old_disposition_was_wrong": "The approved basis (only the setter writes phy_param+230; ROM checked for constant-address stores) misses the ROM pointer channel: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in phy_param_rom (0x3fcdf830), read by 12 rev3 / 17 rev101 ROM functions.",
    "narrowing": "desk/phyparam_writers.py: the only RAM store reaching byte 230 is the setter; desk/romparam.py: no ROM store through phy_param_rom reaches it. Open: phy_param-derived pointers are live in argument registers at 107 RAM and 29 (rev3) / 36 (rev101) ROM call sites, mostly g_phyFuns/rom_phyFuns indirect calls.",
    "closes_when": "callee summaries (arity or stores through the argument) or resolved slot targets for those call sites, per the 2026-12-21 points-to ruling (A-EXT not a bare premise)",
-   "ruling": "coordinator 2026-12-21: move to analysis debt"
+   "ruling": "coordinator 2026-12-21: move to analysis debt",
+   "closed_by": "desk/phyparam_summaries.py callee summaries over every call site that passes a phy_param pointer (rev3 130, rev101 140 sites; review 64 changes applied; table targets from the ROM .data_phyrom image plus the 39 phy_get_romfunc_addr overrides): no reachable callee writes byte 230 or retains the pointer; reviewed rows in desk/phyparam_reviewed.json; outputs desk/phyparam-summaries-rev{3,101}.out.txt/.json; controls desk/check_summaries.sh; PROOF-phyparam-summaries.md."
   },
   "phy_11p_set": {
    "was": "cert-test-only",
-   "now": "analysis-debt (not terminal)",
+   "now": "cert-test-only (snowball-05 disposition restored; proposal, phy-summaries 2026-12-21)",
    "why_the_old_disposition_was_wrong": "The approved basis (only the setter writes phy_param+239; ROM checked for constant-address stores) misses the ROM pointer channel: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in phy_param_rom (0x3fcdf830), read by 12 rev3 / 17 rev101 ROM functions.",
    "narrowing": "desk/phyparam_writers.py: the only RAM store reaching byte 239 is the setter; desk/romparam.py: no ROM store through phy_param_rom reaches it. Open: phy_param-derived pointers are live in argument registers at 107 RAM and 29 (rev3) / 36 (rev101) ROM call sites, mostly g_phyFuns/rom_phyFuns indirect calls.",
    "closes_when": "callee summaries (arity or stores through the argument) or resolved slot targets for those call sites, per the 2026-12-21 points-to ruling (A-EXT not a bare premise)",
-   "ruling": "coordinator 2026-12-21: move to analysis debt"
+   "ruling": "coordinator 2026-12-21: move to analysis debt",
+   "closed_by": "desk/phyparam_summaries.py callee summaries over every call site that passes a phy_param pointer (rev3 130, rev101 140 sites; review 64 changes applied; table targets from the ROM .data_phyrom image plus the 39 phy_get_romfunc_addr overrides): no reachable callee writes byte 239 or retains the pointer; reviewed rows in desk/phyparam_reviewed.json; outputs desk/phyparam-summaries-rev{3,101}.out.txt/.json; controls desk/check_summaries.sh; PROOF-phyparam-summaries.md."
   }
  },
  "history": [
-  "2026-12-21 phy-desk (coordinator rulings of 2026-12-21): four bodies added; evidence libphy/README-desk.md and libphy/desk.json"
+  "2026-12-21 phy-desk (coordinator rulings of 2026-12-21): four bodies added; evidence libphy/README-desk.md and libphy/desk.json",
+  "2026-12-21 phy-summaries: chan14_mic_cfg and phy_11p_set closed by callee summaries; snowball-05 dispositions restored (proposal)"
  ]
 }

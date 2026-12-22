@@ -1,0 +1,67 @@
+{
+ "schema": "phyparam_summaries.py hand-reviewed rows (2026-12-21). Key: NAME+OFFSET for a libphy body (section offset), or 'rom NAME@ADDR'. Each entry is a row the tool reports as able to reach byte 230 or 239; the reason is why it cannot in the domain. An entry no row matches is reported stale (and fails the run). ctx_floor {REG: m}: the entry applies only in contexts where every P value of REG is at least P+m (checked by the tool).",
+ "sites": {
+  "chan14_mic_enable+0x8": {
+   "bytes": "230",
+   "why": "The setter itself (sb a0,230(a3)). It is the subject of the debt: it has no caller and no address taken in any pinned archive, ESP-IDF source or C3 ROM script (refscan.json; README-desk.md 'Setter callers'), and no PHY table slot holds it (phyparam-summaries-rev*.out.txt, 'slots overridden by code')."
+  },
+  "phy_11p_set+0x1a": {
+   "bytes": "239",
+   "why": "The setter itself (sb a0,239(s0)). Its callers are chip_v7_set_chan +0xcc, gated on byte 239 already being non-zero, and librftest run_rftest_case (cert-test-only); no PHY table slot holds it."
+  },
+  "phy_set_rate+0xde": {
+   "bytes": "index from an argument",
+   "why": "The body is cert-test-only (snowball-05 disposition, unchanged: every relocation naming it is in librftest). It never runs in the domain, so its own stores do not either (README-desk.md, 'RAM writers')."
+  },
+  "phy_set_rate_xiaomi+0x11a": {
+   "bytes": "index from an argument",
+   "why": "The body is no-c3-caller (snowball-05 disposition, unchanged: no relocation, ESP-IDF reference or ROM line names it)."
+  },
+  "phy_rfcal_data_sub+0x68": {
+   "bytes": "word restore over phy_param",
+   "why": "The word-restore arm runs only for a mode argument the sole caller never passes: the only reference is rf_cal_data_backup, which passes 1 (README-desk.md, 'RAM writers', read by hand on 2026-12-21)."
+  },
+  "txcal_gain_check+0x94": {
+   "bytes": "14..145",
+   "why": "Loops bounded at 18 and 14 iterations write bytes 14..145 only (README-desk.md, 'RAM writers')."
+  },
+  "txcal_gain_check+0xa0": {
+   "bytes": "14..145",
+   "why": "As txcal_gain_check+0x94."
+  },
+  "txcal_gain_check+0xaa": {
+   "bytes": "14..145",
+   "why": "As txcal_gain_check+0x94."
+  },
+  "txcal_gain_check+0xb6": {
+   "bytes": "14..145",
+   "why": "As txcal_gain_check+0x94."
+  },
+  "txcal_gain_check+0xd8": {
+   "bytes": "14..145",
+   "why": "As txcal_gain_check+0x94."
+  },
+  "txcal_gain_check+0xe4": {
+   "bytes": "14..145",
+   "why": "As txcal_gain_check+0x94."
+  },
+  "txcal_gain_check+0xf0": {
+   "bytes": "14..145",
+   "why": "As txcal_gain_check+0x94."
+  },
+  "rfcal_pwrctrl+0x190": {
+   "bytes": "a4 + [0, 127]; a4 >= P+370 in every context",
+   "why": "PROOF-phyparam-summaries.md, rfcal_pwrctrl: the store address is the a4 argument (kept in 16(sp)) plus s11; s11 starts as the sign extension of a byte (+0x14/+0x38, so <= 127), falls by 1 per iteration (+0x194) and the loop is left at +0x48 as soon as its sign-extended byte is negative, so s11 is in [0, 127] at both stores. Every context the tool reaches gives a4 = P+370, P+374 or P >= 370/374, so the bytes written are >= 370.",
+   "ctx_floor": {
+    "a4": 370
+   }
+  },
+  "rfcal_pwrctrl+0x1e6": {
+   "bytes": "a4 + [0, 127]; a4 >= P+370 in every context",
+   "why": "As rfcal_pwrctrl+0x190 (the clamped arm of the same store).",
+   "ctx_floor": {
+    "a4": 370
+   }
+  }
+ }
+}

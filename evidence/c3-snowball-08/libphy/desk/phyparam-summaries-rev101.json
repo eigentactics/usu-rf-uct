@@ -1,0 +1,1885 @@
+{
+ "census_rows": [
+  "libphy.a(phy_init.o):phy_get_romfunc_addr 0x1c word ('S', 'g_phyFuns', 0) <- [\"('T',)\"]",
+  "libphy.a(phy_rom.o):rom_phy_param_addr 0x4 word ('S', 'phy_param_rom', 0) <- [\"('P', 0)\"]",
+  "libphy.a(phy_rom.o):rom_phy_param_addr 0x4 word ('S', 'phy_param_rom', 0) <- []",
+  "rom phy_get_romfuncs@0x4003dc14 0x4003dc1c returns T",
+  "rom rom1_i2c_master_reset@0x4003b972 0x4003b9c4 T passed to bodiless phy_i2c_exit_critical",
+  "rom rom2_tsens_read_init1@0x4003e90c 0x4003e972 T passed to bodiless phy_set_tsens_power",
+  "rom rom_phy_param_addr@0x4003dbf0 0x4003dbf4 word ('K', 1070463024) <- [\"('P', 0)\"]",
+  "rom rom_phy_param_addr@0x4003dbf0 0x4003dbf4 word ('K', 1070463024) <- []"
+ ],
+ "rev": "101",
+ "root_rows": [
+  {
+   "root": "libphy.a(phy_basic.o):chan14_mic_enable",
+   "row": [
+    "store",
+    "0x8",
+    "sb",
+    "(230, 230)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "230",
+    "why": "The setter itself (sb a0,230(a3)). It is the subject of the debt: it has no caller and no address taken in any pinned archive, ESP-IDF source or C3 ROM script (refscan.json; README-desk.md 'Setter callers'), and no PHY table slot holds it (phyparam-summaries-rev*.out.txt, 'slots overridden by code')."
+   }
+  },
+  {
+   "root": "libphy.a(phy_feature.o):phy_11p_set",
+   "row": [
+    "store",
+    "0x1a",
+    "sb",
+    "(239, 239)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "239",
+    "why": "The setter itself (sb a0,239(s0)). Its callers are chip_v7_set_chan +0xcc, gated on byte 239 already being non-zero, and librftest run_rftest_case (cert-test-only); no PHY table slot holds it."
+   }
+  },
+  {
+   "root": "libphy.a(phy_feature.o):phy_set_rate",
+   "row": [
+    "store",
+    "0xde",
+    "sb",
+    "('ge', 0)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "index from an argument",
+    "why": "The body is cert-test-only (snowball-05 disposition, unchanged: every relocation naming it is in librftest). It never runs in the domain, so its own stores do not either (README-desk.md, 'RAM writers')."
+   }
+  },
+  {
+   "root": "libphy.a(phy_feature.o):phy_set_rate_xiaomi",
+   "row": [
+    "store",
+    "0x11a",
+    "sb",
+    "('ge', 0)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "index from an argument",
+    "why": "The body is no-c3-caller (snowball-05 disposition, unchanged: no relocation, ESP-IDF reference or ROM line names it)."
+   }
+  },
+  {
+   "root": "libphy.a(phy_init.o):phy_rfcal_data_sub",
+   "row": [
+    "store",
+    "0x68",
+    "sw",
+    "('ge', 0)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "word restore over phy_param",
+    "why": "The word-restore arm runs only for a mode argument the sole caller never passes: the only reference is rf_cal_data_backup, which passes 1 (README-desk.md, 'RAM writers', read by hand on 2026-12-21)."
+   }
+  },
+  {
+   "root": "libphy.a(phy_tx_gain.o):txcal_gain_check",
+   "row": [
+    "store",
+    "0x94",
+    "sb",
+    "('ge', 14)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "14..145",
+    "why": "Loops bounded at 18 and 14 iterations write bytes 14..145 only (README-desk.md, 'RAM writers')."
+   }
+  },
+  {
+   "root": "libphy.a(phy_tx_gain.o):txcal_gain_check",
+   "row": [
+    "store",
+    "0xa0",
+    "sh",
+    "('ge', 32)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "14..145",
+    "why": "As txcal_gain_check+0x94."
+   }
+  },
+  {
+   "root": "libphy.a(phy_tx_gain.o):txcal_gain_check",
+   "row": [
+    "store",
+    "0xaa",
+    "sh",
+    "('ge', 68)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "14..145",
+    "why": "As txcal_gain_check+0x94."
+   }
+  },
+  {
+   "root": "libphy.a(phy_tx_gain.o):txcal_gain_check",
+   "row": [
+    "store",
+    "0xb6",
+    "sh",
+    "('ge', 68)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "14..145",
+    "why": "As txcal_gain_check+0x94."
+   }
+  },
+  {
+   "root": "libphy.a(phy_tx_gain.o):txcal_gain_check",
+   "row": [
+    "store",
+    "0xd8",
+    "sb",
+    "('ge', 104)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "14..145",
+    "why": "As txcal_gain_check+0x94."
+   }
+  },
+  {
+   "root": "libphy.a(phy_tx_gain.o):txcal_gain_check",
+   "row": [
+    "store",
+    "0xe4",
+    "sh",
+    "('ge', 118)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "14..145",
+    "why": "As txcal_gain_check+0x94."
+   }
+  },
+  {
+   "root": "libphy.a(phy_tx_gain.o):txcal_gain_check",
+   "row": [
+    "store",
+    "0xf0",
+    "sh",
+    "('ge', 118)"
+   ],
+   "verdict": "reviewed",
+   "why": {
+    "bytes": "14..145",
+    "why": "As txcal_gain_check+0x94."
+   }
+  }
+ ],
+ "roots": [
+  "libphy.a(phy_analog_cal.o):rc_cal",
+  "libphy.a(phy_api.o):phy_bbpll_en_usb",
+  "libphy.a(phy_api.o):phy_bt_power_track",
+  "libphy.a(phy_api.o):phy_close_rf",
+  "libphy.a(phy_api.o):phy_current_level_set",
+  "libphy.a(phy_api.o):phy_init_param_set",
+  "libphy.a(phy_api.o):phy_param_set",
+  "libphy.a(phy_api.o):phy_rx_band_set",
+  "libphy.a(phy_api.o):phy_track_temp_debug",
+  "libphy.a(phy_api.o):phy_wakeup_init",
+  "libphy.a(phy_api.o):phy_xpd_tsens",
+  "libphy.a(phy_basic.o):chan14_mic_cfg",
+  "libphy.a(phy_basic.o):chan14_mic_enable",
+  "libphy.a(phy_basic.o):rom_set_chan_reg",
+  "libphy.a(phy_debug.o):phy_cal_print",
+  "libphy.a(phy_debug.o):phy_tx_gain_print",
+  "libphy.a(phy_feature.o):get_max_power",
+  "libphy.a(phy_feature.o):phy_11p_set",
+  "libphy.a(phy_feature.o):phy_chan_pwr_backoff",
+  "libphy.a(phy_feature.o):phy_get_adc_rand",
+  "libphy.a(phy_feature.o):phy_get_most_tpw",
+  "libphy.a(phy_feature.o):phy_init_flag",
+  "libphy.a(phy_feature.o):phy_set_most_tpw",
+  "libphy.a(phy_feature.o):phy_set_rate",
+  "libphy.a(phy_feature.o):phy_set_rate_xiaomi",
+  "libphy.a(phy_feature.o):phy_txtone_start",
+  "libphy.a(phy_feature.o):phy_txtone_stop",
+  "libphy.a(phy_hw_freq.o):freq_get_i2c_data",
+  "libphy.a(phy_hw_freq.o):get_rf_freq_init",
+  "libphy.a(phy_hw_freq.o):set_chan_freq_hw_init",
+  "libphy.a(phy_hw_freq.o):set_chan_freq_sw_start",
+  "libphy.a(phy_hw_freq.o):write_freq_mem_all",
+  "libphy.a(phy_i2c.o):bias_reg_set",
+  "libphy.a(phy_i2c.o):i2c_bbpll_set",
+  "libphy.a(phy_i2c.o):phy_get_i2c_data",
+  "libphy.a(phy_i2c.o):phy_i2c_init2",
+  "libphy.a(phy_i2c.o):rom1_phy_i2c_init1",
+  "libphy.a(phy_init.o):bb_init",
+  "libphy.a(phy_init.o):get_txcap_data",
+  "libphy.a(phy_init.o):phy_get_romfunc_addr",
+  "libphy.a(phy_init.o):phy_rfcal_data_check_value",
+  "libphy.a(phy_init.o):phy_rfcal_data_sub",
+  "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+  "libphy.a(phy_init.o):register_chipv7_phy",
+  "libphy.a(phy_init.o):register_chipv7_phy_init_param",
+  "libphy.a(phy_init.o):rf_cal_data_recovery",
+  "libphy.a(phy_init.o):rf_cal_level_check",
+  "libphy.a(phy_init.o):rf_init",
+  "libphy.a(phy_init.o):rom_phy_reg_init",
+  "libphy.a(phy_pbus.o):save_pbus_reg",
+  "libphy.a(phy_pbus.o):txcal_debuge_mode",
+  "libphy.a(phy_pwdet.o):get_sar_sig_ref",
+  "libphy.a(phy_reg.o):ram1_fe_i2c_reg_renew",
+  "libphy.a(phy_reg.o):ram1_set_pbus_reg",
+  "libphy.a(phy_reg.o):rx_agc_reg_opt",
+  "libphy.a(phy_rfpll.o):chip_v7_set_chan",
+  "libphy.a(phy_rfpll.o):chip_v7_set_chan_ana",
+  "libphy.a(phy_rfpll.o):chip_v7_set_chan_misc",
+  "libphy.a(phy_rfpll.o):chip_v7_set_chan_offset",
+  "libphy.a(phy_rfpll.o):ram2_rfpll_cap_correct",
+  "libphy.a(phy_rx_cal.o):phy_check_rx_sat",
+  "libphy.a(phy_rx_cal.o):phy_rx_gain_check",
+  "libphy.a(phy_rx_cal.o):ram_iq_est_enable",
+  "libphy.a(phy_rx_cal.o):rom_noise_check_loop",
+  "libphy.a(phy_rx_cal.o):rxdc_est_min_new",
+  "libphy.a(phy_rx_cal.o):set_rx_gain_cal_dc",
+  "libphy.a(phy_rx_gain.o):phy_rx_table_init",
+  "libphy.a(phy_rx_gain.o):rx_blocking_set",
+  "libphy.a(phy_rx_gain.o):rx_table_track",
+  "libphy.a(phy_rx_gain.o):set_rx_gain_param",
+  "libphy.a(phy_rx_gain.o):set_rx_gain_table",
+  "libphy.a(phy_rx_gain.o):wr_rx_gain_mem",
+  "libphy.a(phy_track.o):pa_i2c_track",
+  "libphy.a(phy_track.o):phy_param_track",
+  "libphy.a(phy_track.o):phy_param_track_tot",
+  "libphy.a(phy_track.o):ram2_rfpll_cap_track",
+  "libphy.a(phy_track.o):rfcal_track",
+  "libphy.a(phy_track.o):rom1_txpwr_cal_track",
+  "libphy.a(phy_track.o):rom2_ulp_code_track",
+  "libphy.a(phy_track.o):rom2_ulp_ext_code_set",
+  "libphy.a(phy_track.o):txpwr_offset",
+  "libphy.a(phy_tsens.o):get_temp_init",
+  "libphy.a(phy_tsens.o):rom1_tsens_temp_read",
+  "libphy.a(phy_tsens.o):tsens_temp_read1",
+  "libphy.a(phy_tx_cal.o):bt_tx_pwctrl_init",
+  "libphy.a(phy_tx_cal.o):bt_txdc_cal",
+  "libphy.a(phy_tx_cal.o):bt_txiq_cal",
+  "libphy.a(phy_tx_cal.o):pwdet_code_cal",
+  "libphy.a(phy_tx_cal.o):pwdet_ref_code",
+  "libphy.a(phy_tx_cal.o):rfcal_txiq",
+  "libphy.a(phy_tx_cal.o):tx_cap_init",
+  "libphy.a(phy_tx_cal.o):tx_ict_stg0_cal",
+  "libphy.a(phy_tx_cal.o):tx_pwctrl_init",
+  "libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal",
+  "libphy.a(phy_tx_cal.o):txiq_cal_init",
+  "libphy.a(phy_tx_gain.o):bt_tx_gain_init",
+  "libphy.a(phy_tx_gain.o):phy_get_txpwr_param",
+  "libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain",
+  "libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain",
+  "libphy.a(phy_tx_gain.o):rom1_get_chan_target_power",
+  "libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain",
+  "libphy.a(phy_tx_gain.o):target_power_backoff",
+  "libphy.a(phy_tx_gain.o):txcal_gain_check",
+  "rom __call_rom1_bt_set_tx_gain@0x40001c10",
+  "rom __call_rom1_bt_track_pll_cap@0x40001bfc",
+  "rom __call_rom1_txpwr_cal_track@0x40001c08",
+  "rom __call_rom1_wifi_set_tx_gain@0x40001c04",
+  "rom __call_rom_bt_track_tx_power@0x40001c28",
+  "rom __call_rom_wifi_track_tx_power@0x40001c2c",
+  "rom rom1_bt_set_tx_gain@0x4003f17a",
+  "rom rom1_bt_track_pll_cap@0x4003e478",
+  "rom rom1_get_chan_target_power@0x4003eed8",
+  "rom rom1_phy_i2c_init1@0x4003c20e",
+  "rom rom1_phy_wakeup_init@0x4003c58c",
+  "rom rom1_tsens_temp_read@0x4003e9ca",
+  "rom rom1_txpwr_cal_track@0x4003e5b8",
+  "rom rom1_wifi_set_tx_gain@0x4003f08c",
+  "rom rom1_wifi_tx_dig_gain@0x4003effc",
+  "rom rom2_rfpll_cap_track@0x4003e506",
+  "rom rom2_tester_wifi_cali@0x4003e34a",
+  "rom rom2_ulp_code_track@0x4003e768",
+  "rom rom2_ulp_ext_code_set@0x4003e808",
+  "rom rom_noise_check_loop@0x4003e1cc",
+  "rom rom_phy_reg_init@0x4003c45e",
+  "rom rom_set_chan_reg@0x4003b8be"
+ ],
+ "sites": [
+  {
+   "call": "indirect slot 208 -> rom rom_set_rx_comp@0x4003d36e with a1=P+182;a2=P+185",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_basic.o):rom_set_chan_reg",
+   "site": "0xca",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_basic.o):rom_set_chan_reg",
+   "site": "0xfe",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_basic.o):rom_set_chan_reg",
+   "site": "0xfe",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call phy_set_most_tpw -> libphy.a(phy_feature.o):phy_set_most_tpw with a4=P+0",
+   "contexts": 16,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_basic.o):chan14_mic_cfg",
+   "site": "0x2c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call chan14_mic_cfg -> libphy.a(phy_basic.o):chan14_mic_cfg with a3=P+0;a5=P+0",
+   "contexts": 17,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_basic.o):chan14_mic_enable",
+   "site": "0x16",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain with a5=P+0",
+   "contexts": 15,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_set_most_tpw",
+   "site": "0x16",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain with a5=P+0",
+   "contexts": 15,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_chan_pwr_backoff",
+   "site": "0x16",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_get_chan_target_power -> libphy.a(phy_tx_gain.o):rom1_get_chan_target_power with a3=P+244;a6=P+261",
+   "contexts": 3,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_get_most_tpw",
+   "site": "0x5c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 436 -> rom rom_i2c_writeReg@0x4003c08c with a4=P+0",
+   "contexts": 4,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_11p_set",
+   "site": "0x80",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_wifi_tx_dig_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442;a2=P>=0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_set_rate",
+   "site": "0xfe",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_wifi_tx_dig_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442;a2=P>=0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_set_rate_xiaomi",
+   "site": "0x13c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_rf_freq_offset -> libphy.a(phy_rfpll.o):set_rf_freq_offset with a5=P+0",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_txtone_start",
+   "site": "0x28",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call chip_v7_set_chan -> libphy.a(phy_rfpll.o):chip_v7_set_chan with a5=P+0",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_feature.o):phy_txtone_stop",
+   "site": "0x54",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_hw_freq.o):freq_get_i2c_data",
+   "site": "0x8e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_hw_freq.o):freq_get_i2c_data",
+   "site": "0x8e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call correct_rfpll_offset -> libphy.a(phy_rfpll.o):correct_rfpll_offset with a2=P+226",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_hw_freq.o):set_chan_freq_sw_start",
+   "site": "0x2c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_wifi_tx_dig_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x1d6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_bt_tx_dig_gain -> libphy.a(phy_reg.o):rom_bt_tx_dig_gain with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x1e2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_bt_tx_dig_gain -> rom rom_bt_tx_dig_gain@0x4003d7f2 with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x1e2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 204 -> rom rom_fe_txrx_reset@0x4003d34a with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x1ec",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 352 -> rom rom_tx_pwctrl_bg_init@0x4003ce9a with a0=P+426",
+   "contexts": 3,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x1f4",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 508 -> libphy.a(phy_reg.o):rom_open_i2c_xpd with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x1fc",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 508 -> rom rom_open_i2c_xpd@0x4003d57e with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x1fc",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_phy_i2c_init1 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):ram1_phy_wakeup_init",
+   "site": "0x202",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_phy_param_addr -> libphy.a(phy_rom.o):rom_phy_param_addr with a0=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):phy_get_romfunc_addr",
+   "site": "0x38",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_phy_param_addr -> rom rom_phy_param_addr@0x4003dbf0 with a0=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):phy_get_romfunc_addr",
+   "site": "0x38",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: memcpy with a0=P+288: C contract: writes [a0, a0+n), reads [a1, a1+n); retains nothing",
+   "contexts": 0,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):rf_cal_data_recovery",
+   "site": "0x22",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_pbus_mem -> libphy.a(phy_pbus.o):set_pbus_mem with a1=P>=1",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x3e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x6a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call pwdet_code_cal -> libphy.a(phy_tx_cal.o):pwdet_code_cal with a1=P>=1",
+   "contexts": 8,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x80",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call tx_cap_init -> libphy.a(phy_tx_cal.o):tx_cap_init with a1=P>=1",
+   "contexts": 13,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x88",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call freq_i2c_data_write -> libphy.a(phy_hw_freq.o):freq_i2c_data_write with a1=P>=1",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x90",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 552 -> libphy.a(phy_hw_freq.o):ram1_phy_dis_hw_set_freq with a0=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0x7e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 552 -> rom rom1_phy_dis_hw_set_freq@0x4003bc2e with a0=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0x7e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call phy_get_rf_cal_version -> libphy.a(phy_api.o):phy_get_rf_cal_version with a1=P>=1",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0xa8",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rf_init -> libphy.a(phy_init.o):rf_init with a1=P>=1",
+   "contexts": 6,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0x104",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 80 -> rom rom_set_txclk_en@0x4003d5c2 with a4=P>=0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_pbus.o):txcal_debuge_mode",
+   "site": "0x36",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 496 -> rom rom_pbus_set_dco@0x4003cb46 with a0=P?",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_pbus.o):txcal_debuge_mode",
+   "site": "0x6c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call wr_rx_gain_mem -> libphy.a(phy_rx_gain.o):wr_rx_gain_mem with a3=P+744;a4=P+776;a5=P+540",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rfpll.o):chip_v7_set_chan_misc",
+   "site": "0x4a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call get_txcap_data -> libphy.a(phy_init.o):get_txcap_data with a0=P+442",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rfpll.o):chip_v7_set_chan",
+   "site": "0xa6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: phy_printf with a4=P+0: esp_phy/src/lib_printf.c console text; no %n in any format (pt-arity ruling 2026-12-21)",
+   "contexts": 0,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_cal.o):rom_noise_check_loop",
+   "site": "0x82",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 44 -> rom rom_write_gain_mem@0x4003cfe2 with a5=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):wr_rx_gain_mem",
+   "site": "0x272",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_rx_gain_cal_dc -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_dc with a4=P+708;a5=P+776;a6=P+540",
+   "contexts": 91,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):set_rx_gain_param",
+   "site": "0xea",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_rx_gain_cal_iq -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_iq with a2=P+336",
+   "contexts": 88,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):set_rx_gain_param",
+   "site": "0x17c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288",
+   "contexts": 185,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):set_rx_gain_table",
+   "site": "0x146",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288",
+   "contexts": 185,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):set_rx_gain_table",
+   "site": "0x17e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call wr_rx_gain_mem -> libphy.a(phy_rx_gain.o):wr_rx_gain_mem with a3=P+708;a4=P+776;a5=P+540",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):set_rx_gain_table",
+   "site": "0x1b2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call wr_rx_gain_mem -> libphy.a(phy_rx_gain.o):wr_rx_gain_mem with a3=P+744;a4=P+776;a5=P+540",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):set_rx_gain_table",
+   "site": "0x1de",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0",
+   "contexts": 190,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):rx_blocking_set",
+   "site": "0x24",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0",
+   "contexts": 190,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rx_gain.o):rx_table_track",
+   "site": "0x44",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: phy_exit_critical with a1=P+0: esp_phy/src/phy_init.c:208 void phy_exit_critical(uint32_t level) (A-PROTO)",
+   "contexts": 0,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_track.o):phy_param_track",
+   "site": "0x48",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_track.o):rfcal_track",
+   "site": "0x6a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_track -> libphy.a(phy_track.o):rfcal_track with a1=P+0",
+   "contexts": 8,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_track.o):phy_param_track_tot",
+   "site": "0x84",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_tsens_temp_read -> libphy.a(phy_tsens.o):rom1_tsens_temp_read with a1=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_track.o):phy_param_track_tot",
+   "site": "0x8c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):bt_txdc_cal",
+   "site": "0xae",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386|P+394",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):bt_txdc_cal",
+   "site": "0xae",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386|P+394|P+402",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):bt_txdc_cal",
+   "site": "0xae",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386|P+394|P+402|P+410",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):bt_txdc_cal",
+   "site": "0xae",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P>=386",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):bt_txdc_cal",
+   "site": "0xae",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+386;a2=P+384",
+   "contexts": 10,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):bt_txiq_cal",
+   "site": "0xa0",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+292;a2=P+332",
+   "contexts": 10,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):txiq_cal_init",
+   "site": "0x52",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a2=P+354",
+   "contexts": 4,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):txiq_cal_init",
+   "site": "0x86",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_cap_init",
+   "site": "0xf4",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_cap_init",
+   "site": "0xf4",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347|P+350",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_cap_init",
+   "site": "0xf4",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347|P+350|P+353",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_cap_init",
+   "site": "0xf4",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P>=344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_cap_init",
+   "site": "0xf4",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal",
+   "site": "0x7a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal",
+   "site": "0x7a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal",
+   "site": "0xc2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal",
+   "site": "0xc2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_ict_stg0_cal",
+   "site": "0x44",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_ict_stg0_cal",
+   "site": "0x44",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rfcal_pwrctrl -> libphy.a(phy_tx_cal.o):rfcal_pwrctrl with a4=P+370",
+   "contexts": 16,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [
+    "rfcal_pwrctrl+0x190",
+    "rfcal_pwrctrl+0x1e6"
+   ],
+   "root": "libphy.a(phy_tx_cal.o):tx_ict_stg0_cal",
+   "site": "0x6a",
+   "verdict": "reviewed"
+  },
+  {
+   "call": "indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_pwctrl_init",
+   "site": "0x48",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):tx_pwctrl_init",
+   "site": "0x48",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+367;a2=P+373;a3=P+370",
+   "contexts": 99,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [
+    "rfcal_pwrctrl+0x190",
+    "rfcal_pwrctrl+0x1e6"
+   ],
+   "root": "libphy.a(phy_tx_cal.o):tx_pwctrl_init",
+   "site": "0x7c",
+   "verdict": "reviewed"
+  },
+  {
+   "call": "indirect slot 496 -> rom rom_pbus_set_dco@0x4003cb46 with a0=P>=0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_cal.o):bt_tx_pwctrl_init",
+   "site": "0x14e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+377;a2=P+380;a3=P+374",
+   "contexts": 99,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [
+    "rfcal_pwrctrl+0x190",
+    "rfcal_pwrctrl+0x1e6"
+   ],
+   "root": "libphy.a(phy_tx_cal.o):bt_tx_pwctrl_init",
+   "site": "0x17c",
+   "verdict": "reviewed"
+  },
+  {
+   "call": "call rom1_get_chan_target_power -> libphy.a(phy_tx_gain.o):rom1_get_chan_target_power with a6=P+261",
+   "contexts": 3,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain",
+   "site": "0x68",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_wifi_get_tx_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_get_tx_gain with a1=P+367;a2=SP+32;a5=P+14;a6=P+32;a7=P+68;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 4,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain",
+   "site": "0xc2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_set_tx_gain_mem -> libphy.a(phy_tx_gain.o):rom_set_tx_gain_mem with a2=P+484;a3=P+456;a4=P+292;a5=P+332;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 5,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain",
+   "site": "0xe6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_set_tx_gain_mem -> rom rom_set_tx_gain_mem@0x4003ed30 with a2=P+484;a3=P+456;a4=P+292;a5=P+332;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 5,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain",
+   "site": "0xe6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_wifi_tx_dig_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain",
+   "site": "0xf2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom1_bt_get_tx_gain_new -> libphy.a(phy_tx_gain.o):rom1_bt_get_tx_gain_new with a0=P+377;a3=P+104;a4=P+32;a5=P+118;a6=P+426;a7=P+410",
+   "contexts": 3,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain",
+   "site": "0x62",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_set_tx_gain_mem -> libphy.a(phy_tx_gain.o):rom_set_tx_gain_mem with a2=P+410;a3=P+382;a4=P+386;a5=P+384",
+   "contexts": 4,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain",
+   "site": "0x8a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_set_tx_gain_mem -> rom rom_set_tx_gain_mem@0x4003ed30 with a2=P+410;a3=P+382;a4=P+386;a5=P+384",
+   "contexts": 4,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain",
+   "site": "0x8a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_bt_tx_dig_gain -> libphy.a(phy_reg.o):rom_bt_tx_dig_gain with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain",
+   "site": "0x9e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rom_bt_tx_dig_gain -> rom rom_bt_tx_dig_gain@0x4003d7f2 with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain",
+   "site": "0x9e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain with a5=P+0",
+   "contexts": 15,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):target_power_backoff",
+   "site": "0x1a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call bt_txpwr_freq -> libphy.a(phy_tx_cal.o):bt_txpwr_freq with a0=P+377",
+   "contexts": 2,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_tx_gain.o):bt_tx_gain_init",
+   "site": "0x36",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 120 -> rom rom_bb_bss_cbw40@0x4003b822 with a5=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_set_chan_reg@0x4003b8be",
+   "site": "0x4003b8e6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 208 -> rom rom_set_rx_comp@0x4003d36e with a1=P+182;a2=P+185",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_set_chan_reg@0x4003b8be",
+   "site": "0x4003b92a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 140 -> libphy.a(phy_reg.o):rom1_set_noise_floor with a4=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_set_chan_reg@0x4003b8be",
+   "site": "0x4003b93c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 140 -> rom rom1_set_noise_floor@0x4003d670 with a4=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_set_chan_reg@0x4003b8be",
+   "site": "0x4003b93c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_set_chan_reg@0x4003b8be",
+   "site": "0x4003b962",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_set_chan_reg@0x4003b8be",
+   "site": "0x4003b962",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 184 -> libphy.a(phy_reg.o):rom_agc_reg_init with a5=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_phy_reg_init@0x4003c45e",
+   "site": "0x4003c48c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 184 -> rom rom_agc_reg_init@0x4003d42e with a5=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_phy_reg_init@0x4003c45e",
+   "site": "0x4003c48c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 596 -> rom rom_wifi_agc_sat_gain@0x4003d68c with a4=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_phy_reg_init@0x4003c45e",
+   "site": "0x4003c49e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 516 -> rom rom2_tsens_read_init1@0x4003e90c with a4=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c5cc",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 436 -> rom rom_i2c_writeReg@0x4003c08c with a4=P+0",
+   "contexts": 4,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c5f6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 436 -> rom rom_i2c_writeReg@0x4003c08c with a4=P+0",
+   "contexts": 4,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c610",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 584 -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c64a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 584 -> rom rom1_wifi_tx_dig_gain@0x4003effc with a0=P+442",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c64a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 568 -> rom rom_bt_tx_dig_gain@0x4003d7f2 with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c65c",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 204 -> rom rom_fe_txrx_reset@0x4003d34a with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c666",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 352 -> rom rom_tx_pwctrl_bg_init@0x4003ce9a with a0=P+426",
+   "contexts": 3,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c670",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 508 -> libphy.a(phy_reg.o):rom_open_i2c_xpd with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c67a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 508 -> rom rom_open_i2c_xpd@0x4003d57e with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c67a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 632 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c684",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 632 -> rom rom1_phy_i2c_init1@0x4003c20e with a0=P+426",
+   "contexts": 2,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c684",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 216 -> rom rom_write_chan_freq@0x4003d3d4 with a4=P+0",
+   "contexts": 2,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_phy_wakeup_init@0x4003c58c",
+   "site": "0x4003c696",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: ets_printf with a4=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)",
+   "contexts": 0,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_noise_check_loop@0x4003e1cc",
+   "site": "0x4003e246",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 140 -> libphy.a(phy_reg.o):rom1_set_noise_floor with a4=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_noise_check_loop@0x4003e1cc",
+   "site": "0x4003e2d6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 140 -> rom rom1_set_noise_floor@0x4003d670 with a4=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_noise_check_loop@0x4003e1cc",
+   "site": "0x4003e2d6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)",
+   "contexts": 0,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_noise_check_loop@0x4003e1cc",
+   "site": "0x4003e2f2",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 272 -> rom rom_set_chan_cal_interp@0x4003b734 with a0=P+518;a4=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom2_tester_wifi_cali@0x4003e34a",
+   "site": "0x4003e39e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 272 -> rom rom_set_chan_cal_interp@0x4003b734 with a0=P+521",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom2_tester_wifi_cali@0x4003e34a",
+   "site": "0x4003e3b4",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 68 -> rom rom2_rfpll_cap_track@0x4003e506 with a4=P+0",
+   "contexts": 6,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_bt_track_pll_cap@0x4003e478",
+   "site": "0x4003e4b6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 684 -> rom rom_bt_track_tx_power@0x4003e740 with a5=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_bt_track_pll_cap@0x4003e478",
+   "site": "0x4003e4d0",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with a1=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_bt_track_pll_cap@0x4003e478",
+   "site": "0x4003e4e6",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 64 -> rom rom2_rfpll_cap_correct@0x4003da06 with a4=P+0",
+   "contexts": 5,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom2_rfpll_cap_track@0x4003e506",
+   "site": "0x4003e55a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)",
+   "contexts": 0,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom2_rfpll_cap_track@0x4003e506",
+   "site": "0x4003e576",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 40 -> rom rom_get_data_sat@0x4003b7be with a5=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_txpwr_cal_track@0x4003e5b8",
+   "site": "0x4003e626",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)",
+   "contexts": 0,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_txpwr_cal_track@0x4003e5b8",
+   "site": "0x4003e6ba",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 612 -> rom rom_phy_bbpll_cal@0x4003d698 with a1=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_txpwr_cal_track@0x4003e5b8",
+   "site": "0x4003e6dc",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 648 -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain with a5=P+0",
+   "contexts": 15,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_txpwr_cal_track@0x4003e5b8",
+   "site": "0x4003e726",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 648 -> rom rom1_wifi_set_tx_gain@0x4003f08c with a5=P+0",
+   "contexts": 17,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_txpwr_cal_track@0x4003e5b8",
+   "site": "0x4003e726",
+   "verdict": "no-write"
+  },
+  {
+   "call": "external: ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)",
+   "contexts": 0,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom2_ulp_code_track@0x4003e768",
+   "site": "0x4003e7f8",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 576 -> rom rom1_get_chan_target_power@0x4003eed8 with a6=P+261",
+   "contexts": 3,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_wifi_set_tx_gain@0x4003f08c",
+   "site": "0x4003f0ee",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 588 -> libphy.a(phy_tx_gain.o):rom1_wifi_get_tx_gain with a1=P+367;a2=SP+32;a5=P+14;a6=P+32;a7=P+68;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 4,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_wifi_set_tx_gain@0x4003f08c",
+   "site": "0x4003f132",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 588 -> rom rom1_wifi_get_tx_gain@0x4003ebf4 with a1=P+367;a2=SP+32;a5=P+14;a6=P+32;a7=P+68;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 4,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_wifi_set_tx_gain@0x4003f08c",
+   "site": "0x4003f132",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 564 -> rom rom_set_tx_gain_mem@0x4003ed30 with a2=P+484;a3=P+456;a4=P+292;a5=P+332;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 5,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_wifi_set_tx_gain@0x4003f08c",
+   "site": "0x4003f154",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 584 -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_wifi_set_tx_gain@0x4003f08c",
+   "site": "0x4003f166",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 584 -> rom rom1_wifi_tx_dig_gain@0x4003effc with a0=P+442;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_wifi_set_tx_gain@0x4003f08c",
+   "site": "0x4003f166",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 572 -> libphy.a(phy_tx_gain.o):rom1_bt_get_tx_gain_new with a0=P+377;a3=P+104;a4=P+32;a5=P+118;a6=P+426;a7=P+410",
+   "contexts": 3,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_bt_set_tx_gain@0x4003f17a",
+   "site": "0x4003f1cc",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 572 -> rom rom1_bt_get_tx_gain@0x4003eada with a0=P+377;a3=P+104;a4=P+32;a5=P+118;a6=P+426;a7=P+410",
+   "contexts": 2,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_bt_set_tx_gain@0x4003f17a",
+   "site": "0x4003f1cc",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 564 -> rom rom_set_tx_gain_mem@0x4003ed30 with a2=P+410;a3=P+382;a4=P+386;a5=P+384",
+   "contexts": 4,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_bt_set_tx_gain@0x4003f17a",
+   "site": "0x4003f1ee",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 568 -> rom rom_bt_tx_dig_gain@0x4003d7f2 with a0=P+426",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom1_bt_set_tx_gain@0x4003f17a",
+   "site": "0x4003f208",
+   "verdict": "no-write"
+  }
+ ],
+ "stale_reviewed": [],
+ "table_overrides": {
+  "12": [
+   "('name', 'rom1_enable_wifi_agc')",
+   "('rom', 1073991562)"
+  ],
+  "140": [
+   "('name', 'rom1_set_noise_floor')",
+   "('rom', 1073993328)"
+  ],
+  "168": [
+   "('name', 'rom1_tx_paon_set')",
+   "('rom', 1073991882)"
+  ],
+  "184": [
+   "('name', 'rom_agc_reg_init')",
+   "('rom', 1073992750)"
+  ],
+  "188": [
+   "('name', 'rom_bb_reg_init')",
+   "('rom', 1073992910)"
+  ],
+  "212": [
+   "('name', 'ram1_set_pbus_reg')",
+   "('rom', 1073993564)"
+  ],
+  "224": [
+   "('name', 'rom_phy_xpd_rf')",
+   "('rom', 1073988866)"
+  ],
+  "236": [
+   "('name', 'rom_txbbgain_to_index')",
+   "('rom', 1073998472)"
+  ],
+  "240": [
+   "('name', 'rom_index_to_txbbgain')",
+   "('rom', 1073998522)"
+  ],
+  "260": [
+   "('name', 'ram_iq_est_enable')",
+   "('rom', 1073994856)"
+  ],
+  "276": [
+   "('name', 'rom_set_txcap_reg')",
+   "('rom', 1073987898)"
+  ],
+  "292": [
+   "('name', 'rom_write_txrate_power_offset')",
+   "('rom', 1073992944)"
+  ],
+  "296": [
+   "('name', 'rom1_get_rate_fcc_index')",
+   "('rom', 1073999450)"
+  ],
+  "304": [
+   "('name', 'phy_set_tsens_power')",
+   "('rom', 1073998060)"
+  ],
+  "312": [
+   "('name', 'phy_i2c_enter_critical')",
+   "('rom', 1073986658)"
+  ],
+  "324": [
+   "('name', 'ram_pkdet_vol_start')",
+   "('rom', 1073990978)"
+  ],
+  "332": [
+   "('name', 'rom1_read_sar2_code')",
+   "('rom', 1073991122)"
+  ],
+  "384": [
+   "('name', 'rom1_get_i2c_hostid')",
+   "('rom', 1073986730)"
+  ],
+  "400": [
+   "('name', 'rom1_chip_i2c_readReg')",
+   "('rom', 1073986840)"
+  ],
+  "432": [
+   "('name', 'rom1_chip_i2c_writeReg')",
+   "('rom', 1073987596)"
+  ],
+  "448": [
+   "('name', 'ram_pbus_force_mode')",
+   "('rom', 1073989440)"
+  ],
+  "48": [
+   "('name', 'phy_i2c_exit_critical')",
+   "('rom', 1073986660)"
+  ],
+  "492": [
+   "('name', 'rom_pbus_xpd_tx_on')",
+   "('rom', 1073990312)"
+  ],
+  "508": [
+   "('name', 'rom_open_i2c_xpd')",
+   "('rom', 1073993086)"
+  ],
+  "520": [
+   "('name', 'rom_tsens_code_read')",
+   "('rom', 1073998270)"
+  ],
+  "528": [
+   "('name', 'phy_get_tsens_value')",
+   "('rom', 1073998088)"
+  ],
+  "548": [
+   "('name', 'rom1_phy_en_hw_set_freq')",
+   "('rom', 1073986584)"
+  ],
+  "552": [
+   "('name', 'ram1_phy_dis_hw_set_freq')",
+   "('rom', 1073986606)"
+  ],
+  "572": [
+   "('name', 'rom1_bt_get_tx_gain_new')",
+   "('rom', 1073998554)"
+  ],
+  "584": [
+   "('name', 'rom1_wifi_tx_dig_gain')",
+   "('rom', 1073999868)"
+  ],
+  "588": [
+   "('name', 'rom1_wifi_get_tx_gain')",
+   "('rom', 1073998836)"
+  ],
+  "592": [
+   "('name', 'ram1_fe_i2c_reg_renew')",
+   "('rom', 1073993840)"
+  ],
+  "600": [
+   "('name', 'rom1_i2c_master_reset')",
+   "('rom', 1073985906)"
+  ],
+  "632": [
+   "('name', 'rom1_phy_i2c_init1')",
+   "('rom', 1073988110)"
+  ],
+  "636": [
+   "('name', 'rom1_tsens_temp_read')",
+   "('rom', 1073998282)"
+  ],
+  "648": [
+   "('name', 'ram1_wifi_set_tx_gain')",
+   "('rom', 1074000012)"
+  ],
+  "652": [
+   "('name', 'rom1_txpwr_cal_track')",
+   "('rom', 1073997240)"
+  ],
+  "72": [
+   "('name', 'rom_set_tx_dig_gain')",
+   "('rom', 1073993642)"
+  ],
+  "8": [
+   "('name', 'rom1_disable_wifi_agc')",
+   "('rom', 1073991518)"
+  ]
+ },
+ "targets": [
+  230,
+  239
+ ],
+ "unreviewed": []
+}
