@@ -402,14 +402,16 @@ def _w49_scan_list_domain(item, arena):
     return args, repaired
 
 
-# Documented API preconditions on a body's entry state, as callee results (coordinator ruling 2026-12-22, audit
-# A-1222): esp_smartconfig_start_local runs only from esp_smartconfig_start (IPC); esp_smartconfig.h @attention 2
-# forbids a second start before esp_smartconfig_stop, and in domain smartconfig_get_status is then 0 at entry
-# (SnifGlob+17 is 0: PROOF-esp_smartconfig_start_local-0xee.md).
+# Entry-state results a body can see from its in-domain entries, as callee results. esp_smartconfig_start_local
+# (audit A-1222; review 75, coordinator ruling 2026-12-22): from an app's esp_smartconfig_start,
+# smartconfig_get_status is 0 (esp_smartconfig.h @attention 2 binds the app); from the library's own
+# sc_smartconfig_restart_local, whose esp_smartconfig_internal_stop result is ignored, a failed stop IPC
+# allocation leaves the run active and the status is 1 (REVIEW-75.md item 1). Other results (2, 3) are
+# not shown reachable at entry and stay labelled; their twin takes 1, the in-domain non-zero result.
 _W49_PRECONDITIONS = {
-    "esp_smartconfig_start_local": (("smartconfig_get_status", frozenset({0}),
-                                     "esp_smartconfig_start while a run is active (esp_smartconfig.h @attention 2; "
-                                     "ruling 2026-12-22; PROOF-esp_smartconfig_start_local-0xee.md)"),),
+    "esp_smartconfig_start_local": (("smartconfig_get_status", frozenset({0, 1}),
+                                     "not a status shown reachable at entry (0 after an app start; 1 via "
+                                     "sc_smartconfig_restart_local after a failed stop IPC allocation, review 75)"),),
 }
 
 
@@ -544,7 +546,8 @@ def _w49_stub_domain(name, arena):
         if flag:
             mem[flag_off] = 0
         for cb, off, v, allowed, why in pre:
-            mem[off:off + 4] = min(allowed).to_bytes(4, "little")
+            nonzero = sorted(a for a in allowed if a)
+            mem[off:off + 4] = (nonzero[0] if v and nonzero else min(allowed)).to_bytes(4, "little")
         # Global fields, after the fixes above (a field they already set, such as g_change_ap := 0, keeps
         # their value): one twin with each out-of-set field at its nearest admitted value and, when that
         # differs, one with each at its smallest and one at its largest (a branch the fill value took one way

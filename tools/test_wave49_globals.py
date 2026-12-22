@@ -7,8 +7,8 @@
   esp_smartconfig_start_local's 0x222 fall-through) is labelled beyond domain, naming the field and value,
   and its twin holds an admitted value; every admitted value is left unlabelled.
 - A range fact (g_ET_TimeOut, 15..255) labels a value outside it and admits both ends.
-- The documented-precondition check: a smartconfig_get_status result other than 0 at
-  esp_smartconfig_start_local's entry is labelled; 0 is not.
+- The entry-state check (review 75): a smartconfig_get_status result other than 0 or 1 at
+  esp_smartconfig_start_local's entry is labelled, with a status-1 twin; 0 and 1 are not.
 - Mutations: the census without --data (initialized data unconstrained, as the libmesh census reads it)
   or without the g_SC_Select fact leaves the fill pattern unlabelled, so the screen depends on both.
 - Each fact overrides only a non-constant, non-escaping census row, and admits the linked initial value.
@@ -116,11 +116,13 @@ class Wave49Globals(unittest.TestCase):
         self.assertIn("g_ET_TimeOut+0 = 0x100:", hi)
 
     def test_precondition(self):
+        # review 75: status 1 is in domain (sc_smartconfig_restart_local after a failed stop IPC); 3 is not
+        # shown reachable at entry and is labelled, with a status-1 twin that witnesses 0xee's fall-through
         ok, one, three = self.r["pre"]
         self.assertIsNone(ok)
-        for why in (one, three):
-            self.assertRegex(why, r"^smartconfig_get_status result 0x[13]: esp_smartconfig_start while a run is active")
-        self.assertEqual(self.r["pre_twin"], 0)
+        self.assertIsNone(one)
+        self.assertRegex(three, r"^smartconfig_get_status result 0x3: not a status shown reachable at entry")
+        self.assertEqual(self.r["pre_twin"], 1)
 
     def test_twin_keeps_the_flag_fix(self):
         why, value = self.r["flag_twin"]

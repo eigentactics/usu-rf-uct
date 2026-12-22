@@ -99,7 +99,7 @@ FLAG_LABEL = ("band-mode flag (g_change_ap) set only for band AUTO; out of domai
 # and a documented-precondition callee result.
 GLOBAL_LABEL = re.compile(r"global (\w+)\+(\d+) = (0x[0-9a-f]+): no in-domain writer stores it "
                           r"\(w49_global_writers\.json, w49_global_facts\.json; audit A-1222\)")
-PRECOND_LABEL = re.compile(r"smartconfig_get_status result (0x[0-9a-f]+): esp_smartconfig_start while a run is active .*")
+PRECOND_LABEL = re.compile(r"smartconfig_get_status result (0x[0-9a-f]+): not a status shown reachable at entry .*")
 # Labels for in-adapter cases whose arguments are beyond domain (targets.sc_extra_cases).
 ARGUMENT_LABELS = {"sc_is_sync_frame": "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14"}
 
@@ -158,7 +158,7 @@ class Wave49Domain(unittest.TestCase):
                 pc = PRECOND_LABEL.fullmatch(why)
                 if pc is not None:
                     self.assertEqual(n, "esp_smartconfig_start_local")
-                    self.assertNotEqual(int(pc.group(1), 16), 0)
+                    self.assertNotIn(int(pc.group(1), 16), (0, 1))
                     stub_reasons.add(why)
                     continue
                 m = STUB_LABEL.fullmatch(why)

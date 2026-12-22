@@ -4,6 +4,15 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # esp_smartconfig_start_local 0xee is always taken in domain (documented precondition)
 
+**Status: REJECTED** by review 75 (2026-12-22, item 1; coordinator ruling the same day). §1's "only entry"
+is false: `sc_smartconfig_restart_local` (Wi-Fi task; reached from scan-done, channel time-outs and
+init failures) calls `esp_smartconfig_internal_stop` (result ignored) and then
+`esp_smartconfig_internal_start`. When the stop's IPC `malloc(24)` fails (in domain), `esp_smartconfig_stop_local`
+never runs, `smartconfig_get_status` returns 1 and 0xee falls through. The documented precondition binds
+the app, not the library's own restart. The site now has an in-domain witness instead (a status-1 twin of
+wave49 case 16; `targets._W49_PRECONDITIONS`), and this proof is withdrawn. The text below is kept for the
+record.
+
 Author: a1222-sc (A-1222 fix fan-out), 2026-12-22; revised after review 70 (CHANGES) on the coordinator's
 ruling of 2026-12-22 ("active" lasts until `esp_smartconfig_stop_local` actually runs). **Pending
 re-review** of this revision. Archive: the
