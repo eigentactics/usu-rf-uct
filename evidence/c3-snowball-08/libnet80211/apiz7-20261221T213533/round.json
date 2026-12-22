@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz7",
+ "image": {
+  "bin_sha256": "693d361f8fc9061fc355b23293242b1589bff4ebc7db8ff004af8aff6f39f5eb",
+  "elf_sha256": "111ef95446a78442e9aa56dc3c3b38eb10153a830034822cce4973c95615d2a1"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP on channel 1 (BSSID 02:43:33:50:52:01, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm), reconfigured by the driver before phases H, W and B; board TX capped at 10 dBm and read back after every Wi-Fi start; S: default config, join, a normal-priority task streaming uplink frames while three passive scans of channels 1 and 6 with a 30 ms home-channel dwell run; H: hostapd with ieee80211d=1, ieee80211h=1, local_pwr_constraint=3, spectrum_mgmt_required=1, join; W: hostapd wpa3-sae, one join with a wrong throwaway passphrase (did not join, disconnected); B: hostapd wpa2-plain, APSTA with the SoftAP on channel 1, the station joined, then a manual country US channels 1-5 and a SoftAP config on channel 6 (the SoftAP stayed on channel 1); Q1 phase A (A-MSDU with a high-priority sender) left out by coordinator decision; built from origin/main with the coverage-instrumentation fix (ddfd0dd1); nothing foreign logged; the passphrases, hostapd config and log deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
