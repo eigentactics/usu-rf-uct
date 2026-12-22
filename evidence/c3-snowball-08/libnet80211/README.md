@@ -1707,9 +1707,9 @@ open BSS. `tools/test_security_ap.py` covers it.
 - Wi-Fi ran with NVS on. The board joined the open SSID with OWE enabled and no channel set, and joined over
   OWE.
 - Then twice: Wi-Fi was re-initialised from NVS. The config was set with `esp_wifi_set_config` to the OWE
-  SSID and back to the stored open-SSID config, both with channel 0. An update to the same SSID keeps the
-  stored channel, so a connect skips choosing its first scan channel from the station's own state. The board
-  then connected, and joined over OWE.
+  SSID and back to the stored open-SSID config, both with channel 0. (An update to the same SSID keeps the
+  stored channel, and with a stored channel a connect scans it first instead of choosing from the station's
+  own state.) The board then connected, and joined over OWE.
 - Retail and source behaved the same. Nothing was written to NVS by hand.
 
 **Promoted candidate → whole (1):** `scan_owe_pref_chan` (first recorded caller `scan_prefer_chan`). This is
