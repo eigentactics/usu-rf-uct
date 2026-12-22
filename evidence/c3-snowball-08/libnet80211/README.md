@@ -731,6 +731,12 @@ the ledger, `dispositions.json`, `tools/unintegrated-bodies.txt` and the decisio
 refs count as pending state, by SHA: the board lane's promotions (`claude/c3-reach` d4e25092, rounds
 apiz3 to apiz4b) and the desk-4b FTM dispositions (`claude/pp-desk-4b` d0e86f9a).
 
+*Since the triage (claims audit, main `100692af`):* both pending refs have merged, so the 25
+`disposed-pending-merge` bodies are disposed on main and the 18 `reached-pending-merge` bodies are
+`whole`. Rounds apiz5/apiz6 have also made `ieee80211_setup_lr_rates`, `wifi_csi_set_config` and
+`wifi_set_csi` (`board-route` here) and one `held` body `whole` by reach only. The JSON keeps the
+statuses as triaged; the ledger is authoritative for coverage.
+
 | Status | Bodies | Meaning |
 |---|---:|---|
 | disposed | 193 | in `dispositions.json` on main; each row cites the commit and README section that argued it |
