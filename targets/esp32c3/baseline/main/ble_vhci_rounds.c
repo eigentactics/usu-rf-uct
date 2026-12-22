@@ -594,9 +594,8 @@ static void sweep_config(void)
     cmd("host_buf_size", OP_HOST_BUF_SIZE, buf, 7);
     const uint8_t fc_on = 0x01, fc_off = 0x00;
     cmd("set_c2h_flow_ctrl_acl", OP_SET_C2H_FC, &fc_on, 1);
-    /* Host Number Of Completed Packets for a handle that does not exist (its error branch). */
-    send_hnocp(0x0e80);
-    pump(100);
+    /* The Host Number Of Completed Packets step for a handle that does not exist is dropped entirely: it ends in a
+     * retail controller assert (coordinator ruling 2026-12-22, board round 1). */
     cmd("set_c2h_flow_ctrl_off", OP_SET_C2H_FC, &fc_off, 1);
 }
 
