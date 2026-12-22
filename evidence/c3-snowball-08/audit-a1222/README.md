@@ -35,7 +35,7 @@ Other screen and model changes:
 
 ## Regrade (integrated tree, this branch)
 
-**Method.** The run covered every body of libmesh, libphy, libsmartconfig and libespnow, 1,006 in all. It ran `tools/regress.py --keys ... --case-edges` on maldoror (nice 15, `ulimit -v` 12 GB), on `git archive` trees of this branch and of origin/main. Both trees used the same pools: the libmesh pools the audit used, the 15 regenerated libphy pools, 10 `sc_cases` pools and 23 `espnow_cases` pools. The generated tables were the audit's (`generated-tables.sha256` there).
+**Method.** The run covered every body of libmesh, libphy, libsmartconfig and libespnow, 1,006 in all. It ran `tools/regress.py --keys ... --case-edges` on a build host (nice 15, `ulimit -v` 12 GB), on `git archive` trees of this branch and of origin/main. Both trees used the same pools: the libmesh pools the audit used, the 15 regenerated libphy pools, 10 `sc_cases` pools and 23 `espnow_cases` pools. The generated tables were the audit's (`generated-tables.sha256` there).
 
 **Results.**
 - Both trees: 963 passed, 43 failed. The 43 failures are the same set in both trees. All are libmesh, with infrastructure failures on pools that are already `unreproduced` or uncovered on main; none is a behaviour failure.

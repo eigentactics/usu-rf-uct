@@ -60,7 +60,7 @@ NULL `nodes_num` stays in domain.
 
 ## Regrade
 
-maldoror, `tools/regress.py --keys` (all 560 libmesh ledger keys) `-j 6`, nice 15, `ulimit -v` 12 GB,
+a build host, `tools/regress.py --keys` (all 560 libmesh ledger keys) `-j 6`, nice 15, `ulimit -v` 12 GB,
 pools `oracle/rv32/mesh_cases` (433 files, as the audit used), generated tables from the audit tree.
 Baseline: `origin/main` (`4014be75`) on the same pools and tables: 517 accepted, 513 equal to the
 ledger's `branch_coverage` (4 partial entries grade higher than recorded; untouched), 43 infrastructure
