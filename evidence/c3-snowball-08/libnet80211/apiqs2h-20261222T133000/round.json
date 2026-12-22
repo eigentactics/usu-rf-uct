@@ -1,0 +1,61 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs2h",
+ "image": {
+  "bin_sha256": "f7db824db5e953221b6b50dcb75c0d26ef31e4c6a11f1d7db4ce0795534a0dd4",
+  "elf_sha256": "810c056d0ee0490ef210398037a34db60a1e701750cd807ca53fdb7e5a89cec9"
+ },
+ "conditions": "channel 1: our hostapd OWE BSS hidden with owe_transition lines naming the peer C3's open BSS (OWE Transition Mode element back); a count-only scan of our own two BSSIDs; the join matrix below; then passive scans of channels 1 and 6 only: 20 back-to-back starts 5-40 ms apart (disconnected), 20 start/esp_wifi_scan_stop/start sequences 0-57 ms apart (disconnected), and 20 back-to-back starts 0-38 ms apart while joined over OWE through the open SSID; manual country channels 1-6; TX capped at 10 dBm and read back on both boards; counts only; SSIDs deleted with the builds; both boards read back before the first flash and written back and read back afterwards (hash equal)",
+ "joins_source": {
+  "join control open no-owe no-bssid": {
+   "joined": 1,
+   "authmode": 0,
+   "last_reason": 0
+  },
+  "join control owe ssid-only": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  },
+  "join control owe ssid-only threshold owe": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  },
+  "join matrix a owe pmf-required threshold-owe": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  },
+  "join matrix b open owe threshold-open": {
+   "joined": 1,
+   "authmode": 9,
+   "last_reason": 36
+  },
+  "join matrix c open owe threshold-open pmf-required": {
+   "joined": 1,
+   "authmode": 9,
+   "last_reason": 8
+  },
+  "join open bssid_set": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  },
+  "join owe bssid_set": {
+   "joined": 0,
+   "authmode": -1,
+   "last_reason": 201
+  }
+ },
+ "restarts_source": {
+  "restarts": "first_ok=20 second_ok=20 done=20 of 20",
+  "stop-restarts": "first_ok=20 stop_ok=20 second_ok=20 done=20 of 20",
+  "connected restarts": "joined=1 first_ok=20 second_ok=20 done=20 of 20 disconnects=13"
+ },
+ "result": "attempt: scan_inter_channel_timeout and ieee80211_scan_inter_chan not entered; no promotion",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

@@ -20,6 +20,12 @@ profiles run one hostapd BSS on the same card, SSID, BSSID and channel instead:
                        evidence/c3-snowball-08/libnet80211)
   owe-td               owe with a Transition Disable KDE for Enhanced Open (transition_disable=0x08)
                        (C3 libnet80211 round k4)
+
+owe and owe-td take an optional owe_transition=(open_ssid, open_bssid): the BSS is then the hidden
+half of an OWE transition pair (ignore_broadcast_ssid=1 plus owe_transition_ssid/owe_transition_bssid
+naming the open BSS, which must advertise the OWE Transition Mode element back). ESP-IDF's station
+joins such a pair only through the open SSID with owe_enabled; it never joins a broadcast
+transition-mode OWE BSS (C3 libnet80211 OWE join diagnosis, evidence/c3-snowball-08/libnet80211).
   wep-hostapd          WEP-104, open system authentication, no PMF, HT off (the key is the first 13
                        characters of the round PSK, as ASCII) (C3 libnet80211 legacy-cipher round)
   tkip-hostapd         WPA2-PSK with TKIP as the only pairwise and group cipher, no PMF, HT off
@@ -80,9 +86,18 @@ def csa_channel(home):
     return 1 if home == 6 else 6
 
 
-def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
+OWE_PROFILES = ("owe", "owe-td")
+
+
+def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None, owe_transition=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown security profile {profile}")
+    if owe_transition is not None:
+        if profile not in OWE_PROFILES:
+            raise ValueError(f"owe_transition applies to {OWE_PROFILES} only, not {profile}")
+        open_ssid, open_bssid = owe_transition
+        if not open_ssid or open_ssid == ssid or not re.fullmatch(r"[0-9a-f]{2}(:[0-9a-f]{2}){5}", open_bssid.lower()):
+            raise ValueError("owe_transition needs a distinct open SSID and a BSSID aa:bb:cc:dd:ee:ff")
     if dtim is not None and not 1 <= int(dtim) <= 10:
         raise ValueError(f"DTIM period {dtim} outside 1..10")
     lines = [
@@ -98,7 +113,7 @@ def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
         "beacon_int=100",
         *([f"dtim_period={int(dtim)}"] if dtim is not None else []),
         f"ssid={ssid}",
-        "ignore_broadcast_ssid=0",
+        f"ignore_broadcast_ssid={1 if owe_transition else 0}",
         "wpa=2",
         f"wpa_key_mgmt={KEY_MGMT[profile]}",
         "rsn_pairwise=CCMP",
@@ -129,10 +144,12 @@ def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
     lines += [f"group_mgmt_cipher={'BIP-GMAC-256' if gmac else 'AES-128-CMAC'}", "ieee80211w=2"]
     if profile in TRANSITION_DISABLE:
         lines.append(f"transition_disable=0x{TRANSITION_DISABLE[profile]:02x}")
-    if profile not in {"owe", "owe-td"}:
+    if profile not in OWE_PROFILES:
         if not psk:
             raise ValueError(f"{profile} needs a passphrase")
         lines += [f"wpa_passphrase={psk}", "sae_pwe=2"]
+    if owe_transition:
+        lines += [f'owe_transition_ssid="{owe_transition[0]}"', f"owe_transition_bssid={owe_transition[1].lower()}"]
     return "\n".join(lines) + "\n"
 
 
@@ -140,12 +157,12 @@ class SecurityAP:
     """One hostapd BSS on the rig's primary card; the caller holds the interface lock."""
 
     def __init__(self, stack, profile, interface, channel, ssid, bssid, psk, directory, rig_error=RuntimeError,
-                 dtim=None):
+                 dtim=None, owe_transition=None):
         self.profile, self.interface, self.channel = profile, interface, channel
         self.ssid, self.bssid, self.directory, self.rig_error = ssid, bssid.lower(), directory, rig_error
         self.conf = directory / f"{PROCESS_TAG}-{interface}.conf"
         eap = eap_files(directory) if profile == "wpa2-hostapd" else None
-        self.conf.write_text(config_text(profile, interface, channel, ssid, psk, eap, dtim))
+        self.conf.write_text(config_text(profile, interface, channel, ssid, psk, eap, dtim, owe_transition))
         self.pidfile = directory / f"{PROCESS_TAG}-{interface}.pid"
         self.log_path = directory / "security-hostapd.log"
         self.process = None
