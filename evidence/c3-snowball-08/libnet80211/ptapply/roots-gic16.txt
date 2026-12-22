@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# python3 -B ../proofs2/cg.py LST ctx ... over the 17 pinned archives (pt-apply, 2026-12-21): function | direct-call ancestors | roots[class]
+wifi_create_sta | 4 | wifi_set_mode_process[IPC] wifi_start_process[IPC]
+wifi_destroy_sta | 5 | wifi_set_mode_process[IPC] wifi_start_process[IPC] wifi_stop_process[IPC]
+wifi_init_process | 1 | wifi_init_process[IPC]
+ieee80211_ccmp_decrypt | 18 | ampdu_dispatch[N80SLOT] ampdu_dispatch_all[N80SLOT] ampdu_dispatch_as_many_as_possible[N80SLOT] ampdu_dispatch_upto[N80SLOT] hostap_input[N80SLOT] ieee80211_ampdu_age_handle[IEEETMR] ieee80211_ampdu_reorder[N80SLOT] sta_input[N80SLOT] sta_recv_ctl[N80SLOT] sta_recv_mgmt[N80SLOT] sta_rx_cb[by:wifi_create_sta]
+ieee80211_set_appie | 2 | wifi_set_appie_process[IPC]
+wifi_station_set_config_local_2.constprop.0 | 2 | wifi_set_config_process[IPC]
+ieee80211_max_bandwidth_negotiation_process | 21 | ampdu_dispatch[N80SLOT] ampdu_dispatch_all[N80SLOT] ampdu_dispatch_as_many_as_possible[N80SLOT] ampdu_dispatch_upto[N80SLOT] hostap_input[N80SLOT] ieee80211_ampdu_age_handle[IEEETMR] ieee80211_ampdu_reorder[N80SLOT] sta_input[N80SLOT] sta_recv_ctl[N80SLOT] sta_recv_mgmt[N80SLOT] sta_rx_cb[by:wifi_create_sta]
+# desc (direct-call closure) of the window callee and the two interrupt handlers
+ieee80211_is_40mhz_valid_bw: chm_get_band_from_chan  get_channel_max_bandwidth  ieee80211_get_regdomain  ieee80211_is_40mhz_valid_bw  ieee80211_regdomain_get_country  ieee80211_regdomain_min_chan  memcmp EXTERNAL wifi_log  
+wDev_ProcessFiq: hal_mac_interrupt_clr_event  hal_mac_interrupt_get_event  hal_mac_is_dma_enable  hal_pwr_interrupt_clr_event  hal_pwr_interrupt_get_event  lmacPostTxComplete  lmacProcessAllTxTimeout  lmacProcessCollisions  lmacProcessRxSucData  pp_post  wDev_ProcessFiq  wdev_process_beacon_filter  wdev_process_tbtt  wdev_process_tsf_timer  wifi_log  
+bb_intr_handl: bb_intr_handl  

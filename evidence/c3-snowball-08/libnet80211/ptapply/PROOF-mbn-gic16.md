@@ -1,0 +1,151 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# ieee80211_max_bandwidth_negotiation_process: the nine g_ic+16 re-tests (COMPLETE given premise E, for review)
+
+Author: pt-apply (claude/pt-apply), 2026-12-21. **Status: for review.** The proof is closed except
+for what it shares with [../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md), which is
+itself under review: the classification of the 79 settled escape rows in
+[../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md), and Corollary P1 of
+[../proofs2/PROOF-wcp-menuconfig97.md](../proofs2/PROOF-wcp-menuconfig97.md). The two rows that were
+open there are settled in [PROOF-esc-free.md](PROOF-esc-free.md) and
+[PROOF-esc-crypto_encap.md](PROOF-esc-crypto_encap.md). One domain question is flagged in §5 (an
+application log hook running in interrupt context); the proof assumes the answer stated there.
+
+Archive: the pinned C3 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `wl_cnx.o`,
+`.text.ieee80211_max_bandwidth_negotiation_process`. Offsets are from the function. Ledger: whole, partial, 14/23; the nine sites below are its only one-way sites
+(strength-cnx/census.json, class debt).
+
+| Site | Test | Arm never taken | Claim |
+|---|---|---|---|
+| 0x86 | re-load of `g_ic`+16 (0x80) equals the vap | fall-through | infeasible |
+| 0xa6 | the same re-load (0x80) | fall-through | infeasible |
+| 0xc6 | re-load at 0xc0 | fall-through | infeasible |
+| 0xd0 | reached only after 0xc6 falls through | both | unreachable |
+| 0xf4, 0x10a, 0x12c | re-load at 0xee | fall-through | infeasible |
+| 0x142 | re-load at 0xee (`bne`) | taken | infeasible |
+| 0x154 | re-load at 0x14e | fall-through | infeasible |
+
+## 1. The window
+
+- s0 = `&g_ic` (HI20/LO12 pair at 0x4/0x2a), s1 = `ni->vap` (word at a0+0, loaded at 0x10). Both are
+  callee-saved and are not written again in the body.
+- 0xe loads word `g_ic`+16; 0x18 returns unless it equals s1. Every later instruction therefore runs
+  with `g_ic`+16 = s1 at 0xe.
+- The body re-loads `g_ic`+16 at 0x80, 0xc0, 0xee and 0x14e. Each site in the table compares one of
+  those re-loads with s1. The arm in the table needs `g_ic`+16 to differ from s1 at the re-load, i.e.
+  a store to `g_ic`+16..19 between 0xe and that re-load (window W).
+- **Calls in W.** The only call on any path from 0xe to a re-load is `ieee80211_is_40mhz_valid_bw`
+  (0x66). Its direct-call closure (`cg.py desc`) is `ieee80211_regdomain_get_country`,
+  `ieee80211_get_regdomain`, `memcmp` (ROM libc), `get_channel_max_bandwidth`,
+  `chm_get_band_from_chan`, `ieee80211_regdomain_min_chan` and one `wifi_log`. None of them is bound to
+  ROM (`esp32c3.rom*.ld`), none calls through a function pointer or an OS-adapter slot, and none
+  stores anywhere but its own stack frame. The `wifi_log` (ERROR) in `get_channel_max_bandwidth` runs
+  only when its second argument is NULL; `ieee80211_is_40mhz_valid_bw` calls it only after
+  `ieee80211_get_regdomain` returned non-NULL (its `beqz a0` at 0x18 skips the call). So W runs no
+  application code and has no [P-abort] point.
+- **Stores in W by the body itself.** `sw 324(s1)` at 0x7a and 0xe8 (the vap's +324 word) and nothing
+  else before a re-load (the byte stores at `g_ic`+666/667/670/671 are each followed directly by the
+  return). Neither store is in the census of §2, so neither can reach `g_ic`+16..19 (that would need
+  s1 = `g_ic`−308, a `g_ic`-derived value that the census would list).
+
+## 2. Every writer of g_ic+16..19
+
+`globflow.py` (anchor- and addend-aware; `../globals/`), libnet80211.a + `esp32c3.rom.ld` names,
+target `g_ic:16-19`, with `g_ic:116-119` in the same run as the control. The control block is
+byte-identical to the `g_ic:116-119` block of [../proofs2/census-p2.txt](../proofs2/census-p2.txt),
+and the 16-19 block has the same 30 escape groups (97 sites) as the 116-119 block
+([census-gic16.txt](census-gic16.txt)).
+
+| Row | Address written | Settled by |
+|---|---|---|
+| STORE `wifi_create_sta` 0x4c, 0x120 | +16 | runs only under `wifi_set_mode_process` / `wifi_start_process` (IPC handlers) |
+| STORE `wifi_destroy_sta` 0x4c | +16 | runs only under `wifi_set_mode_process` / `wifi_start_process` / `wifi_stop_process` (IPC) |
+| BULK `wifi_init_process` 0x4c memset 760 | +0..+759 | IPC handler |
+| BULK `scan_profile_check` 0x640, `wifi_connect_process` 0x2b6 | from +492, from +720 | destination above +19 |
+| INDEXED `esp_wifi_set_ap_key_internal` 0x66 | +320 + 4·s0, s0 a byte | at least +320 (PROOF-wcp-gic116 §2) |
+| INDEXED `ieee80211_mt_key_set_mask` 0x1a / `_clear_mask` 0x1e | +456 + 4·a0, a0 a byte | at least +456 (PROOF-wcp-gic116 §2) |
+| INDEXED `ieee80211_ccmp_decrypt` 0x194/0x196, `ieee80211_set_appie` 0x13a, `wifi_station_set_config_local_2.constprop.0` 0x456 | base + unbounded index | settled by task, as in PROOF-wcp-gic116 §2 (receive dispatch / the `ieee80211_ampdu_age_handle` timer; IPC; IPC) |
+
+Roots by `cg.py ctx` over the 17 pinned archives ([roots-gic16.txt](roots-gic16.txt)). The classes
+(IPC handler, ieee80211 timer, receive dispatch) are PROOF-started §C's
+(`evidence/c3-snowball-07/strength/started/`): IPC handlers run on ppTask, inline when the caller is
+ppTask and otherwise posted with `pp_post(6, …)`; the timers and receive slots are dispatched by ppTask.
+
+So every writer that can reach `g_ic`+16..19 runs only on ppTask. No writer runs in the
+`esp_wifi_init`/`esp_wifi_deinit` caller task: the census lists none in `esp_wifi_init_internal`,
+`wifi_init_in_caller_task`, `esp_wifi_deinit_internal` or `wifi_deinit_in_caller_task`.
+
+**ROM.** In rev0, rev3 and rev101, 13, 13 and 17 functions load `g_ic_ptr` (`lui 0x3fce0`,
+`-1952(…)`), the same counts as PROOF-wcp-gic116 §3. Stores with an immediate of 13..19 occur in three
+of them (`ieee80211_set_tx_desc`, `sta_input`, `ieee80211_encap_esfbuf`), and in each the base
+register is a value loaded from the frame or TX descriptor (`lw …,44(…)`, `lw …,0(…)`) or the stack,
+never the `g_ic_ptr` value ([rom-gic16.txt](rom-gic16.txt)). That is intraprocedural, like
+PROOF-wcp-gic116 §3; a ROM callee that receives a `g_ic` address belongs to premise E.
+
+## 3. Premise E: the escape rows
+
+The 30 escape groups are the 81 (site, register) rows of ESCAPES-gic.md. Every settled class carries
+over from +116 to +16: T writes +588..+607 or +700..+719, M writes +520..+531, and NL, NS, NR, NJ, V, R
+and K do not write through the address. The P rows are ppTask-only functions with synchronous callees.
+The two rows that were open:
+
+- `free_bss_info` 0x54: settled by Lemma F, [PROOF-esc-free.md](PROOF-esc-free.md) (no context or
+  provenance needed);
+- `ieee80211_crypto_encap` 0x72: [PROOF-esc-crypto_encap.md](PROOF-esc-crypto_encap.md).
+
+## 4. Concurrency
+
+The body runs only on ppTask: its 11 direct-call roots ([roots-gic16.txt](roots-gic16.txt)) are all
+receive-dispatch slots, the ppRxPkt receive callback and one ieee80211 timer (PROOF-started §C
+classes).
+
+- Writers on ppTask cannot run inside W: W contains no call that runs application code or a writer
+  (§1), and Corollary P1 (one ppTask instance runs handlers at a time, re-justified after review 62)
+  excludes a second ppTask. The review-62 trace (aborted waits, deinit and re-init while a surviving
+  ppTask is inside a handler) does not change this: the re-init's `wifi_init_process` runs on the new
+  ppTask, which exists only after the survivor is deleted.
+- Other tasks (application tasks at any priority, the esp_timer task, ESP-IDF tasks) and the two
+  interrupt handlers run no census row: the rows are all ppTask-only, and the handlers
+  (`wDev_ProcessFiq`, `bb_intr_handl`) reach only interrupt-status registers, the `pp_post` event flags
+  and its queue slots (`cg.py desc`: 15 functions and 1).
+
+## 5. Flagged: an application log hook in interrupt context
+
+`wDev_ProcessFiq` calls `pp_post`, which contains a WARNING `wifi_log`. With the default
+`LOG_VERSION_1`, `esp_log_writev` calls the application's vprintf hook even in an ISR. A hook that
+called a Wi-Fi API from there would see `current_task_is_wifi_task()` true when the interrupt arrived
+on ppTask, and `ieee80211_ioctl` would run the IPC handler inline, inside W.
+
+This proof takes such an execution as out of domain: every Wi-Fi API takes `wifi_api_lock` (a
+FreeRTOS mutex) before it posts or runs a handler, and FreeRTOS forbids calling non-`FromISR` API
+functions from an ISR. The named window is **W-ISR-API**: "executions after an application callback
+running in interrupt context calls a FreeRTOS blocking API". **A coordinator ruling is requested**: the
+same question applies to every earlier same-task proof (PROOF-wcp-gic116, PROOF-sta_rx_eapol,
+PROOF-started), none of which names it.
+
+## 6. Conclusion
+
+Given the review of ESCAPES-gic.md's 79 rows, Corollary P1, the two row proofs here and W-ISR-API,
+`g_ic`+16 does not change inside W, so the nine arms in the table are infeasible (0xd0 unreachable),
+and the body can move to strong (23/23 counting the infeasible arms).
+
+## Reproduce
+
+```sh
+# listings as in ../globals/README.md "Commands" (lst/: objdump -dr and readelf -rW of the 17 archives;
+# not committed). The ROM listings: objdump -d of esp32c3_rev{0,3,101}_rom.elf (esp-rom-elfs 20260528).
+G=../globals
+python3 -B $G/globflow.py --lst lst --idf $IDF_PATH \
+  --archives $IDF_PATH/components/esp_wifi/lib/esp32c3/libnet80211.a \
+  --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.ld \
+  --target g_ic:16-19 --target g_ic:116-119 --json gic16.json
+python3 -B $G/report.py gic16.json > census-gic16.txt
+python3 -B ../proofs2/cg.py lst ctx wifi_create_sta wifi_destroy_sta wifi_init_process \
+  ieee80211_max_bandwidth_negotiation_process > roots-gic16.txt
+python3 -B ../proofs2/cg.py lst desc ieee80211_is_40mhz_valid_bw wDev_ProcessFiq bb_intr_handl
+python3 -B romgic.py lst/rom_rev3.s 13 19        # and rev0, rev101
+riscv32-esp-elf-objdump -dr --no-show-raw-insn \
+  --disassemble=ieee80211_max_bandwidth_negotiation_process libnet80211.a   # not tracked
+```
