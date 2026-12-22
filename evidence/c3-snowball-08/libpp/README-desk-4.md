@@ -290,9 +290,14 @@ initiator API:
 - **Why the ruling may still cover them.** The ruling limits itself to FTM-only paths. These bodies
   are FTM bodies, but their path is not FTM-only.
 - So I did not move them. If the coordinator still wants them disabled, they move with one edit each.
+- **Ruled (coordinator 2026-12-21, "rulings: claims audit").** The first four are in domain (the live
+  RX/TX path with `feature_caps` bits 2/3 set, no FTM API); rounds apiz3/3b have since made all four
+  `whole`. `wDev_ftm_record_t2t3` is disabled-by-esp-idf (it needs a board-sent FTM request); pp-triage
+  `b25e4426` records it in `dispositions.json`.
 
 **Counts now.**
-- FTM audit: 25 in domain (20 whole plus these 5), 51 disabled-by-esp-idf, 3 no-c3-caller, 1 open.
+- FTM audit: 24 in domain (20 whole plus the four live-path bodies, now whole), 52 disabled-by-esp-idf,
+  3 no-c3-caller, 1 open (after the claims-audit rulings).
   The claims audit (2026-12-21) applied the link ruling to the whole entries too: rerunning
   `desk-4/ftm_reach.py` with `esp_wifi_ftm_initiate_session` cut leaves 8 of the 28 whole in-domain
   entries reachable only under the initiator API (`whole_initiator_api_only` in

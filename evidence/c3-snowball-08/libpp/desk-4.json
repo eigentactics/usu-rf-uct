@@ -235,7 +235,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "hal_mac_is_low_rate_enabled": {
    "member": "hal_mac.o",
@@ -451,7 +452,8 @@
    "proposal": "P-FTM-RESP",
    "basis": "lmacTxDone (flash under the default sdkconfig; whole) calls it at +0x3a on every TX completion when g_wifi_menuconfig+64 bit 3 (feature_caps responder) is set. Hand-written feature_caps bit 3 and any uplink frame. Its inner wDev_ftm_record_t1t4 arm needs a responder session; see that body.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: lmac_record_txtime <- lmacTxDone",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "lmac_update_tx_statistic": {
    "member": "lmac.o",
@@ -696,7 +698,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_record_ftm_data_local +0xb2, for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags (byte1 & 0x48). It then calls the registered callback if there is one; under the default sdkconfig there is none (FTM-ATTACH-STUB), and the body still runs. A peer C3 sending FTM frames gives it, since received frame fields are in domain.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): disabled-by-esp-idf (it needs a board-sent FTM request); recorded in libpp/dispositions.json by pp-triage b25e4426"
   },
   "wDev_ftm_set_t1t4": {
    "member": "wdev.o",
@@ -719,7 +722,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "wDev_record_ftm_data_local": {
    "member": "wdev.o",
@@ -730,7 +734,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "wdev_csi_hw_bug_check": {
    "member": "wdev.o",
