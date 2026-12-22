@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "oracle/rv32"))
 try:
     import domain_label  # noqa: E402
     import targets as T  # noqa: E402
+    import caller_domain  # noqa: E402,F401  (targets.cases imports it lazily; load it while the path is set)
 finally:
     sys.path[:] = _saved_path
     sys.modules["queue"] = _stdlib_queue
