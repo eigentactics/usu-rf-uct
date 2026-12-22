@@ -2,10 +2,13 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# wifi_connect_process 0xf6 is never taken (g_wifi_menuconfig+97 does not change inside the entry window)
+# wifi_connect_process 0xf6: g_wifi_menuconfig+97 census and window analysis (NOT infeasible: in-domain race arm)
 
-Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. For independent review. One item needs the
-reviewer's explicit acceptance or a ruling: **[P-abort]** (§4).
+Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. **Status: the infeasibility claim was rejected by
+review 62, and 0xf6 is reclassified as an in-domain race arm (analysis debt; see §3 and §5).** Sections 1, 2
+and 4 stand as census material: the writer set, the ROM and other-archive triage, and the window's inline-code
+analysis. Review 62 confirmed them independently, including an anchor mutation control. **[P-abort]** was accepted by
+the coordinator (2026-12-21 rulings: n80-proofs2 questions).
 
 Archive: the pinned C3 `libnet80211.a`, sha256 `ce1d11b7…1290`, member `ieee80211_ioctl.o`
 (`wifi_connect_process`), with `ieee80211_api.o` (init/deinit), `ieee80211_debug.o` (`wifi_log`)
@@ -133,53 +136,52 @@ and then calls `ieee80211_ioctl` with a type-3 request.
   handler H that made the call. `esp_wifi_connect_internal` has already required state 3. A deinit
   posted from another task is queued and runs only after H returns.
 
-**Lemma E.** In domain, no frame of `wifi_connect_process` is live on any task when either writer
-runs, except through (a) inline application code inside W, or (b) the named 12-20 window.
+**Why the writers can overlap the window (review 62).** A proof would need every writer run to be
+ordered after any live `wifi_connect_process` frame. That fails in domain:
 
-- Before the first `esp_wifi_init` (initial state 1) no ppTask exists: it is created only by
-  `pp_create_task`, after `wifi_menuconfig_init`.
-- Otherwise, a writer needs state 1, which the deinit stores only after its request returned 0. Outside the
-  12-20 window, that return means ppTask has run `wifi_deinit_process`, which it reaches only after
-  every earlier queued request (every connect posted while state was 3) has returned, including any
-  connect nested inline in an earlier handler. While the state is 4 or 1, `esp_wifi_connect_internal`
-  refuses (`0x3001`), so no new connect can start until this init sets state 3 again, which is after
-  both writers. The init-failure path is the same: during state 2 no connect starts.
-- An aborted wait in the deinit's own `ieee80211_ioctl` gives a failure return (state back to 3, no
-  writer can follow) or the 12-20 stale-give return (the request block is freed before ppTask's last
-  access: out of domain from that free, which precedes both writers).
-- **A ppTask that outlives its deinit.** `wifi_deinit_in_caller_task` → `ic_delete_wifi_task` →
-  `pp_delete_task` posts signal 15 and waits on `s_pp_task_del_sem` with `portMAX_DELAY`
-  (+0x84..+0x90). If that wait is aborted (`xTaskAbortDelay`, in domain), it deletes the semaphore,
-  zeroes `s_pp_task_del_sem` (+0x6c..+0x76) and returns 0. The deinit then completes (state 1) while
-  the old ppTask may still be alive. (When it later takes signal 15, ppTask +0xd4..+0xe4 skips the
-  give because the pointer is zero, then deletes `s_wifi_queue`, clears `pp_task_hdl` and deletes
-  itself: no UB.) Such a surviving ppTask never holds a live connect frame when a writer runs:
-  - It ran the deinit handler after every earlier connect had returned (FIFO, above).
-  - After that handler no connect can start on it: the state is 4, 1 or 2, so both
-    `esp_wifi_connect_internal` (inline) and `ieee80211_ioctl` (posted) refuse.
-  - It cannot outlive the next init: `wifi_init_in_caller_task` calls `ic_create_wifi_task` →
-    `pp_create_task`, which finds `pp_task_hdl` ≠ 0 and deletes that task (+0x30..+0x5a, slot 152)
-    before it creates the new queue and ppTask. That is after `wifi_menuconfig_init` but before
-    `wifi_init_process` is posted and before state 3.
+- An aborted wait in `ieee80211_ioctl` returns 0 (`ESP_OK`), not an error. s1 is the
+  `wifi_api_lock()` result (0), and the post path does not rewrite it when the take fails. So
+  `esp_wifi_deinit` can complete (state 1) although its handler never ran on ppTask, and the old
+  ppTask can still be inside a connect frame. This draft's earlier Lemma E assumed the opposite.
+- `pp_delete_task`'s wait can also be aborted. It then calls `vTaskDelay(1)` (slot 156), deletes
+  `s_pp_task_del_sem`, zeroes it and returns 0, so the old ppTask survives.
+- The next `esp_wifi_init` runs `wifi_menuconfig_init` (the memset) before `pp_create_task`.
+  `pp_create_task` sees the old handle and logs a WARNING at +0x46 before deleting the old task.
+  That log can run the application's hook, and so can other blocking points between the memset
+  and the deletion. While the init caller is blocked there, the surviving ppTask can resume at
+  0xf0, read 0 and take 0xf6.
+- No UB precedes the site. The freed request blocks and the deleted semaphore are not touched
+  before it, so neither the 12-20 window nor any other applies.
 
-  So the old task is idle with respect to `wifi_connect_process` while the memset runs, and gone
-  before `wifi_init_process` or any later connect runs. No UB window is needed here.
+Review 62's other corrections:
 
-**Corollary P1 (one ppTask).** While a `wifi_connect_process` frame is live, exactly one ppTask
-instance exists. The frame starts in a state-3 epoch, whose init deleted any survivor of the
-previous deinit (`pp_create_task`) before state 3. The current ppTask can leave a survivor only
-after its own deinit handler, which runs after the frame has returned. So a function that runs
-only on ppTask cannot run concurrently with W. It can run during W only nested inside it, i.e.
-through application code in W.
+- A surviving ppTask keeps processing queued messages after signal 15 (the slot-120 loop at ppTask
+  +0xc2..+0xd2).
+- It may give `s_pp_task_del_sem` after the deleting task has deleted it. Its load (+0xd8) and
+  give (+0xe4) can interleave with the delete (+0x72) and the zeroing (+0x76).
+- `pp_create_task`'s re-read of the handle can race the survivor's own exit.
 
-The supporting facts for P1:
+So the earlier claim "no UB window is needed" is not accurate. None of this rescues the
+infeasibility claim.
 
+**Corollary P1 (one ppTask running handlers), kept for PROOF-wcp-gic116.md and
+PROOF-sta_rx_eapol.md.** At no time do two ppTask instances run Wi-Fi handlers concurrently.
+
+- A ppTask is created only by `pp_create_task`, whose only caller chain is `ic_create_wifi_task` ←
+  `wifi_init_in_caller_task` +0x8c. Before creating, it deletes the task registered in
+  `pp_task_hdl` (+0x30..+0x5a, slot 152).
 - `pp_task_hdl` is stored by three functions:
   - `pp_create_task`, through the task-create slot, and zeroed on its failure path;
-  - `ppTask` +0xfc, just before deleting itself;
-  - `pp_delete_task_manually` +0x1e, after deleting that task.
-- `pp_create_task`'s only caller is `ic_create_wifi_task`, whose only caller is
-  `wifi_init_in_caller_task` +0x8c.
+  - `ppTask` +0xfc, after its last handler and before deleting itself; only queue and handle
+    cleanup follows;
+  - `pp_delete_task_manually`, after deleting the task.
+- If the survivor exits between `pp_create_task`'s check and its re-read, the re-read sees 0 and
+  the call deletes the caller (review 62). No second ppTask then exists either.
+
+So a function that runs only on ppTask runs during a ppTask window only nested inside it. This
+statement does not depend on the deinit ordering that review 62 refuted, and review 62 noted that it
+still holds in its trace. It does not cover writers that run in an application task, as the init
+writers here do.
 
 ## 4. Inline application code inside W
 
@@ -224,14 +226,15 @@ Interrupt handlers do not reach either writer: their only roots are `esp_wifi_in
 
 ## 5. Conclusion
 
-Given §2's writer set, the taken arm at 0xf6 needs one of the following:
+0xf6 taken is reachable in domain. The init-time writers (`wifi_menuconfig_init` in the
+`esp_wifi_init` caller's task, and the re-init's `wifi_init_process`) can run while a surviving
+ppTask is between 0x34 and 0xf0, after aborted waits in `esp_wifi_deinit`. Review 62 gives the trace.
 
-- `wifi_init_process` or `wifi_menuconfig_init` running while a `wifi_connect_process` frame is live
-  between 0x34 and 0xf0. Lemma E excludes this outside the 12-20 window.
-- One of them running inline inside W, which only the failed-allocation hook can do, and
-  **[P-abort]** shows control never returns to 0xf0 after it.
-
-So 0xf6 taken is infeasible in domain, subject to the reviewer accepting **[P-abort]**.
+**Disposition: analysis debt (in-domain race arm).** A terminal-outcome case is not buildable in
+the per-body oracle. The arm needs three application tasks, `xTaskAbortDelay` on two waits, a
+blocking log hook (or another blocking point) between the memset and `pp_create_task`, and a
+surviving ppTask scheduled at 0xf0. A board run would need a race harness that drives the public
+APIs with those priorities; nothing in the current rig does this.
 
 ## Reproduce
 
@@ -261,4 +264,4 @@ python3 -B mcuse.py lst/*libcore.a.s lst/*libespnow.a.s lst/*libpp.a.s
 
 ## Effect
 
-With the site approved, 0xfc and 0x104 still keep `wifi_connect_process` partial; see the README.
+0xf6 stays one-way; `wifi_connect_process` stays partial. The site is analysis debt (in-domain race arm), not a proof candidate.

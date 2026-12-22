@@ -8,6 +8,7 @@
     python3 -B cg.py LSTDIR refs F            every relocation naming F (code and data)
     python3 -B cg.py LSTDIR classify F1 ...   roots of F* grouped by how they are invoked (IPC handler,
                                               ieee80211 timer, net80211_funcs slot, other address-takers)
+    python3 -B cg.py LSTDIR ctx F1 ...        per F: ancestor count and every root with its classes
 
 LSTDIR holds, per pinned archive, `objdump -dr --no-show-raw-insn` (NAME.s) and `readelf -rW` (NAME.rel), NAME
 ending in the archive file name. Edges are R_RISCV_CALL/CALL_PLT/JAL relocations (tail calls included); an
@@ -138,8 +139,46 @@ def classify(d, names):
             print('   ', f)
 
 
+
+
+def ctxsummary(d, names):
+    funcs, calls, callsites, taken, refs = load(d)
+    ipc_posters = {f for f, cs in calls.items() if cs & {'ieee80211_ioctl', 'esp_wifi_ipc_internal'}}
+    for n in names:
+        seen, st = set(), [n]
+        while st:
+            f = st.pop()
+            if f in seen:
+                continue
+            seen.add(f)
+            st.extend(c for c, _, _ in callsites.get(f, ()))
+        roots = []
+        for f in sorted(seen):
+            callers = {c for c, _, _ in callsites.get(f, ())}
+            t = taken.get(f, set())
+            if callers and not t:
+                continue
+            if not t:
+                roots.append(f + '[noref]')
+                continue
+            ks = set()
+            for where, kind in t:
+                if kind == 'code' and where in ipc_posters:
+                    ks.add('IPC')
+                elif kind == 'data' and 'g_timer_info' in where:
+                    ks.add('IEEETMR')
+                elif kind == 'code' and where in ('net80211_funcs_init', 'net80211_softap_funcs_init'):
+                    ks.add('N80SLOT')
+                else:
+                    ks.add('by:' + where.split(':')[-1])
+            roots.append(f + '[' + ','.join(sorted(ks)) + ']')
+        print(n, '|', len(seen), '|', ' '.join(roots))
+
+
 if __name__ == '__main__':
     if sys.argv[2] == 'classify':
         classify(sys.argv[1], sys.argv[3:])
+    elif sys.argv[2] == 'ctx':
+        ctxsummary(sys.argv[1], sys.argv[3:])
     else:
         main()

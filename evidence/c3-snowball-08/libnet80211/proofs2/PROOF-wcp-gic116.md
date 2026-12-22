@@ -5,9 +5,22 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # wifi_connect_process 0xfc: g_ic+116 does not change inside the entry window (CONDITIONAL)
 
 Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. **Status: conditional, for review of its
-closed parts. Premise E (the escape residue, §4) is open, so the site is not proposed for
-`tools/infeasible_sites.json` yet.** It shares the window, Lemma E, Corollary P1 and **[P-abort]**
-with [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md) (cited below as M§n).
+closed parts. Premise E (the escape residue, §4) is reduced to 4 open rows, so the site is not
+proposed for `tools/infeasible_sites.json` yet.** It shares the window, **[P-abort]** (accepted,
+2026-12-21 rulings) and Corollary P1 with [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md)
+(cited below as M§n).
+
+**Review-62 check.** M's Lemma E was refuted: an aborted `ieee80211_ioctl` wait returns `ESP_OK`,
+so a deinit and re-init can run while a surviving ppTask is still inside a connect frame. Nothing
+below uses Lemma E or the ordering of deinit against queued requests.
+
+- Every writer settled in §2 by task runs on ppTask. No writer of +116..119 runs in an
+  application task (the census lists none in `esp_wifi_init_internal`, `wifi_init_in_caller_task`,
+  `esp_wifi_deinit_internal` or `wifi_deinit_in_caller_task`).
+- M's Corollary P1 (two ppTask instances never run handlers concurrently) was re-justified from
+  `pp_create_task`/`pp_task_hdl` alone. It holds in review 62's trace.
+- In that trace, the re-init's `wifi_init_process` (memset, `ieee80211_ifattach`) runs on the new
+  ppTask, which exists only after the survivor has been deleted.
 
 Archive and conventions: as in M. The domain, Kconfig boundaries and named windows are the same.
 
@@ -53,7 +66,8 @@ Interrupt handlers reach none of these rows.
 
 So every writer that can reach +116..119 runs only on ppTask. While ppTask is inside W', such a
 writer runs only nested inside W', i.e. through application code in W' (**[P-abort]**); M's
-Corollary P1 excludes a second ppTask instance while W' is live. This needs no bound on the unbounded indices in the last three
+Corollary P1 excludes a second ppTask instance running these writers while W' is live; that
+holds even when aborted waits let a deinit and re-init complete early (review 62). This needs no bound on the unbounded indices in the last three
 rows: they are settled by task, not by address.
 
 ## 3. ROM
@@ -63,34 +77,46 @@ functions load `g_ic_ptr` (`lui r,0x3fce0` with `-1952(r)`). None of them contai
 immediate offset of 113..119. That is an intra-procedural check only: a ROM callee that receives
 `g_ic` as an argument is not covered. It belongs to premise E.
 
-## 4. Premise E (open): the escape residue
+## 4. Premise E: the escape residue (77 of 81 rows settled, 4 open)
 
-The same census reports 30 escape groups (97 sites) for `g_ic`. In each, a `g_ic`-derived address
-is in an argument register at a call to code outside libnet80211, or at a function-pointer call:
-ESC_EXT to libpp/libgcc/newlib functions, ESC_IND to OS-adapter, `wpa_funcs`, `net80211_funcs`,
-mesh and FTM slots, and `wifi_log`'s variadic call. Premise E is that none of these callees writes
-`g_ic`+116..119 off the ppTask, either during the call or later through a retained copy.
+The census's 30 escape groups are 81 distinct (site, register) rows. In each, a `g_ic`-derived
+address is in a register at a call outside libnet80211 or at a function-pointer call. Premise E is
+that none of these callees writes `g_ic`+116..119 from another task, either during the call or
+later through a retained copy.
 
-What is known:
+[ESCAPES-gic.md](ESCAPES-gic.md) classifies every row:
 
-- **Most escaped addresses are above +119.** They carry offsets +304, +320..+416, +420, +448, +492,
-  +520, +526, +533, +588, +700 or +750. A callee would need to write below the address it was given.
-- **The rest point at +0.** The offset-0 rows, and the FTM rows with offsets 1..8, need an arity
-  check. Several are register leftovers, not arguments. For example, `ieee80211_ioctl_process`
-  0x9a → `pm_wake_up` has a4 = `g_ic`, and `pm_wake_up` takes no argument.
-- **FTM is out of scope.** It is compiled out in the default build (COORDINATOR-NOTES 2026-12-21,
-  the two FTM rulings).
-- **Not yet done.** The libpp callees are inside the archives. The 17-archive run of the same target
-  resolves them (README, "All-archive runs"). The OS-adapter, `wpa_funcs` and newlib callees need the
-  per-function arity-and-retain argument that the 2026-12-21 points-to ruling (A-EXT) asks for.
+| Class | Rows | How it is settled |
+|---|---|---|
+| NL | 18 | the register is not read by the callee (`livein.py`, with ROM-bound callees on their ROM bodies) |
+| NS | 15 | the slot's prototype does not take the register |
+| T | 14 | `ETSTimer` at +588/+700 in timer slots |
+| R | 10 | read-only, non-retaining libpp callees |
+| NR | 6 | ROM-bound callees |
+| P | 5 | ppTask-only functions with synchronous callees |
+| K | 4 | FTM, not linked |
+| V | 2 | variadic, formatted only |
+| M | 2 | `read_mac` |
+| NJ | 1 | jump table |
 
-Until E is closed, 0xfc stays one-way and `wifi_connect_process` stays partial.
+Four rows stay open, all in the provenance of a loaded pointer:
+
+- `esp_wifi_set_ap_key_internal` 0x64;
+- `free_bss_info` 0x54;
+- `ieee80211_crypto_encap` 0x72;
+- `ieee80211_crypto_decap` 0x9e.
+
+Each needs either a context census (ESP-IDF hostapd, the transmit path, the decap slot's readers)
+or a heap points-to lemma. One index bound involved is in the area of a private lead.
+
+Until those four close, 0xfc stays one-way and `wifi_connect_process` stays partial.
 
 ## Reproduce
 
 As in M, plus:
 
 ```sh
+# escape triage: see ESCAPES-gic.md, Reproduce
 python3 -B $G/globflow.py --lst lst --archives $A --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.ld \
   --target g_ic:116-119 --json gic116.json && python3 -B $G/report.py gic116.json
 for f in ieee80211_ifattach ieee80211_mesh_quick_init ieee80211_mesh_quick_deinit wifi_init_process \
