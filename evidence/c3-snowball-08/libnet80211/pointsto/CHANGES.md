@@ -416,3 +416,11 @@ The command line and output format are unchanged. Model changes:
   entry (positive); one assigned only in esp32c2's ROM script does not (negative); eco3 counts at the
   default revision and eco7 only with `--rev-min 101`; a linker-fragment-only and a comment-only name are
   dropped; a PROVIDE alias stays. The loose rule keeps all seven, so the test discriminates.
+
+## n80-proofs2: context diagnostic (PTSTO_CTX_DIAG)
+
+- `PTSTO_CTX_DIAG=fn,fn,...` with `--channels --contexts-out` prints, for each named function, a `CTXWHY`
+  line per context (origin: root, entry or leaky; one call chain back to it) and a `CTXNOLEAK` line
+  with its contexts recomputed as if no function were leaky (only the entry list is `ext`), plus a
+  count line. Diagnostic only: it sizes what removing leaky escapes could settle. Results and
+  contexts are unchanged; controls-chan passes.

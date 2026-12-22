@@ -50,7 +50,7 @@ contexts that can run it: 'ext' (any task: external entries and leaky functions)
 each task body delivered by _task_create, 'esp_timer' for timer callbacks and 'isr' for _set_isr
 handlers, closed under direct and resolved indirect call edges. A function whose set is exactly
 {('task', T)} runs only on task T."""
-import collections, json, re
+import collections, os, json, re
 
 X = 'X'
 QUEUE_CREATE = {'_queue_create'}
@@ -369,7 +369,7 @@ class Channels:
         return out
 
     # ---- contexts
-    def contexts(s, funcs, entry_ext, taken):
+    def contexts(s, funcs, entry_ext, taken, noleak=False):
         byid = {id(f): f for f in funcs}
         ctx = collections.defaultdict(set); why = {}
         work = []
@@ -377,7 +377,7 @@ class Channels:
             if c not in ctx[i]:
                 ctx[i].add(c); why.setdefault((i, c), frm); work.append(i)
         for f in funcs:
-            if id(f) in entry_ext or (id(f) in taken and s.leaky(f)): add(id(f), 'ext', 'entry' if id(f) in entry_ext else 'leaky')
+            if id(f) in entry_ext or (not noleak and id(f) in taken and s.leaky(f)): add(id(f), 'ext', 'entry' if id(f) in entry_ext else 'leaky')
         for c, ids in s.ROOTS.items():
             for i in ids: add(i, c, 'root')
         while work:
@@ -421,4 +421,22 @@ class Channels:
                            unresolved_callbacks=sorted(c[1] for c in s.UNRES if isinstance(c, tuple))),
                       open(path, 'w'), indent=0)
             for c, v in sorted(only.items()): lines.append('## ONLY %s: %d functions' % (c, len(v)))
+            # n80-proofs2 DIAGNOSTIC (PTSTO_CTX_DIAG=fn,fn,...): for each named function, the call chain behind each of its
+            # contexts (back to a root, an entry or a leaky function), and its contexts if no function were leaky (only
+            # entries ext): an upper bound on what removing leaky escapes could settle. Not evidence by itself.
+            diag = [n for n in os.environ.get('PTSTO_CTX_DIAG', '').split(',') if n]
+            if diag:
+                out2, ctx2, why2, _ = s.contexts(funcs, entry_ext, taken, noleak=True)
+                byname = {}
+                for i, g in byid.items(): byname.setdefault(g.name, i)
+                for n in diag:
+                    i = byname.get(n)
+                    if i is None: lines.append('CTXWHY\t%s\t(not analysed)' % n); continue
+                    for c in sorted(ctx[i], key=str):
+                        cs = c if isinstance(c, str) else 'task:' + c[1]
+                        p = chain(i, c); root = why.get((byname.get(p[0], i), c)) if p else None
+                        lines.append('CTXWHY\t%s\t%s\t%s\t%s' % (n, cs, root, ' <- '.join(reversed(p))))
+                    lines.append('CTXNOLEAK\t%s\t%s' % (n, ','.join(sorted(out2.get(n, ())))))
+                only2 = sum(1 for n, cs in out2.items() if len(cs) == 1 and next(iter(cs)).startswith('task:'))
+                lines.append('## CTXNOLEAK: %d functions ext, %d single-task-only (diagnostic)' % (sum(1 for cs in out2.values() if 'ext' in cs), only2))
         return lines
