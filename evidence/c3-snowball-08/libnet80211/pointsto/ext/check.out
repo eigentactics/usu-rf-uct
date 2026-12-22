@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# ext_check.py --table ext_table.json --rom-elf esp32c3_rev3_rom.elf (sha 19ac22e0...) --app-elf <default station build, sha af90abb6...> --obj <libphy.a members>
 ok	__adddf3	esp32c3_rev3_rom.elf	uses=[0, 1, 2, 3] calls=['__clzsi2']
 ok	__addsf3	esp32c3_rev3_rom.elf	uses=[0, 1] calls=['__clzsi2']
 ok	__bswapsi2	esp32c3_rev3_rom.elf	uses=[0] calls=[]
