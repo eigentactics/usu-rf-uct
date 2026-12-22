@@ -1398,3 +1398,37 @@ coverage is not shipped and gives no receipt.
 `ieee80211_output_pending_eb` was not entered.
 
 README counts: libnet80211 whole 951 / candidate 271; total whole 2,869 / candidate 5,450.
+
+
+## Round apiz8 (2026-12-21): n80-triage Q2, the board's SoftAP with two C3 stations, scenario z8
+
+**Setup.** Three of our own C3 boards; there is no rig AP. The measured board runs its own SoftAP on channel 1:
+WPA2-PSK with PMF required, the LR protocol bit, at most 4 stations, and the default AP netif attached. The
+SSID and passphrase are per-round random. Two peer C3 stations run `wifi-peer` with `C3_PEER_STA_RELAY` (retail
+images; LR bit on, PMF capable). Each sends a frame every 200 ms to the other through the SoftAP. The lead
+(`C3_PEER_Q2_LEAD`) also:
+- sends every fifth frame to the broadcast address;
+- sends 10 ESP-NOW frames to the SoftAP 5 s after joining;
+- runs max-modem power save with listen interval 10;
+- resets without deauthentication 75 s after joining, then rejoins.
+
+The SoftAP queued a 300-frame downlink to the sleeping lead. The queue accepted 15 and refused 285.
+
+Q2's A-MSDU sender on the lead (`amsdu_tx_enable` with a `configMAX_PRIORITIES - 1` task) is left out by
+coordinator decision after the z7 safety stop. The two A-MSDU receive bodies Q2 targeted therefore stay
+candidates.
+
+TX was capped at 10 dBm and read back on all three boards. The passphrase was deleted after the round. All three
+boards' images were read back before the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed. Both stations joined, the lead rejoined after its reset, and the
+boards logged no asserts or panics.
+
+**Promotions.** `promote` moved 1 body from candidate to whole: `ieee80211_output`, from `hostap_deliver_data`.
+
+Not entered:
+- the power-save queue bodies Q2 targeted (the downlink burst was mostly refused at the queue);
+- `ieee80211_is_action_category_robust` (hostap copy) and `ieee80211_is_robust_mgmt_frm`;
+- `ieee80211_decap_amsdu` and `ieee80211_decap1`.
+
+README counts: libnet80211 whole 952 / candidate 270; total whole 2,870 / candidate 5,449.
