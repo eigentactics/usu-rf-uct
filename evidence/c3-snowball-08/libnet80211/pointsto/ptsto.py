@@ -467,6 +467,8 @@ def main():
         if DEBUG == 'bumps' and len(BUMPS) < 10**9 and BUMPS[key[0]] % 500 == 0: print('BUMP', key, file=sys.stderr)
         DIRTY.update(RDEPS.get(key, ()))
     JCACHE = {}
+    # pt-types: the join cache keeps every cached pair's sets alive; PTSTO_JCACHE bounds it (memory, not results)
+    JCAP = int(os.environ.get('PTSTO_JCACHE', '400000'))
     def join(a, b):
         # widening: more than WIDEN distinct offsets of one (kind, object) collapse to an unknown offset,
         # so loops that step a pointer terminate
@@ -498,7 +500,7 @@ def main():
             if coll:
                 r = frozenset([x for x in u if grp(x) not in coll] + [(('S', None) if g[0] == 'S' else (g[0], g[1], None)) for g in coll])
             else: r = u
-        if len(JCACHE) > 400000: JCACHE.clear()
+        if len(JCACHE) > JCAP: JCACHE.clear()
         JCACHE[key] = r
         return r
     def tracked(v): return {x for x in v if isinstance(x, tuple) and x[0] == 'T'}

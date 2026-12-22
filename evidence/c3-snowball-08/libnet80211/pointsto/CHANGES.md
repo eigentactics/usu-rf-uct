@@ -60,6 +60,9 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   every other site the pointer becomes "anywhere in the object". `all` applies it everywhere (the old
   behaviour) but still reports. Each site that needed A-SUB gets an `ASUB site sub applied|refused` line,
   so the ruling's per-site proofs have an exact list. Without the option, A-SUB is applied silently as before.
+- `PTSTO_JCACHE=N` bounds the join cache (default 400000, as before). The cache keeps every cached pair of
+  sets alive; a full run with all pt-types options held 23 GB in pass 2 with the default. Results do not
+  depend on it.
 - `PTSTO_DEBUG=escsites` prints `ESCSITE type why site` (stderr) for every site where a tracked type entered
   ESC, and `fnesc`/`esc`/`esctype` print `FN-ESC` and `G-ESC` (escaped function addresses and globals).
 - `--zero-init`: a never-stored word reads 0 (NULL) instead of X when it belongs to a heap type born only at
