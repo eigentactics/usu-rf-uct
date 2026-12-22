@@ -228,3 +228,15 @@ mesh_nwk_process_nvs_settings and esp_mesh_set_attempts.
   esp_mesh_delete_group_addr stays partial: 0x108 is unproven.
 - **Left to the P-39 lane.** mesh_set_router 0x16 (conditional on P-39; it is dominated by review 22's
   0xa) and mesh_get_subnet_nodes_list.
+- **P-39 closed (p39-apply, 2026-12-22).** Review 76's follow-up approved `../libmesh-p39/PROOF-P39.md`.
+  - mesh_set_router 0x16 (by dominance under 0xa), mesh_get_subnet_nodes_list 0x8, 0x66 and 0x96, and
+    mesh_get_subnet_nodes_num 0x6 are in `tools/infeasible_sites.json` (reviewer "independent Claude
+    reviewer (coordinator-run), infeasible-review-76, 2026-12-22").
+  - Regrade of the seven affected keys (build host, the same pools and tables;
+    `../libmesh-p39/regrade-apply.json`): branch counts unchanged.
+  - mesh_get_subnet_nodes_list: hold lifted, partial -> strong at 5/14 (every one-way site proven).
+  - mesh_get_subnet_nodes_num stays partial and held: 0x62 is one-way and unproven.
+  - mesh_set_router stays partial and held: 0x13a and 0xb4 are one-way and unproven (pre-init twins), and
+    its hold (unpublished mesh_cases pools) is not about these sites.
+  - mesh_nwk_io_process: every one-way site is now proven, but its hold (unpublished, unscreened
+    mesh_cases pools) is unrelated to P-39, so it stays partial.

@@ -9730,6 +9730,36 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "a0 == NULL arm (fall-through 0xa) infeasible: the two references are esp_mesh_get_subnet_nodes_list +0x11c (tail call, a0 = s0, checked non-NULL at +0x64) and mesh_nwk_io_process .L174 (type 3, a0 = record +4). P-39 (PROOF-P39, approved by review 76's follow-up): every nwk message with id 39 was sent by mesh_set_io_process, so an io record of type 3 is built only by esp_mesh_get_subnet_nodes_list +0x124, which stores the same checked s0 at +4.",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/PROOF-mesh_get_subnet_nodes_list-args.md; evidence/c3-snowball-08/libmesh-p39/PROOF-P39.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full); P-39: claude/p39",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76: PROOF-mesh_get_subnet_nodes_list-args approvable once P-39 closed (sections 1-2 unchallenged by review 74); P-39 approved in review 76's follow-up."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x66",
+        "argument": "a1 == NULL arm (fall-through 0x68) infeasible: a1 is the wrapper's nodes argument, checked non-NULL at +0xba (tail call: reloaded from sp+12; io route: record +12). P-39 (PROOF-P39, approved by review 76's follow-up): every nwk message with id 39 was sent by mesh_set_io_process, so an io record of type 3 is built only by esp_mesh_get_subnet_nodes_list +0x124, which stores the same checked value at +12.",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/PROOF-mesh_get_subnet_nodes_list-args.md; evidence/c3-snowball-08/libmesh-p39/PROOF-P39.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full); P-39: claude/p39",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76: PROOF-mesh_get_subnet_nodes_list-args approvable once P-39 closed (sections 1-2 unchallenged by review 74); P-39 approved in review 76's follow-up."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x96",
+        "argument": "a2 == 0 arm (taken, beqz a2) infeasible: a2 is the wrapper's nodes_num, checked non-zero at +0xf4 (tail call: reloaded from sp+8; io route: record +8). P-39 (PROOF-P39, approved by review 76's follow-up): every nwk message with id 39 was sent by mesh_set_io_process, so an io record of type 3 is built only by esp_mesh_get_subnet_nodes_list +0x124, which stores the same checked value at +8.",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/PROOF-mesh_get_subnet_nodes_list-args.md; evidence/c3-snowball-08/libmesh-p39/PROOF-P39.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full); P-39: claude/p39",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76: PROOF-mesh_get_subnet_nodes_list-args approvable once P-39 closed (sections 1-2 unchallenged by review 74); P-39 approved in review 76's follow-up."
       }
     ],
     "mesh_get_subnet_nodes_num": [
@@ -9792,6 +9822,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6",
+        "argument": "a0 == NULL arm (fall-through 0x8) infeasible: the two references are esp_mesh_get_subnet_nodes_num +0xe0 (tail call, a0 = s0, checked non-NULL at +0x64) and mesh_nwk_io_process .L175 (type 2, a0 = record +4). P-39 (PROOF-P39, approved by review 76's follow-up): every nwk message with id 39 was sent by mesh_set_io_process, so an io record of type 2 is built only by esp_mesh_get_subnet_nodes_num .L1663, which stores the same checked s0 at +4.",
+        "evidence": "evidence/c3-snowball-08/audit-a1222/libmesh/PROOF-mesh_get_subnet_nodes_num-nonnull.md; evidence/c3-snowball-08/libmesh-p39/PROOF-P39.md; review 70 (sections 1-2); review 76 (coordinator-run)",
+        "author": "claude/a1222-mesh (audit A-1222); P-39: claude/p39",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 70 checked sections 1-2 and left only P-39; P-39 approved in review 76's follow-up, which closes this proof's premise."
       }
     ],
     "mesh_get_tx_pending": [
@@ -15082,6 +15122,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-22, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer recorded verdicts before opening the proofs and used its own tools: a reference enumeration over relocations of every type, jump tables resolved from .rela.rodata, and sitecheck.py, a fail-closed backward constant scan, with a planted control of 4 plants, all caught. It agrees at both sites. Evidence fixes (+0x10a4 li 17, the full follow-up type set, +0x30d4 overwritten at +0x3144) change no verdict. Aborted waits (review-21 ruling): a failed receive at mesh_nwk_task_main +0x166 never dispatches."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16",
+        "argument": "Both arms never executed: 0x16 (the g_log_level test) lies only in the a0 == NULL arm of 0xa. mesh_set_router has two references, both calls: esp_mesh_set_router +0x7e passes its argument after its own NULL return at +0x8, and mesh_nwk_io_process .L168 (subtype 9) passes the record's +4. P-39 (PROOF-P39, approved by review 76's follow-up): every nwk message with id 39 was sent by mesh_set_io_process, so an io record of type 9 is built only by esp_mesh_set_router +0xa0..+0xa6, which stores the same checked non-NULL argument at +4. So 0xa's NULL arm, and 0x16 with it, has no execution, before or after esp_wifi_init (before init only the direct route runs).",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/argument-fact-sites.json; evidence/c3-snowball-08/libmesh-p39/PROOF-P39.md; evidence/c3-snowball-08/infeasible-review-22/REVIEW.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full); P-39: claude/p39",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76 1a: CONDITIONAL on P-39, dominated by the review-22 site 0xa; P-39 approved in review 76's follow-up, so approved by dominance."
       }
     ],
     "mesh_set_self_organized": [

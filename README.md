@@ -65,7 +65,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 193 | 100 | 228 | 15 | 0 | 0 | 0 | 50 | 665 / 716 |
 | libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
-| libmesh | 560 | 272 | 286 | 110 | 380 | 0 | 41 | 0 | 29 | 2,999 / 6,256 |
+| libmesh | 560 | 272 | 286 | 111 | 379 | 0 | 41 | 0 | 29 | 2,999 / 6,256 |
 | libespnow | 51 | 51 | 0 | 48 | 3 | 0 | 0 | 0 | 0 | 219 / 423 |
 | libsmartconfig | 102 | 80 | 22 | 81 | 5 | 0 | 0 | 0 | 16 | 925 / 1,357 |
 | libwapi | 42 | 37 | 5 | 37 | 0 | 0 | 0 | 0 | 5 | 140 / 158 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **3,033** | **5,286** | **3,725** | **864** | **95** | **298** | **5** | **3,332** | |
+| **Total** | **8,321** | **3,033** | **5,286** | **3,726** | **863** | **95** | **298** | **5** | **3,332** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
