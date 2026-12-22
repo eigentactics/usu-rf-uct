@@ -350,6 +350,9 @@ class Machine(shared.Machine):
         self.altfill = altfill
         self.void = TARGETS[name][1] == "void"
         super().__init__(image, name, **kwargs)
+        # Opt-in re-entrant app log hook: addresses of the retail functions a nested API call runs
+        # (log_reentry.NESTED; empty and inert for every other body).
+        log_reentry.attach(self, image)
         # libmesh domain screen (iv) (image_load.py): on the retail machine only, a data load
         # into the image's code or read-only data through a case-supplied pointer labels the case
         self.image_loads = None
@@ -1660,6 +1663,74 @@ class Machine(shared.Machine):
         return None if self.void else value, arena, calls
 
 
+def log_reentry_nested(directory, name, nested, sections):
+    """Opt-in re-entrant app log hook (log_reentry.NESTED): link retail functions a nested API call
+    runs into both images without moving anything else.
+
+    Reads directory/retail.o after the family's stub processing. Returns a linker-script rule that
+    places the nested functions' code, and the read-only data only they reference, at
+    log_reentry.NESTED_TEXT ahead of the generic .text/.rodata rules (so the graded body and its
+    strings keep their addresses), and writes log_reentry_nested.o (those sections plus the data
+    sections they use) for the candidate link. Fail-closed (ValueError): a nested function calls
+    another function defined in the object, or uses a data section that no fixed-address rule of
+    the family places (it could land at different addresses in the two images)."""
+    obj = directory / "retail.o"
+    with obj.open("rb") as stream:
+        elf = shared.ELFFile(stream)
+        symtab = elf.get_section_by_name(".symtab")
+        symbols = list(symtab.iter_symbols())
+        secname = {i: sec.name for i, sec in enumerate(elf.iter_sections())}
+        text = set()
+        for want in nested:
+            found = [sym for sym in symbols if sym.name == want and sym["st_info"]["type"] == "STT_FUNC"
+                     and sym["st_shndx"] != "SHN_UNDEF"]
+            if len(found) != 1:
+                raise ValueError(f"log re-entry: {want} is not defined once in {name}'s object")
+            text.add(found[0]["st_shndx"])
+        body = [sym["st_shndx"] for sym in symbols if sym.name == name and sym["st_shndx"] != "SHN_UNDEF"]
+        uses = {}  # code section index -> section indices its relocations name
+        externs = {}  # code section index -> undefined symbols its relocations name
+        for sec in elf.iter_sections():
+            if sec["sh_type"] != "SHT_RELA":
+                continue
+            target = sec["sh_info"]
+            for rel in sec.iter_relocations():
+                sym = symbols[rel["r_info_sym"]]
+                if isinstance(sym["st_shndx"], int):
+                    uses.setdefault(target, set()).add(sym["st_shndx"])
+                elif sym["st_shndx"] == "SHN_UNDEF" and sym.name:
+                    externs.setdefault(target, set()).add(sym.name)
+        code = {i for i, n in secname.items() if elf.get_section(i)["sh_flags"] & 4}
+    used = set().union(*(uses.get(i, set()) for i in text)) - text
+    other = set().union(*(uses.get(i, set()) for i in code - text))
+    rodata, data = [], []
+    for index in sorted(used):
+        section = secname[index]
+        if index in code:
+            raise ValueError(f"log re-entry: {section} is called by a nested function but is not stubbed")
+        if section.startswith(".rodata"):
+            if index in other:
+                raise ValueError(f"log re-entry: {section} is shared with other code; it would move")
+            rodata.append(section)
+        elif not any(f"*({section})" in rule for rule in sections):
+            raise ValueError(f"log re-entry: {section} has no fixed address in the {name} image")
+        else:
+            data.append(section)
+    keep = [secname[i] for i in sorted(text)] + rodata
+    # Support-object helpers (support.S: strlen, strnlen, memset, ...) that only the nested code
+    # calls go to the nested section too, so the body's own callees keep their addresses. A
+    # pattern naming a stub or an absent section matches nothing.
+    helpers = set().union(*(externs.get(i, set()) for i in text)) - set().union(*(externs.get(i, set()) for i in body))
+    helper_rules = [f"*(.text.{n})" for n in sorted(helpers)]
+    wanted = set(keep + data) | {".rela" + n for n in keep + data}
+    drop = [n for i, n in secname.items() if i and n not in wanted
+            and n not in (".symtab", ".strtab", ".shstrtab")]
+    subprocess.run([shared.tool("objcopy"), *(f"--remove-section={n}" for n in drop),
+                    obj, directory / "log_reentry_nested.o"], check=True)
+    return (f".log_reentry_nested {log_reentry.NESTED_TEXT:#x} : "
+            f"{{ {' '.join([*(f'*({n})' for n in keep), *helper_rules])} }}")
+
+
 def build(directory, name, candidate, candidate_object=None, retail_object=None, keep_real=frozenset(),
           extra_roots=()):
     """retail_object / keep_real: opt-in, wave49 pipeline harness only (sc_pipeline.py): link these
@@ -2253,7 +2324,9 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
             "--redefine-sym=wifi_station_set_config_local_2.constprop.0=wifi_station_set_config_local_2",
             directory / "retail.o",
         ], check=True)
-        selected = set(wave30_callbacks.CALLBACKS) - {name}
+        # Retail functions a log-hook re-entry runs (log_reentry.NESTED): kept out of the stubs.
+        nested = log_reentry.NESTED.get(name, ())
+        selected = set(wave30_callbacks.CALLBACKS) - {name} - set(nested)
         if selected:
             obj_path = directory / "retail.o"
             image = bytearray(obj_path.read_bytes())
@@ -2328,6 +2401,11 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
             f"PROVIDE(g_cnxMgr = {shared.ARENA + 0x2000:#x});",
             f"PROVIDE(app_scan_params = {shared.ARENA + 0x3680:#x});",
         ])
+        if nested:
+            # After the fixed-address rules above, which log_reentry_nested checks its data against.
+            sections.insert(0, log_reentry_nested(directory, name, nested, sections))
+            extra_roots = (*extra_roots, nested[0])  # the entry; the others are its callees
+            candidate_only.append("log_reentry_nested.o")
     if family == "wave31":
         w31_locals = {
             "RC_GetDuration",
@@ -6536,10 +6614,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0xfc: infeasible: re-read of g_ic+116, which 0x4c found zero on the same path
         # 0x104: infeasible: re-read of the SSID length nvs+4, which 0xe4 already found to be neither 0 nor -1
         # 0x124: infeasible: s5 (SSID length) lies in 1..32 after 0x104/0x10c and is not changed in the loop
-        # 0x26e: open, not infeasible: the WARNING wifi_log at 0x21c reaches an app log hook, whose
-        #   esp_wifi_set_config(WIFI_IF_STA) can store length 0 before the re-read (log-reentry/README.md)
+        # 0x26e: two-way through the re-entrant app log hook cases (log_reentry.py, STA set_config)
         # 0x274: infeasible: same re-read, at most 32
-        "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x26e, 0x274},  # libnet80211: 6 one-way, not reached by fixture cases (no case_search.py config)
+        "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x274},  # libnet80211: 5 one-way, not reached by fixture cases (no case_search.py config)
         "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
         "lmacSetTxFrame": {0x130},  # libpp: 1 one-way, not reached by case_search.py search
         "wDev_IndicateAmpdu": {0x6c},  # libpp: 1 one-way, not reached by case_search.py search

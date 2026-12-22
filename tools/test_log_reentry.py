@@ -79,7 +79,9 @@ def call_log(m, level, ra=ENTRY + 0x26e, sp=0x803000):
 class Tests(unittest.TestCase):
     def test_default_level_and_targets(self):
         self.assertEqual(lr.LOG_HOOK_LEVEL, 3)
-        self.assertEqual(set(lr.TARGETS), {"wifi_softap_set_config"})
+        self.assertEqual(set(lr.TARGETS), {"wifi_softap_set_config", "wifi_connect_process"})
+        self.assertEqual(set(lr.NESTED), {"wifi_connect_process"})
+        self.assertEqual(lr.NESTED["wifi_connect_process"][0], "wifi_set_config_process")
 
     def test_unicorn_constants(self):
         try:
@@ -128,7 +130,7 @@ class Tests(unittest.TestCase):
         mem = Mem(bytes(16))
         mem.log_reentry = spec()
         with self.assertRaises(ValueError):
-            lr.arm(Machine("wifi_connect_process"), mem, ARENA)
+            lr.arm(Machine("wifi_station_set_config_local_2"), mem, ARENA)
         mem.log_reentry = spec(api="esp_wifi_disconnect")
         with self.assertRaises(ValueError):
             lr.arm(Machine("wifi_softap_set_config"), mem, ARENA)
@@ -189,6 +191,53 @@ class Tests(unittest.TestCase):
         lr.arm(m, mem, ARENA)
         with self.assertRaises(ValueError):
             call_log(m, 3)
+
+
+    def test_sta_effect_enters_retail_handler_with_request(self):
+        m = Machine("wifi_connect_process")
+        handler = lr.NESTED_TEXT + 0x566
+        m._log_reentry_symbols = {"wifi_set_config_process": handler,
+                                  "wifi_station_set_config_local_2": lr.NESTED_TEXT}
+        mem = Mem(bytes(16))
+        conf = bytes(range(lr.WIFI_CONFIG_BYTES))
+        mem.log_reentry = spec(ifx=0, conf=conf.hex())
+        lr.arm(m, mem, ARENA)
+        call_log(m, 2, ra=ENTRY + 0x220)
+        self.assertEqual(m.cpu.regs[Rv.UC_RISCV_REG_PC], handler)  # not the graded body
+        self.assertEqual(m.cpu.regs[Rv.UC_RISCV_REG_A0], lr.LOG_REENTRY_PAGE)
+        request = m.cpu.mem_read(lr.LOG_REENTRY_PAGE, 20 + lr.WIFI_CONFIG_BYTES)
+        self.assertEqual(request[0], 11)
+        self.assertEqual(int.from_bytes(request[4:8], "little"), handler)
+        self.assertEqual(request[8], 0)  # WIFI_IF_STA: wifi_set_config_process's STA arm
+        self.assertEqual(request[20:], conf)
+        self.assertIn(("log_reentry", "esp_wifi_set_config", 0), m.band_calls)
+
+    def test_sta_effect_needs_sta_interface(self):
+        m = Machine("wifi_connect_process")
+        m._log_reentry_symbols = {"wifi_set_config_process": lr.NESTED_TEXT}
+        mem = Mem(bytes(16))
+        mem.log_reentry = spec(ifx=1)
+        lr.arm(m, mem, ARENA)
+        with self.assertRaises(lr.LogReentryError):
+            call_log(m, 2)
+
+    def test_attach_is_inert_for_other_bodies(self):
+        m = Machine("wifi_softap_set_config")
+        lr.attach(m, Path("/nonexistent.elf"))  # never opened
+        self.assertEqual(m._log_reentry_symbols, {})
+
+    def test_build_keeps_nested_out_of_stubs_and_places_them(self):
+        text = (ROOT / "oracle/rv32/verify.py").read_text()
+        self.assertIn("selected = set(wave30_callbacks.CALLBACKS) - {name} - set(nested)", text)
+        self.assertIn("log_reentry.attach(self, image)", text)
+        self.assertIn('candidate_only.append("log_reentry_nested.o")', text)
+        self.assertLess(lr.NESTED_TEXT, lr.NESTED_TEXT_END)
+        sys.path.insert(0, str(ROOT / "oracle/rv32"))
+        try:
+            import wave30_callbacks as w30
+        finally:
+            sys.path.pop(0)
+        self.assertEqual(lr.NESTED_TEXT_END, w30.CALLBACK_BASE)
 
 
 if __name__ == "__main__":
