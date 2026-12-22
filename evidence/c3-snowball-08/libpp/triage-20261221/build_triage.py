@@ -5,16 +5,18 @@
 
 The libpp counterpart of libnet80211/triage-20261221/build_triage.py. Inputs: ledger/esp32c3.json,
 ../dispositions.json, ../desk-3.json, ../desk-4.json, ../desk-4-ftm-audit.json, and the decisions
-below (2026-12-21; the README section "Triage (2026-12-21)" gives the reasons). No unmerged ref
+below (2026-12-21; the README section "Triage (2026-12-21)" gives the reasons). It also writes
+this triage's terminal entries and desk 3's 28 terminal entries into ../dispositions.json (idempotent). No unmerged ref
 carries libpp state at triage time: claude/c3-reach's rounds apiz5 and apiz6 instrument
 libnet80211 only, and every pp-desk branch is merged.
 
     python3 -B evidence/c3-snowball-08/libpp/triage-20261221/build_triage.py
 
 Statuses (exactly one per candidate):
-  disposed                  terminal entry in dispositions.json, or in desk-3.json (merged
-                            9d3e8609/16c82e9e, the coordinator's desk-3 rulings applied)
-  disposed-new              terminal entry added by this triage (dispositions.json)
+  disposed                  terminal entry in dispositions.json (desk 3's 28 copied in here, with
+                            source tags, per the coordinator's 2026-12-21 ruling)
+  disposed-new              terminal entry added by this triage under the coordinator's 2026-12-21
+                            rulings (dispositions.json)
   reached-pending-merge     promoted by an unmerged board round (none for libpp)
   held                      held (private); see coordinator. Name only.
   already-run-not-entered   a libpp-instrumented round ran its route and it was not entered or not
@@ -73,9 +75,53 @@ NEW_DISPOSITIONS = {
             "call earlier. Desk 4 left it open only because it had no writer census of the enable register; desk 3's "
             "census is that census. Attempts: none of the libpp rounds (reach R1-R5, tw1, ps-a1/a2, txop, dl, sec, "
             "pm-p1, meshg, apiz3/3b) entered it."),
-        "source": "libpp/triage-20261221 (pp-triage 2026-12-21)",
+        "source": "libpp/triage-20261221 (pp-triage 2026-12-21); accepted by the coordinator 2026-12-21",
+    },
+    "wDev_ftm_record_t2t3": {
+        "member": "wdev.o (libpp.a)",
+        "now": "disabled-by-esp-idf",
+        "reason_and_attempts": (
+            "Coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build', applied by the "
+            "coordinator to this body on 2026-12-21 (pp-triage). Its only caller is wDev_record_ftm_data_local +0xb2, "
+            "for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags; "
+            "wDev_ProcessRxSucData hands a frame to wDev_record_ftm_data only when it matched one of the board's own "
+            "interfaces. A peer sends such a frame only in reply to an FTM request from the board, and the code that "
+            "sends that request (esp_wifi_ftm_initiate_session's chain) does not link without "
+            "CONFIG_ESP_WIFI_FTM_ENABLE (default n). Attempt: apiz3b instrumented it (libpp.a@4/8) with feature_caps "
+            "bit 2 on ordinary traffic and did not enter it; its sibling bodies on the same path "
+            "(wDev_record_ftm_data, wDev_record_ftm_data_local, hal_mac_ftm_get_t3) became whole there."),
+        "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)",
     },
 }
+
+# The six MAC power-down callees (coordinator 2026-12-21: no opt-in round; census, then disabled-by-esp-idf).
+MACSLEEP_BASIS = (
+    "Caller census (pp-triage 2026-12-21; libpp/refscan.py, desk-3/wdevslots.py, desk-3/romslots.py, "
+    "desk-3/romcallers.py, and relocation/anchor scans of every pinned archive and the rev0/rev3/rev101 ROM listings). "
+    "{caller}. wdev_mac_special_reg_store/_load are called only from wdev_mac_sleep/_wakeup (and fill pp_wdev_funcs "
+    "+528/+524, read only by ROM wdev_mac_sleep/_wakeup); wdev_mac_sleep/_wakeup are called only from pm_mac_sleep/"
+    "_wakeup (and fill +508/+512, read only by ROM pm_mac_sleep/_wakeup); all six names are ROM-bound "
+    "(esp32c3.rom.ld 712-713, 805-808), so the flash bodies run only in the override caller set. pm_mac_sleep/"
+    "_wakeup are entered from (a) ESP-IDF's MAC/BB power-down callbacks, registered only under CONFIG_MAC_BB_PD "
+    "(sdkconfig.rename of ESP_PHY_MAC_BB_PD: default n, depends on FREERTOS_USE_TICKLESS_IDLE, default n; "
+    "wifi_init.c:422-429); (b) libnet80211 wifi_hw_start/wifi_hw_stop and wifi_rf_phy_enable/_disable (flash and the "
+    "ROM copies through pp_wdev_funcs +592/+588), every call gated on g_mac_sleep_en, whose only writer is "
+    "esp_wifi_internal_set_mac_sleep (esp_private/wifi.h; ESP-IDF calls it only inside #if CONFIG_MAC_BB_PD, "
+    "wifi_init.c:157-202; ROM code only loads it through g_mac_sleep_en_ptr); (c) rev0 ROM ppTask's +592 read, gated "
+    "on wDevMacSleep byte 1, which only wdev_mac_sleep/_wakeup write. So with the default sdkconfig none of them runs. "
+    "ps-a2 (an opt-in CONFIG_ESP_PHY_MAC_BB_PD image) ran the callers; no further opt-in round (coordinator 2026-12-21).")
+MACSLEEP = {
+    "hal_beacon_ie_crc_get": ("hal_mac.o", "Its only reference is a call in wdev_mac_special_reg_store"),
+    "hal_beacon_ie_crc_set": ("hal_mac.o", "Its only reference is a call in wdev_mac_special_reg_load"),
+    "hal_disable_mac": ("hal_mac.o", "Its only reference is a call in wdev_mac_sleep"),
+    "hal_enable_mac": ("hal_mac.o", "Its only reference is a call in wdev_mac_wakeup"),
+    "hal_ba_session_store": ("hal_ampdu.o", "Its only reference is a call in wdev_mac_special_reg_store"),
+    "hal_ba_session_restore": ("hal_ampdu.o", "Its only reference is a call in wdev_mac_special_reg_load"),
+}
+for _k, (_m, _c) in MACSLEEP.items():
+    NEW_DISPOSITIONS[_k] = {"member": f"{_m} (libpp.a)", "now": "disabled-by-esp-idf",
+                            "reason_and_attempts": MACSLEEP_BASIS.format(caller=_c),
+                            "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"}
 
 R = "board-route"
 A = "already-run-not-entered"
@@ -134,17 +180,7 @@ DECIDED = {
         "dl1 and dl1s associated in 11g (full libpp coverage) with sustained and saturating uplink; rcUpdatePhyMode "
         "and rcUpdateRate ran, but the rc+14 == 2 arm did not. Its writer is unresolved (desk 4). PP1-P repeats "
         "11bg at no cost; after that, PP-D1."),
-    # PP2: ROM override + MAC power-down (ps-a2 rerun)
-    "hal_beacon_ie_crc_get": (A, "PP2", "wdev_mac_special_reg_store/_load, wdev_mac_sleep/_wakeup (override)",
-        "ps-a2 ran the overridden callers (whole from it), but the override image's linked-C coverage is not "
-        "shipped and gives no receipt. Fix: T1 (romov_reach.py credits callees) or JTAG plain breakpoints."),
-    "hal_beacon_ie_crc_set": (A, "PP2", "as hal_beacon_ie_crc_get", "as hal_beacon_ie_crc_get (ps-a2)"),
-    "hal_disable_mac": (A, "PP2", "wdev_mac_sleep (override)", "as hal_beacon_ie_crc_get (ps-a2)"),
-    "hal_enable_mac": (A, "PP2", "wdev_mac_wakeup (override)", "as hal_beacon_ie_crc_get (ps-a2)"),
-    "hal_ba_session_store": (A, "PP2", "wdev_mac_special_reg_store (override)",
-        "as hal_beacon_ie_crc_get (ps-a2). Reach only; its BA-slot arms are held for cases and proofs (F-08)."),
-    "hal_ba_session_restore": (A, "PP2", "wdev_mac_special_reg_load (override)",
-        "as hal_ba_session_store (ps-a2); reach only."),
+    # PP2: ROM override + JTAG on the default chain
     "ic_ebuf_recycle_tx": (R, "PP2", "ieee80211_mgmt_output and the other TX paths (override)",
         "P-ROMOV-JTAG: ROM-bound, uninstrumented (startup-hang exclusion); jtag7 did not arm it. Any join on the "
         "override image with a JTAG plain breakpoint."),
@@ -157,8 +193,8 @@ DECIDED = {
         "its C linked and C3_COVERAGE=libpp.a, checking the image instruments it first."),
     # PP4: control-frame probe
     "wDev_IndicateCtrlFrame": (R, "PP4", "wDev_ProcessRxSucData",
-        "P-CTRLFRAME: never run. Count-only; desk 4 expects rig-gap (our AP card may send none of control "
-        "subtypes 0-7, 14, 15)."),
+        "P-CTRLFRAME: never run. Only our own devices' control frames count (coordinator 2026-12-21); rig-gap "
+        "unless our AP card or C3 peers send subtypes 0-7, 14 or 15 (PP4 precheck)."),
     # Ride-alongs on the libnet80211 queue
     "pm_on_probe_resp_rx": (R, "Q1+pp", "sta_recv_mgmt",
         "Rides on n80 Q1 (one board, our hostapd AP) as an extra phase with libpp.a@4/8. Precheck: hostapd must "
@@ -172,12 +208,6 @@ DECIDED = {
         "libpp.a@6/8. Fix: a scenario-g phase (measured non-root child under mesh PS, TX idle at TBTT) on n80 Q3 "
         "with libpp.a@6/8."),
     # Needs a ruling (no route without frame injection)
-    "wDev_ftm_record_t2t3": (A, "R-FTM", "wDev_record_ftm_data_local +0xb2",
-        "apiz3b instrumented it (libpp.a@4/8) with feature_caps bit 2 and did not enter it: it needs a received "
-        "unicast FTM frame (category 4, action 33), and wDev_ProcessRxSucData passes a frame to "
-        "wDev_record_ftm_data only when it matched one of our interfaces. A peer sends FTM frames only in reply "
-        "to an FTM request, which the default build cannot send (FTM initiator API does not link), so with no "
-        "crafted frames there is no route. Proposal: rig-gap."),
     # Blocked
     "rcGet11BHighestRateIdx": (B, "PP-D1", "rcGetHighestRateIdx",
         "needs a non-zero byte +25 in ic_set_trc's config argument; no public setting that writes it is known "
@@ -237,26 +267,16 @@ QUEUE = [
      "notes": "Radio rules as the apiz rounds: C3 at 10 dBm read back, channels 1 and 6 only, our AP at its floor, "
               "per-round random SSID/passphrase deleted afterwards. Nothing crafted; phase R's traffic is ordinary "
               "frames from our AP. Phases I, B and K need no peer and can fold into any image's init or tail."},
-    {"id": "PP2", "priority": 2, "name": "ROM override with MAC/BB power-down (ps-a2 rerun)",
-     "boards": "the measured board; our NetworkManager AP (as ps-a1/a2)",
-     "coverage": "the ps-a2 image (C3_LIGHT_SLEEP, C3_PS_WORKLOADS) with C3_ROM_OVERRIDE_ONLY = wdev_mac_sleep, "
-                 "wdev_mac_wakeup, wdev_mac_special_reg_store, wdev_mac_special_reg_load, ic_ebuf_recycle_tx, "
-                 "lmacRxDone",
-     "steps": [
-        "1. The ps-a2 workload (light sleep with MAC/BB power-down); any join exercises ic_ebuf_recycle_tx "
-        "(management TX) and lmacRxDone (RX).",
-        "2. Credit: preferably T1 (romov_reach.py credits linked C callees entered from an overridden caller); "
-        "otherwise JTAG plain breakpoints on hal_beacon_ie_crc_get/_set, hal_disable_mac, hal_enable_mac, "
-        "hal_ba_session_store/_restore, ic_ebuf_recycle_tx and lmacRxDone, split over two runs if the hardware "
-        "trigger count runs out."],
-     "reaches": ["hal_beacon_ie_crc_get", "hal_beacon_ie_crc_set", "hal_disable_mac", "hal_enable_mac",
-                 "hal_ba_session_store", "hal_ba_session_restore", "ic_ebuf_recycle_tx", "lmacRxDone"],
-     "notes": "Light sleep may drop the USB-Serial-JTAG link while the board sleeps, which is why T1 is preferred "
-              "for the six MAC power-down callees. pm_mac_sleep/pm_mac_wakeup are registered only under "
-              "CONFIG_MAC_BB_PD (ESP_PHY_MAC_BB_PD, default n; wifi_init.c:422-429), so this is an opt-in image like "
-              "ps-a2. If the coordinator wants no further opt-in rounds, the six callees need a caller census and "
-              "then take disabled-by-esp-idf. The two hal_ba_session bodies are reach only (F-08 hold on cases and "
-              "proofs)."},
+    {"id": "PP2", "priority": 2, "name": "ROM override with JTAG on the default chain (P-ROMOV-JTAG)",
+     "boards": "the measured board; our AP",
+     "coverage": "a normal-sdkconfig image with C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx,lmacRxDone; JTAG plain "
+                 "breakpoints on both (coverage leaves them uninstrumented: startup-hang exclusion, naked shim)",
+     "steps": ["1. The default chain: station start, join, a little traffic. Any management TX enters "
+               "ic_ebuf_recycle_tx; any RX enters lmacRxDone."],
+     "reaches": ["ic_ebuf_recycle_tx", "lmacRxDone"],
+     "notes": "No light sleep and no opt-in Kconfig. P-MACSLEEP is dropped: its six callees are "
+              "disabled-by-esp-idf (coordinator 2026-12-21; census in dispositions.json). Could fold into any "
+              "override round on the default chain."},
     {"id": "PP3", "priority": 4, "name": "coex-station rerun with pm_coex_go_to_sleep's C linked",
      "boards": "the measured board (apps/coex-station: BLE advertising, Wi-Fi default PS) and our AP",
      "coverage": "C3_COVERAGE=libpp.a; check first that the image instruments pm_coex_go_to_sleep",
@@ -266,10 +286,11 @@ QUEUE = [
      "boards": "the measured board associated to our AP",
      "coverage": "libpp.a@1/8 (or full)",
      "reaches": ["wDev_IndicateCtrlFrame"],
-     "notes": "Promiscuous mode with the control filter, counting subtypes only (nothing stored about other "
-              "devices). Expected rig-gap: our AP card may send none of subtypes 0-7, 14, 15. A frame from a "
-              "neighbouring device could also enter the body; the coordinator decides whether such a reach "
-              "counts. Can fold into PP1 as a 30 s tail."},
+     "notes": "Coordinator 2026-12-21: only reaches caused by our own devices count; control frames from other devices "
+              "do not, and nothing about them is recorded. So first a count-only bench check of whether our AP card "
+              "or our C3 peers transmit any control frame of subtypes 0-7, 14 or 15 (counted by transmitter = one of "
+              "our own addresses only). If none do, wDev_IndicateCtrlFrame is rig-gap with no board round; if one "
+              "does, a round where only that device's frames can cause the reach. Can fold into PP1 as a tail."},
     {"id": "Q1+pp", "priority": 5, "name": "ride-along on n80 Q1 (one board, our hostapd AP)",
      "coverage": "add libpp.a@4/8 to Q1's C3_COVERAGE_ARCHIVES",
      "reaches": ["pm_on_probe_resp_rx"],
@@ -299,15 +320,10 @@ QUEUE = [
 ]
 
 PREREQS = [
-    {"id": "T1", "kind": "tool", "what": "romov_reach.py (or the override image) credits linked C callees entered "
-     "from an overridden caller, so PP2 needs no JTAG for the six MAC power-down callees."},
     {"id": "PP-D1", "kind": "desk", "what": "Anchor-aware writer census of rc+14 (rcUpdateRate's rc+116 arm) and of "
      "byte +25 of ic_set_trc's config argument (rcGetHighestRateIdx's dispatch). Decides the three "
      "rc*Rate2SchedIdx and three rcGet*HighestRateIdx bodies: a public writer gives a PP1-P variant; none gives "
      "disabled-by-esp-idf or no-c3-caller. If the rc struct is heap, a points-to lemma is needed (analysis debt)."},
-    {"id": "R-FTM", "kind": "ruling", "what": "wDev_ftm_record_t2t3: rig-gap (proposed). Its only route needs a "
-     "received unicast FTM frame (action 33) addressed to the board; peers send those only in reply to an FTM "
-     "request, which the default build cannot send, and crafted frames are not allowed."},
     {"id": "AD-1", "kind": "analysis-debt", "what": "Typed census of esf_buf +26 (points-to lemma); decides "
      "esf_buf_recycle_default_handler."},
     {"id": "AD-2", "kind": "analysis-debt", "what": "Writer census of TX descriptor eb+44 word 0 bit 29 "
@@ -317,12 +333,12 @@ PREREQS = [
 ]
 
 NOT_QUEUED = {
-    "P-TKIPFRAG": "Its two bodies are held (group C, 2026-12-19); see coordinator. sec-c1 saw 0 fragmented TKIP "
-                  "frames with no threshold set. Whether a reach-only round fits the 2026-12-21 reach-only ruling "
-                  "is the coordinator's call.",
+    "P-TKIPFRAG": "Its two bodies stay held, with no reach round (coordinator 2026-12-21); see coordinator.",
     "P-FTM-INIT / P-FTM-RESP": "Done: apiz3/apiz3b promoted wDev_record_ftm_data, wDev_record_ftm_data_local, "
-                               "hal_mac_ftm_get_t3 and lmac_record_txtime; the API-path bodies are "
-                               "disabled-by-esp-idf (2026-12-21 link ruling); wDev_ftm_record_t2t3 waits on R-FTM.",
+                               "hal_mac_ftm_get_t3 and lmac_record_txtime; the API-path bodies and "
+                               "wDev_ftm_record_t2t3 are disabled-by-esp-idf (2026-12-21 link ruling).",
+    "P-MACSLEEP": "Dropped: the six callees are disabled-by-esp-idf (CONFIG_MAC_BB_PD, default n; no opt-in round, "
+                  "coordinator 2026-12-21).",
     "pm_illegal_beacon_logger": "rig-gap (crafted beacons are not allowed; coordinator 2026-12-21).",
 }
 
@@ -356,9 +372,18 @@ def main():
     disp_path = EVID / "dispositions.json"
     disp = json.loads(disp_path.read_text())
     desk3 = json.loads((EVID / "desk-3.json").read_text())["entries"]
+    terminal3 = {"no-c3-caller", "disabled-by-esp-idf", "rig-gap"}
+    # Write this triage's terminal entries, and desk 3's (coordinator 2026-12-21: copy them, with source tags).
+    for key, entry in NEW_DISPOSITIONS.items():
+        disp["dispositions"][key] = entry
+    for key, e in sorted(desk3.items()):
+        if e.get("status") in terminal3 and key not in disp["dispositions"]:
+            disp["dispositions"][key] = {"member": f"{e['member']} (libpp.a)", "now": e["status"],
+                                         "reason_and_attempts": e["reason"],
+                                         "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"}
+    disp_path.write_text(json.dumps(disp, indent=1, ensure_ascii=False) + "\n")
     cand = sorted(k for k, v in ledger.items() if v.get("archive") == "libpp.a" and v.get("coverage") != "whole")
     blame = blame_commits(disp_path)
-    terminal3 = {"no-c3-caller", "disabled-by-esp-idf", "rig-gap"}
     rows = {}
     for key in cand:
         row = {"member": ledger[key]["member"]}
@@ -366,17 +391,17 @@ def main():
         if key in HELD:
             row.update(status="held", cite="held (private); see coordinator")
         elif key in NEW_DISPOSITIONS:
-            assert d is None or d.get("source", "").startswith("libpp/triage-20261221"), key
             row.update(status="disposed-new", disposition=NEW_DISPOSITIONS[key]["now"],
-                       cite="dispositions.json (pp-triage 2026-12-21); README 'Triage (2026-12-21)'")
+                       cite="dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); "
+                            "README 'Triage (2026-12-21)'")
+        elif d is not None and d.get("source", "").startswith("libpp/desk-3.json"):
+            row.update(status="disposed", disposition=d["now"],
+                       cite="dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in "
+                            "16c82e9e; copied 2026-12-21); README-desk-3.md")
         elif d is not None:
             sha = blame.get(key, "?")
             row.update(status="disposed", disposition=d["now"],
                        cite=f"dispositions.json, last written in {sha}: {DESK.get(sha, 'commit ' + sha)}")
-        elif desk3.get(key, {}).get("status") in terminal3:
-            row.update(status="disposed", disposition=desk3[key]["status"],
-                       cite="desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); "
-                            "README-desk-3.md. Not copied into dispositions.json.")
         elif key in DECIDED:
             status, rnd, caller, why = DECIDED[key]
             row.update(status=status, route=rnd, expected_caller=caller)

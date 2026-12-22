@@ -6,11 +6,11 @@
  "pending_refs": {},
  "candidates": 328,
  "counts": {
-  "already-run-not-entered": 14,
+  "already-run-not-entered": 7,
   "blocked": 7,
   "board-route": 25,
   "disposed": 273,
-  "disposed-new": 1,
+  "disposed-new": 8,
   "held": 8
  },
  "rounds_already_run": {
@@ -114,24 +114,17 @@
   {
    "id": "PP2",
    "priority": 2,
-   "name": "ROM override with MAC/BB power-down (ps-a2 rerun)",
-   "boards": "the measured board; our NetworkManager AP (as ps-a1/a2)",
-   "coverage": "the ps-a2 image (C3_LIGHT_SLEEP, C3_PS_WORKLOADS) with C3_ROM_OVERRIDE_ONLY = wdev_mac_sleep, wdev_mac_wakeup, wdev_mac_special_reg_store, wdev_mac_special_reg_load, ic_ebuf_recycle_tx, lmacRxDone",
+   "name": "ROM override with JTAG on the default chain (P-ROMOV-JTAG)",
+   "boards": "the measured board; our AP",
+   "coverage": "a normal-sdkconfig image with C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx,lmacRxDone; JTAG plain breakpoints on both (coverage leaves them uninstrumented: startup-hang exclusion, naked shim)",
    "steps": [
-    "1. The ps-a2 workload (light sleep with MAC/BB power-down); any join exercises ic_ebuf_recycle_tx (management TX) and lmacRxDone (RX).",
-    "2. Credit: preferably T1 (romov_reach.py credits linked C callees entered from an overridden caller); otherwise JTAG plain breakpoints on hal_beacon_ie_crc_get/_set, hal_disable_mac, hal_enable_mac, hal_ba_session_store/_restore, ic_ebuf_recycle_tx and lmacRxDone, split over two runs if the hardware trigger count runs out."
+    "1. The default chain: station start, join, a little traffic. Any management TX enters ic_ebuf_recycle_tx; any RX enters lmacRxDone."
    ],
    "reaches": [
-    "hal_beacon_ie_crc_get",
-    "hal_beacon_ie_crc_set",
-    "hal_disable_mac",
-    "hal_enable_mac",
-    "hal_ba_session_store",
-    "hal_ba_session_restore",
     "ic_ebuf_recycle_tx",
     "lmacRxDone"
    ],
-   "notes": "Light sleep may drop the USB-Serial-JTAG link while the board sleeps, which is why T1 is preferred for the six MAC power-down callees. pm_mac_sleep/pm_mac_wakeup are registered only under CONFIG_MAC_BB_PD (ESP_PHY_MAC_BB_PD, default n; wifi_init.c:422-429), so this is an opt-in image like ps-a2. If the coordinator wants no further opt-in rounds, the six callees need a caller census and then take disabled-by-esp-idf. The two hal_ba_session bodies are reach only (F-08 hold on cases and proofs)."
+   "notes": "No light sleep and no opt-in Kconfig. P-MACSLEEP is dropped: its six callees are disabled-by-esp-idf (coordinator 2026-12-21; census in dispositions.json). Could fold into any override round on the default chain."
   },
   {
    "id": "Q2+pp",
@@ -194,24 +187,14 @@
    "reaches": [
     "wDev_IndicateCtrlFrame"
    ],
-   "notes": "Promiscuous mode with the control filter, counting subtypes only (nothing stored about other devices). Expected rig-gap: our AP card may send none of subtypes 0-7, 14, 15. A frame from a neighbouring device could also enter the body; the coordinator decides whether such a reach counts. Can fold into PP1 as a 30 s tail."
+   "notes": "Coordinator 2026-12-21: only reaches caused by our own devices count; control frames from other devices do not, and nothing about them is recorded. So first a count-only bench check of whether our AP card or our C3 peers transmit any control frame of subtypes 0-7, 14 or 15 (counted by transmitter = one of our own addresses only). If none do, wDev_IndicateCtrlFrame is rig-gap with no board round; if one does, a round where only that device's frames can cause the reach. Can fold into PP1 as a tail."
   }
  ],
  "prerequisites": [
   {
-   "id": "T1",
-   "kind": "tool",
-   "what": "romov_reach.py (or the override image) credits linked C callees entered from an overridden caller, so PP2 needs no JTAG for the six MAC power-down callees."
-  },
-  {
    "id": "PP-D1",
    "kind": "desk",
    "what": "Anchor-aware writer census of rc+14 (rcUpdateRate's rc+116 arm) and of byte +25 of ic_set_trc's config argument (rcGetHighestRateIdx's dispatch). Decides the three rc*Rate2SchedIdx and three rcGet*HighestRateIdx bodies: a public writer gives a PP1-P variant; none gives disabled-by-esp-idf or no-c3-caller. If the rc struct is heap, a points-to lemma is needed (analysis debt)."
-  },
-  {
-   "id": "R-FTM",
-   "kind": "ruling",
-   "what": "wDev_ftm_record_t2t3: rig-gap (proposed). Its only route needs a received unicast FTM frame (action 33) addressed to the board; peers send those only in reply to an FTM request, which the default build cannot send, and crafted frames are not allowed."
   },
   {
    "id": "AD-1",
@@ -230,8 +213,9 @@
   }
  ],
  "not_queued": {
-  "P-TKIPFRAG": "Its two bodies are held (group C, 2026-12-19); see coordinator. sec-c1 saw 0 fragmented TKIP frames with no threshold set. Whether a reach-only round fits the 2026-12-21 reach-only ruling is the coordinator's call.",
-  "P-FTM-INIT / P-FTM-RESP": "Done: apiz3/apiz3b promoted wDev_record_ftm_data, wDev_record_ftm_data_local, hal_mac_ftm_get_t3 and lmac_record_txtime; the API-path bodies are disabled-by-esp-idf (2026-12-21 link ruling); wDev_ftm_record_t2t3 waits on R-FTM.",
+  "P-TKIPFRAG": "Its two bodies stay held, with no reach round (coordinator 2026-12-21); see coordinator.",
+  "P-FTM-INIT / P-FTM-RESP": "Done: apiz3/apiz3b promoted wDev_record_ftm_data, wDev_record_ftm_data_local, hal_mac_ftm_get_t3 and lmac_record_txtime; the API-path bodies and wDev_ftm_record_t2t3 are disabled-by-esp-idf (2026-12-21 link ruling).",
+  "P-MACSLEEP": "Dropped: the six callees are disabled-by-esp-idf (CONFIG_MAC_BB_PD, default n; no opt-in round, coordinator 2026-12-21).",
   "pm_illegal_beacon_logger": "rig-gap (crafted beacons are not allowed; coordinator 2026-12-21)."
  },
  "bodies": {
@@ -382,37 +366,37 @@
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "empty_func_p_pvoid_r_void": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "empty_func_p_u8_r_void": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "empty_func_p_u8_u8_float_float_pparams_r_void": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "empty_func_p_u8_u8_pu16_pfloat_r_void": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "empty_func_p_void_r_float": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "emul_timeout": {
    "member": "pp.o",
@@ -457,7 +441,7 @@
    "member": "pp.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "esp_wifi_internal_get_mib": {
    "member": "lmac.o",
@@ -496,10 +480,9 @@
   },
   "hal_ba_session_restore": {
    "member": "hal_ampdu.o",
-   "status": "already-run-not-entered",
-   "route": "PP2",
-   "expected_caller": "wdev_mac_special_reg_load (override)",
-   "why": "as hal_ba_session_store (ps-a2); reach only."
+   "status": "disposed-new",
+   "disposition": "disabled-by-esp-idf",
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "hal_ba_session_restore_by_hw_index": {
    "member": "hal_ampdu.o",
@@ -508,24 +491,21 @@
   },
   "hal_ba_session_store": {
    "member": "hal_ampdu.o",
-   "status": "already-run-not-entered",
-   "route": "PP2",
-   "expected_caller": "wdev_mac_special_reg_store (override)",
-   "why": "as hal_beacon_ie_crc_get (ps-a2). Reach only; its BA-slot arms are held for cases and proofs (F-08)."
+   "status": "disposed-new",
+   "disposition": "disabled-by-esp-idf",
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "hal_beacon_ie_crc_get": {
    "member": "hal_mac.o",
-   "status": "already-run-not-entered",
-   "route": "PP2",
-   "expected_caller": "wdev_mac_special_reg_store/_load, wdev_mac_sleep/_wakeup (override)",
-   "why": "ps-a2 ran the overridden callers (whole from it), but the override image's linked-C coverage is not shipped and gives no receipt. Fix: T1 (romov_reach.py credits callees) or JTAG plain breakpoints."
+   "status": "disposed-new",
+   "disposition": "disabled-by-esp-idf",
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "hal_beacon_ie_crc_set": {
    "member": "hal_mac.o",
-   "status": "already-run-not-entered",
-   "route": "PP2",
-   "expected_caller": "as hal_beacon_ie_crc_get",
-   "why": "as hal_beacon_ie_crc_get (ps-a2)"
+   "status": "disposed-new",
+   "disposition": "disabled-by-esp-idf",
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "hal_crypto_get_using_key_idx": {
    "member": "hal_crypto.o",
@@ -546,10 +526,9 @@
   },
   "hal_disable_mac": {
    "member": "hal_mac.o",
-   "status": "already-run-not-entered",
-   "route": "PP2",
-   "expected_caller": "wdev_mac_sleep (override)",
-   "why": "as hal_beacon_ie_crc_get (ps-a2)"
+   "status": "disposed-new",
+   "disposition": "disabled-by-esp-idf",
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "hal_disable_tsf_timer": {
    "member": "hal_tsf.o",
@@ -565,10 +544,9 @@
   },
   "hal_enable_mac": {
    "member": "hal_mac.o",
-   "status": "already-run-not-entered",
-   "route": "PP2",
-   "expected_caller": "wdev_mac_wakeup (override)",
-   "why": "as hal_beacon_ie_crc_get (ps-a2)"
+   "status": "disposed-new",
+   "disposition": "disabled-by-esp-idf",
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "hal_enable_sta_dump_beacon": {
    "member": "hal_mac.o",
@@ -967,55 +945,55 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_configure": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_get_average": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_get_expect": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_get_params": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_get_rx_beacon_success_rate": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_resample_timeout": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_resample_timeout_process": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_beacon_offset_set_rx_beacon_standard": {
    "member": "pm_beacon_offset.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_clear_wakeup_signal": {
    "member": "pm.o",
@@ -1073,7 +1051,7 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "rig-gap",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_is_dream": {
    "member": "pm.o",
@@ -1092,7 +1070,7 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_on_probe_resp_rx": {
    "member": "pm.o",
@@ -1105,7 +1083,7 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "rig-gap",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_parse_beacon_trace": {
    "member": "pm.o",
@@ -1117,7 +1095,7 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_scan_lock": {
    "member": "pm.o",
@@ -1135,7 +1113,7 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_try_scan_unlock": {
    "member": "pm.o",
@@ -1147,13 +1125,13 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "pm_update_tsf_tick_interval": {
    "member": "pm.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "ppAdd2AMPDUTail": {
    "member": "pp.o",
@@ -1200,7 +1178,7 @@
    "member": "pp.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "ppMessageInQ": {
    "member": "pp.o",
@@ -1230,7 +1208,7 @@
    "member": "pp.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "ppResortTxAMPDU": {
    "member": "pp.o",
@@ -1739,7 +1717,7 @@
    "member": "pp.o",
    "status": "disposed",
    "disposition": "no-c3-caller",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "rssi_margin": {
    "member": "trc.o",
@@ -2127,7 +2105,7 @@
    "status": "board-route",
    "route": "PP4",
    "expected_caller": "wDev_ProcessRxSucData",
-   "note": "P-CTRLFRAME: never run. Count-only; desk 4 expects rig-gap (our AP card may send none of control subtypes 0-7, 14, 15)."
+   "note": "P-CTRLFRAME: never run. Only our own devices' control frames count (coordinator 2026-12-21); rig-gap unless our AP card or C3 peers send subtypes 0-7, 14 or 15 (PP4 precheck)."
   },
   "wDev_RxSecError": {
    "member": "wdev.o",
@@ -2156,10 +2134,9 @@
   },
   "wDev_ftm_record_t2t3": {
    "member": "wdev.o",
-   "status": "already-run-not-entered",
-   "route": "R-FTM",
-   "expected_caller": "wDev_record_ftm_data_local +0xb2",
-   "why": "apiz3b instrumented it (libpp.a@4/8) with feature_caps bit 2 and did not enter it: it needs a received unicast FTM frame (category 4, action 33), and wDev_ProcessRxSucData passes a frame to wDev_record_ftm_data only when it matched one of our interfaces. A peer sends FTM frames only in reply to an FTM request, which the default build cannot send (FTM initiator API does not link), so with no crafted frames there is no route. Proposal: rig-gap."
+   "status": "disposed-new",
+   "disposition": "disabled-by-esp-idf",
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "wDev_ftm_set_t1t4": {
    "member": "wdev.o",
@@ -2203,7 +2180,7 @@
    "member": "wdev.o",
    "status": "disposed-new",
    "disposition": "rig-gap",
-   "cite": "dispositions.json (pp-triage 2026-12-21); README 'Triage (2026-12-21)'"
+   "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
   },
   "wdev_set_promis_misc_buf": {
    "member": "wdev.o",
@@ -2221,13 +2198,13 @@
    "member": "pm.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "wifi_pm_sleep_lock_release": {
    "member": "pm.o",
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
-   "cite": "desk-3.json (pp-desk-3, merged 9d3e8609; coordinator rulings applied in 16c82e9e); README-desk-3.md. Not copied into dispositions.json."
+   "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
   "wifi_set_gpio_debug_cb": {
    "member": "pp_debug.o",

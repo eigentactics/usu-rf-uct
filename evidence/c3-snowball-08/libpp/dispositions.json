@@ -1284,7 +1284,217 @@
    "member": "wdev.o (libpp.a)",
    "now": "rig-gap",
    "reason_and_attempts": "Its only reference is wDev_ProcessFiq (whole), which calls it when the PWR interrupt status word (hal_pwr_interrupt_get_event) has a bit in 0x1e0 (desk-4.json, refscan). That is the same trigger as pm_on_tsf_timer, whose only route is signal 27 posted by this body: desk 3's store census of the interrupt-enable register over flash and the rev0/rev3/rev101 ROMs finds only tsf_hal_set_timer_intr_enable and hal_enable_tsf_timer, both no-c3-caller, and the register is undocumented, so its read is unconstrained (12-18 ruling). Coordinator 2026-12-21 ('libpp desk-3 questions') ruled pm_on_tsf_timer rig-gap on that basis: a hardware status the rig cannot induce. This body sits on the same trigger, one call earlier. Desk 4 left it open only because it had no writer census of the enable register; desk 3's census is that census. Attempts: none of the libpp rounds (reach R1-R5, tw1, ps-a1/a2, txop, dl, sec, pm-p1, meshg, apiz3/3b) entered it.",
-   "source": "libpp/triage-20261221 (pp-triage 2026-12-21)"
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21); accepted by the coordinator 2026-12-21"
+  },
+  "wDev_ftm_record_t2t3": {
+   "member": "wdev.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build', applied by the coordinator to this body on 2026-12-21 (pp-triage). Its only caller is wDev_record_ftm_data_local +0xb2, for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags; wDev_ProcessRxSucData hands a frame to wDev_record_ftm_data only when it matched one of the board's own interfaces. A peer sends such a frame only in reply to an FTM request from the board, and the code that sends that request (esp_wifi_ftm_initiate_session's chain) does not link without CONFIG_ESP_WIFI_FTM_ENABLE (default n). Attempt: apiz3b instrumented it (libpp.a@4/8) with feature_caps bit 2 on ordinary traffic and did not enter it; its sibling bodies on the same path (wDev_record_ftm_data, wDev_record_ftm_data_local, hal_mac_ftm_get_t3) became whole there.",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"
+  },
+  "hal_beacon_ie_crc_get": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Caller census (pp-triage 2026-12-21; libpp/refscan.py, desk-3/wdevslots.py, desk-3/romslots.py, desk-3/romcallers.py, and relocation/anchor scans of every pinned archive and the rev0/rev3/rev101 ROM listings). Its only reference is a call in wdev_mac_special_reg_store. wdev_mac_special_reg_store/_load are called only from wdev_mac_sleep/_wakeup (and fill pp_wdev_funcs +528/+524, read only by ROM wdev_mac_sleep/_wakeup); wdev_mac_sleep/_wakeup are called only from pm_mac_sleep/_wakeup (and fill +508/+512, read only by ROM pm_mac_sleep/_wakeup); all six names are ROM-bound (esp32c3.rom.ld 712-713, 805-808), so the flash bodies run only in the override caller set. pm_mac_sleep/_wakeup are entered from (a) ESP-IDF's MAC/BB power-down callbacks, registered only under CONFIG_MAC_BB_PD (sdkconfig.rename of ESP_PHY_MAC_BB_PD: default n, depends on FREERTOS_USE_TICKLESS_IDLE, default n; wifi_init.c:422-429); (b) libnet80211 wifi_hw_start/wifi_hw_stop and wifi_rf_phy_enable/_disable (flash and the ROM copies through pp_wdev_funcs +592/+588), every call gated on g_mac_sleep_en, whose only writer is esp_wifi_internal_set_mac_sleep (esp_private/wifi.h; ESP-IDF calls it only inside #if CONFIG_MAC_BB_PD, wifi_init.c:157-202; ROM code only loads it through g_mac_sleep_en_ptr); (c) rev0 ROM ppTask's +592 read, gated on wDevMacSleep byte 1, which only wdev_mac_sleep/_wakeup write. So with the default sdkconfig none of them runs. ps-a2 (an opt-in CONFIG_ESP_PHY_MAC_BB_PD image) ran the callers; no further opt-in round (coordinator 2026-12-21).",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"
+  },
+  "hal_beacon_ie_crc_set": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Caller census (pp-triage 2026-12-21; libpp/refscan.py, desk-3/wdevslots.py, desk-3/romslots.py, desk-3/romcallers.py, and relocation/anchor scans of every pinned archive and the rev0/rev3/rev101 ROM listings). Its only reference is a call in wdev_mac_special_reg_load. wdev_mac_special_reg_store/_load are called only from wdev_mac_sleep/_wakeup (and fill pp_wdev_funcs +528/+524, read only by ROM wdev_mac_sleep/_wakeup); wdev_mac_sleep/_wakeup are called only from pm_mac_sleep/_wakeup (and fill +508/+512, read only by ROM pm_mac_sleep/_wakeup); all six names are ROM-bound (esp32c3.rom.ld 712-713, 805-808), so the flash bodies run only in the override caller set. pm_mac_sleep/_wakeup are entered from (a) ESP-IDF's MAC/BB power-down callbacks, registered only under CONFIG_MAC_BB_PD (sdkconfig.rename of ESP_PHY_MAC_BB_PD: default n, depends on FREERTOS_USE_TICKLESS_IDLE, default n; wifi_init.c:422-429); (b) libnet80211 wifi_hw_start/wifi_hw_stop and wifi_rf_phy_enable/_disable (flash and the ROM copies through pp_wdev_funcs +592/+588), every call gated on g_mac_sleep_en, whose only writer is esp_wifi_internal_set_mac_sleep (esp_private/wifi.h; ESP-IDF calls it only inside #if CONFIG_MAC_BB_PD, wifi_init.c:157-202; ROM code only loads it through g_mac_sleep_en_ptr); (c) rev0 ROM ppTask's +592 read, gated on wDevMacSleep byte 1, which only wdev_mac_sleep/_wakeup write. So with the default sdkconfig none of them runs. ps-a2 (an opt-in CONFIG_ESP_PHY_MAC_BB_PD image) ran the callers; no further opt-in round (coordinator 2026-12-21).",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"
+  },
+  "hal_disable_mac": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Caller census (pp-triage 2026-12-21; libpp/refscan.py, desk-3/wdevslots.py, desk-3/romslots.py, desk-3/romcallers.py, and relocation/anchor scans of every pinned archive and the rev0/rev3/rev101 ROM listings). Its only reference is a call in wdev_mac_sleep. wdev_mac_special_reg_store/_load are called only from wdev_mac_sleep/_wakeup (and fill pp_wdev_funcs +528/+524, read only by ROM wdev_mac_sleep/_wakeup); wdev_mac_sleep/_wakeup are called only from pm_mac_sleep/_wakeup (and fill +508/+512, read only by ROM pm_mac_sleep/_wakeup); all six names are ROM-bound (esp32c3.rom.ld 712-713, 805-808), so the flash bodies run only in the override caller set. pm_mac_sleep/_wakeup are entered from (a) ESP-IDF's MAC/BB power-down callbacks, registered only under CONFIG_MAC_BB_PD (sdkconfig.rename of ESP_PHY_MAC_BB_PD: default n, depends on FREERTOS_USE_TICKLESS_IDLE, default n; wifi_init.c:422-429); (b) libnet80211 wifi_hw_start/wifi_hw_stop and wifi_rf_phy_enable/_disable (flash and the ROM copies through pp_wdev_funcs +592/+588), every call gated on g_mac_sleep_en, whose only writer is esp_wifi_internal_set_mac_sleep (esp_private/wifi.h; ESP-IDF calls it only inside #if CONFIG_MAC_BB_PD, wifi_init.c:157-202; ROM code only loads it through g_mac_sleep_en_ptr); (c) rev0 ROM ppTask's +592 read, gated on wDevMacSleep byte 1, which only wdev_mac_sleep/_wakeup write. So with the default sdkconfig none of them runs. ps-a2 (an opt-in CONFIG_ESP_PHY_MAC_BB_PD image) ran the callers; no further opt-in round (coordinator 2026-12-21).",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"
+  },
+  "hal_enable_mac": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Caller census (pp-triage 2026-12-21; libpp/refscan.py, desk-3/wdevslots.py, desk-3/romslots.py, desk-3/romcallers.py, and relocation/anchor scans of every pinned archive and the rev0/rev3/rev101 ROM listings). Its only reference is a call in wdev_mac_wakeup. wdev_mac_special_reg_store/_load are called only from wdev_mac_sleep/_wakeup (and fill pp_wdev_funcs +528/+524, read only by ROM wdev_mac_sleep/_wakeup); wdev_mac_sleep/_wakeup are called only from pm_mac_sleep/_wakeup (and fill +508/+512, read only by ROM pm_mac_sleep/_wakeup); all six names are ROM-bound (esp32c3.rom.ld 712-713, 805-808), so the flash bodies run only in the override caller set. pm_mac_sleep/_wakeup are entered from (a) ESP-IDF's MAC/BB power-down callbacks, registered only under CONFIG_MAC_BB_PD (sdkconfig.rename of ESP_PHY_MAC_BB_PD: default n, depends on FREERTOS_USE_TICKLESS_IDLE, default n; wifi_init.c:422-429); (b) libnet80211 wifi_hw_start/wifi_hw_stop and wifi_rf_phy_enable/_disable (flash and the ROM copies through pp_wdev_funcs +592/+588), every call gated on g_mac_sleep_en, whose only writer is esp_wifi_internal_set_mac_sleep (esp_private/wifi.h; ESP-IDF calls it only inside #if CONFIG_MAC_BB_PD, wifi_init.c:157-202; ROM code only loads it through g_mac_sleep_en_ptr); (c) rev0 ROM ppTask's +592 read, gated on wDevMacSleep byte 1, which only wdev_mac_sleep/_wakeup write. So with the default sdkconfig none of them runs. ps-a2 (an opt-in CONFIG_ESP_PHY_MAC_BB_PD image) ran the callers; no further opt-in round (coordinator 2026-12-21).",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"
+  },
+  "hal_ba_session_store": {
+   "member": "hal_ampdu.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Caller census (pp-triage 2026-12-21; libpp/refscan.py, desk-3/wdevslots.py, desk-3/romslots.py, desk-3/romcallers.py, and relocation/anchor scans of every pinned archive and the rev0/rev3/rev101 ROM listings). Its only reference is a call in wdev_mac_special_reg_store. wdev_mac_special_reg_store/_load are called only from wdev_mac_sleep/_wakeup (and fill pp_wdev_funcs +528/+524, read only by ROM wdev_mac_sleep/_wakeup); wdev_mac_sleep/_wakeup are called only from pm_mac_sleep/_wakeup (and fill +508/+512, read only by ROM pm_mac_sleep/_wakeup); all six names are ROM-bound (esp32c3.rom.ld 712-713, 805-808), so the flash bodies run only in the override caller set. pm_mac_sleep/_wakeup are entered from (a) ESP-IDF's MAC/BB power-down callbacks, registered only under CONFIG_MAC_BB_PD (sdkconfig.rename of ESP_PHY_MAC_BB_PD: default n, depends on FREERTOS_USE_TICKLESS_IDLE, default n; wifi_init.c:422-429); (b) libnet80211 wifi_hw_start/wifi_hw_stop and wifi_rf_phy_enable/_disable (flash and the ROM copies through pp_wdev_funcs +592/+588), every call gated on g_mac_sleep_en, whose only writer is esp_wifi_internal_set_mac_sleep (esp_private/wifi.h; ESP-IDF calls it only inside #if CONFIG_MAC_BB_PD, wifi_init.c:157-202; ROM code only loads it through g_mac_sleep_en_ptr); (c) rev0 ROM ppTask's +592 read, gated on wDevMacSleep byte 1, which only wdev_mac_sleep/_wakeup write. So with the default sdkconfig none of them runs. ps-a2 (an opt-in CONFIG_ESP_PHY_MAC_BB_PD image) ran the callers; no further opt-in round (coordinator 2026-12-21).",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"
+  },
+  "hal_ba_session_restore": {
+   "member": "hal_ampdu.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Caller census (pp-triage 2026-12-21; libpp/refscan.py, desk-3/wdevslots.py, desk-3/romslots.py, desk-3/romcallers.py, and relocation/anchor scans of every pinned archive and the rev0/rev3/rev101 ROM listings). Its only reference is a call in wdev_mac_special_reg_load. wdev_mac_special_reg_store/_load are called only from wdev_mac_sleep/_wakeup (and fill pp_wdev_funcs +528/+524, read only by ROM wdev_mac_sleep/_wakeup); wdev_mac_sleep/_wakeup are called only from pm_mac_sleep/_wakeup (and fill +508/+512, read only by ROM pm_mac_sleep/_wakeup); all six names are ROM-bound (esp32c3.rom.ld 712-713, 805-808), so the flash bodies run only in the override caller set. pm_mac_sleep/_wakeup are entered from (a) ESP-IDF's MAC/BB power-down callbacks, registered only under CONFIG_MAC_BB_PD (sdkconfig.rename of ESP_PHY_MAC_BB_PD: default n, depends on FREERTOS_USE_TICKLESS_IDLE, default n; wifi_init.c:422-429); (b) libnet80211 wifi_hw_start/wifi_hw_stop and wifi_rf_phy_enable/_disable (flash and the ROM copies through pp_wdev_funcs +592/+588), every call gated on g_mac_sleep_en, whose only writer is esp_wifi_internal_set_mac_sleep (esp_private/wifi.h; ESP-IDF calls it only inside #if CONFIG_MAC_BB_PD, wifi_init.c:157-202; ROM code only loads it through g_mac_sleep_en_ptr); (c) rev0 ROM ppTask's +592 read, gated on wDevMacSleep byte 1, which only wdev_mac_sleep/_wakeup write. So with the default sdkconfig none of them runs. ps-a2 (an opt-in CONFIG_ESP_PHY_MAC_BB_PD image) ran the callers; no further opt-in round (coordinator 2026-12-21).",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21; coordinator ruling)"
+  },
+  "empty_func_p_pconfg_r_void": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Slot 20's only reader is ic_beacon_offset_configure, whose only caller is esp_wifi_beacon_offset_configure (esp_private/wifi.h:1280; libnet80211 dispositions: disabled-by-esp-idf, ESP-IDF calls it only under #if CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE, wifi_init.c:229-232 and 526-529). The empty body sits in slot 20 only when that option is off (the ESP-IDF override calls pm_beacon_offset_funcs_empty_init); when it is on, libpp's pm_beacon_offset_funcs_init installs the real pm_beacon_offset_configure there. So no configuration both installs this body and compiles a caller of the slot. (If the coordinator prefers to follow the libnet80211 root, disabled-by-esp-idf with the same Kconfig citation also fits.) ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "empty_func_p_pvoid_r_void": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Slot 24's only reader is pp_timer_resample (pp_timer.o), entered only from pp_timer_do_process for timer id 12 (g_pp_timer_info entry 12). Timer ids come only from pp_timer_process(id, arg) (it posts ppTask signal 8 through the registered ieee80211_timer_process; ieee80211_timer_process's 25 other call sites pass signal 7, and the ROM pp_post callers (desk-3/romslots.json, slot 4) pass constants other than 8 or the TX AC nibble). Its 12 call sites pass the constants 2-13 and the only one passing 12 is pm_beacon_offset_resample_timeout, a static timer callback armed only by the real pm_beacon_offset_init, which is installed only when CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=y, and then slot 24 holds the real pm_beacon_offset_resample_timeout_process, not this body. ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "empty_func_p_u8_r_void": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Slot 28's only reader is ic_beacon_offset_set_rx_beacon_standard, whose only caller is esp_wifi_beacon_offset_set_rx_beacon_standard (libnet80211 dispositions: no-c3-caller, no reference anywhere). ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "empty_func_p_u8_u8_float_float_pparams_r_void": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Installed only at ptr_beacon_offset_funcs+60 by pm_beacon_offset_funcs_empty_init; no reader of slot 60 exists. ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "empty_func_p_u8_u8_pu16_pfloat_r_void": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Installed only at ptr_beacon_offset_funcs+56 by pm_beacon_offset_funcs_empty_init; no reader of slot 56 exists. ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "empty_func_p_void_r_float": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Installed only by pm_beacon_offset_funcs_empty_init, at ptr_beacon_offset_funcs+32. Nothing in any pinned archive reads slot 32 (the real get_rx_beacon_success_rate is called directly by pm_beacon_offset_check, never through the slot). ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "esp_wifi_enable_easy_fragment": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No relocation outside its own body in the 11 pinned archives; declared only in esp_private/wifi.h:1291 (\"for internal test only\"), which is not public API (ruling 2026-12-20: esp_private-only bodies with no ESP-IDF or archive caller take no-c3-caller); no ESP-IDF source calls it; no ROM entry.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_misc_process": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No flash reference except its pp_wdev_funcs store (wdev_funcs_init, slot 644; desk-3/wdevslots.json). Slot 644's only ROM reader is ROM pm_on_beacon_rx (rev0/rev3/rev101; desk-3/romslots.json); the flash pm_on_beacon_rx does not call it. Not ROM-bound itself. The ROM bodies that read the slot are entered only through their __call_ stubs (no jal/j to body or stub and no data word in any ROM revision: desk-3/romcallers.json), and a stub is entered only by flash code linked against it; the esp32c3 linker scripts carry the reader's binding commented out in esp32c3.rom.ld and esp32c3.rom.eco7.ld (eco3 has none), so the image always links the flash reader instead. Precedent: lmacReachLongLimit/lmacReachShortLimit (dead ROM slot readers, no-c3-caller, 2026-12-19).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_configure": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Referenced only by libpp's pm_beacon_offset_funcs_init (slot 20). Under the opt-in, wifi_init.c:528 -> esp_wifi_beacon_offset_configure -> ic_beacon_offset_configure (whole, opt-in round) reaches it.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_get_average": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called by pm_beacon_offset_get_expect and pm_beacon_offset_get_params only; slot 56 has no reader.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_get_expect": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called by pm_beacon_offset_get_params only; slot 60 has no reader.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_get_params": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called by pm_beacon_offset_sample (.wifislpiram.9; whole under the opt-in) once the sample count is reached; its slot 64 has no reader.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_get_rx_beacon_success_rate": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called directly by pm_beacon_offset_check (slot 44, real body, whole under the opt-in); its own slot 32 has no reader.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_resample_timeout": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Static timer callback; referenced only by the real pm_beacon_offset_init (timer setfn). The resample timer runs in hours (CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_RESAMPLE_PERIOD, default 3 h) even under the opt-in.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_resample_timeout_process": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Referenced only by libpp's pm_beacon_offset_funcs_init (slot 24, read by pp_timer_resample for timer id 12).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_beacon_offset_set_rx_beacon_standard": {
+   "member": "pm_beacon_offset.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Referenced only by libpp's pm_beacon_offset_funcs_init (slot 28). Slot 28's only reader is ic_beacon_offset_set_rx_beacon_standard <- esp_wifi_beacon_offset_set_rx_beacon_standard, which is no-c3-caller in the libnet80211 dispositions. So there is no caller even with CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=y (and without it the body is not linked: CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives).)",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_illegal_beacon_logger": {
+   "member": "pm.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Route: pm_on_beacon_rx -> pm_parse_beacon calls it (once per pm_start, latched by g_pm+17, which pm_parse_beacon sets and pm_stop clears) when a beacon from the associated AP has beacon interval 0 (+0x50) or carries no TIM element (+0xc2). Peer-controlled frame fields (received-frame ruling). Our NetworkManager/hostapd AP cannot send such a beacon. Proposal: the second C3 (own device, 10 dBm, ch1/6) transmits raw beacons with the rig AP's BSSID (esp_wifi_80211_tx) and interval 0 or no TIM while the measured board is associated in modem sleep; otherwise rig-gap. Ruled rig-gap (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\"): no crafted frames.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_noise_check_process": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Empty body (`ret`). Only reference: pp_timer_noise_check (pp_timer.o), the g_pp_timer_info entry for timer id 0, dispatched by pp_timer_do_process on the id byte of a ppTask signal-8 message. Those messages come only from pp_timer_process(id, arg); its 12 call sites (pm.o x11, pm_beacon_offset.o x1) pass the constants 2-13, never 0 (and never 1: pp_timer_tbtt is likewise never entered). See empty_func_p_pvoid_r_void for the poster census. Related, outside this desk: pp_timer_noise_check and pp_timer_tbtt (pp_timer.o) have the same status.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_on_tsf_timer": {
+   "member": "pm.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Callers: flash ppTask signal 27 (+0x1f6; flash ppTask runs only in the ROM-override image, ppTask is bound to ROM in esp32c3.rom.ld) and ROM ppTask rev101 via pp_wdev_funcs+740 (rev0/rev3 ppTask do not read +740). Signal 27's only poster is wdev_process_tsf_timer, called by the flash wDev_ProcessFiq when the PWR interrupt status word (hal_pwr_interrupt_get_event) has a bit in 0x1e0. No code in the pinned archives or ROMs sets those enable bits (store census on the enable register, flash and ROM: only tsf_hal_set_timer_intr_enable and hal_enable_tsf_timer, both no-c3-caller). The register is not documented in the C3 TRM, so by the 12-18 ruling its read is unconstrained; ruled rig-gap (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\"): a hardware status the rig cannot induce.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_pend_noise_check": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Empty body (`ret`). No flash reference except its pp_wdev_funcs store (slot 584). Slot 584's only ROM reader is ROM pm_tbtt_process (rev0, rev3; rev101 has none). Not ROM-bound itself. The ROM bodies that read the slot are entered only through their __call_ stubs (no jal/j to body or stub and no data word in any ROM revision: desk-3/romcallers.json), and a stub is entered only by flash code linked against it; the esp32c3 linker scripts carry the reader's binding commented out in esp32c3.rom.ld and esp32c3.rom.eco7.ld (eco3 has none), so the image always links the flash reader instead. Precedent: lmacReachLongLimit/lmacReachShortLimit (dead ROM slot readers, no-c3-caller, 2026-12-19).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_tbtt_quick_wake_configure": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Only reference: wifi_tbtt_quick_wake_configure_process (ieee80211_ioctl.o), whose only caller esp_wifi_tbtt_quick_wake_configure is a libnet80211 dead root (no-c3-caller: no relocation, no ESP-IDF reference, not ROM-bound). Not ROM-bound, no pp_wdev_funcs slot (desk-3/refscan.json, romidf.json).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_update_modem_sleep_default_params": {
+   "member": "pm.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Only reference: ic_update_modem_sleep_default_params <- esp_wifi_internal_update_modem_sleep_default_params (libnet80211 dispositions: disabled-by-esp-idf; its only ESP-IDF caller, wifi_init.c:395, is the #else of CONFIG_PM_ENABLE inside #if CONFIG_ESP_WIFI_SLP_IRAM_OPT, not default on the C3). ic_update_modem_sleep_default_params is whole from an opt-in image, so the body is reachable under that opt-in (straight-line store).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "pm_update_tsf_tick_interval": {
+   "member": "pm.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Only reference: ic_update_tsf_tick_interval <- wifi_update_tsf_tick_interval_process <- esp_wifi_update_tsf_tick_interval (libnet80211 dispositions: disabled-by-esp-idf; its only ESP-IDF use, wifi_init.c:452, is compiled only under CONFIG_FREERTOS_USE_TICKLESS_IDLE (freertos/Kconfig:319, default n, depends on PM_ENABLE, default n), SOC_WIFI_HW_TSF and CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE). Not ROM-bound, no slot.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "ppGetTxQFirstAvail_Locked": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "esp32c3.rom.ld:742 binds the name (active, all configurations) to the ROM stub 0x400016d0, so a normal link never uses the libpp body; refscan finds no reference to the libpp body anywhere, and it has no pp_wdev_funcs slot (not stored by wdev_funcs_init). In ROM nothing calls the stub or the ROM body (rev0/rev3/rev101: no jal/j, no data word equal to either address; desk-3/romcallers.json, controls memcpy/ets_printf found). So even the C3_ROM_OVERRIDE image has no caller. Same shape as wDev_IndicateAmpdu (no-c3-caller, 2026-12-19); per the 12-18 ROM caller-set ruling it is also open ROM-equivalence debt (no one-site proofs).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "ppRegisterTxDoneUserActionCallback": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "Only reference: ic_register_pp_tx_done_cb (if_hwctrl.o), whose only caller is esp_wifi_set_tx_done_cb (declared only in esp_private/wifi.h:961; libnet80211 dispositions: no-c3-caller). Not ROM-bound, no slot.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "rotr": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No relocation outside its own body in the 11 pinned archives; no ROM entry. The only ESP-IDF mention is wpa_supplicant/src/crypto/aes_i.h:70, a `static inline u32 rotr()` of its own (internal linkage), so it never binds to libpp's global rotr.",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "wifi_pm_sleep_lock_acquire": {
+   "member": "pm.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Weak empty body in pm.o; no archive references it. Its only ESP-IDF caller is the OS-adapter wrapper esp_wifi/esp32c3/esp_adapter.c:282-294 (g_wifi_osi_funcs._wifi_pm_sleep_lock_acquire/_release), which calls it only under #ifdef CONFIG_PM_ENABLE (esp_pm/Kconfig:14, default n). Coordinator precedent 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf. Note: when CONFIG_PM_ENABLE=y, wifi_init.c:579-591 defines strong versions, so the libpp body is superseded there too; it runs in no configuration (no-c3-caller would also be accurate).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
+  },
+  "wifi_pm_sleep_lock_release": {
+   "member": "pm.o (libpp.a)",
+   "now": "disabled-by-esp-idf",
+   "reason_and_attempts": "Weak empty body in pm.o; no archive references it. Its only ESP-IDF caller is the OS-adapter wrapper esp_wifi/esp32c3/esp_adapter.c:282-294 (g_wifi_osi_funcs._wifi_pm_sleep_lock_acquire/_release), which calls it only under #ifdef CONFIG_PM_ENABLE (esp_pm/Kconfig:14, default n). Coordinator precedent 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf. Note: when CONFIG_PM_ENABLE=y, wifi_init.c:579-591 defines strong versions, so the libpp body is superseded there too; it runs in no configuration (no-c3-caller would also be accurate).",
+   "source": "libpp/desk-3.json (pp-desk-3; copied by pp-triage 2026-12-21)"
   }
  },
  "group_c": {
