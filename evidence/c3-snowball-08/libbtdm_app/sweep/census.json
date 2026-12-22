@@ -18,20 +18,25 @@
   "domain-excluded (screen i)": "the tested value is a callee's result, and no value of its exact result set (screen (i)) takes the missing arm; a proof for review would close it",
   "domain-excluded (screen iii)": "the tested value is a ROM-bound global field, and no value of its writer set (screen (iii), A-BTIFINIT) takes the missing arm",
   "domain-excluded (ruling)": "the body's terminal disposition puts it outside the default domain (cited)",
-  "analysis debt": "no approved rule decides the site; `lemma` names the missing premise"
+  "analysis debt": "no approved rule decides the site; `lemma` names the missing premise",
+  "path-infeasible (needs proof)": "a screen-admitted value takes the missing arm when the tested register is evaluated alone, but on every path to the site the value is already fixed otherwise: a real call site's joint argument tuple (screen (ii)) or an earlier test of the same host byte with no store in between; no in-domain case can reach the arm, so it needs a PROOF-*.md for independent review, not a case (bt-cases, 2026-12-22)"
  },
  "counts": {
   "analysis debt": {
-   "sites": 791,
-   "bodies": 276
+   "sites": 774,
+   "bodies": 275
   },
   "approved": {
    "sites": 32,
    "bodies": 24
   },
   "case debt": {
-   "sites": 66,
-   "bodies": 51
+   "sites": 50,
+   "bodies": 44
+  },
+  "closed: case": {
+   "sites": 27,
+   "bodies": 8
   },
   "constant-args F (review 84)": {
    "sites": 7,
@@ -44,6 +49,10 @@
   "guarded-args (review 78)": {
    "sites": 1,
    "bodies": 1
+  },
+  "path-infeasible (needs proof)": {
+   "sites": 6,
+   "bodies": 4
   }
  },
  "total_sites": 948,
@@ -1322,8 +1331,9 @@
      "outcomes_reached": [
       "0x264"
      ],
-     "class": "case debt",
-     "note": "HCI command parameter byte (host bytes through esp_vhci_host_send_packet; BT ruling 2026-12-21)"
+     "class": "path-infeasible (needs proof)",
+     "note": "legacy sets only: the legacy check earlier on the path has already rejected data longer than 31 bytes (as the body's hand fixture notes) (bt-cases 2026-12-22)",
+     "class_before": "case debt"
     },
     "0x270": {
      "regress_class": "b",
@@ -1422,8 +1432,9 @@
      "outcomes_reached": [
       "0x90"
      ],
-     "class": "case debt",
-     "note": "HCI command parameter byte (host bytes through esp_vhci_host_send_packet; BT ruling 2026-12-21)"
+     "class": "path-infeasible (needs proof)",
+     "note": "a second test of the advertising handle byte; both paths to it pass the first test (handle at most 239), and no store or callee touches the command buffer in between (bt-cases 2026-12-22)",
+     "class_before": "case debt"
     }
    }
   },
@@ -2184,19 +2195,20 @@
    "readme_column": "in-domain caller",
    "coverage": "whole",
    "runs_from": "flash",
-   "branch_coverage": "0/1",
-   "receipt": "0/1",
+   "branch_coverage": "1/1",
+   "receipt": "1/1",
    "sites": {
     "0x38": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x52"
      ],
-     "class": "case debt",
-     "note": "HCI command parameter byte (host bytes through esp_vhci_host_send_packet; BT ruling 2026-12-21); the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/hci_le_rd_loc_rslv_addr_cmd_handler.py)",
      "beyond_domain": [
       "ip_slot_640 returned 0x425800, not one the callee returns"
-     ]
+     ],
+     "class_before": "case debt"
     }
    }
   },
@@ -2267,19 +2279,20 @@
    "readme_column": "in-domain caller",
    "coverage": "whole",
    "runs_from": "flash",
-   "branch_coverage": "0/1",
-   "receipt": "0/1",
+   "branch_coverage": "1/1",
+   "receipt": "1/1",
    "sites": {
     "0x38": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x52"
      ],
-     "class": "case debt",
-     "note": "HCI command parameter byte (host bytes through esp_vhci_host_send_packet; BT ruling 2026-12-21); the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/hci_le_rd_peer_rslv_addr_cmd_handler.py)",
      "beyond_domain": [
       "ip_slot_644 returned 0x425800, not one the callee returns"
-     ]
+     ],
+     "class_before": "case debt"
     }
    }
   },
@@ -2837,19 +2850,20 @@
    "readme_column": "in-domain caller",
    "coverage": "whole",
    "runs_from": "flash",
-   "branch_coverage": "0/1",
-   "receipt": "0/1",
+   "branch_coverage": "1/1",
+   "receipt": "1/1",
    "sites": {
     "0x16": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x28"
      ],
-     "class": "case debt",
-     "note": "HCI command parameter byte (host bytes through esp_vhci_host_send_packet; BT ruling 2026-12-21); the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/hci_set_ctrl_to_host_flow_ctrl_cmd_handler.py)",
      "beyond_domain": [
       "ip_slot_176 returned 0x425800, not one the callee returns"
-     ]
+     ],
+     "class_before": "case debt"
     }
    }
   },
@@ -5780,22 +5794,24 @@
      "outcomes_reached": [
       "0x5e"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x3/0x2 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "path-infeasible (needs proof)",
+     "note": "the missing arm needs a1 below 2; every real call site passes 2, 3 or 4, and 3 leaves the body before the site (bt-cases 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x0: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x3e": {
      "regress_class": "b",
      "outcomes_reached": [
       "0xb4"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x2/0x4 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "path-infeasible (needs proof)",
+     "note": "the missing arm needs a1 above 4; every real call site passes 2, 3 or 4 (bt-cases 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x402980: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     }
    }
   },
@@ -7035,22 +7051,24 @@
      "outcomes_reached": [
       "0x4c"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x0/0x2 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "path-infeasible (needs proof)",
+     "note": "the missing arm needs state 3 with a selector other than 2; every real call site that passes state 3 passes selector 2 (bt-cases 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x0, a2 = 0x3: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x72": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x74"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "path-infeasible (needs proof)",
+     "note": "the missing arm needs a selector above 2 (0, 1 and 2 branch away first); every real call site passes 0, 1 or 2 (bt-cases 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x3, a2 = 0x2: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x78": {
      "regress_class": "b",
@@ -7693,30 +7711,32 @@
    "readme_column": "in-domain caller",
    "coverage": "candidate",
    "runs_from": "rom",
-   "branch_coverage": "17/19",
-   "receipt": "17/19",
+   "branch_coverage": "19/19",
+   "receipt": "19/19",
    "sites": {
     "0xb0": {
      "regress_class": "b",
      "outcomes_reached": [
       "0xbc"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_lld_adv_ext_pkt_prepare.py)",
      "beyond_domain": [
       "arguments a2 = 0x1, a3 = 0x1, a4 = 0x1, a5 = 0x1, a6 = 0x1, a7 = 0x1: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0xf2": {
      "regress_class": "b",
      "outcomes_reached": [
       "0xf6"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_lld_adv_ext_pkt_prepare.py)",
      "beyond_domain": [
       "arguments a2 = 0x1, a3 = 0x1, a4 = 0x1, a5 = 0x1, a6 = 0x1, a7 = 0x1: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     }
    }
   },
@@ -9888,20 +9908,20 @@
    "readme_column": "in-domain caller",
    "coverage": "whole",
    "runs_from": "rom",
-   "branch_coverage": "1/4",
-   "receipt": "1/4",
+   "branch_coverage": "3/4",
+   "receipt": "3/4",
    "sites": {
     "0x3a": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x14"
      ],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "heap or table object behind a ROM-bound pointer: points-to / writer census",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_llm_adv_rep_flow_control_check.py)",
      "beyond_domain": [
       "global llm_le_adv_flow_env+2 = 0x42 read: no in-domain writer stores it"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x42": {
      "regress_class": "n",
@@ -9915,13 +9935,13 @@
     "0x48": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "llm_le_adv_flow_env+0: a store writes a non-constant",
-     "lemma": "heap or table object behind a ROM-bound pointer: points-to / writer census",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_llm_adv_rep_flow_control_check.py)",
      "beyond_domain": [
       "global llm_le_adv_flow_env+2 = 0x4 read: no in-domain writer stores it",
       "global llm_le_adv_flow_env+2 = 0x42 read: no in-domain writer stores it"
-     ]
+     ],
+     "class_before": "analysis debt"
     }
    }
   },
@@ -10580,19 +10600,20 @@
    "readme_column": "in-domain caller",
    "coverage": "whole",
    "runs_from": "rom",
-   "branch_coverage": "1/25",
-   "receipt": "1/25",
+   "branch_coverage": "2/25",
+   "receipt": "2/25",
    "sites": {
     "0x38": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x3a"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (ret) take the missing arm; a case with them on a path to the site would close it; mod_slot_312 is uncoupled (twinnable); the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_rwip_sleep.py)",
      "beyond_domain": [
       "mod_slot_312 returned 0x425800, not one the callee returns"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x66": {
      "regress_class": "b",
@@ -11111,19 +11132,20 @@
    "readme_column": "in-domain caller",
    "coverage": "whole",
    "runs_from": "rom",
-   "branch_coverage": "3/5",
-   "receipt": "3/5",
+   "branch_coverage": "4/5",
+   "receipt": "4/5",
    "sites": {
     "0x4a": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x4c"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_arb_remove.py)",
      "beyond_domain": [
       "arguments a1 = 0x402980: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x7c": {
      "regress_class": "b",
@@ -11267,8 +11289,8 @@
    "readme_column": "in-domain caller",
    "coverage": "whole",
    "runs_from": "rom",
-   "branch_coverage": "16/44",
-   "receipt": "16/44",
+   "branch_coverage": "34/44",
+   "receipt": "34/44",
    "sites": {
     "0x48": {
      "regress_class": "b",
@@ -11287,24 +11309,24 @@
      "outcomes_reached": [
       "0xb2"
      ],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0xfc": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x104"
      ],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "heap field: points-to lemma",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x1, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x12c": {
      "regress_class": "b",
@@ -11322,34 +11344,36 @@
      "outcomes_reached": [
       "0x146"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x5, a1 = 0x8000, a2 = 0x42d801, a3 = 0x402c80: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x146": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x198"
      ],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x1/0x0 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0xffffffff, a2 = 0x42d801, a3 = 0x402c80: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x16c": {
      "regress_class": "b",
      "outcomes_reached": [
       "0x170"
      ],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "heap or table object behind a ROM-bound pointer: points-to / writer census",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0xffffffff, a2 = 0x42d801, a3 = 0x402c80: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x170": {
      "regress_class": "u",
@@ -11363,12 +11387,12 @@
     "0x1a2": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0xffffffff, a2 = 0x42d801, a3 = 0x402c80: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x1a8": {
      "regress_class": "b",
@@ -11384,23 +11408,23 @@
     "0x1c8": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them",
       "arguments a0 = 0x1, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x1cc": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x1d0": {
      "regress_class": "n",
@@ -11425,42 +11449,43 @@
     "0x1d8": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the screen-admitted value(s) 0x0/0x1 (arg) take the missing arm; a case with them on a path to the site would close it; the cases that reached the arm were labelled (beyond_domain), so an in-domain case also needs those inputs in their screened sets",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them",
       "arguments a0 = 0x1, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "case debt"
     },
     "0x1e0": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "caller-supplied value screen (ii) does not fix (unconstrained callers, a non-constant site, or a field behind the argument): caller / pointer-field census",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x1e8": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "caller-supplied value screen (ii) does not fix (unconstrained callers, a non-constant site, or a field behind the argument): caller / pointer-field census",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x1ec": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x1f4": {
      "regress_class": "n",
@@ -11482,53 +11507,53 @@
     "0x1fc": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "heap or table object behind a ROM-bound pointer: points-to / writer census",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x204": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x208": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "heap or table object behind a ROM-bound pointer: points-to / writer census",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them",
       "arguments a0 = 0x1, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x210": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x1, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x21c": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     },
     "0x22c": {
      "regress_class": "u",
@@ -11552,13 +11577,13 @@
     "0x25a": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no screen fixes the tested value",
-     "lemma": "computed or merged value: value-range analysis",
+     "class": "closed: case",
+     "note": "two-way in the bt-cases regrade (a3c9e7fd, 3b58d3ca) through screen-unlabelled cases (oracle/rv32/btdm_app_fixtures/r_sch_plan_offset_req.py)",
      "beyond_domain": [
       "arguments a0 = 0x0, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them",
       "arguments a0 = 0x1, a1 = 0x0, a2 = 0x427000, a3 = 0x427040: no real call site passes them, and the body uses them"
-     ]
+     ],
+     "class_before": "analysis debt"
     }
    }
   },
@@ -12274,5 +12299,9 @@
     }
    }
   }
+ },
+ "bt_cases": {
+  "note": "2026-12-22 bt-cases: in-domain hand cases for the case-debt sites that need no coupled-callee hook; regrade at a3c9e7fd and 3b58d3ca (8 bodies, 8 accepted). Sites closed by case keep class_before; six case-debt sites were path-infeasible (class above). See README.",
+  "commit": "3b58d3ca4c5c20ac60127dffe5beee04aef1d504"
  }
 }
