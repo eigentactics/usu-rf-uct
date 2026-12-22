@@ -352,8 +352,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
     if name in ("TOUCH_Deal_with", "sc_recv_completed"):
         # g_wifi_nvs->band_mode (+1480), the only g_wifi_nvs word these bodies branch on (TOUCH_Deal_with
         # 0x10da/0x1382, sc_recv_completed 0x220), is in {0, 1} on the C3 (PROOF-band-mode.md, review
-        # 29; see coordinator for the 0 path). The fixture uses 1; the arms the 0 value reaches are
-        # held (private). Written last, over any fill.
+        # 29). The fixture uses 1. Written last, over any fill.
         _case = case
 
         def case(args, writes=()):

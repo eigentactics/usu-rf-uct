@@ -123,7 +123,7 @@ class Wave49Domain(unittest.TestCase):
             with self.subTest(case=(n, i)):
                 b = BAND_LABEL.fullmatch(why)
                 if b is not None:
-                    # targets._w49_stub_domain: the band word is in {0, 1} on the C3 (0 held), for the
+                    # targets._w49_stub_domain: the band word is in {0, 1} on the C3, for the
                     # bodies that read it; only a word other than 1 is labelled
                     self.assertIn(n, ("TOUCH_Deal_with", "sc_recv_completed"))
                     self.assertNotEqual(int(b.group(1), 16), 1)
