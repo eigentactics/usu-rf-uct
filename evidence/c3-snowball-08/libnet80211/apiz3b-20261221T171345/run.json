@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "d0ae8e907adb87369582f11fa3fd63e68728bdd033a04f557a44039447134f69",
+  "retail": "9c810bf9c9692e0b6f74942aa5245c8cb7745962d81c7623a152a6bc00e3853b"
+ },
+ "elf_sha256": "68e0ee22b2916e66721c383542a74c80289f300968046bdab387ca718fa38df7",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z3 (as round apiz3, rerun for libpp coverage shards 4 and 5)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state;libpp.a@4/8;libpp.a@5/8",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

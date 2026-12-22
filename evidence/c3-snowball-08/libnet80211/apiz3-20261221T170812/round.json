@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz3",
+ "image": {
+  "bin_sha256": "c3a3fec204fe71359b6b6579547c4cb3576eb89b569e259f359a984ce188b3ff",
+  "elf_sha256": "7146e3f18981d428f566751f4bccdc2d41ce363bc8564bbe4be6b090471d574f"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP (security_ap profile wpa2-plain plus bss_transition=1: WPA2-PSK/CCMP, HT, WMM, channel 1, BSSID 02:43:33:50:52:01, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm); board TX capped at 10 dBm and read back after every Wi-Fi start; Wi-Fi re-initialised from hand-written public wifi_init_config_t fields: phase F feature_caps|=(1<<2)|(1<<3) with no FTM API call (join, 70 uplink frames through esp_wifi_internal_tx, a hostapd bss_tm_req to the board, 4 s of AP-to-board frames, leave), then privacy_enhancements=1 and rmac_auto_reset_int=1 (A1 join with 20 uplink frames, A2 rejoin, A3 a manual country of channel 1 only and esp_smartconfig_start ESPTOUCH with no phone until its first scan was done, then stop); all three joins completed on both images; counts only, nothing foreign logged; the passphrase, hostapd config and log deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

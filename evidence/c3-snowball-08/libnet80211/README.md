@@ -1016,3 +1016,109 @@ re-audited on that basis. Method and per-entry basis: `../libpp/desk-4-ftm-audit
 `cnx_is_any_node_connected`, `ftm_initiator_offchan_negotiate_sess` and `ftm_request_timeout` move
 from `withdrawn` to `bodies` as disabled-by-esp-idf. No FTM entry remains withdrawn, and the whole
 entries are unchanged.
+## Round apiz3 (2026-12-21): random-MAC STA, a smartconfig scan, and the FTM feature_caps bits on traffic, scenario z3 (board queue item 3)
+
+**Setup.** One C3 board and the rig's own hostapd AP (`security_ap` profile `wpa2-plain` with
+`bss_transition=1`, channel 1, per-round random SSID and passphrase). Board TX is capped at 10 dBm and read
+back after every Wi-Fi start. Wi-Fi is re-initialised from hand-written public `wifi_init_config_t` fields:
+- **F (folded libpp route):** `feature_caps |= (1<<2)|(1<<3)`, with no FTM API call (all FTM bodies are
+  `disabled-by-esp-idf` under the 2026-12-21 ruling). The board joins and sends 70 uplink frames. The host
+  sends a BSS Transition Management request (`hostapd_cli bss_tm_req`, a unicast WNM action frame) and
+  4 s of AP-to-board frames. Then the board leaves.
+- **A (random-MAC STA):** `privacy_enhancements = 1`, `rmac_auto_reset_int = 1`.
+  1. Join, 20 uplink frames, leave.
+  2. Rejoin.
+  3. A manual country of channel 1 only, so every scan and sniffer hop stays on channel 1. Then
+     `esp_smartconfig_start` (ESPTOUCH, no phone) until its first scan is done, then
+     `esp_smartconfig_stop`. Counts only.
+  4. The 1 h reset is skipped: round apij covered it.
+
+**Coverage.** libnet80211 plus libpp shards 1, 7 and 8 (`libpp.a@1/8;@7/8;@8/8`). A second run of the same
+scenario covered libpp shards 4 and 5 (round apiz3b, below).
+
+**Result.** Retail and source both passed. All three joins completed on both images. Smartconfig reported
+its first scan done.
+
+**Promotions.** `promote` moved 5 bodies from candidate to whole:
+- libnet80211:
+  - `is_valid_sta_mac` and `wifi_check_and_handle_rmac_timer_pending`, from `wifi_connect_process`;
+  - `scan_done_restore_mac_wrapper`, from `scan_done`.
+- libpp:
+  - `wDev_record_ftm_data`, from `wDev_ProcessRxSucData`;
+  - `wDev_record_ftm_data_local`, from `wDev_record_ftm_data`.
+
+The other targets of the folded route were not entered in apiz3, because they were not in the
+instrumented libpp shards.
+
+
+## Round apiz3b (2026-12-21): scenario z3 rerun for libpp coverage shards 4 and 5
+
+**Setup.** As apiz3, with coverage of libnet80211 plus libpp shards 4 and 5. Retail and source both
+passed, and all three joins completed on both images.
+
+**Promotions.** `promote` moved 2 libpp bodies from candidate to whole:
+- `hal_mac_ftm_get_t3`, from `wDev_record_ftm_data_local`: a received unicast frame with `feature_caps`
+  bit 2 set;
+- `lmac_record_txtime`, from `lmacTxDone`: an uplink TX completion with bit 3 set.
+
+`wDev_ftm_record_t2t3` (shard 4) was not entered. It needs a received FTM frame, which takes a peer built
+with the FTM option (a later two-board round).
+
+README counts: libnet80211 whole 925 / candidate 297; libpp whole 592 / candidate 328; total whole 2,843 / candidate 5,476.
+
+
+## Rounds apiz4a and apiz4b (2026-12-21): hostapd profiles and the desk-b routes, scenario z4 (board queue item 4)
+
+**Setup.** One C3 board and the rig's own hostapd AP on channel 1, with a per-round random SSID and
+passphrase. Board TX is capped at 10 dBm and read back after every Wi-Fi start. Before each step the driver
+rewrites the hostapd config and restarts hostapd. The steps, in order:
+1. WEP-104 shared-key authentication.
+2. SAE (PMF required) with `transition_disable=0x02`.
+3. WPA-PSK with no local passphrase and `wpa_psk_radius=3`, against an unreachable RADIUS server on
+   127.0.0.1. This gives a handshake timeout.
+4. `ieee80211d=1` with `spectrum_mgmt_required=1`.
+5. `wpa_group_rekey=10`, connected for 35 s.
+6. Pre-11n vendor HT capability and information elements, via `vendor_elements`.
+7. `ht_capab=[HT40+]` with `obss_interval=10`, brief.
+8. An open AP with a well-formed WAPI element (ID 68).
+9. A plain open AP: join, max-modem PS, a passive scan started during another, and
+   `esp_wifi_set_dynamic_cs`.
+10. APSTA while the host asks hostapd to `chan_switch` 1→6→1. On this card `hostapd_cli chan_switch`
+    returned FAIL every time, both with and without HT (rig gap). The AP and the board stayed on channel 1.
+11. APSTA with a manual country of channels 1–5, then a SoftAP config on channel 6.
+12. A PMF-required WPA2 AP.
+
+The OWE transition pair is not run: the card allows one AP interface (rig gap, coordinator 2026-12-21).
+There were no injected or crafted frames, and scans were passive on channel 1. The passphrase, RADIUS
+secret, hostapd config and log were deleted after each round.
+
+- **apiz4a (first version):** in the PMF step, the board did not notice the hostapd restart within 30 s.
+  The reset step was not reached.
+- **apiz4b (PMF step reordered):**
+  1. Join.
+  2. A board reset without deauthentication (`esp_rom_software_reset_system`). The first boot's coverage
+     table is printed before the reset and pooled with the second boot's.
+  3. A rejoin after the reboot.
+  4. A hostapd restart while associated (the board disconnected).
+  5. A last join.
+
+**Result.** Retail and source passed in both rounds. Every join completed on both images except the RADIUS
+step, which timed out by design.
+
+**Promotions.** `promote` moved 15 bodies from candidate to whole:
+- From apiz4a:
+  - `sta_auth_shared` and `update_cs_thres`, from `sta_recv_mgmt`;
+  - `ieee80211_alloc_challenge`, from `sta_auth_shared`;
+  - `ieee80211_handshake` and `cnx_handshake_timeout_process` (from `ieee80211_handshake`), and
+    `cnx_handshake_timeout`;
+  - `ieee80211_get_key`, from `sta_eapol_txdone_cb`;
+  - `esp_wifi_enable_sae_pk_only_mode_internal`, from `wpa_supplicant_transition_disable`;
+  - `ieee80211_parse_wapi`, from `scan_profile_check`;
+  - `ieee80211_addba`, `addba_timeout` and `addba_timeout_process`. These are reach only, by ordinary
+    traffic from our own AP; they stay held for cases and proofs.
+- From apiz4b:
+  - `sta_assoc_comeback`;
+  - `ieee80211_sta_retry_assoc` and `sta_retry_assoc`, from the rejoin after the reset without
+    deauthentication.
+
+README counts: libnet80211 whole 940 / candidate 282; total whole 2,858 / candidate 5,461.
