@@ -130,8 +130,6 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   - Scenario: the keep-alive timer fires during an off-channel scan.
 - **P-LR (2).** `wDev_enable_low_rate` and `hal_mac_enable_low_rate`, from `ieee80211_phy_init`
   with an interface LR flag set (desk A scenario D).
-- **P-TKIPFRAG (2).** `ic_obtain_key` and `hal_crypto_is_key_valid`, on `ppRxFragmentProc`'s TKIP
-  reassembly path. They need downlink fragments under TKIP. This is a rig-gap candidate.
 - **P-RXEXHAUST (2).** `hal_mac_rx_set_base` (RX list empty or finished) uses a hand-written small
   `static_rx_buf_num`. `wdev_dump_rx_linked_list` needs the MAC to ignore a reload for 99,999 polls;
   it is likely a rig-gap.
@@ -311,6 +309,8 @@ initiator API:
 | no-c3-caller | 15 |
 | disabled-by-esp-idf | 13 |
 | group_c | 1 |
-| board proposal | 42 |
-| held | 2 |
+| board proposal | 40 |
+| held | 4 |
 | open | 3 |
+
+(Claims audit, 2026-12-21: two former board proposals are now held (private); see coordinator.)

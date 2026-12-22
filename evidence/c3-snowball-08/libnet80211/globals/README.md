@@ -13,8 +13,7 @@ independent review.
 |---|---|---|---|
 | 1 | wifi_hw_start 0x54; wifi_hw_stop 0x50; wifi_rf_phy_enable 0x1c; wifi_rf_phy_disable 0x18 | g_ic+581 / +582 state masks | Writer census run ([CENSUS-g_ic.md](CENSUS-g_ic.md): direct writer set found, residual escapes listed, not yet triaged). These four sites stay **open debt**: there is a protocol lemma for ids 1..3 without mesh, but id 0 connected power-save ordering and the mesh-gated ids are not closed. |
 | 2 | ieee80211_update_channel 0xf4 | g_ic+0x1e4, plus s_wifi_nvs channel/country/band fields | **Conditional proof for review** ([PROOF-update-channel-local.md](PROOF-update-channel-local.md)). Every local input is in 1..14. It still depends on points-to lemmas for `vif+322`, `ni+171` and `ni+684` (the 12-21 points-to lanes report no sound heap lemma yet), and on triage of the g_ic residuals against +484 ([census-nvs.txt](census-nvs.txt), [census-gic.txt](census-gic.txt)). |
-| 4 | ieee80211_ampdu_start_age_timer 0x18 | g_ic+584 | Writer census run ([CENSUS-g_ic.md](CENSUS-g_ic.md)): ieee80211_ht_attach 0x12e, ieee80211_ht_deattach 0x5c, init memset; residuals shared with item 1. The deinit/reconfiguration analysis is not covered here. |
-| — | 3 sites (names not tracked) | — | held (private); see coordinator |
+| — | 4 sites (names not tracked) | — | held (private); see coordinator |
 
 ## The tool: globflow.py
 
