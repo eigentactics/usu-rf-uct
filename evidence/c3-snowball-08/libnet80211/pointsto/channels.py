@@ -108,11 +108,11 @@ class Channels:
             assert D.get('schema') == 'dispatch/1', 'dispatch schema'
             byname = {f.name: f for f in k.funcs}
             for e in D['sites']:
-                if 'table' in e: s.DISPATCH[e['site']] = ('table', e['table'], None)
+                if 'table' in e and 'registered' not in e: s.DISPATCH[e['site']] = ('table', e['table'], None)
                 elif 'registered' in e:
                     # ruling "n80-proofs2 contexts" (3): a registration table. Its contents are the function atoms its
                     # census writers store (in-run); those stores do not make the functions leaky
-                    s.DISPATCH[e['site']] = ('reg', e['registered'], None)
+                    s.DISPATCH[e['site']] = ('reg', e['registered'], e.get('table'))
                     for w in e['writers']: s.REGW.setdefault(w, set()).add(e['registered'])
                 else:
                     miss = [n for n in e['handlers'] if n not in byname]
@@ -183,6 +183,14 @@ class Channels:
             if r is not None: return r
         if other: s.UNRES.add(id(f)); return s.k.INDIRECT
         return out
+    def table_key(s, tab):
+        """the GM key of a table global that starts its own section (a local symbol: its -fdata-sections section)"""
+        key, base = s.k.canon(None, tab, 0)
+        if ':' not in key:
+            ks = sorted({g for g in s.k.GM if g.split(':', 1)[-1] in ('.data.' + tab, '.sdata.' + tab, '.bss.' + tab, '.sbss.' + tab)})
+            if len(ks) != 1: return None
+            key, base = ks[0], 0
+        return key if base == 0 else None
     def dispatch(s, site, out, other):
         """n80-proofs2: a census-listed dispatcher. Its targets are the census set when the value also holds
         non-function atoms (X), else the observed function atoms. In-run checks, which void the site for the rest
@@ -192,7 +200,29 @@ class Channels:
         if mode == 'reg':
             s.k.dep(('REG', tab))
             byid = {id(g): g for g in s.k.funcs}
-            cen = sorted((byid[i] for i in s.REGC[tab]), key=lambda g: g.name)
+            ids = set(s.REGC[tab])
+            if cen:
+                # a named table global: its exact-offset contents (initial relocations and stores) are registered too
+                key = s.table_key(cen)
+                if key is None: s.DSTAT[site] = ('void', 'table %s not found as one section' % cen); return None
+                s.k.dep(('GM', key))
+                for w in s.k.GM[key].values():
+                    for x in w:
+                        g = s.fn_of(x)
+                        if g is not None: ids.add(id(g))
+                        elif not isnull(x) and not (isinstance(x, tuple) and x[0] == 'C'):
+                            # an exact-offset store of a non-function into the table contradicts the writer census
+                            # (constants are the entries' id/flag words); smeared stores are left to the census
+                            s.DSTAT[site] = ('void', 'table %s holds %s at a known offset' % (cen, x)); s.REGVOID.add(tab)
+                            for i in s.REGC[tab]: s.note_escape(frozenset({('G',) + next(k for k, f in s.FKEY.items() if id(f) == i)}), 'registration-void')
+                            return None
+            if mode == 'reg' and s.DISPATCH[site][2]:
+                # a named table: the site's load is (by review, see the entry's provenance) a load from this table, so the
+                # writer census and the table's exact contents decide the targets; other functions in the loaded value
+                # come from the model's untracked-pointer or smear fallback and are replaced like X
+                if any(id(g) not in ids for g in out): other = True
+                out = [g for g in out if id(g) in ids]
+            cen = sorted((byid[i] for i in ids), key=lambda g: g.name)
             extra = [g.name for g in out if g not in cen]
             if extra or tab in s.REGVOID:
                 # void: the table holds something its census writers did not register; what they did register leaks again
@@ -207,13 +237,8 @@ class Channels:
             s.DSTAT[site] = ('applied', '%d registered%s' % (len(res), ', X replaced by the registered set' if other else ''))
             return res
         if mode == 'table':
-            key, base = s.k.canon(None, tab, 0)
-            if ':' not in key:
-                # a local symbol: its own -fdata-sections section (MEMBER:.data.SYM and similar)
-                ks = sorted({g for g in s.k.GM if g.split(':', 1)[-1] in ('.data.' + tab, '.sdata.' + tab, '.bss.' + tab, '.sbss.' + tab)})
-                if len(ks) != 1: s.DSTAT[site] = ('void', 'table %s not found as one section (%s)' % (tab, ks)); return None
-                key, base = ks[0], 0
-            if base != 0: s.DSTAT[site] = ('void', 'table %s does not start its section' % tab); return None
+            key = s.table_key(tab)
+            if key is None: s.DSTAT[site] = ('void', 'table %s not found as one section, or not at its start' % tab); return None
             s.k.dep(('GM', key))
             atoms = set().union(*s.k.GM[key].values()) if s.k.GM[key] else set()
             atoms |= set(s.k.SMEAR.get(('G', key), ()))

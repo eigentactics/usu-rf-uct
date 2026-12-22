@@ -1,0 +1,340 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# regcensus.py over fieldflow.py --loads --follow JSON per table (step-3 inputs for pt/dispatch-c3-s3.json)
+## gti
+WRITER	ieee80211_register_ftm_timer+0x3c	STORE_FIELD	sw a0,4(a5)  (struct+4)
+WRITER	ieee80211_register_ftm_timer+0x3c	STORE_ANY_OFFSET	sw a0,4(a5)  (struct+unknown)
+WRITER	ieee80211_register_ftm_timer+0x52	STORE_ANY_OFFSET	sw a1,4(a5)  (struct+unknown)
+WRITER	ieee80211_register_ftm_timer+0x52	STORE_FIELD	sw a1,4(a5)  (struct+132)
+WRITER	ieee80211_register_ftm_timer+0x5a	STORE_ANY_OFFSET	sw a2,4(a5)  (struct+unknown)
+WRITER	ieee80211_register_ftm_timer+0x5a	STORE_FIELD	sw a2,4(a5)  (struct+132)
+WRITER	ieee80211_register_ftm_timer+0x56	STORE_ANY_OFFSET	sw a3,4(a5)  (struct+unknown)
+WRITER	ieee80211_register_ftm_timer+0x56	STORE_FIELD	sw a3,4(a5)  (struct+132)
+WRITER	ieee80211_register_hostap_timer+0x28	STORE_FIELD	sw a3,4(a5)  (struct+4)
+WRITER	ieee80211_register_hostap_timer+0x28	STORE_ANY_OFFSET	sw a3,4(a5)  (struct+unknown)
+WRITER	ieee80211_register_hostap_timer+0x36	STORE_ANY_OFFSET	sw a4,4(a5)  (struct+unknown)
+WRITER	ieee80211_register_hostap_timer+0x36	STORE_FIELD	sw a4,4(a5)  (struct+132)
+DISPATCH	ieee80211_timer_do_process+0x90	from ieee80211_timer_do_process+0x8a
+ESCAPE	ESCAPE_ARG	ieee80211_timer_do_process+0x90	jalr a5 -> indirect with {'a4': [None]}
+ESCAPE	ESCAPE_ARG	ieee80211_timer_do_process+0xa0	jalr a5 -> indirect with {'a4': [None]}
+ESCAPE	ESCAPE_ARG	ieee80211_timer_do_process+0x70	jalr ra -> wifi_log with {'a4': [0]}
+# LOADONLY rows: 7
+## gpti
+ESCAPE	ESCAPE_ARG	pp_timer_do_process+0x7e	jalr ra -> wifi_log with {'a4': [8]}
+DISPATCH	pp_timer_do_process+0xa4	from pp_timer_do_process+0x9e
+ESCAPE	ESCAPE_ARG	pp_timer_do_process+0xa4	jalr a5 -> indirect with {'a3': [0], 'a4': [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, None]}
+ESCAPE	ESCAPE_ARG	pp_timer_do_process+0xb4	jalr a5 -> indirect with {'a3': [0], 'a4': [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, None]}
+# LOADONLY rows: 3
+## mti
+DISPATCH	mesh_timer_do_process+0xa0	from mesh_timer_do_process+0x9a
+ESCAPE	ESCAPE_ARG	mesh_timer_do_process+0xa0	jalr a5 -> indirect with {'a3': [None], 'a4': [8]}
+ESCAPE	ESCAPE_ARG	mesh_timer_do_process+0xb4	jalr ra -> mesh_free with {'a3': [None], 'a4': [8]}
+ESCAPE	ESCAPE_ARG	mesh_free+0xe	jr a5 -> indirect (tail) with {'a3': [None], 'a4': [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, None]}
+# LOADONLY rows: 3
+## pbo
+WRITER	pm_beacon_offset_funcs_init+0x10	STORE_FIELD	sw a4,0(a5)  (struct+0)
+WRITER	pm_beacon_offset_funcs_init+0x1a	STORE_FIELD	sw a4,4(a5)  (struct+4)
+WRITER	pm_beacon_offset_funcs_init+0x24	STORE_FIELD	sw a4,8(a5)  (struct+8)
+WRITER	pm_beacon_offset_funcs_init+0x2e	STORE_FIELD	sw a4,12(a5)  (struct+12)
+WRITER	pm_beacon_offset_funcs_init+0x38	STORE_FIELD	sw a4,16(a5)  (struct+16)
+WRITER	pm_beacon_offset_funcs_init+0x42	STORE_FIELD	sw a4,20(a5)  (struct+20)
+WRITER	pm_beacon_offset_funcs_init+0x4c	STORE_FIELD	sw a4,24(a5)  (struct+24)
+WRITER	pm_beacon_offset_funcs_init+0x56	STORE_FIELD	sw a4,28(a5)  (struct+28)
+WRITER	pm_beacon_offset_funcs_init+0x60	STORE_FIELD	sw a4,32(a5)  (struct+32)
+WRITER	pm_beacon_offset_funcs_init+0x6a	STORE_FIELD	sw a4,36(a5)  (struct+36)
+WRITER	pm_beacon_offset_funcs_init+0x74	STORE_FIELD	sw a4,40(a5)  (struct+40)
+WRITER	pm_beacon_offset_funcs_init+0x7e	STORE_FIELD	sw a4,44(a5)  (struct+44)
+WRITER	pm_beacon_offset_funcs_init+0x88	STORE_FIELD	sw a4,48(a5)  (struct+48)
+WRITER	pm_beacon_offset_funcs_init+0x92	STORE_FIELD	sw a4,52(a5)  (struct+52)
+WRITER	pm_beacon_offset_funcs_init+0x9c	STORE_FIELD	sw a4,56(a5)  (struct+56)
+WRITER	pm_beacon_offset_funcs_init+0xa6	STORE_FIELD	sw a4,60(a5)  (struct+60)
+ESCAPE	STORE	pm_beacon_offset_funcs_init+0xb0	sw a4,64(a5)  (struct+64)
+WRITER	pm_beacon_offset_funcs_empty_init+0x10	STORE_FIELD	sw a2,12(a5)  (struct+12)
+WRITER	pm_beacon_offset_funcs_empty_init+0x12	STORE_FIELD	sw a2,16(a5)  (struct+16)
+WRITER	pm_beacon_offset_funcs_empty_init+0x1c	STORE_FIELD	sw a2,20(a5)  (struct+20)
+WRITER	pm_beacon_offset_funcs_empty_init+0x2a	STORE_FIELD	sw a2,24(a5)  (struct+24)
+WRITER	pm_beacon_offset_funcs_empty_init+0x38	STORE_FIELD	sw a4,0(a5)  (struct+0)
+WRITER	pm_beacon_offset_funcs_empty_init+0x3a	STORE_FIELD	sw a4,8(a5)  (struct+8)
+WRITER	pm_beacon_offset_funcs_empty_init+0x3c	STORE_FIELD	sw a2,28(a5)  (struct+28)
+WRITER	pm_beacon_offset_funcs_empty_init+0x3e	STORE_FIELD	sw a4,36(a5)  (struct+36)
+WRITER	pm_beacon_offset_funcs_empty_init+0x44	STORE_FIELD	sw a4,40(a5)  (struct+40)
+WRITER	pm_beacon_offset_funcs_empty_init+0x46	STORE_FIELD	sw a4,48(a5)  (struct+48)
+WRITER	pm_beacon_offset_funcs_empty_init+0x48	STORE_FIELD	sw a4,52(a5)  (struct+52)
+WRITER	pm_beacon_offset_funcs_empty_init+0x5a	STORE_FIELD	sw a2,32(a5)  (struct+32)
+WRITER	pm_beacon_offset_funcs_empty_init+0x5c	STORE_FIELD	sw a4,56(a5)  (struct+56)
+WRITER	pm_beacon_offset_funcs_empty_init+0x72	STORE_FIELD	sw a3,4(a5)  (struct+4)
+WRITER	pm_beacon_offset_funcs_empty_init+0x74	STORE_FIELD	sw a2,44(a5)  (struct+44)
+WRITER	pm_beacon_offset_funcs_empty_init+0x76	STORE_FIELD	sw a4,60(a5)  (struct+60)
+ESCAPE	STORE	pm_beacon_offset_funcs_empty_init+0x78	sw a3,64(a5)  (struct+64)
+WRITER	pm_funcs_init+0x1c	STORE_FIELD	sw a0,0(a5)  (struct+0)
+ESCAPE	ESCAPE_ARG	pm_funcs_deinit+0x1e	jalr a5 -> indirect with {'a0': [0]}
+DISPATCH	pp_timer_resample+0x12	from pp_timer_resample+0x8
+DISPATCH	pm_beacon_monitor_tbtt_allowed+0x5e	from pm_beacon_monitor_tbtt_allowed+0x5a
+DISPATCH	pm_update_next_tbtt+0x84	from pm_update_next_tbtt+0x80
+DISPATCH	pm_update_next_tbtt+0xb2	from pm_update_next_tbtt+0xae
+DISPATCH	pm_on_sample_beacon+0x2c	from pm_on_sample_beacon+0x28
+DISPATCH	pm_on_sample_beacon+0x36	from pm_on_sample_beacon+0x32
+DISPATCH	pm_on_beacon_rx+0xc8	from pm_on_beacon_rx+0xc0
+DISPATCH	pm_on_beacon_rx+0x128	from pm_on_beacon_rx+0x120
+DISPATCH	pm_tbtt_quick_wake_configure+0x16	from pm_tbtt_quick_wake_configure+0x12
+DISPATCH	pm_start+0x42	from pm_start+0x32
+DISPATCH	pm_stop+0x160	from pm_stop+0x15c
+DISPATCH	pm_beacon_add_total_counter+0x1e	from pm_beacon_add_total_counter+0x1a
+DISPATCH	pm_beacon_add_loss_counter+0x1e	from pm_beacon_add_loss_counter+0x1a
+DISPATCH	ic_beacon_offset_configure+0xc	from ic_beacon_offset_configure+0x8
+DISPATCH	ic_beacon_offset_set_rx_beacon_standard+0xc	from ic_beacon_offset_set_rx_beacon_standard+0x8
+# LOADONLY rows: 3
+## txrx
+WRITER	SigSpaceMalloc+0x14	STORE_FIELD	sw a3,948(a5)  (struct+948)
+WRITER	SigSpaceMalloc+0x1c	STORE_FIELD	sw a4,948(a5)  (struct+948)
+WRITER	SigSpaceFree+0xe	STORE_FIELD	sw a5,948(a4)  (struct+948)
+DISPATCH	ppProcessRxPktHdr+0x1c	from ppProcessRxPktHdr+0xc
+WRITER	ppRegisterPromisRxCallback+0x8	STORE_FIELD	sw a0,944(a5)  (struct+944)
+WRITER	ppRegisterRxCallback+0x16	STORE_ANY_OFFSET	sw a0,8(a5)  (struct+unknown)
+ESCAPE	STORE	ppRegisterTxCallback+0x2a	sw a5,956(a4)  (struct+956)
+WRITER	ppRegisterTxCallback+0x36	STORE_ANY_OFFSET	sw a6,12(a4)  (struct+unknown)
+ESCAPE	STORE	ppRegisterTxCallback+0x3e	sw a3,852(a4)  (struct+852)
+ESCAPE	STORE	ppUnregisterTxCallback+0x2c	sw a3,852(a4)  (struct+852)
+ESCAPE	STORE	ppUnregisterTxCallback+0x30	sw a5,956(a4)  (struct+956)
+WRITER	ppUnregisterTxCallback+0x36	STORE_ANY_OFFSET	sw zero,12(a4)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppCheckTxConnTrafficIdle+0x8c	jalr ra -> ppCheckIsConnTraffic with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppCheckTxConnTrafficIdle+0x54	jalr ra -> ppCheckIsConnTraffic with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppCheckTxConnTrafficIdle+0xc0	jalr ra -> ppCheckIsConnTraffic with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppCheckTxConnTrafficIdle+0xfe	jalr ra -> ppCheckIsConnTraffic with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppCheckTxConnTrafficIdle+0x66	jalr ra -> __ctzsi2 with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppCheckTxConnTrafficIdle+0xa6	jalr ra -> ppCheckIsConnTraffic with {'a5': [None]}
+DISPATCH	ppProcTxCallback+0x5e	from ppProcTxCallback+0x58
+ESCAPE	ESCAPE_ARG	ppProcTxCallback+0x5e	jalr a5 -> indirect with {'a4': [None]}
+ESCAPE	ESCAPE_ARG	ppProcTxCallback+0x38	jalr ra -> __ctzsi2 with {'a4': [0, None]}
+WRITER	ppFetchTxQFirstAvail+0x40	STORE_ANY_OFFSET	sw a2,32(a3)  (struct+unknown)
+WRITER	ppFetchTxQFirstAvail+0x4a	STORE_ANY_OFFSET	sw a4,36(a3)  (struct+unknown)
+ESCAPE	ESCAPE_MEM	ppFetchTxQFirstAvail+0x4a	sw a4,36(a3)  (struct+[None])
+WRITER	ppDequeueTxQ+0x20	STORE_ANY_OFFSET	sw a2,32(a3)  (struct+unknown)
+WRITER	ppDequeueTxQ+0x2a	STORE_ANY_OFFSET	sw a4,36(a3)  (struct+unknown)
+ESCAPE	ESCAPE_MEM	ppDequeueTxQ+0x2a	sw a4,36(a3)  (struct+[None])
+WRITER	ppRollBackTxQ+0x24	STORE_ANY_OFFSET	sw a2,36(a4)  (struct+unknown)
+WRITER	ppRollBackTxQ+0x30	STORE_ANY_OFFSET	sw a0,32(a3)  (struct+unknown)
+WRITER	ppPauseTxAMPDU+0x14	STORE_ANY_OFFSET	sb a4,41(a5)  (struct+unknown)
+WRITER	ppResumeTxAMPDU+0x12	STORE_ANY_OFFSET	sh zero,40(a5)  (struct+unknown)
+WRITER	ppCheckTxAMPDUlength+0x7e	STORE_ANY_OFFSET	sb a3,76(a4)  (struct+unknown)
+WRITER	ppRecordBarRRC+0x12	STORE_ANY_OFFSET	sb a1,40(a5)  (struct+unknown)
+WRITER	ppTxqUpdateBitmap+0x12	STORE_ANY_OFFSET	sw a3,56(a5)  (struct+unknown)
+WRITER	ppTxqUpdateBitmap+0x18	STORE_ANY_OFFSET	sh a1,42(a5)  (struct+unknown)
+WRITER	ppTxqUpdateBitmap+0x1c	STORE_ANY_OFFSET	sw a2,60(a5)  (struct+unknown)
+WRITER	ppTxqUpdateBitmap+0x20	STORE_ANY_OFFSET	sb a4,40(a5)  (struct+unknown)
+ESCAPE	STORE	ppEnqueueTxDone+0x48	sb a4,31(a5)  (struct+31)
+ESCAPE	STORE	ppEnqueueTxDone+0x5c	sw a0,840(a5)  (struct+840)
+ESCAPE	STORE	ppDequeueTxDone_Locked+0x10	sw a4,836(a5)  (struct+836)
+ESCAPE	STORE	ppDequeueTxDone_Locked+0x1a	sw a4,840(a5)  (struct+840)
+ESCAPE	ESCAPE_MEM	ppDequeueTxDone_Locked+0x1a	sw a4,840(a5)  (struct+[836])
+ESCAPE	STORE	ppEnqueueRxq+0x16	sw a0,848(a5)  (struct+848)
+ESCAPE	STORE	ppDequeueRxq_Locked+0x10	sw a4,844(a5)  (struct+844)
+ESCAPE	STORE	ppDequeueRxq_Locked+0x1a	sw a4,848(a5)  (struct+848)
+ESCAPE	ESCAPE_MEM	ppDequeueRxq_Locked+0x1a	sw a4,848(a5)  (struct+[844])
+DISPATCH	ppRxPkt+0x106	from ppRxPkt+0xb2
+DISPATCH	ppRxPkt+0x124	from ppRxPkt+0x114
+ESCAPE	ESCAPE_ARG	pp_deattach+0x28	jalr ra -> esf_buf_recycle with {'a5': [None]}
+WRITER	pp_deattach+0x32	STORE_ANY_OFFSET	sw zero,0(a5)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	pp_deattach+0x4c	jr t1 -> esf_buf_setdown with {'a5': [None]}
+WRITER	ppGetTxframe+0x70	STORE_ANY_OFFSET	sw a2,32(a4)  (struct+unknown)
+WRITER	ppGetTxframe+0x7a	STORE_ANY_OFFSET	sw a5,36(a4)  (struct+unknown)
+ESCAPE	ESCAPE_MEM	ppGetTxframe+0x7a	sw a5,36(a4)  (struct+[None])
+ESCAPE	ESCAPE_ARG	ppGetTxframe+0x86	jalr ra -> lmacAdjustTimestamp with {'a4': [None], 'a5': [0, None]}
+ESCAPE	STORE	ppInitTxq+0x10	sw zero,0(a4)  (struct+32)
+ESCAPE	STORE	ppInitTxq+0x14	sw a4,4(a4)  (struct+36)
+ESCAPE	ESCAPE_MEM	ppInitTxq+0x14	sw a4,4(a4)  (struct+[32])
+ESCAPE	STORE	ppInitTxq+0x16	sb zero,16(a4)  (struct+48)
+ESCAPE	STORE	ppInitTxq+0x24	sb a4,48(a5)  (struct+48)
+ESCAPE	STORE	ppInitTxq+0x28	sb a4,96(a5)  (struct+96)
+ESCAPE	STORE	ppInitTxq+0x2c	sb a4,144(a5)  (struct+144)
+ESCAPE	STORE	ppInitTxq+0x32	sb a4,140(a5)  (struct+140)
+ESCAPE	STORE	ppInitTxq+0x40	sb a3,44(a5)  (struct+44)
+ESCAPE	STORE	ppInitTxq+0x44	sb a3,92(a5)  (struct+92)
+ESCAPE	STORE	ppInitTxq+0x48	sw zero,0(a5)  (struct+0)
+ESCAPE	STORE	ppInitTxq+0x4c	sw zero,4(a5)  (struct+4)
+ESCAPE	STORE	ppInitTxq+0x50	sw zero,8(a5)  (struct+8)
+ESCAPE	STORE	ppInitTxq+0x54	sw zero,12(a5)  (struct+12)
+ESCAPE	STORE	ppInitTxq+0x58	sw zero,16(a5)  (struct+16)
+ESCAPE	STORE	ppInitTxq+0x5c	sw zero,20(a5)  (struct+20)
+ESCAPE	STORE	ppInitTxq+0x60	sw a4,24(a5)  (struct+24)
+WRITER	ppInitTxq+0x16	STORE_FIELD	sb zero,16(a4)  (struct+864)
+WRITER	ppInitTxq+0x10	STORE_ANY_OFFSET	sw zero,0(a4)  (struct+unknown)
+WRITER	ppInitTxq+0x14	STORE_ANY_OFFSET	sw a4,4(a4)  (struct+unknown)
+WRITER	ppInitTxq+0x16	STORE_ANY_OFFSET	sb zero,16(a4)  (struct+unknown)
+WRITER	ppEnableQueue+0x16	STORE_ANY_OFFSET	sb a3,44(a6)  (struct+unknown)
+WRITER	ppEnableQueue+0x22	STORE_ANY_OFFSET	sb a2,45(a6)  (struct+unknown)
+WRITER	ppEnableQueue+0x26	STORE_ANY_OFFSET	sb a1,46(a6)  (struct+unknown)
+WRITER	ppEnableQueue+0x2c	STORE_ANY_OFFSET	sb zero,1(a3)  (struct+unknown)
+WRITER	ppEnableQueue+0x3a	STORE_ANY_OFFSET	sw a2,4(a4)  (struct+unknown)
+ESCAPE	STORE	ppEnableQueue+0x40	sw a4,0(a5)  (struct+0)
+ESCAPE	ESCAPE_ARG	ppSearchTxQueue+0x46	jalr ra -> __ctzsi2 with {'a5': [None]}
+WRITER	ppMapWaitTxq+0x4c	STORE_ANY_OFFSET	sw zero,820(a3)  (struct+unknown)
+WRITER	ppMapWaitTxq+0x50	STORE_ANY_OFFSET	sw a4,824(a3)  (struct+unknown)
+ESCAPE	ESCAPE_MEM	ppMapWaitTxq+0x50	sw a4,824(a3)  (struct+[None])
+WRITER	ppMapWaitTxq+0xd4	STORE_ANY_OFFSET	sw s10,36(s6)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppMapWaitTxq+0xdc	jalr ra -> pp_post with {'a3': [None]}
+WRITER	ppMapWaitTxq+0x110	STORE_ANY_OFFSET	sw s10,824(s6)  (struct+unknown)
+WRITER	ppDisableQueue+0x1a	STORE_ANY_OFFSET	sw a5,4(a1)  (struct+unknown)
+ESCAPE	STORE	ppDisableQueue+0x20	sw a5,0(a4)  (struct+0)
+ESCAPE	ESCAPE_ARG	ppDisableQueue+0x26	jr t1 -> ppProcessWaitingQueue with {'a1': [None], 'a4': [0]}
+WRITER	ppSelectNextQueue+0x40	STORE_ANY_OFFSET	sb zero,49(a5)  (struct+unknown)
+WRITER	ppSelectNextQueue+0x88	STORE_ANY_OFFSET	sb a0,24(s0)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppSearchTxframe+0x10a	jalr ra -> __ctzsi2 with {'a5': [None]}
+WRITER	ppSearchTxframe+0x126	STORE_ANY_OFFSET	sb s4,24(s1)  (struct+unknown)
+WRITER	ppSearchTxframe+0xf0	STORE_ANY_OFFSET	sb a4,1(a5)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppSearchTxframe+0xc2	jalr ra -> __ctzsi2 with {'a5': [None]}
+WRITER	ppSearchTxframe+0xde	STORE_ANY_OFFSET	sb s6,24(s1)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppSearchTxframe+0x94	jalr ra -> ppGetTxframe with {'a5': [0]}
+ESCAPE	ESCAPE_ARG	ppCalTxopDur+0x5e	jalr ra -> RC_GetCtsTime with {'a4': [None]}
+WRITER	ppCalTxopDur+0xfe	STORE_ANY_OFFSET	sw a0,32(a3)  (struct+unknown)
+WRITER	ppCalTxopDur+0x104	STORE_ANY_OFFSET	sw a4,36(a3)  (struct+unknown)
+ESCAPE	ESCAPE_MEM	ppCalTxopDur+0x104	sw a4,36(a3)  (struct+[None])
+WRITER	ppTxPkt+0x12e	STORE_ANY_OFFSET	sw a5,36(a3)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppTxPkt+0x14a	jalr ra -> lmacIsIdle with {'a3': [None]}
+WRITER	ppTxPkt+0x1aa	STORE_ANY_OFFSET	sw s0,8(a4)  (struct+unknown)
+WRITER	pp_attach+0x5e	STORE_FIELD	sw a4,952(a5)  (struct+952)
+ESCAPE	ESCAPE_ARG	pp_attach+0x66	jalr ra -> dbg_lmac_init with {'a5': [0]}
+ESCAPE	STORE	pp_attach+0x78	sw zero,820(a5)  (struct+820)
+ESCAPE	STORE	pp_attach+0x84	sw a3,56(a4)  (struct+824)
+ESCAPE	ESCAPE_MEM	pp_attach+0x84	sw a3,56(a4)  (struct+[820])
+ESCAPE	STORE	pp_attach+0x86	sw zero,828(a5)  (struct+828)
+ESCAPE	STORE	pp_attach+0x8e	sw a3,64(a4)  (struct+832)
+ESCAPE	ESCAPE_MEM	pp_attach+0x8e	sw a3,64(a4)  (struct+[828])
+ESCAPE	STORE	pp_attach+0x90	sw zero,836(a5)  (struct+836)
+ESCAPE	STORE	pp_attach+0x98	sw a3,72(a4)  (struct+840)
+ESCAPE	ESCAPE_MEM	pp_attach+0x98	sw a3,72(a4)  (struct+[836])
+ESCAPE	STORE	pp_attach+0x9a	sw zero,844(a5)  (struct+844)
+ESCAPE	STORE	pp_attach+0xa2	sw a5,80(a4)  (struct+848)
+ESCAPE	ESCAPE_MEM	pp_attach+0xa2	sw a5,80(a4)  (struct+[844])
+ESCAPE	ESCAPE_ARG	pp_attach+0xa8	jalr ra -> esf_buf_setup with {'a3': [836], 'a4': [768], 'a5': [844]}
+WRITER	pp_attach+0xe6	STORE_ANY_OFFSET	sw a0,0(s3)  (struct+unknown)
+ESCAPE	STORE	pp_attach+0xf6	sb a4,29(a5)  (struct+29)
+ESCAPE	STORE	pp_attach+0xfe	sw zero,816(a5)  (struct+816)
+ESCAPE	STORE	pp_attach+0x102	sh a4,856(a5)  (struct+856)
+ESCAPE	STORE	pp_attach+0x106	sb zero,30(a5)  (struct+30)
+WRITER	ppCalTxAMPDULength+0x7a	STORE_ANY_OFFSET	sb zero,76(a5)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0x7e	STORE_ANY_OFFSET	sh a4,64(a5)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0x82	STORE_ANY_OFFSET	sw zero,68(a5)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0x8c	STORE_ANY_OFFSET	sb a4,47(a5)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0xf8	STORE_ANY_OFFSET	sb s11,65(a2)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppCalTxAMPDULength+0x104	jalr ra -> ppEmptyDelimiterLength with {'a1': [0], 'a2': [None]}
+WRITER	ppCalTxAMPDULength+0x112	STORE_ANY_OFFSET	sw a0,68(a2)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0x13c	STORE_ANY_OFFSET	sw a2,36(a4)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0x148	STORE_ANY_OFFSET	sw s10,32(a1)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppCalTxAMPDULength+0x182	jalr ra -> ppEmptyDelimiterLength with {'a1': [None], 'a4': [None]}
+WRITER	ppCalTxAMPDULength+0x19c	STORE_ANY_OFFSET	sw a2,68(a4)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppCalTxAMPDULength+0x1aa	jalr ra -> ppAssembleAMPDU with {'a4': [None]}
+WRITER	ppCalTxAMPDULength+0x1c2	STORE_ANY_OFFSET	sw s0,4(a5)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppCalTxAMPDULength+0x1c8	jalr ra -> ppPauseTxAMPDU with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppCalTxAMPDULength+0x250	jalr ra -> lmacAdjustTimestamp with {'a1': [None]}
+WRITER	ppCalTxAMPDULength+0x2a4	STORE_ANY_OFFSET	sb s11,65(a1)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppCalTxAMPDULength+0x2b0	jalr ra -> ppEmptyDelimiterLength with {'a1': [None], 'a4': [0]}
+WRITER	ppCalTxAMPDULength+0x2be	STORE_ANY_OFFSET	sw a0,68(a1)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0x2cc	STORE_ANY_OFFSET	sw a0,32(a1)  (struct+unknown)
+WRITER	ppCalTxAMPDULength+0x2d4	STORE_ANY_OFFSET	sw a4,36(a1)  (struct+unknown)
+ESCAPE	ESCAPE_MEM	ppCalTxAMPDULength+0x2d4	sw a4,36(a1)  (struct+[None])
+ESCAPE	ESCAPE_ARG	ppCalTxAMPDULength+0x202	jalr ra -> ppCalSubFrameLength with {'a1': [None]}
+WRITER	ppProcessTxQ+0x74	STORE_ANY_OFFSET	sw zero,4(a5)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppProcessTxQ+0xbe	jalr ra -> pp_coex_tx_request with {'a4': [0], 'a5': [None]}
+WRITER	ppProcessTxQ+0x10e	STORE_ANY_OFFSET	sw a2,36(a4)  (struct+unknown)
+WRITER	ppProcessTxQ+0x120	STORE_ANY_OFFSET	sw a1,32(a4)  (struct+unknown)
+WRITER	ppProcessTxQ+0x124	STORE_ANY_OFFSET	sw zero,4(a3)  (struct+unknown)
+WRITER	ppResortTxAMPDU+0x18c	STORE_ANY_OFFSET	sw s3,4(a5)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppResortTxAMPDU+0x1c0	jalr ra -> ppFillAMPDUBar with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppResortTxAMPDU+0x3d2	jalr ra -> ppResumeTxAMPDU with {'a5': [None]}
+WRITER	ppResortTxAMPDU+0x39e	STORE_ANY_OFFSET	sw a5,36(a4)  (struct+unknown)
+WRITER	ppResortTxAMPDU+0x3aa	STORE_ANY_OFFSET	sw s3,32(a3)  (struct+unknown)
+WRITER	ppResortTxAMPDU+0x3bc	STORE_ANY_OFFSET	sw zero,4(a5)  (struct+unknown)
+WRITER	ppDirectRecycleAmpdu+0x2c	STORE_ANY_OFFSET	sw zero,4(a5)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppDirectRecycleAmpdu+0x34	jalr ra -> ppResumeTxAMPDU with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppClearTxq+0x32	jalr ra -> ppDirectRecycleAmpdu with {'a5': [None]}
+ESCAPE	ESCAPE_ARG	ppClearTxq+0x3c	jalr ra -> ppDequeueTxQ with {'a5': [0, None]}
+ESCAPE	ESCAPE_ARG	ppClearAlldataTxq_ifx+0x5a	jalr a5 -> indirect with {'a4': [None]}
+WRITER	ppClearAlldataTxq_ifx+0xb2	STORE_ANY_OFFSET	sw a3,820(a4)  (struct+unknown)
+WRITER	ppClearAlldataTxq_ifx+0xba	STORE_ANY_OFFSET	sw a5,824(a4)  (struct+unknown)
+ESCAPE	ESCAPE_MEM	ppClearAlldataTxq_ifx+0xba	sw a5,824(a4)  (struct+[None])
+ESCAPE	ESCAPE_ARG	ppClearAlldataTxq_ifx+0xc6	jalr ra -> esf_buf_recycle with {'a4': [None], 'a5': [0, None]}
+ESCAPE	STORE	pp_stop_sw_txq+0x18	sw a4,820(a5)  (struct+820)
+ESCAPE	ESCAPE_ARG	pp_stop_sw_txq+0x26	jalr ra -> esf_buf_recycle with {'a5': [0]}
+ESCAPE	STORE	pp_stop_sw_txq+0x30	sw a4,824(a5)  (struct+824)
+ESCAPE	ESCAPE_MEM	pp_stop_sw_txq+0x30	sw a4,824(a5)  (struct+[820])
+ESCAPE	ESCAPE_ARG	pp_stop_sw_txq+0x6c	jalr ra -> ppClearTxq with {'a5': [0]}
+ESCAPE	STORE	pp_stop_sw_txq+0x38	sw a4,828(a5)  (struct+828)
+ESCAPE	STORE	pp_stop_sw_txq+0x42	sw a4,832(a5)  (struct+832)
+ESCAPE	ESCAPE_MEM	pp_stop_sw_txq+0x42	sw a4,832(a5)  (struct+[828])
+ESCAPE	ESCAPE_ARG	pp_stop_sw_txq+0x4e	jalr ra -> esf_buf_recycle with {'a4': [828], 'a5': [0]}
+WRITER	ppRecycleAmpdu+0x46	STORE_ANY_OFFSET	sw zero,4(a5)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppRecycleAmpdu+0x4e	jalr ra -> ppResumeTxAMPDU with {'a5': [None]}
+WRITER	ppRegressAmpdu+0x48	STORE_ANY_OFFSET	sw s2,36(a5)  (struct+unknown)
+WRITER	ppRegressAmpdu+0x58	STORE_ANY_OFFSET	sw s1,32(a5)  (struct+unknown)
+WRITER	ppRegressAmpdu+0x64	STORE_ANY_OFFSET	sw zero,4(a4)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppRegressAmpdu+0x6c	jalr ra -> ppResumeTxAMPDU with {'a4': [None]}
+ESCAPE	ESCAPE_ARG	lmacSetTxFrame+0xde	jr t1 -> hal_mac_tx_set_ppdu with {'a1': [0]}
+ESCAPE	ESCAPE_ARG	lmacSetTxFrame+0x15e	jalr ra -> lmacRequestTxopQueue with {'a1': [0]}
+WRITER	lmacDiscardMSDU+0x56	STORE_ANY_OFFSET	sw a2,36(a4)  (struct+unknown)
+WRITER	lmacDiscardMSDU+0x62	STORE_ANY_OFFSET	sw a1,32(a3)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	lmacDiscardMSDU+0x6e	jalr ra -> lmacDebugTxDrop with {'a3': [None]}
+WRITER	lmacProcessTxopQComplete+0xda	STORE_ANY_OFFSET	sw a3,36(a5)  (struct+unknown)
+WRITER	lmacProcessTxopQComplete+0xe6	STORE_ANY_OFFSET	sw s2,32(a4)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	lmacProcessTxopQComplete+0xf8	jalr ra -> lmacReleaseTxopQueue with {'a4': [None]}
+WRITER	lmacEndFrameExchangeSequence+0x180	STORE_ANY_OFFSET	sb a0,77(s2)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	lmacStopTransmit+0xa4	jalr ra -> ppDirectRecycleAmpdu with {'a4': [0], 'a5': [None]}
+ESCAPE	ESCAPE_ARG	lmacStopTransmit+0x11c	jr t1 -> ppDirectRecycleAmpdu with {'a4': [0], 'a5': [None]}
+WRITER	wDev_Rxbuf_Init+0x9e	STORE_FIELD	sw a5,952(a4)  (struct+952)
+ESCAPE	ESCAPE_ARG	wDev_IndicateFrame+0x5e	jalr ra -> esf_buf_alloc with {'a5': [0]}
+ESCAPE	ESCAPE_ARG	wDev_IndicateFrame+0x2de	jalr ra -> memcpy with {'a4': [0]}
+ESCAPE	STORE	wdev_data_init+0xc	sw a5,0(a4)  (struct+0)
+ESCAPE	UNRESOLVED	memcpy+0x0	tagged {'a4': [0]}
+ESCAPE	UNRESOLVED	lmacDebugTxDrop+0x0	tagged {'a3': [None]}
+ESCAPE	ESCAPE_ARG	hal_mac_tx_set_ppdu+0xe	jalr ra -> mac_tx_set_plcp0 with {'a1': [0]}
+ESCAPE	ESCAPE_ARG	hal_mac_tx_set_ppdu+0x38	jalr ra -> mac_tx_set_htsig with {'a1': [0]}
+WRITER	mac_tx_set_htsig+0xa2	STORE_ANY_OFFSET	sb t3,65(a0)  (struct+unknown)
+ESCAPE	ESCAPE_ARG	ppCalSubFrameLength+0x16	jalr ra -> roundup2 with {'a2': [None]}
+ESCAPE	UNRESOLVED	roundup2+0x0	tagged {'a2': [None]}
+ESCAPE	ESCAPE_ARG	esf_buf_setup+0x28	jalr ra -> memset with {'a3': [836], 'a4': [768], 'a5': [844]}
+ESCAPE	UNRESOLVED	memset+0x0	tagged {'a3': [836], 'a4': [768], 'a5': [844]}
+ESCAPE	ESCAPE_ARG	ppProcessWaitingQueue+0x22	jalr ra -> pm_allow_tx with {'a1': [None], 'a4': [0]}
+ESCAPE	ESCAPE_ARG	pp_post+0x36	jalr a5 -> indirect with {'a3': [None]}
+ESCAPE	ESCAPE_ARG	pp_post+0xaa	jalr a5 -> indirect with {'a3': [None]}
+ESCAPE	ESCAPE_ARG	esf_buf_setdown+0x14	jalr ra -> esf_buf_free_static with {'a5': [None]}
+ESCAPE	UNRESOLVED	__ctzsi2+0x0	tagged {'a4': [0, None]}
+# LOADONLY rows: 98
+## act0
+WRITER	ieee80211_send_action_register+0x4c	STORE_ANY_OFFSET	sw a2,0(a5)  (struct+unknown)
+# LOADONLY rows: 1
+## act1
+WRITER	ieee80211_send_action_register+0x58	STORE_FIELD	sw a2,0(a5)  (struct+0)
+DISPATCH	ieee80211_send_action+0x62	from ieee80211_send_action+0x5a
+# LOADONLY rows: 0
+## act2
+WRITER	ieee80211_send_action_register+0x32	STORE_FIELD	sw a2,0(a5)  (struct+0)
+# LOADONLY rows: 1
+## act3
+WRITER	ieee80211_send_action_register+0x4c	STORE_ANY_OFFSET	sw a2,0(a5)  (struct+unknown)
+# LOADONLY rows: 1
+## act4
+WRITER	ieee80211_send_action_register+0x4c	STORE_ANY_OFFSET	sw a2,0(a5)  (struct+unknown)
+# LOADONLY rows: 1
+## act5
+WRITER	ieee80211_recv_action_register+0x4c	STORE_ANY_OFFSET	sw a2,0(a5)  (struct+unknown)
+# LOADONLY rows: 1
+## act6
+WRITER	ieee80211_recv_action_register+0x58	STORE_FIELD	sw a2,0(a5)  (struct+0)
+# LOADONLY rows: 1
+## act7
+WRITER	ieee80211_recv_action_register+0x4c	STORE_ANY_OFFSET	sw a2,0(a5)  (struct+unknown)
+# LOADONLY rows: 1
+## act8
+WRITER	ieee80211_recv_action_register+0x32	STORE_FIELD	sw a2,0(a5)  (struct+0)
+# LOADONLY rows: 1
+## act9
+WRITER	ieee80211_recv_action_register+0x4c	STORE_ANY_OFFSET	sw a2,0(a5)  (struct+unknown)
+# LOADONLY rows: 1
+## act10
+ESCAPE	ESCAPE_ARG	ieee80211_recv_action+0x28	jalr ra -> wifi_log with {'a3': [0]}
+Traceback (most recent call last):
+  File "/home/bethany/code/github/usu-rf-uct-wt/n80-proofs2/evidence/c3-snowball-08/libnet80211/proofs2/regcensus.py", line 43, in <module>
+    k, fn, a = r['kind'], r['function'], int(r['addr'], 16)
+                                         ^^^^^^^^^^^^^^^^^^
+TypeError: int() can't convert non-string with explicit base
+# LOADONLY rows: 0

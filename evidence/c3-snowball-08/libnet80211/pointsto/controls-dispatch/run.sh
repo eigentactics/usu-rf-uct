@@ -11,7 +11,8 @@
 #  registration table (dreg.S, reg.json): r1, stored into an escaped table at its census writer, is ext without the
 #    census and task:task_reg with it; dregbad.S (a non-writer store of r2) voids the table and r1 leaks again;
 #    dregx.S registers an outside handler (X) at a writer site: the dispatcher is applied as an outside call plus r1,
-#    so r1 gets task:task_reg and, through the outside call's argument registers (a5 holds the target), ext.
+#    so r1 gets task:task_reg and, through the outside call's argument registers (a5 holds the target), ext;
+#    reg-tab.json registers g_tab by its exact contents (no writers): t1/t2 task-only; dbad.S's exact-offset X voids it.
 # Needs riscv32-esp-elf binutils on PATH.
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -46,6 +47,11 @@ check 'reg void contexts' "$(ctx 'r1 r2')" 'r1=ext r2=ext'
 out=$(run --alloc reg=372:32 --dispatch reg-x.json "$D/dreg.o" "$D/dregx.o")
 check 'reg outside' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3"="$4}' <<<"$out" | xargs)" 'task_reg+0xa=applied=1 registered, plus outside handlers'
 check 'reg outside contexts' "$(ctx 'r1')" 'r1=ext,task:task_reg'
+out=$(run --dispatch reg-tab.json "$D/d.o")
+check 'reg table' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'd_tab+0x12=applied'
+check 'reg table contexts' "$(ctx 't1 t2')" 't1=task:task_main t2=task:task_main'
+out=$(run --dispatch reg-tab.json "$D/d.o" "$D/dbad.o")
+check 'reg table void' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'd_tab+0x12=void'
 # mutant: a guard model that lets every context through must fail the guard check
 mkdir -p "$D/m"; cp ../ptsto.py ../channels.py "$D/m/"
 sed -i 's/                        if c == gc or c == .ext.: add(j, gc, byid\[i\].name)/                        add(j, c, byid[i].name)/' "$D/m/channels.py"

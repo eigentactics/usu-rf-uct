@@ -603,3 +603,12 @@ The command line and output format are unchanged. Model changes:
   every registered function (`do_call` now adds `CHN.edge` for the known part). Control `dregx.S`: r1
   keeps `task:task_reg` and also gets `ext`, because the outside call receives a5, which holds the
   target.
+- **Named tables in registration entries.** A `"registered"` entry may also name its table global
+  (`"table": SYM`, its own section). Its exact-offset contents (initial relocations and stores) are
+  registered as well. An exact-offset non-function store into it voids the table (constants, i.e. id
+  and flag words, are allowed). At such a site the loaded value's other functions come from the
+  model's untracked-pointer or smear fallback, since the load itself is from the table by review; they
+  are replaced like X. Control: `reg-tab.json` registers g_tab by its initial relocations (t1/t2
+  task-only), and dbad.S's exact-offset X voids it.
+- Table census helper: `proofs2/regcensus.py` (writer, dispatcher and load-only rows from fieldflow
+  JSON).
