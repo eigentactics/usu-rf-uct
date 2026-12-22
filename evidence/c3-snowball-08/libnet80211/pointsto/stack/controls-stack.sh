@@ -17,6 +17,7 @@ for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
 for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/coa$c.o" c_coa.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ind$c.o" c_ind.S || exit 1; done
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
@@ -200,6 +201,13 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'coa base'      "$(cog "$D/coa1.o")" store-through-untracked
     e=$(cog --coa-arity "$D/coa.json" "$D/coa1.o"); [[ -z $e ]] && echo "ok   coa: an adapter allocation is a fresh object" || echo "FAIL coa: escapes [$e]"
     has  'coa-retain'    "$(cog --coa-arity "$D/coa.json" "$D/coa2.o")" osi-slot:_timer_setfn
+    # --ind-arity (c_ind.S): a reviewed callee type passes only its declared argument registers
+    has  'iar base'      "$(cog "$D/ind1.o")" indirect-unresolved
+    e=$(cog --ind-arity ind_ctl.json "$D/ind1.o"); [[ -z $e ]] && echo "ok   iar: a stale a1 at a 1-argument callback does not escape" || echo "FAIL iar: escapes [$e]"
+    has  'iar-site'      "$(cog --ind-arity ind_ctl2.json "$D/ind1.o")" indirect-unresolved
+    has  'iar-a0'        "$(cog --ind-arity ind_ctl2.json "$D/ind2.o")" indirect-unresolved
+    has  'iar-stack base' "$(cog --stack-summaries "$D/ind3.o")" stack-escape
+    e=$(cog --stack-summaries --ind-arity ind_ctl3.json "$D/ind3.o"); [[ -z $e ]] && echo "ok   iar-stack: the caller's frame in a stale a1 does not escape" || echo "FAIL iar-stack: escapes [$e]"
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -251,5 +259,7 @@ mutant evt-vreads-dropped ptsto.py  "s.replace('for (o_, j_) in u.vreads:', 'for
 mutant bcoff-no-write    ptsto.py    "s.replace('for k in range(A_ - 3, A_ + STORES[mn]): setGM(x[1], k, cont)', 'pass')" || fail=1
 mutant coa-off-by-base  ptsto.py    "s.replace(\"out.add(('F', COA_BASE + off))\", \"out.add(('F', off))\")" || fail=1
 mutant cbound-max-ignored ptsto.py  "s.replace('rc_len_ = COPYB[cb_key_] if rc_len_ is None else min(rc_len_, COPYB[cb_key_])', 'pass')" || fail=1
+mutant iar-no-mask       ptsto.py    "s.replace(\"                            if r != jreg(o): setr(r, {X})\\n                    if CHN is not None:\", \"                            pass\\n                    if CHN is not None:\")" || fail=1
+mutant iar-su-no-mask    stackuse.py "s.replace('                        if r != tr: R[r] = E', '                        pass')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

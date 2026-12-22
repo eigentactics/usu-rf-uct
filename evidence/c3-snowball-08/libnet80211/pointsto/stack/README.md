@@ -1000,10 +1000,56 @@ Control (`controls-osiarity.sh`, `c_osireg.S`):
 
 The impact check is in the handover report (see coordinator).
 
+## Step 16: coex scheme callbacks (g_ic's first escape)
+
+After step 15, `g_ic` first escaped at `coex_schm_change_phase+0x126`: an unresolved call through the Wi-Fi
+scheme callback `coex_schm_env+52`, made with `a0 = 0` while stale argument registers held `g_ic`. Next to it,
++0x12c calls the BT scheme callback `coex_schm_env+20`.
+
+**`--ind-arity FILE`** (opt-in; ind-arity/1; C3 file [ind_arity.json](ind_arity.json)). It holds a reviewed
+callee type at one indirect call site: only the first n argument registers are passed. The others are
+caller-saved, so the call clobbers them and the callee does not read them; ptsto sets them to X just before the
+call, and stackuse.py drops them at that site. Each run reports `INDARITY SITE N used|unused`.
+
+- The C3 entry is `coex_schm_change_phase+0x126`, with one argument. ESP-IDF registers this callback as
+  `int (*cb)(int)` (`components/esp_wifi/esp32c3/esp_adapter.c:528`). The only flash store to
+  `coex_schm_env+52` is `coex_schm_register_callback+0x24`, and the ROM bodies that load `coex_schm_env_ptr`
+  store only to +12.
+- Control (`c_ind.S`):
+  - a stale `&g_obj` in a1 at a declared one-argument call does not escape; without the declaration, or with
+    the declaration at another address, it does;
+  - `&g_obj` in a0 escapes either way;
+  - the stack-summary path: a caller's frame address left in a1 does not escape the frame;
+  - mutants `iar-no-mask` (ptsto) and `iar-su-no-mask` (stackuse) are caught.
+
+**Both scheme callbacks are NULL in the default configuration** (`cb_tables.json`: `coex_schm_wifi_cb`
+`coex_schm_env:52`, `coex_schm_bt_cb` `coex_schm_env:20`; `null_in_default_config`, `disabled_writers`
+`coex_schm_register_callback`):
+
+- No code in the pinned archives calls `coex_schm_register_callback`. ESP-IDF calls it only from the Wi-Fi
+  adapter wrapper and from bt.c, both under `#if CONFIG_SW_COEXIST_ENABLE`; otherwise they return 0.
+- `ESP_COEX_SW_COEXIST_ENABLE` needs Wi-Fi together with BT or 802.15.4. `BT_ENABLED` defaults to n and the
+  C3 has no 802.15.4. `ESP_COEX_EXTERNAL_COEXIST_ENABLE` defaults to n.
+- This is the basis of the existing libnet80211 dispositions of `esp_wifi_internal_on_coex_*`
+  (`disabled-by-esp-idf`).
+- The `--ind-arity` entry still holds in configurations where the callbacks are registered.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy --bytecopy-offsets
+--coa-arity coa_arity.json --copy-bounds copy_bounds.json --ind-arity ind_arity.json`, with the fixed
+`osi.json`):
+
+- All five tables apply; `COPYBOUND ... used`; `INDARITY ... used`.
+- vap+312 257, vap+324 255, node+0 255, `g_ic+16` 18, `g_ic+436` 22, eb +4/+64/+76 24/23/20.
+- **`g_ic` does not escape in pass 1.** Pass 1 is a lower bound. In pass 2 of a converged run (same options, still
+  running at the commit), `g_ic` first escapes at `rcUpdateTxDoneAmpdu2+0x104` (libpp): an unresolved call
+  through a function pointer at +116 of the rate-control state, made with `a0 = 16` while stale argument
+  registers hold `g_ic`. That is the next site.
+- vap and node first escape at `esp_wifi_sta_get_ie+0x70` (unchanged; left to the coordinator, step 15).
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 112 checks and 36 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 118 checks and 38 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -1089,6 +1135,7 @@ without and with the option where both matter.
 - A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (steps 12 and 13, `c_evt.S`): see steps 12 and 13.
 - Byte copies at known offsets (step 14, `c_bcopy.S` CASE=5, 6) and the coexistence adapter (step 14, `c_coa.S`): see step 14.
 - Reviewed copy-length bounds (step 15, `c_rcopy.S` CASE=4): see step 15.
+- Reviewed indirect-call arity (step 16, `c_ind.S`): see step 16. The osi_arity.py fix: `controls-osiarity.sh`.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:

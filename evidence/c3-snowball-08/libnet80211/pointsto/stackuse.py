@@ -138,10 +138,11 @@ class Summaries:
     track, every indirect call may reach anything (TOP), as before."""
 
     def __init__(s, funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None,
-                 track=False, seeds=None, subword_scalar=False, event_copy=False):
+                 track=False, seeds=None, subword_scalar=False, event_copy=False, ind_arity=None):
         s.funcs, s.resolve, s.symadd, s.ext, s.log, s.track = funcs, resolve, symadd, ext, log, track
         s.subword_scalar = subword_scalar
         s.event_copy = event_copy   # pt-stack --osi-event-copy: _event_post reads [data, data + size), keeps nothing of it
+        s.ind_arity = ind_arity or {}   # pt-stack --ind-arity: {(function name, address): number of argument registers}
         s.sets = (set(copy), set(zero), set(charw), set(noesc))
         s.SUM = {id(f): [Use() for _ in ARGS] for f in funcs}
         s.USE = {id(f): frozenset() for f in funcs}; s.PASS = {id(f): frozenset() for f in funcs}
@@ -548,6 +549,11 @@ def _analyse(f, ctx):
                 # OS-adapter slot passes its declared arguments (kept unless the slot is in OSI_QUIET)
                 tr = o[-1] if o else 'ra'; tr = (re.search(r'\((\w+)\)', tr) or [None, tr])[1]
                 for i in params(v(tr)): retain(i, 'called-through at ' + site)
+                if (f.name, a) in ctx.ind_arity:
+                    # pt-stack --ind-arity: a reviewed callee type passes only the first n argument registers; the rest
+                    # are caller-saved and not read by the callee
+                    for r in ARGS[ctx.ind_arity[(f.name, a)]:]:
+                        if r != tr: R[r] = E
                 r_ = ctx.ires(f, a)
                 if r_ is None: rets = (E, E)
                 elif r_ != TOP and r_[0] == 'fns':
