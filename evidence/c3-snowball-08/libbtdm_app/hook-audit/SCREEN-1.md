@@ -182,6 +182,8 @@ is made. The arm stays uncovered until a searched or hand case with real results
 
 ## Not done (screens (ii) and (iii))
 
+**Update (bt-screen2, 2026-12-22).** Screens (ii) and (iii) are built and applied: `../screen-2/SCREEN-2.md`.
+
 - **(ii) Caller arguments.** Most libbtdm_app bodies are entered from mask ROM or through
   `r_*_funcs_ro` tables, so `tools/mesh_caller_args.py`'s direct-call census would leave them
   unconstrained (`address_taken`). HCI handlers take any HCI parameter (BT ruling). A
