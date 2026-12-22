@@ -85,7 +85,7 @@ the old run joined with every global the parameter summaries carried.) Classifie
 | types/README: first escapes (`ieee80211_recycle_cache_eb`+0x14 and `ieee80211_empty_txq`+0x42 no longer roots; vap at `wifi_create_softap`+0x4c; `G-ESC g_ic` at `ieee80211_crypto_decap`+0x9e) | same | as cited | identical | **unchanged** |
 | types/README baseline and `--diag-no-cascade` / A-SUB columns | same, other options | as cited | not re-run (diagnostic; same verdict path) | unchanged (not re-measured) |
 | index/README: element precision works; `G-ESC g_ic` at `hostap_input`+0x64; no lemma closes | index config, A-TIDX none, 1 pass | 711/709/647/523/898/897/895 | 684/682/620/500/873/872/870; first escapes identical | **unchanged** (numbers superseded) |
-| ppbases/README: libpp store-through-untracked roots gone; eb still in ESC via TxRxCxt; ebd+4 896 -> 23 | ppbases config (already the fixed tool) | its own raw runs (R3e/R4e/R6n1) give 24/23/20 | 24/23/20, deterministic | **unchanged; README number typo**: ebd+4 is 24, not 23. Its "pt-index config" column (896/895/893, vap 644, g_ic 497) matches neither the pre-fix (898/897/895, 711, 523) nor the post-fix (873/872/870, 684, 500) run: needs a correction by pt-ppbases, conclusion unaffected |
+| ppbases/README: libpp store-through-untracked roots gone; eb still in ESC via TxRxCxt; ebd+4 896 -> 23 | ppbases config (already the fixed tool) | its own raw runs (R3e/R4e/R6n1) give 24/23/20 | 24/23/20, deterministic | **unchanged**; its numbers were wrong (ebd+4 24 not 23; vap/node/g_ic 680/616/496 not 613/612/470; the "pt-index config" column 896/895/893, 644, 497 matched no run) and are corrected in ppbases/README.md with the pre-fix, fixed-tool and ppbases runs named |
 | eb/README: L-EB4, L-TXD16, L-TXD4 statements; no lemma claimed; hand writer lists | `--rom-elf` runs did not converge; nothing cited | - | - | **unchanged** (no run result cited; hand lists read from disassembly) |
 | node/README runs E/F/G (with ROM rev3/rev101: 8,616/8,622 node+0 writers) | `--rom` (node/romview.py) | - | romview turns `lui` into an absolute `@abs` constant and the main loop adds the displacement: not this bug (code read) | **unchanged** |
 | DEBT-pointsto vap/node/eb measurements; pt-arity runs A-D; pt-channels runs A-C and the ROM dispatch-global census (displacements -1836/-1840/-1844) | flash-only (no `--rom-elf`); census by real displacement | - | `addend_diff` confirms those displacements are ppTask's real loads | **unchanged** |
@@ -93,8 +93,11 @@ the old run joined with every global the parameter summaries carried.) Classifie
 | Downstream citations: rom-equiv-debt (L-EB4 open), globals PROOF-update-channel-local D1-D3, strength-out/-ht/-cnx/-ioctl and triage debt rows, libphy/libpp desk A-EXT rows | "no points-to lemma" | debt | debt | **unchanged** |
 | `tools/infeasible_sites.json` entries; ledger strength | none cites a ptsto run (0 of 1,847) | - | - | **unchanged**; no ledger entry would drop |
 
-**Broken: none. Needs re-review: none.** One documentation correction (ppbases/README numbers) for the pt-ppbases
-owner. One note for the g_pm+11 proof's owner: under the fixed tool a points-to census reports an imprecise candidate
+**Future g_pm+11 censuses:** any points-to (ptsto) writer census of `g_pm`+8..+11 must rule out the imprecise
+candidate `wDev_DiscardFrame` 0x40043030 (rev3, stores 0 through its RX-descriptor argument, which the model's
+merged parameter summary joins with `g_pm`). The approved `pm_handle_tbtt_interval` 0x24 proof does not use ptsto.
+
+**Broken: none. Needs re-review: none.** The ppbases/README numbers are corrected (coordinator, 2026-12-22). One note for the g_pm+11 proof's owner: under the fixed tool a points-to census reports an imprecise candidate
 writer of g_pm+8..11 (`wDev_DiscardFrame` 0x40043030, stores 0); the approved proof does not use ptsto.
 
 ## The other census tools (code read plus one control each)

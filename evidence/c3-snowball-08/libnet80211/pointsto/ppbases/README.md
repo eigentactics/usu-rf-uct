@@ -58,19 +58,26 @@ reasons, each fixed here:
 Same configuration, plus `--rom-init --data-zero --count-loops --ctz-range` ("ppbases"). One global pass (every
 count is a lower bound, as in the earlier lanes):
 
-| | pt-index config | ppbases |
-|---|---|---|
-| `ebd` store-through-untracked sites (all archives) | 273 | 18 |
-| of them in libpp bodies | 86 | 7 |
-| `ebd` root escape (reason, site) pairs (diag, `--diag-no-cascade`) | 913 (124 store-through-untracked) | 10 (1 store-through-untracked) |
-| candidate writers ebd+4 / +64 / +76, roots only (diag) | 407 / 407 / 400 | 5 / 3 / 0 |
-| candidate writers ebd+4 (eb+4) | 896 | 23 |
-| candidate writers ebd+64 | 895 | 23 |
-| candidate writers ebd+76 | 893 | 20 |
-| candidate writers vap+312 / node+0 | 644 / 643 | 613 / 612 |
-| g_ic+16 (GFIELD) | 497 | 470 |
-| `CLOOP` back edges clamped | n/a | 26 |
-| first escape of `ebd.eb` | `pp_attach+0xe6` store-through-untracked | `ppEnqueueRxq` (ROM) global-content-escaped |
+| | pt-index config, pre-fix tool (8cc7400c) | pt-index config, fixed tool | ppbases (fixed tool) |
+|---|---|---|---|
+| `ebd` store-through-untracked sites (all archives) | 273 | not re-measured | 18 |
+| of them in libpp bodies | 86 | not re-measured | 7 |
+| `ebd` root escape (reason, site) pairs (diag, `--diag-no-cascade`) | 913 (124 store-through-untracked) | not re-measured | 10 (1 store-through-untracked) |
+| candidate writers ebd+4 / +64 / +76, roots only (diag) | 408 / 408 / 401 | not re-measured | 5 / 3 / 0 |
+| candidate writers ebd+4 (eb+4) | 898 | 873 | 24 |
+| candidate writers ebd+64 | 897 | 872 | 23 |
+| candidate writers ebd+76 | 895 | 870 | 20 |
+| candidate writers vap+312 / node+0 | 711 / 647 | 684 / 620 | 680 / 616 |
+| g_ic+16 (GFIELD) | 523 | 500 | 496 |
+| `CLOOP` back edges clamped | n/a | n/a | 26 |
+| first escape of `ebd.eb` | `pp_attach+0xe6` store-through-untracked | `pp_attach+0xe6` store-through-untracked | `ppEnqueueRxq` (ROM) global-content-escaped |
+
+Sources (corrected by pt-recheck, 2026-12-22; an earlier version of this table gave 896/895/893, 644/643 and 497 for the
+pt-index column, 407/407/400 for its diag row, and 23, 613/612 and 470 for ppbases, which no run reproduces). Pre-fix
+column: `../index/README.md`'s one-pass table, reproduced exactly by `../recheck/` run `index-hist` (and its diag row
+and escape-site counts by this lane's own pre-fix runs). Fixed-tool column: `../recheck/` run `index-new` (the same
+configuration with the load_rom addend fix; `../recheck/counts.md`). ppbases column: `../recheck/` run `ppb-new`
+(deterministic across hash seeds), equal to this lane's own runs. The escape-pair rows were not re-measured.
 
 The 18 remaining sites are all cascades of an escape that happened earlier in the pass: fields loaded from an eb
 already in ESC (ROM `ieee80211_align_eb`, `ieee80211_recycle_cache_eb` and three libpp ROM bodies), a coexistence ROM
