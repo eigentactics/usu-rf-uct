@@ -185,6 +185,20 @@ FN f_ctz                        # POSITIVE: 33 entries (index 0..32): resolved
         jalr a5
         EPI
         .size f_ctz, .-f_ctz
+FN f_ctzlo                      # REVIEW-67 NEGATIVE: tab[__ctzsi2(x)] with the table at g_ctzlo+4 (32 entries); -1 reads g_ctzlo+0
+        PRO
+        mv a0,s1
+        call __ctzsi2
+        slli a5,a0,2
+        lui a4,%hi(g_ctzlo)
+        addi a4,a4,%lo(g_ctzlo)
+        addi a4,a4,4
+        add a5,a5,a4
+        lw a5,0(a5)
+        mv a0,s0
+        jalr a5
+        EPI
+        .size f_ctzlo, .-f_ctzlo
 FN f_ctzn                       # NEGATIVE: the same with 32 entries; index 32 reads the data word after them
         PRO
         mv a0,s1
@@ -224,6 +238,13 @@ g_ctz:  .rept 33
         .section .data.g_ctzn,"aw",@progbits
         .globl g_ctzn
 g_ctzn: .rept 32
+        .word f_k0
+        .endr
+        .word 0x12345
+        .section .data.g_ctzlo,"aw",@progbits
+        .globl g_ctzlo
+g_ctzlo: .word 0x12345
+        .rept 32
         .word f_k0
         .endr
         .word 0x12345

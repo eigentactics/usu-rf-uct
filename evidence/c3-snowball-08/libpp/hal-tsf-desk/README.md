@@ -16,7 +16,7 @@ coverage other than whole. This was a desk pass with no hardware. The entries ar
 | no-c3-caller, new (transitive; coordinator 2026-12-21) | 1 | `tsf_hal_set_counter_value`; its only referrer, `tsf_hal_set_time`, is dead |
 | disabled-by-esp-idf (coordinator ruling 2026-12-21) | 2 | `hal_set_sta_tbtt_interval`, `hal_set_sta_tbtt_ahead_time`; gated on coexistence |
 | Board proposal | 0 | |
-| Held (private) | 0 | Nothing here touches the private leads or the BA/ADDBA/RSN paths |
+| Held (private) | 0 | Nothing here is held |
 
 ## The two coexistence-gated bodies
 

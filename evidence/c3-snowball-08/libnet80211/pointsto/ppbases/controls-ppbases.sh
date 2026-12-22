@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # pt-ppbases controls (c_pp.S, rom_mini.S, rom_mini.ld): --count-loops, --data-zero, --rom-init, --ctz-range and the
 # load_rom addend fix. Each option removes exactly the escape it targets; the negatives keep theirs.
-# MUTANTS=1 also runs two mutants of ptsto.py that must fail (FAIL lines expected, exit status ignored).
+# MUTANTS=1 also runs three mutants of ptsto.py that must fail (FAIL lines expected, exit status ignored).
 # Needs riscv32-esp-elf binutils on PATH.
 set -uo pipefail
 SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
@@ -23,7 +23,7 @@ run() { python3 "$PT" $F "$@" "$D/c_pp.o" 2>"$D/err"; }
 esc() { local why=$1; shift; run "$@" | awk -F'\t' -v w="$why" '$1=="ESCAPE" && $2==w{print $4}' | grep -o "'f_[a-z0-9_]*'" | tr -d "'" | sort -u | xargs; }
 has()  { [[ " $2 " == *" $3 "* ]] && echo "ok   $1: has $3" || { echo "FAIL $1: [$2] lacks $3"; fail=1; }; }
 lacks(){ [[ " $2 " != *" $3 "* ]] && echo "ok   $1: no $3" || { echo "FAIL $1: [$2] has $3"; fail=1; }; }
-T="--gtable g_cl4:8:4:4 --gtable g_cl5:8:4:4 --gtable g_clstart:8:4:4 --gtable g_cldef:8:4:4 --gtable g_clstep:8:4:4 --gtable g_clinner:8:4:4 --gtable g_ctz:0:4:33 --gtable g_ctzn:0:4:32"
+T="--gtable g_cl4:8:4:4 --gtable g_cl5:8:4:4 --gtable g_clstart:8:4:4 --gtable g_cldef:8:4:4 --gtable g_clstep:8:4:4 --gtable g_clinner:8:4:4 --gtable g_ctz:0:4:33 --gtable g_ctzn:0:4:32 --gtable g_ctzlo:4:4:32"
 # --count-loops
 u=$(esc indirect-unresolved --index $T)
 for f in f_cl4 f_cl5 f_clstart f_cldef f_clstep f_clinner; do has cl-off "$u" $f; done
@@ -52,17 +52,23 @@ lacks addend-off "$(gw --gfield p_set:1688:4)" rom_set
 u=$(esc indirect-unresolved --index $T)
 has ctz-off "$u" f_ctz; has ctz-off "$u" f_ctzn
 u=$(esc indirect-unresolved --index $T --ctz-range)
-lacks ctz-on "$u" f_ctz; has ctz-on "$u" f_ctzn
+lacks ctz-on "$u" f_ctz; has ctz-on "$u" f_ctzn; has ctz-on-lo "$u" f_ctzlo
 # option guards
 python3 "$PT" --rom-init "$D/c_pp.o" >/dev/null 2>&1 && { echo "FAIL guard: --rom-init without --rom-elf accepted"; fail=1; } || echo "ok   guard: --rom-init needs --rom-elf/--zero-init"
 python3 "$PT" --count-loops "$D/c_pp.o" >/dev/null 2>&1 && { echo "FAIL guard: --count-loops without --index accepted"; fail=1; } || echo "ok   guard: --count-loops needs --index"
 if [ "${MUTANTS:-0}" = 1 ] && [ -z "${INNER:-}" ]; then
   set +o pipefail
   echo "== mutant 1: the old load_rom addend (k - imm); expect FAIL addend lines"
-  sed "s/'%s%+#x' % (nm, k) if k else nm))/'%s%+#x' % (nm, k - int(mm[1])) if k - int(mm[1]) else nm))/" ../ptsto.py > "$D/m1.py"
+  # only the load/store line (pt-recheck: the addi line below it has the same text and was always NAME+k)
+  sed "/if mn in STORES else 'R_RISCV_LO12_I', '%s%+#x' % (nm, k) if k else nm))/s/'%s%+#x' % (nm, k) if k else nm))/'%s%+#x' % (nm, k - int(mm[1])) if k - int(mm[1]) else nm))/" ../ptsto.py > "$D/m1.py"
+  [ "$(diff ../ptsto.py "$D/m1.py" | grep -c '^>')" = 1 ] || echo "MUTANT 1 CHANGES OTHER LINES"
   cp ../channels.py "$D/"; PT="$D/m1.py" INNER=1 bash "$SELF" | grep -E '^FAIL' || echo "MUTANT 1 NOT CAUGHT"
   echo "== mutant 2: count_loop accepts every loop; expect FAIL cl-on lines"
   sed "s/        ok = ok and incs == 1/        ok = True/" ../ptsto.py > "$D/m2.py"
   PT="$D/m2.py" INNER=1 bash "$SELF" | grep -E '^FAIL' || echo "MUTANT 2 NOT CAUGHT"
+  echo "== mutant 3 (review 67): __ctzsi2 never returns -1; expect FAIL ctz-on-lo"
+  sed "s/R\['a0'\] = frozenset({mkR(0, 31, 1), ('R', M32 - 1, M32 - 1, 1)})/R['a0'] = frozenset({mkR(0, 31, 1)})/" ../ptsto.py > "$D/m3.py"
+  grep -q "frozenset({mkR(0, 31, 1)})" "$D/m3.py" || echo "MUTANT 3 NOT APPLIED"
+  PT="$D/m3.py" INNER=1 bash "$SELF" | grep -E '^FAIL' || echo "MUTANT 3 NOT CAUGHT"
 fi
 exit $fail

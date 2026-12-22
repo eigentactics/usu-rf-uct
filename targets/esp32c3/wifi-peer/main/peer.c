@@ -129,6 +129,10 @@ static void mesh_up(void)
     cfg.router.ssid_len = sizeof C3_PEER_ROUTER_SSID - 1;
     memcpy(cfg.router.ssid, C3_PEER_ROUTER_SSID, cfg.router.ssid_len);
     memcpy(cfg.router.password, C3_PEER_ROUTER_PSK, sizeof C3_PEER_ROUTER_PSK - 1);
+#ifdef C3_PEER_MESH_ROUTER_BSSID
+    static const uint8_t router_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x01};  /* scenario m4: as the board's config */
+    memcpy(cfg.router.bssid, router_bssid, 6);
+#endif
     ESP_ERROR_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK));
     cfg.mesh_ap.max_connection = 1;
     cfg.mesh_ap.nonmesh_max_connection = 0;

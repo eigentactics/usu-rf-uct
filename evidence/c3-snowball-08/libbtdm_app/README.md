@@ -28,7 +28,7 @@ entry, with its verdict) and `dispositions.json` (the proposals, in the snowball
 | **disabled-by-esp-idf** (proposed) | 73 | |
 | ROM-bound, no C caller even under override, ROM copy reachable | 1 | `rom-equiv-debt` |
 
-## Domain used (needs a ruling)
+## Domain used (ruled 2026-12-21)
 
 The project domain is ESP-IDF's default sdkconfig, where `CONFIG_BT_ENABLED` is n and no
 libbtdm_app body links at all. Earlier BT work did not use that: the reach rounds (c3-reach-03/09/10)
@@ -43,6 +43,13 @@ explicit:
 
 Any HCI packet an application sends through `esp_vhci_host_send_packet` (declared in the C3
 `esp_bt.h`) is in domain, as are peer actions over the air.
+
+The coordinator adopted this domain on 2026-12-21 (COORDINATOR-NOTES, "rulings: BT controller domain
+(bt-desk-1)"), with the no-c3-caller grounds used below (functions headers tell apps not to call,
+undeclared exports, and ROM-bound bodies with no flash referrer and an unreachable ROM copy). The
+second pass accepted `llm_rpa_renew_to_handler` as open-static (a later ROM-equivalence ruling, R5,
+made it no-c3-caller) and applied the same held list to
+`libbtdm_app_flash.a`. The `(proposed)` labels below predate those rulings.
 
 ## Method
 
@@ -188,7 +195,8 @@ Proposed rounds, in yield order (board agent only):
    control and the ESP vendor commands that bt.c enables. No peer needed.
 2. **DTM round** over the same image: LE transmitter/receiver/enhanced test and test end, at the
    0 dBm BLE cap, channels per the radio rules.
-3. **Extended and periodic advertising** through HCI (advertiser side only).
+3. **Extended and periodic advertising** through HCI (advertiser side only). Not run for now
+   (coordinator 2026-12-21).
 4. **Connection rounds with the C3 peer:** both roles, connection-parameter update, PHY update,
    channel-map update, data length, feature and version exchange, pairing and LE ping, disconnect.
 5. **Lifecycle round:** init/enable/disable/deinit/re-init cycles, TX power set/get, modem sleep.

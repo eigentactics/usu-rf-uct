@@ -13,7 +13,7 @@ hooks) or a stub's own code changes the location. Each such window is classed:
   cited, and the case stays.
 - **(b)** no such writer is shown. The case is labelled beyond-domain, and branch coverage is
   lowered honestly.
-- **held**: the window is in an embargo-adjacent or private-lead body.
+- **held**: held (private); see coordinator.
 
 The audit started from `../strength-out/MGMT-OUTPUT-AUDIT.md`.
 
@@ -83,7 +83,7 @@ class with its citation. The list is complete, so it includes windows where cove
 | `ieee80211_encap_esfbuf` | `ieee80211_align_eb` | a | 0x10c→0x1a0, 0x92→0x1a0 |
 | `ieee80211_encap_esfbuf` | `ieee80211_crypto_encap` | a | 0x15a→0x18a |
 | `ieee80211_mgmt_output` | `osi_timer_arm_cb` | b | 0x11e→0x248, 0x1d2→0x240, 0x1d6→0x1de, 0x208→0x1e8 |
-| `ieee80211_parse_beacon` | `poke_cb` | held | 0x15a→0x572, 0x418→0x174, 0x56→0x214, 0xcc→0x5f0 |
+| one body (names not tracked) | — | held | 4 windows |
 | `ieee80211_parse_wapi` | `wapi_parse_cb` | b | 0x30→0x4a |
 | `ieee80211_public_action_send_mesh_awake` | `ieee80211_getmgtframe` | a | 0x6c→0x80 |
 | `ieee80211_send_action_vendor_spec` | `ieee80211_construct_action_vendor_spec` | a | 0x8→0x14 |
@@ -155,7 +155,7 @@ check:
 
 ### Held
 
-`ieee80211_parse_beacon` (`poke_cb`, 4 windows): held (private); see coordinator.
+One body (4 windows; `hits.json` gives the count only): held (private); see coordinator.
 
 ## Ledger effect (lowering exceptions needed)
 

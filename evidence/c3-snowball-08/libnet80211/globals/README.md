@@ -11,10 +11,9 @@ independent review.
 
 | Item | Site(s) | Global state | Outcome |
 |---|---|---|---|
-| 1 | wifi_hw_start 0x1e, 0x54; wifi_hw_stop 0x1a, 0x50; wifi_rf_phy_enable 0x1c; wifi_rf_phy_disable 0x18 | g_ic+581 / +582 state masks | Writer census run ([CENSUS-g_ic.md](CENSUS-g_ic.md): direct writer set found, residual escapes listed, not yet triaged). hw_start 0x1e and hw_stop 0x1a are **held; see coordinator**. 0x54, 0x50, 0x1c and 0x18 stay **open debt**: there is a protocol lemma for ids 1..3 without mesh, but id 0 connected power-save ordering and the mesh-gated ids are not closed. |
+| 1 | wifi_hw_start 0x54; wifi_hw_stop 0x50; wifi_rf_phy_enable 0x1c; wifi_rf_phy_disable 0x18 | g_ic+581 / +582 state masks | Writer census run ([CENSUS-g_ic.md](CENSUS-g_ic.md): direct writer set found, residual escapes listed, not yet triaged). These four sites stay **open debt**: there is a protocol lemma for ids 1..3 without mesh, but id 0 connected power-save ordering and the mesh-gated ids are not closed. |
 | 2 | ieee80211_update_channel 0xf4 | g_ic+0x1e4, plus s_wifi_nvs channel/country/band fields | **Conditional proof for review** ([PROOF-update-channel-local.md](PROOF-update-channel-local.md)). Every local input is in 1..14. It still depends on points-to lemmas for `vif+322`, `ni+171` and `ni+684` (the 12-21 points-to lanes report no sound heap lemma yet), and on triage of the g_ic residuals against +484 ([census-nvs.txt](census-nvs.txt), [census-gic.txt](census-gic.txt)). |
-| 3 | wifi_connect_process 0x124 | s_wifi_nvs+4..+7 (stored SSID length) | **Census positive control passes** (below). The site is **held (private); see coordinator**. |
-| 4 | ieee80211_ampdu_start_age_timer 0x18 | g_ic+584 | Writer census run ([CENSUS-g_ic.md](CENSUS-g_ic.md)): ieee80211_ht_attach 0x12e, ieee80211_ht_deattach 0x5c, init memset; residuals shared with item 1. The deinit/reconfiguration analysis is **held; see coordinator**. |
+| — | 4 sites (names not tracked) | — | held (private); see coordinator |
 
 ## The tool: globflow.py
 
@@ -68,7 +67,7 @@ This is the 12-19 correction case.
 **Anchor negative.** With `--no-anchors` (symbol-name resolution only), the same target finds 0
 writers. The s_wifi_nvs+4 store below is also lost.
 
-**The missed store (item 3's failed control).** `s_wifi_nvs:4-7` finds
+**The missed store (a failed census control).** `s_wifi_nvs:4-7` finds
 `wifi_station_set_config_local_2.constprop.0` +0x40 `sw a0,4(s0)`.
 - Here `s0` is the return value of `wifi_nvs_get`, which loads `g_wifi_nvs` through
   ieee80211_nvs.o `.LANCHOR5`.
@@ -117,3 +116,12 @@ python3 -B $G/report.py gic.json > census-gic.txt
 python3 -B $G/globflow.py --lst lst --archives $IDF_PATH/components/esp_wifi/lib/esp32c3/libnet80211.a \
   [--no-anchors | --no-interproc] --target g_mesh_is_started:0-0 --target s_wifi_nvs:4-7
 ```
+
+## 2026-12-22: globflow.py fixed; the committed censuses re-run (pp-refresh)
+
+globflow.py did not terminate on libpp, and its escape rows depended on the worklist (hash) order:
+an untracked value was dropped when joined with a tracked one, so some `ESC_MEM` rows appeared only
+in some orders. Target addresses handed out through the caller's frame were not seen at all. The
+fixes, an order-independence check (`order_sweep.py`), and the rows each committed census lacked
+(`missed_rows.py`) are in [rerun-20261222/README.md](rerun-20261222/README.md). Cite that re-run
+instead of census-gic.txt and census-nvs.txt; their missed rows are listed there.

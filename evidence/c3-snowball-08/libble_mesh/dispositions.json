@@ -7716,7 +7716,7 @@
   "disabled-by-esp-idf": "the archive is linked only under a non-default Kconfig option, so the body is absent from every default-configuration image"
  },
  "domain": "BT desk domain (coordinator 2026-12-21): default sdkconfig plus CONFIG_BT_ENABLED=y",
- "ruling": "",
+ "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: bt-desk-1 second pass'): archive-level disabled-by-esp-idf is sufficient for libble_mesh.a and its log_compressed variant (linked only with CONFIG_BLE_MESH, default n); existing whole entries keep an opt-in note, as with FTM",
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
  "whole_kept": {
   "libble_mesh.a": 18

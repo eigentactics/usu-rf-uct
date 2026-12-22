@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "a70e7fc0eba1f70e3e88adf82dd25a95e2a148fe526bf663b9ec9cd2c16d0757",
+  "retail": "24b6acd30d8b01a5365bd8c9255345f32cc3239119864a3194f443b267844769",
+  "peer": "6dfdfe14b53fdcb23f3de66b046fa077fbdce1ff18938f0d1879b64c1cb87c7e"
+ },
+ "elf_sha256": "6fb894f0546f321cca436a02b83743d7f3e5673397adf6d9b28dd48afa9ae2e5",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=m4 (n80-triage Q3 M4: the measured child streams non-blocking packets while the peer's fixed root resets, router BSSID in both mesh configs); peer: targets/esp32c3/wifi-peer C3_PEER_MESH, C3_PEER_MESH_ROOT, C3_PEER_MESH_ROUTER_BSSID (retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

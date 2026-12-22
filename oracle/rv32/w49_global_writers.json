@@ -1,0 +1,2474 @@
+{
+"loads": {
+"KISS_Deal_with": [
+[
+"pAkDiret",
+0,
+4
+],
+[
+"pAkTrans",
+0,
+4
+]
+],
+"KISS_Deal_with_ht20": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"pAPListHead",
+0,
+4
+]
+],
+"KISS_Find_channel_direct": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+1,
+1
+],
+[
+"SnifGlob",
+2,
+1
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"SnifGlob",
+25,
+1
+],
+[
+"pAKGuideGlob",
+0,
+4
+],
+[
+"pAPListHead",
+0,
+4
+],
+[
+"pAkDiret",
+0,
+4
+]
+],
+"KISS_Find_channel_end": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"SnifGlob",
+25,
+1
+],
+[
+"pAKGuideGlob",
+0,
+4
+],
+[
+"pAPListHead",
+0,
+4
+],
+[
+"pAkTrans",
+0,
+4
+]
+],
+"KISS_Find_channel_trans": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+1,
+1
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"SnifGlob",
+25,
+1
+],
+[
+"SnifGlob",
+26,
+1
+],
+[
+"pAKGuideGlob",
+0,
+4
+],
+[
+"pAPListHead",
+0,
+4
+]
+],
+"KISS_Free_Glob_Diret": [
+[
+"pAkDiret",
+0,
+4
+]
+],
+"KISS_Free_Glob_Trans": [
+[
+"pAkTrans",
+0,
+4
+]
+],
+"KISS_Free_guide_glob": [
+[
+"pAKGuideGlob",
+0,
+4
+]
+],
+"KISS_Get_sequ_data": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+]
+],
+"KISS_Init_Glob_Diret": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"pAkDiret",
+0,
+4
+]
+],
+"KISS_Init_Glob_Trans": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"pAkTrans",
+0,
+4
+]
+],
+"KISS_Init_guide_glob": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"pAKGuideGlob",
+0,
+4
+]
+],
+"TOUCH_Deal_with": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_encrypt_enable",
+0,
+1
+],
+[
+"g_pwd_max_len",
+0,
+2
+],
+[
+"g_wifi_nvs",
+0,
+4
+],
+[
+"pAPListHead",
+0,
+4
+],
+[
+"pTouchGlob",
+0,
+4
+]
+],
+"TOUCH_Find_sync_ht20": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+1,
+1
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"SnifGlob",
+26,
+1
+],
+[
+"g_ET_TimeOut",
+0,
+4
+],
+[
+"g_sync_len_min",
+0,
+2
+],
+[
+"g_sync_min",
+0,
+2
+],
+[
+"pAPListHead",
+0,
+4
+],
+[
+"pCHListTral",
+0,
+4
+],
+[
+"pETGuideGlob",
+0,
+4
+],
+[
+"pTouchGlob",
+0,
+4
+]
+],
+"TOUCH_Find_sync_ht20_end.constprop.0": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_ET_TimeOut",
+0,
+4
+],
+[
+"pAPListHead",
+0,
+4
+],
+[
+"pCHListHead",
+0,
+4
+],
+[
+"pTouchGlob",
+0,
+4
+]
+],
+"TOUCH_Find_sync_ht40": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+1,
+1
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_ET_TimeOut",
+0,
+4
+],
+[
+"g_sync_len_min",
+0,
+2
+],
+[
+"g_sync_min",
+0,
+2
+],
+[
+"pETGuideGlob",
+0,
+4
+],
+[
+"pTouchGlob",
+0,
+4
+]
+],
+"TOUCH_Free_glob": [
+[
+"pTouchGlob",
+0,
+4
+]
+],
+"TOUCH_Free_guide_glob": [
+[
+"pCHListHead",
+0,
+4
+],
+[
+"pCHListTral",
+0,
+4
+],
+[
+"pETGuideGlob",
+0,
+4
+]
+],
+"TOUCH_Init_glob": [
+[
+"pTouchGlob",
+0,
+4
+]
+],
+"TOUCH_Init_guide_glob": [
+[
+"pCHListHead",
+0,
+4
+],
+[
+"pETGuideGlob",
+0,
+4
+]
+],
+"TOUCH_v2_free_glob": [
+[
+"g_config_data",
+0,
+4
+],
+[
+"psni_info",
+0,
+4
+]
+],
+"TOUCH_v2_init_glob": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"psni_info",
+0,
+4
+]
+],
+"esp_smartconfig_get_rvd_data": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"g_SC_Select",
+0,
+4
+],
+[
+"g_config_data",
+0,
+4
+]
+],
+"esp_smartconfig_get_type": [
+[
+"g_SC_Select",
+0,
+4
+]
+],
+"esp_smartconfig_start_local": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"g_SC_Select",
+0,
+4
+]
+],
+"esp_smartconfig_stop_local": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+16,
+1
+],
+[
+"SnifGlob",
+16,
+2
+],
+[
+"SnifGlob",
+20,
+4
+]
+],
+"get_delay_restart_flag": [
+[
+"libsmartconfig.a:sc_esptouch.o:.bss.restart_flag",
+0,
+1
+]
+],
+"ht40_scanning_sync_frame": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+1,
+1
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"ht40_rssi_high",
+0,
+2
+],
+[
+"ht40_rssi_low",
+0,
+2
+],
+[
+"ht40_state",
+0,
+1
+],
+[
+"psni_info",
+0,
+4
+],
+[
+"sc_fixed_offset",
+0,
+1
+],
+[
+"sc_fixed_offset",
+6,
+1
+],
+[
+"sc_sync_frame",
+0,
+2
+]
+],
+"sc_PackCallback": [
+[
+"SnifGlob",
+16,
+1
+],
+[
+"SnifGlob",
+20,
+4
+],
+[
+"SnifGlob",
+25,
+1
+],
+[
+"g_SC_Select",
+0,
+4
+]
+],
+"sc_add_bss": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+8,
+4
+],
+[
+"SnifGlob",
+12,
+4
+],
+[
+"g_SC_Select",
+0,
+4
+],
+[
+"pAPListTral",
+0,
+4
+]
+],
+"sc_channel_timer_cb_local": [
+[
+"SnifGlob",
+1,
+1
+],
+[
+"g_SC_Select",
+0,
+4
+],
+[
+"g_channel_timer_init",
+0,
+1
+],
+[
+"pAKGuideGlob",
+0,
+4
+],
+[
+"pETGuideGlob",
+0,
+4
+],
+[
+"psni_info",
+0,
+4
+]
+],
+"sc_ciper_type_transfer": [
+[
+"SC_TAG",
+0,
+4
+]
+],
+"sc_cmp_bssid_crc": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"g_change_ap",
+0,
+1
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"lock_type",
+4,
+4
+],
+[
+"pAPListHead",
+0,
+4
+]
+],
+"sc_dec_to_bin": [
+[
+"SC_TAG",
+0,
+4
+]
+],
+"sc_decode_data.part.0": [
+[
+"g_config_data",
+0,
+4
+]
+],
+"sc_free_sniffer_glob": [
+[
+"pAPListHead",
+0,
+4
+],
+[
+"pAPListTral",
+0,
+4
+]
+],
+"sc_get_apinfo": [
+[
+"pAPListHead",
+0,
+4
+]
+],
+"sc_get_apinfo_by_ssid": [
+[
+"pAPListHead",
+0,
+4
+]
+],
+"sc_get_data_score": [
+[
+"g_config_data",
+0,
+4
+]
+],
+"sc_get_encode_len": [
+[
+"g_config_data",
+0,
+4
+]
+],
+"sc_get_ssid_passwd": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_change_ap",
+0,
+1
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.mask_data",
+0,
+1
+],
+[
+"pAPListHead",
+0,
+4
+],
+[
+"wpa_crypto_funcs",
+20,
+4
+]
+],
+"sc_get_status": [
+[
+"SnifGlob",
+17,
+1
+],
+[
+"SnifGlob",
+18,
+1
+]
+],
+"sc_ht40_get_qos_auth_group_info": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"ht40_state",
+0,
+1
+]
+],
+"sc_ieee80211_data_extract": [
+[
+"SC_TAG",
+0,
+4
+]
+],
+"sc_init_sniffer_glob": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"pAPListHead",
+0,
+4
+]
+],
+"sc_is_sync_frame": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"sc_sync_frame",
+0,
+2
+],
+[
+"sc_sync_frame",
+2,
+2
+],
+[
+"sc_sync_frame",
+4,
+2
+],
+[
+"sc_sync_frame",
+6,
+2
+],
+[
+"sc_sync_frame",
+8,
+2
+],
+[
+"sc_sync_frame",
+10,
+2
+],
+[
+"sc_sync_frame",
+12,
+2
+],
+[
+"sc_sync_frame",
+14,
+2
+],
+[
+"sc_sync_frame",
+16,
+2
+],
+[
+"sc_sync_frame",
+18,
+2
+],
+[
+"sc_sync_frame",
+20,
+2
+],
+[
+"sc_sync_frame",
+22,
+2
+],
+[
+"sc_sync_frame",
+24,
+2
+],
+[
+"sc_sync_frame",
+26,
+2
+],
+[
+"sc_sync_frame",
+28,
+2
+],
+[
+"sc_sync_frame",
+30,
+2
+],
+[
+"sc_sync_frame",
+32,
+2
+]
+],
+"sc_listen_next_channel": [
+[
+"CHANGE_CH_FREQ",
+0,
+1
+],
+[
+"SnifGlob",
+0,
+1
+],
+[
+"SnifGlob",
+8,
+4
+],
+[
+"SnifGlob",
+12,
+4
+],
+[
+"g_SC_Select",
+0,
+4
+],
+[
+"g_channel_timer_init",
+0,
+1
+],
+[
+"psni_info",
+0,
+4
+]
+],
+"sc_os_get_time_ms": [
+[
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.fixed_delta.2",
+0,
+4
+]
+],
+"sc_pack_handle": [
+[
+"SnifGlob",
+16,
+1
+]
+],
+"sc_recv_callback_broadcast": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"g_touch_timeout",
+0,
+1
+],
+[
+"psni_info",
+0,
+4
+]
+],
+"sc_recv_callback_ht40_ctrl": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"g_touch_timeout",
+0,
+1
+],
+[
+"ht40_filter",
+0,
+1
+],
+[
+"ht40_qos",
+0,
+1
+],
+[
+"ht40_rssi_high",
+0,
+2
+],
+[
+"ht40_rssi_low",
+0,
+2
+],
+[
+"ht40_state",
+0,
+1
+],
+[
+"ht40_timestamp",
+0,
+4
+],
+[
+"lock_type",
+0,
+4
+],
+[
+"lock_type",
+4,
+4
+]
+],
+"sc_recv_completed": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+],
+[
+"g_config_data",
+0,
+4
+],
+[
+"g_wifi_nvs",
+0,
+4
+],
+[
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.mask_ssid.1",
+0,
+1
+]
+],
+"sc_restart_switch_channel": [
+[
+"g_config_data",
+0,
+4
+],
+[
+"psni_info",
+0,
+4
+]
+],
+"sc_set_key": [
+[
+"SC_TAG",
+0,
+4
+]
+],
+"sc_set_mask_status": [
+[
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.mask_data",
+0,
+1
+]
+],
+"sc_set_state": [
+[
+"g_config_data",
+0,
+4
+]
+],
+"sc_smartconfig_restart_local": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+24,
+1
+]
+],
+"sc_sniffer_cb": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.lock_start.0",
+0,
+4
+],
+[
+"psni_info",
+0,
+4
+]
+],
+"sc_start_frame": [
+[
+"g_config_data",
+0,
+4
+]
+],
+"sc_system_init_done": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+16,
+1
+]
+],
+"sc_try_to_replace_same_pos": [
+[
+"g_config_data",
+0,
+4
+]
+],
+"sc_try_to_sync_pos": [
+[
+"g_config_data",
+0,
+4
+]
+],
+"sc_wifi_scan_done": [
+[
+"SC_TAG",
+0,
+4
+],
+[
+"SnifGlob",
+1,
+1
+],
+[
+"SnifGlob",
+8,
+4
+],
+[
+"SnifGlob",
+16,
+1
+],
+[
+"g_SC_Select",
+0,
+4
+],
+[
+"libsmartconfig.a:sc_sniffer.o:.data.sScanTime",
+0,
+1
+],
+[
+"libsmartconfig.a:sc_sniffer.o:.data.sScanTimeMax",
+0,
+1
+],
+[
+"pAPListHead",
+0,
+4
+]
+],
+"smartconfig_get_status": [
+[
+"SnifGlob",
+17,
+1
+],
+[
+"SnifGlob",
+18,
+1
+],
+[
+"SnifGlob",
+20,
+4
+],
+[
+"SnifGlob",
+25,
+1
+],
+[
+"pAKGuideGlob",
+0,
+4
+],
+[
+"pAkDiret",
+0,
+4
+],
+[
+"pAkTrans",
+0,
+4
+],
+[
+"pTouchGlob",
+0,
+4
+]
+]
+},
+"objects": {
+"CHANGE_CH_FREQ": {
+"escapes": [],
+"fields": {
+"0:1": {
+"initial": 150,
+"values": [
+50,
+100,
+150
+],
+"writers": [
+"esp_smartconfig_fast_mode_local"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "CHANGE_CH_FREQ",
+"section": ".data.CHANGE_CH_FREQ",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_fast_mode_local"
+]
+]
+},
+"SC_TAG": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "initialized_data"
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "SC_TAG",
+"section": ".data.SC_TAG",
+"size": 4,
+"writers": []
+},
+"SnifGlob": {
+"escapes": [
+"passed to KISS_Deal_with by sc_PackCallback",
+"passed to TOUCH_Deal_with by sc_PackCallback",
+"passed to __lshrdi3 by sc_listen_next_channel",
+"passed to sc_pack_handle by sc_PackCallback",
+"stored as a value by sc_recv_callback_broadcast"
+],
+"fields": {
+"0:1": {
+"unconstrained": "escape"
+},
+"12:4": {
+"unconstrained": "escape"
+},
+"16:1": {
+"unconstrained": "escape"
+},
+"16:2": {
+"unconstrained": "escape"
+},
+"17:1": {
+"unconstrained": "escape"
+},
+"18:1": {
+"unconstrained": "escape"
+},
+"1:1": {
+"unconstrained": "escape"
+},
+"20:4": {
+"unconstrained": "escape"
+},
+"24:1": {
+"unconstrained": "escape"
+},
+"25:1": {
+"unconstrained": "escape"
+},
+"26:1": {
+"unconstrained": "escape"
+},
+"2:1": {
+"unconstrained": "escape"
+},
+"8:4": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "SnifGlob",
+"section": ".bss.SnifGlob",
+"size": 32,
+"writers": [
+[
+"libsmartconfig.a",
+"KISS_Find_channel_direct"
+],
+[
+"libsmartconfig.a",
+"KISS_Find_channel_end"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht20"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht20_end.constprop.0"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht40"
+],
+[
+"libsmartconfig.a",
+"esp_smartconfig_start_local"
+],
+[
+"libsmartconfig.a",
+"esp_smartconfig_stop_local"
+],
+[
+"libsmartconfig.a",
+"sc_add_bss"
+],
+[
+"libsmartconfig.a",
+"sc_listen_next_channel"
+],
+[
+"libsmartconfig.a",
+"sc_recv_callback_broadcast"
+],
+[
+"libsmartconfig.a",
+"sc_recv_callback_ht40_ctrl"
+],
+[
+"libsmartconfig.a",
+"sc_wifi_scan_done"
+]
+]
+},
+"g_ET_TimeOut": {
+"escapes": [],
+"fields": {
+"0:4": {
+"initial": 46,
+"unconstrained": "non_constant",
+"writers": [
+"esp_esptouch_set_timeout_local"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch.o",
+"name": "g_ET_TimeOut",
+"section": ".data.g_ET_TimeOut",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_esptouch_set_timeout_local"
+]
+]
+},
+"g_SC_Select": {
+"escapes": [],
+"fields": {
+"0:4": {
+"initial": 2,
+"unconstrained": "non_constant",
+"writers": [
+"esp_smartconfig_set_type_local"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "g_SC_Select",
+"section": ".data.g_SC_Select",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_set_type_local"
+]
+]
+},
+"g_change_ap": {
+"escapes": [],
+"fields": {
+"0:1": {
+"values": [
+0,
+1
+],
+"writers": [
+"sc_get_ssid_passwd",
+"sc_recv_completed"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "g_change_ap",
+"section": ".bss.g_change_ap",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"sc_get_ssid_passwd"
+],
+[
+"libsmartconfig.a",
+"sc_recv_completed"
+]
+]
+},
+"g_channel_timer_init": {
+"escapes": [],
+"fields": {
+"0:1": {
+"values": [
+0,
+1
+],
+"writers": [
+"KISS_Find_channel_direct",
+"KISS_Find_channel_end",
+"TOUCH_Find_sync_ht20",
+"TOUCH_Find_sync_ht20_end.constprop.0",
+"TOUCH_Find_sync_ht40",
+"esp_smartconfig_stop_local",
+"ht40_scanning_sync_frame",
+"sc_is_sync_frame",
+"sc_wifi_scan_done"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "g_channel_timer_init",
+"section": ".bss.g_channel_timer_init",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"KISS_Find_channel_direct"
+],
+[
+"libsmartconfig.a",
+"KISS_Find_channel_end"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht20"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht20_end.constprop.0"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht40"
+],
+[
+"libsmartconfig.a",
+"esp_smartconfig_stop_local"
+],
+[
+"libsmartconfig.a",
+"ht40_scanning_sync_frame"
+],
+[
+"libsmartconfig.a",
+"sc_is_sync_frame"
+],
+[
+"libsmartconfig.a",
+"sc_wifi_scan_done"
+]
+]
+},
+"g_config_data": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"TOUCH_v2_free_glob",
+"TOUCH_v2_init_glob"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "g_config_data",
+"section": ".bss.g_config_data",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_v2_free_glob"
+],
+[
+"libsmartconfig.a",
+"TOUCH_v2_init_glob"
+]
+]
+},
+"g_encrypt_enable": {
+"escapes": [],
+"fields": {
+"0:1": {
+"unconstrained": "non_constant",
+"writers": [
+"esp_smartconfig_internal_set_encrypt"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "g_encrypt_enable",
+"section": ".bss.g_encrypt_enable",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_internal_set_encrypt"
+]
+]
+},
+"g_pwd_max_len": {
+"escapes": [],
+"fields": {
+"0:2": {
+"initial": 64,
+"values": [
+64,
+99
+],
+"writers": [
+"esp_smartconfig_internal_set_encrypt"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "g_pwd_max_len",
+"section": ".data.g_pwd_max_len",
+"size": 2,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_internal_set_encrypt"
+]
+]
+},
+"g_sync_len_min": {
+"escapes": [],
+"fields": {
+"0:2": {
+"initial": 574,
+"values": [
+474,
+574
+],
+"writers": [
+"esp_smartconfig_internal_set_encrypt"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "g_sync_len_min",
+"section": ".data.g_sync_len_min",
+"size": 2,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_internal_set_encrypt"
+]
+]
+},
+"g_sync_min": {
+"escapes": [],
+"fields": {
+"0:2": {
+"initial": 512,
+"values": [
+412,
+512
+],
+"writers": [
+"esp_smartconfig_internal_set_encrypt"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "g_sync_min",
+"section": ".data.g_sync_min",
+"size": 2,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_internal_set_encrypt"
+]
+]
+},
+"g_touch_timeout": {
+"escapes": [],
+"fields": {
+"0:1": {
+"initial": 30,
+"values": [
+30
+],
+"writers": []
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "g_touch_timeout",
+"section": ".data.g_touch_timeout",
+"size": 1,
+"writers": []
+},
+"g_wifi_nvs": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "initialized_data"
+}
+},
+"member": "libnet80211.a:ieee80211_nvs.o",
+"name": "g_wifi_nvs",
+"section": ".data.g_wifi_nvs",
+"size": 4,
+"writers": [
+[
+"libnet80211.a",
+"net80211_data_ptr_init"
+]
+]
+},
+"ht40_filter": {
+"escapes": [],
+"fields": {
+"0:1": {
+"unconstrained": "non_constant",
+"writers": [
+"ht40_init",
+"ht40_scanning_sync_frame",
+"sc_ht40_get_qos_auth_group_info"
+]
+}
+},
+"member": "libsmartconfig.a:sc_ht40.o",
+"name": "ht40_filter",
+"section": ".bss.ht40_filter",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"ht40_init"
+],
+[
+"libsmartconfig.a",
+"ht40_scanning_sync_frame"
+],
+[
+"libsmartconfig.a",
+"sc_ht40_get_qos_auth_group_info"
+]
+]
+},
+"ht40_qos": {
+"escapes": [],
+"fields": {
+"0:1": {
+"unconstrained": "non_constant",
+"writers": [
+"ht40_init",
+"ht40_scanning_sync_frame",
+"sc_ht40_get_qos_auth_group_info"
+]
+}
+},
+"member": "libsmartconfig.a:sc_ht40.o",
+"name": "ht40_qos",
+"section": ".bss.ht40_qos",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"ht40_init"
+],
+[
+"libsmartconfig.a",
+"ht40_scanning_sync_frame"
+],
+[
+"libsmartconfig.a",
+"sc_ht40_get_qos_auth_group_info"
+]
+]
+},
+"ht40_rssi_high": {
+"escapes": [],
+"fields": {
+"0:2": {
+"unconstrained": "non_constant",
+"writers": [
+"ht40_init",
+"ht40_scanning_sync_frame"
+]
+}
+},
+"member": "libsmartconfig.a:sc_ht40.o",
+"name": "ht40_rssi_high",
+"section": ".bss.ht40_rssi_high",
+"size": 2,
+"writers": [
+[
+"libsmartconfig.a",
+"ht40_init"
+],
+[
+"libsmartconfig.a",
+"ht40_scanning_sync_frame"
+]
+]
+},
+"ht40_rssi_low": {
+"escapes": [],
+"fields": {
+"0:2": {
+"unconstrained": "non_constant",
+"writers": [
+"ht40_init",
+"ht40_scanning_sync_frame"
+]
+}
+},
+"member": "libsmartconfig.a:sc_ht40.o",
+"name": "ht40_rssi_low",
+"section": ".bss.ht40_rssi_low",
+"size": 2,
+"writers": [
+[
+"libsmartconfig.a",
+"ht40_init"
+],
+[
+"libsmartconfig.a",
+"ht40_scanning_sync_frame"
+]
+]
+},
+"ht40_state": {
+"escapes": [],
+"fields": {
+"0:1": {
+"values": [
+0,
+5
+],
+"writers": [
+"ht40_init",
+"sc_ht40_get_qos_auth_group_info"
+]
+}
+},
+"member": "libsmartconfig.a:sc_ht40.o",
+"name": "ht40_state",
+"section": ".bss.ht40_state",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"ht40_init"
+],
+[
+"libsmartconfig.a",
+"sc_ht40_get_qos_auth_group_info"
+]
+]
+},
+"ht40_timestamp": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"ht40_init",
+"sc_ht40_get_qos_auth_group_info",
+"sc_recv_callback_ht40_ctrl"
+]
+}
+},
+"member": "libsmartconfig.a:sc_ht40.o",
+"name": "ht40_timestamp",
+"section": ".bss.ht40_timestamp",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"ht40_init"
+],
+[
+"libsmartconfig.a",
+"sc_ht40_get_qos_auth_group_info"
+],
+[
+"libsmartconfig.a",
+"sc_recv_callback_ht40_ctrl"
+]
+]
+},
+"libsmartconfig.a:sc_esptouch.o:.bss.restart_flag": {
+"escapes": [],
+"fields": {
+"0:1": {
+"unconstrained": "non_constant",
+"writers": [
+"TOUCH_Deal_with",
+"TOUCH_Find_sync_ht20",
+"TOUCH_Find_sync_ht20_end.constprop.0",
+"restart_delay_cb_local",
+"set_delay_restart_flag"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch.o",
+"name": "restart_flag",
+"section": ".bss.restart_flag",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_Deal_with"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht20"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht20_end.constprop.0"
+],
+[
+"libsmartconfig.a",
+"restart_delay_cb_local"
+],
+[
+"libsmartconfig.a",
+"set_delay_restart_flag"
+]
+]
+},
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.fixed_delta.2": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"sc_os_get_time_ms"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "fixed_delta.2",
+"section": ".bss.fixed_delta.2",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"sc_os_get_time_ms"
+]
+]
+},
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.lock_start.0": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"sc_sniffer_cb"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "lock_start.0",
+"section": ".bss.lock_start.0",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"sc_sniffer_cb"
+]
+]
+},
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.mask_data": {
+"escapes": [],
+"fields": {
+"0:1": {
+"unconstrained": "non_constant",
+"writers": [
+"sc_set_mask_status"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "mask_data",
+"section": ".bss.mask_data",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"sc_set_mask_status"
+]
+]
+},
+"libsmartconfig.a:sc_esptouch_v2.o:.bss.mask_ssid.1": {
+"escapes": [],
+"fields": {
+"0:1": {
+"values": [
+0,
+1
+],
+"writers": [
+"sc_recv_completed"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "mask_ssid.1",
+"section": ".bss.mask_ssid.1",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"sc_recv_completed"
+]
+]
+},
+"libsmartconfig.a:sc_sniffer.o:.data.sScanTime": {
+"escapes": [],
+"fields": {
+"0:1": {
+"initial": 1,
+"unconstrained": "non_constant",
+"writers": [
+"esp_smartconfig_stop_local",
+"sc_wifi_scan_done"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "sScanTime",
+"section": ".data.sScanTime",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_stop_local"
+],
+[
+"libsmartconfig.a",
+"sc_wifi_scan_done"
+]
+]
+},
+"libsmartconfig.a:sc_sniffer.o:.data.sScanTimeMax": {
+"escapes": [
+"passed to sc_system_init_done by sc_wifi_scan_done"
+],
+"fields": {
+"0:1": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "sScanTimeMax",
+"section": ".data.sScanTimeMax",
+"size": 1,
+"writers": [
+[
+"libsmartconfig.a",
+"esp_smartconfig_stop_local"
+],
+[
+"libsmartconfig.a",
+"sc_wifi_scan_done"
+]
+]
+},
+"lock_type": {
+"escapes": [
+"passed to sc_set_mask_status by TOUCH_v2_free_glob",
+"passed to sc_set_mask_status by TOUCH_v2_init_glob",
+"named in ESP-IDF C source"
+],
+"fields": {
+"0:4": {
+"unconstrained": "escape"
+},
+"4:4": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "lock_type",
+"section": ".bss.lock_type",
+"size": 8,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_v2_free_glob"
+],
+[
+"libsmartconfig.a",
+"TOUCH_v2_init_glob"
+],
+[
+"libsmartconfig.a",
+"sc_recv_callback_broadcast"
+],
+[
+"libsmartconfig.a",
+"sc_recv_callback_ht40_ctrl"
+]
+]
+},
+"pAKGuideGlob": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"KISS_Free_guide_glob",
+"KISS_Init_guide_glob"
+]
+}
+},
+"member": "libsmartconfig.a:sc_airkiss.o",
+"name": "pAKGuideGlob",
+"section": ".bss.pAKGuideGlob",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"KISS_Free_guide_glob"
+],
+[
+"libsmartconfig.a",
+"KISS_Init_guide_glob"
+]
+]
+},
+"pAPListHead": {
+"escapes": [
+"passed to an indirect call by sc_free_sniffer_glob"
+],
+"fields": {
+"0:4": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "pAPListHead",
+"section": ".bss.pAPListHead",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"sc_free_sniffer_glob"
+],
+[
+"libsmartconfig.a",
+"sc_init_sniffer_glob"
+]
+]
+},
+"pAPListTral": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"sc_add_bss",
+"sc_free_sniffer_glob",
+"sc_init_sniffer_glob",
+"sc_wifi_scan_done"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "pAPListTral",
+"section": ".bss.pAPListTral",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"sc_add_bss"
+],
+[
+"libsmartconfig.a",
+"sc_free_sniffer_glob"
+],
+[
+"libsmartconfig.a",
+"sc_init_sniffer_glob"
+],
+[
+"libsmartconfig.a",
+"sc_wifi_scan_done"
+]
+]
+},
+"pAkDiret": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"KISS_Free_Glob_Diret",
+"KISS_Init_Glob_Diret"
+]
+}
+},
+"member": "libsmartconfig.a:sc_airkiss.o",
+"name": "pAkDiret",
+"section": ".bss.pAkDiret",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"KISS_Free_Glob_Diret"
+],
+[
+"libsmartconfig.a",
+"KISS_Init_Glob_Diret"
+]
+]
+},
+"pAkTrans": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"KISS_Free_Glob_Trans",
+"KISS_Init_Glob_Trans"
+]
+}
+},
+"member": "libsmartconfig.a:sc_airkiss.o",
+"name": "pAkTrans",
+"section": ".bss.pAkTrans",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"KISS_Free_Glob_Trans"
+],
+[
+"libsmartconfig.a",
+"KISS_Init_Glob_Trans"
+]
+]
+},
+"pCHListHead": {
+"escapes": [
+"passed to an indirect call by TOUCH_Free_guide_glob"
+],
+"fields": {
+"0:4": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_esptouch.o",
+"name": "pCHListHead",
+"section": ".bss.pCHListHead",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_Free_guide_glob"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Init_guide_glob"
+]
+]
+},
+"pCHListTral": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"TOUCH_Find_sync_ht20",
+"TOUCH_Free_guide_glob",
+"TOUCH_Init_guide_glob"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch.o",
+"name": "pCHListTral",
+"section": ".bss.pCHListTral",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_Find_sync_ht20"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Free_guide_glob"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Init_guide_glob"
+]
+]
+},
+"pETGuideGlob": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"TOUCH_Free_guide_glob",
+"TOUCH_Init_guide_glob"
+]
+}
+},
+"member": "libsmartconfig.a:sc_esptouch.o",
+"name": "pETGuideGlob",
+"section": ".bss.pETGuideGlob",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_Free_guide_glob"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Init_guide_glob"
+]
+]
+},
+"pTouchGlob": {
+"escapes": [
+"passed to TOUCH_Find_sync_ht20 by TOUCH_Deal_with"
+],
+"fields": {
+"0:4": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_esptouch.o",
+"name": "pTouchGlob",
+"section": ".bss.pTouchGlob",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_Free_glob"
+],
+[
+"libsmartconfig.a",
+"TOUCH_Init_glob"
+]
+]
+},
+"psni_info": {
+"escapes": [],
+"fields": {
+"0:4": {
+"unconstrained": "non_constant",
+"writers": [
+"TOUCH_v2_free_glob",
+"TOUCH_v2_init_glob"
+]
+}
+},
+"member": "libsmartconfig.a:sc_sniffer.o",
+"name": "psni_info",
+"section": ".bss.psni_info",
+"size": 4,
+"writers": [
+[
+"libsmartconfig.a",
+"TOUCH_v2_free_glob"
+],
+[
+"libsmartconfig.a",
+"TOUCH_v2_init_glob"
+]
+]
+},
+"sc_fixed_offset": {
+"escapes": [
+"address combined with a non-constant in ht40_scanning_sync_frame",
+"address combined with a non-constant in sc_ht40_get_qos_auth_group_info",
+"address combined with a non-constant in sc_is_sync_frame"
+],
+"fields": {
+"0:1": {
+"unconstrained": "escape"
+},
+"6:1": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_esptouch_v2.o",
+"name": "sc_fixed_offset",
+"section": ".rodata.sc_fixed_offset",
+"size": 10,
+"writers": []
+},
+"sc_sync_frame": {
+"escapes": [
+"address combined with a non-constant in sc_is_sync_frame"
+],
+"fields": {
+"0:2": {
+"unconstrained": "escape"
+},
+"10:2": {
+"unconstrained": "escape"
+},
+"12:2": {
+"unconstrained": "escape"
+},
+"14:2": {
+"unconstrained": "escape"
+},
+"16:2": {
+"unconstrained": "escape"
+},
+"18:2": {
+"unconstrained": "escape"
+},
+"20:2": {
+"unconstrained": "escape"
+},
+"22:2": {
+"unconstrained": "escape"
+},
+"24:2": {
+"unconstrained": "escape"
+},
+"26:2": {
+"unconstrained": "escape"
+},
+"28:2": {
+"unconstrained": "escape"
+},
+"2:2": {
+"unconstrained": "escape"
+},
+"30:2": {
+"unconstrained": "escape"
+},
+"32:2": {
+"unconstrained": "escape"
+},
+"4:2": {
+"unconstrained": "escape"
+},
+"6:2": {
+"unconstrained": "escape"
+},
+"8:2": {
+"unconstrained": "escape"
+}
+},
+"member": "libsmartconfig.a:sc_broadcast.o",
+"name": "sc_sync_frame",
+"section": ".rodata.sc_sync_frame",
+"size": 18,
+"writers": []
+},
+"wpa_crypto_funcs": {
+"escapes": [
+"passed to esp_mesh_set_ie_crypto_key_internal by mesh_encrypt_ie_plain_key",
+"passed to memcpy by wpa_crypto_funcs_init"
+],
+"fields": {
+"20:4": {
+"unconstrained": "escape"
+}
+},
+"member": "libnet80211.a:ieee80211_crypto.o",
+"name": "wpa_crypto_funcs",
+"section": ".bss.wpa_crypto_funcs",
+"size": 52,
+"writers": []
+}
+}
+}

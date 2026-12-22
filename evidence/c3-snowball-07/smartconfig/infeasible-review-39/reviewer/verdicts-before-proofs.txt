@@ -35,7 +35,6 @@ Member: sc_esptouch_v2.o, section .text.sc_recv_completed (offsets section-relat
     So every writer of the pointer or the table runs on the same task as sc_recv_completed, and
     the only cross-task user is a reader. Preemption of ppTask between 0x56 and the decoder cannot
     change the bytes.
-  - Caveat (not affecting verdict): held (private); see coordinator.
 
 0x472  bgeu a6,a4,.L118  (first header path) -- taken arm
   VERDICT: APPROVE (infeasible, pure value argument, holds for all header bytes)

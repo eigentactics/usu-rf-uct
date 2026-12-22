@@ -4,8 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Escape residue of the g_ic census (premise E of PROOF-wcp-gic116.md)
 
-Author: n80-proofs2, 2026-12-21. For review together with PROOF-wcp-gic116.md and
-PROOF-sta_rx_eapol.md.
+Author: n80-proofs2, 2026-12-21. For review together with PROOF-wcp-gic116.md.
 
 The `globflow.py` census of `g_ic` (libnet80211 + ROM ld names; [census-p2.txt](census-p2.txt))
 reports 30 escape groups. They are 81 distinct (site, register) rows. The rows are identical for

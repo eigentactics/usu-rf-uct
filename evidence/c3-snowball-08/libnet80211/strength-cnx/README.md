@@ -44,11 +44,7 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
   - `g_ic` is written in `ieee80211.o` through its section anchor `.LANCHOR5`, so a census by
     symbol name alone misses writers. `fieldflow.py` also reports about 30 `g_ic`-based stores whose
     offset it cannot place. Each needs an index bound before any `g_ic` field census closes.
-- **Held (13).**
-  - `scan_add_ssid.isra.0` ×4;
-  - `scan_parse_beacon` 0x1c4, whose test value comes from received IE bytes;
-  - `hostap_input` 0x428..0x4e8 (6) and `hostap_recv_mgmt` 0xf96;
-  - `cnx_sta_associated` 0x17c: its index-bound census reaches a private lead (cnx3).
+- **Held (13):** held (private); see coordinator (names not tracked).
 
 ## Proofs
 
@@ -69,7 +65,7 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
 - The fifth rests on the lifetime of the IPC request block. It names the one execution it
   excludes, a request block freed while still in use, under the coordinator's 2026-12-20 ruling.
 
-`PROOF-cnx_sta_associated.md` is held (private) and not for review. It keeps the rows of its index-bound census that did close.
+One further draft is untracked: held (private); see coordinator.
 
 Review 53 approved the first four, with text-only changes, which these files now apply:
 - C0: the all-offset reference census (`reloc_census.py`);

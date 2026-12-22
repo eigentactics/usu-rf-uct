@@ -6,18 +6,35 @@ import collections
 import json
 import re
 import unittest
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import c3_dispositions  # noqa: E402
+finally:
+    sys.path.pop(0)
+
+# The C3 table's numeric columns, in order (the last cell is "both / sites"). `strong` and `partial`
+# count only bodies with an in-domain caller: a body whose terminal disposition is no-c3-caller or
+# disabled-by-esp-idf keeps its graded strength in the ledger, but when that is strong or partial it
+# is counted in the "not in the default domain" column instead (coordinator's revised A-1222-full N
+# ruling, 2026-12-22; tools/c3_dispositions.py). none, unreproduced and revoked count every body.
+COLUMNS = ("bodies", "whole", "candidate", "strong", "partial", "none", "unreproduced", "revoked", "not-default")
+ROW = re.compile(r"(?m)^\| (lib\w+) \| " + r" \| ".join([r"([\d,]+)"] * len(COLUMNS)) + r" \| ([\d,]+) / ([\d,]+) \|$")
 
 
 def recount():
     rows = collections.defaultdict(collections.Counter)
-    for entry in json.loads((REPO / "ledger/esp32c3.json").read_text())["entries"].values():
+    ledger = json.loads((REPO / "ledger/esp32c3.json").read_text())
+    not_default = c3_dispositions.not_default_keys(ledger, c3_dispositions.load(REPO))
+    for key, entry in ledger["entries"].items():
         r = rows[Path(entry.get("archive", "libnet80211.a")).name[:-2]]
         r["bodies"] += 1
         r[entry["coverage"]] += 1
-        r[str(entry.get("evidence_strength"))] += 1
+        strength = str(entry.get("evidence_strength"))
+        r["not-default" if key in not_default and strength in ("strong", "partial") else strength] += 1
         if "/" in str(entry.get("branch_coverage", "")):
             both, total = map(int, entry["branch_coverage"].split("/"))
             r["both"] += both
@@ -42,13 +59,11 @@ class ReadmeFigures(unittest.TestCase):
     def test_coverage_table_matches_the_ledger(self):
         rows = recount()
         text = section("### Coverage and evidence (ESP32-C3")
-        table = re.findall(r"(?m)^\| (lib\w+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) / ([\d,]+) \|$", text)
+        table = ROW.findall(text)
         self.assertEqual({t[0] for t in table}, set(rows))
         for name, *cells in table:
             r = rows[name]
-            self.assertEqual([num(c) for c in cells],
-                             [r["bodies"], r["whole"], r["candidate"], r["strong"], r["partial"], r["none"], r["unreproduced"], r["revoked"],
-                              r["both"], r["sites"]], name)
+            self.assertEqual([num(c) for c in cells], [r[c] for c in COLUMNS] + [r["both"], r["sites"]], name)
         total = re.search(r"(?m)^\| \*\*Total\*\* \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", text)
         self.assertEqual([num(c) for c in total.groups()],
                          [sum(r["bodies"] for r in rows.values()), sum(r["whole"] for r in rows.values()),

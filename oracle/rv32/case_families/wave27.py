@@ -344,7 +344,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield case((arena + 0x1000,), [])
         return
     if name == "esp_wifi_mesh_tx":
-        for rc in (0, 83, 257, 0x3001, 0x3002, 0x3003, 0x3004, 0x3006, 0x3007, 0x3012, 0x3015, 0x3016, 0x3017):
+        # 83, 0x3001, 0x3003, 0x3012 and 0x3017 are outside ieee80211_output_do's return set and are
+        # labelled beyond domain (domain_overrides.json); 258 and 0x300f, which it does return, are
+        # appended (audit A-1222-full).
+        for rc in (0, 83, 257, 0x3001, 0x3002, 0x3003, 0x3004, 0x3006, 0x3007, 0x3012, 0x3015, 0x3016, 0x3017,
+                   258, 0x300f):
             yield case((0, arena + 0x1000, 64), [
                 (w27.RET_MAP["ieee80211_output_do"], pack("<I", rc)),
                 (w27.RET_MAP["get_wifi_internal_state"], pack("<I", 92)),

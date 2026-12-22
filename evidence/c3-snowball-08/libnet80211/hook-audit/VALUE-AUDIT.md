@@ -19,7 +19,7 @@ Each group was judged one of four ways:
 - **consistent**: shown to match what the retail writer produces;
 - **rebuilt**: the case or the hook was changed so the state is retail-producible;
 - **labelled**: the case is marked beyond-domain;
-- **held**: not worked, for embargo reasons.
+- **held**: not worked; held (private); see coordinator.
 
 | Body | Callee (hook) | Verdict | Basis |
 |---|---|---|---|
@@ -49,7 +49,6 @@ Each group was judged one of four ways:
 | `cnx_update_bss_more`, `wifi_set_country`, `esp_wifi_scan_sort_ap_records` | the body's own memcpy/memmove | consistent | Real copies. |
 | `scan_get_scan_id`, `scan_set_scan_id` | `fixture_unlock` | consistent | The stored ID is any value `scan_set_scan_id` stores. Neither body branches on it. |
 | `scan_add_ssid_do` | `wapi_parse_ie` | no arm effect | Reached only through the WAPI ops table, which is disabled-by-esp-idf (part 2). Not labelled, since no counted arm depends on it. |
-| `scan_profile_check` | `ieee80211_parse_rsn` | **held** | Embargo-adjacent. Held (private); see coordinator. |
 
 **Labels.** Labelled cases that come from generators carry a label in their family file. The stored and
 searched cases (the scan_beacon pools) are labelled through `oracle/rv32/domain_overrides.json`.

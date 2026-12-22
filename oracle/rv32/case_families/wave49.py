@@ -1848,6 +1848,26 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 ]),
                 (pkt, bytes(pbuf)), (guide, bytes(gbuf)), (touch, bytes(tbuf)),
             ])
+            # Audit A-1222: the same case with a (g_sync_len_min, g_sync_min) pair a writer stores together
+            # (the .data initial values 574/512, or esp_smartconfig_internal_set_encrypt's 474/412; the base
+            # above has 100/500, which no writer stores and the screen labels). The packet length must be
+            # at least the new minimum: 474/412 for lengths up to 573, 574/512 above. With a stored count
+            # (guide+84 = 1) the stored entry guide+86 keeps its offset from the length minus g_sync_min.
+            len_min, sync_min = (474, 412) if plen <= 573 else (574, 512)
+            if plen >= len_min:
+                g2 = bytearray(gbuf)
+                if g84 == 1:
+                    g2[86:88] = pack("<H", (g86 + 500 - sync_min) & 0xffff)
+                yield case((pkt,), [
+                    *_w49_base(snif24=snif24, extra_lay=[
+                        (arena + w49.LAYOUT["pETGuideGlob"][1], pack("<I", guide)),
+                        (arena + w49.LAYOUT["pTouchGlob"][1], pack("<I", touch)),
+                        (arena + w49.LAYOUT["g_ET_TimeOut"][1], pack("<I", 15)),
+                        (arena + w49.LAYOUT["g_sync_len_min"][1], pack("<I", len_min)),
+                        (arena + w49.LAYOUT["g_sync_min"][1], pack("<I", sync_min)),
+                    ]),
+                    (pkt, bytes(pbuf)), (guide, bytes(g2)), (touch, bytes(tbuf)),
+                ])
 
     if name == "KISS_Find_channel_direct":
         # Real domain: KISS_Find_channel(packet) calls this for HT20 data packets

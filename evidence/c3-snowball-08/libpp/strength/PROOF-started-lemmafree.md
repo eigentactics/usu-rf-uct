@@ -7,9 +7,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 **Review 46 (2026-12-20):**
 - **0x7c: approved** on the coex argument below.
 - **0x11e: approved** as written.
-- **0xf8: held (private); see coordinator.**
 
-The body stays partial while 0xf8 is held.
+The body stays partial: one further site is not covered here.
 
 C3 snowball 08, libpp strength (group D), 2026-12-20. Desk only.
 
@@ -22,7 +21,6 @@ call to mesh slot 132.
 ## Sites
 
 - **0x7c taken** (`started` (`g_pm`+14) == 0): infeasible under the default sdkconfig (see "0x7c").
-- **0xf8 taken:** held (private); see coordinator.
 - **0x11e taken** (`on_channel` (`g_pm`+15) re-read as 0): infeasible.
 
 ## The replaced step: mesh slot 132 reaches `pm_stop` only from `ppTask`
@@ -80,10 +78,6 @@ It returns `coex_status_get(...)` only under `CONFIG_SW_COEXIST_ENABLE` or
 - the external-coexistence option defaults to n.
 
 So the block, and with it 0x7c, never runs. This argument needs no `started` or window reasoning.
-
-## 0xf8
-
-Held (private); see coordinator.
 
 ## 0x11e
 

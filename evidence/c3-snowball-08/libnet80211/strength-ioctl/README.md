@@ -53,9 +53,9 @@ Archive sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290
   wifi_set_protocol_process and wifi_station_set_config_local_2.constprop.0.
 - **wifi_get_sta_list_process** stays partial, with a new `strength_hold`. 0xee is approved, but
   three counted arms are reached only by cases not shown in domain (DOMAIN-NOTES.md).
-- **wifi_send_mgmt_frame and wifi_softap_set_config** stay partial. Their remaining sites are held
-  or open.
-- sta_input stays partial (0x5c is held).
+- **wifi_send_mgmt_frame and wifi_softap_set_config** stay partial. Their remaining sites are
+  not covered here.
+- sta_input stays partial (one site is not covered here).
 - After review 58: ieee80211_ioctl_process and ieee80211_set_gtk partial → strong (their only
   one-way sites, 0xc and 0x6).
 
@@ -77,7 +77,7 @@ Per site: [`census.json`](census.json).
 | Reviewed infeasible (review 57) | wifi_send_mgmt_frame 0x128, 0x1a0, 0x272, 0x288, 0x2ca; wifi_softap_set_config 0x79e; wifi_get_sta_list_process 0xee |
 | Reviewed infeasible (review 58) | ieee80211_ioctl_process 0xc; ieee80211_set_gtk 0x6 |
 | Analysis debt | wifi_hw_start 0x1e, 0x54; wifi_hw_stop 0x1a, 0x50; wifi_rf_phy_disable 0x18; wifi_rf_phy_enable 0x1c; wifi_connect_process 0x124 |
-| Held (private); see coordinator | esp_wifi_scan_sort_ap_records 0x164, 0x178; wifi_send_mgmt_frame 0x1c, 0x48; ieee80211_sta_new_state 0x240, 0x40e; sta_input 0x5c; sta_recv_assoc 0x22, 0x2a; sta_rx_eapol 0x14c; esp_wifi_wpa_ptk_init_done_internal 0xe |
+| Held (private); see coordinator | 11 sites in 7 bodies (names not tracked) |
 | Two-way: re-entrant app log hook cases ([log-reentry](../log-reentry/README.md)) | wifi_softap_set_config 0x586, 0x598; wifi_connect_process 0x26e |
 | Open: proof candidate; no hook-reaching wifi_log in the window under the default CONFIG_LOG_MAXIMUM_LEVEL ([log-reentry](../log-reentry/README.md)) | wifi_connect_process 0xf6, 0xfc, 0x104, 0x274; sta_rx_eapol 0x1e2, 0x1e8 |
 | Open: depends on other lanes' held libpp sites | wifi_assert 0x0 |

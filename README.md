@@ -33,7 +33,7 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 
 | Target | What works | Strength |
 |---|---|---|
-| ESP32-C3 | Reconstructed C for the 17 pinned archives (16 libraries; `libble_mesh` is pinned in two build variants): 8,315 of their 8,353 function bodies have a ledger entry (8,321 entries, because six C++ constructor/destructor alias pairs are listed twice). The other 38 bodies, compiler-split fragments and one helper, have no entry or grade of their own. Wi-Fi, BLE controller (ROM+IRAM build) and BLE mesh images link with no retail radio code or data sections; the two flash-only BLE image variants do not compile from this tree at present (`docs/ble-workload.md`). | Every ledger entry carries a label from the RV32 oracle, and the labels are not all passes: besides `strong` and `partial` there are `none`, `unreproduced` and `revoked` bodies and a few with no measured strength (the table below counts them; `ledger/README.md` defines them). Most grades were re-run on today's oracle on 2026-12-07 and reproduced (`evidence/c3-reproduce-01`); the rest are labelled `unreproduced` or remain historical. Public reduced receipts exist for all entries; 6,840 have committed raw per-body grading receipts, while 1,481 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,870 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt; for ROM-bound bodies that run was an opt-in ROM-override build, see below), 5,449 are `candidate` (board reach not yet shown). See below. |
+| ESP32-C3 | Reconstructed C for the 17 pinned archives (16 libraries; `libble_mesh` is pinned in two build variants): 8,315 of their 8,353 function bodies have a ledger entry (8,321 entries, because six C++ constructor/destructor alias pairs are listed twice). The other 38 bodies, compiler-split fragments and one helper, have no entry or grade of their own. Wi-Fi, BLE controller (ROM+IRAM build) and BLE mesh images link with no retail radio code or data sections; the two flash-only BLE image variants do not compile from this tree at present (`docs/ble-workload.md`). | Every ledger entry carries a label from the RV32 oracle, and the labels are not all passes: besides `strong` and `partial` there are `none`, `unreproduced` and `revoked` bodies and a few with no measured strength (the table below counts them; `ledger/README.md` defines them). Most grades were re-run on today's oracle on 2026-12-07 and reproduced (`evidence/c3-reproduce-01`); the rest are labelled `unreproduced` or remain historical. Public reduced receipts exist for all entries; 6,840 have committed raw per-body grading receipts, while 1,481 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,873 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt; for ROM-bound bodies that run was an opt-in ROM-override build, see below), 5,446 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 618 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 244 `candidate`, 570 `strong`, 48 `partial`, 374 `whole`; 488 link in the default selectable Rust firmware and 374 have Rust-specific board caller receipts. |
 | ESP32-S3 | `libphy`/`libcoexist` bodies are graded by the Xtensa oracle; the configuration the evidence covers is the retail Wi-Fi MAC with our `libcoexist` and the `strong` entries of our `libphy` ([deployment page](docs/esp32s3-deployment.md)). The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) also compiles for Xtensa and relinks into IDF apps, but **do not ship our S3 Wi-Fi MAC**: nothing grades its S3 build per function, 9 port-glue bugs were found and fixed on 2026-12-06, and known C3-versus-S3 differences remain. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate`. By strength, over all 367: 304 `strong`, 62 `fixture-held`, 1 `provisional`. `libphy` has 289 bodies, 270 of them with an entry; `libcoexist` has 97, all with one. See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 7 `fixture-held`, 188 `strong`, 194 `whole`, of the driver archive's 1,234 bodies. On this target `strong` has its own definition and conditions (one emulator, sources by the fixture author, unpublished review verdicts for surviving mutants): see "Evidence (EFR32MG21)" below. 8 data sections match the pinned objects (342 bytes: the PA curves and the coherent 2.4 GHz channel descriptor, entry array and shared metadata); the modem tables they point at stay vendor data. |
@@ -58,25 +58,33 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 
 ### Coverage and evidence (ESP32-C3, from `ledger/esp32c3.json`)
 
-| Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Branch sites both ways |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 952 | 270 | 1,145 | 75 | 0 | 0 | 0 | 6,754 / 6,969 |
-| libpp | 920 | 592 | 328 | 906 | 14 | 0 | 0 | 0 | 2,188 / 2,242 |
-| libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
-| libphy | 293 | 193 | 100 | 292 | 1 | 0 | 0 | 0 | 711 / 716 |
-| libcoexist | 96 | 67 | 29 | 96 | 0 | 0 | 0 | 0 | 259 / 259 |
-| libmesh | 560 | 272 | 286 | 134 | 386 | 0 | 40 | 0 | 3,565 / 6,256 |
-| libespnow | 51 | 51 | 0 | 51 | 0 | 0 | 0 | 0 | 227 / 423 |
-| libsmartconfig | 102 | 80 | 22 | 98 | 4 | 0 | 0 | 0 | 948 / 1,357 |
-| libwapi | 42 | 37 | 5 | 42 | 0 | 0 | 0 | 0 | 140 / 158 |
-| libbtbb | 35 | 19 | 16 | 35 | 0 | 0 | 0 | 0 | 11 / 11 |
-| librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 768 / 792 |
-| libbttestmode | 217 | 0 | 217 | 196 | 16 | 0 | 5 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 585 | 930 | 1,138 | 273 | 0 | 99 | 5 | 5,371 / 6,262 |
-| libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 3,893 / 6,342 |
-| libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 5,580 / 7,353 |
-| libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,870** | **5,449** | **6,174** | **1,748** | **95** | **297** | **5** | |
+| Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Not in the default domain | Branch sites both ways |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| libnet80211 | 1,222 | 955 | 267 | 924 | 80 | 0 | 0 | 0 | 216 | 6,712 / 6,969 |
+| libpp | 920 | 592 | 328 | 645 | 13 | 0 | 0 | 0 | 262 | 2,188 / 2,242 |
+| libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
+| libphy | 293 | 193 | 100 | 242 | 1 | 0 | 0 | 0 | 50 | 703 / 716 |
+| libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
+| libmesh | 560 | 272 | 286 | 102 | 389 | 0 | 40 | 0 | 29 | 3,324 / 6,256 |
+| libespnow | 51 | 51 | 0 | 43 | 8 | 0 | 0 | 0 | 0 | 222 / 423 |
+| libsmartconfig | 102 | 80 | 22 | 74 | 12 | 0 | 0 | 0 | 16 | 945 / 1,357 |
+| libwapi | 42 | 37 | 5 | 36 | 1 | 0 | 0 | 0 | 5 | 140 / 158 |
+| libbtbb | 35 | 19 | 16 | 22 | 0 | 0 | 0 | 0 | 13 | 11 / 11 |
+| librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 0 | 768 / 792 |
+| libbttestmode | 217 | 0 | 217 | 196 | 16 | 0 | 5 | 0 | 0 | 394 / 451 |
+| libbtdm_app | 1,515 | 585 | 930 | 969 | 257 | 0 | 99 | 5 | 185 | 5,371 / 6,262 |
+| libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
+| libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
+| libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
+| **Total** | **8,321** | **2,873** | **5,446** | **3,716** | **874** | **95** | **297** | **5** | **3,332** | |
+
+`strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
+disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
+`no-c3-caller` (no ESP-IDF configuration calls it) or `disabled-by-esp-idf` (only non-default
+Kconfig options reach it) keeps its graded strength in the ledger, but nothing in the default
+domain runs it, so no strength is claimed for it here: when it grades `strong` or `partial` it is
+counted in the "Not in the default domain" column instead (coordinator rulings, 2026-12-22).
+`none`, `unreproduced` and `revoked` count every body.
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
@@ -85,17 +93,22 @@ link or an oracle pass as reach; 6,998 of them were demoted to `candidate` when 
 mechanical. `candidate_class` says why a body is still a candidate (for example linked but not
 shown reached, ROM-bound, not linked). The strength columns are the oracle grade and did not change.
 
-What the table does not show (counts at main `726abe2f`, after the reproduction sweep; the table itself is current):
-- **`whole` says the C was reached, not that its grade stands.** 59 `whole` bodies were
-  `unreproduced` and 4 `revoked`.
-- **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
-  `evidence/c3-reach-NN/`; the other 1,200 cite only run records in the unpublished evidence
-  archive.
+What the table does not show (counts at main `37e196ae`, 2026-12-22; the table itself is current):
+- **`whole` says the C was reached, not that its grade stands.** 66 `whole` bodies are
+  `unreproduced` and 3 `revoked`.
+- **Published reach evidence.** 1,673 of the 2,873 reach receipts cite at least one file published
+  under `evidence/` (1,082 of them under `evidence/c3-reach-NN/`); the other 1,200 cite only run
+  records in the unpublished evidence archive.
+- **Audit A-1222 (2026-12-22).** A spot-check of 30 recent strong promotions found arms credited on
+  fixture values no screen labelled. The libphy, libsmartconfig, libmesh and libespnow screens were
+  fixed and regraded, and reviews 70 and 75 settled the proofs: `set_rx_sense`, `mt_set_peer_rate_config`
+  and `esp_smartconfig_start_local` are strong again; the other A-1222 strength holds stay until their
+  bodies have in-domain witnesses or approved proofs (`evidence/c3-snowball-08/audit-a1222/`).
 - **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
   the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
   world-model cases reach, and no screen yet shows those cases (or the generic ones) to be in the
   BT domain (`evidence/c3-snowball-08/libbtdm_app/hook-audit/`).
-- **Branch-free bodies.** 2,502 of the `strong` bodies have no conditional branch in retail, so
+- **Branch-free bodies.** 2,510 of the `strong` bodies have no conditional branch in retail, so
   the both-ways criterion is empty for them: `strong` there rests on the matching cases and the
   empty-body control alone. The last column sums only the entries that have branch sites.
 
@@ -118,15 +131,17 @@ Every other entry kept the label of its recorded grade. A reproduction sweep has
 `libnet80211` on today's oracle (`evidence/c3-reproduce-01/`), which is why the table's
 `unreproduced` and `revoked` counts are higher than the audit's.
 
-Eight bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
+Five bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
 (`r_hci_cmd_received`, `r_lld_scan_frm_eof_isr`, `r_llm_scan_start`) run the chip's mask ROM in every image, including
-the ROM-override build, which no longer selects revoked bodies. The other five have no fallback that
-keeps their archive out of the link (linking the retail body would put retail radio code back in), so
-they still run as C in the images that link them: the BLE images for the two `libbtdm_app` bodies,
-the ESP-WIFI-MESH peer image for the three `libmesh` ones. Until they are fixed, treat board results
+the ROM-override build, which no longer selects revoked bodies. The other two, both `libbtdm_app`, have no
+fallback that keeps their archive out of the link (linking the retail body would put retail radio code back
+in), so they still run as C in the BLE images that link them. Until they are fixed, treat board results
 from those images as covering this known-divergent C; tier 1 keeps this list equal to the ledger's.
 Two of the ROM-bound ones (`r_hci_cmd_received`, `r_llm_scan_start`) are still labelled `whole`, on
-reach receipts from ROM-override builds made before they were revoked.
+reach receipts from ROM-override builds made before they were revoked. Three `libmesh` bodies revoked on
+2026-12-07 (`esp_mesh_best_effort_tx`, `esp_mesh_ap_list_update_invalid`, `mesh_select_parent`) are no
+longer `revoked`: the 2026-12-20 libmesh regrades on domain-screened case pools (reviews 47 and 49,
+`evidence/c3-snowball-08/screen-dyn/` and `label-realize-r47/`) graded them `partial`.
 
 Known-divergent C in the removal images: `r_lld_adv_pkt_rx_connect_ind_hack`, `f_llc_op_phy_upd_ind_handler`
 
@@ -268,8 +283,8 @@ the ledger is authoritative.
    Arm M33 model alone (`oracle/armv8m/`).
 2. **Coverage.** Case sets come from searches that try to drive every retail conditional branch
    both ways (`branch_coverage`). They do not always succeed: the C3 table above has the totals per
-   archive, and at main `726abe2f` 78% of the measured C3 sites were recorded both ways (31,498 of
-   40,268). A one-way site needs a reviewed infeasibility proof
+   archive, and at main `37e196ae` (2026-12-22) 78% of the measured C3 sites were recorded both ways
+   (31,473 of 40,268). A one-way site needs a reviewed infeasibility proof
    (`tools/infeasible_sites.json`), otherwise the grade is `partial`. On the EFR32 the sites are
    declared by hand in the fixture definitions.
 3. **Mutation gate (S3 and EFR32 only).** Every graded S3 and EFR32 retail body is mutated

@@ -8,12 +8,125 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-stack (stack-address escape refinement): one opt-in option, one shared-path fix
+
+Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
+below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 58 checks and 20 mutants;
+`controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
+`index/controls-index.sh` and `controls-chan/run.sh` pass as before.
+
+- `--stack-summaries` (`stackuse.py`). Before this, a caller's stack address in a0-a7 handed to any analysed callee
+  escaped the frame's contents (`stack-escape`). It also marked the frame escaped for the rest of the path, so every
+  later spill escaped too (`spill-to-escaped-stack`; e.g. `hostap_input+0x64`, `&g_ic`). Now, before the fixpoint,
+  `stackuse.summarize` computes for every analysed function and argument register what the function, and
+  everything it calls, does with the pointer that register holds at entry:
+  - the byte ranges it may load (`reads`) and store (`writes`), relative to the pointer;
+  - `retain`: the pointer may outlive the call or reach code the summary does not see. That covers a store
+    anywhere but the function's own frame, an indirect call or tail jump, an external that the ext table does
+    not list or lists as retain, wdeep or xfer, an unknown external without a table, a callee without a body,
+    and a spill into a frame whose address leaves the function;
+  - `ret`: the registers (a0, a1) it may come back in.
+  Externals use pt-arity's table (`--ext-table`): `nargs`, the write ranges, `cesc` (read extent unknown),
+  `kind` copy/zero with a constant length from `len_args`, and `ret` derived. Without a table they use the
+  built-in COPY/ZERO/CHARW/NOESC sets, and every other name retains. The analysis is flow-sensitive within a
+  function, tracking registers and its own sp-relative slots. Across the call graph it is a fixpoint from the
+  empty summary. Any instruction it does not model keeps a pointer at an unknown offset, and any use it does not
+  understand is a retain.
+  A returned pointer flows on only where the caller may read the register: a backward a0/a1 liveness pass, in
+  which every call, tail call and indirect jump reads a0-a7 and only plain register writes and calls kill.
+  At a direct call (or one `--fnptr`/`--channels` resolved exactly) to analysed callees, the caller uses the
+  summaries only if all of these hold: every callee has a body; no summary for a register holding a stack
+  address retains; every range is known; every stack address that a callee dereferences or returns has a
+  known offset; and every range lies below the caller's entry sp. A register whose summary is empty (no reads,
+  writes or returns: e.g. a stale a1) is ignored whatever its offset. Then:
+  - each frame slot that a read range overlaps escapes (`stack-read:CALLEE`). If such a slot holds a stack
+    address, the old rule applies;
+  - each word a write range overlaps joins X | ESC. It is added if absent, because a never-stored slot reads X.
+    The callee's own analysis sees the pointer as X (unchanged), so what it stores there is X or has already
+    escaped;
+  - for `ret`, each returned register that is live after the call also gets `('S', None)`, so the existing
+    stack rules see whatever the caller does with the result. A tail call adds nothing: its return leaves the
+    function, as `nost` does for `ret`;
+  - the frame is not marked escaped.
+  In every other case the old rule applies: the indirect or unresolved targets, `--indirect-ext`, unknown
+  offsets, retain, unknown ranges, ranges at or above the entry sp, and callees without bodies.
+  Each such call site prints `STACK site callees refined:reads=..:writes=..[:ret]` or `fallback:REASON`.
+  With the option, two external paths are refined the same way:
+  - a table `write` range at a known frame offset joins only the words it covers (before: every slot, and the
+    frame escaped for `wval: ptr`). These sites print `refined-ext`;
+  - a constant-length memcpy into the frame puts the copied content into the words it covers instead of
+    escaping it (`refined-copy`).
+- Step 2 (second commit on this lane; ruling 2026-12-21: A-RET32 is not an assumption, only a fact checked per
+  call site). `--diag-stack-a1-noret` (step 1's diagnostic) is removed.
+  - Liveness per call site. A returned stack address reaches a0/a1 only where that register may be read before
+    it is written. A call now reads only what its callee may read: `USE` (entry liveness for the callee's own
+    use) plus `PASS & live-out` (registers that may reach one of its returns unwritten). Both are computed per
+    function, transitively, in the summary fixpoint (`stackuse.Summaries`). For externals they come from the ext
+    table's `nargs`, with every register passing through; untabled externals, bodiless functions and unresolved
+    indirect calls read a0-a7.
+  - Indirect calls inside summaries. With `--fnptr` or `--channels`, ptsto reports what each indirect call site
+    resolved to (`ires_note` -> `Summaries.note_indirect`):
+    - function atoms: those functions' summaries and liveness;
+    - one external: its table entry;
+    - an OS-adapter slot: its arity; kept unless every slot is in `OSI_QUIET`;
+    - anything else: `TOP`, the old rule.
+    A site not reached yet calls nothing. A summary change bumps the `('SU',)` dependency, which reruns every
+    function that read a summary or a liveness result. Without either option, every indirect call is `TOP`.
+  - `--stack-ires FILE`: reads seeds (if the file exists) and writes the resolutions at the end, keyed by member,
+    function, function address and site. A seed is a value the site already reached, so seeding is sound. It
+    removes the pass-1 optimism for sites in functions analysed later in the same pass.
+- Step 3, after merging claude/pt-recheck (52b97b7d, which holds pt-ppbases' load_rom addend fix):
+  - An OS-adapter slot in a summary now retains only its declared arguments (arity from `--osi-arity`; 8 for a
+    variadic or unknown slot). Before, any slot outside `OSI_QUIET` retained all eight registers. A stale a1 at
+    `_free` (arity 1) was what kept `ic_ebuf_recycle_rx` at `hostap_input+0x532` a fallback once
+    `pp_wdev_funcs` resolved.
+  - The `pp_wdev_funcs` table's escape at `lmacDiscardAgedMSDU` was the addend bug, not pass-1 ordering. The
+    controls cover the ordering case (CASE 16/17).
+- Step 4 (all opt-in except the `zext.b` line, which is under pt-index's `--index`):
+  - `--cb-tables FILE` (cb-tables/1; needs `--fnptr` and `--ext-table`): callback tables registered from outside.
+    - A holder word (`SYM:OFF`) loads as `NULL | ('G', '@cb:NAME', 0)`.
+    - The pseudo-global's census-listed slots hold `('G', FN, 0)` for an undefined ESP-IDF function `FN`, so a
+      call through one is a call to that external. Other slots read X.
+    - The file's `ext` entries join the ext table, and must not duplicate it.
+    - `setGM` voids a table when a holder word is stored by a function not in its `writers` list with a value
+      other than NULL. SMEAR and an escaped holder global still apply.
+    - New output line: `CBTABLE name holder applied|void:written by SITE`.
+    - C3 file: `stack/cb_tables.json` (`g_ic+436` -> `struct wpa_funcs`, slot 48 `wpa_ap_rx_eapol`, with its
+      provenance).
+  - `--osi-tail`: a `jr` whose target holds only OS-adapter slot atoms is that adapter call followed by the
+    return. Before, it was an unresolved indirect tail call.
+  - `--index`: `zext.b rd, rs` is `andi rd, rs, 255` (0..255). Before, it fell to the generic transfer (X).
+- Step 5:
+  - `--osi-timer-extent`: for `_timer_setfn`, `_timer_arm`, `_timer_disarm`, `_timer_done` and `_timer_arm_us`,
+    a0 (the ETSTimer) is not retained.
+    - Its 20 bytes take X: an `EXTW` write `off 0 width 20`, with setFM/setGM or smear, and zblock.
+    - `_timer_setfn`'s callback and argument escape (`osi-timer-cb:_timer_setfn`); the other arguments are scalars.
+    - Basis: ESP-IDF `esp_timer/src/ets_timer_legacy.c`, behind the C3 adapter wrappers.
+  - `--index`: a block copy from a global at an element set copies only the words its elements cover. Before,
+    it copied every word of the global.
+  - Soundness fix (with `--fnptr`): a block copy from an escaped global (GESC) carries X | ESC, as `loadfield`
+    already does.
+  - `--stack-subword-scalar` (with `--stack-summaries`): a callee's byte or halfword loads are not frame reads,
+    as the main loop treats sub-word loads as X.
+- `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
+- Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
+  frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
+  read X without the copied pointers (unsound; `stack/c_stack.S` CASE=7 shows the missing writer). Now the copied
+  words hold the content, at a known offset and length. Otherwise every slot gets it and the frame counts as
+  escaped. Likewise, an `xfer` into the frame of content that holds pointers now escapes that content and marks
+  the frame escaped (before, only existing slots got it). Both fixes only add values.
+- Gaps found and not changed, as they predate this lane and apply with or without the option:
+  - a stack address passed in a stack argument slot (a 9th or later argument) is not seen by `stk` (`ARGS`
+    only);
+  - a callee's loads from its caller's outgoing-argument area read the default X.
+  No C3 function was checked for either.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 
 Branched from claude/pt-index (8cc7400c). Sibling claude/pt-stack (stack rule) changes the stack/escape path; nothing
 here touches it (`stack-escape`, `spill-to-escaped-stack` and the frame model are unchanged). Every change is marked
-`pt-ppbases` in the source. Controls: `ppbases/controls-ppbases.sh` (`c_pp.S`, `rom_mini.S`, `rom_mini.ld`; 36 checks,
-`MUTANTS=1` adds two mutants that must fail). `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`,
+`pt-ppbases` in the source. Controls: `ppbases/controls-ppbases.sh` (`c_pp.S`, `rom_mini.S`, `rom_mini.ld`; 37 checks,
+`MUTANTS=1` adds three mutants that must fail). `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`,
 `types/controls-types.sh`, `ext/run.sh`, `index/controls-index.sh` and `controls-chan/run.sh` pass unchanged.
 
 - **Fix (shared path, not opt-in): `load_rom`'s synthesised relocation addend.** For a ROM load or store
@@ -48,8 +161,11 @@ here touches it (`stack-escape`, `spill-to-escaped-stack` and the frame model ar
   four-iteration initialisation loop, whose store then addressed NULL + 0x320 + 4i past the no-access page). New output line:
   `CLOOP fn+0xaddr reg K`. Mutant 2 (every loop accepted) fails four checks.
 - `--ctz-range` (needs `--index`): a direct call to `__ctzsi2` returns {0..31, 0xffffffff}: the archives' calls
-  bind to the ROM body (0x40053020: `neg`/`and` isolate the lowest set bit, `__clz_tab` lookup plus the shift
-  count minus 1, so 0 gives -1), read by hand. Used by `ppProcTxCallback`'s callback-table index. Before, X.
+  bind to the ROM body (`esp32c3.rom.libgcc.ld` sets `__ctzsi2 = 0x400007a8`, the ROM jump-table stub, a single `j`
+  to the body; 0x40053020 is the rev3 body behind it: `neg`/`and` isolate the lowest set bit, `__clz_tab` lookup plus
+  the shift count minus 1, so 0 gives -1), read by hand. The body makes no stores; its one memory access is a read of
+  ROM `__clz_tab` (read-only data, no pointers). Used by `ppProcTxCallback`'s callback-table index. Before, X.
+  Review 67 approved the reading; its negative control `f_ctzlo` (`ppbases/README.md`, "Controls") catches a model that drops -1.
 - `PTSTO_DEBUG` and the output format are otherwise unchanged; `--rom-init` prints `# rom-init: N zeroed ranges,
   M read-only names` and one `# rom-init RO` line per name on stderr.
 

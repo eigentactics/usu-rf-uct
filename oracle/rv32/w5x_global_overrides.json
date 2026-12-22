@@ -1,0 +1,48 @@
+{
+ "about": "Audit A-1222 (coordinator rulings 2026-12-22): value sets for libmesh screen (iii) fields that tools/mesh_global_writers.py leaves unconstrained, from a hand census of the pinned archives (evidence/c3-snowball-08/audit-a1222/libmesh/README.md). targets._w5x_stub_domain checks them like census fields (a path-sensitive condition per field) and makes twins: an out-of-set value becomes the set's largest member when above it, else its smallest. An over-tight set only removes credit.",
+ "osi_why": "NULL OS adapter in a body an app cannot call directly: esp_mesh_init needs esp_wifi_init, which installs g_osi_funcs_p for good (review 40, item 5)",
+ "fields": {
+  "g_log_level": {
+   "0:4": {
+    "values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "why": "only writer esp_wifi_internal_set_log_level stores a0 after bltu 7,a0 (0..7); .bss, so 0 before"
+   }
+  },
+  "g_mesh_self_organized": {
+   "0:1": {
+    "values": [
+     0,
+     1
+    ],
+    "why": "initialized 1 (.data); writers esp_mesh_init (li 1) and mesh_set_self_organized (a C bool from esp_mesh_set_self_organized, directly or via its io message)"
+   }
+  },
+  "g_mesh_ext_cfg": {
+   "189:1": {
+    "values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "why": "max_connection: esp_mesh_set_ap_connections stores 1..10 (blez, bge 10-nonmesh); esp_mesh_set_config compares with 10 (not fully traced); esp_mesh_init/stop memset 0"
+   }
+  }
+ }
+}

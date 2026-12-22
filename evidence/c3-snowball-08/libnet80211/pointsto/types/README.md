@@ -9,7 +9,7 @@ parallel: claude/pt-arity (arity and retain table for named externals, step 1) a
 (OS-adapter channels, step 3). For independent review. Nothing here is in `tools/infeasible_sites.json`,
 and no PROOF file is claimed: see "Verdict".
 
-Embargo handling: the BA/ADDBA/BAR state (F-08) and the TX pending list (private lead #287) are typed
+Embargo handling: held (embargo or private) state is typed
 like every other heap or static structure, by allocation site or by symbol. This document and the
 controls say nothing about their contents, their writers or their bugs.
 
@@ -146,7 +146,7 @@ and none can: every eb sub-object is in ESC in every run, whatever A-SUB does (w
 through a pointer loaded from untracked memory is a candidate writer of every eb field). When a later run
 keeps `ebd` out of ESC, the sites to prove are exactly the `ASUB ... refused` lines of that run under
 `--asub-sites FILE` whose removal changes the field's writer list; FILE then lists the proven ones. The BAR
-and pending-list paths are among those sites and stay held (F-08, #287).
+and other held paths are among those sites and stay held (private); see coordinator.
 
 ## New assumptions that need a ruling
 

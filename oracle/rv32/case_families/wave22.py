@@ -1166,5 +1166,12 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield mk_prof(nvs1045=1, ic665=1, cap=0, owe_ie_p=owe_ie, owe_len=5, opcl_r=1,
                       extra=((owe_ie, b"\xdd\x11\x50\x6f\x9a\x1c\x02\x11\x22\x33\x44\x55"
                                       b"\x04MyAP\x00\x06"),))
+        # Audit A-1222-full twins, appended last. (1) A received SSID element of length 0, on which the
+        # retail scan_check_hidden returns 1 as the stub does (the default hid_r = 1 is inconsistent with
+        # the visible "MyAP" element of the other cases). (2) Case 80 with a consistent threshold: AP
+        # authmode 3 (strength 4) under threshold authmode 6 (strength 7), the stub returning retail's
+        # cnx_get_authtype_strength values (case 80 is labelled beyond domain).
+        yield mk_prof(ssid_len=0, ssid_s=b"", hid_r=1)
+        yield mk_prof(rsn_p=rsn_ie, b124=3, nvs863=6, astr0=4, astr1=7)
         return
     return FALLTHROUGH

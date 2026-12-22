@@ -73,8 +73,8 @@ HEADER = {
     "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
     "desk": "bt-desk-1",
     "date": "2026-12-21",
-    "ruling": "",
-    "domain": ("BT desk domain (needs a coordinator ruling): ESP-IDF v6.1.1's default sdkconfig with "
+    "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: BT controller domain (bt-desk-1)'): the BT domain is ESP-IDF's default sdkconfig plus CONFIG_BT_ENABLED=y with HCI through esp_vhci_host_send_packet in domain; bodies reached only through functions headers tell apps not to call, or exported but undeclared, are no-c3-caller; ROM-bound bodies with no flash referrer and unreachable ROM copies are no-c3-caller; held BT bodies are tracked by count only. Second pass: llm_rpa_renew_to_handler open-static accepted; libbtdm_app_flash.a takes the same held list",
+    "domain": ("BT desk domain (coordinator ruling 2026-12-21): ESP-IDF v6.1.1's default sdkconfig with "
                "CONFIG_BT_ENABLED=y and every other option at its default (Bluedroid host, BLE 5.0 features y, "
                "VHCI, DTM/scan/adv/connection/security y, CCA mode NONE, BLE QA test n, ESP_PHY_MAC_BB_PD n, "
                "BLE_LOG_ENABLED n, CHECK_CONNECT_IND_ACCESS_ADDRESS n, minimum chip revision 3). Any HCI packet an "

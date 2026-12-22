@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# pp-refresh 2026-12-21: pp_wdev_funcs slot readers (slots.py); slots 172 ppTxPkt, 432 ppRxFragmentProc, 628 pm_coex_tbtt_process; 360 (ppRxPkt) is the positive control
+## rom rev0
+functions loading the table pointer: 82
+other references to pp_wdev_funcs: []
+172 tracked: ['wDev_ProcessRxSucData@400430cc', 'wDev_ProcessRxSucData@400431ee', 'ieee80211_output_pending_eb@400434d0', 'ieee80211_output_process@400439e4']
+172 any: ['wDev_ProcessRxSucData@40043052', 'wDev_ProcessRxSucData@400430cc', 'wDev_ProcessRxSucData@400431ee', 'ieee80211_output_pending_eb@400434d0', 'ieee80211_output_process@400439e4']
+432 tracked: ['ppRxPkt@40040a5c']
+432 any: ['ppRxPkt@40040a5c']
+628 tracked: ['pm_tbtt_process@4003d808']
+628 any: ['pm_tbtt_process@4003d808']
+360 tracked: ['ppTask@4003fe3a', 'esf_buf_alloc_dynamic@400401f8']
+360 any: ['ppTask@4003fe3a', 'esf_buf_alloc_dynamic@400401f8']
+## rom rev3
+functions loading the table pointer: 81
+other references to pp_wdev_funcs: []
+172 tracked: ['wDev_ProcessRxSucData@4004386c', 'wDev_ProcessRxSucData@40043988', 'ieee80211_output_pending_eb@40043c78', 'ieee80211_output_process@40044182']
+172 any: ['wDev_ProcessRxSucData@400437f2', 'wDev_ProcessRxSucData@4004386c', 'wDev_ProcessRxSucData@40043988', 'ieee80211_output_pending_eb@40043c78', 'ieee80211_output_process@40044182']
+432 tracked: ['ppRxPkt@40041534']
+432 any: ['ppRxPkt@40041534']
+628 tracked: ['pm_tbtt_process@4003e2b2']
+628 any: ['pm_tbtt_process@4003e2b2']
+360 tracked: ['ppTask@400408fc', 'esf_buf_alloc_dynamic@40040cc6']
+360 any: ['ppTask@400408fc', 'esf_buf_alloc_dynamic@40040cc6']
+## rom rev101
+functions loading the table pointer: 86
+other references to pp_wdev_funcs: []
+172 tracked: ['ieee80211_output_pending_eb@40045e74', 'ieee80211_output_process@40046376']
+172 any: ['wDev_ProcessRxSucData@40045a60', 'ieee80211_output_pending_eb@40045e74', 'ieee80211_output_process@40046376']
+432 tracked: ['ppRxPkt@40043aaa']
+432 any: ['ppRxPkt@40043aaa']
+628 tracked: ['pm_tbtt_process@40040b02']
+628 any: ['pm_tbtt_process@40040b02']
+360 tracked: ['ppTask@40042e50', 'esf_buf_alloc_dynamic@400431b4']
+360 any: ['ppTask@40042e50', 'esf_buf_alloc_dynamic@400431b4']
+## flash (17 pinned archives)
+functions loading the table pointer: 1
+other references to pp_wdev_funcs: ['wdev.o:wdev_funcs_init@42 sw a0,0(a4)', 'wdev.o:wdev_funcs_deinit@1e sw zero,0(s0)']
+172 tracked: []
+172 any: []
+432 tracked: []
+432 any: []
+628 tracked: []
+628 any: []
+360 tracked: []
+360 any: []

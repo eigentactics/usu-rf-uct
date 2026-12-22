@@ -1,59 +1,123 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# romgic.py over objdump -d of esp32c3_rev{0,3,101}_rom.elf (esp-rom-elfs 20260528), stores with immediate 13..19; and the 113..119 control (none, as in PROOF-wcp-gic116 §3)
-# base<- is the last definition in address order, not along the CFG. One row needs the CFG: ieee80211_set_tx_desc+0xea (rev0, rev3) is in the block at +0xe4, entered only from the branch at +0xc4, whose base register was set at +0xc0 by a load from offset 44 of s2 (the eb), as in the other rows; the address-order predecessor (+0xde) is a separate block ending in a jump.
-## rev0 13..19
-cnx_node_is_existing               -
-cnx_node_search                    -
-wifi_is_started                    -
-ieee80211_search_node              -
-wifi_get_macaddr                   -
-ieee80211_set_tx_desc              ieee80211_set_tx_desc+0x7c:sw off=16 base<-lw 44(s2); ieee80211_set_tx_desc+0x96:sw off=16 base<-lw 44(s2); ieee80211_set_tx_desc+0xd0:sw off=16 base<-lw 44(s2); ieee80211_set_tx_desc+0xea:sw off=16 base<-sltiu
-check_bss_queue                    -
-sta_input                          sta_input+0x486:sh off=18 base<-lw 0(s2)
-ampdu_dispatch                     -
-wifi_rf_phy_disable                -
-ieee80211_crypto_encap             -
-ieee80211_crypto_decap             -
-ieee80211_decap                    -
-# functions loading g_ic_ptr: 13
-## rev0 113..119
-# functions loading g_ic_ptr: 13
-## rev3 13..19
-cnx_node_is_existing               -
-cnx_node_search                    -
-wifi_is_started                    -
-ieee80211_search_node              -
-wifi_get_macaddr                   -
-ieee80211_set_tx_desc              ieee80211_set_tx_desc+0x7c:sw off=16 base<-lw 44(s2); ieee80211_set_tx_desc+0x96:sw off=16 base<-lw 44(s2); ieee80211_set_tx_desc+0xd0:sw off=16 base<-lw 44(s2); ieee80211_set_tx_desc+0xea:sw off=16 base<-sltiu
-check_bss_queue                    -
-sta_input                          sta_input+0x482:sh off=18 base<-lw 0(s2)
-ampdu_dispatch                     -
-wifi_rf_phy_disable                -
-ieee80211_crypto_encap             -
-ieee80211_crypto_decap             -
-ieee80211_decap                    -
-# functions loading g_ic_ptr: 13
-## rev3 113..119
-# functions loading g_ic_ptr: 13
-## rev101 13..19
-r_sch_arb_insert                   -
-cnx_node_is_existing               -
-cnx_node_search                    -
-ieee80211_output_pending_eb        -
-wifi_is_started                    -
-ieee80211_search_node              -
-ieee80211_output_process           -
-wifi_get_macaddr                   -
-ieee80211_encap_esfbuf             ieee80211_encap_esfbuf+0x34c:sb off=16 base<-lw 44(s0); ieee80211_encap_esfbuf+0x368:sw off=16 base<-lw 44(s0)
-ieee80211_set_tx_desc              ieee80211_set_tx_desc+0x76:sw off=16 base<-lw 44(s1); ieee80211_set_tx_desc+0x8c:sw off=16 base<-lw 44(s1); ieee80211_set_tx_desc+0xb4:sw off=16 base<-lw 44(s1)
-sta_input                          sta_input+0x11e:sh off=18 base<-lw 0(s8)
-ampdu_dispatch                     -
-wifi_rf_phy_enable                 -
-wifi_rf_phy_disable                -
-ieee80211_crypto_encap             -
-ieee80211_crypto_decap             -
-ieee80211_decap                    -
-# functions loading g_ic_ptr: 17
-## rev101 113..119
-# functions loading g_ic_ptr: 17
+# romflow.py (review 68's flow-sensitive tracker) over objdump -d of esp32c3_rev{0,3,101}_rom.elf (esp-rom-elfs 20260528).
+# Per function deriving g_ic: stores overlapping the range, retained g_ic values, calls with a g_ic value in a0..a7. '-' = none.
+# Replaces the romgic.py output (unsound, review 68). rev3 is the default image's ROM; rev0 and rev101 are listed for completeness.
+## rev0 g_ic+16..+19
+cnx_node_is_existing             -
+cnx_node_search                  -
+ieee80211_output_pending_eb      400434d8 call a4 with g_ic in a3=['420']; 400434fe sw stores g_ic+['420'] value to 424(a4)
+wifi_is_started                  -
+ieee80211_search_node            -
+ieee80211_output_process         400438c8 call a5 with g_ic in a4=['0']
+wifi_get_macaddr                 -
+ieee80211_encap_esfbuf           -
+ieee80211_set_tx_desc            -
+check_bss_queue                  400442a2 call <memcmp> with g_ic in a5=['0']
+sta_input                        -
+ampdu_dispatch                   -
+ieee80211_ampdu_start_age_timer  40044c40 call a4 with g_ic in a0=['588'],a5=['0']
+wifi_rf_phy_enable               40044f86 call a5 with g_ic in a4=['0']
+wifi_rf_phy_disable              4004503c call a5 with g_ic in a4=['0']
+ieee80211_crypto_encap           -
+ieee80211_crypto_decap           4004513c call a5 with g_ic in a4=['0']
+ieee80211_decap                  -
+# functions deriving g_ic: 18
+## rev0 g_ic+113..+119
+cnx_node_is_existing             -
+cnx_node_search                  -
+ieee80211_output_pending_eb      400434d8 call a4 with g_ic in a3=['420']; 400434fe sw stores g_ic+['420'] value to 424(a4)
+wifi_is_started                  -
+ieee80211_search_node            -
+ieee80211_output_process         400438c8 call a5 with g_ic in a4=['0']
+wifi_get_macaddr                 -
+ieee80211_encap_esfbuf           -
+ieee80211_set_tx_desc            -
+check_bss_queue                  400442a2 call <memcmp> with g_ic in a5=['0']
+sta_input                        -
+ampdu_dispatch                   -
+ieee80211_ampdu_start_age_timer  40044c40 call a4 with g_ic in a0=['588'],a5=['0']
+wifi_rf_phy_enable               40044f86 call a5 with g_ic in a4=['0']
+wifi_rf_phy_disable              4004503c call a5 with g_ic in a4=['0']
+ieee80211_crypto_encap           -
+ieee80211_crypto_decap           4004513c call a5 with g_ic in a4=['0']
+ieee80211_decap                  -
+# functions deriving g_ic: 18
+## rev3 g_ic+16..+19
+cnx_node_is_existing             -
+cnx_node_search                  -
+ieee80211_output_pending_eb      40043c80 call a4 with g_ic in a3=['420']; 40043ca6 sw stores g_ic+['420'] value to 424(a4)
+wifi_is_started                  -
+ieee80211_search_node            -
+ieee80211_output_process         40044064 call a5 with g_ic in a4=['0']
+wifi_get_macaddr                 -
+ieee80211_encap_esfbuf           -
+ieee80211_set_tx_desc            -
+check_bss_queue                  40044ad0 call <memcmp> with g_ic in a5=['0']
+sta_input                        40045140 call <memcmp> with g_ic in a5=['0']
+ampdu_dispatch                   -
+ieee80211_ampdu_start_age_timer  4004546c call a4 with g_ic in a0=['588'],a5=['0']
+wifi_rf_phy_enable               400457b6 call a5 with g_ic in a4=['0']
+wifi_rf_phy_disable              40045868 call a5 with g_ic in a4=['0']
+ieee80211_crypto_encap           -
+ieee80211_crypto_decap           40045968 call a5 with g_ic in a4=['0']
+ieee80211_decap                  -
+# functions deriving g_ic: 18
+## rev3 g_ic+113..+119
+cnx_node_is_existing             -
+cnx_node_search                  -
+ieee80211_output_pending_eb      40043c80 call a4 with g_ic in a3=['420']; 40043ca6 sw stores g_ic+['420'] value to 424(a4)
+wifi_is_started                  -
+ieee80211_search_node            -
+ieee80211_output_process         40044064 call a5 with g_ic in a4=['0']
+wifi_get_macaddr                 -
+ieee80211_encap_esfbuf           -
+ieee80211_set_tx_desc            -
+check_bss_queue                  40044ad0 call <memcmp> with g_ic in a5=['0']
+sta_input                        40045140 call <memcmp> with g_ic in a5=['0']
+ampdu_dispatch                   -
+ieee80211_ampdu_start_age_timer  4004546c call a4 with g_ic in a0=['588'],a5=['0']
+wifi_rf_phy_enable               400457b6 call a5 with g_ic in a4=['0']
+wifi_rf_phy_disable              40045868 call a5 with g_ic in a4=['0']
+ieee80211_crypto_encap           -
+ieee80211_crypto_decap           40045968 call a5 with g_ic in a4=['0']
+ieee80211_decap                  -
+# functions deriving g_ic: 18
+## rev101 g_ic+16..+19
+cnx_node_is_existing             -
+cnx_node_search                  -
+ieee80211_output_pending_eb      40045e66 sw stores g_ic+['420'] value to 424(a5); 40045e78 call a5 with g_ic in a4=['420']
+wifi_is_started                  -
+ieee80211_search_node            -
+ieee80211_output_process         400461bc call a5 with g_ic in a4=['0']
+wifi_get_macaddr                 400463dc call <memcpy> with g_ic in a1=['520', '526'],a4=['0'],a5=['520', '526']
+ieee80211_encap_esfbuf           -
+ieee80211_set_tx_desc            -
+sta_input                        40046dde call <memcmp> with g_ic in a3=['0']
+ampdu_dispatch                   -
+ieee80211_ampdu_start_age_timer  40047172 call a4 with g_ic in a0=['588'],a5=['0']
+wifi_rf_phy_enable               -
+wifi_rf_phy_disable              400474c2 call a5 with g_ic in a4=['0']
+ieee80211_crypto_encap           40047574 call a5 with g_ic in a4=['0', 'None']; 40047574 call a5 with g_ic in a4=['0']
+ieee80211_crypto_decap           400475ee call a5 with g_ic in a4=['0']
+ieee80211_decap                  -
+# functions deriving g_ic: 17
+## rev101 g_ic+113..+119
+cnx_node_is_existing             -
+cnx_node_search                  -
+ieee80211_output_pending_eb      40045e66 sw stores g_ic+['420'] value to 424(a5); 40045e78 call a5 with g_ic in a4=['420']
+wifi_is_started                  -
+ieee80211_search_node            -
+ieee80211_output_process         400461bc call a5 with g_ic in a4=['0']
+wifi_get_macaddr                 400463dc call <memcpy> with g_ic in a1=['520', '526'],a4=['0'],a5=['520', '526']
+ieee80211_encap_esfbuf           -
+ieee80211_set_tx_desc            -
+sta_input                        40046dde call <memcmp> with g_ic in a3=['0']
+ampdu_dispatch                   -
+ieee80211_ampdu_start_age_timer  40047172 call a4 with g_ic in a0=['588'],a5=['0']
+wifi_rf_phy_enable               -
+wifi_rf_phy_disable              400474c2 call a5 with g_ic in a4=['0']
+ieee80211_crypto_encap           40047574 call a5 with g_ic in a4=['0', 'None']; 40047574 call a5 with g_ic in a4=['0']
+ieee80211_crypto_decap           400475ee call a5 with g_ic in a4=['0']
+ieee80211_decap                  -
+# functions deriving g_ic: 17

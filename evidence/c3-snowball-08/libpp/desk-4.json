@@ -12,7 +12,7 @@
   "2026-12-18 owner: rig gaps are skipped",
   "2026-12-19 esp_private headers are not public API",
   "2026-12-20 Kconfig gates vs runtime config gates",
-  "2026-12-20 embargo scope (F-06/F-08)"
+  "2026-12-20 hold scope for entry NULL tests and data-path sites"
  ],
  "dispositions": {
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
@@ -21,15 +21,15 @@
  },
  "categories": {
   "proposal": "a board route through real callers (routes below)",
-  "held": "embargo or private lead; see coordinator",
+  "held": "held (private); see coordinator",
   "open": "the desk could not settle it; the reason and a proposed disposition where there is one"
  },
  "method": "refscan.py (anchor- and addend-aware; control ppTxPkt: 7 references) -> desk-4/refscan.json; tools/caller_census.py --archive libpp.a (roots, ESP-IDF mentions, ROM ld/ELF); romslots2.py (slot set adapted) and desk-4/fnslots.py over the rev0/rev3/rev101 ROM listings; per-call-site guards read in objdump -dr --disassemble=NAME of the pinned members (not committed).",
  "summary": {
   "no-c3-caller": 15,
-  "board proposal": 42,
+  "board proposal": 40,
   "open": 3,
-  "held": 2,
+  "held": 4,
   "disabled-by-esp-idf": 13,
   "group_c": 1,
   "bodies": 76,
@@ -45,7 +45,6 @@
   "P-6M": "An app call: esp_mesh_set_6m_rate(true/false) before esp_wifi_start, in any image.",
   "P-KEEPALIVE-SCAN": "STA joined, idle until the keep-alive timer fires, with an off-channel passive scan in progress at that moment (long dwell).",
   "P-LR": "Desk A scenario D (LR protocol on STA, then on AP) with C3_COVERAGE=libpp.a.",
-  "P-TKIPFRAG": "Rig AP in a WPA-TKIP profile with a low fragmentation threshold and downlink UDP above it. Rig-gap if the card does not fragment.",
   "P-RXEXHAUST": "Hand-written wifi_init_config_t with the smallest static_rx_buf_num accepted, and a downlink UDP burst to an app that drains slowly.",
   "P-SOFTAP-CHAN": "SoftAP with a C3 peer associated, then a SoftAP channel change; the node+172 writer is open.",
   "P-TRC-PHYMODE": "Protocol 11b-only, then 11bg, then LR, each with sustained uplink. Waits on the open writer questions (rc+14, ic_set_trc config +25). No A-MPDU route is used.",
@@ -134,15 +133,6 @@
    "proposal": "P-6M",
    "basis": "Declared in components/esp_wifi/include/esp_mesh_internal.h:239, a public include directory (coordinator 2026-12-20). It has no caller in any archive, so the app calls it: esp_mesh_set_6m_rate(true), then (false), before esp_wifi_start (its documented precondition). It stores one byte and returns 0, so this can ride along in any image, e.g. desk A's B0."
   },
-  "hal_agreement_clr_rx_ba": {
-   "member": "hal_ampdu.o",
-   "coverage": "candidate",
-   "references": [
-    "libpp.a(if_hwctrl.o) .text.ic_reset_rx_ba"
-   ],
-   "held": "F-08",
-   "basis": "Its only reference is ic_reset_rx_ba (rig-gap in libpp/dispositions.json), which resets a hardware RX block-ack window on a resync condition of the RX BA session. Held: BA/ADDBA handling (F-08), see coordinator. If the coordinator prefers, it can follow its caller to rig-gap."
-  },
   "hal_ba_session_restore": {
    "member": "hal_ampdu.o",
    "coverage": "candidate",
@@ -150,17 +140,7 @@
     "libpp.a(wdev.o) .wifi0iram.7"
    ],
    "proposal": "P-MACSLEEP",
-   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. The per-slot arms test a hardware BA-valid bit, so a valid slot needs an RX BA session from our AP. That is ordinary traffic, but any case or proof about those arms is held under F-08; see coordinator.",
-   "held_for_strength": "F-08"
-  },
-  "hal_ba_session_restore_by_hw_index": {
-   "member": "hal_ampdu.o",
-   "coverage": "candidate",
-   "references": [
-    "libnet80211.a(ieee80211_ht.o) .text.ampdu_process_multicast_address_qos_frame"
-   ],
-   "held": "F-08",
-   "basis": "Its only reference is libnet80211 ampdu_process_multicast_address_qos_frame (ieee80211_ht.o, candidate). The arm depends on RX BA session state (F-08). Held (embargo); see coordinator."
+   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. Only reach is proposed."
   },
   "hal_ba_session_store": {
    "member": "hal_ampdu.o",
@@ -169,8 +149,7 @@
     "libpp.a(wdev.o) .wifi0iram.8"
    ],
    "proposal": "P-MACSLEEP",
-   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. The per-slot arms test a hardware BA-valid bit, so a valid slot needs an RX BA session from our AP. That is ordinary traffic, but any case or proof about those arms is held under F-08; see coordinator.",
-   "held_for_strength": "F-08"
+   "basis": "Called unconditionally from wdev_mac_special_reg_store/_load on every MAC power-down/up; see hal_disable_mac. Reach only. Only reach is proposed."
   },
   "hal_beacon_ie_crc_get": {
    "member": "hal_mac.o",
@@ -189,15 +168,6 @@
    ],
    "proposal": "P-MACSLEEP",
    "basis": "Callers: wdev_mac_special_reg_store/_load and wdev_mac_sleep/_wakeup (all whole, through override coverage in ps-a2). Each calls this body unconditionally, except wdev_mac_sleep, which reaches hal_disable_mac on its main path after the rx-list check. In a normal image the callers are ROM-bound, so the caller set is the override image (12-18 ruling). A2's override coverage of linked C callees was not shipped and gives no receipt. So: rerun A2 (C3_ROM_OVERRIDE_ONLY = the wdev_mac_* bodies; light sleep with MAC/BB power-down) with JTAG plain breakpoints on these callees, or let romov_reach.py credit callees entered from an overridden caller."
-  },
-  "hal_crypto_is_key_valid": {
-   "member": "hal_crypto.o",
-   "coverage": "candidate",
-   "references": [
-    "libpp.a(if_hwctrl.o) .text.ic_obtain_key"
-   ],
-   "proposal": "P-TKIPFRAG",
-   "basis": "ppRxFragmentProc (whole) calls ic_obtain_key at +0x3c4 on the reassembly path, when the frame's cipher code is 2 (TKIP MIC check). ic_obtain_key loops hal_crypto_is_key_valid over key slots. ROM slot +492 is read only by ROM ppRxFragmentProc, which rom.ld comments out. Scenario: rig AP in a WPA-TKIP profile (as round o) with a low fragmentation threshold and a downlink UDP stream above it. Rig-gap candidate: the TX-side TKIP fragment bodies (ppTxFragmentProc, ppAssembleMicHdr) are already rig-gap, and this AP card may not fragment downlink."
   },
   "hal_disable_mac": {
    "member": "hal_mac.o",
@@ -235,7 +205,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "hal_mac_is_low_rate_enabled": {
    "member": "hal_mac.o",
@@ -335,16 +306,6 @@
    ],
    "proposal": "P-CSA",
    "basis": "cnx_softap_csa (whole) calls ic_get_next_bcnoffset twice (+0x18a, +0x1a2), and that tail-calls wDev_Get_Next_BcnOffset. This is past its gates: SoftAP running (g_ic+486), the STA's new home channel differs from the SoftAP channel, and both are in one band. Scenario: APSTA, SoftAP on channel 1, then the STA joins our rig AP on channel 6, so the SoftAP switches channel with CSA. C3_COVERAGE=libpp.a. Channels 1/6 only."
-  },
-  "ic_obtain_key": {
-   "member": "if_hwctrl.o",
-   "coverage": "candidate",
-   "references": [
-    "libpp.a(pp.o) .wifirxiram.25",
-    "libpp.a(wdev.o) .text.wdev_funcs_init"
-   ],
-   "proposal": "P-TKIPFRAG",
-   "basis": "ppRxFragmentProc (whole) calls ic_obtain_key at +0x3c4 on the reassembly path, when the frame's cipher code is 2 (TKIP MIC check). ic_obtain_key loops hal_crypto_is_key_valid over key slots. ROM slot +492 is read only by ROM ppRxFragmentProc, which rom.ld comments out. Scenario: rig AP in a WPA-TKIP profile (as round o) with a low fragmentation threshold and a downlink UDP stream above it. Rig-gap candidate: the TX-side TKIP fragment bodies (ppTxFragmentProc, ppAssembleMicHdr) are already rig-gap, and this AP card may not fragment downlink."
   },
   "ic_register_ftm_callbacks": {
    "member": "if_hwctrl.o",
@@ -451,7 +412,8 @@
    "proposal": "P-FTM-RESP",
    "basis": "lmacTxDone (flash under the default sdkconfig; whole) calls it at +0x3a on every TX completion when g_wifi_menuconfig+64 bit 3 (feature_caps responder) is set. Hand-written feature_caps bit 3 and any uplink frame. Its inner wDev_ftm_record_t1t4 arm needs a responder session; see that body.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: lmac_record_txtime <- lmacTxDone",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "lmac_update_tx_statistic": {
    "member": "lmac.o",
@@ -515,9 +477,8 @@
     "libpp.a(trc.o) .text.rcUpdatePhyMode"
    ],
    "proposal": "P-TRC-PHYMODE",
-   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are TX A-MPDU, whose session state follows a received ADDBA response (F-08; no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
-   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
-   "held_for_strength": "F-08 for the A-MPDU callers"
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route. Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)"
   },
   "rc11GRate2SchedIdx": {
    "member": "trc.o",
@@ -526,9 +487,8 @@
     "libpp.a(trc.o) .text.rcUpdatePhyMode"
    ],
    "proposal": "P-TRC-PHYMODE",
-   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are TX A-MPDU, whose session state follows a received ADDBA response (F-08; no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
-   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
-   "held_for_strength": "F-08 for the A-MPDU callers"
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route. Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)"
   },
   "rcGet11BHighestRateIdx": {
    "member": "trc.o",
@@ -567,9 +527,8 @@
     "libpp.a(trc.o) .text.rcUpdatePhyMode"
    ],
    "proposal": "P-TRC-PHYMODE",
-   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route: the other two are TX A-MPDU, whose session state follows a received ADDBA response (F-08; no case may target them). Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
-   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)",
-   "held_for_strength": "F-08 for the A-MPDU callers"
+   "basis": "rcUpdatePhyMode (whole) installs rc11GRate2SchedIdx, rc11BRate2SchedIdx or rcLoRaRate2SchedIdx at rc+116, by phymode (11g / 11b-only / LR). The callers of rc+116 are flash rcUpdateRate +0x8e (rc+14 == 2 and trc_calc_duration(rc+76) > 125000), ROM-bound rcGetAmpduSched, and rcUpdateTxDoneAmpdu2. Use only the rcUpdateRate route. Scenario: protocol 11b-only, then 11bg, then LR (with P-LR), each with sustained uplink to our AP. R1 (default chain with traffic) did not enter them.",
+   "open_question": "which writer sets rc+14 = 2 (the rcUpdateRate arm)"
   },
   "rcSetBarRate": {
    "member": "trc.o",
@@ -579,7 +538,7 @@
    ],
    "proposal": "P-11B",
    "basis": "Route: esp_wifi_config_11b_rate -> ic_set_bar_rate -> ppSetBarRate (pp.o, another desk's member) -> rcSetBarRate, once for each of the 4 trc entries; arms disable=0/1. This writes only the configured BAR rate. It is not BAR frame handling and does not touch ppReSendBar, but the coordinator may still prefer to hold it under 'BAR paths'.",
-   "ruling": "coordinator 2026-12-21: outside the F-08 hold (app-configured BAR rate; no BAR frame handling)"
+   "ruling": "coordinator 2026-12-21: not held (app-configured rate)"
   },
   "rc_get_G6M_sched": {
    "member": "trc.o",
@@ -647,7 +606,7 @@
     "libpp.a(wdev.o) .text.wdev_funcs_init"
    ],
    "proposal": "P-CTRLFRAME",
-   "basis": "wDev_ProcessRxSucData (whole) calls it for received control frames whose subtype is 0-7, 14 or 15 (not PS-Poll 10, BAR/BA 8/9, RTS 11, CTS/ACK 12/13). With third argument 1 (the batch index from wdevProcessRxSucDataAll), it copies the frame and runs wdev_csi_rx_process; otherwise it logs. Not the PS-Poll path (#287) and not BAR (F-08). Peer frame fields are in domain (12-18 ruling). Scenario: a counting-only promiscuous probe with the control filter, to see whether our AP card sends any such subtype (CF-End, control wrapper, trigger). If it sends none, rig-gap.",
+   "basis": "wDev_ProcessRxSucData (whole) calls it for received control frames whose subtype is 0-7, 14 or 15 (not PS-Poll 10, BAR/BA 8/9, RTS 11, CTS/ACK 12/13). With third argument 1 (the batch index from wdevProcessRxSucDataAll), it copies the frame and runs wdev_csi_rx_process; otherwise it logs. Not a held path. Peer frame fields are in domain (12-18 ruling). Scenario: a counting-only promiscuous probe with the control filter, to see whether our AP card sends any such subtype (CF-End, control wrapper, trigger). If it sends none, rig-gap.",
    "likely": "rig-gap"
   },
   "wDev_RxSecError": {
@@ -696,7 +655,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_record_ftm_data_local +0xb2, for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags (byte1 & 0x48). It then calls the registered callback if there is one; under the default sdkconfig there is none (FTM-ATTACH-STUB), and the body still runs. A peer C3 sending FTM frames gives it, since received frame fields are in domain.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): disabled-by-esp-idf (it needs a board-sent FTM request); recorded in libpp/dispositions.json by pp-triage b25e4426"
   },
   "wDev_ftm_set_t1t4": {
    "member": "wdev.o",
@@ -719,7 +679,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "wDev_record_ftm_data_local": {
    "member": "wdev.o",
@@ -730,7 +691,8 @@
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
    "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling_claims_audit": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "wdev_csi_hw_bug_check": {
    "member": "wdev.o",
@@ -855,5 +817,9 @@
   "R1-asm": "ic_set_bssid's RISC-V body is a naked asm tail call, so -finstrument-functions coverage cannot see it, and 'linked, not entered' in reach-20261219T0840 is not evidence for it.",
   "G1-correction": "wDev_SnifferRxAmpdu has no live caller (its only callers are dead wDev_IndicateAmpdu and a slot read only by dead rev0 ROM), so the libpp README's G1 item (sustained downlink A-MPDU) cannot reach it.",
   "romslots2-undercount": "romslots2.py missed rev0 wDev_IndicateAmpdu's +484 read (the base was loaded more than 40 instructions earlier). desk-4/fnslots.py is a flow-insensitive per-function cross-check; no conclusion here rests on romslots2 alone."
+ },
+ "held": {
+  "count": 4,
+  "note": "held (private); see coordinator; names not tracked"
  }
 }

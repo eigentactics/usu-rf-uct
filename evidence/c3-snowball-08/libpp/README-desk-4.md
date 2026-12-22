@@ -19,7 +19,7 @@ The record is `desk-4.json`, in the per-body shape of `desk-2.json` and `libnet8
 | disabled-by-esp-idf (proposed) | 8 |
 | group_c, ROM-bound (`rssi_margin`) | 1 |
 | board proposal | 46 |
-| held (F-08) | 2 |
+| held (private); see coordinator | 2 |
 | open (analysis) | 4 |
 
 ## Method
@@ -93,8 +93,9 @@ Each of these has no route from anything a C3 image runs.
   unless `CONFIG_ESP_WIFI_FTM_ENABLE` is set. See the FTM note below.
 - **`lmac_update_tx_statistic`.** Its only reader in any revision is rev101 ROM `lmacTxDone` (slot
   +744). That copy runs only when `esp32c3.rom.eco7.ld` binds `lmacTxDone`, which happens only for
-  `CONFIG_ESP32C3_REV_MIN_FULL >= 101` (the default is 3). **Needs a ruling:** a Kconfig choice that
-  selects a ROM-binding linker script is not an `#if` in source.
+  `CONFIG_ESP32C3_REV_MIN_FULL >= 101` (the default is 3). A Kconfig choice that selects a
+  ROM-binding linker script is not an `#if` in source; the coordinator ruled on 2026-12-21 that it is
+  disabled-by-esp-idf (desk 4b below).
 
 ## Board proposals (46)
 
@@ -104,15 +105,15 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   sub-dumps. The API is public and ungated. Its earlier entry was in a libnet80211-coverage round.
 - **P-11B (4).** `esp_wifi_config_11b_rate`, called between init and start, reaches
   `ic_set_bar_rate`, `rcSetBarRate` (through pp.o's `ppSetBarRate`), `ic_trc_update_def_rate` and
-  `trc_update_def_rate`. `rcSetBarRate` only writes the configured BAR rate. It is not BAR frame
-  handling, but **the coordinator should confirm** that it falls outside the F-08 hold.
+  `trc_update_def_rate`. `rcSetBarRate` only writes the configured rate; the coordinator
+  confirmed on 2026-12-21 that it is not held (desk 4b below).
 - **P-MACSLEEP (6).** `hal_beacon_ie_crc_get`/`_set`, `hal_disable_mac`/`hal_enable_mac` and
   `hal_ba_session_store`/`_restore`.
   - Their callers are the ROM-bound `wdev_mac_*` bodies, entered in ps-a2. Each calls these
     unconditionally.
   - ps-a2's override coverage of linked callees was not shipped. So: rerun ps-a2 with JTAG
     breakpoints, or let `romov_reach.py` credit callees.
-  - The BA-slot arms of the store/restore pair are held for strength (F-08); reach only.
+  - Only reach is proposed for the store/restore pair.
 - **P-ROMOV-JTAG (2).** `ic_ebuf_recycle_tx` and `lmacRxDone` are ROM-bound and selectable, but
   uninstrumented. Use override plus JTAG on the default chain.
 - **P-JTAG-ASM (1).** `ic_set_bssid`'s RISC-V body is a naked asm tail call, which coverage cannot
@@ -129,8 +130,6 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   - Scenario: the keep-alive timer fires during an off-channel scan.
 - **P-LR (2).** `wDev_enable_low_rate` and `hal_mac_enable_low_rate`, from `ieee80211_phy_init`
   with an interface LR flag set (desk A scenario D).
-- **P-TKIPFRAG (2).** `ic_obtain_key` and `hal_crypto_is_key_valid`, on `ppRxFragmentProc`'s TKIP
-  reassembly path. They need downlink fragments under TKIP. This is a rig-gap candidate.
 - **P-RXEXHAUST (2).** `hal_mac_rx_set_base` (RX list empty or finished) uses a hand-written small
   `static_rx_buf_num`. `wdev_dump_rx_linked_list` needs the MAC to ignore a reload for 99,999 polls;
   it is likely a rig-gap.
@@ -140,13 +139,12 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   - **The three `Rate2SchedIdx` bodies.** `rcUpdatePhyMode` installs them at rc+116 by phymode.
     - Callers: flash `rcUpdateRate` (rc+14 == 2, more than 125 ms elapsed), ROM-bound
       `rcGetAmpduSched`, and `rcUpdateTxDoneAmpdu2`.
-    - Only the `rcUpdateRate` route is proposed. The two A-MPDU callers depend on TX BA session
-      state from a received ADDBA response (F-08).
+    - Only the `rcUpdateRate` route is proposed.
     - Open question: the writer that sets rc+14 to 2.
   - **The three `rcGet11*HighestRateIdx` bodies.** They need a non-zero byte +25 in `ic_set_trc`'s
     config argument; its writer is not resolved. The `trc_onAmpduOp` write is not touched.
 - **P-CTRLFRAME (1).** `wDev_IndicateCtrlFrame`, the CSI copy for control subtypes 0-7, 14 and 15.
-  It is neither the PS-Poll path (#287) nor BAR.
+  It is not a held path.
   - First, a counting-only probe for whether our AP card sends any such subtype.
   - If it sends none: rig-gap.
 - **P-FTM-INIT and P-FTM-RESP (9).** Default sdkconfig with hand-written `feature_caps`.
@@ -160,9 +158,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 
 ## Held (2) and open (4)
 
-- **Held (F-08); see coordinator.**
-  - `hal_agreement_clr_rx_ba`: its only caller is the rig-gap `ic_reset_rx_ba`.
-  - `hal_ba_session_restore_by_hw_index`: its only caller is `ampdu_process_multicast_address_qos_frame`.
+- **Held (2): held (private); see coordinator.** Names not tracked.
 - **Open:**
   - **`esf_buf_recycle_default_handler`.** Still waits on the typed buffer census of the +26 type
     byte, which is an interior-pointer trap.
@@ -183,8 +179,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 2. **ROM-binding Kconfig choice.** Rule on `lmac_update_tx_statistic`: is a non-default Kconfig
    choice that selects a ROM-binding linker script (`ESP32C3_REV_MIN_101`, `eco7.ld`) a ground for
    disabled-by-esp-idf?
-3. **`rcSetBarRate`.** Confirm it falls outside the F-08 hold (a config writer, not frame
-   handling).
+3. **`rcSetBarRate`.** Confirm it falls outside the hold (a config writer).
 4. **`rssi_margin`.** Add it to `group_c`, as for `ppResortTxAMPDU` (ROM_ONLY, triage-02 hazard 4).
 
 ## Desk 4b (2026-12-21): rulings applied, FTM re-audit
@@ -193,7 +188,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 - **FTM attach stub.** Bodies reachable only through what `ieee80211_ftm_attach` installs are
   disabled-by-esp-idf. Bodies that public APIs reach without the attach stay in domain.
 - **`lmac_update_tx_statistic`:** disabled-by-esp-idf, since the rev101 ROM binding is non-default.
-- **`rcSetBarRate`:** outside F-08.
+- **`rcSetBarRate`:** outside the hold.
 - **`rssi_margin`:** joins `group_c`.
 
 **Libpp records.** `desk-4.json` carries the rulings. `wDev_ftm_record_t1t4` moves from open to
@@ -236,7 +231,8 @@ open.
   - **18 of the 21 withdrawals return to `bodies` as disabled-by-esp-idf, each with a `history`
     line.** These are the responder session, allocation and burst helpers, the measurement send,
     the FTM timers and their processes, and `public_send_action_ftm_resp`.
-  - **3 stay withdrawn as board candidates:** `cnx_is_any_node_connected`,
+  - **3 stay withdrawn as board candidates** (moved to disabled-by-esp-idf by the second commit below):
+    `cnx_is_any_node_connected`,
     `ftm_initiator_offchan_negotiate_sess` and `ftm_request_timeout`. All three run under
     `esp_wifi_ftm_initiate_session`, via `ftm_initiator_start_session` or `roc_op_start`.
   - **4 candidates are added as disabled-by-esp-idf:** `ftm_record_t1t4_cb`, `ftm_set_t1t4_cb`,
@@ -248,9 +244,11 @@ open.
   - `ieee80211_ftm_request_txcb`, `ftm_record_t2t3_cb`;
   - `ftm_send_request`, `ftm_initiator_process_resp`, `ftm_initiator_cleanup`.
 
-  They were reached only in the opt-in images. The ledger is unchanged. **The coordinator decides**
-  how their notes record that a default build does not reach them.
-- **The initiator API set stays in domain.** These are `esp_wifi_ftm_*`, `ftm_start_initiator_local`,
+  They were reached only in the opt-in images. The ledger is unchanged: the coordinator's 2026-12-21
+  FTM attach ruling keeps them whole with their "reached under the opt-in `ESP_WIFI_FTM_ENABLE`"
+  notes, which the ledger already carries.
+- **The initiator API set stays in domain** (superseded the same day: see "the FTM initiator API does
+  not link" below). These are `esp_wifi_ftm_*`, `ftm_start_initiator_local`,
   session start, negotiate, abort and end, `ftm_parse_data` and post-event. Whole entries in it stay
   whole.
   - **Caution for the board agent.** Without the attach, the initiator's request send has no
@@ -286,9 +284,24 @@ initiator API:
 - **Why the ruling may still cover them.** The ruling limits itself to FTM-only paths. These bodies
   are FTM bodies, but their path is not FTM-only.
 - So I did not move them. If the coordinator still wants them disabled, they move with one edit each.
+- **Ruled (coordinator 2026-12-21, "rulings: claims audit").** The first four are in domain (the live
+  RX/TX path with `feature_caps` bits 2/3 set, no FTM API); rounds apiz3/3b have since made all four
+  `whole`. `wDev_ftm_record_t2t3` is disabled-by-esp-idf (it needs a board-sent FTM request); pp-triage
+  `b25e4426` records it in `dispositions.json`.
 
 **Counts now.**
-- FTM audit: 33 in domain (28 whole plus these 5), 43 disabled-by-esp-idf, 3 no-c3-caller, 1 open.
+- FTM audit: 24 in domain (20 whole plus the four live-path bodies, now whole), 52 disabled-by-esp-idf,
+  3 no-c3-caller, 1 open (after the claims-audit rulings).
+  The claims audit (2026-12-21) applied the link ruling to the whole entries too: rerunning
+  `desk-4/ftm_reach.py` with `esp_wifi_ftm_initiate_session` cut leaves 8 of the 28 whole in-domain
+  entries reachable only under the initiator API (`whole_initiator_api_only` in
+  `desk-4-ftm-audit.json`: the API itself, `wifi_ftm_start_initiator_process`,
+  `ftm_start_initiator_local`, `ftm_initiator_start_session`, `ftm_initiator_negotiate_session`,
+  `ftm_get_phy_comp`, `ftm_burst_dur_to_usec`, `ftm_validate_initiator_config`). They are
+  disabled-by-esp-idf and stay whole on their opt-in reach. The other 20 have a non-FTM caller
+  (`cnx_sta_leave`, `cnx_node_leave`, `ieee80211_add_extcap`, `ieee80211_ifdetach`,
+  `wifi_destroy_softap`) or a public FTM API other than `esp_wifi_ftm_initiate_session` (end
+  session, report, responder offset), which the link ruling does not name.
 - libpp desk 4:
 
 | Outcome | Bodies |
@@ -296,6 +309,8 @@ initiator API:
 | no-c3-caller | 15 |
 | disabled-by-esp-idf | 13 |
 | group_c | 1 |
-| board proposal | 42 |
-| held | 2 |
+| board proposal | 40 |
+| held | 4 |
 | open | 3 |
+
+(Claims audit, 2026-12-21: two former board proposals are now held (private); see coordinator.)

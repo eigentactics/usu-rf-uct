@@ -68,10 +68,10 @@ def candidate_reason(out, name):
         elif c["kind"] == "global":
             v = int.from_bytes(bytes(out[c["at"]:c["at"] + c["width"]]), "little")
             if v not in c["values"]:
-                return f"global {c['name']}+{c['off']} = {v:#x}: no in-domain writer stores it"
+                return f"global {c['name']}+{c['off']} = {v:#x}: " + (c.get("why") or "no in-domain writer stores it")
         else:
             r = c["wrong"][0][0]
-            return f"argument a{r - 10} = {c['values'][str(r)]:#x}: no real call site passes these arguments"
+            return f"argument a{r - 10} = {c['values'][str(r)]:#x}: " + (c.get("why") or "no real call site passes these arguments")
     return None
 
 
@@ -84,6 +84,15 @@ def untwinnable(name):
     return set(COUPLING["coupled"]) | set(COUPLING["in_loop"].get(name, []))
 
 
+def with_adapter(mem, name, arena):
+    """Case memory with g_osi_funcs_p installed (arena+0x840 -> the family's adapter table), as every in-domain
+    case of a body an app cannot call directly has it (A-1222)."""
+    mem = bytearray(mem) + bytearray(max(0, 0x844 - len(mem)))
+    tbl = arena + (0x2500 if targets.TARGETS[name][3] == "wave50" else 0x2600)
+    mem[0x840:0x844] = tbl.to_bytes(4, "little")
+    return mem
+
+
 def run_one(name, cb, value):
     """Label one case whose `cb` slot holds `value` and every other checked slot a real result."""
     module = MODULES[targets.TARGETS[name][3]]
@@ -94,6 +103,7 @@ def run_one(name, cb, value):
         mem[off:off + 4] = min(EXACT[other]).to_bytes(4, "little")
     off = module.RET_MAP[cb] - arena
     mem[off:off + 4] = value.to_bytes(4, "little")
+    mem = with_adapter(mem, name, arena)
     stub = targets._w5x_stub_domain(name, arena, targets.TARGETS[name][3])
     _, out = stub(((), bytes(mem)))
     return out, list(stub.twins), off
@@ -190,6 +200,7 @@ class Twins(unittest.TestCase):
         for other in checked(name):
             off = module.RET_MAP[other] - arena
             mem[off:off + 4] = min(EXACT[other]).to_bytes(4, "little")
+        mem = with_adapter(mem, name, arena)
         stub = targets._w5x_stub_domain(name, arena, targets.TARGETS[name][3])
         out_args, out = stub((list(args), bytes(mem)))
         return out_args, out, list(stub.twins)
@@ -255,6 +266,8 @@ class Twins(unittest.TestCase):
             cb = stub_cb
             off = module.RET_MAP[cb] - arena
             mem[off:off + 4] = stub_value.to_bytes(4, "little")
+        if at != 0x840:
+            mem = with_adapter(mem, body, arena)
         mem[at:at + width] = value.to_bytes(width, "little")
         # arguments some real site passes (or any, for an unconstrained body)
         row = CALLSITES.get(body, {"unconstrained": ["x"], "sites": []})
@@ -303,6 +316,102 @@ class Twins(unittest.TestCase):
         self.assertEqual(twins, [])
 
 
+@unittest.skipUnless(HAVE_UNICORN, "unicorn not importable here (TwinsUnderUv runs these with it)")
+class A1222Screens(unittest.TestCase):
+    """Audit A-1222 controls (coordinator rulings 2026-12-22): each new check labels a case the old screen
+    admitted, leaves an in-domain one alone, and twins where its rule allows."""
+
+    def case(self, body, fields=(), args=None, adapter=True):
+        module = MODULES[targets.TARGETS[body][3]]
+        arena = min(module.RET_MAP.values())
+        mem = bytearray(0x4000)
+        for other in checked(body):
+            off = module.RET_MAP[other] - arena
+            mem[off:off + 4] = min(EXACT[other]).to_bytes(4, "little")
+        if adapter:
+            mem = with_adapter(mem, body, arena)
+        for name, off, width, value in fields:
+            at = module.LAYOUT[name][1] + off if isinstance(name, str) else name + off
+            mem[at:at + width] = value.to_bytes(width, "little")
+        if args is None:
+            args = [arena + 0x2800, arena + 0x2980, 0, 0]
+        stub = targets._w5x_stub_domain(body, arena, targets.TARGETS[body][3])
+        _, out = stub((list(args), bytes(mem)))
+        return arena, out, list(stub.twins)
+
+    def test_old_screen_admitted_these(self):
+        # the census leaves g_log_level, g_mesh_self_organized and g_mesh_ext_cfg+189 unconstrained, and
+        # mesh_filter admits g_osi_funcs_p := NULL: without the A-1222 rules none of these is checked
+        fields = {o["name"]: o["fields"] for o in GLOBALS["objects"].values()}
+        self.assertNotIn("values", fields["g_log_level"]["0:4"])
+        self.assertNotIn("values", fields["g_mesh_self_organized"]["0:1"])
+        self.assertNotIn("values", fields["g_mesh_ext_cfg"]["189:1"])
+        with syspath_guard.rv32_capacity():
+            import mesh_filter
+        name = "mesh_wifi_event_init"
+        base = [(None, bytes(0x4000))]
+        self.assertIsNone(mesh_filter.reason(name, base, {"base": 0, "diff": [[0x840, "00000000"]]}))
+
+    def test_null_adapter_labels_non_public_body_without_twin(self):
+        arena, out, twins = self.case("mesh_wifi_event_init", adapter=False)
+        self.assertIn("NULL OS adapter", candidate_reason(out, "mesh_wifi_event_init") or "")
+        self.assertEqual(twins, [])
+        _, out, twins = self.case("mesh_wifi_event_init")
+        self.assertIsNone(candidate_reason(out, "mesh_wifi_event_init"))
+        self.assertEqual(twins, [])
+
+    def test_null_adapter_stays_in_domain_for_a_public_body(self):
+        name = next(n for n, v in sorted(CALLSITES.items()) if "public" in v["unconstrained"]
+                    and n in targets.TARGETS and targets.TARGETS[n][3] in MODULES and not checked(n)
+                    and not GLOBALS["loads"].get(n))
+        _, out, _ = self.case(name, adapter=False)
+        self.assertIsNone(candidate_reason(out, name))
+
+    def test_log_level_out_of_set_labelled_and_clamped(self):
+        body = "mesh_get_subnet_nodes_num"
+        _, out, twins = self.case(body, [("g_log_level", 0, 4, 0xca4787af)])
+        self.assertIn("esp_wifi_internal_set_log_level", candidate_reason(out, body) or "")
+        self.assertEqual(len(twins), 1)
+        self.assertIsNone(candidate_reason(twins[0][1], body))
+        module = MODULES["wave50" if targets.TARGETS[body][3] == "wave50" else "wave51"]
+        at = module.LAYOUT["g_log_level"][1]
+        self.assertEqual(int.from_bytes(twins[0][1][at:at + 4], "little"), 7)
+        _, out, twins = self.case(body, [("g_log_level", 0, 4, 7)])
+        self.assertIsNone(candidate_reason(out, body))
+        self.assertEqual(twins, [])
+
+    def test_max_connection_out_of_set_labelled_and_clamped(self):
+        body = "mesh_get_subnet_nodes_num"
+        _, out, twins = self.case(body, [("g_mesh_ext_cfg", 189, 1, 126)])
+        self.assertIn("max_connection", candidate_reason(out, body) or "")
+        self.assertEqual(len(twins), 1)
+        _, out, _ = self.case(body, [("g_mesh_ext_cfg", 189, 1, 10)])
+        self.assertIsNone(candidate_reason(out, body))
+
+    def test_child_mac_null_is_labelled_without_twin(self):
+        body = "mesh_get_subnet_nodes_num"
+        arena, out, twins = self.case(body, args=[0, 0, 0, 0])
+        self.assertIn("child_mac NULL", candidate_reason(out, body) or "")
+        self.assertEqual(twins, [])
+        _, out, _ = self.case(body, args=[arena + 0x2800, 0, 0, 0])  # NULL nodes_num is a public-API input
+        self.assertIsNone(candidate_reason(out, body))
+
+    def test_scan_done_message_fields(self):
+        body = "mesh_nwk_process_scan_done"
+        arena = min(MODULES[targets.TARGETS[body][3]].RET_MAP.values())
+        msg, out_buf = 0x2800, 0x2980
+        for ev, ok in ((0, False), (0x1000002, False), (48, False), (43, True), (30, True)):
+            _, out, twins = self.case(body, [(msg, 8, 4, ev)])
+            self.assertEqual(candidate_reason(out, body) is None, ok, ev)
+            self.assertEqual(twins, [])
+        _, out, _ = self.case(body, [(msg, 8, 4, 43), (out_buf, 5, 1, 0xff)])
+        self.assertIn("out[5] nonzero", candidate_reason(out, body) or "")
+        _, out, twins = self.case(body, [(msg, 8, 4, 43), ("g_mesh_self_organized", 0, 1, 6)])
+        self.assertIn("g_mesh_self_organized", candidate_reason(out, body) or "")
+        self.assertEqual(len(twins), 1)
+        self.assertIsNone(candidate_reason(twins[0][1], body))
+
+
 @unittest.skipIf(HAVE_UNICORN, "Twins ran in this process")
 class TwinsUnderUv(unittest.TestCase):
     def test_twins_with_pinned_unicorn(self):
@@ -311,11 +420,11 @@ class TwinsUnderUv(unittest.TestCase):
             self.skipTest("needs uv (pinned unicorn) or unicorn importable")
         here = Path(__file__).resolve().parent
         p = subprocess.run([uv, "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4",
-                            "python", "-B", "-m", "unittest", "-v", "test_w5x_stub_domain.Twins"],
+                            "python", "-B", "-m", "unittest", "-v", "test_w5x_stub_domain.Twins", "test_w5x_stub_domain.A1222Screens"],
                            cwd=here, capture_output=True, text=True, timeout=900,
                            env=dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [str(here), os.environ.get("PYTHONPATH")]))))
         self.assertEqual(p.returncode, 0, p.stderr[-2000:])
-        names = [n for n in dir(Twins) if n.startswith("test_")]
+        names = [n for n in dir(Twins) if n.startswith("test_")] + [n for n in dir(A1222Screens) if n.startswith("test_")]
         # the withheld-twin test needs a body with both a screened global field and a twinnable
         # stub; the current tables have none, so it may skip. Every other test must pass.
         may_skip = {"test_stub_twin_withheld_when_a_global_is_out_of_set"}

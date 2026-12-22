@@ -5,8 +5,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # Task-context census: hostapd → esp_wifi_set_ap_key_internal, and transmit → ieee80211_crypto_encap
 
 Author: n80-proofs2, 2026-12-21. This census answers the two context questions behind the open rows
-of [ESCAPES-gic.md](ESCAPES-gic.md) and the `esp_wifi_set_ap_key_internal` writer row of
-[PROOF-sta_rx_eapol.md](PROOF-sta_rx_eapol.md). For review.
+of [ESCAPES-gic.md](ESCAPES-gic.md) and the `esp_wifi_set_ap_key_internal` writer row of a
+further, untracked draft. For review.
 
 **Inputs.**
 

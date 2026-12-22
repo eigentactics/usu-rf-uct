@@ -63,6 +63,8 @@ OSI_NOWRITE = {'_free', '_mutex_lock', '_mutex_unlock', '_mutex_delete', '_semph
                '_spin_lock_delete', '_task_delete', '_esp_timer_get_time', '_log_timestamp', '_random',
                '_rand', '_get_free_heap_size', '_coex_pti_get', '_coex_event_duration_get'}
 ZERO = {'memset', 'bzero'}
+# pt-stack --osi-timer-extent: OS-adapter timer slots (osi_arity.py names)
+TIMER_SLOTS = {'_timer_arm', '_timer_disarm', '_timer_done', '_timer_setfn', '_timer_arm_us'}
 # pt-types --auto-alloc: OS-adapter slots that return a fresh heap block (osi_arity.py names)
 ALLOC_SLOTS = {'_malloc', '_malloc_internal', '_zalloc_internal', '_calloc_internal', '_realloc_internal', '_wifi_malloc',
                '_wifi_zalloc', '_wifi_calloc', '_wifi_realloc'}
@@ -347,7 +349,7 @@ def load_ext_table(path):
     retain, cesc, write (null | "any" | [[off, size], ...]), wval (data|ptr), wdeep; ret (void|scalar|
     untracked|unknown|{"derived": [i, ...], "offset": same|unknown}; "same" needs one i). Malformed entries
     are an error."""
-    T = json.load(open(path))['functions']
+    T = (json.load(open(path)) if isinstance(path, str) else path)['functions']   # pt-stack: or a dict (--cb-tables 'ext')
     for n, e in T.items():
         assert isinstance(e.get('nargs'), int) and 0 <= e['nargs'] <= 8, (n, 'nargs')
         assert e.get('kind', 'call') in ('call', 'copy', 'zero', 'charw'), (n, 'kind')
@@ -415,6 +417,12 @@ def main():
     ap.add_argument('--tidx-sites', default=None, help="pt-index: apply A-TIDX (an unbounded index into a --gtable stays in the table) "
                     "only at the sites listed in this file (FN+0xADDR); 'none' (the default) nowhere; 'all' everywhere, a DIAGNOSTIC "
                     "mode (ruling 2026-12-21: A-TIDX is not a bare premise); every site is printed (TIDX)")
+    # pt-stack: a stack address passed to an analysed callee escapes only what the callee's summary reads (stackuse.py)
+    ap.add_argument('--stack-summaries', action='store_true', help='pt-stack: a caller stack address passed to an analysed callee escapes only '
+                    'the frame slots the callee may read and joins X | ESC into the slots it may write (stackuse.py summaries), unless the '
+                    'callee may retain or return it or its ranges are unknown; every such call site prints a STACK line')
+    ap.add_argument('--stack-ires', default=None, help='pt-stack, with --stack-summaries and --fnptr/--channels: a JSON file of indirect-call '
+                    'resolutions; read as seeds if it exists (each site joins what this run finds) and written at the end')
     # pt-ppbases: what the ROM leaves in ROM data at application start (opt-in; see CHANGES.md)
     ap.add_argument('--rom-init', action='store_true', help='pt-ppbases, with --rom-elf and --zero-init: a never-stored word of ROM data '
                     'that the ROM reset code zeroes (its clear table) reads 0; a linker-script name in the ROM read-only data holds '
@@ -425,6 +433,15 @@ def main():
                     '(the ROM body, read by hand; see CHANGES.md)')
     ap.add_argument('--count-loops', action='store_true', help='pt-ppbases, with --index: a unit-step counting loop that ends at '
                     '`bne r, K` keeps r below K on its back edge (structural check; see CHANGES.md)')
+    ap.add_argument('--cb-tables', default=None, help='pt-stack, with --fnptr and --ext-table: callback tables registered from outside '
+                    '(cb-tables/1 JSON: a holder field, its permitted writers, the outside slot contents from a source census, and '
+                    'ext-table entries for the slot functions); checked during the run, a CBTABLE line per table')
+    ap.add_argument('--osi-tail', action='store_true', help='pt-stack: a tail jump whose target holds only OS-adapter slot atoms is '
+                    'that adapter call followed by a return (the jalr form already is)')
+    ap.add_argument('--osi-timer-extent', action='store_true', help='pt-stack: the OS-adapter timer slots write only the 20-byte '
+                    'ETSTimer their first argument points to (X) and keep no pointer to it; _timer_setfn still keeps its callback and argument')
+    ap.add_argument('--stack-subword-scalar', action='store_true', help='pt-stack, with --stack-summaries: a callee byte or halfword '
+                    "load from the caller's frame reads no pointer (the main loop's own rule for sub-word loads); block reads still count")
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -440,6 +457,14 @@ def main():
         # pt-channels and pt-types both model function pointers (channels.py / --fnptr); one at a time
         ap.error('--channels and --fnptr are alternative function-pointer models: use one')
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
+    CBT = json.load(open(A.cb_tables)) if A.cb_tables else None
+    if CBT is not None:
+        # pt-stack --cb-tables: the slot functions' ext-table entries join the table
+        if not (A.fnptr and EXT is not None): ap.error('--cb-tables needs --fnptr and --ext-table')
+        assert CBT.get('schema') == 'cb-tables/1', 'cb-tables schema'
+        CBEXT = load_ext_table({'functions': CBT.get('ext', {})})
+        for n_ in CBEXT: assert n_ not in EXT, ('--cb-tables ext entry already in the ext table', n_)
+        EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     allocs = {}
     for s in A.alloc:
@@ -593,6 +618,7 @@ def main():
     RET = collections.defaultdict(frozenset)
     FM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
     GM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
+    CBHOLD, CBBAD = {}, {}   # pt-stack --cb-tables: holder (section, offset) -> (table, permitted writers, pseudo-global); voided holders
     ESCSITES = collections.defaultdict(set); CURLOC = [None]
     ESC = set(); ESCAPES = collections.defaultdict(set); WILD = set(); WRITES = []
     ESCTYPESITES = collections.defaultdict(set)   # pt-types, PTSTO_DEBUG=escsites: (type, why) -> sites
@@ -1072,6 +1098,13 @@ def main():
             if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC): esc_add(v, 'field-of-escaped')
     def setGM(s, off, v):
         if CHN is not None: CHN.gstore(s, v)   # pt-channels: stores to globals outside code reads
+        if (s, off) in CBHOLD and (s, off) not in CBBAD:
+            # pt-stack --cb-tables: a store into a holder word voids the table unless it stores only NULL (the holder then
+            # still holds NULL or the outside table) or comes from a function the table permits
+            fn_ = CURLOC[0][0] if CURLOC[0] else '?'
+            if fn_ not in CBHOLD[(s, off)][1] and not (v and v <= {('C', 0), NUL}):
+                CBBAD[(s, off)] = '%s+%s' % CURLOC[0] if CURLOC[0] else '?'; bump(('GM', s))
+                print('# cb-tables: %s written by %s: table not applied' % (CBHOLD[(s, off)][0], CBBAD[(s, off)]), file=sys.stderr)
         old = GM[s][off]; new = join(old, v)
         if new != old:
             GM[s][off] = new; bump(('GM', s))
@@ -1108,6 +1141,10 @@ def main():
                 elif isE(x[2]):
                     # pt-index: an element set reads each element's word
                     for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], o_ + off)) or romzero(x[1], o_ + off) or datazero(x[1], o_ + off)) else {X})
+                elif (x[1], x[2] + off) in CBHOLD and (x[1], x[2] + off) not in CBBAD:
+                    # pt-stack --cb-tables: the holder holds NULL or the outside table (its permitted writers store only those;
+                    # stores at unknown offsets still arrive through SMEAR, and an escaped holder object adds X | ESC below)
+                    dep(('GM', x[1])); out |= C0S | {('G', CBHOLD[(x[1], x[2] + off)][2], 0)}
                 else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], x[2] + off)) or romzero(x[1], x[2] + off) or datazero(x[1], x[2] + off)) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
@@ -1181,6 +1218,8 @@ def main():
     INDIRECT = object()   # sentinel: an indirect call binds the shared PARAM_IND / RET_IND summaries
     PARAM_IND = {r: frozenset() for r in ARGS}; RET_IND = [frozenset()]
     CHN = None   # pt-channels (channels.py), set before the fixpoint when --channels is given
+    SU = None    # pt-stack (stackuse.py) summaries, set before the fixpoint when --stack-summaries is given
+    STACKSITES = collections.defaultdict(set)   # pt-stack: site -> {(callees, verdict)}
     def jreg(o):
         # the target register of jalr/jr: `jalr a5`, `jalr ra,a5`, `jalr ra,0(a5)`
         m = re.search(r'\((\w+)\)', o[-1]); return m[1] if m else o[-1]
@@ -1305,6 +1344,9 @@ def main():
                             elif isinstance(y, tuple) and y[0] == 'G': smear('G', y[1], cont)
                             elif isinstance(y, tuple) and y[0] == 'S':
                                 for k in list(M): M[k] = join(M[k], cont)
+                                # pt-stack soundness fix: a slot never stored reads X, which would miss pointers copied
+                                # into it; they escape and the frame reads ESC from here on
+                                if any(isptr(z) for z in cont): escst = True; esc_add(cont, 'ext-xfer-to-stack:' + name)
                             elif y == NUL or isnull(y): pass
                             else: esc_add(cont, 'ext-xfer-to-untracked:' + name)
                     w = fl.get('write')
@@ -1327,6 +1369,12 @@ def main():
                                 else:
                                     for o_, sz in rngs:
                                         for k in range(x[2] + o_ - (x[2] + o_) % 4, x[2] + o_ + sz, 4): setGM(x[1], k, wv)
+                            elif isinstance(x, tuple) and x[0] == 'S' and SU is not None and w != 'any' and x[1] is not None and all(x[1] + o_ + sz <= 0 for o_, sz in rngs):
+                                # pt-stack: the table's write ranges at a known frame offset: only those slots may now
+                                # hold what it wrote (absent slots read X otherwise, so they are added)
+                                for o_, sz in rngs:
+                                    for k in range(x[1] + o_ - 3, x[1] + o_ + sz): M[k] = join(M.get(k, frozenset({X})), wv)
+                                STACKSITES[(f.name, a)].add((name, 'refined-ext:writes=%s' % ','.join('%d..%d' % (x[1] + o_, x[1] + o_ + sz) for o_, sz in rngs)))
                             elif isinstance(x, tuple) and x[0] == 'S':
                                 # the callee writes the caller's frame: every slot may now hold what it wrote
                                 for k in list(M): M[k] = join(M[k], wv)
@@ -1361,6 +1409,57 @@ def main():
                 # pt-channels: with --channels the target may be outside exactly when it did not resolve
                 if CHN is not None: return A.indirect_ext == 'escape' and tg is INDIRECT
                 return ind_may_ext(o[-1])
+            def ires_note(tg):
+                # pt-stack: report what this indirect call site resolved to (stackuse.Summaries.note_indirect); a
+                # change in any summary reruns every function that read one
+                if SU is None or not SU.track: return
+                if isinstance(tg, list): r_ = ('fns', frozenset(tg))
+                elif isinstance(tg, tuple) and len(tg) == 2 and tg[0] == 'ext': r_ = ('ext', tg[1])
+                elif isinstance(tg, tuple) and len(tg) == 3 and tg[0] == 'osi': r_ = tg
+                else: r_ = stackuse.TOP
+                if SU.note_indirect(f, a, r_): bump(('SU',))
+            def stack_refine(target_fns, indirect):
+                """pt-stack: apply the callees' stackuse summaries to the caller stack addresses in a0-a7. Returns
+                False (the caller then escapes the whole frame, as before) unless every stack address has a known
+                offset, every callee is analysed (a body), its summary for that register is plain (no retain, known
+                read and write ranges), every range lies inside this frame (below the entry sp) and no slot it may
+                read holds a stack address. Then: the slots it may read escape (their contents reach the callee as
+                X | ESC); the slots it may write may now hold X | ESC (what the callee stores through the foreign
+                pointer, which its own analysis sees as X: tracked values escape there). Returns 'ret' when a summary
+                says the address may come back in a0/a1: do_call then adds ('S', None) to both, so the existing
+                stack rules apply to whatever the caller does with it."""
+                site = (f.name, a); names = ','.join(sorted({g.name for g in target_fns})) or '?'
+                def fb(why): STACKSITES[site].add((names, 'fallback:' + why)); return False
+                if indirect: return fb('indirect')
+                reads, writes = [], []; rets = frozenset()
+                for i_, r in enumerate(ARGS):
+                    for x in v(r):
+                        if not (isinstance(x, tuple) and x[0] == 'S'): continue
+                        for g in target_fns:
+                            if not g.ins: return fb('no-body:' + g.name)
+                            dep(('SU',)); u = SU[id(g)][i_]
+                            if not u.plain(): return fb('%s:%s:%s' % (g.name, r, u))
+                            # a register the callee never dereferences, keeps or returns (e.g. a stale a1 holding an
+                            # earlier stack address): its offset does not matter
+                            if not u.reads and not u.writes and not u.ret: continue
+                            if x[1] is None and (u.reads or u.writes): return fb('unknown-offset:%s:%s' % (g.name, r))
+                            rets = rets | u.ret
+                            for (o_, w_) in u.reads: reads.append((x[1] + o_, x[1] + o_ + w_, g.name))
+                            for (o_, w_) in u.writes: writes.append((x[1] + o_, x[1] + o_ + w_, g.name))
+                for lo_, hi_, gn in reads + writes:
+                    if hi_ > 0: return fb('outside-frame:%s:%d..%d' % (gn, lo_, hi_))
+                rk = [(k, gn) for lo_, hi_, gn in reads for k in list(M) if k + 4 > lo_ and k < hi_]
+                for k, gn in rk:
+                    if any(isinstance(y, tuple) and y[0] == 'S' for y in M[k]): return fb('stack-address-in-read-slot:%d' % k)
+                for k, gn in rk: esc_add(M[k], 'stack-read:' + gn)
+                if writes:
+                    dep(('ESC',)); wv = frozenset({X}) | frozenset(EV())
+                    for lo_, hi_, gn in writes:
+                        for k in range(lo_ - 3, hi_): M[k] = join(M.get(k, frozenset({X})), wv)
+                STACKSITES[site].add((names, 'refined:reads=%s:writes=%s%s' % (
+                    ','.join('%d..%d' % (l_, h_) for l_, h_, _ in sorted(reads)) or '-', ','.join('%d..%d' % (l_, h_) for l_, h_, _ in sorted(writes)) or '-',
+                    (':ret=' + '/'.join(sorted(rets))) if rets else '')))
+                return rets or True
             def do_call(target_fns, ext_name, indirect=False, ind_ext=False):
                 def foreign(val):
                     # the caller's stack is not the callee's: a stack address becomes X in the callee
@@ -1391,9 +1490,15 @@ def main():
                         if nv != P[r]:
                             if DEBUG == 'bumps': print('PARAM', g.name, r, sorted(map(str, nv - P[r]))[:6], file=sys.stderr)
                             P[r] = nv; changed[0] = True; DIRTY.add(id(g))
+                sref = False
                 if stk and (target_fns or was_indirect):
-                    nonlocal escst; escst = True
-                    esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                    nonlocal escst
+                    # pt-stack: with --stack-summaries, a direct (or exactly resolved) call to analysed callees whose
+                    # summaries neither retain nor return the address and know every range escapes only what they read
+                    sref = SU is not None and stack_refine(target_fns, was_indirect or ind_ext)
+                    if not sref:
+                        escst = True
+                        esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                 ext_ret = None
                 if ind_ext:
                     for r in ARGS: esc_add(v(r), 'indirect-ext'); content_escape(v(r), 'indirect-ext-content')
@@ -1432,7 +1537,14 @@ def main():
                                 dep(('FM', x[1])); content |= words(FM[x[1]], x[2]) | SMEAR[('T', x[1])]
                                 if any(y[1] == x[1] or base_of(y[1]) == x[1] for y in ESC): content |= {X} | EV()
                             elif isinstance(x, tuple) and x[0] == 'T': content |= (fm_union(x[1]) if (x[1] in SUBRANGE or x[2] is None or x[1] not in LAYOUT) else fm_union(subof(x[1], x[2]))) | SMEAR[('T', base_of(x[1]))]
-                            elif isinstance(x, tuple) and x[0] == 'G': content |= words(GM[x[1]], ioff(x[2])); content |= SMEAR[('G', x[1])]
+                            elif isinstance(x, tuple) and x[0] == 'G':
+                                if A.index and isE(x[2]):
+                                    # pt-stack: a copy from an element set reads only the elements' words (before: every word)
+                                    for o_ in eoffs(x[2]): content |= words(GM[x[1]], o_)
+                                else: content |= words(GM[x[1]], ioff(x[2]))
+                                content |= SMEAR[('G', x[1])]
+                                # pt-stack soundness fix: outside code may have stored into an escaped global (as loadfield)
+                                if A.fnptr and x[1] in GESC: dep(('GESC',)); content |= {X} | EV()
                             elif isinstance(x, tuple) and x[0] == 'S': content |= set().union(*M.values()) if M else set(); content |= EV()
                             else: content |= EV()
                         record_write(f, a, 'COPY:' + ext_name, dst, 0, None, frozenset(content), ext_name)
@@ -1444,6 +1556,19 @@ def main():
                                 smear('T', base_of(tt), content)
                             elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if isinstance(x[2], int) else 0, frozenset(content)); smear('G', x[1], content)
                             elif x == NUL or isnull(x): pass
+                            elif isinstance(x, tuple) and x[0] == 'S':
+                                # pt-stack soundness fix: a copy into this frame. Before, the content escaped but the
+                                # slots kept their old values, so a later load of a never-stored slot read X without
+                                # what was copied. Now the slots the copy covers hold it (a known length at a known
+                                # offset), else every slot may hold it and the frame reads ESC from here on.
+                                cv = frozenset(content) | {X}
+                                if x[1] is not None and n_ is not None and 0 <= n_ <= 4096:
+                                    for k in range(x[1] - 3, x[1] + n_): M[k] = join(M.get(k, frozenset({X})), cv)
+                                    if SU is None: esc_add(frozenset(content), 'copy-to-untracked')
+                                    else: STACKSITES[(f.name, a)].add((ext_name, 'refined-copy:%d..%d' % (x[1], x[1] + n_)))
+                                else:
+                                    for k in list(M): M[k] = join(M[k], cv)
+                                    escst = True; esc_add(frozenset(content), 'copy-to-untracked')
                             else: esc_add(frozenset(content), 'copy-to-untracked')
                     elif ext_name in NOESC and EXT is None: pass
                     elif ext_name in CHARW or ext_alias in CHARW:
@@ -1466,6 +1591,12 @@ def main():
                 elif ext_name is not None or (A.fnptr and was_indirect): dep(('ESC',)); ret = join(ret, frozenset(EV())); ret1 = join(ret1, frozenset(EV()))
                 for r in CALLER: R[r] = frozenset({X})
                 R['a0'] = ret; R['a1'] = ret1
+                if sref is not True and sref:
+                    # pt-stack: the callee may return the stack address (unknown offset), where this function may read it;
+                    # a tail call's return leaves this function (whose frame is gone), as nost does for ret
+                    dep(('SU',)); l0, l1 = SU.live_after(f, a) if mn in ('jalr', 'jal') and not (mn == 'jal' and o and o[0] == 'zero') else (False, False)
+                    if l0 and 'a0' in sref: R['a0'] = join(ret, frozenset({('S', None)}))
+                    if l1 and 'a1' in sref: R['a1'] = join(ret1, frozenset({('S', None)}))
                 # pt-ppbases --ctz-range: the ROM's __ctzsi2 (0x40053020; the archives' calls bind to it) returns the
                 # index of the lowest set bit, 0..31, for a nonzero argument, and -1 (0xffffffff) for 0
                 # (neg/and leave 0, __clz_tab[0] = 0, plus the shift count 0 minus 1)
@@ -1479,6 +1610,10 @@ def main():
                 prev = f.ins.get(prv[a]) if prv[a] is not None else None
                 prevcall = [s for t, s in prev['rel'] if t in ('R_RISCV_CALL', 'R_RISCV_CALL_PLT')] if prev else []
                 fslots = [x[1] for x in v(o[0]) if isinstance(x, tuple) and x[0] == 'F'] if mn == 'jalr' and o else []
+                # pt-stack --osi-tail: a tail jump (jr) whose target holds only OS-adapter slot atoms is that adapter call,
+                # then this function's return (before, it was an unresolved indirect tail call)
+                if A.osi_tail and mn == 'jr' and o and o != ['ra'] and not prevcall and v(o[0]) and all(isinstance(x, tuple) and x[0] == 'F' for x in v(o[0])):
+                    fslots = [x[1] for x in v(o[0])]
                 sizes = [x[1] for x in v('a0') if isinstance(x, tuple) and x[0] == 'C']
                 if mn == 'ret' or (mn == 'jr' and o == ['ra']):
                     nost = lambda val: frozenset((X if isinstance(x, tuple) and x[0] == 'S' else x) for x in val)
@@ -1505,10 +1640,34 @@ def main():
                     n = max((8 if (sl not in OSI or OSI[sl][2]) else OSI[sl][1]) for sl in fslots)
                     names = {OSI[sl][0] if sl in OSI else '?' for sl in fslots}
                     retain = bool(names & OSI_RETAIN) or '?' in names
+                    ires_note(('osi', n, frozenset(names)))   # pt-stack
                     chan = CHN.osi_call(f, a, names, v, M, escst) if CHN is not None else None   # pt-channels
                     if chan is not None: escst = chan[2]
-                    for r in ARGS[:n]:
+                    # pt-stack --osi-timer-extent: the timer slots (ESP-IDF esp_timer/src/ets_timer_legacy.c behind the C3
+                    # adapter) touch only the 20-byte ETSTimer a0 points to and keep no pointer to it; _timer_setfn keeps
+                    # its callback and argument (esp_timer_create), which therefore escape as before
+                    tmode = A.osi_timer_extent and names and names <= TIMER_SLOTS
+                    for i_, r in enumerate(ARGS[:n]):
                         if chan is not None and r in chan[0]: continue
+                        if tmode:
+                            tn_ = '|'.join(sorted(names))
+                            if i_ == 0:
+                                record_write(f, a, 'EXTW:' + tn_, v(r), 0, 20, frozenset({X}), 'osi-timer ' + tn_)
+                                zblock(v(r), 'EXTW:' + tn_, False)
+                                for x in v(r):
+                                    if isinstance(x, tuple) and x[0] == 'T' and x[2] is not None:
+                                        for k in range(x[2], x[2] + 20, 4): setFM(x[1], k % STRIDE[x[1]] if x[1] in STRIDE else k, frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'G' and isinstance(x[2], int):
+                                        for k in range(x[2], x[2] + 20, 4): setGM(x[1], k, frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'G': smear('G', x[1], frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'S': escst = True   # a timer on the stack: as before
+                                    elif not (x == NUL or isnull(x)): pass   # untracked: the adapter writes untracked memory
+                            elif names == {'_timer_setfn'} and i_ in (1, 2):
+                                esc_add(v(r), 'osi-timer-cb:_timer_setfn'); content_escape(v(r), 'osi-timer-cb-content:_timer_setfn')
+                                if any(isinstance(x, tuple) and x[0] == 'S' for x in v(r)):
+                                    escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                            continue
                         if not (names <= OSI_NOWRITE):
                             # the adapter may write through a pointer argument (unknown length, no tracked values)
                             record_write(f, a, 'EXTW:' + '|'.join(sorted(names)), v(r), 0, None, frozenset({X}), 'osi ' + '|'.join(sorted(names)))
@@ -1523,6 +1682,7 @@ def main():
                     R['a0'] = frozenset({('T', t, 0) for t in born} | ({NUL} if born else {X}) | realloc_old); R['a1'] = frozenset({X})
                     if chan is not None and chan[1] is not None: R['a0'] = chan[1]
                     succ = [nxt[a]]
+                    if mn == 'jr': setRET(f, R['a0'], R['a1'] if A.exact_ret else None); succ = []   # pt-stack --osi-tail
                 elif mn in ('jalr', 'jr') and prevcall:
                     name = symadd(prevcall[0])[0]; g = resolve(f.mem, name)
                     do_call([g] if g else [], None if g else name)
@@ -1531,8 +1691,8 @@ def main():
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
                     if CHN is not None:   # pt-channels
-                        tg = CHN.resolve(f, v(jreg(o))); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); succ = [nxt[a]]; tg = 'done'
-                    else: tg = resolve_ind(v(o[-1]))
+                        tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); succ = [nxt[a]]; tg = 'done'
+                    else: tg = resolve_ind(v(o[-1])); ires_note(tg)
                     if tg == 'done': pass
                     elif isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
                     elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
@@ -1547,8 +1707,8 @@ def main():
                     elif jt_ and sw_ is None: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
                         if CHN is not None:   # pt-channels
-                            tg = CHN.resolve(f, v(jreg(o))); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); tg = 'done'
-                        else: tg = resolve_ind(v(o[0]))
+                            tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); tg = 'done'
+                        else: tg = resolve_ind(v(o[0])); ires_note(tg)
                         if tg == 'done': pass
                         elif isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
                         elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
@@ -1646,6 +1806,8 @@ def main():
                     setr(o[0], shift(v(o[1]), int(o[2]))); succ = [nxt[a]]
                 elif A.index and mn == 'add' and len(EDG.get(a, ())) > 1 and (ixv := idx_split(o)) is not None:
                     setr(o[0], ixv); succ = [nxt[a]]   # pt-index: an add at a join point, once per incoming edge
+                elif A.index and mn == 'zext.b' and len(o) == 2 and (ixv := idx_op('andi', [o[0], o[1], '255'], v)) is not None:
+                    setr(o[0], ixv); succ = [nxt[a]]   # pt-stack: zext.b is andi 255 (0..255, as for andi)
                 elif A.index and mn in ('andi', 'slli', 'srli', 'mul', 'add') and (ixv := idx_op(mn, o, v)) is not None:
                     setr(o[0], ixv); succ = [nxt[a]]   # pt-index: ranges and element offsets
                 elif mn in ('add', 'sub', 'or', 'xor', 'and'):
@@ -1736,6 +1898,15 @@ def main():
                     add_ = int(q[6], 16) * (1 if q[5] == '+' else -1) if len(q) > 6 else 0
                     sec_, base_ = canon(p, cur_, int(q[0], 16))
                     GM[sec_][base_] = join(GM[sec_][base_], frozenset({gatom(p, q[4], add_)}))
+        if CBT is not None:
+            # pt-stack --cb-tables: each outside table is the pseudo-global '@cb:NAME'; a census-listed slot holds the address
+            # of its ESP-IDF function (an undefined symbol, so a call through it is a call to that external), others read X
+            for t_ in CBT['tables']:
+                hs_, ho_ = t_['holder'].rsplit(':', 1); hk_ = canon(None, hs_, int(ho_))
+                CBHOLD[hk_] = (t_['name'], set(t_['writers']), '@cb:' + t_['name'])
+                for so_, fn_ in t_['slots'].items():
+                    assert fn_ is None or (fn_ in EXT and fn_ not in GDEF), ('--cb-tables slot function', fn_)
+                    GM['@cb:' + t_['name']][int(so_)] = frozenset({('C', 0)} if fn_ is None else {('G', fn_, 0)})
         # globals that code outside the analysed set names (entry refs, ROM linker scripts) are escaped:
         # outside code may read the pointers they hold and call the functions they point to
         # ROM-script data names escape only in a flash-only run: with --rom-elf the ROM code retail runs is the
@@ -1758,6 +1929,29 @@ def main():
             k_ = canon(None, nm_, 0)
             GM[k_[0]][k_[1]] = join(GM[k_[0]][k_[1]], frozenset({v_}))
             print('# rom-init RO %s @%#x = %#x -> %s' % (nm_, a_, w_, v_), file=sys.stderr)
+    if A.stack_summaries:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import stackuse
+        t0_ = time.time()
+        FNID = {(f.mem.split('/')[-1], f.name, f.lo): f for f in funcs}
+        seeds = {}
+        if A.stack_ires and os.path.exists(A.stack_ires):
+            # pt-stack: resolutions an earlier run found (each is below this run's fixpoint value, so seeding is sound)
+            for k_, r_ in json.load(open(A.stack_ires)).items():
+                m_, n_, lo_, a_ = k_.split('|'); g_ = FNID.get((m_, n_, int(lo_)))
+                if g_ is None: continue
+                if r_ == 'TOP': val = stackuse.TOP
+                elif r_[0] == 'fns':
+                    gs = [FNID.get((x[0], x[1], x[2])) for x in r_[1]]
+                    val = stackuse.TOP if any(x is None for x in gs) else ('fns', frozenset(gs))
+                elif r_[0] == 'ext': val = ('ext', r_[1])
+                else: val = ('osi', r_[1], frozenset(r_[2]))
+                seeds[(id(g_), int(a_))] = val
+        SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
+                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar)
+        print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
+        np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
+        print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)
     it = 0
     DIRTY.update(id(f) for f in funcs)
     while DIRTY:
@@ -1814,8 +2008,22 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    for hk_, (tn_, wr_, _) in sorted(CBHOLD.items(), key=str):
+        print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
+    if SU is not None and A.stack_ires:
+        out_ = {}
+        for (fid, a_), r_ in SU.IRES.items():
+            g_ = FNBYID[fid]; k_ = '%s|%s|%d|%d' % (g_.mem.split('/')[-1], g_.name, g_.lo, a_)
+            if r_ == stackuse.TOP: out_[k_] = 'TOP'
+            elif r_[0] == 'fns': out_[k_] = ['fns', sorted([x.mem.split('/')[-1], x.name, x.lo] for x in r_[1])]
+            elif r_[0] == 'ext': out_[k_] = ['ext', r_[1]]
+            else: out_[k_] = ['osi', r_[1], sorted(r_[2])]
+        json.dump(out_, open(A.stack_ires, 'w'), indent=0, sort_keys=True)
+        print('# stackuse: %d indirect-call resolutions written to %s' % (len(out_), A.stack_ires), file=sys.stderr)
+    for site in sorted(STACKSITES):
+        for nm_, vd in sorted(STACKSITES[site]): print('STACK\t%s+0x%x\t%s\t%s' % (site[0], site[1], nm_, vd))
     for fn_, a_, r_, k_ in sorted(CLOOPHIT): print('CLOOP\t%s+%s\t%s\t%d' % (fn_, a_, r_, k_))   # pt-ppbases --count-loops
     for site in sorted(ASUBSITES):
         for sub, ok in sorted(ASUBSITES[site]): print('ASUB\t%s\t%s\t%s' % (site, sub, 'applied' if ok else 'refused'))

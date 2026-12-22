@@ -2,11 +2,45 @@
  "ant_rx_cfg": [
   "ant_btrx_cfg"
  ],
+ "bb_init": [
+  "bt_tx_gain_init"
+ ],
+ "bt_tx_gain_init": [
+  "bt_txpwr_freq"
+ ],
+ "bt_txpwr_freq": [
+  "bt_chan_pwr_interp"
+ ],
+ "get_fm_sar_dout": [
+  "get_tone_sar_dout"
+ ],
  "get_phy_version_str": [
   "phy_get_rf_cal_version"
  ],
+ "get_power_atten": [
+  "get_power_db"
+ ],
+ "get_rf_freq_init": [
+  "rom2_read_pll_cap",
+  "wr_rf_freq_mem"
+ ],
+ "meas_tone_pwr_db": [
+  "get_power_db"
+ ],
+ "phy_cal_print": [
+  "read_hw_noisefloor"
+ ],
  "phy_dig_reg_backup": [
   "rom_phy_dig_reg_backup"
+ ],
+ "phy_get_most_tpw": [
+  "rom1_get_chan_target_power"
+ ],
+ "phy_get_rssi": [
+  "phy_get_noise_floor"
+ ],
+ "phy_rx_rifs_en": [
+  "wifi_rifs_mode_en"
  ],
  "phy_version_print": [
   "phy_get_rf_cal_version"
@@ -14,20 +48,72 @@
  "phy_wait_freq_hw_hop_done": [
   "wait_freq_set_busy"
  ],
+ "pwdet_code_cal": [
+  "pwdet_ref_code"
+ ],
+ "pwdet_ref_code": [
+  "get_tone_sar_dout"
+ ],
  "ram1_phy_wakeup_init": [
   "wait_freq_set_busy"
  ],
+ "ram2_rfpll_cap_correct": [
+  "rom2_read_pll_cap"
+ ],
+ "ram2_rfpll_cap_track": [
+  "ram2_rfpll_cap_correct"
+ ],
  "register_chipv7_phy": [
   "phy_get_rf_cal_version",
+  "phy_rfcal_data_check_value",
   "rf_cal_data_backup"
+ ],
+ "rfcal_pwrctrl": [
+  "get_power_db",
+  "get_tone_sar_dout"
+ ],
+ "rfcal_txcap": [
+  "get_tone_sar_dout"
+ ],
+ "rfpll_cap_init_cal": [
+  "rom2_read_pll_cap"
+ ],
+ "rfrx_sat_check": [
+  "get_rfrx_sat"
+ ],
+ "rom1_txpwr_cal_track": [
+  "rom2_temp_to_power1"
  ],
  "rom2_wait_hw_freq_busy_new": [
   "wait_freq_set_busy"
  ],
  "set_chan_freq_sw_start": [
+  "correct_rfpll_offset",
+  "rom2_read_pll_cap",
   "wait_freq_set_busy"
+ ],
+ "set_channel_rfpll_freq": [
+  "set_chan_freq_sw_start"
+ ],
+ "set_rx_gain_table": [
+  "gen_rx_gain_table"
+ ],
+ "set_rx_sense": [
+  "read_hw_noisefloor"
  ],
  "tsens_temp_read1": [
   "tsens_dac_to_index"
+ ],
+ "txiq_cover": [
+  "txiq_get_mis_pwr"
+ ],
+ "txiq_get_mis_pwr": [
+  "txtone_linear_pwr"
+ ],
+ "txtone_linear_pwr": [
+  "get_tone_sar_dout"
+ ],
+ "write_freq_mem_all": [
+  "wr_rf_freq_mem"
  ]
 }

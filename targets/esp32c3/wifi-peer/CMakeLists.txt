@@ -48,6 +48,7 @@ option(C3_PEER_MESH_PS "Mesh scenarios: mesh power save on the peer node (scenar
 option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b)" OFF)
 option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the router is the rig AP (scenario x)" OFF)
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
+option(C3_PEER_MESH_ROUTER_BSSID "Mesh scenarios: the mesh config carries the rig AP's BSSID as router BSSID (scenario m4)" OFF)
 # Scenario z5 (board queue item 5): a station on the board's own SoftAP (SSID/PSK C3_PEER_ROUTER_SSID/_PSK, WPA2
 # or SAE as the SoftAP offers, LR protocol bit on) that sends a frame every 200 ms to C3_PEER_RELAY_MAC (the rig
 # card, also a station of that SoftAP) and rejoins whenever it is dropped.

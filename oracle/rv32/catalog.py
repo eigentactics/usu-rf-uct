@@ -159,7 +159,9 @@ TARGETS = {
     "ieee80211_send_action": ("ieee80211_action.o", "int", "uint8_t *, int, int, void *", "wave8", (0x8e, 0x4505, 0x4501, 2)),
     "ieee80211_recv_action_register": ("ieee80211_action.o", "int", "int, int, void *", "wave8", (0x1a, 0x557d, 0x4501, 2)),
     "ieee80211_recv_action_unregister": ("ieee80211_action.o", "int", "int, int", "wave8", (0, 0x0002f637, 0x0002e637, 4)),
-    "ieee80211_recv_action": ("ieee80211_action.o", "int", "uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *", "wave8", (0x96, 0x4501, 0x4505, 2)),
+    # Audit A-1222-full: negative control moved from the NULL-slot return (0x96), now reached only by a
+    # beyond-domain case, to the HT category constant (li a4,7 -> 6 at 0x32), which in-domain cases detect.
+    "ieee80211_recv_action": ("ieee80211_action.o", "int", "uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *", "wave8", (0x32, 0x471d, 0x4719, 2)),
     # Wave 9: Complete code retirement of ieee80211_timer.o (30 functions)
     "ieee80211_timer_connect": ("ieee80211_timer.o", "int", "uint8_t *", "wave9", (0, 0x4505, 0x4501, 2)),
     "ieee80211_ampdu_age_handle": ("ieee80211_timer.o", "int", "uint8_t *", "wave9", (0x10, 0x4505, 0x4501, 2)),
@@ -1245,7 +1247,9 @@ TARGETS = {
     "wifi_sta_change_mac_internal": ("ieee80211_ioctl.o", "int", "const uint8_t *, int", "wave30", (0x26, 0x4785, 0x4781, 2)),
     "ieee80211_set_phy_bw": ("ieee80211_ioctl.o", "int", "uint32_t, uint8_t, uint32_t", "wave30", (0x40, 0x28940f23, 0x13, 4)),
     "_do_wifi_disconnect": ("ieee80211_ioctl.o", "int", "void", "wave30", (0x3a, 0x4501, 0x4505, 2)),
-    "ieee80211_ioctl_process": ("ieee80211_ioctl.o", "int", "void *", "wave30", (0x5a, 0x54fd, 0x4481, 2)),
+    # Audit A-1222-full: negative control moved from the op > 116 return (0x5a), now reached only by a
+    # beyond-domain case, to the handler result copy (mv s1,a0 -> li s1,0 at 0xac).
+    "ieee80211_ioctl_process": ("ieee80211_ioctl.o", "int", "void *", "wave30", (0xac, 0x84aa, 0x4481, 2)),
     "ieee80211_sta_disconnect": ("ieee80211_ioctl.o", "int", "void", "wave30", (0x4c, 0x4611, 0x4615, 2)),
     "wifi_set_bw_process": ("ieee80211_ioctl.o", "int", "void *", "wave30", (0x22, 0x4481, 0x4485, 2)),
     "wifi_lmac_init": ("ieee80211_ioctl.o", "int", "const void *", "wave30", (0x1a, 0x47dd, 0x47d9, 2)),

@@ -1,0 +1,68 @@
+{
+ "about": "Audit A-1222 libsmartconfig regrade: entries whose ledger values changed (tools/ledger_sync.py on the regrade of all 102 libsmartconfig bodies; the other 99 are unchanged). Proofs are pending independent review; once approved and listed in tools/infeasible_sites.json, ledger_sync restores strong where every one-way site is proven.",
+ "rows": [
+  {
+   "key": "esp_smartconfig_start_local",
+   "archive": "libsmartconfig.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "12/24",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "10/24",
+    "evidence_strength": "partial"
+   },
+   "new_one_way_sites": [
+    "0x222",
+    "0xee"
+   ],
+   "reason": "0x222 (g_SC_Select >= 4) reached only by fill-pattern cases, now labelled; 0xee (status != 0) reached only by case 16 (start while a run is active), labelled under the 2026-12-22 documented-precondition ruling",
+   "proofs_for_review": [
+    "PROOF-esp_smartconfig_start_local-0x222.md",
+    "PROOF-esp_smartconfig_start_local-0xee.md"
+   ]
+  },
+  {
+   "key": "sc_PackCallback",
+   "archive": "libsmartconfig.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "12/12",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "11/12",
+    "evidence_strength": "partial"
+   },
+   "new_one_way_sites": [
+    "0x82"
+   ],
+   "reason": "0x82 taken arm (g_SC_Select not in 0..3) reached only by fill-pattern base case 14, now labelled",
+   "proofs_for_review": [
+    "PROOF-sc_PackCallback-0x82.md"
+   ]
+  },
+  {
+   "key": "TOUCH_Deal_with",
+   "archive": "libsmartconfig.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "175/245",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "174/245",
+    "evidence_strength": "partial"
+   },
+   "new_one_way_sites": [
+    "0x2ae"
+   ],
+   "reason": "0x2ae: the arm 0x2c4 was reached only with g_pwd_max_len = 6 (writers store 64 or 99), now labelled; no in-domain twin built (needs a password longer than 64 through the decoder model)",
+   "proofs_for_review": []
+  }
+ ]
+}

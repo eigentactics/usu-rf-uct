@@ -7,15 +7,13 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 The log-hook work (log-reentry/README.md on claude/n80-loghook, 91027c3a) left six one-way sites
 with no hook-reaching `wifi_log` in their windows:
 
-- `wifi_connect_process` 0xf6, 0xfc, 0x104 and 0x274;
-- `sta_rx_eapol` 0x1e2 and 0x1e8.
+- `wifi_connect_process` 0xf6, 0xfc and 0x104;
+- 3 further sites (held (private); see coordinator).
 
 The Kconfig boundary for all six is the default `CONFIG_LOG_MAXIMUM_LEVEL`. This directory takes
 the obligations those notes listed:
 
 - the OS-adapter timer slots inside the rmac-timer helper;
-- the writers of the stored SSID length, for 0x274;
-- other tasks' writes to `g_ic`+509, for `sta_rx_eapol`.
 
 Nothing here changes the ledger or `tools/infeasible_sites.json`.
 
@@ -23,10 +21,8 @@ Nothing here changes the ledger or `tools/infeasible_sites.json`.
 |---|---|---|
 | `wifi_connect_process` 0xf6 | `g_wifi_menuconfig`+97 | **Analysis debt: in-domain race arm.** Review 62 rejected the proof: an aborted `ieee80211_ioctl` wait returns `ESP_OK`, so deinit and re-init can complete while a surviving ppTask is mid-connect, and the re-init's memset can land in the window. A per-body case cannot be built. The census sections of [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md) stand, and so does its Corollary P1 (one ppTask running handlers), re-justified |
 | `wifi_connect_process` 0xfc | `g_ic`+116 | **Conditional proof**: [PROOF-wcp-gic116.md](PROOF-wcp-gic116.md). The direct, indexed and bulk writers are settled without Lemma E (checked against review 62). Premise E is reduced to 2 open rows of 81 ([ESCAPES-gic.md](ESCAPES-gic.md)) |
-| `wifi_connect_process` 0x104 | stored STA SSID length (`s_wifi_nvs`+4) | **Analysis debt.** The window holds no call that can run application code (only `wifi_nvs_get`), so the question is other tasks. The writer census of this field includes stores through the NVS item table, whose destination pointers `wifi_nvs_cfg_item_init` keeps in heap memory (ESC_MEM). Closing it needs a heap points-to lemma, which this brief skips. Some census rows for this field are also withheld (private) |
-| `wifi_connect_process` 0x274 | stored STA SSID length | **Held (private); see coordinator.** The window contains the hook-reaching WARNING at 0x21c, so nested public-API calls on ppTask are in scope. The value bound of the field under those calls depends on writers in the area of a private lead |
-| `sta_rx_eapol` 0x1e2 | `g_ic`+509 | **Draft, held (private); see coordinator**: [PROOF-sta_rx_eapol.md](PROOF-sta_rx_eapol.md). It runs only on ppTask, and its window runs no application code. Most writers are settled by task, and the ESP-NOW writers by the named window W-ESPNOW. Open: `ieee80211_set_tim` (held, private) and the same 2 escape rows. `esp_wifi_set_ap_key_internal` is settled by [CONTEXT-census.md](CONTEXT-census.md) §1, pending review |
-| `sta_rx_eapol` 0x1e8 | (only after 0x1e2's other arm) | with 0x1e2 |
+| `wifi_connect_process` 0x104 | stored STA SSID length (`s_wifi_nvs`+4) | **Analysis debt.** The window holds no call that can run application code (only `wifi_nvs_get`), so the question is other tasks. The writer census of this field includes stores through the NVS item table, whose destination pointers `wifi_nvs_cfg_item_init` keeps in heap memory (ESC_MEM). Closing it needs a heap points-to lemma, which this brief skips. |
+| 3 sites (names not tracked) | — | held (private); see coordinator |
 
 ## What the timer-slot obligation found
 

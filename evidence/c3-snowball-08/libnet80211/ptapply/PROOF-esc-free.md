@@ -20,7 +20,15 @@ copy.
 
 This proof uses neither the argument's provenance nor the callers of `free_bss_info`.
 
-## Lemma F: in the default build, `_free(p)` writes no byte of `g_ic`, for any p
+## Lemma F: in the default build, `_free(p)` writes no byte of `g_ic`
+
+Stated for two kinds of p (review 68): **(a)** p inside `g_ic`: the call aborts before any write;
+**(b)** p the start of a live heap allocation: the call writes only heap memory. Every other p (a heap
+pointer that is not the start of a live allocation: an interior, stale or double-freed pointer) is a
+C-level invalid free, i.e. UB; such executions are out of domain as the named window
+**W-FREE-INVALID** (coordinator ruling, review 68, 2026-12-22), next to **W-HEAP** below. For an
+invalid free the lemma claims nothing: `tlsf_free` would follow the fake header's size and could
+write outside the heap.
 
 1. **What slot 176 is.** The default C3 adapter sets `._free = free`
    (`esp_wifi/esp32c3/esp_adapter.c:626`). `free` is `esp_libc/src/heap.c:32..35`:
@@ -32,6 +40,9 @@ This proof uses neither the argument's provenance nor the callers of `free_bss_i
      `esp_ptr_in_diram_iram(ptr)`, an address in 0x40380000..0x403E0000. `g_ic` is a DRAM
      (0x3FC8xxxx) address, so this branch is not taken for any `g_ic`-derived pointer. For other
      pointers it only reads `ptr[-1]`.
+   - `MULTI_HEAP_REMOVE_BLOCK_OWNER_OFFSET(ptr)` is the identity without `CONFIG_HEAP_TASK_TRACKING`
+     (default n; `heap/multi_heap_platform.h:76..80`), so the heap lookup below sees p itself, not
+     p−4.
    - `find_containing_heap(p)` (`heap/heap_private.h:73..83`) returns the registered heap whose
      `[start, end)` contains p, or NULL.
    - `assert(heap != NULL && ...)` (line 80). Assertions are enabled by default
@@ -46,7 +57,7 @@ This proof uses neither the argument's provenance nor the callers of `free_bss_i
    (`heap/port/esp32c3/memory_layout.c:94`). So for p inside `g_ic`, `find_containing_heap` returns
    NULL and the assert aborts before any write. Abort is a defined terminal outcome
    (**[P-abort]**, 2026-12-21 rulings: n80-proofs2 questions; the 12-18 assert-hang precedent).
-4. **p inside a registered heap.** `multi_heap_free` (TLSF) writes the freed block's header and
+4. **p the start of a live allocation.** `multi_heap_free` (TLSF) writes the freed block's header and
    free-list links, its physical neighbours' headers, and the pool's control structure, all inside
    `[heap->start, heap->end)`, plus the heap's lock and the critical-section nesting state of the
    FreeRTOS port. None of that memory is `g_ic`. An execution
@@ -58,10 +69,19 @@ This proof uses neither the argument's provenance nor the callers of `free_bss_i
 
 An application that registers a heap region over library static memory (`heap_caps_add_region`
 over `.bss` it does not own) corrupts retail memory and is UB, not domain; it is part of W-HEAP.
+The in-domain ESP-IDF callers of `heap_caps_add_region` on the C3 are `esp_bt_mem_release` /
+`esp_bt_controller_mem_release` (`bt/controller/esp32c3/bt.c`, `try_heap_caps_add_region`): they add
+only the BT controller's own `.bss`/`.data` ranges and ROM BT ranges, none of which contains `g_ic`
+(review 68 checked the ranges against the retail image).
+
+**Concrete check (review 68, `heapcheck.py`).** In the retail default image `g_ic` is at
+0x3fc9a448 (760 bytes) and every heap region starts at or above `_heap_start` (0x3fca5240); with the
+`dram_data` reservation dropped, the same check reports `g_ic` inside a heap (mutation caught).
 
 ## Result for the row
 
-Whatever a0 holds at `free_bss_info` 0x54, the call writes nothing in `g_ic`, now or later.
+Outside W-FREE-INVALID and W-HEAP, whatever a0 holds at `free_bss_info` 0x54, the call writes
+nothing in `g_ic`, now or later.
 The row moves from **O** to a new class **F** ("`_free`: writes only heap memory, or aborts on a
 static pointer"). The same lemma also covers every other `_free` row of ESCAPES-gic.md (classes P and NS
 there settle them already; F is an alternative that needs no context).
@@ -78,6 +98,8 @@ sed -n 620,630p $IDF_PATH/components/esp_wifi/esp32c3/esp_adapter.c
 sed -n 28,36p   $IDF_PATH/components/esp_libc/src/heap.c
 sed -n 64,89p   $IDF_PATH/components/heap/heap_caps_base.c
 sed -n 73,83p   $IDF_PATH/components/heap/heap_private.h
+sed -n 66,84p   $IDF_PATH/components/heap/multi_heap_platform.h
+grep -n 'try_heap_caps_add_region' $IDF_PATH/components/bt/controller/esp32c3/bt.c
 sed -n 84,108p  $IDF_PATH/components/heap/port/esp32c3/memory_layout.c
 grep -n '_data_start\|\.dram0\.bss\|_bss_end' $IDF_PATH/components/esp_system/ld/ld.dram.sections
 grep -n '_heap_start' $IDF_PATH/components/esp_system/ld/ld.heap.sections

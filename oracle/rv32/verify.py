@@ -206,6 +206,12 @@ FAULT_TARGETS = frozenset({
     # region then loads through it (review 33: that path stays outside PROOF-broadcast-slot-flag.md's
     # basis). Cases: stored sc_chains captures with log_hook and fault_at (coordinator 2026-12-19).
     "sc_recv_callback_broadcast",
+    # A public esp_now_* call before esp_wifi_init: g_osi_funcs_p and g_espnow_lock are both NULL, and
+    # the entry loads the mutex-create slot from 76(NULL) = 0x4c. On the C3 that load is a precise
+    # load access fault (locked PMP entry 0, no permissions below 0x20000000; [P-abort] citation:
+    # evidence/c3-snowball-08/audit-a1222/libespnow/PROOF-P-abort-pmp-null.md). Audit A-1222.
+    "esp_now_add_peer",
+    "esp_now_unregister_send_cb",
 })
 FAULT_REGION = 0x10000
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
@@ -6777,11 +6783,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mt_deinit": {0x64, 0x6a, 0xf4, 0xfa, 0x142, 0x148, 0x188, 0x18e, 0x1be, 0x1c4},  # libespnow: registered log adapter (reviewed; tools/infeasible_sites.json); the four invariant hangs are HANG_TARGETS cases
         "mt_set_peer_rate_config": {0x86, 0x8c, 0xc8, 0xce, 0x14a, 0x152, 0x1a6, 0x1ae, 0x1ee, 0x1f6, 0x23c, 0x244, 0x282, 0x28a},  # libespnow: 14 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_copy_peer": {0x84, 0x8a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
-        "mt_set_lmk": {0xa8, 0xae},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
+        "mt_set_lmk": {0xa8, 0xae, 0x12a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02); 0x12a one-way, not reached in domain: held (private); see coordinator (espnow-refresh, 2026-12-22)
         "esp_now_switch_channel_tx": {0x8a, 0x90},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_del_peer": {0x20, 0x26},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_fetch_peer": {0x1a, 0x20},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
-        "mt_get_lmk": {0x14, 0x1a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
+        "mt_get_lmk": {0xa, 0x14, 0x1a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02); 0xa one-way, not reached: the a0 NULL searched case is labelled beyond domain (domain_overrides.json; evidence/c3-snowball-08/libespnow-refresh, PROOF-mt_get_lmk-a0.md for review)
         "mt_get_peer": {0x22, 0x28},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_get_peer_info": {0x12, 0x18},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_is_peer_exist": {0x14, 0x1a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)

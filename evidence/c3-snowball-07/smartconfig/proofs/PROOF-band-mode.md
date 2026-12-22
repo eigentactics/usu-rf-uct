@@ -9,11 +9,9 @@ review 29 (`../infeasible-review-29/`). Archives: the pinned C3 `libsmartconfig.
 `libnet80211.a` (`sdk/c3-radio-archives.sha256`). Offsets are from the named function.
 
 **Revision 2.** Review 29 approved 26 of the 29 sites and refuted revision 1's premise (B), "the band
-mode word is exactly 1". The word is in {0, 1} on the C3 (see coordinator for the 0 path). These
-changes follow:
+mode word is exactly 1" (it is never 3). These changes follow:
 
-- `sc_recv_completed` 0x228 and `TOUCH_Deal_with` 0x1388 are taken when the word is 0. They are
-  feasible: held (private); see coordinator.
+- Two sites are not claimed here.
 - `sc_recv_completed` 0x3ae is re-proposed as "never falls through" (§3); it is not yet reviewed.
 - §2's own write scans are retired. They missed computed-address writers. The review's tools
   (`../infeasible-review-29/reviewer/tools/nvsscan.py`, `loadclamp.py`) replace them.
@@ -113,7 +111,7 @@ So the word the bodies read with `lw` is 0 or 1, and never 2 or 3.
   region is unreachable: 0x10e4.., with 0x10f2, 0x10f6, 0x1104, 0x1116 and 0x1126, and .L447
   (0x13b6, 0x13bc, 0x13ca, 0x13de, 0x13ee), which is reached only from 0x10f2 and 0x10f6.
 - 0x1382..0x1386 computes `a5 = w − 1`, and 0x1388 `bltu s9,a5` (s9 = 1 from 0xfc4) branches to
-  .L432 at 0xffa. That branch is taken when w = 0, so the site is held.
+  .L432 at 0xffa. This site is not claimed here.
 
 ## 4. Assumptions
 

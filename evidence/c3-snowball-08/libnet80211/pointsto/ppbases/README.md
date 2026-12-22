@@ -58,19 +58,26 @@ reasons, each fixed here:
 Same configuration, plus `--rom-init --data-zero --count-loops --ctz-range` ("ppbases"). One global pass (every
 count is a lower bound, as in the earlier lanes):
 
-| | pt-index config | ppbases |
-|---|---|---|
-| `ebd` store-through-untracked sites (all archives) | 273 | 18 |
-| of them in libpp bodies | 86 | 7 |
-| `ebd` root escape (reason, site) pairs (diag, `--diag-no-cascade`) | 913 (124 store-through-untracked) | 10 (1 store-through-untracked) |
-| candidate writers ebd+4 / +64 / +76, roots only (diag) | 407 / 407 / 400 | 5 / 3 / 0 |
-| candidate writers ebd+4 (eb+4) | 896 | 23 |
-| candidate writers ebd+64 | 895 | 23 |
-| candidate writers ebd+76 | 893 | 20 |
-| candidate writers vap+312 / node+0 | 644 / 643 | 613 / 612 |
-| g_ic+16 (GFIELD) | 497 | 470 |
-| `CLOOP` back edges clamped | n/a | 26 |
-| first escape of `ebd.eb` | `pp_attach+0xe6` store-through-untracked | `ppEnqueueRxq` (ROM) global-content-escaped |
+| | pt-index config, pre-fix tool (8cc7400c) | pt-index config, fixed tool | ppbases (fixed tool) |
+|---|---|---|---|
+| `ebd` store-through-untracked sites (all archives) | 273 | not re-measured | 18 |
+| of them in libpp bodies | 86 | not re-measured | 7 |
+| `ebd` root escape (reason, site) pairs (diag, `--diag-no-cascade`) | 913 (124 store-through-untracked) | not re-measured | 10 (1 store-through-untracked) |
+| candidate writers ebd+4 / +64 / +76, roots only (diag) | 408 / 408 / 401 | not re-measured | 5 / 3 / 0 |
+| candidate writers ebd+4 (eb+4) | 898 | 873 | 24 |
+| candidate writers ebd+64 | 897 | 872 | 23 |
+| candidate writers ebd+76 | 895 | 870 | 20 |
+| candidate writers vap+312 / node+0 | 711 / 647 | 684 / 620 | 680 / 616 |
+| g_ic+16 (GFIELD) | 523 | 500 | 496 |
+| `CLOOP` back edges clamped | n/a | n/a | 26 |
+| first escape of `ebd.eb` | `pp_attach+0xe6` store-through-untracked | `pp_attach+0xe6` store-through-untracked | `ppEnqueueRxq` (ROM) global-content-escaped |
+
+Sources (corrected by pt-recheck, 2026-12-22; an earlier version of this table gave 896/895/893, 644/643 and 497 for the
+pt-index column, 407/407/400 for its diag row, and 23, 613/612 and 470 for ppbases, which no run reproduces). Pre-fix
+column: `../index/README.md`'s one-pass table, reproduced exactly by `../recheck/` run `index-hist` (and its diag row
+and escape-site counts by this lane's own pre-fix runs). Fixed-tool column: `../recheck/` run `index-new` (the same
+configuration with the load_rom addend fix; `../recheck/counts.md`). ppbases column: `../recheck/` run `ppb-new`
+(deterministic across hash seeds), equal to this lane's own runs. The escape-pair rows were not re-measured.
 
 The 18 remaining sites are all cascades of an escape that happened earlier in the pass: fields loaded from an eb
 already in ESC (ROM `ieee80211_align_eb`, `ieee80211_recycle_cache_eb` and three libpp ROM bodies), a coexistence ROM
@@ -126,7 +133,9 @@ add writers.
   application store. Evidence in `../CHANGES.md`: the bootloader's and the application's static DRAM end below the
   ranges, the heap excludes the ROM-reserved region from `dram0_rtos_reserved_start` (rev3: 0x3fcdf060), and every
   reset runs the ROM's clear loop again. ROM read-only words are facts of the mask ROM.
-- `--ctz-range` reads one ROM body by hand (`__ctzsi2`); the control checks the -1 case is kept.
+- `--ctz-range` reads one ROM body by hand (`__ctzsi2`: the stub 0x400007a8 jumps to the rev3 body at 0x40053020;
+  no stores; one read of ROM `__clz_tab`). Review 67 approved the reading; the `f_ctzlo` control checks the -1 case is
+  kept.
 - `--count-loops` and `--data-zero` add no assumption: the first is a structural check (CHANGES.md lists its five
   conditions), the second applies pt-channels' already-ruled `zero_word` in the `--fnptr` model.
 
@@ -141,7 +150,7 @@ registered function addresses.
 
 ## Controls
 
-`controls-ppbases.sh` (`c_pp.S`, `rom_mini.S` linked at ROM addresses, `rom_mini.ld`), 36 checks, each option off
+`controls-ppbases.sh` (`c_pp.S`, `rom_mini.S` linked at ROM addresses, `rom_mini.ld`), 37 checks, each option off
 and on:
 
 - `--count-loops`: `f_cl4` resolves; `f_cl5` (K one past the table), `f_clstart` (starts above K-1), `f_cldef` (a
@@ -154,10 +163,12 @@ and on:
   one range and one read-only name.
 - addend fix: `rom_set`'s `sw a0,-1688(a5)` is a writer of `p_set+0` and not of `p_set+0x698`.
 - `--ctz-range`: `f_ctz` (33-entry table, index -1..31 plus 1) resolves; `f_ctzn` (32 entries) does not, which
-  catches a model that drops the -1 result.
+  catches a model that returns 32 for 0 (index 33). `f_ctzlo` (review 67: 32 entries at `g_ctzlo+4`, a non-function
+  word at `g_ctzlo+0`) stays unresolved because -1 reads `g_ctzlo+0`; it is what catches a model that drops the -1
+  result (that mutant passes every other check).
 - option guards: `--rom-init` without `--rom-elf`/`--zero-init` and `--count-loops` without `--index` are refused.
 - `MUTANTS=1`: mutant 1 (the old addend) fails the two addend checks; mutant 2 (every loop accepted) fails four
-  `--count-loops` checks.
+  `--count-loops` checks; mutant 3 (review 67: `__ctzsi2` never returns -1) fails `ctz-on-lo`.
 
 ## Reproduction
 

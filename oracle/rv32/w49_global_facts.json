@@ -1,0 +1,9 @@
+{
+ "about": "Audit A-1222 (2026-12-22): libsmartconfig global fields whose writer census (w49_global_writers.json, tools/mesh_global_writers.py --data) is non_constant only because a guarded or argument-dependent store hides the range. Each entry gives the values a field can hold in domain (initial value included) and the written proof it rests on. The wave49 screen (targets._w49_stub_domain) uses these in place of the census; a field whose census row escapes is never overridden. Pending independent review: a wrong fact can only label more cases (lower credit), never admit a value.",
+ "fields": {
+  "g_SC_Select+0:4": {"values": [0, 1, 2, 3],
+                      "proof": "evidence/c3-snowball-08/audit-a1222/libsmartconfig/PROOF-w49-global-facts.md"},
+  "g_ET_TimeOut+0:4": {"range": [15, 255],
+                       "proof": "evidence/c3-snowball-08/audit-a1222/libsmartconfig/PROOF-w49-global-facts.md"}
+ }
+}

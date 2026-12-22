@@ -1,0 +1,6 @@
+[
+ {"key": "set_rx_sense", "archive": "libphy.a",
+  "before": {"coverage": "whole", "branch_coverage": "18/20", "evidence_strength": "strong"},
+  "after": {"coverage": "whole", "branch_coverage": "10/20", "evidence_strength": "partial"},
+  "reason": "audit A-1222 WRONG #2: all 43 cases (40 generic, 3 searched) used arguments outside [-99, -65] or read_hw_noisefloor results outside [-1024, -1]; now labelled beyond domain, with 43 twins and 12 explicit in-domain cases. 8 sites are one-way in the default domain (PROOF-set_rx_sense-domain.md, for review); 0x1cc/0x206 keep their reviewed proofs. Returns to strong at 10/20 if the proof is approved."}
+]

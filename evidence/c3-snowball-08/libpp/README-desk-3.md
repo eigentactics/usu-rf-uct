@@ -18,8 +18,8 @@ Per-body text, with its callers, is in `desk-3.json`.
 | disabled-by-esp-idf | 11 | 7 real `pm_beacon_offset_*` bodies, `pm_update_tsf_tick_interval`, `pm_update_modem_sleep_default_params`, `wifi_pm_sleep_lock_acquire`/`_release` |
 | board | 6 | `pm_coex_go_to_sleep`, `pm_is_dream`, `pm_on_probe_resp_rx`, `is_off_channel`, `pm_enable_send_wake_null_on_channel`, `ppSetBarRate` |
 | rig-gap | 2 | `pm_on_tsf_timer`, `pm_illegal_beacon_logger` (ruled) |
-| ruling | 1 | `pm_enable_sleep_delay_timer` (ruled: stays ROM-equivalence debt) |
-| held | 4 | `ppCalTkipMic`, `pp_gettid`, `ppResortTxAMPDU`, `pp_default_event_handler` |
+| rom-equiv-debt | 1 | `pm_enable_sleep_delay_timer` (ruled: stays ROM-equivalence debt) |
+| held | 4 | held (private); see coordinator (names not tracked) |
 
 ## pm_beacon_offset.o: the Kconfig gate
 
@@ -125,10 +125,7 @@ interval 0 or no TIM. Our AP cannot send one, and crafted frames are not used.
 
 ## Held
 
-- **`ppCalTkipMic` and `pp_gettid`:** held (private); see coordinator. Their caller is `ppRxFragmentProc`, the
-  same held caller as for `ppAssembleMicHdr`.
-- **`ppResortTxAMPDU`:** held; see coordinator. It is also ROM_ONLY and in group c.
-- **`pp_default_event_handler`:** see coordinator.
+- 4 bodies: held (private); see coordinator (names not tracked).
 
 ## Reproduce
 

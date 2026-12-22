@@ -164,8 +164,7 @@ Review 62's other corrections:
 So the earlier claim "no UB window is needed" is not accurate. None of this rescues the
 infeasibility claim.
 
-**Corollary P1 (one ppTask running handlers), kept for PROOF-wcp-gic116.md and
-PROOF-sta_rx_eapol.md.** At no time do two ppTask instances run Wi-Fi handlers concurrently.
+**Corollary P1 (one ppTask running handlers), kept for PROOF-wcp-gic116.md.** At no time do two ppTask instances run Wi-Fi handlers concurrently.
 
 - A ppTask is created only by `pp_create_task`, whose only caller chain is `ic_create_wifi_task` ←
   `wifi_init_in_caller_task` +0x8c. Before creating, it deletes the task registered in
@@ -173,7 +172,9 @@ PROOF-sta_rx_eapol.md.** At no time do two ppTask instances run Wi-Fi handlers c
 - `pp_task_hdl` is stored by three functions:
   - `pp_create_task`, through the task-create slot, and zeroed on its failure path;
   - `ppTask` +0xfc, after its last handler and before deleting itself; only queue and handle
-    cleanup follows;
+    cleanup follows. `ppTask` is ROM-bound, so retail runs the ROM body: the same store is ROM
+    `ppTask` +0x11a (rev3 0x40040872, `pp_task_hdl = 0` before the task-delete slot 152); +0xfc is
+    the flash copy (pointsto/recheck/README.md);
   - `pp_delete_task_manually`, after deleting the task.
 - If the survivor exits between `pp_create_task`'s check and its re-read, the re-read sees 0 and
   the call deletes the caller (review 62). No second ppTask then exists either.

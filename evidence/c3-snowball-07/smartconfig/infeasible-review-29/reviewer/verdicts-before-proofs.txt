@@ -14,7 +14,7 @@
 #       - wifi_nvs_load key 62 (u8 "band_mode", min=max=default=1)   -> raw NVS byte stored, then clamped to 1 (transient raw value, same task)
 #       - wifi_nvs_load restore mode / NVS disabled                   -> default 1
 #       - wifi_set_band_mode_process sw @0x56/@0x84 + wifi_nvs_set(62) -> only value esp_wifi_set_band_mode accepts: 1 (2,3 -> ESP_ERR_INVALID_ARG)
-#       - (redacted) a further writer                                -> 0 (see coordinator for the 0 path)
+#       - (redacted) held (private); see coordinator
 #
 # Per-site verdicts (body + offset):
 sc_cmp_bssid_crc 0x194  APPROVE  (needs chm_get_band_from_chan(cfg chan) != 1; (A))
@@ -28,13 +28,12 @@ sc_cmp_bssid_crc 0x1f2  APPROVE  not reached (only via 0x1ec fall-through)
 sc_cmp_bssid_crc 0x1fe  APPROVE  not reached
 sc_cmp_bssid_crc 0x20e  APPROVE  not reached
 sc_cmp_bssid_crc 0x222  APPROVE  not reached
-sc_recv_completed 0x228  REJECT   taken when the word is 0: held (private); see coordinator
-sc_recv_completed 0x3ae REJECT   reached when the word is 0; never falls through -- a different, approvable claim
+sc_recv_completed 0x3ae REJECT   rejected as claimed; never falls through -- a different, approvable claim
 sc_recv_completed 0x3da APPROVE  not reached (needs 0x3ae fall-through, i.e. mode == 3; no writer of 3)
 sc_recv_completed 0x3f8 APPROVE  not reached (same)
 sc_recv_completed 0x404 APPROVE  not reached (same)
 sc_recv_completed 0x40c APPROVE  not reached (same)
-TOUCH_Deal_with 0x1388  REJECT   taken when the word is 0: held (private); see coordinator
+(2 further REJECT verdicts: held (private); see coordinator)
 TOUCH_Deal_with 0x10e0  APPROVE  never falls through (needs mode == 3)
 TOUCH_Deal_with 0x10f2  APPROVE  not reached
 TOUCH_Deal_with 0x10f6  APPROVE  not reached
@@ -47,4 +46,4 @@ TOUCH_Deal_with 0x13ca  APPROVE  not reached
 TOUCH_Deal_with 0x13de  APPROVE  not reached
 TOUCH_Deal_with 0x13ee  APPROVE  not reached
 #
-# Basis change for approved mode==3 sites: band mode in {0,1} (see coordinator for the 0 path), not "exactly 1"; no writer of 3.
+# Basis change for approved mode==3 sites: band mode never 3, not "exactly 1"; no writer of 3.

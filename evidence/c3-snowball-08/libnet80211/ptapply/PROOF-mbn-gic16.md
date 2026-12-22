@@ -10,7 +10,8 @@ itself under review: the classification of the 79 settled escape rows in
 [../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md), and Corollary P1 of
 [../proofs2/PROOF-wcp-menuconfig97.md](../proofs2/PROOF-wcp-menuconfig97.md). The two rows that were
 open there are settled in [PROOF-esc-free.md](PROOF-esc-free.md) and
-[PROOF-esc-crypto_encap.md](PROOF-esc-crypto_encap.md). One domain question is flagged in §5 (an
+[PROOF-esc-crypto_encap.md](PROOF-esc-crypto_encap.md); the rows ESCAPES-gic.md never enumerated (ROM-originated,
+and one in libespnow) are classed in [ESCAPES-rom.md](ESCAPES-rom.md). Revised after review 68. One domain question is flagged in §5 (an
 application log hook running in interrupt context); the proof assumes the answer stated there.
 
 Archive: the pinned C3 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `wl_cnx.o`,
@@ -77,12 +78,23 @@ So every writer that can reach `g_ic`+16..19 runs only on ppTask. No writer runs
 `esp_wifi_init`/`esp_wifi_deinit` caller task: the census lists none in `esp_wifi_init_internal`,
 `wifi_init_in_caller_task`, `esp_wifi_deinit_internal` or `wifi_deinit_in_caller_task`.
 
-**ROM.** In rev0, rev3 and rev101, 13, 13 and 17 functions load `g_ic_ptr` (`lui 0x3fce0`,
-`-1952(…)`), the same counts as PROOF-wcp-gic116 §3. Stores with an immediate of 13..19 occur in three
-of them (`ieee80211_set_tx_desc`, `sta_input`, `ieee80211_encap_esfbuf`), and in each the base
-register is a value loaded from the frame or TX descriptor (`lw …,44(…)`, `lw …,0(…)`) or the stack,
-never the `g_ic_ptr` value ([rom-gic16.txt](rom-gic16.txt)). That is intraprocedural, like
-PROOF-wcp-gic116 §3; a ROM callee that receives a `g_ic` address belongs to premise E.
+**Scope beyond libnet80211.** In the 17 pinned archives the only direct `g_ic` references outside
+libnet80211 (relocations naming `g_ic` or `g_ic_ptr`) are libpp `pm_tx_null_data_done_process` 0xdc
+(loads +16), libpp `trc_update_ifx_phy_mode` 0xc/0x46 (loads +468) and libespnow
+`mt_set_peer_rate_config` 0x36 (loads +16/+20) (review 68 §3 item 2; the grep is in Reproduce). None of
+them stores to `g_ic`. The one escape among them (`mt_set_peer_rate_config` 0x52, a5 = `g_ic` at a
+call of `chm_get_current_channel`) is classed in [ESCAPES-rom.md](ESCAPES-rom.md) (NL).
+
+**ROM.** [romflow.py](romflow.py) (review 68's flow-sensitive tracker; it replaces romgic.py, which
+review 68 showed unsound: it missed the `addi …,-1952` / `lw …,0(…)` form and folded offsets, and did
+not check that the `lui` register still held its value) finds 18, 18 and 17 functions deriving `g_ic`
+in rev0, rev3 and rev101, and **no store to `g_ic`+16..19 (or +113..119) in any revision**
+([rom-gic16.txt](rom-gic16.txt)). Controls ([controls/run-romflow.sh](controls/run-romflow.sh)): on a
+synthetic listing the `lw -1952`, `addi -1952`/`lw 0` and folded-`addi` store forms are all found and a
+different-global load through a recycled `lui` register is rejected; on the real rev0 and rev3 listings
+the known writers of `g_ic`+582 (`wifi_rf_phy_enable`/`_disable`) and +583
+(`ieee80211_ampdu_start_age_timer`) are found. The tracker is intraprocedural; every place where a
+ROM body passes or stores a `g_ic`-derived value is a row of [ESCAPES-rom.md](ESCAPES-rom.md).
 
 ## 3. Premise E: the escape rows
 
@@ -93,7 +105,13 @@ The two rows that were open:
 
 - `free_bss_info` 0x54: settled by Lemma F, [PROOF-esc-free.md](PROOF-esc-free.md) (no context or
   provenance needed);
-- `ieee80211_crypto_encap` 0x72: [PROOF-esc-crypto_encap.md](PROOF-esc-crypto_encap.md).
+- `ieee80211_crypto_encap` 0x72: [PROOF-esc-crypto_encap.md](PROOF-esc-crypto_encap.md), re-anchored to
+  the ROM rev3 body that the default image runs.
+
+Rows ESCAPES-gic.md never enumerated (review 68 §3 item 3): the ROM-originated rows (8 rev3 functions,
+including `ieee80211_output_pending_eb`'s store of `g_ic`+420 into the +424 queue tail) and the one
+libespnow row. [ESCAPES-rom.md](ESCAPES-rom.md) lists and classes all of them (NL, NS, T, R, and TQ for
+the tail, whose users write only +420..423). None reaches +16..19.
 
 ## 4. Concurrency
 
@@ -127,7 +145,8 @@ PROOF-started), none of which names it.
 
 ## 6. Conclusion
 
-Given the review of ESCAPES-gic.md's 79 rows, Corollary P1, the two row proofs here and W-ISR-API,
+Given the review of ESCAPES-gic.md's 79 rows, Corollary P1, the two row proofs and ESCAPES-rom.md here,
+and W-ISR-API,
 `g_ic`+16 does not change inside W, so the nine arms in the table are infeasible (0xd0 unreachable),
 and the body can move to strong (23/23 counting the infeasible arms).
 
@@ -145,7 +164,9 @@ python3 -B $G/report.py gic16.json > census-gic16.txt
 python3 -B ../proofs2/cg.py lst ctx wifi_create_sta wifi_destroy_sta wifi_init_process \
   ieee80211_max_bandwidth_negotiation_process > roots-gic16.txt
 python3 -B ../proofs2/cg.py lst desc ieee80211_is_40mhz_valid_bw wDev_ProcessFiq bb_intr_handl
-python3 -B romgic.py lst/rom_rev3.s 13 19        # and rev0, rev101
+for r in rev0 rev3 rev101; do python3 -B romflow.py lst/rom_$r.s 16 19; python3 -B romflow.py lst/rom_$r.s 113 119; done
+controls/run-romflow.sh lst
+for f in lst/*.s; do grep -nE 'R_RISCV_\S+\s+g_ic(_ptr)?([+-]0x[0-9a-f]+)?$' $f; done   # direct g_ic references, all archives
 riscv32-esp-elf-objdump -dr --no-show-raw-insn \
   --disassemble=ieee80211_max_bandwidth_negotiation_process libnet80211.a   # not tracked
 ```

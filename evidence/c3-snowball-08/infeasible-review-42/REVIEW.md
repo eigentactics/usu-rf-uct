@@ -62,7 +62,7 @@ behaviour, and the tracked tests reject it.
 | 5.1 | sort_get_cur_ap_record returns 0 | FIXED in code | The `GETTER_MODELS` citation string at mesh_chain.py:1177, which is recorded with every chain, still says "returns pdTRUE" |
 | 5.2 | get_ap_num(NULL) = 258 | **PARTLY** | Wrong order (G-order below) |
 | 5.3 | get_ap_num, sort and scan_done use scannum | FIXED | |
-| 5.4 | sort sized by scannum: model or exclude the mismatch | FIXED (guard) | Retail also has the opposite case (held (private); see coordinator) |
+| 5.4 | sort sized by scannum: model or exclude the mismatch | FIXED (guard) | — |
 | 5.5 | sort_get_cur_ap_info zeroes *out first | FIXED | The order err → NULL → zero matches +0x1c..0x44 |
 | 5.6 | Sorted state survives a scan start | FIXED | |
 | 5.7 | Package text | FIXED in the package | The code string is not fixed (5.1) |

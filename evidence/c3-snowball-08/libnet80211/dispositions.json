@@ -2352,6 +2352,47 @@
    "gate": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ftm_request_timeout <- ftm_initiator_negotiate_session <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
    "rom": false,
    "history": "disabled-by-esp-idf 2026-12-20, withdrawn by desk A2, kept withdrawn by desk 4b (initiator API route), disabled 2026-12-21 after the initiator API link ruling"
+  },
+  "ieee80211_add_supportedchannels": {
+   "member": "ieee80211_output.o",
+   "census_callers": [
+    "ieee80211_assoc_req_construct"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "rig-gap",
+   "gate": "its only call (`ieee80211_assoc_req_construct` +0x2ce) is guarded by bit 8 (Spectrum Management) of `ieee80211_getcapinfo`'s result (+0x172, tested at +0x2c6), and `ieee80211_getcapinfo` takes that bit only from the BSS node's capability (node+42), which is written only from received beacons and association responses (`cnx_update_bss_more`, `sta_recv_assoc`). So the station adds the element only when its AP advertises Spectrum Management. No device our rig may use does so on 2.4 GHz: hostapd sets the bit only for an IEEE 802.11a (5 GHz) mode (`hostapd_own_capab_info`), for a peer C3 SoftAP an offset scan finds no store that could set bit 8 in its own BSS node (the only halfword stores to node+42 are the two station-side writers above; this is an offset scan, not a points-to lemma, and the coordinator may want the C3-SoftAP leg checked on the board instead), the C3 is 2.4 GHz only, and the rig is limited to channels 1 and 6. Attempts: apiz7 phase H (hostapd with ieee80211d=1, ieee80211h=1, spectrum_mgmt_required=1 on channel 1; not entered) (n80-queue2 2026-12-22).",
+   "rom": false
   }
  },
  "withdrawn": {
@@ -2381,21 +2422,24 @@
    "withdrawn_disposition": "disabled-by-esp-idf",
    "group": "amsdu",
    "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is amsdu_tx_enable of wifi_init_config_t (config +100, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+76, which ieee80211_encap_amsdu tests at +0x8); esp_wifi_init only warns about it under CONFIG_SPIRAM_IGNORE_NOTFOUND and rejects nothing. The arms are in domain; the body is a board candidate (README, desk A2).",
-   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n)."
+   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
+   "now": "whole since 2026-12-21 (tools/reach-receipts/ieee80211_amsdu_send_check.json); the withdrawal stands"
   },
   "wifi_csi_set_config": {
    "member": "ieee80211_ioctl.o",
    "withdrawn_disposition": "disabled-by-esp-idf",
    "group": "csi",
    "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is csi_enable of wifi_init_config_t (config +88, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+24, which esp_wifi_set_csi and esp_wifi_set_csi_config test); neither esp_wifi_init nor wifi_menuconfig_init rejects a non-zero value. The arms are in domain; the body is a board candidate (README, desk A2).",
-   "previous_gate": "its only caller is the public `esp_wifi_set_csi_config`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n)."
+   "previous_gate": "its only caller is the public `esp_wifi_set_csi_config`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
+   "now": "whole since 2026-12-21 (tools/reach-receipts/wifi_csi_set_config.json); the withdrawal stands"
   },
   "wifi_set_csi": {
    "member": "ieee80211_ioctl.o",
    "withdrawn_disposition": "disabled-by-esp-idf",
    "group": "csi",
    "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is csi_enable of wifi_init_config_t (config +88, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+24, which esp_wifi_set_csi and esp_wifi_set_csi_config test); neither esp_wifi_init nor wifi_menuconfig_init rejects a non-zero value. The arms are in domain; the body is a board candidate (README, desk A2).",
-   "previous_gate": "its only caller is the public `esp_wifi_set_csi`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n)."
+   "previous_gate": "its only caller is the public `esp_wifi_set_csi`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
+   "now": "whole since 2026-12-21 (tools/reach-receipts/wifi_set_csi.json); the withdrawal stands"
   }
  }
 }

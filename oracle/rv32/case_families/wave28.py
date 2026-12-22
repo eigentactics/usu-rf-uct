@@ -753,6 +753,18 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield mk_sc(stype=1, t2=360, coex=1, pref=0, n1480=0)
         yield mk_sc(stype=1, t2=200, coex=1, pref=6)
         yield mk_sc(stype=2, coex=0, pref=6)
+        # Audit A-1222-full: the coex = 1 cases above (6, 7, 9, 10, 12, 13, 14) are labelled beyond domain
+        # (coex status is 0 in the default Wi-Fi-only build: 12-21 compiled-out-gate ruling), and case 12
+        # also returns 1 from scan_bitmap_to_channel_list, which returns only 0 or -1. Their in-domain
+        # twins: coex 0, the bitmap call's real -1 for case 12, and the band-mode word 1 wherever the
+        # channel check is stubbed to accept a 2.4 GHz channel (chm_check_channel_is_valid reads it).
+        yield mk_sc(has_ss=1, has_bs=1, ch=6, ch_val=1, coex=0, t0=10, n1480=1)
+        yield mk_sc(ch=6, ch_val=0, coex=0, t0=0, t1=120)
+        yield mk_sc(coex=0, t0=0, t1=0)
+        yield mk_sc(bm16=0x10, bm_ret=0, coex=0, t0=0, t1=50)
+        yield mk_sc(bm32=1, bm_ret=0xffffffff, stype=1, t2=0, coex=0, pref=0, n1480=1)
+        yield mk_sc(stype=1, t2=360, coex=0, pref=0, n1480=0)
+        yield mk_sc(stype=1, t2=200, coex=0, pref=6)
         return
     if name == "cnx_softap_csa":
         apv, chp, bss = arena + 0x1800, arena + 0x1900, arena + 0x1a00

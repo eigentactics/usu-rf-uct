@@ -201,7 +201,8 @@ def main():
         fail(f"{len(perbody)} per-body rows, {len(bodies)} outstanding non-held entries")
     out = {"schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
            "archive": ARCHIVE, "archive_fields": [ARCHIVE], "archive_sha256": SHA,
-           "desk": "btflash-desk (archive gate over bt-desk-1's per-body pass)", "date": "2026-12-21", "ruling": "",
+           "desk": "btflash-desk (archive gate over bt-desk-1's per-body pass)", "date": "2026-12-21",
+           "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES, btflash-desk): libbtdm_app_flash.a takes archive-level disabled-by-esp-idf (CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY, default n, checked by flash_gate.py), replacing the per-body proposals; flash_only_config keeps the per-body split as a record; the BT held list applies (bt-desk-1 second pass)",
            "domain": ("BT domain (coordinator 2026-12-21): ESP-IDF v6.1.1's default sdkconfig plus "
                       "CONFIG_BT_ENABLED=y, every other option at its default; HCI through esp_vhci_host_send_packet"),
            "gate": GATE, "gate_checks": facts, "generated_evidence": generated,
