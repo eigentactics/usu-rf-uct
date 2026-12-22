@@ -82,7 +82,8 @@ def summarize(ev, mode, member_of=None):
             s["calls"].append(dict(kind="name", target=e["callee"], args=_args(e), pc=e["pc"]))
         elif k in ("RW-OPAQUE", "CALL-INDEXED"):
             s["opaque"] += 1
-            s["calls"].append(dict(kind="opaque", target="?", args=_args(e), pc=e["pc"], tail=e.get("tail", False)))
+            s["calls"].append(dict(kind="opaque", target="?", args=_args(e), pc=e["pc"], tail=e.get("tail", False),
+                                   via=e.get("target", [])))
         elif k == "RET":
             s["rets"] |= set(e["a0"])
     out = {}
@@ -146,7 +147,14 @@ class World:
             self.flash_by_name.setdefault(k.split("|", 1)[1], k)
         self.slotmap, self.binds = slotmap, binds
         self.zero = default_zero_names()
-        self.data = [(int(a, 16), n) for a, n in rom["data_symbols"]]
+        # one name per address: linker section markers (_bss_start_*, *_end, ...) never name an object
+        marker = re.compile(r"^_(bss|data|rodata|stack|heap|dram|iram)_|_(start|end)$|^_(bss|data)_(start|end)")
+        best = {}
+        for a, n in rom["data_symbols"]:
+            a = int(a, 16)
+            if a not in best or (marker.search(best[a]) and not marker.search(n)):
+                best[a] = n
+        self.data = sorted(best.items())
         self.data_addrs = [a for a, _ in self.data]
 
     def node_for_name(self, n):
@@ -157,6 +165,47 @@ class World:
             return ("rom", self.addr2rom[a]) if a in self.addr2rom else None
         if n in self.flash_by_name:
             return ("flash", self.flash_by_name[n])
+        return None
+
+    def putc_targets(self, call):
+        """An indirect call through the ROM console pointers _putc1/_putc2 -> the handlers a default
+        ESP-IDF v6.1.1 C3 image installs (README): _putc1 = ROM ets_write_char_uart (installed by
+        ets_install_uart_printf from esp_rom_install_uart_printf, cpu_start.c, UART console default);
+        _putc2 = NULL (never installed: no call is made). Anything else -> None (opaque)."""
+        via = call.get("via") or []
+        if not via:
+            return None
+        out = []
+        for tag in via:
+            k, _, v = tag.partition(":")
+            if k != "GP":
+                return None
+            name = self.ident(hex(int(v)) if v.isdigit() else v)
+            if name not in PUTC_DEFAULTS:
+                return None
+            fn = PUTC_DEFAULTS[name]
+            if fn is None:
+                continue            # never installed in a default image: the guarded call is not made
+            if fn not in self.rom["func_addr"]:
+                return None
+            out.append(("rom", fn))
+        return out
+
+    def callback_target(self, tag):
+        """A function pointer passed as an argument -> 'arg' (the caller's own argument), a list of
+        nodes (a ROM function address, a flash or bound name, the default console handlers), or
+        None (opaque)."""
+        k, _, v = tag.partition(":")
+        if k in ("E", "ED"):
+            return "arg"
+        if k == "C":
+            a = int(v, 16)
+            return [("rom", self.addr2rom[a])] if a in self.addr2rom else None
+        if k == "F":
+            n = self.node_for_name(v)
+            return [n] if n and n[0] in ("rom", "flash") else None
+        if k == "GP":
+            return self.putc_targets(dict(via=[tag]))
         return None
 
     def resolve(self, call):
@@ -209,6 +258,17 @@ def default_zero_names():
 
 _EMPTY = dict(R=[], W=[], argR=[], argW=[], unkR=0, unkW=0, mmioR=[], mmioW=[], calls=[], opaque=0, retR=[], retW=[], rets=[])
 
+# The ROM console output path (coordinator ruling 2026-12-22): ESP-IDF's default putc handlers.
+# Set to {} to treat every call through _putc1/_putc2 as opaque (the pre-ruling behaviour).
+PUTC_DEFAULTS = {"_putc1": "ets_write_char_uart", "_putc2": None, "ets_printf_lock": None,
+                 "ets_printf_unlock": None}
+if os.environ.get("BTRW_PUTC_OPAQUE") == "1":
+    PUTC_DEFAULTS = {}
+
+# The output path itself: ets_printf formats through ets_vprintf, whose character callback is
+# ets_write_char, which dispatches to _putc1/_putc2.
+PRINTF_PATH = {"ets_printf", "ets_vprintf", "ets_write_char"}
+
 # OS-adapter slots (struct osi_funcs_t in components/bt/controller/esp32c3/bt.c, 4 bytes per member):
 # critical sections, yields and assert touch no case state; every other member is an OS result or
 # effect the case may determine (allocation, queues, semaphores, rand, time, coexistence).
@@ -229,7 +289,13 @@ def closure(world, roots, cut=lambda caller, call, node: False):
         seen.add(n)
         order.append(n)
         for c in world.local(n)["calls"]:
-            for m in world.resolve(c):
+            ms = world.resolve(c) if c["kind"] != "opaque" else (world.putc_targets(c) or [])
+            for tags in c["args"].values():
+                for tag in tags:
+                    cbt = world.callback_target(tag) if tag.split(":")[0] in ("C", "F", "GP") else None
+                    if isinstance(cbt, list):
+                        ms = list(ms) + cbt
+            for m in ms:
                 if m is not None and m[0] in ("rom", "flash") and not cut(n, c, m):
                     stack.append(m)
     T = {}
@@ -237,7 +303,8 @@ def closure(world, roots, cut=lambda caller, call, node: False):
         l = world.local(n)
         T[n] = dict(R=set(map(world.ident, l["R"])), W=set(map(world.ident, l["W"])), argR=set(l["argR"]),
                     argW=set(l["argW"]), unkR=l["unkR"] > 0, unkW=l["unkW"] > 0, mmioR=set(l["mmioR"]),
-                    mmioW=set(l["mmioW"]), opaque=False, unresolved=set(), calls=set(), ret=set(), osi=set())
+                    mmioW=set(l["mmioW"]), opaque=False, unresolved=set(), calls=set(), ret=set(), osi=set(),
+                    cb=set())
     callsite = {n: {c["pc"]: c for c in world.local(n)["calls"]} for n in order}
 
     def meanings(n, tag, depth=0):
@@ -316,9 +383,26 @@ def closure(world, roots, cut=lambda caller, call, node: False):
                         access(t, which, m, star=star)
             for c in l["calls"]:
                 if c["kind"] == "opaque":
-                    t["opaque"] = True
-                    if c.get("tail"):
-                        t["ret"].add("unk")
+                    hs = world.putc_targets(c)
+                    via = c.get("via") or []
+                    if hs is None and via and all(v.split(":")[0] in ("E", "ED") for v in via):
+                        # a function pointer received in an argument: the callers resolve it
+                        t["cb"] |= {v.split(":", 1)[1] for v in via}
+                        continue
+                    if hs is None:
+                        t["opaque"] = True
+                        if c.get("tail"):
+                            t["ret"].add("unk")
+                        continue
+                    # the ROM console output callback: ESP-IDF's default handler(s), analysed
+                    for h in hs:
+                        u = T.get(h)
+                        t["calls"].add(h)
+                        if u:
+                            for key in ("R", "W", "mmioR", "mmioW", "unresolved", "calls", "osi"):
+                                t[key] |= u[key]
+                            for key in ("unkR", "unkW", "opaque"):
+                                t[key] = t[key] or u[key]
                     continue
                 if c["kind"] == "slot" and c["target"].startswith("osi+"):
                     off = int(c["target"][4:])
@@ -336,10 +420,41 @@ def closure(world, roots, cut=lambda caller, call, node: False):
                     u = T.get(m)
                     if u is None:
                         continue
+                    if m[0] == "rom" and m[1] in PRINTF_PATH and PUTC_DEFAULTS:
+                        # coordinator ruling 2026-12-22: the ROM ets_printf output path through the
+                        # default putc handlers is state-free for coupling; its named global reads
+                        # and writes still count, so a path that touches case state stays coupled
+                        t["R"] |= u["R"]
+                        t["W"] |= u["W"]
+                        for reg in u["cb"]:
+                            for tag in c["args"].get(reg, ["X"]):
+                                tgt = world.callback_target(tag)
+                                for h in (tgt if isinstance(tgt, list) else []):
+                                    hu = T.get(h)
+                                    if hu:
+                                        t["R"] |= hu["R"]
+                                        t["W"] |= hu["W"]
+                        continue
                     for key in ("R", "W", "mmioR", "mmioW", "unresolved", "calls", "osi"):
                         t[key] |= u[key]
                     for key in ("unkR", "unkW", "opaque"):
                         t[key] = t[key] or u[key]
+                    for reg in u["cb"]:
+                        for tag in c["args"].get(reg, ["X"]):
+                            tgt = world.callback_target(tag)
+                            if tgt == "arg":
+                                t["cb"].add(tag.split(":", 1)[1])
+                            elif tgt is None:
+                                t["opaque"] = True
+                            else:
+                                for h in tgt:
+                                    hu = T.get(h)
+                                    t["calls"].add(h)
+                                    if hu:
+                                        for key in ("R", "W", "mmioR", "mmioW", "unresolved", "calls", "osi"):
+                                            t[key] |= hu[key]
+                                        for key in ("unkR", "unkW", "opaque"):
+                                            t[key] = t[key] or hu[key]
                     if c.get("tail"):
                         # a tail call returns the callee's value
                         for r in u["ret"]:
@@ -385,7 +500,7 @@ def verdict_for(world, callee_node, body_node, body_stub_nodes):
         reasons.append("stores through an argument pointer (" + ",".join(sorted(t["argW"])) + ")")
     if t["unkR"]:
         reasons.append("reads memory the census cannot name (callee return or unknown pointer)")
-    if t["opaque"]:
+    if t["opaque"] or t["cb"]:
         reasons.append("opaque indirect call")
     if t["unresolved"]:
         reasons.append("unresolved call target(s): " + ",".join(sorted(t["unresolved"])[:6]))
@@ -400,6 +515,9 @@ def verdict_for(world, callee_node, body_node, body_stub_nodes):
         shared = sorted({x for x in t["R"] if _is_state(x) and _strip(x) in body_state})
         if shared:
             reasons.append("reads state the body's case sets: " + ",".join(shared[:12]))
+        wshared = sorted({x for x in t["W"] if _is_state(x) and _strip(x) in body_state})
+        if wshared:
+            reasons.append("writes state the body's case sets: " + ",".join(wshared[:12]))
         others = (set(body_stub_nodes) - {callee_node}) & (t["calls"] | {callee_node})
         if others:
             reasons.append("calls another callee the body stubs")
@@ -500,6 +618,28 @@ def cmd_verdict(returns_p, callers_p, run_dir, out_p):
         reasons, _ = verdict_for(w, node, ("flash", bkey), [s for s in stubs if s is not None])
         w.flash["functions"][bkey] = saved
         ctl["mutation"].append(dict(pair=k, injected_body_write=reads[0], turned_coupled=bool(reasons)))
+    # (c) printf-path control: for each uncoupled pair whose callee reaches the ROM output path,
+    # make the default handler write a global from the body's state; the pair must turn coupled
+    ctl["printf_path_writes_case_state"] = []
+    handler = PUTC_DEFAULTS.get("_putc1")
+    for k in out["uncoupled_pairs"]:
+        p = out["pairs"][k]
+        node = w.node_for_name(fn.get(p["callee"], p["callee"]))
+        T = closure(w, [node])
+        if not any(n[0] == "rom" and n[1] in PRINTF_PATH for n in T[node]["calls"]):
+            continue
+        bkey = w.flash_by_name[p["body"]]
+        stubs = [w.node_for_name(fn.get(s2, s2)) for s2 in callers[p["body"]]]
+        TB = closure(w, [("flash", bkey)], cut=lambda c0, c1, nn: c0 == ("flash", bkey) and nn in set(stubs))
+        state = sorted(x for x in TB[("flash", bkey)]["R"] | TB[("flash", bkey)]["W"] if _is_state(x))
+        if not state or handler not in w.rom["functions"]:
+            continue
+        saved = w.rom["functions"][handler]
+        w.rom["functions"][handler] = dict(saved, W=list(saved["W"]) + [state[0]])
+        reasons, _ = verdict_for(w, node, ("flash", bkey), [s2 for s2 in stubs if s2 is not None])
+        w.rom["functions"][handler] = saved
+        ctl["printf_path_writes_case_state"].append(dict(pair=k, injected_handler_write=state[0],
+                                                          turned_coupled=bool(reasons)))
     out["controls"] = ctl
     json.dump(BA.scrub(out, idf), open(out_p, "w"), indent=1, sort_keys=True)
     print(json.dumps(out["summary"], indent=1))
@@ -574,12 +714,35 @@ def selftest():
         assert r5 and "g_state" in r5[0], r5          # read through a returned pointer to the body's state
         r6, _ = verdict_for(w, ("rom", "C6"), body, [("rom", "C1"), ("rom", "C2"), ("rom", "C6")])
         assert r6 == [], r6
+        # printf path: C7 prints through _putc1; the default handler OUT writes only MMIO -> uncoupled;
+        # control: a handler that writes g_state (the body's state) must stay coupled
+        P1 = 0x3fcdf638
+        rom["functions"]["C7"] = dict(_EMPTY, calls=[dict(kind="opaque", target="?", args={}, pc="0x10",
+                                                          via=[f"GP:{P1}"])])
+        rom["functions"]["ets_write_char_uart"] = dict(_EMPTY, mmioW=["0x60000000"])
+        rom["func_addr"].update(C7="0x40007000", ets_write_char_uart="0x40008000")
+        rom["data_symbols"] = sorted(rom["data_symbols"] + [[hex(P1), "_putc1"]])
+        binds["C7"] = (0x40007000, "t")
+        w = World(rom, flash, {}, binds)
+        r7, _ = verdict_for(w, ("rom", "C7"), body, [("rom", "C1"), ("rom", "C2"), ("rom", "C7")])
+        assert r7 == [], r7
+        rom["functions"]["ets_write_char_uart"] = dict(_EMPTY, W=[hex(G)])
+        w = World(rom, flash, {}, binds)
+        r7b, _ = verdict_for(w, ("rom", "C7"), body, [("rom", "C1"), ("rom", "C2"), ("rom", "C7")])
+        assert r7b and "writes state" in r7b[0], r7b
+        global PUTC_DEFAULTS
+        saved = PUTC_DEFAULTS
+        PUTC_DEFAULTS = {}
+        w = World(rom, flash, {}, binds)
+        r7c, _ = verdict_for(w, ("rom", "C7"), body, [("rom", "C1"), ("rom", "C2"), ("rom", "C7")])
+        PUTC_DEFAULTS = saved
+        assert r7c == ["opaque indirect call"], r7c
         # mutation: the body stops writing g_state -> C1 becomes uncoupled
         flash["functions"]["m.o|Body"]["W"] = []
         w = World(rom, flash, {}, binds)
         r1b, _ = verdict_for(w, ("rom", "C1"), body, [("rom", "C1"), ("rom", "C2")])
         assert r1b == [], r1b
-        print("btrw selftest: 11/11 controls pass")
+        print("btrw selftest: 14/14 controls pass")
     finally:
         B.RWMODE = False
 

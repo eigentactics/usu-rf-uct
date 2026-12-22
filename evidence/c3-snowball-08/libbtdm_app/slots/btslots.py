@@ -462,7 +462,8 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                             for c in cs:
                                 emit("JAL", pc, target=hex(c), tail=not link, args=argfacts())
                         else:
-                            emit("RW-OPAQUE", pc, tail=not link, args=argfacts())
+                            emit("RW-OPAQUE", pc, tail=not link, args=argfacts(),
+                                 target=sorted(_tagstr(t) for t in tv if t[0] != "LK"))
                     if not link:
                         # tail call through a register, or a switch jump: be conservative
                         if not slot:
