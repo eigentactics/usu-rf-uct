@@ -1,0 +1,424 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""OS-adapter channels for ptsto.py (pt-channels, 2026-12-21). Enabled by `ptsto.py --channels`.
+
+Without this module every retaining OS-adapter slot is an escape: what a queue, timer, task or event
+slot receives goes into ESC. Here those slots are typed channels whose far end is analysed code
+(ESP-IDF's adapter, esp_adapter.c, ESP-IDF v6.1.1, and ets_timer_legacy.c are the reference):
+
+  _queue_create(len, size)            returns a handle atom ('Q', site); the item size is kept
+  _wifi_create_queue(len, size)       returns a box atom ('QB', site); the word at +0 is the handle
+  _queue_send*(q, item, _)            copies `size` bytes of *item into channel CH[site] (per word);
+                                      the item pointer is not kept. A handle that is not a Q atom is an
+                                      unknown queue: the copied words escape.
+  _queue_recv(q, item, _)             writes CH[site] | X | ESC into *item (weak update; outside code
+                                      holding the handle can only send X or escaped objects). An
+                                      unknown handle reads every channel.
+  _timer_setfn(ptimer, fn, arg)       fn(arg) later, on the esp_timer task: arg is bound to fn's a0.
+                                      *ptimer is written (ETSTimer fields) but not kept.
+  _task_create[_pinned_to_core](fn, name, depth, param, prio, handle[, core])
+                                      fn(param) on a new task; *handle is written.
+  _set_isr(n, fn, arg)                fn(arg) in interrupt context.
+  _event_post(base, id, data, size, _) the event loop copies `size` bytes of *data for app handlers:
+                                      the copied words escape, the data pointer does not.
+
+A callback value that is not entirely function atoms (G atoms naming an analysed function) or NULL
+is an unknown callback: the argument binds to every leaky address-taken function (PARAM_IND) and
+escapes to outside code.
+
+Indirect calls (jalr/jr through a register) resolve to exactly the functions named by the target's
+function atoms. A target holding anything else is unresolved: it binds PARAM_IND, as before, and its
+arguments escape through pt-arity's `indirect-ext` (the target may be outside code, e.g. an app
+callback); function atoms among them become leaky.
+
+Leaky functions. With --channels, PARAM_IND (the unresolved-call summary) reaches only the
+address-taken functions whose address may reach code the model does not follow:
+  - named by the external entry list (--entry-list), or every GLOBAL/WEAK function without one;
+  - a relocation other than a call, a lui/addi(%hi/%lo) pair or a data word names it (UNFOLLOWED);
+  - its function atom reached ESC's routes (FESC): passed to an external, stored through an
+    untracked base or to an escaped stack, returned to outside code, field of an escaped object.
+Returns: an entry's return value escapes (`return-to-outside`) unless entries.py found only scalar
+return types (void, integers, enums) in its ESP-IDF declarations; an escaped function's always does.
+Data words (R_RISCV_32 in data sections) are seeded into GM before the fixpoint, so initialised
+function-pointer tables are followed.
+
+Globals defined outside the analysed set (an undefined symbol that is not ROM data named by
+--rom-data-ld): a store there escapes (`store-to-outside-global`) and a load also returns X | ESC.
+
+Contexts (`--contexts-out FILE`). After the fixpoint every function gets the set of execution
+contexts that can run it: 'ext' (any task: external entries and leaky functions), ('task', fn) for
+each task body delivered by _task_create, 'esp_timer' for timer callbacks and 'isr' for _set_isr
+handlers, closed under direct and resolved indirect call edges. A function whose set is exactly
+{('task', T)} runs only on task T."""
+import collections, json, re
+
+X = 'X'
+QUEUE_CREATE = {'_queue_create'}
+BOX_CREATE = {'_wifi_create_queue'}
+SEND = {'_queue_send', '_queue_send_to_back', '_queue_send_to_front', '_queue_send_from_isr'}
+RECV = {'_queue_recv'}
+TIMER_SETFN = {'_timer_setfn'}
+TASK = {'_task_create', '_task_create_pinned_to_core'}
+ISR = {'_set_isr'}
+EVENT = {'_event_post'}
+CLAIMED = QUEUE_CREATE | BOX_CREATE | SEND | RECV | TIMER_SETFN | TASK | ISR | EVENT
+ITEM_MAX = 256   # larger or unknown item sizes are copied as one unknown-offset blob
+FOLLOWED_REL = {'R_RISCV_CALL', 'R_RISCV_CALL_PLT', 'R_RISCV_BRANCH', 'R_RISCV_RVC_BRANCH', 'R_RISCV_JAL',
+                'R_RISCV_RVC_JUMP', 'R_RISCV_RELAX', 'R_RISCV_HI20'}
+
+def isq(x): return isinstance(x, tuple) and x[0] in ('Q', 'QB')
+def isnull(x): return isinstance(x, tuple) and x[0] == 'C' and 0 <= x[1] < 0x1000
+def const1(v):
+    c = {x[1] for x in v if isinstance(x, tuple) and x[0] == 'C'}
+    return next(iter(c)) if len(c) == 1 and all(isinstance(x, tuple) and x[0] == 'C' for x in v) else None
+
+class Channels:
+    def __init__(s, k):
+        """k: namespace of ptsto.py internals (see ptsto.py, `channels.Channels(...)`)."""
+        s.k = k
+        s.CH = collections.defaultdict(lambda: collections.defaultdict(frozenset))   # site -> word offset (None: unknown) -> atoms
+        s.QSIZE = {}
+        s.FESC = set()        # id(fn): function atoms that reached outside code
+        s.FWHY = {}           # name -> (reason, first site) for FESC
+        s.FKEY = {}           # G-atom key (sym, off) -> Fn
+        s.ENTRY = k.entry_names    # names outside code may call (None: every GLOBAL/WEAK)
+        s.UNFOLLOWED = set()
+        s.EDGES = collections.defaultdict(set)     # id(caller) -> {id(callee)} (direct and resolved)
+        s.UNRES = set()                            # id(caller) with an unresolved indirect call
+        s.ROOTS = collections.defaultdict(set)     # context -> {id(fn)}
+        s.DELIV = collections.defaultdict(set)     # (kind, site) -> callee names ('?' unresolved)
+        s.SENDS = collections.defaultdict(set)     # site -> sender sites
+        s.RECVS = collections.defaultdict(set)
+        # ROM data (DRAM names in the ROM linker scripts): in a flash-only run their ROM readers are
+        # represented by the analysed flash twins (ptsto.py's flash-twin premise)
+        s.ROMDATA = set()
+        for ld in k.rom_data_ld:
+            for l in open(ld):
+                m = re.match(r'\s*(?:PROVIDE\s*\(\s*)?(\w+)\s*=\s*(0x[0-9a-fA-F]+)', l)
+                if m and 0x3fc80000 <= int(m[2], 16) < 0x3fce0000: s.ROMDATA.add(m[1])
+        for f in k.funcs:
+            s.FKEY.setdefault(k.canon(f.mem, f.name, 0), f)
+        # address formation the model does not follow
+        for f in k.funcs:
+            for ins in f.ins.values():
+                for t, sym in ins['rel']:
+                    if t in FOLLOWED_REL: continue
+                    if t == 'R_RISCV_LO12_I' and ins['mn'] in ('addi', 'mv'): continue
+                    g = k.resolve(f.mem, k.symadd(sym)[0])
+                    if g is not None: s.UNFOLLOWED.add(id(g))
+
+    # ---- function atoms
+    def fn_of(s, x):
+        if isinstance(x, tuple) and x[0] == 'G' and x[2] is not None: return s.FKEY.get((x[1], x[2]))
+        return None
+    def note_escape(s, v, why=None):
+        """atoms that reached outside code: function atoms make their function leaky"""
+        for x in v:
+            g = s.fn_of(x)
+            if g is not None and id(g) not in s.FESC:
+                s.FESC.add(id(g)); s.k.bump(('FESC',)); s.k.DIRTY.add(id(g))
+                s.FWHY[g.name] = (why, s.k.CURLOC[0])
+    def is_entry_name(s, f):
+        return (f.bind in ('GLOBAL', 'WEAK')) if s.ENTRY is None else (f.name in s.ENTRY)
+    def leaky(s, f):
+        s.k.dep(('FESC',))
+        return s.is_entry_name(f) or id(f) in s.UNFOLLOWED or id(f) in s.FESC or f.name in s.k.rom_names or f.name in s.k.extern_entry
+    def resolve(s, f, val):
+        """jalr/jr target atoms -> list of Fn, or k.INDIRECT if any atom is not a function or NULL"""
+        out = []
+        for x in val:
+            if isnull(x): continue
+            g = s.fn_of(x)
+            if g is None: s.UNRES.add(id(f)); return s.k.INDIRECT
+            out.append(g)
+        return out
+    def edge(s, f, targets):
+        for g in targets: s.EDGES[id(f)].add(id(g))
+    def unresolved_call(s, args):
+        # the arguments themselves escape through ptsto.py's `indirect-ext` (pt-arity); here only the
+        # function atoms among them become leaky (an outside callee may keep and call them)
+        for r, v in args.items(): s.note_escape(v, 'indirect-ext')
+    def ret(s, f, val):
+        # an outside caller reads a0 (and a1) as the declared type: a scalar return (void, integer, enum)
+        # carries no pointer for it to use
+        if s.ENTRY is not None and f.name in s.ENTRY and s.k.retkind.get(f.name) == 'scalar' and id(f) not in s.FESC: return
+        if s.ENTRY is not None and (f.name in s.ENTRY or id(f) in s.FESC):
+            s.k.dep(('FESC',)); s.k.esc_add(val, 'return-to-outside'); s.note_escape(val)
+
+    # ---- globals defined outside the analysed set (ESP-IDF, the app; ROM data without --rom-data-ld)
+    def outside(s, key):
+        return isinstance(key, str) and ':' not in key and key not in ('@abs', 'g_osi_funcs_p') and key not in s.ROMDATA
+    def gstore(s, key, v):
+        if s.outside(key): s.k.esc_add(v, 'store-to-outside-global')
+
+    # ---- initial bytes of initialised data
+    def zero_word(s, key, off):
+        """a never-stored word of a .data/.sdata/.rodata/.dram* global whose initial bytes are all zero and that
+        carries no relocation reads NULL (a relocated word is seeded by seed_data; any other initial value
+        stays X)"""
+        if not hasattr(s, 'INIT'): s.INIT = {}
+        if not (isinstance(key, str) and ':' in key): return False
+        mem, sec = key.split(':', 1)
+        if not sec.startswith(('.data', '.sdata', '.rodata', '.srodata', '.dram')): return False
+        if key not in s.INIT:
+            s.INIT[key] = None
+            path = next((p for p in s.k.objs if p.split('/')[-1] == mem), None)
+            if path:
+                b = bytearray()
+                for l in s.k.sh(s.k.OBJDUMP, '-s', '-j', sec, path).splitlines():
+                    m = re.match(r'\s+[0-9a-f]+ ((?:[0-9a-f]{2,8} ?){1,4})', l)
+                    if m: b += bytes.fromhex(''.join(m[1].split()))
+                s.INIT[key] = bytes(b)
+        b = s.INIT[key]
+        return b is not None and 0 <= off and off + 4 <= len(b) and b[off:off + 4] == bytes(4)
+
+    # ---- data words
+    def seed_data(s, path, setGM, gatom):
+        """R_RISCV_32 words in data sections: the initial contents of initialised pointer tables"""
+        k = s.k
+        cur = None
+        for l in k.sh(k.READELF, '-rW', path).splitlines():
+            m = re.match(r"Relocation section '\.rela(\S+)'", l)
+            if m: cur = m[1]; continue
+            q = l.split()
+            if cur is None or cur.startswith('.text') or len(q) < 5 or q[2] != 'R_RISCV_32': continue
+            off = int(q[0], 16); add = int(q[6], 16) * (-1 if q[5] == '-' else 1) if len(q) > 6 else 0
+            key = k.canon(path, cur, off)
+            if q[4].startswith('.L'): continue   # jump-table labels
+            setGM(key[0], key[1], frozenset({gatom(path, q[4], add)}))
+
+    # ---- item contents
+    def words(s, P, n, M, escst, f, a):
+        k = s.k; out = collections.defaultdict(frozenset)
+        if n is not None and n > ITEM_MAX: n = None
+        for x in P:
+            if isnull(x): continue
+            if isinstance(x, tuple) and x[0] == 'S':
+                if x[1] is None or n is None:
+                    w = frozenset().union(*M.values()) if M else frozenset()
+                    k.dep(('ESC',)); out[None] |= w | {X} | frozenset(k.ESC)
+                else:
+                    for o in range(0, n, 4):
+                        w = M.get(x[1] + o, frozenset({X}))
+                        if escst: k.dep(('ESC',)); w = w | frozenset(k.ESC)
+                        out[o] |= w
+            elif n is None:
+                y = k.unk(x) if isinstance(x, tuple) and x[0] in 'TG' and x[2] is not None else x
+                out[None] |= k.loadfield(frozenset({y}), 0, 4)
+            else:
+                for o in range(0, n, 4): out[o] |= k.loadfield(frozenset({x}), o, 4)
+        return out
+    def write_item(s, P, n, val, M, escst, f, a, why):
+        """recv: weak write of val (offset -> atoms) into *P; returns the new escst"""
+        k = s.k
+        if n is not None and n > ITEM_MAX: n = None
+        allv = frozenset().union(*val.values()) if val else frozenset({X})
+        for x in P:
+            if isnull(x): continue
+            if isinstance(x, tuple) and x[0] == 'S':
+                if x[1] is None or n is None:
+                    # an unknown stack range: later loads must see it, so it goes through ESC
+                    k.esc_add(allv, why + '-stack-unknown'); s.note_escape(allv); escst = True
+                else:
+                    for o in range(0, n, 4): M[x[1] + o] = M.get(x[1] + o, frozenset({X})) | val.get(o, frozenset()) | val.get(None, frozenset())
+            elif isinstance(x, tuple) and x[0] in 'TG':
+                if n is None or x[2] is None:
+                    k.record_write(f, a, 'CHAN:' + why, frozenset({x}), 0, None, allv, why)
+                    if x[0] == 'T':
+                        for kk in k.fm_keys(x[1]): k.setFM(k.base_of(x[1]), kk, allv)
+                        k.smear('T', k.base_of(x[1]), allv)
+                    else: k.setGM(x[1], x[2] if x[2] is not None else 0, allv); k.smear('G', x[1], allv)
+                else:
+                    for o in range(0, n, 4):
+                        w = val.get(o, frozenset()) | val.get(None, frozenset())
+                        k.record_write(f, a, 'CHAN:' + why, frozenset({x}), o, 4, w, why)
+                        if x[0] == 'T':
+                            t = x[1]; off = x[2] + o
+                            if t in k.STRIDE: off %= k.STRIDE[t]
+                            k.setFM(t, off, w)
+                        else: k.setGM(x[1], x[2] + o, w)
+            else:
+                k.esc_add(allv, why + '-to-untracked'); s.note_escape(allv)
+        return escst
+
+    # ---- callbacks
+    def deliver(s, kind, f, a, fnv, args, M, escst):
+        """fn(args) later in context `kind`; returns the new escst"""
+        k = s.k
+        site = '%s+0x%x' % (f.name, a)
+        stk = any(isinstance(x, tuple) and x[0] == 'S' for v in args.values() for x in v)
+        if stk:
+            # the callback keeps a pointer into this frame
+            escst = True; k.esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape'); s.note_escape(frozenset().union(*M.values()) if M else frozenset())
+        fargs = {r: frozenset((X if isinstance(x, tuple) and x[0] == 'S' else x) for x in v) for r, v in args.items()}
+        unres = False
+        for x in fnv:
+            if isnull(x): continue
+            g = s.fn_of(x)
+            if g is None: unres = True; continue
+            s.DELIV[(kind, site)].add(g.name); s.ROOTS[kind if kind != 'task' else ('task', g.name)].add(id(g))
+            P = k.PARAM[id(g)]
+            for r, v in fargs.items():
+                nv = k.join(P[r], v)
+                if nv != P[r]: P[r] = nv; k.changed[0] = True; k.DIRTY.add(id(g))
+        if unres:
+            s.DELIV[(kind, site)].add('?'); s.UNRES.add(('chan', kind))
+            for r, v in fargs.items():
+                nv = k.join(k.PARAM_IND[r], v)
+                if nv != k.PARAM_IND[r]: k.PARAM_IND[r] = nv; k.bump(('PIND',))
+                k.esc_add(v, 'chan-%s-unknown-callback' % kind); s.note_escape(v)
+        return escst
+
+    # ---- the slot hook
+    def osi_call(s, f, a, names, v, M, escst):
+        """returns None (not a channel slot: ptsto.py's default model applies) or
+        (handled argument registers, a0 value or None, escst)"""
+        if len(names) != 1: return None
+        nm = next(iter(names))
+        if nm not in CLAIMED: return None
+        k = s.k; site = '%s+0x%x' % (f.name, a)
+        if nm in QUEUE_CREATE or nm in BOX_CREATE:
+            s.QSIZE[site] = const1(v('a1'))
+            return ({'a0', 'a1'}, frozenset({('Q' if nm in QUEUE_CREATE else 'QB', site), ('C', 0)}), escst)
+        if nm in SEND:
+            H, P = v('a0'), v('a1')
+            qs = [x for x in H if isinstance(x, tuple) and x[0] == 'Q']
+            other = [x for x in H if not (isinstance(x, tuple) and x[0] == 'Q') and not isnull(x)]
+            ns = {s.QSIZE.get(q[1]) for q in qs}
+            n = ns.pop() if len(ns) == 1 and not other else None
+            w = s.words(P, n, M, escst, f, a)
+            for q in qs:
+                s.SENDS[q[1]].add(site)
+                for o, val in w.items():
+                    old = s.CH[q[1]][o]; new = k.join(old, val)
+                    if new != old: s.CH[q[1]][o] = new; k.bump(('CH', q[1])); k.bump(('CH',))
+            if other:
+                allv = frozenset().union(*w.values()) if w else frozenset()
+                k.esc_add(allv, 'chan-send-unknown-queue'); s.note_escape(allv)
+            handled = {'a0', 'a1', 'a2'}
+            if nm == '_queue_send_from_isr':
+                # a2: BaseType_t *pxHigherPriorityTaskWoken, written with a scalar
+                k.record_write(f, a, 'EXTW:' + nm, v('a2'), 0, None, frozenset({X}), 'osi ' + nm)
+            return (handled, None, escst)
+        if nm in RECV:
+            H, P = v('a0'), v('a1')
+            qs = [x for x in H if isinstance(x, tuple) and x[0] == 'Q']
+            other = [x for x in H if not (isinstance(x, tuple) and x[0] == 'Q') and not isnull(x)]
+            val = collections.defaultdict(frozenset)
+            k.dep(('ESC',)); base = frozenset({X}) | frozenset(k.ESC)
+            for q in qs:
+                k.dep(('CH', q[1])); s.RECVS[q[1]].add(site)
+                for o, w in s.CH[q[1]].items(): val[o] |= w
+            ns = {s.QSIZE.get(q[1]) for q in qs}
+            n = ns.pop() if len(ns) == 1 and not other else None
+            if other:
+                k.dep(('CH',))
+                for ch in s.CH.values():
+                    for w in ch.values(): val[None] |= w
+            if n is None:
+                allv = frozenset().union(*val.values()) if val else frozenset()
+                val = {None: allv | base}
+            else:
+                val = {o: val.get(o, frozenset()) | val.get(None, frozenset()) | base for o in range(0, n, 4)}
+            escst = s.write_item(P, n, val, M, escst, f, a, 'recv')
+            return ({'a0', 'a1', 'a2'}, None, escst)
+        if nm in TIMER_SETFN:
+            k.record_write(f, a, 'EXTW:' + nm, v('a0'), 0, None, frozenset({X}), 'osi ' + nm)
+            escst = s.deliver('esp_timer', f, a, v('a1'), {'a0': v('a2')}, M, escst)
+            return ({'a0', 'a1', 'a2'}, None, escst)
+        if nm in TASK:
+            k.record_write(f, a, 'EXTW:' + nm, v('a5'), 0, None, frozenset({X}), 'osi ' + nm)
+            escst = s.deliver('task', f, a, v('a0'), {'a0': v('a3')}, M, escst)
+            return ({'a0', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6'}, None, escst)
+        if nm in ISR:
+            escst = s.deliver('isr', f, a, v('a1'), {'a0': v('a2')}, M, escst)
+            return ({'a0', 'a1', 'a2'}, None, escst)
+        if nm in EVENT:
+            w = s.words(v('a2'), const1(v('a3')), M, escst, f, a)
+            allv = frozenset().union(*w.values()) if w else frozenset()
+            k.esc_add(allv, 'event-copy'); s.note_escape(allv)
+            return ({'a0', 'a1', 'a2', 'a3', 'a4'}, None, escst)
+        return None
+
+    # ---- loads from a queue box
+    def load(s, x, off, width):
+        if isinstance(x, tuple) and x[0] == 'QB': return frozenset({('Q', x[1])}) if off == 0 and width == 4 else frozenset({X})
+        if isinstance(x, tuple) and x[0] == 'Q': return frozenset({X})
+        return None
+
+    # ---- function-pointer slot table
+    def slots(s, path=None):
+        """every global word (GM) and heap field (FM) that may hold a function address, with what it can
+        hold: analysed functions by name, `X` when it may also hold a value the model does not follow
+        (an outside function, or one formed outside), `outside:SYM` for a function atom naming an
+        external symbol. Smeared contents (unknown-offset stores) are listed under offset None."""
+        k = s.k; rows = []
+        def names(v):
+            fs = sorted({g.name for g in (s.fn_of(x) for x in v) if g is not None})
+            return fs, sorted({'outside:' + str(x[1]) for x in v if isinstance(x, tuple) and x[0] == 'G' and x[2] == 0 and ':' not in str(x[1]) and s.fn_of(x) is None and x[1] not in s.ROMDATA}), X in v
+        for kind, mp in (('G', k.GM), ('T', k.FM)):
+            for obj, offs in mp.items():
+                items = list(offs.items()) + [(None, k.SMEAR.get((kind, obj), frozenset()))]
+                for off, v in items:
+                    fs, outs, hasx = names(v)
+                    if fs: rows.append(dict(kind=kind, slot=str(obj), off=off, fns=fs, outside=outs, untracked=hasx))
+        rows.sort(key=lambda r: (r['kind'], r['slot'], -1 if r['off'] is None else r['off']))
+        if path: json.dump(rows, open(path, 'w'), indent=0)
+        out = ['SLOT\t%s\t%s+%s\t%s%s%s' % (r['kind'], r['slot'], r['off'], '|'.join(r['fns']), ''.join('|' + o for o in r['outside']), '|X' if r['untracked'] else '') for r in rows]
+        out.append('## slot table: %d slots hold function addresses, %d of them may also hold X' % (len(rows), sum(1 for r in rows if r['untracked'])))
+        return out
+
+    # ---- contexts
+    def contexts(s, funcs, entry_ext, taken):
+        byid = {id(f): f for f in funcs}
+        ctx = collections.defaultdict(set); why = {}
+        work = []
+        def add(i, c, frm):
+            if c not in ctx[i]:
+                ctx[i].add(c); why.setdefault((i, c), frm); work.append(i)
+        for f in funcs:
+            if id(f) in entry_ext or (id(f) in taken and s.leaky(f)): add(id(f), 'ext', 'entry' if id(f) in entry_ext else 'leaky')
+        for c, ids in s.ROOTS.items():
+            for i in ids: add(i, c, 'root')
+        while work:
+            i = work.pop()
+            for j in s.EDGES.get(i, ()):
+                for c in list(ctx[i]): add(j, c, byid[i].name)
+        out = {}
+        for f in funcs:
+            cs = sorted((c if isinstance(c, str) else 'task:' + c[1]) for c in ctx[id(f)])
+            out.setdefault(f.name, set()).update(cs)
+        return out, ctx, why, byid
+
+    def report(s, funcs, entry_ext, taken, path=None):
+        lines = []
+        for (kind, site), callees in sorted(s.DELIV.items()):
+            lines.append('DELIVER\t%s\t%s\t%s' % (kind, site, '|'.join(sorted(callees))))
+        for q in sorted(set(s.SENDS) | set(s.RECVS) | set(s.QSIZE)):
+            lines.append('CHANNEL\t%s\tsize=%s\tsenders=%d\treceivers=%s\tcontents=%s' % (
+                q, s.QSIZE.get(q), len(s.SENDS.get(q, ())), '|'.join(sorted(s.RECVS.get(q, ()))),
+                '|'.join(sorted({str(x) for w in s.CH[q].values() for x in w if x != X}))[:400]))
+        lines.append('## FESC (function atoms that reached outside code): %s' % sorted(f.name for f in funcs if id(f) in s.FESC))
+        for n, (w, loc) in sorted(s.FWHY.items()): lines.append('FESC\t%s\t%s\t%s' % (n, w, loc))
+        lines.append('## leaky address-taken functions: %d of %d' % (sum(1 for f in funcs if id(f) in taken and s.leaky(f)), sum(1 for f in funcs if id(f) in taken)))
+        if path:
+            out, ctx, why, byid = s.contexts(funcs, entry_ext, taken)
+            only = collections.defaultdict(list)
+            for n, cs in out.items():
+                if len(cs) == 1 and next(iter(cs)).startswith('task:'): only[next(iter(cs))].append(n)
+            def chain(i, c):
+                p = []
+                while i is not None and len(p) < 64:
+                    p.append(byid[i].name); fr = why.get((i, c))
+                    if fr in (None, 'root', 'entry', 'leaky'): break
+                    i = next((j for j, g in byid.items() if g.name == fr and c in ctx[j]), None)
+                return list(reversed(p))
+            json.dump(dict(contexts={n: sorted(cs) for n, cs in sorted(out.items())},
+                           only={c: sorted(v) for c, v in only.items()},
+                           roots={(c if isinstance(c, str) else 'task:' + c[1]): sorted(byid[i].name for i in ids) for c, ids in s.ROOTS.items()},
+                           evidence={n: chain(id(f), next(iter(ctx[id(f)]))) for c, v in only.items() for n in v for f in [next(g for g in funcs if g.name == n)]},
+                           unresolved_callers=sorted(byid[i].name for i in s.UNRES if isinstance(i, int)),
+                           unresolved_callbacks=sorted(c[1] for c in s.UNRES if isinstance(c, tuple))),
+                      open(path, 'w'), indent=0)
+            for c, v in sorted(only.items()): lines.append('## ONLY %s: %d functions' % (c, len(v)))
+        return lines

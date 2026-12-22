@@ -177,6 +177,128 @@ Reproduction (extracted members under ignored `local/`):
         --field node:0:4 --gfield g_ic:16:4 --max-passes 1 <pp net80211 mesh espnow core smartconfig wapi coexist members>
     ext/run.sh
 
+## Step 3: OS-adapter channels, resolved calls, slot tables, contexts (pt-channels, 2026-12-21)
+
+Branch claude/pt-channels (merges claude/pt-arity). Tool: `channels.py` and `entries.py`, enabled by
+`ptsto.py --channels --entry-list FILE --rom-data-ld LD...`; interface in `CHANGES.md`; controls in
+`controls-chan/run.sh` (all pass, with the earlier controls and `ext/run.sh`).
+
+What changed in the model (all opt-in):
+- **Channels.** `_queue_create`/`_wifi_create_queue` return handle atoms; `_queue_send*` copies the
+  item's words into that handle's channel and `_queue_recv` writes them (with X | ESC) into the
+  receiver's item. The pointer passed to send is not kept. `_timer_setfn(t, fn, arg)` binds arg to
+  fn's a0 (context esp_timer; ESP-IDF's ets_timer_setfn copies fn/arg into an esp_timer and keeps
+  neither the ETSTimer pointer nor anything else), `_task_create*` binds param to the task body
+  (context task:BODY), `_set_isr` binds arg (context isr). `_event_post` data is copied: its words
+  escape (`event-copy`), the pointer does not. Before, all of these were `osi-slot:`/`osi-content:`
+  escapes and stack escapes.
+- **Resolved indirect calls.** A jalr/jr whose target atoms are all analysed-function addresses
+  calls exactly those. R_RISCV_32 data words are seeded into GM so initialised tables are followed.
+  Any other target is unresolved: pt-arity's `indirect-ext` escape applies, and it binds PARAM_IND,
+  which now reaches only *leaky* address-taken functions (named by the entry list, formed by an
+  unfollowed relocation, or whose address reached outside code).
+- **Entry list.** `entries.py`: a global is an external entry only if its name appears in ESP-IDF's
+  source tree (any file, any Kconfig), in the app link map's cross references from outside the
+  analysed archives, or as an undefined symbol of an `--outside` archive; ppTask is excluded with its
+  reason recorded. Each entry gets its declared return kind; scalar returns do not escape to the
+  caller, pointer and unknown ones do (`return-to-outside`).
+- **Outside globals.** A store to a global defined outside the analysed set (not ROM data named by
+  `--rom-data-ld`) escapes (`store-to-outside-global`); a load from one also returns X | ESC. ROM data
+  (xphyQueue, g_config_func, g_timer_func, g_net80211_tx_func, pp_wdev_funcs, ...) rests on the
+  flash-twin premise: its ROM readers are represented by their analysed flash copies. Census of the
+  three dispatch globals in the rev0/rev3/rev101 ROMs (flow-insensitive, displacement −1836/−1840/−1844
+  from `lui 0x3fce0`, each hit read by hand): readers are ppTask and pp_process_hmac_waiting_txq only
+  (three rev101 BLE hits use a different base, r_ip_funcs_p + 0x1000).
+- **Slot table** (`SLOT` lines, `--slots-out`): every global word and heap field that can hold a
+  function address, with the functions it can hold and whether it can also hold X.
+- **Contexts** (`--contexts-out`): per function, the contexts that can run it: ext (external entries
+  and leaky functions: any task), task:BODY, esp_timer, isr; closed under direct and resolved call
+  edges. A function whose only context is task:ppTask runs only on the Wi-Fi task.
+
+Controls (`controls-chan/run.sh`, 10 checks): a node sent on a queue reaches exactly the task's
+dispatch target and a second receiver on the same queue (the unexpected consumer, which must be
+reported), the timer callback and the resolved indirect target; a receiver on another queue and a
+function stored only in an uncalled slot get nothing; ESC stays empty; the task-only set and the slot
+table are exact. Without `--channels` the same object escapes. Event data, an unresolved call, a
+store to an outside global and a pointer-declared return escape; a scalar-declared return does not.
+Two mutants of channels.py (receive drops the channel; no handle identity) are each caught.
+
+### Measurements (step 3)
+
+Set: libnet80211 + libpp (the other six Wi-Fi archives are outside: `entries.py --outside`), with
+`--ext-table ext/ext_table.json`, `--osi-arity`, node=372:1008, vap=372:580, PyPy on a build host.
+`--max-passes 1` snapshots (lower bounds). Run C adds three allocation sites found through the FESC
+lines: the IPC message (`ipc=372:24`, e.g. esp_wifi_set_mode: `{op, fn, arg}` posted to ppTask) and
+the two function tables (`wdevtab=352:*@wdev_funcs_init`, `n80tab=352:*@net80211_funcs_init`), so
+their function-pointer slots are tracked instead of untracked heap.
+
+| run | ESC | escape reasons | WILD | vap+312 writers (unknown off) | vap+324 | node+0 | g_ic+16 | leaky / address-taken | slots holding functions |
+|---|---|---|---|---|---|---|---|---|---|
+| A: pt-arity tool, no channels | {node, vap} | 24 | 2,800 | 1,881 (1,787) | 1,879 (1,787) | 1,792 (1,787) | 1,401 (1,324) | (all 553) | - |
+| B: `--channels --entry-list --rom-data-ld` | {node, vap} | 19 | 2,367 | 1,558 (1,465) | 1,556 (1,465) | 1,470 (1,465) | 1,274 (1,201) | 473 / 553 | 142 |
+| C: B + the three allocation sites | {node, vap} | 19 | 2,311 | 1,542 (1,449) | 1,540 (1,449) | 1,454 (1,449) | 1,194 (1,119) | 351 / 553 | 381 |
+
+- **Gone:** `osi-slot:`/`osi-content:` for `_queue_send`, `_queue_send_from_isr` and `_timer_setfn`
+  (the pp_post queue and every net80211/pp timer). The pp_post channel (xphyQueue, created in
+  pp_create_task) has exactly ppTask as receiver; ppTask's dispatch then calls g_config_func,
+  g_timer_func and g_net80211_tx_func through their slot contents, which the slot table gives
+  exactly: `g_config_func` = {ieee80211_ioctl_process}, `g_timer_func` =
+  {ieee80211_timer_do_process}, `g_net80211_tx_func` = {ieee80211_output_process}, none with X.
+  The `DELIVER` lines (run C) bind 53 timer setfn sites to their callbacks (none unresolved), the
+  one task (pp_create_task -> ppTask) and two ISR handlers (wDev_ProcessFiq, bb_intr_handl).
+- **New, sound:** `return-to-outside` (entries whose declared return is a pointer or unknown).
+- **Remaining OS-adapter escape:** `_coex_wifi_request` (outside the channel set; pt-arity's model).
+- **First escape.** Run A/B: vap at `wifi_mode_set`+0xd0 (`indirect-ext-content`: an argument of
+  an unresolved call), node by field-of-escaped. Run C: vap at `ieee80211_recycle_cache_eb`+0x14
+  (`store-through-untracked`, the eb descriptor chain), node by field-of-escaped. So with channels
+  and tracked function tables, the first escape is the eb/descriptor chain again: step 2 (tracked
+  eb/descriptor and libpp container types, pt-types) is the next blocker.
+- **The IPC message escapes in the full run.** Run C without `--max-passes` (stopped at pass 3+):
+  ESC = {node, vap, ipc}; ipc first escapes at `ieee80211_ioctl_process`+0xa6 (`indirect-ext`):
+  the handler slot of the message (`msg+4`) still holds something besides analysed functions, so
+  ppTask's call `msg->fn(msg)` is unresolved. Its slot-table row names the extra values; closing it
+  is the next step for the IPC channel.
+- **Still leaky (run C, `FESC` lines):** function atoms passed to unresolved calls in
+  ieee80211_timer_do_process (26) and pp_timer_do_process (14), stores through untracked pointers in
+  pm_beacon_offset_funcs_init/_empty_init (27), net80211_softap_funcs_init (8), rcUpdatePhyMode,
+  ppRegisterRx/TxCallback. Each is another table whose allocation or pointer variable is not
+  tracked yet; adding them the same way (an `--alloc` per table) shrinks the leaky set further.
+- **Full runs do not converge in the time available.** Run B without the extra allocations ran 33
+  passes (about an hour, 15 GB) with the write count fixed at 15,968 from pass 21, but functions were
+  still dirty; it was stopped. The 8-archive runs were killed for memory on the shared 60 GB host
+  (others' runs used 30-55 GB). Because the contexts output needs the fixpoint, **the ppTask-only
+  set is not delivered as evidence yet**: see below.
+
+### The "same task" fact
+
+`--contexts-out` computes it from the fixpoint: contexts are seeded from external entries and leaky
+functions (ext), task bodies (`_task_create*`: ppTask from pp_create_task), timer callbacks
+(esp_timer) and ISR handlers (isr), and closed under direct and resolved indirect call edges. A
+function is ppTask-only when its set is exactly {task:ppTask}; the JSON gives a call chain from
+ppTask for each. The control (`controls-chan`, set a) checks it exactly.
+
+For the debt sites this needs two more things before it can be cited:
+1. a converged run (run C or later), so the call edges and the leaky set are final;
+2. the leaky set shrunk further: ppTask's dispatch targets are address-taken, and while
+   ppTask, pp_post or a dispatch target is leaky (run B: ppTask leaked through the untracked
+   wdev table; run C removes that one) it is also in ext and cannot be task-only.
+Until then the re-read sites (`ieee80211_auth_construct` 0x118, `ieee80211_mgmt_output` 0x24e,
+`ieee80211_ht_attach` 0x172, the g_ic+16 sites) stay debt.
+
+Reproduction:
+
+    python3 entries.py $IDF_PATH --map APP.map --outside <the six other archives> \
+        --exclude 'ppTask=...' libnet80211.a libpp.a > entries-np.txt
+    ptsto.py --channels --entry-list entries-np.txt --rom-data-ld esp32c3.rom.ld \
+        --rom-data-ld esp32c3.rom.eco3.ld --rom-data-ld esp32c3.rom.eco7.ld \
+        --ext-table ext/ext_table.json --osi-arity osi_arity.json \
+        --alloc node=372:1008 --alloc vap=372:580 --alloc ipc=372:24 \
+        --alloc 'wdevtab=352:*@wdev_funcs_init' --alloc 'n80tab=352:*@net80211_funcs_init' \
+        --field vap:312:4 --field vap:324:4 --field node:0:4 --gfield g_ic:16:4 \
+        --contexts-out ctx.json --slots-out slots.json [--max-passes 1] <net80211 and pp members>
+    controls-chan/run.sh
+    PTSTO_ROOTS=1 (diagnostic only, not evidence): escapes are recorded but not fed back.
+
 ## Step 2 done as far as types go: tracked eb, descriptor and container types (pt-types, 2026-12-21)
 
 `types/README.md` has the measurements. eb, its lldesc and descriptor, and every heap container (allocation
