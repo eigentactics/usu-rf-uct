@@ -123,6 +123,46 @@ FN f_heap                       # --auto-alloc: a container from slot 360 (no --
         ret
         .size f_heap, .-f_heap
 
+FN f_zcall                      # --zero-init: the zeroed container's +8 was never stored, so it is NULL: no call
+        addi sp,sp,-16
+        sw ra,12(sp)
+        sw s0,8(sp)
+        li a0,64
+        OSI 372
+        mv s0,a0
+        beqz a0,1f
+        call f_mk
+        lw a5,8(s0)
+        jalr a5                 # without --zero-init the target is X: the node (a0) escapes here
+1:      lw s0,8(sp)
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size f_zcall, .-f_zcall
+
+FN f_zblock                     # --zero-init negative: a block copy of unknown bytes into the container first
+        addi sp,sp,-16
+        sw ra,12(sp)
+        sw s0,8(sp)
+        sw s1,4(sp)
+        mv s1,a0
+        li a0,48
+        OSI 372
+        mv s0,a0
+        beqz a0,1f
+        mv a1,s1
+        li a2,16
+        call memcpy
+        call f_mk
+        lw a5,8(s0)
+        jalr a5                 # the copied word may be any pointer: unresolved, the node escapes
+1:      lw s1,4(sp)
+        lw s0,8(sp)
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size f_zblock, .-f_zblock
+
         .section .data.f_table,"aw"
         .p2align 2
         .type f_table,@object

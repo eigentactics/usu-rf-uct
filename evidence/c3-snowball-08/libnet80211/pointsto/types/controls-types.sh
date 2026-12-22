@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/c_fp.o" c_fp.S || exit 1
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
-printf 'f_ret\tcontrol\t-\n' > "$D/refs.txt"
+printf 'f_ret\tcontrol\t-\nf_unresolved\tcontrol\tvoid\n' > "$D/refs.txt"
 printf 'f_ret\tcontrol\tscalar\n' > "$D/refs_void.txt"
 : > "$D/refs_none.txt"
 printf 'g_keep\tcontrol\t-\n' > "$D/refs_global.txt"
@@ -32,6 +32,8 @@ has fnptr "$e" return-to-external; has fnptr "$e" f_ret              # f_ret nam
 lacks fnptr "$e" f_exact; lacks fnptr "$e" f_heap; lacks fnptr "$e" f_cb
 grep -q 'FN-ESC' "$D/err" || true
 e=$(esc $F --entry-refs "$D/refs_void.txt"); lacks fnptr-void "$e" f_ret
+e=$(esc $F --entry-refs "$D/refs.txt");      has zero-init-off "$e" f_zcall; has zero-init-off "$e" f_zblock
+e=$(esc $F --zero-init --entry-refs "$D/refs.txt"); lacks zero-init "$e" f_zcall; has zero-init-block "$e" f_zblock
 e=$(esc $F --entry-refs "$D/refs_none.txt"); lacks fnptr-noref "$e" f_ret
 e=$(esc $F --entry-refs "$D/refs_none.txt"); lacks fnptr-noref "$e" global-content-escaped
 e=$(esc $F --entry-refs "$D/refs_global.txt"); has fnptr-named-global "$e" global-content-escaped   # g_keep named outside: its node escapes

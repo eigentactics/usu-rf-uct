@@ -67,6 +67,7 @@ ZERO = {'memset', 'bzero'}
 ALLOC_SLOTS = {'_malloc', '_malloc_internal', '_zalloc_internal', '_calloc_internal', '_realloc_internal', '_wifi_malloc',
                '_wifi_zalloc', '_wifi_calloc', '_wifi_realloc'}
 REALLOC_SLOTS = {'_realloc_internal', '_wifi_realloc'}
+ZEROING_SLOTS = {'_wifi_zalloc', '_zalloc_internal', '_calloc_internal', '_wifi_calloc'}
 INS = re.compile(r'^\s*([0-9a-f]+):\t[0-9a-f ]+?\s*\t(\S+)\s*(.*)$')
 REL = re.compile(r'^\s+([0-9a-f]+): (R_RISCV_\S+)\s+(\S+)')
 X = 'X'
@@ -283,6 +284,7 @@ def main():
                     'so the ESCAPE lines list root escapes; output is marked and is not evidence')
     ap.add_argument('--asub-sites', default=None, help="pt-types: apply A-SUB only at the sites listed in this file (FN+0xADDR), or 'all'; "
                     'print an ASUB line for every site that needed it')
+    ap.add_argument('--zero-init', action='store_true', help='pt-types: never-stored words of zeroed heap objects and .bss globals read 0')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
@@ -595,7 +597,7 @@ def main():
                 else:
                     k = x[2] + off
                     if x[1] in STRIDE: k %= STRIDE[x[1]]
-                    out |= FM[x[1]].get(k, frozenset()) or {X}
+                    out |= FM[x[1]].get(k, frozenset()) or (C0S if zdefault('T', x[1]) else {X})
                     # eb lane: a field of an object that escaped may also hold what outside code stored
                     if any(y[1] == x[1] or base_of(y[1]) == x[1] for y in ESC): out.add(X); out |= EV()
                 out |= SMEAR[('T', base_of(x[1]))]
@@ -604,11 +606,12 @@ def main():
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
             elif x == NUL:
-                out.add(X)
+                # pt-types --zero-init: a load through the allocation's NULL faults and reads nothing (A-NULL)
+                if not A.zero_init: out.add(X)
             elif isinstance(x, tuple) and x[0] == 'G':
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); out.add(X)
-                else: out |= GM[x[1]].get(x[2] + off, frozenset()) or {X}
+                else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if zdefault('G', x[1]) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
                 if A.fnptr and x[1] in GESC: dep(('GESC',)); out.add(X); out |= EV()
@@ -616,7 +619,24 @@ def main():
                 out.add(X); out |= EV()
         return frozenset(out)
     seen_writes = set(); GWRITES = []
+    # pt-types --zero-init: a never-stored word of a zeroed heap object (born only at _wifi_zalloc,
+    # _zalloc_internal, _calloc_internal or _wifi_calloc) or of a .bss/.sbss global reads 0, not X; an object
+    # that a block write of unknown bytes may have reached (EXTW, CHARW, COPY, memset with a non-zero or
+    # unknown value) falls back to X (ZBLOCK)
+    ZBORN, ZNONZERO, ZBLOCK = set(), set(), set(); C0S = frozenset({('C', 0)}); ZERO_VAL = [False]
+    def zdefault(kind, obj):
+        if not A.zero_init: return False
+        if kind == 'T':
+            dep(('FM', obj)); return obj in ZBORN and obj not in ZNONZERO and ('T', obj) not in ZBLOCK
+        dep(('GM', obj)); return (':.bss' in obj or ':.sbss' in obj) and ('G', obj) not in ZBLOCK
+    def zblock(base, kind, val0):
+        if not A.zero_init or (kind.startswith('ZERO:') and val0): return
+        for x in base:
+            if isinstance(x, tuple) and x[0] in 'TG':
+                k = ('T', base_of(x[1])) if x[0] == 'T' else ('G', x[1])
+                if k not in ZBLOCK: ZBLOCK.add(k); bump(('FM', k[1]) if x[0] == 'T' else ('GM', k[1]))
     def record_write(f, a, kind, base, off, width, val, txt):
+        if width is None and not kind.startswith(('sw', 'sh', 'sb')): zblock(base, kind, ZERO_VAL[0])
         for x in base:
             if isinstance(x, tuple) and x[0] == 'G':
                 key = (f.mem, f.name, a, kind, x[1], None if (x[2] is None or off is None) else x[2] + off, width, tuple(sorted(map(str, val))), txt)
@@ -691,7 +711,7 @@ def main():
                     if fnatom(x): out.append(FNKEY[(x[1], x[2])])
                     elif isnull(x) or x == NUL: continue
                     else: return None
-                return out or None
+                return out   # [] when every atom is NULL: the call faults, nothing is called
             def ind_unresolved():
                 # pt-types --fnptr: an unresolved target may be code outside the model (an application or
                 # ESP-IDF callback): the arguments and what they point to escape
@@ -756,6 +776,7 @@ def main():
                     elif ext_name in CHARW:
                         record_write(f, a, 'CHARW:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     elif ext_name in ZERO:
+                        ZERO_VAL[0] = ext_name == 'bzero' or v('a1') == C0S
                         record_write(f, a, 'ZERO:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     else:
                         for r in ARGS: esc_add(v(r), 'extern:' + ext_name)
@@ -792,6 +813,12 @@ def main():
                         if any(OSI[sl][0] in REALLOC_SLOTS for sl in fslots):
                             realloc_old = frozenset(x for x in v('a0') if isinstance(x, tuple) and x[0] == 'T')
                             for x in realloc_old: smear('T', '@%s+0x%x' % (f.name, a), fm_union(x[1]) | SMEAR[('T', base_of(x[1]))])
+                    # pt-types --zero-init: a type born only at zeroing slots reads 0 where nothing was stored
+                    if A.zero_init and born:
+                        zs = all(sl in OSI and OSI[sl][0] in ZEROING_SLOTS for sl in fslots)
+                        for t in born:
+                            if not zs and t not in ZNONZERO: ZNONZERO.add(t); bump(('FM', t))
+                            elif zs: ZBORN.add(t)
                     # only the slot's declared arguments are passed (variadic or unknown slot: all eight)
                     n = max((8 if (sl not in OSI or OSI[sl][2]) else OSI[sl][1]) for sl in fslots)
                     names = {OSI[sl][0] if sl in OSI else '?' for sl in fslots}

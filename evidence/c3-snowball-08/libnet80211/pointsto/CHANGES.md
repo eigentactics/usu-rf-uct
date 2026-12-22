@@ -60,6 +60,12 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   so the ruling's per-site proofs have an exact list. Without the option, A-SUB is applied silently as before.
 - `PTSTO_DEBUG=escsites` prints `ESCSITE type why site` (stderr) for every site where a tracked type entered
   ESC, and `fnesc`/`esc`/`esctype` print `FN-ESC` and `G-ESC` (escaped function addresses and globals).
+- `--zero-init`: a never-stored word reads 0 (NULL) instead of X when it belongs to a heap type born only at
+  zeroing slots (`_wifi_zalloc`, `_zalloc_internal`, `_calloc_internal`, `_wifi_calloc`; node and vap are) or to a
+  `.bss`/`.sbss` global. An object that a block write of unknown bytes may have reached (EXTW, CHARW, COPY,
+  memset with a non-zero or unknown value) falls back to X. A load through an allocation's NULL (`('N',)`)
+  reads nothing (A-NULL), like a load through `('C', 0)`; before, it read X. With `--fnptr`, an indirect call
+  whose target holds only NULL calls nothing.
 - `--diag-no-cascade`: DIAGNOSTIC ONLY, unsound. Loads from untracked memory do not return ESC, so each
   ESCAPE line is a root escape. The output says so; it is never evidence.
 
