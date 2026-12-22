@@ -810,8 +810,25 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
 
     # --- wapi_sm_wpi_calc_mic: own block (lane D wapi-round) ---
     if name == "wapi_sm_wpi_calc_mic":
-        pass
+        # No C3 caller (evidence/c3-snowball-04/dispositions.json: no-c3-caller), so no real-caller
+        # domain narrows the arguments: lengths that run the 16-byte block loop (16, 32, 48) and
+        # the byte tail after it (17, 35, 5), with data, key and IV buffers of distinct bytes
+        # (C3 small-desk, 2026-12-21).
+        for ln in (16, 32, 48, 17, 35, 5):
+            yield case((bufs[0], bufs[1], ln, bufs[3], bufs[4]), base_writes)
     # --- end wapi_sm_wpi_calc_mic ---
+
+    # --- wapi_sm_get_param: every parameter id (C3 small-desk) ---
+    if name == "wapi_sm_get_param":
+        # No C3 caller (no-c3-caller, as above): ids 0 to 4 and a large id, each with a
+        # non-NULL sm whose +8/+372/+376/+380 words differ, and the NULL sm.
+        for pid in (0, 1, 2, 3, 4, 0xffffffff):
+            yield case((sm_obj, pid), [*base_writes, (sm_obj + 8, pack("<I", 0x11110008)),
+                                       (sm_obj + 372, pack("<I", 0x22220174)),
+                                       (sm_obj + 376, pack("<I", 0x33330178)),
+                                       (sm_obj + 380, pack("<I", 0x4444017c))])
+        yield case((0, 1), base_writes)
+    # --- end wapi_sm_get_param ---
 
     # --- wapi_selector_to_bitfield: own block (lane D wapi-round) ---
     if name == "wapi_selector_to_bitfield":
