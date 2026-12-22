@@ -1,0 +1,1657 @@
+{
+ "schema": "c3-strength-census/1",
+ "archive": "libnet80211.a",
+ "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+ "lane": "claude/n80-sweep2",
+ "date": "2026-12-22",
+ "scope": "every one-way site of every libnet80211 entry with evidence_strength partial and an in-domain caller (README 'Not in the default domain' bodies excluded) at main a7088e06",
+ "bodies_in_scope": 79,
+ "graded_at": "main a7088e06 (tools/regress.py --keys --case-edges on a build host; all accepted)",
+ "classes": {
+  "approved": "in tools/infeasible_sites.json (independently reviewed)",
+  "proof for review": "a PROOF-*.md in this directory, submitted for independent review",
+  "proof pending (conditional)": "another lane's PROOF is written but waits on the named lemma or census (its README says which)",
+  "proof candidate": "a route is named in the note; no proof written",
+  "debt: points-to": "needs the heap/points-to lemma named in `lemma` (pointsto/DEBT-pointsto.md: none closes yet)",
+  "debt: global-writer": "a global field; the order-independent globflow census is cited and its residue named in `lemma`",
+  "debt: in-domain race arm": "the other arm is reachable in domain by a race no per-body case models",
+  "open-caller": "entry NULL test with at least one caller guardnn (with [P-abort-PMP]) cannot show non-NULL",
+  "open": "no route with today's tools; the note says what is missing"
+ },
+ "counts": {
+  "approved": 28,
+  "debt: global-writer": 7,
+  "debt: in-domain race arm": 1,
+  "debt: points-to": 62,
+  "open": 13,
+  "open-caller": 7,
+  "proof candidate": 2,
+  "proof for review": 3,
+  "proof pending (conditional)": 13
+ },
+ "lemma_counts": {
+  "IPC message": 2,
+  "NVS item-table destination pointers (proofs2)": 2,
+  "eb/TX descriptor (pointsto/eb/README.md)": 3,
+  "g_cnxMgr entry extent (heap)": 1,
+  "g_ic index rows (+436)": 16,
+  "g_ic index rows (+572)": 1,
+  "g_ic index rows (+628)": 17,
+  "g_ic+20": 3,
+  "g_ic+581/582 ordering (power-save id 0, mesh-gated ids)": 4,
+  "node": 27,
+  "vap": 9
+ },
+ "total": 200,
+ "held": {
+  "note": "held (private); see coordinator. Counts only.",
+  "sites": 64,
+  "bodies_with_only_held_sites": 8,
+  "bodies": 11
+ },
+ "bodies": {
+  "ampdu_dispatch": {
+   "branch_coverage": "1/3",
+   "sites": {
+    "0x6": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x34"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-ht: back-pointer test on a heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   },
+   "held_sites": 1
+  },
+  "cnx_connect_op": {
+   "branch_coverage": "8/10",
+   "sites": {
+    "0xd4": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0xe0"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt)",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0xd8": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    }
+   }
+  },
+  "cnx_connect_to_bss": {
+   "branch_coverage": "17/19",
+   "sites": {
+    "0x13e": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x142"
+     ],
+     "class": "open",
+     "note": "s6 NULL test then assert; s6 is a callee/heap-derived value (strength-cnx); not an entry argument"
+    },
+    "0x142": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x16e"
+     ],
+     "class": "open",
+     "note": "as 0x13e"
+    }
+   }
+  },
+  "cnx_do_handoff": {
+   "branch_coverage": "16/19",
+   "sites": {
+    "0x290": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x2de"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+436 (wpa_funcs table) NULL test. Lifecycle ruling (2026-12-22, a1222-n80): calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain, so the direct writers (register/unregister in esp_supplicant_init/deinit) leave it non-NULL; the all-time part rests on the +436 INDEXED/BULK residue (review 71 reopened review 53's fact)",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held"
+    },
+    "0x320": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x33a"
+     ],
+     "class": "debt: points-to",
+     "note": "vap+320 re-read (hook-audit: wpa_cb_16 hook stores 2)",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)",
+     "beyond_domain": [
+      "wpa_cb_16 hook stores 2 to vap+320 between the store at +0xd2 and the re-read at +0x192; no retail writer of 2 in that window is shown (hook-audit README)"
+     ]
+    },
+    "0x398": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x302"
+     ],
+     "class": "debt: points-to",
+     "note": "two wifi_sta_get_prof_password reads; s_wifi_nvs+47 writers include NVS item-table stores (ESC_MEM, heap)",
+     "lemma": "NVS item-table destination pointers (proofs2)"
+    }
+   }
+  },
+  "cnx_node_is_existing": {
+   "branch_coverage": "3/4",
+   "sites": {
+    "0xa": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xc"
+     ],
+     "class": "debt: global-writer",
+     "note": "g_ic+20 (AP vap) NULL test. census-gic20.txt (order-independent): direct writers wifi_create_softap 0x4c/0x10e and wifi_destroy_softap 0x54; INDEXED rows bounded away except ieee80211_ccmp_decrypt (table-cell lemma); 5 rows naming held bodies withheld. NULL is a real value (STA-only mode), so closing needs every caller gated on AP mode, which is not shown",
+     "lemma": "g_ic+20: ccmp_decrypt table-cell row; caller AP-mode gating"
+    }
+   }
+  },
+  "cnx_node_join": {
+   "branch_coverage": "16/18",
+   "sites": {
+    "0x1c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x1e"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x24": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x50"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "cnx_node_leave": {
+   "branch_coverage": "12/15",
+   "sites": {
+    "0xe": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x10"
+     ],
+     "class": "proof for review",
+     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (14 callers)"
+    },
+    "0x16": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x42"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0x1f8": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x1fc"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-cnx: vap+236 re-read after about ten callees",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)"
+    }
+   }
+  },
+  "cnx_node_search": {
+   "branch_coverage": "5/6",
+   "sites": {
+    "0x1c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x48"
+     ],
+     "class": "debt: global-writer",
+     "note": "g_ic+20 (AP vap) NULL test. census-gic20.txt (order-independent): direct writers wifi_create_softap 0x4c/0x10e and wifi_destroy_softap 0x54; INDEXED rows bounded away except ieee80211_ccmp_decrypt (table-cell lemma); 5 rows naming held bodies withheld. NULL is a real value (STA-only mode), so closing needs every caller gated on AP mode, which is not shown; 31 call sites plus the net80211_funcs table",
+     "lemma": "g_ic+20: ccmp_decrypt table-cell row; caller AP-mode gating"
+    }
+   }
+  },
+  "cnx_remove_rc": {
+   "branch_coverage": "6/7",
+   "sites": {
+    "0x106": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x10a"
+     ],
+     "class": "debt: points-to",
+     "note": "g_cnxMgr+0xfde re-read after three _free calls and a memset of the entry; the entry extent is a heap question",
+     "lemma": "g_cnxMgr entry extent (heap)"
+    }
+   }
+  },
+  "cnx_sta_leave": {
+   "branch_coverage": "15/17",
+   "sites": {
+    "0x148": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x158"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt)",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x14c": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    }
+   }
+  },
+  "cnx_update_bss_more": {
+   "branch_coverage": "48/49",
+   "sites": {
+    "0x54": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x56"
+     ],
+     "class": "proof candidate",
+     "note": "g_ic+16 (STA vap) NULL test on the g_ic+116 (mesh) non-NULL path; reached only non-NULL. The +16 writer census is complete and approved (ptapply/census-gic16.txt, review 68) and the +116 writers are ieee80211_ifattach and the mesh_quick init/deinit (this lane's order-independent run); what decides it is a domain question: whether a mode change that destroys the STA vap can run while the mesh quick table is set (if yes, a case; if no, a proof)"
+    }
+   }
+  },
+  "hostap_auth_open": {
+   "branch_coverage": "9/11",
+   "sites": {
+    "0x10": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x12"
+     ],
+     "class": "open-caller",
+     "note": "entry NULL-argument assert (wifi_log, then j .); hostap_recv_mgmt +0x264 is NN with [P-abort-PMP] (sb at +0x246 through a0), +0x632 reloads a0 from s2+236 with no dereference before the call (vap+236 stability)",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)"
+    },
+    "0x16": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x42"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "hostap_handle_timer_process": {
+   "branch_coverage": "12/13",
+   "sites": {
+    "0x18": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x42"
+     ],
+     "class": "open-caller",
+     "note": "entry NULL-argument assert (wifi_log, then j .); ieee80211_hostap_handle +0x38 passes lw a0,4(a0): the timer message's argument word",
+     "lemma": "IPC message: msg+4 handler stores at the ieee80211_ioctl call sites (pointsto step 3: ipc escapes)"
+    }
+   }
+  },
+  "hostap_input": {
+   "branch_coverage": "103/110",
+   "sites": {
+    "0xc2": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x5f0"
+     ],
+     "class": "open",
+     "note": "fifth argument (s10) NULL assert; reached through ROM/libpp receive slots, needs the slot callers' a4 (CFG tracer, review 56 taint56 or the run-D slot tables)"
+    }
+   },
+   "held_sites": 6
+  },
+  "hostap_recv_mgmt": {
+   "branch_coverage": "211/216",
+   "sites": {
+    "0x34": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x60"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0x686": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x688"
+     ],
+     "class": "debt: points-to",
+     "note": "assert on a5 = lw 236(s2) (vap+236, the BSS node)",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)"
+    },
+    "0x68c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x6b8"
+     ],
+     "class": "debt: points-to",
+     "note": "assert on s3 (vap from a node)",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   },
+   "held_sites": 2
+  },
+  "ieee80211_add_extcap": {
+   "branch_coverage": "8/10",
+   "sites": {
+    "0x1a": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x44"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x7e": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x84"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-extcap (g_ic+572 bit 0; only direct writer wifi_ioctl_ht2040_set, esp_private); A-1222 hold kept",
+     "lemma": "g_ic index rows (+572): census-gic572.txt: nonzero INDEXED rows ieee80211_set_tim (node lemma), ieee80211_mt_key_set_mask (peer index), ieee80211_ccmp_decrypt (table cell); held rows",
+     "beyond_domain": [
+      "g_ic+572 bit 0 (STA HT20/40 coexistence) set: its only writer, wifi_ioctl_ht2040_set, is reached only through esp_private WIFI_IOCTL_SET_STA_HT2040_COEX (12-19 ruling); PROOF-a1222-extcap (for review); twin with g_ic+572 = 0 appended"
+     ]
+    }
+   },
+   "strength_hold": "audit A-1222"
+  },
+  "ieee80211_add_htcap_body": {
+   "branch_coverage": "18/20",
+   "sites": {
+    "0xa": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xc"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x10": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x3a"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-ht: back-pointer test on a heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "ieee80211_add_htinfo_body": {
+   "branch_coverage": "10/12",
+   "sites": {
+    "0xa": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xc"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x12": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x3e"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-ht: back-pointer test on a heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "ieee80211_alloc_proberesp": {
+   "branch_coverage": "24/27",
+   "sites": {
+    "0x24": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x26"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x2c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x58"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0x316": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x342"
+     ],
+     "class": "open",
+     "note": "frame-length assert after the IE writers (strength-out: not attempted; memory-safety adjacent, coordinator to assign)"
+    }
+   }
+  },
+  "ieee80211_ampdu_reorder": {
+   "branch_coverage": "20/22",
+   "sites": {
+    "0x18": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x1a"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x1c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x46"
+     ],
+     "class": "open-caller",
+     "note": "a1 NULL test: both flash callers (hostap_input +0x5de, sta_input +0x510) NN with [P-abort-PMP], but the body is also in net80211_funcs slot 92 (ROM/libpp receive path); not pursued here"
+    }
+   }
+  },
+  "ieee80211_assoc_req_construct": {
+   "branch_coverage": "52/57",
+   "sites": {
+    "0x24": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x26"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x2c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x58"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0x3a2": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x3b2"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt)",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x3a6": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x4fe": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x1ae"
+     ],
+     "class": "open",
+     "note": "frame-length assert after the IE writers (strength-out: not attempted; memory-safety adjacent, coordinator to assign)"
+    }
+   }
+  },
+  "ieee80211_assoc_resp_construct": {
+   "branch_coverage": "29/32",
+   "sites": {
+    "0x12": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x14"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x18": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x42"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0x35a": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x142"
+     ],
+     "class": "open",
+     "note": "frame-length assert after the IE writers (strength-out: not attempted; memory-safety adjacent, coordinator to assign)"
+    }
+   }
+  },
+  "ieee80211_auth_construct": {
+   "branch_coverage": "33/34",
+   "sites": {
+    "0x118": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x11a"
+     ],
+     "class": "debt: points-to",
+     "note": "vap+312 re-read; nested window closed (ptapply/WINDOWS-vap.md), other contexts need the converged --channels contexts",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)"
+    }
+   }
+  },
+  "ieee80211_beacon_alloc": {
+   "branch_coverage": "17/20",
+   "sites": {
+    "0x22": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x24"
+     ],
+     "class": "open",
+     "note": "ni NULL assert; guardnn refuses the caller analysis (indirect jr at 0x1a6, no jump table); ieee80211_hostap_send_beacon_process is a timer-slot root"
+    },
+    "0x2a": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x56"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0x1c4": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x1f0"
+     ],
+     "class": "open",
+     "note": "beacon_construct length vs allocation (strength-out: not attempted)"
+    }
+   }
+  },
+  "ieee80211_crypto_encap": {
+   "branch_coverage": "5/6",
+   "sites": {
+    "0x6": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x30"
+     ],
+     "class": "open-caller",
+     "note": "ROM-bound (esp32c3.rom.ld:907); with [P-abort-PMP] ieee80211_auth_construct +0x222 and ieee80211_encap_esfbuf are NN, ieee80211_setup_robust_mgmtframe +0x18 stays NOT-NN; slot 68 is read by the ROM ieee80211_encap_esfbuf copy (taint56, all three revisions)"
+    }
+   }
+  },
+  "ieee80211_encap_amsdu": {
+   "branch_coverage": "14/15",
+   "sites": {
+    "0xde": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0xe0"
+     ],
+     "class": "debt: points-to",
+     "note": "re-read of a heap field",
+     "lemma": "eb/TX descriptor (pointsto/eb/README.md)"
+    }
+   }
+  },
+  "ieee80211_encap_esfbuf": {
+   "branch_coverage": "55/57",
+   "sites": {
+    "0x36": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x3a"
+     ],
+     "class": "proof candidate",
+     "note": "entry a0 NULL assert (s2 = a0 at +0x1a): both flash callers (ieee80211_output_process +0x234, ieee80211_encap_keep_alive_data +0xea) NN; slot 52 of net80211_funcs is read only by the ROM ieee80211_output_process copy in rev0/rev3/rev101 (taint56, commented and comment-stripped); left: a review-56-F2-style reference census showing that ROM copy (commented out in esp32c3.rom.ld:895) cannot run"
+    },
+    "0x3e": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x6a"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "ieee80211_getcapinfo": {
+   "branch_coverage": "6/8",
+   "sites": {
+    "0x0": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x2"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x4": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x32"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "ieee80211_hostap_attach": {
+   "branch_coverage": "6/9",
+   "sites": {
+    "0x4c": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x4e"
+     ],
+     "class": "debt: global-writer",
+     "note": "g_ic+20 (AP vap) NULL test; only caller wifi_softap_start (net80211_funcs+200); census-gic20.txt",
+     "lemma": "g_ic+20: ccmp_decrypt table-cell row; SoftAP start ordering"
+    },
+    "0x70": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x9a"
+     ],
+     "class": "debt: points-to",
+     "note": "assert on g_ic+436 (lw 436(a5)) NULL: g_ic+436 (wpa_funcs table) NULL test. Lifecycle ruling (2026-12-22, a1222-n80): calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain, so the direct writers (register/unregister in esp_supplicant_init/deinit) leave it non-NULL; the all-time part rests on the +436 INDEXED/BULK residue (review 71 reopened review 53's fact)",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held"
+    },
+    "0x9e": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xc8"
+     ],
+     "class": "debt: points-to",
+     "note": "assert on vap+316 (lw a4,316(s0))",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)"
+    }
+   }
+  },
+  "ieee80211_ht_attach": {
+   "branch_coverage": "14/16",
+   "sites": {
+    "0x4c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x76"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x172": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x282"
+     ],
+     "class": "debt: points-to",
+     "note": "vap+324 bit 19; nested window closed with one aliasing premise (ptapply/WINDOWS-vap.md)",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)"
+    }
+   }
+  },
+  "ieee80211_ht_updateparams": {
+   "branch_coverage": "13/15",
+   "sites": {
+    "0x22": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x4e"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-ht: back-pointer test on a heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   },
+   "held_sites": 1
+  },
+  "ieee80211_ioctl_process": {
+   "branch_coverage": "10/14",
+   "sites": {
+    "0xc": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x52"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x5c": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x60"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "op byte > 116: ieee80211_ioctl, the only source of messages (PROOF-ioctl-null-msg census), rejects op > 116 at +0x16 before any post or direct call; PROOF-a1222-ioctl-prepost (for review)"
+     ]
+    },
+    "0x62": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x64"
+     ],
+     "class": "debt: points-to",
+     "note": "handler (msg+4) NULL; case 1 labelled fail-closed (a1222-n80); A-1222 hold kept",
+     "lemma": "IPC message: msg+4 handler stores at the ieee80211_ioctl call sites (pointsto step 3: ipc escapes)",
+     "beyond_domain": [
+      "handler pointer (msg+4) NULL: not shown in domain; needs a census of the msg+4 stores at the 123 ieee80211_ioctl call sites (fail-closed label; analysis debt)"
+     ]
+    },
+    "0xee": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0xf0"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "flags & 3 == 3 with a NULL semaphore: ieee80211_ioctl stores the osi+68 semaphore at msg+16 when flags & 3 == 3 and frees the message without posting when it is NULL (+0x72..+0x94); PROOF-a1222-ioctl-prepost (for review)"
+     ]
+    }
+   },
+   "strength_hold": "audit A-1222"
+  },
+  "ieee80211_mgmt_output": {
+   "branch_coverage": "19/23",
+   "sites": {
+    "0x12": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x14"
+     ],
+     "class": "open-caller",
+     "note": "entry NULL-argument assert (wifi_log, then j .); with [P-abort-PMP] ieee80211_send_sa_query +0x92 and ht_action_output +0x2a stay NOT-NN (entry-argument chains, not pursued here)"
+    },
+    "0x1a": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x46"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0x246": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x248"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-out MGMT-OUTPUT-AUDIT.md (re-read after the timer-arm window)",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)",
+     "beyond_domain": [
+      "fixture timer-arm callback stores addr1, bss, dur between the read and the re-read; no retail writer in that window is shown (strength-out MGMT-OUTPUT-AUDIT.md)"
+     ]
+    },
+    "0x24e": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x1ba"
+     ],
+     "class": "debt: points-to",
+     "note": "vap+312 re-read; nested window open (ptapply/WINDOWS-vap.md)",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)",
+     "beyond_domain": [
+      "fixture timer-arm callback stores sta between the read and the re-read; no retail writer in that window is shown (strength-out MGMT-OUTPUT-AUDIT.md)"
+     ]
+    }
+   }
+  },
+  "ieee80211_parse_htcap": {
+   "branch_coverage": "14/16",
+   "sites": {
+    "0xc": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xe"
+     ],
+     "class": "proof for review",
+     "note": "entry NULL-argument assert (wifi_log, then j .) (a0); PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (2 callers)"
+    },
+    "0xe": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x38"
+     ],
+     "class": "open-caller",
+     "note": "entry NULL-argument assert (wifi_log, then j .) (a1); ieee80211_ht_updatehtcap +0x1e and ieee80211_ht_updateparams +0x52 pass a loaded a1 (NOT-NN with [P-abort-PMP])"
+    }
+   }
+  },
+  "ieee80211_parse_wapi": {
+   "branch_coverage": "2/8",
+   "sites": {
+    "0x38": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x82"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt)",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x3c": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x48": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x4e": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x52": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x70": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
+     ]
+    }
+   }
+  },
+  "ieee80211_phy_init": {
+   "branch_coverage": "8/10",
+   "sites": {
+    "0x1a": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x44"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x9a": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x9e"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-band (band != 1), waits for globals PROOF-update-channel-local \u00a72-3 (vif+322, ni+171, ni+684 lemmas); A-1222 hold kept",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md); vif+322",
+     "beyond_domain": [
+      "band (a1) != 1: all 8 call sites pass 1 (constant, chm_get_current_band = 'li a0,1', or update_channel's (14 < ch)+1 with ch in 1..14); PROOF-a1222-band (audit A-1222-full, for review)"
+     ]
+    }
+   },
+   "strength_hold": "audit A-1222"
+  },
+  "ieee80211_send_deauth_no_bss": {
+   "branch_coverage": "3/5",
+   "sites": {
+    "0x4a": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x74"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   },
+   "held_sites": 1
+  },
+  "ieee80211_send_mgmt": {
+   "branch_coverage": "11/13",
+   "sites": {
+    "0x12": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x3c"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   },
+   "held_sites": 1
+  },
+  "ieee80211_send_proberesp": {
+   "branch_coverage": "2/4",
+   "sites": {
+    "0x8": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xa"
+     ],
+     "class": "open-caller",
+     "note": "entry NULL-argument assert (wifi_log, then j .); hostap_recv_mgmt +0x564 NOT-NN with [P-abort-PMP] (a0 carried through a loop)"
+    },
+    "0xe": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x38"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "ieee80211_send_setup": {
+   "branch_coverage": "4/6",
+   "sites": {
+    "0x46": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x70"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   },
+   "held_sites": 1
+  },
+  "ieee80211_setup_htrates": {
+   "branch_coverage": "12/15",
+   "sites": {
+    "0xe": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x10"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x16": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x42"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-ht: back-pointer at 0x16, node rate count at 0xbc",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    },
+    "0xbc": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0xc0"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-ht: back-pointer at 0x16, node rate count at 0xbc",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "ieee80211_setup_phy_mode": {
+   "branch_coverage": "8/10",
+   "sites": {
+    "0xa": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xc"
+     ],
+     "class": "proof for review",
+     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (3 callers)"
+    },
+    "0x12": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x3e"
+     ],
+     "class": "debt: points-to",
+     "note": "ni->vap (ni+0) NULL test on a loaded heap field",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md)"
+    }
+   }
+  },
+  "ieee80211_setup_ratetable": {
+   "branch_coverage": "5/8",
+   "sites": {
+    "0x52": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x7c"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0xa6": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x112"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-band, as ieee80211_phy_init 0x9a; A-1222 hold kept",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md); vif+322",
+     "beyond_domain": [
+      "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+     ]
+    },
+    "0xe2": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0xe6"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-vap416 (vap+416 != 0); A-1222 hold kept",
+     "lemma": "vap: field writers (pointsto/DEBT-pointsto.md)",
+     "beyond_domain": [
+      "band (a1) != 1: the only live caller, ieee80211_phy_init, passes its own band, which is 1 (PROOF-a1222-band, for review); ieee80211_set_user_sup_rate has no referrer (approved site 0x52)"
+     ]
+    }
+   },
+   "strength_hold": "audit A-1222"
+  },
+  "ieee80211_tx_mgt_cb": {
+   "branch_coverage": "26/28",
+   "sites": {
+    "0x6a": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x6e"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-out: bit 19 re-read of a heap field",
+     "lemma": "eb/TX descriptor (pointsto/eb/README.md)"
+    },
+    "0x16e": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x42"
+     ],
+     "class": "debt: points-to",
+     "note": "strength-out: bit 19 re-read of a heap field",
+     "lemma": "eb/TX descriptor (pointsto/eb/README.md)"
+    }
+   }
+  },
+  "ieee80211_update_channel": {
+   "branch_coverage": "66/67",
+   "sites": {
+    "0xf4": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x120"
+     ],
+     "class": "debt: points-to",
+     "note": "globals PROOF-update-channel-local.md is conditional on vif+322, ni+171, ni+684 lemmas",
+     "lemma": "node: ni->vap (node+0) writers (pointsto/DEBT-pointsto.md, node/README.md); vif+322"
+    }
+   }
+  },
+  "scan_add_ssid_do.constprop.0": {
+   "branch_coverage": "132/138",
+   "sites": {
+    "0xfc": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x100"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+436 (wpa_funcs table) NULL test. Lifecycle ruling (2026-12-22, a1222-n80): calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain, so the direct writers (register/unregister in esp_supplicant_init/deinit) leave it non-NULL; the all-time part rests on the +436 INDEXED/BULK residue (review 71 reopened review 53's fact)",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held"
+    },
+    "0x138": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x13c"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+436 (wpa_funcs table) NULL test. Lifecycle ruling (2026-12-22, a1222-n80): calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain, so the direct writers (register/unregister in esp_supplicant_init/deinit) leave it non-NULL; the all-time part rests on the +436 INDEXED/BULK residue (review 71 reopened review 53's fact)",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held"
+    },
+    "0x17c": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x180"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+436 (wpa_funcs table) NULL test. Lifecycle ruling (2026-12-22, a1222-n80): calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain, so the direct writers (register/unregister in esp_supplicant_init/deinit) leave it non-NULL; the all-time part rests on the +436 INDEXED/BULK residue (review 71 reopened review 53's fact)",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held"
+    },
+    "0x1bc": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x1dc"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt)",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x1c0": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x1d0": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    }
+   }
+  },
+  "scan_next_channel": {
+   "branch_coverage": "19/20",
+   "sites": {
+    "0x5c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x86"
+     ],
+     "class": "open",
+     "note": "callee-return assert (strength-cnx); needs the callee's in-domain return set (12-18 callee-return rule)"
+    }
+   }
+  },
+  "scan_op_start": {
+   "branch_coverage": "4/5",
+   "sites": {
+    "0x4e": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x78"
+     ],
+     "class": "open",
+     "note": "chm_get_chan_info() returns NULL iff the channel byte is outside 1..14 (its own range test; the non-NULL return is g_chm+84+12*(ch-1)); 12-18 callee-return rule: in domain iff that byte can be 0 or >14 here, so the source of the scan channel byte at every caller decides (a points-to question for the scan-op object)"
+    }
+   }
+  },
+  "scan_parse_beacon": {
+   "branch_coverage": "177/179",
+   "sites": {
+    "0xb0": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0xda"
+     ],
+     "class": "open",
+     "note": "chm_get_chan_info() returns NULL iff the channel byte is outside 1..14 (its own range test; the non-NULL return is g_chm+84+12*(ch-1)); 12-18 callee-return rule: in domain iff that byte can be 0 or >14 here, so the source of the scan channel byte at every caller decides (a points-to question for the scan-op object)"
+    }
+   },
+   "held_sites": 1
+  },
+  "scan_profile_check": {
+   "branch_coverage": "114/125",
+   "sites": {
+    "0x1e6": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x1ea"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-tablenull; A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+     ]
+    },
+    "0x1ec": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x1f0"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-slots (wpa_funcs slot +56/+60 NULL); A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "wpa_funcs slot +56 or +60 NULL: esp_supplicant_init's table fills both unconditionally (esp_wpa_main.c), the fact the body's own approved proof (site 0x618, review 53) states"
+     ]
+    },
+    "0x2a0": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x2a2"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-tablenull; A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+     ]
+    },
+    "0x2a4": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x2a6"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-slots (wpa_funcs slot +56/+60 NULL); A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "wpa_funcs slot +56 or +60 NULL: esp_supplicant_init's table fills both unconditionally (esp_wpa_main.c), the fact the body's own approved proof (site 0x618, review 53) states"
+     ]
+    },
+    "0x47c": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x480"
+     ],
+     "class": "open",
+     "note": "g_ic+436 NULL arm; a1222-n80 does not claim it; A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+     ]
+    },
+    "0x4fc": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x500"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-tablenull; A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+     ]
+    },
+    "0x502": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x506"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-slots (wpa_funcs slot +56/+60 NULL); A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "wpa_funcs slot +56 or +60 NULL: esp_supplicant_init's table fills both unconditionally (esp_wpa_main.c), the fact the body's own approved proof (site 0x618, review 53) states"
+     ]
+    },
+    "0x582": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x584"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-tablenull; A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "g_ic+436 (wpa_funcs table) NULL: only before esp_supplicant_init or after esp_supplicant_deinit; whether a scan can run in that window needs a ruling (audit A-1222-full); fail-closed label"
+     ]
+    },
+    "0x586": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x588"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-scan-profile-slots (wpa_funcs slot +56/+60 NULL); A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "wpa_funcs slot +56 or +60 NULL: esp_supplicant_init's table fills both unconditionally (esp_wpa_main.c), the fact the body's own approved proof (site 0x618, review 53) states"
+     ]
+    },
+    "0x618": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x61c"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x820": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x16e"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    }
+   },
+   "strength_hold": "audit A-1222"
+  },
+  "sta_rx_eapol": {
+   "branch_coverage": "23/28",
+   "sites": {
+    "0x192": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x38"
+     ],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt)",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    },
+    "0x198": {
+     "regress_class": "b",
+     "outcomes_reached": [],
+     "class": "debt: points-to",
+     "note": "g_ic+628 (WAPI ops table): only non-zero direct writer ieee80211_register_wapi_cb is compiled out (CONFIG_ESP_WIFI_WAPI_PSK default n; refresh/CANDIDATE-wapi-gate.md); the all-time invariant still fails on the census residue in `lemma` (re-run order-independent: census-gic628.txt); executed only on the first test's non-NULL arm",
+     "lemma": "g_ic index rows (+628): census-gic628.txt: nonzero INDEXED rows ieee80211_set_tim 0x4a/0x66 (TIM bit at +431+AID/8; AID bound is node+38: node lemma), ieee80211_mt_key_set_mask 0x1a (+456+4*idx, idx from libespnow: peer-index bound), ieee80211_ccmp_decrypt 0x194/0x196 (+320 table-cell lemma); held rows (counts in the census file); BULK scan_profile_check 0x640 (length) and wifi_connect_process 0x2b6 (index)",
+     "beyond_domain": [
+      "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)"
+     ]
+    }
+   },
+   "held_sites": 3
+  },
+  "wifi_assert": {
+   "branch_coverage": "0/1",
+   "sites": {
+    "0x0": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x26"
+     ],
+     "class": "open",
+     "note": "the assert arm is the union of 44 libpp call sites' conditions, several held by the libpp lane"
+    }
+   }
+  },
+  "wifi_connect_process": {
+   "branch_coverage": "18/23",
+   "sites": {
+    "0xf6": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0xfa"
+     ],
+     "class": "debt: in-domain race arm",
+     "note": "review 62 rejected the proof: deinit/re-init through an aborted ioctl wait (proofs2)"
+    },
+    "0xfc": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x100"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x104": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x108"
+     ],
+     "class": "debt: points-to",
+     "note": "s_wifi_nvs destination pointers (ESC_MEM) (proofs2)",
+     "lemma": "NVS item-table destination pointers (proofs2)"
+    }
+   },
+   "held_sites": 2
+  },
+  "wifi_get_sta_list_process": {
+   "branch_coverage": "13/14",
+   "sites": {
+    "0xee": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x15a"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    }
+   },
+   "strength_hold": "2026-12-20 domain check (strength-ioctl)...",
+   "all_one_way_sites_approved": "strength-ioctl domain check (strength_hold): counted arms 0x22, 0x11c->0xdc and 0xd8->0xdc are reached only by cases not shown in domain; the node+50 writers need the node points-to lemma, so in-domain witnesses cannot be screened yet"
+  },
+  "wifi_hw_start": {
+   "branch_coverage": "6/8",
+   "sites": {
+    "0x54": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x7e"
+     ],
+     "class": "debt: global-writer",
+     "note": "g_ic+581/582 state masks (globals README item 1); direct writers are wifi_hw_start/stop, wifi_rf_phy_enable/disable, wifi_stop_process, wifi_init_process (order-independent globflow, this lane's run; the +580..583 section names a held body and is not committed); the id-0 power-save ordering and mesh-gated ids are not closed",
+     "lemma": "g_ic+581/582 ordering (power-save id 0, mesh-gated ids)"
+    }
+   },
+   "held_sites": 1
+  },
+  "wifi_hw_stop": {
+   "branch_coverage": "6/8",
+   "sites": {
+    "0x50": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x7a"
+     ],
+     "class": "debt: global-writer",
+     "note": "g_ic+581/582 state masks (globals README item 1); direct writers are wifi_hw_start/stop, wifi_rf_phy_enable/disable, wifi_stop_process, wifi_init_process (order-independent globflow, this lane's run; the +580..583 section names a held body and is not committed); the id-0 power-save ordering and mesh-gated ids are not closed",
+     "lemma": "g_ic+581/582 ordering (power-save id 0, mesh-gated ids)"
+    }
+   },
+   "held_sites": 1
+  },
+  "wifi_rf_phy_disable": {
+   "branch_coverage": "3/4",
+   "sites": {
+    "0x18": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x42"
+     ],
+     "class": "debt: global-writer",
+     "note": "g_ic+581/582 state masks (globals README item 1); direct writers are wifi_hw_start/stop, wifi_rf_phy_enable/disable, wifi_stop_process, wifi_init_process (order-independent globflow, this lane's run; the +580..583 section names a held body and is not committed); the id-0 power-save ordering and mesh-gated ids are not closed",
+     "lemma": "g_ic+581/582 ordering (power-save id 0, mesh-gated ids)"
+    }
+   }
+  },
+  "wifi_rf_phy_enable": {
+   "branch_coverage": "3/4",
+   "sites": {
+    "0x1c": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x46"
+     ],
+     "class": "debt: global-writer",
+     "note": "g_ic+581/582 state masks (globals README item 1); direct writers are wifi_hw_start/stop, wifi_rf_phy_enable/disable, wifi_stop_process, wifi_init_process (order-independent globflow, this lane's run; the +580..583 section names a held body and is not committed); the id-0 power-save ordering and mesh-gated ids are not closed",
+     "lemma": "g_ic+581/582 ordering (power-save id 0, mesh-gated ids)"
+    }
+   }
+  },
+  "wifi_softap_set_config": {
+   "branch_coverage": "111/120",
+   "sites": {
+    "0x24": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x2c"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "NULL message config: the only caller, wifi_set_config_process via net80211_funcs+208, passes msg+20 of a message it dereferenced at entry; PROOF-a1222-softap-config (for review)"
+     ]
+    },
+    "0x146": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x240"
+     ],
+     "class": "proof pending (conditional)",
+     "note": "a1222-n80 PROOF-a1222-softap-config \u00a72 (wpa_funcs+80 NULL); A-1222 hold kept",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held",
+     "beyond_domain": [
+      "wpa_funcs+80 NULL: esp_supplicant_init sets it (wpa3_hostap_handle_auth) under CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT, default y; PROOF-a1222-softap-config (for review)"
+     ]
+    },
+    "0x41a": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x41e"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "net80211_funcs SoftAP slot +200/+204 NULL: net80211_softap_funcs_init fills them together with this body's own slot +208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); PROOF-a1222-softap-slots (for review)"
+     ]
+    },
+    "0x430": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x56a"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "wpa_crypto_funcs.pbkdf2_sha1 NULL: the domain pins ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (12-18); PROOF-a1222-softap-config (for review)"
+     ]
+    },
+    "0x446": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x44a"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "net80211_funcs SoftAP slot +200/+204 NULL: net80211_softap_funcs_init fills them together with this body's own slot +208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); PROOF-a1222-softap-slots (for review)"
+     ]
+    },
+    "0x51e": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x522"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "chm_get_band_from_chan stubbed to 2; the real function is 'li a0,1; ret' (wl_chm.o, not ROM-bound); PROOF-a1222-softap-config (for review)"
+     ]
+    },
+    "0x79e": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x7a2"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
+    },
+    "0x8da": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0x8de"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "wpa_crypto_funcs.pbkdf2_sha1 NULL: the domain pins ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (12-18); PROOF-a1222-softap-config (for review)"
+     ]
+    },
+    "0xa6c": {
+     "regress_class": "b",
+     "outcomes_reached": [
+      "0xa70"
+     ],
+     "class": "approved",
+     "note": "tools/infeasible_sites.json",
+     "beyond_domain": [
+      "net80211_funcs SoftAP slot +200/+204 NULL: net80211_softap_funcs_init fills them together with this body's own slot +208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y); PROOF-a1222-softap-slots (for review)"
+     ]
+    }
+   },
+   "strength_hold": "audit A-1222"
+  },
+  "wifi_softap_stop": {
+   "branch_coverage": "6/7",
+   "sites": {
+    "0x120": {
+     "regress_class": "a",
+     "outcomes_reached": [
+      "0x1bc"
+     ],
+     "class": "debt: points-to",
+     "note": "assert on g_ic+436 (lw a5,436(s1)) NULL: g_ic+436 (wpa_funcs table) NULL test. Lifecycle ruling (2026-12-22, a1222-n80): calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain, so the direct writers (register/unregister in esp_supplicant_init/deinit) leave it non-NULL; the all-time part rests on the +436 INDEXED/BULK residue (review 71 reopened review 53's fact); the body is also net80211_funcs slot 204",
+     "lemma": "g_ic index rows (+436): a1222-n80/CENSUS-a1222-gic436.md: INDEXED rows 7-11 need the node lemma (node+308 slot, TIM AID), rows 12-13 a +320 table-cell lemma, one BULK row held"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# sweep2/pmp-guarded-args.sh output (n80-sweep2): caller verdicts for PROOF-sweep2-pmp-guarded-args.md
+#### pmp
+== cnx_node_leave a0
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_handle_timer_process+0x170 a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:held (private); see coordinator a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.wifi_softap_stop+0x19e a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.ap_sa_query_timeout_process+0xb2 a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_recv_mgmt+0x8a4 a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_recv_mgmt+0x11b0 a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_input+0x5ba a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_deauth_sta_process+0x92 a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_deauth_sta_process+0xe0 a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_ap_remove_sta_node_process+0xaa a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_ap_remove_sta_node_process+0x13e a0 NN
+CALL libnet80211.a:ieee80211_output.o:.text.ieee80211_tx_mgt_cb+0x210 a0 NN
+CALL libnet80211.a:ieee80211_output.o:.text.ieee80211_tx_mgt_cb+0x232 a0 NN
+CALL libnet80211.a:wl_cnx.o:.text.cnx_node_join+0xd0 a0 NN
+exit 0
+== ieee80211_setup_phy_mode a0
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_recv_mgmt+0x1006 a0 NN
+CALL libnet80211.a:ieee80211_sta.o:.text.sta_recv_assoc+0x564 a0 NN
+CALL libnet80211.a:wl_cnx.o:.text.cnx_update_bss_more+0x36c a0 NN
+exit 0
+== ieee80211_parse_htcap a0
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_updatehtcap+0x1e a0 NN
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_updateparams+0x52 a0 NN
+exit 0
+#### plain
+== cnx_node_leave a0
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_handle_timer_process+0x170 a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:held (private); see coordinator a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.wifi_softap_stop+0x19e a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.ap_sa_query_timeout_process+0xb2 a0 NOT-NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_recv_mgmt+0x8a4 a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_recv_mgmt+0x11b0 a0 NN
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_input+0x5ba a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_deauth_sta_process+0x92 a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_deauth_sta_process+0xe0 a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_ap_remove_sta_node_process+0xaa a0 NN
+CALL libnet80211.a:ieee80211_ioctl.o:.text.wifi_ap_remove_sta_node_process+0x13e a0 NN
+CALL libnet80211.a:ieee80211_output.o:.text.ieee80211_tx_mgt_cb+0x210 a0 NN
+CALL libnet80211.a:ieee80211_output.o:.text.ieee80211_tx_mgt_cb+0x232 a0 NN
+CALL libnet80211.a:wl_cnx.o:.text.cnx_node_join+0xd0 a0 NN
+exit 1
+== ieee80211_setup_phy_mode a0
+CALL libnet80211.a:ieee80211_hostap.o:.text.hostap_recv_mgmt+0x1006 a0 NN
+CALL libnet80211.a:ieee80211_sta.o:.text.sta_recv_assoc+0x564 a0 NN
+CALL libnet80211.a:wl_cnx.o:.text.cnx_update_bss_more+0x36c a0 NOT-NN
+exit 1
+== ieee80211_parse_htcap a0
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_updatehtcap+0x1e a0 NOT-NN
+CALL libnet80211.a:ieee80211_ht.o:.text.ieee80211_ht_updateparams+0x52 a0 NN
+exit 1
