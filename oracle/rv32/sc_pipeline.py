@@ -540,7 +540,7 @@ def pristine(image_dirs):
     for cb, slot in W.RET_MAP.items():
         o = slot - ARENA
         mem[o:o + 4] = (1 if cb in ALLOC_SLOTS else 0).to_bytes(4, "little")
-    mem[BAND_OFF:BAND_OFF + 4] = (1).to_bytes(4, "little")   # band mode: 1 (in {0, 1} on the C3; 0 held)
+    mem[BAND_OFF:BAND_OFF + 4] = (1).to_bytes(4, "little")   # band mode: 1 (in domain on the C3)
     for b in range(0x2800, 0x2800 + 6 * 0x180):
         mem[b] = 0
     return bytes(mem)

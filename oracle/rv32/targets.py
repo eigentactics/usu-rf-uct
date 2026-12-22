@@ -419,7 +419,7 @@ def _w49_stub_domain(name, arena):
 
     twins = []
     # g_wifi_nvs->band_mode (+1480) is in {0, 1} on the C3 (PROOF-band-mode.md, review 29); only these
-    # bodies read it. A word of 0 reaches held arms: such a case is labelled too (held; see coordinator).
+    # bodies read it. A case whose word is not 1 is labelled.
     # A case diff (searched pools) can overwrite the 1 case_families/wave49.py writes.
     band_reader = name in ("TOUCH_Deal_with", "sc_recv_completed")
     # g_change_ap (sc_esptouch_v2.o, .LANCHOR3) is 0 in domain: its only non-zero store,
@@ -597,7 +597,7 @@ def w49_received_table_cases(name, base, arena):
     The body's sc_decode_data is the retail body (wave49_callbacks.KEEP_REAL): it fails a group when
     any of its slots has count 0 (slot entry +42). The fixture fills the table like other memory, so
     most base cases hold count-0 slots and every decode on them fails, leaving the success arms
-    unreached. Each case here is a base case (held ones excluded) with every count-0 slot of the
+    unreached. Each case here is a base case (excluded ones skipped) with every count-0 slot of the
     argument's table, the 312 entries at g_config_data's table + 40 + 1248 * a0 (a0 in {0, 1}),
     set to 1; data words and every other field are the base's. 1 is a count real transitions
     write: sc_recv_completed sets a group's eight counts to 101 (0x51c..0x53c), and the in-place
@@ -1290,8 +1290,8 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         base = list(cases(name, arena, nvs, ic, case, base_only=True))
         if family == "wave49":
             stub = _w49_stub_domain(name, arena)
-            # Base cases held out of grading (they stay in `base`: searched cases diff against
-            # base indexes). sc_get_ssid_passwd 24 and 25: held (private); see coordinator.
+            # Base cases kept out of grading (they stay in `base`: searched cases diff against
+            # base indexes).
             held = _W49_HELD.get(name, ())
             yield from map(stub, (c for k, c in enumerate(base) if k not in held))
             yield from map(stub, map(_w49_domain, sc_extra_cases(name, base)))

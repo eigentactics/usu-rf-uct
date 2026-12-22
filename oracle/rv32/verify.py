@@ -6423,9 +6423,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # (0x580, 0x5a0, a tag-221 IE at slot 72, are reached both ways: wave19 poke_cb rewrites the
         #  stored tag-61 element in place from a later vendor-IE callback.)
         "ieee80211_parse_beacon": {0x1e, 0x24, 0x188},  # libnet80211: (a) assert/hang exit 0x1e, 0x24; 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x596: infeasible: reached only with s2 & 0x50200 != 0 and bits 0x10000/0x40000 clear, so bit 0x200 is set
-        # 0x618: infeasible: same s2 & 0x50200 argument
-        # 0x820: infeasible: .L413 is reached only with byte 509 != 19 (0x5a6) or in {4,10,13} (0x710)
         "ieee80211_parse_rsn": {0x596, 0x618, 0x820},  # libnet80211: 3 one-way, not reached by fixture cases (no case_search.py config)
         # 0x4c: NULL ap vap leads only to the assert hang at 0x98 or a NULL load at 0x9a
         # 0x70, 0x9e: assert hang (wifi_log, then j .)
@@ -6469,11 +6466,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ampdu_dispatch_all": {0xa, 0x12},  # libnet80211: (a) assert/hang exit 0xa, 0x12, reviewed infeasible (infeasible-review-56, tools/infeasible_sites.json)
         "ampdu_dispatch_upto": {0x18, 0x1c},  # libnet80211: (a) assert/hang exit 0x18, 0x1c
         "ieee80211_ampdu_reorder": {0x18, 0x1c},  # libnet80211: (a) assert/hang exit 0x18 (reviewed infeasible, infeasible-review-56), 0x1c (open caller)
-        # 0x240: uninit: the ic116 arm (unexpected state, mesh on) reaches .L275 with the reason byte sp+59 never
-        #   written; retail passes stack garbage to the wpa callback and event (C uses the reason code, see source
-        #   comment)
-        # 0x40e: uninit: only the uninitialized sp+59 reason byte on the arg == 0 paths is neither 8 nor 3; a sweep of
-        #   4,860 cases hit it only with garbage and the C mismatched each time
         "ieee80211_sta_new_state": {0x240, 0x40e},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
         "ieee80211_getcapinfo": {0x0, 0x4},  # libnet80211: (a) assert/hang exit 0x0, 0x4
         "ieee80211_add_extcap": {0x1a},  # libnet80211: (a) assert/hang exit 0x1a
@@ -6496,7 +6488,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   list helpers run in between
         # 0x16e: infeasible: same bit 19 re-read; .L151 is reached only after 0x34 found it set
         "ieee80211_tx_mgt_cb": {0x6a, 0x16e},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
-        "pm_handle_tbtt_interval": {0x24, 0x28},  # libpp: 0x24 infeasible (review 43, tools/infeasible_sites.json); 0x28 held (private); see coordinator
+        "pm_handle_tbtt_interval": {0x24, 0x28},  # libpp: 0x24 infeasible (review 43, tools/infeasible_sites.json); 1 one-way, not covered here
         "pm_tbtt_process": {0xcc},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_coex_separate_connectionless_window": {0x13a},  # libpp: 1 one-way, not reached by case_search.py search
         # 0x2a6: infeasible (proof in tools/infeasible_sites.json, author coord-d8, review pending): the
@@ -6616,8 +6608,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x82: infeasible (review 53, tools/infeasible_sites.json): sta_get_owe_data() returns &s_wifi_nvs + 1052
         #   (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_auth_done.md)
         "cnx_auth_done": {0x82},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x17c: held (private); see coordinator. Re-read of g_ic+440 after the ESP-IDF wpa2_init callback:
-        #   evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_associated.md
         "cnx_sta_associated": {0x17c},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         # 0x354: infeasible (review 55, tools/infeasible_sites.json): re-read of the request block's channel byte; only chm_check_channel_is_valid runs
         #   in between (evidence/c3-snowball-08/libnet80211/strength-cnx/PROOF-cnx_sta_scan_cmd.md)
@@ -6625,8 +6615,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x54: fault path: NULL sta vap (g_ic+16) reaches .L706, which loads 320(NULL) at 0xa4 unconditionally
         "cnx_update_bss_more": {0x54},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         "wifi_assert": {0x0},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x164: infeasible: inner index a5 runs over 0..s0-1 (0xf8), so a1 = s0 - 1 >= a5
-        # 0x178: infeasible: same s0 - 1 >= a5 bound
         "esp_wifi_scan_sort_ap_records": {0x164, 0x178},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
         "wifi_rf_phy_disable": {0x18},  # libnet80211: (a) assert/hang exit 0x18
         "wifi_rf_phy_enable": {0x1c},  # libnet80211: (a) assert/hang exit 0x1c
@@ -6667,22 +6655,19 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   the hook's nested esp_wifi_set_config stores length 0 before the 0x264 re-read
         # 0x274: open (proof candidate): the 0x264 re-read is > 32; the nested store clamps to 32
         "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x274},  # libnet80211: 5 one-way, not reached by fixture cases (no case_search.py config)
-        "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
+        "rcReachRetryLimit": {0xa, 0x44},  # libpp: 2 one-way, not covered here
         "lmacSetTxFrame": {0x130},  # libpp: 1 one-way, not reached by case_search.py search
         "wDev_IndicateAmpdu": {0x6c},  # libpp: 1 one-way, not reached by case_search.py search
-        "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0; 0x0 held (private); see coordinator
-        "ppRecycleRxPkt": {0x32},  # libpp: (a) assert/hang exit 0x32; 0x32 held (private); see coordinator
-        "ppAssembleAMPDU": {0x30},  # libpp: (a) assert/hang exit 0x30; 0x30 held (private); see coordinator
-        "ppProcessLifeTime": {0x78, 0x8e},  # libpp: (a) assert/hang exit 0x78, 0x8e; 0x78/0x8e held (private); see coordinator
-        # ppCalTxAMPDULength 0x46: held (private); see coordinator
-        # pm_coex_tbtt_process 0xf8: held (private); see coordinator
-        "ppCalTxAMPDULength": {0x210},  # libpp: (a) assert/hang exit 0x210; 0x210 held (private); see coordinator
-        # ppTxPkt 0x6c: held (private); see coordinator
-        "ppTxPkt": {0x8c},  # libpp: (a) assert/hang exit 0x8c; 0x8c held (private); see coordinator
-        "ppProcTxSecFrame": {0xac},  # libpp: (a) assert/hang exit 0xac; 0xac held (private); see coordinator
-        "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76; 0x76 held (private); see coordinator
+        "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0
+        "ppRecycleRxPkt": {0x32},  # libpp: (a) assert/hang exit 0x32
+        "ppAssembleAMPDU": {0x30},  # libpp: (a) assert/hang exit 0x30
+        "ppProcessLifeTime": {0x78, 0x8e},  # libpp: (a) assert/hang exit 0x78, 0x8e
+        "ppCalTxAMPDULength": {0x210},  # libpp: (a) assert/hang exit 0x210
+        "ppTxPkt": {0x8c},  # libpp: (a) assert/hang exit 0x8c
+        "ppProcTxSecFrame": {0xac},  # libpp: (a) assert/hang exit 0xac
+        "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76
         "ppAddTimCount": {0x120, 0x142, 0x164},  # libpp: 3 one-way, not reached by case_search.py search
-        "ppRxFragmentProc": {0x404},  # libpp: 0x404 held (private); see coordinator
+        "ppRxFragmentProc": {0x404},  # libpp: 1 one-way, not covered here
         # libsmartconfig: 0x484, 0x4a2, 0x4bc, 0xf3a, 0xf56 (and 0x474's non-zero arm, reached only by labelled
         # cases) proven infeasible, review 37 (PROOF-g_change_ap.md). 0xc0e proven infeasible, review 37
         # (PROOF-sc_get_ssid_passwd-crypto-slot.md). 0x1ac, 0x922, 0x92c, 0x966, 0xa52, 0xb3e, 0xc2e, 0xcdc:
@@ -6690,7 +6675,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "sc_get_ssid_passwd": {0xf6, 0xfc, 0x224, 0x22a, 0x2b0, 0x2b6, 0x3a4, 0x3aa, 0x3f4, 0x3fa, 0x484, 0x4a2, 0x4bc, 0x530, 0x536, 0x68a, 0x692, 0x7e8, 0x7f0, 0x874, 0x87c, 0x974, 0x97a, 0xa5a, 0xa62, 0xb4a, 0xb50, 0xba6, 0xbac, 0xc0e, 0xc3a, 0xc40, 0xce8, 0xcf0, 0xd2a, 0xd32, 0xe94, 0xe9c, 0xf3a, 0xf56, 0xf64, 0xf6a},  # libsmartconfig: 5 never executed; 37 one-way, not reached by fixture cases (no case_search.py config)
         # libsmartconfig: 0x3da, 0x3f8, 0x404, 0x40c proven infeasible, review 29 (the band-mode word is
         # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
-        # (PROOF-band-mode-2.md). 0x228: held (private); see coordinator.
+        # (PROOF-band-mode-2.md). Any other one-way site is not covered here.
         "sc_recv_completed": {0x92, 0xd4, 0xda, 0x158, 0x15e, 0x1b4, 0x1bc, 0x2e8, 0x2ee, 0x350, 0x356, 0x3da, 0x3f8, 0x404, 0x40c, 0x472, 0x488, 0x490, 0x4d4, 0x4da, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x764, 0x76a, 0x810, 0x816, 0x8e8, 0x8ee, 0x956, 0x95c, 0x9b8, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 43 one-way, all approved (infeasible_sites.json; 0x92, 0x472, 0x9b8 in review 39)
         # libsmartconfig: 0x69a, review 33 (conditional on the NULL-g_config_data path staying outside
         # the proof basis): the re-entrant log-hook fixture grades that path as FAULT_TARGETS fault
@@ -6745,7 +6730,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   each (`lw rN,332(table)` then `beqz rN` at 0x1d6, 0x316, 0x39c, 0x670, 0x6ae, 0x748, 0x79e,
         #   0x806, 0x862, 0x8b2, 0x912). esp_wifi_init installs the table with a non-NULL log slot
         #   before smartconfig starts, and the body calls through it unconditionally (0x228 calloc,
-        #   0x590.. timers). 0x1a2, 0x218 and 0x57c: held (private); see coordinator.
+        #   0x590.. timers). The other one-way sites are not covered here.
         "TOUCH_Find_sync_ht20": {0x1a2, 0x1d0, 0x1d6, 0x218, 0x310, 0x316, 0x396, 0x39c, 0x57c, 0x66a, 0x670, 0x6a8, 0x6ae, 0x742, 0x748, 0x798, 0x79e, 0x800, 0x806, 0x85c, 0x862, 0x8ac, 0x8b2, 0x90c, 0x912},  # libsmartconfig: 25 one-way, not reached by fixture cases (no case_search.py config)
         "TOUCH_Find_sync_ht40": {0x20c, 0x224, 0x22a, 0x308, 0x30e, 0x346, 0x34c, 0x388, 0x38e, 0x46e},  # libsmartconfig: 10 one-way, not reached by fixture cases (no case_search.py config)
         "esp_smartconfig_start_local": {0x1e, 0x24, 0x78, 0x7e, 0xb4, 0xba, 0xf6, 0xfc, 0x172, 0x178, 0x1c8, 0x1ce},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
@@ -6761,7 +6746,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x10e0 and the region behind its fall-through (0x10f2..0x1126, 0x13b6..0x13ee)
         # proven infeasible, review 29 (band-mode word never 3; PROOF-band-mode.md). 0x135e, review 30
         # (PROOF-band-mode-2.md); 0x3a0, 0x4d6, 0xe10, review 30 (PROOF-TOUCH_Deal_with-bounds.md).
-        # 0x1388: held (private); see coordinator.
+        # Any other one-way site is not covered here.
         "TOUCH_Deal_with": {0x1f2, 0x1f8, 0x2ce, 0x2d4, 0x3a0, 0x470, 0x47c, 0x484, 0x48c, 0x4d6, 0x57c, 0x582, 0x594, 0x5ca, 0x632, 0x6ea, 0x86c, 0x872, 0x8a0, 0x8a6, 0x8da, 0x8e0, 0x936, 0x93c, 0xa56, 0xa5c, 0xb62, 0xb68, 0xbaa, 0xbb0, 0xe10, 0xe38, 0xe3e, 0xf3c, 0xf42, 0x1094, 0x109a, 0x10f2, 0x10f6, 0x1104, 0x1116, 0x1126, 0x11a6, 0x11ac, 0x11e0, 0x11e6, 0x1316, 0x131c, 0x135e, 0x13b6, 0x13bc, 0x13ca, 0x13de, 0x13ee, 0x15a4, 0x15aa, 0x15d6, 0x15dc, 0x160e, 0x1614, 0x1668, 0x166e, 0x177e, 0x1784, 0x188e, 0x1894, 0x18d6, 0x18dc},  # libsmartconfig: 10 never executed; 58 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Diret": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Trans": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)

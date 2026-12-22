@@ -15311,62 +15311,62 @@
       {
         "archive": "libsmartconfig.a",
         "site": "0x10e0",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x10e0 (bne word,3) therefore never falls through.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x10e0 (bne word,3) therefore never falls through.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x10f2",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x10f2 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x10f2 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x10f6",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x10f6 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x10f6 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x1104",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x1104 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x1104 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x1116",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x1116 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x1116 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x1126",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x1126 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x1126 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
@@ -15441,52 +15441,52 @@
       {
         "archive": "libsmartconfig.a",
         "site": "0x13b6",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13b6 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13b6 lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x13bc",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13bc lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13bc lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x13ca",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13ca lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13ca lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x13de",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13de lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13de lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x13ee",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13ee lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). 0x13ee lies in the region behind 0x10e0's fall-through (0x10e4.., and .L447 reached only from 0x10f2/0x10f6), so it is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16975,42 +16975,42 @@
       {
         "archive": "libsmartconfig.a",
         "site": "0x3da",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x3da is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x3da is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x3da is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x3da is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x3f8",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x3f8 is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x3f8 is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x3f8 is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x3f8 is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x404",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x404 is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x404 is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x404 is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x404 is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
         "site": "0x40c",
-        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3 (see coordinator for the 0 path): key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x40c is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x40c is not reached.",
+        "argument": "The band-mode word g_wifi_nvs->+1480 is in {0, 1} on the C3, never 2 or 3: key 62 is registered min = max = default = 1 and wifi_nvs_load clamps (0x10c, 0x114); esp_wifi_set_band_mode admits only mode 1 (0x20..0x26, 0x4e andi); no other writer stores 2 or 3 (review 29 nvsscan.py). The block 0x3b2.. holding 0x40c is reached only by 0x3ae falling through (bne word,3), which needs the word to be 3, so 0x40c is not reached.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17606,7 +17606,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17626,7 +17626,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17636,7 +17636,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17646,7 +17646,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17656,7 +17656,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17666,7 +17666,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17676,7 +17676,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17686,7 +17686,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17696,7 +17696,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17706,7 +17706,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17716,7 +17716,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1}; these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       }
     ],
     "KISS_Init_Glob_Diret": [
@@ -18700,14 +18700,14 @@
         "author": "claude/c3-reach (C3 snowball 08)",
         "reviewer": "infeasible-review-43",
         "reviewed": "2026-12-20",
-        "review_notes": "Independent reviewer, verdicts written before reading the proof. Own may-dataflow writer scan over each section's CFG (relocation S+A, anchors, addends, register follows, escapes, seeded callee arguments), with five planted anchor-only writers all flagged and negative controls silent; ROM rev0/rev3/rev101 scanned from g_pm_ptr. Confirmed the six flash writers, the single unbound ROM writer, the TIM path and buffer stability. Approved 0x24 (every non-parse writer stores 1; the parse stores clamp(tim[3])). The review's other verdict (0x28) is held privately; its report is not published."
+        "review_notes": "Independent reviewer, verdicts written before reading the proof. Own may-dataflow writer scan over each section's CFG (relocation S+A, anchors, addends, register follows, escapes, seeded callee arguments), with five planted anchor-only writers all flagged and negative controls silent; ROM rev0/rev3/rev101 scanned from g_pm_ptr. Confirmed the six flash writers, the single unbound ROM writer, the TIM path and buffer stability. Approved 0x24 (every non-parse writer stores 1; the parse stores clamp(tim[3]))."
       }
     ],
     "pm_coex_tbtt_process": [
       {
         "site": "0x7c",
         "argument": "started == 0 test inside pm_coex_tbtt_process+0x42..0xe8, a block entered only when the OS-adapter _coex_status_get (g_osi_funcs+400) at +0x40 returns non-zero. On the C3 that slot is coex_status_get_wrapper (components/esp_wifi/esp32c3/esp_adapter.c), which returns 0 unless CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE is set; neither is set in the default sdkconfig (software coexistence depends on Bluetooth or 802.15.4 being enabled alongside Wi-Fi; external coexistence defaults to n). So the block, and 0x7c, never runs. Scope: retail code, default sdkconfig; no memory corruption.",
-        "review_notes": "Independent reviewer, ROM-aware call and window analysis with the OS-adapter wrappers expanded from ESP-IDF sources. Approved 0x7c on this coex-wrapper argument (the reviewer's amendment), which needs no started/window reasoning. The review's other findings on this body are held privately; its report is not published.",
+        "review_notes": "Independent reviewer, ROM-aware call and window analysis with the OS-adapter wrappers expanded from ESP-IDF sources. Approved 0x7c on this coex-wrapper argument (the reviewer's amendment), which needs no started/window reasoning.",
         "archive": "libpp.a",
         "evidence": "evidence/c3-snowball-08/libpp/strength/PROOF-started-lemmafree.md",
         "author": "claude/c3-reach (C3 snowball 08)",
