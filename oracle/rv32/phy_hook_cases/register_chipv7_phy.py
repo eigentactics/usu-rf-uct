@@ -16,12 +16,11 @@ The first cases held only 0x220 or 0x00100220 there, so a wrong mask on any othe
 added cases hold every bit set, a sparse pattern and the single bits beside the
 cleared ones, as phy_param+288 holds whatever flags the previous run left.
 
-0xa2 (flag set between the two reads at 0x8c and 0x9e) stays one way and is
-classified infeasible in verify.py's assert_hangs: register_chipv7_phy_init_param is
-a leaf that stores only phy_param+242..287 and its own .LANCHOR4 table, the only store
-to phy_param+229 in libphy.a is register_chipv7_phy's own at 0x1ac, and phy_param is
-referenced from no other archive; ESP-IDF calls register_chipv7_phy only from
-esp_phy_load_cal_and_init under s_phy_access_lock."""
+0xa2 (flag set between the two reads at 0x8c and 0x9e) stays one way and is excused in
+verify.py's assert_hangs as not reached. It is not proven infeasible: review 65
+(2026-12-21) rejected the single-threaded proof, since an application call to the public,
+unlocked esp_phy_load_cal_and_init() can race the stack's esp_phy_enable() and set the
+flag inside the window (evidence/c3-snowball-08/libphy/REVIEW-65.md)."""
 from phy_hook_cases import rets
 
 
