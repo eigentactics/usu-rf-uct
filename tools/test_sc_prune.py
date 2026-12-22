@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""oracle/rv32/sc_pipeline.py prune: the stored cases are found before the in-domain twins
-targets._w49_stub_domain appends after all of a body's cases, a labelled stored case is credited
-with its twin's edges, and a builder base (header_base) is kept (C3 snowball 07). Hermetic: prune and its two helpers are taken from the
+"""oracle/rv32/sc_pipeline.py prune: the stored cases are found by verify.py's "stored" tags, or (older
+output) before the in-domain twins targets._w49_stub_domain appends after all of a body's cases, a
+labelled stored case is credited with its twins' edges, and a builder base (header_base) is kept (C3 snowball 07). Hermetic: prune and its two helpers are taken from the
 source by name, so no emulator or archive is needed."""
 import ast
 import json
@@ -23,13 +23,15 @@ def _functions(*names):
     return ns
 
 
-NS = _functions("prune", "load_chains", "write_stored")
+NS = _functions("prune", "_prune_keep", "load_chains", "write_stored")
 
 
-def case(args, edges=None, label=None):
+def case(args, edges=None, label=None, tag=None):
     c = {"args": args, "edges": edges or {}}
     if label:
         c["beyond_domain"] = label
+    if tag is not None:
+        c["stored"] = tag
     return c
 
 
@@ -76,6 +78,24 @@ class Prune(unittest.TestCase):
         base = dict(stored([7], "b"), header_base=True)
         kept, _ = self.run_prune(cases, [stored([9], "a"), base])
         self.assertEqual(kept, ["b"])
+
+    def test_tags_place_stored_cases_and_variant_twins(self):
+        # tagged output (verify.py --case-edges "stored"): base twins come in variants (two for the
+        # labelled base case), which the position rule cannot place; the tags still credit stored
+        # case "b" (labelled) with its own twins and count the base twins as covered
+        cases = [case([1], {"0x10": ["0x12"]}), case([2], label="stub"),
+                 case([9], {"0x20": ["0x22"]}, tag=0), case([7], label="stub", tag=1),
+                 case([9], {"0x10": ["0x12"]}, tag=2),
+                 case([2], {"0x40": ["0x44"]}), case([2], {"0x40": ["0x46"]}),
+                 case([7], {"0x50": ["0x54"]}, tag=1), case([7], {"0x40": ["0x44"]}, tag=1)]
+        kept, chains = self.run_prune(cases, [stored([9], "a"), stored([7], "b"), stored([9], "c")])
+        self.assertEqual(kept, ["a", "b"])
+        self.assertEqual(chains, ["a", "b"])
+
+    def test_tags_must_name_every_stored_case(self):
+        cases = [case([1], {"0x10": ["0x12"]}), case([9], {"0x20": ["0x22"]}, tag=0)]
+        with self.assertRaises(SystemExit):
+            self.run_prune(cases, [stored([9], "a"), stored([8], "b")])
 
     def test_mismatch_fails_closed(self):
         cases = [case([1]), case([5]), case([6])]

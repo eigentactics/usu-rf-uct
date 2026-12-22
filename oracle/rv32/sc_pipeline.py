@@ -1450,15 +1450,33 @@ def prune(path, edges_path):
     in-domain (site, outcome) edge that no other case of the body (the generic and searched
     cases, then the stored cases already kept, richest first) reaches, or if it is a fault-outcome
     case (fault_at). `edges_path` is
-    verify.py --case-edges output for this body (tools/regress.py --case-edges); the stored cases
-    come last (targets.sc_chain_cases), followed only by the in-domain twins of the body's labelled
-    cases (targets._w49_stub_domain), in labelling order, and their arguments must match. A stored
-    case that is itself labelled is credited with its twin's edges."""
+    verify.py --case-edges output for this body (tools/regress.py --case-edges). When that output
+    tags the stored cases and their twins ("stored": the case's index in the file), the tags decide
+    which cases are stored and which twins belong to each; otherwise (older output) the stored cases
+    must come last (targets.sc_chain_cases), followed only by the in-domain twins of the body's
+    labelled cases (targets._w49_stub_domain), in labelling order, and their arguments must match. A
+    stored case that is itself labelled is credited with its twins' edges."""
     data = json.loads(path.read_text())
     stored = data["cases"]
     per_case = json.loads(Path(edges_path).read_text())["cases"]
     edges = lambda c: {(s, o) for s, outs in c["edges"].items() for o in outs} if c.get("beyond_domain") is None else set()
     want = [[int(r, 16) for r in sc["regs"][:sc["arity"]]] for sc in stored]
+    if any("stored" in c for c in per_case):
+        # verify.py --case-edges names each stored case and each of its twins (targets.SC_CHAIN_TAG).
+        # The position rule below cannot place them since twins became variants (audit A-1222: up to
+        # three per labelled case, plus argument twins), so the tags decide: a stored case is credited
+        # with the in-domain edges of itself and its twins; every untagged case counts as covered.
+        tagged = {}
+        for k, c in enumerate(per_case):
+            if "stored" in c:
+                tagged.setdefault(c["stored"], []).append(k)
+        if sorted(tagged) != list(range(len(stored))) or any(
+                [a & 0xffffffff for a in per_case[ks[0]]["args"]] != want[i] for i, ks in tagged.items()
+                if per_case[ks[0]].get("beyond_domain") is None):
+            raise SystemExit(f"prune: {path.name}: the tagged cases do not match the stored cases")
+        covered = set().union(*(edges(c) for c in per_case if "stored" not in c))
+        mine = [(i, set().union(*(edges(per_case[k]) for k in tagged[i]))) for i in range(len(stored))]
+        return _prune_keep(path, data, stored, covered, mine)
     args = lambda k: [a & 0xffffffff for a in per_case[k]["args"]]
     labelled = lambda ks: [k for k in ks if per_case[k].get("beyond_domain") is not None]
     # The block start: the twins after it are one per labelled case of the whole body.
@@ -1472,6 +1490,11 @@ def prune(path, edges_path):
     twin_of = dict(zip(own, range(len(per_case) - len(own), len(per_case))))
     covered = set().union(*(edges(c) for c in per_case[:first] + per_case[end:len(per_case) - len(own)]))
     mine = [(i, edges(per_case[twin_of.get(first + i, first + i)])) for i in range(len(stored))]
+    return _prune_keep(path, data, stored, covered, mine)
+
+
+def _prune_keep(path, data, stored, covered, mine):
+    """prune's choice: fault-outcome, builder-base and log-hook cases, then greedy edge cover."""
     # A fault-outcome case (fault_at; FAULT_TARGETS) is kept for its fault, which is not an edge; a
     # builder base (header_base; targets.w49_recv_header_cases) for the cases derived from it.
     keep = [i for i, _ in mine if "fault_at" in stored[i] or stored[i].get("header_base")]

@@ -301,6 +301,13 @@ def w49_pre_init_cases(name, base):
 
 
 SC_CHAINS = "sc_chains"  # stored libsmartconfig chain cases (sc_pipeline.py convert)
+# Case attribute naming the stored case (its index in sc_chains/<body>.json) a case is, or is a twin of.
+# Diagnostic only: verify.py --case-edges reports it so sc_pipeline.prune finds the stored cases and
+# their twins exactly; case_digest leaves it out, so no domain_overrides.json key depends on it.
+SC_CHAIN_TAG = "sc_chain_index"
+# Bodies whose stored fault-outcome captures (fault_at) come from the init callee's allocation failing in
+# the chain (verify.FAULT_TARGETS comments: KISS_Init_Glob_Trans, KISS_Init_Glob_Diret).
+_SC_CHAIN_INIT_FAILED = frozenset({"KISS_Find_channel_end", "KISS_Find_channel_direct"})
 
 
 def sc_chain_cases(name, base, arena, only=None):
@@ -319,7 +326,7 @@ def sc_chain_cases(name, base, arena, only=None):
     if not base or not path.is_file():
         return
     base_args, base_mem = base[0]
-    for c in json.loads(path.read_text())["cases"]:
+    for k, c in enumerate(json.loads(path.read_text())["cases"]):
         if only is not None and not only(c):
             continue
         mem = bytearray(bytes(base_mem))
@@ -331,6 +338,12 @@ def sc_chain_cases(name, base, arena, only=None):
         for callee, value in c["ret_map"].items():
             o = w49.RET_MAP[callee] - arena
             mem[o:o + 4] = (int(value, 16) & 0xffffffff).to_bytes(4, "little")
+        if "fault_at" in c and name in _SC_CHAIN_INIT_FAILED:
+            # The stored chain's own allocation failed in this step (its approved FAULT_TARGETS
+            # capture); the init stub now models the allocation (wave49_callbacks.INIT_MODELS), so the
+            # case fails it as the chain did: the model's is the run's first allocation.
+            o = w49.ALLOC_FAIL_OFF
+            mem[o:o + 8] = w49.ALLOC_FAIL_MAGIC + (0b1).to_bytes(4, "little")
         for off, data in c.get("stack_args", {}).values():
             # A caller's stack local the body reads through its argument, relocated into the
             # arena (sc_pipeline.STACK_ARG_TARGETS); the stored regs point at it.
@@ -341,6 +354,7 @@ def sc_chain_cases(name, base, arena, only=None):
             # The recorded re-entrant log hook of this capture (wave49_callbacks.LOG_HOOK_TARGETS).
             case.log_hook = {"ordinal": c["log_hook"]["ordinal"], "writes": c["log_hook"]["writes"],
                              "freed": [tuple(r) for r in c["log_hook"]["freed"]]}
+        setattr(case, SC_CHAIN_TAG, k)
         yield tuple(int(r, 16) for r in c["regs"][:c["arity"]]), case
 
 
@@ -571,6 +585,8 @@ def _w49_stub_domain(name, arena):
             twin = CaseMemory(bytes(out))
             if getattr(memory, LIST_REPAIRED, None):
                 setattr(twin, LIST_REPAIRED, getattr(memory, LIST_REPAIRED))
+            if getattr(memory, SC_CHAIN_TAG, None) is not None:
+                setattr(twin, SC_CHAIN_TAG, getattr(memory, SC_CHAIN_TAG))
             twins.append((args, twin))
         if not bad and pre:
             # a documented API precondition the case breaks (coordinator ruling 2026-12-22)
@@ -1078,7 +1094,7 @@ def case_digest(args, memory):
     h.update(repr(tuple(args)).encode())
     h.update(b"\0")
     h.update(bytes(memory))
-    extra = getattr(memory, "__dict__", None)
+    extra = {k: v for k, v in getattr(memory, "__dict__", {}).items() if k != SC_CHAIN_TAG}
     if extra:
         h.update(b"\0")
         h.update(repr(sorted(extra.items())).encode())
