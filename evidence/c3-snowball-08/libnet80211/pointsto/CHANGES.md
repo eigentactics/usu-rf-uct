@@ -473,3 +473,27 @@ The command line and output format are unchanged. Model changes:
   `--esc-keep-offsets` (A-EXT: not evidence, by ruling), `--writes-out` and `--trace-args`.
   `gatom` composes the static-object mapping with the anchor-aware `gkey`. Only A-NULL constants
   (0 <= c < 0x1000) fault.
+
+## n80-proofs2: convergence fix (join keeps X canonical)
+
+- **Bug.** The constant and absolute-address widenings in `join` were not monotone. Past WIDEN constants a
+  set collapses to {X, NULL}, but a later join with a few constants re-added them, because nothing dropped
+  constants from a set that already held X. Then the next collapse removed them again. So a parameter
+  or return set fed by the same call sites changed on every pass, its readers stayed dirty, and the
+  global loop ran on with ESC stable and no new writes. That is what kept the net80211+pp run D (past
+  44 passes) and the libmesh run (past 20 passes) from ever writing their slot and context tables.
+- **Fix.** When X is in the joined set, non-NULL constants (`C`) and absolute addresses (`A`) are dropped,
+  as the two collapses already do and as `R` atoms already were (pt-index). This only removes atoms
+  that X covers, so results are unchanged or coarser, never finer: X already stood for any value at every
+  use. A-NULL is kept.
+- **Control.** `controls-conv/run.sh`. f returns its argument; one caller passes X and six pass distinct
+  constants and read the result back. The fixed tool settles in 3 passes, with and without
+  `--exact-ret`. A mutant without the new step needs 10 passes and drops and re-adds constants on every
+  other pass (`LOST` in the per-pass cause trace).
+- **Other controls.** Every other control (controls, controls-chan, eb, ext, index, node, ppbases, types)
+  passes unchanged with the fix.
+- **Memory after the fixpoint.** With the fix, the libnet80211+libpp run settles in 15 passes, and so
+  does the run that adds libmesh. Both then ran out of memory rendering every merged write's value set as
+  strings (`MERGED` → `WRITES`), before the slot and context tables were written. Rendering now happens
+  only when something prints writes (`--field`, `--gfield`, `--writes-out`). Results are unchanged and
+  every control passes.
