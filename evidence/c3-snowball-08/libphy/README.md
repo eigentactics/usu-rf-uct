@@ -107,3 +107,11 @@ reads a disassembly that is not tracked. Regenerate it with
     real outputs (0x32 in 26 cases, 0x36 in 14).
 - **Regrade:** all 293 bodies equal the ledger, with the labels and the model. The 293 receipts are
   re-recorded at the oracle commit. **No lowerings, no change.**
+
+## libphy sweep: partial bodies' one-way sites (phy-sweep, 2026-12-22)
+
+All 33 one-way sites of the 15 libphy.a bodies that were `partial` at main 34bc2a2d are classified in
+[`sweep/`](sweep/README.md) (`sweep/census.json`): 3 closed by in-domain cases, 1 approved (review 65),
+29 in `sweep/PROOF-constant-args.md` for independent review; no case debt, guarded-args,
+domain-excluded or analysis-debt site remains. `register_chipv7_phy` goes partial → strong (11/11: the
+cases model review 65's race on phy_param+229) and `ram2_rfpll_cap_correct` 12/16 → 14/16.
