@@ -3426,6 +3426,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x24",
+        "argument": "a0 == NULL arm infeasible: the only caller, esp_mesh_delete_group_id, passes a0 = &.LANCHOR45 (the group table, a symbol address).",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/argument-fact-sites.json; evidence/c3-snowball-08/audit-a1222-full/libmesh/PROOF-class-L-log-level.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76 1c: APPROVE."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xaa",
+        "argument": "a1 == NULL arm infeasible: a1 = addr + 6*i with addr checked non-NULL by esp_mesh_delete_group_id; addr must point to the stated number of group IDs (documented @param contract, coordinator ruling review 76), so no element pointer wraps through 0.",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/argument-fact-sites.json; evidence/c3-snowball-08/audit-a1222-full/libmesh/PROOF-class-L-log-level.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76 1e: rejected under the earlier rulings; approvable under the coordinator's @param pointer-contract ruling (2026-12-22), treated as approved on that ruling."
       }
     ],
     "esp_mesh_delivery_toDS": [
@@ -4472,6 +4492,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1c",
+        "argument": "a0 == NULL arm infeasible: the only caller, esp_mesh_set_group_id, passes a0 = &.LANCHOR45 (the group table, a symbol address).",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/argument-fact-sites.json; evidence/c3-snowball-08/audit-a1222-full/libmesh/PROOF-class-L-log-level.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76 1b: APPROVE."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xfe",
+        "argument": "a1 == NULL arm infeasible: a1 = addr + 6*i with addr checked non-NULL by esp_mesh_set_group_id; addr must point to the stated number of group IDs (documented @param contract, coordinator ruling review 76), so no element pointer wraps through 0.",
+        "evidence": "evidence/c3-snowball-08/audit-a1222-full/libmesh/argument-fact-sites.json; evidence/c3-snowball-08/audit-a1222-full/libmesh/PROOF-class-L-log-level.md; review 76 (coordinator-run)",
+        "author": "claude/a1222-scmesh (audit A-1222-full)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 76 1d: rejected under the earlier rulings; approvable under the coordinator's @param pointer-contract ruling (2026-12-22), treated as approved on that ruling."
       }
     ],
     "esp_mesh_is_switch_parent": [

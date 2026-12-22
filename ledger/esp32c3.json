@@ -46846,15 +46846,23 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 50: retired whole mesh.o(esp_mesh_insert_group_addr) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_insert_group_addr.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222-full review 74 (a1222-scmesh, see REVIEW-74 in the audit-a1222-full evidence): 6/13 -> 7/13 (branch count changed by the review-74 screen changes (pre-init bodies, backoff twins)).",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_insert_group_addr.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-22 audit A-1222-full review 74 (a1222-scmesh, see REVIEW-74 in the audit-a1222-full evidence): 6/13 -> 7/13 (branch count changed by the review-74 screen changes (pre-init bodies, backoff twins)). 2026-12-22 audit A-1222-full review 76 (a1222-scmesh): evidence_strength partial -> strong: the group-table and element-pointer arms 0x1c and 0xfe are reviewed infeasible (review 76; @param pointer-contract ruling), every one-way site proven.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "7/13",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_insert_group_addr.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_insert_group_addr.json",
-      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-d-20261218T203607 (2026-12-18), caller esp_mesh_set_group_id"
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-d-20261218T203607 (2026-12-18), caller esp_mesh_set_group_id",
+      "infeasible_sites": [
+        "0x10",
+        "0x116",
+        "0x1c",
+        "0x2e",
+        "0x34",
+        "0xfe"
+      ]
     },
     "esp_mesh_delete_group_addr": {
       "archive": "libmesh.a",

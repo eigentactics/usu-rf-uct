@@ -1,30 +1,35 @@
 {
- "about": "Review 74: log-level sites in bodies reached before init through an ungated wrapper that are still infeasible, by an argument fact rather than class L. Pending review.",
+ "about": "Review 74: log-level sites in bodies reached before init through an ungated wrapper that are still infeasible, by an argument fact rather than class L. Status per site after review 76.",
  "sites": [
   {
    "key": "mesh_set_router",
    "site": "0x16",
-   "fact": "a0 non-NULL: esp_mesh_set_router returns at +0x8 on NULL before the direct call or the io post"
+   "fact": "a0 non-NULL: esp_mesh_set_router returns at +0x8 on NULL before the direct call or the io post",
+   "status": "conditional on P-39 (review 76 1a: dominated by the review-22 site 0xa; the p39 lane closes it)"
   },
   {
    "key": "esp_mesh_insert_group_addr",
    "site": "0x1c",
-   "fact": "arguments non-NULL: a0 = &.LANCHOR45 (group table), a1 = addr + 6*i with addr checked non-NULL by esp_mesh_set_group_id"
+   "fact": "arguments non-NULL: a0 = &.LANCHOR45 (group table), a1 = addr + 6*i with addr checked non-NULL by esp_mesh_set_group_id",
+   "status": "approved (review 76)"
   },
   {
    "key": "esp_mesh_insert_group_addr",
    "site": "0xfe",
-   "fact": "as 0x1c"
+   "fact": "as 0x1c",
+   "status": "approved on the @param pointer-contract ruling (review 76)"
   },
   {
    "key": "esp_mesh_delete_group_addr",
    "site": "0x24",
-   "fact": "arguments non-NULL: a0 = &.LANCHOR45, a1 = addr + 6*i with addr checked non-NULL by esp_mesh_delete_group_id"
+   "fact": "arguments non-NULL: a0 = &.LANCHOR45, a1 = addr + 6*i with addr checked non-NULL by esp_mesh_delete_group_id",
+   "status": "approved (review 76)"
   },
   {
    "key": "esp_mesh_delete_group_addr",
    "site": "0xaa",
-   "fact": "as 0x24"
+   "fact": "as 0x24",
+   "status": "approved on the @param pointer-contract ruling (review 76)"
   }
  ]
 }

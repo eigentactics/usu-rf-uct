@@ -214,3 +214,15 @@ Eight more bodies have every one-way site proven but still hit unproven verify.p
 Holds also stay on bodies with unproven one-way sites: esp_mesh_flush_upstream_packets,
 esp_mesh_nvs_operate, mesh_get_subnet_nodes_list (P-39), mesh_nwk_process_no_parent,
 mesh_nwk_process_nvs_settings and esp_mesh_set_attempts.
+
+## Review 76 (2026-12-22)
+
+- **Approved.** Review 76 approved esp_mesh_insert_group_addr 0x1c and esp_mesh_delete_group_addr 0x24.
+- **Approved on the coordinator's ruling.** 0xfe and 0xaa rest on the @param pointer-contract ruling:
+  a pointer to N objects must point to N valid objects.
+- **Recorded.** All four are in `tools/infeasible_sites.json` with reviewer "independent Claude reviewer
+  (coordinator-run), infeasible-review-76, 2026-12-22".
+- **Ledger effect.** esp_mesh_insert_group_addr goes from partial to strong at 7/13.
+  esp_mesh_delete_group_addr stays partial: 0x108 is unproven.
+- **Left to the P-39 lane.** mesh_set_router 0x16 (conditional on P-39; it is dominated by review 22's
+  0xa) and mesh_get_subnet_nodes_list.
