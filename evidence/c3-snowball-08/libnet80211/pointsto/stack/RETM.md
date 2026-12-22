@@ -535,7 +535,7 @@ index to 0..1 (`g_ic+431..432`). After review 89 it is a recorded argument: it c
 
 ### Follow-up 5: typed event payloads (`--event-types`, cnx_auth_done+0x520)
 
-Review status: not reviewed yet. One premise needs a ruling (below).
+Review status: not reviewed yet. Its premise R-EVT is ruled (below).
 
 **The site.** `cnx_auth_done+0x520` calls `wifi_event_post(4, sp+96, 48)`, which posts WIFI_EVENT_STA_CONNECTED.
 Its payload is a 48-byte frame buffer. The stack summary already bounds the read to [-80, -32), and the contents
@@ -566,10 +566,10 @@ address lies in a typed slot, the call falls back, as before. Each run prints `#
 `wifi_event_sta_connected_t` (:1355-1365) holds `uint8_t ssid[32]`, `ssid_len`, `bssid[6]` and `channel`, the enum
 `authmode` and `uint16_t aid`: 48 bytes and no pointer member.
 
-**Premise needing a ruling (R-EVT).** An event handler, whether an app handler or ESP-IDF's own, uses the event data
-only through its documented type. Bytes of a non-pointer field are never converted into a pointer and
-dereferenced. This is the event-data counterpart of the review-76 @param contract ruling and of the function-pointer
-field ruling (a field must hold what its declared type says).
+**Premise R-EVT, ruled 2026-12-22.** COORDINATOR-NOTES says: "Event handlers (esp_event, Wi-Fi events) may use
+event_data only through its documented event type (within sizeof the documented struct) and only for the duration of
+the handler call; other use is out of domain." So a handler of an id listed here sees only the type's scalar fields.
+Using bytes of a non-pointer field as a pointer, or keeping the payload pointer past the call, is out of domain.
 
 **Controls** (`c_evtype.S`, with `evt_ctl.json` declaring id 4 as 48 bytes):
 
