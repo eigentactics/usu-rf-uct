@@ -734,3 +734,9 @@ function-pointer calls: 81 are settled by the OS-adapter slots' declared arity, 
 settled without a bare A-EXT (timer objects and argument, mesh-quick slots, ROM copies, and two
 candidate groups). So `pm_handle_tbtt_interval` 0x24 and `pm_coex_tbtt_process` 0x11e need a
 re-review. The table and what would close each group are in the refresh README.
+
+**Hold (coordinator ruling, 2026-12-22).** `pm_handle_tbtt_interval` and `pm_coex_tbtt_process`
+carry `strength_hold` "re-review pending: g_pm escape rows (2026-12-22)" in the ledger, with a
+dated note. Both were already `partial` (held sites), so strength and the README counts do not
+change; the hold keeps `tools/ledger_sync.py` from raising them on the 0x24 and 0x11e approvals
+until the re-review.
