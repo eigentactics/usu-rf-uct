@@ -795,6 +795,12 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         for life1 in (768, 1280):
             yield stf(f0=0x80, mesh=1, life1=life1, t24=now - (500 << 10))
             yield stf(f0=0x80, mesh=1, life1=life1, t24=now - ((life1 + 1) << 10))
+        # Audit A-1222-full (DOUBT, the snowball 07 audit-A L3 item): descriptor word1 with a TID/AC
+        # pair ieee80211_set_tx_desc writes (TID 0 -> AC 2, TID 1 -> AC 3), for the TXOP-request
+        # result (0x162) and the TXOP-duration count (0x17e) both ways. Appended last.
+        yield stf(desc4=0x20)
+        yield stf(desc4=0x20, req=0)
+        yield stf(desc4=0x31, dur=0)
         return
     if name == "lmacTxFrame":
         for ac_i, busy, offch, f0, a8, a9, is_l, c5, m42 in (

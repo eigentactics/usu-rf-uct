@@ -18,7 +18,8 @@
   "mt_get_version"
  ],
  "esp_now_init": [
-  "mt_init"
+  "mt_init",
+  "esp_wifi_ipc_internal"
  ],
  "esp_now_is_peer_exist": [
   "mt_is_peer_exist"
@@ -36,6 +37,9 @@
   "mt_fetch_peer",
   "mt_send"
  ],
+ "esp_now_set_peer_rate_config": [
+  "mt_get_peer"
+ ],
  "esp_now_set_pmk": [
   "mt_set_pmk"
  ],
@@ -52,6 +56,9 @@
   "mt_is_peer_exist",
   "mt_set_lmk"
  ],
+ "mt_copy_peer": [
+  "mt_fp_20"
+ ],
  "mt_deinit": [
   "ieee80211_mt_key_is_mask_zero",
   "pp_unregister_tx_cb"
@@ -61,7 +68,8 @@
  ],
  "mt_init": [
   "register_ieee80211_action_vendor_get_key_cb",
-  "register_ieee80211_action_vendor_spec_cb"
+  "register_ieee80211_action_vendor_spec_cb",
+  "pp_register_tx_cb"
  ],
  "mt_mod_peer": [
   "mt_set_lmk"
