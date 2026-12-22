@@ -273,7 +273,7 @@ is reported (BAD 0 → 1).
 
 ## globflow
 
-Run on maldoror (nice 15, ulimit -v 40 GB, oom_score_adj 1000; 86 GB free at start) with the
+Run on a build host (nice 15, ulimit -v 40 GB, oom_score_adj 1000; 86 GB free at start) with the
 authors' `globflow.py` from c2862836, unchanged: libnet80211 + ROM rev3/rev101 ELFs + esp32c3.rom.ld and
 rom.eco3.ld, targets g_ic:572-575 and g_ic:436-439 (`rungf1.sh`, output `out-n80only.txt`):
 
