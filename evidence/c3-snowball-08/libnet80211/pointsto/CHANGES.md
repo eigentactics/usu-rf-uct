@@ -393,3 +393,26 @@ The command line and output format are unchanged. Model changes:
   strings (`MERGED` → `WRITES`), before the slot and context tables were written. Rendering now happens
   only when something prints writes (`--field`, `--gfield`, `--writes-out`). Results are unchanged and
   every control passes.
+
+## n80-proofs2: entries.py --target (C3 entry list, 2026-12-22 ruling)
+
+- **Why.** The loose source-text test counted any mention anywhere in ESP-IDF. On libnet80211+libpp, 373
+  of its 813 names were named only in other chips' files (mostly the esp32c2 and esp32s31 ROM linker
+  scripts, e.g. `sta_rx_eapol`, `sta_input`), and 29 only in `esp32c3.rom.eco7.ld`, which the default C3
+  image (REV_MIN 3) does not link. Every such name was an `ext` entry, and `ext` then spread along call
+  edges, so nearly every function's context was `ext`.
+- **Change.** `--target CHIP [--rev-min N]`: an entry is a name assigned in a ROM script of CHIP that
+  the revision links, an identifier outside comments in a C/C++/assembly source or header not in
+  another chip's directory, an alias assignment in another linker script, or (as before) a map cross
+  reference or an `--outside` archive's undefined symbol. Linker fragments, section placement in `.ld`,
+  CMake and Kconfig text no longer count. Every dropped name is printed with where the loose test
+  found it. `--map-skip SUBSTR` ignores map cross references from the app's own objects (a diagnostic
+  image's `esp-idf/main/` probes named `free_bss_info`, `clear_bss_queue` and
+  `wifi_get_ap_record_process`, which no ESP-IDF code calls). Without `--target` and `--map-skip` the
+  output is byte-identical to before (checked on the libnet80211+libpp list).
+- **Result.** libnet80211+libpp with libmesh outside: 892 entries become 492 (402 dropped by the
+  target test, 3 by `--map-skip`). No dropped name has a mention in C3-buildable source.
+- **Controls.** `controls-entries/run.sh`: a fake ESP-IDF tree. A function called from C3 code stays an
+  entry (positive); one assigned only in esp32c2's ROM script does not (negative); eco3 counts at the
+  default revision and eco7 only with `--rev-min 101`; a linker-fragment-only and a comment-only name are
+  dropped; a PROVIDE alias stays. The loose rule keeps all seven, so the test discriminates.
