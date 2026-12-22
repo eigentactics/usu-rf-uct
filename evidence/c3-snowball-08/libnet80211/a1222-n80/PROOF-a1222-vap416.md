@@ -27,6 +27,18 @@ vap+416 ≠ 0. s0 is the entry a0, the vap (`mv s0,a0` at 0x1a). Fixture cases w
    - It is `no-c3-caller` in `../dispositions.json`, and its non-execution is already approved
      (site 0x52, PROOF-ieee80211_setup_ratetable §4).
 
+## Wider census (review 71)
+
+Over the wifi, coex, phy and BT archives, the covering-store census of +416..+419 adds rows whose
+base is not a vap:
+- libpp pm_coex_separate_connectionless_window +0x1ea: base is libpp's own static `.LANCHOR0`;
+- libsmartconfig TOUCH_Deal_with +0x45c and +0x56c: byte 418 through a smartconfig-private pointer
+  loaded from a static;
+- ROM rom_write_txrate_power_offset (rev3 and rev101): a register block.
+
+Classing these bases is itself a points-to statement. Review 71: CONDITIONAL on a vap points-to
+lemma.
+
 ## Caveat (why this is for review, not closed)
 
 The step from §2 to "no other write" is a per-offset direct-store scan. It is not a points-to lemma.

@@ -2,9 +2,9 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# ieee80211_ioctl_process 0x5c and 0xee: checks ieee80211_ioctl makes before posting (for review)
+# ieee80211_ioctl_process 0x5c and 0xee: checks ieee80211_ioctl makes before posting
 
-Author: claude/a1222-n80, 2026-12-22. Archive: pinned C3 `libnet80211.a` (`ce1d11b7…1290`), member
+Author: claude/a1222-n80, 2026-12-22. **Approved** (0x5c, 0xee) by infeasible review 71 (REVIEW-71.md), with the msg+1 clause added here. Archive: pinned C3 `libnet80211.a` (`ce1d11b7…1290`), member
 `ieee80211_ioctl.o`.
 
 ## Sites
@@ -39,17 +39,28 @@ creating a semaphore (osi+68, +0x7a..+0x80), which it stores at msg+16 (+0x82). 
 (+0x84 falls through), it frees the message, logs and returns 257 (+0x86..+0xa8) without posting.
 A message reaching ieee80211_ioctl_process with flags & 3 == 3 therefore carries a non-NULL msg+16.
 
-ieee80211_ioctl_process reads msg+16 at +0xec, after the handler call at +0xa6. So the handler
-must not write msg+16..+19. A linear dataflow scan of the 106 functions whose address the 120
-ieee80211_ioctl callers form (HI20/LO12 of a function symbol) tracks the entry a0 (the message)
-through moves and `addi`, keeping callee-saved copies across calls. It finds no store overlapping
-+16..+19.
-- Positive controls on the same scanner: ieee80211_ioctl_process's own `sw s1,12(s0)` at +0x2c
-  (range +12) and ieee80211_ioctl's `sw a0,16(s0)` at +0x82 (range +16) are both found.
-- Limitation for the reviewer: a handler that passes the message to a callee which writes +16 would
-  not be seen by this scan. A census of handler callees receiving a0 is not done.
+ieee80211_ioctl_process re-reads the flags byte msg+1 (+0x28) and reads msg+16 (+0xec) after the
+handler call at +0xa6. So the handler must write neither msg+1 nor msg+16..+19. Otherwise a handler
+that set flag bits could reach 0xee, on the direct-call path, with a message whose semaphore was
+never created.
 
-So 0xee's taken arm is infeasible, given that limitation.
+**Review 71's census closes both.**
+- The handlers are the 106 function symbols formed by HI20 in the 120 ieee80211_ioctl callers.
+- The analysis is a CFG may-analysis from entry a0 = msg. It follows direct calls transitively, keeps
+  callee-saved registers across calls, and tracks stack spills and reloads (one handler spills msg+20
+  and tail-calls a callee). It treats any msg+register sum as msg+unknown.
+- It finds no store to msg+1 or to msg+16..+19 (review 71's `ioflow.py`; REVIEW-71.md §6).
+- Each residual edge is classed in the review:
+  - read-only libc;
+  - OS-adapter calls with msg in no argument register;
+  - the beacon-offset function slots, empty or NULL in the default build;
+  - net80211_funcs +204/+208, analysed with the same tool.
+- Mutation control: a store injected in a spilled-and-tail-called handler at msg+1 or msg+16 is found.
+
+This replaces this lane's first, linear scan. That scan found no store at +16..+19 among the 106
+handlers, but did not follow callees.
+
+So 0xee's taken arm is infeasible.
 
 ## 0x62 (not claimed)
 

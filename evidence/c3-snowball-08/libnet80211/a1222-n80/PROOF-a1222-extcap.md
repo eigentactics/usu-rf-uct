@@ -19,7 +19,9 @@ Its twin with the word 0 is appended (`twin_zero`) and reaches 0x6e's other arm 
    libnet80211 with the C3 ROM linker-script names, for target g_ic:572-575. It reports:
    - **direct stores:** only `wifi_ioctl_ht2040_set` +0x32 and +0x64 (`sw …,572(s0)`);
    - **bulk writes:** `wifi_init_process` +0x4c memset(g_ic, 0, 760), which writes 0. The other bulk
-     rows have constant destinations and lengths that do not reach +572, except the
+     rows have constant destinations and lengths that do not reach +572, with two exceptions. One
+     is `wifi_connect_process` +0x2b6, a 6-byte memcpy to g_ic + 720 + 6·index, which cannot reach
+     +572 for a non-negative index (review 71). The other is the
      `scan_profile_check` +0x640 memcpy to g_ic+492, which the tool lists with an unknown length. Its
      a2 is the word at sp+56, constrained to 5 or 13 at +0x5d6/+0x612/+0x618, as in the approved 0x618
      proof (review 53). So it covers at most +492..+504;
@@ -34,6 +36,9 @@ Its twin with the word 0 is appended (`twin_zero`) and reaches 0x6e's other arm 
 3. **Initial value.** g_ic is zeroed by `wifi_init_process` on every esp_wifi_init.
 
 So bit 0 is clear in domain, given that none of the INDEXED or escape residuals writes +572.
+
+**Review 71: CONDITIONAL**, on the same residuals. See also CENSUS-a1222-gic436.md, whose row
+classes overlap.
 
 **Dependency.** The residuals need index bounds. The node table at +320, for example, needs its
 station count, and with a 4-byte stride +572 is slot 63. This is the same open item as the g_ic census

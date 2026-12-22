@@ -18736,6 +18736,36 @@
         "author": "claude/n80-s-cnx (strength-cnx)",
         "reviewer": "infeasible-review-53",
         "reviewed": "2026-12-20"
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x34",
+        "argument": "net80211_funcs+192/+196 are never NULL when read: net80211_funcs_init (calloc) always calls net80211_softap_funcs_init, which stores the five SoftAP functions at +192..+208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y; IDF stub only under #ifndef); no other flash or ROM store reaches +192..+211; handlers run only at init state 3, set after the fill and moved to 4 before net80211_funcs_deinit (state stores under wifi_api_lock); calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain (2026-12-22 rulings).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-slots.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a77); state-store citation and ROM escape-row correction applied."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0xb8",
+        "argument": "net80211_funcs+192/+196 are never NULL when read: net80211_funcs_init (calloc) always calls net80211_softap_funcs_init, which stores the five SoftAP functions at +192..+208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y; IDF stub only under #ifndef); no other flash or ROM store reaches +192..+211; handlers run only at init state 3, set after the fill and moved to 4 before net80211_funcs_deinit (state stores under wifi_api_lock); calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain (2026-12-22 rulings).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-slots.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a77); state-store citation and ROM escape-row correction applied."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0xce",
+        "argument": "net80211_funcs+192/+196 are never NULL when read: net80211_funcs_init (calloc) always calls net80211_softap_funcs_init, which stores the five SoftAP functions at +192..+208 (CONFIG_ESP_WIFI_SOFTAP_SUPPORT default y; IDF stub only under #ifndef); no other flash or ROM store reaches +192..+211; handlers run only at init state 3, set after the fill and moved to 4 before net80211_funcs_deinit (state stores under wifi_api_lock); calls before esp_wifi_init returns or concurrent with esp_wifi_deinit are out of domain (2026-12-22 rulings).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-slots.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a77); state-store citation and ROM escape-row correction applied."
       }
     ],
     "scan_profile_check": [
@@ -18770,6 +18800,16 @@
         "author": "claude/n80-s-cnx (strength-cnx)",
         "reviewer": "infeasible-review-53",
         "reviewed": "2026-12-20"
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x266",
+        "argument": "g_osi_funcs_p+400 is _coex_status_get; ESP-IDF's adapter installs coex_status_get_wrapper, which returns 0 unless CONFIG_SW_COEXIST_ENABLE or CONFIG_EXTERNAL_COEX_ENABLE (both default n); 12-21 compiled-out-gate ruling; precedent review 46 (pm_coex_tbtt_process 0x7c).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79)."
       }
     ],
     "ieee80211_setup_ratetable": [
@@ -19080,6 +19120,76 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
         "reviewed": "2026-12-20",
         "review_notes": "APPROVE-WITH-CHANGES (applied): window cited by the 12-20 entry."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x41a",
+        "argument": "net80211_funcs+200/+204 never NULL when read (same argument as wifi_mode_set: filled by net80211_softap_funcs_init together with this body's own slot +208; no other store; handler dispatch needs init state 3).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-slots.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a77)."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x446",
+        "argument": "net80211_funcs+200/+204 never NULL when read (same argument as wifi_mode_set: filled by net80211_softap_funcs_init together with this body's own slot +208; no other store; handler dispatch needs init state 3).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-slots.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a77)."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0xa6c",
+        "argument": "net80211_funcs+200/+204 never NULL when read (same argument as wifi_mode_set: filled by net80211_softap_funcs_init together with this body's own slot +208; no other store; handler dispatch needs init state 3).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-slots.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a77)."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x24",
+        "argument": "Entry a0 never NULL: the body's only reference is net80211_softap_funcs_init's HI20/LO12 store to net80211_funcs+208, read only by wifi_set_config_process +0x574 (no ROM reader in rev3/rev101), which passes a0 = msg+20 of a non-NULL ioctl message (PROOF-ioctl-null-msg).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-config.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a78)."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x430",
+        "argument": "pbkdf2_sha1 (offset 12 of wpa_crypto_funcs_t) is never NULL: the 2026-12-18 domain ruling pins the table to ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (crypto_ops.c:40).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-config.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a78)."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x8da",
+        "argument": "pbkdf2_sha1 (offset 12 of wpa_crypto_funcs_t) is never NULL: the 2026-12-18 domain ruling pins the table to ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (crypto_ops.c:40).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-config.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a78)."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x51e",
+        "argument": "Compares chm_get_band_from_chan's result with 1; its only definition is 'li a0,1; ret' (wl_chm.o), not ROM-bound (as approved for wifi_set_channel_process 0x170, review 57).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-softap-config.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE with wording fix (applied) (review 71 \u00a78)."
       }
     ],
     "wifi_get_sta_list_process": [
@@ -19104,6 +19214,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-58, 2026-12-20",
         "reviewed": "2026-12-20",
         "review_notes": "CONFIRMED; census additions applied (signal 8, caller count 25, xphyQueue assumption, assert-hang backstop reliance)."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x5c",
+        "argument": "Messages come only from ieee80211_ioctl, which rejects op > 116 (+0x16) and, for flags & 3 == 3, stores a non-NULL semaphore at msg+16 or frees without posting (+0x72..+0x94), before any post or direct call; no handler (106 address-taken in the 120 callers, followed transitively with stack spills) stores to msg+1 or msg+16..+19 (review 71 ioflow census). Message-lifetime UB window excluded (2026-12-20 ruling).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-ioctl-prepost.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE with text change (msg+1 clause, applied) (review 71 \u00a76); 0x62 stays debt."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0xee",
+        "argument": "Messages come only from ieee80211_ioctl, which rejects op > 116 (+0x16) and, for flags & 3 == 3, stores a non-NULL semaphore at msg+16 or frees without posting (+0x72..+0x94), before any post or direct call; no handler (106 address-taken in the 120 callers, followed transitively with stack spills) stores to msg+1 or msg+16..+19 (review 71 ioflow census). Message-lifetime UB window excluded (2026-12-20 ruling).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-ioctl-prepost.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE with text change (msg+1 clause, applied) (review 71 \u00a76); 0x62 stays debt."
       }
     ],
     "ieee80211_set_gtk": [
@@ -19128,6 +19258,26 @@
         "author": "claude/n80-s-out (C3 snowball 08 libnet80211 fan-out)",
         "reviewer": "infeasible-review-50",
         "reviewed": "2026-12-20"
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x22",
+        "argument": "ieee80211_output_do returns only 0, 257, 258, 0x300f or the search_node out value; ROM-bound ieee80211_search_node (rev3/rev101 bodies) stores only 0x3002, 0x3004, 0x3006, 0x3007, 0x3015, 0x3016 to the out pointer (frame slot sp+12 zeroed at +0x14, address passed only to search_node). So the result is never > 0x3016 (0x22 taken) and never 83 (0x30 taken).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-output-do.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a74); rev0 not re-checked (below the default minimum revision); mutation control flips in both revisions."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x30",
+        "argument": "ieee80211_output_do returns only 0, 257, 258, 0x300f or the search_node out value; ROM-bound ieee80211_search_node (rev3/rev101 bodies) stores only 0x3002, 0x3004, 0x3006, 0x3007, 0x3015, 0x3016 to the out pointer (frame slot sp+12 zeroed at +0x14, address passed only to search_node). So the result is never > 0x3016 (0x22 taken) and never 83 (0x30 taken).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-output-do.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a74); rev0 not re-checked (below the default minimum revision); mutation control flips in both revisions."
       }
     ],
     "ieee80211_add_extcap": [
@@ -19164,6 +19314,86 @@
         "author": "claude/n80-s-cnx (strength-cnx)",
         "reviewer": "infeasible-review-55",
         "reviewed": "2026-12-20"
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x280",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x284",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x288",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x28c",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x292",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x2b0",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x2b6",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x2bc",
+        "argument": "0x280: _coex_status_get (g_osi_funcs_p+400) returns 0 in the default Wi-Fi-only build (as cnx_auth_done 0x266), so its fall-through is infeasible; the block +0x282..+0x2d4 has no entry other than 0x280's fall-through, so the seven inner sites are unreachable.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-coex.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a79); block-entry check with mutation control."
       }
     ],
     "ampdu_dispatch_as_many_as_possible": [
@@ -19268,6 +19498,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
         "reviewed": "2026-12-21",
         "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x94",
+        "argument": "NULL handler-slot arm never taken: the five receive dispatch tables are member-local static .data objects of ieee80211_action.o, every word initialised by R_RISCV_32 to the defined function recv_inval; only ieee80211_recv_action_register (stores, index-bounded to each table's size) and ieee80211_recv_action (bounded loads) form their addresses; all 11 register call sites pass a HI20/LO12 pair naming a defined libnet80211 function. Relocation, symbol-table and register facts only.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/a1222-n80/PROOF-a1222-action-tables.md; evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md",
+        "author": "claude/a1222-n80 (audit A-1222-full fixes)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE (review 71 \u00a73): five tables, 41 R_RISCV_32 to recv_inval, 10+10 anchor relocations, bounds match; send-side register bounds checked too; mutation control flips."
       }
     ],
     "hostap_recv_mgmt": [

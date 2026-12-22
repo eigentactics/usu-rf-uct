@@ -88,7 +88,15 @@ Every one of these stores a value in 1..14, by the producer analysis in
 - connect stores ni+171;
 - csa stores g_ic+0x1e4.
 
-**Dependency.** That file's lemma D1 (no store reaches vif+322 other than those listed) is points-to
+**Review 71: CONDITIONAL.**
+- The dependency is wider than D1. The window's app-hook point runs handlers inline, so the values the
+  listed producers store matter, not only the closure of the writer set.
+- The .L596 path also passes vif+322 to chm_set_snd_chan as an interior pointer. That function stores
+  only to vif+323, so it is harmless, but the proof should have listed it.
+- This section is therefore conditional on PROOF-update-channel-local §2–3, including its lemma D1 and
+  its ni+171 and ni+684 lemmas.
+
+**Dependency (original text).** That file's lemma D1 (no store reaches vif+322 other than those listed) is points-to
 analysis debt (`../pointsto/DEBT-pointsto.md`). This section is conditional on it, as that proof is.
 If the reviewer does not accept a conditional proof, 0x9a and 0xa6 stay one-way debt. The labels
 stand either way, because band 2 needs a vif+322 value no listed producer stores.

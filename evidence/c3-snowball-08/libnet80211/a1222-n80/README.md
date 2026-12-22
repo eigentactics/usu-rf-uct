@@ -107,7 +107,48 @@ refused both bodies (no mutant detection). Each was moved to a site that in-doma
 recv_action 0x32 `li a4,7` → `li a4,6` (HT category), and ioctl_process 0xac `mv s1,a0` →
 `li s1,0` (handler result). Both are detected.
 
-## Proofs for review
+## Review 71 (2026-12-22) applied
+
+[REVIEW-71.md](REVIEW-71.md) approved 24 sites. They are now in `tools/infeasible_sites.json`
+(reviewer "independent Claude reviewer (coordinator-run), infeasible-review-71, 2026-12-22").
+
+| Body | Approved sites | Strength after |
+|---|---|---|
+| ieee80211_recv_action | 0x94 | **strong** (10/12; 0x0, 0x94) |
+| esp_wifi_mesh_tx | 0x22, 0x30 | **strong** (2/5; 0x22, 0x30, 0x4c) |
+| wifi_mode_set | 0x34, 0xb8, 0xce | **strong** (8/13) |
+| cnx_auth_done | 0x266 | **strong** (32/34) |
+| cnx_sta_scan_cmd | 0x280, 0x284, 0x288, 0x28c, 0x292, 0x2b0, 0x2b6, 0x2bc | **strong** (20/29) |
+| ieee80211_ioctl_process | 0x5c, 0xee | partial: 0x62 is debt |
+| wifi_softap_set_config | 0x24, 0x41a, 0x430, 0x446, 0x51e, 0x8da, 0xa6c | partial: 0x146 is conditional |
+
+The text changes the review asked for are applied:
+- ioctl-prepost: the msg+1 clause, citing the review's 106-handler census;
+- softap-slots: the init/deinit state stores, and the corrected ROM escape-row count;
+- softap-config: the §4 wording. §2 now cites the deinit-side lifecycle ruling and [P-abort-PMP];
+- the conditional notes in band, vap416 and extcap.
+
+Still conditional, and not in `infeasible_sites.json`:
+
+| Proof | Sites | Waits for |
+|---|---|---|
+| band | phy_init 0x9a, setup_ratetable 0xa6 | PROOF-update-channel-local §2–3 |
+| vap416 | setup_ratetable 0xe2 | vap points-to lemma |
+| extcap | add_extcap 0x7e | g_ic census residuals |
+| softap-config §2 | softap_set_config 0x146 | g_ic+436 census, below |
+| scan-profile-slots | 0x1ec, 0x2a4, 0x502, 0x586 | g_ic+436 census, below |
+| scan-profile-tablenull (new, for review) | 0x1e6, 0x2a0, 0x4fc, 0x582 | g_ic+436 census, below |
+
+**g_ic+436 census** ([CENSUS-a1222-gic436.md](CENSUS-a1222-gic436.md)), as review 71 and the
+coordinator asked:
+- 6 of the 13 INDEXED rows are bounded away from +436..+439.
+- 7 rows reduce to node and table-cell points-to lemmas and stay open.
+- One BULK row is held (private); see coordinator.
+
+So review 53's +436 fact is not yet re-closed, and approved site 0x618 stays as the coordinator
+left it, pending.
+
+## Proofs (original list)
 
 | File | Sites |
 |---|---|
@@ -129,10 +170,9 @@ If every proof is approved, the bodies grade strong except:
 
 ## Open items
 
-- **Ruling needed (scan_profile_check, table NULL).** g_ic+436 is NULL only before
-  esp_supplicant_init or after esp_supplicant_deinit. The question is whether a scan result can be
-  profiled in that window (fork n80a, DOUBT). The cases are labelled fail-closed. Sites 0x1e6, 0x2a0,
-  0x47c, 0x4fc and 0x582 depend on the answer.
+- **scan_profile_check, table NULL.** The a1222-n80 and review-71 rulings put both windows out of
+  domain. The proof (PROOF-a1222-scan-profile-tablenull.md) is written for review and is conditional
+  on the g_ic+436 census. 0x47c is not claimed.
 - **scan_profile_check stays held.** Its parse-output value check is held (see coordinator). The
   scan_reset_cipher_and_akm stub is still a no-op, so the 16 sites the audit lists under the real reset
   keep their credit only from preset state. That is the next fix for this body: model the reset's

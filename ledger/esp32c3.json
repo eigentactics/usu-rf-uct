@@ -2267,11 +2267,14 @@
       "evidence": "evidence/candidates-02/board-reach.json",
       "strict_logs": true,
       "branch_coverage": "10/12",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_recv_action.json",
       "reach_receipt": "tools/reach-receipts/ieee80211_recv_action.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x0",
+        "0x94"
+      ]
     },
     "ieee80211_register_hostap_timer": {
       "member": "ieee80211_timer.o",
@@ -2999,10 +3002,16 @@
       "evidence": "evidence/gemini-trial-01-wave11-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "8/13",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "reach_receipt": "tools/reach-receipts/wifi_mode_set.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x122",
+        "0x128",
+        "0x34",
+        "0xb8",
+        "0xce"
+      ]
     },
     "ieee80211_recv_sa_query_req": {
       "member": "ieee80211.o",
@@ -9449,12 +9458,16 @@
       "evidence": "evidence/candidates-03/board-reach.json",
       "strict_logs": true,
       "branch_coverage": "2/5",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/esp_wifi_mesh_tx.json",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_mesh_tx.c",
       "reach_receipt": "tools/reach-receipts/esp_wifi_mesh_tx.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x22",
+        "0x30",
+        "0x4c"
+      ]
     },
     "get_wifi_internal_state": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -10658,11 +10671,14 @@
       "evidence": "evidence/gemini-trial-01-wave28-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "32/34",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/cnx_auth_done.c",
       "reach_receipt": "tools/reach-receipts/cnx_auth_done.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x266",
+        "0x82"
+      ]
     },
     "cnx_auth_timeout": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -11459,11 +11475,21 @@
       "evidence": "evidence/gemini-trial-01-wave28-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "20/29",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/cnx_sta_scan_cmd.c",
       "reach_receipt": "tools/reach-receipts/cnx_sta_scan_cmd.json",
-      "strength_hold": "audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)",
-      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md)."
+      "notes": "2026-12-22 audit A-1222: evidence_strength strong -> partial: strength_hold, counted arms without in-domain witness (pending fix) (evidence/c3-snowball-08/audit-1222/HOLDS.md). 2026-12-22 a1222-n80: strength_hold lifted (was: 'audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22)'): out-of-domain cases labelled, in-domain twins added, remaining one-way sites approved infeasible by review 71 (evidence/c3-snowball-08/libnet80211/a1222-n80/REVIEW-71.md); regrades strong.",
+      "infeasible_sites": [
+        "0x280",
+        "0x284",
+        "0x288",
+        "0x28c",
+        "0x292",
+        "0x2b0",
+        "0x2b6",
+        "0x2bc",
+        "0x354"
+      ]
     },
     "cnx_start_handoff_cb": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",

@@ -2,9 +2,9 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# wifi_softap_set_config: five arms reached only by out-of-domain cases (for review)
+# wifi_softap_set_config: five arms reached only by out-of-domain cases
 
-Author: claude/a1222-n80, 2026-12-22, from audit fork n80a's findings, re-checked. Archive: pinned C3
+Author: claude/a1222-n80, 2026-12-22, from audit fork n80a's findings, re-checked. **Review 71** (REVIEW-71.md) approved 0x24, 0x430, 0x8da and 0x51e, with the wording fixes applied here. 0x146 (§2) is revised for the next review and stays conditional. Archive: pinned C3
 `libnet80211.a` (`ce1d11b7…1290`), member `ieee80211_ioctl.o`. The SoftAP slot arms (0x41a, 0x446,
 0xa6c) are in PROOF-a1222-softap-slots.md.
 
@@ -31,19 +31,28 @@ Author: claude/a1222-n80, 2026-12-22, from audit fork n80a's findings, re-checke
 
 - 0x146 is reached only after 0x13a, with the SAE feature-caps bit set. It loads g_ic+436 (the wpa_funcs
   table) and then slot +80.
-- **Writers of g_ic+436.** Its writers are esp_wifi_register_wpa_cb_internal and the unregister
-  function (approved fact, review 53, site 0x618 of scan_profile_check).
+- **Writers of g_ic+436.** The direct writers are esp_wifi_register_wpa_cb_internal and the
+  unregister function (review 53). Review 71 reopened that fact: 13 INDEXED rows of the g_ic census
+  are not yet bounded away from +436..+439. See CENSUS-a1222-gic436.md. **This section is
+  conditional on that census closing.**
 - **The registered table.** ESP-IDF registers only esp_supplicant_init's table. esp_wpa_main.c:564
   calls `esp_wifi_register_wpa3_ap_cb`, which sets `wpa3_hostap_handle_auth` (esp_wpa3.c:865).
 - **Build conditions.** That call is compiled under `CONFIG_SAE && CONFIG_ESP_WIFI_SOFTAP_SUPPORT`.
   CONFIG_SAE is defined when `CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT` is set (wpa_supplicant
   CMakeLists.txt:321), which defaults to y (Kconfig:324), as do its dependencies
   ESP_WIFI_ENABLE_WPA3_SAE and ESP_WIFI_SOFTAP_SUPPORT.
-- **Slot offset.** The slot is +80, by offsetof in `struct wpa_funcs`, as fork n80a computed. The
-  reviewer should re-derive it.
-- **Window.** g_ic+436 is NULL before esp_supplicant_init. That window is the same one raised for
-  scan_profile_check, and it needs a ruling (README, open items). If it is ruled in domain, this
-  argument still holds: NULL g_ic+436 faults at the slot load, and does not take this arm.
+- **Slot offset.** The slot is +80 (index 20 of the pointer-only struct). Fork n80a computed it and
+  review 71 re-derived it.
+- **Window (init side).** g_ic+436 is NULL before esp_supplicant_init, which runs inside esp_wifi_init.
+  Calls before esp_wifi_init returns are out of domain (2026-12-22 a1222-n80 ruling). Handlers also
+  need init state 3 (PROOF-a1222-softap-slots §4).
+- **Window (deinit side).** wifi_deinit_internal runs esp_supplicant_deinit, which clears g_ic+436,
+  before esp_wifi_deinit_internal stores state 4. A set_config(AP) from another task in that window
+  is a Wi-Fi API call running concurrently with esp_wifi_deinit, which is out of domain (2026-12-22
+  review-71 ruling).
+- **Window (independent fallback).** Even inside the window, a NULL g_ic+436 makes the slot load read
+  address 0x50. Review 70's approved [P-abort-PMP] covers loads below 0x20000000: the load traps
+  deterministically, so the execution aborts before 0x146 and does not take the NULL-slot arm.
 
 ## 3. pbkdf2_sha1 is set
 
@@ -53,11 +62,10 @@ The arms load the `pbkdf2_sha1` slot (+12) of the wpa_crypto_funcs table and tes
 
 ## 4. Band
 
-The compare at 0x51e is between two results of `chm_get_band_from_chan` (the stubs
-chm_get_band_from_chan and chm_get_band_from_chan2 in the fixture). Their only definition is
-`li a0,1; ret` (wl_chm.o), which is not ROM-bound. The same fact was approved for
-wifi_set_channel_process 0x170 (review 57). So both results are 1, and the arm needing a difference
-is infeasible.
+0x51e compares the result of `chm_get_band_from_chan` (stubbed in the fixture) with the constant 1.
+Its only definition is `li a0,1; ret` (wl_chm.o), which is not ROM-bound. The same fact was approved
+for wifi_set_channel_process 0x170 (review 57). The result is always 1, so the arm needing another
+value is infeasible.
 
 ## Twins
 

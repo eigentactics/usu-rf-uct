@@ -22,6 +22,10 @@ earlier), then loaded a slot and tested it for NULL:
 
 ## Argument
 
+**Review 71: CONDITIONAL.** The argument is complete except for its first fact. The g_ic+436
+writer set is reopened, because 13 INDEXED rows are not yet bounded away from +436..+439
+(CENSUS-a1222-gic436.md).
+
 These are exactly the facts the body's approved proof already states for site 0x618 (review 53,
 `../strength-cnx/PROOF-scan_profile_check.md`):
 - g_ic+436 is written only by esp_wifi_register_wpa_cb_internal and its unregister function;
@@ -31,18 +35,11 @@ These are exactly the facts the body's approved proof already states for site 0x
 So when g_ic+436 is non-NULL, as it is on every path to these sites, both slots hold ESP-IDF
 functions. The NULL arms are infeasible. The cases that zero a slot are labelled.
 
-## Not covered here (needs a ruling)
+## Table-NULL tests
 
-The table-NULL tests just before these sites (0x1e6, 0x2a0, 0x4fc, 0x582, and 0x47c, which depends on
-them) are reached only by cases with g_ic+436 = 0. Those cases are 16, 22, 34 and 144–149, and they
-are labelled fail-closed.
-
-g_ic+436 is 0 only before esp_supplicant_init or after esp_supplicant_deinit. That is a window inside
-esp_wifi_init (wifi_init.c: esp_wifi_init_internal, then esp_supplicant_init), or after deinit. The
-question for the coordinator: can a beacon be profiled for a scan in that window? Fork n80a reads the
-12-18 domain sentence ("a call entered after esp_wifi_init returned") as excluding it. If it is
-excluded, these five sites become infeasible by the same register-writer facts, and a short proof can
-follow. If it is included, the cases need the race named and the labels come off.
+The table-NULL tests just before these sites (0x1e6, 0x2a0, 0x4fc and 0x582, plus 0x47c, which
+depends on them) are covered by PROOF-a1222-scan-profile-tablenull.md, which follows the a1222-n80
+ruling. They carry the same census condition.
 
 ## Reproduce
 
