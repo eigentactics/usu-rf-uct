@@ -187,6 +187,9 @@ tables as phy-argscreen.
     `label_realize.py`;
   - only wr_rf_freq_mem's case count changes.
 - `tools/ledger_sync.py --without-evidence` then has nothing to apply: no ledger entry changes.
+- **Rebase (2026-12-22).** The branch was rebased onto main e0f9aa37 (which carries audit A-1222's
+  fixes) as one commit, 6226f1d2; e084a321 is not in its history. The libphy regrade on the rebased tree is
+  identical, the 293 receipts are re-recorded at 6226f1d2, and `ledger_sync` again has nothing to apply.
 
 ## Debt left
 

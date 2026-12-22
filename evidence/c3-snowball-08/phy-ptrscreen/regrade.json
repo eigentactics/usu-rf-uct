@@ -1,5 +1,5 @@
 {
- "about": "libphy regrade before (eeae8514, claude/phy-argscreen) and after (e084a321, this branch) the pointer-field screen; tools/regress.py --keys (293 libphy keys) --case-edges on a build host, nice 15, ulimit -v 12 GB, same pools and generated tables as phy-argscreen (audit A-1222). All 293 pass in both trees; only the rows listed under 'changed' differ.",
+ "about": "libphy regrade before (eeae8514, claude/phy-argscreen) and after (e084a321, this branch) the pointer-field screen; tools/regress.py --keys (293 libphy keys) --case-edges on a build host, nice 15, ulimit -v 12 GB, same pools and generated tables as phy-argscreen (audit A-1222). All 293 pass in both trees; only the rows listed under 'changed' differ. Rebased onto main e0f9aa37 (a1222-fix now on main) as 6226f1d2: the libphy regrade on the rebased tree is identical (293 pass; outcomes, cases, branches and labelled counts equal); the 293 receipts are re-recorded there.",
  "after_commit": "e084a32123124b0cdd962ca01f434cf7dd5fa5c5",
  "before_commit": "eeae8514f5a07e21c46800c3c10c12178aaf25f3",
  "bodies": 293,
@@ -30,6 +30,7 @@
  ],
  "passed_after": 293,
  "passed_before": 293,
+ "rebased_commit": "6226f1d28c17c15a15261e2018ee7bd9ee5a8da3",
  "receipts_rerecorded": [
   "RFChannelSel",
   "ant_btrx_cfg",
