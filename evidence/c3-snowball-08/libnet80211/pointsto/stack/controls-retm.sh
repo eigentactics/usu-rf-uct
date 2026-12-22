@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # pt-getie controls: ptsto.py --ret-uses with use 'read-bytes', --null-edges, --null-index, --const-add, --a1-live,
-# --su-quiet-frame and --su-copy-bounds (RETM.md; scenarios in c_retm.S, c_nidx.S, c_cadd.S, c_r83.S, c_a1.S, c_qf.S). Needs
+# --su-quiet-frame, --su-copy-bounds and --event-types (RETM.md; scenarios in c_retm.S, c_nidx.S, c_cadd.S, c_r83.S,
+# c_r83b.S, c_a1.S, c_qf.S, c_r86.S, c_evtype.S). Needs
 # riscv32-esp-elf-as on PATH. Each check runs without and with the option; every mutant of the implementation must
 # fail at least one check.
 set -uo pipefail
@@ -21,6 +22,8 @@ echo '{"336": ["_log_writev", 4, false], "400": ["_queue_send", 3, false]}' > "$
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/b$c.o" c_r83b.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/x$c.o" c_r86.S || exit 1; done
 printf 'c\tcontrol\tscalar\ninit\tcontrol\tvoid\nc1\tcontrol\tscalar\ncad\tcontrol\tscalar\n' > "$D/refs86.txt"
+for c in 1 2 3 4 5; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evtype.S || exit 1; done
+echo '{"180": ["_event_post", 5, false]}' > "$D/osi_ev.json"
 printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
 printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_n.txt"
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
@@ -166,6 +169,15 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     has   'r86 a1 chain'          "$(x86 --a1-live "$D/x2.o")" g_obj:extern-untabled:ext_sink
     has   'r86 qf unknown-offset' "$(x86 --su-quiet-frame "$D/x3.o")" g_obj:spill-to-escaped-stack
     has   'r86 cb other fn'       "$(x86 --range-copies --copy-bounds qf_ctl.json --su-copy-bounds "$D/x4.o")" g_obj:spill-to-escaped-stack
+    # --event-types (c_evtype.S): a pointer-free event payload read from the frame does not escape its contents
+    evt() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi_ev.json" --fnptr --exact-ret --stack-summaries \
+              --osi-event-copy --index --entry-refs "$D/refs_qf.txt" "$@" 2>&1 | awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF}' | sort -u | xargs; }
+    for c in 1 2 3 4; do has "evt base $c" "$(evt "$D/ev$c.o")" g_obj:stack-read:wep; done
+    lacks 'evt typed'        "$(evt --event-types evt_ctl.json "$D/ev1.o")" g_obj:
+    has   'evt other id'     "$(evt --event-types evt_ctl.json "$D/ev2.o")" g_obj:stack-read:wep
+    has   'evt too large'    "$(evt --event-types evt_ctl.json "$D/ev3.o")" g_obj:stack-read:wep
+    has   'evt unknown id'   "$(evt --event-types evt_ctl.json "$D/ev4.o")" g_obj:stack-read:wep
+    has   'evt frame addr'   "$(evt --event-types evt_ctl.json "$D/ev5.o")" g_obj2:spill-to-escaped-stack
     # the schema refuses a read-bytes entry without a bound
     echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
     if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
@@ -237,4 +249,7 @@ mutant r83b-G-no-upper      "s.replace('0 <= z[2] <= GSIZE[z[1]])', '0 <= z[2])'
 mutant r86-a1-fix-no-rerun   - stackuse.py "s.replace('            work = [s.byid[gid] for gid in grow]\n            s._run(work)', '            work = [s.byid[gid] for gid in grow]')" || fail=1
 mutant r86-qf-unknown-offset - stackuse.py "s.replace(\"and mn == 'sw' and sps and not others and all(x[1] is not None for x in sps))\", \"and mn == 'sw' and sps and not others)\")" || fail=1
 mutant r86-cb-addr-only     - stackuse.py "s.replace('if ln is None and at is not None and at in ctx.copy_bounds: ln = ctx.copy_bounds[at]', 'if ln is None and at is not None and any(k_[1] == at[1] for k_ in ctx.copy_bounds): ln = next(v_ for k_, v_ in ctx.copy_bounds.items() if k_[1] == at[1])')" || fail=1
+mutant evt-any-id           "s.replace(\"and str(y[1]) in EVT['ids'] for y in ids_)\", 'for y in ids_)')" || fail=1
+mutant evt-no-size          "s.replace(\"and all(y[2] is not None and y[2] <= min(EVT['ids'][str(z[1])]['size'] for z in ids_) for y in szs_)\", '')" || fail=1
+mutant evt-no-addr-check    "s.replace('for k, gn in rk + tk:', 'for k, gn in rk:')" || fail=1
 exit $fail

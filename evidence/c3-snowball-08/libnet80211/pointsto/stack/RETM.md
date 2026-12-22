@@ -533,3 +533,70 @@ mechanical check [../settim/settim_check.py](../settim/settim_check.py) (`--cont
 index to 0..1 (`g_ic+431..432`), which closes review 71's "TIM bitmap from +431" row. It does not change the
 points-to figures.
 
+### Follow-up 5: typed event payloads (`--event-types`, cnx_auth_done+0x520)
+
+Review status: not reviewed yet. One premise needs a ruling (below).
+
+**The site.** `cnx_auth_done+0x520` calls `wifi_event_post(4, sp+96, 48)`, which posts WIFI_EVENT_STA_CONNECTED.
+Its payload is a 48-byte frame buffer. The stack summary already bounds the read to [-80, -32), and the contents
+of the read words escape (`stack-read`). In pass 1 the words around sp+126..133 hold escaped objects. They come
+from the 6-byte copy of the BSSID out of the STA vap (`vap+156`). The model copies the contents of whole words,
+and vap's words there carry what unknown-offset stores have smeared into vap.
+
+**What the post does.**
+
+- `wifi_event_post(id, data, size)` (ieee80211_api.o) calls the OS-adapter `_event_post` slot with base
+  `WIFI_EVENT`. ESP-IDF's `esp_event_post_wrapper` (esp_adapter.c:273) calls `esp_event_post`, which copies `size`
+  bytes into the event.
+- Handlers receive a pointer to that copy, so the copy is a bounded read: `--osi-event-copy` and the summaries
+  already model it as one.
+- What remains is whether the copied *bytes* can act as pointers for whoever receives them.
+
+**The rule.** `--event-types FILE` (event-types/1; C3 file [event_types.json](event_types.json)) lists the
+event-post wrapper, its id, data and size argument registers, and the event ids whose documented payload type has
+no pointer member, each with its size. At a direct call to the wrapper the rule applies when:
+
+- the id is a constant listed in the file;
+- the size is bounded and within the type's size.
+
+The frame bytes the data argument reads then count as *typed reads*: their contents do not escape. If a frame
+address lies in a typed slot, the call falls back, as before. Each run prints `## EVTYPES` with the sites used.
+
+**C3 entry.** Id 4 = `WIFI_EVENT_STA_CONNECTED` (esp_wifi_types_generic.h:1270-1275). Its payload
+`wifi_event_sta_connected_t` (:1355-1365) holds `uint8_t ssid[32]`, `ssid_len`, `bssid[6]` and `channel`, the enum
+`authmode` and `uint16_t aid`: 48 bytes and no pointer member.
+
+**Premise needing a ruling (R-EVT).** An event handler, whether an app handler or ESP-IDF's own, uses the event data
+only through its documented type. Bytes of a non-pointer field are never converted into a pointer and
+dereferenced. This is the event-data counterpart of the review-76 @param contract ruling and of the function-pointer
+field ruling (a field must hold what its declared type says).
+
+**Controls** (`c_evtype.S`, with `evt_ctl.json` declaring id 4 as 48 bytes):
+
+- CASE 1: id 4, size 48: g_obj, stored in the payload, does not escape with the option, and escapes without it.
+- These still escape:
+  - CASE 2: an undeclared id;
+  - CASE 3: size 64, larger than the type;
+  - CASE 4: an id that is not a constant.
+- CASE 5: a frame address inside the payload makes the call fall back, and a later spill escapes.
+
+Mutants: `evt-any-id`, `evt-no-size` and `evt-no-addr-check`. `controls-retm.sh` totals: 106 checks and 43 mutants,
+all caught.
+
+**C3 pass 1** (Follow-up 2 configuration plus `--event-types`):
+
+| cb_tables | vap+312 / vap+324 / node+0 | g_ic+16 / +436, eb | vap/node first escape |
+|---|---|---|---|
+| this branch's (d66e299e) | 205 / 203 / 207 | 18 / 22, 24/23/20 | `cnx_auth_done+0x4fc` (the undeclared wpa_funcs slots; Follow-up 4) |
+| local copy + wpa_funcs slots 0 and 12 (pt-maclist 61c331b7) | **202 / 200 / 204** | 18 / 22, 24/23/20 | **`offchan_txop_start+0x370`** (`bytecopy-to-untracked`) |
+
+`EVTYPES`: one site used, `cnx_auth_done+0x520`.
+
+**Next site.** `offchan_txop_start+0x370` is a halfword store of a loaded halfword plus 1 (a sequence counter)
+through the off-channel context pointer, which is untracked there. The byte-copy guard (pt-stack step 7) treats a
+sub-word store of a loaded value as a block copy, and the BL tag survives the `addi`. So the increment counts as
+copying memory contents into untracked memory. Two possible fixes:
+
+- drop the BL tag on arithmetic other than masking;
+- track the off-channel context.
+
