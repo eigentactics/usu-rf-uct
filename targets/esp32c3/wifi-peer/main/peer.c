@@ -294,7 +294,7 @@ static void relay_main(void)
     cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     cfg.sta.pmf_cfg.capable = true;
     cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
-#ifdef C3_PEER_Q2_LEAD
+#if defined(C3_PEER_Q2_LEAD) || defined(C3_PEER_S1)
     cfg.sta.listen_interval = 10;
 #endif
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
@@ -307,6 +307,14 @@ static void relay_main(void)
     printf("PEER q2 lead after_reset=%d\n", q2_after_reset);
     int64_t q2_first_join_us = 0;
     bool q2_espnow_done = q2_after_reset;
+#endif
+#ifdef C3_PEER_S1
+    static RTC_NOINIT_ATTR uint32_t s1_reset_magic;
+    bool s1_after_reset = s1_reset_magic == 0xc3a5e6f7u;
+    s1_reset_magic = 0;
+    printf("PEER s1 after_reset=%d\n", s1_after_reset);
+    int64_t s1_first_join_us = 0;
+    bool s1_ps = false;
 #endif
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
     int8_t power = 0;
@@ -352,6 +360,26 @@ static void relay_main(void)
             esp_rom_software_reset_system();
         }
         memcpy(frame, (ticks % 5 == 4) ? (const uint8_t *)"\xff\xff\xff\xff\xff\xff" : relay, 6);
+#endif
+#ifdef C3_PEER_S1
+        if (s1_first_join_us == 0)
+            s1_first_join_us = esp_timer_get_time();
+        int64_t s1_since = esp_timer_get_time() - s1_first_join_us;
+        if (!s1_ps && s1_since > 10000000) {
+            printf("PEER s1 ps max modem err=0x%x\n", (unsigned)esp_wifi_set_ps(WIFI_PS_MAX_MODEM));
+            s1_ps = true;
+        }
+        if (!s1_after_reset && s1_since > 45000000) {
+            printf("PEER s1 reset without deauth\n");
+            fflush(stdout);
+            vTaskDelay(pdMS_TO_TICKS(200));
+            s1_reset_magic = 0xc3a5e6f7u;
+            esp_rom_software_reset_system();
+        }
+        vTaskDelay(pdMS_TO_TICKS(200));
+        if (++ticks % 50 == 0)
+            printf("PEER s1 joins=%u drops=%u\n", relay_joins, relay_drops);
+        continue;  /* S1: the station sends nothing */
 #endif
         sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK;
         vTaskDelay(pdMS_TO_TICKS(200));

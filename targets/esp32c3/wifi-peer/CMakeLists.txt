@@ -62,6 +62,9 @@ option(C3_PEER_STA_RELAY "Station on the board's SoftAP, relaying to C3_PEER_REL
 # address, sends 10 ESP-NOW frames to C3_PEER_TARGET_AP_MAC (the board's SoftAP) 5 s after its first join, runs
 # max-modem power save with listen interval 10, and 75 s after its first join resets once without deauthentication.
 option(C3_PEER_Q2_LEAD "Scenario z8 lead station (needs C3_PEER_STA_RELAY and C3_PEER_TARGET_AP_MAC)" OFF)
+# n80 QUEUE-2 S1: with C3_PEER_STA_RELAY, the station sends nothing, sets max-modem power save (listen interval 10)
+# 10 s after joining, and 45 s after its first join resets once without deauthentication and rejoins (SAE where offered).
+option(C3_PEER_S1 "QUEUE-2 S1 power-save station (needs C3_PEER_STA_RELAY; not with C3_PEER_Q2_LEAD)" OFF)
 set(C3_PEER_TARGET_AP_MAC "$ENV{C3_PEER_TARGET_AP_MAC}" CACHE STRING "The board's SoftAP MAC (scenario z8)")
 set(C3_PEER_RELAY_MAC "$ENV{C3_PEER_RELAY_MAC}" CACHE STRING "Unicast destination of the relayed frames (scenario z5)")
 if(C3_PEER_STA_RELAY AND (C3_PEER_ROUTER_SSID STREQUAL "" OR C3_PEER_ROUTER_PSK STREQUAL "" OR
@@ -70,6 +73,9 @@ if(C3_PEER_STA_RELAY AND (C3_PEER_ROUTER_SSID STREQUAL "" OR C3_PEER_ROUTER_PSK 
 endif()
 if(C3_PEER_Q2_LEAD AND (NOT C3_PEER_STA_RELAY OR NOT C3_PEER_TARGET_AP_MAC MATCHES "^[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$"))
     message(FATAL_ERROR "C3_PEER_Q2_LEAD needs C3_PEER_STA_RELAY and a lower-case C3_PEER_TARGET_AP_MAC")
+endif()
+if(C3_PEER_S1 AND (NOT C3_PEER_STA_RELAY OR C3_PEER_Q2_LEAD))
+    message(FATAL_ERROR "C3_PEER_S1 needs C3_PEER_STA_RELAY and excludes C3_PEER_Q2_LEAD")
 endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_wifi_peer)

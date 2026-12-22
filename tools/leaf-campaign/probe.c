@@ -3325,6 +3325,130 @@ static esp_err_t softap_two_stations_z8(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_QS1
+#include "esp_netif.h"
+#include "esp_private/wifi.h"
+// Scenario qs1 (n80 QUEUE-2 S1, coordinator rulings 2026-12-22): the board's own SoftAP on channel 1 with WPA3-SAE and
+// PMF required (max 2 stations, default AP netif attached; per-round random SSID C3_MESH_SCEN_ROUTER and passphrase
+// C3_MESH_SCEN_PSK) and one of our own C3 stations (wifi-peer C3_PEER_S1, retail image): it joins with SAE, sets
+// WIFI_PS_MAX_MODEM (listen interval 10) 10 s after joining, sends nothing, and 45 s after its first join resets
+// without deauthentication and rejoins with SAE. Traffic is esp_wifi_internal_tx on WIFI_IF_AP (the z8 precedent):
+//   2. a unicast burst to the dozing station until the first refusal;
+//   3. right after it, one frame to the broadcast address;
+//   4. 3 s later a broadcast burst until the first refusal, then one unicast frame to the station;
+//   5. the station's reset and SAE rejoin while the SoftAP still holds its PMF node.
+// No A-MSDU sender of any kind. TX capped at C3_MESH_SCEN_TX_DBM and read back. Counts only.
+#define QS1_CALL(call, what) printf("CANDINFO scen-qs1 %s err=0x%x\n", what, (unsigned)(call))
+static const uint8_t scen_qs1_peer[6] = {C3_SCEN_QR_PEER_BYTES};
+static volatile unsigned scen_qs1_joins, scen_qs1_leaves;
+static void scen_qs1_on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base;
+    if (id == WIFI_EVENT_AP_STACONNECTED) {
+        const wifi_event_ap_staconnected_t *e = data;
+        if (memcmp(e->mac, scen_qs1_peer, 6) == 0)
+            scen_qs1_joins++;
+    } else if (id == WIFI_EVENT_AP_STADISCONNECTED) {
+        const wifi_event_ap_stadisconnected_t *e = data;
+        if (memcmp(e->mac, scen_qs1_peer, 6) == 0)
+            scen_qs1_leaves++;
+    }
+}
+
+static bool scen_qs1_wait(volatile unsigned *counter, unsigned at_least, unsigned seconds)
+{
+    for (unsigned i = 0; i < seconds * 10 && *counter < at_least; i++)
+        vTaskDelay(pdMS_TO_TICKS(100));
+    return *counter >= at_least;
+}
+
+static uint8_t scen_qs1_frame[14 + 200];
+
+/* Frames to DST back to back until the first refusal (at most MAX). Returns the number accepted. */
+static unsigned scen_qs1_burst(const uint8_t *dst, unsigned max, esp_err_t *refusal)
+{
+    memcpy(scen_qs1_frame, dst, 6);
+    unsigned accepted = 0;
+    *refusal = ESP_OK;
+    for (unsigned i = 0; i < max; i++) {
+        esp_err_t err = esp_wifi_internal_tx(WIFI_IF_AP, scen_qs1_frame, sizeof scen_qs1_frame);
+        if (err != ESP_OK) {
+            *refusal = err;
+            break;
+        }
+        accepted++;
+    }
+    return accepted;
+}
+
+static esp_err_t softap_sae_ps_qs1(void)
+{
+    static const uint8_t bcast[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs1_on_wifi, NULL), "scen", "events");
+    QS1_CALL(esp_netif_init(), "netif init");
+    esp_netif_t *netif = esp_netif_create_default_wifi_ap();
+    printf("CANDINFO scen-qs1 default ap netif=%d\n", netif != NULL);
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_AP), "scen-qs1 ap mode");
+    wifi_config_t ap = {0};
+    memcpy(ap.ap.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    ap.ap.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;
+    memcpy(ap.ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    ap.ap.channel = 1;
+    ap.ap.authmode = WIFI_AUTH_WPA3_PSK;
+    ap.ap.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+    ap.ap.pmf_cfg.required = true;
+    ap.ap.max_connection = 2;
+    SCEN_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap), "scen-qs1 softap config");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-qs1 tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-qs1 tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    uint8_t mac[6];
+    esp_wifi_get_mac(WIFI_IF_AP, mac);
+    memcpy(scen_qs1_frame + 6, mac, 6);
+    scen_qs1_frame[12] = 0x88;
+    scen_qs1_frame[13] = 0xb5;
+
+    /* 1. The station joins with SAE; it enters power save 10 s later. */
+    bool joined = scen_qs1_wait(&scen_qs1_joins, 1, 120);
+    printf("CAND scen-qs1 peer joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no station");
+    vTaskDelay(pdMS_TO_TICKS(15000));
+
+    /* 2. Unicast to the dozing station until the first refusal; again after 1 s if none (station awake). */
+    esp_err_t refusal = ESP_OK;
+    unsigned accepted = 0;
+    for (unsigned attempt = 0; attempt < 5 && refusal == ESP_OK; attempt++) {
+        accepted = scen_qs1_burst(scen_qs1_peer, 400, &refusal);
+        printf("CANDINFO scen-qs1 unicast burst %u accepted=%u refusal=0x%x\n", attempt, accepted, (unsigned)refusal);
+        if (refusal == ESP_OK)
+            vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+    /* 3. One group frame right after the refusal. */
+    memcpy(scen_qs1_frame, bcast, 6);
+    QS1_CALL(esp_wifi_internal_tx(WIFI_IF_AP, scen_qs1_frame, sizeof scen_qs1_frame), "group frame after unicast refusal");
+
+    /* 4. The station's queue drains; a broadcast burst to the first refusal, then one unicast frame. */
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    accepted = scen_qs1_burst(bcast, 400, &refusal);
+    printf("CANDINFO scen-qs1 broadcast burst accepted=%u refusal=0x%x\n", accepted, (unsigned)refusal);
+    memcpy(scen_qs1_frame, scen_qs1_peer, 6);
+    QS1_CALL(esp_wifi_internal_tx(WIFI_IF_AP, scen_qs1_frame, sizeof scen_qs1_frame), "unicast after broadcast refusal");
+
+    /* 5. The station resets without deauthentication about 45 s after joining and rejoins with SAE. */
+    bool back = scen_qs1_wait(&scen_qs1_joins, 2, 120);
+    printf("CAND scen-qs1 peer rejoined after reset=%d\n", back);
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    printf("CANDINFO scen-qs1 joins=%u leaves=%u\n", scen_qs1_joins, scen_qs1_leaves);
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-qs1 back to sta");
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs1_on_wifi);
+    puts("CAND scen-qs1 sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_Z9
 // Scenario z9 (n80-triage Q4, coordinator-approved 2026-12-21): OWE transition from two of our own devices. The rig's
 // hostapd runs an OWE BSS on channel 1 (security_ap owe, SSID C3_MESH_SCEN_ROUTER, owe_transition_* naming the
@@ -4355,6 +4479,13 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#ifdef C3_MESH_SCENARIO_QS1
+    static volatile bool scen_qs1_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_qs1_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return softap_sae_ps_qs1();
+    }
+#endif
 #ifdef C3_MESH_SCENARIO_PP1
     static volatile bool scen_pp1_only = true;  /* as scenario h: the body below stays linked */
     if (scen_pp1_only) {
