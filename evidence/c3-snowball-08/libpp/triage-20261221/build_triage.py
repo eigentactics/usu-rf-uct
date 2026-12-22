@@ -40,7 +40,7 @@ EVID = HERE.parent
 # Commit that last wrote each dispositions.json key -> where it is argued.
 DESK = {
     "3bcdb9d8": "README 'libpp: 193 no-c3-caller dispositions (2026-12-19)'",
-    "39414d60": "README 'libpp dispositions: two no-c3-caller bodies; ppResortTxAMPDU to the ROM-bound group'",
+    "39414d60": "README 'libpp dispositions: two no-c3-caller bodies; one body to the ROM-bound group'",
     "611203d6": "README 'libpp: two esf_buf default handlers out of domain'",
     "fe310bfe": "README 'libpp downlink image' (Disposition)",
     "4bd6e037": "README 'libpp group C: TKIP and PMF' (Results)",
