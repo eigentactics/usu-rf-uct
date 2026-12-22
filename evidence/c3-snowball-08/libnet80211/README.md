@@ -1432,3 +1432,36 @@ Not entered:
 - `ieee80211_decap_amsdu` and `ieee80211_decap1`.
 
 README counts: libnet80211 whole 952 / candidate 270; total whole 2,870 / candidate 5,449.
+
+
+## Rounds m1-m4 (2026-12-21/22): n80-triage Q3 mesh follow-ups
+
+**Setup.** Two of our own C3 boards on channel 1, with TX capped at 10 dBm and read back on both. The mesh ID,
+mesh-AP password and router SSID are per-round random. The peer runs `wifi-peer` (retail image). Both boards'
+images were read back before the first flash, then restored and read back afterwards. Retail and source behaved
+the same in every round, and no board logged an assert or panic.
+
+- **m1 (apif-v with the roles swapped).** This board is the fixed root, with mesh PS; the peer child requests
+  duty 25. The root asked the child three times to signal its duty. The child signalled (`err=0`, source run),
+  but `ieee80211_public_action_recv_mesh_awake` was not entered on the root. No promotion.
+- **m2.** The peer is a fixed root with mesh PS, and this board a child without mesh PS. The child never found
+  the parent in 90 s, on either image (a PS mesh does not take a non-PS child here). No promotion.
+- **m3 (apif-x follow-up).** A self-organised pair with the rig's hostapd router. The peer was elected root.
+  The board asked it to waive (the first attempt's non-blocking request failed with 0x4008; the rerun used the
+  blocking P2P send, as x does). The board was still not root after 60 s, so the fix/release step did not run.
+  No promotion.
+- **m4 (apif-b follow-up), round `apim4`.**
+  - Setup: both mesh configs carry the rig AP's locally administered BSSID as router BSSID; no AP was up. The
+    first attempt, with the BSSID on the board only, never formed. The peer got a matching option,
+    `C3_PEER_MESH_ROUTER_BSSID`.
+  - Steps: the board joined as the child of the peer's fixed root and asked the root to reset. It then sent a
+    non-blocking packet every 50 ms for 20 s across the reset (none was accepted) and rejoined after the root
+    came back.
+  - Promotions: `promote` moved 3 bodies from candidate to whole: `ieee80211_auth` (from
+    `ieee80211_timer_do_process`), `cnx_auth_timeout` (timer) and `cnx_auth_timeout_process` (from
+    `ieee80211_auth`).
+  - Not entered: `get_wifi_internal_state` and `_cnx_start_connect_without_scan`.
+
+M5 (three boards, lowest priority) was not run.
+
+README counts: libnet80211 whole 955 / candidate 267; total whole 2,873 / candidate 5,446.

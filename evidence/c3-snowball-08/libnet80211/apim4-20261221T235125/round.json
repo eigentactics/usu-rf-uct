@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apim4",
+ "image": {
+  "bin_sha256": "a70e7fc0eba1f70e3e88adf82dd25a95e2a148fe526bf663b9ec9cd2c16d0757",
+  "elf_sha256": "6fb894f0546f321cca436a02b83743d7f3e5673397adf6d9b28dd48afa9ae2e5"
+ },
+ "conditions": "two of our own C3 boards on channel 1, TX capped at 10 dBm and read back on both; per-round random mesh ID, mesh-AP password and nonexistent router SSID, deleted after the round; both mesh configs carry the rig AP's locally administered BSSID as router BSSID (no AP was up); the measured board joined the peer's fixed root as its child, asked it to reset ('c3m leave hard'), sent a non-blocking packet every 50 ms for 20 s across the reset (none accepted), and rejoined the root after it came back (one parent loss); no rig AP; nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
