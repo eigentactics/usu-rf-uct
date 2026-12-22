@@ -15,7 +15,7 @@ for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sa$c.o" c_sobj2.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rt$c.o" c_ret.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
-for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
+for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
@@ -179,6 +179,11 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'evt-copied'    "$(evg --osi-event-copy "$D/ev2.o")" osi-event-copy:_event_post
     has  'evt-unbounded' "$(evg --osi-event-copy "$D/ev3.o")" stack-escape
     e=$(evg --osi-event-copy "$D/ev4.o"); [[ -z $e ]] && echo "ok   evt-8: sp+8..15 posted, g_obj does not escape" || echo "FAIL evt-8: escapes [$e]"
+    # through an in-model wrapper (stack summaries: a read whose length is the caller's argument)
+    has  'evt-wrap base' "$(evg --stack-summaries "$D/ev5.o")" stack-escape
+    e=$(evg --stack-summaries --osi-event-copy "$D/ev5.o"); [[ -z $e ]] && echo "ok   evt-wrap: a frame scalar posted via the wrapper, g_obj does not escape" || echo "FAIL evt-wrap: escapes [$e]"
+    has  'evt-wrap-copied' "$(evg --stack-summaries --osi-event-copy "$D/ev6.o")" stack-read:wpost
+    has  'evt-wrap-unbounded' "$(evg --stack-summaries --osi-event-copy "$D/ev7.o")" stack-escape
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -226,5 +231,6 @@ mutant cb-nd-table     ptsto.py    "s.replace(\"None if nd_ else '@cb:' + t_['na
 mutant rcopy-no-write  ptsto.py    "s.replace('for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))', 'pass')" || fail=1
 mutant ext-retain-no-frame ptsto.py "s.replace(\"if hasS: escst = True; esc_add(stackvals, 'stack-escape')\", 'pass')" || fail=1
 mutant evt-no-range     ptsto.py    "s.replace('for k_ in [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + ev_n]:', 'for k_ in []:')" || fail=1
+mutant evt-vreads-dropped ptsto.py  "s.replace('for (o_, j_) in u.vreads:', 'for (o_, j_) in ():')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

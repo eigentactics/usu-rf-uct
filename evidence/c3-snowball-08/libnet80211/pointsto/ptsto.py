@@ -1541,10 +1541,17 @@ def main():
                             if not u.plain(): return fb('%s:%s:%s' % (g.name, r, u))
                             # a register the callee never dereferences, keeps or returns (e.g. a stale a1 holding an
                             # earlier stack address): its offset does not matter
-                            if not u.reads and not u.writes and not u.ret: continue
-                            if x[1] is None and (u.reads or u.writes): return fb('unknown-offset:%s:%s' % (g.name, r))
+                            if not u.reads and not u.writes and not u.ret and not u.vreads: continue
+                            if x[1] is None and (u.reads or u.writes or u.vreads): return fb('unknown-offset:%s:%s' % (g.name, r))
                             rets = rets | u.ret
                             for (o_, w_) in u.reads: reads.append((x[1] + o_, x[1] + o_ + w_, g.name))
+                            for (o_, j_) in u.vreads:
+                                # pt-stack --osi-event-copy: a read whose length is our argument j_ (bounded or constant)
+                                ls_ = [sc(y) for y in nobl(v)(ARGS[j_])]
+                                if not ls_ or any(y is None or y[2] is None for y in ls_): return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
+                                n_ = max(y[2] for y in ls_)
+                                if n_ > 4096: return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
+                                if n_: reads.append((x[1] + o_, x[1] + o_ + n_, g.name))
                             for (o_, w_) in u.writes: writes.append((x[1] + o_, x[1] + o_ + w_, g.name))
                 for lo_, hi_, gn in reads + writes:
                     if hi_ > 0: return fb('outside-frame:%s:%d..%d' % (gn, lo_, hi_))
@@ -2157,7 +2164,7 @@ def main():
                 else: val = ('osi', r_[1], frozenset(r_[2]))
                 seeds[(id(g_), int(a_))] = val
         SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
-                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar)
+                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy)
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)

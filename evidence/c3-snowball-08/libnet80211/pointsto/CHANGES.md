@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 98 checks and 32 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 102 checks and 33 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -161,6 +161,9 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   - `--osi-event-copy`: the adapter `_event_post` copies `size` bytes of its data argument; a frame argument with
     a bounded size escapes only the overlapping frame words.
   - Diagnostic `PTSTO_DEBUG=gleak:SUBSTR:OFF` prints the sites that store a global's address `SUBSTR+OFF`.
+- Step 13: `--osi-event-copy` in the stack summaries. `_event_post`'s data argument is read over
+  `[data, data + size)` instead of retained; a size that is a parameter becomes a `vreads` entry (offset, j), whose
+  length each caller supplies as its argument j.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

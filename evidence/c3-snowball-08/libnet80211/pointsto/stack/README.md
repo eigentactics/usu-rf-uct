@@ -847,10 +847,43 @@ address is not taken), only `wifi_softap_set_config+0x6e2` passes item 29, with 
 | `ieee80211_update_phy_country+0x26`, `wifi_nvs_init+0x40` | OS adapter slots 216, 292 | +1028, +1040 | addresses past +1014 |
 | frame-slot and console groups | `scan_prefer_chan`, `wifi_log`, the item table | | as step 9 |
 
+## Step 13: event posts through a wrapper (stack summaries)
+
+`--osi-event-copy` now also reaches the stack summaries (stackuse.py). At the adapter's `_event_post`, the data
+argument is no longer retained. It is read over `[data, data + size)`, and a caller's stack frame already escapes
+the contents of exactly the words a callee reads (step 1).
+
+- A constant size gives an ordinary read range.
+- A size that is one of the function's own parameters, unshifted (the `wifi_event_post(id, data, size)` wrapper
+  shape), gives a new summary entry `vreads` = {(offset, j)}: a read whose length is the caller's argument j.
+  `apply_callee` passes it up through further wrappers. At a call with a frame argument, ptsto takes the length
+  from its own value of argument j (a constant, or a range under `--index`). An unbounded length falls back to
+  the frame escaping.
+- Anything else (an unknown offset, or a size neither constant nor a parameter) makes the read range unknown,
+  so the frame escapes as before.
+
+Control (`c_evt.S` CASE=5..7, through the wrapper `wpost`):
+
+- Posting a frame scalar keeps `&g_obj` from escaping; without the option the frame escapes.
+- Posting the word that holds `&g_obj` makes it escape (`stack-read:wpost`).
+- An unbounded size from the caller escapes the frame.
+- Mutant `evt-vreads-dropped` (variable-length reads ignored at the call site) is caught.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy`):
+
+- vap+312 403, vap+324 401, node+0 405 (each one fewer); `g_ic+16` 127; eb +4/+64/+76 24/23/20.
+- First escapes unchanged: vap/node at the held site (the `g_ic` smear, step 12), `g_ic` at
+  `cnx_sta_leave+0x156`.
+- Diagnostic only (not evidence; `smear_census` forced on `wpa_funcs` and `wps_funcs`): no first escape is left
+  in the held function. vap and node first escape at `esp_wifi_sta_get_ie+0x70` (`return-to-external`), and the
+  counts fall to 307 / 305 / 309.
+
+So once `g_ic`'s smear is bounded, the held function no longer blocks vap and node.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 98 checks and 32 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 102 checks and 33 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -933,7 +966,7 @@ without and with the option where both matter.
 - A holder that is NULL in the default configuration (step 10, `cb_ctl_nd.json`): the call through it calls
   nothing.
 - Range-limited copies (step 11, `c_rcopy.S`): see step 11.
-- A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (step 12, `c_evt.S`): see step 12.
+- A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (steps 12 and 13, `c_evt.S`): see steps 12 and 13.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
