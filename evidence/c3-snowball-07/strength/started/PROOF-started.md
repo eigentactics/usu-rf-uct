@@ -155,6 +155,8 @@ call. That list is a superset: it also catches tx and action callbacks registere
 
 So `pm_stop` runs only in `ppTask`.
 
+**Note (2026-12-22, W-ISR-API).** An application log hook that runs in interrupt context (e.g. `wDev_ProcessFiq` → `pp_post`'s WARNING) and calls non-`FromISR` FreeRTOS or Wi-Fi APIs is outside the FreeRTOS contract; such executions are out of domain as the named UB window W-ISR-API (COORDINATOR-NOTES 2026-12-21; ../../../c3-snowball-08/libnet80211/ptapply/PROOF-mbn-gic16.md §5).
+
 ## D. Why the tests cannot see 0
 
 - **0x7c and 0xf8.** `started` was non-zero at `pm_tbtt_process` 0x36. Both run in `ppTask`, and so

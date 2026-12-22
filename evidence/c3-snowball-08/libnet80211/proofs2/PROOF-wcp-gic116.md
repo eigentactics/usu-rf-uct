@@ -64,6 +64,8 @@ Root classes are as in the reviewed PROOF-started §C (`evidence/c3-snowball-07/
 
 Interrupt handlers reach none of these rows.
 
+**Note (2026-12-22, W-ISR-API).** An application log hook that runs in interrupt context (e.g. `wDev_ProcessFiq` → `pp_post`'s WARNING) and calls non-`FromISR` FreeRTOS or Wi-Fi APIs is outside the FreeRTOS contract; such executions are out of domain as the named UB window W-ISR-API (COORDINATOR-NOTES 2026-12-21; ../ptapply/PROOF-mbn-gic16.md §5).
+
 So every writer that can reach +116..119 runs only on ppTask. While ppTask is inside W', such a
 writer runs only nested inside W', i.e. through application code in W' (**[P-abort]**); M's
 Corollary P1 excludes a second ppTask instance running these writers while W' is live; that
