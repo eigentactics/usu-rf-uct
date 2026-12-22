@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# set field function...: these functions must be among the WRITE lines (others may appear: escapes
+# through s_put's indexed store make conservative extra writers). The pre-smear tool (18e17d2d)
+# misses s_get and c_get.
+c node:0:4 s_get
+c node:50:1 c_get
