@@ -1235,9 +1235,10 @@ entries close the two calls, not the spread. pt-getie's stackuse `--a1-live` (cl
 `RET1` spread of the element pointer from 508 to 297 functions. A declared 32-bit return type (a return that does
 not read `a1`), checked at each call site per the 2026-12-21 A-RET32 ruling, would remove it at the source.
 
-**`cb_tables.json` slot 12.** `wpa_funcs` slot 12 (`wpa_sta_connected_cb`, one argument, read only) is pt-getie's
-entry for `cnx_auth_done+0x4fc`, committed on this branch to avoid a JSON conflict. Its provenance is in the
-file.
+**`cb_tables.json` slots 12 and 0.** `wpa_funcs` slot 12 (`wpa_sta_connected_cb`, one argument, read only, for
+`cnx_auth_done+0x4fc`) and slot 0 (`wpa_attach`, no arguments, for `wifi_station_start+0x4c`) are pt-getie's entries,
+committed on this branch to avoid a JSON conflict. Their provenance is in the file. pt-getie counts 23 distinct
+`wpa_funcs` slot offsets loaded in libnet80211; any undeclared slot that a run reaches escapes the table the same way.
 
 
 ## Controls
