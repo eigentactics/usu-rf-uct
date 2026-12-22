@@ -275,7 +275,51 @@ tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in
     below); the `--rom-elf` interaction is open, for the pt-ppbases/eb owners.
   - This run used the old OS-adapter table, as did steps 0 and 1.
 
-- **What still leaks (after step 1).** Of 318 FESC atoms, the largest groups by first site are:
+- **Step 3b (npS3b): step 1 plus the registration tables ([pt/dispatch-c3-s3.json](pt/dispatch-c3-s3.json),
+  writer censuses in [pt/regcensus-s3.txt](pt/regcensus-s3.txt)), `--osi-tail` and the fixed OS-adapter table
+  (pt-stack 195fa0f7).** 1 h 35 min, 29 GB. Lines: [pt/s3b-report.txt](pt/s3b-report.txt); deltas:
+  [pt/delta-s1-s3b.txt](pt/delta-s1-s3b.txt).
+  - **Applied:**
+    - the IPC messages (106 registered handlers);
+    - `g_timer_info` (26) and `mesh_timer_info` (7);
+    - the pTxRx callbacks: 14 registered, plus outside handlers, because ESP-IDF registers its own
+      receive callbacks.
+  - **Voided by the in-run checks:**
+    - the beacon-offset table: the census range stopped at +60, but the table is 68 bytes, and
+      `pm_beacon_offset_get_params` sits in the slot at +64 that it missed;
+    - the action-handler arrays: their initial entries `recv_inval`/`send_inval` are relocations in
+      several anchors, and a registration entry names one table;
+    - `g_pp_timer_info`: an exact-offset non-function atom.
+    These three are fixable input gaps, not contradictions in the code.
+  - **Counts, step 1 → 3b:** functions with `ext` 2,103 → 2,077; single-task-only 180 → 203; leaky
+    438 → 431 of 621. ppTask-only stays 50.
+  - **Every §1 target keeps `ext`** (CTXWHY in s3b-report). The origins fall into three groups:
+    - **Entries by ruling (c).** `ampdu_dispatch` (→ `sta_input`, `sta_rx_eapol`, `pm_stop`) and
+      `pm_on_tbtt` (→ `pm_tbtt_process`, `pm_mesh_set_next_tbtt`) are ROM-overridden bodies with a
+      `table_init`. They are therefore external entries, callable from an unknown ROM context. So are
+      `ieee80211_crypto_encap` and `pp_process_hmac_waiting_txq`.
+    - **Leaky handlers.** The IPC handlers still leak through non-writer stores of the message
+      contents: `ieee80211_ioctl`+0xb8 and libmesh `mesh_stop_recv`+0x156. These copy the message
+      words, handler included, into escaped storage. `sta_rx_cb` leaks through the pTxRx dispatchers'
+      outside call (a5 holds the target).
+    - **The `net80211_funcs` initial value** (`hostap_input`, `wifi_softap_start`) and the ROM
+      `ppRecycleRxPkt` callback store (`ieee80211_hostapd_beacon_txcb`).
+
+**§1 redo (from step 3b).** §1 cannot be settled by the context table yet. Its claim is that
+`esp_wifi_set_ap_key_internal`'s callers run only on ppTask. In every configuration so far, the
+chain's functions carry `ext` as well as `task:ppTask`. The `ext` comes from two sources that a
+further entry or escape refinement inside this model cannot remove:
+- ROM-overridden bodies count as entries under ruling (c). Their ROM callers' contexts are unknown
+  unless the ROM callers are analysed, i.e. `--rom-elf`. That is step 2, whose ROM-ppTask
+  leakiness is with another agent.
+- Message contents copied into escaped storage.
+
+§1 therefore stays at cross-check grade: the reviewed slot readers plus §4's census. The residual
+recorded in the §1 re-check stands. Nothing in steps 0-3b contradicts the ppTask-only reading, but
+no table shows it either. In every run `ieee80211_ioctl_process` is ppTask-only from step 1 on, and
+the ppTask chains for the §1 functions are present (CTXWHY `task:ppTask` rows).
+
+- **What still leaked after step 1.** Of 318 FESC atoms, the largest groups by first site are:
   - stores of IPC handlers into the escaped message objects (`field-of-escaped`; 101 first seen at
     `mesh_stop_recv`);
   - `indirect-ext-content` at a few unresolved sites (`clear_mac_queue` 43,
