@@ -43224,17 +43224,13 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_set_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c; 0 remaining exec sections in libespnow.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c; 0 remaining exec sections in libespnow.a.. 2026-12-22 espnow-refresh: 6/8 strong -> 5/8 partial (coordinator-granted exception): 14 cases labelled beyond domain under the 2026-12-22 rulings; held (private); see coordinator",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "6/8",
-      "evidence_strength": "strong",
+      "branch_coverage": "5/8",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "infeasible_sites": [
-        "0xa8",
-        "0xae"
-      ],
       "reach_receipt": "tools/reach-receipts/mt_set_lmk.json",
       "promoted": "2026-12-17 c3-snowball-02-reach: candidate -> whole: trace observation in c3-snowball-02-reach/ble-espnow-local-trace-20261217T190717 (2026-12-17), caller mt_add_peer"
     },
