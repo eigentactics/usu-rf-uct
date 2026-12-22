@@ -69,14 +69,14 @@ pins it.
 `tools/test_wave49_domain.py` now accepts the two new label forms and checks each one against the body's
 screened fields.
 
-## Regrade (maldoror, nice 15, ulimit -v 12 GB)
+## Regrade (build host, nice 15, ulimit -v 12 GB)
 
 - **Scope.** All 102 libsmartconfig ledger entries, graded with `tools/regress.py --case-edges` at
   origin/main `4014be75` (before) and at this branch (after).
 - **Inputs.** The generated tables are as in audit A-1222 (`generated-tables.sha256`). The 10 `sc_cases`
-  pools come from vathek's `c3-coex` tree.
-- **Pool reproducibility.** Six of these pools were regenerated from the manifest on maldoror and are
-  byte-identical to vathek's copies. `sc_recv_completed`'s regeneration fails at main with "base case 15
+  pools come from another host's earlier pool tree.
+- **Pool reproducibility.** Six of these pools were regenerated from the manifest on the build host and are
+  byte-identical to those copies. `sc_recv_completed`'s regeneration fails at main with "base case 15
   fails on retail". That is a reproducibility gap at main, not caused by this change, and is reported
   for follow-up.
 - **Before.** All 102 bodies equal the ledger.
