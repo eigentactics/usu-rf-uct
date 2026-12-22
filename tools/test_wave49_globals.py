@@ -102,7 +102,7 @@ class Wave49Globals(unittest.TestCase):
         why, twin = self.r["fill"]
         self.assertEqual(why, "global g_SC_Select+0 = 0x25242322: no in-domain writer stores it "
                               "(w49_global_writers.json, w49_global_facts.json; audit A-1222)")
-        self.assertEqual(twin, [3, 0])   # nearest, then smallest admitted
+        self.assertEqual(twin, [3, 0])   # nearest, then smallest admitted (the largest is the nearest)
         self.assertIn("g_SC_Select+0 = 0x4:", self.r["four"])
 
     def test_admitted_values_are_not_labelled(self):

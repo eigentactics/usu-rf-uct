@@ -547,12 +547,15 @@ def _w49_stub_domain(name, arena):
             mem[off:off + 4] = min(allowed).to_bytes(4, "little")
         # Global fields, after the fixes above (a field they already set, such as g_change_ap := 0, keeps
         # their value): one twin with each out-of-set field at its nearest admitted value and, when that
-        # differs, one with each at its smallest (a branch the fill value took one way may need either).
+        # differs, one with each at its smallest and one at its largest (a branch the fill value took one way
+        # may need any of them).
         gb = _w49_global_bad(gfields, mem)
-        variants = [[(at, width, _w49_nearest(adm, v)) for g, at, width, v, adm in gb]]
-        low = [(at, width, adm[0] if isinstance(adm, tuple) else min(adm)) for g, at, width, v, adm in gb]
-        if low != variants[0]:
-            variants.append(low)
+        variants = []
+        for pick in (lambda adm, v: _w49_nearest(adm, v), lambda adm, v: adm[0] if isinstance(adm, tuple) else min(adm),
+                     lambda adm, v: adm[1] if isinstance(adm, tuple) else max(adm)):
+            fix = [(at, width, pick(adm, v)) for g, at, width, v, adm in gb]
+            if fix not in variants:
+                variants.append(fix)
         for fix in variants:
             out = bytearray(mem)
             for at, width, val in fix:
