@@ -8,6 +8,22 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-wpafuncs: two opt-in options, cb-tables data
+
+See `stack/README.md`, steps 19-20, and `stack/wpafuncs/README.md`. Without the options the output is unchanged.
+
+- `stack/cb_tables.json`: all 28 `wpa_funcs` slots (21 new ext entries; slot 64 NULL).
+- `--ind-multi-ext` (with `--fnptr` and `--ext-table`): an indirect call or tail call whose target holds only the
+  addresses of two or more undefined symbols, each with an ext-table entry of kind `call` (NULL allowed), applies each
+  entry to the same caller state and joins the states after the calls (registers and frame slots, an absent entry
+  reading X; the stack-escape flag by or). Before, such a target was unresolved (every argument escaped). A function
+  atom among the targets, any other atom, or an untabled or non-`call` external keeps the old rule. The stackuse
+  resolution of the site is TOP (unchanged, conservative). Output: `## MULTIEXT N` and `MULTIEXT site names`.
+  Control `stack/c_mext.S` (7 cases, 3 mutants).
+- `--ptr-ne-refine`: on the not-equal edge of `beq`/`bne p, q` (bne taken, beq not taken), when q holds exactly one
+  atom `('G', sym, k)` with an integer k and sym not a pseudo-global (`@...`), that atom is removed from p if p holds
+  others. Output: `## PTRNE N` and `PTRNE site`. Control `stack/c_pne.S` (3 cases, 2 mutants).
+
 ## claude/pt-maclist (MAC-info list elements): one opt-in option, two diagnostics, cb-tables data
 
 Branched from claude/pt-stack's step-17 tip (dbf2be94). See `stack/README.md`, "Step 18". Without the option the

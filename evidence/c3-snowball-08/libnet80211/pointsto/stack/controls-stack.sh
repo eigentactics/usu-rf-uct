@@ -20,6 +20,7 @@ for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/coa$c.o" c_coa.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ind$c.o" c_ind.S || exit 1; done
 for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/mx$c.o" c_mext.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/pn$c.o" c_pne.S || exit 1; done
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
@@ -228,6 +229,12 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'mext-ret-join' "$(cog --ext-table mext_ctl_d.json --ind-multi-ext "$D/mx5.o")" store-through-untracked
     e=$(cog --ext-table mext_ctl.json --ind-multi-ext "$D/mx6.o"); [[ -z $e ]] && echo "ok   mext-tail: the tail-call form, g_obj does not escape" || echo "FAIL mext-tail: escapes [$e]"
     has  'mext-tail-ret' "$(cog --ext-table mext_ctl_d.json --ind-multi-ext "$D/mx7.o")" return-to-external
+    # --ptr-ne-refine (c_pne.S, pt-wpafuncs): a pointer stepped through a static table until it equals the end address
+    pne() { cog --zero-init --data-zero "$@"; }
+    has  'pne base'      "$(pne "$D/pn1.o")" indirect-unresolved
+    e=$(pne --ptr-ne-refine "$D/pn1.o"); [[ -z $e ]] && echo "ok   pne: the handler load reads the table's handlers, g_obj does not escape" || echo "FAIL pne: escapes [$e]"
+    has  'pne-two-ends'  "$(pne --ptr-ne-refine "$D/pn2.o")" indirect-unresolved
+    e=$(pne --ptr-ne-refine "$D/pn3.o"); [[ -z $e ]] && echo "ok   pne-beq: the not-taken edge of beq" || echo "FAIL pne-beq: escapes [$e]"
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -287,4 +294,6 @@ mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', '
 mutant mext-first-only  ptsto.py    "s.replace('for n_ in sorted(names):', 'for n_ in sorted(names)[:1]:')" || fail=1
 mutant mext-last-state  ptsto.py    "s.replace('R[k_] = frozenset().union(*[o_[0].get(k_, frozenset({X})) for o_ in outs])', 'R[k_] = outs[-1][0].get(k_, frozenset({X}))')" || fail=1
 mutant mext-untabled    ptsto.py    "s.replace(\"n_ in EXT and EXT[n_].get('kind', 'call') == 'call' for n_ in ext\", 'True for n_ in ext')" || fail=1
+mutant pne-wrong-edge   ptsto.py    "s.replace(\"tne_ = int(o[-1], 16) if mn == 'bne' else nxt[a]\", \"tne_ = nxt[a] if mn == 'bne' else int(o[-1], 16)\")" || fail=1
+mutant pne-any-q        ptsto.py    "s.replace('                    if len(qv_) != 1: continue\n', '')" || fail=1
 exit $fail

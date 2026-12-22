@@ -437,6 +437,10 @@ def main():
                     '(the ROM body, read by hand; see CHANGES.md)')
     ap.add_argument('--count-loops', action='store_true', help='pt-ppbases, with --index: a unit-step counting loop that ends at '
                     '`bne r, K` keeps r below K on its back edge (structural check; see CHANGES.md)')
+    ap.add_argument('--ptr-ne-refine', action='store_true', help='pt-wpafuncs: on the not-equal edge of beq/bne p, q where q holds '
+                    'exactly one atom, the address of a global at a known offset (one concrete address), that atom is removed from p '
+                    '(when p holds others): a pointer stepped through a static table until it equals the end address stays inside '
+                    'the table; one PTRNE line per site')
     ap.add_argument('--ind-multi-ext', action='store_true', help='pt-wpafuncs, with --fnptr and --ext-table: an indirect call or '
                     'tail call whose target holds only the addresses of two or more undefined symbols, each with an ext-table '
                     'entry of kind call (and NULL), calls one of them: each entry is applied to the same caller state and the '
@@ -680,6 +684,7 @@ def main():
     GUNKSEEN = set()
     LOADC = {}   # pt-stack byte-copy guard: (function id, sub-word load site) -> pointer atoms the loaded object may hold
     SHIFTPTR, SUBWSITES = {}, set()   # pt-stack --subword-store-scalar: guarded functions; scalarised sites with a pointer value
+    PTRNE = set()   # pt-wpafuncs --ptr-ne-refine: (function, address) of each branch that removed an atom
     MULTIEXT = set()   # pt-wpafuncs --ind-multi-ext: (function, address, names) of each site joined
     CBHOLD, CBBAD = {}, {}   # pt-stack --cb-tables: holder (section, offset) -> (table, permitted writers, pseudo-global); voided holders
     ESCSITES = collections.defaultdict(set); CURLOC = [None]
@@ -2174,6 +2179,22 @@ def main():
                                 CLAMPH[(id(f), H_)] = (r_, K_[1], a)
                                 CLOOPHIT.add((f.name, hex(a), r_, K_[1]))
                             else: CLAMPH.pop((id(f), H_), None)
+            if A.ptr_ne_refine and mn in ('bne', 'beq') and len(o) == 3 and len(succ) == 2 and succ[0] != succ[1]:
+                # pt-wpafuncs --ptr-ne-refine: p != q on the edge where the compared values differ (bne taken, beq not
+                # taken). A ('G', sym, k) atom with an integer k names one address (a global is one object), so a p
+                # that differs from a q holding only that atom does not hold it. Applied to the state the edge carries
+                # (after any --index refinement of the same edge)
+                tne_ = int(o[-1], 16) if mn == 'bne' else nxt[a]
+                for p_, q_ in ((o[0], o[1]), (o[1], o[0])):
+                    if 'zero' in (p_, q_): continue
+                    qv_ = v(q_)
+                    if len(qv_) != 1: continue
+                    y_ = next(iter(qv_))
+                    if not (isinstance(y_, tuple) and y_[0] == 'G' and type(y_[2]) is int and not y_[1].startswith('@')): continue   # '@cb:' tables may be re-allocated
+                    pv_ = edge_ov.get(tne_, {}).get(p_, v(p_))
+                    if y_ in pv_ and len(pv_) > 1:
+                        edge_ov.setdefault(tne_, {})[p_] = frozenset(pv_ - {y_})
+                        PTRNE.add((f.name, a))
             for t in succ:
                 if t is None or t not in f.ins: continue
                 st_ = ns
@@ -2374,6 +2395,9 @@ def main():
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
+    if A.ptr_ne_refine:
+        print('## PTRNE %d sites' % len(PTRNE))
+        for fn_, a_ in sorted(PTRNE): print('PTRNE\t%s+0x%x' % (fn_, a_))
     if A.ind_multi_ext:
         print('## MULTIEXT %d sites' % len(MULTIEXT))
         for fn_, a_, ns_ in sorted(MULTIEXT): print('MULTIEXT\t%s+0x%x\t%s' % (fn_, a_, ','.join(ns_)))

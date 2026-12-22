@@ -1378,3 +1378,133 @@ Two censuses cross-check the table:
 The pass-1 counts are unchanged. Two first escapes caused by unresolved slot calls are gone: slot 108 at
 `scan_add_ssid_do`, and slot 56 at `scan_profile_check`, which had been `s_wifi_nvs`'s first escape. Source
 table, census, controls and measurement: [wpafuncs/README.md](wpafuncs/README.md).
+
+## Step 20 (pt-wpafuncs): several declared externals at one site; pointer-compare loop bounds
+
+This section is written for independent review. After step 19, pass 1 left two unresolved indirect calls in
+libnet80211 proper: `cnx_sta_associated+0xf0` and `wifi_internal_ioctl_process+0x64`. Each now has an opt-in rule.
+Both rules are marked `pt-wpafuncs` in `ptsto.py` and listed in `../CHANGES.md`.
+
+### `--ind-multi-ext`: `cnx_sta_associated+0xf0`
+
+**The site.** `cnx_sta_associated+0xf0` is an indirect tail jump. On one path its target is loaded from
+`wpa2_funcs` slot 4 (`eap_start_eapol_timer`), and on the other from `wps_funcs` slot 12 (`wps_start_pending`).
+Both slots are declared in `cb_tables.json`. `resolve_ind` treated a target holding two different externals as
+unknown, so every argument register escaped (`indirect-unresolved`).
+
+**The rule.** The rule applies when the target holds only addresses of undefined symbols, at least two of them,
+plus NULL if present. Each of those symbols must have an ext-table entry of kind `call`. Then:
+
+1. Each entry is applied (`do_call([], name)`) to a copy of the caller state at the call: registers, frame slots and
+   the stack-escape flag.
+2. The states after the calls are joined: registers and frame slots by union, where a slot absent from one state
+   reads X there (as an absent slot or register reads); the stack-escape flag by or.
+3. Global effects (escapes, writes, smears, PARAM joins) only grow, so they simply accumulate.
+
+**Why this is sound.** At run time exactly one of the named functions is called, and each entry over-approximates
+its own callee. The union of the states after each possible callee therefore covers the state after the call.
+
+**Cases that keep the old rule.**
+
+- a function atom among the targets (an analysed body plus an external);
+- any other atom (X, a constant, an untracked pointer);
+- an undefined symbol without an entry;
+- an entry of kind `copy`, `zero` or `charw`.
+
+**Not changed.** The stackuse resolution recorded for such a site is TOP, which is conservative.
+
+**Controls.** `c_mext.S` is in `controls-stack.sh`, with three mutants:
+
+| case | shape | without | with |
+|---|---|---|---|
+| 1 | ext_a or ext_b, both read a0 = &g_obj | indirect-unresolved | no escape |
+| 2 | as 1, ext_b retains a0 | indirect-unresolved | ext-retain:ext_b |
+| 3 | ext_a or a target loaded from untracked memory | indirect-unresolved | indirect-unresolved |
+| 4 | ext_a or an untabled undefined symbol | indirect-unresolved | indirect-unresolved |
+| 5 | as 1, ext_a returns its argument; the result is stored through an untracked pointer | indirect-unresolved | store-through-untracked |
+| 6 | tail-call form of 1 | indirect-unresolved | no escape |
+| 7 | tail-call form of 5 (the joined return leaves the function) | indirect-unresolved | return-to-external |
+
+Mutants:
+
+- `mext-first-only` applies only the first name, so case 2 fails.
+- `mext-last-state` keeps the last state instead of the join, so cases 5 and 7 fail.
+- `mext-untabled` drops the entry requirement, so case 4 fails.
+
+### `--ptr-ne-refine`: `wifi_internal_ioctl_process+0x64`
+
+**The site.** `wifi_internal_ioctl_process` looks a request type up in `s_ioctl_table`. This is a 24-byte `.data`
+object in `ieee80211_ioctl.o` with three `{type, handler}` pairs: `{1, wifi_ioctl_ht2040_set}`,
+`{2, wifi_ioctl_ht2040_get}` and `{3, NULL}`. It is reached through a section anchor, and the relocations give the
+two handler words.
+
+- The function steps a pointer by 8 from the table's start until the pointer equals the end address, table+24, held
+  in another register. The loop's back edge is `bne p, end`.
+- On a type match with a non-NULL handler, the function tail-calls that handler.
+- Without the end compare, ptsto saw the pointer's offsets 0, 8, 16, 24, 32, … and widened them to an unknown
+  offset after WIDEN (4).
+- The handler load then read every word of the table, including the type constants 1, 2 and 3. So the target was
+  partly unknown, and the call escaped `s_ioctl_table` and both handlers.
+
+**The rule.** On the edge where the two compared values differ (bne taken, beq not taken), suppose q holds exactly
+one atom `('G', sym, k)` with an integer k. Then that atom is removed from p, provided p holds other atoms too.
+Pseudo-globals (`@cb:…`, `@abs`) are excluded. A `--index` refinement of the same edge, if any, is applied first.
+
+**Why this is sound.**
+
+- A `G` atom with a known offset is one concrete address, because a global is one object.
+- On that edge p ≠ q, so p is not that address.
+- `T` atoms (allocation sites), `S` atoms, unknown offsets, element sets and the `@cb` pseudo-globals are not
+  refined. Each of them may stand for several addresses: a `@cb` table may be re-registered as a new allocation.
+- If p holds only that atom, the edge is infeasible, and the state is kept as is (conservative).
+
+**Effect here.** With the rule the pointer stays at offsets {0, 8, 16}. The handler load at +4 reads
+{`wifi_ioctl_ht2040_set`, `wifi_ioctl_ht2040_get`, NULL}, and the call resolves to the two analysed handlers. The
+NULL word needs `--zero-init --data-zero`, which are already in the evidence options.
+
+**Controls.** `c_pne.S` is in `controls-stack.sh`, with two mutants. Case 1 is the shape above. Case 2 has an end
+register holding two atoms, so the rule does not apply and the call stays unresolved. Case 3 uses the beq form.
+
+Mutants:
+
+- `pne-wrong-edge` refines the equal edge, so cases 1 and 3 fail.
+- `pne-any-q` refines with a multi-atom q, so case 2 fails.
+
+### Results (pass 1, C3)
+
+The options are step 19's (the full step-18 set plus the whole `wpa_funcs` table), seeded, second run of each.
+
+| | step 19 | + `--ind-multi-ext` | + both |
+|---|---|---|---|
+| vap+312 / +324, node+0 | 257 / 255, 255 | the same | the same |
+| `g_ic` +16 / +436 / +440 | 18 / 22 / 22 | the same | the same |
+| eb +4 / +64 / +76 | 24 / 23 / 20 | the same | the same |
+| ESC types | 24 | 24 | 24 |
+| functions still dirty | 2655 | 2655 | 2653 |
+| `MULTIEXT` / `PTRNE` sites | - | 1 / - | 1 / 10 |
+| indirect-unresolved sites | 19 | 18 | 17 |
+
+**Unresolved calls in libnet80211 proper.** None are left in pass 1. The 17 that remain are:
+
+- in libmesh (12 sites in 11 functions);
+- in smartconfig: `ht40_scanning_sync_frame`, and `sc_get_ssid_passwd` (2 sites);
+- in libespnow: `mt_set_lmk`;
+- in the ROM `ppProcTxCallback`, which is TxRxCxt, step 18's next root.
+
+**What the two rules removed.**
+
+- `--ind-multi-ext` removes the escapes of `eap_start_eapol_timer` and `wps_start_pending` at
+  `cnx_sta_associated+0xf0`.
+- `--ptr-ne-refine` removes those of `s_ioctl_table` and both ht2040 handlers at
+  `wifi_internal_ioctl_process+0x64` (the handlers' later ROM-side escape at `coex_hw_timer_set` goes too).
+- The 9 other `PTRNE` sites are in FTM, mesh and wdev table walks of the same shape. They are listed in the run
+  output for review.
+
+**First escapes.**
+
+- `g_ic`: none in pass 1.
+- vap and node: `esp_wifi_sta_get_ie+0x70`, unchanged.
+- `s_wifi_nvs`: `esp_wifi_ap_get_prof_pmk_internal+0xc` (return-to-external), unchanged.
+
+So in pass 1 the next roots are the two `return-to-external` sites, `esp_wifi_sta_get_ie+0x70` and
+`esp_wifi_ap_get_prof_pmk_internal+0xc`, and TxRxCxt in the ROM.
