@@ -1363,3 +1363,18 @@ As in `../index/README.md`, plus `--stack-summaries --stack-ires ires.json` (and
 first escapes), run twice: the first run writes the seeds and the second uses them. Run on the largest build host
 under an address-space limit. Pass 1 takes under a minute seeded and about 4 minutes unseeded (CPython). Every
 figure here is from pass 1.
+
+## Step 19 (pt-wpafuncs): the whole `wpa_funcs` table
+
+`cb_tables.json` now declares all 28 slots of `struct wpa_funcs` (`g_ic+436`), with 21 new `ext` entries. Slot 64
+(`wpa_config_bss`) is NULL. All the others are set in the default sdkconfig, some of them under SoftAP, WPA3-SAE
+or OWE-STA options, each of which defaults to y.
+
+Two censuses cross-check the table:
+
+- an anchor-aware flash census, in which 27 of the 28 slots are loaded (not slot 24), only in libnet80211;
+- a ROM census, which finds no reader of the holder or of any slot.
+
+The pass-1 counts are unchanged. Two first escapes caused by unresolved slot calls are gone: slot 108 at
+`scan_add_ssid_do`, and slot 56 at `scan_profile_check`, which had been `s_wifi_nvs`'s first escape. Source
+table, census, controls and measurement: [wpafuncs/README.md](wpafuncs/README.md).
