@@ -23,7 +23,7 @@ by default (bt-slots' own census and its 17 selftest controls are unchanged):
 - a hook on every non-stack load and store records the resolved target, width and stored constants.
 
 Scans: ROM rev0, rev3 and rev101 (esp-rom-elfs 20260528; rev3 `19ac22e0…`) and `libbtdm_app.a`
-(`2c503e2f…`), on maldoror, about 1 minute each.
+(`2c503e2f…`), on a build host, about 1 minute each.
 
 ### (ii) Caller arguments → `oracle/rv32/btdm_caller_args.json`
 
@@ -131,9 +131,9 @@ screened privately, with the full tables, through `BTDM_SCREEN2_DIR`.
 | Added caller: an injected ROM `jal r_assert_warn` with a0 = 77 | census | a new site with a0 = [77] |
 | Synthetic | `tools/test_bt_screen2.py` (tier 1) | 9 tests: matching, planted argument, "addr" admission, twin choice, constant writer set, mutated writer, escape, planted global value, tag classes |
 
-## Regrade (all 1,515 libbtdm_app bodies, maldoror; `screen-2.json`)
+## Regrade (all 1,515 libbtdm_app bodies, on a build host; `screen-2.json`)
 
-- **Before.** bt-audit-3 regraded at 8da11a80 on the same host: 1,494 passed, 21 failed.
+- **Before.** bt-audit-3 regraded at 8da11a80 on the same build host: 1,494 passed, 21 failed.
 - **After.** 1,480 passed, 35 failed.
 
 Of the 1,341 non-held bodies:
