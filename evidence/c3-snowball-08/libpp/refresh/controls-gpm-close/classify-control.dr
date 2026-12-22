@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Synthetic objdump -dr listing (review 81 controls): flash tail calls through OS-adapter timer slots.
+
+ctl.o:     file format elf32-littleriscv
+
+Disassembly of section .text.ctl_jr_a0_disarm:
+
+00000000 <ctl_jr_a0_disarm>:
+   0:	000007b7          	lui	a5,0x0
+			0: R_RISCV_HI20	g_osi_funcs_p
+   4:	0007a783          	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	g_osi_funcs_p
+   8:	0e47a783          	lw	a5,228(a5)
+   c:	8782                	jr	a5
+
+Disassembly of section .text.ctl_jr_a2_setfn:
+
+00000000 <ctl_jr_a2_setfn>:
+   0:	000007b7          	lui	a5,0x0
+			0: R_RISCV_HI20	g_osi_funcs_p
+   4:	0007a783          	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	g_osi_funcs_p
+   8:	0ec7a783          	lw	a5,236(a5)
+   c:	8782                	jr	a5
+
+Disassembly of section .text.ctl_call_a5_status:
+
+00000000 <ctl_call_a5_status>:
+   0:	000007b7          	lui	a5,0x0
+			0: R_RISCV_HI20	g_osi_funcs_p
+   4:	0007a703          	lw	a4,0(a5)
+			4: R_RISCV_LO12_I	g_osi_funcs_p
+   8:	19072703          	lw	a4,400(a4)
+   c:	9702                	jalr	a4

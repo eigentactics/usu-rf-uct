@@ -168,6 +168,24 @@ their `strength_hold` until the re-review. Still to do, in order:
 3. the ROM rows: liveness of the 9 ROM `pm_*` copies, then the same slot classes;
 4. the two short censuses for the candidate rows.
 
+## gpm-close (2026-12-22): the open rows closed, for re-review
+
+[ADDENDUM-gpm-escapes.md](ADDENDUM-gpm-escapes.md) closes the 48 open rows and the 7 candidates
+above, plus 15 ROM tail-call rows the census tool did not report. Every row of the resolved and seeded
+census ([census-gpm-close.txt](census-gpm-close.txt), [escapes-gpm-close.tsv](escapes-gpm-close.tsv))
+is settled, and the writers of +11 and +15 are unchanged. The two holds stay until an independent
+re-review accepts the addendum.
+
+New tools:
+- [gpm_close_flow.py](gpm_close_flow.py): globflow.py with `--resolve` and `--seed` (ROM tail calls are
+  reported by globflow.py itself since the romjr fix, `../../libnet80211/globals/ROMJR.md`);
+- [romlive.py](romlive.py): ROM body entry census;
+- [table_uses.py](table_uses.py): uses of a table pointer loaded from a global.
+
+Their controls are in [controls-gpm-close.txt](controls-gpm-close.txt). The classifier now carries
+the timer source summary (`ETS_TIMER`), the default `ptr_beacon_offset_funcs` contents and the ROM
+classes.
+
 ## Notes for the coordinator
 - **globflow order dependence: found and fixed** (2026-12-22). See
   `../../libnet80211/globals/rerun-20261222/README.md` for the cause, the fixes and the rows the
