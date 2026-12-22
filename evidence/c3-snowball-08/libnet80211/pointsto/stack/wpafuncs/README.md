@@ -252,7 +252,7 @@ libnet80211. DPP and EAP use no table that libnet80211 holds; EAP's is wpa2_func
 | CBTABLE wpa_funcs | applied | applied |
 | `RCHEAP` sites | 64 | 64 |
 | functions still dirty | 2656 | 2655 |
-| `indirect-unresolved` escape sites | 21 | 19 |
+| `indirect-unresolved` escape sites | 20 | 18 |
 
 **First escapes.**
 

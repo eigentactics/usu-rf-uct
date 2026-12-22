@@ -1519,7 +1519,9 @@ Mutants:
 
 ### Results (pass 1, C3)
 
-The options are step 19's (the full step-18 set plus the whole `wpa_funcs` table), seeded, second run of each.
+These figures are measured on the merged tree: this branch plus pt-maclist f2103da5, which carries review 88 and
+origin/main. The options are step 19's (the full step-18 set plus the whole `wpa_funcs` table), seeded, second run
+of each.
 
 | | step 19 | + `--ind-multi-ext` | + both |
 |---|---|---|---|
@@ -1527,14 +1529,18 @@ The options are step 19's (the full step-18 set plus the whole `wpa_funcs` table
 | `g_ic` +16 / +436 / +440 | 18 / 22 / 22 | the same | the same |
 | eb +4 / +64 / +76 | 24 / 23 / 20 | the same | the same |
 | ESC types | 24 | 24 | 24 |
+| `RCHEAP` sites | 48 | 48 | 48 |
 | functions still dirty | 2655 | 2655 | 2653 |
 | `MULTIEXT` / `PTRNE` sites | - | 1 / - | 1 / 10 |
-| indirect-unresolved sites | 19 | 18 | 17 |
+| indirect-unresolved sites | 18 | 17 | 16 |
 
-**Unresolved calls in libnet80211 proper.** None are left in pass 1. The 17 that remain are:
+The `RCHEAP` count is 48 on the merged tree, against 64 before the merge (review 88's size check). The step-19
+figures in `wpafuncs/README.md` were taken before the merge.
 
-- in libmesh (12 sites in 11 functions);
-- in smartconfig: `ht40_scanning_sync_frame`, and `sc_get_ssid_passwd` (2 sites);
+**Unresolved calls in libnet80211 proper.** None are left in pass 1. The 16 that remain are:
+
+- in libmesh (11 sites in 10 functions);
+- in libsmartconfig: `ht40_scanning_sync_frame`, and `sc_get_ssid_passwd` (2 sites);
 - in libespnow: `mt_set_lmk`;
 - in the ROM `ppProcTxCallback`, which is TxRxCxt, step 18's next root.
 
@@ -1550,8 +1556,11 @@ The options are step 19's (the full step-18 set plus the whole `wpa_funcs` table
 **First escapes.**
 
 - `g_ic`: none in pass 1.
-- vap and node: `esp_wifi_sta_get_ie+0x70`, unchanged.
-- `s_wifi_nvs`: `esp_wifi_ap_get_prof_pmk_internal+0xc` (return-to-external), unchanged.
+- vap and node: `esp_wifi_sta_get_ie+0x70` (node with reason `ret-read-content` on the merged tree).
+- `s_wifi_nvs`: `esp_wifi_ap_get_prof_pmk_internal+0xc` (return-to-external).
 
-So in pass 1 the next roots are the two `return-to-external` sites, `esp_wifi_sta_get_ie+0x70` and
-`esp_wifi_ap_get_prof_pmk_internal+0xc`, and TxRxCxt in the ROM.
+So in pass 1 the next roots are three:
+
+- the returns to outside code at `esp_wifi_sta_get_ie+0x70` (vap and node);
+- the return at `esp_wifi_ap_get_prof_pmk_internal+0xc` (`s_wifi_nvs`);
+- TxRxCxt in the ROM.
