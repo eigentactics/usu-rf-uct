@@ -600,3 +600,52 @@ copying memory contents into untracked memory. Two possible fixes:
 - drop the BL tag on arithmetic other than masking;
 - track the off-channel context.
 
+### Follow-up 6: arithmetic clears the byte-copy tag (`--bl-arith-clears`, offchan_txop_start+0x370)
+
+Review status: not reviewed yet.
+
+**The site.** `offchan_txop_start+0x368..0x370` loads a halfword from the off-channel context (`lhu`, +206), adds
+1, and stores it back (`sh`): a sequence-counter increment. The context pointer is untracked at that point.
+
+The byte-copy guard (pt-stack step 7; ruling 2026-12-22, "byte-copy loops are block copies") tags every sub-word load
+with `('BL', load site)`. It then treats a sub-word store of a tagged value as a block copy of whatever the loaded
+memory may hold. `addi` (`shift`) kept the tag, so the increment counted as copying memory contents into untracked
+memory (`bytecopy-to-untracked`). Because the load base's abstraction includes escaped objects, this made vap and
+node escape.
+
+**The rule.** `--bl-arith-clears`: an `addi` with a non-zero constant drops the BL tag from its result.
+
+- The sum of a loaded byte or halfword and a non-zero constant is not a copy of the memory's bytes. A store of it
+  writes a computed scalar, which `--subword-store-scalar` already treats as X.
+- An `addi` of 0 is printed as `mv` and is handled by the `mv` transfer, which keeps the tag.
+- A value whose only atom was the tag becomes X. An operand not reached yet (bottom) stays bottom.
+- The other arithmetic transfers (`add`, `sub`, `or`, ...) already drop the tag. Only `andi` and `zext` keep it,
+  because a masked byte is still that byte.
+
+**Soundness.** The guard exists so that byte-wise copies of pointers (copy loops, `lbu`/`sb` pairs) are not missed.
+A byte plus a non-zero constant cannot be one byte of such a copy: the stored byte differs from the source byte. A
+pointer could only be reassembled from such bytes by deliberate byte-wise pointer arithmetic, and the guard's
+reassembly rule (shifted parts recombined with `slli`/`or`) still applies to any value that reaches it.
+
+**Controls** (`c_blarith.S`):
+
+- CASE 1, `lhu`, `addi 1`, `sh` into an untracked destination: no escape with the option, and the node escapes
+  without it.
+- These still escape:
+  - CASE 2: a plain `lhu`/`sh` copy;
+  - CASE 3: `addi 0`, i.e. `mv`;
+  - CASE 4: an `addi` into another register while the original loaded byte is stored.
+
+Mutants: `blarith-off`, and `blarith-source-cleared` (the tag dropped from the source register instead of the
+result). `controls-retm.sh` totals: 114 checks and 45 mutants, all caught.
+
+**C3 pass 1** (Follow-up 5 configuration, with pt-maclist's wpa_funcs slots 0 and 12 in a local table copy):
+
+| Options | vap+312 / vap+324 / node+0 | g_ic+16 / +436 | eb +4/+64/+76 | vap / node |
+|---|---|---|---|---|
+| Follow-up 5 | 202 / 200 / 204 | 18 / 22 | 24/23/20 | first escape `offchan_txop_start+0x370` |
+| `+ --bl-arith-clears` | **7 / 5 / 9** | 18 / 22 | 24/23/20 | **neither escapes in pass 1** |
+
+`g_ic` does not escape in pass 1 either. Pass 1 is a lower bound. A two-pass run was started; see the handover
+report for its state.
+

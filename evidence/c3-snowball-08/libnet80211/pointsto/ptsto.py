@@ -483,6 +483,8 @@ def main():
     ap.add_argument('--event-types', default=None, help='pt-getie, with --stack-summaries: event-types/1 JSON: the event-post '
                     'wrapper and the event ids whose declared payload type has no pointer member: a frame payload it reads '
                     'for such an id (constant id, size within the type) does not escape its contents')
+    ap.add_argument('--bl-arith-clears', action='store_true', help='pt-getie: an addi of a non-zero constant drops the '
+                    'byte-copy tag of a loaded sub-word value (the sum is not a copy of memory bytes)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -2201,7 +2203,15 @@ def main():
                 elif mn == 'mv':
                     setr(o[0], v(o[1])); succ = [nxt[a]]
                 elif mn == 'addi':
-                    setr(o[0], shift(v(o[1]), int(o[2]))); succ = [nxt[a]]
+                    r_ = shift(v(o[1]), int(o[2]))
+                    if A.bl_arith_clears and int(o[2]) != 0:
+                        # pt-getie --bl-arith-clears: a loaded byte or halfword plus a non-zero constant is no longer the
+                        # memory's bytes: the byte-copy tag (BL) is dropped, so a later sub-word store of it is a scalar
+                        # store, not a block copy (an addi of 0 is a move and keeps the tag)
+                        # (bottom stays bottom: an operand not reached yet gives no value, as for the other transfers)
+                        nr_ = frozenset(x for x in r_ if not (isinstance(x, tuple) and x[0] == 'BL'))
+                        r_ = nr_ if (nr_ or not r_) else frozenset({X})
+                    setr(o[0], r_); succ = [nxt[a]]
                 elif A.index and mn == 'add' and len(EDG.get(a, ())) > 1 and (ixv := idx_split(o)) is not None:
                     setr(o[0], ixv); succ = [nxt[a]]   # pt-index: an add at a join point, once per incoming edge
                 elif A.index and mn == 'zext.b' and len(o) == 2 and (ixv := idx_op('andi', [o[0], o[1], '255'], v)) is not None:
