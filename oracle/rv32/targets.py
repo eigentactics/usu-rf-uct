@@ -305,8 +305,7 @@ SC_CHAINS = "sc_chains"  # stored libsmartconfig chain cases (sc_pipeline.py con
 # Diagnostic only: verify.py --case-edges reports it so sc_pipeline.prune finds the stored cases and
 # their twins exactly; case_digest leaves it out, so no domain_overrides.json key depends on it.
 SC_CHAIN_TAG = "sc_chain_index"
-# Bodies whose stored fault-outcome captures (fault_at) come from the init callee's allocation failing in
-# the chain (verify.FAULT_TARGETS comments: KISS_Init_Glob_Trans, KISS_Init_Glob_Diret).
+# Bodies whose stored fault_at cases use the fixture allocation-failure mask (wave49_callbacks.INIT_MODELS).
 _SC_CHAIN_INIT_FAILED = frozenset({"KISS_Find_channel_end", "KISS_Find_channel_direct"})
 
 
@@ -339,9 +338,7 @@ def sc_chain_cases(name, base, arena, only=None):
             o = w49.RET_MAP[callee] - arena
             mem[o:o + 4] = (int(value, 16) & 0xffffffff).to_bytes(4, "little")
         if "fault_at" in c and name in _SC_CHAIN_INIT_FAILED:
-            # The stored chain's own allocation failed in this step (its approved FAULT_TARGETS
-            # capture); the init stub now models the allocation (wave49_callbacks.INIT_MODELS), so the
-            # case fails it as the chain did: the model's is the run's first allocation.
+            # Stored case uses the fixture allocation-failure mask (first allocation of the run).
             o = w49.ALLOC_FAIL_OFF
             mem[o:o + 8] = w49.ALLOC_FAIL_MAGIC + (0b1).to_bytes(4, "little")
         for off, data in c.get("stack_args", {}).values():

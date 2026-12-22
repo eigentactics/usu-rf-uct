@@ -137,8 +137,8 @@ NULL. In the pipeline, where every archive body is real, the global had been all
 
    - The KISS models are the coordinator's follow-up: the same gap.
    - Allocation-failure path not modelled. The already-approved KISS_Find_channel_end and _direct
-     stored captures keep their recorded outcome, because `targets.sc_chain_cases` fails the model's
-     allocation for them, as their chains did.
+     stored cases use the fixture allocation-failure mask (`targets.sc_chain_cases`); their grades
+     are unchanged.
    - `tools/test_wave49_touch_glob.py` (tier 2) links each pinned body on its own and runs it in
      Unicorn. It checks the model's allocation size, global, block bytes and allocation count against
      it. A control model with a wrong initial byte is caught; so were deliberate mutations
