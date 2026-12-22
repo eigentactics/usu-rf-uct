@@ -360,8 +360,17 @@ with another target per path: an OS-adapter slot at `esf_buf_alloc_dynamic`, and
 binding and keeps its row, because the run binds names with `rom.ld` + `rom.eco3.ld`, as espnow-res did. A
 rev101 run that also binds eco7 is owed.
 
-**(b) queue tails: open.** The follow-cells mode (`out-*-cells` in the results file) is the mechanical check.
-It is described there; see "Remaining" for its status.
+**(b) queue tails: open.** The rows are now exact or bounded: the four queue heads store P+820/828/836/844 at
++824/832/840/848, and the TX-queue array tails are P+32+48k at P+36+48k with k in 0..15, i.e. offsets up to +756.
+A load from a tail value reaches +888 only at offset 68 (heads) or at an offset of at least 132 (array), so what is
+left is "every user of a loaded tail uses it only at small offsets". The follow-cells mode with every option on is
+the mechanical check, and **it did not reach a fixpoint**:
+- rev3: more than 60 cell rounds with 71 cells, and some cell changed every round. A trial with cell
+  widening from round 5 on (bounds dropped, congruences kept) did not settle either; it was not committed.
+- rev101: round 1 did not settle within about 120,000 function analyses.
+
+Finding the oscillating cell is the next step. The `cell-store` rows in the results file are the input. Until
+then (b) is debt.
 
 **(c) stale a1: open, smaller.** Rows whose only tracked value is a1 = P+0+48k, now bounded to [0..720] (the
 16 TX queues, so P+720 at most):
@@ -389,7 +398,7 @@ and the PHY/BT tables are not done.
     that survives liveness under it marks its slot bad.
 - **Premises cited:** A-ROMBSS (accepted 12-21) and [P-abort-PMP] (review 70).
 - **Still open for 0x24:**
-  - (b): the queue-tail users, through the follow-cells run;
+  - (b): the queue-tail users (the follow-cells run does not converge yet);
   - (c): the stale a1, which needs the other tables resolved;
   - the `ppProcTxCallback` stale a4: the registered-callback census;
   - the flash `ppCalTxAMPDULength` frame rows;
