@@ -1189,7 +1189,7 @@ changes below, which come from its diff, `~/scratch/review-88/r88-fix.diff`):
   - without an ext table, only `memcpy` and `memmove` take `a2`;
   - with no length register, the copy has no length and keeps the old whole-object rule;
   - a `--copy-bounds` entry applies only where there is a length register.
-- **The object-size check.** `TSIZE[t]` holds the constant sizes of every allocation site born as type `t`.
+- **The object-size check.** `HSIZE[t]` (named apart from pt-getie's `--const-add` table `TSIZE`) holds the constant sizes of every allocation site born as type `t`.
   - It is monotone: any birth whose size is not a constant makes it unknown for good, with a `bump` on every change.
   - The rule applies only where the size is known and `0 <= o` and `o + n <= min(size)`; otherwise the old rule
     applies.

@@ -27,7 +27,7 @@ output is unchanged (the diagnostics only print under `PTSTO_DEBUG`).
     length argument, such as `strcpy`, has no length and keeps the old rule, and `--copy-bounds` needs a length
     register. This is a soundness fix; the C3 pass-1 output is byte-identical before and after it.
   - `--range-copies-heap` also requires `0 <= o` and `o + n <=` the type's smallest constant allocation size
-    (`TSIZE`, monotone).
+    (`HSIZE`, monotone).
   - `RCHEAP` lines now read `site len N off O size S`.
   - Controls: `stack/c_r88.S` and `stack/c_r88g.S`. Mutants: `hcopy-no-lowpad`, `hcopy-any-len`, `hcopy-no-size`.
 - `stack/cb_tables.json`: `wpa_funcs` slots 12 (`wpa_sta_connected_cb`) and 0 (`wpa_attach`), pt-getie's entries, committed here.

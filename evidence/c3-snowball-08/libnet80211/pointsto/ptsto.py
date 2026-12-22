@@ -537,8 +537,8 @@ def main():
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     COPYB, COPYB_USED = None, set()
-    RCHEAP = {}; TSIZE = {}   # pt-maclist --range-copies-heap: (fn, addr) -> (length, offset, object size) of each heap copy written by
-    # range; TSIZE: type -> the constant sizes of its allocation sites (None once a birth has no constant size; review 88)
+    RCHEAP = {}; HSIZE = {}   # pt-maclist --range-copies-heap: (fn, addr) -> (length, offset, object size) of each heap copy written by
+    # range; HSIZE: type -> the constant sizes of its allocation sites (None once a birth has no constant size; review 88)
     INDAR, INDAR_USED = {}, set()
     if A.ind_arity:
         iaj_ = json.load(open(A.ind_arity)); assert iaj_.get('schema') == 'ind-arity/1', 'ind-arity schema'
@@ -1847,13 +1847,13 @@ def main():
                         for x in dst:
                             if isinstance(x, tuple) and x[0] == 'T' and A.range_copies_heap and rc_len_ is not None and isinstance(x[2], int) \
                                     and x[1] == base_of(x[1]) and x[1] not in LAYOUT and x[1] not in STRIDE and x[1] not in SUBRANGE \
-                                    and TSIZE.get(x[1]) and 0 <= x[2] and x[2] + rc_len_ <= min(TSIZE[x[1]]):
+                                    and HSIZE.get(x[1]) and 0 <= x[2] and x[2] + rc_len_ <= min(HSIZE[x[1]]):
                                 # pt-maclist --range-copies-heap: as --range-copies for globals, a copy of a known (or bounded) length
                                 # into a heap type at a known offset writes only the words that overlap [o, o + n): no smear. Before,
                                 # it smeared the whole type, so the 6-byte MAC copy into a MAC-list element (+4) reached its link
                                 # word (+0), and the list code's loads and stores through that word then reached every pointer the
                                 # source buffer may hold
-                                dep(('FM', x[1])); RCHEAP[(f.name, a)] = (rc_len_, x[2], min(TSIZE[x[1]]))
+                                dep(('FM', x[1])); RCHEAP[(f.name, a)] = (rc_len_, x[2], min(HSIZE[x[1]]))
                                 for k in range(x[2] - 3, x[2] + rc_len_): setFM(x[1], k, frozenset(content))
                             elif isinstance(x, tuple) and x[0] == 'T':
                                 tt = subof(x[1], x[2]) if (x[1] in LAYOUT and x[2] is not None) else x[1]
@@ -2016,8 +2016,8 @@ def main():
                     # an allocation returns the new object or NULL (NUL: removed on the non-NULL edge of beqz/bnez)
                     for t in born:   # review 88: a type's allocation sizes (None: some birth has no constant size)
                         sz_ = frozenset(sizes) if (len(sizes) == len(v('a0')) and sizes) else None
-                        nsz_ = None if (t in TSIZE and TSIZE[t] is None) or sz_ is None else (TSIZE.get(t, frozenset()) | sz_)
-                        if t not in TSIZE or nsz_ != TSIZE[t]: TSIZE[t] = nsz_; bump(('FM', t))
+                        nsz_ = None if (t in HSIZE and HSIZE[t] is None) or sz_ is None else (HSIZE.get(t, frozenset()) | sz_)
+                        if t not in HSIZE or nsz_ != HSIZE[t]: HSIZE[t] = nsz_; bump(('FM', t))
                     R['a0'] = frozenset({('T', t, 0) for t in born} | ({NUL} if born else {X}) | realloc_old); R['a1'] = frozenset({X})
                     if chan is not None and chan[1] is not None: R['a0'] = chan[1]
                     succ = [nxt[a]]

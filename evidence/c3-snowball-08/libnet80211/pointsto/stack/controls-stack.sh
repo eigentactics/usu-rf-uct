@@ -281,7 +281,7 @@ mutant hcopy-first-word  ptsto.py    "s.replace('for k in range(x[2] - 3, x[2] +
 mutant hcopy-unbounded  ptsto.py    "s.replace('A.range_copies_heap and rc_len_ is not None and isinstance(x[2], int)', 'A.range_copies_heap and (rc_len_ := 4 if rc_len_ is None else rc_len_) is not None and isinstance(x[2], int)')" || fail=1
 mutant hcopy-no-lowpad   ptsto.py    "s.replace('for k in range(x[2] - 3, x[2] + rc_len_): setFM(x[1], k, frozenset(content))', 'for k in range(x[2], x[2] + rc_len_): setFM(x[1], k, frozenset(content))')" || fail=1
 mutant hcopy-any-len     ptsto.py    "s.replace(\"if rc_lreg_ != 'a2': n_ = None; rc_a2_ = frozenset()\", 'pass')" || fail=1
-mutant hcopy-no-size     ptsto.py    "s.replace('and TSIZE.get(x[1]) and 0 <= x[2] and x[2] + rc_len_ <= min(TSIZE[x[1]]):', ':')" || fail=1
+mutant hcopy-no-size     ptsto.py    "s.replace('and HSIZE.get(x[1]) and 0 <= x[2] and x[2] + rc_len_ <= min(HSIZE[x[1]]):', ':')" || fail=1
 mutant ext-retain-no-frame ptsto.py "s.replace(\"if hasS: escst = True; esc_add(stackvals, 'stack-escape')\", 'pass')" || fail=1
 mutant evt-no-range     ptsto.py    "s.replace('for k_ in [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + ev_n]:', 'for k_ in []:')" || fail=1
 mutant evt-vreads-dropped ptsto.py  "s.replace('for (o_, j_) in u.vreads:', 'for (o_, j_) in ():')" || fail=1
