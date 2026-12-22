@@ -3277,7 +3277,7 @@
    "key": "esf_buf_alloc",
    "member": "esf_buf.o",
    "coverage": "whole",
-   "caller": "ppPrepareBarFrame"
+   "caller": "(held body)"
   },
   {
    "key": "esf_buf_recycle",
@@ -4003,7 +4003,7 @@
    "key": "rcGetSched",
    "member": "trc.o",
    "coverage": "whole",
-   "caller": "ppPrepareBarFrame"
+   "caller": "(held body)"
   },
   {
    "key": "rcReachRetryLimit",
@@ -4420,12 +4420,6 @@
    "caller": "pp_stop_sw_txq"
   },
   {
-   "key": "ppFillAMPDUBar",
-   "member": "pp.o",
-   "coverage": "whole",
-   "caller": "lmacEndRetryAMPDUFail"
-  },
-  {
    "key": "ppGetTaskHdl",
    "member": "pp.o",
    "coverage": "whole",
@@ -4456,12 +4450,6 @@
    "caller": "ppCalTxAMPDULength"
   },
   {
-   "key": "ppPrepareBarFrame",
-   "member": "pp.o",
-   "coverage": "whole",
-   "caller": "pp_attach"
-  },
-  {
    "key": "ppProcTxDone",
    "member": "pp.o",
    "coverage": "whole",
@@ -4484,12 +4472,6 @@
    "member": "pp.o",
    "coverage": "whole",
    "caller": "0x4004097e"
-  },
-  {
-   "key": "ppReSendBar",
-   "member": "pp.o",
-   "coverage": "whole",
-   "caller": "lmacEndRetryAMPDUFail"
   },
   {
    "key": "ppRegisterRxCallback",
@@ -5073,6 +5055,6 @@
   "candidate": 5431,
   "unverified": 2
  },
- "held_entries_scrubbed": 13,
+ "held_entries_scrubbed": 18,
  "held_note": "held bodies are recorded as counts only (coordinator 2026-12-21 claims-audit rule)"
 }
