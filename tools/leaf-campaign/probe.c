@@ -3643,9 +3643,11 @@ static bool scen_qs2_wait(volatile unsigned *counter, unsigned from, unsigned te
     return *counter != from;
 }
 
+static wifi_auth_mode_t scen_qs2_threshold = WIFI_AUTH_OPEN;
 static void scen_qs2_join(const char *ssid, size_t len, const uint8_t bssid[6], bool owe, const char *what)
 {
     wifi_config_t cfg = {0};
+    cfg.sta.threshold.authmode = scen_qs2_threshold;
     memcpy(cfg.sta.ssid, ssid, len);
     cfg.sta.channel = 1;
     cfg.sta.owe_enabled = owe;
@@ -3711,6 +3713,9 @@ static esp_err_t owe_bssid_qs2(void)
     /* Diagnosis controls: the open BSS with OWE off and no bssid_set; the OWE BSS by SSID only. */
     scen_qs2_join(open_ssid, sizeof open_ssid - 1, NULL, false, "join control open no-owe no-bssid");
     scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, NULL, true, "join control owe ssid-only");
+    scen_qs2_threshold = WIFI_AUTH_OWE;
+    scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, NULL, true, "join control owe ssid-only threshold owe");
+    scen_qs2_threshold = WIFI_AUTH_OPEN;
 
     /* 1 and 2: joins with bssid_set to the open, then the OWE BSS. */
     scen_qs2_join(open_ssid, sizeof open_ssid - 1, open_bssid, true, "join open bssid_set");
