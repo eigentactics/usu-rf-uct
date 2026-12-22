@@ -1524,3 +1524,38 @@ boards, and both boards were restored and read back. Evidence: `apiqs1-20261222T
 reauthentication ("WPA3 SAE … start reauthentication" in the board log), and no SA Query lines were logged.
 `wifi_send_mgmt_frame` ran (first recorded caller `ieee80211_ioctl_process`), but the PMF-node arm at +0x1c8
 was not shown.
+
+## Board rounds apiqs4a, apiqs4a2 and apiqs4b (QUEUE-2 S4): 2 bodies whole (2026-12-22)
+
+These are S4 of `QUEUE-2.md`: probe scenarios `qs4a`/`qs4b` with wifi-peer `C3_PEER_MESH_BI1000` and the
+`c3m duty30` / `c3m deauth` commands. Our hostapd AP (wpa2-plain, channel 1, the bench card at its floor)
+is the mesh router. TX was 10 dBm, read back on both boards. Both boards were restored and read back after
+every round.
+
+- **apiqs4a** (`apiqs4a-20261222T025106/`) ran A1–A3. The peer is the fixed root, connected to the router,
+  and beacons at 1000 TU. The board is its child.
+  - A2: the root's `esp_mesh_ps_duty_signaling(1)` returned 0 for 30 of 30 calls (mesh PS off).
+  - A3: the cue went out as a blocking send, the root deauthenticated the child each time, and the
+    child's 30 non-blocking sends that followed were all refused.
+- **apiqs4a2** (`apiqs4a2-20261222T032411/`) repeated A1–A3 with A3 reworked: 15 non-blocking sends, a
+  non-blocking cue, then 15 more. Every non-blocking `esp_mesh_send` to the root (default TOS) returned
+  `ESP_ERR_MESH_ARGUMENT` (0x4008), so the cue never reached the root and no deauthentication happened.
+  A blocking P2P-TOS send is the only form the root received. That is the blocking form that stalled
+  scenario g's first run when the parent dropped, so A3 was not iterated further.
+- **apiqs4b** (`apiqs4b-20261222T031302/`, attempt) ran B.
+  - The peer is self-organised and root first. 45 s later the board starts as a designated root on the
+    same mesh ID and router.
+  - Over 90 s both stayed root (total nodes 1 each), and neither posted `MESH_EVENT_ROOT_ASKED_YIELD` or
+    `MESH_EVENT_ROOT_FIXED`.
+  - No candidate was entered.
+
+**Promoted candidate → whole (2):**
+- `ieee80211_public_action_recv_mesh_awake` (apiqs4a, caller `ieee80211_recv_action`; A2);
+- `esp_wifi_get_beacon_interval` (apiqs4a2, caller `esp_mesh_map_change_beacon_interval`; A1). apiqs4a ran
+  the same A1 without entering it.
+
+**Not entered:**
+- `get_wifi_internal_state` (A3; see above);
+- `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress` (B).
+
+The mirror step was not run.

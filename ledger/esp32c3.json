@@ -4738,15 +4738,14 @@
       "section": ".text.ieee80211_public_action_recv_mesh_awake",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_public_action_recv_mesh_awake.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "int ieee80211_public_action_recv_mesh_awake(void *, void *, uint8_t *, uint8_t *)",
       "evidence": "evidence/gemini-trial-01/ieee80211_public_action_recv_mesh_awake.json",
       "strict_logs": true,
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
-      "candidate_class": "unlinked-not-in-image",
-      "candidate_reason": "ESP-MESH / ESP vendor IEs (libmesh app); retail callers: none listed; the cumulative diagnostic image links none of them",
-      "candidate_evidence": "evidence/candidates-04/classification.json"
+      "reach_receipt": "tools/reach-receipts/ieee80211_public_action_recv_mesh_awake.json",
+      "promoted": "2026-12-22 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiqs4a-20261222T025106 (2026-12-22), caller ieee80211_recv_action"
     },
     "ieee80211_mesh_quick_init": {
       "member": "ieee80211_mesh_quick.o",
@@ -13507,17 +13506,16 @@
       "member": "ieee80211_api.o",
       "section": ".text.esp_wifi_get_beacon_interval",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
       "evidence": "evidence/gemini-trial-01-wave29-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "4/4",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_get_beacon_interval.c",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_wifi_get_beacon_interval.json",
+      "promoted": "2026-12-22 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiqs4a2-20261222T032411 (2026-12-22), caller esp_mesh_map_change_beacon_interval"
     },
     "esp_mesh_sta_disassoc": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
