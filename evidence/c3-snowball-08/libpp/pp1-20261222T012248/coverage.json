@@ -1744,12 +1744,6 @@
    "caller": "wifi_create_sta"
   },
   {
-   "key": "ampdu_rx_start.constprop.0",
-   "member": "ieee80211_ht.o",
-   "coverage": "whole",
-   "caller": "(held body)"
-  },
-  {
    "key": "ieee80211_ampdu_request",
    "member": "ieee80211_ht.o",
    "coverage": "whole",
@@ -5055,6 +5049,6 @@
   "candidate": 5431,
   "unverified": 2
  },
- "held_entries_scrubbed": 18,
+ "held_entries_scrubbed": 19,
  "held_note": "held bodies are recorded as counts only (coordinator 2026-12-21 claims-audit rule)"
 }
