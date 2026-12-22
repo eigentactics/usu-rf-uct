@@ -57,7 +57,9 @@ Archive: the pinned C3 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `wl_cn
 397ec7fd (`../globals/rerun-20261222/README.md` there), libnet80211.a + `esp32c3.rom.ld` names, targets
 `g_ic:16-19` and `g_ic:116-119`; [census-gic16.txt](census-gic16.txt) is the union of 12 orders (4 hash
 seeds, 8 seeded worklist orders), in which the writer rows and the escape sites are identical in every
-order (42 writer sites, 178 escape sites, no step limit hit). Both targets have the same writer rows and
+order (42 writer sites, 178 escape sites, no step limit hit). The union is complete for sites; its escape
+offsets are the union over the 12 runs and cover other orders only by subsumption, which is enough here
+because every escape row is classed whatever its offset. Both targets have the same writer rows and
 the same 38 escape groups (110 sites). Compared with the 2026-12-21 single-order run it has 6 more
 escape sites (classed in [ESCAPES-rom.md](ESCAPES-rom.md), "Rows the single-order census missed") and
 one fewer INDEXED row (`esp_wifi_set_ap_key_internal` 0x66, now bounded; its row below stays as
