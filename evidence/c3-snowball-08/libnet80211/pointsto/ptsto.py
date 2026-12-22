@@ -851,12 +851,16 @@ def main():
                 elif mn == 'jr':
                     # indirect jump: a jump table of this function (R_RISCV_32 to its labels), else an
                     # indirect tail call
-                    if f.jt: succ = sorted(t for t in f.jt if t in f.ins)
+                    jt_ = getattr(f, 'jt', None)
+                    if jt_: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
                         tg = resolve_ind(v(o[0]))
                         if tg is not None: do_call(tg, None)
                         else: ind_unresolved(); do_call(callees_indirect(), None, True)
                         setRET(f, v('a0'), v('a1') if A.exact_ret else None); succ = []
+                        # pt-types fix: a ROM body (load_rom/romview) has no relocations, so its jump tables are
+                        # unknown (no .jt): an indirect jump may also go to any instruction of the function
+                        if jt_ is None: succ = sorted(f.ins)
                 elif mn in ('j', 'jal') and (mn == 'j' or o[0] == 'zero' or len(o) == 1 and mn == 'j'):
                     tgt = int(o[-1], 16); jrel = [s for t, s in relnames if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
                     g = resolve(f.mem, symadd(jrel[0])[0]) if jrel and not jrel[0].startswith('.L') else None

@@ -66,6 +66,10 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   memset with a non-zero or unknown value) falls back to X. A load through an allocation's NULL (`('N',)`)
   reads nothing (A-NULL), like a load through `('C', 0)`; before, it read X. With `--fnptr`, an indirect call
   whose target holds only NULL calls nothing.
+- Fix (shared path, not opt-in): a ROM body from `load_rom` has no `.jt`, so its first indirect `jr` crashed
+  the run (`AttributeError`; every `--rom-elf` run of the merged tool did). A body without jump-table data now
+  treats an indirect `jr` as an indirect tail call and also as a jump to every instruction of the function
+  (its jump tables are unknown). Archive bodies are unchanged.
 - `--diag-no-cascade`: DIAGNOSTIC ONLY, unsound. Loads from untracked memory do not return ESC, so each
   ESCAPE line is a root escape. The output says so; it is never evidence.
 
