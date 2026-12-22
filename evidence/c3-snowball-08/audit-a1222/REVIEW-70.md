@@ -40,7 +40,7 @@ Checked:
   `system_early_init()` (`#if !CONFIG_SECURE_ENABLE_TEE`) ← `call_start_cpu0()`. The ESP-TEE menu depends on
   C6/H2/C5/C61 only. Entry 1 starts at 0x20000000 (TOR), so a NULL+small address matches entry 0 alone.
 - **Built image.** I disassembled `esp_cpu_configure_region_protection` in a real v6.1.1 C3 image
-  (c3_diagnostic.elf). It does `lui a5,0x8000; csrw pmpaddr0,a5; li a3,136 (0x88 = L|TOR); csrrs pmpcfg0,a3`.
+  (c3_diagnostic.elf). It writes 0x8000000 (0x20000000 >> 2) to pmpaddr0 and sets 0x88 (L|TOR) in pmpcfg0.
 - **Nothing reprograms the PMP.** A grep of `components/` for pmpaddr/pmpcfg/PMP_ENTRY* finds only csr.h, the
   per-target region files, other targets' `sleep_cpu.c` (C5/C6/C61/H2/H21/H4/P4/S31), esp_tee and lp_core. The C3's
   `lowpower/port/esp32c3/sleep_cpu.c` has no PMP code. I also scanned the disassembly of all 14 pinned C3 radio
@@ -75,8 +75,8 @@ Non-blocking notes. The author may add a sentence for each:
 - **Entry sequence.** I checked it on all seven wrappers: add_peer, unregister_send_cb, register_send_cb,
   register_recv_cb, get_user_oui, mod_peer and set_peer_rate_config.
   - Each loads g_espnow_lock and P = g_osi_funcs_p.
-  - If the lock is absent, `lw a5,76(P)` runs before anything else.
-  - Otherwise, at L: P is reloaded, then `lw a5,84(P)`.
+  - If the lock is absent, the load of the adapter word at P+76 runs before anything else.
+  - Otherwise, at L: P is reloaded, then the word at P+84 is loaded.
   - Every path to a listed class A/B site or an mt_ call passes one of these two loads.
 - **W1.** The only by-name store to g_osi_funcs_p in any C3 archive is libnet80211 `wifi_osi_funcs_register`
   +0x60. ESP-IDF source only defines the symbol (esp32c3.rom.ld:828).
@@ -91,7 +91,7 @@ Non-blocking notes. The author may add a sentence for each:
   - I checked every write of s0 and s3 in the listing. 0x9a, 0xc8/0xcc, 0xee, 0x11c/0x120, 0x140, 0x16c, 0x1a0,
     0x1ce/0x1d2 and 0x206 all lie on paths that return.
   - Between 0x198 and 0x24e the only call is mt_get_peer, which preserves s registers under the psABI.
-- **Callee entry.** `0xe bnez a1`, then `0x28 mv s2,a0`, then `0x2a beqz a0`. Both NULL arms are infeasible.
+- **Callee entry.** 0xe branches on a1 non-zero, 0x28 copies a0 to s2, then 0x2a branches on a0 zero. Both NULL arms are infeasible.
 
 Question for the coordinator, about `label_rate_config.py`'s field labels (rate > 42, phymode > 6,
 phymode 0 && rate ∉ {41, 42}), not about this proof:
@@ -106,8 +106,8 @@ The arm's domain question is real, and the mechanisms are right:
 - The adapter's `_mutex_lock` is xSemaphoreTakeRecursive(portMAX_DELAY), and its result is ignored at add_peer
   0x80.
 - `_mutex_unlock` from a non-holder returns pdFAIL (esp_adapter.c:196-203).
-- The counter read-modify-writes are at 0x3d2/0x3da (peer count, checked `bge 19,P` at 0x5c) and 0x3e4/0x3ea
-  (encrypted count, `blt E, menuconfig+80` at 0x1e4).
+- The counter read-modify-writes are at 0x3d2/0x3da (peer count, checked against 19 at 0x5c) and 0x3e4/0x3ea
+  (encrypted count, checked E < menuconfig+80 at 0x1e4).
 - One preempted L, plus an aborted H at p+1 above it, does run before L. When A unblocks, H is the next pick in
   the p+1 ready list. That follows from vListInsertEnd relative to pxIndex.
 
@@ -128,7 +128,7 @@ Any of these would fix it. Each needs its own schedule written out and re-review
   and +2 encrypted count. Simultaneous waiters raise the holder's inherited priority, so the abort timing must
   be spelled out.
 - **(c) A mask-bit leak.** I think this is the simplest: L is preempted inside `ieee80211_mt_key_set_mask`
-  between `lw` 0x16 and `sw` 0x1a while an aborted H runs `esp_now_del_peer(X)`. `mt_del_peer` reaches
+  between the load at 0x16 and the store at 0x1a while an aborted H runs `esp_now_del_peer(X)`. `mt_del_peer` reaches
   `mt_clear_lmk`, which clears k_X and decrements both counters. L's store then restores k_X. Each add/delete
   cycle leaks one index with the counters unchanged, and 24 cycles plus one live peer mask 0..24.
 
@@ -162,7 +162,7 @@ With that paragraph added: approve.
 ## 6. g_SC_Select / g_ET_TimeOut facts: APPROVE
 
 - **References.** I re-derived them from relocations in every member of the 17 archives.
-  - The only store to `.LANCHOR2` is in `esp_smartconfig_set_type_local` 0x1c, guarded by `bltu 3,s0`, and s0 is
+  - The only store to `.LANCHOR2` is in `esp_smartconfig_set_type_local` 0x1c, guarded by an unsigned 3 < s0 branch, and s0 is
     unchanged since 0x6.
   - The loads are exactly the ones listed.
   - In sc_channel_timer_cb_local, a4 is used only at 0x3c and s0 only at 0x64.
@@ -220,7 +220,7 @@ With that paragraph added: approve.
 
 §1 and §2 check out:
 - There are 2 callers.
-- In esp_mesh_get_subnet_nodes_num, `bnez a0` at 0x64 leads to .L1662. That path tail-calls the body with a0 = s0
+- In esp_mesh_get_subnet_nodes_num, the branch on a0 non-zero at 0x64 leads to .L1662. That path tail-calls the body with a0 = s0
   at 0xd6, or builds the type-2 record (s0 at record+4) at .L1663.
 - There are 40 push_to_nwk_queue sites, and spot checks found constant ids (wifi_recv_cb 22, delivery_toSelf 32).
 

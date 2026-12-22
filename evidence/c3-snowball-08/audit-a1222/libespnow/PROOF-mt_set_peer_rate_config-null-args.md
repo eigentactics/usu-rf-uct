@@ -8,8 +8,8 @@ Status: **Approved**: independent Claude reviewer (coordinator-run), infeasible-
 
 Sites (retail libespnow.a `manatick.o`, `.text.mt_set_peer_rate_config`, archive sha256
 5e122758…c226):
-- 0x0e `bnez a1, 0x28` — arm 0x0e -> 0x10 is `config == NULL` (a1);
-- 0x2a `beqz a0, 0x10` — arm 0x2a -> 0x10 is `peer == NULL` (a0).
+- 0x0e, a branch to 0x28 when a1 is non-zero — arm 0x0e -> 0x10 is `config == NULL` (a1);
+- 0x2a, a branch to 0x10 when a0 is zero — arm 0x2a -> 0x10 is `peer == NULL` (a0).
 
 Both NULL arms return ESP_ERR_ESPNOW_ARG (0x3066) at 0x10.
 
@@ -23,29 +23,21 @@ execution of the body is a call from +0x252.
 
 ## 2. Arguments at +0x252
 
-```
-0x22  mv   s4, a0               ; peer_addr (public argument 1)
-0x24  mv   s0, a1               ; config    (public argument 2)
-...   (s0, s4 and s3 below are callee-saved; no other write to s0 between 0xd4 and 0x24e)
-0xd4  beqz s0, 0xec             ; config == NULL -> error return
-0xd6  beqz s4, 0xec             ; peer_addr == NULL -> error return
-0x18c lw   a5, 360(a5)          ; osi _malloc
-0x190 li   a0, 36
-0x194 jalr a5
-0x196 mv   s3, a0
-0x198 bnez a0, 0x1da            ; NULL -> "malloc fail" path, return 0x3067
-0x1da..0x1e6 mt_get_peer(s4, s3), nonzero -> free and return
-0x24e mv   a1, s0               ; config
-0x250 mv   a0, s3               ; peer info buffer
-0x252 call mt_set_peer_rate_config
-```
+(Paraphrased from the retail code of `esp_now_set_peer_rate_config`.)
+- 0x22/0x24: copy peer_addr (public argument 1) to s4 and config (public argument 2) to s0. s0, s4
+  and s3 are callee-saved; nothing else writes s0 between 0xd4 and 0x24e.
+- 0xd4: config == NULL branches to the error return at 0xec; 0xd6: peer_addr == NULL likewise.
+- 0x18c..0x194: call the adapter `_malloc` (word at +360) for 36 bytes; 0x196 copies the result to s3.
+- 0x198: a NULL result takes the "malloc fail" path (return 0x3067); otherwise continue at 0x1da.
+- 0x1da..0x1e6: `mt_get_peer(s4, s3)`; nonzero frees and returns.
+- 0x24e/0x250: a1 = s0 (config), a0 = s3 (the peer-info buffer); 0x252 calls `mt_set_peer_rate_config`.
 
 Every path to 0x24e passes 0xd4 (fall-through when `s0 != 0`) and 0x198 (taken when `s3 != 0`):
 0xd4/0xd6 are the only way from the entry/lock section (0x8a..0x96) into 0x128..0x24e, and 0x1da is
 reached only from 0x198. Between those tests and the call, s0 and s3 are written nowhere (checked on
 the full listing: s0 is written at 0x24, 0x40, 0x9a, 0xc8/0xcc, 0xee, 0x11c/0x120, 0x140, 0x16c,
 0x1a0, 0x1ce/0x1d2, 0x206, 0x25e and the epilogue 0x70; all but 0x24 (before 0xd4) and 0x25e (after
-the call) lie on paths that return without reaching 0x24e. s3 is written at 0xa (`mv s3,s2`, before),
+the call) lie on paths that return without reaching 0x24e. s3 is written at 0xa (a copy of s2, before),
 0x196 and the epilogue 0x76). Callees
 preserve s0/s3 (psABI; the same premise review 40 states for its sites).
 
@@ -53,7 +45,7 @@ So at the call a1 = config ≠ NULL and a0 = a malloc(36) result ≠ NULL.
 
 ## 3. Conclusion
 
-At 0x0e, a1 ≠ 0: the arm 0x0e -> 0x10 is infeasible. At 0x2a, a0 = s2 ≠ 0 (0x28 `mv s2,a0`): the
+At 0x0e, a1 ≠ 0: the arm 0x0e -> 0x10 is infeasible. At 0x2a, a0 = s2 ≠ 0 (0x28 copies a0 to s2): the
 arm 0x2a -> 0x10 is infeasible. No window: the values are register arguments fixed at the call,
 not memory another task could change.
 

@@ -12,19 +12,19 @@ global screen found this site: the arm was reached only through a fill-pattern g
 
 | Site | Outcome claimed unreachable |
 |---|---|
-| 0x82 `bnez a5,.L8` | taken (to 0xc2) |
+| 0x82, branch to `.L8` when a5 ≠ 0 | taken (to 0xc2) |
 
 ## Argument
 
-- 0x12/0x16 `lw a5,%lo(.LANCHOR2)` loads g_SC_Select (`.LANCHOR2` = `.data.g_SC_Select`, offset 0).
+- 0x12/0x16 load g_SC_Select into a5 (`.LANCHOR2` = `.data.g_SC_Select`, offset 0).
   Nothing writes a5 between 0x16 and 0x82: `.L10` (0x28..0x38) and `.L12` (0x74..0x7e) write a7,
   sp, s0, a4 and no other registers.
-- 0x1a `li a6,3`; 0x1c `bne a5,a6,.L10`. 0x82 lies in `.L12`, which is reached only through `.L10`,
+- 0x1a sets a6 = 3; 0x1c branches to `.L10` when a5 ≠ 3. 0x82 lies in `.L12`, which is reached only through `.L10`,
   so a5 != 3 there.
 - In `.L12`, 0x74/0x76 continue only when a1 = 2, so a1 = 2 at 0x7e. a2 = 1 (0xc) is not written
   before 0x7a.
-- 0x7a `beq a5,a2,.L15` leaves when a5 = 1, and 0x7e `beq a5,a1,.L16` leaves when a5 = 2.
-- 0x82 `bnez a5` is therefore taken only when a5 is not 0, 1, 2 or 3.
+- 0x7a (a branch to `.L15` when a5 = a2) leaves when a5 = 1, and 0x7e (to `.L16` when a5 = a1) leaves when a5 = 2.
+- The 0x82 branch (a5 ≠ 0) is therefore taken only when a5 is not 0, 1, 2 or 3.
 - `PROOF-w49-global-facts.md` §1 puts g_SC_Select in {0, 1, 2, 3} at every point (anchor-aware,
   single guarded store). The word is aligned and written by one `sw`, and 0x16 reads it with one `lw`.
 - So 0x82 always falls through, to 0x84 and the tail call of `TOUCH_Find_sync_ht20`, and the taken

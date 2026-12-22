@@ -189,7 +189,7 @@ answer 0, 1, 0, 1, …
   espnow, pp, core, mesh, wapi and smartconfig:
   - **(i) Addend-resolved references** to g_ic+0x1c0..0x1df. The hits are +448 (a store), +452 (a
     callback slot) and +464 (the ESP-NOW init flag). None falls in 456..463.
-  - **(ii) Functions that reference g_ic and also use the `addi …,112` index idiom.** Only the four
+  - **(ii) Functions that reference g_ic and also use the add-112 index idiom.** Only the four
     `ieee80211_mt_key_*` helpers.
   - **(iii) Non-stack stores at displacement 456..463.** `ieee80211_action_vendor_spec_attach` (base
     g_ic; called by `ieee80211_ifattach` at init, where it zeroes both words) and libpp `pm_*`
