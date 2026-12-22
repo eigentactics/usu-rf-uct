@@ -222,12 +222,12 @@ class Channels:
                 else:
                     for o in range(0, n, 4): M[x[1] + o] = M.get(x[1] + o, frozenset({X})) | val.get(o, frozenset()) | val.get(None, frozenset())
             elif isinstance(x, tuple) and x[0] in 'TG':
-                if n is None or x[2] is None:
+                if n is None or not isinstance(x[2], int):   # pt-index: an element set ('E', ...) is written as unknown-offset
                     k.record_write(f, a, 'CHAN:' + why, frozenset({x}), 0, None, allv, why)
                     if x[0] == 'T':
                         for kk in k.fm_keys(x[1]): k.setFM(k.base_of(x[1]), kk, allv)
                         k.smear('T', k.base_of(x[1]), allv)
-                    else: k.setGM(x[1], x[2] if x[2] is not None else 0, allv); k.smear('G', x[1], allv)
+                    else: k.setGM(x[1], x[2] if isinstance(x[2], int) else 0, allv); k.smear('G', x[1], allv)
                 else:
                     for o in range(0, n, 4):
                         w = val.get(o, frozenset()) | val.get(None, frozenset())

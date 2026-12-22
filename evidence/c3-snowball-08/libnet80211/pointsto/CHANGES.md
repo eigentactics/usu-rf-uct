@@ -8,6 +8,59 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-index (indexed global tables): additions, all opt-in
+
+Branched from claude/pt-types (4773341c). Every change is behind `--index` and marked `pt-index` in the source;
+without it the output is unchanged (`controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`,
+`types/controls-types.sh` and `ext/run.sh` pass as before). Sibling claude/pt-channels changes other paths
+(OS-adapter channels); nothing here touches them. Controls: `index/controls-index.sh` (`index/c_idx.S`).
+
+- `--index`: a scalar range atom `('R', lo, hi, step)` (an unsigned 32-bit value with lo <= v <= hi and v = lo
+  mod step, no wrap; or, with hi None, only v = lo mod a power-of-two step). Every path that does not know R
+  treats it as X, so R never stands for a tracked object. Sources and transfers:
+  - `lbu`/`lhu` load a value below 256/65536 (a byte cannot hold a pointer);
+  - `andi` with a mask 0..0xfff gives 0..mask (below 0x1000: no object address, A-NULL);
+  - `slli`, `srli`, `mul` by a constant and `add` of two ranges (only on operands without pointer atoms);
+  - under `--index` a constant (or the allocation NULL) moved by `addi` is the exact value as an R (before: X, or
+    `('C', 0)` for NULL plus a small offset); an R below 0x1000 is a no-access address like such a constant
+    (`isnull`, A-NULL), so loads and stores through NULL plus an offset still read and write nothing;
+  - branch guards narrow the compared register on each edge (`bltu/bgeu/bgtu/bleu` and the zero forms against a
+    constant; signed compares only for values known non-negative; `bne`/`beq` trim a range's end). An upper bound
+    below 0x1000 also drops pointer atoms on that edge (an object address is never below 0x1000, A-NULL), so a
+    guarded index parameter that also carries X | ESC becomes a range;
+  - joins hull ranges; a bound that grows snaps to 15/255/4095/65535/2**32-1 at back edges and in
+    interprocedural joins (termination); forward edges inside a function do not widen, so a guard's narrowing
+    survives the next join. The join cache keys on that flag.
+- `--index`, element offsets: a global atom plus a pointer-free index is `('G', sec, ('E', lo, hi, step))`, the
+  offsets lo, lo+step, ..., hi, instead of the unknown offset. A load reads each element's word (stored, initial
+  R_RISCV_32, zero default, else X, plus the smear); a `sw` is a weak update of each element; WRITE/GWRITE records
+  keep the set (`off=E<lo>..<hi>/<step>` in GFIELD output; a field matches when an element overlaps it). A range
+  is kept inside the object (the section), the assumption the unknown-offset atom already makes; more than 512
+  offsets fall back to the unknown offset (work bound). Heap (`T`) atoms plus an index keep the old transfer.
+- `--index`, join blocks: an `add` that is the first instruction of a join block is evaluated on each incoming
+  edge's state and the results joined (ieee80211_crypto_decap's `.L36` gets base and index in a5/a4 on one edge
+  and a4/a5 on the other; the joined state alone would pair base with base). The edge states are kept per
+  function run (`EDG`); the entry state counts as an edge.
+- `--index`, bottom: an operand of andi/slli/srli/mul/add with no value yet (not reached in this pass) gives no
+  value; before, the generic transfer gave X, which then stayed in the fixpoint. So a one-pass snapshot with
+  `--index` reaches less code than one without it: compare fixpoints, or several passes, not single passes.
+- `--gtable SYM:OFF:STRIDE:N` (anchor-aware): a table of N elements of STRIDE bytes at SYM+OFF (C3:
+  `g_ic:320:4:25`, the key table, from the `idx <= 24` guards of ieee80211_get_key/set_key/clear_ic_key). A
+  range that starts in element 0 and that the guards bound inside the table is `bounded` (no assumption). One
+  that the guards do not bound inside the object (e.g. a byte index, 0..255) stays inside the table only under
+  A-TIDX (an index used to address a table lies inside it); otherwise it is clipped to the object.
+- `--tidx-sites none|FILE|all`: A-TIDX only at the listed `FN+0xADDR` sites (the `add` that forms the address).
+  The default is `none` (ruling 2026-12-21, "A-TIDX": not a bare premise). `all` is a DIAGNOSTIC mode and prints a
+  `## DIAGNOSTIC --tidx-sites all` line. A FILE lists the sites whose own proof keeps the index inside the table.
+  Every table site prints `TIDX site table bounded|applied|refused`.
+- Coexistence with claude/pt-channels (merged into this lane at 654bb3da):
+  - `--index` works with either function-pointer model, `--channels` or `--fnptr`;
+  - the element-set load also applies channels' `zero_word` (a zero, unrelocated `.data` word reads NULL) to
+    each element;
+  - `channels.py` writes a channel message into a global at an element-set offset as an unknown-offset write
+    (two lines, marked `pt-index`);
+  - `index/controls-index.sh` repeats the table checks under `--channels`.
+
 ## claude/pt-channels (step 3 of the unblock plan): channels, resolved calls, entry list, contexts
 
 Coexistence with pt-types (merged at 4773341c): `--channels` and pt-types' `--fnptr` are alternative
