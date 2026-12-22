@@ -275,6 +275,14 @@
    "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one; esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
    "runs_from": "rom"
   },
+  "btdm_controller_rom_data_init": {
+   "disposition": "no-c3-caller",
+   "member": "arch_main.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: ROM's copy (160 B) fills ROM .data_btdm (0x3fcdf09c..0x3fcdf0a8: misc_msg_handler_tab, which TASK_DESC_MISC points at) and zeroes the controller's ROM .bss up to 0x3fcdf0d0. Without it ke_task drops message 0x0901 (misc_free_em_buf) and ACL TX wedges after about 30 packets: Bug C1-1, evidence/romov-acl-01.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
   "btdm_controller_sleep_enable": {
    "dead_roots": [],
    "disposition": "no-c3-caller",
@@ -686,6 +694,14 @@
    "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: hci_cmd_desc_tab_ctrl_bb (as hci_cmd_desc_tab_le (esp32c3.rom.ld binds the name to the ROM table)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
    "runs_from": "flash"
   },
+  "hci_le_con_upd_cmd_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_con_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: archive +0x3a..+0x78 (before ROM's first opts check, ROM +0x0..+0x3a): if llc_env[conidx] != NULL and cmd interval_min (lhu param+2) <= 10, call r_ip_funcs_p+1992 (r_lld_con_count_get); if count > 1, or tx/rx PHY (env byte +28/+29) is 3 (coded), send r_ip_funcs_p+1588 (r_llc_cmd_stat_send)(conidx, opcode, 0x12) and return 0. ROM has no r_lld_con_count_get call and no 0x12 status (ROM's first status constant is 0x0C). rom-equiv-triage-04.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
   "hci_le_ext_create_con_cmd_upk": {
    "dead_roots": [
     "hci_cmd_desc_tab_le"
@@ -698,6 +714,22 @@
    "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: hci_cmd_desc_tab_le (a flash table whose name esp32c3.rom.ld binds to the mask-ROM table (the assignment wins, so the flash table is never linked) and which no flash code references; the ROM table points at ROM's own copies, which the rev0/rev3/rev101 ROM ELFs carry under the same names). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
    "runs_from": "flash"
   },
+  "hci_le_ltk_req_neg_reply_cmd_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "hci_le_ltk_req_reply_cmd_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
   "hci_le_set_ext_adv_en_cmd_upk": {
    "dead_roots": [
     "hci_cmd_desc_tab_le"
@@ -709,6 +741,22 @@
    "member": "hci_msg.o",
    "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: hci_cmd_desc_tab_le (a flash table whose name esp32c3.rom.ld binds to the mask-ROM table (the assignment wins, so the flash table is never linked) and which no flash code references; the ROM table points at ROM's own copies, which the rev0/rev3/rev101 ROM ELFs carry under the same names). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
    "runs_from": "flash"
+  },
+  "hci_le_set_phy_cmd_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_phy_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 (esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "hci_le_start_enc_cmd_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
   },
   "hci_vendor_ble_qa_test_cmd_handler": {
    "dead_roots": [
@@ -1046,6 +1094,126 @@
    "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
    "runs_from": "flash"
   },
+  "ll_connection_param_req_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_con_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: archive +0x6c..+0x72 and +0x148..+0x16a: if PDU interval_min (lhu pdu+2) <= 10, call r_ip_funcs_p+1992 (r_lld_con_count_get); count > 1 or tx/rx PHY byte +28/+29 == 3 -> return 0x23 without starting the procedure. ROM has no r_lld_con_count_get call and no 0x23 return. rom-equiv-triage-04.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_connection_param_rsp_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_con_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: archive +0xa6..+0xb8: copies PDU halfwords +12 and +14 into the procedure struct at +20 and +22 (lhu a5,12(s1); sh a5,20(s0); lhu a5,14(s1); sh a5,22(s0)) before calling r_ip_funcs_p+1524. ROM +0x9e..+0xaa stores only +14, +34, +38; no load of pdu+12/+14 and no store to proc+20/+22. rom-equiv-triage-04.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_connection_update_ind_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_con_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: archive (40 B) is an assertion stub: +0x0..+0x1e r_plf_funcs_p+12 (r_assert_param)(0, 0, \"llc_con_upd.c\", 1279), then return 0. ROM 474 B is the full LL_CONNECTION_UPDATE_IND handler. rom-equiv-triage-04.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_enc_req_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_enc_rsp_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_pause_enc_req_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_pause_enc_rsp_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_phy_req_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_phy_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 (esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_phy_rsp_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_phy_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 (esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_phy_update_ind_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_phy_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: archive (40 B) is an assertion stub: +0x0..+0x1e r_plf_funcs_p+12 (r_assert_param)(0, 0, \"llc_phy_upd.c\", 1271), then return 0. ROM 238 B is the full LL_PHY_UPDATE_IND handler. rom-equiv-triage-04.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_start_enc_req_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "ll_start_enc_rsp_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "llc_encrypt_ind_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "llc_op_encrypt_ind_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_encrypt.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "llc_op_phy_upd_ind_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_phy_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 (esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
   "lld_acl_rx_ind_handler": {
    "disposition": "disabled-by-esp-idf",
    "gates": [
@@ -1056,6 +1224,14 @@
    ],
    "member": "llc_hci.o",
    "runs_from": "stub"
+  },
+  "lld_adv_end_ind_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llm_adv.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: archive llm_adv.o .text.lld_adv_end_ind_handler is a 40-byte stub: +0x0..+0x1e r_assert_err(0, .LC0, 3418) via r_plf_funcs_p+8, +0x22 return 0. ROM body 0x4002af3e (2068 B) is the full LLD_ADV_END_IND handler: p_llm_env activity lookup, r_llm_cmd_cmp_send, r_llc_start, r_lld_adv_start, r_hci_send_2_host, ke_msg_alloc, bt_rf_coex_hooks_p calls, memcpy/memset, etc. rom-equiv-triage-04.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
   },
   "lld_adv_rep_ind_handler": {
    "disposition": "disabled-by-esp-idf",
@@ -1086,6 +1262,14 @@
    "member": "lld_con.o",
    "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one; esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
    "runs_from": "rom"
+  },
+  "lld_con_param_upd_cfm_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_con_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 (esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
   },
   "lld_dtm_is_ongoing": {
    "dead_roots": [
@@ -1147,6 +1331,14 @@
    "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
    "runs_from": "flash"
   },
+  "lld_phy_upd_cfm_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llc_phy_upd.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 (esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
   "lld_read_clock_us": {
    "disposition": "disabled-by-esp-idf",
    "gates": [
@@ -1166,6 +1358,13 @@
    ],
    "member": "llm_scan.o",
    "runs_from": "stub"
+  },
+  "llm_rpa_renew_to_handler": {
+   "disposition": "no-c3-caller",
+   "member": "llm_task.o",
+   "runs_from": "stub",
+   "reason": "Ruling R5 (2026-12-21). The archive body is a LOCAL static whose only referrer is the flash .rodata.llm_msg_handler_tab, whose only referrer is the flash r_llm_msg_handler_tab_p_get; esp32c3.rom.bt_funcs.ld binds that name to ROM (which returns ROM's own table), and ble_test.ld binds the global name to 0. A retail BLE link (tools/check-ble-workload.sh retail, main 100692af) lists both sections under 'Discarded input sections'. Message 6 is dispatched to llm_rpa_renew_to_handler_hack (r_ke_task_schedule_hack via r_ke_task_handler_get_overwrite). ROM's same-named LOCAL function is a different, unbound body.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
   },
   "llm_scan_period_to_handler": {
    "disposition": "disabled-by-esp-idf",
@@ -1240,6 +1439,30 @@
    ],
    "member": "flash.o",
    "runs_from": "stub"
+  },
+  "r_lld_adv_dynamic_pti_process": {
+   "disposition": "no-c3-caller",
+   "member": "lld_adv.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 (esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "r_lld_adv_frm_isr": {
+   "disposition": "no-c3-caller",
+   "member": "lld_adv.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive/C copy adds a platform slot-240 query and asserts when option byte 24 is zero before the advertising-event notification; mask ROM performs the notification without that query or assertion. The image reaches this body directly. rom-equiv-triage-03.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "r_lld_adv_pkt_rx": {
+   "disposition": "no-c3-caller",
+   "member": "lld_adv.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: RX-status error mask: ROM +0x7c 'lui 0x4000; addi 61' = 0x403D vs archive +0x72 'lui 0x6000; addi 61' = 0x603D, applied to lhu(EM+20*rxidx+2) before 'bne a5,zero,@66' (skip packet). rom-equiv-triage-04.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
   },
   "r_lld_adv_utils_verify_aa": {
    "disposition": "disabled-by-esp-idf",
@@ -1754,6 +1977,14 @@
    "member": "lld.o",
    "runs_from": "stub"
   },
+  "r_lld_init_start": {
+   "disposition": "no-c3-caller",
+   "member": "lld_init.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive/C copy calls r_ip_funcs_p+2104 (r_lld_init_start_hook) before and after its main work. That hook changes initiator descriptors, applies CSA bits, and starts RPA renewal; mask ROM makes neither call. HCI create-connection paths reach this body. rom-equiv-triage-03.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
   "r_lld_sw_cca_evt_handler": {
    "disposition": "disabled-by-esp-idf",
    "gates": [
@@ -1786,6 +2017,14 @@
    ],
    "member": "nvds.o",
    "runs_from": "stub"
+  },
+  "r_unloaded_area_init": {
+   "disposition": "no-c3-caller",
+   "member": "arch_main.o",
+   "runs_from": "rom",
+   "note": "ROM copy runs instead, differs",
+   "reason": "Ruling R3 (2026-12-21): the name is bound to mask ROM in every default image, so the archive body (and our C, graded against it) is never linked; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: ROM's copy (12 B) tail-calls ip_funcs_eco_init(r_ip_funcs_p); the archive's copy is a bare ret. Same class as C1-1; no board symptom recorded.",
+   "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
   },
   "rwip_time_get_us": {
    "disposition": "disabled-by-esp-idf",
@@ -1827,6 +2066,6 @@
  },
  "domain": "BT desk domain (needs a coordinator ruling): ESP-IDF v6.1.1's default sdkconfig with CONFIG_BT_ENABLED=y and every other option at its default (Bluedroid host, BLE 5.0 features y, VHCI, DTM/scan/adv/connection/security y, CCA mode NONE, BLE QA test n, ESP_PHY_MAC_BB_PD n, BLE_LOG_ENABLED n, CHECK_CONNECT_IND_ACCESS_ADDRESS n, minimum chip revision 3). Any HCI packet an application sends through esp_vhci_host_send_packet (esp_bt.h) is in domain, as are peer actions.",
  "method": "btreach.py builds an anchor- and addend-aware reference graph over every section of the pinned C3 archives (libbtdm_app_flash.a excluded: ESP-IDF links one or the other), then closes it from bt-roots.json: 'live' roots are the ESP-IDF bt.c references guarded only by default-on options; 'gated' roots are references behind non-default options; 'stub' names are bound to 0 by esp32c3.rom.ble_cca.ld and esp32c3.rom.ble_test.ld in the default configuration. refscan.py (evidence/c3-snowball-08/libpp) cross-checks every no-c3-caller body: its references are a subset of btreach's in-edges.",
- "ruling": "",
+ "ruling": "Coordinator 2026-12-21 (ROM-equivalence debt): R1 config ruling extends to esp_bt_controller_config_t (18 option-gated handlers terminal DIFFERS, ROM_ONLY); R3 no-c3-caller with note 'ROM copy runs instead, differs' for non-held ROM_ONLY candidates; R5 llm_rpa_renew_to_handler no-c3-caller.",
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)"
 }

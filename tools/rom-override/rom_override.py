@@ -417,28 +417,10 @@ TRIAGE_03_ALL = frozenset({
 })
 PENDING_EQUIV = frozenset({
     # rom-equiv-triage-04: each row read per pair; the reason is in pairs-read.json.
-    "hci_le_ltk_req_neg_reply_cmd_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "hci_le_ltk_req_reply_cmd_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "hci_le_set_phy_cmd_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "hci_le_start_enc_cmd_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
     "ieee80211_search_node",  # semantic: see rom-equiv-triage-04
-    "ll_enc_req_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "ll_enc_rsp_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "ll_pause_enc_req_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "ll_pause_enc_rsp_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "ll_phy_req_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "ll_phy_rsp_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "ll_start_enc_req_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "ll_start_enc_rsp_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "llc_encrypt_ind_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "llc_op_encrypt_ind_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "llc_op_phy_upd_ind_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "lld_con_param_upd_cfm_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
-    "lld_phy_upd_cfm_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
     "r_llc_loc_encrypt_proc_continue",  # archive-only hook call; path back: a build guard pinning the hook body (#1320)
     "r_llc_rem_phy_upd_proc_continue",  # archive-only hook call; path back: a build guard pinning the hook body (#1320)
     "r_lld_adv_aux_evt_start_cbk",  # archive-only hook call; path back: a build guard pinning the hook body (#1320)
-    "r_lld_adv_dynamic_pti_process",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
     "r_lld_adv_evt_start_cbk",  # archive-only hook call; path back: a build guard pinning the hook body (#1320)
     "r_lld_adv_start_init_evt_param",  # archive-only hook call; path back: a build guard pinning the hook body (#1320)
     "r_lld_init_evt_start_cbk",  # archive-only hook call; path back: a build guard pinning the hook body (#1320)
@@ -563,6 +545,16 @@ PENDING_DEPENDENCY = frozenset({
     "r_lld_init_evt_end_type_set",              # g_initor_evt_end_abort
 })
 PENDING = PENDING_EQUIV | PENDING_DEPENDENCY | PENDING_HIGH_SLOT
+
+
+# 2026-12-21 ruling R1 (evidence/c3-snowball-08/rom-equiv-debt): the hand-written-config ruling
+# extends to esp_bt_controller_config_t, so an application may clear enc_en or ble_50_feat_supp.
+# These archive handlers gate on that byte (r_sdk_config_get_opts_ext()+32 or +24, copied from the
+# config by btdm_controller_init) and ROM's copies do not: terminal DIFFERS, moved from
+# PENDING_EQUIV to ROM_ONLY.
+OPTS_GATE_24 = frozenset({"hci_le_set_phy_cmd_handler", "ll_phy_req_handler", "ll_phy_rsp_handler", "llc_op_phy_upd_ind_handler", "lld_phy_upd_cfm_handler", "r_lld_adv_dynamic_pti_process"})
+OPTS_GATE_32 = frozenset({"hci_le_ltk_req_neg_reply_cmd_handler", "hci_le_ltk_req_reply_cmd_handler", "hci_le_start_enc_cmd_handler", "ll_enc_req_handler", "ll_enc_rsp_handler", "ll_pause_enc_req_handler", "ll_pause_enc_rsp_handler", "ll_start_enc_req_handler", "ll_start_enc_rsp_handler", "llc_encrypt_ind_handler", "llc_op_encrypt_ind_handler", "lld_con_param_upd_cfm_handler"})
+RULED_1221_ROM_ONLY = OPTS_GATE_24 | OPTS_GATE_32
 
 
 ROM_ONLY = {
@@ -696,6 +688,96 @@ ROM_ONLY = {
         "bit 0x2000. (2) archive +0x11a..+0x12a calls r_sdk_config_get_opts_ext via "
         "r_plf_funcs_p+240 and, if opts byte +24 == 0, skips the type dispatch (goes to "
         "rxdesc_free); ROM has no such call. Assert line 864 vs 972. rom-equiv-triage-04.",
+    "hci_le_set_phy_cmd_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 "
+        "(esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_phy_req_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 "
+        "(esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_phy_rsp_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 "
+        "(esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "llc_op_phy_upd_ind_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 "
+        "(esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "lld_phy_upd_cfm_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 "
+        "(esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "r_lld_adv_dynamic_pti_process":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +24 "
+        "(esp_bt_controller_config_t.ble_50_feat_supp) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "hci_le_ltk_req_neg_reply_cmd_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "hci_le_ltk_req_reply_cmd_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "hci_le_start_enc_cmd_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_enc_req_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_enc_rsp_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_pause_enc_req_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_pause_enc_rsp_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_start_enc_req_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "ll_start_enc_rsp_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "llc_encrypt_ind_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "llc_op_encrypt_ind_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
+    "lld_con_param_upd_cfm_handler":
+        "The archive copy (and our C) returns early unless r_sdk_config_get_opts_ext() byte +32 "
+        "(esp_bt_controller_config_t.enc_en) is set; the mask-ROM copy has no such gate. An "
+        "application may clear the field (ruling 2026-12-21 R1), so the copies differ in domain. "
+        "rom-equiv-triage-04; evidence/c3-snowball-08/rom-equiv-debt.",
 }
 STUB_BYTES = 4
 # ROM-bound names with no ROM code to shadow (the 30 r_*_hook bodies): the bt_funcs script binds
