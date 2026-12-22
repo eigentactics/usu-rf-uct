@@ -31481,14 +31481,13 @@
       "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_coex_tbtt_process (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 15/16 -> 10/16 (today's oracle, raw receipt). 2026-12-19 reproduction: evidence_strength strong -> partial (today's oracle, raw receipt). 2026-12-22 pp-refresh (coordinator ruling): strength_hold \"re-review pending: g_pm escape rows (2026-12-22)\": the approved 0x11e (review 46) rests on a g_pm writer set whose escape rows are not all settled without a bare A-EXT (evidence/c3-snowball-08/libpp/refresh/escapes-gpm.tsv); evidence_strength stays partial until the re-review.",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 15/16 -> 10/16 (today's oracle, raw receipt). 2026-12-19 reproduction: evidence_strength strong -> partial (today's oracle, raw receipt). 2026-12-22 pp-refresh (coordinator ruling): strength_hold \"re-review pending: g_pm escape rows (2026-12-22)\": the approved 0x11e (review 46) rests on a g_pm writer set whose escape rows are not all settled without a bare A-EXT (evidence/c3-snowball-08/libpp/refresh/escapes-gpm.tsv); evidence_strength stays partial until the re-review. 2026-12-22 gpm-close: the g_pm escape rows are settled (evidence/c3-snowball-08/libpp/refresh/ADDENDUM-gpm-escapes.md); re-approval of 0x11e (review 46) by an independent Claude reviewer (coordinator-run), review 81 re-check, 2026-12-22 (evidence/c3-snowball-08/libpp/refresh/REVIEW-81.md); strength_hold lifted. Regraded 2026-12-22 (regress.py + ledger_sync.py): 13/16, stays partial: another one-way site is not covered by a reviewed proof.",
       "strict_logs": true,
       "branch_coverage": "13/16",
       "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/pm_coex_tbtt_process.json",
-      "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller pm_tbtt_process",
-      "strength_hold": "re-review pending: g_pm escape rows (2026-12-22)"
+      "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller pm_tbtt_process"
     },
     "pm_connectionless_module_set_wake_interval": {
       "archive": "libpp.a",
@@ -32188,14 +32187,13 @@
       "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_handle_tbtt_interval (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 7/8 -> 6/8 (today's oracle, raw receipt). 2026-12-20 review 43: 0x24 approved infeasible (tools/infeasible_sites.json; evidence/c3-snowball-08/libpp/strength/PROOF-pm_handle_tbtt_interval.md); the other one-way site is not covered. Stays partial. 2026-12-22 pp-refresh (coordinator ruling): strength_hold \"re-review pending: g_pm escape rows (2026-12-22)\": the approved 0x24 (review 43) rests on a g_pm writer set whose escape rows are not all settled without a bare A-EXT (evidence/c3-snowball-08/libpp/refresh/escapes-gpm.tsv); evidence_strength stays partial until the re-review.",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 7/8 -> 6/8 (today's oracle, raw receipt). 2026-12-20 review 43: 0x24 approved infeasible (tools/infeasible_sites.json; evidence/c3-snowball-08/libpp/strength/PROOF-pm_handle_tbtt_interval.md); the other one-way site is not covered. Stays partial. 2026-12-22 pp-refresh (coordinator ruling): strength_hold \"re-review pending: g_pm escape rows (2026-12-22)\": the approved 0x24 (review 43) rests on a g_pm writer set whose escape rows are not all settled without a bare A-EXT (evidence/c3-snowball-08/libpp/refresh/escapes-gpm.tsv); evidence_strength stays partial until the re-review. 2026-12-22 gpm-close: the g_pm escape rows are settled (evidence/c3-snowball-08/libpp/refresh/ADDENDUM-gpm-escapes.md); re-approval of 0x24 (review 43) by an independent Claude reviewer (coordinator-run), review 81 re-check, 2026-12-22 (evidence/c3-snowball-08/libpp/refresh/REVIEW-81.md); strength_hold lifted. Regraded 2026-12-22 (regress.py + ledger_sync.py): 6/8, stays partial: another one-way site is not covered by a reviewed proof.",
       "strict_logs": true,
       "branch_coverage": "6/8",
       "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/pm_handle_tbtt_interval.json",
-      "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller pm_update_next_tbtt",
-      "strength_hold": "re-review pending: g_pm escape rows (2026-12-22)"
+      "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller pm_update_next_tbtt"
     },
     "pm_hmac_rx_data_process": {
       "archive": "libpp.a",
