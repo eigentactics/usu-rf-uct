@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 63 checks and 23 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 91 checks and 30 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -118,6 +118,43 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   - `--stack-subword-scalar` guard: a dropped sub-word load through a parameter tags its result `('B', i)`. A
     tag that is combined (an ALU op other than andi/zext), stored, passed to a call or returned
     (call: a0-a7; return: a0/a1) restores the dropped reads.
+- Step 7:
+  - Shared soundness fix, the byte-copy guard (ruling 2026-12-22). A sub-word load adds `('BL', fid, site)`.
+    `LOADC` holds the pointer atoms the loaded byte's words may hold (the whole object at an unknown offset).
+    An `sb`/`sh` of a tagged value is a block copy of that content: smear, frame join, or
+    `bytecopy-to-untracked` / `bytecopy-to-stack`. Tags pass through moves, `andi`/`zext`, and `--index` edge
+    narrowing (`nobl` strips them inside `idx_op`/`cbr_refine`).
+  - `--scalar-objects FILE` (scalar-objects/1): census-backed pointer-free ranges of globals.
+    - Loads inside a range read X.
+    - Block copies whose extent lies inside a range copy X. The extent is the constant length; or, under
+      `--index`, the length's range; or the rest of the section when the length is unknown.
+    - Byte loads inside a range carry no content.
+    - An exact-offset write by an unlisted function, through a base that can only be the object, voids the claim.
+      Unknown-offset or aliased writes are counted.
+    - New output line: `SCALAROBJ`.
+    - `writers_sha256` lists writers by hash.
+- Step 8:
+  - `--scalar-objects`: `setGM` into a claimed range stores X, so nothing escapes through an escaped claimed
+    object. A smear into a wholly claimed object is X.
+  - `--scalar-rodata-strings`: mergeable string sections (AMS) without relocations are claimed objects with no
+    writers. Output: one `SCALAROBJ @rodata-str` line (sections, void ones, aliased writes).
+- Step 9:
+  - `--ret-uses FILE` (ret-uses/1): an entry whose outside callers, by a source census, only test its result
+    against NULL (`null-test`) does not escape its return while its address has not escaped (`FNADDR`, now
+    recorded for entry points too).
+  - cb-tables/1 `smear_census`: a holder load skips the holder object's smear (unknown-offset writes the census
+    covers). An escaped holder object still adds X | ESC.
+  - `stack/cb_tables.json` slot 60 (`wpa_parse_wpa_ie_wrapper`, interface-only ext entry).
+  - `stack/scalar_objects.json` excludes [1052, 1140) (held rows from the order-independent globflow re-run).
+- Step 10: cb-tables/1 `null_in_default_config` with `disabled_writers`. A holder whose only non-NULL writers are
+  reachable only under a non-default Kconfig option (by a ruling) loads NULL. `stack/cb_tables.json` adds
+  `wapi_funcs` (`g_ic+628`). `stack/scalar_objects.json` is back to `[0, 1484)` (the held rows were verified
+  privately; coordinator, 2026-12-22).
+- Step 11:
+  - `--range-copies`: a block copy of a constant (or `--index`-bounded) length into a global at a known offset or
+    element set writes the overlapping words (`setGM` on each key `o-3 .. o+n-1`) instead of smearing the object.
+  - Diagnostics `PTSTO_DEBUG=smear:SUBSTR` and `gunk:SUBSTR` print the sites that smear a global, or that turn a
+    global address into an unknown-offset one.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

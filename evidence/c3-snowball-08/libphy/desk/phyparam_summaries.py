@@ -54,6 +54,8 @@ BR = {"beq", "bne", "blt", "bge", "bltu", "bgeu", "beqz", "bnez", "blez", "bgez"
 NO_RD = set(W) | BR | {"j", "jr", "ret", "fence", "ecall", "ebreak", "nop", "wfi", "mret", "unimp",
                        "csrw", "csrs", "csrc", "csrwi", "csrsi", "csrci", "fence.i", "sbreak", "tail"}
 PMAX = 12
+# The tracked object (phy_param; phy-ptrscreen runs the same analysis for chip7_phy_init_ctrl)
+OBJ = "phy_param"
 UNK = frozenset({("U",)})
 PUNK_RET = frozenset({("a0", ("P", None)), ("a1", ("P", None))})  # widen a register's exact P offsets beyond this many
 
@@ -479,7 +481,7 @@ class Program:
         """abstract addresses a load/store touches."""
         out = set()
         if lo12:
-            out.add(("P", lo12[1] + d) if lo12[0] == "phy_param" else ("S", lo12[0], lo12[1]))
+            out.add(("P", lo12[1] + d) if lo12[0] == OBJ else ("S", lo12[0], lo12[1]))
             return out
         for x in base_atoms:
             if x[0] == "P":
@@ -547,7 +549,7 @@ class Program:
                     x[0] == "K" and x[1] == self.slot:
                 self.trows.append((key, hex(i["ad"]), f"word {x} <- {sorted(map(str, val))}"))
             if x[0] == "P":
-                if lo12 and lo12[0] == "phy_param":
+                if lo12 and lo12[0] == OBJ:
                     self.seeded.add(key)
                 if any(v[0] in ("P", "SP", "T", "TO") for v in val):
                     # premise: phy_param holds no pointer (its .data has no relocations); a pointer
@@ -742,8 +744,8 @@ class Program:
                 val = {("K", int(a[1], 0) & 0xffffffff)}
             elif op in ("addi", "mv") and lo12:
                 nm, ad = lo12
-                val = {("P", ad)} if nm == "phy_param" else {("S", nm, ad)}
-                if nm == "phy_param":
+                val = {("P", ad)} if nm == OBJ else {("S", nm, ad)}
+                if nm == OBJ:
                     self.seeded.add(key)
             elif op == "mv" and len(a) == 2:
                 val = regs.get(a[1])
@@ -797,7 +799,7 @@ class Program:
                         val.add(("P", 0)); self.seeded.add(key)
                     elif x[0] == "SP":
                         val |= set(stk.get(x[1], frozenset()))
-                if lo12 and lo12[0] == "phy_param" or any(x[0] == "P" for x in addrs):
+                if lo12 and lo12[0] == OBJ or any(x[0] == "P" for x in addrs):
                     pass  # a load of phy_param contents: a value, not a pointer
             elif op in ("andi", "srli", "slli") and len(a) == 3 and a[1] in regs:
                 imm = int(a[2], 0); v = regs[a[1]]; hp = any(x[0] == "P" for x in v)

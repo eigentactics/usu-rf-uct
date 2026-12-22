@@ -19807,6 +19807,86 @@
         "reviewer": "infeasible-review-68",
         "reviewed": "2026-12-22"
       }
+    ],
+    "stop_tx_tone": [
+      {
+        "archive": "libphy.a",
+        "site": "0x2",
+        "argument": "beq a0,2 at entry: every default-build caller passes a0 = 1 (8 sites, each li a0,1), a0 unwritten before the site; never taken",
+        "evidence": "evidence/c3-snowball-08/phy-argscreen/PROOF-entry-branches.md",
+        "author": "agent/phy-argscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x8",
+        "argument": "beq a0,3: a0 = 1 as at 0x2; never taken",
+        "evidence": "evidence/c3-snowball-08/phy-argscreen/PROOF-entry-branches.md",
+        "author": "agent/phy-argscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x14",
+        "argument": "bne a0,1: a0 = 1 as at 0x2; never taken",
+        "evidence": "evidence/c3-snowball-08/phy-argscreen/PROOF-entry-branches.md",
+        "author": "agent/phy-argscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      }
+    ],
+    "rx_11b_opt": [
+      {
+        "archive": "libphy.a",
+        "site": "0xa",
+        "argument": "beqz a0: both default-build callers (ram1_phy_wakeup_init +0x112, bb_init +0x112) pass a0 = 1; a0 unwritten before the site; never taken",
+        "evidence": "evidence/c3-snowball-08/phy-argscreen/PROOF-entry-branches.md",
+        "author": "agent/phy-argscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      }
+    ],
+    "phy_freq_correct": [
+      {
+        "archive": "libphy.a",
+        "site": "0x0",
+        "argument": "beqz a0 as the first instruction: the only default-build caller (chip_v7_set_chan_offset +0x52) passes a0 = 1; never taken",
+        "evidence": "evidence/c3-snowball-08/phy-argscreen/PROOF-entry-branches.md",
+        "author": "agent/phy-argscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      }
+    ],
+    "rom2_tsens_read_init1": [
+      {
+        "archive": "libphy.a",
+        "site": "0x4",
+        "argument": "beqz a0: both default-build callers (ram1_phy_wakeup_init +0x64, rf_init +0x60) pass a0 = 0; a0 unwritten before the site; always taken (eco7.ld, which would bind the name to ROM, is linked only with REV_MIN >= 101)",
+        "evidence": "evidence/c3-snowball-08/phy-argscreen/PROOF-entry-branches.md",
+        "author": "agent/phy-argscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      }
+    ],
+    "rom2_ulp_ext_code_set": [
+      {
+        "archive": "libphy.a",
+        "site": "0xe",
+        "argument": "beqz a0: the only default-build caller (rom2_ulp_code_track +0x68) passes a0 = 0; a0 unwritten before the site; always taken (eco7.ld as for rom2_tsens_read_init1)",
+        "evidence": "evidence/c3-snowball-08/phy-argscreen/PROOF-entry-branches.md",
+        "author": "agent/phy-argscreen",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      }
     ]
   }
 }

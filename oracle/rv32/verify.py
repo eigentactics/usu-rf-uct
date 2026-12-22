@@ -88,6 +88,17 @@ from scan_storage import SCAN_STORAGE
 from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES, btdm_stub_conditions, btdm_screen_active
 # libmesh domain screen (iv) (image_load.py; coordinator ruling 2026-12-20)
 IMAGE_LOAD_FAMILIES = ("wave50", "wave51")
+_PHY_PTR = None
+
+
+def phy_ptr_fields(name):
+    """The libphy pointer-field screen rows of NAME (phy_ptr_fields.json "bodies"), or None."""
+    global _PHY_PTR
+    if _PHY_PTR is None:
+        _PHY_PTR = json.loads((Path(__file__).resolve().parent / "phy_ptr_fields.json").read_text())["bodies"]
+    if TARGETS.get(name, (None,) * 4)[3] not in ("wave43", "wave44"):
+        return None
+    return _PHY_PTR.get(name)
 import btdm_app_fixtures
 
 HERE = Path(__file__).resolve().parent
@@ -930,7 +941,9 @@ class Machine(shared.Machine):
         # Path-sensitive labels (label_realize.py; review 45 R1), on the retail machine only. Installed
         # last, so a stub's hook here sees the a0 the family hook delivered.
         self._conds = None
-        if realize:
+        if realize and TARGETS[name][3] in ("wave43", "wave44"):
+            self._install_phy_realize(name)
+        elif realize:
             self._install_realize(name, image)
 
     def _install_realize(self, name, image):
@@ -973,6 +986,31 @@ class Machine(shared.Machine):
         self._wide = tuple(sorted(cb for cb in module.ADDR_MAP if cb in wide))
         self._lr = label_realize
         self._session = None
+
+    def _install_phy_realize(self, name):
+        """libphy pointer-field conditions (label_realize "ptrfield"; phy_ptr_fields.json): loads and stores
+        over the arena and the stack, and the body's instructions for use tracking. Every callee counts as
+        reading a0..a7 (no live-argument table for libphy callees: conservative, a use is never missed)."""
+        import label_realize
+        for lo, hi in ((shared.ARENA, shared.ARENA + shared.ARENA_BYTES), (shared.STACK, shared.STACK + 0x4000)):
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read_abs, begin=lo, end=hi - 1)
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_WRITE, self._cond_write_abs, begin=lo, end=hi - 1)
+        first, last = label_realize.step_range(self.entry, self.size)
+        self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=first, end=last)
+        self._log_targets, self._arity, self._wide = set(), None, ()
+        self._callee_names = {}
+        self._returns = label_realize.returns_of(TARGETS[name][1])
+        self._lr = label_realize
+        self._session = None
+
+    def _cond_read_abs(self, cpu, access, address, size, value, user_data):
+        if self._session is not None:
+            pc = cpu.reg_read(shared.rv.UC_RISCV_REG_PC)  # the loading instruction
+            self._session.on_read_abs(address, size, lambda a: cpu.mem_read(a, 1)[0], pc, bytes(cpu.mem_read(pc, 4)))
+
+    def _cond_write_abs(self, cpu, access, address, size, value, user_data):
+        if self._session is not None:
+            self._session.on_write_abs(address, size)
 
     def conditions_begin(self, memory):
         """Start a case: its attached conditions (domain_label.conditions_of) become the ones to realize."""
@@ -6127,7 +6165,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     shared.MUTATIONS = {name: TARGETS[name][-1]}
     retail_elf = directory / "retail.elf"
     retail = Machine(retail_elf, name, track=True, image_loads=TARGETS[name][3] in IMAGE_LOAD_FAMILIES,
-                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES or btdm_screen_active(name))
+                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES or btdm_screen_active(name)
+                     or phy_ptr_fields(name) is not None)
     mutant = Machine(retail_elf, name, mutate=True)
     has_candidate = candidate is not None or candidate_object is not None
     replacement = Machine(directory / "candidate.elf", name) if has_candidate else None
@@ -6209,6 +6248,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     domain_rom = domain_label.Accounting()
     for index, (args, memory) in enumerate(cases(name, shared.ARENA, NVS, IC, case)):
         beyond = domain_label.reason_of(memory)
+        # a case carrying path-sensitive conditions may become labelled on its run (label_realize.py)
         if beyond or retail.image_loads is not None or domain_label.conditions_of(memory):
             snapshot = domain.before(retail.edges)
             snapshot_rom = domain_rom.before(retail_rom.edges) if retail_rom is not None else None
@@ -7651,6 +7691,12 @@ def main():
         if btdm_app_fixtures.path(args.name):
             # the body's module and every sibling module it imports, transitively (ruling 2026-12-22)
             tools += [btdm_app_fixtures.HERE / "__init__.py", *btdm_app_fixtures.paths(args.name)]
+    if TARGETS[args.name][3] in ("wave43", "wave44"):
+        # libphy domain screens (targets._phy_stub_domain): stub result sets and ranges, the callers table,
+        # and screen (ii)'s argument table (tools/phy_caller_args.py)
+        tools += [HERE / "phy_stub_returns.py", HERE / "phy_stub_callers.json", HERE / "phy_caller_args.json"]
+        # the pointer-field screen (phy-ptrscreen): its table and the realization it runs under
+        tools += [HERE / "phy_ptr_fields.json", HERE / "label_realize.py"]
     if TARGETS[args.name][3] == "wave48":
         # libespnow (evidence/c3-snowball-02): the family's callback models and the searched
         # cases this body replays (espnow_cases/<name>.json, case_search.py).

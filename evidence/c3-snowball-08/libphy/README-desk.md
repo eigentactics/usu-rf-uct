@@ -36,7 +36,7 @@ dispositions (proposal; see "Restored (2)" below).
   in `relocs.out.txt`). Output: `desk/refscan.json`.
 - **ESP-IDF.** `grep -w` over `components/`, `examples/` and `tools/` in v6.1.1 (C, H, S, ld, lf,
   CMake), with other chips' directories dropped. Each hit's guard is read and recorded in
-  `idf_refs`. The only ESP32-C3 ROM linker-script hit is `rom_i2c_sar2_init_code` (eco3.ld).
+  `idf_refs`. The ESP32-C3 ROM linker scripts assign 54 libphy body names as plain assignments: 28 in `esp32c3.rom.eco3.ld` (linked with the default REV_MIN 3) and 37 in `esp32c3.rom.eco7.ld` (REV_MIN >= 101 only). An earlier version of this sentence named only `rom_i2c_sar2_init_code`; corrected 2026-12-22 (review 73, phy-argscreen; `rom_ld` in `oracle/rv32/phy_caller_args.json`).
 - **ROM slots.** A RAM body can sit in a ROM function-pointer slot only if some image stores its
   address, and every such store needs a relocation. Bodies with no outside reference therefore
   need no slot trace. The superseded bodies are stored into g_phyFuns by `phy_get_romfunc_addr`,

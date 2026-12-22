@@ -1,0 +1,70 @@
+{
+ "schema": "scalar-objects/1",
+ "objects": [
+  {
+   "sym": "s_wifi_nvs",
+   "ranges": [
+    [
+     0,
+     1484
+    ]
+   ],
+   "writers": [
+    "cnx_auth_done",
+    "cnx_csa_fn_process",
+    "cnx_softap_csa",
+    "current_task_is_wifi_task",
+    "esp_wifi_set_inactive_time_local",
+    "ieee80211_adjust_2nd_chan",
+    "ieee80211_beacon_construct",
+    "ieee80211_nvs_set_default_ssid",
+    "ieee80211_phy_init",
+    "ieee80211_set_phy_2nd_chan",
+    "ieee80211_set_phy_bw",
+    "ieee80211_set_phy_mode",
+    "ieee80211_sta_connect",
+    "ieee80211_sta_new_state",
+    "ieee80211_update_phy_country",
+    "owe_trans_data_del",
+    "scan_profile_check",
+    "sta_update_power_off_reset_flag",
+    "wifi_connect_process",
+    "wifi_disable_pmf_config_process",
+    "wifi_log",
+    "wifi_nvs_cfg_init",
+    "wifi_nvs_cfg_item_init",
+    "wifi_nvs_commit",
+    "wifi_nvs_compare_cfg_diff",
+    "wifi_nvs_deinit",
+    "wifi_nvs_init",
+    "wifi_nvs_load",
+    "wifi_nvs_set",
+    "wifi_nvs_set_sta_listen_interval",
+    "wifi_nvs_validate_ap_num",
+    "wifi_nvs_validate_ap_password",
+    "wifi_nvs_validate_country",
+    "wifi_nvs_validate_lr_info",
+    "wifi_nvs_validate_sta_listen_interval",
+    "wifi_nvs_validate_sta_password",
+    "wifi_nvs_validate_sta_sae_identifier",
+    "wifi_set_auto_connect_process",
+    "wifi_set_band_mode_process",
+    "wifi_set_bw_nvs",
+    "wifi_set_country",
+    "wifi_set_default_ssid",
+    "wifi_set_mode_process",
+    "wifi_softap_set_config",
+    "wifi_softap_start",
+    "wifi_station_get_config_local",
+    "wifi_station_save_ap_channel",
+    "wifi_station_set_config_local_2.constprop.0"
+   ],
+   "writers_sha256": [
+    "18be6f033ca9dbe7a7f7d4ddc3ef6ce7bce2e2b3904e5d100e51242eeab9a19d",
+    "07194b71cc88648ea9f569d8feddd7ec4a836ee2c3f61b7e9b359aa001d6ba27",
+    "9a38111092c14ea6e4fc6dca775ff797c1469a552f896645d282799b975095f8"
+   ],
+   "provenance": "Census: README steps 7 and 9 (re-run with the order-independent globflow, pp-refresh 397ec7fd) (globflow.py, anchor- and addend-aware, over libnet80211.a: every word store into s_wifi_nvs stores a constant, a clamped length, an enum value, a handle or a copy of another s_wifi_nvs word; block writes copy configuration, frame, NVS or text bytes; the escape groups are the NVS adapter calls, console text and hexstr2bin). Three writers are held (private) and listed by hash. 6 frame-slot rows in one held function: verified by a private review (coordinator, 2026-12-22): no callee can reach the slot or retain the address."
+  }
+ ]
+}

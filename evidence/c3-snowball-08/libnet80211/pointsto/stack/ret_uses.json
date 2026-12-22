@@ -1,0 +1,9 @@
+{
+ "schema": "ret-uses/1",
+ "functions": {
+  "esp_wifi_get_appie_internal": {
+   "use": "null-test",
+   "provenance": "Declared only in components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:273 (not public API). Its only callers in ESP-IDF v6.1.1 components/ are esp_wps.c:1305 and :1309, each `if (esp_wifi_get_appie_internal(...) == NULL)`; the result is used no other way."
+  }
+ }
+}
