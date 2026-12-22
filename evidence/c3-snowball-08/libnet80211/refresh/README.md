@@ -34,8 +34,7 @@ and fails if any site is unclassified.
 | Class | Sites | What it means here |
 |---|---:|---|
 | closed: case | 18 | two-way now through new in-domain cases (below) |
-| proof for review | 9 | two proofs in this directory |
-| approved | 9 | already reviewed infeasible; the body is partial for other sites |
+| approved | 18 | reviewed infeasible: 9 earlier, and the 9 sites of the two proofs here (review 66, [REVIEW-66.md](REVIEW-66.md)) |
 | proof pending review (n80-proofs2) | 1 | `wifi_connect_process` 0xfc (PROOF-wcp-gic116, conditional) |
 | proof candidate | 33 | a route is named in the note, not finished: 17 WAPI-gated sites ([CANDIDATE-wapi-gate.md](CANDIDATE-wapi-gate.md)) and 9 `ieee80211_max_bandwidth_negotiation_process` re-reads of `g_ic`+16 (below) |
 | open-caller | 10 | an entry NULL test with a NOT-NN caller |
@@ -62,9 +61,9 @@ The fix keeps the labels and adds twins, appended after every other case, whose 
 | `scan_parse_beacon` | 164/179 | 177/179 | 0xb0 open; see census.json |
 | `scan_add_ssid.isra.0` | 20/26 | 22/26 | see census.json |
 
-### Proofs for review
+### Proofs (approved by review 66, 2026-12-21)
 
-| Proof | Sites | Bodies that would become strong |
+| Proof | Sites | Bodies now strong |
 |---|---|---|
 | [PROOF-refresh-guarded-args.md](PROOF-refresh-guarded-args.md) | 8 entry NULL asserts (guardnn, review-52 method) | `chm_set_home_channel`, `ieee80211_phy_init`, `ieee80211_recv_action` |
 | [PROOF-refresh-decap-open-rom.md](PROOF-refresh-decap-open-rom.md) | `ieee80211_crypto_decap` 0x6 (review-56 method; slot 96 is read only by the unreachable ROM `sta_input`) | `ieee80211_crypto_decap` |

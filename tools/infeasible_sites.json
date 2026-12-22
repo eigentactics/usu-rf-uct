@@ -17500,7 +17500,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-36",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved with amendments, both folded in: the two other head+88 writers are listed in §2, and the esp_timer OBSS-scan path is stated as the domain boundary in §3. Coordinator ruling: esp_private headers are not public API."
+        "review_notes": "Approved with amendments, both folded in: the two other head+88 writers are listed in \u00a72, and the esp_timer OBSS-scan path is stated as the domain boundary in \u00a73. Coordinator ruling: esp_private headers are not public API."
       },
       {
         "archive": "libsmartconfig.a",
@@ -17510,7 +17510,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-36",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved with amendments, both folded in: the two other head+88 writers are listed in §2, and the esp_timer OBSS-scan path is stated as the domain boundary in §3. Coordinator ruling: esp_private headers are not public API."
+        "review_notes": "Approved with amendments, both folded in: the two other head+88 writers are listed in \u00a72, and the esp_timer OBSS-scan path is stated as the domain boundary in \u00a73. Coordinator ruling: esp_private headers are not public API."
       }
     ],
     "TOUCH_Init_guide_glob": [
@@ -19241,6 +19241,114 @@
         "argument": "Entry NULL test (beqz a0 on the entry value; NULL arm = wifi_log then j .) never taken: its callers hostap_input +0x5de and sta_input +0x510 pass a guarded a0. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
         "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
         "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      }
+    ],
+    "chm_set_home_channel": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x12",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (7 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. One call (wifi_softap_start +0x27e) passes s0+322 with s0 a guarded, dereferenced vap pointer (12-18 guarded-value-plus-constant rule). Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "ieee80211_phy_init": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x1a",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (8 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "ieee80211_recv_action": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x0",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (2 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "hostap_recv_mgmt": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x2c",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (1 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "cnx_node_join": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x1c",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (1 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "ieee80211_alloc_proberesp": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x24",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (1 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "ieee80211_assoc_req_construct": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x24",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (1 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "ieee80211_assoc_resp_construct": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x12",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every relocation naming the body in the 17 pinned archives is an R_RISCV_CALL (1 call(s)), each passing a0 non-NULL on every path (guardnn must-analysis: zero-test guards, mv copies, callee-saved registers across calls). No address-forming or data relocation and no mid-body reference, and the body is not in the C3 ROM linker scripts, so no table or ROM revision can enter it. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf parser, all 461 members), NN at all 22 calls (own must-analysis; plain 21/22, plus-constant 22/22, matching guarded-args.txt), the entry prologues, and the plus-constant case; mutation controls flip verdicts. Text nit T1 and the SoftAP-off note applied."
+      }
+    ],
+    "ieee80211_crypto_decap": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x6",
+        "argument": "Entry NULL test of a0 (NULL arm = wifi_log then j .) never taken: the default build links the flash body (rom.ld comments it out; only the rev101 eco7 script binds the ROM copy, disabled-by-esp-idf). Its three direct calls (hostap_input +0x4e0, +0x5f6; sta_input +0xec) pass a0 non-NULL (guardnn). The only other relocations are net80211_funcs_init storing it at slot 96; no flash code reads slot 96 (taint56 flash: reads 132, 192-212 only), and the only ROM reader in rev0/rev3/rev101 is the ROM sta_input copy, which is unreachable (review 56 F2). Register facts only.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-decap-open-rom.md; evidence/c3-snowball-08/libnet80211/refresh/guarded-args.txt; evidence/c3-snowball-08/libnet80211/refresh/rom-slot96.txt; evidence/c3-snowball-08/libnet80211/refresh/REVIEW-66.md",
+        "author": "claude/n80-refresh (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-66, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "APPROVE: reviewer re-derived flash callers, slot-96 readers with its own CFG dataflow and a base-agnostic lw-96 call cross-check (only ROM sta_input), and ROM sta_input unreachability (no direct, constant or data-word references in any revision); mutation control reports both. Text nit T2 applied."
       }
     ]
   }

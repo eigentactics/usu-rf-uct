@@ -20,7 +20,7 @@
   "disabled-by-esp-idf (body)": "the body's only callers are compiled out in the default build"
  },
  "counts": {
-  "approved": 9,
+  "approved": 18,
   "closed: case": 18,
   "debt: heap points-to": 36,
   "debt: in-domain race arm": 1,
@@ -28,7 +28,6 @@
   "open": 23,
   "open-caller": 10,
   "proof candidate": 33,
-  "proof for review": 9,
   "proof pending review (n80-proofs2)": 1
  },
  "total": 206,
@@ -58,8 +57,8 @@
      "outcomes_reached": [
       "0x3c"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (7 callers NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     }
    }
   },
@@ -157,8 +156,8 @@
      "outcomes_reached": [
       "0x1e"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (1 caller NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x24": {
      "regress_class": "a",
@@ -348,8 +347,8 @@
      "outcomes_reached": [
       "0x2e"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (hostap_input +0x504 NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x34": {
      "regress_class": "a",
@@ -424,8 +423,8 @@
      "outcomes_reached": [
       "0x26"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (ieee80211_send_proberesp +0x5a NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x2c": {
      "regress_class": "a",
@@ -472,8 +471,8 @@
      "outcomes_reached": [
       "0x26"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (ieee80211_send_mgmt +0x76 NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x2c": {
      "regress_class": "a",
@@ -520,8 +519,8 @@
      "outcomes_reached": [
       "0x14"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (ieee80211_send_mgmt +0x10a NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x18": {
      "regress_class": "a",
@@ -588,8 +587,8 @@
      "outcomes_reached": [
       "0x30"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-decap-open-rom.md (3 flash callers NN; slot 96 read only by the unreachable ROM sta_input copy, taint56)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     }
    }
   },
@@ -920,8 +919,8 @@
      "outcomes_reached": [
       "0x44"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (8 callers NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     }
    }
   },
@@ -932,8 +931,8 @@
      "outcomes_reached": [
       "0x2e"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-refresh-guarded-args.md (2 callers NN)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     }
    }
   },

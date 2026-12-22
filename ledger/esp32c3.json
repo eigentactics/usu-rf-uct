@@ -1169,8 +1169,12 @@
       "evidence": "evidence/gemini-trial-01-wave3-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "9/10",
-      "evidence_strength": "partial",
-      "reach_receipt": "tools/reach-receipts/ieee80211_phy_init.json"
+      "evidence_strength": "strong",
+      "reach_receipt": "tools/reach-receipts/ieee80211_phy_init.json",
+      "notes": "2026-12-21 infeasible review 66 audit: evidence_strength partial -> strong: the only one-way site (0x1a, entry NULL test) is infeasible, reviewed (tools/infeasible_sites.json, evidence/c3-snowball-08/libnet80211/refresh/PROOF-refresh-guarded-args.md).",
+      "infeasible_sites": [
+        "0x1a"
+      ]
     },
     "ieee80211_regdomain_max_tx_power": {
       "member": "ieee80211_regdomain.o",
@@ -1311,8 +1315,11 @@
       "evidence": "evidence/gemini-trial-01-wave4-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/3",
-      "evidence_strength": "partial",
-      "reach_receipt": "tools/reach-receipts/chm_set_home_channel.json"
+      "evidence_strength": "strong",
+      "reach_receipt": "tools/reach-receipts/chm_set_home_channel.json",
+      "infeasible_sites": [
+        "0x12"
+      ]
     },
     "chm_start_op": {
       "member": "wl_chm.o",
@@ -2264,9 +2271,12 @@
       "evidence": "evidence/candidates-02/board-reach.json",
       "strict_logs": true,
       "branch_coverage": "11/12",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_recv_action.json",
-      "reach_receipt": "tools/reach-receipts/ieee80211_recv_action.json"
+      "reach_receipt": "tools/reach-receipts/ieee80211_recv_action.json",
+      "infeasible_sites": [
+        "0x0"
+      ]
     },
     "ieee80211_register_hostap_timer": {
       "member": "ieee80211_timer.o",
@@ -5089,9 +5099,12 @@
       "evidence": "evidence/candidates-02/board-reach.json",
       "strict_logs": true,
       "branch_coverage": "8/9",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_crypto_decap.json",
-      "reach_receipt": "tools/reach-receipts/ieee80211_crypto_decap.json"
+      "reach_receipt": "tools/reach-receipts/ieee80211_crypto_decap.json",
+      "infeasible_sites": [
+        "0x6"
+      ]
     },
     "ieee80211_crypto_bip_encrypt": {
       "member": "ieee80211_crypto.o",
