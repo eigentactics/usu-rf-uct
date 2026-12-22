@@ -19,7 +19,7 @@ The record is `desk-4.json`, in the per-body shape of `desk-2.json` and `libnet8
 | disabled-by-esp-idf (proposed) | 8 |
 | group_c, ROM-bound (`rssi_margin`) | 1 |
 | board proposal | 46 |
-| held (F-08) | 2 |
+| held (private); see coordinator | 2 |
 | open (analysis) | 4 |
 
 ## Method
@@ -105,15 +105,15 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   sub-dumps. The API is public and ungated. Its earlier entry was in a libnet80211-coverage round.
 - **P-11B (4).** `esp_wifi_config_11b_rate`, called between init and start, reaches
   `ic_set_bar_rate`, `rcSetBarRate` (through pp.o's `ppSetBarRate`), `ic_trc_update_def_rate` and
-  `trc_update_def_rate`. `rcSetBarRate` only writes the configured BAR rate. It is not BAR frame
-  handling; the coordinator confirmed on 2026-12-21 that it falls outside the hold (desk 4b below).
+  `trc_update_def_rate`. `rcSetBarRate` only writes the configured rate; the coordinator
+  confirmed on 2026-12-21 that it is not held (desk 4b below).
 - **P-MACSLEEP (6).** `hal_beacon_ie_crc_get`/`_set`, `hal_disable_mac`/`hal_enable_mac` and
   `hal_ba_session_store`/`_restore`.
   - Their callers are the ROM-bound `wdev_mac_*` bodies, entered in ps-a2. Each calls these
     unconditionally.
   - ps-a2's override coverage of linked callees was not shipped. So: rerun ps-a2 with JTAG
     breakpoints, or let `romov_reach.py` credit callees.
-  - The BA-slot arms of the store/restore pair are held for strength (F-08); reach only.
+  - Some arms of the store/restore pair are held (private); see coordinator. Reach only.
 - **P-ROMOV-JTAG (2).** `ic_ebuf_recycle_tx` and `lmacRxDone` are ROM-bound and selectable, but
   uninstrumented. Use override plus JTAG on the default chain.
 - **P-JTAG-ASM (1).** `ic_set_bssid`'s RISC-V body is a naked asm tail call, which coverage cannot
@@ -141,8 +141,8 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
   - **The three `Rate2SchedIdx` bodies.** `rcUpdatePhyMode` installs them at rc+116 by phymode.
     - Callers: flash `rcUpdateRate` (rc+14 == 2, more than 125 ms elapsed), ROM-bound
       `rcGetAmpduSched`, and `rcUpdateTxDoneAmpdu2`.
-    - Only the `rcUpdateRate` route is proposed. The two A-MPDU callers depend on TX BA session
-      state from a received ADDBA response (F-08).
+    - Only the `rcUpdateRate` route is proposed. The other two callers are held (private); see
+      coordinator.
     - Open question: the writer that sets rc+14 to 2.
   - **The three `rcGet11*HighestRateIdx` bodies.** They need a non-zero byte +25 in `ic_set_trc`'s
     config argument; its writer is not resolved. The `trc_onAmpduOp` write is not touched.
@@ -161,9 +161,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 
 ## Held (2) and open (4)
 
-- **Held (F-08); see coordinator.**
-  - `hal_agreement_clr_rx_ba`: its only caller is the rig-gap `ic_reset_rx_ba`.
-  - `hal_ba_session_restore_by_hw_index`: its only caller is `ampdu_process_multicast_address_qos_frame`.
+- **Held (2): held (private); see coordinator.** Names not tracked.
 - **Open:**
   - **`esf_buf_recycle_default_handler`.** Still waits on the typed buffer census of the +26 type
     byte, which is an interior-pointer trap.
@@ -184,8 +182,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 2. **ROM-binding Kconfig choice.** Rule on `lmac_update_tx_statistic`: is a non-default Kconfig
    choice that selects a ROM-binding linker script (`ESP32C3_REV_MIN_101`, `eco7.ld`) a ground for
    disabled-by-esp-idf?
-3. **`rcSetBarRate`.** Confirm it falls outside the F-08 hold (a config writer, not frame
-   handling).
+3. **`rcSetBarRate`.** Confirm it falls outside the hold (a config writer).
 4. **`rssi_margin`.** Add it to `group_c`, as for `ppResortTxAMPDU` (ROM_ONLY, triage-02 hazard 4).
 
 ## Desk 4b (2026-12-21): rulings applied, FTM re-audit
@@ -194,7 +191,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 - **FTM attach stub.** Bodies reachable only through what `ieee80211_ftm_attach` installs are
   disabled-by-esp-idf. Bodies that public APIs reach without the attach stay in domain.
 - **`lmac_update_tx_statistic`:** disabled-by-esp-idf, since the rev101 ROM binding is non-default.
-- **`rcSetBarRate`:** outside F-08.
+- **`rcSetBarRate`:** outside the hold.
 - **`rssi_margin`:** joins `group_c`.
 
 **Libpp records.** `desk-4.json` carries the rulings. `wDev_ftm_record_t1t4` moves from open to

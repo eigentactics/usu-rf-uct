@@ -141,20 +141,18 @@ In every in-domain execution, each body is entered with the tested parameter non
   concurrency, callbacks, faults or retail UB. Copy tracking (strength-ht2) is used once:
   `ampdu_dispatch_as_many_as_possible` passes `s2`, a copy of its guarded `a1`, to
   `ampdu_dispatch`. That call is not claimed here.
-- **Embargo.** The `ampdu_dispatch*` and `ieee80211_ampdu_reorder` arguments are reorder-state
+- **Hold scope.** The `ampdu_dispatch*` and `ieee80211_ampdu_reorder` arguments are reorder-state
   pointers, tested for NULL. No frame field is involved, and the callers here are on the data
-  receive path (`sta_input`, `hostap_input`, through `ieee80211_ampdu_reorder`), not the BA/ADDBA/BAR
-  action path. `ieee80211_ampdu_request` is the send-side request. Both are covered by the
+  receive path (`sta_input`, `hostap_input`, through `ieee80211_ampdu_reorder`).
+  `ieee80211_ampdu_request` is the send-side request. Both are covered by the
   coordinator's ruling recorded in `COORDINATOR-NOTES.md` as "2026-12-20 ruling: embargo scope for
   entry NULL tests and data-path sites".
 
 ## Not claimed (recorded in README.md)
 
-- `ampdu_dispatch` 0x0: every flash call passes NN `a0`, but one caller is `ampdu_dispatch_upto`,
-  which the BAR handler `ieee80211_process_bar_info` also calls. Held for the coordinator. The body
-  stays `partial` anyway because of 0x6, a heap-field re-read.
-- `ampdu_dispatch_upto` 0x18 and 0x1c: one caller is `ieee80211_process_bar_info`, on the BAR
-  receive path (0x18's `a0` is NOT-NN there). Held.
+- `ampdu_dispatch` 0x0: held (private); see coordinator. The body stays `partial` anyway because of
+  0x6, a heap-field re-read.
+- One more body (2 sites): held (private); see coordinator.
 - `ieee80211_ampdu_reorder` 0x1c: `a1` is the entry `a1` of `sta_input` and `hostap_input`, which the
   rx path reaches through `net80211_funcs` slots 88 and 132 from ROM and libpp. Open-caller.
 - `ieee80211_ampdu_start_age_timer` 0x18 tests the global byte `g_ic`+584, not an argument. Its

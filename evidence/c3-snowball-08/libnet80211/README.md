@@ -541,9 +541,7 @@ desk checks were the regenerated `caller_census.py` output (callers and roots), 
 site in the pinned archives, and ESP-IDF's headers and Kconfig. Each of the 18 is reached through a
 public API under the default sdkconfig, or the reach depends on a private lead:
 - 14 get a board proposal (below);
-- 4 are held (private); see coordinator: `esp_wifi_scan_sort_ap_records`,
-  `esp_wifi_scan_sort_get_cur_ap_info`, `esp_wifi_scan_sort_get_cur_ap_record` and
-  `wifi_sta_restore_default_mac`.
+- 4 are held (private); see coordinator.
 
 `dispositions.json` is unchanged.
 
@@ -697,8 +695,8 @@ The 21 FTM entries are all of group D (the 2026-12-20 FTM ruling), including
   then a join to the rig AP. These are the same calls as scenario h, which returned at the gate.
 - **A-MSDU.** Init with `amsdu_tx_enable = 1`, `cache_tx_buf_num = 16` and `feature_caps` bit 1,
   then join our rig AP (HT) and send the same data burst as rounds n and o.
-  - A-MSDU TX needs an ordinary BA session with our own AP. The embargo allows this only as
-    standards-conforming traffic, and no case or note may describe it.
+  - A-MSDU TX needs ordinary, standards-conforming traffic with our own AP; no case or note
+    describes it.
   - If no A-MSDU forms on this rig, that becomes a rig-gap question. The desk has not shown the
     conditions under which `ieee80211_encap_amsdu` aggregates.
 
@@ -907,13 +905,8 @@ only a `wifi_init_config_t` field, such as a `feature_caps` bit, is in domain. T
 init config. Cached TX needs no PSRAM on the C3: libpp sets up the cache buffers with
 `esf_buf_setup_static`, which allocates dynamically.
 
-**Held (private); see coordinator.** `addba_timeout`, `addba_timeout_process`, `ieee80211_addba`,
-`ht_send_action_ba_delba`, `ieee80211_recv_bar`, `ieee80211_process_bar_info`,
-`ampdu_process_multicast_address_qos_frame`, `ampdu_dispatch_all`, `ampdu_dispatch_as_many_as_possible`,
-`ampdu_dispatch_movement`, `ampdu_dispatch_upto`, `ieee80211_ampdu_start_age_timer`,
-`ieee80211_parse_wpa`, `wpa_cipher`, `sta_is_11r_enabled`, `hostap_recv_ctl`, `ieee80211_send_nulldata`
-and `wifi_nvs_reset_current_ap_info`. No cases or proofs are written for them; any board reach comes from
-ordinary traffic only.
+**Held (private); see coordinator.** 18 bodies (names not tracked). No cases or proofs are written for
+them; any board reach comes from ordinary traffic only.
 
 **FTM callbacks.** `ftm_record_t1t4_cb`, `ftm_set_t1t4_cb` and `ieee80211_ftm_measurement_txcb` stay
 candidates. libpp calls `ftm_record_t1t4_cb` only through `wDev_ftm_record_t1t4`, from `lmac_record_txtime`,
@@ -1258,8 +1251,8 @@ step, which timed out by design.
   - `ieee80211_get_key`, from `sta_eapol_txdone_cb`;
   - `esp_wifi_enable_sae_pk_only_mode_internal`, from `wpa_supplicant_transition_disable`;
   - `ieee80211_parse_wapi`, from `scan_profile_check`;
-  - `ieee80211_addba`, `addba_timeout` and `addba_timeout_process`. These are reach only, by ordinary
-    traffic from our own AP; they stay held for cases and proofs.
+  - three more bodies, reach only, by ordinary traffic from our own AP (held (private); see
+    coordinator).
 - From apiz4b:
   - `sta_assoc_comeback`;
   - `ieee80211_sta_retry_assoc` and `sta_retry_assoc`, from the rejoin after the reset without
@@ -1321,8 +1314,8 @@ before the first flash, then restored and read back afterwards.
 
 **Promotions.** `promote` moved 2 bodies from candidate to whole:
 - `ieee80211_setup_lr_rates`, from `recv_assoc`;
-- `hostap_recv_ctl`, from `hostap_input`. This is reach only, by ordinary traffic from our own power-save
-  station; it stays held (private) for cases and proofs.
+- one more body, reach only, by ordinary traffic from our own power-save station (held (private); see
+  coordinator).
 
 The SoftAP power-save buffering bodies that ran here (`ieee80211_psq_is_buff_pkt`, `ieee80211_set_tim`,
 `ieee80211_hostapd_ps_txcb`) were already whole. The other `ieee80211_psq_*` candidates were not entered.

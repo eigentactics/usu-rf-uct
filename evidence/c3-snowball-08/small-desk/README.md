@@ -71,16 +71,7 @@ no referrer outside the ones the recorded dispositions already account for:
 - The grade receipts come from `tools/grade_reproduce.py` at `58014659`. The ledger change comes
   from `tools/ledger_sync.py --without-evidence`.
 
-**libsmartconfig: 4 partial, held (private); see coordinator.**
-
-| Body | Grade | Status |
-|---|---|---|
-| `TOUCH_Deal_with` | 175/245 | ESP-Touch v1 decoding |
-| `TOUCH_Find_sync_ht20` | 52/77 | ESP-Touch v1 decoding |
-| `sc_recv_completed` | 55/100 | ESP-Touch v2 decoding |
-| `KISS_Find_channel_direct` | 20/37 | AirKiss; candidate, rig-gap |
-
-All four are ESP-Touch or AirKiss parsing, which the private leads cover. No one-way-site census or
+**libsmartconfig: 4 partial bodies, held (private); see coordinator.** No one-way-site census or
 proof was written for them. The proofs and reviews that already exist are in
 `evidence/c3-snowball-07/smartconfig/proofs/` and `stub-audit/LOWERINGS.md`.
 

@@ -48,7 +48,7 @@ they have 63 one-way or never-executed sites. `census.json` classifies every sit
   - `scan_add_ssid.isra.0` ×4;
   - `scan_parse_beacon` 0x1c4, whose test value comes from received IE bytes;
   - `hostap_input` 0x428..0x4e8 (6) and `hostap_recv_mgmt` 0xf96;
-  - `cnx_sta_associated` 0x17c: its index-bound census reaches a private lead (cnx3).
+  - One site: held (private); see coordinator (cnx3).
 
 ## Proofs
 

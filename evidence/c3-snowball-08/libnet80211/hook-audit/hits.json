@@ -597,65 +597,6 @@
    "class": "b: fixture timer-arm stores frame/vap fields; no retail writer in the window (labelled in 680381c2)"
   },
   {
-   "body": "ieee80211_parse_beacon",
-   "writer": "guest 0x28556 [a2+0x26]",
-   "read_pc": "0x15a",
-   "reread_pc": "0x572",
-   "cases": [
-    42,
-    43,
-    44,
-    45,
-    46
-   ],
-   "callee": "poke_cb",
-   "class": "held (private); see coordinator"
-  },
-  {
-   "body": "ieee80211_parse_beacon",
-   "writer": "guest 0x28556 [a2+0x29]",
-   "read_pc": "0x15a",
-   "reread_pc": "0x572",
-   "cases": [
-    47
-   ],
-   "callee": "poke_cb",
-   "class": "held (private); see coordinator"
-  },
-  {
-   "body": "ieee80211_parse_beacon",
-   "writer": "guest 0x28556 [other]",
-   "read_pc": "0xcc",
-   "reread_pc": "0x5f0",
-   "cases": [
-    48
-   ],
-   "callee": "poke_cb",
-   "class": "held (private); see coordinator"
-  },
-  {
-   "body": "ieee80211_parse_beacon",
-   "writer": "guest 0x28556 [a3+0x1]",
-   "read_pc": "0x418",
-   "reread_pc": "0x174",
-   "cases": [
-    49
-   ],
-   "callee": "poke_cb",
-   "class": "held (private); see coordinator"
-  },
-  {
-   "body": "ieee80211_parse_beacon",
-   "writer": "guest 0x28556 [other]",
-   "read_pc": "0x56",
-   "reread_pc": "0x214",
-   "cases": [
-    50
-   ],
-   "callee": "poke_cb",
-   "class": "held (private); see coordinator"
-  },
-  {
    "body": "ieee80211_parse_wapi",
    "writer": "guest 0x2827e [other]",
    "read_pc": "0x30",
@@ -1198,5 +1139,9 @@
    "callee": "memcpy",
    "class": "a: out-parameter of the called function, written by the retail callee during the call (same task): the body's own memcpy/memmove call (libc semantics; ROM copy on silicon)"
   }
- ]
+ ],
+ "held_hits": {
+  "count": 5,
+  "note": "held (private); see coordinator; not listed"
+ }
 }

@@ -448,7 +448,7 @@ These rounds follow the coordinator-approved design. Group C bodies are all link
 
 ### Results
 - **Promotions:** none.
-- **Held:** `ppCalTkipMic`, `ic_obtain_key` and `hal_crypto_is_key_valid` are held (private); see coordinator.
+- **Held:** 3 bodies, held (private); see coordinator.
 - **Rig-gap** (`libpp/dispositions.json`, with the reasons and attempts):
   - `lmacStopTransmit` and `ppDirectRecycleAmpdu`. The drain analysis shows the final `esp_wifi_stop` idles the hardware queues before they are checked, and two busy-stop attempts failed.
   - `lmacProcessTxseckiderr`.

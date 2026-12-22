@@ -194,8 +194,8 @@ Proposed rounds, in yield order (board agent only):
    control and the ESP vendor commands that bt.c enables. No peer needed.
 2. **DTM round** over the same image: LE transmitter/receiver/enhanced test and test end, at the
    0 dBm BLE cap, channels per the radio rules.
-3. **Extended and periodic advertising** through HCI (advertiser side only). Not run for now: it would
-   run held bodies (coordinator 2026-12-21; held (private); see coordinator).
+3. **Extended and periodic advertising** through HCI (advertiser side only). Not run for now
+   (coordinator 2026-12-21).
 4. **Connection rounds with the C3 peer:** both roles, connection-parameter update, PHY update,
    channel-map update, data length, feature and version exchange, pairing and LE ping, disconnect.
 5. **Lifecycle round:** init/enable/disable/deinit/re-init cycles, TX power set/get, modem sleep.
