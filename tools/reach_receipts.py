@@ -210,6 +210,17 @@ OVERRIDE_RUNS = {
     "evidence/romov-cov-02/reached-bt-healthy.json": {
         "c3s1": ("8910b2b91a47c829995230e804be78fdb64e85e6cc9d289f12753aa08f39aa4e", "romov-cov-02/c3s1-cov1of2", "pass"),
     },
+    # snowball 08 BLE VHCI sweep (round 1): the four ROM-override coverage shards (romov_reach.py --bt).
+    "evidence/c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/reached-bt.json": {
+        "c1of4": ("2bdd2540585b65466fe8766de6c094b214623772915ed00a6c89fec55c2783f4",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+        "c2of4": ("a7700fc1205731f74f79d6895118125da750b44b91ddb14b3853c5b9e300cf59",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+        "c3of4": ("a9b02f37f42e8f166f3d95a61cf6baf2bb38cb2a5861c189ef3d7771682b40de",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+        "c4of4": ("47fe4fdef57b32581247b6c504c9a069c3da1c583ab7b235dffc11b0894759d4",
+                   "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526", "pass"),
+    },
     "evidence/romov-cov-04/reached-bt-union.json": {
         "fixed1of2": ("bee7edf949b8bfefc80c5d741fef38850530a359b0eca2b8b7915267d3d11255", "romov-cov-04/fixed-half-1of2", "pass"),
         "c2of8": ("4ff8095be039d127a9314dd3d90644b556047c6d3529687db8db488997cb16eb", "romov-cov-04/shard-2of8", "pass"),

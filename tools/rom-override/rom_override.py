@@ -89,7 +89,8 @@ REACHED = {
     "evidence/rom-override-02/bt-reached.json": "btdm",  # fail-then-pass on p1 (Bug #57)
     "evidence/romov-cov-01/reached.json": "wifi",  # C3_COVERAGE app-ab runs on p6 (coord-3)
     "evidence/romov-cov-02/reached-bt-healthy.json": "btdm",  # BLE soak, coverage shard 1/2 (healthy run c3s1)
-    "evidence/romov-cov-04/reached-bt-union.json": "btdm",  # six healthy BLE coverage shards (coord-4)
+    "evidence/romov-cov-04/reached-bt-union.json": "btdm",
+    "evidence/c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/reached-bt.json": "btdm",  # snowball 08 BLE VHCI sweep (round 1), four C3_ROM_OVERRIDE coverage shards (board-3)  # six healthy BLE coverage shards (coord-4)
     "evidence/romov-board-01/reached-p6-restarts.json": "wifi",  # AP-restart soak, p6
     "evidence/romov-board-01/reached-k6b-modem-ba.json": "wifi",  # modem-sleep + BA, k6b
     "evidence/romov-board-01/reached-k6b-modem-ba-c.json": "wifi",  # same, C table image
