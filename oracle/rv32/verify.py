@@ -6614,8 +6614,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0xfc: infeasible: re-read of g_ic+116, which 0x4c found zero on the same path
         # 0x104: infeasible: re-read of the SSID length nvs+4, which 0xe4 already found to be neither 0 nor -1
         # 0x124: infeasible: s5 (SSID length) lies in 1..32 after 0x104/0x10c and is not changed in the loop
-        # 0x26e: two-way through the re-entrant app log hook cases (log_reentry.py, STA set_config)
-        # 0x274: infeasible: same re-read, at most 32
+        # 0x26e: two-way through the re-entrant app log hook cases (log_reentry.py, STA set_config):
+        #   the hook's nested esp_wifi_set_config stores length 0 before the 0x264 re-read
+        # 0x274: open (proof candidate): the 0x264 re-read is > 32; the nested store clamps to 32
         "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x274},  # libnet80211: 5 one-way, not reached by fixture cases (no case_search.py config)
         "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
         "lmacSetTxFrame": {0x130},  # libpp: 1 one-way, not reached by case_search.py search
