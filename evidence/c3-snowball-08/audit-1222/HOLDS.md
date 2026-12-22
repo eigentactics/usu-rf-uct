@@ -54,7 +54,7 @@ cannot re-promote it.
 
 | # | Key | Archive | Source | strength_hold |
 |---:|---|---|---|---|
-| 1 | mt_get_key_idx.constprop.0 | libespnow | A-1222 sample: WRONG | audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22) |
+| 1 | mt_get_key_idx.constprop.0 | libespnow | A-1222 sample: WRONG | audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22); lifted 2026-12-22: construction v2 approved on review 70's re-review; strong at 3/5 |
 | 2 | mt_set_peer_rate_config | libespnow | A-1222 sample: WRONG | audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22) |
 | 3 | mesh_get_subnet_nodes_num | libmesh | A-1222 sample: WRONG | audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22) |
 | 4 | mesh_nwk_process_scan_done | libmesh | A-1222 sample: WRONG | audit A-1222: counted arms without in-domain witness; pending fix (2026-12-22) |

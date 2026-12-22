@@ -364,10 +364,58 @@ store's width. A byte store cannot carry a pointer that the model could load bac
 are X. So an opt-in "sub-word stores carry X" (the store-side dual of `--stack-subword-scalar`) is the candidate.
 It needs the same ruling.
 
+## Step 6: sub-word stores and loads as scalars, with the byte-assembly guard
+
+Ruling 2026-12-22 (COORDINATOR-NOTES): sub-word loads and stores may be treated as scalars, but only behind a
+mechanical guard for byte-assembled pointers. Where the guard fires, the pointer is kept and escapes.
+
+**`--subword-store-scalar`** (main loop). An `sb`/`sh` store writes X (a scalar), except in a guarded function.
+
+- A function is guarded (`SHIFTPTR`) once one of its right shifts (`srli`/`srai`/`srl`/`sra`) has a source that
+  may hold a pointer. Such a function can store the shifted parts of a pointer to adjacent bytes (a packed
+  struct). There its sub-word stores keep their values, and the function reruns at once.
+- One exception: a `srli`/`srai r, k` whose source was set, in the same straight-line run, by `slli r, _, k`.
+  That pair is the zero or sign extension of the low bits (GCC's zext.h, also with another instruction scheduled
+  between). It extracts no upper part.
+- Output: `## SUBWORD N scalarised sub-word stores of possible pointers; M functions guarded`, plus one
+  `SUBWGUARD fn+0xaddr` line per guarded function.
+
+**The `--stack-subword-scalar` guard** (stackuse; that option came in step 5).
+
+- A dropped sub-word load through a parameter tags its result. If a tagged value is combined, stored, passed to a
+  call or returned, the dropped reads count after all. "Combined" means any ALU operation except `andi`/`zext`
+  and compares, so this is "words reassembled from byte loads".
+- A tagged value that is only compared stays dropped.
+
+Not covered by either guard: a byte-copy loop that moves a pointer through memory one byte at a time (`lbu` then
+`sb`). The main loop's existing rule (a sub-word load is X) already misses that pattern; it is not new here.
+
+**Results** (pass 1; pt-ppbases options plus `--cb-tables --osi-tail --osi-timer-extent`; stack runs seeded,
+resolutions stable):
+
+| | step 5 (stack) | + `--subword-store-scalar` + both guards (stack) | the same, no stack summaries |
+|---|---|---|---|
+| vap+312 / +324 | 565 / 563 | 566 / 564 | 622 / 620 |
+| node+0 | 559 | 560 | 615 |
+| g_ic+16 | 435 | 436 | 437 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same | the same |
+| `G-ESC g_ic`, vap, node | `ieee80211_assoc_req_construct+0x232` | `ieee80211_assoc_req_construct+0x24a` | g_ic `hostap_input+0x64`; vap/node `wifi_create_softap` |
+| sub-word stores scalarised / functions guarded | - | 123 / 48 | 132 / 52 |
+
+Without the `zext.h` exception, `ieee80211_assoc_req_construct` itself was guarded (its `slli 16; srli 16` length
+arithmetic), and `+0x232` stayed the root. With it, `+0x232` is scalarised. The writer counts are pass-1 lower
+bounds; they moved by one, as such counts do when the first escape moves within a function.
+
+**The next root:** `ieee80211_assoc_req_construct+0x24a`, `memcpy(frame + 2, s4 + 4, len)`, where `len` is the
+byte at `s4+0`. The length is not a constant, so the block-copy model copies every word of `s4`'s object into
+untracked memory (`copy-to-untracked`). That carries `&g_ic`, vap and node. `s4` is a length-prefixed byte string
+(an SSID-style element). A per-type "byte string" layout, or a census that its object holds no pointers past +4,
+would resolve it.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 58 checks and 20 mutants. Each check runs
+has 63 checks and 23 mutants (`c_subw.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -418,6 +466,12 @@ without and with the option where both matter.
 - Copies from globals (step 5, `c_ecopy.S`):
   - an element-set copy under `--index` does not carry a word outside its elements;
   - a copy from an escaped global carries ESC (soundness fix).
+- Sub-word stores (step 6, `c_subw.S`, `--fnptr`). Through an untracked pointer:
+  - a byte store of a word loaded from a global holding `&g_obj` escapes without the option and not with it;
+  - a packed-struct store of `&g_obj` (shifted parts to adjacent bytes) still escapes; this is the guard;
+  - a zero-extended low half (`slli 16; li; srli 16`) does not trip the guard.
+- Sub-word frame reads (step 6): a callee that reassembles the node's slot from four byte loads and keeps the
+  word still escapes it under `--stack-subword-scalar`. So does one that loads the word and only compares it.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -433,6 +487,7 @@ without and with the option where both matter.
   - no writer check, an unseeded table slot, no `zext.b` range, `--osi-tail` off;
   - the timer slot's argument not escaping, the callback not escaping, no timer write;
   - sub-word reads widened to every load; element copies reading every word; no GESC on copies;
+  - no sub-word store guard; the reassembly guard ignored;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,

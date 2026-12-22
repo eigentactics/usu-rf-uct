@@ -9,7 +9,9 @@ cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -o "$D/c3b.o" c_stack.S || exit 1
-for c in 20 21; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sw$c.o" c_subw.S || exit 1; done
+riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
+for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/osi$c.o" c_osi.S || exit 1; done
 echo '{"228": ["_timer_disarm", 1, false], "400": ["_queue_send", 3, false]}' > "$D/osi_t.json"
@@ -112,6 +114,14 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'ecopy base'   "$(ew "$D/ec1.o")" ecopy
     lacks 'ecopy-index' "$(ew --index "$D/ec1.o")" ecopy
     has  'gesc-copy'    "$(ew --fnptr "$D/ec2.o")" ecopy
+    has  'subword-word-cmp' "$(cesc $S --stack-subword-scalar "$D/c23.o")" stack-read:rdwc
+    has  'subword-reasm'  "$(cesc $S --stack-subword-scalar "$D/c22.o")" stack-read:rdw4
+    # --subword-store-scalar (c_subw.S) and its guard
+    sg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_|-]*' | awk '{print $NF}' | xargs; }
+    has  'sws base'      "$(sg "$D/sw1.o")" store-through-untracked
+    e=$(sg --subword-store-scalar "$D/sw1.o"); [[ -z $e ]] && echo "ok   sws: a byte store of a loaded word does not escape" || echo "FAIL sws: escapes [$e]"
+    has  'sws-packed'    "$(sg --subword-store-scalar "$D/sw2.o")" store-through-untracked
+    e=$(sg --subword-store-scalar "$D/sw3.o"); [[ -z $e ]] && echo "ok   sws-zexth: a zero-extended low half does not trip the guard" || echo "FAIL sws-zexth: escapes [$e]"
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -147,5 +157,7 @@ mutant timer-no-write  ptsto.py    "s.replace(\"record_write(f, a, 'EXTW:' + tn_
 mutant subword-all-loads stackuse.py "s.replace('ctx.subword_scalar and LOADS[mn] < 4', 'ctx.subword_scalar')" || fail=1
 mutant ecopy-all-words ptsto.py    "s.replace('if A.index and isE(x[2]):', 'if False:')" || fail=1
 mutant gesc-copy-off   ptsto.py    "s.replace('if A.fnptr and x[1] in GESC: dep((\\'GESC\\',)); content |=', 'if False: content |=')" || fail=1
+mutant sws-no-guard    ptsto.py    "s.replace(\"mn in ('sb', 'sh') and id(f) not in SHIFTPTR:\", \"mn in ('sb', 'sh'):\")" || fail=1
+mutant subword-no-reasm stackuse.py "s.replace('    if reasm[0] is not None:', '    if False:')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

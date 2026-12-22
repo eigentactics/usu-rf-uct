@@ -130,9 +130,47 @@ fix, run D's options (libnet80211 + libpp) settle in 15 passes and write both ta
     `sta_input` and `sta_rx_eapol` appear in esp32c2/esp32s31 ROM scripts.
   - `ext` then flows down every call edge from those entries. ppTask dispatch (ROM `ppTask` →
     `g_config_func`, receive slots) never gets the chance to make these functions ppTask-only.
-  - Settling §1 by context table needs a narrower, C3-specific entry list (pt-channels' design
-    choice, so a ruling). Until then §1 stays at cross-check grade for its readers. The
-    `ieee80211_crypto_encap` row is pt-apply's.
+  - Settling §1 by context table needs a narrower, C3-specific entry list. The 2026-12-22 ruling
+    allows one; see the next item.
+- **Contexts with the C3 entry list (item 3, run npN).** `entries.py --target esp32c3` (ruling
+  2026-12-22; `../pointsto/CHANGES.md`, controls in `../pointsto/controls-entries/`) cuts the
+  libnet80211 + libpp entry list from 892 to 492 names ([pt/entries-c3-np.txt](pt/entries-c3-np.txt)).
+  `sta_rx_eapol` and `sta_input` are no longer entries. `esp_wifi_set_ap_key_internal` stays one,
+  because ESP-IDF's hostapd calls it. Run npN is run npD2 with only the entry list changed
+  ([pt/run-nar.sh](pt/run-nar.sh)). It settles in 15 passes and writes
+  [pt/npN.ctx.json](pt/npN.ctx.json) and [pt/npN.slots.json](pt/npN.slots.json).
+  - Counts, npD2 → npN: functions with `ext` 1,901 → 1,754; ppTask-only 3 → 26; leaky address-taken
+    functions 478 → 396 of 553.
+  - **The rows still don't settle.** Every function §1 relies on is still `ext`:
+    `hostap_input`, `cnx_node_join`, `ieee80211_hostap_attach`, `wifi_softap_start`,
+    `wifi_softap_set_config`, `ieee80211_hostapd_beacon_txcb`, `pm_stop`, `sta_rx_eapol`,
+    `sta_input`, `wifi_connect_process` and the IPC handlers. `ieee80211_crypto_encap`,
+    `ieee80211_output_process` and `pp_process_hmac_waiting_txq` are {esp_timer, ext, ppTask}.
+  - **The cause is no longer the entry list.** It is how function atoms become leaky (`FESC`, the
+    run's `out` listing). There are 264 such atoms, and four groups account for most of them:
+    1. **Dispatcher arguments: 140 functions.** `ieee80211_ioctl_process` +0xa6 calls `msg->fn(msg)`.
+       ESP-IDF code posts its own handlers through `esp_wifi_ipc_internal` (eloop, wpa_auth, the
+       roaming and NAN apps), so the target set holds X. The call is then unresolved, and the shared
+       IPC message object escapes with every handler stored in it: 100 functions, among them
+       `wifi_connect_process` and the softap and config handlers. `ieee80211_timer_do_process` +0x90
+       (26) and `pp_timer_do_process` +0xa4 (14) do the same.
+    2. **The `net80211_funcs` pointer is ROM data, and its value before `net80211_funcs_init` is not
+       modelled.** A load returns the heap table plus X. The eight stores in
+       `net80211_softap_funcs_init` therefore also go through X (`store-through-untracked`), which
+       makes `hostap_input`, `wifi_softap_start`, `wifi_softap_stop` and `wifi_softap_set_config`
+       leaky. The table contents are unchanged: they are the census-grade ones above.
+    3. **Registration tables in escaped objects: 45 functions.** `ppRegisterTxCallback` +0x36 (12,
+       including `ieee80211_hostapd_beacon_txcb`), `pm_beacon_offset_funcs_init` (17), and
+       `ieee80211_recv_action_register` / `ieee80211_send_action_register` (16).
+    4. **The rest:** 21 `indirect-ext-content`, 20 `stack-escape` and a few single sites.
+  - Settling §1's readers by context table needs precision work in the points-to tool, not a
+    further entry-list change:
+    - (1) an outside callee reached through a ppTask dispatcher gets the argument, but nothing in
+      ESP-IDF's handlers reads `msg->fn`; this needs an ext-table model of the posted handlers;
+    - (2) needs the initial value of ROM-bss data words (NULL until `net80211_funcs_init`);
+    - (3) needs the reason the registered tables count as escaped.
+    These are design choices for the tool's owners (a ruling). Until then §1 stays at cross-check
+    grade for its readers.
 - **The `wpa_funcs` pointer, `g_ic`+436.** [ff-gic436.txt](ff-gic436.txt) gives the anchor-aware
   census of its loads and stores: 2 writers, 73 field loads in 30 functions, and 48 indexed `g_ic`
   loads in 25 functions.

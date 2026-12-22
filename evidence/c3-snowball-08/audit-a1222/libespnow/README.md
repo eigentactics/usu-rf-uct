@@ -16,7 +16,8 @@ mt_get_user_oui and mt_get_key_idx) and the coordinator's ruling of 2026-12-22 o
 | `PROOF-P-abort-pmp-null.md` | a C3 data access below 0x20000000 is a precise, terminal load/store access fault (TRM v1.4 §1.8, ESP-IDF v6.1.1 PMP entry 0 locked no-access) | proofs may name [P-abort-PMP] |
 | `PROOF-pre-init-espnow.md` | the approved class A/B sites of the six bodies hold for every call, not only after esp_wifi_init returned | DOUBT A closed; no ledger change |
 | `PROOF-mt_set_peer_rate_config-null-args.md` | 0xe -> 0x10 and 0x2a -> 0x10 are infeasible (only caller passes non-NULL config and malloc result) | 0xe and 0x2a go to tools/infeasible_sites.json; the body returns to strong (34/52 + 18 proven) |
-| `CONSTRUCTION-mt_get_key_idx-0x3a.md` | an in-domain schedule (aborted lock waits, lost counter increments; 2026-12-18 rulings) masks all 25 key indices | the witnessing cases stand; if rejected, label cases 1, 5, 9, 15, 16, 17 and lower to partial |
+| `CONSTRUCTION-mt_get_key_idx-0x3a.md` | an in-domain schedule (aborted lock waits, lost counter increments; 2026-12-18 rulings) masks all 25 key indices | rejected (review 70); superseded by v2 |
+| `CONSTRUCTION-mt_get_key_idx-0x3a-v2.md` (+ `keyidx_leak_sim.py`) | a mask-bit leak (an aborted `esp_now_del_peer` inside `ieee80211_mt_key_set_mask`'s read-modify-write) masks all 25 indices with the default config | approved (review 70 re-review): labels removed, strong at 3/5 |
 
 ## Oracle changes
 

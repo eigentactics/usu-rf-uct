@@ -266,3 +266,98 @@ Unmutated baseline: all four modules pass. Two wave49_domain tier-3 tests skip b
 missing. Every control catches its target. The one problem is the g_log_level value set (0..7), which the later
 a1222-fix ruling makes too wide (item 10). That is a data fix in `w5x_global_overrides.json` plus its control
 (the test now expects a twin at 7).
+
+## Re-review: item 4 v2 (claude/keyidx bd528bd6, CONSTRUCTION-mt_get_key_idx-0x3a-v2.md + keyidx_leak_sim.py)
+
+<!-- Copy of the re-review (independent Claude reviewer, 2026-12-22); instruction mnemonics paraphrased. -->
+
+**Verdict: APPROVE** (non-blocking text notes below). Under the 2026-12-22 (keyidx) timing ruling, the mask-bit
+leak schedule exists in domain with the default config, and the six witnessing cases (1, 5, 9, 15, 16, 17) have an
+in-domain state.
+
+### Retail facts, re-derived (same pinned archives as above)
+
+- **R1, the set_mask window.** `ieee80211_mt_key_set_mask` loads the mask word at 0x16, ORs at 0x18 and stores it back at
+  0x1a, at g_ic + (112+i)*4 + 8, that is g_ic+456/460. Nothing disables interrupts and there is no critical section.
+  - With mepc 0x18 or 0x1a, the load has completed and the stale word is in a register.
+  - `clear_mask` is the same read-modify-write at 0x10..0x1e.
+  - The only callers are `mt_set_lmk` +0x50 (after `mt_get_key_idx` at 0x38; 0xffff goes to 0x140, 0x3068) and
+    `mt_clear_lmk` +0x26 (after `ic_del_key`).
+- **R2, `mt_del_peer`.**
+  - It unlinks the node. For a single node (head == tail == node, 0x8c..0x96) it stores 0 to both head (+28)
+    and tail (+32), and fixes the +44 cursor.
+  - If key state is present, it calls `mt_clear_lmk`, frees, and does E-- at 0xc2..0xc6.
+  - It frees the node and does P-- at 0xe2..0xe6.
+  - `ic_del_key` reaches `wDev_remove_KeyEntry`, then `hal_crypto_clr_key_entry`, which makes no calls. Nothing on
+    this path blocks.
+- **R3, `mt_add_peer`.**
+  - `mt_set_lmk` runs at 0x2b6. Only afterwards does 0x2fc/0x300 read head and tail.
+  - On an empty list it requires tail = 0 (else hang 0x340), P = 0 (else hang 0x380) and E = 0 (else hang 0x3c0).
+    After H's delete all three hold.
+  - Then P++ at 0x3d2..0x3da and E++ at 0x3e4..0x3ea.
+  - ifidx > 1 is rejected at 0x108..0x10e (an unsigned compare against 1). The construction uses only 0 and 1.
+- **R4, the wrappers ignore the lock result.**
+  - `esp_now_del_peer` takes the lock at 0x7e/0x80 (`_mutex_lock` +84), ignores the result, then calls
+    `ieee80211_espnow_get_init_flag` and `mt_del_peer` (0xcc). It unlocks at 0xdc (+88).
+  - `esp_now_add_peer` does the same, with `mt_add_peer` at 0xcc.
+  - By the wifi_osi_funcs_t layout, +76 is `_recursive_mutex_create`, which is the author's reading. The
+    "`_mutex_create`" wording in PROOF-pre-init-espnow.md (and in my item 2) should be corrected; nothing depends
+    on it.
+  - The adapter maps lock to `xSemaphoreTakeRecursive(portMAX_DELAY)` and unlock to `xSemaphoreGiveRecursive`.
+    `xQueueGiveMutexRecursive` with holder ≠ caller returns pdFAIL (queue.c 773).
+- **R7, success-path calls.** I confirmed the call lists of mt_set_lmk, ic_set_key (→ wDev_Insert_KeyEntry: memcpy,
+  hal_crypto_set_key_entry, hal_crypto_enable), mt_del_peer and the wrappers. Logs sit only on error branches. No
+  callee blocks or touches g_mt or the mask words.
+  - One omission: `hal_crypto_set_key_entry` mallocs (adapter +360) and copies when the key pointer is unaligned
+    (0x24..0x52). A failed malloc logs and continues. This doesn't block and does no app callback, but R7 should
+    list it.
+  - None of these is ROM-bound in esp32c3.rom*.ld.
+
+### FreeRTOS (ESP-IDF v6.1.1 kernel)
+
+- C3 is single-core. Both `taskSELECT_HIGHEST_PRIORITY_TASK` variants (generic and port-optimised) use
+  `listGET_OWNER_OF_NEXT_ENTRY`. `prvAddTaskToReadyList` uses `listINSERT_END` (tasks.c:380).
+- **Ready order.**
+  - When H blocks, L inherits and is inserted into the empty p+1 list, then selected, so pxIndex = L.
+  - A preempting L from the ISR does not move that list's pxIndex.
+  - `xTaskAbortDelay(H)` (tasks.c ~3140-3181) removes H, sets `ucDelayAborted`, and inserts H before pxIndex. It
+    does not yield, because H's priority is below A's.
+  - When A blocks, the next pick in the p+1 list is sentinel → H. H runs before L, as R6 says.
+- **Abort and disinherit.**
+  - `xTaskCheckForTimeOut` tests `ucDelayAborted` before the portMAX_DELAY branch (tasks.c 4178-4189).
+  - In both `xQueueSemaphoreTake` variants, the timed-out empty-mutex path calls
+    `vTaskPriorityDisinheritAfterTimeout(holder, highest-waiter)` when `xInheritanceOccurred`, a function-scope
+    local set when H first blocked. It returns errQUEUE_EMPTY, and TakeRecursive returns pdFAIL.
+  - L drops to p (no other waiters), so H runs `mt_del_peer` above L.
+
+### Checker
+
+`keyidx_leak_sim.py` (stdlib only) re-run with `python3 -I` gives output identical to the document.
+- All constructions pass: interface 0, interface 1, alternating, and 200 random assignments.
+- The four negative controls hold: interrupt before the load, after the store, no abort, holder-first ready order.
+- The route (a) DP reproduces my numbers (23/25/26).
+- The model rests on R1-R7, which I verified above.
+
+### Mask-word writer scan (adequacy)
+
+- The author's displacement-only scan is not a census. It would miss the indexed form that `set_mask` and
+  `clear_mask` themselves use (base g_ic + computed (112+i)*4, displacement 8).
+- I supplemented it with three checks:
+  - (i) Addend-resolved references to g_ic+0x1c0..0x1df in net80211/espnow/pp/core/mesh/wapi/smartconfig: only
+    +448 (store), +452 (rfid_locp cb) and +464 (espnow init flag), none in 456..463.
+  - (ii) Functions that both reference g_ic and use the add-112 index idiom: only the four mt_key_*
+    helpers. The other hits are unrelated constants.
+  - (iii) Non-sp stores at displacement 456..463: `ieee80211_action_vendor_spec_attach` (g_ic, init zeroing) and
+    libpp `pm_*` (bases g_pm / g_pm_cfg).
+- **Residual.** An escaped `ic` pointer with a variable index is not excluded. For an existence claim this is
+  adequate: the schedule calls only `esp_now_add_peer`/`esp_now_del_peer`, and a background writer would have to
+  write the ESP-NOW key mask unprompted.
+- **Requested text change (non-blocking).** State the scan's blind spot as above, and cite checks (i)-(iii) or
+  their equivalent.
+
+### Notes (non-blocking)
+
+1. Add the hal_crypto unaligned-key malloc/log branch to R7.
+2. Make the +76 naming consistent across PROOF-pre-init-espnow.md and this document (`_recursive_mutex_create`).
+3. The domain relies on the 12-22 timing ruling: one interrupt with mepc ∈ {0x18, 0x1a}, and no tick slice between
+   H's selection and its disinherit. State it once at the top.

@@ -20,7 +20,7 @@ Nothing here changes the ledger or `tools/infeasible_sites.json`.
 | Site | Field re-read | Outcome |
 |---|---|---|
 | `wifi_connect_process` 0xf6 | `g_wifi_menuconfig`+97 | **Analysis debt: in-domain race arm.** Review 62 rejected the proof: an aborted `ieee80211_ioctl` wait returns `ESP_OK`, so deinit and re-init can complete while a surviving ppTask is mid-connect, and the re-init's memset can land in the window. A per-body case cannot be built. The census sections of [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md) stand, and so does its Corollary P1 (one ppTask running handlers), re-justified |
-| `wifi_connect_process` 0xfc | `g_ic`+116 | **Conditional proof**: [PROOF-wcp-gic116.md](PROOF-wcp-gic116.md). The direct, indexed and bulk writers are settled without Lemma E (checked against review 62). Premise E is reduced to 2 open rows of 81 ([ESCAPES-gic.md](ESCAPES-gic.md)) |
+| `wifi_connect_process` 0xfc | `g_ic`+116 | **Infeasible (review 68, 2026-12-22)**: [PROOF-wcp-gic116.md](PROOF-wcp-gic116.md). The direct, indexed and bulk writers are settled without Lemma E (checked against review 62). Premise E is closed: the last 2 rows of [ESCAPES-gic.md](ESCAPES-gic.md) and the ROM-originated rows are settled in [../ptapply/](../ptapply/README.md) |
 | `wifi_connect_process` 0x104 | stored STA SSID length (`s_wifi_nvs`+4) | **Analysis debt.** The window holds no call that can run application code (only `wifi_nvs_get`), so the question is other tasks. The writer census of this field includes stores through the NVS item table, whose destination pointers `wifi_nvs_cfg_item_init` keeps in heap memory (ESC_MEM). Closing it needs a heap points-to lemma, which this brief skips. |
 | 3 sites (names not tracked) | — | held (private); see coordinator |
 
@@ -55,6 +55,9 @@ So the windows of 0xf6, 0xfc and 0x104 run no application code that can return i
 - [ff-gic436.txt](ff-gic436.txt): writers and readers of the `wpa_funcs` pointer `g_ic`+436
   (fieldflow census). [ptsto-npm.sh](ptsto-npm.sh) and [entries-npm.txt](entries-npm.txt): the
   pt-channels run that will give the slot and context tables (CONTEXT-census.md §3).
+- [pt/](pt/): points-to runs with the fixed tool. npD2 uses the loose entry list. npN uses the C3
+  entry list ([pt/entries-c3-np.txt](pt/entries-c3-np.txt), `entries.py --target esp32c3`) with
+  otherwise the same options ([pt/run-nar.sh](pt/run-nar.sh)). Results are in CONTEXT-census.md §3.
 - [romslotscan.py](romslotscan.py): `net80211_funcs` slot reads in ROM (a cross-check). Output:
   [rom-n80slots.txt](rom-n80slots.txt).
 - `cg.py ctx F…`: the roots of F with their invocation classes (used for the "runs only on ppTask" rows).

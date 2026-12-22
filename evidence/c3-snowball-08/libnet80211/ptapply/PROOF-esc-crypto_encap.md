@@ -2,12 +2,11 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# Escape row `ieee80211_crypto_encap` 0x72: the cipher encap callees write only key+152..159 (COMPLETE, for review)
+# Escape row `ieee80211_crypto_encap` 0x72: the cipher encap callees write only key+152..159 (APPROVED, infeasible review 68)
 
 Author: pt-apply (claude/pt-apply), 2026-12-21. For review together with
-[../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md), premise E of
-[../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md) and §4 of
-[../proofs2/PROOF-sta_rx_eapol.md](../proofs2/PROOF-sta_rx_eapol.md). It does not edit those files.
+[../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md) and premise E of
+[../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md). It does not edit those files.
 
 ## The row, and the body that runs
 
@@ -27,7 +26,9 @@ rev101 row in [rom-gic16.txt](rom-gic16.txt)); all five callees write a4 before 
 (`../proofs2/livein.py` with the ROM bodies: a4 dead in each), class NL.
 
 The globflow census gives the flash call's a0 the `g_ic` offset 420 (the row's `[420, 420]`;
-[census-gic16.txt](census-gic16.txt) has the same row for `g_ic:16-19`). The row stayed open because
+[census-gic16.txt](census-gic16.txt), regenerated with the order-independent globflow of 2026-12-22,
+has the same row and offset for `g_ic:16-19` and `g_ic:116-119`; the escape sites that run adds are
+classed in [ESCAPES-rom.md](ESCAPES-rom.md) and none of them concerns this call). The row stayed open because
 its task context was not settled ([../proofs2/CONTEXT-census.md](../proofs2/CONTEXT-census.md) §2).
 This proof does not need the context. It bounds what the callee can write through a0.
 
@@ -84,7 +85,7 @@ from it, none of which is the `g_ic`-derived register of this row (globflow repo
 ## 3. Result for the row
 
 With a0 = `g_ic`+420, the only `g_ic` bytes the call can write are `g_ic`+572..579. That is disjoint
-from +16..19 (PROOF-mbn-gic16.md), +116..119 (PROOF-wcp-gic116.md) and +509 (PROOF-sta_rx_eapol.md),
+from +16..19 (PROOF-mbn-gic16.md), +116..119 (PROOF-wcp-gic116.md) and +509,
 whichever task runs the call and whenever it runs. The row moves from **O** to an address-bounded class
 like T and M ("writes `g_ic`+572..+579 only"); call it **W** (cipher write-back).
 
