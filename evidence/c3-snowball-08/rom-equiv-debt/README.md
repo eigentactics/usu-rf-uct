@@ -70,7 +70,12 @@ override image's caller set is:
 | flash `ieee80211_output_process` (+0xce, +0x1a6) | `*(*(eb+4)+4)` | open |
 | ROM `ieee80211_output_process` through `net80211_funcs`+28 (0x40044102) | `*(*(eb+4)+4)` (s8) | open |
 
-No other ROM reader of slot +28 appears in the rev3 census. Every open row needs the same fact:
+No other ROM reader of slot +28 appears in the rev3 census. A flow-insensitive cross-check
+confirms it:
+- it took every rev3 function that names `net80211_funcs` and every `lw …,28(…)` in it;
+- the other hits are stack reloads, eb+28 flag loads that `slli`/`srli` consume, and one jump
+  through `g_esp_mesh_quick_funcs_ptr`+28 in `sta_input`.
+rev0 and rev101 are outside the default `ESP32C3_REV_MIN_3` domain. Every open row needs the same fact:
 for every eb that reaches the TX output path, `eb+4` (the lldesc) and `lldesc+4` (the frame
 buffer) are non-NULL. That is the points-to lane's L-EB4 plus a buffer-pointer lemma on `lld+4`
 (`pointsto/eb/README.md`; `pointsto/DEBT-pointsto.md`: no lemma closed).
