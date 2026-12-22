@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".text.TOUCH_Find_sync_ht40"
  },
- "branch_coverage": "27/37",
+ "branch_coverage": "26/37",
  "coverage": "candidate",
- "date": "2026-12-19",
+ "date": "2026-12-22",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -17,24 +17,24 @@
    "unicorn"
   ]
  },
- "evidence_strength": "strong",
+ "evidence_strength": "partial",
  "fixture": {
-  "cases": 27,
-  "digest": "70349937c1d8c064d65af911cb82fb5f4c81fe0355343897f2210a6e17b055bd"
+  "cases": 80,
+  "digest": "9a99067dd990606c01fd06a12f94dae896d95c88146841fbbb400dc0909a2df6"
  },
  "historical": false,
  "ledger_key": "TOUCH_Find_sync_ht40",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "70349937c1d8c064d65af911cb82fb5f4c81fe0355343897f2210a6e17b055bd",
-  "recorded_in_commit": "4d427081896d6d78e120da36d79d647277da8040"
+  "oracle_files_sha256": "f518b5603828aff42d8c6f8b0ade5b0f312408ad3509acc3cd43fcb05d6a595f",
+  "recorded_in_commit": "a380733c0d1386fad1e5f7074fe1294dbe4983eb"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht40.c",
-  "published_sha256": "f8867f31201330417c11acf72390251415834acc8b0acc1f85fa8de90db46b10",
-  "sha256": "f8867f31201330417c11acf72390251415834acc8b0acc1f85fa8de90db46b10"
+  "published_sha256": "91bb326b55b07952ba2eb09ef038443acf499b8ed12f11bcc8c87e6480aa2284",
+  "sha256": "91bb326b55b07952ba2eb09ef038443acf499b8ed12f11bcc8c87e6480aa2284"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
