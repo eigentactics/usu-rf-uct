@@ -248,6 +248,30 @@ def load_rom(elf, bound, ld_files):
         fns.append(f)
     return fns
 
+EXT_FLAGS = {'ptr', 'retain', 'cesc', 'write', 'wval', 'wdeep', 'note', 'narrow_store', 'xfer'}
+def load_ext_table(path):
+    """pt-arity: ext_table.json {"functions": {NAME: entry}}. Entry fields (ext_table_schema in
+    EXT-TABLE.md): nargs, variadic, kind (call|copy|zero|charw), args[i] and varargs with flags ptr,
+    retain, cesc, write (null | "any" | [[off, size], ...]), wval (data|ptr), wdeep; ret (void|scalar|
+    untracked|unknown|{"derived": [i, ...], "offset": same|unknown}; "same" needs one i). Malformed entries
+    are an error."""
+    T = json.load(open(path))['functions']
+    for n, e in T.items():
+        assert isinstance(e.get('nargs'), int) and 0 <= e['nargs'] <= 8, (n, 'nargs')
+        assert e.get('kind', 'call') in ('call', 'copy', 'zero', 'charw'), (n, 'kind')
+        assert len(e.get('args', [])) == e['nargs'], (n, 'args length != nargs')
+        for f in e.get('args', []) + ([e['varargs']] if e.get('variadic') else []):
+            assert set(f) <= EXT_FLAGS, (n, set(f) - EXT_FLAGS)
+            w = f.get('write')
+            assert w is None or w == 'any' or (isinstance(w, list) and all(len(r) == 2 for r in w)), (n, 'write')
+            assert f.get('wval', 'data') in ('data', 'ptr'), (n, 'wval')
+            assert f.get('xfer') is None or (isinstance(f['xfer'], int) and 0 <= f['xfer'] < e['nargs']), (n, 'xfer')
+        r = e.get('ret')
+        assert r in ('void', 'scalar', 'untracked', 'unknown') or (isinstance(r, dict) and r.get('offset') in ('same', 'unknown') and isinstance(r.get('derived'), list)
+                and r['derived'] and all(0 <= i < max(e['nargs'], 1) for i in r['derived']) and (r['offset'] == 'unknown' or len(r['derived']) == 1)), (n, 'ret')
+        assert e.get('variadic', False) is False or 'varargs' in e, (n, 'variadic without varargs')
+    return T
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--alloc', action='append', default=[])
@@ -267,8 +291,13 @@ def main():
     ap.add_argument('--rom-bound', default=None, help='file: names the retail link binds to ROM')
     ap.add_argument('--esc-keep-offsets', action='store_true', help='eb lane, assumption A-EXT: code outside the model copies pointers into --layout/--static-obj objects but does not offset them')
     ap.add_argument('--writes-out', default=None, help='eb lane: every recorded write and the escape set, as JSON')
+    ap.add_argument('--ext-table', default=None, help='ext_table.json: arity, retain, write and return model of every named external (pt-arity); replaces the built-in COPY/ZERO/NOESC/CHARW sets')
+    ap.add_argument('--indirect-ext', choices=('escape', 'ignore'), default='escape',
+                    help='an indirect call whose target may lie outside the analysed set (its target register holds anything but analysed function addresses): '
+                         'escape (default, sound) puts the argument registers into ESC; ignore restores the pre-pt-arity behaviour (analysed targets only)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
+    EXT = load_ext_table(A.ext_table) if A.ext_table else None
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     allocs = {}
     for s in A.alloc:
@@ -359,6 +388,7 @@ def main():
             if f.mem == 'ROM' and f.name in rtaken: taken.add(id(f))
     # Anything outside the analysed set (ESP-IDF sources, the application, the mask ROM) can call a
     # global function or an address-taken one: their parameters also get X | ESC.
+    FNKEYS = {canon(f.mem, f.name, 0) for f in funcs} | {canon(None, f.name, 0) for f in funcs if f.bind in ('GLOBAL', 'WEAK')}
     entry_ext = {id(f) for f in funcs if id(f) in taken or f.bind in ('GLOBAL', 'WEAK') or f.name in rom_names or f.name in A.extern_entry}
     PARAM = collections.defaultdict(lambda: {r: frozenset() for r in ARGS})
     RET = collections.defaultdict(frozenset)
@@ -468,7 +498,10 @@ def main():
     SMEAR = collections.defaultdict(frozenset)
     def smear(kind, obj, v):
         old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
-        if new != old: SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
+        if new != old:
+            SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
+            # pt-arity: as setFM, what is smeared into an escaped object escapes with it
+            if kind == 'T' and any(y[0] == 'T' and base_of(y[1]) == obj for y in ESC): esc_add(frozenset(v), 'field-of-escaped')
     def unknown_off(v): return frozenset((unk(x) if isinstance(x, tuple) and x[0] in 'TG' else (('S', None) if isinstance(x, tuple) and x[0] == 'S' else X)) for x in v)
     def fm_keys(t):
         if t in SUBRANGE:
@@ -583,7 +616,95 @@ def main():
             succ = []; v = lambda r: (frozenset({('C', 0)}) if r == 'zero' else R.get(r, frozenset({X})))
             def setr(r, val):
                 if r != 'zero': R[r] = frozenset(val)
-            def do_call(target_fns, ext_name, indirect=False):
+            def ext_call(e, name):
+                """pt-arity: a named external with an ext_table entry. Only its declared argument
+                registers are passed; each pointer argument is retained (it and its contents escape), has
+                its contents escape (cesc), is written through (at the declared ranges, or anywhere), or
+                none of these. Returns the abstract return value."""
+                nonlocal escst
+                n = e['nargs']; flags = list(e.get('args', []))
+                if e.get('variadic'): flags += [e['varargs']] * (8 - n); n = 8
+                for i, r in enumerate(ARGS[:n]):
+                    fl = flags[i]; val = v(r)
+                    hasS = any(isinstance(x, tuple) and x[0] == 'S' for x in val)
+                    stackvals = frozenset().union(*M.values()) if (hasS and M) else frozenset()
+                    if fl.get('retain'):
+                        esc_add(val, 'ext-retain:' + name); content_escape(val, 'ext-retain-content:' + name)
+                        if hasS: escst = True; esc_add(stackvals, 'stack-escape')
+                    elif fl.get('cesc'):
+                        content_escape(val, 'ext-content:' + name)
+                        if hasS: esc_add(stackvals, 'ext-content:' + name)
+                    if fl.get('xfer') is not None and not fl.get('retain') and not fl.get('cesc'):
+                        # the argument's contents are copied into the object argument `xfer` points into (and
+                        # nowhere else): they flow into that object at an unknown offset, as for a block copy
+                        cont = set()
+                        for x in val:
+                            if isinstance(x, tuple) and x[0] == 'T': cont |= fm_union(x[1]) | SMEAR[('T', base_of(x[1]))]
+                            elif isinstance(x, tuple) and x[0] == 'G': dep(('GM', x[1])); cont |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); cont |= SMEAR[('G', x[1])]
+                            elif isinstance(x, tuple) and x[0] == 'S': cont |= stackvals
+                            elif x == NUL or isnull(x): pass
+                            else: dep(('ESC',)); cont |= ESC
+                        cont = frozenset(y for y in cont if isptr(y) or y == X) | {X}
+                        dst = v(ARGS[fl['xfer']])
+                        record_write(f, a, 'EXTX:' + name, dst, 0, None, cont, 'ext-xfer ' + name)
+                        for y in dst:
+                            if isinstance(y, tuple) and y[0] == 'T': smear('T', base_of(y[1]), cont)
+                            elif isinstance(y, tuple) and y[0] == 'G': smear('G', y[1], cont)
+                            elif isinstance(y, tuple) and y[0] == 'S':
+                                for k in list(M): M[k] = join(M[k], cont)
+                            elif y == NUL or isnull(y): pass
+                            else: esc_add(cont, 'ext-xfer-to-untracked:' + name)
+                    w = fl.get('write')
+                    if w:
+                        wv = frozenset({X}) | (frozenset(ESC) if fl.get('wval') == 'ptr' else frozenset())
+                        if fl.get('wval') == 'ptr': dep(('ESC',))
+                        rngs = [(0, None)] if w == 'any' else [(o_, sz) for o_, sz in w]
+                        for o_, sz in rngs:
+                            record_write(f, a, 'EXTW:' + name, val, o_, sz, wv, 'ext ' + name)
+                        for x in val:
+                            if isinstance(x, tuple) and x[0] == 'T':
+                                if w == 'any' or x[2] is None:
+                                    smear('T', base_of(x[1]), wv)
+                                else:
+                                    for o_, sz in rngs:
+                                        for k in range(x[2] + o_ - (x[2] + o_) % 4, x[2] + o_ + sz, 4):
+                                            setFM(x[1], k % STRIDE[x[1]] if x[1] in STRIDE else k, wv)
+                            elif isinstance(x, tuple) and x[0] == 'G':
+                                if w == 'any' or x[2] is None: smear('G', x[1], wv)
+                                else:
+                                    for o_, sz in rngs:
+                                        for k in range(x[2] + o_ - (x[2] + o_) % 4, x[2] + o_ + sz, 4): setGM(x[1], k, wv)
+                            elif isinstance(x, tuple) and x[0] == 'S':
+                                # the callee writes the caller's frame: every slot may now hold what it wrote
+                                for k in list(M): M[k] = join(M[k], wv)
+                                if fl.get('wval') == 'ptr': escst = True
+                    if fl.get('wdeep'):
+                        # writes into objects reachable from the argument (its contents): unknown offset, data
+                        cont = set()
+                        for x in val:
+                            if isinstance(x, tuple) and x[0] == 'T': cont |= fm_union(x[1]) | SMEAR[('T', base_of(x[1]))]
+                            elif isinstance(x, tuple) and x[0] == 'G': dep(('GM', x[1])); cont |= set().union(*GM[x[1]].values()) if GM[x[1]] else set()
+                            elif isinstance(x, tuple) and x[0] == 'S': cont |= stackvals
+                            else: dep(('ESC',)); cont |= ESC
+                        cont = frozenset(unknown_off(frozenset(y for y in cont if isinstance(y, tuple) and y[0] in 'TG')))
+                        record_write(f, a, 'EXTWD:' + name, cont, 0, None, frozenset({X}), 'ext-deep ' + name)
+                        for y in cont:
+                            if y[0] == 'T': smear('T', base_of(y[1]), frozenset({X}))
+                            elif y[0] == 'G': smear('G', y[1], frozenset({X}))
+                return ext_ret_of(e)
+            def ext_ret_of(e):
+                rt = e.get('ret')
+                if rt in ('void', 'scalar', 'untracked'): return frozenset({X})
+                if rt == 'unknown': dep(('ESC',)); return frozenset({X}) | frozenset(ESC)
+                src = frozenset().union(*[v(ARGS[i]) for i in rt['derived']])
+                return frozenset({X}) | (src if rt['offset'] == 'same' else unknown_off(frozenset(x for x in src if isptr(x))))
+            def ind_may_ext(treg):
+                # pt-arity soundness fix: the target of an indirect call may lie outside the analysed set
+                # unless the register provably holds only addresses of analysed functions
+                if A.indirect_ext == 'ignore': return False
+                m_ = re.fullmatch(r'(?:-?\d+)?\(?(\w+)\)?', treg); treg = m_[1] if m_ else treg
+                return not all(isinstance(x, tuple) and x[0] == 'G' and (x[1], x[2]) in FNKEYS for x in v(treg))
+            def do_call(target_fns, ext_name, indirect=False, ind_ext=False):
                 def foreign(val):
                     # the caller's stack is not the callee's: a stack address becomes X in the callee
                     # (stores of tracked atoms through it go to ESC, and the caller's escst re-reads ESC)
@@ -611,8 +732,28 @@ def main():
                 if stk and (target_fns or was_indirect):
                     nonlocal escst; escst = True
                     esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
-                if ext_name is not None:
-                    if ext_name in COPY:
+                ext_ret = None
+                if ind_ext:
+                    for r in ARGS: esc_add(v(r), 'indirect-ext'); content_escape(v(r), 'indirect-ext-content')
+                    if stk: escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                    dep(('ESC',)); ext_ret = frozenset({X}) | frozenset(ESC)
+                e = EXT.get(ext_name) if (EXT is not None and ext_name is not None) else None
+                if ext_name is not None and EXT is not None and e is None:
+                    # a table is in use and does not list this name: unknown external, all eight registers escape
+                    for r in ARGS: esc_add(v(r), 'extern-untabled:' + ext_name); content_escape(v(r), 'extern-content:' + ext_name)
+                    if stk: escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                    ext_name_ = None
+                elif e is not None and e.get('kind', 'call') == 'call':
+                    ext_ret = ext_call(e, ext_name)
+                    ext_name_ = None
+                else: ext_name_ = ext_name if (e is None or e.get('kind') in ('copy', 'zero', 'charw')) else None
+                if e is not None and e.get('kind') in ('copy', 'zero', 'charw'):
+                    kindset = {'copy': COPY, 'zero': ZERO, 'charw': CHARW}[e['kind']]
+                    ext_alias = sorted(kindset)[0]; ext_ret = ext_ret_of(e)
+                else: ext_alias = None
+                if ext_name_ is not None:
+                    ext_name = ext_name_
+                    if ext_name in COPY or ext_alias in COPY:
                         dst, src = v('a0'), v('a1'); content = set()
                         # a constant length n from a known source offset k copies only the words
                         # that overlap [k, k+n), plus the object's smear
@@ -637,16 +778,20 @@ def main():
                             elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if x[2] is not None else 0, frozenset(content)); smear('G', x[1], content)
                             elif x == NUL or isnull(x): pass
                             else: esc_add(frozenset(content), 'copy-to-untracked')
-                    elif ext_name in NOESC: pass
-                    elif ext_name in CHARW:
+                    elif ext_name in NOESC and EXT is None: pass
+                    elif ext_name in CHARW or ext_alias in CHARW:
                         record_write(f, a, 'CHARW:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
-                    elif ext_name in ZERO:
+                    elif ext_name in ZERO or ext_alias in ZERO:
                         record_write(f, a, 'ZERO:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     else:
-                        for r in ARGS: esc_add(v(r), 'extern:' + ext_name)
+                        for r in ARGS: esc_add(v(r), 'extern:' + ext_name); content_escape(v(r), 'extern-content:' + ext_name)
+                        # pt-arity soundness fix: a caller stack address handed to an unknown external lets
+                        # it read and keep the frame's contents
+                        if stk: escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                 ret = join(frozenset({X}), ind_ret)
                 for g in target_fns: dep(('RET', id(g))); ret = join(ret, RET[id(g)])
-                if ext_name is not None: dep(('ESC',)); ret = join(ret, frozenset(ESC))
+                if ext_ret is not None: ret = join(ret, ext_ret)
+                elif ext_name is not None: dep(('ESC',)); ret = join(ret, frozenset(ESC))
                 for r in CALLER: R[r] = frozenset({X})
                 R['a0'] = ret; R['a1'] = ret
             # ---- control flow and calls
@@ -689,17 +834,19 @@ def main():
                         setRET(f, v('a0')); succ = []
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
-                    do_call(callees_indirect(), None, True); succ = [nxt[a]]
+                    do_call(callees_indirect(), None, True, ind_ext=ind_may_ext(o[-1])); succ = [nxt[a]]
                 elif mn == 'jr':
                     # indirect jump: a jump table of this function (R_RISCV_32 to its labels), else an
                     # indirect tail call
                     if f.jt: succ = sorted(t for t in f.jt if t in f.ins)
-                    else: do_call(callees_indirect(), None, True); setRET(f, v('a0')); succ = []
+                    else: do_call(callees_indirect(), None, True, ind_ext=ind_may_ext(o[-1])); setRET(f, v('a0')); succ = []
                 elif mn in ('j', 'jal') and (mn == 'j' or o[0] == 'zero' or len(o) == 1 and mn == 'j'):
                     tgt = int(o[-1], 16); jrel = [s for t, s in relnames if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
                     g = resolve(f.mem, symadd(jrel[0])[0]) if jrel and not jrel[0].startswith('.L') else None
                     if g is not None and g is not f: do_call([g], None); setRET(f, v('a0')); succ = []
-                    elif jrel and not jrel[0].startswith('.L') and g is None: do_call([], symadd(jrel[0])[0]); succ = []
+                    elif jrel and not jrel[0].startswith('.L') and g is None:
+                        # pt-arity fix: a tail jump to an external returns the external's result
+                        do_call([], symadd(jrel[0])[0]); setRET(f, R['a0']); succ = []
                     else: succ = [tgt] if tgt in f.ins else []
                 elif mn == 'jal':
                     jrel = [s for t, s in relnames if t in ('R_RISCV_JAL',)]

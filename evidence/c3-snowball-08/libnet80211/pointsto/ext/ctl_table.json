@@ -1,0 +1,75 @@
+{
+ "schema": "ext-table/1",
+ "note": "pt-arity control table (run.sh). ctl_table_wrong.json flips one fact per entry.",
+ "functions": {
+  "ext_read": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar"
+  },
+  "ext_noargs": {
+   "nargs": 0,
+   "args": [],
+   "ret": "void"
+  },
+  "ext_fill": {
+   "nargs": 2,
+   "args": [
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       6
+      ]
+     ],
+     "wval": "data"
+    },
+    {}
+   ],
+   "ret": "scalar"
+  },
+  "ext_derive": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "ret": {
+    "derived": [
+     0
+    ],
+    "offset": "unknown"
+   }
+  },
+  "ext_keep": {
+   "nargs": 2,
+   "args": [
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "scalar"
+  },
+  "ext_xfer": {
+   "nargs": 2,
+   "args": [
+    {
+     "ptr": true,
+     "xfer": 1
+    },
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar"
+  }
+ }
+}
