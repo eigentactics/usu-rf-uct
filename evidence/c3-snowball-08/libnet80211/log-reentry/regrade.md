@@ -69,8 +69,12 @@ Two candidate mutants drop the PMK-info re-check at `wifi_softap_set_config.c:30
 `tools/ledger_sync.py` was run on a report holding only wifi_softap_set_config (normal and strict):
 
 - `branch_coverage`: 117/120 → 119/120;
-- `evidence_strength` stays `partial`, because 0x79e has a proof under review;
+- `evidence_strength`: `partial` → `strong` after the rebase onto ae8b37a3 (2026-12-21). Main had
+  meanwhile approved 0x79e as infeasible (review 57, `tools/infeasible_sites.json`), so every one-way
+  site is now proven. The ledger lists `infeasible_sites: ["0x79e"]`;
 - coverage stays `whole`.
+
+README C3 table recounted after the rebase: libnet80211 strong 1,139 → 1,140, partial 81 → 80, both ways 6,733 → 6,735 / 6,969.
 
 A sync from the full report was not applied. In a tree without the unshipped pools it would mark
 the 1,574 pool-dependent entries unverified.
