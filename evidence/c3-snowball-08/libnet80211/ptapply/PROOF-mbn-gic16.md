@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ieee80211_max_bandwidth_negotiation_process: the nine g_ic+16 re-tests (COMPLETE given premise E, for review)
 
-Author: pt-apply (claude/pt-apply), 2026-12-21. **Status: for review.** The proof is closed except
+Author: pt-apply (claude/pt-apply), 2026-12-21. **Status: approved (infeasible review 68, second pass, 2026-12-22; REVIEW-68.md).** The proof is closed except
 for what it shares with [../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md), which is
 itself under review: the classification of the 79 settled escape rows in
 [../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md), and Corollary P1 of
@@ -53,11 +53,17 @@ Archive: the pinned C3 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `wl_cn
 
 ## 2. Every writer of g_ic+16..19
 
-`globflow.py` (anchor- and addend-aware; `../globals/`), libnet80211.a + `esp32c3.rom.ld` names,
-target `g_ic:16-19`, with `g_ic:116-119` in the same run as the control. The control block is
-byte-identical to the `g_ic:116-119` block of [../proofs2/census-p2.txt](../proofs2/census-p2.txt),
-and the 16-19 block has the same 30 escape groups (97 sites) as the 116-119 block
-([census-gic16.txt](census-gic16.txt)).
+`globflow.py` (anchor- and addend-aware), in the order-independent version of claude/pp-refresh
+397ec7fd (`../globals/rerun-20261222/README.md` there), libnet80211.a + `esp32c3.rom.ld` names, targets
+`g_ic:16-19` and `g_ic:116-119`; [census-gic16.txt](census-gic16.txt) is the union of 12 orders (4 hash
+seeds, 8 seeded worklist orders), in which the writer rows and the escape sites are identical in every
+order (42 writer sites, 178 escape sites, no step limit hit). The union is complete for sites; its escape
+offsets are the union over the 12 runs and cover other orders only by subsumption, which is enough here
+because every escape row is classed whatever its offset. Both targets have the same writer rows and
+the same 38 escape groups (110 sites). Compared with the 2026-12-21 single-order run it has 6 more
+escape sites (classed in [ESCAPES-rom.md](ESCAPES-rom.md), "Rows the single-order census missed") and
+one fewer INDEXED row (`esp_wifi_set_ap_key_internal` 0x66, now bounded; its row below stays as
+written).
 
 | Row | Address written | Settled by |
 |---|---|---|
@@ -98,7 +104,8 @@ ROM body passes or stores a `g_ic`-derived value is a row of [ESCAPES-rom.md](ES
 
 ## 3. Premise E: the escape rows
 
-The 30 escape groups are the 81 (site, register) rows of ESCAPES-gic.md. Every settled class carries
+The single-order census's 30 escape groups are the 81 (site, register) rows of ESCAPES-gic.md; the
+6 sites the fixed census adds are classed in ESCAPES-rom.md (UR, TQ, P/V, V). Every settled class carries
 over from +116 to +16: T writes +588..+607 or +700..+719, M writes +520..+531, and NL, NS, NR, NJ, V, R
 and K do not write through the address. The P rows are ppTask-only functions with synchronous callees.
 The two rows that were open:
@@ -139,9 +146,8 @@ on ppTask, and `ieee80211_ioctl` would run the IPC handler inline, inside W.
 This proof takes such an execution as out of domain: every Wi-Fi API takes `wifi_api_lock` (a
 FreeRTOS mutex) before it posts or runs a handler, and FreeRTOS forbids calling non-`FromISR` API
 functions from an ISR. The named window is **W-ISR-API**: "executions after an application callback
-running in interrupt context calls a FreeRTOS blocking API". **A coordinator ruling is requested**: the
-same question applies to every earlier same-task proof (PROOF-wcp-gic116, PROOF-sta_rx_eapol,
-PROOF-started), none of which names it.
+running in interrupt context calls a FreeRTOS blocking API". The coordinator accepted W-ISR-API as a named UB window (COORDINATOR-NOTES, 2026-12-21);
+PROOF-wcp-gic116 and PROOF-started now carry a note naming it.
 
 ## 6. Conclusion
 
@@ -155,12 +161,13 @@ and the body can move to strong (23/23 counting the infeasible arms).
 ```sh
 # listings as in ../globals/README.md "Commands" (lst/: objdump -dr and readelf -rW of the 17 archives;
 # not committed). The ROM listings: objdump -d of esp32c3_rev{0,3,101}_rom.elf (esp-rom-elfs 20260528).
-G=../globals
-python3 -B $G/globflow.py --lst lst --idf $IDF_PATH \
+G=../globals    # globflow.py / order_sweep.py / report.py as of claude/pp-refresh 397ec7fd
+python3 -B $G/order_sweep.py $G/globflow.py out16 --lst lst --idf $IDF_PATH \
   --archives $IDF_PATH/components/esp_wifi/lib/esp32c3/libnet80211.a \
   --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.ld \
-  --target g_ic:16-19 --target g_ic:116-119 --json gic16.json
-python3 -B $G/report.py gic16.json > census-gic16.txt
+  --target g_ic:16-19 --target g_ic:116-119
+python3 -B $G/report.py out16-union.json > census-gic16.txt
+for a in lst/*.s; do python3 -B cell/cellread.py $a g_chm 3fcdf864 0; python3 -B cell/cellread.py $a g_scan 3fcdf868 64; done
 python3 -B ../proofs2/cg.py lst ctx wifi_create_sta wifi_destroy_sta wifi_init_process \
   ieee80211_max_bandwidth_negotiation_process > roots-gic16.txt
 python3 -B ../proofs2/cg.py lst desc ieee80211_is_40mhz_valid_bw wDev_ProcessFiq bb_intr_handl

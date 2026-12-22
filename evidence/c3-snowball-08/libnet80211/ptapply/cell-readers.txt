@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Readers of the cells the single-order census missed (pt-apply, 2026-12-22). cell/cellread.py over objdump -dr of the 17 archives and objdump -d of the rev0/rev3/rev101 ROMs;
+# cell/tailuse.py over the retail default image (objdump -d) and ROM rev3. Linear cross-checks, not CFG analyses; each hit was read by hand (ESCAPES-rom.md).
+## g_chm word +0: uses of the loaded value
+# (none further)
+## g_scan word +64: uses of the loaded value
+libnet80211.a: scan_done f4 call with the object pointer in a5 (ra); 13e call with the object pointer in a4 (a5); 1ba call with field value in a4 (ra); 1c8 call with field value in a5 (s4); 226 call with the object pointer in a5 (ra); 226 call with field value in a0 (ra)
+scan_start_handler ca call with field value in a7 (ra)
+# (none further)
+## loads of word +308 (the bss queue tail): no store through a loaded +308 value in the retail image; the +304/+308 list code is read by hand (ESCAPES-rom.md)
+## loads of word +424 (the cached-eb queue tail) followed by a store through the loaded value (retail image): 7 functions, every store at offset 0 (the same 7 as REVIEW-68.md; names as there)

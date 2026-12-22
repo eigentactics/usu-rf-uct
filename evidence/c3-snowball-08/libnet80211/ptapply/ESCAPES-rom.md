@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# Escape rows that ESCAPES-gic.md never enumerated: ROM-originated and outside libnet80211 (for review)
+# Escape rows that ESCAPES-gic.md never enumerated: ROM-originated and outside libnet80211 (APPROVED, infeasible review 68)
 
 Author: pt-apply (claude/pt-apply), 2026-12-22, after review 68 §3 items 2–3. ESCAPES-gic.md's 81 rows
 come from the flash `globflow.py` census of libnet80211. Two kinds of row were missing:
@@ -63,12 +63,37 @@ The other ten rev3 functions that derive `g_ic` have no call row, no retained va
 libnet80211 code passes into another archive is already one of ESCAPES-gic.md's ESC_EXT rows (the flash
 census reports every call leaving libnet80211).
 
+## Rows the single-order census missed (globflow fix, 2026-12-22)
+
+The pp-refresh lane made `globflow.py` order-independent (claude/pp-refresh 397ec7fd; its
+`rerun-20261222/missed-rows.tsv`). The union census ([census-gic16.txt](census-gic16.txt), regenerated
+with that tool, 12 orders) has 6 escape sites that the 2026-12-21 census lacked, the same 6 for
+`g_ic:16-19` and `g_ic:116-119` (18 and 10 table rows in missed-rows.tsv count them per target and per
+frame slot). Readers of the cells were found with [cell/cellread.py](cell/cellread.py) and
+[cell/tailuse.py](cell/tailuse.py) ([cell-readers.txt](cell-readers.txt)) and read by hand.
+
+| Site | What escapes | Class | Why |
+|---|---|---|---|
+| ESC_MEM `chm_init` 0xdc | `&g_ic` stored as word 0 of the object `g_chm` points to | **UR** (unread cell) | No function in the 17 archives or in the rev0/rev3/rev101 ROMs loads word 0 of that object (cellread: loads of `g_chm`, then of +0; the ROM reaches `g_chm` at 0x3fcdf864). The object pointer is stored nowhere else and is passed only to `chm_set_home_channel` (in a5) and `chm_change_channel` (in a6), where those registers are dead (livein.py). So the copy is never used |
+| ESC_MEM `clear_bss_queue` 0x74 | `g_ic`+304 stored at `g_ic`+308 | **TQ** (bss queue tail) | the base is `&g_ic` on every path (set at 0x3e, callee-saved, untouched until the return path's restore). Every store through a value read from +308 or through the queue's next-links is at offset 0, so a retained +304 is written only at +304..307 |
+| ESC_MEM `scan_add_ssid.isra.0` 0x1ce | `g_ic`+304 stored at `g_ic`+308 | **TQ** | as above (base `&g_ic`, set at 0x4c) |
+| ESC_MEM `ieee80211_scan_attach` 0x9a | `g_ic`+420 stored at `g_ic`+424 | **TQ** | the cached-eb queue: the same tail as the ROM `ieee80211_output_pending_eb` row above; its 7 flash users and the ROM user store only at offset 0 (+420..423) |
+| ESC_MEM `scan_start` 0xe0 | `g_ic`+304 (the scan-done callback argument) stored at word 64 of the object `g_scan` points to | **P/V** (reduces to existing rows) | its only reader is `scan_done` (none in ROM, which reaches `g_scan` at 0x3fcdf868 and reads only +70): it passes the value to the scan-done callback (ESCAPES-gic rows `scan_done` 0x1c8 a0/a5, class P) and to a VERBOSE `wifi_log`; `scan_start_handler` passes it to `wifi_log` as a variadic argument. Log arguments are class V |
+| ESC_STK `wifi_log` 0x98 (frame slots 64, 68, 76) | `g_ic`-derived variadic arguments in the `va_list` handed to the OS-adapter log slot | **V** | console/log text only; no `%n` in any pinned archive string (2026-12-21 ruling on console text; the existing `wifi_log` 0x62 a7 row is V for the same reason) |
+
+None of these can write `g_ic`+16..19 or +116..119 (UR: never used; TQ: +304..307 or +420..423; P and
+V as in ESCAPES-gic.md).
+
+The two rows the new census drops (`esp_wifi_set_ap_key_internal`'s INDEXED 0x66 row, now bounded,
+and the ESC_IND 0x64 row's offset, now 420) only narrow it; their earlier classes still apply.
+
 ## Result
 
 Every ROM-originated and outside-libnet80211 escape row has a class, and none can write `g_ic`+16..19,
 +116..119 or +509: NL/NS write nothing through the register, T writes +588..607, R writes nothing
 through it, and TQ writes +420..423. With ESCAPES-gic.md's 81 flash rows (79 classed there, `free_bss_info`
-F and `ieee80211_crypto_encap` W here), premise E has no unclassed row left.
+F and `ieee80211_crypto_encap` W here) and the six sites the single-order census missed (above),
+premise E has no unclassed row left.
 
 ## Reproduce
 

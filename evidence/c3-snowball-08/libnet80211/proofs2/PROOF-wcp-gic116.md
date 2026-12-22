@@ -2,11 +2,12 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# wifi_connect_process 0xfc: g_ic+116 does not change inside the entry window (CONDITIONAL)
+# wifi_connect_process 0xfc: g_ic+116 does not change inside the entry window
 
-Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. **Status: conditional, for review of its
-closed parts. Premise E (the escape residue, §4) is reduced to 2 open rows, so the site is not
-proposed for `tools/infeasible_sites.json` yet.** It shares the window, **[P-abort]** (accepted,
+Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. **Status (2026-12-22): approved; infeasible
+review 68 judged premise E closed (§4: the two open rows settled in ../ptapply/, the ROM-originated and
+libespnow rows classed in ../ptapply/ESCAPES-rom.md), and 0xfc is in `tools/infeasible_sites.json`.**
+(Originally: conditional, premise E reduced to 2 open rows.) It shares the window, **[P-abort]** (accepted,
 2026-12-21 rulings) and Corollary P1 with [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md)
 (cited below as M§n).
 
@@ -64,6 +65,8 @@ Root classes are as in the reviewed PROOF-started §C (`evidence/c3-snowball-07/
 
 Interrupt handlers reach none of these rows.
 
+**Note (2026-12-22, W-ISR-API).** An application log hook that runs in interrupt context (e.g. `wDev_ProcessFiq` → `pp_post`'s WARNING) and calls non-`FromISR` FreeRTOS or Wi-Fi APIs is outside the FreeRTOS contract; such executions are out of domain as the named UB window W-ISR-API (COORDINATOR-NOTES 2026-12-21; ../ptapply/PROOF-mbn-gic16.md §5).
+
 So every writer that can reach +116..119 runs only on ppTask. While ppTask is inside W', such a
 writer runs only nested inside W', i.e. through application code in W' (**[P-abort]**); M's
 Corollary P1 excludes a second ppTask instance running these writers while W' is live; that
@@ -80,6 +83,13 @@ immediate offset of 113..119. That is an intra-procedural check only: a ROM call
 **Note (2026-12-22, review 68).** The 13/13/17 counts above came from a check review 68 found unsound; they are superseded by the flow-sensitive `../ptapply/romflow.py` (18/18/17 functions deriving `g_ic`, still no store to +113..119; `../ptapply/rom-gic16.txt`). The conclusion is unchanged.
 
 ## 4. Premise E: the escape residue (79 of 81 rows settled, 2 open)
+
+**Note (2026-12-22, globflow order fix).** The order-independent globflow (claude/pp-refresh 397ec7fd)
+finds 5 more escape sites for `g_ic:116-119` than census-p2.txt (`chm_init` 0xdc, `clear_bss_queue`
+0x74, `ieee80211_scan_attach` 0x9a, `scan_add_ssid.isra.0` 0x1ce, `scan_start` 0xe0) and the `wifi_log`
+0x98 frame escape (missed-rows.tsv there: 10 rows). They are classed in
+[../ptapply/ESCAPES-rom.md](../ptapply/ESCAPES-rom.md) ("Rows the single-order census missed"); none
+reaches +116..119.
 
 The census's 30 escape groups are 81 distinct (site, register) rows. In each, a `g_ic`-derived
 address is in a register at a call outside libnet80211 or at a function-pointer call. Premise E is
@@ -110,7 +120,9 @@ Two rows stay open, both in the provenance of a loaded pointer:
 transmit-path context census ([CONTEXT-census.md](CONTEXT-census.md) §2).
 
 
-Until those two close, 0xfc stays one-way and `wifi_connect_process` stays partial.
+Both rows are now settled (review 68; ESCAPES-gic.md classes F and W) and the ROM-originated rows are
+classed in ../ptapply/ESCAPES-rom.md, so premise E holds and the 0xfc taken arm is infeasible.
+`wifi_connect_process` stays partial for its other one-way sites.
 
 ## Reproduce
 

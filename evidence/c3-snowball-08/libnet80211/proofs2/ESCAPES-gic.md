@@ -29,7 +29,9 @@ copy. The classes below settle 79 of the 81 rows; 2 stay open.
 | R | The callee reads through the address and keeps no copy of it | read by hand: `ic_set_mac` → `hal_mac_set_addr` (byte loads; MMIO stores) and a `memcpy` source; `ic_set_bssid` → `hal_mac_set_bssid` (byte loads; MMIO stores at 0x6003xxxx); `ic_set_vif` (only a `memcpy` source, +0x7c); `ic_set_key` → `wDev_Insert_KeyEntry` → `hal_crypto_set_key_entry` (only a `memcpy` source). None of these is ROM-bound |
 | K | Not linked in the default build | `ftm_initiator_cleanup` is replaced by ESP-IDF's stub (wifi_init.c:600; COORDINATOR-NOTES 2026-12-21 FTM rulings) |
 | P | A loaded pointer of unknown provenance, passed in a function that runs only on ppTask, to a callee that keeps no copy | the function's roots (`cg.py ctx`) are all ppTask classes from PROOF-started §C. Corollary P1 (one ppTask instance at a time) then excludes overlap with a window on ppTask that runs no application code |
-| O | Open | see the end |
+| O | Open | see the end (none left after review 68) |
+| F | `_free` (Lemma F) | [../ptapply/PROOF-esc-free.md](../ptapply/PROOF-esc-free.md) |
+| W | cipher write-back: writes `g_ic`+572..579 only | [../ptapply/PROOF-esc-crypto_encap.md](../ptapply/PROOF-esc-crypto_encap.md) |
 
 ## Rows
 
@@ -79,7 +81,7 @@ copy. The classes below settle 79 of the 81 rows; 2 stay open.
 | `esp_wifi_unregister_wpa_cb_internal` | 0x24 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 `_free` takes a0 only |
 | `free_bss_info` | 0x32 | ESC_IND | via a5 | a4 | [304, 304] | NS | slot 176 `_free` takes a0 only |
 | `free_bss_info` | 0x40 | ESC_IND | via a5 | a4 | [304, 304] | NS | slot 176 `_free` takes a0 only |
-| `free_bss_info` | 0x54 | ESC_IND | jr a5 | a0 | [304, 304] | O | tail `_free(bss)`: the BSS-record argument's provenance needs a heap points-to lemma; callers include mesh task and public mesh APIs |
+| `free_bss_info` | 0x54 | ESC_IND | jr a5 | a0 | [304, 304] | F | `_free(bss)`: Lemma F, `_free` writes only heap memory or aborts on a pointer into `g_ic`; invalid frees are W-FREE-INVALID ([../ptapply/PROOF-esc-free.md](../ptapply/PROOF-esc-free.md), review 68) |
 | `free_bss_info` | 0x54 | ESC_IND | jr a5 | a4 | [304, 304] | NS | slot 176 `_free` takes a0 only |
 | `ftm_initiator_cleanup` | 0x2a | ESC_IND | via a5 | a3 | [750, 750] | K | replaced by the ESP-IDF stub in the default build (wifi_init.c:600; 2026-12-21 FTM rulings) |
 | `ftm_initiator_cleanup` | 0x2a | ESC_IND | via a5 | a4 | [1, None] [2, None] [3, None] [4, None] [5, None] [6, None] [7, None] [8, None] | K | as above |
@@ -92,7 +94,7 @@ copy. The classes below settle 79 of the 81 rows; 2 stay open.
 | `ieee80211_ampdu_stop_age_timer.isra.0` | 0x26 | ESC_IND | jr a5 | a0 | [588, 588] | T | tail slot 228 `_timer_disarm(g_ic+588)` |
 | `ieee80211_crypto_decap` | 0x9e | ESC_IND | via a5 | a0 | [304, 304] [420, 420] | P | `key->cipher->decap(key,…)` (key loaded at a node-derived index). The function runs only on ppTask: its direct-call roots are receive dispatch (`sta_rx_cb`, receive slots) and the `ieee80211_ampdu_age_handle` timer. The `net80211_funcs`+96 slot it is stored in has no reader in flash (relocation grep) or ROM (`romslotscan.py`, [rom-n80slots.txt](rom-n80slots.txt); a cross-check, not a census). Cipher decap functions keep no copy of the key pointer |
 | `ieee80211_crypto_decap` | 0x9e | ESC_IND | via a5 | a4 | [0, 0] | NL | every filler of cipher slot +20 (`ccmp/tkip/wep/gcmp/sms4_decap`, `.data.*` R_RISCV_32): a4 dead |
-| `ieee80211_crypto_encap` | 0x72 | ESC_IND | via a5 | a0 | [420, 420] | O | `key->cipher->encap(key,…)`, key loaded at a node-derived index; transmit path, context not settled |
+| `ieee80211_crypto_encap` | 0x72 (flash, discarded); live body ROM rev3 0x400458fa (rev101 0x40047574) | ESC_IND | via a5 | a0 | [420, 420] | W | `key->cipher->encap(key,…)`: the default image binds the ROM body (esp32c3.rom.ld:907); the five encap callees write only key+152..159 (= +572..579) and keep no copy ([../ptapply/PROOF-esc-crypto_encap.md](../ptapply/PROOF-esc-crypto_encap.md), review 68) |
 | `ieee80211_ht_attach` | 0x120 | ESC_IND | via a5 | a0 | [588, 588] | T | slot 236 `_timer_setfn(g_ic+588, ieee80211_ampdu_timeout, 0)` |
 | `ieee80211_ht_deattach` | 0x82 | ESC_IND | jr a5 | a0 | [588, 588] | T | tail slot 232 `_timer_done(g_ic+588)` |
 | `ieee80211_set_hmac_stop` | 0x1e | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 84 `_mutex_lock` takes a0 only |
@@ -118,12 +120,12 @@ copy. The classes below settle 79 of the 81 rows; 2 stay open.
 | `wifi_set_wps_cb_process` | 0x28 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 |
 
 
-## The two open rows
+## The two rows that were open
 
-| Row | Why open |
-|---|---|
-| `free_bss_info` 0x54 a0 | `_free(bss)`. The record's provenance needs a heap points-to lemma, and callers include the mesh task and public mesh APIs |
-| `ieee80211_crypto_encap` 0x72 a0 | `key->cipher->encap(key, …)`, with key loaded at a node-derived index; transmit path, whose task context is not settled here |
+Both are settled (review 68, 2026-12-22): `free_bss_info` 0x54 a0 is class F, and
+`ieee80211_crypto_encap` 0x72 a0 is class W, re-anchored on the ROM rev3 body that the default image
+runs. The rows this census never enumerated (ROM-originated, and one in libespnow) are listed and
+classed in [../ptapply/ESCAPES-rom.md](../ptapply/ESCAPES-rom.md). No row of premise E is open.
 
 ## Reproduce
 
