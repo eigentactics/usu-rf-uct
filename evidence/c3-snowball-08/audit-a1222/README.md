@@ -79,6 +79,15 @@ among them; see `libmesh/lowering.json`).
 The g_log_level value set of the review-70 ruling ({3} for non-public libmesh bodies) is applied in a
 separate branch (a1222-scmesh), not here; the libmesh figures above still use the 0..7 set.
 
+## After the a1222-hold merge (origin/main 939e6847)
+
+main put strength holds ("audit A-1222: counted arms without in-domain witness") on the audited bodies.
+On rebase the ledger was merged field-wise: main's holds stay, except on the approved raises
+`set_rx_sense` (10/20), `mt_set_peer_rate_config` (34/52) and `esp_smartconfig_start_local` (11/24), which
+are strong with approved proofs and in-domain witnesses (`sc_PackCallback` had no hold; strong at 11/12).
+The libmesh bodies that grade strong under the 0..7 g_log_level set keep their holds (review 70 narrowed
+that set; a1222-scmesh applies it). `lowering-vs-hold.json` lists the 112 changes against 939e6847.
+
 ## Review 70 (2026-12-22, `REVIEW-70.md`)
 
 - Approved and in `tools/infeasible_sites.json`: items 3 (`mt_set_peer_rate_config` 0xe, 0x2a), 5 after the

@@ -63,11 +63,11 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libnet80211 | 1,222 | 955 | 267 | 987 | 86 | 0 | 0 | 0 | 147 | 6,754 / 6,969 |
 | libpp | 920 | 592 | 328 | 678 | 13 | 0 | 0 | 0 | 229 | 2,188 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
-| libphy | 293 | 193 | 100 | 249 | 2 | 0 | 0 | 0 | 42 | 711 / 716 |
+| libphy | 293 | 193 | 100 | 250 | 1 | 0 | 0 | 0 | 42 | 703 / 716 |
 | libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
-| libmesh | 560 | 272 | 286 | 103 | 388 | 0 | 40 | 0 | 29 | 3,565 / 6,256 |
-| libespnow | 51 | 51 | 0 | 42 | 9 | 0 | 0 | 0 | 0 | 225 / 423 |
-| libsmartconfig | 102 | 80 | 22 | 73 | 13 | 0 | 0 | 0 | 16 | 948 / 1,357 |
+| libmesh | 560 | 272 | 286 | 102 | 389 | 0 | 40 | 0 | 29 | 3,324 / 6,256 |
+| libespnow | 51 | 51 | 0 | 43 | 8 | 0 | 0 | 0 | 0 | 222 / 423 |
+| libsmartconfig | 102 | 80 | 22 | 74 | 12 | 0 | 0 | 0 | 16 | 945 / 1,357 |
 | libwapi | 42 | 37 | 5 | 41 | 1 | 0 | 0 | 0 | 0 | 140 / 158 |
 | libbtbb | 35 | 19 | 16 | 22 | 0 | 0 | 0 | 0 | 13 | 11 / 11 |
 | librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 0 | 768 / 792 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 0 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 0 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,873** | **5,446** | **5,535** | **1,775** | **95** | **297** | **5** | **612** | |
+| **Total** | **8,321** | **2,873** | **5,446** | **5,537** | **1,773** | **95** | **297** | **5** | **612** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
@@ -98,6 +98,11 @@ What the table does not show (counts at main `37e196ae`, 2026-12-22; the table i
 - **Published reach evidence.** 1,673 of the 2,873 reach receipts cite at least one file published
   under `evidence/` (1,082 of them under `evidence/c3-reach-NN/`); the other 1,200 cite only run
   records in the unpublished evidence archive.
+- **Audit A-1222 (2026-12-22).** A spot-check of 30 recent strong promotions found arms credited on
+  fixture values no screen labelled. The libphy, libsmartconfig, libmesh and libespnow screens were
+  fixed and regraded, and reviews 70 and 75 settled the proofs: `set_rx_sense`, `mt_set_peer_rate_config`
+  and `esp_smartconfig_start_local` are strong again; the other A-1222 strength holds stay until their
+  bodies have in-domain witnesses or approved proofs (`evidence/c3-snowball-08/audit-a1222/`).
 - **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
   the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
   world-model cases reach, and no screen yet shows those cases (or the generic ones) to be in the
