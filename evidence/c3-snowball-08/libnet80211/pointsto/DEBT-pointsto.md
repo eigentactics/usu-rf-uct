@@ -142,6 +142,13 @@ without a table, to separate the fixes from the table.
 
   In the last two, the destination buffer is untracked memory, and the source carries ESC.
   The conservative entries (`phy_change_channel`, `ets_backup_dma_copy`) cause no escape in pass 1.
+  In pass 2 (run C, stopped), `phy_change_channel` becomes an escape reason
+  (`ext-retain-content:phy_change_channel` at `chm_phy_change_channel.constprop.0`+0x26). Replacing
+  that conservative entry needs set_chanfreq's call tree checked deeper than ext_check.py's
+  MAXDEPTH.
+- **Passes beyond the first do not finish.** Each run uses more than 15 GB by pass 2. Two of the
+  three pass-3 runs were killed for memory on a shared 60 GB build host, and the third was stopped.
+  As before, only the pass-1 snapshots are reported.
 - **ESC is unchanged.** vap and node still escape in pass 1, through `store-through-untracked`,
   `copy-to-untracked` and the OS-adapter channels:
   - run B: the first escape of both is `copy-to-untracked` at `ieee80211_ccmp_encrypt`+0xc4, as
