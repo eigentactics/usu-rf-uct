@@ -4,9 +4,10 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Addendum to reviews 43 and 46: the g_pm escape rows (gpm-close, 2026-12-22)
 
-**For independent re-review.** This addendum does not lift any hold. `pm_handle_tbtt_interval` 0x24
-(review 43, `g_pm`+11) and `pm_coex_tbtt_process` 0x11e (review 46, `g_pm`+15) keep their
-strength_hold "re-review pending: g_pm escape rows (2026-12-22)" until a reviewer accepts this.
+**Approved.** An independent Claude reviewer (coordinator-run) approved the re-approval of
+`pm_handle_tbtt_interval` 0x24 (review 43, `g_pm`+11) and `pm_coex_tbtt_process` 0x11e (review 46,
+`g_pm`+15) in the review 81 re-check, 2026-12-22 ([REVIEW-81.md](REVIEW-81.md)). Their strength_hold
+"re-review pending: g_pm escape rows (2026-12-22)" is lifted.
 
 Both approvals rest on a complete writer set for one byte of `g_pm` (a 584-byte `.bss` object in
 libpp `pm.o`). The order-independent census ([README](README.md), "g_pm escape census") found the

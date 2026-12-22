@@ -173,8 +173,8 @@ their `strength_hold` until the re-review. Still to do, in order:
 [ADDENDUM-gpm-escapes.md](ADDENDUM-gpm-escapes.md) closes the 48 open rows and the 7 candidates
 above, plus 15 ROM tail-call rows the census tool did not report. Every row of the resolved and seeded
 census ([census-gpm-close.txt](census-gpm-close.txt), [escapes-gpm-close.tsv](escapes-gpm-close.tsv))
-is settled, and the writers of +11 and +15 are unchanged. The two holds stay until an independent
-re-review accepts the addendum.
+is settled, and the writers of +11 and +15 are unchanged. Review 81 (an independent Claude reviewer,
+coordinator-run; re-check 2026-12-22, [REVIEW-81.md](REVIEW-81.md)) approved it, and both holds are lifted.
 
 New tools:
 - [gpm_close_flow.py](gpm_close_flow.py): globflow.py with `--resolve` and `--seed` (ROM tail calls are
