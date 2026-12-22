@@ -47,7 +47,8 @@ Any HCI packet an application sends through `esp_vhci_host_send_packet` (declare
 The coordinator adopted this domain on 2026-12-21 (COORDINATOR-NOTES, "rulings: BT controller domain
 (bt-desk-1)"), with the no-c3-caller grounds used below (functions headers tell apps not to call,
 undeclared exports, and ROM-bound bodies with no flash referrer and an unreachable ROM copy). The
-second pass accepted `llm_rpa_renew_to_handler` as open-static and applied the same held list to
+second pass accepted `llm_rpa_renew_to_handler` as open-static (a later ROM-equivalence ruling, R5,
+made it no-c3-caller) and applied the same held list to
 `libbtdm_app_flash.a`. The `(proposed)` labels below predate those rulings.
 
 ## Method
