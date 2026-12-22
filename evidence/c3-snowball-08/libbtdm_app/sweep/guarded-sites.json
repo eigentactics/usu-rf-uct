@@ -1,0 +1,246 @@
+{
+ "lld_peer_rpa_to_id": {
+  "regs": [
+   "a0",
+   "a1"
+  ],
+  "sites": [
+   {
+    "via": "flash:DIRECT",
+    "caller": "hci_le_add_dev_to_wlst_cmd_handler",
+    "pc": "0x52"
+   },
+   {
+    "via": "flash:DIRECT",
+    "caller": "hci_le_rmv_dev_from_wlst_cmd_handler",
+    "pc": "0x6a"
+   },
+   {
+    "via": "flash:DIRECT",
+    "caller": "f_hci_le_create_con_cmd_handler",
+    "pc": "0xa4"
+   },
+   {
+    "via": "flash:DIRECT",
+    "caller": "f_hci_le_ext_create_con_cmd_handler",
+    "pc": "0xb4"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "lld_priv_rpa_res": {
+  "regs": [
+   "a2"
+  ],
+  "sites": [
+   {
+    "via": "flash:DIRECT",
+    "caller": "f_lld_adv_rep_ind_handler_hack",
+    "pc": "0xa6"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "lld_wl_rpa_res": {
+  "regs": [
+   "a0",
+   "a1"
+  ],
+  "sites": [
+   {
+    "via": "flash:DIRECT",
+    "caller": "hci_le_rmv_dev_from_wlst_cmd_handler",
+    "pc": "0x7a"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "r_bt_rf_coex_cfg_set": {
+  "regs": [
+   "a0"
+  ],
+  "sites": [
+   {
+    "via": "flash:CALL",
+    "caller": "bt_rf_coex_cfg_overwrite",
+    "pc": "0x40"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "r_bt_rtp_apply_rule_cs_idx": {
+  "regs": [
+   "a1"
+  ],
+  "sites": [
+   {
+    "via": "rev3:CALL",
+    "caller": "r_bt_rtp_get_txpwr_idx_by_act",
+    "pc": "0x4002e5c6"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "r_bt_rtp_get_txpwr_idx_by_act",
+    "pc": "0x400314bc"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "r_bt_rtp_get_txpwr_idx_by_act_hack",
+    "pc": "0x20"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "r_co_list_extract_after": {
+  "regs": [
+   "a0"
+  ],
+  "sites": [
+   {
+    "via": "rev3:CALL",
+    "caller": "r_sch_arb_elt_cancel",
+    "pc": "0x4002fabc"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "r_sch_arb_elt_cancel",
+    "pc": "0x40032a10"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "r_sch_arb_elt_cancel",
+    "pc": "0xbe"
+   }
+  ],
+  "held_sites_omitted": 3
+ },
+ "r_co_list_extract_sublist": {
+  "regs": [
+   "a0"
+  ],
+  "sites": [
+   {
+    "via": "rev3:CALL",
+    "caller": "r_sch_arb_insert",
+    "pc": "0x4002fece"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "r_sch_arb_insert",
+    "pc": "0x40032cde"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "r_sch_arb_insert",
+    "pc": "0x13e"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "r_co_util_read_array_size": {
+  "regs": [
+   "a0"
+  ],
+  "sites": [
+   {
+    "via": "rev3:CALL",
+    "caller": "r_co_util_pack",
+    "pc": "0x40004022"
+   },
+   {
+    "via": "rev3:CALL",
+    "caller": "r_co_util_unpack",
+    "pc": "0x400042fe"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "r_co_util_pack",
+    "pc": "0x40004218"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "r_co_util_unpack",
+    "pc": "0x400044f4"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "r_co_util_pack",
+    "pc": "0xaa"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "r_co_util_unpack",
+    "pc": "0xc8"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "r_lld_con_evt_sd_evt_time_get": {
+  "regs": [
+   "a1",
+   "a2"
+  ],
+  "sites": [
+   {
+    "via": "rev3:CALL",
+    "caller": "lld_adv_end_ind_handler",
+    "pc": "0x4002b662"
+   },
+   {
+    "via": "rev3:CALL",
+    "caller": "lld_init_end_ind_handler",
+    "pc": "0x4002be6c"
+   },
+   {
+    "via": "rev3:CALL",
+    "caller": "r_llc_con_plan_set_update",
+    "pc": "0x4000c264"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "lld_adv_end_ind_handler",
+    "pc": "0x4002e23a"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "lld_init_end_ind_handler",
+    "pc": "0x4002ea68"
+   },
+   {
+    "via": "rev101:CALL",
+    "caller": "r_llc_con_plan_set_update",
+    "pc": "0x4000c69a"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "r_llc_con_plan_set_update",
+    "pc": "0x198"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "lld_adv_end_ind_handler_hack",
+    "pc": "0x75a"
+   },
+   {
+    "via": "flash:CALL",
+    "caller": "lld_init_end_ind_handler",
+    "pc": "0x4a2"
+   }
+  ],
+  "held_sites_omitted": 0
+ },
+ "rw_crypto_aes_encrypt_sync": {
+  "regs": [
+   "a1",
+   "a3"
+  ],
+  "sites": [
+   {
+    "via": "flash:DIRECT",
+    "caller": "lld_rpa_res",
+    "pc": "0x2e"
+   }
+  ],
+  "held_sites_omitted": 0
+ }
+}

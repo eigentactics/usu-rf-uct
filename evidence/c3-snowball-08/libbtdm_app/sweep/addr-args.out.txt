@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# python3 -B addr_args.py (pinned libbtdm_app.a, sdk/c3-radio-archives.sha256)
+lld_peer_rpa_to_id a0 <- flash:DIRECT hci_le_add_dev_to_wlst_cmd_handler+0x52: stack:8
+lld_peer_rpa_to_id a1 <- flash:DIRECT hci_le_add_dev_to_wlst_cmd_handler+0x52: stack:7
+lld_peer_rpa_to_id a0 <- flash:DIRECT hci_le_rmv_dev_from_wlst_cmd_handler+0x6a: stack:24
+lld_peer_rpa_to_id a1 <- flash:DIRECT hci_le_rmv_dev_from_wlst_cmd_handler+0x6a: stack:23
+lld_peer_rpa_to_id a0 <- flash:DIRECT f_hci_le_create_con_cmd_handler+0xa4: stack:8
+lld_peer_rpa_to_id a1 <- flash:DIRECT f_hci_le_create_con_cmd_handler+0xa4: stack:7
+lld_peer_rpa_to_id a0 <- flash:DIRECT f_hci_le_ext_create_con_cmd_handler+0xb4: stack:8
+lld_peer_rpa_to_id a1 <- flash:DIRECT f_hci_le_ext_create_con_cmd_handler+0xb4: stack:7
+lld_priv_rpa_res a2 <- flash:DIRECT f_lld_adv_rep_ind_handler_hack+0xa6: stack:30
+lld_wl_rpa_res a0 <- flash:DIRECT hci_le_rmv_dev_from_wlst_cmd_handler+0x7a: stack:24
+lld_wl_rpa_res a1 <- flash:DIRECT hci_le_rmv_dev_from_wlst_cmd_handler+0x7a: stack:23
+r_bt_rf_coex_cfg_set a0 <- flash:CALL bt_rf_coex_cfg_overwrite+0x40: stack:0
+r_bt_rtp_apply_rule_cs_idx a1 <- rev3:CALL r_bt_rtp_get_txpwr_idx_by_act+0x4002e5c6: stack:15
+r_bt_rtp_apply_rule_cs_idx a1 <- rev101:CALL r_bt_rtp_get_txpwr_idx_by_act+0x400314bc: stack:15
+r_bt_rtp_apply_rule_cs_idx a1 <- flash:CALL r_bt_rtp_get_txpwr_idx_by_act_hack+0x20: stack:15
+r_co_list_extract_after a0 <- rev3:CALL (held)+?: const:0x3fcdff0c
+r_co_list_extract_after a0 <- rev3:CALL r_sch_arb_elt_cancel+0x4002fabc: const:0x3fcdfbb8
+r_co_list_extract_after a0 <- rev101:CALL (held)+?: const:0x3fcdff0c
+r_co_list_extract_after a0 <- rev101:CALL r_sch_arb_elt_cancel+0x40032a10: const:0x3fcdfbb8
+r_co_list_extract_after a0 <- flash:CALL (held)+0x40: symbol:ecc_env
+r_co_list_extract_after a0 <- flash:CALL r_sch_arb_elt_cancel+0xbe: symbol:sch_arb_env+0xc
+r_co_list_extract_sublist a0 <- rev3:CALL r_sch_arb_insert+0x4002fece: const:0x3fcdfbac
+r_co_list_extract_sublist a0 <- rev101:CALL r_sch_arb_insert+0x40032cde: const:0x3fcdfbac
+r_co_list_extract_sublist a0 <- flash:CALL r_sch_arb_insert+0x13e: symbol:sch_arb_env
+r_co_util_read_array_size a0 <- rev3:CALL r_co_util_pack+0x40004022: stack:28
+r_co_util_read_array_size a0 <- rev3:CALL r_co_util_unpack+0x400042fe: stack:28
+r_co_util_read_array_size a0 <- rev101:CALL r_co_util_pack+0x40004218: stack:28
+r_co_util_read_array_size a0 <- rev101:CALL r_co_util_unpack+0x400044f4: stack:28
+r_co_util_read_array_size a0 <- flash:CALL r_co_util_pack+0xaa: stack:28
+r_co_util_read_array_size a0 <- flash:CALL r_co_util_unpack+0xc8: stack:28
+r_lld_con_evt_sd_evt_time_get a1 <- rev3:CALL lld_adv_end_ind_handler+0x4002b662: stack:10
+r_lld_con_evt_sd_evt_time_get a2 <- rev3:CALL lld_adv_end_ind_handler+0x4002b662: stack:12
+r_lld_con_evt_sd_evt_time_get a1 <- rev3:CALL lld_init_end_ind_handler+0x4002be6c: stack:26
+r_lld_con_evt_sd_evt_time_get a2 <- rev3:CALL lld_init_end_ind_handler+0x4002be6c: stack:28
+r_lld_con_evt_sd_evt_time_get a1 <- rev3:CALL r_llc_con_plan_set_update+0x4000c264: stack:28
+r_lld_con_evt_sd_evt_time_get a2 <- rev3:CALL r_llc_con_plan_set_update+0x4000c264: stack:30
+r_lld_con_evt_sd_evt_time_get a1 <- rev101:CALL lld_adv_end_ind_handler+0x4002e23a: stack:10
+r_lld_con_evt_sd_evt_time_get a2 <- rev101:CALL lld_adv_end_ind_handler+0x4002e23a: stack:12
+r_lld_con_evt_sd_evt_time_get a1 <- rev101:CALL lld_init_end_ind_handler+0x4002ea68: stack:26
+r_lld_con_evt_sd_evt_time_get a2 <- rev101:CALL lld_init_end_ind_handler+0x4002ea68: stack:28
+r_lld_con_evt_sd_evt_time_get a1 <- rev101:CALL r_llc_con_plan_set_update+0x4000c69a: stack:28
+r_lld_con_evt_sd_evt_time_get a2 <- rev101:CALL r_llc_con_plan_set_update+0x4000c69a: stack:30
+r_lld_con_evt_sd_evt_time_get a1 <- flash:CALL r_llc_con_plan_set_update+0x198: stack:12
+r_lld_con_evt_sd_evt_time_get a2 <- flash:CALL r_llc_con_plan_set_update+0x198: stack:14
+r_lld_con_evt_sd_evt_time_get a1 <- flash:CALL lld_adv_end_ind_handler_hack+0x75a: stack:10
+r_lld_con_evt_sd_evt_time_get a2 <- flash:CALL lld_adv_end_ind_handler_hack+0x75a: stack:12
+r_lld_con_evt_sd_evt_time_get a1 <- flash:CALL lld_init_end_ind_handler+0x4a2: stack:26
+r_lld_con_evt_sd_evt_time_get a2 <- flash:CALL lld_init_end_ind_handler+0x4a2: stack:28
+rw_crypto_aes_encrypt_sync a1 <- flash:DIRECT lld_rpa_res+0x2e: stack:8
+rw_crypto_aes_encrypt_sync a3 <- flash:DIRECT lld_rpa_res+0x2e: stack:12
+control k1: refused as expected
+control k2: refused as expected
+control k3: refused as expected
+control k4: refused as expected
+control k5: refused as expected
+control m1 hci_le_add_dev_to_wlst_cmd_handler+0x4c: refused as expected: OPEN: lbu result
+control m2 r_sch_arb_insert+0x128: refused as expected: 0x0: not an internal-memory address
+failures: 0
