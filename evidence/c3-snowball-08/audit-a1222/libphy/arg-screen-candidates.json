@@ -1,0 +1,694 @@
+{
+ "about": "Audit A-1222 candidate census (not applied): libphy bodies whose every default-build direct call site passes constants in some argument register within the catalog arity (phy_caller_args.json). both_ways_matching_cases_only counts branch sites reached both ways by the unlabelled cases whose constrained arguments match those constants. It is an upper bound on the loss an argument screen would cause before twins: catalog arity, not liveness, decides which registers count, and twins (arguments set to a caller's constants) would recover the arms that do not depend on the argument. Graded at 33b29418 (all 293 libphy bodies pass).",
+ "rows": [
+  {
+   "key": "chip_v7_set_chan_offset",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "1/1",
+   "constant_args": {
+    "a0": [
+     0
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 34,
+   "both_ways_all": 1,
+   "both_ways_matching_cases_only": 1
+  },
+  {
+   "key": "force_txrx_off",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "1/1",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 31,
+   "both_ways_all": 1,
+   "both_ways_matching_cases_only": 1
+  },
+  {
+   "key": "freq_get_i2c_data",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "2/2",
+   "constant_args": {
+    "a7": [
+     10
+    ]
+   },
+   "unlabelled_cases": 41,
+   "cases_outside_constants": 41,
+   "both_ways_all": 2,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "freq_i2c_write_set",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "19/19",
+   "constant_args": {
+    "a7": [
+     10
+    ]
+   },
+   "unlabelled_cases": 64,
+   "cases_outside_constants": 62,
+   "both_ways_all": 19,
+   "both_ways_matching_cases_only": 16
+  },
+  {
+   "key": "gen_rx_gain_table",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "9/9",
+   "constant_args": {
+    "a1": [
+     22,
+     36
+    ],
+    "a5": [
+     5,
+     7,
+     8,
+     9
+    ],
+    "a6": [
+     0
+    ]
+   },
+   "unlabelled_cases": 42,
+   "cases_outside_constants": 42,
+   "both_ways_all": 9,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "get_iq_value",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "4/4",
+   "constant_args": {
+    "a2": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 22,
+   "both_ways_all": 4,
+   "both_ways_matching_cases_only": 3
+  },
+  {
+   "key": "get_power_atten",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "9/9",
+   "constant_args": {
+    "a2": [
+     20,
+     30,
+     40,
+     56
+    ],
+    "a4": [
+     0
+    ]
+   },
+   "unlabelled_cases": 52,
+   "cases_outside_constants": 50,
+   "both_ways_all": 9,
+   "both_ways_matching_cases_only": 5
+  },
+  {
+   "key": "get_tone_sar_dout",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "1/1",
+   "constant_args": {
+    "a0": [
+     1,
+     2,
+     4
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 29,
+   "both_ways_all": 1,
+   "both_ways_matching_cases_only": 1
+  },
+  {
+   "key": "pbus_rx_dco_cal",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "25/25",
+   "constant_args": {
+    "a2": [
+     10
+    ],
+    "a3": [
+     0
+    ],
+    "a4": [
+     0
+    ]
+   },
+   "unlabelled_cases": 106,
+   "cases_outside_constants": 106,
+   "both_ways_all": 25,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "phy_change_channel",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a1": [
+     1
+    ],
+    "a2": [
+     0
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 37,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "phy_delay_cal_phase",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "1/1",
+   "constant_args": {
+    "a0": [
+     64,
+     80
+    ],
+    "a1": [
+     12,
+     24,
+     48
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 40,
+   "both_ways_all": 1,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "phy_freq_correct",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "3/3",
+   "constant_args": {
+    "a0": [
+     1
+    ]
+   },
+   "unlabelled_cases": 41,
+   "cases_outside_constants": 38,
+   "both_ways_all": 3,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "phy_rfcal_data_check",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "2/2",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 31,
+   "both_ways_all": 2,
+   "both_ways_matching_cases_only": 2
+  },
+  {
+   "key": "phy_rfcal_data_check_value",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "24/24",
+   "constant_args": {
+    "a2": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 48,
+   "cases_outside_constants": 22,
+   "both_ways_all": 24,
+   "both_ways_matching_cases_only": 24
+  },
+  {
+   "key": "phy_rfcal_data_sub",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "3/3",
+   "constant_args": {
+    "a1": [
+     1
+    ]
+   },
+   "unlabelled_cases": 44,
+   "cases_outside_constants": 36,
+   "both_ways_all": 3,
+   "both_ways_matching_cases_only": 2
+  },
+  {
+   "key": "pwdet_ref_code",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a0": [
+     80,
+     120
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 40,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "ram2_rfpll_cap_correct",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "16/16",
+   "constant_args": {
+    "a1": [
+     1
+    ]
+   },
+   "unlabelled_cases": 96,
+   "cases_outside_constants": 73,
+   "both_ways_all": 16,
+   "both_ways_matching_cases_only": 11
+  },
+  {
+   "key": "rfcal_pwrctrl",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "22/22",
+   "constant_args": {
+    "a0": [
+     32,
+     128
+    ],
+    "a2": [
+     1
+    ],
+    "a3": [
+     6,
+     40
+    ],
+    "a7": [
+     0
+    ]
+   },
+   "unlabelled_cases": 99,
+   "cases_outside_constants": 99,
+   "both_ways_all": 22,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rfcal_rxiq",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a0": [
+     14
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 39,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rfcal_txcap",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "11/11",
+   "constant_args": {
+    "a0": [
+     128
+    ],
+    "a2": [
+     0
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 40,
+   "both_ways_all": 11,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rfcal_txiq",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "8/8",
+   "constant_args": {
+    "a0": [
+     0
+    ],
+    "a3": [
+     32,
+     128
+    ],
+    "a5": [
+     0,
+     1,
+     2
+    ]
+   },
+   "unlabelled_cases": 56,
+   "cases_outside_constants": 56,
+   "both_ways_all": 8,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rfrx_sat_rst",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "1/1",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 31,
+   "both_ways_all": 1,
+   "both_ways_matching_cases_only": 1
+  },
+  {
+   "key": "rom1_bt_set_tx_gain",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a0": [
+     0
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 34,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rom2_get_tx_gain_value1",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "2/2",
+   "constant_args": {
+    "a7": [
+     14,
+     18
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 40,
+   "both_ways_all": 2,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rom2_tsens_read_init1",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "1/1",
+   "constant_args": {
+    "a0": [
+     0
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 34,
+   "both_ways_all": 1,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rom2_ulp_ext_code_set",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "1/1",
+   "constant_args": {
+    "a0": [
+     0
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 34,
+   "both_ways_all": 1,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rom_i2c_sar2_init_code",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a0": [
+     1400
+    ]
+   },
+   "unlabelled_cases": 56,
+   "cases_outside_constants": 56,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rom_set_tx_gain_mem",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "3/3",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ],
+    "a1": [
+     14,
+     16
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 40,
+   "both_ways_all": 3,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "rxdc_est_min_new",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "7/7",
+   "constant_args": {
+    "a1": [
+     1
+    ]
+   },
+   "unlabelled_cases": 85,
+   "cases_outside_constants": 78,
+   "both_ways_all": 7,
+   "both_ways_matching_cases_only": 1
+  },
+  {
+   "key": "rxiq_set_reg",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "5/5",
+   "constant_args": {
+    "a1": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 23,
+   "both_ways_all": 5,
+   "both_ways_matching_cases_only": 3
+  },
+  {
+   "key": "set_chan_freq_hw_init",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a0": [
+     2
+    ],
+    "a1": [
+     4
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 40,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "set_rx_gain_cal_dc",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "16/16",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ],
+    "a1": [
+     0
+    ],
+    "a2": [
+     1,
+     3
+    ]
+   },
+   "unlabelled_cases": 41,
+   "cases_outside_constants": 40,
+   "both_ways_all": 16,
+   "both_ways_matching_cases_only": 2
+  },
+  {
+   "key": "set_rx_gain_cal_iq",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "13/14",
+   "constant_args": {
+    "a0": [
+     0
+    ],
+    "a1": [
+     128
+    ],
+    "a3": [
+     0
+    ]
+   },
+   "unlabelled_cases": 54,
+   "cases_outside_constants": 54,
+   "both_ways_all": 13,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "set_rx_gain_param",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "4/4",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 31,
+   "both_ways_all": 4,
+   "both_ways_matching_cases_only": 4
+  },
+  {
+   "key": "set_rx_gain_table",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "8/8",
+   "constant_args": {
+    "a0": [
+     2437
+    ]
+   },
+   "unlabelled_cases": 149,
+   "cases_outside_constants": 47,
+   "both_ways_all": 8,
+   "both_ways_matching_cases_only": 7
+  },
+  {
+   "key": "stop_tx_tone",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "3/3",
+   "constant_args": {
+    "a0": [
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 37,
+   "both_ways_all": 3,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "tx_pwctrl_init_cal",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "7/7",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 31,
+   "both_ways_all": 7,
+   "both_ways_matching_cases_only": 5
+  },
+  {
+   "key": "tx_state_set",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a0": [
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 37,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "txdc_cal_init",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "3/3",
+   "constant_args": {
+    "a1": [
+     15
+    ],
+    "a2": [
+     32
+    ],
+    "a3": [
+     0
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 40,
+   "both_ways_all": 3,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "txiq_get_mis_pwr",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": null,
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 31,
+   "both_ways_all": 0,
+   "both_ways_matching_cases_only": 0
+  },
+  {
+   "key": "txiq_set_reg",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "5/5",
+   "constant_args": {
+    "a1": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 40,
+   "cases_outside_constants": 23,
+   "both_ways_all": 5,
+   "both_ways_matching_cases_only": 3
+  },
+  {
+   "key": "wr_rx_gain_mem",
+   "ledger_strength": "strong",
+   "ledger_branch_coverage": "16/16",
+   "constant_args": {
+    "a0": [
+     0,
+     1
+    ],
+    "a1": [
+     0,
+     1
+    ]
+   },
+   "unlabelled_cases": 84,
+   "cases_outside_constants": 20,
+   "both_ways_all": 16,
+   "both_ways_matching_cases_only": 16
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+[
+ {
+  "key": "mt_set_peer_rate_config",
+  "archive": "libespnow.a",
+  "before": {
+   "coverage": "whole",
+   "branch_coverage": "36/52",
+   "evidence_strength": "strong"
+  },
+  "after": {
+   "coverage": "whole",
+   "branch_coverage": "34/52",
+   "evidence_strength": "partial"
+  },
+  "reason": "20 cases the only caller cannot pass labelled (NULL config/peer, phymode > 6, rate > 42, phymode 0 with rate not 41/42); 11 caller-legal cases (graded through their stub-screen twins, which set the real chm_get_band_from_chan result) keep 0x30, 0x274, 0x2c6, 0x2e8, 0x2ec two-way; 0xe and 0x2a now one-way pending review of PROOF-mt_set_peer_rate_config-null-args.md"
+ },
+ {
+  "key": "mt_get_key_idx.constprop.0",
+  "archive": "libespnow.a",
+  "before": {
+   "coverage": "whole",
+   "branch_coverage": "3/5",
+   "evidence_strength": "strong"
+  },
+  "after": {
+   "coverage": "whole",
+   "branch_coverage": "3/5",
+   "evidence_strength": "strong"
+  },
+  "reason": "unchanged: in-domain construction for 0x3a->0x3e (CONSTRUCTION-mt_get_key_idx-0x3a.md, for review); class A/B pre-init lemma for review"
+ },
+ {
+  "key": "mt_register_send_cb",
+  "archive": "libespnow.a",
+  "before": {
+   "coverage": "whole",
+   "branch_coverage": "1/3",
+   "evidence_strength": "strong"
+  },
+  "after": {
+   "coverage": "whole",
+   "branch_coverage": "1/3",
+   "evidence_strength": "strong"
+  },
+  "reason": "unchanged; pre-init lemma for review (PROOF-pre-init-espnow.md)"
+ },
+ {
+  "key": "esp_now_add_peer",
+  "archive": "libespnow.a",
+  "before": {
+   "coverage": "whole",
+   "branch_coverage": "3/7",
+   "evidence_strength": "strong"
+  },
+  "after": {
+   "coverage": "whole",
+   "branch_coverage": "3/7",
+   "evidence_strength": "strong"
+  },
+  "reason": "unchanged; pre-init fault case added (FAULT_TARGETS, load at 0x4c); pre-init lemma for review"
+ },
+ {
+  "key": "esp_now_unregister_send_cb",
+  "archive": "libespnow.a",
+  "before": {
+   "coverage": "whole",
+   "branch_coverage": "3/7",
+   "evidence_strength": "strong"
+  },
+  "after": {
+   "coverage": "whole",
+   "branch_coverage": "3/7",
+   "evidence_strength": "strong"
+  },
+  "reason": "unchanged; pre-init fault case added (FAULT_TARGETS, load at 0x4c); pre-init lemma for review"
+ },
+ {
+  "key": "mt_register_recv_cb",
+  "archive": "libespnow.a",
+  "before": {
+   "coverage": "whole",
+   "branch_coverage": "1/3",
+   "evidence_strength": "strong"
+  },
+  "after": {
+   "coverage": "whole",
+   "branch_coverage": "1/3",
+   "evidence_strength": "strong"
+  },
+  "reason": "unchanged; pre-init lemma for review (PROOF-pre-init-espnow.md)"
+ },
+ {
+  "key": "mt_get_user_oui",
+  "archive": "libespnow.a",
+  "before": {
+   "coverage": "whole",
+   "branch_coverage": "1/3",
+   "evidence_strength": "strong"
+  },
+  "after": {
+   "coverage": "whole",
+   "branch_coverage": "1/3",
+   "evidence_strength": "strong"
+  },
+  "reason": "unchanged; pre-init lemma for review (PROOF-pre-init-espnow.md)"
+ }
+]

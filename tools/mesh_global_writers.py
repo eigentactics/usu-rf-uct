@@ -49,6 +49,7 @@ from elftools.elf.elffile import ELFFile  # noqa: E402
 from elftools.elf.relocation import RelocationSection  # noqa: E402
 
 LIBDIRS = ["components/esp_wifi/lib/esp32c3", "components/esp_phy/lib/esp32c3"]
+PINNED = ROOT / "tools/c3-radio-archives.sha256"   # --all-archives: the 17 pinned C3 radio archives
 UNKNOWN = "?"
 MAX_CONSTS = 16
 WIDTH = {"lb": 1, "lbu": 1, "lh": 2, "lhu": 2, "lw": 4, "sb": 1, "sh": 2, "sw": 4}
@@ -346,15 +347,27 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--coupled", required=True,
                     help="tools/mesh_stub_coupling.py output over the same archives (every coupled function)")
+    ap.add_argument("--bodies-archive", default="libmesh.a",
+                    help="the archive whose bodies' loads are recorded (default libmesh.a)")
+    ap.add_argument("--all-archives", action="store_true",
+                    help="census over the 17 pinned C3 radio archives (tools/c3-radio-archives.sha256), "
+                         "not only the Wi-Fi and PHY directories")
+    ap.add_argument("--data", action="store_true",
+                    help="screen initialized data too (A-1222): its field values are the linked initial "
+                         "value plus the store constants; an initial value with a data relocation in "
+                         "the field stays unconstrained (default: initialized data is unconstrained)")
     args = ap.parse_args()
     idf = os.environ.get("IDF_PATH") or sys.exit("IDF_PATH is not set (source export.sh)")
-    archives = sorted(p for d in LIBDIRS for p in Path(idf, d).glob("*.a"))
+    if args.all_archives:
+        archives = sorted(Path(idf, line.split()[1]) for line in PINNED.read_text().splitlines() if line.strip())
+    else:
+        archives = sorted(p for d in LIBDIRS for p in Path(idf, d).glob("*.a"))
     out = {"stores": {}, "escapes": {}, "loads": {}, "writer_archives": {}}
     objects, loaded = {}, []
     for a in archives:
         with tempfile.TemporaryDirectory() as d:
             subprocess.run(["riscv32-esp-elf-ar", "x", str(a)], cwd=d, check=True)
-            for obj in sorted(Path(d).glob("*.o")):
+            for obj in sorted([*Path(d).glob("*.o"), *Path(d).glob("*.obj")]):
                 objs = Objects(obj, a.name, f"{a.name}:{obj.name}")
                 dis = subprocess.run(["riscv32-esp-elf-objdump", "-dr", str(obj)], capture_output=True, text=True, check=True).stdout
                 rel = subprocess.run(["riscv32-esp-elf-objdump", "-r", str(obj)], capture_output=True, text=True, check=True).stdout
@@ -362,7 +375,7 @@ def main():
                 tables = ra.jump_tables(rel, sym)
                 fs = ra.parse(dis, obj.name)
                 labels = {lb for f in fs for lb in f.labels}
-                mesh = {f.name for f in fs} if a.name == "libmesh.a" else set()
+                mesh = {f.name for f in fs} if a.name == args.bodies_archive else set()
                 for f in fs:
                     f.jump_tables, f.text_labels = tables, labels
                     loaded.append((f, objs, mesh))
@@ -411,19 +424,25 @@ def main():
             writers = sorted({st[3] for st in over})
             if esc:
                 row["fields"][key] = {"unconstrained": "escape"}
-            elif not bss:
+            elif not bss and not (args.data and None not in o["init"][off:off + w]
+                                  and o["section"].startswith((".data", ".sdata", ".bss", ".sbss"))):
                 # initialized data: the image's bytes are loaded there, not the case's
                 row["fields"][key] = {"unconstrained": "initialized_data"}
             elif any(st[2] is None for st in over):
                 row["fields"][key] = {"unconstrained": "non_constant", "writers": writers}
+                if args.data and not bss and None not in o["init"][off:off + w]:
+                    row["fields"][key]["initial"] = int.from_bytes(bytes(o["init"][off:off + w]), "little")
             elif any((st[0], st[1]) != (off, w) for st in over):
                 row["fields"][key] = {"unconstrained": "mixed_width", "writers": writers}
             else:
-                vals = {0} | {v for st in over for v in st[2]}
+                init = int.from_bytes(bytes(o["init"][off:off + w]), "little") if None not in o["init"][off:off + w] else 0
+                vals = {0 if bss else init} | {v for st in over for v in st[2]}
                 row["fields"][key] = {"values": sorted(vals), "writers": writers}
+                if not bss:
+                    row["fields"][key]["initial"] = init
         result["objects"][gid] = row
     Path(args.out).write_text(json.dumps(result, indent=0, sort_keys=True) + "\n")
-    print(f"mesh_global_writers: {len(result['loads'])} libmesh bodies read {len(result['objects'])} objects; "
+    print(f"mesh_global_writers: {len(result['loads'])} {args.bodies_archive} bodies read {len(result['objects'])} objects; "
           f"{sum(1 for v in result['objects'].values() if v['escapes'])} escape")
 
 

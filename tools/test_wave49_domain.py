@@ -52,6 +52,7 @@ sys.path.insert(0, str(here)); sys.path.insert(0, str(here / "case_families"))
 spec = importlib.util.spec_from_file_location("verify_rv32", here / "verify.py")
 v = importlib.util.module_from_spec(spec); spec.loader.exec_module(v)
 import wave49_callbacks as w49, domain_label
+import targets as TT
 A = v.shared.ARENA
 OSI_PTR, OSI_TBL = 0x840, 0x2500
 log = []
@@ -78,7 +79,11 @@ for name in sorted(k for k, t in v.TARGETS.items() if t[3] == "wave49"):
                 in_alloc.append([name, i, hex(lo), len(data)])
 print(json.dumps(dict(total=total, cleared=cleared, labelled=labelled, in_alloc=in_alloc,
                       beyond_osi=w49.BEYOND_OSI, stub_returns=w49.STUB_RETURNS,
-                      keep_real={k: sorted(v) for k, v in w49.KEEP_REAL.items()})))
+                      keep_real={k: sorted(v) for k, v in w49.KEEP_REAL.items()},
+                      global_fields={n: [[g, at, w, sorted(a) if isinstance(a, frozenset) else list(a),
+                                          "set" if isinstance(a, frozenset) else "range"]
+                                         for g, at, w, a in TT._w49_global_fields(n)]
+                                     for n in sorted(k for k, t in v.TARGETS.items() if t[3] == "wave49")})))
 """
 
 UV = ["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4"]
@@ -90,6 +95,11 @@ BAND_LABEL = re.compile(r"g_wifi_nvs band mode (0x[0-9a-f]+): (?:the word is in 
                         r"\(PROOF-band-mode\.md\)|held \(private\); see coordinator)")
 FLAG_LABEL = ("band-mode flag (g_change_ap) set only for band AUTO; out of domain on C3, review 29 "
               "(PROOF-g_change_ap.md)")
+# Audit A-1222 (targets._w49_global_fields, _W49_PRECONDITIONS): a loaded global field out of its census set,
+# and a documented-precondition callee result.
+GLOBAL_LABEL = re.compile(r"global (\w+)\+(\d+) = (0x[0-9a-f]+): no in-domain writer stores it "
+                          r"\(w49_global_writers\.json, w49_global_facts\.json; audit A-1222\)")
+PRECOND_LABEL = re.compile(r"smartconfig_get_status result (0x[0-9a-f]+): not a status shown reachable at entry .*")
 # Labels for in-adapter cases whose arguments are beyond domain (targets.sc_extra_cases).
 ARGUMENT_LABELS = {"sc_is_sync_frame": "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14"}
 
@@ -133,6 +143,22 @@ class Wave49Domain(unittest.TestCase):
                     # targets._w49_stub_domain: g_change_ap is 0 in domain (PROOF-g_change_ap.md); only
                     # the bodies that read it label a set byte (coordinator, 2026-12-19)
                     self.assertIn(n, ("sc_get_ssid_passwd", "sc_cmp_bssid_crc", "sc_recv_completed"))
+                    stub_reasons.add(why)
+                    continue
+                g = GLOBAL_LABEL.fullmatch(why)
+                if g is not None:
+                    # the field is one the body (or a KEEP_REAL callee) loads, and the value is out of its set
+                    fields = {f[0]: f for f in self.scan["global_fields"].get(n, [])}
+                    f = fields.get(f"{g.group(1)}+{g.group(2)}")
+                    self.assertIsNotNone(f)
+                    v, adm = int(g.group(3), 16), f[3]
+                    self.assertFalse(adm[0] <= v <= adm[1] if f[4] == "range" else v in adm)
+                    stub_reasons.add(why)
+                    continue
+                pc = PRECOND_LABEL.fullmatch(why)
+                if pc is not None:
+                    self.assertEqual(n, "esp_smartconfig_start_local")
+                    self.assertNotIn(int(pc.group(1), 16), (0, 1))
                     stub_reasons.add(why)
                     continue
                 m = STUB_LABEL.fullmatch(why)
