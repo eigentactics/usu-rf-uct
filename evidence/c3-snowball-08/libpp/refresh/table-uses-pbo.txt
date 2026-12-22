@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# table_uses.py libpp.dis ptr_beacon_offset_funcs (gpm-close, 2026-12-22): per function, uses of the loaded table pointer other than as a load base (none)
+pp_timer_resample []
+pm_beacon_monitor_tbtt_allowed []
+pm_beacon_monitor_tbtt_start []
+pm_update_next_tbtt []
+pm_on_sample_beacon []
+pm_on_beacon_rx []
+pm_tbtt_quick_wake_configure []
+pm_start []
+pm_stop []
+pm_beacon_add_total_counter []
+pm_enable_beacon_monitor_timer []
+pm_beacon_add_loss_counter []
+ic_beacon_offset_configure []
+ic_beacon_offset_set_rx_beacon_standard []

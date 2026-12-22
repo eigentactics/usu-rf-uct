@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# romlive.py per ROM revision (gpm-close, 2026-12-22): the 9 pm_* functions with census rows plus the two with ESC_ROMJR rows
+#### rev0
+# auipc instructions seen (not used as code-address forms): 9
+pm_enable_active_timer	0x4003d212	DEAD
+pm_enable_sleep_delay_timer	0x4003dfc2	ENTERABLE
+  ld	pm_enable_sleep_delay_timer=0x40001664 esp32c3.rom.ld (default)
+pm_on_beacon_rx	0x4003e018	DEAD
+pm_parse_beacon	0x4003da52	DEAD
+pm_rx_data_process	0x4003df40	NON-DEFAULT
+  ld	pm_rx_data_process=0x40001694 esp32c3.rom.eco7.ld (non-default)
+pm_sleep	0x4003d588	DEAD
+pm_tbtt_process	0x4003d7a2	DEAD
+pm_tx_data_done_process	0x4003e174	DEAD
+pm_process_tim	0x4003dce0	DEAD
+pm_disable_dream_timer	0x4003d2c6	ENTERABLE
+  ld	pm_disable_dream_timer=0x4000164c esp32c3.rom.ld (default)
+pm_disable_sleep_delay_timer	0x4003d56e	ENTERABLE
+  ld	pm_disable_sleep_delay_timer=0x40001650 esp32c3.rom.ld (default)
+#### rev3
+# auipc instructions seen (not used as code-address forms): 9
+pm_enable_active_timer	0x4003dce0	DEAD
+pm_enable_sleep_delay_timer	0x4003ea7e	ENTERABLE
+  ld	pm_enable_sleep_delay_timer=0x40001664 esp32c3.rom.ld (default)
+pm_on_beacon_rx	0x4003ead4	DEAD
+pm_parse_beacon	0x4003e4fc	DEAD
+pm_rx_data_process	0x4003e9fc	NON-DEFAULT
+  ld	pm_rx_data_process=0x40001694 esp32c3.rom.eco7.ld (non-default)
+pm_sleep	0x4003e056	DEAD
+pm_tbtt_process	0x4003e24c	DEAD
+pm_tx_data_done_process	0x4003ec30	DEAD
+pm_process_tim	0x4003e78a	DEAD
+pm_disable_dream_timer	0x4003dd94	ENTERABLE
+  ld	pm_disable_dream_timer=0x4000164c esp32c3.rom.ld (default)
+pm_disable_sleep_delay_timer	0x4003e03c	ENTERABLE
+  ld	pm_disable_sleep_delay_timer=0x40001650 esp32c3.rom.ld (default)
+#### rev101
+# auipc instructions seen (not used as code-address forms): 9
+pm_enable_active_timer	0x40040570	DEAD
+pm_enable_sleep_delay_timer	0x4004124a	ENTERABLE
+  ld	pm_enable_sleep_delay_timer=0x40001664 esp32c3.rom.ld (default)
+pm_on_beacon_rx	0x400412a0	DEAD
+pm_parse_beacon	0x40040c90	DEAD
+pm_rx_data_process	0x400411b8	NON-DEFAULT
+  ld	pm_rx_data_process=0x40001694 esp32c3.rom.eco7.ld (non-default)
+pm_sleep	0x400407d4	DEAD
+pm_tbtt_process	0x40040a0e	DEAD
+pm_tx_data_done_process	0x40041418	DEAD
+pm_process_tim	0x40040f12	DEAD
+pm_disable_dream_timer	0x40040624	ENTERABLE
+  ld	pm_disable_dream_timer=0x4000164c esp32c3.rom.ld (default)
+pm_disable_sleep_delay_timer	0x400407ba	ENTERABLE
+  ld	pm_disable_sleep_delay_timer=0x40001650 esp32c3.rom.ld (default)
