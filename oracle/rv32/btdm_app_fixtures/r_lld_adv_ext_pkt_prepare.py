@@ -4,11 +4,11 @@
 
 (activity, index, pdu kind, a3, a4, a5, a6, a7; stack words 0..4): builds one extended
 advertising descriptor. a4, a5 and a6 select the AdvA, TargetA and ADI header fields
-(6, 6 and 2 bytes), a7 the AuxPtr field (3 bytes); with the payload length at stack word 4
-(a halfword through a pointer) the header no longer fits 254 bytes, and without AuxPtr the
+(6, 6 and 2 bytes), a7 the 3-byte chaining pointer field; with the payload length at stack word 4
+(a halfword through a pointer) the header no longer fits 254 bytes, and without that field the
 body adds one and marks the packet chained.
 
-bt-cases (2026-12-22): the AuxPtr arms (a7 non-zero) were reached only by generic cases
+bt-cases (2026-12-22): the chaining-field arms (a7 non-zero) were reached only by generic cases
 whose other arguments no real call site passes (screen (ii) labels them). One real call
 site passes kind 7, a4 = 0, a5 = 0, a6 = 1, a7 = 1 (btdm_caller_args.json; a3 is
 unconstrained there). These cases are generic case 1 (activity 1) with those arguments and
