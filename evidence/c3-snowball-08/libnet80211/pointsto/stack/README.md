@@ -1046,6 +1046,39 @@ call, and stackuse.py drops them at that site. Each run reports `INDARITY SITE N
   registers hold `g_ic`. That is the next site.
 - vap and node first escape at `esp_wifi_sta_get_ie+0x70` (unchanged; left to the coordinator, step 15).
 
+## Step 17: converged runs; rate-control calls and wpa_ap_init
+
+Step 16's pass-1 result (`g_ic` does not escape) is a lower bound. Converged runs with the step 16 options show
+`g_ic` escaping in pass 2, at sites the pass-1 snapshot does not reach yet. Each site below was found that way,
+then declared from its source.
+
+- **`rcUpdateTxDoneAmpdu2+0x104`** (and the other calls through `+116` of the libpp rate-control state:
+  `rcGetAmpduSched` +0x5e/+0x70/+0x7a, `rcUpdateTxDoneAmpdu2` +0xdc, `rcUpdateRate` +0x8e, and their ROM rev3
+  bodies). `ind_arity.json` gives them one argument.
+  - The field is written only by `rcUpdatePhyMode` (+0xac, +0xe6, +0x126, +0x27c, +0x2ec), with one of
+    `rc11BRate2SchedIdx`, `rc11NRate2SchedIdx`, `rc11GRate2SchedIdx` or `rcLoRaRate2SchedIdx`. These are leaf
+    functions that read only a0.
+  - No ROM body stores a word at +116 apart from unrelated code (deflate, PHY, JPEG, SPI, BT).
+  - In each caller the state is the function's a0, kept in `s0`, which is only reloaded in epilogues.
+  - The run uses the ROM body of `rcGetAmpduSched` and the flash bodies of the other two; `INDARITY` reports
+    the unused alternates.
+- **`ieee80211_hostap_attach+0xcc`**: the result of `wpa_funcs` slot 28 is stored at `vap+316`. Slot 28 is
+  field 7, `void *(*wpa_ap_init)(void)`, assigned only `hostap_init` (`esp_wpa_main.c:551`). `hostap_init`
+  (`esp_hostap.c:61`) takes no arguments and returns a block it allocates itself, so `cb_tables.json` declares
+  the slot with `ret: untracked`.
+
+**Result.**
+
+- Pass 1 is unchanged (vap+312 257, node+0 255, `g_ic+16` 18); `INDARITY` reports each rate-control entry
+  used for the body the run binds (ROM `rcGetAmpduSched`, flash `rcUpdateRate` and `rcUpdateTxDoneAmpdu2`).
+- In pass 2 of a converged run, `g_ic` still escapes at `ieee80211_hostap_attach+0xcc`, now as
+  `global-content-escaped`. `PTSTO_DEBUG=smear:.bss.g_ic` shows that `g_ic`'s smear grows again in pass 2,
+  first at `hostap_del_mac_info_from_list+0x104` and `hostap_recv_ctl` +0x100/+0x162. These are stores of
+  values read back from the MAC-info lists, reached through the list-head table `CSWTCH.232`. The values
+  are a mix of constants, `@cb:wpa_funcs` and function atoms at small offsets, so the pass-2 smear feeds
+  itself. Its seed is the next thing to find.
+
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
