@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "39612980562a02143e936585fd6a5a3fafb7a7983f3132760a6d1611ef3cd05e",
+  "retail": "881e3c725942500b4d7a79337adb1c14bee6638eb2a9df6d35f54f25f2160891"
+ },
+ "elf_sha256": "c4a8a301376b4e627869d2b7cc6c12a2d52706adc912437387cf64a001e46576",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z4 (queue item 4: hostapd profiles and desk-b routes; the PMF step reordered: reset without deauthentication first, then a hostapd restart while associated)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz4a",
+ "image": {
+  "bin_sha256": "f8f45cbdc1d5c24df898d691747697d6d7fb1258cb01b10d37e674e29d7a3061",
+  "elf_sha256": "05658b1397e58ee9c6cf1124681f2b79f281eb4de7c26e4d385cef2d7372bf95"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP on channel 1 (BSSID 02:43:33:50:52:01, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm), reconfigured and restarted by the driver before each step: WEP-104 shared-key; SAE (PMF required) with transition_disable=0x02; WPA-PSK with no local passphrase and wpa_psk_radius=3 against an unreachable RADIUS server on 127.0.0.1 (per-round random shared secret); ieee80211d=1 with spectrum_mgmt_required=1 and local_pwr_constraint=3; wpa_group_rekey=10; vendor_elements carrying pre-11n vendor HT capability and information elements; ht_capab=[HT40+] with obss_interval=10 (brief); an open AP with a well-formed WAPI element (ID 68) in vendor_elements; a plain open AP (join, max-modem PS, a passive channel-1 scan started during another, esp_wifi_set_dynamic_cs); WPA2 with the board in APSTA (SoftAP on channel 1) while the host asked hostapd to chan_switch 1->6->1 (hostapd_cli returned FAIL both ways on this card, so the AP stayed on channel 1); APSTA with a manual country of channels 1-5 and a SoftAP config on channel 6; then WPA2 PMF-required; board TX capped at 10 dBm and read back after every Wi-Fi start; scans passive on channel 1 only; no injected or crafted frames; counts only, nothing foreign logged; the passphrase, RADIUS secret, hostapd config and log deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal); PMF step (first version): join, then a hostapd restart while associated that the board did not notice within 30 s, so the rejoin and the reset without deauthentication did not run; the RADIUS join failed as designed (handshake timeout); every other join completed on both images",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

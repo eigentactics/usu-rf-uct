@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "f8f45cbdc1d5c24df898d691747697d6d7fb1258cb01b10d37e674e29d7a3061",
+  "retail": "ae72d54ef6b5c326ac80995075df626aeae7e5ba3acc6ccfce24b962aae26a83"
+ },
+ "elf_sha256": "05658b1397e58ee9c6cf1124681f2b79f281eb4de7c26e4d385cef2d7372bf95",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z4 (queue item 4: hostapd profiles and desk-b routes; first version: the PMF step joined, but the board did not see the hostapd restart and the reset step was not reached)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
