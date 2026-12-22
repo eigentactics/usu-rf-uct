@@ -1,0 +1,3216 @@
+{
+ "schema": 1,
+ "lane": "bt-audit",
+ "date": "2026-12-21",
+ "tool": "tools/hook_audit.py (writer attribution extended to btdm fixture modules)",
+ "scope": "every graded libbtdm_app.a body under both archive spellings (archive_sha256 2c503e2f...): 1,515 bodies, all rv32-capacity",
+ "held": {
+  "groups": 28,
+  "bodies": 12,
+  "note": "held (private); see coordinator"
+ },
+ "groups": [
+  {
+   "body": "ble_debug_controller_snap",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x54]",
+   "cases": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+   ],
+   "windows": [
+    [
+     "0x37c",
+     "0x380"
+    ]
+   ],
+   "addresses": [
+    "0x60031054"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "btdm_controller_task",
+   "writer": "python btdm_controller_task.py:_receive [a1+0x0]",
+   "cases": [
+    24
+   ],
+   "windows": [
+    [
+     "0x7a",
+     "0x7a"
+    ]
+   ],
+   "addresses": [
+    "0x802fb8"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_osi_funcs_p[92] (_queue_recv, ESP-IDF's queue wrapper) copies the received item through a1 on every receive; the loop re-reads it after each one",
+   "value": "consistent: the messages (events 7, 2, 8) are ones the flash senders r_btdm_task_post_impl / _from_isr_impl can post (both accept only events 2, 7, 8, 9, 10, 11, 13)"
+  },
+  {
+   "body": "emi_reset_em_mapping_by_offset",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    4,
+    6,
+    7,
+    8,
+    10,
+    11,
+    14,
+    15,
+    17
+   ],
+   "windows": [
+    [
+     "0x116",
+     "0x144"
+    ],
+    [
+     "0x124",
+     "0x150"
+    ],
+    [
+     "0x24",
+     "0x6c"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4",
+    "0x600312c8",
+    "0x60031300"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "emi_reset_em_mapping_by_offset",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "windows": [
+    [
+     "0x90",
+     "0xb6"
+    ],
+    [
+     "0xb6",
+     "0xf4"
+    ]
+   ],
+   "addresses": [
+    "0x600311fc",
+    "0x60031204",
+    "0x60031208",
+    "0x600312c0",
+    "0x600312f8",
+    "0x60031320",
+    "0x60031620"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "writer": "python f_hci_le_ext_create_con_cmd_handler.py:_free_act [other]",
+   "cases": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40,
+    41,
+    42,
+    58,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+   ],
+   "windows": [
+    [
+     "0x64",
+     "0x1ea"
+    ]
+   ],
+   "addresses": [
+    "0x802f64"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 1 consistent, 24 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "writer": "python f_hci_le_ext_create_con_cmd_handler.py:_free_act [other]",
+   "cases": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    36,
+    38,
+    39,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    59,
+    60,
+    62
+   ],
+   "windows": [
+    [
+     "0x76",
+     "0x1ba"
+    ]
+   ],
+   "addresses": [
+    "0x802f14"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 1 consistent, 19 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "writer": "python f_hci_le_set_ext_adv_en_cmd_handler.py:_free_act [other]",
+   "cases": [
+    56,
+    57
+   ],
+   "windows": [
+    [
+     "0x326",
+     "0x34c"
+    ]
+   ],
+   "addresses": [
+    "0x802f98"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 1 consistent, 6 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "f_hci_le_set_per_adv_param_cmd_handler",
+   "writer": "python f_hci_le_set_ext_adv_en_cmd_handler.py:_free_act [other]",
+   "cases": [
+    16,
+    21,
+    22
+   ],
+   "windows": [
+    [
+     "0x6c",
+     "0x19e"
+    ]
+   ],
+   "addresses": [
+    "0x802fd0"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 0 consistent, 5 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "f_hci_le_set_scan_en_cmd_handler",
+   "writer": "python _llm_scan.py:_free_act [other]",
+   "cases": [
+    24,
+    37,
+    38
+   ],
+   "windows": [
+    [
+     "0x142",
+     "0x1b0"
+    ]
+   ],
+   "addresses": [
+    "0x802fdc"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 2 consistent, 3 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "writer": "python _llm_scan.py:_free_act [other]",
+   "cases": [
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "windows": [
+    [
+     "0x58",
+     "0x1b2"
+    ]
+   ],
+   "addresses": [
+    "0x802fdc"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 2 consistent, 23 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "f_lld_adv_rep_ind_handler_hack",
+   "writer": "guest memcpy+0x8 [a0+0x5]",
+   "cases": [
+    32,
+    33,
+    34,
+    35,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+   ],
+   "windows": [
+    [
+     "0x5c",
+     "0x352"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "the body's own memcpy call (a real copy)",
+   "value": "consistent"
+  },
+  {
+   "body": "f_lld_adv_rep_ind_handler_hack",
+   "writer": "python f_lld_adv_rep_ind_handler_hack.py:_rpa_res [a2+0x0]",
+   "cases": [
+    33
+   ],
+   "windows": [
+    [
+     "0x7c",
+     "0xae"
+    ]
+   ],
+   "addresses": [
+    "0x802f9c"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "lld_priv_rpa_res stores the resolving-list entry offset through a2 when it returns non-zero",
+   "value": "consistent: every delivered offset is 0x0c60 + 52k, k < 10, as the retail loop computes"
+  },
+  {
+   "body": "f_nvds_put",
+   "writer": "python f_nvds_put.py:_walk [a1+0x0]",
+   "cases": [
+    22,
+    23,
+    24
+   ],
+   "windows": [
+    [
+     "0x68",
+     "0x68"
+    ],
+    [
+     "0x74",
+     "0x74"
+    ],
+    [
+     "0xc4",
+     "0x84"
+    ],
+    [
+     "0xc4",
+     "0xc4"
+    ]
+   ],
+   "addresses": [
+    "0x802ec8"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_nvds_walk_tag (r_modules_funcs_p[152]) stores the tag header and next cursor through a1/a2",
+   "value": "not judged: f_nvds_put is runs_from stub (bound to 0 by default; no in-domain caller, bt-strength census class no-in-domain-caller)"
+  },
+  {
+   "body": "f_nvds_put",
+   "writer": "python f_nvds_put.py:_walk [a2+0x0]",
+   "cases": [
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "windows": [
+    [
+     "0x56",
+     "0x56"
+    ]
+   ],
+   "addresses": [
+    "0x802ecc"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_nvds_walk_tag (r_modules_funcs_p[152]) stores the tag header and next cursor through a1/a2",
+   "value": "not judged: f_nvds_put is runs_from stub (bound to 0 by default; no in-domain caller, bt-strength census class no-in-domain-caller)"
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "writer": "python f_hci_le_set_ext_adv_en_cmd_handler.py:_free_act [other]",
+   "cases": [
+    31,
+    34,
+    38,
+    43,
+    44
+   ],
+   "windows": [
+    [
+     "0x11c",
+     "0x21c"
+    ],
+    [
+     "0x150",
+     "0x2f2"
+    ]
+   ],
+   "addresses": [
+    "0x802fa4"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 7 consistent, 3 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "hci_le_set_adv_param_cmd_handler",
+   "writer": "python f_hci_le_set_ext_adv_en_cmd_handler.py:_free_act [other]",
+   "cases": [
+    28
+   ],
+   "windows": [
+    [
+     "0x64",
+     "0xee"
+    ]
+   ],
+   "addresses": [
+    "0x802fc0"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 0 consistent, 2 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "lld_adv_end_ind_handler_hack",
+   "writer": "guest memcpy+0x8 [a0+0x5]",
+   "cases": [
+    20
+   ],
+   "windows": [
+    [
+     "0x150",
+     "0x672"
+    ]
+   ],
+   "addresses": [
+    "0x425808"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "the body's own memcpy call (a real copy)",
+   "value": "consistent"
+  },
+  {
+   "body": "lld_adv_end_ind_handler_hack",
+   "writer": "python lld_adv_end_ind_handler_hack.py:_claim [other]",
+   "cases": [
+    48
+   ],
+   "windows": [
+    [
+     "0x3b0",
+     "0x3dc"
+    ]
+   ],
+   "addresses": [
+    "0x802f88"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
+   "value": "checked per call (bt_hook_value_check.py): 0 consistent, 2 not; the inconsistent cases are labelled"
+  },
+  {
+   "body": "r_bt_bb_isr_hack",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13
+   ],
+   "windows": [
+    [
+     "0x124",
+     "0x132"
+    ],
+    [
+     "0x34",
+     "0x64"
+    ],
+    [
+     "0x34",
+     "0xaa"
+    ],
+    [
+     "0x70",
+     "0xaa"
+    ],
+    [
+     "0x70",
+     "0xec"
+    ],
+    [
+     "0x86",
+     "0x86"
+    ],
+    [
+     "0xb4",
+     "0x120"
+    ],
+    [
+     "0xb4",
+     "0xec"
+    ],
+    [
+     "0xf4",
+     "0x120"
+    ],
+    [
+     "0xf4",
+     "0x132"
+    ]
+   ],
+   "addresses": [
+    "0x60011090",
+    "0x600110d4"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_bt_bb_restart_hw_recorrect",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x12",
+     "0x14"
+    ]
+   ],
+   "addresses": [
+    "0x60011868"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_cali_phase_match_p",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    20,
+    21
+   ],
+   "windows": [
+    [
+     "0x42",
+     "0x44"
+    ],
+    [
+     "0x4e",
+     "0x50"
+    ],
+    [
+     "0x5c",
+     "0x5e"
+    ],
+    [
+     "0x64",
+     "0x6e"
+    ],
+    [
+     "0x6e",
+     "0x92"
+    ],
+    [
+     "0x9c",
+     "0x9e"
+    ],
+    [
+     "0xa8",
+     "0xaa"
+    ],
+    [
+     "0xb6",
+     "0xb8"
+    ],
+    [
+     "0xbe",
+     "0xc8"
+    ],
+    [
+     "0xc8",
+     "0x92"
+    ]
+   ],
+   "addresses": [
+    "0x600310f8"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_cca_init",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    0,
+    3,
+    8,
+    11
+   ],
+   "windows": [
+    [
+     "0x4c",
+     "0x98"
+    ]
+   ],
+   "addresses": [
+    "0x600110d4"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_co_util_pack",
+   "writer": "python r_co_util_unpack.py:_array_size [other]",
+   "cases": [
+    18,
+    37,
+    38,
+    39,
+    40,
+    46,
+    49,
+    52
+   ],
+   "windows": [
+    [
+     "0x186",
+     "0xb0"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_co_util_read_array_size (r_modules_funcs_p[5]) advances the caller's cursor through a0",
+   "value": "consistent: the hook repeats the retail function (decimal digits at *cursor, cursor advanced, value returned)"
+  },
+  {
+   "body": "r_co_util_unpack",
+   "writer": "python r_co_util_unpack.py:_array_size [other]",
+   "cases": [
+    17,
+    37,
+    38,
+    39,
+    40,
+    46,
+    47,
+    53
+   ],
+   "windows": [
+    [
+     "0x64",
+     "0xd0"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_co_util_read_array_size (r_modules_funcs_p[5]) advances the caller's cursor through a0",
+   "value": "consistent: the hook repeats the retail function (decimal digits at *cursor, cursor advanced, value returned)"
+  },
+  {
+   "body": "r_emi_alloc_em_mapping_by_offset",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    12,
+    16,
+    17,
+    19
+   ],
+   "windows": [
+    [
+     "0x2e",
+     "0x19e"
+    ],
+    [
+     "0x9e",
+     "0x1c2"
+    ],
+    [
+     "0xac",
+     "0x19e"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4",
+    "0x600312c8",
+    "0x60031300"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_alloc_em_mapping_by_offset",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    12,
+    16,
+    17,
+    19
+   ],
+   "windows": [
+    [
+     "0xea",
+     "0x162"
+    ]
+   ],
+   "addresses": [
+    "0x600311fc",
+    "0x6003120c",
+    "0x60031284",
+    "0x60031624"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_em_base_deinit",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x60",
+     "0xa6"
+    ],
+    [
+     "0xb2",
+     "0x60"
+    ],
+    [
+     "0xb2",
+     "0xe0"
+    ],
+    [
+     "0xb2",
+     "0xea"
+    ],
+    [
+     "0xe0",
+     "0xfc"
+    ],
+    [
+     "0xea",
+     "0x10c"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4",
+    "0x600312c8",
+    "0x60031300"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_em_base_init",
+   "writer": "python verify.py:wave52_mmio_read [a2+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+   ],
+   "windows": [
+    [
+     "0x43a",
+     "0x5c8"
+    ],
+    [
+     "0x5d6",
+     "0x556"
+    ],
+    [
+     "0x5d6",
+     "0x5c8"
+    ],
+    [
+     "0x5d6",
+     "0x5e4"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4",
+    "0x600312c8"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_em_base_init",
+   "writer": "python verify.py:wave52_mmio_read [a3+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15
+   ],
+   "windows": [
+    [
+     "0x3b8",
+     "0x426"
+    ],
+    [
+     "0x43a",
+     "0x426"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_em_base_init",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16
+   ],
+   "windows": [
+    [
+     "0x2de",
+     "0x326"
+    ],
+    [
+     "0x336",
+     "0x326"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_em_base_init",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22
+   ],
+   "windows": [
+    [
+     "0x14c",
+     "0x1a4"
+    ],
+    [
+     "0x1ae",
+     "0x20a"
+    ],
+    [
+     "0x214",
+     "0x270"
+    ],
+    [
+     "0x27a",
+     "0x2d2"
+    ],
+    [
+     "0x336",
+     "0x3a4"
+    ],
+    [
+     "0x5d6",
+     "0x556"
+    ],
+    [
+     "0x82",
+     "0xdc"
+    ],
+    [
+     "0xe6",
+     "0x142"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4",
+    "0x600312c8"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_em_base_reg_show",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    12
+   ],
+   "windows": [
+    [
+     "0x4e",
+     "0x50"
+    ]
+   ],
+   "addresses": [
+    "0x60031204",
+    "0x60031208",
+    "0x6003120c",
+    "0x60031210",
+    "0x60031214",
+    "0x60031218",
+    "0x6003121c",
+    "0x60031220",
+    "0x60031224",
+    "0x60031228",
+    "0x6003122c",
+    "0x60031230",
+    "0x60031234",
+    "0x60031238",
+    "0x6003123c",
+    "0x60031240",
+    "0x60031244",
+    "0x60031248",
+    "0x6003124c",
+    "0x60031250",
+    "0x60031254",
+    "0x60031258",
+    "0x6003125c",
+    "0x60031260",
+    "0x60031264",
+    "0x60031268",
+    "0x6003126c",
+    "0x60031270",
+    "0x60031274",
+    "0x60031278",
+    "0x6003127c",
+    "0x60031280",
+    "0x60031284",
+    "0x60031288",
+    "0x6003128c",
+    "0x60031290",
+    "0x60031294",
+    "0x60031298",
+    "0x6003129c",
+    "0x600312a0",
+    "0x600312a4",
+    "0x600312a8",
+    "0x600312ac",
+    "0x600312b0",
+    "0x600312b4",
+    "0x600312b8",
+    "0x600312bc",
+    "0x600312c0",
+    "0x600312e0",
+    "0x600312e4",
+    "0x600312e8",
+    "0x600312ec",
+    "0x600312f0",
+    "0x600312f4",
+    "0x600312f8",
+    "0x600312fc"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_free_em_mapping_by_offset",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "windows": [
+    [
+     "0x174",
+     "0x1a2"
+    ],
+    [
+     "0x182",
+     "0x1b4"
+    ],
+    [
+     "0x24",
+     "0xe4"
+    ]
+   ],
+   "addresses": [
+    "0x600312c4",
+    "0x600312c8",
+    "0x60031300"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_free_em_mapping_by_offset",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15
+   ],
+   "windows": [
+    [
+     "0x114",
+     "0x152"
+    ],
+    [
+     "0x90",
+     "0x114"
+    ]
+   ],
+   "addresses": [
+    "0x600311fc",
+    "0x60031204",
+    "0x60031208",
+    "0x60031284"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_emi_get_mem_addr_by_offset",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "windows": [
+    [
+     "0x80",
+     "0xf2"
+    ]
+   ],
+   "addresses": [
+    "0x60031204",
+    "0x6003161c"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "writer": "python wave54_callbacks.py:observe:ip_slot_432 [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "windows": [
+    [
+     "0x1fc",
+     "0x286"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_lld_adv_ext_pkt_prepare (r_ip_funcs_p[108]) reduces the caller's remaining-length word through a stack pointer",
+   "value": "checked per call: 45 consistent, 0 not (retail stores rem - min(rem, 254 - hdr) with hdr <= 63, so any rem <= 191 becomes 0; each call enters with rem 0 or 4)"
+  },
+  {
+   "body": "r_lld_adv_start_set_cs",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "windows": [
+    [
+     "0x188",
+     "0x1ac"
+    ],
+    [
+     "0x1bc",
+     "0x200"
+    ],
+    [
+     "0x208",
+     "0x22c"
+    ],
+    [
+     "0x23c",
+     "0x286"
+    ],
+    [
+     "0x292",
+     "0x2d6"
+    ],
+    [
+     "0x2e0",
+     "0x328"
+    ],
+    [
+     "0x336",
+     "0x37e"
+    ],
+    [
+     "0x38c",
+     "0x3b0"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031330",
+    "0x60031334",
+    "0x60031338",
+    "0x60031350",
+    "0x60031528"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_con_evt_start_cbk_eco",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    1,
+    5,
+    9,
+    15,
+    16,
+    17,
+    18,
+    25,
+    26,
+    27,
+    28
+   ],
+   "windows": [
+    [
+     "0x36e",
+     "0x390"
+    ],
+    [
+     "0x4ee",
+     "0x510"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031338",
+    "0x60031424",
+    "0x600315a0"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "writer": "python r_lld_con_start.py:_coex [a2+0x0]",
+   "cases": [
+    49,
+    50,
+    51
+   ],
+   "windows": [
+    [
+     "0x6c",
+     "0x1aa"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (46 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "writer": "python r_lld_con_start.py:_coex [a3+0x0]",
+   "cases": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "windows": [
+    [
+     "0x70",
+     "0x1b2"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (46 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "windows": [
+    [
+     "0x552",
+     "0x578"
+    ],
+    [
+     "0x58a",
+     "0x5ce"
+    ],
+    [
+     "0x5d8",
+     "0x5fe"
+    ],
+    [
+     "0x610",
+     "0x65a"
+    ],
+    [
+     "0x668",
+     "0x6ae"
+    ],
+    [
+     "0x6ba",
+     "0x704"
+    ],
+    [
+     "0x714",
+     "0x75e"
+    ],
+    [
+     "0x76e",
+     "0x794"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031330",
+    "0x60031334",
+    "0x60031338"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "writer": "python r_lld_con_start.py:_coex [a2+0x0]",
+   "cases": [
+    19,
+    26,
+    28
+   ],
+   "windows": [
+    [
+     "0x40",
+     "0x76"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (15 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "writer": "python r_lld_con_start.py:_coex [a3+0x0]",
+   "cases": [
+    2,
+    6,
+    10,
+    12,
+    15,
+    17,
+    18,
+    21,
+    23,
+    25,
+    26,
+    27,
+    29
+   ],
+   "windows": [
+    [
+     "0x44",
+     "0x7e"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (15 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_conn_dynamic_pti_process_hack",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    18,
+    20,
+    23
+   ],
+   "windows": [
+    [
+     "0x158",
+     "0x1ae"
+    ],
+    [
+     "0x1bc",
+     "0x1ea"
+    ],
+    [
+     "0x1fa",
+     "0x220"
+    ],
+    [
+     "0xea",
+     "0x14c"
+    ]
+   ],
+   "addresses": [
+    "0x60031324",
+    "0x6003132c",
+    "0x60031330",
+    "0x60031334",
+    "0x60031338"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_core_init",
+   "writer": "python verify.py:wave52_mmio_read [a3+0x0]",
+   "cases": [
+    2,
+    5,
+    6,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "windows": [
+    [
+     "0x3d0",
+     "0x3e6"
+    ]
+   ],
+   "addresses": [
+    "0x60031098"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_core_init",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    15,
+    16
+   ],
+   "windows": [
+    [
+     "0x1c8",
+     "0x1ca"
+    ]
+   ],
+   "addresses": [
+    "0x600312d8"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_core_init",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    2,
+    5,
+    6,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "windows": [
+    [
+     "0x43a",
+     "0x444"
+    ]
+   ],
+   "addresses": [
+    "0x60031004"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_ext_adv_dynamic_pti_process",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "windows": [
+    [
+     "0x10c",
+     "0x152"
+    ],
+    [
+     "0x160",
+     "0x1a2"
+    ],
+    [
+     "0xb6",
+     "0xfe"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031330",
+    "0x60031334",
+    "0x60031338",
+    "0x60031438"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_init_start",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "windows": [
+    [
+     "0xd3e",
+     "0xd64"
+    ],
+    [
+     "0xd76",
+     "0xdba"
+    ],
+    [
+     "0xdc4",
+     "0xdea"
+    ],
+    [
+     "0xdfc",
+     "0xe46"
+    ],
+    [
+     "0xe54",
+     "0xe9a"
+    ],
+    [
+     "0xea6",
+     "0xef0"
+    ],
+    [
+     "0xf00",
+     "0xf4a"
+    ],
+    [
+     "0xf5a",
+     "0xf80"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031354",
+    "0x600313a8"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_legacy_adv_dynamic_pti_process",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "windows": [
+    [
+     "0x284",
+     "0x2cc"
+    ],
+    [
+     "0x2da",
+     "0x320"
+    ],
+    [
+     "0x32e",
+     "0x370"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031330",
+    "0x60031334",
+    "0x60031338",
+    "0x60031434"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_per_adv_dynamic_pti_process",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16,
+    17
+   ],
+   "windows": [
+    [
+     "0x10c",
+     "0x152"
+    ],
+    [
+     "0x160",
+     "0x1a2"
+    ],
+    [
+     "0xb6",
+     "0xfe"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031330",
+    "0x60031334",
+    "0x60031338",
+    "0x60031434"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_per_adv_dynamic_pti_process",
+   "writer": "python wave55_callbacks.py:observe:ip_slot_1940 [a1+0x0]",
+   "cases": [
+    16,
+    17
+   ],
+   "windows": [
+    [
+     "0x1c",
+     "0x110"
+    ],
+    [
+     "0x1c",
+     "0x1b2"
+    ],
+    [
+     "0x1e",
+     "0x58"
+    ],
+    [
+     "0x20",
+     "0xba"
+    ]
+   ],
+   "addresses": [
+    "0x802fac",
+    "0x802fb0",
+    "0x802fb4"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_lld_per_adv_dynamic_pti_get (r_ip_funcs_p[485]) writes its 9-byte output through a1",
+   "value": "not consistent: the world output also writes out[10], which retail never writes, and its PTI values need a census of the bt_rf_coex_cfg_p writers; the 2 cases are labelled"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "writer": "python r_lld_con_start.py:_coex [a2+0x0]",
+   "cases": [
+    40,
+    41
+   ],
+   "windows": [
+    [
+     "0x9c",
+     "0x178"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (36 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "writer": "python r_lld_con_start.py:_coex [a3+0x0]",
+   "cases": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52,
+    53
+   ],
+   "windows": [
+    [
+     "0xa0",
+     "0x180"
+    ]
+   ],
+   "addresses": [
+    "0x802fbc"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (36 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    53
+   ],
+   "windows": [
+    [
+     "0x276",
+     "0x29c"
+    ],
+    [
+     "0x2ae",
+     "0x2f2"
+    ],
+    [
+     "0x2fc",
+     "0x322"
+    ],
+    [
+     "0x334",
+     "0x37e"
+    ],
+    [
+     "0x38c",
+     "0x3d2"
+    ],
+    [
+     "0x3de",
+     "0x428"
+    ],
+    [
+     "0x438",
+     "0x482"
+    ],
+    [
+     "0x492",
+     "0x4b8"
+    ]
+   ],
+   "addresses": [
+    "0x6003132c",
+    "0x60031330",
+    "0x60031338"
+   ],
+   "ledger_strength": "unreproduced",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_rpa_renew_evt_start_cbk",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x36",
+     "0x38"
+    ]
+   ],
+   "addresses": [
+    "0x60031000"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "writer": "python r_lld_con_start.py:_coex [a2+0x0]",
+   "cases": [
+    38,
+    39
+   ],
+   "windows": [
+    [
+     "0x122",
+     "0x14e"
+    ],
+    [
+     "0x4c8",
+     "0x4e2"
+    ]
+   ],
+   "addresses": [
+    "0x802ecc"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (23 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "writer": "python r_lld_con_start.py:_coex [a3+0x0]",
+   "cases": [
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    33,
+    34,
+    36,
+    37,
+    38,
+    40
+   ],
+   "windows": [
+    [
+     "0x126",
+     "0x1ae"
+    ],
+    [
+     "0x4b4",
+     "0x542"
+    ]
+   ],
+   "addresses": [
+    "0x802ecc",
+    "0x802ed0"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "r_bt_rma_get_ant_by_act (r_modules_funcs_p[120]) stores the TX/RX antenna through a2/a3",
+   "value": "consistent (23 calls): with no matching rule retail copies txant_dft/rxant_dft from the controller configuration, which esp_bt_controller_init does not validate, so any byte is in domain (12-21 ruling R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    17,
+    20,
+    28,
+    29,
+    30,
+    33,
+    34,
+    39
+   ],
+   "windows": [
+    [
+     "0x3a8",
+     "0x610"
+    ]
+   ],
+   "addresses": [
+    "0x600310d0"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    13,
+    14,
+    19,
+    26,
+    27
+   ],
+   "windows": [
+    [
+     "0x3a8",
+     "0x3f8"
+    ],
+    [
+     "0x408",
+     "0x40c"
+    ]
+   ],
+   "addresses": [
+    "0x600310d0"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_test_stop_hack",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    13
+   ],
+   "windows": [
+    [
+     "0x44",
+     "0xea"
+    ]
+   ],
+   "addresses": [
+    "0x60031000"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_update_rxbuf",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10,
+    14,
+    15
+   ],
+   "windows": [
+    [
+     "0x14c",
+     "0x14e"
+    ]
+   ],
+   "addresses": [
+    "0x600312d0"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_lld_update_rxbuf_isr",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x1a",
+     "0x46"
+    ]
+   ],
+   "addresses": [
+    "0x600312d0"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rf_rw_v9_le_init",
+   "writer": "python verify.py:wave52_mmio_read [a2+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "windows": [
+    [
+     "0x2a",
+     "0x2c"
+    ],
+    [
+     "0x4e",
+     "0x50"
+    ],
+    [
+     "0x6a",
+     "0x6c"
+    ],
+    [
+     "0x82",
+     "0x84"
+    ]
+   ],
+   "addresses": [
+    "0x60031080",
+    "0x60031084",
+    "0x60031088",
+    "0x6003108c"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rf_rw_v9_le_init",
+   "writer": "python verify.py:wave52_mmio_read [a3+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "windows": [
+    [
+     "0xe2",
+     "0xe4"
+    ]
+   ],
+   "addresses": [
+    "0x600310e0"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rf_rw_v9_le_init",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x74]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "windows": [
+    [
+     "0x12",
+     "0xf4"
+    ]
+   ],
+   "addresses": [
+    "0x60031074"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwble_hw_disable",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    2,
+    6,
+    10,
+    12
+   ],
+   "windows": [
+    [
+     "0x14",
+     "0x16"
+    ],
+    [
+     "0x1a",
+     "0x1c"
+    ]
+   ],
+   "addresses": [
+    "0x60031000"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwble_isr_hack",
+   "writer": "python verify.py:wave52_mmio_read [a3+0x0]",
+   "cases": [
+    30,
+    31,
+    32
+   ],
+   "windows": [
+    [
+     "0x40",
+     "0xe8"
+    ]
+   ],
+   "addresses": [
+    "0x600312d8"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwble_isr_hack",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    28,
+    29,
+    33,
+    34
+   ],
+   "windows": [
+    [
+     "0x84",
+     "0xe8"
+    ],
+    [
+     "0xfe",
+     "0xe8"
+    ]
+   ],
+   "addresses": [
+    "0x600312d8"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwble_isr_hack",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x10]",
+   "cases": [
+    18
+   ],
+   "windows": [
+    [
+     "0x2de",
+     "0x2de"
+    ]
+   ],
+   "addresses": [
+    "0x60031010"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwble_isr_hack",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x10]",
+   "cases": [
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "windows": [
+    [
+     "0x2de",
+     "0x2de"
+    ]
+   ],
+   "addresses": [
+    "0x60031010"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwble_isr_hack",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    24
+   ],
+   "windows": [
+    [
+     "0x14c",
+     "0x15c"
+    ]
+   ],
+   "addresses": [
+    "0x60031054"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwble_sleep_enter",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x60",
+     "0x66"
+    ],
+    [
+     "0x66",
+     "0x5a"
+    ]
+   ],
+   "addresses": [
+    "0x600312d8"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwip_driver_init",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    15,
+    16,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "windows": [
+    [
+     "0x10c",
+     "0x10e"
+    ],
+    [
+     "0x10e",
+     "0x10e"
+    ]
+   ],
+   "addresses": [
+    "0x60031000"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwip_time_get",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x1c]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x16",
+     "0x1c"
+    ],
+    [
+     "0x1c",
+     "0x1c"
+    ],
+    [
+     "0x1c",
+     "0x32"
+    ]
+   ],
+   "addresses": [
+    "0x6003101c"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwip_wakeup",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x100",
+     "0xf4"
+    ],
+    [
+     "0xfa",
+     "0x100"
+    ]
+   ],
+   "addresses": [
+    "0x600312d8"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwip_wakeup_end_hack",
+   "writer": "python verify.py:wave52_mmio_read [a3+0xc]",
+   "cases": [
+    14
+   ],
+   "windows": [
+    [
+     "0x5c",
+     "0x134"
+    ]
+   ],
+   "addresses": [
+    "0x6003100c"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwip_wakeup_end_hack",
+   "writer": "python verify.py:wave52_mmio_read [a4+0xc]",
+   "cases": [
+    15,
+    17
+   ],
+   "windows": [
+    [
+     "0x12a",
+     "0x14e"
+    ]
+   ],
+   "addresses": [
+    "0x6003100c"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwip_wakeup_end_hack",
+   "writer": "python verify.py:wave52_mmio_read [other]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "windows": [
+    [
+     "0x3e",
+     "0x50"
+    ],
+    [
+     "0x5c",
+     "0x122"
+    ]
+   ],
+   "addresses": [
+    "0x6003100c"
+   ],
+   "ledger_strength": "partial",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_rwip_wlcoex_set",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x18",
+     "0x1a"
+    ],
+    [
+     "0x56",
+     "0x58"
+    ]
+   ],
+   "addresses": [
+    "0x60031150"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "r_sch_arb_event_start_isr_hack",
+   "writer": "python r_sch_arb_event_start_isr_hack.py:_pop [other]",
+   "cases": [
+    13,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "windows": [
+    [
+     "0x13c",
+     "0x13c"
+    ],
+    [
+     "0x14",
+     "0x13c"
+    ],
+    [
+     "0x14",
+     "0xc8"
+    ],
+    [
+     "0xc8",
+     "0xc8"
+    ]
+   ],
+   "addresses": [
+    "0x412400"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "r_co_list_pop_front (r_modules_funcs_p[16]) updates the list head (and tail) through a0",
+   "value": "consistent: the hook repeats the retail function"
+  },
+  {
+   "body": "r_sch_prog_hw_reset_try",
+   "writer": "python verify.py:wave52_mmio_read [a4+0x0]",
+   "cases": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "windows": [
+    [
+     "0x32",
+     "0x38"
+    ],
+    [
+     "0x38",
+     "0x38"
+    ]
+   ],
+   "addresses": [
+    "0x60031000"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "rw_rf_le_enter_test_mode",
+   "writer": "python verify.py:wave52_mmio_read [a3+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x50",
+     "0x6e"
+    ]
+   ],
+   "addresses": [
+    "0x60031098"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "rw_rf_le_enter_test_mode",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x66",
+     "0x70"
+    ]
+   ],
+   "addresses": [
+    "0x6003109c"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "rw_rf_le_exit_test_mode",
+   "writer": "python verify.py:wave52_mmio_read [a3+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x50",
+     "0x6e"
+    ]
+   ],
+   "addresses": [
+    "0x60031098"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "rw_rf_le_exit_test_mode",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x66",
+     "0x70"
+    ]
+   ],
+   "addresses": [
+    "0x6003109c"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "rwip_aes_encrypt_sync",
+   "writer": "python verify.py:wave52_mmio_read [a5+0x0]",
+   "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "windows": [
+    [
+     "0x120",
+     "0x12a"
+    ],
+    [
+     "0x12a",
+     "0x12a"
+    ]
+   ],
+   "addresses": [
+    "0x600310b0"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  },
+  {
+   "body": "rwip_time_get_us",
+   "writer": "python verify.py:wave52_mmio_read [a3+0x1c]",
+   "cases": [
+    12
+   ],
+   "windows": [
+    [
+     "0x32",
+     "0x34"
+    ],
+    [
+     "0x34",
+     "0x34"
+    ],
+    [
+     "0x34",
+     "0x3c"
+    ]
+   ],
+   "addresses": [
+    "0x6003101c"
+   ],
+   "ledger_strength": "strong",
+   "class": "a",
+   "basis": "hardware register read: the wave52 MMIO model returns a new word on each re-read. Register reads are unconstrained unless the C3 TRM documents the field (2026-12-18 coex batch 4 ruling); these addresses lie in the BT/BLE blocks at 0x60011000/0x60031000, which the TRM does not describe and ESP-IDF's soc/reg_base.h gives no base",
+   "value": "consistent: any value (same ruling)"
+  }
+ ]
+}

@@ -71,6 +71,338 @@
    "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
   }
  },
+ "f_hci_le_create_con_cmd_handler": {
+  "25": {
+   "sha256": "e4c32bebee8f62e6a21afb6a135986e825236c6a9344541940bed046de4a2144",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 141) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "27": {
+   "sha256": "6de697c7df80196083247dee2108a5d67e41c07b9ca8e804fe0fa68b3409e8e9",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "28": {
+   "sha256": "d4177ead895a08752dfbf3c1076236e881d8c63d3058600a64d87dc99995428d",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "29": {
+   "sha256": "f05730621041cd63aa26401c21381e0bb770d847b4ddd8411717511b22905910",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "30": {
+   "sha256": "1ad1a0f2546e70b851983c0965bdb46de02f3385f392072d45784e609fb5e7ce",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "31": {
+   "sha256": "2e392b21eea93203513943d3f7ee65c88602871360f9bc535f0f4dbc55fa7a0d",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "32": {
+   "sha256": "3f4e77671d96dffaba3255484449c05aac9dea372d5ce6c32673aae784c33fe6",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "33": {
+   "sha256": "14ca298fc0789a26836446bf5228c98a2d5455fa4ff2aeb9e934df48a4d8dc47",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "34": {
+   "sha256": "33379152ad5c31ba56fa017b03ade70bd3905da25b85dae9fa973320c99a20fd",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "35": {
+   "sha256": "389fc723a73ef25f1f51c1f28e4b527e32f22fb3d33cfbff0a177a1ed9af2b06",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "38": {
+   "sha256": "c414762e9a47b8db69cdc2cf95b74acadd5c01302d90d10756a8a1fdc570ef74",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "39": {
+   "sha256": "4340180de7bbdf0807322c1f31d87d445116acaae46a9ff8570d58a13ff607d4",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "40": {
+   "sha256": "b5fbf21b9a3b48da63343d0ff284955878c195c6f0ed020026a5eaee0b1b784f",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "41": {
+   "sha256": "a3ab2cc4566539e364c6303f662cca1a2e0f46b3d839f8949b9d8477b507dfc2",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "42": {
+   "sha256": "227314bdba0c908198b6eea97979c5dcd0b4be048b1f52a4cd3aecc6a5af1025",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "58": {
+   "sha256": "73fb5e4091b221a10d0c3652bb027674ad22a8bf6e65eb1cd39eff38675811b2",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "59": {
+   "sha256": "ddff3b4cf846c84c4a9508f893f3d00e7fc287e44ae4482f4d62fd3f2ebc4b7f",
+   "reason": "r_llm_activity_free_get stub returns 0x9; in this state retail returns 0 (*id = 0: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  },
+  "60": {
+   "sha256": "de0279116659cadbef5d8ebb6c64cec8c78df15239a7ffc5b24157d841e86eb4",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "61": {
+   "sha256": "ba5134450dac808390358c8e3b2ef24764d3d0622d2490f76aed821f22fd1594",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "62": {
+   "sha256": "295f97387bdf9ba84029d8392a2ecd221e8baf967bbe64c721f4f4bfede4a9f7",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "63": {
+   "sha256": "167585dac986c1c2e8f2c1e0aa427d9837c50b8224ac4d24c5e4100ef193c2b3",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "64": {
+   "sha256": "df11d73466a5214e36f37c6dbb8d638f948b08de3975277abb7a1576d6642b07",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "65": {
+   "sha256": "a452f806690dc38b8d42c5099ce2b11966643b0ae545351579c48503145d1412",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "66": {
+   "sha256": "862a4eabe3b60643fa68844345babf520972f91c2c6c02c1de406290ac68dfee",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  }
+ },
+ "f_hci_le_ext_create_con_cmd_handler": {
+  "25": {
+   "sha256": "8d41323357967b1c3368a2f285243c8e2d454649859d09a55046fe51026d0b28",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 162) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "29": {
+   "sha256": "b78e6588aba783a130d96e88eae11ed94a653561a5f10387d278a3d5b1e45ca8",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "30": {
+   "sha256": "813cecd22ec2b152cb8834e0e4a5cc90d7566566c39ccc3449bd34886ebee981",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "31": {
+   "sha256": "317dc0673d78c73cf27e8f32d67edc3a5436cb844d05e7f262acb5c62e6afc3f",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "32": {
+   "sha256": "10ecb8e520859db7830164dc254b5063d01e66c1a287aac393d4e2c5697119bf",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "33": {
+   "sha256": "c5196026ed69bb616148b03f261e779dd4e4ae74509cfa5fe9a049aad6311e50",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "34": {
+   "sha256": "f6a230db286ed4b74e6a801f219bf152da1fa804649f762d79aaecb38feba7c7",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "36": {
+   "sha256": "74b2f0ea8fe86698444a8223d71d8aec8c69036ea94475b188cb3d979eefde39",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "38": {
+   "sha256": "675787fb2ab30f0bab34f1d78bba31913ea92675480b620be91be674f18ab885",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "39": {
+   "sha256": "2a09cdcfd4e90527eaa85d5b132fb632f6c09cef1326a9549db5d97cbf6b9980",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "43": {
+   "sha256": "6b399c79c87d2d7d1ee93f079c58af25bca93bb95fe4520617204063c1d12897",
+   "reason": "r_llm_activity_free_get stub returns 0x9; in this state retail returns 0 (*id = 0: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  },
+  "44": {
+   "sha256": "8da07706c2b96c405d6e4166da642cb6977885a6b9a1f99cc56d75bad24e7e79",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "45": {
+   "sha256": "e50db1f9957847b8699462f1f0cf6530833a113fd2b54c2f326ab6d8645bd8cc",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "46": {
+   "sha256": "5b585d11de6f087609200badbcbd051810167c84e7b21fbf00d301c8bef1fbe1",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "47": {
+   "sha256": "e23a2993a2744731c769c479872474a7941f93b6aba205d6a82491988b60d95e",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "48": {
+   "sha256": "8104369c1f7ea58e493e1bc7f6bc68f18e593fd6c0fa8be513c029b8f6c2cfec",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "49": {
+   "sha256": "1596b076b0b157fd6cc3a6893383776bb6a33dd4b063f41c991fd198fa5cf2e4",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "59": {
+   "sha256": "c1599b93d8dc2e72434211cb86781c969ad89994f4987450e2763efd1ab3b2a9",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "60": {
+   "sha256": "d0049b69f9567c1fdb7617406774aaa86b4ca6ee43884bcd22d28a3065793394",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  }
+ },
+ "f_hci_le_set_ext_adv_en_cmd_handler": {
+  "45": {
+   "sha256": "909cd86ffa99e52cb14ad9656213e28813ad1c3b9e307c1b8556cd6a74feb8ea",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "54": {
+   "sha256": "2af3b12d360a165466387da3edde7b13bc348c08bfa4597c44d7edddded6323e",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "56": {
+   "sha256": "8cf1a0fb9ed9936e5284f51ed6293fff5fc2e5341370a3b0c7afede8943fae65",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "57": {
+   "sha256": "530b633929216e349b13ad3205801952852666672e6c135a8d7b7399dc18168f",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "59": {
+   "sha256": "a2958dc729e5e846320e56f08103867db7d8e02653e716861f5ea82944b9b7be",
+   "reason": "r_llm_activity_free_get stub returns 0x9; in this state retail returns 0 (*id = 0: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  },
+  "64": {
+   "sha256": "5c5e846bf970ad5e6cf40f2785d3a8b368cff6d70e537ed6e6960641aaa05e17",
+   "reason": "r_llm_activity_free_get stub returns 0x7; in this state retail returns 0 (*id = 0: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  }
+ },
+ "f_hci_le_set_per_adv_param_cmd_handler": {
+  "15": {
+   "sha256": "e6240eb377c8666d2b1b84723123cb30f0e4e34fcfbc7d8e94a7d9cb0f62b2c9",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 255) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "16": {
+   "sha256": "404d0de605a76f36fa379473cec738b201bff84c447bbc1d4a65622dc192411f",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 3) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "20": {
+   "sha256": "b1418b71d75b25b6023f228b8106fb1a3efc73fe3223e30eebc47e5f4903555e",
+   "reason": "r_llm_activity_free_get stub answers 0x7 (*id 255) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "21": {
+   "sha256": "c7c85be677f6f9b93a607f601af44842caf54a429892fba594599180a3d6be0b",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 3) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "22": {
+   "sha256": "f2dfcacd1a6ff9af6090c657ae382cb0e8031336ccd9a0ebd1cf828548ffd34d",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 3) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  }
+ },
+ "f_hci_le_set_scan_en_cmd_handler": {
+  "16": {
+   "sha256": "9db2735d8bb5692c2401ad3669f2b952becf6aedb17e32e4b799ae4b7596d18c",
+   "reason": "r_llm_activity_free_get stub answers 0x64 (*id 0) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "24": {
+   "sha256": "c257f41a18d253c743084825921f66a5ecb3c28f07eac872fa8c5f679f855cb4",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 3) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "36": {
+   "sha256": "155410e50c7105fc4f073c625e8dacd468be368cf2d2d72d8e8e5c7796b56249",
+   "reason": "r_llm_activity_free_get stub returns 0x9; in this state retail returns 0 (*id = 0: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  }
+ },
+ "f_hci_le_set_scan_param_cmd_handler": {
+  "0": {
+   "sha256": "1b6d1b87d39a26d4daaa00ac601712fa525b86f31c551ce1a48df71d4806c4b9",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "1": {
+   "sha256": "14aea42d8e8490847fed59c17c5278e0cead9d664263e6f170aee1fe8222a454",
+   "reason": "r_llm_activity_free_get stub answers 0x425900 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "2": {
+   "sha256": "3b7ccb9aab8bb09fb26417d2e91f9c939a1ff1fc7bd48c30cef2250dd90a5e98",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "3": {
+   "sha256": "0acbf37532d77099fb22f48b3c4a3b4edba2973bfd922298742773c315c9c95b",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "4": {
+   "sha256": "c040b38d3c6ed0007af974a0fa80036848b95ed5a8f6baa7ef93fd4e0013152f",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "5": {
+   "sha256": "e3499a6b72a263ff8a6eab4d6d48322ac7bca63ee092a8849b8b30943a46b15f",
+   "reason": "r_llm_activity_free_get stub answers 0x425900 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "6": {
+   "sha256": "9cb06935d2bcb864bccd8d36280142ab563f08a1ff58516187961464cbb3bb7c",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "7": {
+   "sha256": "487b4b99659d400ac097893ac7fa94b1440cfec5d3d0dd3e8b4b911f38e87170",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "8": {
+   "sha256": "5cc444682f87f439a6eb230580de265d4770c67947fe78db1dbe1ded2aa93d37",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "9": {
+   "sha256": "2a37e1fff48d6cfe14caf8664e711afd0851b6a2dc8eb08a189aa01b6e313d71",
+   "reason": "r_llm_activity_free_get stub answers 0x425900 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "10": {
+   "sha256": "fe54845e0c0510d9b18d70f14b2b035c9b03d47eb3cd5b962e610cd383204b48",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "11": {
+   "sha256": "eed9b5bf82cf995ee06c86477575571ad1dd5ff3f972aa966cb3a141515677ba",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "19": {
+   "sha256": "88b17e8f04201e2184cf19c78c5d442c042aa7a8cf339fa1f42b1c8d9f95b64a",
+   "reason": "r_llm_activity_free_get stub returns 0x9; in this state retail returns 0 (*id = 0: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  },
+  "20": {
+   "sha256": "a94e02ba24d79137ff78cbb70abd58a5d7b2e7fcc58ae98de139673b511f4d24",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "21": {
+   "sha256": "73ccf9198b90da5dfe70a6dc40157e9adadade1122f27404b8e6aec5295afbcb",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "22": {
+   "sha256": "3ba32e119c0ce4f5f13d3f2126dc39c6a6ab12d42bc20797be97f0f8dc2378e0",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "23": {
+   "sha256": "7c4351b11bfc8b2f4a53e65b4c3dcf0ebadfb3ad8bdc84d7f339909d11f7ec98",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "24": {
+   "sha256": "4848be171957849929fdba0acc219c3c2c2eecea29a9d9c6df80a72f93f5a694",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "25": {
+   "sha256": "e6e9f0f021d31aa8ef112422efa8467bd7375e7027e1dc14333222829dd80efc",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "26": {
+   "sha256": "17b6bf355aa9b161a4a04afe058903f747e2277a1e4e30450f6f5098f954aaa1",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "27": {
+   "sha256": "6fe53d9d8c281953c08357db82251ff34568bccc9ea4428b5583c9d5e07f359c",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "28": {
+   "sha256": "8505a31d7f4344ee0952811e2fe69b7ccab666a56ac0e6e5df227a86bbbf12f5",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "29": {
+   "sha256": "ba77b4a13b9758860b700089737007ae90a65af5fb8a56591f3afa0c1739a2e3",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  }
+ },
  "ftm_initiator_start_session": {
   "5": {
    "sha256": "14148143af94768e364a5e91cbcdb3a022f7f81ca06803600868e58b06810964",
@@ -87,6 +419,30 @@
   "14": {
    "sha256": "281d54bd5a1472016fc850ee67378101de4296855a4970a317bf6b6b869b949b",
    "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under the auto policy (1..14) or any stored country (schan, nchan in 1..14; esp_wifi_set_country and wifi_nvs_validate_country allow no other) (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "hci_le_set_adv_en_cmd_handler": {
+  "30": {
+   "sha256": "326d7243dd18265a5f6bfa55423780efd723917c375958b77f07a364de7abedd",
+   "reason": "r_llm_activity_free_get stub returns 0x7; in this state retail returns 0 (*id = 2: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  },
+  "31": {
+   "sha256": "a10335d7e59efd1709895e1dd51a834c6ad61428c89f01ca2fea1f51056348ce",
+   "reason": "r_llm_activity_free_get hook writes *id = 3; retail writes the first activity with state 0 below ble_max_act, here 0 (bt-audit)"
+  },
+  "36": {
+   "sha256": "170e2b52e83306aa19f4a077059f9c74ec771c05f75bf288b83ab31c74e3d103",
+   "reason": "r_llm_activity_free_get stub returns 0x7; in this state retail returns 0 (*id = 2: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  }
+ },
+ "hci_le_set_adv_param_cmd_handler": {
+  "27": {
+   "sha256": "d2cab712504e66712619d5659bb5aa0841f06513bff67bdc5c762aff91d2b644",
+   "reason": "r_llm_activity_free_get stub answers 0x7 (*id 255) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "28": {
+   "sha256": "a60eb0f0b01d02889e45aebacd27d1f64772d2c00f5cca47182dd8a2a235e0c7",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
   }
  },
  "ieee80211_assoc_req_construct": {
@@ -237,6 +593,26 @@
      4
     ]
    ]
+  }
+ },
+ "lld_adv_end_ind_handler_hack": {
+  "48": {
+   "sha256": "fdfdebf5ee4024fc9b50309e1488d6738a4957ddfb052aae7a1dd0afd4800de2",
+   "reason": "r_llm_activity_free_get hook writes *id = 2; retail writes the first activity with state 0 below ble_max_act, here 3 (bt-audit)"
+  },
+  "49": {
+   "sha256": "3c511185f4a4c366694af27ad9db6be353723efbffe746bf2382cba87876ef31",
+   "reason": "r_llm_activity_free_get stub returns 0x9; in this state retail returns 0 (*id = 3: the first activity with state 0 below ble_max_act, else 7) (bt-audit)"
+  }
+ },
+ "r_lld_per_adv_dynamic_pti_process": {
+  "16": {
+   "sha256": "e1a407fa7e96b3eeb488d17f8a3aa32c2a9e25328919e1bf6154693435e52d9d",
+   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)"
+  },
+  "17": {
+   "sha256": "932261fc9d9573c574d7a7f8faa4903fa5b9790ec0bc302a8d4e95380aa6dec0",
+   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)"
   }
  },
  "scan_add_ssid": {

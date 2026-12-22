@@ -1,0 +1,3547 @@
+{
+ "schema": 1,
+ "lane": "bt-audit",
+ "date": "2026-12-21",
+ "tool": "tools/bt_hook_value_check.py",
+ "calls": [
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 25,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348416,
+    141
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 27,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 28,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 29,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 30,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 31,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 32,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 33,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 34,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 35,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 141,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 38,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 39,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 40,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 41,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 42,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 58,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 59,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    9,
+    4
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 60,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 61,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 62,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 63,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 64,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 65,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 66,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_create_con_cmd_handler",
+   "case": 67,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 25,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4347904,
+    162
+   ],
+   "before": 162,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 29,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 30,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 31,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 32,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 33,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 34,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 36,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 38,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 39,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 43,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    9,
+    4
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 44,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 45,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 46,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 47,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 48,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 49,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 59,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 60,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_ext_create_con_cmd_handler",
+   "case": 62,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 4,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "case": 45,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 45,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "case": 54,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 54,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "case": 56,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 255,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "case": 57,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "case": 59,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    9,
+    255
+   ],
+   "before": 255,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "case": 64,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    7,
+    64
+   ],
+   "before": 64,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_ext_adv_en_cmd_handler",
+   "case": 76,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 76,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_per_adv_param_cmd_handler",
+   "case": 15,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348672,
+    255
+   ],
+   "before": 255,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_per_adv_param_cmd_handler",
+   "case": 16,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 255,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_per_adv_param_cmd_handler",
+   "case": 20,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    7,
+    255
+   ],
+   "before": 255,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_per_adv_param_cmd_handler",
+   "case": 21,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 255,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_per_adv_param_cmd_handler",
+   "case": 22,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 255,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_en_cmd_handler",
+   "case": 16,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    100,
+    0
+   ],
+   "before": 0,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_en_cmd_handler",
+   "case": 24,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 0,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_en_cmd_handler",
+   "case": 36,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    9,
+    84
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_en_cmd_handler",
+   "case": 37,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_en_cmd_handler",
+   "case": 38,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 0,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4347904,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 1,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348160,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 2,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348416,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 3,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348672,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 4,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4347904,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 5,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348160,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 6,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348416,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 7,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348672,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 8,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4347904,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 9,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348160,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 10,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348416,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 11,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    4348672,
+    84
+   ],
+   "before": 84,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 17,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 18,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 19,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    9,
+    84
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 20,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 21,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 22,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 23,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 24,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 25,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 26,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 27,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 28,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "f_hci_le_set_scan_param_cmd_handler",
+   "case": 29,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 84,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 30,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    7,
+    255
+   ],
+   "before": 255,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 31,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    0
+   ],
+   "before": 255,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 31,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    3
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    0
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 34,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 36,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    7,
+    0
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 37,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 38,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 41,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 43,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_en_cmd_handler",
+   "case": 44,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 0,
+   "expected": [
+    0,
+    2
+   ],
+   "why": null,
+   "consistent": true,
+   "written": true
+  },
+  {
+   "body": "hci_le_set_adv_param_cmd_handler",
+   "case": 27,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    7,
+    255
+   ],
+   "before": 255,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "hci_le_set_adv_param_cmd_handler",
+   "case": 28,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 255,
+   "expected": null,
+   "why": "no modelled config or p_llm_env",
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "lld_adv_end_ind_handler_hack",
+   "case": 48,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    0,
+    2
+   ],
+   "before": 3,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": false,
+   "written": true
+  },
+  {
+   "body": "lld_adv_end_ind_handler_hack",
+   "case": 49,
+   "callee": "ip_slot_1196",
+   "delivered": [
+    9,
+    3
+   ],
+   "before": 3,
+   "expected": [
+    0,
+    3
+   ],
+   "why": null,
+   "consistent": false,
+   "written": false
+  },
+  {
+   "body": "f_lld_adv_rep_ind_handler_hack",
+   "case": 21,
+   "callee": "lld_priv_rpa_res",
+   "delivered": [
+    0,
+    null
+   ],
+   "consistent": true
+  },
+  {
+   "body": "f_lld_adv_rep_ind_handler_hack",
+   "case": 32,
+   "callee": "lld_priv_rpa_res",
+   "delivered": [
+    1,
+    3168
+   ],
+   "consistent": true
+  },
+  {
+   "body": "f_lld_adv_rep_ind_handler_hack",
+   "case": 33,
+   "callee": "lld_priv_rpa_res",
+   "delivered": [
+    1,
+    3220
+   ],
+   "consistent": true
+  },
+  {
+   "body": "f_lld_adv_rep_ind_handler_hack",
+   "case": 34,
+   "callee": "lld_priv_rpa_res",
+   "delivered": [
+    0,
+    null
+   ],
+   "consistent": true
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 0,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 0,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 0,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 1,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 1,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 1,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 2,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 2,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 2,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 3,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 3,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 3,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 4,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 4,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 4,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 5,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 5,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 5,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 6,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 6,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 6,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 7,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 7,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 7,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 8,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 8,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 8,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 9,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 9,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 9,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 10,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 10,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 10,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 11,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 11,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 11,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 12,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 12,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 12,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 13,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 13,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 13,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 14,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 14,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 0,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_adv_ext_chain_scannable_construct_hack",
+   "case": 14,
+   "callee": "ip_slot_432",
+   "delivered": [
+    16,
+    0
+   ],
+   "before": 4,
+   "consistent": true,
+   "why": null
+  },
+  {
+   "body": "r_lld_per_adv_dynamic_pti_process",
+   "case": 16,
+   "callee": "ip_slot_1940",
+   "delivered": "010001010000000101000a0000000000",
+   "before": "00000000000000000000000000000000",
+   "consistent": false,
+   "why": "writes bytes retail never writes: [10]"
+  },
+  {
+   "body": "r_lld_per_adv_dynamic_pti_process",
+   "case": 17,
+   "callee": "ip_slot_1940",
+   "delivered": "010001010000000101000a0000000000",
+   "before": "00000000000000000000000000000000",
+   "consistent": false,
+   "why": "writes bytes retail never writes: [10]"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 12,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 13,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 14,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 15,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 16,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 17,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 19,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 20,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 21,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 22,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 23,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 24,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 25,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 26,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 27,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 28,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 29,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 30,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 31,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 32,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 33,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 34,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 37,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 38,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 39,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 40,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 41,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 42,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 43,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 44,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 45,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 46,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 47,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 48,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 49,
+   "callee": "mod_slot_480",
+   "delivered": [
+    1,
+    0
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 50,
+   "callee": "mod_slot_480",
+   "delivered": [
+    1,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 51,
+   "callee": "mod_slot_480",
+   "delivered": [
+    2,
+    0
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 52,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    2
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 53,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 54,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 55,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 56,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 57,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 58,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 59,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_start",
+   "case": 60,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 2,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 6,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 10,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 12,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 15,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 17,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 18,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 19,
+   "callee": "mod_slot_480",
+   "delivered": [
+    1,
+    0
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 21,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 23,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 25,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 26,
+   "callee": "mod_slot_480",
+   "delivered": [
+    1,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 27,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 28,
+   "callee": "mod_slot_480",
+   "delivered": [
+    2,
+    0
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_con_tx_prog_new_packet_coex",
+   "case": 29,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    2
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 14,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 15,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 16,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 17,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 18,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 19,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 20,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 21,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 22,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 23,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 24,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 25,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 26,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 27,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 28,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 32,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 33,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 34,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 35,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 36,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 37,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 38,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 39,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 40,
+   "callee": "mod_slot_480",
+   "delivered": [
+    1,
+    0
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 41,
+   "callee": "mod_slot_480",
+   "delivered": [
+    2,
+    0
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 42,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 43,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 44,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 45,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 46,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 47,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 48,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 49,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 50,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 52,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_per_adv_start",
+   "case": 53,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 13,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 14,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 16,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 17,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 18,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 19,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 20,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 21,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 22,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 23,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 26,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 27,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 28,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 29,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 30,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 31,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 33,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 34,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 36,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 37,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 38,
+   "callee": "mod_slot_480",
+   "delivered": [
+    1,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 39,
+   "callee": "mod_slot_480",
+   "delivered": [
+    2,
+    0
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  },
+  {
+   "body": "r_lld_test_start",
+   "case": 40,
+   "callee": "mod_slot_480",
+   "delivered": [
+    0,
+    1
+   ],
+   "consistent": true,
+   "why": "txant_dft/rxant_dft: any byte (R1)"
+  }
+ ]
+}
