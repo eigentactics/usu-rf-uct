@@ -19,6 +19,7 @@ for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=
 for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/coa$c.o" c_coa.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ind$c.o" c_ind.S || exit 1; done
+for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/mx$c.o" c_mext.S || exit 1; done
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
@@ -218,6 +219,15 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'iar-a0'        "$(cog --ind-arity ind_ctl2.json "$D/ind2.o")" indirect-unresolved
     has  'iar-stack base' "$(cog --stack-summaries "$D/ind3.o")" stack-escape
     e=$(cog --stack-summaries --ind-arity ind_ctl3.json "$D/ind3.o"); [[ -z $e ]] && echo "ok   iar-stack: the caller's frame in a stale a1 does not escape" || echo "FAIL iar-stack: escapes [$e]"
+    # --ind-multi-ext (c_mext.S, pt-wpafuncs): a target that is one of several declared externals applies each entry, joined
+    has  'mext base'     "$(cog --ext-table mext_ctl.json "$D/mx1.o")" indirect-unresolved
+    e=$(cog --ext-table mext_ctl.json --ind-multi-ext "$D/mx1.o"); [[ -z $e ]] && echo "ok   mext: two read-only externals, g_obj does not escape" || echo "FAIL mext: escapes [$e]"
+    has  'mext-retain'   "$(cog --ext-table mext_ctl_r.json --ind-multi-ext "$D/mx2.o")" ext-retain:ext_b
+    has  'mext-unknown'  "$(cog --ext-table mext_ctl.json --ind-multi-ext "$D/mx3.o")" indirect-unresolved
+    has  'mext-untabled' "$(cog --ext-table mext_ctl.json --ind-multi-ext "$D/mx4.o")" indirect-unresolved
+    has  'mext-ret-join' "$(cog --ext-table mext_ctl_d.json --ind-multi-ext "$D/mx5.o")" store-through-untracked
+    e=$(cog --ext-table mext_ctl.json --ind-multi-ext "$D/mx6.o"); [[ -z $e ]] && echo "ok   mext-tail: the tail-call form, g_obj does not escape" || echo "FAIL mext-tail: escapes [$e]"
+    has  'mext-tail-ret' "$(cog --ext-table mext_ctl_d.json --ind-multi-ext "$D/mx7.o")" return-to-external
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -274,4 +284,7 @@ mutant cbound-max-ignored ptsto.py  "s.replace('rc_len_ = COPYB[cb_key_] if rc_l
 mutant iar-no-mask       ptsto.py    "s.replace(\"                            if r != jreg(o): setr(r, {X})\\n                    if CHN is not None:\", \"                            pass\\n                    if CHN is not None:\")" || fail=1
 mutant iar-su-no-mask    stackuse.py "s.replace('                        if r != tr: R[r] = E', '                        pass')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
+mutant mext-first-only  ptsto.py    "s.replace('for n_ in sorted(names):', 'for n_ in sorted(names)[:1]:')" || fail=1
+mutant mext-last-state  ptsto.py    "s.replace('R[k_] = frozenset().union(*[o_[0].get(k_, frozenset({X})) for o_ in outs])', 'R[k_] = outs[-1][0].get(k_, frozenset({X}))')" || fail=1
+mutant mext-untabled    ptsto.py    "s.replace(\"n_ in EXT and EXT[n_].get('kind', 'call') == 'call' for n_ in ext\", 'True for n_ in ext')" || fail=1
 exit $fail

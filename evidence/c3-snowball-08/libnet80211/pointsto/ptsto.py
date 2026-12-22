@@ -437,6 +437,10 @@ def main():
                     '(the ROM body, read by hand; see CHANGES.md)')
     ap.add_argument('--count-loops', action='store_true', help='pt-ppbases, with --index: a unit-step counting loop that ends at '
                     '`bne r, K` keeps r below K on its back edge (structural check; see CHANGES.md)')
+    ap.add_argument('--ind-multi-ext', action='store_true', help='pt-wpafuncs, with --fnptr and --ext-table: an indirect call or '
+                    'tail call whose target holds only the addresses of two or more undefined symbols, each with an ext-table '
+                    'entry of kind call (and NULL), calls one of them: each entry is applied to the same caller state and the '
+                    'results are joined (registers, frame, stack-escape flag), instead of an unresolved call; one MULTIEXT line per site')
     ap.add_argument('--cb-tables', default=None, help='pt-stack, with --fnptr and --ext-table: callback tables registered from outside '
                     '(cb-tables/1 JSON: a holder field, its permitted writers, the outside slot contents from a source census, and '
                     'ext-table entries for the slot functions); checked during the run, a CBTABLE line per table')
@@ -676,6 +680,7 @@ def main():
     GUNKSEEN = set()
     LOADC = {}   # pt-stack byte-copy guard: (function id, sub-word load site) -> pointer atoms the loaded object may hold
     SHIFTPTR, SUBWSITES = {}, set()   # pt-stack --subword-store-scalar: guarded functions; scalarised sites with a pointer value
+    MULTIEXT = set()   # pt-wpafuncs --ind-multi-ext: (function, address, names) of each site joined
     CBHOLD, CBBAD = {}, {}   # pt-stack --cb-tables: holder (section, offset) -> (table, permitted writers, pseudo-global); voided holders
     ESCSITES = collections.defaultdict(set); CURLOC = [None]
     ESC = set(); ESCAPES = collections.defaultdict(set); WILD = set(); WRITES = []
@@ -1445,10 +1450,33 @@ def main():
                     elif isinstance(x, tuple) and x[0] == 'G' and x[2] == 0 and ':' not in x[1] and x[1] not in GDEF and x[1] != '@abs':
                         ext.add(x[1])   # the address of an undefined symbol: a call to that external
                     else: unknown = True
+                if A.ind_multi_ext and not unknown and not out and len(ext) > 1 and EXT is not None and all(
+                        n_ in EXT and EXT[n_].get('kind', 'call') == 'call' for n_ in ext):
+                    # pt-wpafuncs --ind-multi-ext: one of several declared externals (each entry is applied, results joined)
+                    return ('exts', frozenset(ext))
                 if unknown or (ext and (out or len(ext) > 1)):
                     # partly unknown: the function atoms found, plus whatever an unknown pointer can name (XCALL)
                     return ('ind', out)
                 return ('ext', next(iter(ext))) if ext else out   # [] when every atom is NULL: nothing is called
+            def do_multi_ext(names):
+                # pt-wpafuncs --ind-multi-ext: the call goes to exactly one of the named externals. Each one's call is
+                # applied to a copy of the caller state at the call; the states after the calls are joined (a register
+                # or frame slot absent from a state reads X there, as v() and frame loads read absent entries). Global
+                # effects (escapes, writes, smears) are monotone and simply accumulate.
+                nonlocal escst
+                R0, M0, e0 = dict(R), dict(M), escst
+                outs = []
+                for n_ in sorted(names):
+                    R.clear(); R.update(R0); M.clear(); M.update(M0); escst = e0
+                    do_call([], n_)
+                    outs.append((dict(R), dict(M), escst))
+                R.clear(); M.clear()
+                for k_ in set().union(*[set(o_[0]) for o_ in outs]):
+                    R[k_] = frozenset().union(*[o_[0].get(k_, frozenset({X})) for o_ in outs])
+                for k_ in set().union(*[set(o_[1]) for o_ in outs]):
+                    M[k_] = frozenset().union(*[o_[1].get(k_, frozenset({X})) for o_ in outs])
+                escst = any(o_[2] for o_ in outs)
+                MULTIEXT.add((f.name, a, tuple(sorted(names))))
             def ind_unresolved():
                 # pt-types --fnptr: an unresolved target may be code outside the model (an application or
                 # ESP-IDF callback): the arguments and what they point to escape
@@ -1909,6 +1937,7 @@ def main():
                     else: tg = resolve_ind(v(o[-1])); ires_note(tg)
                     if tg == 'done': pass
                     elif isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
+                    elif isinstance(tg, tuple) and tg[0] == 'exts': do_multi_ext(tg[1])
                     elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
                     elif tg is not None: do_call(tg, None)
                     else: ind_unresolved(); do_call(callees_indirect(), None, True, ind_ext=(not A.fnptr) and ind_may_ext(o[-1]))
@@ -1929,6 +1958,7 @@ def main():
                         else: tg = resolve_ind(v(o[0])); ires_note(tg)
                         if tg == 'done': pass
                         elif isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
+                        elif isinstance(tg, tuple) and tg[0] == 'exts': do_multi_ext(tg[1])
                         elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
                         elif tg is not None: do_call(tg, None)
                         else: ind_unresolved(); do_call(callees_indirect(), None, True, ind_ext=(not A.fnptr) and ind_may_ext(o[0]))
@@ -2344,6 +2374,9 @@ def main():
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
+    if A.ind_multi_ext:
+        print('## MULTIEXT %d sites' % len(MULTIEXT))
+        for fn_, a_, ns_ in sorted(MULTIEXT): print('MULTIEXT\t%s+0x%x\t%s' % (fn_, a_, ','.join(ns_)))
     if A.range_copies_heap:
         print('## RCHEAP %d heap copies written by range' % len(RCHEAP))
         for k_ in sorted(RCHEAP): print('RCHEAP\t%s+0x%x\t%d' % (k_[0], k_[1], RCHEAP[k_]))
