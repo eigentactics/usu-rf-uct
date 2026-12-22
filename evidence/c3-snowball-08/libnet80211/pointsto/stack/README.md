@@ -1197,7 +1197,47 @@ and the two table entries):
 
 Pass 1 does not reach the step-17 symptom; the converged runs below do.
 
-**Converged runs:** in progress when this was committed; the results follow in the next commit.
+**Pass 2** (the same options, `--max-passes 2`, or a converged run read at its pass-2 marker):
+
+| | step 17 | + maclist |
+|---|---|---|
+| ESC types after pass 2 | 190 | 190 |
+| `G-ESC g_ic` | `ieee80211_hostap_attach+0xcc` | the same site |
+| first pass-2 `g_ic` smear (`smear:.bss.g_ic`) | `hostap_del_mac_info_from_list+0x104` | `hostap_input+0x14c` |
+| `hostap_del_mac_info_from_list+0x104` rows in the `g_ic` smear trace | present | none in all of pass 2 |
+| element type `@hostap_add_in_mac_list+0x98` | escapes in pass 1 | escapes only in pass 2, after `g_ic` (field-of-escaped) |
+
+So the MAC-list seed is gone, but `g_ic` still escapes in pass 2 at the same store: its smear now grows first at
+`hostap_input` (`+0x14c`, `+0x176`, `+0x4f6`, `+0x60c`, `+0x692`), and the `wpa_funcs` holder load reads that
+smear (the table has no `smear_census`). The vap/node/`g_ic` writer counts after pass 2 and at convergence are not
+available:
+
+- a two-pass run (`--max-passes 2`) under the 14 GB address-space limit on kagemusha fails with MemoryError while
+  stringifying the writes after `# pass 2`;
+- the step-17 converged run reached 14.7 GB and failed in pass 3 after 55 minutes;
+- on maldoror (40 GB limit), the maclist converged run was still in pass 3 after 100 minutes (25 GB). The
+  baseline run beside it was stopped by the memory guard when the host's available memory fell below 15 GB.
+
+Only the pass-1 counts above are measured.
+
+**The next root (not changed here).** In pass 2 every callback registered through `ppRegisterRxCallback` and
+`ppRegisterTxCallback` becomes an external entry (`FN-ESC ap_rx_cb ... global-content-escaped`). It is stored into
+`TxRxCxt`, which escapes in pass 1 at the ROM `ppProcTxCallback` call through the TX-callback words, and that call
+is unresolved because the loaded words include `TxRxCxt`'s smear. `PTSTO_DEBUG=smear:TxRxCxt` (pass 1) shows that
+smear coming from indexed stores of buffer pointers in the ROM `ppResortTxAMPDU`, whose index (read from its frame)
+has no bound under `--index`. A bound on that index, or a stride/sub-range layout that keeps the queue array apart
+from the callback words, would let `ppProcTxCallback` resolve. Then `ap_rx_cb`, and through it `hostap_input`, would
+no longer run with X | ESC arguments.
+
+**Also open: stale `a1` after a call.** The element pointer reached two unresolved calls only because ptsto joins an
+external's return value into `a1` as well as `a0`, and `--exact-ret` returns whatever `a1` holds. The two table
+entries close the two calls, not the spread. pt-getie's stackuse `--a1-live` (claude/pt-getie) cuts the pass-1
+`RET1` spread of the element pointer from 508 to 297 functions. A declared 32-bit return type (a return that does
+not read `a1`), checked at each call site per the 2026-12-21 A-RET32 ruling, would remove it at the source.
+
+**`cb_tables.json` slot 12.** `wpa_funcs` slot 12 (`wpa_sta_connected_cb`, one argument, read only) is pt-getie's
+entry for `cnx_auth_done+0x4fc`, committed on this branch to avoid a JSON conflict. Its provenance is in the
+file.
 
 
 ## Controls
