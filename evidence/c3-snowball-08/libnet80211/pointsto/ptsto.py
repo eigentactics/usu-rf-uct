@@ -316,6 +316,7 @@ def main():
         EMPTY = frozenset(); XS = frozenset({X})
         def jmap(d1, d2, dflt):
             out = dict(d1); ch = False
+            if d1 is d2: return out, False
             for k, b in d2.items():
                 a_ = d1.get(k, dflt)
                 if a_ is b or b <= a_:
@@ -323,8 +324,8 @@ def main():
                     continue
                 nv = join(a_, b)
                 if k not in d1 or nv != a_: out[k] = nv; ch = True
-            for k in d1:
-                if k not in d2 and dflt is not EMPTY:
+            if dflt is not EMPTY:
+                for k in d1.keys() - d2.keys():
                     nv = join(d1[k], dflt)
                     if nv != d1[k]: out[k] = nv; ch = True
             return out, ch
