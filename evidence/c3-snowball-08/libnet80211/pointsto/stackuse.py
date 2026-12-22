@@ -79,6 +79,7 @@ def norm(vals):
             else: unk.add(('C',))
     for k, s in cnt.items():
         if len(s) > MAXSET or (k == ('C',) and len(s) > 4): unk.add(k)
+    out |= {v for v in vals if v[0] == 'B'}   # byte tags (subword_scalar's reassembly guard) pass through
     for k in unk: out.add(k + (None,) if k[0] == 'P' else (k[0], None))
     for k, s in cnt.items():
         if k in unk: continue
@@ -92,6 +93,7 @@ def shift(vals, d):
         if v[0] == 'P': out.add(('P', v[1], None if v[2] is None or d is None else v[2] + d))
         elif v[0] == 'SP': out.add(('SP', None if v[1] is None or d is None else v[1] + d))
         elif v[0] == 'C': out.add(('C', None if v[1] is None or d is None else v[1] + d))
+        elif v[0] == 'B': out.add(v)
     return norm(out)
 
 
@@ -101,6 +103,7 @@ def blur(vals):
     for v in vals:
         if v[0] == 'P': out.add(('P', v[1], None))
         elif v[0] == 'SP': out.add(('SP', None))
+        elif v[0] == 'B': out.add(v)
     return frozenset(out)
 
 
@@ -367,6 +370,12 @@ def _analyse(f, ctx):
     st0 = ({**{r: frozenset({('P', i, 0)}) for i, r in enumerate(ARGS)}, 'sp': frozenset({('SP', 0)})}, {})
     IN = {addrs[0]: st0}; work = [addrs[0]]; inq = {addrs[0]}
     leak = [None]; spilled = set()   # own-frame address left the function; params stored into the own frame
+    # subword_scalar guard (ruling 2026-12-22): a sub-word load through a parameter tags its result ('B', i); if a tagged
+    # value is combined (any ALU op but andi/zext/compares), stored, passed to a call or returned, the bytes may be
+    # reassembled into a word, and the dropped sub-word reads count after all
+    dropped = []; reasm = [None]
+    def btag(vals, why):
+        if reasm[0] is None and any(x[0] == 'B' for x in vals): reasm[0] = why
 
     def retain(i, why):
         if not use[i].retain: use[i].retain = True; use[i].why = use[i].why or why
@@ -496,6 +505,9 @@ def _analyse(f, ctx):
                 l0, l1 = live_after(f, a) if mn in ('jalr', 'jal') and not (mn == 'jal' and o and o[0] == 'zero') else (True, True)
                 if rets[0] and l0: R['a0'] = rets[0]
                 if rets[1] and l1 and both: R['a1'] = rets[1]
+            if mn in ('jalr', 'jr', 'ret', 'jal', 'j', 'c.j'):
+                rr_ = RETREGS if (mn == 'ret' or (mn == 'jr' and o == ['ra'])) else ARGS
+                btag(frozenset().union(*[v(r) for r in rr_]), 'call or return at ' + site)   # subword_scalar guard
             if mn == 'ret' or (mn == 'jr' and o == ['ra']):
                 for r in RETREGS:
                     for i in params(v(r)): use[i].ret = use[i].ret | {r}; use[i].why = use[i].why or ('returned at ' + site)
@@ -567,6 +579,7 @@ def _analyse(f, ctx):
             val = v(o[0]); base = v(b) if not lo else E
             if lo: imm = 0
             access(base, 'writes', imm, STORES[mn], 'store at ' + site)
+            btag(val, 'stored at ' + site)   # subword_scalar guard
             sps = [x for x in base if x[0] == 'SP']
             others = bool(lo) or not base or any(x[0] not in ('SP',) for x in base)
             if params(val):
@@ -591,8 +604,10 @@ def _analyse(f, ctx):
             if lo: imm = 0
             # subword_scalar (ptsto --stack-subword-scalar): a byte or halfword load yields a scalar, as ptsto's own load
             # transfer already assumes (a sub-word load is X); such a load reads no pointer out of the caller's frame
-            if not (ctx.subword_scalar and LOADS[mn] < 4): access(base, 'reads', imm, LOADS[mn], 'load at ' + site)
             out = set()
+            if not (ctx.subword_scalar and LOADS[mn] < 4): access(base, 'reads', imm, LOADS[mn], 'load at ' + site)
+            elif params(base):
+                dropped.append((base, imm, LOADS[mn], 'load at ' + site)); out |= {('B', i) for i in params(base)}
             if LOADS[mn] == 4:
                 for x in base:
                     if x[0] == 'SP':
@@ -620,6 +635,7 @@ def _analyse(f, ctx):
             # any other register-writing instruction (add, sub, and, or, shifts, mul, zext.b, neg, ...): a pointer
             # among its sources stays a pointer of the same base at an unknown offset
             srcs = set().union(*[v(r) for r in o[1:] if reg(r)]) if len(o) > 1 else set()
+            if mn not in ('andi', 'zext.b', 'zext.h'): btag(srcs, '%s at %s' % (mn, site))
             setr(o[0], blur(srcs))
         else:
             for r in o:
@@ -645,4 +661,6 @@ def _analyse(f, ctx):
                 if t not in inq: heapq.heappush(work, t); inq.add(t)
     if leak[0]:
         for i in spilled: retain(i, 'spilled to a leaked frame (%s)' % leak[0])
+    if reasm[0] is not None:
+        for b_, imm_, w_, why_ in dropped: access(b_, 'reads', imm_, w_, why_ + ' (bytes reassembled: ' + reasm[0] + ')')
     return use

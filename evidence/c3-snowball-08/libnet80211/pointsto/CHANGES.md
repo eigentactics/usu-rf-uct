@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 58 checks and 20 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 63 checks and 23 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -109,6 +109,15 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     already does.
   - `--stack-subword-scalar` (with `--stack-summaries`): a callee's byte or halfword loads are not frame reads,
     as the main loop treats sub-word loads as X.
+- Step 6 (ruling 2026-12-22: sub-word scalars only with a byte-assembly guard):
+  - `--subword-store-scalar`: an `sb`/`sh` writes X, except in functions where a right shift has a possible
+    pointer as its source (`SHIFTPTR`). The function reruns at once when its guard fires.
+    - A `srli/srai r,k` whose source r was set by `slli r,_,k` in the same straight-line run (`zext_pair`) is
+      an extension of r's low bits and does not trip the guard.
+    - New output: `## SUBWORD` and `SUBWGUARD fn+0xaddr`.
+  - `--stack-subword-scalar` guard: a dropped sub-word load through a parameter tags its result `('B', i)`. A
+    tag that is combined (an ALU op other than andi/zext), stored, passed to a call or returned
+    (call: a0-a7; return: a0/a1) restores the dropped reads.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
