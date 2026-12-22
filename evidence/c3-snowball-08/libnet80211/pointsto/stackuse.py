@@ -45,21 +45,23 @@ MAXLEN = 512       # a constant block length above this is unknown
 
 
 class Use:
-    __slots__ = ('reads', 'writes', 'retain', 'ret', 'why')
+    __slots__ = ('reads', 'writes', 'retain', 'ret', 'why', 'vreads')
 
     def __init__(s):
         s.reads, s.writes, s.retain, s.ret, s.why = frozenset(), frozenset(), False, frozenset(), None
+        # pt-stack (--osi-event-copy): reads whose length is the caller's argument j: {(offset, j)}; None = unknown
+        s.vreads = frozenset()
 
-    def key(s): return (s.reads, s.writes, s.retain, s.ret)
+    def key(s): return (s.reads, s.writes, s.retain, s.ret, s.vreads)
 
     def plain(s):
         """usable by a caller: no retain and every range known (a return is handled by the caller)"""
-        return not s.retain and s.reads is not None and s.writes is not None
+        return not s.retain and s.reads is not None and s.writes is not None and s.vreads is not None
 
     def __repr__(s):
         if s.retain: return 'retain(%s)' % s.why
         r = lambda x: '?' if x is None else ','.join('%d+%d' % t for t in sorted(x)) or '-'
-        return 'reads=%s writes=%s%s' % (r(s.reads), r(s.writes), (' ret%s(%s)' % ('/'.join(sorted(s.ret)), s.why)) if s.ret else '')
+        return 'reads=%s%s writes=%s%s' % (r(s.reads), (' vreads=' + ('?' if s.vreads is None else ','.join('%d+a%d' % t for t in sorted(s.vreads)))) if s.vreads != frozenset() else '', r(s.writes), (' ret%s(%s)' % ('/'.join(sorted(s.ret)), s.why)) if s.ret else '')
 
 
 def norm(vals):
@@ -136,9 +138,10 @@ class Summaries:
     track, every indirect call may reach anything (TOP), as before."""
 
     def __init__(s, funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None,
-                 track=False, seeds=None, subword_scalar=False):
+                 track=False, seeds=None, subword_scalar=False, event_copy=False):
         s.funcs, s.resolve, s.symadd, s.ext, s.log, s.track = funcs, resolve, symadd, ext, log, track
         s.subword_scalar = subword_scalar
+        s.event_copy = event_copy   # pt-stack --osi-event-copy: _event_post reads [data, data + size), keeps nothing of it
         s.sets = (set(copy), set(zero), set(charw), set(noesc))
         s.SUM = {id(f): [Use() for _ in ARGS] for f in funcs}
         s.USE = {id(f): frozenset() for f in funcs}; s.PASS = {id(f): frozenset() for f in funcs}
@@ -339,6 +342,9 @@ def _join_use(u, old):
     if u.reads is not None and len(u.reads) > MAXRANGES: u.reads = None
     if u.writes is not None and len(u.writes) > MAXRANGES: u.writes = None
     u.retain = u.retain or old.retain; u.ret = u.ret | old.ret; u.why = u.why or old.why
+    if u.vreads is None or old.vreads is None: u.vreads = None
+    else: u.vreads = u.vreads | old.vreads
+    if u.vreads is not None and len(u.vreads) > MAXRANGES: u.vreads = None
 
 
 def _callrel(ins):
@@ -394,6 +400,17 @@ def _analyse(f, ctx):
         jt_ = getattr(f, 'jt', None); sw_ = getattr(f, 'jr_switch', None)
         return (sw_ is not None and a in sw_) or (bool(jt_) and sw_ is None)
     def params(vals): return {x[1] for x in vals if x[0] == 'P'}
+    def vread(i, off, lens, why):
+        """pt-stack: param i is read over [off, off + len), len the value set lens: constants give a fixed read; the
+        unshifted value of one of our own parameters gives a read whose length our caller supplies; else unknown"""
+        if lens and all(y[0] == 'C' and y[1] is not None and 0 <= y[1] <= 4096 for y in lens):
+            n_ = max(y[1] for y in lens)
+            if n_: access({('P', i, off)}, 'reads', 0, n_, why)
+        elif len(lens) == 1 and next(iter(lens))[0] == 'P' and next(iter(lens))[2] == 0 and use[i].vreads is not None:
+            s_ = use[i].vreads | {(off, next(iter(lens))[1])}
+            if len(s_) > MAXRANGES: unknown(i, 'vreads', why + ' (ranges)')
+            else: use[i].vreads = frozenset(s_)
+        else: unknown(i, 'reads', why + ' (length)')
     def hassp(vals): return any(x[0] == 'SP' for x in vals)
     def apply_callee(g, R, why, nregs=8):
         """a direct call to analysed g: g's summary of each argument register, shifted by our offset"""
@@ -415,6 +432,9 @@ def _analyse(f, ctx):
                     if rs is None or x[2] is None: unknown(i, kind, 'via ' + g.name)
                     else:
                         for (o, w) in rs: access({('P', i, x[2])}, kind, o, w, 'via ' + g.name)
+                if u.vreads is None or (u.vreads and x[2] is None): unknown(i, 'reads', 'via ' + g.name)
+                elif u.vreads:
+                    for (o, jl) in u.vreads: vread(i, x[2] + o, R.get(ARGS[jl], E), 'via ' + g.name)
         return tuple(frozenset(('P', i, None) for i, _ in rets[rr]) for rr in ('a0', 'a1'))
     def apply_ext(name, R):
         """a call to a named external: pt-arity's table (or the built-in sets without a table)"""
@@ -542,8 +562,16 @@ def _analyse(f, ctx):
                 elif r_ != TOP and r_[0] == 'osi':
                     # the adapter receives only the slot's declared arguments (osi_arity.py; variadic or unknown: 8)
                     rets = (E, E)
+                    evc = ctx.event_copy and r_[2] == frozenset({'_event_post'}) and r_[1] == 5
                     for r in ARGS[:r_[1]]:
                         if hassp(v(r)): leak[0] = leak[0] or ('own-frame-osi at ' + site)
+                        if evc and r == 'a2':
+                            # esp_event_post copies `size` (a3) bytes of data and keeps no pointer to it
+                            for x in v(r):
+                                if x[0] != 'P': continue
+                                if x[2] is None: unknown(x[1], 'reads', 'osi _event_post at ' + site)
+                                else: vread(x[1], x[2], v('a3'), 'osi _event_post at ' + site)
+                            continue
                         if not r_[2] <= OSI_QUIET:
                             for i in params(v(r)): retain(i, 'osi %s at %s' % ('|'.join(sorted(r_[2])), site))
                 else:

@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 98 checks and 32 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 112 checks and 36 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -161,6 +161,19 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   - `--osi-event-copy`: the adapter `_event_post` copies `size` bytes of its data argument; a frame argument with
     a bounded size escapes only the overlapping frame words.
   - Diagnostic `PTSTO_DEBUG=gleak:SUBSTR:OFF` prints the sites that store a global's address `SUBSTR+OFF`.
+- Step 13: `--osi-event-copy` in the stack summaries. `_event_post`'s data argument is read over
+  `[data, data + size)` instead of retained; a size that is a parameter becomes a `vreads` entry (offset, j), whose
+  length each caller supplies as its argument j.
+- Step 14:
+  - `--bytecopy-offsets`: a byte-copy-guarded sub-word store at a known offset writes the overlapping words
+    instead of smearing the object.
+  - `--coa-arity FILE` (`osi_arity.py IDF_PATH --coex`): `g_coa_funcs_p` is an adapter table like
+    `g_osi_funcs_p` (slots at offset + 0x10000).
+- Step 15: `--copy-bounds FILE` (copy-bounds/1): a reviewed per-site bound on a block copy's length, used by
+  `--range-copies`; each run reports every entry as used or unused. C3 file: `stack/copy_bounds.json`
+  (`scan_profile_check+0x644`, at most 13).
+- Fix (shared): `osi_arity.py` parses slots with callback parameters (slots 456 `_coex_schm_register_cb`,
+  2 arguments, and 460 `_coex_register_start_cb`); both are in `OSI_RETAIN`. Control `stack/controls-osiarity.sh`.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
