@@ -594,6 +594,7 @@ ieee80211_add_mesh_roots_ie	0x5e	other	mesh_quick.o	{"a5": ["?"]}
 ieee80211_add_mesh_roots_ie	0x6c	other	mesh_quick.o	{"s4": ["?"]}
 ieee80211_add_mesh_roots_ie	0xd6	other	mesh_quick.o	{"a2": ["?"]}
 ieee80211_add_mesh_roots_ie	0x108	other	mesh_quick.o	{"s4": ["?"]}
+ieee80211_init_mesh_assoc_ie	0xa	arg-zero	mesh_quick.o	{"a0": "a0"}
 ieee80211_init_mesh_assoc_ie	0xc	arg-zero	mesh_quick.o	{"a1": "a1"}
 ieee80211_is_mesh_roots_valid	0x7a	other	mesh_quick.o	{"a0": ["?"]}
 ieee80211_is_mesh_roots_valid	0x88	arg-const	mesh_quick.o	{"a5": ["?"], "s4": ["a2"]}
@@ -636,6 +637,7 @@ mesh_check_tid_mbox_full	0x11a	other	mesh_schedule.o	{"a4": ["?"], "a5": ["?"]}
 mesh_check_tid_mbox_full	0x126	other	mesh_schedule.o	{"a4": ["?"], "a5": ["?"]}
 mesh_check_tid_mbox_full	0x152	other	mesh_schedule.o	{"a5": ["?"]}
 mesh_check_tid_mbox_full	0x1d2	other	mesh_schedule.o	{"a5": ["?"]}
+mesh_coding_ie_key	0x6	arg-zero	mesh_quick.o	{"a4": "a0"}
 mesh_coding_ie_key	0x8	arg-zero	mesh_quick.o	{"a1": "a1"}
 mesh_encrypt_ie_plain_key	0xea	other	mesh.o	{"s2": ["?"]}
 mesh_flush_txQ	0x58	other	mesh_schedule.o	{"s0": ["?"], "s2": ["?"]}

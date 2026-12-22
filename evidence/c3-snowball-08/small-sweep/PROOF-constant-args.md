@@ -108,7 +108,7 @@ the entry constant stayed signed and `addi` results were masked, so equal 32-bit
 unequal (controls `pc_neg`, `pc_neg2` in [controls/c94b.S](controls/c94b.S)). pathconst.py now masks
 `li` values and the entry constant to 32 bits and compares equality unsigned; callconst.py masks `li` and
 `addi` the same way. No verdict here changed: every decisive comparison uses small non-negative
-constants, and the regenerated outputs match. [controls.py](controls.py) runs the reviewer's
+constants, and the regenerated outputs match. [controls/controls.py](controls/controls.py) runs the reviewer's
 c94.S/c94b.S controls and eight mutants (one per defect class, including this one).
 
 ## Reproduce

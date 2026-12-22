@@ -325,6 +325,8 @@
 == esp_mesh_send_xon 0x3f8 a3
   CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a3 = ?
   CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a3 = ?
+== ieee80211_init_mesh_assoc_ie 0xa a0
+  CALL libnet80211.a:ieee80211_mesh_quick.o:ieee80211_mesh_quick_init+0xb4 a0 = ?
 == ieee80211_init_mesh_assoc_ie 0xc a1
   CALL libnet80211.a:ieee80211_mesh_quick.o:ieee80211_mesh_quick_init+0xb4 a1 = ?
 == ieee80211_is_mesh_roots_valid 0x88 a2
@@ -370,6 +372,9 @@
   CALL libmesh.a:mesh_parent.o:mesh_process_root_candidate+0xd6 a0 = entry:a0
 == mesh_check_rc_expire 0x35a a0
   CALL libmesh.a:mesh_parent.o:mesh_process_root_candidate+0xd6 a0 = entry:a0
+== mesh_coding_ie_key 0x6 a0
+  CALL libmesh.a:mesh_quick.o:esp_mesh_encrypt_vnd_ie+0x52 a0 = entry:a3
+  CALL libmesh.a:mesh_quick.o:esp_mesh_decrypt_vnd_ie+0x52 a0 = entry:a3
 == mesh_coding_ie_key 0x8 a1
   CALL libmesh.a:mesh_quick.o:esp_mesh_encrypt_vnd_ie+0x52 a1 = ?
   CALL libmesh.a:mesh_quick.o:esp_mesh_decrypt_vnd_ie+0x52 a1 = ?

@@ -61,7 +61,8 @@ So only `mesh_add_invalid_rc` is promoted:
 The other 29 are left partial, with their stale exemption lines, under the 2026-12-19 ruling; census.json
 lists them under `no_unapproved_site`. **For the coordinator:** they need the same restore path as the
 181 (pool pinning plus the domain screen), and probably the same `strength_hold` text, so that a later
-exemption trim and `ledger_sync` does not promote them by accident. They are `_mesh_remove_gone`,
+exemption trim and `ledger_sync` does not promote them by accident. **Done** (coordinator ruling,
+2026-12-22): all 29 carry that `strength_hold`. They are `_mesh_remove_gone`,
 `esp_mesh_ap_list_clear_invalid`, `esp_mesh_check_multi_redundant_ack`,
 `esp_mesh_combine_multi_redundant_ack`, `esp_mesh_copy_mgmt_announce`, `esp_mesh_free_context`,
 `esp_mesh_get_root_addr`, `esp_mesh_ie_update_capacity`, `esp_mesh_parse_beacon`,
@@ -73,33 +74,56 @@ exemption trim and `ledger_sync` does not promote them by accident. They are `_m
 `mesh_select_is_better_parent`, `mesh_select_parent_compute_rank`, `mesh_update_rcandidate_rssi`,
 `print_roots_ie`.
 
-The proof classes below have the same caveat: an approved proof covers its sites only; where a body's
-two-way arms rest on the searched pools, the pool ruling still decides its strength. Of the four bodies
-the proofs would complete, three keep their two-way arms without the pools (`esp_mesh_send_root_switch`
-1/2, `ieee80211_init_mesh_assoc_ie` 4/5, `mesh_coding_ie_key` 2/3); `esp_mesh_ap_list_find_invalid` does
-not (it fails without them), so it would stay under the pool ruling.
+## Review 94: all proof sites approved; three more strong
 
-## The 165 bodies with unapproved one-way sites: 1,175 sites
+Review 94 ([REVIEW-94.md](REVIEW-94.md)) approved all 36 sites and accepted class P, with a tool fix and
+a text fix. Applied:
+- **38 entries in `tools/infeasible_sites.json`** (reviewer "independent Claude reviewer
+  (coordinator-run), infeasible-review-94, 2026-12-22"): the 36, plus `mesh_coding_ie_key` 0x6 and
+  `ieee80211_init_mesh_assoc_ie` 0xa under the coordinator's ruling on the review's finding F2. Those two
+  sites test a0, which no real caller passes NULL; their NULL arms had been counted two-way through
+  `mesh_null_args.py` cases with a0 = NULL. A `nonnull` rule for a0 of both bodies in
+  `oracle/rv32/w5x_msg_fields.json` now labels those cases beyond domain, so the bodies count only their
+  in-domain arms: 2/3 -> 1/3 and 4/5 -> 3/5. `scan_result_print` 0x1a0 is recorded as "site unreachable"
+  (both arms).
+- **Tool fix:** pathconst.py masks `li` values and the entry constant to 32 bits and compares equality
+  unsigned; callconst.py masks `li` and `addi`. The reviewer's controls `controls/c94.S` and
+  `controls/c94b.S` and eight mutants run under [controls/controls.py](controls/controls.py) (needs the
+  RISC-V binutils): the real tools give the expected rows and every mutant is caught. The regenerated
+  outputs are unchanged by the fix.
+- **Text fix:** PROOF-log-slot-B.md point 2 (the site is not reached with a NULL adapter: an explicit test
+  comes first; [P-abort-PMP] is not needed).
+- **Regrade** of the 195 at eca53889 (195/195 accepted; only the two F2 bodies changed), then
+  `ieee80211_init_mesh_assoc_ie`'s stale `assert_hangs` line (0x30, 0x54, two-way with and without the
+  pools) was dropped and the three bodies below regraded at bc4cfe5f.
+- **`ledger_sync`:** `esp_mesh_send_root_switch` (1/2), `ieee80211_init_mesh_assoc_ie` (3/5) and
+  `mesh_coding_ie_key` (1/3) partial -> strong, receipts re-recorded at bc4cfe5f. Their two-way arms do
+  not need the searched pools (two-tree check). `esp_mesh_ap_list_find_invalid` would also sync strong
+  (its last site 0x78 is approved) but fails without the pools, so it got the same pool-ruling
+  `strength_hold` as the 29 and stays partial. README recount: libmesh 115 strong, 375 partial.
 
-[census.json](census.json) lists every site with its regress class letter, the outcomes reached, the
+## The census: 1,175 one-way sites in 165 bodies (as submitted), 1,172 after review 94
+
+[census.json](census.json) (regenerated after review 94 from the receipts at eca53889) lists every site
+still in a partial body with its regress class letter, the outcomes reached, the
 labelled outcomes and label families, its class and a note. [build_census.py](build_census.py)
 regenerates it and fails on any table site that is not an unapproved one-way site, on a held name, and
 on any receipt whose branch coverage differs from the ledger's.
 
 | Class | Sites | Bodies | What it means here |
 |---|---:|---:|---|
-| guarded-args (review 78) | 14 | 12 | [PROOF-guarded-args.md](PROOF-guarded-args.md), for review |
-| constant-args (review 84 class F) | 5 | 4 | [PROOF-constant-args.md](PROOF-constant-args.md), for review |
-| constant-args (path lemma) | 8 | 8 | the same proof, class P (new lemma), for review |
-| log-slot class B (review 02 rule) | 9 | 4 | [PROOF-log-slot-B.md](PROOF-log-slot-B.md), for review |
+| guarded-args (review 78) | 14 | 12 | [PROOF-guarded-args.md](PROOF-guarded-args.md): approved (review 94) |
+| constant-args (review 84 class F) | 5 | 4 | [PROOF-constant-args.md](PROOF-constant-args.md): approved (review 94) |
+| constant-args (path lemma) | 8 | 8 | the same proof, class P (new lemma): approved (review 94) |
+| log-slot class B (review 02 rule) | 9 | 4 | [PROOF-log-slot-B.md](PROOF-log-slot-B.md): approved (review 94) |
 | case debt | 19 | 13 | below |
 | domain-excluded (ruling) | 7 | 3 | `mesh_select_parent_limit_layer2_cap`, `mesh_select_parent_try_layer`, `esp_mesh_process_ps_awake`: terminal no-c3-caller |
 | analysis debt | 1,113 | 157 | below |
 
-If all three proofs are approved, four bodies have no other unapproved site: `esp_mesh_send_root_switch`,
-`ieee80211_init_mesh_assoc_ie` and `mesh_coding_ie_key` would become strong through `ledger_sync` (their
-two-way arms do not need the searched pools); `esp_mesh_ap_list_find_invalid` would stay under the pool
-ruling (above).
+The table is the classification as submitted (36 proof sites). In the regenerated census.json the 33
+approved sites still in partial bodies have class "approved (review 94)" with the proof class in the
+note; the five in the three bodies now strong (`esp_mesh_send_root_switch` 0x7c, `mesh_coding_ie_key`
+0x6/0x8, `ieee80211_init_mesh_assoc_ie` 0xa/0xc) leave the census with their bodies.
 
 ### How the proof classes were found
 
@@ -118,7 +142,7 @@ ruling (above).
 4. [broadconst.py](broadconst.py) runs the same walk for every analysis-debt site of every non-public
    body whose call sites all pass a constant in some argument register ([broadconst.out](broadconst.out)).
    It found one more site, `scan_result_print` 0x1a0, which no caller constant reaches (class P); its
-   output also lists the class-P sites above, as a consistency check.
+   output also lists the class-P sites still in partial bodies, as a consistency check.
 5. The nine class-c sites (the `_log_write` NULL test) that `tools/infeasible_sites.json` does not
    hold were checked with review 05's rd.py ([logslot-rd.tsv](logslot-rd.tsv)).
 
@@ -171,6 +195,8 @@ By regress class letter:
 | [pathconst.py](pathconst.py), [pathconst.out](pathconst.out) | arms reached per caller constant |
 | [logslot-rd.tsv](logslot-rd.tsv) | review 05 rd.py over the nine log-slot sites (no instruction column) |
 | [broadconst.py](broadconst.py), [broadconst.out](broadconst.out) | the class-P walk over every analysis-debt site of a body whose callers all pass constants |
+| [REVIEW-94.md](REVIEW-94.md) | the review (retail instructions paraphrased) |
+| [controls/](controls/) | the reviewer's c94.S/c94b.S controls; controls.py runs them and the eight tool mutants |
 
 ## Commands
 
@@ -186,3 +212,7 @@ By regress class letter:
     python3 -B tools/partial_classes.py RC --json PC.json
     python3 -B evidence/c3-snowball-08/small-sweep/build_census.py PC.json RC local/embargo/claims-audit-held-names.json > census.json
     bash evidence/c3-snowball-08/small-sweep/run.sh RC OUT    # screen outputs (about 20 minutes)
+    python3 -B evidence/c3-snowball-08/small-sweep/controls/controls.py   # tool controls and mutants
+    # after review 94: regrade at eca53889 (RC94), partial_classes, build_census on RC94; drop the stale
+    # assert_hangs line of ieee80211_init_mesh_assoc_ie; regrade the three at bc4cfe5f; grade_reproduce
+    # --write and ledger_sync --without-evidence --apply on that report
