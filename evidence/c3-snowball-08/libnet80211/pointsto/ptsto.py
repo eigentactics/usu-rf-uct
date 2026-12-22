@@ -751,7 +751,12 @@ def main():
             for x in t: ESCTYPESITES[(base_of(x[1]), why)].add(CURLOC[0])
         # closure (eb lane): code outside the model that holds an escaped object can load its fields
         for y in new:
-            esc_add(fm_union(y[1]) if (y[2] is None or base_of(y[1]) not in LAYOUT) else fm_union(subof(y[1], y[2])), 'field-of-escaped')
+            t_ = y[1] if (y[2] is None or base_of(y[1]) not in LAYOUT) else subof(y[1], y[2])
+            if CHN is not None and CHN.REGLOC:
+                # ctx-fix "closed_words": the closure omits registered functions held in registered words (only there)
+                b_ = base_of(t_); dep(('FM', b_))
+                esc_add(frozenset().union(*[CHN.closed_filter(b_, k_, FM[b_].get(k_, frozenset())) for k_ in fm_keys(t_)]), 'field-of-escaped')
+            else: esc_add(fm_union(t_), 'field-of-escaped')
     def g_escape(v, why):
         # pt-types --fnptr: an escaped function address makes that function an external entry point (its
         # parameters become X | ESC); an escaped global's contents (stored and initial) escape with it
@@ -1095,14 +1100,20 @@ def main():
         b = base_of(t); dep(('FM', b))
         return frozenset().union(*[FM[b].get(k, frozenset()) for k in fm_keys(t)])
     def setFM(t, off, v):
-        if CHN is not None and CHN.REGW: CHN.reg_store(v)   # n80-proofs2: registration-table census writers
+        fresh = CHN.reg_store(v, (base_of(t), off)) if CHN is not None and CHN.REGW else None   # n80-proofs2: registration-table census writers (ctx-fix: and their words)
         old = FM[t][off]; new = join(old, v)
         if new != old:
             FM[t][off] = new; bump(('FM', t))
-            if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC): esc_add(v, 'field-of-escaped')
+            if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC):
+                # ctx-fix "closed_words": a registered function stored into a registered word stays out of the escape
+                esc_add(CHN.closed_filter(base_of(t), off, v) if CHN is not None and CHN.REGLOC else v, 'field-of-escaped')
+        elif fresh and any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC):
+            # ctx-fix: a non-writer store of functions the word already held (perhaps filtered before) escapes them now
+            esc_add(fresh, 'field-of-escaped')
     def setGM(s, off, v):
         if CHN is not None: CHN.gstore(s, v)   # pt-channels: stores to globals outside code reads
         if CHN is not None and CHN.REGW: CHN.reg_store(v)   # n80-proofs2: registration-table census writers
+        if CHN is not None and CHN.CLOSEDSECS: CHN.closed_alias(s, v)   # ctx-fix: "closed" tables report aliasing stores
         if (s, off) in CBHOLD and (s, off) not in CBBAD:
             # pt-stack --cb-tables: a store into a holder word voids the table unless it stores only NULL (the holder then
             # still holds NULL or the outside table) or comes from a function the table permits
