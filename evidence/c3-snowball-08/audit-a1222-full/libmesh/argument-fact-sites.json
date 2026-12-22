@@ -1,0 +1,35 @@
+{
+ "about": "Review 74: log-level sites in bodies reached before init through an ungated wrapper that are still infeasible, by an argument fact rather than class L. Status per site after review 76.",
+ "sites": [
+  {
+   "key": "mesh_set_router",
+   "site": "0x16",
+   "fact": "dominated by the approved review-22 site 0xa (a0 == NULL arm): mesh_set_router has two references, both calls (esp_mesh_set_router +0x7e and mesh_nwk_io_process .L168, subtype 9); the only producer of subtype 9 is esp_mesh_set_router +0xa0..+0xa6, which stores its checked non-NULL argument (P-39: libmesh-p39/PROOF-P39.md)",
+   "status": "approved (review 76 1a by dominance; P-39 approved in review 76's follow-up)"
+  },
+  {
+   "key": "esp_mesh_insert_group_addr",
+   "site": "0x1c",
+   "fact": "arguments non-NULL: a0 = &.LANCHOR45 (group table), a1 = addr + 6*i with addr checked non-NULL by esp_mesh_set_group_id",
+   "status": "approved (review 76)"
+  },
+  {
+   "key": "esp_mesh_insert_group_addr",
+   "site": "0xfe",
+   "fact": "as 0x1c",
+   "status": "approved on the @param pointer-contract ruling (review 76)"
+  },
+  {
+   "key": "esp_mesh_delete_group_addr",
+   "site": "0x24",
+   "fact": "arguments non-NULL: a0 = &.LANCHOR45, a1 = addr + 6*i with addr checked non-NULL by esp_mesh_delete_group_id",
+   "status": "approved (review 76)"
+  },
+  {
+   "key": "esp_mesh_delete_group_addr",
+   "site": "0xaa",
+   "fact": "as 0x24",
+   "status": "approved on the @param pointer-contract ruling (review 76)"
+  }
+ ]
+}

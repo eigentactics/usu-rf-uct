@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# txcbflow.py results (2026-12-22): pinned C3 archives (objdump -dr) and esp-rom-elfs 20260528 rev0/rev3/rev101 (objdump -d)
+# self-test: self-test pass ['8 l
+## libpp: functions with rows: 50; escape rows: 157
+ppProcessRxPktHdr                    1c jalr through load(s) c; c load P+944
+ppProcTxCallback                     48 load P+956; 58 load P+? (unknown offset); 5e jalr through load(s) 58
+ppRxPkt                              106 jalr through load(s) b2; 114 load P+940; 124 jalr through load(s) 114; b2 load P+936
+## libnet80211: functions with rows: 0; escape rows: 0
+## libespnow: functions with rows: 0; escape rows: 0
+## libmesh: functions with rows: 0; escape rows: 0
+## libcoexist: functions with rows: 0; escape rows: 0
+## libphy: functions with rows: 0; escape rows: 0
+## libcore: functions with rows: 0; escape rows: 0
+## libwapi: functions with rows: 0; escape rows: 0
+## libsmartconfig: functions with rows: 0; escape rows: 0
+## libbtbb: functions with rows: 0; escape rows: 0
+## librftest: functions with rows: 0; escape rows: 0
+## libbttestmode: functions with rows: 0; escape rows: 0
+## rev3: functions with rows: 24; escape rows: 33
+ppProcessRxPktHdr                    40040e98 load P+944; 40040ea8 jalr through load(s) 40040e98
+ppRxPkt                              400415a8 load P+940; 400415b8 jalr through load(s) 400415a8,400415c0; 400415b8 jalr through load(s) 400415c0; 400415c0 load P+936; 400415cc load P+936
+ppProcTxCallback                     4004163a load P+956; 40041650 load P+? (unknown offset); 40041656 jalr through load(s) 40041650
+## rev101: functions with rows: 22; escape rows: 28
+ppProcessRxPktHdr                    400433d0 load P+944; 400433e0 jalr through load(s) 400433d0
+ppRxPkt                              40043aee load P+936; 40043b16 jalr through load(s) 40043aee; 40043b26 load P+940; 40043b36 jalr through load(s) 40043b26
+ppProcTxCallback                     40043ba6 load P+956; 40043bba load P+? (unknown offset); 40043bc0 jalr through load(s) 40043bba
+## rev0: functions with rows: 24; escape rows: 34
+ppProcessRxPktHdr                    400403c0 load P+944; 400403d0 jalr through load(s) 400403c0
+ppRxPkt                              40040ad0 load P+940; 40040ae0 jalr through load(s) 40040ad0,40040ae8; 40040ae0 jalr through load(s) 40040ae8; 40040ae8 load P+936; 40040af4 load P+936
+ppProcTxDone                         40040bb4 load P+? (unknown offset); 40040bb6 jalr through load(s) 40040bb4

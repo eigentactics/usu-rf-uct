@@ -422,7 +422,8 @@ def _w49_global_fields(name, gw=None, facts=None):
     (tools/mesh_global_writers.py --bodies-archive libsmartconfig.a --all-archives --data: anchor- and
     addend-aware, initial value plus every store constant; escaping, non-constant and mixed-width fields
     are unconstrained and not checked), with w49_global_facts.json's proven values in place of a
-    non-constant census row. The fixture fills every LAYOUT global with a byte pattern, so without this
+    non-constant census row, or of an escaping one when the fact's proof covers the escapes and was
+    independently reviewed (the fact's "reviewed"). The fixture fills every LAYOUT global with a byte pattern, so without this
     a case could reach arms through a value no writer stores (g_SC_Select >= 4, A-1222 finding 1)."""
     import json
     from pathlib import Path
@@ -441,7 +442,11 @@ def _w49_global_fields(name, gw=None, facts=None):
             seen.add((gid, off, width))
             field = row["fields"].get(f"{off}:{width}", {})
             fact = facts.get(f"{row['name']}+{off}:{width}")
-            if fact is not None and not row["escapes"] and field.get("unconstrained") == "non_constant":
+            # a fact replaces a non-constant, non-escaping census row; it replaces an escaping row only when its
+            # proof covers the escapes and was independently reviewed ("reviewed", audit A-1222-full: the
+            # approved SnifGlob+20 fact of review 32)
+            if fact is not None and ((not row["escapes"] and field.get("unconstrained") == "non_constant")
+                                     or (fact.get("reviewed") and field.get("unconstrained") == "escape")):
                 admitted = frozenset(fact["values"]) if "values" in fact else tuple(fact["range"])
             elif "values" in field:
                 admitted = frozenset(field["values"])
@@ -586,6 +591,161 @@ def _w49_stub_domain(name, arena):
         return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
     label.twins = twins
     return label
+
+
+# Audit A-1222-full (coordinator rulings 2026-12-22: screens check fields reached through pointer
+# arguments, not only registers). Argument registers and argument-memory fields that every real caller
+# fixes, per wave49 body. Each rule: (kind, where, admitted, twin, why).
+#   kind "arg": argument register `where`; "nonnull" (admitted None) or a frozenset or an inclusive
+#     (lo, hi) range.
+#   kind "global": byte at a LAYOUT global + offset, `where` = (name, offset).
+#   kind "stub_ptr_bytes": `where` = (stub, (offsets...)): when the stub's result slot holds an arena
+#     address, each byte at that address + offset must be admitted (the record the real callee returns).
+# twin True: a labelled case gets in-domain twins with the field at its nearest, smallest and largest
+# admitted value (duplicates dropped); False: no twin (the value cannot be repaired into a real state).
+# A rule that is wrong can only label more cases, never admit one; twins take only values the cited
+# writer or caller produces.
+_W49_ARG_RULES = {
+    "sc_set_key": (
+        ("arg", 0, None, False,
+         "sc_set_key a0 (key) NULL: its only caller, esp_smartconfig_start_local, calls it only after "
+         "beqz on cfg->esp_touch_v2_key (+0x25a) (PROOF-sc_set_key-nonnull.md)"),),
+    "sc_add_bss": (
+        ("arg", 0, None, False,
+         "sc_add_bss a0 (scan node) NULL: both call sites in sc_wifi_scan_done pass the loop node it tested "
+         "bnez (+0x104) and dereferenced (PROOF-sc_add_bss-nonnull.md)"),),
+    "sc_ieee80211_data_extract": (
+        ("arg", 0, None, False,
+         "sc_ieee80211_data_extract a0 (frame) NULL: its only caller, sc_recv_callback, passes the rx buffer + 48 "
+         "(PROOF-sc_ieee80211_data_extract-domain.md)"),
+        ("arg", 1, (123, 1196), False,
+         "sc_ieee80211_data_extract a1 (length) outside [123, 1196]: sc_pack_handle forwards only lengths "
+         "in [127, 1200], less 4 (PROOF-sc_ieee80211_data_extract-domain.md)"),
+        ("arg", 3, None, False,
+         "sc_ieee80211_data_extract a3 (out record) NULL: sc_recv_callback passes sp+8"),
+        ("stub_ptr_bytes", ("sc_get_apinfo", (48, 49)), frozenset({0, 1, 2, 3, 4, 255}), False,
+         "AP node cipher byte (+48/+49) no writer stores: only sc_add_bss writes it, with "
+         "sc_ciper_type_transfer's result 0..4 or 255 (PROOF-sc_ieee80211_data_extract-domain.md)"),),
+    "sc_get_ssid_passwd": (
+        ("arg", 0, frozenset({0, 1}), True,
+         "sc_get_ssid_passwd a0 (packet slot) not 0/1: its only caller, sc_recv_callback_broadcast, passes "
+         "the record's ToDS slot (lbu 20, stored as (frame[1] & 3) == 1)",
+         # the slot indexes g_config_data's per-slot tables (1248 bytes at +40 + 1248 * slot): besides the plain
+         # twins, one per admitted slot that reads the table the case's own slot pointed at (moved there)
+         {"move": ("g_config_data", 40, 1248)}),
+        ("global", ("SnifGlob", 24), frozenset({0, 1}), True,
+         "SnifGlob+24 (enable_log) not 0/1: esp_smartconfig_start_local stores cfg->enable_log, a C bool"),),
+    "sc_wifi_scan_done": (
+        ("arg", 1, frozenset({0, 1}), True,
+         "sc_wifi_scan_done a1 (scan status) not 0/1: libnet80211 scan_done forwards its a1, and its three "
+         "call sites pass 1 (scan_start +0x112), 0 (scan_next_channel +0x276), 0 or 1 (scan_op_end +0x114, "
+         "+0x172); scan_done_restore_mac_wrapper keeps a1"),),
+}
+
+
+def _w49_rule_value(rule, args, memory, arena):
+    """[(value, setter)] for each value the rule checks in the case (setter(args, mem, v) -> args)."""
+    import wave49_callbacks as w49
+    kind, where = rule[0], rule[1]
+    if kind == "arg":
+        if where >= len(args):
+            return []
+
+        def set_arg(a, mem, v, k=where):
+            a = list(a)
+            a[k] = v
+            return a
+        return [(args[where] & 0xffffffff, set_arg)]
+    if kind == "global":
+        off = w49.LAYOUT[where[0]][1] + where[1]
+
+        def set_byte(a, mem, v, o=off):
+            mem[o] = v
+            return a
+        return [(memory[off], set_byte)] if off < len(memory) else []
+    if kind == "stub_ptr_bytes":
+        cb, offs = where
+        slot = w49.RET_MAP[cb] - arena
+        ptr = int.from_bytes(bytes(memory[slot:slot + 4]), "little") - arena
+        if not (0 <= ptr and ptr + max(offs) < len(memory)):
+            return []
+        return [(memory[ptr + o], None) for o in offs]
+    raise ValueError(kind)
+
+
+def _w49_rule_admits(admitted, v):
+    if admitted is None:
+        return v != 0
+    return admitted[0] <= v <= admitted[1] if isinstance(admitted, tuple) else v in admitted
+
+
+def _w49_arg_domain(name, arena):
+    """Label a wave49 case beyond domain when an argument or argument-memory field breaks one of the body's
+    _W49_ARG_RULES (audit A-1222-full); twins as each rule says. Applied after _w49_stub_domain, to its
+    twins too (a stub twin inherits the case's arguments)."""
+    import domain_label
+    rules = _W49_ARG_RULES.get(name, ())
+    twins = []
+
+    def screen(item):
+        args, memory = item
+        if not rules or domain_label.reason_of(memory):
+            return item
+        bad = []
+        for rule in rules:
+            for v, setter in _w49_rule_value(rule, args, memory, arena):
+                if not _w49_rule_admits(rule[2], v):
+                    bad.append((rule, v, setter))
+                    break
+        if not bad:
+            return item
+        if all(rule[3] and setter for rule, _, setter in bad):
+            variants = []
+            for pick in (lambda adm, v: _w49_nearest(adm, v), lambda adm, v: min(adm), lambda adm, v: max(adm)):
+                fix = [(setter, pick(rule[2], v)) for rule, v, setter in bad]
+                if fix not in variants:
+                    variants.append(fix)
+            for fix in variants:
+                mem = bytearray(memory)
+                a = list(args)
+                for setter, v in fix:
+                    a = setter(a, mem, v)
+                twin = CaseMemory(bytes(mem))
+                twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                      if k != domain_label.KEY})
+                twins.append((type(args)(a), twin))
+            for rule, v, setter in bad:
+                move = rule[5].get("move") if len(rule) > 5 else None
+                if move is None or rule[0] != "arg":
+                    continue
+                import wave49_callbacks as w49
+                g, off, stride = move
+                po = w49.LAYOUT[g][1]
+                ptr = int.from_bytes(bytes(memory[po:po + 4]), "little") - arena + off
+                src = ptr + stride * (v if v < 0x80000000 else v - (1 << 32))
+                for t in sorted(rule[2]):
+                    dst = ptr + stride * t
+                    if not (0 <= src and src + stride <= len(memory) and 0 <= dst and dst + stride <= len(memory)):
+                        continue
+                    others = []   # the other bad fields at their nearest, smallest and largest admitted values
+                    for pick in (_w49_nearest, lambda adm, v: min(adm), lambda adm, v: max(adm)):
+                        o = [(s2, pick(r2[2], v2)) for r2, v2, s2 in bad if r2 is not rule]
+                        if o not in others:
+                            others.append(o)
+                    for o in others:
+                        mem = bytearray(memory)
+                        mem[dst:dst + stride] = bytes(memory[src:src + stride])
+                        a = setter(list(args), mem, t)
+                        for s2, v2 in o:
+                            a = s2(a, mem, v2)
+                        twin = CaseMemory(bytes(mem))
+                        twin.__dict__.update({k: x for k, x in getattr(memory, "__dict__", {}).items()
+                                              if k != domain_label.KEY})
+                        twins.append((type(args)(a), twin))
+        rule, v, _ = bad[0]
+        return args, domain_label.label(memory, f"{rule[4]} (value {v:#x}; audit A-1222-full)")
+    screen.twins = twins
+    return screen
 
 
 def w49_mode_cases(name, base, arena):
@@ -925,11 +1085,394 @@ def case_digest(args, memory):
     return h.hexdigest()
 
 
+BTDM_STUB_RETURNS = "btdm_stub_returns.json"
+BTDM_STUB_CALLERS = "btdm_stub_callers.json"
+BTDM_STUB_COUPLING = "btdm_stub_coupling.json"
+BTDM_TWINS_MAX = 3
+
+
+def btdm_stub_screen(name):
+    """BT domain screen (i) (bt-audit; coordinator ruling 2026-12-21 "BT hook/value audit" (1)), as
+    (conditions, twinnable): one label_realize "stub" condition per callee with an exact retail result
+    set (btdm_stub_returns.json, tools/bt_stub_returns.py) that this body's retail runs call
+    (btdm_stub_callers.json, tools/bt_stub_callers.py). A case realizes one when the stub delivers a
+    value outside the set and the body uses it (label_realize.py); it is then labelled beyond domain.
+    twinnable: those callees that may take an in-domain twin: the (body, callee) pair is uncoupled in
+    the bt-slots ROM read/write-set census (btdm_stub_coupling.json, tools/bt_stub_coupling.py) and the
+    callee is called at most once in any run. ([], {}) for any other body."""
+    import json
+    from pathlib import Path
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return [], {}
+    here = Path(__file__).resolve().parent
+    callers = json.loads((here / BTDM_STUB_CALLERS).read_text()).get(name, {})
+    if not callers:
+        return [], {}
+    exact = json.loads((here / BTDM_STUB_RETURNS).read_text())["exact"]
+    # Pair-level coupling (coordinator ruling 2026-12-22, item 2): the bt-slots ROM read/write-set census.
+    twin_ok = {cb for body, cb in json.loads((here / BTDM_STUB_COUPLING).read_text())["uncoupled_pairs"] if body == name}
+    conds = [{"kind": "stub", "cb": cb, "real": sorted(exact[cb])} for cb in sorted(callers) if cb in exact]
+    twinnable = {cb: sorted(exact[cb]) for cb, calls in callers.items() if cb in exact and cb in twin_ok and calls <= 1}
+    return conds, twinnable
+
+
+def btdm_stub_conditions(name):
+    return btdm_stub_screen(name)[0]
+
+
+BTDM_CALLER_ARGS = "btdm_caller_args.json"
+BTDM_GLOBAL_WRITERS = "btdm_global_writers.json"
+BTDM_ARG_TWINS_MAX = 32
+BTDM_GLOBAL_TWIN_BASES = 4   # base cases per body that take screen (iii) twins
+# Values that stand for an address a real caller passes ("addr" in btdm_caller_args.json): the case's arena,
+# the image and stub area, and the oracle's stack (the fixture relocates every real address)
+BTDM_ADDR_RANGES = ((0x10000, 0x40000), (0x700000, 0x900000))
+# A private run (held bodies included) may point these at the full tables in local/embargo
+BTDM_SCREEN_ENV = "BTDM_SCREEN2_DIR"
+
+
+def _btdm_screen2_table(file):
+    import json
+    import os
+    from pathlib import Path
+    d = os.environ.get(BTDM_SCREEN_ENV)
+    path = (Path(d) if d else Path(__file__).resolve().parent) / file
+    return json.loads(path.read_text())
+
+
+def btdm_screen2(name):
+    """BT domain screens (ii) and (iii) (bt-screen2; coordinator ruling 2026-12-21 "BT hook/value audit" (1)),
+    as (sites, gconds).
+
+    sites: the distinct argument vectors of the body's real call sites (btdm_caller_args.json, from
+    evidence/c3-snowball-08/libbtdm_app/screen-2/btscreen2.py: flash calls, ROM rev3/rev101 jal and funcs
+    slot calls), each a0..a7 a list of constants ("addr" = an address) or None (not constant); [] when the
+    census leaves the body unconstrained (public or ESP-IDF-named, address taken outside the funcs tables,
+    slot hazards, no call site) or a site passes no constant at all.
+    gconds: one label_realize "global" condition per field of a ROM-bound object the body loads directly
+    whose writer set is exact (btdm_global_writers.json: every store in ROM rev3/rev101 and libbtdm_app.a
+    covering it writes a constant at the same offset and width, the object's address never escapes, and
+    A-BTIFINIT gives its initial value), placed at the object's arena offset in the family LAYOUT.
+    ([], []) for any other body."""
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return [], []
+    import importlib
+    args = _btdm_screen2_table(BTDM_CALLER_ARGS)["bodies"].get(name)
+    sites = []
+    if args and not args["unconstrained"] and args["sites"]:
+        sites = [[None if v is None else set(v) for v in site] for site in args["sites"]]
+        if any(all(v is None for v in site) for site in sites):
+            sites = []
+    gw = _btdm_screen2_table(BTDM_GLOBAL_WRITERS)
+    module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+    gconds = []
+    for obj, off, width in gw["loads"].get(name, ()):
+        row = gw["objects"].get(obj)
+        field = (row or {}).get("fields", {}).get(f"{off}:{width}", {})
+        if "values" not in field:
+            continue
+        for n in row["names"]:
+            lay = module.LAYOUT.get(n)
+            if lay is not None and not lay[0] and off + width <= lay[2]:
+                gconds.append({"kind": "global", "name": n, "off": off, "at": lay[1] + off, "width": width,
+                               "values": sorted(field["values"])})
+                break
+    return sites, gconds
+
+
+BTDM_PTR_FIELDS = "btdm_ptr_fields.json"
+
+
+def btdm_ptr_rows(name):
+    """{argument index: row} of NAME's BT pointer-field screen (bt-ptrscreen, 2026-12-22;
+    evidence/c3-snowball-08/libbtdm_app/ptrscreen): btdm_ptr_fields.json lists, per body and address register,
+    the bytes behind the pointer whose entry value every real call site fixes (the callers' stack objects at
+    the call in flash and ROM rev3/rev101), {offset: [byte values]}, and the span of the body's loads.
+    {} for any other body."""
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return {}
+    import json
+    import os
+    from pathlib import Path
+    # a private run (BTDM_SCREEN2_DIR) may carry its own table; without one there, the tracked table applies
+    d = os.environ.get(BTDM_SCREEN_ENV)
+    path = Path(d) / BTDM_PTR_FIELDS if d and (Path(d) / BTDM_PTR_FIELDS).is_file() else \
+        Path(__file__).resolve().parent / BTDM_PTR_FIELDS
+    rows = json.loads(path.read_text())["bodies"].get(name, {})
+    return {int(reg[1:]): row for reg, row in rows.items()}
+
+
+def _btdm_ptr_conditions(name, rows, args):
+    """The label_realize "ptrfield" conditions of a case with register arguments ARGS (one per screened
+    register the case sets; the fixture's fill in an unset register is screen (ii)'s business)."""
+    return [{"kind": "ptrfield", "name": name, "reg": 10 + k, "base": args[k] & 0xFFFFFFFF, "span": row["span"],
+             "offsets": row["offsets"], "why": "no real call site's object holds it at entry (btdm_ptr_fields.json)"}
+            for k, row in sorted(rows.items()) if k < len(args)]
+
+
+def _btdm_ptr_fixes(conds, arena, memory):
+    """[(arena offset, value)]: the case's own pointed-to bytes that are out of set, each set to the smallest
+    in-set value (the in-domain twin)."""
+    fixes = []
+    for c in conds:
+        for o, vals in sorted(c["offsets"].items(), key=lambda x: int(x[0])):
+            off = c["base"] - arena + int(o)
+            if 0 <= off < len(memory) and memory[off] not in vals:
+                fixes.append((off, min(vals)))
+    return fixes
+
+
+def btdm_screen_active(name):
+    """True when any BT screen attaches conditions to this body's cases (verify.py installs the realizer)."""
+    sites, gconds = btdm_screen2(name)
+    return bool(btdm_stub_conditions(name) or sites or gconds or btdm_ptr_rows(name))
+
+
+def _btdm_admits(real, v, arena, size):
+    """A real call site's register value set REAL admits the case's value V (screen (ii))."""
+    return v in real or ("addr" in real and (arena <= v < arena + size
+                                             or any(lo <= v < hi for lo, hi in BTDM_ADDR_RANGES)))
+
+
+def _btdm_arg_condition(sites, args, arena, size):
+    """The screen (ii) condition of a case with register arguments ARGS, or None when a site matches."""
+    vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+    wrong = [[10 + k for k in range(8) if site[k] is not None and not _btdm_admits(site[k], vals[k], arena, size)]
+             for site in sites]
+    if not all(wrong):
+        return None
+    return {"kind": "arg", "wrong": wrong, "values": {str(r): vals[r - 10] for w in wrong for r in w}}
+
+
+def _btdm_arg_fix(sites, args, arena, size):
+    """The arguments of the site needing the fewest register changes, each changed register set to that
+    site's smallest constant; None when every closest site needs an address the emulator cannot supply."""
+    vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+    best = None
+    for site in sites:
+        wrong = [k for k in range(8) if site[k] is not None and not _btdm_admits(site[k], vals[k], arena, size)]
+        if not all(any(x != "addr" for x in site[k]) for k in wrong):
+            continue
+        if best is None or len(wrong) < len(best[1]):
+            best = (site, wrong)
+    if best is None:
+        return None
+    site, wrong = best
+    fixed = list(vals)
+    for k in wrong:
+        fixed[k] = min(x for x in site[k] if x != "addr")
+    return type(args)(fixed[:max(len(args), max(wrong) + 1)])
+
+
+def _btdm_delivered(name, memory, cb):
+    """The words the family stub of CB delivers in a case whose memory is MEMORY, before any fixture
+    effect: the case's ret_by_cb script, else the family's fallback word (wave53: the callee's RET_MAP
+    slot; wave54..57: the shared RET_SLOT word)."""
+    import importlib
+    script = (getattr(memory, "ret_by_cb", None) or {})
+    if cb in script:
+        v = script[cb]
+        return [(x[0] if isinstance(x, (list, tuple)) else x) & 0xffffffff for x in (v if isinstance(v, list) else [v])
+                if isinstance(x[0] if isinstance(x, (list, tuple)) else x, int)]
+    module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+    address = module.RET_MAP[cb] if TARGETS[name][3] == "wave53" else module.RET_SLOT
+    off = address - 0x400000
+    return [int.from_bytes(bytes(memory[off:off + 4]), "little")] if 0 <= off <= len(memory) - 4 else []
+
+
+def override_entries(name, table):
+    """The domain_overrides.json entries of name that apply to this tree.
+
+    An entry may name the untracked searched-case pool its case comes from ("pool": a directory
+    under oracle/rv32/, e.g. "espnow_cases"). Such a case exists only while <pool>/<name>.json is
+    present (tier 3 data, oracle/README.md); without the file the case is not in the stream at all,
+    so its label is skipped. With the file present the entry is enforced like any other: its index
+    must exist and its case digest must match (fail closed)."""
+    from pathlib import Path
+    here = Path(__file__).resolve().parent
+    return {index: entry for index, entry in table.items()
+            if "pool" not in entry or (here / entry["pool"] / f"{name}.json").is_file()}
+
+
+def _override_twins(name, index, entry, arena, size):
+    """The in-domain twins a domain_overrides.json entry asks for, as {"set": [(offset, length, value)],
+    "args": list or None}:
+    - "twin_zero": [[address, length], ...]: one twin with those words cleared;
+    - "twins": [{"set": [[address, length, value], ...], "args": [...] (optional), "why": "..."}, ...]:
+      one twin per item, with those words set (little-endian) and, if given, the arguments replaced.
+      Each item names why its values are in domain (audit A-1222-full: a twin's values must be ones
+      real writers, callers or callees produce).
+    An entry with "label": false keeps its case in domain and only adds the twins (its "reason" then says
+    why the twins are wanted)."""
+    def word(address, length, value):
+        off = address - arena
+        if not (0 <= off and length > 0 and off + length <= size):
+            raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} twin word "
+                             f"[{address:#x}, {length}] is outside the case memory")
+        if not 0 <= value < 1 << (8 * length):
+            raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} twin value {value:#x} does not fit "
+                             f"{length} bytes")
+        return off, length, value
+    out = []
+    if entry.get("twin_zero"):
+        out.append({"set": [word(a, n, 0) for a, n in entry["twin_zero"]], "args": None})
+    for item in entry.get("twins", ()):
+        if not item.get("why"):
+            raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index}: a twin needs a 'why'")
+        args = item.get("args")
+        out.append({"set": [word(a, n, v) for a, n, v in item.get("set", ())],
+                    "args": [a & 0xFFFFFFFF for a in args] if args is not None else None})
+    return out
+
+
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (_cases_overridden), and for libbtdm_app bodies the BT screen (i)
+    conditions (btdm_stub_screen) attached to every case not already labelled. They are attached after
+    the domain-override check, so they never change a case's digest.
+
+    Twins (the libmesh rule, targets._w5x_stub_domain): a case whose static stub words include one
+    outside a checked callee's set gets in-domain twins after every other case, when every such callee
+    is twinnable. Twin j answers each of them through ret_by_cb with the j-th value of its set (cycling),
+    j < min(BTDM_TWINS_MAX, the largest set), so both a zero and a non-zero result can appear. A twin
+    carries the conditions too: one that realizes is recorded (verify.py twins_realized) and labelled."""
+    stream = _cases_caller_domain(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    conds, twinnable = ([], {}) if (base_only or mesh_base_only) else btdm_stub_screen(name)
+    sites, gconds = ([], []) if (base_only or mesh_base_only) else btdm_screen2(name)
+    prows = {} if (base_only or mesh_base_only) else btdm_ptr_rows(name)
+    if not conds and not sites and not gconds and not prows:
+        yield from stream
+        return
+    import domain_label
+    import hashlib
+    real = {c["cb"]: set(c["real"]) for c in conds}
+    twins = []
+    arg_twins, seen_twins = [], set()
+    global_bases = 0
+
+    def case_conds(args, memory):
+        out = conds + gconds + _btdm_ptr_conditions(name, prows, args)
+        if sites:
+            ac = _btdm_arg_condition(sites, args, arena, len(memory))
+            if ac:
+                out = out + [ac]
+        return out
+
+    ptr_twins, seen_ptr = [], set()
+
+    def ptr_twin(args, memory):
+        """Pointer-field screen (bt-ptrscreen): a case whose own pointed-to bytes are out of set gets one
+        in-domain twin with them set to the smallest in-set value (deduplicated)."""
+        fixes = _btdm_ptr_fixes(_btdm_ptr_conditions(name, prows, args), arena, memory)
+        if not fixes:
+            return
+        raw = bytearray(memory)
+        for off, v in fixes:
+            raw[off] = v
+        key = (tuple(args), hashlib.sha256(bytes(raw)).hexdigest(),
+               repr(sorted((k, v) for k, v in getattr(memory, "__dict__", {}).items() if k != domain_label.COND_KEY)))
+        if key in seen_ptr:
+            return
+        seen_ptr.add(key)
+        twin = CaseMemory(bytes(raw))
+        twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                              if k not in (domain_label.COND_KEY,)})
+        twin.domain_twin = True
+        ptr_twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
+
+    for args, memory in stream:
+        if domain_label.reason_of(memory):
+            yield args, memory
+            continue
+        yield args, domain_label.conditional(memory, domain_label.conditions_of(memory) + case_conds(args, memory))
+        if getattr(memory, "domain_twin", False):
+            continue
+        if prows:
+            ptr_twin(args, memory)
+        # Screen (ii) twin (the libmesh rule, targets._w5x_stub_domain): a case no real call site matches gets
+        # one twin with the closest site's arguments (deduplicated; at most BTDM_ARG_TWINS_MAX per body)
+        if sites and len(arg_twins) < BTDM_ARG_TWINS_MAX and _btdm_arg_condition(sites, args, arena, len(memory)):
+            fixed = _btdm_arg_fix(sites, args, arena, len(memory))
+            key = (tuple(fixed), hashlib.sha256(bytes(memory)).hexdigest(),
+                   repr(sorted((k, v) for k, v in getattr(memory, "__dict__", {}).items()
+                               if k != domain_label.COND_KEY))) if fixed is not None else None
+            if key is not None and key not in seen_twins:
+                seen_twins.add(key)
+                twin = CaseMemory(bytes(memory))
+                twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                      if k not in (domain_label.COND_KEY,)})
+                twin.domain_twin = True
+                arg_twins.append((fixed, domain_label.conditional(twin, case_conds(fixed, twin))))
+        # Screen (iii) twins: a screened field whose case value is out of its writer set (or set by the family
+        # fill outside the case's bytes) gets twins holding the j-th value of the set, j < min(3, set size), for
+        # the first BTDM_GLOBAL_TWIN_BASES cases; a twin carries every condition (one that realizes is labelled)
+        if gconds and global_bases < BTDM_GLOBAL_TWIN_BASES:
+            out = [c for c in gconds if not (c["at"] + c["width"] <= len(memory) and int.from_bytes(
+                bytes(memory[c["at"]:c["at"] + c["width"]]), "little") in c["values"])]
+            if out:
+                global_bases += 1
+                for j in range(min(BTDM_TWINS_MAX, max(len(c["values"]) for c in out))):
+                    raw = bytearray(memory)
+                    overlay = list(getattr(memory, "overlay", ()) or ())
+                    for c in out:
+                        v = c["values"][j % len(c["values"])].to_bytes(c["width"], "little")
+                        if c["at"] + c["width"] <= len(raw):
+                            raw[c["at"]:c["at"] + c["width"]] = v
+                        else:
+                            overlay.append((arena + c["at"], v))
+                    twin = CaseMemory(bytes(raw))
+                    twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                          if k not in (domain_label.COND_KEY,)})
+                    if overlay:
+                        twin.overlay = tuple(overlay)
+                    twin.domain_twin = True
+                    arg_twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
+        if not conds:
+            continue
+        bad = [cb for cb in real if any(v not in real[cb] for v in _btdm_delivered(name, memory, cb))]
+        if not bad or any(cb not in twinnable for cb in bad):
+            continue
+        for j in range(min(BTDM_TWINS_MAX, max(len(twinnable[cb]) for cb in bad))):
+            twin = CaseMemory(bytes(memory))
+            twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                  if k not in (domain_label.COND_KEY,)})
+            script = dict(getattr(memory, "ret_by_cb", None) or {})
+            for cb in bad:
+                script[cb] = twinnable[cb][j % len(twinnable[cb])]
+            twin.ret_by_cb = script
+            twin.domain_twin = True
+            twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
+    yield from twins
+    yield from arg_twins
+    yield from ptr_twins
+
+
+def _cases_caller_domain(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
     oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
     index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
-    never moves to another case. A missing table raises for every caller."""
+    never moves to another case. A missing table raises for every caller. Labels on searched-pool
+    cases name their pool and apply only while it is present (override_entries). Then the per-body
+    caller-domain screen (caller_domain.py, audit A-1222-full) labels cases a real caller cannot
+    pass and appends its in-domain cases (not for base_only streams)."""
+    stream = _cases_overridden(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    if base_only or mesh_base_only:
+        yield from stream
+        return
+    import caller_domain
+    yield from caller_domain.apply(name, arena, stream)
+
+
+def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
+    oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
+    index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
+    never moves to another case. A missing table raises for every caller. Labels on searched-pool
+    cases name their pool and apply only while it is present (override_entries).
+
+    An entry with "match": "digest" (its key is then only a name, e.g. "hand:0") labels the case(s) whose
+    case_digest equals its sha256, wherever they sit in the stream. Use it for cases after an untracked
+    searched pool (libbtdm_app hand fixtures follow btdm_cases/), whose index moves when the pool is absent.
+    It fails closed too: an entry that matches no case raises."""
     import json
     from pathlib import Path
     path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
@@ -939,40 +1482,55 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     if base_only or mesh_base_only:
         yield from stream
         return
-    table = json.loads(path.read_text()).get(name, {})
+    table = override_entries(name, json.loads(path.read_text()).get(name, {}))
     if not table:
         yield from stream
         return
     import domain_label
     seen = set()
     twins = []
+    by_digest = {e["sha256"]: k for k, e in table.items() if e.get("match") == "digest"}
     for index, (args, memory) in enumerate(stream):
-        entry = table.get(str(index))
+        key = str(index)
+        entry = table.get(key)
+        if entry is not None and entry.get("match") == "digest":
+            entry = None   # a digest entry's key is a name, not an index
+        if by_digest:
+            digest = case_digest(args, memory)
+            if digest in by_digest:
+                if entry is not None:
+                    raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} has an index and a digest label")
+                key = by_digest[digest]
+                entry = table[key]
         if entry is not None:
             digest = case_digest(args, memory)
             if digest != entry["sha256"]:
                 raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} changed ({digest[:12]})")
-            if entry.get("twin_zero"):
-                # An in-domain twin: the same case with the out-of-domain word(s) cleared (for example
-                # g_ic+628 NULL, as in the default sdkconfig). Twins run after every other case, so
-                # the indices the table names never move.
+            for twin_spec in _override_twins(name, index, entry, arena, len(memory)):
+                # An in-domain twin: the same case with the out-of-domain word(s) cleared (twin_zero, for
+                # example g_ic+628 NULL, as in the default sdkconfig) or set to in-domain values (twins:
+                # audit A-1222-full; each twin sets words and, optionally, replaces arguments). Twins run
+                # after every other case, so the indices the table names never move.
                 raw = bytearray(memory)
-                for address, length in entry["twin_zero"]:
-                    off = address - arena
-                    if not (0 <= off and length > 0 and off + length <= len(raw)):
-                        raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} twin_zero "
-                                         f"[{address:#x}, {length}] is outside the case memory")
-                    raw[off:off + length] = bytes(length)
+                for off, length, value in twin_spec["set"]:
+                    raw[off:off + length] = value.to_bytes(length, "little")
                 if type(memory) in (bytes, bytearray):
                     twin = bytes(raw)
                 else:
                     twin = type(memory)(bytes(raw))
                     twin.__dict__.update(memory.__dict__)  # overlays, ret_by_cb, ...
-                twins.append((args, twin))
-            memory = domain_label.label(memory, entry["reason"])
-            seen.add(str(index))
+                    twin.__dict__.pop(domain_label.KEY, None)  # a screen's static label stays on the original
+                    if twin_spec["args"] is not None and domain_label.COND_KEY in twin.__dict__:
+                        # the original's argument conditions were made for its arguments; the twin's replaced
+                        # arguments carry their own "why". Memory conditions (stubs, globals) stay.
+                        twin.__dict__[domain_label.COND_KEY] = [
+                            c for c in twin.__dict__[domain_label.COND_KEY] if c.get("kind") != "arg"]
+                twins.append((type(args)(twin_spec["args"]) if twin_spec["args"] is not None else args, twin))
+            if entry.get("label", True):
+                memory = domain_label.label(memory, entry["reason"])
+            seen.add(key)
         yield args, memory
-    missing = sorted(set(table) - seen, key=int)
+    missing = sorted(set(table) - seen, key=lambda k: (not k.isdigit(), int(k) if k.isdigit() else 0, k))
     if missing:
         raise ValueError(f"{DOMAIN_OVERRIDES}: {name} has no case {missing[0]}")
     yield from twins
@@ -1060,17 +1618,21 @@ def _w48_stub_domain(name, arena):
     checks = [(cb, w48.RET_MAP[cb] - arena) for cb in called if cb in w48.STUB_RETURNS]
     twins = []
 
+    def returns(cb):
+        # A (caller, callee) pair whose call arguments exclude some of the callee's codes.
+        return w48.CALL_RETURNS.get((name, cb), w48.STUB_RETURNS[cb])
+
     def label(item):
         args, memory = item
         if not checks or domain_label.reason_of(memory):
             return item
         bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
-        bad = [b for b in bad if b[2] >> 16 not in w48.MODEL_TAGS and b[2] not in w48.STUB_RETURNS[b[0]]]
+        bad = [b for b in bad if b[2] >> 16 not in w48.MODEL_TAGS and b[2] not in returns(b[0])]
         if not bad:
             return item
         mem = bytearray(memory)
         for cb, off, v in bad:
-            real = w48.STUB_RETURNS[cb]
+            real = returns(cb)
             nonzero = [r for r in real if r]
             pick = min(nonzero) if v and nonzero else min(real)
             mem[off:off + 4] = pick.to_bytes(4, "little")
@@ -1094,7 +1656,29 @@ def _phy_stub_domain(name, arena):
     result_ranges: STUB_RANGES generated from the retail markers, HAND_RANGES proven by hand) are
     checked the same way, the twin taking the nearest in-range value; and a body with an argument
     domain (phy_stub_returns.ARG_DOMAIN: every in-domain caller passes a bounded value) has a case
-    whose argument lies outside it labelled, the twin taking the nearest in-domain argument."""
+    whose argument lies outside it labelled, the twin taking the nearest in-domain argument.
+
+    Screen (ii), arguments (phy-argscreen, 2026-12-22; the libmesh screen (ii) model): a case is in
+    domain only if some default-build call site could pass its arguments. phy_caller_args.json
+    (tools/phy_caller_args.py: anchor-aware call-site census over the default-build archives, relational
+    constants, pass-through propagation, conservative entry liveness) gives each screened body its
+    in-domain tuples over the registers it may read. A case matches a tuple when each register the tuple
+    fixes holds that constant, or, for "addr", points into the case memory, the image or the stack; a
+    register the case does not set holds the fixture's fill, which matches no constant (fail closed). A
+    case matching no tuple is labelled, naming the registers; it gets one twin per tuple (the case with
+    the differing registers set, extended to cover them; registers it adds outside the tuple are 0), so
+    every in-domain argument combination a labelled case could take is run. An "addr" register in a twin
+    points into the caller's frame above the callee's initial sp (PHY_TWIN_FRAME), as the stack-slot
+    addresses most callers pass do; the screen admits any address there.
+
+    Pointer fields (phy-ptrscreen, 2026-12-22; evidence/c3-snowball-08/phy-ptrscreen): phy_ptr_fields.json
+    lists, per body and address register, the bytes behind the pointer whose entry value every default-build
+    call site fixes (writer census of phy_param and chip7_phy_init_ctrl with values, and the callers' frame
+    stores before the call). Every case and twin of such a body carries label_realize "ptrfield" conditions
+    (path-sensitive: only a body load of an out-of-set entry byte whose value the body uses labels the case,
+    on the retail run; a byte stored to, or an object handed to a callee, is no longer checked). A case whose
+    own arena bytes there are out of set also gets an in-domain twin with those bytes set to the smallest
+    in-set value."""
     import importlib
     import json
     from pathlib import Path
@@ -1111,11 +1695,40 @@ def _phy_stub_domain(name, arena):
          if cb not in phy.STUB_RETURNS and phy.result_ranges(cb) and cb in module.RET_MAP
          and (name, cb) not in phy.RANGE_UNSCREENED]
     argdom = phy.ARG_DOMAIN.get(name, {})
+    argalts = phy_arg_screen(name)
     twins = []
+
+    def admits(real, v, size):
+        if v is None:   # the fixture's fill in a register the case does not set
+            return False
+        if real == "addr":
+            return arena <= v < arena + size or 0x10000 <= v < 0x30000 or 0x800000 <= v < 0x804000
+        return v == real
+
+    def arg_alts(args, size):
+        """None when a default-build tuple admits ARGS, else (the first tuple's wrong registers, the
+        twin argument lists: one per tuple whose wrong registers are all constants)."""
+        vals = [a & 0xFFFFFFFF for a in args] + [None] * (8 - len(args))
+        first, fixes = None, []
+        for alt in argalts:
+            wrong = [k for k, real in alt if not admits(real, vals[k], size)]
+            if not wrong:
+                return None
+            first = first or wrong
+            n = max(len(args), max(wrong) + 1)
+            fixed = [0 if v is None else v for v in vals[:n]]
+            for k, real in alt:
+                if k in wrong:
+                    # an address: a slot of the caller's frame, above the callee's initial sp (the kind of
+                    # address real callers pass; its contents are the fixture's stack fill)
+                    fixed[k] = PHY_TWIN_FRAME + 0x40 * k if real == "addr" else real
+            if fixed not in fixes:
+                fixes.append(fixed)
+        return first, fixes
 
     def label(item):
         args, memory = item
-        if not (checks or ranged or argdom) or domain_label.reason_of(memory):
+        if not (checks or ranged or argdom or argalts) or domain_label.reason_of(memory):
             return item
         # The words the stub really hands back: its RET_MAP slot, or a phy_hooks RET/RUNS sequence.
         hook = phy_hooks.HOOK_OFFSET   # memory is the arena from its base
@@ -1127,7 +1740,8 @@ def _phy_stub_domain(name, arena):
         bad_r = [b for b in bad_r if not phy.in_ranges(b[2], b[3])]
         bad_a = [(i, args[i], rg) for i, rg in sorted(argdom.items())
                  if i < len(args) and not phy.in_ranges(args[i], rg)]
-        if not (bad or bad_r or bad_a):
+        bad_s = arg_alts(args, len(memory)) if argalts else None
+        if not (bad or bad_r or bad_a or bad_s):
             return item
         mem = bytearray(memory)
         for cb, off, v in bad:
@@ -1136,13 +1750,19 @@ def _phy_stub_domain(name, arena):
             mem[off:off + 4] = (min(nonzero) if v and nonzero else min(real)).to_bytes(4, "little")
         for cb, off, v, rg in bad_r:
             mem[off:off + 4] = phy.twin_value(v, rg).to_bytes(4, "little")
-        twin_args = list(args)
-        for i, v, rg in bad_a:
-            twin_args[i] = phy.nearest(v, rg)
-        twin = CaseMemory(bytes(mem))
-        twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
-        twins.append((type(args)(twin_args) if isinstance(args, tuple) else twin_args, twin))
-        if bad:
+        for twin_args in (bad_s[1] if bad_s else [list(args)]):
+            twin_args = list(twin_args)
+            for i, v, rg in bad_a:
+                twin_args[i] = phy.nearest(v, rg)
+            twin = CaseMemory(bytes(mem))
+            twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
+            twins.append((type(args)(twin_args) if isinstance(args, tuple) else twin_args, twin))
+        if bad_s:
+            vals = [a & 0xFFFFFFFF for a in args]
+            why = ("arguments " + ", ".join(f"a{k} = " + (f"{vals[k]:#x}" if k < len(vals) else "fill")
+                                            for k in bad_s[0])
+                   + " match no default-build call site (phy_caller_args.json)")
+        elif bad:
             cb, _, v = bad[0]
             why = f"{cb} result {v:#x} is not one the callee returns"
         elif bad_r:
@@ -1152,8 +1772,88 @@ def _phy_stub_domain(name, arena):
             i, v, rg = bad_a[0]
             why = f"argument a{i} = {phy.signed32(v)} is outside what in-domain callers pass {list(rg)}"
         return args, domain_label.label(memory, why)
-    label.twins = twins
-    return label
+
+    ptrf = phy_ptr_rows(name)
+
+    def with_fields(args, memory):
+        """Pointer-field screen (phy-ptrscreen): ARGS/MEMORY with label_realize 'ptrfield' conditions
+        attached, and the arena byte fixes [(offset, value)] that make every checked byte in set."""
+        conds, fixes = [], []
+        for k, row in sorted(ptrf.items()):
+            if k >= len(args):
+                continue     # the fixture's fill: screen (ii) labels it
+            p = args[k] & 0xFFFFFFFF
+            conds.append({"kind": "ptrfield", "name": name, "reg": 10 + k, "base": p, "span": row["span"],
+                          "offsets": row["offsets"], "why": "no default-build call site's object holds it at entry "
+                          "(phy_ptr_fields.json)"})
+            for o, vals in sorted(row["offsets"].items(), key=lambda x: int(x[0])):
+                off = p - arena + int(o)
+                if 0 <= off < len(memory) and memory[off] not in vals:
+                    fixes.append((off, min(vals)))
+        kept = [c for c in domain_label.conditions_of(memory) if c.get("kind") != "ptrfield"]
+        return (domain_label.conditional(memory, kept + conds) if conds else memory), fixes
+
+    def fixed(args, memory, fixes):
+        raw = bytearray(memory)
+        for off, v in fixes:
+            raw[off] = v
+        twin = CaseMemory(bytes(raw))
+        twin.__dict__.update(getattr(memory, "__dict__", {}))
+        twin.domain_twin = True
+        return with_fields(args, twin)[0]
+
+    def label_fields(item):
+        """screen (ii)/(i) as above; then the pointer-field conditions on the case and on every twin it
+        added, and, when the case's own pointed-to bytes are out of set, an in-domain twin with them set."""
+        n = len(twins)
+        args, memory = label(item)
+        for t in range(n, len(twins)):
+            targs, tmem = twins[t]
+            mem, tfix = with_fields(targs, tmem)
+            twins[t] = (targs, fixed(targs, tmem, tfix) if tfix else mem)
+        if domain_label.reason_of(memory):
+            return args, memory
+        memory, fixes = with_fields(args, memory)
+        if fixes:
+            twins.append((args, fixed(args, memory, fixes)))
+        return args, memory
+
+    label_fields.twins = label.twins = twins
+    return label_fields if ptrf else label
+
+
+_PHY_PTR_ROWS = None
+
+
+def phy_ptr_rows(name):
+    """{argument index: row} of NAME's libphy pointer-field screen (phy_ptr_fields.json; phy-ptrscreen,
+    2026-12-22): the byte offsets from the pointer whose entry value every default-build call site fixes."""
+    global _PHY_PTR_ROWS
+    if _PHY_PTR_ROWS is None:
+        import json
+        from pathlib import Path
+        _PHY_PTR_ROWS = json.loads((Path(__file__).resolve().parent / "phy_ptr_fields.json").read_text())["bodies"]
+    return {int(reg[1:]): row for reg, row in _PHY_PTR_ROWS.get(name, {}).items()}
+
+
+_PHY_ARGS = None
+# Twin addresses for "addr" registers: caller-frame slots above the initial sp (tools/leaf-campaign
+# verify.py INITIAL_SP = STACK + 0x3000; incoming stack arguments use its first words)
+PHY_TWIN_FRAME = 0x803100
+
+
+def phy_arg_screen(name):
+    """libphy screen (ii): the body's in-domain argument tuples ([(register, int | "addr")] each) from
+    phy_caller_args.json, or [] when the body is unconstrained or not screened."""
+    global _PHY_ARGS
+    if _PHY_ARGS is None:
+        import json
+        from pathlib import Path
+        _PHY_ARGS = json.loads((Path(__file__).resolve().parent / "phy_caller_args.json").read_text())["bodies"]
+    row = _PHY_ARGS.get(name)
+    if not row or row["unconstrained"] or not row.get("screen"):
+        return []
+    return [tuple((int(k), v) for k, v in alt) for alt in row["screen"]]
 
 
 def _w5x_stub_domain(name, arena, family):
@@ -1197,6 +1897,16 @@ def _w5x_stub_domain(name, arena, family):
     callers = json.loads((here / "w5x_stub_callers.json").read_text()).get(name, {})
     exact = json.loads((here / "w5x_stub_returns.json").read_text())["exact"]
     checked = {cb: set(exact[cb]) for cb, used in callers.items() if used and cb in exact and cb in module.RET_MAP}
+    # Audit A-1222-full (w5x_result_sets.json): closed result sets for callees whose generated set is open, and
+    # OS-adapter slot results for the bodies its census lists. They are screened like screen (i)'s exact sets: a
+    # path-sensitive stub condition, and a twin with the smallest result.
+    rsets = json.loads((here / "w5x_result_sets.json").read_text())
+    for cb, row in rsets["callees"].items():
+        if callers.get(cb) and cb in module.RET_MAP and cb not in checked:
+            checked[cb] = set(row["values"])
+    for cb in rsets["osi_bodies"].get(name, ()):
+        if cb in module.RET_MAP:
+            checked[cb] = set(rsets["osi_slots"][cb]["values"])
     # Twin rules (coordinator 2026-12-19): a twin that sets only a callee's return is a real callee
     # outcome only when the callee has no side effect coupled to it (no store through an argument
     # pointer or into a global, transitively) and the body does not call it in a loop (an iterator's
@@ -1244,6 +1954,10 @@ def _w5x_stub_domain(name, arena, family):
     # a case that never reads the adapter keeps its credit anyway.
     overrides = json.loads((here / "w5x_global_overrides.json").read_text())
     gwhy, gtwin = {}, set()
+    # (d) a1222-fix ruling 2026-12-22: a field whose writers run only inside esp_wifi_init holds a narrower set once
+    # the adapter is installed ("installed_values", used when the case's g_osi_funcs_p is non-NULL: g_log_level is 3
+    # after init in a default build, 0 or 3 before); "twin" is the value a twin takes
+    gjoint, gpick = {}, {}
     have = {(g[0], g[1]) for g in gfields}
     for gid, off, width in gw["loads"].get(name, ()):
         gname = (gw["objects"].get(gid) or {}).get("name", gid)
@@ -1254,7 +1968,26 @@ def _w5x_stub_domain(name, arena, family):
             gwhy[(gname, off)] = rule["why"]
             gtwin.add((gname, off))
             have.add((gname, off))
-    if callsites is not None and "public" not in callsites.get("unconstrained", ()):
+            if "installed_values" in rule:
+                gjoint[(gname, off)] = (set(rule["installed_values"]), rule.get("installed_why", rule["why"]))
+            if "twin" in rule:
+                gpick[(gname, off)] = rule["twin"]
+
+    # review 74: a few internal bodies are reached before init through an ungated public wrapper (the checked
+    # frontier, w5x_global_overrides.json "pre_init_bodies"); for them a NULL adapter and level 0 stay in domain
+    pre_init = name in overrides.get("pre_init_bodies", {})
+    post_init = callsites is not None and "public" not in callsites.get("unconstrained", ()) and not pre_init
+
+    def admitted(gname, off, values, memory):
+        """VALUES, or the field's installed-adapter set when the body runs only after esp_wifi_init (not public:
+        review 70, {3} for g_log_level whatever the case's adapter word holds, since a NULL adapter there is
+        itself out of domain and labels only when read) or the case's g_osi_funcs_p is non-NULL."""
+        joint = gjoint.get((gname, off))
+        if joint is not None and (post_init or (0x844 <= len(memory)
+                                                and int.from_bytes(bytes(memory[0x840:0x844]), "little"))):
+            return joint[0]
+        return values
+    if callsites is not None and "public" not in callsites.get("unconstrained", ()) and not pre_init:
         osi_tbl = arena + (0x2500 if family == "wave50" else 0x2600)
         gfields.append(("g_osi_funcs_p", 0, 4, 0x840, {osi_tbl}))
         gwhy[("g_osi_funcs_p", 0)] = overrides["osi_why"]
@@ -1267,16 +2000,21 @@ def _w5x_stub_domain(name, arena, family):
                 continue
             if at + width <= len(memory):
                 v = int.from_bytes(bytes(memory[at:at + width]), "little")
-                if v not in values:
-                    return f"global {gname}+{off} = {v:#x}: " + gwhy.get((gname, off), "no in-domain writer stores it")
+                if v not in admitted(gname, off, values, memory):
+                    why = gwhy.get((gname, off), "no in-domain writer stores it")
+                    if (gname, off) in gjoint and v in values:
+                        why = gjoint[(gname, off)][1]
+                    return f"global {gname}+{off} = {v:#x}: " + why
         return None
 
     def global_fix(mem):
         for gname, off, width, at, values in gfields:
             if (gname, off) in gtwin and at + width <= len(mem):
                 v = int.from_bytes(bytes(mem[at:at + width]), "little")
-                if v not in values:
-                    pick = max(values) if v > max(values) else min(values)
+                adm = admitted(gname, off, values, mem)
+                if v not in adm:
+                    pick = gpick[(gname, off)] if gpick.get((gname, off)) in adm else (
+                        max(adm) if v > max(adm) else min(adm))
                     mem[at:at + width] = pick.to_bytes(width, "little")
 
     def msg_conds(args, size):
@@ -1287,10 +2025,20 @@ def _w5x_stub_domain(name, arena, family):
                     out.append({"kind": "arg", "wrong": [[10 + f["arg"]]], "values": {str(10 + f["arg"]): 0},
                                 "why": f["why"]})
                 continue
+            if "mask" in f:
+                # A-1222-full: an argument every real call site passes with one of MASK's bits set
+                if f["arg"] < len(args) and not args[f["arg"]] & f["mask"]:
+                    out.append({"kind": "arg", "wrong": [[10 + f["arg"]]],
+                                "values": {str(10 + f["arg"]): args[f["arg"]] & 0xffffffff}, "why": f["why"]})
+                continue
             ptr = (args[f["arg"]] & 0xffffffff) - arena if f["arg"] < len(args) else -1
             if 0 <= ptr and ptr + f["off"] + f["width"] <= size:
-                out.append({"kind": "global", "name": f"a{f['arg']}", "off": f["off"], "at": ptr + f["off"],
-                            "width": f["width"], "values": sorted(f["values"]), "why": f["why"]})
+                cond = {"kind": "global", "name": f"a{f['arg']}", "off": f["off"], "at": ptr + f["off"],
+                        "width": f["width"], "values": sorted(f.get("values", ())), "why": f["why"]}
+                if f.get("nonzero"):
+                    # A-1222-full: a field every real producer leaves nonzero (label_realize.global_realized)
+                    cond["exclude"] = [0]
+                out.append(cond)
         return out
 
     def msg_bad(args, memory):
@@ -1298,7 +2046,7 @@ def _w5x_stub_domain(name, arena, family):
             if c["kind"] == "arg":
                 return c
             v = int.from_bytes(bytes(memory[c["at"]:c["at"] + c["width"]]), "little")
-            if v not in c["values"]:
+            if (v in c["exclude"]) if "exclude" in c else (v not in c["values"]):
                 return c
         return None
 
@@ -1340,8 +2088,10 @@ def _w5x_stub_domain(name, arena, family):
         when no real call site matches the arguments, the registers in which the case differs from each
         site (R5: log-only uses do not count)."""
         conds = [{"kind": "stub", "cb": cb, "real": sorted(real)} for cb, real in sorted(checked.items())]
-        conds += [dict({"kind": "global", "name": g, "off": off, "at": at, "width": w, "values": sorted(values)},
-                       **({"why": gwhy[(g, off)]} if (g, off) in gwhy else {}))
+        conds += [dict({"kind": "global", "name": g, "off": off, "at": at, "width": w,
+                        "values": sorted(admitted(g, off, values, memory))},
+                       **({"why": gjoint[(g, off)][1] if (g, off) in gjoint and admitted(g, off, values, memory)
+                           is gjoint[(g, off)][0] else gwhy[(g, off)]} if (g, off) in gwhy else {}))
                   for g, off, w, at, values in gfields]
         conds += msg_conds(args, len(memory))
         if sites:
@@ -1519,7 +2269,11 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         # (sparse diffs against a base case; see mesh_cases.py), replayed in their search order.
         base = list(cases(name, arena, nvs, ic, case, base_only=True))
         if family == "wave49":
-            stub = _w49_stub_domain(name, arena)
+            stub0 = _w49_stub_domain(name, arena)
+            argscreen = _w49_arg_domain(name, arena)
+
+            def stub(item):
+                return argscreen(stub0(item))
             # Base cases kept out of grading (they stay in `base`: searched cases diff against
             # base indexes).
             held = _W49_HELD.get(name, ())
@@ -1533,7 +2287,8 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             yield from map(stub, w49_received_header_cases(name, base, arena))
             yield from map(stub, w49_recv_header_cases(name, base, arena))
             yield from map(stub, sc_chain_cases(name, base, arena))
-            yield from stub.twins   # in-domain twins of the out-of-table cases above
+            yield from map(argscreen, stub0.twins)   # in-domain twins of the out-of-table cases above
+            yield from argscreen.twins   # audit A-1222-full: twins with real arguments / argument fields
         else:
             # libmesh domain screen (i): stub results (_w5x_stub_domain); labelled cases run, their
             # outcomes roll back, and each gets an in-domain twin after all other cases.

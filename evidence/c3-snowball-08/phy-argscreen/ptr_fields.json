@@ -1,0 +1,756 @@
+{
+ "bt_chan_pwr_interp": {
+  "a0": {
+   "body_uses": [
+    "loads"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x179"
+   ]
+  }
+ },
+ "bt_txpwr_freq": {
+  "a0": {
+   "body_uses": [
+    "loads",
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x179"
+   ]
+  }
+ },
+ "correct_rfpll_offset": {
+  "a2": {
+   "body_uses": [
+    "loads",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0xe2"
+   ]
+  }
+ },
+ "freq_get_i2c_data": {
+  "a0": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a1": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a2": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a3": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a4": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a5": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a6": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "freq_i2c_write_set": {
+  "a0": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a1": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a2": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a3": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a4": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a5": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a6": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "gen_rx_gain_table": {
+  "a0": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a2": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a3": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a4": {
+   "body_uses": [
+    "loads"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "get_fm_sar_dout": {
+  "a0": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a1": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "get_iq_value": {
+  "a0": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "get_sar_sig_ref": {
+  "a1": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a2": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "get_tone_sar_dout": {
+  "a1": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "pbus_rx_dco_cal": {
+  "a1": {
+   "body_uses": [
+    "loads",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "pbus_rx_dco_cal_1step_new": {
+  "a3": {
+   "body_uses": [
+    "loads",
+    "passes",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a4": {
+   "body_uses": [
+    "loads",
+    "passes",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "phy_rfcal_data_check_value": {
+  "a1": {
+   "body_uses": [
+    "loads",
+    "passes",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "rfcal_pwrctrl": {
+  "a1": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a4": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x172"
+   ]
+  }
+ },
+ "rfcal_rxiq": {
+  "a3": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "rfcal_txcap": {
+  "a3": {
+   "body_uses": [
+    "loads",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x158"
+   ]
+  }
+ },
+ "rfcal_txiq": {
+  "a1": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x124",
+    "phy_param+0x182",
+    "stack"
+   ]
+  },
+  "a2": {
+   "body_uses": [
+    "passes",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x14c",
+    "phy_param+0x162",
+    "phy_param+0x180"
+   ]
+  }
+ },
+ "rom1_get_chan_target_power": {
+  "a2": {
+   "body_uses": [
+    "loads",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a3": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0xf4",
+    "stack"
+   ]
+  },
+  "a5": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "chip7_phy_init_ctrl"
+   ]
+  },
+  "a6": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x105"
+   ]
+  }
+ },
+ "rom2_get_tx_gain_value1": {
+  "a1": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a2": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a3": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "rom_bt_tx_dig_gain": {
+  "a0": {
+   "body_uses": [
+    "loads"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    ".LANCHOR1",
+    "phy_param+0x1aa"
+   ]
+  }
+ },
+ "rom_phy_param_addr": {
+  "a0": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    ".LANCHOR1"
+   ]
+  }
+ },
+ "rom_set_tx_gain_mem": {
+  "a2": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x19a",
+    "phy_param+0x1e4"
+   ]
+  },
+  "a3": {
+   "body_uses": [
+    "loads",
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x17e",
+    "phy_param+0x1c8"
+   ]
+  },
+  "a4": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x124",
+    "phy_param+0x182"
+   ]
+  },
+  "a5": {
+   "body_uses": [
+    "loads"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x14c",
+    "phy_param+0x180"
+   ]
+  }
+ },
+ "rx_chan_dc_sort": {
+  "a0": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x21c"
+   ]
+  },
+  "a1": {
+   "body_uses": [
+    "loads",
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "rxdc_est_min_new": {
+  "a2": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "rxiq_cover_mg_mp": {
+  "a1": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a2": {
+   "body_uses": [
+    "passes",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "rxiq_get_mis": {
+  "a1": {
+   "body_uses": [
+    "stores"
+   ],
+   "field_screen": "free (out-parameter only)",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "set_rx_gain_cal_dc": {
+  "a3": {
+   "body_uses": [
+    "loads",
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a4": {
+   "body_uses": [
+    "loads",
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x2c4"
+   ]
+  },
+  "a5": {
+   "body_uses": [
+    "loads"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x308"
+   ]
+  },
+  "a6": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x21c"
+   ]
+  }
+ },
+ "set_rx_gain_cal_iq": {
+  "a2": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x150"
+   ]
+  }
+ },
+ "set_rx_gain_param": {
+  "a1": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x120"
+   ]
+  },
+  "a2": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "tx_pwctrl_init_cal": {
+  "a1": {
+   "body_uses": [
+    "loads",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x16f",
+    "phy_param+0x179"
+   ]
+  },
+  "a2": {
+   "body_uses": [
+    "passes",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x175",
+    "phy_param+0x17c"
+   ]
+  },
+  "a3": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x172",
+    "phy_param+0x176"
+   ]
+  }
+ },
+ "txdc_cal_init": {
+  "a0": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    ".LANCHOR1",
+    "phy_param+0x124"
+   ]
+  }
+ },
+ "txiq_cover": {
+  "a2": {
+   "body_uses": [
+    "loads",
+    "passes",
+    "stores"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "txiq_get_mis_pwr": {
+  "a3": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a4": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "wr_rf_freq_mem": {
+  "a1": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ },
+ "wr_rx_gain_mem": {
+  "a2": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  },
+  "a3": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x2c4",
+    "phy_param+0x2e8"
+   ]
+  },
+  "a4": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x308"
+   ]
+  },
+  "a5": {
+   "body_uses": [],
+   "field_screen": "needs field screen",
+   "passed": [
+    "phy_param+0x21c"
+   ]
+  },
+  "a7": {
+   "body_uses": [
+    "passes"
+   ],
+   "field_screen": "needs field screen",
+   "passed": [
+    "stack"
+   ]
+  }
+ }
+}

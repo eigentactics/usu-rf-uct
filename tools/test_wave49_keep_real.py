@@ -4,7 +4,9 @@
 
 sc_get_ssid_passwd links the retail sc_decode_data and sc_decode_data.part.0 unstubbed, in both
 images; sc_recv_completed links sc_decode_data.part.0 and, from sc_ieee80211.o
-(KEEP_REAL_MEMBERS), sc_cmp_bssid_crc (C3 snowball 07, coordinator approvals 2026-12-19). This
+(KEEP_REAL_MEMBERS), sc_cmp_bssid_crc (C3 snowball 07, coordinator approvals 2026-12-19);
+sc_recv_callback_broadcast links sc_data_frame, sc_get_data_index, sc_group_frame, sc_start_frame and
+sc_get_group_index from sc_esptouch_v2.o (KEEP_REAL_MEMBERS only; audit A-1222-full). This
 checks that
 - KEEP_REAL names only those targets, only wave49 callbacks, each with its section (own member or
   KEEP_REAL_MEMBERS), and sc_cases.py's in-domain search screen (SCREENED) is opt-in for
@@ -30,7 +32,7 @@ TABLE = r"""
 import sys
 sys.path.insert(0, sys.argv[1])
 import wave49_callbacks as w
-assert set(w.KEEP_REAL) == {"sc_get_ssid_passwd", "sc_recv_completed"}, w.KEEP_REAL
+assert set(w.KEEP_REAL) == {"sc_get_ssid_passwd", "sc_recv_completed", "sc_recv_callback_broadcast"}, w.KEEP_REAL
 assert set(w.KEEP_REAL_SECTIONS) == set(w.KEEP_REAL)
 assert set(w.KEEP_REAL_MEMBERS) <= set(w.KEEP_REAL)
 for target, names in w.KEEP_REAL.items():
@@ -103,7 +105,8 @@ for target in sorted(w.KEEP_REAL):
     for sym in sorted(w.KEEP_REAL[target]):
         r, ra = body(d / "retail.elf", sym)
         c, ca = body(d / "candidate.elf", sym)
-        assert r == c and len(r) > 8, (target, sym, len(r), len(c))
+        # a stub is 4 bytes (nop; ret); sc_get_data_index's retail body is 8
+        assert r == c and len(r) > 4, (target, sym, len(r), len(c))
         assert not (w.CALLBACK_BASE <= ra < w.CALLBACK_BASE + w.STUB_STRIDE * len(w.CALLBACKS)), (target, sym)
 print("ok", len(sample))
 """

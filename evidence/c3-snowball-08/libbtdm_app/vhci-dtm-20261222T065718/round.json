@@ -1,0 +1,23 @@
+{
+ "schema": "c3-ble-vhci-round/1",
+ "round": "dtm (ROUNDS.md)",
+ "images": {
+  "removed": "ca5094d178ba671fd82e9089d47d72723d4a0106ce0ee4337aef70b83533bc44",
+  "removed-cov1of4": "622e566138158e59731fccfaf00a2d6b138e49c64304af26a83bfeed0046497a",
+  "removed-cov2of4": "b529ce81012454064562b5485736c8ffdcfa71a612f65885b7a27a8d85fcaf4e",
+  "removed-cov3of4": "641c248f1eae15c8abaa930d718b780a4e57494f777e6469168b26a13b90e281",
+  "removed-cov4of4": "58ce5264c28c73536cd7dd66fdaa48867237719a41667738292b9c260923608a",
+  "removed-romov": "a3089116fca69ae2b794fd55fa8a1220126517bda555651beb608400ddf528b6",
+  "removed-romov-cov1of4": "2078fb443a1e5f751605266df9bc60ef751a94bf038babaab5b345d787c33974",
+  "removed-romov-cov2of4": "bc57f037af9c9f0aa5a8182af31a687e333486d7a644045ee558b6d400830dd1",
+  "removed-romov-cov3of4": "0d79c3aae2d24ab22e70e4dbdcd541b4891582c911a945f3cadeadd3d1ffb33a",
+  "removed-romov-cov4of4": "551b3d50d02dc90b7af85db09835e08156915ab7adabfd987675dcddaa00968c",
+  "retail": "c766441584a4b20669dac7cd36fffffefe9d2f0e833cdc7c4937dbd73b144750"
+ },
+ "conditions": "one C3 board (the measured board), no peer: DTM transmitter and receiver tests on BLE RF channels 39 (2480 MHz) and 12 (2426 MHz) only, 14 TX tests of 150 ms at -24 dBm (every BLE power type set and read back; the image refuses anything above 0 dBm); VHCI commands only; the board's factory image read back before each session and written back and read back afterwards (factory-ok)",
+ "parity": "BLE HCI/PASS/VALUE lines identical in retail, removed and removed-romov",
+ "outcome": {
+  "every image": "passed",
+  "images": 11
+ }
+}

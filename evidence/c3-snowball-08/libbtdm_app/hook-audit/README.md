@@ -68,7 +68,7 @@ Each (a) writer was judged as VALUE-AUDIT.md judges them: consistent, labelled o
 | `r_lld_adv_ext_pkt_prepare` | consistent (45 calls) | ROM stores rem − min(rem, 254 − hdr) when rem ≠ 0, with hdr ≤ 63. Each call enters with rem 0 (30 calls; retail leaves it) or 4 (15; retail stores 0). The stub's return value (16) is a stub result, the counted-arm question of part 3. |
 | `r_nvds_walk_tag` | not judged | `f_nvds_put` is `runs_from: stub` (bound to 0 by default), so it has no in-domain caller (bt-strength class no-in-domain-caller). |
 | **`r_llm_activity_free_get`** | **hooks rebuilt; 27 cases labelled** | ROM sets \*id = 0, then walks the activities (68-byte entries at `p_llm_env`+8, state byte +64) up to `cfg[13]` = `ble_max_act` (1..10, validated by `esp_bt_controller_init`). It returns 0 with \*id = the first index whose state is 0, else 7 with \*id = `ble_max_act`. The hooks write a fixed index (2 or 3) whatever the table holds; the scripted failures return 7 while a free activity exists, or 9, which ROM never returns; and the generic and searched cases answer without the table or configuration ROM reads. `tools/bt_hook_value_check.py` replays the model on each call: 14 of 101 calls are consistent and 87 are not, one per case. |
-| **`r_lld_per_adv_dynamic_pti_get`** | **2 cases labelled** | ROM writes out[0..8] from the coexistence PTI configuration (`bt_rf_coex_cfg_p`->[56]). The world output also writes out[10], and its PTI values would need a census of the `r_bt_rf_coex_cfg_set` callers. |
+| **`r_lld_per_adv_dynamic_pti_get`** | **2 cases labelled** | ROM writes out[0..8] from the coexistence PTI configuration (`bt_rf_coex_cfg_p`->[56]). The world output also writes out[10], and its PTI values would need a census of the `r_bt_rf_coex_cfg_set` callers. The two labels are on `r_lld_per_adv_dynamic_pti_process`'s hand-fixture cases, which follow the untracked searched pool, so since 2026-12-22 (bt-screen2) they are matched by case digest (`"match": "digest"`), not by index: the same two cases are labelled with the pool (cases 16, 17 of 19) and without it (12, 13 of 15). |
 
 The first pass (`1efb42c9`) labelled 89 cases: 87 on `r_llm_activity_free_get` (14 of 101 calls
 consistent) and the 2 above. bt-audit-2 then rebuilt the hooks (below), and the final check
@@ -133,6 +133,10 @@ dated `notes` lines. Strength for the whole archive is pending the BT domain scr
 README "What the table does not show").
 
 ## 3. Counted arms reached only by searched or hand-written cases (`counted-arms.json`)
+
+**Update (bt-audit-2).** BT domain screen (i), stub results, is now applied to every case; see
+`SCREEN-1.md`. The census below predates it. **Update (bt-screen2).** Screens (ii), caller arguments,
+and (iii), global writers, are applied too: `../screen-2/SCREEN-2.md`.
 
 The 2026-12-18 audit standard requires every counted arm to be reached by an in-domain case. Here
 each case is tagged by where it comes from (`tools/case_sources.py`):

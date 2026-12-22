@@ -1,4 +1,31 @@
 {
+"dead_writers": {
+"archives": 17,
+"defined_in": {
+"esp_smartconfig_internal_set_encrypt": [
+"libsmartconfig.a:sc_sniffer.o(.text.esp_smartconfig_internal_set_encrypt)"
+]
+},
+"excluded": {
+"g_encrypt_enable": [
+"esp_smartconfig_internal_set_encrypt"
+],
+"g_pwd_max_len": [
+"esp_smartconfig_internal_set_encrypt"
+],
+"g_sync_len_min": [
+"esp_smartconfig_internal_set_encrypt"
+],
+"g_sync_min": [
+"esp_smartconfig_internal_set_encrypt"
+]
+},
+"members": 461,
+"names": [
+"esp_smartconfig_internal_set_encrypt"
+],
+"rule": "no relocation outside the function's own section reaches it in the 17 pinned C3 radio archives; no file of the ESP-IDF tree names it (.git and prebuilt ar/ELF binaries excepted; ROM scripts included)"
+},
 "loads": {
 "KISS_Deal_with": [
 [
@@ -1585,22 +1612,17 @@
 "escapes": [],
 "fields": {
 "0:1": {
-"unconstrained": "non_constant",
-"writers": [
-"esp_smartconfig_internal_set_encrypt"
-]
+"values": [
+0
+],
+"writers": []
 }
 },
 "member": "libsmartconfig.a:sc_sniffer.o",
 "name": "g_encrypt_enable",
 "section": ".bss.g_encrypt_enable",
 "size": 1,
-"writers": [
-[
-"libsmartconfig.a",
-"esp_smartconfig_internal_set_encrypt"
-]
-]
+"writers": []
 },
 "g_pwd_max_len": {
 "escapes": [],
@@ -1608,24 +1630,16 @@
 "0:2": {
 "initial": 64,
 "values": [
-64,
-99
+64
 ],
-"writers": [
-"esp_smartconfig_internal_set_encrypt"
-]
+"writers": []
 }
 },
 "member": "libsmartconfig.a:sc_sniffer.o",
 "name": "g_pwd_max_len",
 "section": ".data.g_pwd_max_len",
 "size": 2,
-"writers": [
-[
-"libsmartconfig.a",
-"esp_smartconfig_internal_set_encrypt"
-]
-]
+"writers": []
 },
 "g_sync_len_min": {
 "escapes": [],
@@ -1633,24 +1647,16 @@
 "0:2": {
 "initial": 574,
 "values": [
-474,
 574
 ],
-"writers": [
-"esp_smartconfig_internal_set_encrypt"
-]
+"writers": []
 }
 },
 "member": "libsmartconfig.a:sc_sniffer.o",
 "name": "g_sync_len_min",
 "section": ".data.g_sync_len_min",
 "size": 2,
-"writers": [
-[
-"libsmartconfig.a",
-"esp_smartconfig_internal_set_encrypt"
-]
-]
+"writers": []
 },
 "g_sync_min": {
 "escapes": [],
@@ -1658,24 +1664,16 @@
 "0:2": {
 "initial": 512,
 "values": [
-412,
 512
 ],
-"writers": [
-"esp_smartconfig_internal_set_encrypt"
-]
+"writers": []
 }
 },
 "member": "libsmartconfig.a:sc_sniffer.o",
 "name": "g_sync_min",
 "section": ".data.g_sync_min",
 "size": 2,
-"writers": [
-[
-"libsmartconfig.a",
-"esp_smartconfig_internal_set_encrypt"
-]
-]
+"writers": []
 },
 "g_touch_timeout": {
 "escapes": [],

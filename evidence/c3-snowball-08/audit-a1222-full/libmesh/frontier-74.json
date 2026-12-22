@@ -1,0 +1,311 @@
+{
+ "about": "Review 74 frontier: every edge from an app-callable libmesh function (85, all in public headers) into the backward closure of the class-L bodies, over the relocation graph of all 17 pinned archives (CALL and every non-branch relocation), with the gate that dominates the call (review 74 A2). Bodies reached through an ungated edge are w5x_global_overrides.json pre_init_bodies.",
+ "edges": [
+  {
+   "public": "esp_mesh_delete_group_id",
+   "internal": "esp_mesh_delete_group_addr",
+   "kind": "CALL",
+   "gate": "none (pre_init_bodies: excluded from class L)"
+  },
+  {
+   "public": "esp_mesh_get_subnet_nodes_list",
+   "internal": "mesh_get_subnet_nodes_list",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_get_subnet_nodes_list",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_get_subnet_nodes_num",
+   "internal": "mesh_get_subnet_nodes_num",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_get_subnet_nodes_num",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_get_tx_pending",
+   "internal": "mesh_get_tx_pending",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_init",
+   "internal": "esp_mesh_nvs_init",
+   "kind": "CALL",
+   "gate": "esp_mesh_init faults before init at +0x56 ([P-abort-PMP])"
+  },
+  {
+   "public": "esp_mesh_print_txQ_waiting",
+   "internal": "mesh_print_txQ_waiting",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_ps_get_duties",
+   "internal": "mesh_ps_get_duties",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_ps_get_duties",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_recv",
+   "internal": "mesh_recv",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_recv_toDS",
+   "internal": "esp_mesh_flush_tcpip_queue",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_recv_toDS",
+   "internal": "mesh_recv",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_send",
+   "internal": "esp_mesh_delivery_toSelf",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_send",
+   "internal": "esp_mesh_forward_packet",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_send",
+   "internal": "esp_mesh_free_context",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_send",
+   "internal": "mesh_add_option",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_send",
+   "internal": "mesh_parse_option",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_send",
+   "internal": "mesh_send_process_flag",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_send",
+   "internal": "mesh_send_process_topo",
+   "kind": "CALL",
+   "gate": "g_is_mesh_started (mesh.o .LANCHOR0)"
+  },
+  {
+   "public": "esp_mesh_set_config",
+   "internal": "esp_mesh_channel_enable_jp",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_config",
+   "internal": "esp_mesh_set_non_mesh_connections",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_config",
+   "internal": "mesh_encrypt_ie_plain_key",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_group_id",
+   "internal": "esp_mesh_insert_group_addr",
+   "kind": "CALL",
+   "gate": "none (pre_init_bodies: excluded from class L)"
+  },
+  {
+   "public": "esp_mesh_set_id",
+   "internal": "mesh_set_id",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_id",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_ie_crypto_funcs",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_ie_crypto_key",
+   "internal": "mesh_set_ie_crypto_key",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_ie_crypto_key",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_parent",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_parent",
+   "internal": "mesh_set_parent",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_router",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "none (pre_init_bodies: excluded from class L)"
+  },
+  {
+   "public": "esp_mesh_set_router",
+   "internal": "mesh_set_router",
+   "kind": "CALL",
+   "gate": "none (pre_init_bodies: excluded from class L)"
+  },
+  {
+   "public": "esp_mesh_set_self_organized",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "none (pre_init_bodies: excluded from class L)"
+  },
+  {
+   "public": "esp_mesh_set_self_organized",
+   "internal": "mesh_set_self_organized",
+   "kind": "CALL",
+   "gate": "none (pre_init_bodies: excluded from class L)"
+  },
+  {
+   "public": "esp_mesh_set_type",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_set_type",
+   "internal": "mesh_set_type",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_start",
+   "internal": "esp_mesh_create_mbox",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_start",
+   "internal": "esp_mesh_ie_init",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_start",
+   "internal": "esp_mesh_nwk_task_init",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_start",
+   "internal": "esp_mesh_rx_task_init",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_start",
+   "internal": "esp_mesh_send_block_init",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_start",
+   "internal": "esp_mesh_tx_task_init",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_stop",
+   "internal": "esp_mesh_free_mbox",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_stop",
+   "internal": "esp_mesh_nwk_task_deinit",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_stop",
+   "internal": "esp_mesh_push_to_xmit_state_queue",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_stop",
+   "internal": "esp_mesh_send_block_deinit",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_stop",
+   "internal": "esp_mesh_tx_task_deinit",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_stop",
+   "internal": "mesh_stop_recv",
+   "kind": "CALL",
+   "gate": "g_is_mesh_inited (mesh.o .LANCHOR8)"
+  },
+  {
+   "public": "esp_mesh_switch_channel",
+   "internal": "mesh_set_io_process",
+   "kind": "CALL",
+   "gate": "g_mesh_is_root"
+  },
+  {
+   "public": "esp_mesh_waive_root",
+   "internal": "mesh_waive_root",
+   "kind": "CALL",
+   "gate": "g_mesh_is_root"
+  }
+ ]
+}

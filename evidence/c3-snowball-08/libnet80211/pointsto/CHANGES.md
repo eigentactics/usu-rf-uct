@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 58 checks and 20 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 118 checks and 38 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -109,6 +109,77 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     already does.
   - `--stack-subword-scalar` (with `--stack-summaries`): a callee's byte or halfword loads are not frame reads,
     as the main loop treats sub-word loads as X.
+- Step 6 (ruling 2026-12-22: sub-word scalars only with a byte-assembly guard):
+  - `--subword-store-scalar`: an `sb`/`sh` writes X, except in functions where a right shift has a possible
+    pointer as its source (`SHIFTPTR`). The function reruns at once when its guard fires.
+    - A `srli/srai r,k` whose source r was set by `slli r,_,k` in the same straight-line run (`zext_pair`) is
+      an extension of r's low bits and does not trip the guard.
+    - New output: `## SUBWORD` and `SUBWGUARD fn+0xaddr`.
+  - `--stack-subword-scalar` guard: a dropped sub-word load through a parameter tags its result `('B', i)`. A
+    tag that is combined (an ALU op other than andi/zext), stored, passed to a call or returned
+    (call: a0-a7; return: a0/a1) restores the dropped reads.
+- Step 7:
+  - Shared soundness fix, the byte-copy guard (ruling 2026-12-22). A sub-word load adds `('BL', fid, site)`.
+    `LOADC` holds the pointer atoms the loaded byte's words may hold (the whole object at an unknown offset).
+    An `sb`/`sh` of a tagged value is a block copy of that content: smear, frame join, or
+    `bytecopy-to-untracked` / `bytecopy-to-stack`. Tags pass through moves, `andi`/`zext`, and `--index` edge
+    narrowing (`nobl` strips them inside `idx_op`/`cbr_refine`).
+  - `--scalar-objects FILE` (scalar-objects/1): census-backed pointer-free ranges of globals.
+    - Loads inside a range read X.
+    - Block copies whose extent lies inside a range copy X. The extent is the constant length; or, under
+      `--index`, the length's range; or the rest of the section when the length is unknown.
+    - Byte loads inside a range carry no content.
+    - An exact-offset write by an unlisted function, through a base that can only be the object, voids the claim.
+      Unknown-offset or aliased writes are counted.
+    - New output line: `SCALAROBJ`.
+    - `writers_sha256` lists writers by hash.
+- Step 8:
+  - `--scalar-objects`: `setGM` into a claimed range stores X, so nothing escapes through an escaped claimed
+    object. A smear into a wholly claimed object is X.
+  - `--scalar-rodata-strings`: mergeable string sections (AMS) without relocations are claimed objects with no
+    writers. Output: one `SCALAROBJ @rodata-str` line (sections, void ones, aliased writes).
+- Step 9:
+  - `--ret-uses FILE` (ret-uses/1): an entry whose outside callers, by a source census, only test its result
+    against NULL (`null-test`) does not escape its return while its address has not escaped (`FNADDR`, now
+    recorded for entry points too).
+  - cb-tables/1 `smear_census`: a holder load skips the holder object's smear (unknown-offset writes the census
+    covers). An escaped holder object still adds X | ESC.
+  - `stack/cb_tables.json` slot 60 (`wpa_parse_wpa_ie_wrapper`, interface-only ext entry).
+  - `stack/scalar_objects.json` excludes [1052, 1140) (held rows from the order-independent globflow re-run).
+- Step 10: cb-tables/1 `null_in_default_config` with `disabled_writers`. A holder whose only non-NULL writers are
+  reachable only under a non-default Kconfig option (by a ruling) loads NULL. `stack/cb_tables.json` adds
+  `wapi_funcs` (`g_ic+628`). `stack/scalar_objects.json` is back to `[0, 1484)` (the held rows were verified
+  privately; coordinator, 2026-12-22).
+- Step 11:
+  - `--range-copies`: a block copy of a constant (or `--index`-bounded) length into a global at a known offset or
+    element set writes the overlapping words (`setGM` on each key `o-3 .. o+n-1`) instead of smearing the object.
+  - Diagnostics `PTSTO_DEBUG=smear:SUBSTR` and `gunk:SUBSTR` print the sites that smear a global, or that turn a
+    global address into an unknown-offset one.
+- Step 12:
+  - `--cb-tables` C3 file: the `wps_funcs` table (holder `g_ic+444`, writer `wifi_set_wps_cb_process`; slot 0
+    `wps_parse_scan_result` reads its argument only).
+  - `--osi-event-copy`: the adapter `_event_post` copies `size` bytes of its data argument; a frame argument with
+    a bounded size escapes only the overlapping frame words.
+  - Diagnostic `PTSTO_DEBUG=gleak:SUBSTR:OFF` prints the sites that store a global's address `SUBSTR+OFF`.
+- Step 13: `--osi-event-copy` in the stack summaries. `_event_post`'s data argument is read over
+  `[data, data + size)` instead of retained; a size that is a parameter becomes a `vreads` entry (offset, j), whose
+  length each caller supplies as its argument j.
+- Step 14:
+  - `--bytecopy-offsets`: a byte-copy-guarded sub-word store at a known offset writes the overlapping words
+    instead of smearing the object.
+  - `--coa-arity FILE` (`osi_arity.py IDF_PATH --coex`): `g_coa_funcs_p` is an adapter table like
+    `g_osi_funcs_p` (slots at offset + 0x10000).
+- Step 15: `--copy-bounds FILE` (copy-bounds/1): a reviewed per-site bound on a block copy's length, used by
+  `--range-copies`; each run reports every entry as used or unused. C3 file: `stack/copy_bounds.json`
+  (`scan_profile_check+0x644`, at most 13).
+- Fix (shared): `osi_arity.py` parses slots with callback parameters (slots 456 `_coex_schm_register_cb`,
+  2 arguments, and 460 `_coex_register_start_cb`); both are in `OSI_RETAIN`. Control `stack/controls-osiarity.sh`.
+- Step 16: `--ind-arity FILE` (ind-arity/1): a reviewed callee type at an indirect call passes only its first n
+  argument registers (ptsto and stackuse.py); each run reports every entry as used or unused. C3 files:
+  `stack/ind_arity.json` (`coex_schm_change_phase+0x126`, 1) and `cb_tables.json`'s two coex-scheme holders
+  (NULL in the default configuration).
+- Step 17 (data): `ind_arity.json` covers the libpp rate-control calls through `+116` (one argument);
+  `cb_tables.json` declares `wpa_funcs` slot 28 (`hostap_init`, untracked result).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
@@ -121,6 +192,22 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     only);
   - a callee's loads from its caller's outgoing-argument area read the default X.
   No C3 function was checked for either.
+- pt-getie (claude/pt-getie, on step 16; `stack/RETM.md`), two opt-in additions marked `pt-getie` in the source:
+  - `--null-edges`: on the zero edge of `beqz`/`bnez r`, r is exactly `{C 0}` (pointer atoms dropped; byte tags
+    kept);
+  - `--ret-uses` use `read-bytes` {max: N} (needs `--fnptr --exact-ret`): the outside callers only read
+    `[p, p + N)` of the returned a0. The contents of the overlapping words escape (`ret-read-content`), p does
+    not. a1 escapes as before, and the claim is void once the function's address escapes. C3 entry:
+    `esp_wifi_sta_get_ie`, 257.
+
+  - follow-up, both `--index` add transfers: `--null-index` (a scalar base plus a bounded index stays an exact R
+    below 0x1000, so A-NULL applies, instead of X) and `--const-add` (a pointer set plus an exact constant is
+    shifted, as `addi` does, instead of an unknown offset plus X).
+
+  Review 82 fix: a `--layout` sub-object view escapes its whole base's contents.
+
+  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`), 56 checks and 20 mutants.
+  `stack/controls-stack.sh` passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 
 Branched from claude/pt-index (8cc7400c). Sibling claude/pt-stack (stack rule) changes the stack/escape path; nothing
@@ -654,3 +741,40 @@ Follow-ups to step 3b (`../proofs2/CONTEXT-census.md` §5). All three are opt-in
   - `g_pp_timer_info`: `"closed"`; the `pp_timer_do_process+0x90` entry is dropped (that call is the
     OS-adapter free, not a table call; step 3b reported it "not reached");
   - IPC: `"closed_words"`.
+
+## pt-rompp: --rom-lui-flow (ROM lui bases across labels and calls)
+
+- **Finding.** `load_rom` synthesises a relocation for a ROM load or store only while the base register's `lui` is
+  tracked, and it drops every tracked `lui` at each branch target of the body and at each call. ROM code keeps
+  such bases in callee-saved registers across calls and branches (e.g. one `lui` for the libpp interface cells
+  feeding several loads of `pp_wdev_funcs` and `g_osi_funcs_p`). Those loads had no relocation; the main loop
+  then read them through an X base (X | ESC). The `('A', v)` absolute-address path that covers this exists
+  only under `--fnptr`, which `--channels` refuses, so every `--channels --rom-elf` run (proofs2 context step 2)
+  lost them. In the rev3 ROM closure of the 143 bound names: 109 instructions in 28 bodies (26 in `ppTask`, 20 in
+  `ppResortTxAMPDU`, the reload of `pp_wdev_funcs` in `ppRecycleRxPkt`). Sound but lossy: see `rompp/README.md`
+  for how it made `ppTask` and 192 other functions leaky.
+- **`--rom-lui-flow`** (needs `--rom-elf`; opt-in). Per ROM body, a forward must-constant dataflow over the `lui`
+  values (`rom_lui_flow`): a register holds a value at an instruction only when every path into it sets it the
+  same way. Same transfer as before (`lui rd` sets, any other write of the first operand kills); a call keeps only
+  the callee-saved registers (s0-s11, sp, gp, tp: the psABI rule the main loop already uses for every call).
+  Edges: fall-through, branch and `j` targets inside the body, a switch `jr`'s table targets (every instruction
+  when no table was found); no successor after `ret` or any other `jr`. An instruction that something outside
+  the body may enter (a branch/`j`/`jal` of any other ROM code, or a ROM data word other than the body's own
+  switch-table words) starts with nothing known. The body is then rescanned with these values (`scan(IN)`); the
+  switch classification is unchanged. A `# rom-lui-flow:` stderr line gives the relocation counts.
+- **Real ROM check** (`rompp/controls-rompp.sh` with `ROM_ELF`/`ROM_BOUND`): rev3, 156 bodies, relocations
+  212 → 321; 109 instructions gain one, none loses or changes one; no outside entry into the middle of any
+  analysed body was found.
+- **Controls** (`rompp/`, synthetic ROM ELF): positives `rom_lf_call` (s1 across a call) and `rom_lf_join` (same
+  base on both paths) are named only with the option; negatives `rom_lf_disagree` (different bases),
+  `rom_lf_clob` (a5 across a call), `rom_lf_mid` (entered by another body's `j`) and `rom_lf_dw` (a ROM data
+  word points at it) are never named with it. Mutants caught: a call keeps every register; the join keeps either
+  path's value; outside entries ignored. Without the option the output is unchanged (the old code path runs).
+- Side note: without the option, `rom_lf_mid` and `rom_lf_dw` *are* named (the per-label tracking does not see
+  entries from outside the body). No such entry exists in the analysed rev3 closure (check above), so no earlier
+  conclusion is affected; the option closes it.
+- **Scoped measurement** (`rompp/README.md`; libnet80211 + libpp, step-2 options): with the option ROM `ppTask`
+  is a root and not leaky, 49 functions run only on ppTask (flash-only run: 50; the difference is
+  `pm_on_tsf_timer`, which no rev3 ROM body reaches), and every FESC atom is one the flash-only run also has
+  (it lacks the 8 `net80211_softap_funcs_init` atoms step 2 targeted). The same scope without the option was
+  stopped at pass 5 after 2 h and 27 GB; with it, 56 min and 15.6 GB.

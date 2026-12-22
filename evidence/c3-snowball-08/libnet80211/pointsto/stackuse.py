@@ -45,21 +45,23 @@ MAXLEN = 512       # a constant block length above this is unknown
 
 
 class Use:
-    __slots__ = ('reads', 'writes', 'retain', 'ret', 'why')
+    __slots__ = ('reads', 'writes', 'retain', 'ret', 'why', 'vreads')
 
     def __init__(s):
         s.reads, s.writes, s.retain, s.ret, s.why = frozenset(), frozenset(), False, frozenset(), None
+        # pt-stack (--osi-event-copy): reads whose length is the caller's argument j: {(offset, j)}; None = unknown
+        s.vreads = frozenset()
 
-    def key(s): return (s.reads, s.writes, s.retain, s.ret)
+    def key(s): return (s.reads, s.writes, s.retain, s.ret, s.vreads)
 
     def plain(s):
         """usable by a caller: no retain and every range known (a return is handled by the caller)"""
-        return not s.retain and s.reads is not None and s.writes is not None
+        return not s.retain and s.reads is not None and s.writes is not None and s.vreads is not None
 
     def __repr__(s):
         if s.retain: return 'retain(%s)' % s.why
         r = lambda x: '?' if x is None else ','.join('%d+%d' % t for t in sorted(x)) or '-'
-        return 'reads=%s writes=%s%s' % (r(s.reads), r(s.writes), (' ret%s(%s)' % ('/'.join(sorted(s.ret)), s.why)) if s.ret else '')
+        return 'reads=%s%s writes=%s%s' % (r(s.reads), (' vreads=' + ('?' if s.vreads is None else ','.join('%d+a%d' % t for t in sorted(s.vreads)))) if s.vreads != frozenset() else '', r(s.writes), (' ret%s(%s)' % ('/'.join(sorted(s.ret)), s.why)) if s.ret else '')
 
 
 def norm(vals):
@@ -79,6 +81,7 @@ def norm(vals):
             else: unk.add(('C',))
     for k, s in cnt.items():
         if len(s) > MAXSET or (k == ('C',) and len(s) > 4): unk.add(k)
+    out |= {v for v in vals if v[0] == 'B'}   # byte tags (subword_scalar's reassembly guard) pass through
     for k in unk: out.add(k + (None,) if k[0] == 'P' else (k[0], None))
     for k, s in cnt.items():
         if k in unk: continue
@@ -92,6 +95,7 @@ def shift(vals, d):
         if v[0] == 'P': out.add(('P', v[1], None if v[2] is None or d is None else v[2] + d))
         elif v[0] == 'SP': out.add(('SP', None if v[1] is None or d is None else v[1] + d))
         elif v[0] == 'C': out.add(('C', None if v[1] is None or d is None else v[1] + d))
+        elif v[0] == 'B': out.add(v)
     return norm(out)
 
 
@@ -101,6 +105,7 @@ def blur(vals):
     for v in vals:
         if v[0] == 'P': out.add(('P', v[1], None))
         elif v[0] == 'SP': out.add(('SP', None))
+        elif v[0] == 'B': out.add(v)
     return frozenset(out)
 
 
@@ -133,9 +138,11 @@ class Summaries:
     track, every indirect call may reach anything (TOP), as before."""
 
     def __init__(s, funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None,
-                 track=False, seeds=None, subword_scalar=False):
+                 track=False, seeds=None, subword_scalar=False, event_copy=False, ind_arity=None):
         s.funcs, s.resolve, s.symadd, s.ext, s.log, s.track = funcs, resolve, symadd, ext, log, track
         s.subword_scalar = subword_scalar
+        s.event_copy = event_copy   # pt-stack --osi-event-copy: _event_post reads [data, data + size), keeps nothing of it
+        s.ind_arity = ind_arity or {}   # pt-stack --ind-arity: {(function name, address): number of argument registers}
         s.sets = (set(copy), set(zero), set(charw), set(noesc))
         s.SUM = {id(f): [Use() for _ in ARGS] for f in funcs}
         s.USE = {id(f): frozenset() for f in funcs}; s.PASS = {id(f): frozenset() for f in funcs}
@@ -336,6 +343,9 @@ def _join_use(u, old):
     if u.reads is not None and len(u.reads) > MAXRANGES: u.reads = None
     if u.writes is not None and len(u.writes) > MAXRANGES: u.writes = None
     u.retain = u.retain or old.retain; u.ret = u.ret | old.ret; u.why = u.why or old.why
+    if u.vreads is None or old.vreads is None: u.vreads = None
+    else: u.vreads = u.vreads | old.vreads
+    if u.vreads is not None and len(u.vreads) > MAXRANGES: u.vreads = None
 
 
 def _callrel(ins):
@@ -367,6 +377,12 @@ def _analyse(f, ctx):
     st0 = ({**{r: frozenset({('P', i, 0)}) for i, r in enumerate(ARGS)}, 'sp': frozenset({('SP', 0)})}, {})
     IN = {addrs[0]: st0}; work = [addrs[0]]; inq = {addrs[0]}
     leak = [None]; spilled = set()   # own-frame address left the function; params stored into the own frame
+    # subword_scalar guard (ruling 2026-12-22): a sub-word load through a parameter tags its result ('B', i); if a tagged
+    # value is combined (any ALU op but andi/zext/compares), stored, passed to a call or returned, the bytes may be
+    # reassembled into a word, and the dropped sub-word reads count after all
+    dropped = []; reasm = [None]
+    def btag(vals, why):
+        if reasm[0] is None and any(x[0] == 'B' for x in vals): reasm[0] = why
 
     def retain(i, why):
         if not use[i].retain: use[i].retain = True; use[i].why = use[i].why or why
@@ -385,6 +401,17 @@ def _analyse(f, ctx):
         jt_ = getattr(f, 'jt', None); sw_ = getattr(f, 'jr_switch', None)
         return (sw_ is not None and a in sw_) or (bool(jt_) and sw_ is None)
     def params(vals): return {x[1] for x in vals if x[0] == 'P'}
+    def vread(i, off, lens, why):
+        """pt-stack: param i is read over [off, off + len), len the value set lens: constants give a fixed read; the
+        unshifted value of one of our own parameters gives a read whose length our caller supplies; else unknown"""
+        if lens and all(y[0] == 'C' and y[1] is not None and 0 <= y[1] <= 4096 for y in lens):
+            n_ = max(y[1] for y in lens)
+            if n_: access({('P', i, off)}, 'reads', 0, n_, why)
+        elif len(lens) == 1 and next(iter(lens))[0] == 'P' and next(iter(lens))[2] == 0 and use[i].vreads is not None:
+            s_ = use[i].vreads | {(off, next(iter(lens))[1])}
+            if len(s_) > MAXRANGES: unknown(i, 'vreads', why + ' (ranges)')
+            else: use[i].vreads = frozenset(s_)
+        else: unknown(i, 'reads', why + ' (length)')
     def hassp(vals): return any(x[0] == 'SP' for x in vals)
     def apply_callee(g, R, why, nregs=8):
         """a direct call to analysed g: g's summary of each argument register, shifted by our offset"""
@@ -406,6 +433,9 @@ def _analyse(f, ctx):
                     if rs is None or x[2] is None: unknown(i, kind, 'via ' + g.name)
                     else:
                         for (o, w) in rs: access({('P', i, x[2])}, kind, o, w, 'via ' + g.name)
+                if u.vreads is None or (u.vreads and x[2] is None): unknown(i, 'reads', 'via ' + g.name)
+                elif u.vreads:
+                    for (o, jl) in u.vreads: vread(i, x[2] + o, R.get(ARGS[jl], E), 'via ' + g.name)
         return tuple(frozenset(('P', i, None) for i, _ in rets[rr]) for rr in ('a0', 'a1'))
     def apply_ext(name, R):
         """a call to a named external: pt-arity's table (or the built-in sets without a table)"""
@@ -496,6 +526,9 @@ def _analyse(f, ctx):
                 l0, l1 = live_after(f, a) if mn in ('jalr', 'jal') and not (mn == 'jal' and o and o[0] == 'zero') else (True, True)
                 if rets[0] and l0: R['a0'] = rets[0]
                 if rets[1] and l1 and both: R['a1'] = rets[1]
+            if mn in ('jalr', 'jr', 'ret', 'jal', 'j', 'c.j'):
+                rr_ = RETREGS if (mn == 'ret' or (mn == 'jr' and o == ['ra'])) else ARGS
+                btag(frozenset().union(*[v(r) for r in rr_]), 'call or return at ' + site)   # subword_scalar guard
             if mn == 'ret' or (mn == 'jr' and o == ['ra']):
                 for r in RETREGS:
                     for i in params(v(r)): use[i].ret = use[i].ret | {r}; use[i].why = use[i].why or ('returned at ' + site)
@@ -516,6 +549,11 @@ def _analyse(f, ctx):
                 # OS-adapter slot passes its declared arguments (kept unless the slot is in OSI_QUIET)
                 tr = o[-1] if o else 'ra'; tr = (re.search(r'\((\w+)\)', tr) or [None, tr])[1]
                 for i in params(v(tr)): retain(i, 'called-through at ' + site)
+                if (f.name, a) in ctx.ind_arity:
+                    # pt-stack --ind-arity: a reviewed callee type passes only the first n argument registers; the rest
+                    # are caller-saved and not read by the callee
+                    for r in ARGS[ctx.ind_arity[(f.name, a)]:]:
+                        if r != tr: R[r] = E
                 r_ = ctx.ires(f, a)
                 if r_ is None: rets = (E, E)
                 elif r_ != TOP and r_[0] == 'fns':
@@ -530,8 +568,16 @@ def _analyse(f, ctx):
                 elif r_ != TOP and r_[0] == 'osi':
                     # the adapter receives only the slot's declared arguments (osi_arity.py; variadic or unknown: 8)
                     rets = (E, E)
+                    evc = ctx.event_copy and r_[2] == frozenset({'_event_post'}) and r_[1] == 5
                     for r in ARGS[:r_[1]]:
                         if hassp(v(r)): leak[0] = leak[0] or ('own-frame-osi at ' + site)
+                        if evc and r == 'a2':
+                            # esp_event_post copies `size` (a3) bytes of data and keeps no pointer to it
+                            for x in v(r):
+                                if x[0] != 'P': continue
+                                if x[2] is None: unknown(x[1], 'reads', 'osi _event_post at ' + site)
+                                else: vread(x[1], x[2], v('a3'), 'osi _event_post at ' + site)
+                            continue
                         if not r_[2] <= OSI_QUIET:
                             for i in params(v(r)): retain(i, 'osi %s at %s' % ('|'.join(sorted(r_[2])), site))
                 else:
@@ -567,6 +613,7 @@ def _analyse(f, ctx):
             val = v(o[0]); base = v(b) if not lo else E
             if lo: imm = 0
             access(base, 'writes', imm, STORES[mn], 'store at ' + site)
+            btag(val, 'stored at ' + site)   # subword_scalar guard
             sps = [x for x in base if x[0] == 'SP']
             others = bool(lo) or not base or any(x[0] not in ('SP',) for x in base)
             if params(val):
@@ -591,8 +638,10 @@ def _analyse(f, ctx):
             if lo: imm = 0
             # subword_scalar (ptsto --stack-subword-scalar): a byte or halfword load yields a scalar, as ptsto's own load
             # transfer already assumes (a sub-word load is X); such a load reads no pointer out of the caller's frame
-            if not (ctx.subword_scalar and LOADS[mn] < 4): access(base, 'reads', imm, LOADS[mn], 'load at ' + site)
             out = set()
+            if not (ctx.subword_scalar and LOADS[mn] < 4): access(base, 'reads', imm, LOADS[mn], 'load at ' + site)
+            elif params(base):
+                dropped.append((base, imm, LOADS[mn], 'load at ' + site)); out |= {('B', i) for i in params(base)}
             if LOADS[mn] == 4:
                 for x in base:
                     if x[0] == 'SP':
@@ -620,6 +669,7 @@ def _analyse(f, ctx):
             # any other register-writing instruction (add, sub, and, or, shifts, mul, zext.b, neg, ...): a pointer
             # among its sources stays a pointer of the same base at an unknown offset
             srcs = set().union(*[v(r) for r in o[1:] if reg(r)]) if len(o) > 1 else set()
+            if mn not in ('andi', 'zext.b', 'zext.h'): btag(srcs, '%s at %s' % (mn, site))
             setr(o[0], blur(srcs))
         else:
             for r in o:
@@ -645,4 +695,6 @@ def _analyse(f, ctx):
                 if t not in inq: heapq.heappush(work, t); inq.add(t)
     if leak[0]:
         for i in spilled: retain(i, 'spilled to a leaked frame (%s)' % leak[0])
+    if reasm[0] is not None:
+        for b_, imm_, w_, why_ in dropped: access(b_, 'reads', imm_, w_, why_ + ' (bytes reassembled: ' + reasm[0] + ')')
     return use

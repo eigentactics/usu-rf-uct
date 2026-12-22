@@ -1,0 +1,57 @@
+{
+ "schema": "ind-arity/1",
+ "sites": {
+  "coex_schm_change_phase+0x126": {
+   "nargs": 1,
+   "provenance": "libcoexist coexist_scheme.o: the call target is loaded from coex_schm_env+52 (the Wi-Fi scheme callback; coex_schm_env is the 64-byte global at .LANCHOR0). The only flash store to coex_schm_env+52 is coex_schm_register_callback+0x24 (type 0), which stores its second argument; type 1 goes to +20. Other references: coex_rom_data_init stores &coex_schm_env into the ROM pointer coex_schm_env_ptr; the ROM bodies that load it (coex_schm_lock, coex_schm_unlock, coex_schm_interval_set in rev0, rev3 and rev101) store only to +12. ESP-IDF v6.1.1 registers through components/esp_wifi/esp32c3/esp_adapter.c:528 coex_schm_register_cb_wrapper(int type, int(*cb)(int)) (and the BT controller, components/bt/controller/esp32c3/bt.c:2396, type BT, +20): the callback takes one int argument, so only a0 is passed."
+  },
+  "rcGetAmpduSched+0x4003fece": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed. (ROM rev3 body)"
+  },
+  "rcGetAmpduSched+0x4003fede": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed. (ROM rev3 body)"
+  },
+  "rcGetAmpduSched+0x4003fee8": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed. (ROM rev3 body)"
+  },
+  "rcGetAmpduSched+0x5e": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed."
+  },
+  "rcGetAmpduSched+0x70": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed."
+  },
+  "rcGetAmpduSched+0x7a": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed."
+  },
+  "rcUpdateRate+0x40042096": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed. (ROM rev3 body)"
+  },
+  "rcUpdateRate+0x8e": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed."
+  },
+  "rcUpdateTxDoneAmpdu2+0x104": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed."
+  },
+  "rcUpdateTxDoneAmpdu2+0x40042886": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed. (ROM rev3 body)"
+  },
+  "rcUpdateTxDoneAmpdu2+0x400428ae": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed. (ROM rev3 body)"
+  },
+  "rcUpdateTxDoneAmpdu2+0xdc": {
+   "nargs": 1,
+   "provenance": "libpp rate control: the call target is the rate-to-schedule function at +116 of the rate-control state (the function's a0, kept in s0 from entry; s0 is only reloaded in epilogues). The only stores of a function address to that field are rcUpdatePhyMode +0xac/+0xe6 (rc11BRate2SchedIdx), +0x126 (rc11NRate2SchedIdx), +0x27c (rc11GRate2SchedIdx), +0x2ec (rcLoRaRate2SchedIdx); no ROM body stores a word at +116 outside unrelated code (deflate, PHY, JPEG, SPI, BT; rev0/rev3/rev101). The four functions read only a0 (leaf functions: a bounds check and a table lookup or a compare), so only a0 is passed."
+  }
+ }
+}

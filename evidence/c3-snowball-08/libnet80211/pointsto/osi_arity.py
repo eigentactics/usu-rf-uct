@@ -8,12 +8,23 @@ evaluated: blocks for ESP32/ESP32-S2, C6/C5/C61/S31, S31 and HE support are left
 Cross-check: offset 372 must be `_wifi_zalloc` and 176 `_free` (they match the retail
 g_wifi_osi_funcs table of a C3 build).
 
-  python3 osi_arity.py IDF_PATH > osi_arity.json     {offset: [name, nargs, variadic]}"""
+  python3 osi_arity.py IDF_PATH > osi_arity.json     {offset: [name, nargs, variadic]}
+
+pt-stack: `--coex` reads `coex_adapter_funcs_t` from components/esp_coex/include/private/esp_coexist_adapter.h
+the same way (the ESP32-only and ESP32-C2-only blocks are left out). Cross-check: offset 36 must be
+`_malloc_internal` and 40 `_free`.
+
+  python3 osi_arity.py IDF_PATH --coex > coa_arity.json"""
 import json, re, sys
 
 def main():
-    h = open(sys.argv[1] + '/components/esp_wifi/include/esp_private/wifi_os_adapter.h').read()
-    body = h[h.index('typedef struct wifi_osi_funcs_t'):h.index('} wifi_osi_funcs_t')]
+    coex = '--coex' in sys.argv[2:]
+    if coex:
+        h = open(sys.argv[1] + '/components/esp_coex/include/private/esp_coexist_adapter.h').read()
+        end = h.index('} coex_adapter_funcs_t'); body = h[h.rindex('typedef struct', 0, end):end]
+    else:
+        h = open(sys.argv[1] + '/components/esp_wifi/include/esp_private/wifi_os_adapter.h').read()
+        body = h[h.index('typedef struct wifi_osi_funcs_t'):h.index('} wifi_osi_funcs_t')]
     keep = [True]; out = {}; off = 0
     for l in body.split('\n')[1:]:
         s = l.strip()
@@ -27,13 +38,26 @@ def main():
         if not all(keep) or not s or s.startswith('//') or s.startswith('/*') or s.startswith('*'): continue
         if s.startswith('int32_t _version'):
             out[off] = ['_version', 0, False]; off += 4; continue
-        m = re.match(r'.*\(\s*\*\s*(\w+)\s*\)\s*\((.*)\)\s*;', s)
+        # pt-stack fix: the slot is the first `(* name)`; its parameter list is the balanced group after it (a callback
+        # parameter such as `int (* cb)(int)` has its own parentheses, which a greedy match took for the slot)
+        m = re.match(r'[^(]*\(\s*\*\s*(\w+)\s*\)\s*\(', s)
         if not m: continue
-        params = m[2].strip()
-        variadic = '...' in params
-        n = 0 if params in ('void', '') else len([p for p in params.split(',') if p.strip() != '...'])
+        depth, i, parts, cur = 1, m.end(), [], ''
+        while i < len(s) and depth:
+            c = s[i]; i += 1
+            if c == '(': depth += 1
+            elif c == ')':
+                depth -= 1
+                if not depth: break
+            if c == ',' and depth == 1: parts.append(cur); cur = ''
+            else: cur += c
+        parts.append(cur)
+        params = ','.join(parts).strip()
+        variadic = any(p.strip() == '...' for p in parts)
+        n = 0 if params in ('void', '') else len([p for p in parts if p.strip() != '...'])
         out[off] = [m[1], n, variadic]; off += 4
-    assert out[372][0] == '_wifi_zalloc' and out[176][0] == '_free', (out.get(372), out.get(176))
+    if coex: assert out[36][0] == '_malloc_internal' and out[40][0] == '_free', (out.get(36), out.get(40))
+    else: assert out[372][0] == '_wifi_zalloc' and out[176][0] == '_free', (out.get(372), out.get(176))
     json.dump({str(k): v for k, v in sorted(out.items())}, sys.stdout, indent=1)
 
 if __name__ == '__main__':

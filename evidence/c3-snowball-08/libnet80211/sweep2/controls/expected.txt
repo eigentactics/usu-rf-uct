@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# function verdict-with-pmp verdict-plain-guardnn
+p_load NN NOT-NN
+p_store NN NOT-NN
+p_copy NN NOT-NN
+n_negoff NOT-NN NOT-NN
+n_selfload NOT-NN NOT-NN
+n_onepath NOT-NN NOT-NN
+n_callclob NOT-NN NOT-NN
+n_otherbase NOT-NN NOT-NN
+n_spbase NOT-NN NOT-NN
+r78_copyload NOT-NN NOT-NN

@@ -74,6 +74,12 @@ TOOL = "objdump"
 ALLEDGES = os.environ.get("BTSLOTS_ALLEDGES") == "1"
 TRACK_ENTRY = False   # set by the 'livein' command: report reads of entry argument values
 RWMODE = False        # set by btrw.py: memory read/write classification (argument, global, unknown)
+# set by screen-2/btscreen2.py (bt-screen2): offset-exact global tags and a hook on every non-stack load and
+# store. FO(sym, addend) = a flash symbol address plus a known offset; GPO(g, k) = a pointer loaded from
+# global g plus k; FI/GPI = the same plus an unknown index. Off by default (no change to the census above).
+GWMODE = False
+GW_OFFSETS = 8        # distinct FO/GPO offsets kept per base before widening (fold)
+GW_HOOK = None        # GW_HOOK(emit, pc, op, mnemonic, base_tags, displacement, lo_relocs, stored_value_tags)
 DRAM = (0x3fc80000, 0x3fd00000)
 
 
@@ -84,8 +90,10 @@ def rw_base(t, d, lorel_sym=None):
         return "arg", t[1], ("EP", t[1])
     if k == "G":
         return "glob", t[1], ("GP", t[1])
-    if k == "GP":
+    if k in ("GP", "GPO", "GPI"):
         return "glob", "*" + (hex(t[1]) if isinstance(t[1], int) else str(t[1])), ("GP", t[1])
+    if k in ("FO", "FI"):
+        return ("const", t[1], None) if _is_const_sym(t[1]) else ("glob", t[1], ("GP", t[1]))
     if k == "F":
         return ("const", t[1], None) if _is_const_sym(t[1]) else ("glob", t[1], ("GP", t[1]))
     if k == "C":
@@ -263,6 +271,24 @@ def rom_streams(elf):
 def fold(s):
     s = frozenset(s) if s else frozenset([X])
     consts = [x for x in s if x[0] == "C"]
+    if GWMODE:
+        # bt-screen2: never fold a DRAM address into X (a global's address must stay visible to the escape
+        # scan): past CAP, DRAM constants become G (address plus an unknown index) at both ends of their range.
+        # Offset tags FO/GPO widen to FI/GPI past GW_OFFSETS distinct offsets per base, so loops terminate.
+        dram = sorted(x[1] for x in consts if DRAM[0] <= x[1] < DRAM[1])
+        out = set(s)
+        if len(consts) > CAP:
+            out = {x for x in out if x[0] != "C"} | {X}
+            if len(dram) <= CAP:
+                out |= {("C", v) for v in dram}
+            else:
+                out |= {("G", dram[0]), ("G", dram[-1])}
+        for kind, wide in (("FO", "FI"), ("GPO", "GPI")):
+            per = collections.Counter(x[1] for x in out if x[0] == kind)
+            for base, n in per.items():
+                if n > GW_OFFSETS:
+                    out = {x for x in out if not (x[0] == kind and x[1] == base)} | {(wide, base)}
+        return frozenset(out)
     if len(consts) > CAP:
         # fold constants into X; count any folded constant within a 12-bit displacement of a
         # table pointer (a load through it could have been a pointer load: reported, not hidden)
@@ -599,6 +625,8 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                     sym, add = lorel[0][1], lorel[0][2]
                     if sym in TNAME:
                         new = {("A", TNAME[sym])}
+                    elif GWMODE:
+                        new = {("FO", sym, add)}
                     else:
                         new = {("F", sym)}
                 elif k is not None:
@@ -620,6 +648,12 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                             out.add(("AK", t[1], k) if k else t)
                         elif RWMODE and t[0] in ("E", "ED"):
                             out.add(("ED", t[1]))
+                        elif GWMODE and t[0] == "FO":
+                            out.add(("FO", t[1], t[2] + k))
+                        elif GWMODE and t[0] in ("GP", "GPO"):
+                            out.add(("GPO", t[1], (t[2] if t[0] == "GPO" else 0) + k) if k else t)
+                        elif GWMODE and t[0] in ("FI", "GPI"):
+                            out.add(t)
                         elif RWMODE and t[0] in ("EP", "G", "GP", "F", "R", "RP"):
                             out.add(t)
                         else:
@@ -648,6 +682,12 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                 out |= {("C", (x[1] + y[1]) & 0xffffffff) for x in va for y in vb}
             elif RWMODE:
                 for t in va | vb:
+                    if GWMODE and t[0] in ("FO", "FI"):
+                        out.add(("FI", t[1]))
+                        continue
+                    if GWMODE and t[0] in ("GP", "GPO", "GPI"):
+                        out.add(("GPI", t[1]))
+                        continue
                     if t[0] in ("E", "ED"):
                         out.add(("ED", t[1]))
                     elif t[0] in ("EP", "G", "GP", "F", "R", "RP"):
@@ -730,6 +770,8 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                 if RWMODE:
                     out.discard(("L",))
                     out |= _rw_access(emit if record else None, pc, "R", bv, d, lorel)
+                if GW_HOOK is not None and record:
+                    GW_HOOK(emit, pc, "R", mn, bv, d, lorel, None)
             new = out
         elif mn in STORES and len(o) == 2:
             m = MEM.match(o[1])
@@ -776,6 +818,8 @@ def run_stream(st_name, ins, entries, ev, mode, lo12=False, faddr=None, jt=None,
                     emit("ESC-STORE", pc, tags=sorted(_tagstr(t) for t in tags_of_tables(sv)))
                 if RWMODE and base != "sp":
                     _rw_access(emit if record else None, pc, "W", bv, d, lorel)
+                if GW_HOOK is not None and record and base != "sp":
+                    GW_HOOK(emit, pc, "W", mn, bv, d, lorel, sv)
             return st, None, None
         if new == "done":
             return st, None, None

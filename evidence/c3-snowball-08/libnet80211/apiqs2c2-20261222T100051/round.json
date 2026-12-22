@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs2c2",
+ "image": {
+  "bin_sha256": "3b549d12b6d5de40d2cf9533d33b524fa4d3af18252a2b63272813af3f502076",
+  "elf_sha256": "d85e3439e61cf95cb7a37d72f21229b13a9505111cd6a675989f508f9d09da8b"
+ },
+ "conditions": "as round apiqs2c, plus the OWE BSS by SSID only with scan threshold WIFI_AUTH_OWE: it also ended with reason 201 (no AP found); the open join without OWE joined; every OWE-enabled connect ended 201 without an authentication attempt; same in retail and source; TX capped at 10 dBm and read back on both boards; counts only; SSIDs deleted with the builds; both boards read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "diagnosis: the station never selects our hostapd OWE BSS (visible, authmode 9) with either scan threshold; no promotion",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

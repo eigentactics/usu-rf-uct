@@ -1,0 +1,25 @@
+{
+ "schema": "c3-ble-vhci-round/1",
+ "round": "conn-peripheral (ROUNDS.md)",
+ "images": {
+  "removed": "1dde7e6754f9eaee4952ae7e5629a10aca5c33ccaadaec8269405f87d55bde7e",
+  "removed-cov1of4": "48ee669a4a0f29701e4f4d470b3fc5be82e796dbf586c2e4549db7844d09c5b4",
+  "removed-cov2of4": "bd5ac65baf0ce84c71efaa55b34e2f107ee504421395d0a82f3396c23944e7ed",
+  "removed-cov3of4": "5560417910bccd3a0cdbb973c75a47cbbf2394f9f0e09930aba2a84acbb7aa15",
+  "removed-cov4of4": "7c921cd5bb0f4c77c969612b822fc2f03dc2121797360e234af59fc0eed2eeec",
+  "removed-romov": "d19f79cb12561aa0092f11a625c600503243908dcf50d7090f633fc8397437e7",
+  "removed-romov-cov1of4": "697c679a7f24a0def6f7c3a74261cb01f2cdeb1db8beff103067ee3d4c7d3629",
+  "removed-romov-cov2of4": "343e3062edea5b76c04810429c4292a836bc881e6da479ce3b7053141943e092",
+  "removed-romov-cov3of4": "44cef0ea97acae5e98e8ab4c06bbf485c61b67ad123ff5d84ada74c40b807b6c",
+  "removed-romov-cov4of4": "71b135a386689286ef2171e24d072f61d9411bf9f234d939ab54db5e9c2c7fb8",
+  "retail": "0da59e212b777306851c36e95b396a25b80e181990d28513eff5011b26fb51f0"
+ },
+ "conditions": "two of our own C3 boards: the measured board is the peripheral, the peer (retail controller, conn-central peer image) the central; one link per session, two sessions per image, directed advertising to the central's static-random test address and an initiator naming only the peripheral's, so neither board scans or connects to anything else; data channels 22-34 (Wi-Fi channel 11's band) never in the channel map; per-session random LTK from LE Rand sent over the test link, never stored or printed; BLE TX -12 dBm on both boards, set and read back; held receive-path bodies reached by ordinary traffic only (reach-only ruling); the measured board's factory image and the peer's as-found image read back before each session and written back and read back afterwards",
+ "parity": "BLE HCI/PASS/VALUE lines identical in retail, removed and removed-romov",
+ "outcome": {
+  "every image": "passed",
+  "images": 11
+ },
+ "peer_image_sha256": "2fd3aee6beff04bc3568528a4ff39b3fbf6d8676a9c1db87e46aa946ba7a4780 (conn-central peer image, retail controller)",
+ "peer_board": "restored to its as-found image and read back after each session (as-found-ok)"
+}

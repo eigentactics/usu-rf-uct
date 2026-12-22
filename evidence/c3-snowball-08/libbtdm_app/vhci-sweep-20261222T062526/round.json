@@ -1,0 +1,25 @@
+{
+ "schema": "c3-ble-vhci-round/1",
+ "round": "sweep (ROUNDS.md round 1)",
+ "images": {
+  "removed": "574c363f9b1a4e47601e8ddec141629dbba3de11bed068bcf39818762c2bd5d6",
+  "removed-cov1of4": "dc62eae2b877c0a7811ec3cd26fe463cb7e2a16e6445480ee14b166cfcdb93a6",
+  "removed-cov2of4": "6ea05b6841a452ed16d3baa63dce471529ebcc1dcb2498ced1f86da5d794cefe",
+  "removed-cov3of4": "da922c75cc61e21f1f450c0f36d3008627340f14bcd529ed669bf2289e7dfc4e",
+  "removed-cov4of4": "c965c115662cf38050e3d51d638dfb1f3adcb219848f04d78e74908d6a3fa23c",
+  "removed-romov": "64703bf73e0ebadb01ae7359a35208ecbbf014a8164702af4d33ba4ee65c20a7",
+  "removed-romov-cov1of4": "2bdd2540585b65466fe8766de6c094b214623772915ed00a6c89fec55c2783f4",
+  "removed-romov-cov2of4": "a7700fc1205731f74f79d6895118125da750b44b91ddb14b3853c5b9e300cf59",
+  "removed-romov-cov3of4": "a9b02f37f42e8f166f3d95a61cf6baf2bb38cb2a5861c189ef3d7771682b40de",
+  "removed-romov-cov4of4": "47fe4fdef57b32581247b6c504c9a069c3da1c583ab7b235dffc11b0894759d4",
+  "retail": "05ec3ba0687909337a888215647aaa5c81a41ba9e04ed2ecdfee4eb7e3037b2d"
+ },
+ "conditions": "one C3 board (the measured board), no peer and no radio: the sweep never sends an enable with enable=1; BLE TX level -12 dBm set and read back for every power type; VHCI commands only (esp_vhci_host_send_packet); the unknown-handle Host Number Of Completed Packets step and all periodic-advertising steps removed (coordinator rulings 2026-12-22, retail faults); the vendor ADV flow-control update sent without awaiting a completion, as ESP-IDF's host sends it; the board's factory image read back before each session and written back and read back afterwards (factory-ok)",
+ "parity": "BLE HCI/PASS/VALUE lines identical (md5 bfa9c94c...) in retail, removed and removed-romov; all 8 coverage shards printed BLE PASS vhci_sweep",
+ "outcome": {
+  "retail": "passed",
+  "removed": "passed",
+  "removed-romov": "passed",
+  "coverage shards": "8 of 8 passed"
+ }
+}

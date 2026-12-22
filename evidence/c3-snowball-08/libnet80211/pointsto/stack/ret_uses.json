@@ -1,0 +1,14 @@
+{
+ "schema": "ret-uses/1",
+ "functions": {
+  "esp_wifi_get_appie_internal": {
+   "use": "null-test",
+   "provenance": "Declared only in components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:273 (not public API). Its only callers in ESP-IDF v6.1.1 components/ are esp_wps.c:1305 and :1309, each `if (esp_wifi_get_appie_internal(...) == NULL)`; the result is used no other way."
+  },
+  "esp_wifi_sta_get_ie": {
+   "use": "read-bytes",
+   "max": 257,
+   "provenance": "Declared only in components/wpa_supplicant/esp_supplicant/src/esp_wifi_driver.h:343 (private header: called only by ESP-IDF, ruling 2026-12-22). Its callers in ESP-IDF v6.1.1 components/: wpa_supplicant/src/rsn_supp/wpa.c:2779, 2781, 2785, 2787, 2808 and esp_supplicant/src/esp_wpa3.c:57, 64 (default build: WPA3_SAE, SAE_H2E and WPA3_COMPATIBLE_SUPPORT default y); esp_wifi/wifi_apps/roaming_app/src/roaming_app.c:392, 396, 1655 only under ESP_WIFI_ENABLE_ROAMING_APP (default n, out of the default domain). No pinned archive references it outside libnet80211 (nm). Each caller keeps the result p in a local and reads bytes p[0], p[1] and at most p[2..1+p[1]] (wpa_sm_set_ap_rsn_ie, _rsnxe, _rsne_override, _rsnxe_override: os_memdup(p, p[1] + 2), plus a debug hexdump of the same range; wpa.c:2816 reads p[2..5] after the p[1] >= 4 check at 2813; esp_wpa3.c reads p[2] or p[6]). p[1] is a byte, so every read lies in [p, p + 257). No caller stores through p, keeps p after its block, or passes it anywhere but those setters, which copy the bytes. See RETM.md."
+  }
+ }
+}

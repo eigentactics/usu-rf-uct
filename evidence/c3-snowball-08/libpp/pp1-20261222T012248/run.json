@@ -1,0 +1,20 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 6,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "783a2a7bb087f711e8c43aae03495fcb108cf32304e245dde39463f9fd688308",
+  "retail": "46471138233a3a27a67dbe5718226bad6c5495eb0ac5fa7d3214ab8a773b3595"
+ },
+ "elf_sha256": "8bfe697afd5ea270138e891de73fec21f8d06a049052ccb24e514b9b6c1c43aa",
+ "workload_flags": [
+  "c3 + our own hostapd AP (security_ap wpa2-plain, bench card, channel 6, TX reported 3.0 dBm)",
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=pp1 (libpp triage PP1 phases I/J/P/B/C/K/R; SoftAP on 1 and 6 in phases C and P)",
+  "wifi-tx<=10dBm (read back after every start and mode change)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libpp.a;libnet80211.a;!ieee80211_sta_new_state",
+  "JTAG plain breakpoints (jtag_breakpoints.py --attach) on ic_set_bssid and pm_enable_send_wake_null_on_channel, source image only",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ic_ebuf_recycle_tx",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "section": ".text.ic_ebuf_recycle_tx",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "jtag",
+   "image_sha256": "1d86b9e7e3cc6bc5c68cb09d1eb379dd19caa0628ab11f84f44efa14f18efa5a",
+   "caller": "ieee80211_free_beacon_eb",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/pp2b-20261222T014851",
+   "result": "pass",
+   "date": "2026-12-22",
+   "evidence": "evidence/c3-snowball-08/libpp/pp2b-20261222T014851/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

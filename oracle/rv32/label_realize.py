@@ -13,12 +13,19 @@ Conditions (dicts, `domain_label.conditions_of(memory)`):
   realizes nothing). The delivered a0 (and a1, for a 64-bit result) is tagged and tracked like an argument.
   A stub called from outside the body (by another function the body called) cannot be tracked: it
   realizes on delivery, as before;
-- {"kind": "global", "name", "off", "at", "width", "values"}: a body load from the field (arena offset
+- {"kind": "global", "name", "off", "at", "width", "values"} (or "exclude": the listed values are the out-of-domain
+  ones, audit A-1222-full): a body load from the field (arena offset
   `at`, `width` bytes, any overlap) while its value is not in `values`, and the body uses the loaded
   register (R-A; a log-only use is not a use). A load outside the body realizes on the load, as before;
 - {"kind": "arg", "wrong": [[reg, ...], ...]}: one list per real call site of the registers in which the
   case differs from that site. Realized when, for every site, the body uses one of those registers'
   incoming values.
+- {"kind": "ptrfield", "name", "reg", "base", "span", "offsets": {"<o>": [byte values]}} (libphy pointer-field
+  screen, phy-ptrscreen 2026-12-22): a body load of byte base+o (absolute address: arena or stack) while it
+  still holds its entry value and that value is not in offsets[o], and the body uses the loaded register.
+  A byte stops being checked once anything stores to it, and the whole object once an address in
+  [base, base + span) is handed to a callee (an argument register at a call or tail call) or stored to
+  memory: a callee may then write it, so later loads see callee output, not the caller's entry value.
 
 A use is any instruction that consumes the value other than a copy, a spill to the stack or a reload, or
 an argument to a log call (wifi_log, mesh_printf, the _log_write slot: review 45 R5): a branch, an address,
@@ -296,12 +303,29 @@ def tag_of(index):
 
 
 def global_realized(condition, value):
+    """The field holds a value outside the condition's set, or (an "exclude" condition, audit A-1222-full) one of
+    its excluded values."""
+    if "exclude" in condition:
+        return value in set(condition["exclude"])
     return value not in set(condition["values"])
 
 
 def overlaps(off, size, condition):
     """A load of SIZE bytes at arena offset OFF touches the global condition's field (any overlap)."""
     return off < condition["at"] + condition["width"] and off + size > condition["at"]
+
+
+def ptrfield_bad(condition, address, size, byte, written):
+    """The out-of-set bytes a load of SIZE bytes at ADDRESS reads from the pointer-field condition's object:
+    [(offset, value)] for bytes still holding their entry value. BYTE(addr) reads one byte."""
+    out = []
+    for a in range(address, address + size):
+        o = a - condition["base"]
+        if str(o) in condition["offsets"] and a not in written:
+            v = byte(a)
+            if v not in condition["offsets"][str(o)]:
+                out.append((o, v))
+    return out
 
 
 class Session:
@@ -314,6 +338,7 @@ class Session:
         flagged = sorted({k for c in self.conds if c["kind"] == "arg" for w in c["wrong"] for k in w})
         self.realizer = Realizer(flagged, stack, log_targets, body, arity, returns)
         self.reasons, self.direct, self.outside = {}, set(), 0
+        self.written, self.escaped = set(), set()     # pointer-field bytes stored to; objects passed on
 
     def _in_body(self, pc):
         return self.body[0] <= pc < self.body[1]
@@ -347,7 +372,44 @@ class Session:
                     self.direct.add(i)
                     self.outside += 1
 
+    def on_read_abs(self, address, size, byte, pc, insn):
+        """A load of SIZE bytes at absolute ADDRESS (arena or stack) by INSN at PC: pointer-field conditions."""
+        for i, c in enumerate(self.conds):
+            if c["kind"] != "ptrfield" or i in self.escaped:
+                continue
+            bad = ptrfield_bad(c, address, size, byte, self.written)
+            if not bad:
+                continue
+            o, v = bad[0]
+            self.reasons.setdefault(i, f"{c['name']} a{c['reg'] - 10}+{o} = {v:#x} read: "
+                                       + (c.get("why") or "no in-domain caller stores it"))
+            if self._in_body(pc):
+                self.realizer.tag(decode(insn)[2], tag_of(i))
+            else:
+                self.direct.add(i)
+                self.outside += 1
+
+    def on_write_abs(self, address, size):
+        """A store of SIZE bytes at absolute ADDRESS: those bytes no longer hold their entry value."""
+        if any(c["kind"] == "ptrfield" for c in self.conds):
+            self.written.update(range(address, address + size))
+
     def step(self, pc, insn, reg):
+        if any(c["kind"] == "ptrfield" for c in self.conds) and self._in_body(pc):
+            _, kind, rd, srcs, extra = decode(insn)
+            leaves = kind == "call"
+            if kind == "jump":
+                treg, imm = extra
+                if treg is not None and treg != RA:
+                    leaves = True                                              # an indirect tail call
+                elif treg is None:
+                    leaves = not self._in_body((pc + imm) & 0xFFFFFFFF)       # a direct tail call
+            # a callee given an address in the object, or the address stored to memory, may write it
+            regs = ARG_REGS if leaves else (srcs[1:] if kind == "store" else ())
+            for i, c in enumerate(self.conds):
+                if c["kind"] == "ptrfield" and any(
+                        c["base"] <= (reg(r) & 0xFFFFFFFF) < c["base"] + c["span"] for r in regs):
+                    self.escaped.add(i)
         self.realizer.step(pc, insn, reg)
 
     def finish(self):
@@ -366,6 +428,8 @@ class Session:
                 reasons.append(self.reasons[i])
             elif c["kind"] == "stub":
                 unrealized.append(f"stub {c['cb']}")
+            elif c["kind"] == "ptrfield":
+                unrealized.append(f"ptrfield {c['name']} a{c['reg'] - 10}")
             else:
                 unrealized.append(f"global {c['name']}+{c['off']}")
         return reasons, unrealized

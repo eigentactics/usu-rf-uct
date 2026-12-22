@@ -36,6 +36,7 @@ import syspath_guard  # noqa: E402
 
 with syspath_guard.rv32_capacity():
     import domain_label
+    from targets import _W49_ARG_RULES, _w49_rule_admits
 
 # rv32-capacity stays on sys.path only while this module's own tests run (syspath_guard.py).
 setUpModule = syspath_guard.enter
@@ -60,7 +61,13 @@ def rec(args, writes=()):
     log.append(list(writes))
     return v.case(args, writes)
 cleared, labelled, in_alloc, total = [], [], [], 0
+overrides = json.loads((here / "domain_overrides.json").read_text())
 for name in sorted(k for k, t in v.TARGETS.items() if t[3] == "wave49"):
+    if name in overrides and not (here / "sc_cases" / f"{name}.json").is_file() and \
+            any(int(i) >= len(list(TT.cases(name, A, v.NVS, v.IC, v.case, base_only=True))) for i in overrides[name]):
+        # a per-case label names a generated pool case (audit A-1222-full); without the pool the indices
+        # mean other cases, and targets.cases refuses them (fail closed): the body is checked in tier 3
+        continue
     log.clear()
     produced = list(v.cases(name, A, v.NVS, v.IC, rec))
     for i, (args, memory) in enumerate(produced):
@@ -97,9 +104,11 @@ FLAG_LABEL = ("band-mode flag (g_change_ap) set only for band AUTO; out of domai
               "(PROOF-g_change_ap.md)")
 # Audit A-1222 (targets._w49_global_fields, _W49_PRECONDITIONS): a loaded global field out of its census set,
 # and a documented-precondition callee result.
-GLOBAL_LABEL = re.compile(r"global (\w+)\+(\d+) = (0x[0-9a-f]+): no in-domain writer stores it "
+GLOBAL_LABEL = re.compile(r"global ([\w.]+)\+(\d+) = (0x[0-9a-f]+): no in-domain writer stores it "
                           r"\(w49_global_writers\.json, w49_global_facts\.json; audit A-1222\)")
 PRECOND_LABEL = re.compile(r"smartconfig_get_status result (0x[0-9a-f]+): not a status shown reachable at entry .*")
+# Audit A-1222-full (targets._W49_ARG_RULES): an argument or argument-memory field that real callers fix.
+ARG_RULE_LABEL = re.compile(r"(.*) \(value (0x[0-9a-f]+); audit A-1222-full\)")
 # Labels for in-adapter cases whose arguments are beyond domain (targets.sc_extra_cases).
 ARGUMENT_LABELS = {"sc_is_sync_frame": "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14"}
 
@@ -128,6 +137,7 @@ class Wave49Domain(unittest.TestCase):
         self.assertEqual(cleared, labelled)
         other = [(n, i, why) for n, i, why in self.scan["labelled"] if why != self.scan["beyond_osi"]]
         callers = json.loads((RV / "w49_stub_callers.json").read_text())
+        overrides = json.loads((RV / "domain_overrides.json").read_text())
         stub_reasons = set()
         for n, i, why in other:
             with self.subTest(case=(n, i)):
@@ -159,6 +169,20 @@ class Wave49Domain(unittest.TestCase):
                 if pc is not None:
                     self.assertEqual(n, "esp_smartconfig_start_local")
                     self.assertNotIn(int(pc.group(1), 16), (0, 1))
+                    stub_reasons.add(why)
+                    continue
+                ov = overrides.get(n, {}).get(str(i))
+                if ov is not None and why == ov["reason"]:
+                    # oracle/rv32/domain_overrides.json: a per-case label, keyed by index and case digest
+                    # (targets.cases checks the digest; audit A-1222-full decoder-state and length labels)
+                    stub_reasons.add(why)
+                    continue
+                ar = ARG_RULE_LABEL.fullmatch(why)
+                if ar is not None:
+                    # the rule is one of this body's, and the value it names is outside the rule's set
+                    rules = {r[4]: r for r in _W49_ARG_RULES.get(n, ())}
+                    self.assertIn(ar.group(1), rules)
+                    self.assertFalse(_w49_rule_admits(rules[ar.group(1)][2], int(ar.group(2), 16)))
                     stub_reasons.add(why)
                     continue
                 m = STUB_LABEL.fullmatch(why)
@@ -243,7 +267,8 @@ def _toolchain():
 
 @unittest.skipUnless(_toolchain(), "needs uv and the RISC-V toolchain (source ESP-IDF)")
 class VerifierAccounting(unittest.TestCase):
-    """End to end on sc_ht40_get_qos_auth_group_info, whose cases 20 and 21 clear the adapter."""
+    """End to end on sc_ht40_get_qos_auth_group_info, whose cases 20 and 21 clear the adapter (and whose generic
+    cases 1..11 hold a fill-pattern ht40_state, labelled by the A-1222 global screen)."""
     NAME = "sc_ht40_get_qos_auth_group_info"
     SOURCE = ROOT / "targets/esp32c3/baseline/main/rate_helpers/sc_ht40_get_qos_auth_group_info.c"
 
@@ -258,12 +283,17 @@ class VerifierAccounting(unittest.TestCase):
     def test_labelled_cases_do_not_count_but_are_listed(self):
         code, r = self._verify(self.SOURCE)
         self.assertEqual(code, 0, r.get("diagnostic"))
-        self.assertEqual([c["case"] for c in r["beyond_domain_cases"]], [20, 21])
+        # 20 and 21 clear the adapter; since audit A-1222 the global screen also labels the generic cases whose
+        # ht40_state holds the fixture's fill pattern (1..11: no writer stores it)
+        labelled = {c["case"]: c for c in r["beyond_domain_cases"]}
+        self.assertEqual(sorted(labelled), [*range(1, 12), 20, 21])
+        for i in range(1, 12):
+            self.assertIn("global ht40_state+0 = ", str(labelled[i]))
         self.assertEqual(sorted(r["beyond_domain_sites"]), ["0x1aa", "0x1b0", "0xbe", "0xc4"])
         edges = r["conditional_branch_edges"]
         for site in ("0xbe", "0xc4", "0x1aa", "0x1b0"):
             self.assertEqual(len(edges[site]), 1, site)       # one-way: labelled outcomes excluded
-        self.assertNotIn(r["negative_control_case"], (20, 21))
+        self.assertNotIn(r["negative_control_case"], labelled)
 
     def test_labelled_case_still_fails_on_a_mismatch(self):
         # `osi != 0` -> `osi != 1`: differs from retail only when g_osi_funcs_p is NULL,

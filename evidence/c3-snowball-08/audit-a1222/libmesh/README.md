@@ -18,14 +18,14 @@ only when its retail run reads the field with an out-of-set value and uses it.
    over the 17 pinned archives (relocations by symbol, section symbol and `.LANCHOR` alias; ESP-IDF
    source; C3 ROM linker scripts name neither symbol):
    - `g_log_level` (libcore `misc_nvs.o`, `.bss`): one store relocation, `esp_wifi_internal_set_log_level`
-     +0xa, after `bltu 7,a0` → **0..7**. The other 500 `%lo` references (libmesh, libnet80211) are `lw`. `misc_nvs.o` itself has no
+     +0xa, after an unsigned 7 < a0 rejection → **0..7**. The other 500 `%lo` references (libmesh, libnet80211) are `lw`. `misc_nvs.o` itself has no
      relocation against `.bss.g_log_level`.
    - `g_mesh_self_organized` (libnet80211 `ieee80211_mesh_quick.o`, `.data`, initial **1**): two `sb`
-     stores, `esp_mesh_init` +0x1b4 (`li a3,1`) and `mesh_set_self_organized` +0x8 (its a0: a C `bool`
+     stores, `esp_mesh_init` +0x1b4 (the constant 1) and `mesh_set_self_organized` +0x8 (its a0: a C `bool`
      from the public `esp_mesh_set_self_organized(bool, bool)`, directly at +0x24 or through its io
      message, byte +16 of the record) → **{0, 1}**. No anchor reaches its section.
-   - `g_mesh_ext_cfg`+189 (max_connection): `esp_mesh_set_ap_connections` stores 1..10 (`blez`,
-     `bge 10 - nonmesh`); `esp_mesh_set_config` compares the configured value with 10 (near +0x158; not fully traced); `esp_mesh_init`/`esp_mesh_stop` memset
+   - `g_mesh_ext_cfg`+189 (max_connection): `esp_mesh_set_ap_connections` stores 1..10 (it rejects values ≤ 0 and
+     values above 10 - nonmesh); `esp_mesh_set_config` compares the configured value with 10 (near +0x158; not fully traced); `esp_mesh_init`/`esp_mesh_stop` memset
      → **0..10**. The object escapes (memcpy), so this set rests on the API checks, not a full store
      census; an over-tight set can only remove credit.
    - Twins: a case whose only out-of-set fields are these gets an in-domain twin with the value

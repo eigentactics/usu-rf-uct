@@ -26,6 +26,9 @@
 #          (no escape with --fnptr); 19 the address in a0 (escape).
 #   CASE=20,21 (built with SPILL=24) --stack-subword-scalar: 20 the callee loads one byte of the node's slot (no
 #          escape with the option, stack-read without); 21 the callee memcpy's the slot (a block read: escape either way).
+#   CASE=23 (SPILL=28) a word load of the node's slot, only compared: still a frame read with the option.
+#   CASE=22 (SPILL=24) the guard of --stack-subword-scalar: the callee reassembles the node's slot from byte loads
+#          and keeps the word: the node escapes (stack-read) even with the option.
 #   CASE=8 an unknown-offset stack address in a register the callee never uses: refined, no escape.
 #   CASE=6 write join: wr() stores a word loaded through an untracked pointer (X | ESC, and ESC holds the node
 #          because leak() hands one to an external) into p; the caller reloads it and writes node+40 through it.
@@ -125,6 +128,14 @@ FN caller                       # spill a node at SPILL(sp), pass sp+24 to the c
         mv a0,a1
         li a1,0
         call osicall            # the address in a0 reaches a non-quiet adapter slot: escape
+        .elseif CASE == 23
+        mv a0,a1                # a1 = sp+24; the node's slot is sp+28 (SPILL=28)
+        li a1,0
+        call rdwc               # loads the slot's word and only compares it
+        .elseif CASE == 22
+        mv a0,a1                # a1 = sp+24, the node's slot (SPILL=24)
+        li a1,0
+        call rdw4               # reassembles the slot from its four bytes and keeps the word
         .elseif CASE == 20 || CASE == 21
         mv a0,a1                # a1 = sp+24; the node is spilled at SPILL(sp) (built with SPILL=24)
         li a1,0
@@ -279,10 +290,37 @@ FN keepa1                       # g_keep = a1
         ret
         .size keepa1, .-keepa1
 
-FN rdb                          # return *(uint8_t *)p
-        lbu a0,0(a0)
-        ret
+FN rdb                          # return *(uint8_t *)p != 0 (the byte is only compared)
+        lbu a5,0(a0)
+        li a0,0
+        beqz a5,1f
+        li a0,1
+1:      ret
         .size rdb, .-rdb
+
+FN rdwc                         # return *(int *)(p + 4) != 0
+        lw a5,4(a0)
+        li a0,0
+        beqz a5,1f
+        li a0,1
+1:      ret
+        .size rdwc, .-rdwc
+
+FN rdw4                         # g_dst = p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24
+        lbu a5,0(a0)
+        lbu a4,1(a0)
+        slli a4,a4,8
+        or a5,a5,a4
+        lbu a4,2(a0)
+        slli a4,a4,16
+        or a5,a5,a4
+        lbu a4,3(a0)
+        slli a4,a4,24
+        or a5,a5,a4
+        lui a4,%hi(g_dst)
+        sw a5,%lo(g_dst)(a4)
+        ret
+        .size rdw4, .-rdw4
 
 FN cpy4                         # memcpy(g_dst, p, 4)
         addi sp,sp,-16

@@ -1,0 +1,529 @@
+{
+ "serial": "removed-cov1of4-serial.log (not shipped)",
+ "elf": "removed-cov1of4/c3_diagnostic.elf (sha256 233782f3aff964884d14a60d1412c2fabd2d3cc4b081add702243ca31c21ea46)",
+ "probe": {
+  "functions": 98,
+  "overflow": 0
+ },
+ "entered": 95,
+ "reached": 58,
+ "reached_by_status": {
+  "candidate": 22,
+  "whole": 36
+ },
+ "reached_by_member": {
+  "llm_hci.o": 10,
+  "llm_adv.o": 7,
+  "arch_main.o": 7,
+  "vshci_task.o": 4,
+  "task.o": 3,
+  "lld.o": 3,
+  "emi.o": 2,
+  "rf_espressif.o": 2,
+  "rf_txpwr.o": 2,
+  "llm.o": 2,
+  "rwip_driver.o": 2,
+  "sdk_config.o": 2,
+  "rf_coexist_hook.o": 2,
+  "lld_adv.o": 1,
+  "hci_tl.o": 1,
+  "vhci.o": 1,
+  "osi.o": 1,
+  "llm_init.o": 1,
+  "hci.o": 1,
+  "llc.o": 1,
+  "rwip.o": 1,
+  "llm_scan.o": 1,
+  "intc.o": 1
+ },
+ "candidates_with_board_caller": [
+  {
+   "key": "adv_itf_version_is_legacy",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "ble_txpwr_set"
+  },
+  {
+   "key": "f_hci_le_set_adv_set_rand_addr_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "hci_le_set_adv_set_rand_addr_cmd_handler"
+  },
+  {
+   "key": "hci_le_rd_adv_ch_tx_pw_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rd_nb_supp_adv_sets_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rmv_adv_set_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "r_hci_tl_env_deinit",
+   "member": "hci_tl.o",
+   "coverage": "candidate",
+   "caller": "btdm_controller_deinit_internal"
+  },
+  {
+   "key": "hci_le_create_con_cancel_cmd_handler",
+   "member": "llm_init.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "r_rf_txpwr_dbm_get_hack",
+   "member": "rf_espressif.o",
+   "coverage": "candidate",
+   "caller": "hci_le_rd_adv_ch_tx_pw_cmd_handler"
+  },
+  {
+   "key": "lld_wl_rpa_res",
+   "member": "lld.o",
+   "coverage": "candidate",
+   "caller": "hci_le_rmv_dev_from_wlst_cmd_handler"
+  },
+  {
+   "key": "llm_util_flush_list",
+   "member": "llm.o",
+   "coverage": "candidate",
+   "caller": "r_llm_duplicate_list_clear"
+  },
+  {
+   "key": "r_lld_res_list_rem_hack",
+   "member": "lld.o",
+   "coverage": "candidate",
+   "caller": "hci_le_rmv_dev_from_rslv_list_cmd_handler"
+  },
+  {
+   "key": "btdm_controller_deinit_internal",
+   "member": "arch_main.o",
+   "coverage": "candidate",
+   "caller": "btdm_controller_deinit"
+  },
+  {
+   "key": "f_hci_le_set_scan_param_cmd_handler",
+   "member": "llm_scan.o",
+   "coverage": "candidate",
+   "caller": "hci_le_set_scan_param_cmd_handler"
+  },
+  {
+   "key": "f_hci_vendor_ble_init_adv_flow_control_cmd_handler",
+   "member": "vshci_task.o",
+   "coverage": "candidate",
+   "caller": "hci_vendor_ble_init_adv_flow_control_cmd_handler"
+  },
+  {
+   "key": "hci_le_add_dev_to_wlst_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rd_rf_path_comp_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rd_tx_pwr_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_set_dft_phy_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_set_rand_addr_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_wr_rf_path_comp_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_vendor_ble_csa_select_cmd_handler",
+   "member": "vshci_task.o",
+   "coverage": "candidate",
+   "caller": "r_ke_task_schedule_hack"
+  },
+  {
+   "key": "llm_is_non_con_legacy_act_ongoing_check",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "hci_le_set_rand_addr_cmd_handler"
+  }
+ ],
+ "reached_bodies": [
+  {
+   "key": "adv_itf_version_is_legacy",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "ble_txpwr_set"
+  },
+  {
+   "key": "ble_ext_config_init",
+   "member": "lld_adv.o",
+   "coverage": "whole",
+   "caller": "esp_ble_internal_test_reset"
+  },
+  {
+   "key": "f_hci_le_set_adv_set_rand_addr_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "hci_le_set_adv_set_rand_addr_cmd_handler"
+  },
+  {
+   "key": "hci_le_rd_adv_ch_tx_pw_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rd_nb_supp_adv_sets_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rmv_adv_set_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_set_adv_param_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "whole",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_set_scan_rsp_data_cmd_handler",
+   "member": "llm_adv.o",
+   "coverage": "whole",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "r_hci_tl_env_deinit",
+   "member": "hci_tl.o",
+   "coverage": "candidate",
+   "caller": "btdm_controller_deinit_internal"
+  },
+  {
+   "key": "API_vhci_host_check_send_available",
+   "member": "vhci.o",
+   "coverage": "whole",
+   "caller": "esp_vhci_host_check_send_available"
+  },
+  {
+   "key": "btdm_osi_funcs_register",
+   "member": "osi.o",
+   "coverage": "whole",
+   "caller": "esp_bt_controller_init"
+  },
+  {
+   "key": "hci_le_create_con_cancel_cmd_handler",
+   "member": "llm_init.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "r_btdm_task_post_from_isr_hack",
+   "member": "task.o",
+   "coverage": "whole",
+   "caller": "r_rwbtdm_isr_wrapper_hack"
+  },
+  {
+   "key": "r_btdm_task_recycle_hack",
+   "member": "task.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_task"
+  },
+  {
+   "key": "r_btdm_vnd_ol_task_env_get",
+   "member": "task.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_init"
+  },
+  {
+   "key": "r_emi_em_base_init",
+   "member": "emi.o",
+   "coverage": "whole",
+   "caller": "r_emi_init"
+  },
+  {
+   "key": "r_emi_init",
+   "member": "emi.o",
+   "coverage": "whole",
+   "caller": "rw_pre_main"
+  },
+  {
+   "key": "r_hci_init",
+   "member": "hci.o",
+   "coverage": "whole",
+   "caller": "r_rwip_init"
+  },
+  {
+   "key": "r_llc_init",
+   "member": "llc.o",
+   "coverage": "whole",
+   "caller": "r_rwble_init"
+  },
+  {
+   "key": "r_rf_txpwr_dbm_get_hack",
+   "member": "rf_espressif.o",
+   "coverage": "candidate",
+   "caller": "hci_le_rd_adv_ch_tx_pw_cmd_handler"
+  },
+  {
+   "key": "r_rw_rf_init",
+   "member": "rf_espressif.o",
+   "coverage": "whole",
+   "caller": "r_rwip_init"
+  },
+  {
+   "key": "ble_txpwr_set_inter",
+   "member": "rf_txpwr.o",
+   "coverage": "whole",
+   "caller": "sdk_config_set_derived_opts"
+  },
+  {
+   "key": "bt_controller_txpwr_level_2_index",
+   "member": "rf_txpwr.o",
+   "coverage": "whole",
+   "caller": "ble_txpwr_set_inter"
+  },
+  {
+   "key": "lld_wl_rpa_res",
+   "member": "lld.o",
+   "coverage": "candidate",
+   "caller": "hci_le_rmv_dev_from_wlst_cmd_handler"
+  },
+  {
+   "key": "llm_util_flush_list",
+   "member": "llm.o",
+   "coverage": "candidate",
+   "caller": "r_llm_duplicate_list_clear"
+  },
+  {
+   "key": "r_lld_core_init",
+   "member": "lld.o",
+   "coverage": "whole",
+   "caller": "r_lld_init"
+  },
+  {
+   "key": "r_lld_res_list_rem_hack",
+   "member": "lld.o",
+   "coverage": "candidate",
+   "caller": "hci_le_rmv_dev_from_rslv_list_cmd_handler"
+  },
+  {
+   "key": "r_llm_le_scan_duplicate_opt_get",
+   "member": "llm.o",
+   "coverage": "whole",
+   "caller": "llm_exception_list_init"
+  },
+  {
+   "key": "r_rwip_driver_init",
+   "member": "rwip_driver.o",
+   "coverage": "whole",
+   "caller": "r_rwip_init"
+  },
+  {
+   "key": "r_rwip_init",
+   "member": "rwip.o",
+   "coverage": "whole",
+   "caller": "rw_pre_main"
+  },
+  {
+   "key": "r_rwip_prevent_sleep_set_hack",
+   "member": "rwip_driver.o",
+   "coverage": "whole",
+   "caller": "r_rwip_driver_init"
+  },
+  {
+   "key": "sdk_config_get_mask",
+   "member": "sdk_config.o",
+   "coverage": "whole",
+   "caller": "llm_duplicate_list_init"
+  },
+  {
+   "key": "sdk_config_set_opts_ext",
+   "member": "sdk_config.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_init"
+  },
+  {
+   "key": "ble_42_adv_funcs_reset",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_funcs_table_ready_wrapper"
+  },
+  {
+   "key": "ble_cmd_handler_register",
+   "member": "vshci_task.o",
+   "coverage": "whole",
+   "caller": "scan_stack_enableAdvFlowCtrlVsCmd"
+  },
+  {
+   "key": "ble_enc_funcs_reset",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_funcs_table_ready_wrapper"
+  },
+  {
+   "key": "bt_rf_coex_hook_st_param_set",
+   "member": "rf_coexist_hook.o",
+   "coverage": "whole",
+   "caller": "0x4002adba"
+  },
+  {
+   "key": "btdm_controller_deinit_internal",
+   "member": "arch_main.o",
+   "coverage": "candidate",
+   "caller": "btdm_controller_deinit"
+  },
+  {
+   "key": "btdm_controller_get_compile_version",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "esp_bt_controller_init"
+  },
+  {
+   "key": "btdm_controller_init",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "esp_bt_controller_init"
+  },
+  {
+   "key": "btdm_rw_run",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_task"
+  },
+  {
+   "key": "coex_hook_check_wifi_sleep",
+   "member": "rf_coexist_hook.o",
+   "coverage": "whole",
+   "caller": "bt_rf_coex_hook_st_set"
+  },
+  {
+   "key": "f_hci_le_set_scan_param_cmd_handler",
+   "member": "llm_scan.o",
+   "coverage": "candidate",
+   "caller": "hci_le_set_scan_param_cmd_handler"
+  },
+  {
+   "key": "f_hci_vendor_ble_init_adv_flow_control_cmd_handler",
+   "member": "vshci_task.o",
+   "coverage": "candidate",
+   "caller": "hci_vendor_ble_init_adv_flow_control_cmd_handler"
+  },
+  {
+   "key": "hci_le_add_dev_to_wlst_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_clear_rslv_list_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "whole",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rd_rf_path_comp_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_rd_tx_pwr_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_set_dft_phy_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_set_rand_addr_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_le_wr_rf_path_comp_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_rd_local_supp_cmds_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "whole",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_set_evt_mask_cmd_handler",
+   "member": "llm_hci.o",
+   "coverage": "whole",
+   "caller": "r_llm_hci_command_handler"
+  },
+  {
+   "key": "hci_vendor_ble_csa_select_cmd_handler",
+   "member": "vshci_task.o",
+   "coverage": "candidate",
+   "caller": "r_ke_task_schedule_hack"
+  },
+  {
+   "key": "llm_is_non_con_legacy_act_ongoing_check",
+   "member": "llm_hci.o",
+   "coverage": "candidate",
+   "caller": "hci_le_set_rand_addr_cmd_handler"
+  },
+  {
+   "key": "r_intc_enable",
+   "member": "intc.o",
+   "coverage": "whole",
+   "caller": "btdm_controller_task"
+  },
+  {
+   "key": "r_register_esp_vendor_cmd_handler_hack",
+   "member": "vshci_task.o",
+   "coverage": "whole",
+   "caller": "r_rwip_init"
+  },
+  {
+   "key": "rw_em_show",
+   "member": "arch_main.o",
+   "coverage": "whole",
+   "caller": "rw_pre_main"
+  }
+ ],
+ "ambiguous": [],
+ "unreached_by_status": {
+  "whole": 2837,
+  "candidate": 5424,
+  "unverified": 2
+ }
+}

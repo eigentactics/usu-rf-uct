@@ -289,3 +289,78 @@ disabled-by-esp-idf (`CONFIG_BLE_MESH` default n).
 
 These stay candidates: held (private); see coordinator. Their names are not tracked:
 `desk-1.json` records only the count (coordinator 2026-12-21), and the list is the coordinator's.
+
+## BLE VHCI round 1 (sweep): 109 bodies whole (2026-12-22)
+
+This is round 1 of `ROUNDS.md` on one board with no radio: the sweep never sends an enable with enable=1.
+BLE TX was -12 dBm, set and read back for every power type. Evidence: `vhci-sweep-20261222T062526/`
+(`round.json`, per-shard `cov<K>of4/` and `reached-bt.json`).
+
+**Changes to the sweep before it passed** (each a coordinator ruling or ESP-IDF's own usage):
+- The Host Number Of Completed Packets step for an unknown handle is removed.
+- All periodic-advertising steps are removed as a block. Both were retail faults; details are with the
+  coordinator.
+- The vendor ADV flow-control update (OCF 0x010a) is sent without awaiting a completion. ESP-IDF's host sends
+  it that way (`HCI_CMD_MSG_F_SRC_NOACK`), and the controller sends none.
+- `tools/test_ble_vhci_rounds.py` now also checks that periodic advertising appears only in round 3b.
+
+**Result.**
+- Retail, removed and removed-romov passed. Their BLE HCI, PASS and VALUE lines are identical.
+- All 8 coverage shards passed: `removed-cov1..4of4` and `removed-romov-cov1..4of4` (held bodies
+  uninstrumented).
+- The override shards are pooled by `romov_reach.py --bt` and registered in `rom_override.REACHED` and
+  `reach_receipts.OVERRIDE_RUNS`.
+- The board's factory image was read back before every session and restored afterwards (factory-ok).
+
+**Promoted candidate → whole:** 109 libbtdm_app bodies (`promote --fixture
+c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526`). None of them is held or carries a disposition.
+
+## BLE VHCI round 2 (DTM): 20 bodies whole (2026-12-22)
+
+Round 2 of `ROUNDS.md` on one board with no peer:
+- DTM transmitter and receiver tests on BLE RF channels 39 (2480 MHz) and 12 (2426 MHz) only;
+- 14 TX tests of 150 ms at -24 dBm, with every BLE power type set and read back.
+
+Evidence: `vhci-dtm-20261222T065718/`.
+- Retail, removed and removed-romov passed, and their BLE HCI, PASS and VALUE lines are identical.
+- All 8 coverage shards passed.
+- The override shards are pooled by `romov_reach.py --bt` and registered as in round 1.
+- The board's factory image was read back before every session and restored afterwards (factory-ok).
+
+**Promoted candidate → whole:** 20 libbtdm_app bodies, none held or disposed.
+
+## BLE VHCI round 3 (extadv, legacy PDUs): 3 bodies whole (2026-12-22)
+
+Round 3 of `ROUNDS.md` on one board with no peer:
+- non-connectable, non-scannable legacy advertising on channels 37–39, about 5 s at -12 dBm;
+- no scanning, no AUX or periodic advertising (round 3b stays unrun).
+
+Evidence: `vhci-extadv-20261222T074803/`.
+- Retail, removed and removed-romov passed with identical BLE HCI, PASS and VALUE lines, and all 8 coverage
+  shards passed.
+- The override shards are registered as in rounds 1–2.
+- The board was restored and read back (factory-ok).
+
+**Promoted candidate → whole:** 3 libbtdm_app bodies, none held or disposed. Round 1's sweep had already
+reached most of this round's routes.
+
+## BLE VHCI round 4 (connection, both roles): 35 bodies whole (2026-12-22)
+
+Round 4 of `ROUNDS.md` used two of our own boards. The peer runs the other role's peer image (retail
+controller). Each image runs two sessions: LE Create Connection, then LE Extended Create Connection.
+- **Links.** Directed advertising and an initiator that names only the test addresses, so neither board scans.
+- **Channels.** Data channels 22–34 (Wi-Fi channel 11's band) are never in the map.
+- **Keys.** A per-session LTK from LE Rand, never stored or printed.
+- **Power.** -12 dBm on both boards.
+- **Held bodies.** Held receive-path bodies run only as ordinary traffic (reach-only ruling) and are left
+  uninstrumented.
+
+Evidence: `vhci-conn-central-20261222T081731/` (4a, measured central) and
+`vhci-conn-peripheral-20261222T085011/` (4b, measured peripheral).
+- In each role, retail, removed and removed-romov passed with identical BLE HCI, PASS and VALUE lines, and
+  all 8 coverage shards passed.
+- The override shards are registered as in rounds 1–3.
+- The measured board was restored to factory and the peer to as-found after every session, both read back.
+
+**Promoted candidate → whole:** 35 libbtdm_app bodies (33 in 4a, 2 more in 4b), none held or disposed.
+Round 3b (`peradv`) stays unrun, per the BLE ruling.
