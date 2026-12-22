@@ -737,10 +737,120 @@ empty-queue head never used as an element. In ptsto, the smear's kinds 2–4 are
 - First escapes: vap/node held (private), `g_ic` `cnx_sta_leave+0x156`.
 - Without `--range-copies`: 410 / 408 / 412 / 127, with vap/node at `scan_profile_check+0x1f8`.
 
+## Step 12: the wps_funcs table; lemma N's open rows
+
+### The node/vap first escape (a site in a held function)
+
+The step 11 first escape of vap and node is an indirect call through `*(*(g_ic+444) + 0)`, guarded by NULL tests of
+the holder and the slot. It passes a frame address in a0, so with the callee unresolved the frame escaped (`stack-escape`). Details are in the coordinator's private
+notes; the model change below needs no judgement about the held function itself, only about the ESP-IDF callee.
+
+- `g_ic+444` holds the WPS callback table. `wifi_set_wps_cb_process` (the ioctl handler that
+  `esp_wifi_set_wps_cb_internal` queues) frees the old table and stores its argument there. ESP-IDF calls
+  `esp_wifi_set_wps_cb_internal` only from `esp_wps.c`: with `wps_cb` (os_zalloc'd at :1316, all four fields
+  assigned at :1320-1323) at :1330, and with NULL at :749 and :1401.
+- Writers of `g_ic+444..447`:
+  - flash: globflow.py target `g_ic:444-447` over libnet80211, libpp and libespnow: 13 STORE rows, of which one
+    is the writer (`wifi_set_wps_cb_process+0x30`). The other 12 are byte or word stores at offset 24 through
+    bases that globflow takes to be `g_ic+420` (`ieee80211_encap_esfbuf`, `ieee80211_alloc_action_vendor_spec`,
+    `ieee80211_add_action_vendor_spec_esp`, `ieee80211_output_raw_process`, `ieee80211_set_tx_desc`,
+    `ieee80211_hostap_send_beacon_process`): the same eb-field abstraction as the `+436` census (review 71).
+    The census also has 1336 INDEXED and 145 BULK rows, so, as for `wpa_funcs`, the table has no `smear_census`:
+    the holder load still reads `g_ic`'s smear;
+  - ROM: `romflow.py` on the rev0, rev3 and rev101 listings finds no store to `g_ic+444..447` (and no store
+    through `g_ic` at an unknown offset);
+  - the in-run writer check (`CBTABLE wps_funcs`).
+- Slot 0 is `static bool wps_parse_scan_result(struct wps_scan_ie *scan)` (`esp_wps.c:240`). It reads `scan` and
+  the IEs its fields point to, copies their contents (`:289`, `:309`, `:316`), never stores `scan` or a pointer
+  loaded from it, and never writes through it. Its libnet80211 callees are already entry roots. The ext entry
+  declares a0 as a pointer that is read only (no `retain`, no `write`).
+- Slots 4 (NULL), 8 (`wps_sm_rx_eapol`, pointers retained, conservative) and 12 (`wps_start_pending`, no
+  arguments) are declared too.
+
+Control (`c_cb.S` CASE=7): a frame holding `&g_obj` passed to a slot function that only reads its argument keeps
+`g_obj` from escaping (`cb_ctl_nr.json`); with a retaining slot (`cb_ctl.json`) it escapes through the frame
+(`stack-escape`). Mutant `ext-retain-no-frame` (a retained frame argument no longer escapes the frame) is caught.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies`):
+
+- `CBTABLE wps_funcs ... applied` (the writer check passes).
+- The first escape of vap and node is unchanged: the holder load also reads `g_ic`'s smear (no `smear_census`),
+  and the smear brings in values that are not the table. This is the same block as `cnx_sta_leave+0x156`.
+- Diagnostic only (not evidence): with `smear_census` forced on `wpa_funcs` and `wps_funcs`, the site resolves,
+  and the first escape moves to a later site in the same held function, which reaches the adapter's
+  `_event_post` with a frame address through an in-model wrapper.
+
+**`--osi-event-copy`** (opt-in). For the adapter slot `_event_post` (ESP-IDF `esp_event_post_wrapper`, which
+calls `esp_event_post(base, id, const void *data, size_t size, ticks)`; the data are copied), only the frame
+words that overlap `[data, data + size)` have their contents escape, when `size` is a constant or bounded under
+`--index`. The frame itself no longer escapes. The base, id, size and ticks arguments escape as before, and
+nothing is written through `data`.
+
+- Control: `c_evt.S`.
+  - Posting a frame scalar keeps `&g_obj`, held in another frame word, from escaping; the base case without the
+    option escapes the frame.
+  - Posting the word that holds `&g_obj` makes it escape (`osi-event-copy`).
+  - An unbounded size escapes the frame.
+  - An 8-byte post of words without pointers keeps `&g_obj`.
+  - Mutant `evt-no-range` is caught.
+- It covers direct adapter calls only. The later held-function site reaches `_event_post` through an in-model
+  wrapper, whose stack summary marks its data parameter as retained (stackuse.py treats every
+  `OSI_RETAIN` slot so). Handling that needs a summary attribute for "contents escape over a size-bounded range"
+  (next step). With the option on, the pass-1 counts are unchanged (vap+312 404, node+0 406, `g_ic+16` 127).
+
+### Lemma N's open rows (s_wifi_nvs+1014 ≤ 15)
+
+**The 8 rows.** They all write one 5-entry array of 140-byte records at `s_wifi_nvs + 160 + 140*k`:
+
+- `wifi_station_set_config_local_2` (+0x476, +0x496, +0x49a, +0x4ae, +0x4ba, +0x4da, +0x560): `k` is its
+  second argument. Its only two calls are in `wifi_set_config_process`, and the function's address is not taken:
+  - +0x4f0 passes `s8` (via +0x4ec) or `s5` (via +0x522). `s8 = zext.b(s9)` at +0x3f4, inside the loop
+    +0x3f0..+0x502 that runs `s9` from 0 while `s9 != 5`, and +0x4a0 is reached only after +0x3f4. `s5` is 0 at
+    the loop at +0x518 (set at +0x1c, tested zero at +0x22, unchanged on the paths to +0x506), which runs it
+    while `s5 != 5`. So `k` ∈ 0..4.
+  - +0x54e passes the byte `overwrite_save_ap_id` (a one-byte local static of this function; its three
+    relocations are all here). It is reset to 0 when it equals 5 (+0x540, +0x544) and incremented after the
+    call (+0x556..+0x55c), and starts at 0 (`.bss`). So `k` ∈ 0..4.
+- `wifi_connect_process+0x29e` (memcpy, 36 bytes): `k = s0`, which both loops that reach +0x138 run from 0
+  while `s0 != 5`.
+
+So the records end below +860, and none of the 8 rows reaches +1014.
+
+**Other rows the census leaves wide.**
+
+- `wifi_station_save_ap_channel+0x4e` (`sb` at `299 + 140*k`): `299 + 140k = 1014` has no integer solution.
+- `ieee80211_nvs_set_default_ssid+0x50`, `wifi_set_default_ssid+0x44` (sprintf at +876, length 0..255 in the
+  census): the format is `ESP_%02X%02X%02X` with three byte arguments, so 11 bytes (+876..+886).
+- `wifi_softap_set_config+0x628` (memcpy at +876, length unknown in the census): both paths to it set the
+  length to 32.
+- Held functions: classed privately (counts only here): of 24 rows, 20 have constant ranges that miss +1014,
+  2 are forward copies that start past +1014, and 2 are memsets that write 0 at +1014 or miss it for every
+  index. None stores a value above 15 at +1014.
+
+**The NVS load.** `wifi_nvs_cfg_init` registers item 29 at `s_wifi_nvs+1014`: u8, size 1, min 1, max 15,
+default 10. `wifi_nvs_load` reads a u8 item with a nonzero minimum, stores it, then checks `min ≤ v ≤ max` and
+stores the default if it fails (+0xda..+0x118, +0x23a). No other item covers +1014 (item 25 is +979..+1010;
+item 30 starts at +1016). `wifi_nvs_set` stores through the item pointer; of its 80 calls (all direct; its
+address is not taken), only `wifi_softap_set_config+0x6e2` passes item 29, with the byte it just loaded from
++1014.
+
+**What remains** (indirect calls that receive an `s_wifi_nvs` address below +1014; census escape groups):
+
+| Site | Target | Address | Status |
+|---|---|---|---|
+| `wifi_disable_pmf_config_process+0x126` | `net80211_funcs` slot 204 (the ROM interface table) | +0 in a0 | open: the only flash store to slot 204 found is NULL; needs a census of the slot |
+| `ieee80211_beacon_construct+0x248` | slot 68 of a table the caller passes in a3 | +876 in a2 | open: needs the caller's table |
+| `current_task_is_wifi_task+0x10` | OS adapter slot 164 | +0 left in a0 | open: needs the slot's arity (osi_arity) |
+| 14 sites, a4 | OS adapter calls | +0 in a4 | step 8: no callee reads a4 |
+| `scan_profile_check+0x58c` | `wpa_funcs` slot 56, `wpa_config_parse_string(const char *, size_t *)` | +47 in a0 | read only (`const`); writes only `*len` in the frame |
+| `ieee80211_sta_new_state+0xea0` | `wapi_funcs` slot 24 | +47 | the holder is NULL in the default configuration (step 10) |
+| `ieee80211_update_phy_country+0x26`, `wifi_nvs_init+0x40` | OS adapter slots 216, 292 | +1028, +1040 | addresses past +1014 |
+| frame-slot and console groups | `scan_prefer_chan`, `wifi_log`, the item table | | as step 9 |
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 91 checks and 30 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 98 checks and 32 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -823,6 +933,7 @@ without and with the option where both matter.
 - A holder that is NULL in the default configuration (step 10, `cb_ctl_nd.json`): the call through it calls
   nothing.
 - Range-limited copies (step 11, `c_rcopy.S`): see step 11.
+- A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (step 12, `c_evt.S`): see step 12.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
