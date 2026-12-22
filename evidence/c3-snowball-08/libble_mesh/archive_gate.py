@@ -38,7 +38,7 @@ def main():
         bodies[key] = {"archive_field": e["archive"], "member": e["member"],
                        "disposition": "disabled-by-esp-idf", "gate": GATE[e["archive"]]}
     out = {"schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
-           "archive": "libble_mesh.a", "desk": "bt-desk-1", "date": "2026-12-21", "ruling": "",
+           "archive": "libble_mesh.a", "desk": "bt-desk-1", "date": "2026-12-21", "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: bt-desk-1 second pass'): archive-level disabled-by-esp-idf is sufficient for libble_mesh.a and its log_compressed variant (linked only with CONFIG_BLE_MESH, default n); existing whole entries keep an opt-in note, as with FTM",
            "domain": "BT desk domain (coordinator 2026-12-21): default sdkconfig plus CONFIG_BT_ENABLED=y",
            "dispositions": {"disabled-by-esp-idf": "the archive is linked only under a non-default Kconfig option, "
                                                    "so the body is absent from every default-configuration image"},
