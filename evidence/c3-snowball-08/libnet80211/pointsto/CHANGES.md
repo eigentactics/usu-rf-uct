@@ -8,6 +8,103 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-types (step 2 of the unblock plan): additions, all opt-in
+
+Sibling lanes claude/pt-arity (external arity/retain table) and claude/pt-channels (OS-adapter
+channels) change ptsto.py in parallel. Every pt-types change is behind one of the options below and is
+marked `pt-types` in the source; with none of them given the output is unchanged (`controls/run.sh` and
+`eb/controls-eb.sh` pass as before). Controls: `types/controls-types.sh` (`types/c_fp.S`).
+
+- `--exact-ret`: a direct call to an analysed function returns exactly what the callee's `ret` and
+  tail-exit sites hold, a0 and a1 kept apart (RET/RET1), instead of that join plus X. Calls to
+  externals, to bodiless functions and unresolved indirect calls keep X (and ESC). This removes the X
+  that made `esf_buf_alloc_dynamic`'s own eb an untracked base after `esf_buf_alloc_dynamic_default_handler`
+  (which returns 0) and that a1 = X added to every allocation wrapper's result.
+- `--auto-alloc`: every OS-adapter allocation call (`ALLOC_SLOTS`: `_malloc`, `_wifi_malloc`, `_wifi_zalloc`,
+  `_wifi_calloc`, `_malloc_internal`, `_zalloc_internal`, `_calloc_internal`, the two reallocs) that no
+  `--alloc` names is its own tracked type `@FUNCTION+0xADDR` (allocation-site abstraction). Heap containers
+  (function tables, queues, BA/reorder state, per-node TX structures) are then tracked objects, so a
+  vap/node/eb pointer stored into them is a field write, not an escape. A realloc result is also the old
+  block, and the new block holds the old block's contents.
+- `--fnptr` (function-pointer and global-escape model):
+  - a function address is the G atom of its defining section and offset (`FNKEY`); an indirect call or
+    indirect tail jump whose target register holds only function atoms (and NULL, which faults) calls
+    exactly those functions, binding their parameters directly;
+  - an indirect call whose target holds only the address of one undefined symbol is a direct call to that
+    external (COPY/ZERO/NOESC/CHARW, the escape of its arguments, and the sibling arity/retain table apply);
+  - an indirect call through an unknown pointer (X) reaches only the functions an unknown pointer can name:
+    external entry points (named outside, or escaped: `FN-ESC`) and the ROM bodies whose entry address is a
+    word of the ROM ELF's data segments (a ROM table may hold it; other ROM code is outside the closure),
+    not every address-taken function. A function address is never hidden in X except by escaping, the same
+    invariant ESC gives tracked objects (`xcallable`; PARAM_IND/RET_IND follow it). Function atoms that the
+    target also held are bound directly;
+  - a `lui` without a relocation is an absolute-address atom `('A', v)` (moved by `addi`); a load or store
+    through it inside ROM-visible DRAM is the global `load_rom` names there. ROM bodies keep callee-saved
+    bases (e.g. `lui s6,0x3fce0` for `pp_wdev_funcs`) across labels, where load_rom's synthesised
+    relocations stop (it resets its lui tracking at every branch target). Elsewhere an `A` base behaves as X,
+    as before. Exercised only with `--rom-elf` (no assembled control);
+  - an unresolved indirect target may be code outside the model (an application or ESP-IDF callback):
+    its arguments and their contents escape (`indirect-unresolved`; before, nothing escaped there), and
+    its result includes ESC;
+  - initial contents: each R_RISCV_32 data relocation seeds the word it initialises (function tables,
+    callback structs); before, a load saw only stored values;
+  - an escaped function address makes the function an external entry point (`FN-ESC` under
+    `PTSTO_DEBUG=esc|esctype|fnesc`): its parameters become X | ESC from then on;
+  - an escaped global (`GESC`: its address reached an external, untracked memory or an unresolved call;
+    or code outside the set names it) escapes its stored and initial contents, and later stores into it;
+    a load from it also returns X | ESC (outside code may have stored there);
+  - what an external entry point returns (a0 and a1) escapes (`return-to-external`; before, nothing
+    escaped there), unless every C declaration of it returns `void` or a non-pointer scalar
+    (`--entry-refs` third column; assumption A-PROTO: outside callers follow the C declarations, which
+    needs a ruling) and its address has not escaped;
+  - store-through-untracked also escapes G atoms (function and global addresses), not only T atoms.
+- `--entry-refs FILE` (with `--fnptr`; FILE from `types/entry_refs.py IDF_PATH OBJ...`): the closed world.
+  Only functions that code outside the analysed archives names (ESP-IDF sources and headers, other
+  prebuilt archives' undefined symbols) and `--extern-entry` are external entry points from the start (ROM
+  bodies under `--rom-elf` too: ROM code outside the analysed closure does not run); others become entry points only when their
+  address escapes. Without it every global or address-taken function is an entry point, as before.
+  Globals named by FILE start escaped; so do globals named by `--rom-ld` scripts in a flash-only run (with
+  `--rom-elf` or `--rom`, the ROM code that runs is the analysed closure: the eb lane's ROM-closure
+  assumption).
+- `--asub-sites FILE|all`: A-SUB (an unknown-offset pointer into a `--layout` sub-object, or one moved by a
+  known amount, stays in that sub-object) applies only at the arithmetic sites FILE lists (`FN+0xADDR`); at
+  every other site the pointer becomes "anywhere in the object". `all` applies it everywhere (the old
+  behaviour) but still reports. Each site that needed A-SUB gets an `ASUB site sub applied|refused` line,
+  so the ruling's per-site proofs have an exact list. Without the option, A-SUB is applied silently as before.
+- `--copy-exact`: a copy of constant length n from a known offset k of a tracked heap object copies only the
+  words overlapping [k, k+n) plus the object's smear (as the merged tool already did for globals), and
+  X | ESC when the source object has escaped. Before, any copy from a node (a 6-byte MAC copy) carried every
+  pointer the node type holds. `--layout` sub-object and `--static-obj` sources keep the old rule.
+- `--merge-writes`: one WRITE/GWRITE record per write site, its value atoms joined. By default every distinct
+  value set a site stores during the fixpoint is its own record and output line (stringified when recorded,
+  for every global store too), so default WRITE counts are (site, value) pairs; with this option, sites.
+  Memory, not soundness.
+- `PTSTO_JCACHE=N` bounds the join cache (default 400000, as before). The cache keeps every cached pair of
+  sets alive; a full run with all pt-types options held 23 GB in pass 2 with the default. Results do not
+  depend on it.
+- `PTSTO_DEBUG=escsites` prints `ESCSITE type why site` (stderr) for every site where a tracked type entered
+  ESC, and `fnesc`/`esc`/`esctype` print `FN-ESC` and `G-ESC` (escaped function addresses and globals).
+- `--zero-init`: a never-stored word reads 0 (NULL) instead of X when it belongs to a heap type born only at
+  zeroing slots (`_wifi_zalloc`, `_zalloc_internal`, `_calloc_internal`, `_wifi_calloc`; node and vap are) or to a
+  `.bss`/`.sbss` global. An object that a block write of unknown bytes may have reached (EXTW, CHARW, COPY,
+  memset with a non-zero or unknown value) falls back to X. A load through an allocation's NULL (`('N',)`)
+  reads nothing (A-NULL), like a load through `('C', 0)`; before, it read X. With `--fnptr`, an indirect call
+  whose target holds only NULL calls nothing.
+- Fix (shared path, not opt-in): a ROM body from `load_rom` had no `.jt`, so its first indirect `jr` crashed
+  the run (`AttributeError`; every `--rom-elf` run of the merged tool did). `load_rom` now classifies each
+  indirect `jr`: a switch dispatch (the target register's last definition is `lw rX,0(rY)` and rY's is an
+  `add`) follows the switch tables found in the body (lui+addi addresses in the ROM's read-only data, read
+  from the ELF while the words point into the function; rev3 and rev101 each have 4 such dispatches, in
+  `ppTask`, `rssi_margin` and `TRC_AMPDU_PER_{UP,DOWN}_THRESHOLD`; with no table found, every instruction of
+  the function); every other indirect `jr` (40 of 44, e.g. `ic_ebuf_alloc` through `pp_wdev_funcs`) is an
+  indirect tail call, as for archive bodies. Bodies from node/romview.py (`--rom`), which carry neither
+  attribute, take both. Archive bodies are unchanged.
+- `--diag-no-cascade`: DIAGNOSTIC ONLY, unsound. Loads from untracked memory do not return ESC, so each
+  ESCAPE line is a root escape. The output says so; it is never evidence.
+- Merged claude/pt-arity (6c666238) into this lane: `--ext-table` applies on the resolved-external path
+  too (`--fnptr` table slots naming an external); with `--fnptr`, an unresolved indirect call escapes through
+  `indirect-unresolved` and pt-arity's `--indirect-ext` escape is not applied a second time there.
+
 ## pt-arity (claude/pt-arity): --ext-table, and four soundness fixes in shared paths
 
 New options:
