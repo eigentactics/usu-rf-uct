@@ -126,7 +126,9 @@ add writers.
   application store. Evidence in `../CHANGES.md`: the bootloader's and the application's static DRAM end below the
   ranges, the heap excludes the ROM-reserved region from `dram0_rtos_reserved_start` (rev3: 0x3fcdf060), and every
   reset runs the ROM's clear loop again. ROM read-only words are facts of the mask ROM.
-- `--ctz-range` reads one ROM body by hand (`__ctzsi2`); the control checks the -1 case is kept.
+- `--ctz-range` reads one ROM body by hand (`__ctzsi2`: the stub 0x400007a8 jumps to the rev3 body at 0x40053020;
+  no stores; one read of ROM `__clz_tab`). Review 67 approved the reading; the `f_ctzlo` control checks the -1 case is
+  kept.
 - `--count-loops` and `--data-zero` add no assumption: the first is a structural check (CHANGES.md lists its five
   conditions), the second applies pt-channels' already-ruled `zero_word` in the `--fnptr` model.
 
@@ -141,7 +143,7 @@ registered function addresses.
 
 ## Controls
 
-`controls-ppbases.sh` (`c_pp.S`, `rom_mini.S` linked at ROM addresses, `rom_mini.ld`), 36 checks, each option off
+`controls-ppbases.sh` (`c_pp.S`, `rom_mini.S` linked at ROM addresses, `rom_mini.ld`), 37 checks, each option off
 and on:
 
 - `--count-loops`: `f_cl4` resolves; `f_cl5` (K one past the table), `f_clstart` (starts above K-1), `f_cldef` (a
@@ -154,10 +156,12 @@ and on:
   one range and one read-only name.
 - addend fix: `rom_set`'s `sw a0,-1688(a5)` is a writer of `p_set+0` and not of `p_set+0x698`.
 - `--ctz-range`: `f_ctz` (33-entry table, index -1..31 plus 1) resolves; `f_ctzn` (32 entries) does not, which
-  catches a model that drops the -1 result.
+  catches a model that returns 32 for 0 (index 33). `f_ctzlo` (review 67: 32 entries at `g_ctzlo+4`, a non-function
+  word at `g_ctzlo+0`) stays unresolved because -1 reads `g_ctzlo+0`; it is what catches a model that drops the -1
+  result (that mutant passes every other check).
 - option guards: `--rom-init` without `--rom-elf`/`--zero-init` and `--count-loops` without `--index` are refused.
 - `MUTANTS=1`: mutant 1 (the old addend) fails the two addend checks; mutant 2 (every loop accepted) fails four
-  `--count-loops` checks.
+  `--count-loops` checks; mutant 3 (review 67: `__ctzsi2` never returns -1) fails `ctz-on-lo`.
 
 ## Reproduction
 

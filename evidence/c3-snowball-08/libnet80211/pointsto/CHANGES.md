@@ -12,8 +12,8 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c). Sibling claude/pt-stack (stack rule) changes the stack/escape path; nothing
 here touches it (`stack-escape`, `spill-to-escaped-stack` and the frame model are unchanged). Every change is marked
-`pt-ppbases` in the source. Controls: `ppbases/controls-ppbases.sh` (`c_pp.S`, `rom_mini.S`, `rom_mini.ld`; 36 checks,
-`MUTANTS=1` adds two mutants that must fail). `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`,
+`pt-ppbases` in the source. Controls: `ppbases/controls-ppbases.sh` (`c_pp.S`, `rom_mini.S`, `rom_mini.ld`; 37 checks,
+`MUTANTS=1` adds three mutants that must fail). `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`,
 `types/controls-types.sh`, `ext/run.sh`, `index/controls-index.sh` and `controls-chan/run.sh` pass unchanged.
 
 - **Fix (shared path, not opt-in): `load_rom`'s synthesised relocation addend.** For a ROM load or store
@@ -48,8 +48,11 @@ here touches it (`stack-escape`, `spill-to-escaped-stack` and the frame model ar
   four-iteration initialisation loop, whose store then addressed NULL + 0x320 + 4i past the no-access page). New output line:
   `CLOOP fn+0xaddr reg K`. Mutant 2 (every loop accepted) fails four checks.
 - `--ctz-range` (needs `--index`): a direct call to `__ctzsi2` returns {0..31, 0xffffffff}: the archives' calls
-  bind to the ROM body (0x40053020: `neg`/`and` isolate the lowest set bit, `__clz_tab` lookup plus the shift
-  count minus 1, so 0 gives -1), read by hand. Used by `ppProcTxCallback`'s callback-table index. Before, X.
+  bind to the ROM body (`esp32c3.rom.libgcc.ld` sets `__ctzsi2 = 0x400007a8`, the ROM jump-table stub, a single `j`
+  to the body; 0x40053020 is the rev3 body behind it: `neg`/`and` isolate the lowest set bit, `__clz_tab` lookup plus
+  the shift count minus 1, so 0 gives -1), read by hand. The body makes no stores; its one memory access is a read of
+  ROM `__clz_tab` (read-only data, no pointers). Used by `ppProcTxCallback`'s callback-table index. Before, X.
+  Review 67 approved the reading; its negative control `f_ctzlo` (`ppbases/README.md`, "Controls") catches a model that drops -1.
 - `PTSTO_DEBUG` and the output format are otherwise unchanged; `--rom-init` prints `# rom-init: N zeroed ranges,
   M read-only names` and one `# rom-init RO` line per name on stderr.
 
