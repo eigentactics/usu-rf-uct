@@ -132,6 +132,9 @@ if(C3_PHY_CAL)
 elseif(C3_PHY_CAL_ERASE)
     message(FATAL_ERROR "C3_PHY_CAL_ERASE requires C3_PHY_CAL=ON")
 endif()
+if(C3_MESH_SCENARIOS AND C3_MESH_SCENARIO STREQUAL "qr1")
+    target_link_libraries(${COMPONENT_LIB} PRIVATE idf::nvs_flash)  # scenario qr1: Wi-Fi NVS storage
+endif()
 if(C3_MESH_SCENARIOS)
     string(REPLACE ":" ",0x" c3_scen_id "0x${C3_MESH_SCEN_ID}")
     string(TOUPPER "${C3_MESH_SCENARIO}" c3_scen)
@@ -139,7 +142,7 @@ if(C3_MESH_SCENARIOS)
         "C3_MESH_SCEN_ID_BYTES=${c3_scen_id}" "C3_MESH_SCEN_PSK=\"${C3_MESH_SCEN_PSK}\""
         "C3_MESH_SCEN_ROUTER=\"${C3_MESH_SCEN_ROUTER}\"" C3_MESH_SCEN_TX_DBM=${C3_MESH_SCEN_TX_DBM})
     # Scenarios q, r and s (encrypted ESP-NOW receiver, sender, and receiver joined to a PMF AP) and z5 (SoftAP stations): the other board's station MAC.
-    if(C3_MESH_SCENARIO MATCHES "^([qrs]|z5|z8|pq2|qs1)$" AND C3_PEER_STA_MAC)
+    if(C3_MESH_SCENARIO MATCHES "^([qrs]|z5|z8|pq2|qs1|qs2|qr1)$" AND C3_PEER_STA_MAC)
         string(REPLACE ":" ",0x" c3_scen_peer "0x${C3_PEER_STA_MAC}")
         target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_SCEN_QR_PEER_BYTES=${c3_scen_peer}")
     endif()

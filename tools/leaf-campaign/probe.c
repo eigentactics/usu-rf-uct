@@ -3531,9 +3531,11 @@ static esp_err_t softap_sae_ps_qs1(void)
 #endif
 
 #ifdef C3_MESH_SCENARIO_QS2
-// Scenario qs2 (n80 QUEUE-2 S2, coordinator rulings 2026-12-22): one board and the rig's own OWE-transition pair
-// (tools/owe_pair.py on our card, channel 1): an open BSS C3_MESH_SCEN_ROUTER "-o" (BSSID 02:43:33:50:52:41) whose
-// beacons carry an OWE transition element, and a hidden OWE BSS C3_MESH_SCEN_ROUTER "-w" (BSSID 02:43:33:50:52:42).
+// Scenario qs2 (n80 QUEUE-2 S2, coordinator rulings 2026-12-22) on the round-z9 rig, because tools/owe_pair.py's
+// two-BSS hostapd does not start on the bench card: our hostapd OWE BSS C3_MESH_SCEN_ROUTER (security_ap owe, BSSID
+// 02:43:33:50:52:01, owe_transition_* naming the peer's open BSS) and the peer C3's open BSS C3_MESH_SCEN_ROUTER "-o"
+// (wifi-peer C3_PEER_OWE_OPEN; its AP MAC is C3_PEER_STA_MAC) advertising an OWE Transition Mode element that names
+// the hostapd BSS. Both on channel 1.
 // Manual country channels 1-6; joins name channel 1; scans name channels 1 and 6 and are passive. TX capped at
 // C3_MESH_SCEN_TX_DBM and read back. Counts only.
 //   1. join the open SSID with owe_enabled, bssid_set to the open BSS;
@@ -3586,10 +3588,10 @@ static void scen_qs2_join(const char *ssid, size_t len, const uint8_t bssid[6], 
 
 static esp_err_t owe_bssid_qs2(void)
 {
-    static const uint8_t open_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x41};
-    static const uint8_t owe_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x42};
+    static const uint8_t open_bssid[6] = {C3_SCEN_QR_PEER_BYTES};
+    static const uint8_t owe_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x01};
     static const char open_ssid[] = C3_MESH_SCEN_ROUTER "-o";
-    static const char owe_ssid[] = C3_MESH_SCEN_ROUTER "-w";
+    static const char owe_ssid[] = C3_MESH_SCEN_ROUTER;
     ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs2_on_wifi, NULL), "scen", "events");
     wifi_country_t c16 = {.cc = "US", .schan = 1, .nchan = 6, .policy = WIFI_COUNTRY_POLICY_MANUAL};
     SCEN_CHECK(esp_wifi_set_country(&c16), "scen-qs2 country US 1-6 manual");
@@ -3620,6 +3622,206 @@ static esp_err_t owe_bssid_qs2(void)
     printf("CANDINFO scen-qs2 restarts first_ok=%u second_ok=%u done=%u of 20\n", first_ok, second_ok, done);
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs2_on_wifi);
     puts("CAND scen-qs2 sweep done");
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_QS3
+#include "esp_private/wifi.h"
+#include "freertos/semphr.h"
+// Scenario qs3 (n80 QUEUE-2 S3, coordinator rulings 2026-12-22; built on the ROM-override image): one board joined to
+// the rig's own hostapd AP (wpa2-plain, channel 1; per-round random SSID C3_MESH_SCEN_ROUTER and passphrase
+// C3_MESH_SCEN_PSK). A normal-priority task streams uplink frames (EtherType 0x88b5 through esp_wifi_internal_tx, the
+// z7/z8 precedent) while, five times, the station remains on channel 6 for 200 ms (esp_wifi_remain_on_channel,
+// WIFI_ROC_REQ: listen only, nothing is sent there), waits for the done callback and keeps streaming 2 s. Manual
+// country channels 1-6. TX capped at C3_MESH_SCEN_TX_DBM and read back. Counts only.
+#define QS3_CALL(call, what) printf("CANDINFO scen-qs3 %s err=0x%x\n", what, (unsigned)(call))
+static volatile unsigned scen_qs3_conn, scen_qs3_disc, scen_qs3_sent, scen_qs3_busy;
+static volatile bool scen_qs3_stream;
+static SemaphoreHandle_t scen_qs3_done, scen_qs3_roc;
+static uint8_t scen_qs3_frame[14 + 36];
+static void scen_qs3_on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+    if (id == WIFI_EVENT_STA_CONNECTED)
+        scen_qs3_conn++;
+    else if (id == WIFI_EVENT_STA_DISCONNECTED)
+        scen_qs3_disc++;
+}
+
+static void scen_qs3_roc_done(uint32_t context, uint8_t op_id, wifi_roc_done_status_t status)
+{
+    (void)context; (void)op_id; (void)status;
+    xSemaphoreGive(scen_qs3_roc);
+}
+
+static void scen_qs3_streamer(void *arg)
+{
+    (void)arg;
+    while (scen_qs3_stream) {
+        if (esp_wifi_internal_tx(WIFI_IF_STA, scen_qs3_frame, sizeof scen_qs3_frame) == ESP_OK)
+            scen_qs3_sent++;
+        else
+            scen_qs3_busy++;
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+    xSemaphoreGive(scen_qs3_done);
+    vTaskDelete(NULL);
+}
+
+static esp_err_t roc_stream_qs3(void)
+{
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs3_on_wifi, NULL), "scen", "events");
+    scen_qs3_done = xSemaphoreCreateBinary();
+    scen_qs3_roc = xSemaphoreCreateBinary();
+    ESP_RETURN_ON_FALSE(scen_qs3_done && scen_qs3_roc, ESP_ERR_NO_MEM, "scen", "semaphores");
+    wifi_country_t c16 = {.cc = "US", .schan = 1, .nchan = 6, .policy = WIFI_COUNTRY_POLICY_MANUAL};
+    SCEN_CHECK(esp_wifi_set_country(&c16), "scen-qs3 country US 1-6 manual");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-qs3 tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-qs3 tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 2;
+    QS3_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "sta config");
+    unsigned conn = scen_qs3_conn;
+    QS3_CALL(esp_wifi_connect(), "connect");
+    bool joined = false;
+    for (unsigned i = 0; i < 400 && !joined; i++) {
+        joined = scen_qs3_conn != conn;
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    printf("CAND scen-qs3 joined=%d\n", joined);
+    if (joined) {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        wifi_ap_record_t ap = {0};
+        uint8_t mac[6];
+        esp_wifi_sta_get_ap_info(&ap);
+        esp_wifi_get_mac(WIFI_IF_STA, mac);
+        memcpy(scen_qs3_frame, ap.bssid, 6);
+        memcpy(scen_qs3_frame + 6, mac, 6);
+        scen_qs3_frame[12] = 0x88;
+        scen_qs3_frame[13] = 0xb5;
+        scen_qs3_stream = true;
+        xTaskCreate(scen_qs3_streamer, "qs3stream", 3072, NULL, tskIDLE_PRIORITY + 2, NULL);
+        vTaskDelay(pdMS_TO_TICKS(2000));
+        unsigned ok = 0, done = 0;
+        for (unsigned n = 0; n < 5; n++) {
+            wifi_roc_req_t req = {.ifx = WIFI_IF_STA, .type = WIFI_ROC_REQ, .channel = 6, .sec_channel = WIFI_SECOND_CHAN_NONE,
+                                  .wait_time_ms = 200, .done_cb = scen_qs3_roc_done};
+            esp_err_t err = esp_wifi_remain_on_channel(&req);
+            ok += err == ESP_OK;
+            if (err == ESP_OK)
+                done += xSemaphoreTake(scen_qs3_roc, pdMS_TO_TICKS(2000)) == pdTRUE;
+            printf("CANDINFO scen-qs3 roc %u err=0x%x\n", n, (unsigned)err);
+            vTaskDelay(pdMS_TO_TICKS(2000));
+        }
+        scen_qs3_stream = false;
+        xSemaphoreTake(scen_qs3_done, pdMS_TO_TICKS(5000));
+        printf("CANDINFO scen-qs3 roc ok=%u done=%u stream sent=%u not_sent=%u\n", ok, done, scen_qs3_sent, scen_qs3_busy);
+        unsigned disc = scen_qs3_disc;
+        QS3_CALL(esp_wifi_disconnect(), "disconnect");
+        for (unsigned i = 0; i < 50 && scen_qs3_disc == disc; i++)
+            vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs3_on_wifi);
+    puts("CAND scen-qs3 sweep done");
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_MESH_SCENARIO_QR1
+#include "nvs_flash.h"
+// Scenario qr1 (n80 QUEUE-2 R1, coordinator ruling 2026-12-22: a reach-only round with ordinary connections only; the
+// stack writes every stored record itself, nothing is written to NVS by hand). Rig as scenario qs2: our hostapd OWE BSS
+// C3_MESH_SCEN_ROUTER and the peer C3's open BSS C3_MESH_SCEN_ROUTER "-o" (transition element), channel 1.
+//   1. NVS flash initialised; Wi-Fi re-initialised with nvs_enable = 1 and WIFI_STORAGE_FLASH; join the open SSID
+//      with owe_enabled (channel 1) and stay 10 s; disconnect.
+//   2. Wi-Fi stopped, deinitialised and initialised again from NVS; connect with the stored configuration; 10 s;
+//      disconnect. Twice.
+// Manual country channels 1-6; TX capped at C3_MESH_SCEN_TX_DBM and read back after every start. Counts only. The
+// board's flash (NVS included) is restored from its saved image after the round.
+#define QR1_CALL(call, what) printf("CANDINFO scen-qr1 %s err=0x%x\n", what, (unsigned)(call))
+static volatile unsigned scen_qr1_conn, scen_qr1_disc;
+static void scen_qr1_on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+    if (id == WIFI_EVENT_STA_CONNECTED)
+        scen_qr1_conn++;
+    else if (id == WIFI_EVENT_STA_DISCONNECTED)
+        scen_qr1_disc++;
+}
+
+static esp_err_t scen_qr1_start(const char *what)
+{
+    QR1_CALL(esp_wifi_stop(), "stop");
+    QR1_CALL(esp_wifi_deinit(), "deinit");
+    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+    init.nvs_enable = 1;
+    SCEN_CHECK(esp_wifi_init(&init), what);
+    SCEN_CHECK(esp_wifi_set_storage(WIFI_STORAGE_FLASH), "scen-qr1 storage flash");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-qr1 sta");
+    wifi_country_t c16 = {.cc = "US", .schan = 1, .nchan = 6, .policy = WIFI_COUNTRY_POLICY_MANUAL};
+    SCEN_CHECK(esp_wifi_set_country(&c16), "scen-qr1 country US 1-6 manual");
+    SCEN_CHECK(esp_wifi_start(), "scen-qr1 start");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), what);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-qr1 %s readback_qdbm=%d ok=%d\n", what, power, power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    return ESP_OK;
+}
+
+static void scen_qr1_connect(const char *what)
+{
+    unsigned conn = scen_qr1_conn;
+    QR1_CALL(esp_wifi_connect(), what);
+    bool joined = false;
+    for (unsigned i = 0; i < 400 && !joined; i++) {
+        joined = scen_qr1_conn != conn;
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    wifi_ap_record_t ap = {0};
+    printf("CANDINFO scen-qr1 %s joined=%d authmode=%d\n", what, joined,
+           joined && esp_wifi_sta_get_ap_info(&ap) == ESP_OK ? (int)ap.authmode : -1);
+    vTaskDelay(pdMS_TO_TICKS(10000));
+    unsigned disc = scen_qr1_disc;
+    QR1_CALL(esp_wifi_disconnect(), "disconnect");
+    for (unsigned i = 0; i < 50 && scen_qr1_disc == disc; i++)
+        vTaskDelay(pdMS_TO_TICKS(100));
+    vTaskDelay(pdMS_TO_TICKS(1000));
+}
+
+static esp_err_t stored_records_qr1(void)
+{
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qr1_on_wifi, NULL), "scen", "events");
+    esp_err_t nvs = nvs_flash_init();
+    printf("CAND scen-qr1 nvs_flash_init err=0x%x\n", (unsigned)nvs);
+    ESP_RETURN_ON_ERROR(nvs, "scen", "nvs");
+    ESP_RETURN_ON_ERROR(scen_qr1_start("init nvs"), "scen", "init 1");
+    static const char open_ssid[] = C3_MESH_SCEN_ROUTER "-o";
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, open_ssid, sizeof open_ssid - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.owe_enabled = 1;
+    cfg.sta.pmf_cfg.capable = true;
+    cfg.sta.failure_retry_cnt = 1;
+    QR1_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config open owe");
+    scen_qr1_connect("join 1");
+    for (unsigned n = 0; n < 2; n++) {
+        ESP_RETURN_ON_ERROR(scen_qr1_start("reinit from nvs"), "scen", "reinit");
+        wifi_config_t stored = {0};
+        QR1_CALL(esp_wifi_get_config(WIFI_IF_STA, &stored), "get stored config");
+        printf("CANDINFO scen-qr1 stored owe=%d channel=%u\n", stored.sta.owe_enabled, stored.sta.channel);
+        scen_qr1_connect(n ? "join 3 stored" : "join 2 stored");
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qr1_on_wifi);
+    puts("CAND scen-qr1 sweep done");
     return ESP_OK;
 }
 #endif
@@ -4654,6 +4856,18 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#ifdef C3_MESH_SCENARIO_QR1
+    static volatile bool scen_qr1_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_qr1_only)
+        return stored_records_qr1();
+#endif
+#ifdef C3_MESH_SCENARIO_QS3
+    static volatile bool scen_qs3_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_qs3_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return roc_stream_qs3();
+    }
+#endif
 #ifdef C3_MESH_SCENARIO_QS2
     static volatile bool scen_qs2_only = true;  /* as scenario h: the body below stays linked */
     if (scen_qs2_only) {
