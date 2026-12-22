@@ -1,0 +1,1375 @@
+{
+ "schema": "c3-snowball-dispositions/1 (desk reconfirmation; proposal, the coordinator decides)",
+ "archive": "libphy.a",
+ "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+ "desk": "phy-desk",
+ "date": "2026-12-21",
+ "scope": "every libphy.a ledger entry with coverage != whole (100) minus the 15 in libphy/dispositions.json (terminal, unchanged): 85 bodies. 84 carry a snowball-05 disposition (evidence/c3-snowball-05/dispositions.json, approved 2026-12-18); rom_i2c_sar2_init_code had none.",
+ "rulings_cited": [
+  "2026-12-18 snowball-05 dispositions (no-c3-caller, cert-test-only, superseded-by-esp-idf)",
+  "2026-12-18 PHY calibration states / PHY namespace",
+  "2026-12-18 naked ROM-bound bodies measured by JTAG",
+  "2026-12-20 Kconfig gates vs runtime gates",
+  "2026-12-21 points-to lemma assumptions",
+  "2026-12-21 non-default chip-revision ROM binding",
+  "2026-12-21 coordinator rulings on this desk (relabel 2, analysis debt 2, P-SAR2-COLD)"
+ ],
+ "method": "README-desk.md",
+ "summary": {
+  "analysis debt (coordinator 2026-12-21) / analysis-debt": 2,
+  "board proposal / P-SAR2-COLD": 1,
+  "reconfirmed / cert-test-only": 31,
+  "reconfirmed / no-c3-caller": 41,
+  "reconfirmed / superseded-by-esp-idf": 8,
+  "relabelled (coordinator 2026-12-21) / disabled-by-esp-idf": 2
+ },
+ "bodies": {
+  "phy_delay_cal_phase": {
+   "member": "phy_analog_cal.o",
+   "section": ".text.phy_delay_cal_phase",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_analog_cal.o) .text.phy_ftm_delay_cal"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_analog_cal.o) .text.phy_ftm_delay_cal. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_ftm_delay_cal": {
+   "member": "phy_analog_cal.o",
+   "section": ".text.phy_ftm_delay_cal",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_get_sig_phase": {
+   "member": "phy_analog_cal.o",
+   "section": ".text.phy_get_sig_phase",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_analog_cal.o) .text.phy_delay_cal_phase"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_analog_cal.o) .text.phy_delay_cal_phase. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "rfrx_sat_cal_init": {
+   "member": "phy_analog_cal.o",
+   "section": ".text.rfrx_sat_cal_init",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "RFChannelSel": {
+   "member": "phy_api.o",
+   "section": ".text.RFChannelSel",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.rftest_set_chan"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.rftest_set_chan. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_bt_power_track": {
+   "member": "phy_api.o",
+   "section": ".text.phy_bt_power_track",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_current_level_set": {
+   "member": "phy_api.o",
+   "section": ".text.phy_current_level_set",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_eco_version_sel": {
+   "member": "phy_api.o",
+   "section": ".text.phy_eco_version_sel",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [
+    "components/esp_phy/src/phy_init.c:903 (inside #if CONFIG_IDF_TARGET_ESP32S2)",
+    "components/esp_phy/include/esp_private/phy.h (declaration; esp_private is not public)"
+   ],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; ESP-IDF mentions are not C3 callers (idf_refs). With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_force_rx_gain": {
+   "member": "phy_api.o",
+   "section": ".text.phy_force_rx_gain",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_get_cca_cnt": {
+   "member": "phy_api.o",
+   "section": ".text.phy_get_cca_cnt",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_get_noise_floor": {
+   "member": "phy_api.o",
+   "section": ".text.phy_get_noise_floor",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_api.o) .text.phy_get_rssi",
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_api.o) .text.phy_get_rssi; librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_get_rfdata_num": {
+   "member": "phy_api.o",
+   "section": ".text.phy_get_rfdata_num",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_get_rssi": {
+   "member": "phy_api.o",
+   "section": ".text.phy_get_rssi",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_get_rx_gain": {
+   "member": "phy_api.o",
+   "section": ".text.phy_get_rx_gain",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_param_set": {
+   "member": "phy_api.o",
+   "section": ".text.phy_param_set",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_rx_band_set": {
+   "member": "phy_api.o",
+   "section": ".text.phy_rx_band_set",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_rx_rifs_en": {
+   "member": "phy_api.o",
+   "section": ".text.phy_rx_rifs_en",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_set_11b_param": {
+   "member": "phy_api.o",
+   "section": ".text.phy_set_11b_param",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_set_cca_cnt": {
+   "member": "phy_api.o",
+   "section": ".text.phy_set_cca_cnt",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_track_temp_debug": {
+   "member": "phy_api.o",
+   "section": ".text.phy_track_temp_debug",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_init.c:298 esp_phy_enable (inside #if CONFIG_ESP_PHY_PLL_TRACK_TEMP_DEBUG; Kconfig default n, depends on ESP_PHY_DEBUG, default n)",
+    "components/esp_phy/src/phy_init_esp32hxx.c (built only for H-series targets: esp_phy/CMakeLists.txt:31)",
+    "components/esp_phy/include/esp_private/phy.h (declaration)"
+   ],
+   "desk": "relabelled (coordinator 2026-12-21)",
+   "now": "disabled-by-esp-idf",
+   "basis": "snowball-05 recorded cert-test-only from the archive census alone and missed an ESP-IDF source caller (idf_refs). Both routes need a non-default Kconfig: librftest.a (CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n) and the idf_refs call site. Under the 2026-12-20 ruling this is disabled-by-esp-idf (cert-test-only is its librftest special case); terminal either way. Archive references: librftest only."
+  },
+  "tx_pwctrl_background": {
+   "member": "phy_api.o",
+   "section": ".text.tx_pwctrl_background",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(bb_common.o) .text.test_tx_frame",
+    "librftest.a(wifi.o) .text.rftest_set_chan"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(bb_common.o) .text.test_tx_frame; librftest.a(wifi.o) .text.rftest_set_chan. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "chan14_mic_cfg": {
+   "member": "phy_basic.o",
+   "section": ".text.chan14_mic_cfg",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [
+    "libphy.a(phy_basic.o) .text.chan14_mic_enable",
+    "libphy.a(phy_rfpll.o) .text.chip_v7_set_chan"
+   ],
+   "idf_refs": [],
+   "desk": "analysis debt (coordinator 2026-12-21)",
+   "now": "analysis-debt",
+   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+230 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 230, the setter chan14_mic_enable +0x8; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 230 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt."
+  },
+  "chan14_mic_enable": {
+   "member": "phy_basic.o",
+   "section": ".text.chan14_mic_enable",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "set_adc_rand": {
+   "member": "phy_basic.o",
+   "section": ".text.set_adc_rand",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_feature.o) .text.phy_get_adc_rand"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_feature.o) .text.phy_get_adc_rand. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "get_dc_value": {
+   "member": "phy_debug.o",
+   "section": ".text.get_dc_value",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.module_test_print"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.module_test_print. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "mac_debug": {
+   "member": "phy_debug.o",
+   "section": ".text.mac_debug",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "pbus_print": {
+   "member": "phy_debug.o",
+   "section": ".text.pbus_print",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c (weak stub of the same name; ieee802154 examples support C5/C6/H2/H21/H4/S31 only)"
+   ],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. ESP-IDF mentions are not C3 callers (idf_refs). No ESP32-C3 ROM linker-script line."
+  },
+  "phy_cal_print": {
+   "member": "phy_debug.o",
+   "section": ".text.phy_cal_print",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(rf_test.o) .text.module_test_cal_print"
+   ],
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c (as pbus_print)"
+   ],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(rf_test.o) .text.module_test_cal_print. ESP-IDF mentions are not C3 callers (idf_refs). No ESP32-C3 ROM linker-script line."
+  },
+  "phy_i2c_check": {
+   "member": "phy_debug.o",
+   "section": ".text.phy_i2c_check",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c (as pbus_print)"
+   ],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. ESP-IDF mentions are not C3 callers (idf_refs). No ESP32-C3 ROM linker-script line."
+  },
+  "phy_reg_check": {
+   "member": "phy_debug.o",
+   "section": ".text.phy_reg_check",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c (as pbus_print)"
+   ],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; ESP-IDF mentions are not C3 callers (idf_refs). With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_tx_gain_print": {
+   "member": "phy_debug.o",
+   "section": ".text.phy_tx_gain_print",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_debug.o) .text.phy_cal_print"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_debug.o) .text.phy_cal_print. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_version_print": {
+   "member": "phy_debug.o",
+   "section": ".text.phy_version_print",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_debug.o) .text.phy_cal_print",
+    "librftest.a(wifi.o) .text.module_test_print",
+    "librftest.a(wifi.o) .text.rf_version_print"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_init_esp32hxx.c (built only for H-series targets)"
+   ],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_debug.o) .text.phy_cal_print; librftest.a(wifi.o) .text.module_test_print; librftest.a(wifi.o) .text.rf_version_print. ESP-IDF mentions are not C3 callers (idf_refs). No ESP32-C3 ROM linker-script line."
+  },
+  "pll_cap_print": {
+   "member": "phy_debug.o",
+   "section": ".text.pll_cap_print",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "esp_tx_state_out": {
+   "member": "phy_feature.o",
+   "section": ".text.esp_tx_state_out",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "get_max_power": {
+   "member": "phy_feature.o",
+   "section": ".text.get_max_power",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_11p_set": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_11p_set",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_rfpll.o) .text.chip_v7_set_chan",
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "analysis debt (coordinator 2026-12-21)",
+   "now": "analysis-debt",
+   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+239 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 239, the setter phy_11p_set +0x1a; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 239 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt."
+  },
+  "phy_chan_pwr_backoff": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_chan_pwr_backoff",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_dig_ldo_cal": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_dig_ldo_cal",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_freq_mem_backup": {
+   "member": "phy_feature.o",
+   "section": ".iram1",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_init.c:580,595 esp_mac_bb_power_up/down (inside #if CONFIG_MAC_BB_PD, the renamed ESP_PHY_MAC_BB_PD: Kconfig default n, depends on FREERTOS_USE_TICKLESS_IDLE)",
+    "components/esp_phy/include/esp_private/phy.h (declaration)"
+   ],
+   "desk": "relabelled (coordinator 2026-12-21)",
+   "now": "disabled-by-esp-idf",
+   "basis": "snowball-05 recorded cert-test-only from the archive census alone and missed an ESP-IDF source caller (idf_refs). Both routes need a non-default Kconfig: librftest.a (CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n) and the idf_refs call site. Under the 2026-12-20 ruling this is disabled-by-esp-idf (cert-test-only is its librftest special case); terminal either way. Archive references: librftest only."
+  },
+  "phy_get_adc_rand": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_get_adc_rand",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_get_cca": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_get_cca",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_get_tx_rate": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_get_tx_rate",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_rx11blr_cfg": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_rx11blr_cfg",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_set_rate": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_set_rate",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.WifiTxStart",
+    "librftest.a(wifi.o) .text.pa_reg_opt"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.WifiTxStart; librftest.a(wifi.o) .text.pa_reg_opt. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_set_rate_xiaomi": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_set_rate_xiaomi",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_set_wifi_mode_only": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_set_wifi_mode_only",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [
+    "components/esp_phy/include/esp_private/phy.h (declaration only; esp_private is not public; no caller)"
+   ],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; ESP-IDF mentions are not C3 callers (idf_refs). With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_txpwr_backoff": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_txpwr_backoff",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_txtone_start": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_txtone_start",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_txtone_stop": {
+   "member": "phy_feature.o",
+   "section": ".text.phy_txtone_stop",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "get_rf_freq_cap": {
+   "member": "phy_hw_freq.o",
+   "section": ".text.get_rf_freq_cap",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "write_freq_mem_all": {
+   "member": "phy_hw_freq.o",
+   "section": ".text.write_freq_mem_all",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_i2c_enter_critical": {
+   "member": "phy_i2c.o",
+   "section": ".iram1",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_basic.o) .iram1",
+    "libphy.a(phy_i2c.o) .iram1",
+    "libphy.a(phy_init.o) .text.phy_get_romfunc_addr"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c (strong definition)",
+    "components/esp_phy/src/phy_common.c"
+   ],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "libphy defines it weak (nm: W) and components/esp_phy/src/phy_override.c defines it strong, unconditionally inside if(CONFIG_ESP_PHY_ENABLED) (default y on the C3) with -u include_esp_phy_override (CMakeLists.txt:91). Every outside reference is a symbol-named relocation (no section/anchor relocation binds the local weak bytes), so all resolve to ESP-IDF's definition, including phy_get_romfunc_addr's g_phyFuns slot store, whose installed value is therefore ESP-IDF's function: no ROM slot reader can reach the retail body."
+  },
+  "phy_i2c_exit_critical": {
+   "member": "phy_i2c.o",
+   "section": ".iram1",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_basic.o) .iram1",
+    "libphy.a(phy_i2c.o) .iram1",
+    "libphy.a(phy_init.o) .text.phy_get_romfunc_addr"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c (strong definition)",
+    "components/esp_phy/src/phy_common.c"
+   ],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "libphy defines it weak (nm: W) and components/esp_phy/src/phy_override.c defines it strong, unconditionally inside if(CONFIG_ESP_PHY_ENABLED) (default y on the C3) with -u include_esp_phy_override (CMakeLists.txt:91). Every outside reference is a symbol-named relocation (no section/anchor relocation binds the local weak bytes), so all resolve to ESP-IDF's definition, including phy_get_romfunc_addr's g_phyFuns slot store, whose installed value is therefore ESP-IDF's function: no ROM slot reader can reach the retail body."
+  },
+  "rom_i2c_sar2_init_code": {
+   "member": "phy_i2c.o",
+   "section": ".text.rom_i2c_sar2_init_code",
+   "coverage": "candidate",
+   "prior": null,
+   "references": [
+    "libphy.a(phy_i2c.o) .iram1"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:65 (ROM binding, 0x40001be0)"
+   ],
+   "desk": "board proposal",
+   "proposal": "P-SAR2-COLD",
+   "basis": "ROM-bound by esp32c3.rom.eco3.ld, so only a C3_ROM_OVERRIDE image runs this C; it is a naked trampoline, measured by JTAG (12-18 ruling). Its only reference is rom1_phy_i2c_init1 (libphy phy_i2c.o .iram1 +0x3f4, whole), which calls it with 1400 only when the g_phyFuns +440 I2C read (block 105, SAR2 initial-code field) returns 0. The A3 JTAG round (libphy/a3-jtag-20261219T054435) found the field non-zero on warm boots; README records 0x000 after power-on. The gate is a power-on hardware state of the C3 itself, reached by ordinary operation (first PHY enable after power-up), so this is a board item, not a disposition. Coordinator 2026-12-21: board proposal; the board agent checks whether the bench host can power-cycle the USB port, otherwise rig-gap pending an owner replug."
+  },
+  "get_chip_version": {
+   "member": "phy_init.o",
+   "section": ".text.get_chip_version",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_get_mac_addr": {
+   "member": "phy_init.o",
+   "section": ".text.phy_get_mac_addr",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "meas_tone_pwr_db": {
+   "member": "phy_pwdet.o",
+   "section": ".text.meas_tone_pwr_db",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_set_pwdet_power": {
+   "member": "phy_pwdet.o",
+   "section": ".text.phy_set_pwdet_power",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_init.o) .text.bb_init"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c:61 (strong definition)"
+   ],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "libphy defines it weak (nm: W) and components/esp_phy/src/phy_override.c defines it strong, unconditionally inside if(CONFIG_ESP_PHY_ENABLED) (default y on the C3) with -u include_esp_phy_override (CMakeLists.txt:91). Every outside reference is a symbol-named relocation (no section/anchor relocation binds the local weak bytes), so all resolve to ESP-IDF's definition, including phy_get_romfunc_addr's g_phyFuns slot store, whose installed value is therefore ESP-IDF's function: no ROM slot reader can reach the retail body."
+  },
+  "phy_close_pa": {
+   "member": "phy_reg.o",
+   "section": ".text.phy_close_pa",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_fft_scale_force": {
+   "member": "phy_reg.o",
+   "section": ".text.phy_fft_scale_force",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_get_fetx_delay": {
+   "member": "phy_reg.o",
+   "section": ".text.phy_get_fetx_delay",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_rx_sense_set": {
+   "member": "phy_reg.o",
+   "section": ".text.phy_rx_sense_set",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "ram_check_noise_floor": {
+   "member": "phy_reg.o",
+   "section": ".text.ram_check_noise_floor",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "start_tx_tone": {
+   "member": "phy_reg.o",
+   "section": ".text.start_tx_tone",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.force_txtone",
+    "librftest.a(wifi.o) .text.get_rx_tone_pwr",
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.force_txtone; librftest.a(wifi.o) .text.get_rx_tone_pwr; librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "tx_state_set": {
+   "member": "phy_reg.o",
+   "section": ".text.tx_state_set",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [
+    "libphy.a(phy_feature.o) .text.esp_tx_state_out"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_feature.o) .text.esp_tx_state_out. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "wifi_rifs_mode_en": {
+   "member": "phy_reg.o",
+   "section": ".text.wifi_rifs_mode_en",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [
+    "libphy.a(phy_api.o) .text.phy_rx_rifs_en"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_api.o) .text.phy_rx_rifs_en. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "get_pll_ref_code": {
+   "member": "phy_rfpll.o",
+   "section": ".text.get_pll_ref_code",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_set_freq": {
+   "member": "phy_rfpll.o",
+   "section": ".text.phy_set_freq",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libbttestmode.a(bt_rw_le_testmode_v9.o) .text.ble_xtal_freq_cal",
+    "librftest.a(bb_common.o) .text.ate_txframe_dut",
+    "librftest.a(phy_test.o) .text.phy_2480m_opt",
+    "librftest.a(phy_test.o) .text.test_div_adc",
+    "librftest.a(wifi.o) .text.run_rftest_case",
+    "librftest.a(wifi.o) .text.rx_2440m_opt"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libbttestmode.a(bt_rw_le_testmode_v9.o) .text.ble_xtal_freq_cal; librftest.a(bb_common.o) .text.ate_txframe_dut; librftest.a(phy_test.o) .text.phy_2480m_opt; librftest.a(phy_test.o) .text.test_div_adc; librftest.a(wifi.o) .text.run_rftest_case; librftest.a(wifi.o) .text.rx_2440m_opt. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "ram_pll_vol_cal": {
+   "member": "phy_rfpll.o",
+   "section": ".text.ram_pll_vol_cal",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "get_rfrx_sat": {
+   "member": "phy_rx_cal.o",
+   "section": ".text.get_rfrx_sat",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [
+    "libphy.a(phy_rx_cal.o) .text.rfrx_sat_check"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_rx_cal.o) .text.rfrx_sat_check. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_rx_gain_check": {
+   "member": "phy_rx_cal.o",
+   "section": ".text.phy_rx_gain_check",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "rfrx_sat_check": {
+   "member": "phy_rx_cal.o",
+   "section": ".text.rfrx_sat_check",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "rx_blocking_set": {
+   "member": "phy_rx_gain.o",
+   "section": ".text.rx_blocking_set",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "pa_i2c_track": {
+   "member": "phy_track.o",
+   "section": ".text.pa_i2c_track",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_param_track": {
+   "member": "phy_track.o",
+   "section": ".text.phy_param_track",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "pocket_sar_power": {
+   "member": "phy_track.o",
+   "section": ".text.pocket_sar_power",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "ram_tx_pwctrl_background": {
+   "member": "phy_track.o",
+   "section": ".text.ram_tx_pwctrl_background",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_api.o) .text.tx_pwctrl_background"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_api.o) .text.tx_pwctrl_background. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  },
+  "phy_get_tsens_value": {
+   "member": "phy_tsens.o",
+   "section": ".text.phy_get_tsens_value",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_init.o) .text.phy_get_romfunc_addr",
+    "libphy.a(phy_tsens.o) .text.rom1_tsens_temp_read"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c:95 (strong definition)",
+    "components/esp_phy/linker.lf"
+   ],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "libphy defines it weak (nm: W) and components/esp_phy/src/phy_override.c defines it strong, unconditionally inside if(CONFIG_ESP_PHY_ENABLED) (default y on the C3) with -u include_esp_phy_override (CMakeLists.txt:91). Every outside reference is a symbol-named relocation (no section/anchor relocation binds the local weak bytes), so all resolve to ESP-IDF's definition, including phy_get_romfunc_addr's g_phyFuns slot store, whose installed value is therefore ESP-IDF's function: no ROM slot reader can reach the retail body."
+  },
+  "phy_set_tsens_power": {
+   "member": "phy_tsens.o",
+   "section": ".text.phy_set_tsens_power",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_api.o) .iram1",
+    "libphy.a(phy_init.o) .text.phy_get_romfunc_addr",
+    "libphy.a(phy_tsens.o) .text.rom2_tsens_read_init1"
+   ],
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c:78 (strong definition)"
+   ],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "libphy defines it weak (nm: W) and components/esp_phy/src/phy_override.c defines it strong, unconditionally inside if(CONFIG_ESP_PHY_ENABLED) (default y on the C3) with -u include_esp_phy_override (CMakeLists.txt:91). Every outside reference is a symbol-named relocation (no section/anchor relocation binds the local weak bytes), so all resolve to ESP-IDF's definition, including phy_get_romfunc_addr's g_phyFuns slot store, whose installed value is therefore ESP-IDF's function: no ROM slot reader can reach the retail body."
+  },
+  "tsens_dac_cal1": {
+   "member": "phy_tsens.o",
+   "section": ".text.tsens_dac_cal1",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_tsens.o) .text.tsens_temp_read1"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "Global, but its only reference chain runs through phy_get_tsens_value, which is superseded (weak in libphy, strong in phy_override.c): tsens_temp_read1's only reference is the weak phy_get_tsens_value body, and tsens_dac_cal1/tsens_dac_to_index are referenced only from tsens_temp_read1. No ROM linker entry, no ESP-IDF mention."
+  },
+  "tsens_dac_to_index": {
+   "member": "phy_tsens.o",
+   "section": ".text.tsens_dac_to_index",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_tsens.o) .text.tsens_temp_read1"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "Global, but its only reference chain runs through phy_get_tsens_value, which is superseded (weak in libphy, strong in phy_override.c): tsens_temp_read1's only reference is the weak phy_get_tsens_value body, and tsens_dac_cal1/tsens_dac_to_index are referenced only from tsens_temp_read1. No ROM linker entry, no ESP-IDF mention."
+  },
+  "tsens_temp_read1": {
+   "member": "phy_tsens.o",
+   "section": ".text.tsens_temp_read1",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "superseded-by-esp-idf"
+   },
+   "references": [
+    "libphy.a(phy_tsens.o) .text.phy_get_tsens_value"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "superseded-by-esp-idf",
+   "basis": "Global, but its only reference chain runs through phy_get_tsens_value, which is superseded (weak in libphy, strong in phy_override.c): tsens_temp_read1's only reference is the weak phy_get_tsens_value body, and tsens_dac_cal1/tsens_dac_to_index are referenced only from tsens_temp_read1. No ROM linker entry, no ESP-IDF mention."
+  },
+  "tx_ict_stg0_cal": {
+   "member": "phy_tx_cal.o",
+   "section": ".text.tx_ict_stg0_cal",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "phy_get_txpwr_param": {
+   "member": "phy_tx_gain.o",
+   "section": ".text.phy_get_txpwr_param",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "no-c3-caller"
+   },
+   "references": [],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "no-c3-caller",
+   "basis": "No outside reference in any of the 19 archive files of sdk/c3-radio-archives.sha256 (refscan.py, anchor/addend-aware, data relocations included); no ESP32-C3 ROM linker-script line; no ESP-IDF source mention. With no relocation, no image stores its address, so no ROM function-pointer slot can hold it."
+  },
+  "target_power_backoff": {
+   "member": "phy_tx_gain.o",
+   "section": ".text.target_power_backoff",
+   "coverage": "candidate",
+   "prior": {
+    "file": "evidence/c3-snowball-05/dispositions.json",
+    "disposition": "cert-test-only"
+   },
+   "references": [
+    "libphy.a(phy_feature.o) .text.phy_txtone_start",
+    "libphy.a(phy_feature.o) .text.phy_txtone_stop",
+    "librftest.a(bb_common.o) .text.ate_txframe_dut",
+    "librftest.a(bb_common.o) .text.esp_txrx_test",
+    "librftest.a(rf_test.o) .text.esp_tx_func_org",
+    "librftest.a(rf_test.o) .text.wifitxout_func",
+    "librftest.a(wifi.o) .text.burnin_test_func",
+    "librftest.a(wifi.o) .text.crystal_test",
+    "librftest.a(wifi.o) .text.run_rftest_case"
+   ],
+   "idf_refs": [],
+   "desk": "reconfirmed",
+   "now": "cert-test-only",
+   "basis": "Every outside reference is in librftest.a/libbttestmode.a (linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n; esp_phy/CMakeLists.txt:102-111) or in bodies that are themselves cert-test-only or no-c3-caller: libphy.a(phy_feature.o) .text.phy_txtone_start; libphy.a(phy_feature.o) .text.phy_txtone_stop; librftest.a(bb_common.o) .text.ate_txframe_dut; librftest.a(bb_common.o) .text.esp_txrx_test; librftest.a(rf_test.o) .text.esp_tx_func_org; librftest.a(rf_test.o) .text.wifitxout_func; librftest.a(wifi.o) .text.burnin_test_func; librftest.a(wifi.o) .text.crystal_test; librftest.a(wifi.o) .text.run_rftest_case. No ESP-IDF source mention. No ESP32-C3 ROM linker-script line."
+  }
+ }
+}

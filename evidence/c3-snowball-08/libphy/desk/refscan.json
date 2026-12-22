@@ -1,0 +1,1507 @@
+{
+ "rom_set_chan_reg": {
+  "defined_in": [
+   "libphy.a(phy_basic.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.iram1",
+    "offset": "00000226",
+    "type": "R_RISCV_CALL",
+    "sym": "rom_set_chan_reg",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_rfpll.o",
+    "in": ".rela.text.chip_v7_set_chan_misc",
+    "offset": "00000050",
+    "type": "R_RISCV_CALL",
+    "sym": "rom_set_chan_reg",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_delay_cal_phase": {
+  "defined_in": [
+   "libphy.a(phy_analog_cal.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_analog_cal.o",
+    "in": ".rela.text.phy_ftm_delay_cal",
+    "offset": "0000018c",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_delay_cal_phase",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_analog_cal.o",
+    "in": ".rela.text.phy_ftm_delay_cal",
+    "offset": "0000019e",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_delay_cal_phase",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_ftm_delay_cal": {
+  "defined_in": [
+   "libphy.a(phy_analog_cal.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "0000219c",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_ftm_delay_cal",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_get_sig_phase": {
+  "defined_in": [
+   "libphy.a(phy_analog_cal.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_analog_cal.o",
+    "in": ".rela.text.phy_delay_cal_phase",
+    "offset": "00000066",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_get_sig_phase",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "rfrx_sat_cal_init": {
+  "defined_in": [
+   "libphy.a(phy_analog_cal.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002cc0",
+    "type": "R_RISCV_CALL",
+    "sym": "rfrx_sat_cal_init",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "RFChannelSel": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.rftest_set_chan",
+    "offset": "00000016",
+    "type": "R_RISCV_CALL",
+    "sym": "RFChannelSel",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_bt_power_track": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00001daa",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_bt_power_track",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_current_level_set": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002540",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_current_level_set",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_eco_version_sel": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_force_rx_gain": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_get_cca_cnt": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002c0a",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_get_cca_cnt",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_get_noise_floor": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_api.o",
+    "in": ".rela.text.phy_get_rssi",
+    "offset": "00000004",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_get_noise_floor",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00000db8",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_get_noise_floor",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_get_rfdata_num": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_get_rssi": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00000dec",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_get_rssi",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_get_rx_gain": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_param_set": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_rx_band_set": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_rx_rifs_en": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_set_11b_param": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "000029a0",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_11b_param",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_set_cca_cnt": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002bd0",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_cca_cnt",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_track_temp_debug": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "000015ba",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_track_temp_debug",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "tx_pwctrl_background": {
+  "defined_in": [
+   "libphy.a(phy_api.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "bb_common.o",
+    "in": ".rela.text.test_tx_frame",
+    "offset": "0000016e",
+    "type": "R_RISCV_CALL",
+    "sym": "tx_pwctrl_background",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.rftest_set_chan",
+    "offset": "00000050",
+    "type": "R_RISCV_CALL",
+    "sym": "tx_pwctrl_background",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "chan14_mic_cfg": {
+  "defined_in": [
+   "libphy.a(phy_basic.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_basic.o",
+    "in": ".rela.text.chan14_mic_enable",
+    "offset": "00000012",
+    "type": "R_RISCV_CALL",
+    "sym": "chan14_mic_cfg",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_rfpll.o",
+    "in": ".rela.text.chip_v7_set_chan",
+    "offset": "000000ba",
+    "type": "R_RISCV_CALL",
+    "sym": "chan14_mic_cfg",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "chan14_mic_enable": {
+  "defined_in": [
+   "libphy.a(phy_basic.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "set_adc_rand": {
+  "defined_in": [
+   "libphy.a(phy_basic.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_feature.o",
+    "in": ".rela.text.phy_get_adc_rand",
+    "offset": "0000001a",
+    "type": "R_RISCV_CALL",
+    "sym": "set_adc_rand",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "get_dc_value": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.module_test_print",
+    "offset": "000001fa",
+    "type": "R_RISCV_CALL",
+    "sym": "get_dc_value",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.module_test_print",
+    "offset": "00000244",
+    "type": "R_RISCV_CALL",
+    "sym": "get_dc_value",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.module_test_print",
+    "offset": "0000028e",
+    "type": "R_RISCV_CALL",
+    "sym": "get_dc_value",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.module_test_print",
+    "offset": "000002d6",
+    "type": "R_RISCV_CALL",
+    "sym": "get_dc_value",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "mac_debug": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pbus_print": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002d3a",
+    "type": "R_RISCV_CALL",
+    "sym": "pbus_print",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_cal_print": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "rf_test.o",
+    "in": ".rela.text.module_test_cal_print",
+    "offset": "00000004",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_cal_print",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_i2c_check": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002326",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_check",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_reg_check": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_tx_gain_print": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_debug.o",
+    "in": ".rela.text.phy_cal_print",
+    "offset": "00000662",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_tx_gain_print",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_version_print": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_debug.o",
+    "in": ".rela.text.phy_cal_print",
+    "offset": "0000001e",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_version_print",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.rf_version_print",
+    "offset": "00000004",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_version_print",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.module_test_print",
+    "offset": "0000001c",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_version_print",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "pll_cap_print": {
+  "defined_in": [
+   "libphy.a(phy_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "esp_tx_state_out": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "get_max_power": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_11p_set": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_rfpll.o",
+    "in": ".rela.text.chip_v7_set_chan",
+    "offset": "000000cc",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_11p_set",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "000028b8",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_11p_set",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_chan_pwr_backoff": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002a38",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_chan_pwr_backoff",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_dig_ldo_cal": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_freq_mem_backup": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00001fc6",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_freq_mem_backup",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_get_adc_rand": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "000011f4",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_get_adc_rand",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_get_cca": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_get_tx_rate": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_rx11blr_cfg": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_set_rate": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.pa_reg_opt",
+    "offset": "00000000",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_rate",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.WifiTxStart",
+    "offset": "0000005a",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_rate",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_set_rate_xiaomi": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_set_wifi_mode_only": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_txpwr_backoff": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_txtone_start": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "000001d4",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_txtone_start",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_txtone_stop": {
+  "defined_in": [
+   "libphy.a(phy_feature.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "get_rf_freq_cap": {
+  "defined_in": [
+   "libphy.a(phy_hw_freq.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "write_freq_mem_all": {
+  "defined_in": [
+   "libphy.a(phy_hw_freq.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_i2c_enter_critical": {
+  "defined_in": [
+   "libphy.a(phy_i2c.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_basic.o",
+    "in": ".rela.iram1",
+    "offset": "00000004",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_enter_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_i2c.o",
+    "in": ".rela.iram1",
+    "offset": "0000016a",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_enter_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_i2c.o",
+    "in": ".rela.iram1",
+    "offset": "000001e2",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_enter_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_i2c.o",
+    "in": ".rela.iram1",
+    "offset": "0000025c",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_enter_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "00000196",
+    "type": "R_RISCV_HI20",
+    "sym": "phy_i2c_enter_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "0000019a",
+    "type": "R_RISCV_LO12_I",
+    "sym": "phy_i2c_enter_critical",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_i2c_exit_critical": {
+  "defined_in": [
+   "libphy.a(phy_i2c.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_basic.o",
+    "in": ".rela.iram1",
+    "offset": "00000040",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_exit_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_i2c.o",
+    "in": ".rela.iram1",
+    "offset": "000001a0",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_exit_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_i2c.o",
+    "in": ".rela.iram1",
+    "offset": "00000222",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_exit_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_i2c.o",
+    "in": ".rela.iram1",
+    "offset": "000003fc",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_i2c_exit_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "000001a2",
+    "type": "R_RISCV_HI20",
+    "sym": "phy_i2c_exit_critical",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "000001a6",
+    "type": "R_RISCV_LO12_I",
+    "sym": "phy_i2c_exit_critical",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "rom_i2c_sar2_init_code": {
+  "defined_in": [
+   "libphy.a(phy_i2c.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_i2c.o",
+    "in": ".rela.iram1",
+    "offset": "000003f4",
+    "type": "R_RISCV_CALL",
+    "sym": "rom_i2c_sar2_init_code",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "get_chip_version": {
+  "defined_in": [
+   "libphy.a(phy_init.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_get_mac_addr": {
+  "defined_in": [
+   "libphy.a(phy_init.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "meas_tone_pwr_db": {
+  "defined_in": [
+   "libphy.a(phy_pwdet.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "000018ee",
+    "type": "R_RISCV_CALL",
+    "sym": "meas_tone_pwr_db",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_set_pwdet_power": {
+  "defined_in": [
+   "libphy.a(phy_pwdet.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.bb_init",
+    "offset": "0000000e",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_pwdet_power",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.bb_init",
+    "offset": "00000136",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_pwdet_power",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_close_pa": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_fft_scale_force": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_get_fetx_delay": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_rx_sense_set": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ram_check_noise_floor": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "start_tx_tone": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.get_rx_tone_pwr",
+    "offset": "0000001c",
+    "type": "R_RISCV_CALL",
+    "sym": "start_tx_tone",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.force_txtone",
+    "offset": "00000032",
+    "type": "R_RISCV_CALL",
+    "sym": "start_tx_tone",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00000840",
+    "type": "R_RISCV_CALL",
+    "sym": "start_tx_tone",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "tx_state_set": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_feature.o",
+    "in": ".rela.text.esp_tx_state_out",
+    "offset": "00000002",
+    "type": "R_RISCV_CALL",
+    "sym": "tx_state_set",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "wifi_rifs_mode_en": {
+  "defined_in": [
+   "libphy.a(phy_reg.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_api.o",
+    "in": ".rela.text.phy_rx_rifs_en",
+    "offset": "00000000",
+    "type": "R_RISCV_CALL",
+    "sym": "wifi_rifs_mode_en",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "get_pll_ref_code": {
+  "defined_in": [
+   "libphy.a(phy_rfpll.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_set_freq": {
+  "defined_in": [
+   "libphy.a(phy_rfpll.o)"
+  ],
+  "references": [
+   {
+    "archive": "libbttestmode.a",
+    "member": "bt_rw_le_testmode_v9.o",
+    "in": ".rela.text.ble_xtal_freq_cal",
+    "offset": "000000fc",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_freq",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "bb_common.o",
+    "in": ".rela.text.ate_txframe_dut",
+    "offset": "0000008a",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_freq",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "phy_test.o",
+    "in": ".rela.text.phy_2480m_opt",
+    "offset": "00000020",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_freq",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "phy_test.o",
+    "in": ".rela.text.test_div_adc",
+    "offset": "00000034",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_freq",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.rx_2440m_opt",
+    "offset": "00000048",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_freq",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00000bb2",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_freq",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "ram_pll_vol_cal": {
+  "defined_in": [
+   "libphy.a(phy_rfpll.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "get_rfrx_sat": {
+  "defined_in": [
+   "libphy.a(phy_rx_cal.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_rx_cal.o",
+    "in": ".rela.text.rfrx_sat_check",
+    "offset": "000002da",
+    "type": "R_RISCV_CALL",
+    "sym": "get_rfrx_sat",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_rx_cal.o",
+    "in": ".rela.text.rfrx_sat_check",
+    "offset": "000002e2",
+    "type": "R_RISCV_CALL",
+    "sym": "get_rfrx_sat",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_rx_gain_check": {
+  "defined_in": [
+   "libphy.a(phy_rx_cal.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00002de6",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_rx_gain_check",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "rfrx_sat_check": {
+  "defined_in": [
+   "libphy.a(phy_rx_cal.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "rx_blocking_set": {
+  "defined_in": [
+   "libphy.a(phy_rx_gain.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pa_i2c_track": {
+  "defined_in": [
+   "libphy.a(phy_track.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_param_track": {
+  "defined_in": [
+   "libphy.a(phy_track.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pocket_sar_power": {
+  "defined_in": [
+   "libphy.a(phy_track.o)"
+  ],
+  "references": [
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "000011bc",
+    "type": "R_RISCV_CALL",
+    "sym": "pocket_sar_power",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "ram_tx_pwctrl_background": {
+  "defined_in": [
+   "libphy.a(phy_track.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_api.o",
+    "in": ".rela.text.tx_pwctrl_background",
+    "offset": "00000000",
+    "type": "R_RISCV_CALL",
+    "sym": "ram_tx_pwctrl_background",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_get_tsens_value": {
+  "defined_in": [
+   "libphy.a(phy_tsens.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "0000017e",
+    "type": "R_RISCV_HI20",
+    "sym": "phy_get_tsens_value",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "00000182",
+    "type": "R_RISCV_LO12_I",
+    "sym": "phy_get_tsens_value",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_tsens.o",
+    "in": ".rela.text.rom1_tsens_temp_read",
+    "offset": "00000004",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_get_tsens_value",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "phy_set_tsens_power": {
+  "defined_in": [
+   "libphy.a(phy_tsens.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_api.o",
+    "in": ".rela.iram1",
+    "offset": "0000009c",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_tsens_power",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "0000018a",
+    "type": "R_RISCV_HI20",
+    "sym": "phy_set_tsens_power",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_init.o",
+    "in": ".rela.text.phy_get_romfunc_addr",
+    "offset": "0000018e",
+    "type": "R_RISCV_LO12_I",
+    "sym": "phy_set_tsens_power",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_tsens.o",
+    "in": ".rela.text.rom2_tsens_read_init1",
+    "offset": "0000005a",
+    "type": "R_RISCV_CALL",
+    "sym": "phy_set_tsens_power",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "tsens_dac_cal1": {
+  "defined_in": [
+   "libphy.a(phy_tsens.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_tsens.o",
+    "in": ".rela.text.tsens_temp_read1",
+    "offset": "00000066",
+    "type": "R_RISCV_CALL",
+    "sym": "tsens_dac_cal1",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "tsens_dac_to_index": {
+  "defined_in": [
+   "libphy.a(phy_tsens.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_tsens.o",
+    "in": ".rela.text.tsens_temp_read1",
+    "offset": "00000020",
+    "type": "R_RISCV_CALL",
+    "sym": "tsens_dac_to_index",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "tsens_temp_read1": {
+  "defined_in": [
+   "libphy.a(phy_tsens.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_tsens.o",
+    "in": ".rela.text.phy_get_tsens_value",
+    "offset": "00000000",
+    "type": "R_RISCV_CALL",
+    "sym": "tsens_temp_read1",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ },
+ "tx_ict_stg0_cal": {
+  "defined_in": [
+   "libphy.a(phy_tx_cal.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "phy_get_txpwr_param": {
+  "defined_in": [
+   "libphy.a(phy_tx_gain.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "target_power_backoff": {
+  "defined_in": [
+   "libphy.a(phy_tx_gain.o)"
+  ],
+  "references": [
+   {
+    "archive": "libphy.a",
+    "member": "phy_feature.o",
+    "in": ".rela.text.phy_txtone_start",
+    "offset": "0000003e",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libphy.a",
+    "member": "phy_feature.o",
+    "in": ".rela.text.phy_txtone_stop",
+    "offset": "00000006",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "bb_common.o",
+    "in": ".rela.text.ate_txframe_dut",
+    "offset": "000003b2",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "bb_common.o",
+    "in": ".rela.text.esp_txrx_test",
+    "offset": "0000001a",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "rf_test.o",
+    "in": ".rela.text.wifitxout_func",
+    "offset": "000000ba",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "rf_test.o",
+    "in": ".rela.text.wifitxout_func",
+    "offset": "00000142",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "rf_test.o",
+    "in": ".rela.text.esp_tx_func_org",
+    "offset": "000000ca",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "rf_test.o",
+    "in": ".rela.text.esp_tx_func_org",
+    "offset": "0000013c",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.burnin_test_func",
+    "offset": "00000074",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.crystal_test",
+    "offset": "000000fc",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.crystal_test",
+    "offset": "00000170",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "librftest.a",
+    "member": "wifi.o",
+    "in": ".rela.text.run_rftest_case",
+    "offset": "00000c82",
+    "type": "R_RISCV_CALL",
+    "sym": "target_power_backoff",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ }
+}
