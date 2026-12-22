@@ -1031,7 +1031,14 @@ def btdm_ptr_rows(name):
     {} for any other body."""
     if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
         return {}
-    rows = _btdm_screen2_table(BTDM_PTR_FIELDS)["bodies"].get(name, {})
+    import json
+    import os
+    from pathlib import Path
+    # a private run (BTDM_SCREEN2_DIR) may carry its own table; without one there, the tracked table applies
+    d = os.environ.get(BTDM_SCREEN_ENV)
+    path = Path(d) / BTDM_PTR_FIELDS if d and (Path(d) / BTDM_PTR_FIELDS).is_file() else \
+        Path(__file__).resolve().parent / BTDM_PTR_FIELDS
+    rows = json.loads(path.read_text())["bodies"].get(name, {})
     return {int(reg[1:]): row for reg, row in rows.items()}
 
 
