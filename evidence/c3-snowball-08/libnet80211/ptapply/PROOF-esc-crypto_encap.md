@@ -26,7 +26,9 @@ rev101 row in [rom-gic16.txt](rom-gic16.txt)); all five callees write a4 before 
 (`../proofs2/livein.py` with the ROM bodies: a4 dead in each), class NL.
 
 The globflow census gives the flash call's a0 the `g_ic` offset 420 (the row's `[420, 420]`;
-[census-gic16.txt](census-gic16.txt) has the same row for `g_ic:16-19`). The row stayed open because
+[census-gic16.txt](census-gic16.txt), regenerated with the order-independent globflow of 2026-12-22,
+has the same row and offset for `g_ic:16-19` and `g_ic:116-119`; the escape sites that run adds are
+classed in [ESCAPES-rom.md](ESCAPES-rom.md) and none of them concerns this call). The row stayed open because
 its task context was not settled ([../proofs2/CONTEXT-census.md](../proofs2/CONTEXT-census.md) §2).
 This proof does not need the context. It bounds what the callee can write through a0.
 

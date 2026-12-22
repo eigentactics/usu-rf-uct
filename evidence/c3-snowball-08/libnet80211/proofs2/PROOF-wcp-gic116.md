@@ -84,6 +84,13 @@ immediate offset of 113..119. That is an intra-procedural check only: a ROM call
 
 ## 4. Premise E: the escape residue (79 of 81 rows settled, 2 open)
 
+**Note (2026-12-22, globflow order fix).** The order-independent globflow (claude/pp-refresh 397ec7fd)
+finds 5 more escape sites for `g_ic:116-119` than census-p2.txt (`chm_init` 0xdc, `clear_bss_queue`
+0x74, `ieee80211_scan_attach` 0x9a, `scan_add_ssid.isra.0` 0x1ce, `scan_start` 0xe0) and the `wifi_log`
+0x98 frame escape (missed-rows.tsv there: 10 rows). They are classed in
+[../ptapply/ESCAPES-rom.md](../ptapply/ESCAPES-rom.md) ("Rows the single-order census missed"); none
+reaches +116..119.
+
 The census's 30 escape groups are 81 distinct (site, register) rows. In each, a `g_ic`-derived
 address is in a register at a call outside libnet80211 or at a function-pointer call. Premise E is
 that none of these callees writes `g_ic`+116..119 from another task, either during the call or

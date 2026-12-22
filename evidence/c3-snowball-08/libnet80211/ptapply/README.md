@@ -11,6 +11,11 @@ the globals census tool (`../globals/globflow.py`). Nothing here changes the led
 
 ## Outcomes
 
+**2026-12-22, after the globflow order fix (claude/pp-refresh 397ec7fd):** census-gic16.txt is regenerated
+with the order-independent tool (union of 12 orders). Its 6 new escape sites (5 ESC_MEM, the `wifi_log`
+frame escape) are classed in [ESCAPES-rom.md](ESCAPES-rom.md); PROOF-mbn-gic16, PROOF-esc-crypto_encap and
+PROOF-wcp-gic116 §4 cite them. These changes go back to review 68 before the infeasible-site entries merge.
+
 Infeasible review 68 ([REVIEW-68.md](REVIEW-68.md)): first pass CHANGES on all three proofs, second
 pass (on 446c1313) APPROVE for all three and for ESCAPES-rom.md; premise E of PROOF-wcp-gic116 judged
 closed.
@@ -45,7 +50,8 @@ worked (run D still iterating); they stay analysis debt.
 
 Derived outputs: [census-gic16.txt](census-gic16.txt) (globflow), [roots-gic16.txt](roots-gic16.txt)
 (cg.py), [rom-gic16.txt](rom-gic16.txt) (romflow.py), [datawords-cipher.txt](datawords-cipher.txt)
-(datawords.py).
+(datawords.py), [cell-readers.txt](cell-readers.txt) ([cell/cellread.py](cell/cellread.py),
+[cell/tailuse.py](cell/tailuse.py): readers of the cells the single-order census missed).
 
 ## Named windows
 
