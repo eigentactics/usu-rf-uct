@@ -23843,16 +23843,15 @@
       "section": ".text.ic_ebuf_recycle_tx",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_ebuf_recycle_tx.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_ebuf_recycle_tx in libpp.a(if_hwctrl.o) (Wave 37); the board run ran the mask-ROM copy, not this C.",
       "strict_logs": true,
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_ebuf_recycle_tx.json",
+      "promoted": "2026-12-22 c3-reach: candidate -> whole: jtag observation in c3-snowball-08/libpp/pp2b-20261222T014851 (2026-12-22), caller ieee80211_free_beacon_eb"
     },
     "ic_ebuf_recycle_rx": {
       "archive": "libpp.a",
@@ -27279,15 +27278,14 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/lmacRxDone.c",
       "evidence": "evidence/gemini-trial-01-wave39-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for lmacRxDone in libpp.a(lmac.o) (Wave 39); the board run ran the mask-ROM copy, not this C.",
       "strict_logs": true,
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/lmacRxDone.json",
+      "promoted": "2026-12-22 c3-reach: candidate -> whole: jtag observation in c3-snowball-08/libpp/pp2-20261222T013715 (2026-12-22), caller wDev_IndicateFrame"
     },
     "lmacSetAcParam": {
       "archive": "libpp.a",

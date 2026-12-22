@@ -798,3 +798,31 @@ ended and detached, so `pm_enable_send_wake_null_on_channel` was armed only unti
   rig cannot induce).
 - P: neither `rc11BRate2SchedIdx` (11b-only join, 10 s of uplink) nor `rc11GRate2SchedIdx` (11b/g) was
   entered. `rcUpdateRate` ran, so the rc+14 == 2 arm is left to the PP-D1 census, as the triage planned.
+
+## libpp board rounds pp2 and pp2b (triage PP2, P-ROMOV-JTAG): 2 bodies whole (2026-12-22)
+
+The two PP2 bodies are ROM-bound and coverage does not instrument them. They were measured with JTAG plain
+breakpoints on a ROM-override image. The image is `C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx;lmacRxDone`,
+`C3_ROM_OVERRIDE_TABLES=rom`, with no coverage instrumentation, no light sleep and no opt-in Kconfig. Both
+breakpoints resolve to IRAM (0x4038xxxx), so they sit on our linked C, not on the mask-ROM copy.
+
+The workload is the station chain of scenario `pp1`: start, joins, uplink and AP-to-board frames, on our
+hostapd AP on channel 6. The conditions are those of round pp1 (channels 1 and 6 only, TX 10 dBm read back,
+factory image restored and read back). Retail and source passed in both rounds. Evidence:
+`pp2-20261222T013715/` and `pp2b-20261222T014851/` (`run.json`, `outcome.json`, `reached.json`, `round.json`);
+both runs are registered in `tools/reach_receipts.py` `JTAG_PLAIN_RUNS`.
+
+**Promoted candidate → whole (2, libpp):**
+- `lmacRxDone` (pp2; caller `wDev_IndicateFrame`);
+- `ic_ebuf_recycle_tx` (pp2b; caller `ieee80211_free_beacon_eb`, at the phase P disconnect).
+
+**JTAG notes (`round.json`).**
+- In both rounds openocd reset the target when it attached ("Memory protection is enabled. Reset target
+  to disable it"). The first boot stopped in phase J, and the whole scenario then ran again with the
+  breakpoints armed.
+- In pp2, after the `lmacRxDone` hit, gdb reported the next halt at `ic_ebuf_recycle_tx`'s entry and
+  detached without resuming, because its batch script had ended. The chip stayed halted until the
+  operator removed the breakpoint and resumed it through openocd's telnet port. That halt is in
+  openocd's log only, so it gives no receipt.
+- pp2b re-measured `ic_ebuf_recycle_tx` alone. With one breakpoint per run, gdb prints the hit and the
+  board runs on.
