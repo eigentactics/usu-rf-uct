@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # sc_PackCallback 0x82 never branches
 
-Author: a1222-sc (A-1222 fix fan-out), 2026-12-22. **Pending independent review.** Archive: the
+Author: a1222-sc (A-1222 fix fan-out), 2026-12-22. **Approved**: independent Claude reviewer (coordinator-run), infeasible-review-70, 2026-12-22 (`../REVIEW-70.md`). Archive: the
 pinned C3 `libsmartconfig.a`, member `sc_sniffer.o`, section `.text.sc_PackCallback`. The wave49
 global screen found this site: the arm was reached only through a fill-pattern g_SC_Select.
 

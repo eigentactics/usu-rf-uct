@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # esp_smartconfig_start_local 0x222 never falls through
 
-Author: a1222-sc (A-1222 fix fan-out), 2026-12-22. **Pending independent review.** Archive: the
+Author: a1222-sc (A-1222 fix fan-out), 2026-12-22. **Approved**: independent Claude reviewer (coordinator-run), infeasible-review-70, 2026-12-22 (`../REVIEW-70.md`). Archive: the
 pinned C3 `libsmartconfig.a`, member `sc_sniffer.o`, section `.text.esp_smartconfig_start_local`.
 Audit A-1222 WRONG finding 1.
 

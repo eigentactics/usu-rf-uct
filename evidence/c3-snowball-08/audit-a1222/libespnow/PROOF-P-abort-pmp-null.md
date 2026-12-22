@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # [P-abort] citation: a C3 data access below 0x20000000 is a precise, terminal access fault
 
-Status: for independent review (audit A-1222, coordinator ruling 2026-12-22 "Public calls before
+Status: **Approved**: independent Claude reviewer (coordinator-run), infeasible-review-70, 2026-12-22 (`../REVIEW-70.md`).
+Written for audit A-1222 ( coordinator ruling 2026-12-22 "Public calls before
 esp_wifi_init stay in domain ... A NULL-adapter dereference before a guard may count as [P-abort]
 only with a hardware citation that the C3 load from that address deterministically traps").
 Author: a1222-espnow (Claude). Board test: **not required** in the author's view (see "Board
@@ -92,6 +93,16 @@ complete; the execution ends in ESP-IDF's panic handler". Proof obligations when
    that run before `call_start_cpu0`), after `system_early_init`;
 3. the oracle grades the outcome where a case exists (`verify.FAULT_TARGETS`: retail and candidate
    must fault with the same kind at the same address after the same calls).
+
+## Scope notes (review 70)
+
+- "Any sdkconfig in the domain" holds because the 2026-12-22 ruling puts non-default Kconfig out of
+  domain. The one non-default route found that could change PMP state is CPU power-down in light sleep:
+  it happens only through `esp_pm_configure()`, which needs CONFIG_PM_ENABLE=y (default n), and the PMP
+  is then restored only by the retention DMA (TRM §9.5 does not list the PMP CSRs). That path is out of
+  the default domain and not covered by this note.
+- The bootloader is taken to be the same ESP-IDF v6.1.1 build (the pinned build). An app's writes to an
+  entry an older bootloader had locked differently would be ignored, so such a bootloader is not covered.
 
 ## Board confirmation
 

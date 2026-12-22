@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mt_set_peer_rate_config 0xe and 0x2a: the NULL-argument arms are infeasible
 
-Status: for independent review. Author: a1222-espnow (Claude). Audit A-1222 WRONG #3.
+Status: **Approved**: independent Claude reviewer (coordinator-run), infeasible-review-70, 2026-12-22 (`../REVIEW-70.md`). Author: a1222-espnow (Claude). Audit A-1222 WRONG #3.
 
 Sites (retail libespnow.a `manatick.o`, `.text.mt_set_peer_rate_config`, archive sha256
 5e122758…c226):

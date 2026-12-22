@@ -4,7 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # esp_smartconfig_start_local 0xee is always taken in domain (documented precondition)
 
-Author: a1222-sc (A-1222 fix fan-out), 2026-12-22. **Pending independent review.** Archive: the
+Author: a1222-sc (A-1222 fix fan-out), 2026-12-22; revised after review 70 (CHANGES) on the coordinator's
+ruling of 2026-12-22 ("active" lasts until `esp_smartconfig_stop_local` actually runs). **Pending
+re-review** of this revision. Archive: the
 pinned C3 `libsmartconfig.a`, member `sc_sniffer.o`. Audit A-1222 DOUBT on finding 1, coordinator ruling
 2026-12-22: "Documented API preconditions bound the domain: calling esp_smartconfig_start while a run
 is active … is out of domain."
@@ -28,9 +30,18 @@ logging guards, 0xf6 and 0xfc, are already approved one-way sites.
 - So the entry state is that of an app's `esp_smartconfig_start()` call.
 
 `esp_smartconfig.h` lines 74-75, `@attention 2`: "Can not call esp_smartconfig_start twice before it
-finish, please call esp_smartconfig_stop first." Under the 2026-12-22 ruling, an in-domain
-`esp_smartconfig_start` call is preceded, since any earlier start that took effect, by
-`esp_smartconfig_stop`.
+finish, please call esp_smartconfig_stop first." The coordinator's rulings of 2026-12-22 (audit A-1222
+and review 70) define the premise this proof uses:
+
+> **Premise R.** A smartconfig run is *active* from an `esp_smartconfig_start_local` execution that
+> reached 0x230 until the next execution of `esp_smartconfig_stop_local`. An `esp_smartconfig_start`
+> while a run is active is out of domain, including after an `esp_smartconfig_stop` call that returned
+> without `esp_smartconfig_stop_local` running (review 70: `esp_wifi_ipc_internal` returns
+> ESP_ERR_NO_MEM when its malloc fails, or returns early when `wifi_init_completed()` is false).
+
+So an in-domain start that follows a start reaching 0x230 also follows an `esp_smartconfig_stop_local`
+execution after it. (The earlier version of this section derived that from "the app called
+`esp_smartconfig_stop`", which does not follow: review 70.)
 
 ## 2. smartconfig_get_status() != 0 needs SnifGlob+17 != 0
 
@@ -69,8 +80,9 @@ The byte at +17 is 0 at boot (`.bss`). The only store that makes it non-zero is
 ## 4. esp_smartconfig_stop always clears it after a start
 
 Consider a start that reached 0x230. 0x1ac stored halfword 0 there earlier, so afterwards +16 = 0 and
-+17 = 1. In the next `esp_smartconfig_stop_local` (from `esp_smartconfig_stop`, through
-`esp_smartconfig_internal_stop` and IPC):
++17 = 1. In the next `esp_smartconfig_stop_local` execution (its only entry is `esp_smartconfig_stop`, through
+`esp_smartconfig_internal_stop` and IPC; a stop call whose IPC fails does not run it and so, by premise R,
+does not end the run):
 - 0xc `lhu a4,16(a5)` is non-zero, so 0x18 goes to `.L43` (0x5e).
 - 0x5e/0x64: the byte at +16 is 0, not 1, so the function goes to `.L47` (0x98).
 - `.L47` runs straight through to 0xec. Its calls (`esp_wifi_scan_stop`, `esp_wifi_clear_ap_list`,
@@ -86,17 +98,14 @@ Between a start that set it and the next stop, no other store touches it (§3).
 
 ## 5. Conclusion
 
-In domain, every `esp_smartconfig_start` that follows a start reaching 0x230 also follows that start's
-`esp_smartconfig_stop` (§1). The stop leaves +17 = 0 (§4). A start that did not reach 0x230 left +17 as
-it found it. So at 0xe6, +17 = 0, `smartconfig_get_status` returns 0, and 0xee is always taken.
+By premise R (§1), in domain every `esp_smartconfig_start` that follows a start reaching 0x230 also
+follows an `esp_smartconfig_stop_local` execution after that start. That execution leaves +17 = 0 (§4),
+and nothing else sets it (§3). A start that did not reach 0x230 left +17 as it found it. So at 0xe6,
++17 = 0, `smartconfig_get_status` returns 0, and 0xee is always taken.
 
-**Note for review.** The ruling reads `@attention 2` as "no start while a run is active". A run that
-has delivered its result (SC_STATUS_LINK_OVER) but has not been stopped still leaves +17 = 1. Its
-status is then non-zero, and a new start would take 0xf0. This proof counts that call out of domain as
-well, because the header asks for `esp_smartconfig_stop` first. ESP-IDF's own example calls
-`esp_smartconfig_stop()` on `SC_EVENT_SEND_ACK_DONE`. If the reviewer reads "before it finish" as
-allowing a start after LINK_OVER without a stop, this proof fails. The case is then in domain and the
-site needs an in-domain witness instead.
+Review 70 answered the earlier note: a start after SC_STATUS_LINK_OVER without a stop is also out of
+domain (the stop documentation: "Whether connect to AP succeed or not, this API should be called to free
+memory taken by smartconfig_start"); premise R covers it, since no `esp_smartconfig_stop_local` ran.
 
 ## The case that reached the arm
 

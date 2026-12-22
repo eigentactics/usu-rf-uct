@@ -4,7 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mt_get_key_idx.constprop.0 0x3a -> 0x3e: an in-domain state with all 25 key indices masked
 
-Status: for independent review. Author: a1222-espnow (Claude). Audit A-1222 WRONG #4 asked for
+Status: **rejected** by review 70 (CHANGES, `../REVIEW-70.md` item 4): as written the schedule reaches at most
+23 adds with the default encrypt limit 7, not the 26 needed. The six witnessing cases (1, 5, 9, 15, 16, 17)
+are now labelled beyond domain (`label_key_idx.py`, `oracle/rv32/domain_overrides.json`) and the body is
+partial. Review 70 names three candidate constructions for a future review (a hand-written
+`espnow_max_encrypt_num` >= 9, nested aborted adders, and a mask-bit leak through `esp_now_del_peer`
+preempting `ieee80211_mt_key_set_mask`). The text below is the original, kept for the record. Author: a1222-espnow (Claude). Audit A-1222 WRONG #4 asked for
 either an invariant proof (the arm is infeasible) or an in-domain construction. The invariant does
 **not** hold in the domain; this file gives the construction, so the witnessing cases stay counted.
 

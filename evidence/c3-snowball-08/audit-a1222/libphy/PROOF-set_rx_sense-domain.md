@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF: set_rx_sense one-way sites in the default domain (audit A-1222)
 
-Status: **for independent review** (author: a1222-phy, 2026-12-22). Not in `tools/infeasible_sites.json`.
+Status: **approved** (independent Claude reviewer (coordinator-run), infeasible-review-70, 2026-12-22,
+with the single-task premise below added as asked; `REVIEW-70.md`). Author: a1222-phy, 2026-12-22.
 
 Body: libphy.a (sha256 65d3591a…) `phy_feature.o` `.text.set_rx_sense`, offset 0. Sites are body offsets.
 
@@ -40,6 +41,17 @@ hold for every int8 argument, are unaffected).
   controller archives shows only its definition). Those two functions store to +2, +4 and +8 (sb/sw) only.
   So g[0] and g[1] keep their initial values, and every in-domain argument lies in [-99, -65] (sign-extended).
 - Another task's `reset_cs_thres` storing -99 to +8 between update_cs_thres's store and its reload is in range too.
+- **Premise S (single task; review 70).** `update_cs_thres` stores the unclamped v to +8 at 0x54 and reloads
+  +8 at 0x6a, so two *concurrent* `update_cs_thres` executions could hand one of them the other's unclamped
+  value. This proof assumes ESP-IDF's default task model, in which every execution of `update_cs_thres`
+  runs in the one Wi-Fi (pp) task: its only caller is `sta_recv_mgmt` (+0x1dc), reached only from
+  `sta_input`, whose callers are `sta_rx_cb` (registered by `wifi_create_sta` as the station receive
+  callback, run by the pp task's receive processing), `ampdu_dispatch` (from `ampdu_dispatch_*`, i.e.
+  `ieee80211_ampdu_reorder` and other receive-path callers, and the reorder age-out
+  `ieee80211_ampdu_age_handle`, a `g_timer_info` handler that `ieee80211_timer_do_process` runs after
+  `ieee80211_timer_process` posts it to the pp task with `pp_post`) and the ROM `net80211_funcs` slot
+  (the same receive path). One task cannot interleave with itself, so the reload at 0x6a sees its own
+  clamped store; a `reset_cs_thres` from another task stores the in-range -99 (above).
 
 ## Premise 2: the read_hw_noisefloor result (nf) is in [-1024, -1]
 
@@ -78,5 +90,5 @@ pool reached), so the one-way results are not an artefact of the runner.
 The oracle regrade agrees: with the screen, set_rx_sense grades 10/20 with one-way sites
 {0x3a, 0x5a, 0x78, 0xb4, 0x19e, 0x1c8, 0x1cc, 0x202, 0x206, 0x22a}.
 
-If approved, the eight sites go into `tools/infeasible_sites.json` with this file as evidence, and
-`set_rx_sense` returns to strong at 10/20.
+Approved: the eight sites are in `tools/infeasible_sites.json` with this file as evidence, and
+`set_rx_sense` is strong at 10/20.

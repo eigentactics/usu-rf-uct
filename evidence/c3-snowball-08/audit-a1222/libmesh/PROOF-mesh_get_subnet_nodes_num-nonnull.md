@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mesh_get_subnet_nodes_num: child_mac (a0) is never NULL in domain (for review)
 
-Author: a1222-mesh (claude/a1222-mesh), 2026-12-22. Status: **for independent review**. Not in
+Author: a1222-mesh (claude/a1222-mesh), 2026-12-22. Status: **incomplete; debt** (review 70: CHANGES,
+§1 and §2 checked; P-39 open, closure items in §3a). Not in
 `tools/infeasible_sites.json`; the cases it concerns are labelled beyond domain
 (`oracle/rv32/w5x_msg_fields.json`, "nonnull"), which only removes credit.
 
@@ -74,6 +75,25 @@ variable id:
 **Open:** that none of these callees stores 39 at +0 of the object it is given. Until that census
 is done (an anchor-aware store-through-argument scan of the callees, e.g. `globflow.py` with the
 object as an argument root), this proof is incomplete and the arms above are debt, not infeasible.
+
+## 3a. What closes P-39 (review 70; recorded as debt)
+
+Review 70 checked §1 and §2 and listed what a closing proof must show. All three are open:
+
+1. **Store-through-argument census.** Transitive and anchor-aware, over every callee handed
+   `mesh_nwk_task_main`'s sp+616 object and every callee handed `esp_mesh_nwk_task_init`'s sp+72 object:
+   none stores 39 at +0, or any id-39 store comes with a non-zero +8.
+2. **Every enqueue path to the nwk queue**, not only `esp_mesh_push_to_nwk_queue` call sites: all loads of
+   the nwk queue handle global and its anchors, every adapter `_queue_send*` using it, that the handle
+   does not escape, and a public-header check that no app-callable function posts to the queue (today no
+   ESP-IDF declaration of `push_to_nwk_queue` or `mesh_set_io_process` is found).
+3. **The receive side.** In `mesh_nwk_task_main`, the record at sp+436 that reaches `mesh_nwk_io_process`
+   (+0x3392) is written only by a successful queue receive: show what a failed (aborted `portMAX_DELAY`,
+   review 21) receive does, and that no other handler writes the sp+432.. buffer between the receive and
+   the type-2 dispatch (else a stale buffer could carry a modified +8).
+
+Until then sites 0x6, 0x12 and 0x2a stay one-way debt and the a0 = 0 cases stay labelled (which only
+removes credit).
 
 ## 4. Consequence for the cases
 

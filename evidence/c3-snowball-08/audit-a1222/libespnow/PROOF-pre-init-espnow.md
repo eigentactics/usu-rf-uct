@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Pre-init lemma for the libespnow class A/B log guards (audit A-1222 DOUBT A)
 
-Status: for independent review. Author: a1222-espnow (Claude). It extends the domain of the approved
+Status: **Approved**: independent Claude reviewer (coordinator-run), infeasible-review-70, 2026-12-22 (`../REVIEW-70.md`). Author: a1222-espnow (Claude). It extends the domain of the approved
 class A/B sites (infeasible-review-02, as amended by infeasible-review-05) from "call entered after
 esp_wifi_init() returned" to **every call**, for these bodies and sites:
 

@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # libsmartconfig global facts: g_SC_Select is in 0..3, g_ET_TimeOut in 15..255
 
-Author: a1222-sc (A-1222 fix fan-out), 2026-12-22. **Pending independent review.** Archives: the 17
+Author: a1222-sc (A-1222 fix fan-out), 2026-12-22. **Approved**: independent Claude reviewer (coordinator-run), infeasible-review-70, 2026-12-22 (`../REVIEW-70.md`). Archives: the 17
 pinned C3 radio archives (`tools/c3-radio-archives.sha256`), ESP-IDF v6.1.1. Offsets are from the named
 function's section.
 
