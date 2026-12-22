@@ -538,10 +538,79 @@ bit OR-ed in. `a2` is the descriptor pointer, which the points-to result also le
   struct, a source census as for `--cb-tables`.
 - vap/node: an indirect call at `scan_profile_check+0x1f8` that `--fnptr` does not resolve.
 
+## Step 9: s_wifi_nvs census re-run; next roots (app-IE return, wpa_funcs slot 60)
+
+**s_wifi_nvs re-checked with the order-independent globflow** (claude/pp-refresh 397ec7fd, merged).
+
+- The STORE, INDEXED and BULK rows are unchanged (117 / 4 / 48), so no new store writes into the object.
+- The escape groups rose from 14 to 24 (90 sites). The new ones are frame-slot escapes (`ESC_STK`): a frame slot
+  holds an `s_wifi_nvs`-derived address, and the frame is handed to a callee.
+- [census-s_wifi_nvs.txt](census-s_wifi_nvs.txt) is re-run. It withholds 30 rows, plus 5 group headers, in
+  three held functions.
+
+The new rows:
+
+| Function | Frame slot | Holds | Callees | Argument |
+|---|---|---|---|---|
+| `scan_prefer_chan` | 12 | `s_wifi_nvs+164+...` | memset/memcpy | Their ranges are sp+24..56, sp+64..93 and sp+60..92 (ext table: they touch only those). Slot 12 is outside all of them, and the memcpy at 0x1c6 only reads `s_wifi_nvs`. |
+| `wifi_log` | 64, 68, 76 | va_list slots | log output | Console text (ruling 2026-12-21, no `%n`). |
+| held function | 32 | `s_wifi_nvs+1052` | 6 calls | Not argued here (held). |
+
+The held function's rows are why the declaration shrinks: `scalar_objects.json` now covers [0, 1052) and
+[1140, 1484). It excludes [1052, 1140), the 88-byte block `owe_trans_data_del` clears. With the shrink, the
+`+0x24a` copy's OWE path (from `s_wifi_nvs+1056`) is no longer covered, and `+0x24a` is the first escape of
+`g_ic`, vap and node again. Everything below that is measured with the full [0, 1484) range is diagnostic until
+the held rows are settled.
+
+**g_ic: `esp_wifi_get_appie_internal` (`--ret-uses FILE`, ret-uses/1).**
+
+- The function returns the word `g_ic+40+4*type` (a `struct wifi_appie *`) to ESP-IDF.
+- Its only callers in v6.1.1 are `esp_wps.c:1305` and `:1309`. Both are `== NULL` tests. Its declaration is
+  only in `esp_supplicant/src/esp_wifi_driver.h` (not public), and no other prebuilt C3 archive references it.
+- `ret_uses.json` lists it as `null-test`: its return does not escape to outside callers while its address has
+  not escaped. `FNADDR` tracks escaped function addresses, entry points included.
+- Diagnostic run (full range): `g_ic`'s first escape moves from `esp_wifi_get_appie_internal+0x16` to
+  `cnx_sta_leave+0x156` (indirect-unresolved).
+
+**vap/node: `scan_profile_check+0x1f8`.**
+
+- The call is `jalr` through `*(*(g_ic+436)+60)`: `wpa_funcs` field 15, `wpa_parse_wpa_ie`. Its only assignment
+  is `esp_wpa_main.c:556`, to `wpa_parse_wpa_ie_wrapper`, unconditionally.
+- `cb_tables.json` gains slot 60 and its ext entry. The entry, from the interface only: 3 arguments; `wpa_ie`
+  retained (conservatively, since `data->pmkid` may point into it); `data` written [0, 36) with possible
+  pointers.
+- The site still resolved to `TOP`: the holder load also reads `g_ic`'s smear (unknown-offset stores into
+  `g_ic`).
+- New cb-tables flag `smear_census`: a table whose census covers the holder object's unknown-offset writes
+  reads the holder without the smear. An escaped holder object still adds X | ESC.
+- `wpa_funcs` gets the flag only once a globflow census for `g_ic:436-439` shows no INDEXED or BULK row reaching
+  the holder. That census (order-independent globflow over libnet80211, libpp and libespnow) had not finished
+  at handover, so the committed `cb_tables.json` does not set the flag.
+
+**Results** (pass 1, seeded). The evidence configuration is the one above: the shrunk `s_wifi_nvs` claim, and
+`--ret-uses`. The diagnostic columns add the full [0, 1484) claim and, in the last column, `smear_census` on
+`wpa_funcs`.
+
+| | evidence | diagnostic: full range | diagnostic: full range + smear_census |
+|---|---|---|---|
+| vap+312 / +324 | 567 / 565 | 410 / 408 | 404 / 402 |
+| node+0 | 562 | 412 | 406 |
+| g_ic+16 | 435 | 127 | 127 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same | the same |
+| `G-ESC g_ic` | `ieee80211_assoc_req_construct+0x24a` | `cnx_sta_leave+0x156` indirect-unresolved | `cnx_sta_leave+0x156` |
+| vap / node | `ieee80211_assoc_req_construct+0x24a` | `scan_profile_check+0x1f8` | held (private); see coordinator |
+
+**The next roots:**
+
+- the held `[1052, 1140)` rows (they gate `+0x24a` on the evidence configuration);
+- the `g_ic:436-439` census, to settle `smear_census`;
+- `cnx_sta_leave+0x156`, an indirect call.
+
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 80 checks and 26 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S` added). Each check runs
+has 85 checks and 28 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -615,6 +684,12 @@ without and with the option where both matter.
   - Without the claims the node escapes as global content. With them it does not, and nothing escapes through
     `ext_sink`.
   - An exact store into the string through a string-only base voids that section.
+- Return uses (step 9, `c_ret.S`, `ret_ctl.json`). An entry named outside returns `&g_obj`:
+  - it escapes as `return-to-external` without the claim and not with it;
+  - when the entry's address also escapes, it escapes again.
+- Holder smear (step 9, `c_cb.S` CASE 6). An unknown-index store smears the holder object:
+  - without `smear_census` the call is unresolved;
+  - with it (`cb_ctl_sc.json`) the table applies.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -633,6 +708,7 @@ without and with the option where both matter.
   - no sub-word store guard; the reassembly guard ignored;
   - no byte-copy guard; byte tags dropped at branch narrowing; no scalar-object write check;
   - pointer values kept in claimed words;
+  - the `--ret-uses` claim kept after the address escapes; the smear ignored without a census;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,

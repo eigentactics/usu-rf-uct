@@ -1,14 +1,64 @@
-{"schema": "cb-tables/1",
- "tables": [{
+{
+ "schema": "cb-tables/1",
+ "tables": [
+  {
    "name": "wpa_funcs",
    "holder": "g_ic:436",
-   "writers": ["esp_wifi_register_wpa_cb_internal", "esp_wifi_unregister_wpa_cb_internal"],
-   "slots": {"48": "wpa_ap_rx_eapol"},
-   "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 ieee80211_supplicant.o esp_wifi_register_wpa_cb_internal stores its argument to g_ic+436 (after calling unregister); esp_wifi_unregister_wpa_cb_internal frees it and stores 0. Census of other writers: see README (ptsto GWRITE --gfield g_ic:436:4 in the C3 run, the in-run writer check, romflow.py on the rev0/rev3/rev101 ROM listings: no ROM store to g_ic+436..439). The only caller of register is esp_supplicant_init (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582) with wpa_cb, os_zalloc'd at :532; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Table: struct wpa_funcs (esp_wifi_driver.h:138), 28 pointers; offset 48 is field 12, wpa_ap_rx_eapol. Its only assignment in components/ is esp_wpa_main.c:549 (wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol, under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y), before registration; no whole-struct writes to wpa_cb besides the zeroing allocation."
- }],
+   "writers": [
+    "esp_wifi_register_wpa_cb_internal",
+    "esp_wifi_unregister_wpa_cb_internal"
+   ],
+   "slots": {
+    "48": "wpa_ap_rx_eapol",
+    "60": "wpa_parse_wpa_ie_wrapper"
+   },
+   "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 ieee80211_supplicant.o esp_wifi_register_wpa_cb_internal stores its argument to g_ic+436 (after calling unregister); esp_wifi_unregister_wpa_cb_internal frees it and stores 0. Census of other writers: see README (ptsto GWRITE --gfield g_ic:436:4 in the C3 run, the in-run writer check, romflow.py on the rev0/rev3/rev101 ROM listings: no ROM store to g_ic+436..439). The only caller of register is esp_supplicant_init (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582) with wpa_cb, os_zalloc'd at :532; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Table: struct wpa_funcs (esp_wifi_driver.h:138), 28 pointers; offset 48 is field 12, wpa_ap_rx_eapol. Its only assignment in components/ is esp_wpa_main.c:549 (wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol, under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y), before registration; no whole-struct writes to wpa_cb besides the zeroing allocation. Slot 60 is field 15, wpa_parse_wpa_ie, assigned only at esp_wpa_main.c:556 (wpa_cb->wpa_parse_wpa_ie = wpa_parse_wpa_ie_wrapper, unconditional), before registration."
+  }
+ ],
  "ext": {
-   "wpa_ap_rx_eapol": {"nargs": 4,
-     "args": [{"ptr": true, "retain": true}, {"ptr": true, "retain": true}, {"ptr": true, "retain": true}, {}],
-     "ret": "scalar", "basis": "source",
-     "provenance": "bool wpa_ap_rx_eapol(void *hapd_data, void *sm_data, u8 *data, size_t data_len), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:162 (ESP-IDF v6.1.1). Calls wpa_receive (or ieee802_1x_receive under non-default WPS registrar), which may keep state reachable from hapd and sm and copies the frame: the three pointers are modelled as retained (conservative). Four arguments: a4-a7 are not passed."}
- }}
+  "wpa_ap_rx_eapol": {
+   "nargs": 4,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {}
+   ],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "bool wpa_ap_rx_eapol(void *hapd_data, void *sm_data, u8 *data, size_t data_len), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:162 (ESP-IDF v6.1.1). Calls wpa_receive (or ieee802_1x_receive under non-default WPS registrar), which may keep state reachable from hapd and sm and copies the frame: the three pointers are modelled as retained (conservative). Four arguments: a4-a7 are not passed."
+  },
+  "wpa_parse_wpa_ie_wrapper": {
+   "nargs": 3,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       36
+      ]
+     ],
+     "wval": "ptr"
+    }
+   ],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "int wpa_parse_wpa_ie_wrapper(const u8 *wpa_ie, size_t wpa_ie_len, wifi_wpa_ie_t *data), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:301 (ESP-IDF v6.1.1): fills the 36-byte wifi_wpa_ie_t (esp_wifi_driver.h:111-121) from a local struct; data->pmkid may point into wpa_ie, so wpa_ie is modelled as retained (conservative) and the written words as possibly pointers. Interface only; three arguments."
+  }
+ }
+}

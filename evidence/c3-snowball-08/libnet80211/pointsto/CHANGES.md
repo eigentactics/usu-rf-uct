@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 80 checks and 26 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 85 checks and 28 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -138,6 +138,14 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     object. A smear into a wholly claimed object is X.
   - `--scalar-rodata-strings`: mergeable string sections (AMS) without relocations are claimed objects with no
     writers. Output: one `SCALAROBJ @rodata-str` line (sections, void ones, aliased writes).
+- Step 9:
+  - `--ret-uses FILE` (ret-uses/1): an entry whose outside callers, by a source census, only test its result
+    against NULL (`null-test`) does not escape its return while its address has not escaped (`FNADDR`, now
+    recorded for entry points too).
+  - cb-tables/1 `smear_census`: a holder load skips the holder object's smear (unknown-offset writes the census
+    covers). An escaped holder object still adds X | ESC.
+  - `stack/cb_tables.json` slot 60 (`wpa_parse_wpa_ie_wrapper`, interface-only ext entry).
+  - `stack/scalar_objects.json` excludes [1052, 1140) (held rows from the order-independent globflow re-run).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

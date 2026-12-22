@@ -448,6 +448,8 @@ def main():
                     'only scalars; loads and copies inside them read X; an exact-offset write by an unlisted function voids the claim')
     ap.add_argument('--scalar-rodata-strings', action='store_true', help='pt-stack: mergeable string sections without relocations are '
                     'pointer-free objects (as --scalar-objects, no writers)')
+    ap.add_argument('--ret-uses', default=None, help='pt-stack, with --fnptr: ret-uses/1 JSON: entry points whose outside callers '
+                    '(by a source census) only test the returned value against NULL; their returns do not escape while their address has not')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -463,6 +465,14 @@ def main():
         # pt-channels and pt-types both model function pointers (channels.py / --fnptr); one at a time
         ap.error('--channels and --fnptr are alternative function-pointer models: use one')
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
+    RETNULL, FNADDR = set(), set()
+    if A.ret_uses:
+        # pt-stack --ret-uses: only 'null-test' is defined: every outside call site compares the result with NULL and uses
+        # it no other way, so the returned pointer reaches no outside code
+        ru_ = json.load(open(A.ret_uses)); assert ru_.get('schema') == 'ret-uses/1', 'ret-uses schema'
+        for n_, e_ in ru_['functions'].items():
+            assert e_.get('use') == 'null-test', ('ret-uses', n_)
+            RETNULL.add(n_)
     CBT = json.load(open(A.cb_tables)) if A.cb_tables else None
     if CBT is not None:
         # pt-stack --cb-tables: the slot functions' ext-table entries join the table
@@ -723,13 +733,13 @@ def main():
             if A.exact_ret:
                 nv1 = join(RET1[id(f)], val1)
                 if nv1 != RET1[id(f)]: RET1[id(f)] = nv1; bump(('RET', id(f)))
-                if A.fnptr and id(f) in entry_ext and not (f.name in ENTRY_VOID and f.name not in FNESC): esc_add(val1, 'return-to-external')
+                if A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val1, 'return-to-external')
                 if xcallable(f):
                     ni = join(RET_IND[0], val1)
                     if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
             else: val = join(val, val1)
         # pt-types --fnptr: what an external entry point returns reaches its outside caller
-        if A.fnptr and id(f) in entry_ext and not (f.name in ENTRY_VOID and f.name not in FNESC): esc_add(val, 'return-to-external')
+        if A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val, 'return-to-external')
         nv = join(RET[id(f)], val)
         if nv != RET[id(f)]:
             RET[id(f)] = nv; bump(('RET', id(f)))
@@ -770,6 +780,10 @@ def main():
             if not (isinstance(x, tuple) and x[0] == 'G'): continue
             if fnatom(x):
                 g = FNKEY[(x[1], x[2])]
+                if g.name not in FNADDR:
+                    # pt-stack --ret-uses: an escaped address voids a null-test claim (outside code may call it anywhere)
+                    FNADDR.add(g.name)
+                    if g.name in RETNULL: DIRTY.add(id(g)); changed[0] = True
                 if id(g) not in entry_ext:
                     entry_ext.add(id(g)); FNESC.add(g.name); DIRTY.add(id(g)); changed[0] = True
                     # it now reads PARAM_IND and returns into RET_IND (xcallable)
@@ -1169,6 +1183,11 @@ def main():
                     # pt-stack --cb-tables: the holder holds NULL or the outside table (its permitted writers store only those;
                     # stores at unknown offsets still arrive through SMEAR, and an escaped holder object adds X | ESC below)
                     dep(('GM', x[1])); out |= C0S | {('G', CBHOLD[(x[1], x[2] + off)][2], 0)}
+                    if CBHOLD[(x[1], x[2] + off)][3]:
+                        # pt-stack: the table's census (smear_census) covers unknown-offset writes into the holder's object:
+                        # its smear is not read here (an escaped holder object still adds X | ESC)
+                        if A.fnptr and x[1] in GESC: dep(('GESC',)); out.add(X); out |= EV()
+                        continue
                 else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], x[2] + off)) or romzero(x[1], x[2] + off) or datazero(x[1], x[2] + off)) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
@@ -2039,7 +2058,7 @@ def main():
             # of its ESP-IDF function (an undefined symbol, so a call through it is a call to that external), others read X
             for t_ in CBT['tables']:
                 hs_, ho_ = t_['holder'].rsplit(':', 1); hk_ = canon(None, hs_, int(ho_))
-                CBHOLD[hk_] = (t_['name'], set(t_['writers']), '@cb:' + t_['name'])
+                CBHOLD[hk_] = (t_['name'], set(t_['writers']), '@cb:' + t_['name'], bool(t_.get('smear_census')))
                 for so_, fn_ in t_['slots'].items():
                     assert fn_ is None or (fn_ in EXT and fn_ not in GDEF), ('--cb-tables slot function', fn_)
                     GM['@cb:' + t_['name']][int(so_)] = frozenset({('C', 0)} if fn_ is None else {('G', fn_, 0)})
@@ -2181,7 +2200,7 @@ def main():
         if nm_ == '@rodata-str': continue
         print('SCALAROBJ\t%s\t%s\t%s\tunknown-offset or aliased writes outside the census list: %d' % (nm_, ','.join('%d..%d' % (l, h) for l, h, _, _ in rs_),
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
-    for hk_, (tn_, wr_, _) in sorted(CBHOLD.items(), key=str):
+    for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))

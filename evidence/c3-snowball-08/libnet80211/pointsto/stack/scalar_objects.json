@@ -6,6 +6,10 @@
    "ranges": [
     [
      0,
+     1052
+    ],
+    [
+     1140,
      1484
     ]
    ],
@@ -64,7 +68,7 @@
     "07194b71cc88648ea9f569d8feddd7ec4a836ee2c3f61b7e9b359aa001d6ba27",
     "9a38111092c14ea6e4fc6dca775ff797c1469a552f896645d282799b975095f8"
    ],
-   "provenance": "Census: README step 7 (globflow.py, anchor- and addend-aware, over libnet80211.a: every word store into s_wifi_nvs stores a constant, a clamped length, an enum value, a handle or a copy of another s_wifi_nvs word; block writes copy configuration, frame, NVS or text bytes; the escape groups are the NVS adapter calls, console text and hexstr2bin). Three writers are held (private) and listed by hash."
+   "provenance": "Census: README steps 7 and 9 (re-run with the order-independent globflow, pp-refresh 397ec7fd) (globflow.py, anchor- and addend-aware, over libnet80211.a: every word store into s_wifi_nvs stores a constant, a clamped length, an enum value, a handle or a copy of another s_wifi_nvs word; block writes copy configuration, frame, NVS or text bytes; the escape groups are the NVS adapter calls, console text and hexstr2bin). Three writers are held (private) and listed by hash. [1052, 1140) (the 88-byte block that owe_trans_data_del clears) is excluded: a held function's frame-slot escapes of a pointer into it are not argued here."
   }
  ]
 }
