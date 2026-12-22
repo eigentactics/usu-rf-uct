@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ieee80211_max_bandwidth_negotiation_process: the nine g_ic+16 re-tests (COMPLETE given premise E, for review)
 
-Author: pt-apply (claude/pt-apply), 2026-12-21. **Status: for review.** The proof is closed except
+Author: pt-apply (claude/pt-apply), 2026-12-21. **Status: approved (infeasible review 68, second pass, 2026-12-22; REVIEW-68.md).** The proof is closed except
 for what it shares with [../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md), which is
 itself under review: the classification of the 79 settled escape rows in
 [../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md), and Corollary P1 of
@@ -139,9 +139,8 @@ on ppTask, and `ieee80211_ioctl` would run the IPC handler inline, inside W.
 This proof takes such an execution as out of domain: every Wi-Fi API takes `wifi_api_lock` (a
 FreeRTOS mutex) before it posts or runs a handler, and FreeRTOS forbids calling non-`FromISR` API
 functions from an ISR. The named window is **W-ISR-API**: "executions after an application callback
-running in interrupt context calls a FreeRTOS blocking API". **A coordinator ruling is requested**: the
-same question applies to every earlier same-task proof (PROOF-wcp-gic116, PROOF-sta_rx_eapol,
-PROOF-started), none of which names it.
+running in interrupt context calls a FreeRTOS blocking API". The coordinator accepted W-ISR-API as a named UB window (COORDINATOR-NOTES, 2026-12-21);
+PROOF-wcp-gic116 and PROOF-started now carry a note naming it.
 
 ## 6. Conclusion
 

@@ -2,12 +2,11 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# Escape row `free_bss_info` 0x54: `_free` never writes `g_ic` (COMPLETE, for review)
+# Escape row `free_bss_info` 0x54: `_free` never writes `g_ic` (APPROVED, infeasible review 68)
 
 Author: pt-apply (claude/pt-apply), 2026-12-21. For review together with
-[../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md), premise E of
-[../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md) and §4 of
-[../proofs2/PROOF-sta_rx_eapol.md](../proofs2/PROOF-sta_rx_eapol.md). It does not edit those files:
+[../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md) and premise E of
+[../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md). It does not edit those files:
 the owning lane applies the row change if the review accepts it.
 
 ## The row

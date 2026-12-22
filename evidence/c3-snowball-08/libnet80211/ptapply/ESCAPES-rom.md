@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# Escape rows that ESCAPES-gic.md never enumerated: ROM-originated and outside libnet80211 (for review)
+# Escape rows that ESCAPES-gic.md never enumerated: ROM-originated and outside libnet80211 (APPROVED, infeasible review 68)
 
 Author: pt-apply (claude/pt-apply), 2026-12-22, after review 68 §3 items 2–3. ESCAPES-gic.md's 81 rows
 come from the flash `globflow.py` census of libnet80211. Two kinds of row were missing:
