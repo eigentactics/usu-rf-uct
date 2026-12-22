@@ -6979,7 +6979,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_vnd_mesh_roots_set": {0x18c, 0x1c6, 0x216, 0x232, 0x24c, 0x2b6, 0x2fe, 0x312, 0x368, 0x3b8, 0x3d4, 0x3e6},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 4 never executed; 5 one-way, not reached by mesh_cases.py search
         "is_esp_mesh_ext_assoc": {0x32, 0x38, 0x50},  # libmesh: 2 never executed; 1 one-way, not reached by mesh_cases.py search
         "is_mesh_child": {0x48},  # libmesh: 1 one-way, not reached by mesh_cases.py search
-        "mesh_add_invalid_rc": {0x28, 0x2e, 0xa0, 0xca, 0xd0},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search
+        "mesh_add_invalid_rc": {0x28, 0x2e, 0xca, 0xd0},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 2 approved in tools/infeasible_sites.json, kept so the body grades without the searched pools
         "mesh_adjust_passive_scan_time": {0x68, 0x6e},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "mesh_candidate_monitor_timeout_process": {0x86},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "mesh_check_conflict_beacon": {0x22, 0x54, 0x62, 0x90, 0x94, 0xaa, 0xc8, 0xca},  # libmesh: 7 never executed; 1 one-way, not reached by mesh_cases.py search
