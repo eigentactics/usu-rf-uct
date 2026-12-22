@@ -1072,14 +1072,64 @@ def _w5x_stub_domain(name, arena, family):
             base = next((v for v in module.LAYOUT.values() if row["section"] in v[0]), None)
         if base is not None:
             gfields.append((row["name"], off, width, base[1] + off, set(field["values"])))
+    # Audit A-1222 (coordinator rulings 2026-12-22). (a) Value sets from a hand census for fields the
+    # writer census leaves unconstrained (w5x_global_overrides.json: g_log_level, g_mesh_self_organized,
+    # g_mesh_ext_cfg+189). (b) The OS adapter: g_osi_funcs_p is NULL only before esp_wifi_init, and
+    # esp_mesh_init fails until then (review 40, item 5), so a NULL adapter is in domain only for a body
+    # an app can call directly (w5x_caller_args "public"); every other body reads the installed table.
+    # (c) Fields of argument memory that real callers fix (w5x_msg_fields.json). Each carries the reason it
+    # labels with; (a) and (b) are twinnable: an out-of-set value becomes the set's largest member when it
+    # is above it, else the smallest (a clamped log level, a C bool's 1, the installed adapter).
+    overrides = json.loads((here / "w5x_global_overrides.json").read_text())
+    gwhy = {}
+    have = {(g[0], g[1]) for g in gfields}
+    for gid, off, width in gw["loads"].get(name, ()):
+        gname = (gw["objects"].get(gid) or {}).get("name", gid)
+        rule = overrides["fields"].get(gname, {}).get(f"{off}:{width}")
+        base = module.LAYOUT.get(gname)
+        if rule and base is not None and (gname, off) not in have:
+            gfields.append((gname, off, width, base[1] + off, set(rule["values"])))
+            gwhy[(gname, off)] = rule["why"]
+            have.add((gname, off))
+    if callsites is not None and "public" not in callsites.get("unconstrained", ()):
+        osi_tbl = arena + (0x2500 if family == "wave50" else 0x2600)
+        gfields.append(("g_osi_funcs_p", 0, 4, 0x840, {osi_tbl}))
+        gwhy[("g_osi_funcs_p", 0)] = overrides["osi_why"]
+    msg_fields = json.loads((here / "w5x_msg_fields.json").read_text())["bodies"].get(name, ())
     twins = []
 
-    def global_bad(memory):
+    def global_bad(memory, twinnable=False):
         for gname, off, width, at, values in gfields:
+            if twinnable and (gname, off) not in gwhy:
+                continue
             if at + width <= len(memory):
                 v = int.from_bytes(bytes(memory[at:at + width]), "little")
                 if v not in values:
-                    return f"global {gname}+{off} = {v:#x}: no in-domain writer stores it"
+                    return f"global {gname}+{off} = {v:#x}: " + gwhy.get((gname, off), "no in-domain writer stores it")
+        return None
+
+    def global_fix(mem):
+        for gname, off, width, at, values in gfields:
+            if (gname, off) in gwhy and at + width <= len(mem):
+                v = int.from_bytes(bytes(mem[at:at + width]), "little")
+                if v not in values:
+                    pick = max(values) if v > max(values) else min(values)
+                    mem[at:at + width] = pick.to_bytes(width, "little")
+
+    def msg_conds(args, size):
+        out = []
+        for f in msg_fields:
+            ptr = (args[f["arg"]] & 0xffffffff) - arena if f["arg"] < len(args) else -1
+            if 0 <= ptr and ptr + f["off"] + f["width"] <= size:
+                out.append({"kind": "global", "name": f"a{f['arg']}", "off": f["off"], "at": ptr + f["off"],
+                            "width": f["width"], "values": sorted(f["values"]), "why": f["why"]})
+        return out
+
+    def msg_bad(args, memory):
+        for c in msg_conds(args, len(memory)):
+            v = int.from_bytes(bytes(memory[c["at"]:c["at"] + c["width"]]), "little")
+            if v not in c["values"]:
+                return c
         return None
 
     def admits(real, v, size):
@@ -1120,8 +1170,10 @@ def _w5x_stub_domain(name, arena, family):
         when no real call site matches the arguments, the registers in which the case differs from each
         site (R5: log-only uses do not count)."""
         conds = [{"kind": "stub", "cb": cb, "real": sorted(real)} for cb, real in sorted(checked.items())]
-        conds += [{"kind": "global", "name": g, "off": off, "at": at, "width": w, "values": sorted(values)}
+        conds += [dict({"kind": "global", "name": g, "off": off, "at": at, "width": w, "values": sorted(values)},
+                       **({"why": gwhy[(g, off)]} if (g, off) in gwhy else {}))
                   for g, off, w, at, values in gfields]
+        conds += msg_conds(args, len(memory))
         if sites:
             vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
             # register numbers (a0 = x10), as label_realize.Realizer tracks them
@@ -1134,10 +1186,17 @@ def _w5x_stub_domain(name, arena, family):
 
     def label(item):
         args, memory = item
-        if (not checked and not sites and not gfields) or domain_label.reason_of(memory):
+        if (not checked and not sites and not gfields and not msg_fields) or domain_label.reason_of(memory):
             return item
         afix = arg_fix(args, len(memory)) if sites else None
-        gbad = global_bad(memory) if gfields else None
+        # a field outside its set without a twin rule (writer-census fields, argument-memory fields) blocks the
+        # twin; the A-1222 rule fields are fixed in it
+        gbad = (global_bad(memory) if gfields else None) if msg_bad(args, memory) is None else "message field"
+        gfix = global_bad(memory, twinnable=True) if gfields else None
+        if gbad is not None and gfix is not None:
+            probe = bytearray(memory)
+            global_fix(probe)
+            gbad = global_bad(probe) if msg_bad(args, probe) is None else "message field"
         bad = []
         for cb, real in sorted(checked.items()):
             off = module.RET_MAP[cb] - arena
@@ -1152,11 +1211,12 @@ def _w5x_stub_domain(name, arena, family):
                     if isinstance(v, int) and (v & 0xffffffff) not in checked[cb]:
                         bad.append((cb, None, v & 0xffffffff))
                         break
-        if not bad and afix is None and gbad is None:
+        if not bad and afix is None and gbad is None and gfix is None:
             return args, domain_label.conditional(memory, conditions(args, memory))
         if gbad is None and not any(cb in untwinnable for cb, _, _ in bad) and not (afix and afix[2] is None) \
-                and (bad or afix):
+                and (bad or afix or gfix):
             mem = bytearray(memory)
+            global_fix(mem)
             for cb, off, v in bad:
                 if off is not None:
                     mem[off:off + 4] = min(checked[cb]).to_bytes(4, "little")

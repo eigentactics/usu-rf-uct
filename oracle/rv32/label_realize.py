@@ -339,7 +339,8 @@ class Session:
                 v = field(c["at"], c["width"])
                 if not global_realized(c, v):
                     continue
-                self.reasons.setdefault(i, f"global {c['name']}+{c['off']} = {v:#x} read: no in-domain writer stores it")
+                self.reasons.setdefault(i, f"global {c['name']}+{c['off']} = {v:#x} read: "
+                                           + (c.get("why") or "no in-domain writer stores it"))
                 if self._in_body(pc):
                     self.realizer.tag(decode(insn)[2], tag_of(i))
                 else:
