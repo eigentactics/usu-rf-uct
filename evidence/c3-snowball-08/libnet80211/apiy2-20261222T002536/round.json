@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiy2",
+ "image": {
+  "bin_sha256": "1c3dcb14479c370502d524b7eed5648b0166c0ceaff291c8bbb734c7c837b08e",
+  "elf_sha256": "a6ab1ac5b7790c492af146903a6d69f0d7806942990288f2b8414e0b1783194a"
+ },
+ "conditions": "as round apiy (one C3 board and the rig's own NetworkManager AP, wpa2-ccmp, channel 1, BSSID 02:43:33:50:52:01, per-round random SSID and PSK, AP card at 10 dBm requested, reported 3 dBm; board TX capped at 10 dBm and read back), rebuilt from origin/main with the coverage-instrumentation fix (ddfd0dd1), so bodies that were linked but uninstrumented in apiy are measured; nothing foreign logged; the PSK deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

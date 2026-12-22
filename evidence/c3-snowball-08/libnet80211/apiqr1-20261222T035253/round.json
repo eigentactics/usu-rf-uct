@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqr1",
+ "image": {
+  "bin_sha256": "a9d354fbb578cb45604070ed6173d45aee1569692cd37e0542bdfda6234a3b2e",
+  "elf_sha256": "cd262645f863f986c7c5b6e10aa8de3a7cb4ebedd3f2dff6ba012c0095f68897"
+ },
+ "conditions": "the round apiqs2 rig (our hostapd OWE BSS and the peer C3's open BSS with an OWE Transition Mode element, channel 1); the board initialised NVS flash and Wi-Fi with nvs_enable = 1 and WIFI_STORAGE_FLASH, connected to the open SSID with OWE enabled (the stack stored the configuration: read back after re-initialisation, owe_enabled 1, channel 1), then re-initialised Wi-Fi from NVS and connected with the stored configuration twice; no connect joined and no authentication was attempted, in retail and source; nothing was written to NVS by hand; manual country channels 1-6; TX capped at 10 dBm and read back after every start on both boards; counts only; the SSIDs deleted with the builds and build logs; both boards' flash (NVS included) read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "attempt: no candidate entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

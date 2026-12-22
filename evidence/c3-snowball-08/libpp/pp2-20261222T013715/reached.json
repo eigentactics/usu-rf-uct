@@ -1,0 +1,25 @@
+{
+ "listing": "plain",
+ "method": "jtag-hardware-breakpoints",
+ "bodies": 2,
+ "reached_count": 1,
+ "runs": {
+  "pp2": {
+   "elf": "build/removed/c3_diagnostic.elf",
+   "log": "gdb.log",
+   "reached": 1,
+   "armed": true,
+   "not_counted": {
+    "ic_ebuf_recycle_tx": "no hit"
+   }
+  }
+ },
+ "reached": {
+  "lmacRxDone": {
+   "caller_pp2": "wDev_IndicateFrame"
+  }
+ },
+ "unreached": [
+  "ic_ebuf_recycle_tx"
+ ]
+}

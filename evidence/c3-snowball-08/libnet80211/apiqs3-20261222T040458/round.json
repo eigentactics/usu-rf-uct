@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs3",
+ "image": {
+  "bin_sha256": "849f20d2076d8f075c287ee6e8121515be9b5683d39a36fc7bc8c89cd0b60b69",
+  "elf_sha256": "cbb2ac441d365c1a2305136760ff14f9411c84e09502d9e0a761211dccc55615"
+ },
+ "conditions": "one C3 board joined to our own hostapd AP (wpa2-plain, channel 1, the bench card at its floor, reported 3.0 dBm; per-round random SSID and passphrase); a normal-priority task streams EtherType 0x88b5 uplink frames every 10 ms (1,300 sent, none refused) while the station five times remains on channel 6 for 200 ms (esp_wifi_remain_on_channel, WIFI_ROC_REQ: listen only; 5 of 5 accepted and done) and streams 2 s after each; manual country channels 1-6; TX capped at 10 dBm and read back; nothing crafted, counts only; the passphrase deleted with the builds and build logs; the board's full 4 MB factory image read back before the round and written back and read back afterwards (factory-ok)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

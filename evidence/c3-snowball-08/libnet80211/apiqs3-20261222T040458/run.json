@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "849f20d2076d8f075c287ee6e8121515be9b5683d39a36fc7bc8c89cd0b60b69",
+  "retail": "cd38341abfecb1086c50719c35b67f1d517fd88661c51f28bef2a94337cf1de6"
+ },
+ "elf_sha256": "cbb2ac441d365c1a2305136760ff14f9411c84e09502d9e0a761211dccc55615",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs3 (n80 QUEUE-2 S3: joined to our hostapd AP on channel 1, a normal-priority uplink streamer, five 200 ms remain-on-channel requests to channel 6)",
+  "C3_ROM_OVERRIDE, C3_ROM_OVERRIDE_TABLES=c, C3_ROM_OVERRIDE_ONLY=ieee80211_output_pending_eb",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (romov_reach.py pools the source run; the override image's linked-C coverage is not shipped)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

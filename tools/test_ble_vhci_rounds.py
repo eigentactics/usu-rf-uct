@@ -6,7 +6,7 @@
   shards without coverage, before anything is built;
 - the round source sends no opcode outside its allowed set: no scanning or initiating outside the
   connection rounds, none of the extended-scan, periodic-sync, periodic-advertiser-list or P-256 commands,
-  and none of Espressif's internal test vendor commands;
+  and none of Espressif's internal test vendor commands; periodic advertising only in round 3b;
 - rounds.json is current (rounds.py --check).
 """
 import os
@@ -95,6 +95,14 @@ class OpcodeGuardTest(unittest.TestCase):
                 before = self.text[:match.start()]
                 function = re.findall(r"^static \w+ (\w+)\(", before, re.M)[-1]
                 self.assertIn(function, {"central_connect", "central_session"}, ocf)
+
+    def test_periodic_advertising_only_in_peradv(self):
+        # LE Set Periodic Advertising Parameters/Data/Enable only in round 3b (held-adjacent, not run): the sweep's
+        # periodic steps were dropped as a block after a retail fault (coordinator ruling 2026-12-22).
+        for ocf in ("0x003e", "0x003f", "0x0040"):
+            for match in re.finditer(rf"LE\({ocf}\)", self.text):
+                function = re.findall(r"^static \w+ (\w+)\(", self.text[:match.start()], re.M)[-1]
+                self.assertEqual(function, "round_peradv", ocf)
 
     def test_tx_power_capped_at_compile_time(self):
         self.assertIn("#if CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_EFF > 8", self.text)

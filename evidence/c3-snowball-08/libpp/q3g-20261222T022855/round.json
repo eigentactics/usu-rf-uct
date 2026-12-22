@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "q3g",
+ "image": {
+  "bin_sha256": "a8f4a76f0ef03916432e7c844331618cf5938d3bf46a37c7f4222b67303a8693",
+  "elf_sha256": "79c5a3e06aa5e4f51265b93f47ec33bb38d3a769e1a9e0d998feea3eab53d45b"
+ },
+ "conditions": "two of our own C3 boards on channel 1, no AP: the measured board is the non-root child of the peer's fixed mesh root, both under mesh power save (scenario g); TX capped at 10 dBm and read back on both boards; per-round random mesh ID, mesh-AP password and router credentials, deleted with the builds and build logs; nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

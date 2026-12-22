@@ -594,9 +594,8 @@ static void sweep_config(void)
     cmd("host_buf_size", OP_HOST_BUF_SIZE, buf, 7);
     const uint8_t fc_on = 0x01, fc_off = 0x00;
     cmd("set_c2h_flow_ctrl_acl", OP_SET_C2H_FC, &fc_on, 1);
-    /* Host Number Of Completed Packets for a handle that does not exist (its error branch). */
-    send_hnocp(0x0e80);
-    pump(100);
+    /* The Host Number Of Completed Packets step for a handle that does not exist is dropped entirely: it ends in a
+     * retail controller assert (coordinator ruling 2026-12-22, board round 1). */
     cmd("set_c2h_flow_ctrl_off", OP_SET_C2H_FC, &fc_off, 1);
 }
 
@@ -677,13 +676,8 @@ static void sweep_ext_adv(void)
     uint8_t d[4 + sizeof adv_data] = {0x00, 0x03, 0x01, sizeof adv_data};
     memcpy(d + 4, adv_data, sizeof adv_data);
     cmd("le_set_ext_adv_data", LE(0x0037), d, sizeof d);
-    /* periodic commands on a legacy set: each handler's rejection branch */
-    const uint8_t per[7] = {0x00, 0x50, 0x00, 0x50, 0x00, 0x00, 0x00};
-    cmd("le_set_per_adv_param_legacy_set", LE(0x003e), per, 7);
-    const uint8_t per_data[5] = {0x00, 0x03, 0x02, 0x01, 0x04};
-    cmd("le_set_per_adv_data_legacy_set", LE(0x003f), per_data, 5);
-    const uint8_t per_en[2] = {0x00, 0x00};
-    cmd("le_set_per_adv_en_off", LE(0x0040), per_en, 2);
+    /* The periodic-advertising commands on a legacy set are dropped as a block (a retail fault on this path;
+     * coordinator ruling 2026-12-22, consistent with the no-peradv BLE ruling). */
     const uint8_t ext_off[2] = {0x00, 0x00};  /* disable all sets */
     cmd("le_set_ext_adv_en_off_all", LE(0x0039), ext_off, 2);
     const uint8_t unknown_set[1] = {0x05};
@@ -707,8 +701,12 @@ static void sweep_vendor(void)
     /* Advertising report flow control (OCF 0x109 enable/num/threshold, 0x10a update) */
     const uint8_t fc[5] = {0x01, 0x64, 0x00, 0x14, 0x00};
     cmd("vs_adv_flow_ctrl_on", VS(0x0109), fc, 5);
-    const uint8_t upd[2] = {0x0a, 0x00};
-    cmd("vs_adv_flow_ctrl_update", VS(0x010a), upd, 2);
+    /* ESP-IDF's host sends this one without waiting for a completion (btsnd_hcic_ble_update_adv_report_flow_control:
+     * HCI_CMD_MSG_F_SRC_NOACK) and the controller sends none, so it is sent raw here and the queue drained. */
+    const uint8_t upd_pkt[6] = {0x01, (uint8_t)VS(0x010a), (uint8_t)(VS(0x010a) >> 8), 2, 0x0a, 0x00};
+    send_raw(upd_pkt, sizeof upd_pkt);
+    pump(100);
+    printf("BLE HCI vs_adv_flow_ctrl_update sent_noack\n");
     const uint8_t fc_off[5] = {0x00, 0x64, 0x00, 0x14, 0x00};
     cmd("vs_adv_flow_ctrl_off", VS(0x0109), fc_off, 5);
     cmd("vs_clear_legacy_adv", VS(0x010c), NULL, 0);

@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs2",
+ "image": {
+  "bin_sha256": "459543ca1370b16011e79cb65f0db13e375d40f1b3a4d81e729d20e88b30dafe",
+  "elf_sha256": "97df67259ae57183935d0701a90008d2348faeb02d5f4d43643df53ea3b6ff96"
+ },
+ "conditions": "one measured C3, one peer C3 and our own hostapd AP on channel 1: hostapd runs an OWE BSS (security_ap owe, the bench card at its floor, reported 3.0 dBm) whose transition element names the peer's open SoftAP, and the peer's open SoftAP advertises a standard OWE Transition Mode element naming the hostapd BSS (the round-z9 rig; tools/owe_pair.py's two-BSS hostapd configuration did not start on the bench card: 'Could not set channel for kernel driver'); the board, OWE enabled, channel 1 and bssid_set, connected to the open BSS and then to the OWE BSS (neither joined; no authentication was attempted, in retail and source), then ran 20 pairs of non-blocking passive scans of channels 1 and 6 started 5-40 ms apart (all 40 starts returned 0; 20 of 20 scan-done events); manual country channels 1-6; TX capped at 10 dBm and read back on both boards; counts only; the SSIDs deleted with the builds and build logs; both boards' images read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "attempt: no candidate entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

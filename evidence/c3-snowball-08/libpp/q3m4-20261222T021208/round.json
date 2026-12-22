@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "q3m4",
+ "image": {
+  "bin_sha256": "77b06117e19a60c28369e4e792f307c3f3923b32af2f41be4509ddee5da92baf",
+  "elf_sha256": "2c9463ffff7d634c52b5fd0c553339053672a96e0a36ef26074f5644b3eb156c"
+ },
+ "conditions": "two of our own C3 boards on channel 1, no AP: the measured board is the child of the peer's fixed mesh root (scenario m4 as in round apim4: the root has a router BSSID configured and no router exists; the child streams across a root reset); TX capped at 10 dBm and read back on both boards; per-round random mesh ID, mesh-AP password and router credentials, deleted with the builds and build logs; nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "jtag_note": "openocd's attach reset the target (memory protection), the source image booted again and passed; gdb's script ended at the reset ('Cannot execute this command while the target is running'), so the breakpoint did not stay armed. The JTAG body is re-measured in round q3m4j with gdb resetting the target itself.",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

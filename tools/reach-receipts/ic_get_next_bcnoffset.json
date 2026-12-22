@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ic_get_next_bcnoffset",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "section": ".text.ic_get_next_bcnoffset",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "d6431d776b91044e784b144bfb0a980067fecc825be3e140a8732250634af156",
+   "caller": "cnx_softap_csa",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/pq2-20261222T020038",
+   "result": "pass",
+   "date": "2026-12-22",
+   "evidence": "evidence/c3-snowball-08/libpp/pq2-20261222T020038/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

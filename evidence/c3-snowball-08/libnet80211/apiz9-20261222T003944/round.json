@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz9",
+ "image": {
+  "bin_sha256": "62d8bb4b332100b5fd5d56ac041297a3bff85c0d04fc1c5a87449c791aac3315",
+  "elf_sha256": "03faf4ca280ea64ac10f2e5faaf5c1fa8a52bc5fafa2735508da7cafbf7e9d86"
+ },
+ "conditions": "two of our own devices plus the rig card, channel 1: the rig's hostapd OWE BSS (security_ap owe, owe_transition_ssid/bssid naming the peer's open BSS, per-round random SSID, AP card at 10 dBm requested, reported 3 dBm) and the peer C3's open SoftAP (per-round random SSID and locally administered MAC) whose beacons and probe responses carry a standard OWE Transition Mode element (OUI 50:6F:9A type 0x1C) naming the hostapd BSS, set through esp_wifi_set_vendor_ie; the measured board (TX capped at 10 dBm and read back) scanned channel 1 passively (both of our BSSes seen: OWE and open), joined the open SSID once without OWE (joined), then twice with owe_enabled (no suitable AP, not joined); nothing foreign logged; hostapd config and log deleted; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
