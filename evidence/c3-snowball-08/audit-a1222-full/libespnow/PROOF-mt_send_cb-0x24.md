@@ -361,8 +361,8 @@ binding and keeps its row, because the run binds names with `rom.ld` + `rom.eco3
 rev101 run that also binds eco7 is owed.
 
 **(b) queue tails: open.** The rows are now exact or bounded: the four queue heads store P+820/828/836/844 at
-+824/832/840/848, and the TX-queue array tails are P+32+48k at P+36+48k with k in 0..15, i.e. offsets up to +756.
-A load from a tail value reaches +888 only at offset 68 (heads) or at an offset of at least 132 (array), so what is
++824/832/840/848, and the TX-queue array tails hold values in P+32..P+752 at P+36+48k with k in 0..15 (cells up to +756).
+A load from a tail value reaches +888 only at offset 68 (heads) or at an offset of at least 136 (array: the stored values are P+32..P+752), so what is
 left is "every user of a loaded tail uses it only at small offsets". The follow-cells mode with every option on is
 the mechanical check, and **it did not reach a fixpoint**:
 - rev3: more than 60 cell rounds with 71 cells, and some cell changed every round. A trial with cell
