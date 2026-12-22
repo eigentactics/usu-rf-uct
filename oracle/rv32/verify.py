@@ -7364,7 +7364,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "r_lld_legacy_adv_dynamic_pti_process": {0x4c, 0xb8, 0x162, 0x1d4, 0x256, 0x2b2, 0x306, 0x354},  # libbtdm_app: (a) assert/hang exit 0x4c, 0xb8, 0x162, 0x1d4, 0x256, 0x2b2, 0x306, 0x354
         "r_llm_adv_hdl_to_id": {0x52, 0x56, 0x94, 0x9c, 0xb0},  # libbtdm_app: 3 never executed; 2 one-way, not reached by case_search.py search
         "r_llm_adv_set_dft_params": {0xea, 0xee},  # libbtdm_app: 2 one-way, not reached by case_search.py search
-        "f_hci_le_set_ext_adv_en_cmd_handler": {0x2c4, 0x314},  # libbtdm_app: 2 one-way, not reached by case_search.py search
+        "f_hci_le_set_ext_adv_en_cmd_handler": {0x2c4, 0x314, 0x346, 0x5f8},  # libbtdm_app: 2 one-way, not reached by case_search.py search; 0x346, 0x5f8: one-way since the retail r_llm_activity_free_get model (bt-audit): the body finds a free activity itself before the call, so a failed allocation after it is not shown in domain (proof candidate)
         "f_ll_enc_rsp_handler": {0x6c},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "f_ll_pause_enc_rsp_handler": {0x78},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_hci_tl_hci_pkt_handler": {0x72, 0xa2},  # libbtdm_app: 2 one-way, not reached by case_search.py search

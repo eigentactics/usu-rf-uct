@@ -30,7 +30,7 @@ Domain: activity ids 0..3, link ids 0..3 and 255, the LLD statuses 0, 60 (advert
 timeout) and 67 (limit reached), set states 1..4."""
 from struct import pack
 
-from btdm_app_fixtures import case_memory
+from btdm_app_fixtures import activity_free_get, case_memory
 from btdm_app_fixtures import f_hci_le_set_ext_adv_en_cmd_handler as E
 
 R, ENV, TABLE, PARAMS, CFG = E.R, E.ENV, E.TABLE, E.PARAMS, E.CFG
@@ -43,6 +43,10 @@ CALL_ARGS = {"coex_slot_0": 3}
 
 
 def _claim(machine, cpu, rv, n, regs):
+    # The retail callee over the case's activity table (bt-audit); the fixed answer below is
+    # only for cases that do not model the table and configuration (labelled beyond domain).
+    if activity_free_get(machine, cpu, rv, regs, E.ARENA + E.P_LLM_ENV):
+        return
     if cpu.reg_read(rv.UC_RISCV_REG_A0) == 0:
         cpu.mem_write(regs[0], bytes([E._model(machine).get("w54_claim", 2)]))
 
@@ -58,7 +62,7 @@ CALLBACK_EFFECTS = {"ip_slot_1196": _claim, "ip_slot_836": _timing}
 
 def _case(base, aid=1, status=0, connected=0, state=2, link=255, link_state=0, env215=2,
           env214=1, env216=0, props=0x13, peer_type=0, own=0, mode=0, sdk68=0,
-          hooks=True, peer_flags=0, rets=None, claim=2):
+          hooks=True, peer_flags=0, rets=None, claim=2, max_act=4):
     args, mem = base[0]
     arena = bytearray(mem)
     msg = bytearray(((j * 11 + 5) & 0xff) for j in range(0x40))
@@ -90,7 +94,7 @@ def _case(base, aid=1, status=0, connected=0, state=2, link=255, link_state=0, e
     if link != 255:
         table[68 * link + 64] = link_state
     cfg = bytearray(32)
-    cfg[13], cfg[21] = 4, mode
+    cfg[13], cfg[21] = max_act, mode
     overlay = [(ENV, bytes(env)), (TABLE, bytes(table)), (PARAMS, bytes(params)),
                (CFG, bytes(cfg)), (EVT, bytes((0xc0 + j) & 0xff for j in range(0x300)))]
     if hooks == "slot_null":
@@ -120,7 +124,7 @@ SCENARIOS = [
     dict(connected=1, rets={"ip_slot_1240": 1}, hooks=False),
     dict(connected=1, link=3, link_state=4),          # connection on the reserved link
     dict(connected=1, link=3, link_state=0),          # link free: claim it
-    dict(connected=1, link=3, link_state=0, rets={"ip_slot_1196": 9}),   # claim fails (assert)
+    dict(connected=1, link=3, link_state=0, max_act=3),                 # claim fails: none free below ble_max_act (assert)
     dict(connected=1, link=3, link_state=4, rets={"ip_slot_1248": 1}),    # enhanced complete
     dict(connected=1, link=3, link_state=4, peer_type=2, own=2,
          rets={"ip_slot_1248": 1}),                   # enhanced, RPAs reported

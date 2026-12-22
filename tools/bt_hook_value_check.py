@@ -122,12 +122,11 @@ def install(verify):
         active = CUR["machine"] is machine
         regs = pre[1] if pre else None
         if active and callback == "ip_slot_1196" and regs:
-            ret = cpu.reg_read(rv.UC_RISCV_REG_A0)
             before = u8(cpu, regs[0])
-            expected, why = free_get_expected(machine, cpu)
+            expected, why = free_get_expected(machine, cpu)   # from the state the callee sees
             base_after(machine, callback, cpu, rv_, pre)
+            ret = cpu.reg_read(rv.UC_RISCV_REG_A0)           # what the body receives (stub, then hook)
             after = u8(cpu, regs[0])
-            delivered = (ret, after if ret == 0 else None)
             ok = expected is not None and ret == expected[0] and (ret != 0 or after == expected[1])
             record(callback, delivered=[ret, after], before=before, expected=expected, why=why,
                    consistent=ok, written=after != before)
