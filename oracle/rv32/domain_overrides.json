@@ -5865,5 +5865,61 @@
     }
    ]
   }
+ },
+ "TOUCH_Deal_with": {
+  "332": {
+   "sha256": "18640a43338e31d2cf50b9a624df6aaf0d0081b27463faceae4eab8a9ef66cbf",
+   "label": false,
+   "reason": "in domain; adds twins with a received password length above 64 for 0x2ae's taken arm (sc-sweep, evidence/c3-snowball-08/libsmartconfig/sweep/README.md)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       65
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 65: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    },
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       255
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 255: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    }
+   ]
+  },
+  "342": {
+   "sha256": "f0e3fc7224e56a8004dd50a91f0837d739d726ecbbf268d45331e9859200019f",
+   "label": false,
+   "reason": "in domain; adds twins with a received password length above 64 for 0x2ae's taken arm (sc-sweep, evidence/c3-snowball-08/libsmartconfig/sweep/README.md)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       65
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 65: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    },
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       255
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 255: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    }
+   ]
+  }
  }
 }
