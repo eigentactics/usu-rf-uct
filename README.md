@@ -58,32 +58,33 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 
 ### Coverage and evidence (ESP32-C3, from `ledger/esp32c3.json`)
 
-| Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | no-c3-caller | Branch sites both ways |
+| Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Not in the default domain | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 955 | 267 | 987 | 86 | 0 | 0 | 0 | 147 | 6,754 / 6,969 |
-| libpp | 920 | 592 | 328 | 678 | 13 | 0 | 0 | 0 | 229 | 2,188 / 2,242 |
+| libnet80211 | 1,222 | 955 | 267 | 919 | 85 | 0 | 0 | 0 | 216 | 6,754 / 6,969 |
+| libpp | 920 | 592 | 328 | 645 | 13 | 0 | 0 | 0 | 262 | 2,188 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
-| libphy | 293 | 193 | 100 | 249 | 2 | 0 | 0 | 0 | 42 | 711 / 716 |
+| libphy | 293 | 193 | 100 | 241 | 2 | 0 | 0 | 0 | 50 | 711 / 716 |
 | libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
 | libmesh | 560 | 272 | 286 | 103 | 388 | 0 | 40 | 0 | 29 | 3,565 / 6,256 |
 | libespnow | 51 | 51 | 0 | 42 | 9 | 0 | 0 | 0 | 0 | 225 / 423 |
 | libsmartconfig | 102 | 80 | 22 | 73 | 13 | 0 | 0 | 0 | 16 | 948 / 1,357 |
-| libwapi | 42 | 37 | 5 | 41 | 1 | 0 | 0 | 0 | 0 | 140 / 158 |
+| libwapi | 42 | 37 | 5 | 36 | 1 | 0 | 0 | 0 | 5 | 140 / 158 |
 | libbtbb | 35 | 19 | 16 | 22 | 0 | 0 | 0 | 0 | 13 | 11 / 11 |
 | librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 0 | 768 / 792 |
 | libbttestmode | 217 | 0 | 217 | 196 | 16 | 0 | 5 | 0 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 585 | 930 | 1,030 | 268 | 0 | 99 | 5 | 113 | 5,371 / 6,262 |
-| libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 0 | 3,893 / 6,342 |
-| libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 0 | 5,580 / 7,353 |
+| libbtdm_app | 1,515 | 585 | 930 | 969 | 257 | 0 | 99 | 5 | 185 | 5,371 / 6,262 |
+| libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
+| libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,873** | **5,446** | **5,535** | **1,775** | **95** | **297** | **5** | **612** | |
+| **Total** | **8,321** | **2,873** | **5,446** | **3,709** | **881** | **95** | **297** | **5** | **3,332** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
-`no-c3-caller` keeps its graded strength in the ledger, but no ESP-IDF configuration calls it, so
-no strength is claimed for it here: when it grades `strong` or `partial` it is counted in the
-no-c3-caller column instead (coordinator ruling, 2026-12-22). `none`, `unreproduced` and `revoked`
-count every body.
+`no-c3-caller` (no ESP-IDF configuration calls it) or `disabled-by-esp-idf` (only non-default
+Kconfig options reach it) keeps its graded strength in the ledger, but nothing in the default
+domain runs it, so no strength is claimed for it here: when it grades `strong` or `partial` it is
+counted in the "Not in the default domain" column instead (coordinator rulings, 2026-12-22).
+`none`, `unreproduced` and `revoked` count every body.
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`

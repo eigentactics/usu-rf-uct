@@ -20,17 +20,18 @@ unchanged. A fix lane lifts a hold per body when it regrades strong under the fi
 ## No-caller bodies (root cause N): not held
 
 The full audit's root cause N (bodies with no in-domain caller graded strong) is handled under the
-coordinator's revised ruling (2026-12-22), not by holds. Every body whose terminal disposition is
-`no-c3-caller` keeps its graded evidence_strength in the ledger. The README's C3 table counts
-`strong` and `partial` only for bodies with an in-domain caller, and counts strong or partial
-no-c3-caller bodies in their own column (`tools/c3_dispositions.py`, `tools/test_readme_figures.py`).
-At this commit that column holds 612 bodies across 8 archives. Of the audit's 19 N bodies, 17 are
-in it: the 16 libsmartconfig no-c3-caller bodies (snowball-06) and libmesh
-mesh_flush_upstream_packets (snowball-08); their ledger entries carry a dated note that points
-here. The other two, libwapi wapi_sm_get_param and wapi_sm_wpi_calc_mic, are now
-disabled-by-esp-idf (`evidence/c3-snowball-08/libwapi/dispositions-supersede-wapi-psk.json`) and
-are counted by strength like other disabled-by-esp-idf bodies. An interim commit had held all 19;
-those holds were not kept.
+coordinator's revised ruling (2026-12-22), not by holds, and the same ruling was extended to
+disabled-by-esp-idf bodies. Every body whose terminal disposition is `no-c3-caller` or
+`disabled-by-esp-idf` keeps its graded evidence_strength in the ledger. The README's C3 table
+counts `strong` and `partial` only for bodies with an in-domain caller, and counts strong or
+partial bodies outside the default domain in their own column, "Not in the default domain"
+(`tools/c3_dispositions.py`, `tools/test_readme_figures.py`; 3,332 bodies when the column was
+extended). All 19 of the audit's N bodies are in it: the 16 libsmartconfig no-c3-caller bodies
+(snowball-06), libmesh mesh_flush_upstream_packets (snowball-08), and libwapi wapi_sm_get_param and
+wapi_sm_wpi_calc_mic, which are now disabled-by-esp-idf
+(`evidence/c3-snowball-08/libwapi/dispositions-supersede-wapi-psk.json`). The 17 non-libwapi
+entries carry a dated note that points here; the note's "no-c3-caller column" is the column since
+renamed. An interim commit had held all 19; those holds were not kept.
 
 ## Withdrawn infeasible-site entries (esp_wifi_init window)
 

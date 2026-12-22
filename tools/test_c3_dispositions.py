@@ -26,7 +26,8 @@ class Terminal(unittest.TestCase):
         root = Path(self.tmp.name)
         write(root, "s1/dispositions.json", {"archive": "libx.a", "date": "2026-12-17", "bodies": {
             "a": {"disposition": "no-c3-caller"}, "b": {"disposition": "no-c3-caller"},
-            "c": {"disposition": "no-c3-caller"}, "d": {"disposition": "no-c3-caller", "member": "m.o"}}})
+            "c": {"disposition": "no-c3-caller"}, "d": {"disposition": "no-c3-caller", "member": "m.o"},
+            "f": {"disposition": "disabled-by-esp-idf"}}})
         # later date, earlier path: supersedes by date; "now" strings are cut at the first space
         write(root, "a0/dispositions-supersede-01.json", {"archive": "libx.a", "date": "2026-12-18", "bodies": {
             "b": {"was": "no-c3-caller", "now": "rig-gap"},
@@ -60,6 +61,12 @@ class Terminal(unittest.TestCase):
         ledger = {"entries": {"a": {"archive": "libx.a"}, "c": {"archive": "libx.a"}, "e": {"archive": "liby.a"},
                               "e2": {}}}
         self.assertEqual(cd.no_caller_keys(ledger, self.table), {"c", "e"})
+
+    def test_not_default_keys(self):
+        ledger = {"entries": {"b": {"archive": "libx.a"}, "c": {"archive": "libx.a"}, "f": {"archive": "libx.a"}}}
+        self.assertEqual(cd.not_default_keys(ledger, self.table), {"c", "f"})
+        self.assertEqual(cd.no_caller_keys(ledger, self.table), {"c"})
+        self.assertEqual(cd.no_caller_keys(ledger, self.table, ("rig-gap",)), {"b"})
 
     def test_repository_files_parse(self):
         table = cd.load()

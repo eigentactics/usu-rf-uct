@@ -17,24 +17,24 @@ finally:
     sys.path.pop(0)
 
 # The C3 table's numeric columns, in order (the last cell is "both / sites"). `strong` and `partial`
-# count only bodies with an in-domain caller: a body whose terminal disposition is no-c3-caller keeps
-# its graded strength in the ledger, but when that is strong or partial it is counted in the
-# no-c3-caller column instead (coordinator's revised A-1222-full N ruling, 2026-12-22;
-# tools/c3_dispositions.py). none, unreproduced and revoked count every body.
-COLUMNS = ("bodies", "whole", "candidate", "strong", "partial", "none", "unreproduced", "revoked", "no-c3-caller")
+# count only bodies with an in-domain caller: a body whose terminal disposition is no-c3-caller or
+# disabled-by-esp-idf keeps its graded strength in the ledger, but when that is strong or partial it
+# is counted in the "not in the default domain" column instead (coordinator's revised A-1222-full N
+# ruling, 2026-12-22; tools/c3_dispositions.py). none, unreproduced and revoked count every body.
+COLUMNS = ("bodies", "whole", "candidate", "strong", "partial", "none", "unreproduced", "revoked", "not-default")
 ROW = re.compile(r"(?m)^\| (lib\w+) \| " + r" \| ".join([r"([\d,]+)"] * len(COLUMNS)) + r" \| ([\d,]+) / ([\d,]+) \|$")
 
 
 def recount():
     rows = collections.defaultdict(collections.Counter)
     ledger = json.loads((REPO / "ledger/esp32c3.json").read_text())
-    no_caller = c3_dispositions.no_caller_keys(ledger, c3_dispositions.load(REPO))
+    not_default = c3_dispositions.not_default_keys(ledger, c3_dispositions.load(REPO))
     for key, entry in ledger["entries"].items():
         r = rows[Path(entry.get("archive", "libnet80211.a")).name[:-2]]
         r["bodies"] += 1
         r[entry["coverage"]] += 1
         strength = str(entry.get("evidence_strength"))
-        r[c3_dispositions.NO_CALLER if key in no_caller and strength in ("strong", "partial") else strength] += 1
+        r["not-default" if key in not_default and strength in ("strong", "partial") else strength] += 1
         if "/" in str(entry.get("branch_coverage", "")):
             both, total = map(int, entry["branch_coverage"].split("/"))
             r["both"] += both
