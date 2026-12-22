@@ -543,15 +543,24 @@ def _w49_stub_domain(name, arena):
             mem[boff:boff + 4] = (1).to_bytes(4, "little")
         if flag:
             mem[flag_off] = 0
-        # after the fixes above (a field they already set, such as g_change_ap := 0, keeps their value)
-        for g, at, width, v, admitted in _w49_global_bad(gfields, mem):
-            mem[at:at + width] = _w49_nearest(admitted, v).to_bytes(width, "little")
         for cb, off, v, allowed, why in pre:
             mem[off:off + 4] = min(allowed).to_bytes(4, "little")
-        twin = CaseMemory(bytes(mem))
-        if getattr(memory, LIST_REPAIRED, None):
-            setattr(twin, LIST_REPAIRED, getattr(memory, LIST_REPAIRED))
-        twins.append((args, twin))
+        # Global fields, after the fixes above (a field they already set, such as g_change_ap := 0, keeps
+        # their value): one twin with each out-of-set field at its nearest admitted value and, when that
+        # differs, one with each at its smallest (a branch the fill value took one way may need either).
+        gb = _w49_global_bad(gfields, mem)
+        variants = [[(at, width, _w49_nearest(adm, v)) for g, at, width, v, adm in gb]]
+        low = [(at, width, adm[0] if isinstance(adm, tuple) else min(adm)) for g, at, width, v, adm in gb]
+        if low != variants[0]:
+            variants.append(low)
+        for fix in variants:
+            out = bytearray(mem)
+            for at, width, val in fix:
+                out[at:at + width] = val.to_bytes(width, "little")
+            twin = CaseMemory(bytes(out))
+            if getattr(memory, LIST_REPAIRED, None):
+                setattr(twin, LIST_REPAIRED, getattr(memory, LIST_REPAIRED))
+            twins.append((args, twin))
         if not bad and pre:
             # a documented API precondition the case breaks (coordinator ruling 2026-12-22)
             cb, _, v, _, why = pre[0]

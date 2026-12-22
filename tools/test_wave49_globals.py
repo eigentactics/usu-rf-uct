@@ -47,7 +47,7 @@ def run(name, pokes):
     return domain_label.reason_of(m), twins
 
 why, twins = run("esp_smartconfig_start_local", [(sel, 4, 0x25242322)])
-out["fill"] = [why, int.from_bytes(twins[0][sel:sel + 4], "little") if twins else None]
+out["fill"] = [why, [int.from_bytes(t[sel:sel + 4], "little") for t in twins]]
 out["admitted"] = [run("esp_smartconfig_start_local", [(sel, 4, v)])[0] for v in range(4)]
 out["four"] = run("esp_smartconfig_start_local", [(sel, 4, 4)])[0]
 et = W.LAYOUT["g_ET_TimeOut"][1]
@@ -61,7 +61,7 @@ out["pre_twin"] = int.from_bytes(pre_twins[0][status:status + 4], "little") if p
 # PROOF-g_change_ap.md requires, not moved to the nearest census value 1
 flag = W.LAYOUT["g_change_ap"][1]
 why, twins = run("sc_cmp_bssid_crc", [(flag, 1, 0x22)])
-out["flag_twin"] = [why, twins[0][flag] if twins else None]
+out["flag_twin"] = [why, [t[flag] for t in twins]]
 
 def screened(gw2, facts2):
     fields = T._w49_global_fields("esp_smartconfig_start_local", gw2, facts2)
@@ -102,7 +102,7 @@ class Wave49Globals(unittest.TestCase):
         why, twin = self.r["fill"]
         self.assertEqual(why, "global g_SC_Select+0 = 0x25242322: no in-domain writer stores it "
                               "(w49_global_writers.json, w49_global_facts.json; audit A-1222)")
-        self.assertEqual(twin, 3)
+        self.assertEqual(twin, [3, 0])   # nearest, then smallest admitted
         self.assertIn("g_SC_Select+0 = 0x4:", self.r["four"])
 
     def test_admitted_values_are_not_labelled(self):
@@ -125,7 +125,7 @@ class Wave49Globals(unittest.TestCase):
     def test_twin_keeps_the_flag_fix(self):
         why, value = self.r["flag_twin"]
         self.assertIn("g_change_ap", why)
-        self.assertEqual(value, 0)
+        self.assertEqual(value, [0])
 
     def test_census_mutations_miss_the_fill_pattern(self):
         self.assertEqual(self.r["screened"], ["g_SC_Select+0"])
