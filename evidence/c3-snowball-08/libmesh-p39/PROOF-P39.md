@@ -4,8 +4,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # P-39: only mesh_set_io_process produces nwk message id 39 (for independent review)
 
-Author: p39 (claude/p39), 2026-12-22. Status: **for independent review**. Nothing is added to
-`tools/infeasible_sites.json` and no ledger key changes here.
+Author: p39 (claude/p39), 2026-12-22. Status: **approved** by review 76's follow-up (independent Claude
+reviewer, coordinator-run, `~/scratch/review-76/VERDICT.md`, section "P-39 (follow-up)", 2026-12-22):
+R1–R3 hold and the windows are named. Its four non-blocking changes are applied here (claude/p39-apply):
+a deterministic `census.txt`, the closure size, the count argument in R3, and the @param citation in §5.
+The infeasible entries that rest on this proof are listed in `tools/infeasible_sites.json` with that review.
 
 Archives: the seven pinned C3 radio archives (`tools/c3-radio-archives.sha256`), in particular `libmesh.a`
 sha256 `5158635a…2c70` and `libnet80211.a` `ce1d11b7…36791290`. Offsets are retail section offsets.
@@ -59,7 +62,7 @@ two review-22 entries in `tools/infeasible_sites.json`, so that the ledger stays
 - There are 40 `R_RISCV_CALL esp_mesh_push_to_nwk_queue` sites. Review 22's count of 41 includes a call
   made from inside the function.
 - Of the 40 sites:
-  - 38 push an object whose word 0 is a `li` constant other than 39 on every store, or the id 39 of
+  - 38 push an object whose word 0 is a load-immediate constant other than 39 on every store, or the id 39 of
     `mesh_set_io_process` (review 76);
   - `esp_mesh_nwk_task_init` pushes its sp+72 object only when the id is not 48, and the values reaching
     it are 6, 43 and 36 (review 76 item 1, sp+72 half);
@@ -71,7 +74,10 @@ two review-22 entries in `tools/infeasible_sites.json`, so that the ledger stays
 
 `p39flow.py` (this directory) is a new tool. It is flow-sensitive within each function and interprocedural
 through context-insensitive summaries, iterated to a fixpoint over the direct-call closure of
-`mesh_nwk_task_main`: 379 functions, out of the 2,901 in the seven archives' listings. Its root is the **whole
+`mesh_nwk_task_main`: 357 functions, out of the 2,901 in the seven archives' listings. `run.sh` also
+asks for the summaries of seven functions outside it (the progress functions of R1/R2, the ioctl pair,
+and R3's callees), so 380 functions are analysed in all. The census header prints both figures. The
+earlier text's 379 came from a run with two of those seven added. Its root is the **whole
 frame** of `mesh_nwk_task_main` (864 bytes), not only sp+616. Any frame address handed to any callee is
 therefore followed, at any distance from the type word, through any depth of calls.
 
@@ -172,17 +178,26 @@ justification, so none rests on a bare premise:
   `scan_result_print`.
   - `rows_r3.py` lists the spilled slots and every call in the two callees that passes an address
     derived from their pointer argument, with the callee's unknown-offset reads.
-  - In `insert_candidate`, every a0-derived address is a0 + 108·i + c with c ≥ 0. The listing has
-    +0x8c `mv s0,a0`, +0xfa `addi s0,s0,108`, and s0+6 and +8 field addresses. The `addi s0,s0,8` at
-    +0x30/+0xc2 completes `lui s0,0x4`, a log constant.
-  - Its calls pass a0+0+108·i, +6 or +114 (strnlen, memcmp, memcpy dst len 6, `esp_mesh_ap_list_find`,
-    `esp_mesh_ap_enqueue`). None of those callees keeps the address or reads at an unknown offset.
+  - **Count 1 at every call.** All six calls of `mesh_parent_insert_candidate` pass a1 = 1 (a load of the
+    constant 1 into a1 immediately before the call):
+    - `esp_mesh_scan_done` +0x3a6, +0x428, +0x516 and +0x5ec;
+    - `esp_mesh_scan_done_vote` +0x21a and +0x268.
+
+    In the callee, +0x8e copies a1 into s4 and +0x90 sets s1 to 0. The loop test at +0xa2 is a branch
+    when s1 != s4, and the step at +0xf4 adds 1 to s1. So the element loop runs for element 0 only, and
+    the step that adds 108 to s0 never reaches a second element.
+  - The a0-derived accesses are therefore a0+0, +6, +8 and +92 (a pointer load). The only write through
+    a0 is `memcpy(a0+6, …)` of at most 32 bytes (`strnlen` bound), inside the 108-byte record.
+  - The additions of 8 to s0 at +0x30/+0xc2 complete an upper-immediate load of 0x4000 into s0: a log
+    constant (0x4008), not an address.
   - `scan_result_print` passes a1+0 (memcmp) and a1+6 (`mesh_ie_type2str`, `mesh_printf`). Its summary's
     single `?` read is the unknown extent of memcmp/`mesh_printf` from those non-negative starts.
-  - The tool's `?` offsets in `insert_candidate` come only from widening the +108 step. So neither callee
-    can reach the spilled slots, which lie 24 bytes (scan_done) and 8 to 12 bytes (vote) below the
-    record, and the spilled task_main address is never loaded by them.
-  - Hand row, the only one of its kind. A lower-bound-aware offset domain would make it mechanical.
+  - Every offset is non-negative. The spilled slots lie 24 bytes (scan_done) and 8 to 12 bytes (vote)
+    below the record, so the spilled task_main address is never loaded by either callee.
+  - `rows_r3.py` lists the spilled slots and every call in the two callees that passes an address derived
+    from their pointer argument, with the callee's unknown-offset reads. The tool's `?` offsets in
+    `insert_candidate` come only from widening the +108 step, which the count argument makes moot.
+  - This is the census's only hand row. Review 76 re-derived it by hand.
 
 ROM: no function in the closure is bound to ROM by a C3 ROM script except memset, strnlen, memcmp,
 memcpy and `__floatunsisf`, which all have ext-table entries.
@@ -204,20 +219,21 @@ memcpy and `__floatunsisf`, which all have ext-table entries.
   - a counting loop that reaches the word.
 - `controls/mutations.sh` mutates the retail listing:
   - M1 (`reselect` stores 39 instead of 43): 39 appears in PUSH;
-  - M2 (the +0x3144 kill moved to sp+620): PUSH becomes {X};
+  - M2 (the +0x3144 kill's store offset changed to 620): PUSH becomes {X};
   - M3 (the `remove_conflict_roots` loop bound 10 → 90): PUSH becomes {X};
-  - M4 (the +0x30d4 store moved to sp+612): PUSH unchanged.
+  - M4 (the +0x30d4 store's offset changed to 612): PUSH unchanged.
 
   All four behave as stated.
 
 ## 3. The +0x30d4 → +0x3144 kill (item 2), on every path
 
-- `.L3338` (+0x30ce) is entered from +0x30ca (`bnez a5`) and by fall-through from +0x30cc.
-- +0x30d4 `sw a2,616(sp)` is followed by straight-line code to the call of
+- `.L3338` (+0x30ce) is entered from +0x30ca (a branch when a5 is non-zero) and by fall-through from +0x30cc.
+- +0x30d4 (a word store of a2 to sp+616) is followed by straight-line code to the call of
   `esp_mesh_send_rmv_announcement` (+0x30e0). Its a2 = sp+616 summary reads only.
-- Then +0x30e8 `beqz a0,.L3339`. The fall-through runs +0x30ea..+0x313c without a branch: calls to
+- Then +0x30e8 is a branch to `.L3339` when a0 is zero. The fall-through runs +0x30ea..+0x313c without a branch: calls to
   `mesh_mutex_lock`, `memset(.LANCHOR60 + 64·k + 40, 0, 24)` and `mesh_mutex_unlock`.
-- That code falls into `.L3339` (+0x3140): `li a5,48`, +0x3144 `sw a5,616(sp)`, +0x3148 `j .L3084`.
+- That code falls into `.L3339` (+0x3140): the constant 48 is loaded into a5, +0x3144 stores that word to
+  sp+616, and +0x3148 jumps to `.L3084`.
 - No label lies between +0x30d4 and +0x3140. `.L3339`'s only relocations are +0x30e8 and the fall-through.
   So every path from +0x30d4 passes +0x3144 before `.L3084` and the push.
 - A callee that never returns, by hang or fault, reaches no push. This is not used as an infeasibility
@@ -253,9 +269,11 @@ memcpy and `__floatunsisf`, which all have ext-table entries.
   `esp_mesh_get_subnet_nodes_list`'s `nodes`, `get_subnet_nodes_num`'s `num`, `ps_get_duties`'s
   pointers. These run on the nwk task through the io route and write through that pointer. That pointer
   does not point to the "valid objects" the @param text promises the caller provides. The 2026-12-22
-  @param ruling (review 76) puts such calls out of domain. Review 22's "a user buffer ... must not alias
-  the network task's stack" is this window. **Needs a ruling if the coordinator reads the @param ruling
-  more narrowly** (only "count and validity", not "owned by the caller").
+  @param ruling (COORDINATOR-NOTES, "(review 76) A pointer argument whose @param says it points to the
+  stated objects … must point to that many valid objects: passing a pointer that doesn't … violates the
+  documented contract and is out of domain. Covers review 22's 'arguments valid for their contract'
+  assumption.") puts such calls out of domain. Review 22's "a user buffer ... must not alias the network
+  task's stack" is this window. Review 76's follow-up confirms the ruling covers it.
 - **W-LOG-HOOK-WRITE.** An application `vprintf` hook (`esp_log_set_vprintf`) that writes through the
   pointer arguments it is given to format violates the vprintf contract and is out of domain.
   - A hook that *calls Wi-Fi or mesh APIs inline* stays in domain. Such calls run below
@@ -270,20 +288,21 @@ The census also checks the app-callback points the brief asks about:
   entry);
 - no indirect call in the closure receives a frame address (no `indirect-call` escape).
 
-## 6. Verdict asked of the reviewer
+## 6. Verdict
 
-P-39 holds in domain, with §5's windows named. The census closes item 1 mechanically except for one hand
+Review 76's follow-up approved: P-39 holds in domain, with §5's windows named. The census closes item 1 mechanically except for one hand
 row (R3, non-negative offsets) and the two ioctl hand-offs (R1, R2), each argued per function.
 
-If the reviewer rejects any of R1, R2, R3 or the W-OUTPARAM-ALIAS window, P-39 stays open. The five
-entries in the table above must then be held, including withdrawing the review-22 entries
-`mesh_nwk_io_process` 0x6e and `mesh_set_router` 0xa.
+Had R1, R2, R3 or the W-OUTPARAM-ALIAS window failed, the five entries in the table above would have been
+held together, including withdrawing the review-22 entries `mesh_nwk_io_process` 0x6e and
+`mesh_set_router` 0xa.
 
 ## Reproduce
 
     source ~/esp/esp-idf/export.sh
     bash evidence/c3-snowball-08/libmesh-p39/run.sh /tmp/p39   # listings, census.txt, pct_n, controls, mutations
 
-Committed outputs of that run: `census.txt` (the census itself, about 35 s), `run-log.txt` (pct_n, controls,
+Committed outputs of that run: `census.txt` (the census itself, about 35 s; `run.sh` runs it twice under
+different `PYTHONHASHSEED` values and requires identical bytes), `run-log.txt` (pct_n, controls,
 mutations; the whole script about 4 minutes) and `rows-r3.txt` (`python3 rows_r3.py OUTDIR/lst`). The
 listings stay in OUTDIR.

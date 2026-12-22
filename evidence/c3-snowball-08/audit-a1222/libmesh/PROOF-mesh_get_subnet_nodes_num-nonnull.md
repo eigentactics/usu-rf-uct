@@ -4,10 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mesh_get_subnet_nodes_num: child_mac (a0) is never NULL in domain (for review)
 
-Author: a1222-mesh (claude/a1222-mesh), 2026-12-22. Status: **incomplete; debt** (review 70: CHANGES,
-§1 and §2 checked; P-39 open, closure items in §3a). Not in
-`tools/infeasible_sites.json`; the cases it concerns are labelled beyond domain
-(`oracle/rv32/w5x_msg_fields.json`, "nonnull"), which only removes credit.
+Author: a1222-mesh (claude/a1222-mesh), 2026-12-22. Status: **approved**. Review 70 checked §1 and §2;
+the open premise P-39 (§3, §3a) is closed by `../../libmesh-p39/PROOF-P39.md`, which review 76's
+follow-up approved (2026-12-22). Site 0x6 is in `tools/infeasible_sites.json` (reviewer "independent
+Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22"); 0x12 (class L) and 0x2a (class A)
+were already there. The cases it concerns are labelled beyond domain (`oracle/rv32/w5x_msg_fields.json`,
+"nonnull").
 
 Archive: the pinned C3 `libmesh.a` (sha256 `5158635a…2c70`). Offsets are from the named function.
 
@@ -72,9 +74,10 @@ variable id:
   0x496, 0x56a, 0x79c, 0xcaa, 0xe46, 0x1072, 0x13ba, …, are not yet checked here).
 - `esp_mesh_nwk_task_init` +0x3ba pushes sp+72 after `mesh_process_parent_organized(sp+72)`.
 
-**Open:** that none of these callees stores 39 at +0 of the object it is given. Until that census
-is done (an anchor-aware store-through-argument scan of the callees, e.g. `globflow.py` with the
-object as an argument root), this proof is incomplete and the arms above are debt, not infeasible.
+**Closed (2026-12-22):** none of these callees stores 39 at +0 of the object it is given.
+`../../libmesh-p39/PROOF-P39.md` §2 has the census (sp+616 holds only {6, 8, 17, 26, 31, 32, 33, 34,
+36, 43, 48} at its push; review 76 re-derived the sp+72 half), with every escape row argued per function.
+Review 76's follow-up approved it.
 
 ## 3a. What closes P-39 (review 70; recorded as debt)
 
@@ -92,8 +95,8 @@ Review 70 checked §1 and §2 and listed what a closing proof must show. All thr
    review 21) receive does, and that no other handler writes the sp+432.. buffer between the receive and
    the type-2 dispatch (else a stale buffer could carry a modified +8).
 
-Until then sites 0x6, 0x12 and 0x2a stay one-way debt and the a0 = 0 cases stay labelled (which only
-removes credit).
+All three items are done: (1) PROOF-P39 §2; (2) PROOF-P39 §1 (review 76); (3) PROOF-P39 §4 (review 76).
+Sites 0x6, 0x12 and 0x2a are proven.
 
 ## 4. Consequence for the cases
 

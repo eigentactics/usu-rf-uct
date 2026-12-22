@@ -71,10 +71,12 @@ There are 298 sites in 120 bodies, listed in `classl-sites.json`. At each site, 
 - **Dropped; now in-domain arms with pre-init twins.** mesh_set_self_organized 0x80 and mesh_set_router
   0xb4 and 0x13a. Their twins hold level 0 and a NULL adapter (`domain_overrides.json`).
 - **Argument facts, for review** (`argument-fact-sites.json`):
-  - **mesh_set_router 0x16 (a0 NULL).** esp_mesh_set_router returns at +0x8 on a NULL config before
-    either the direct call or the io post. For the io path, the record's pointer is the wrapper's
-    checked argument. Still to show: that no other caller exists. The relocation graph lists only the
-    wrapper and mesh_set_io_process's dispatch.
+  - **mesh_set_router 0x16 (a0 NULL).** Dominated by the approved review-22 site 0xa: 0x16 lies only in
+    0xa's a0 == NULL arm. mesh_set_router has two references, both calls: esp_mesh_set_router +0x7e
+    (after its own NULL return at +0x8) and mesh_nwk_io_process `.L168` (subtype 9). The only producer
+    of subtype 9 is esp_mesh_set_router +0xa0..+0xa6, which stores the same checked argument; that rests
+    on P-39, approved in review 76's follow-up (`../../libmesh-p39/PROOF-P39.md`). Approved (review 76
+    1a, by dominance).
   - **esp_mesh_insert_group_addr 0x1c and 0xfe, esp_mesh_delete_group_addr 0x24 and 0xaa (NULL
     arguments).** The wrappers pass a0 = `&.LANCHOR45` (the group table) and a1 = addr + 6·i, with addr
     checked non-NULL; an array that wraps through 0 is not an object.

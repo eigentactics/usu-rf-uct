@@ -4,9 +4,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mesh_get_subnet_nodes_list: child_mac, nodes and nodes_num are nonzero in domain (for review)
 
-Author: a1222-scmesh-ma (claude/a1222-scmesh-ma), 2026-12-22. Status: **for independent review; one
-premise shared with PROOF-mesh_get_subnet_nodes_num-nonnull.md (P-39) is open**. Not in
-`tools/infeasible_sites.json`; the cases are labelled (`w5x_msg_fields.json`, "nonnull" a0, a1, a2).
+Author: a1222-scmesh-ma (claude/a1222-scmesh-ma), 2026-12-22. Status: **approved**. Review 74 left §1–§2
+unchallenged. Its premise P-39 (§3) is closed by `../../libmesh-p39/PROOF-P39.md`, which review 76's
+follow-up approved (2026-12-22). Sites 0x8, 0x66 and 0x96 are in `tools/infeasible_sites.json` (reviewer
+"independent Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22"); 0x14 and 0x72 were
+already there (class L). The cases are labelled (`w5x_msg_fields.json`, "nonnull" a0, a1, a2).
 
 Archive: pinned C3 `libmesh.a` (sha256 `5158635a…2c70`), member `mesh_route.o`.
 
@@ -47,9 +49,10 @@ an instruction of kind lw of the io record (the type-3 case of its dispatch). Th
 the wrapper's +0x124 block above (of `mesh_set_io_process`'s 13 callers, only this one stores 3 at +0;
 list in PROOF-mesh_get_subnet_nodes_num-nonnull.md §2), so +4, +8 and +12 hold the checked values.
 
-**Premise P-39 (open, shared):** no other path posts a nwk message with id 39 (`MESH_NWK_IO_CFG`) whose
-record could carry type 3 with zero fields. This is the same open premise as
-PROOF-mesh_get_subnet_nodes_num-nonnull.md §3; the proof is complete once that census closes.
+**Premise P-39 (closed):** every nwk message with id 39 (`MESH_NWK_IO_CFG`) was sent by
+`mesh_set_io_process` (`../../libmesh-p39/PROOF-P39.md`, approved in review 76's follow-up). So a type-3
+record is built only by the wrapper's +0x124 block, and its +4, +8 and +12 are the checked values. The
+same premise closes PROOF-mesh_get_subnet_nodes_num-nonnull.md §3.
 
 ## Cases
 
