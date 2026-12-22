@@ -289,3 +289,28 @@ disabled-by-esp-idf (`CONFIG_BLE_MESH` default n).
 
 These stay candidates: held (private); see coordinator. Their names are not tracked:
 `desk-1.json` records only the count (coordinator 2026-12-21), and the list is the coordinator's.
+
+## BLE VHCI round 1 (sweep): 109 bodies whole (2026-12-22)
+
+This is round 1 of `ROUNDS.md` on one board with no radio: the sweep never sends an enable with enable=1.
+BLE TX was -12 dBm, set and read back for every power type. Evidence: `vhci-sweep-20261222T062526/`
+(`round.json`, per-shard `cov<K>of4/` and `reached-bt.json`).
+
+**Changes to the sweep before it passed** (each a coordinator ruling or ESP-IDF's own usage):
+- The Host Number Of Completed Packets step for an unknown handle is removed.
+- All periodic-advertising steps are removed as a block. Both were retail faults; details are with the
+  coordinator.
+- The vendor ADV flow-control update (OCF 0x010a) is sent without awaiting a completion. ESP-IDF's host sends
+  it that way (`HCI_CMD_MSG_F_SRC_NOACK`), and the controller sends none.
+- `tools/test_ble_vhci_rounds.py` now also checks that periodic advertising appears only in round 3b.
+
+**Result.**
+- Retail, removed and removed-romov passed. Their BLE HCI, PASS and VALUE lines are identical.
+- All 8 coverage shards passed: `removed-cov1..4of4` and `removed-romov-cov1..4of4` (held bodies
+  uninstrumented).
+- The override shards are pooled by `romov_reach.py --bt` and registered in `rom_override.REACHED` and
+  `reach_receipts.OVERRIDE_RUNS`.
+- The board's factory image was read back before every session and restored afterwards (factory-ok).
+
+**Promoted candidate → whole:** 109 libbtdm_app bodies (`promote --fixture
+c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526`). None of them is held or carries a disposition.

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "hci_vendor_ble_update_adv_report_flow_control_cmd_handler",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "vshci_task.o",
+  "section": ".text.hci_vendor_ble_update_adv_report_flow_control_cmd_handler",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "6ea05b6841a452ed16d3baa63dce471529ebcc1dcb2498ced1f86da5d794cefe",
+   "caller": "r_ke_task_schedule_hack",
+   "site": null,
+   "workload": "c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/cov2of4",
+   "result": "pass",
+   "date": "2026-12-22",
+   "evidence": "evidence/c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/cov2of4/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
