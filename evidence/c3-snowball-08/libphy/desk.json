@@ -12,16 +12,18 @@
   "2026-12-20 Kconfig gates vs runtime gates",
   "2026-12-21 points-to lemma assumptions",
   "2026-12-21 non-default chip-revision ROM binding",
-  "2026-12-21 coordinator rulings on this desk (relabel 2, analysis debt 2, P-SAR2-COLD)"
+  "2026-12-21 coordinator rulings on this desk (relabel 2, analysis debt 2, P-SAR2-COLD)",
+  "2026-12-21 points-to external table (pt-arity): console text without %n; A-MASK"
  ],
  "method": "README-desk.md",
  "summary": {
-  "analysis debt (coordinator 2026-12-21) / analysis-debt": 2,
   "board proposal / P-SAR2-COLD": 1,
   "reconfirmed / cert-test-only": 31,
   "reconfirmed / no-c3-caller": 41,
   "reconfirmed / superseded-by-esp-idf": 8,
-  "relabelled (coordinator 2026-12-21) / disabled-by-esp-idf": 2
+  "relabelled (coordinator 2026-12-21) / disabled-by-esp-idf": 2,
+  "restored (phy-summaries 2026-12-21) / cert-test-only": 1,
+  "restored (phy-summaries 2026-12-21) / no-c3-caller": 1
  },
  "bodies": {
   "phy_delay_cal_phase": {
@@ -368,9 +370,9 @@
     "libphy.a(phy_rfpll.o) .text.chip_v7_set_chan"
    ],
    "idf_refs": [],
-   "desk": "analysis debt (coordinator 2026-12-21)",
-   "now": "analysis-debt",
-   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+230 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 230, the setter chan14_mic_enable +0x8; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 230 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt."
+   "desk": "restored (phy-summaries 2026-12-21; was analysis debt)",
+   "now": "no-c3-caller",
+   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+230 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 230, the setter chan14_mic_enable +0x8; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 230 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt. phy-summaries 2026-12-21 (README-desk.md 'Callee summaries'): desk/phyparam_summaries.py summarises every callee reachable with a phy_param pointer (rev3: 629 callee/argument contexts, 120 root call sites; rev101: 665, 126), resolving g_phyFuns/rom_phyFuns indirect calls from the ROM .data_phyrom table image plus the 39 phy_get_romfunc_addr overrides (no other table writer). No reachable callee writes byte 230 and none retains the pointer; the only rows that can reach it are reviewed (desk/phyparam_reviewed.json: the setters, cert-test/no-c3-caller bodies, bounded loops, rfcal_pwrctrl a4+[0,127] with a4 >= P+370). Every earlier-census call-site row (107 RAM, 29/36 ROM) is covered (--prior). The setter chan14_mic_enable has no in-domain caller (no relocation, ESP-IDF source, C3 ROM script/symbol or table slot), so byte 230 stays 0 and chip_v7_set_chan never calls the body: the snowball-05 no-c3-caller disposition is restored (proposal)."
   },
   "chan14_mic_enable": {
    "member": "phy_basic.o",
@@ -593,9 +595,9 @@
     "librftest.a(wifi.o) .text.run_rftest_case"
    ],
    "idf_refs": [],
-   "desk": "analysis debt (coordinator 2026-12-21)",
-   "now": "analysis-debt",
-   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+239 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 239, the setter phy_11p_set +0x1a; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 239 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt."
+   "desk": "restored (phy-summaries 2026-12-21; was analysis debt)",
+   "now": "cert-test-only",
+   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+239 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 239, the setter phy_11p_set +0x1a; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 239 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt. phy-summaries 2026-12-21 (README-desk.md 'Callee summaries'): desk/phyparam_summaries.py summarises every callee reachable with a phy_param pointer (rev3: 629 callee/argument contexts, 120 root call sites; rev101: 665, 126), resolving g_phyFuns/rom_phyFuns indirect calls from the ROM .data_phyrom table image plus the 39 phy_get_romfunc_addr overrides (no other table writer). No reachable callee writes byte 239 and none retains the pointer; the only rows that can reach it are reviewed (desk/phyparam_reviewed.json: the setters, cert-test/no-c3-caller bodies, bounded loops, rfcal_pwrctrl a4+[0,127] with a4 >= P+370). Every earlier-census call-site row (107 RAM, 29/36 ROM) is covered (--prior). Byte 239's only writer is phy_11p_set itself, whose callers are chip_v7_set_chan (gated on 239) and librftest run_rftest_case (cert-test-only); no ESP-IDF source mention and no table slot. The snowball-05 cert-test-only disposition is restored (proposal)."
   },
   "phy_chan_pwr_backoff": {
    "member": "phy_feature.o",

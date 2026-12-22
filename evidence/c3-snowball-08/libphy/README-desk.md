@@ -14,7 +14,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
 This is a desk pass only: no board round and no ledger change. `dispositions.json` and the
 snowball-05 record are unchanged; the coordinator's 2026-12-21 rulings on four bodies are recorded
-in `dispositions-supersede-05.json` (with a history line) and in `desk.json`.
+in `dispositions-supersede-05.json` (with a history line) and in `desk.json`. The phy-summaries
+follow-up (same day) completed the census behind two of them and restores their snowball-05
+dispositions (proposal; see "Restored (2)" below).
 
 | Outcome | Bodies |
 |---|---:|
@@ -22,7 +24,7 @@ in `dispositions-supersede-05.json` (with a history line) and in `desk.json`.
 | reconfirmed cert-test-only | 31 |
 | reconfirmed superseded-by-esp-idf | 8 |
 | relabelled disabled-by-esp-idf (coordinator 2026-12-21) | 2 |
-| analysis debt (coordinator 2026-12-21; was terminal) | 2 |
+| restored no-c3-caller / cert-test-only (phy-summaries 2026-12-21; were analysis debt) | 2 |
 | board proposal | 1 |
 
 ## Method
@@ -76,11 +78,14 @@ site is also compiled out by default, so both bodies stay terminal:
 - **`phy_freq_mem_backup`:** `phy_init.c:580/595` (`esp_mac_bb_power_up`/`_down`), under
   `CONFIG_MAC_BB_PD`, which is `ESP_PHY_MAC_BB_PD` (default n).
 
-## Analysis debt (2): the phy_param flag writers behind chan14_mic_cfg and phy_11p_set
+## Restored (2): the phy_param flag writers behind chan14_mic_cfg and phy_11p_set
 
 The coordinator ruled on 2026-12-21 that both bodies move from their snowball-05 terminal
-dispositions to analysis debt until the call sites below have callee summaries. The census
-narrowing below is the evidence; the change is recorded in `dispositions-supersede-05.json`.
+dispositions to analysis debt until the call sites below had callee summaries. The phy-summaries
+pass (below, "Callee summaries") supplies them: no callee reachable with a phy_param pointer can
+write byte 230 or 239, so both snowball-05 dispositions are restored (`chan14_mic_cfg`
+no-c3-caller, `phy_11p_set` cert-test-only), recorded in `desk.json` and
+`dispositions-supersede-05.json`.
 
 `chip_v7_set_chan` (whole) calls these two bodies only when a phy_param flag byte is non-zero:
 - `chan14_mic_cfg` when byte +230 is set;
@@ -112,15 +117,71 @@ This pass narrows the gap but does not close it:
 - **ROM writers (`romparam-rev3.out.txt`, `romparam-rev101.out.txt`).** No ROM store through a
   phy_param_rom-derived base reaches either byte. Control: `rom_phy_param_addr`'s store to the
   word is found.
-- **Still open.** A phy_param-derived pointer is live in an argument register at 107 RAM call
-  sites and at 29 (rev3) and 36 (rev101) ROM call sites. Most are g_phyFuns/rom_phyFuns indirect
-  calls, and in many of them the register is plainly a leftover; `rom_phy_reg_init` is one
-  example. Under the 2026-12-21 points-to ruling (A-EXT is not a bare premise), the writer claim
-  needs either a callee summary (arity, or stores through the argument) or the slot targets
-  resolved for each site.
+- **Open before this pass.** A phy_param-derived pointer is live in an argument register at 107
+  RAM and 29 (rev3) / 36 (rev101) ROM call-site rows of the two censuses above. Most are
+  g_phyFuns/rom_phyFuns indirect calls. Under the 2026-12-21 points-to ruling (A-EXT is not a bare
+  premise) the writer claim needed a callee summary or resolved slot targets for each site.
 
-Neither body is a board candidate: no writer is known. If a writer turned up through the
-stored-calibration or PHY-namespace path, the 12-18 PHY-namespace ruling would put it in domain.
+### Callee summaries (`desk/phyparam_summaries.py`)
+
+One interprocedural dataflow over libphy.a + libbtbb.a (relocations, anchors and addends
+resolved) and the ROM listing of one revision (addresses computed, never read from objdump
+comments). It tracks phy_param + K (P), the PHY function-table pointer, function pointers loaded
+from table slots, and stack slots, and summarises every callee per argument context.
+
+1. **Table contents.** The table is the ROM `.data_phyrom` image of `g_phyFuns_instance`
+   (rev3 0x3fcdf300, rev101 0x3fcdf35c; 174 words, `rom_phyFuns` initialised to point at it)
+   plus every store the census sees through the table pointer, in all of libphy, libbtbb and
+   ROM: exactly the 39 slot overrides in `phy_get_romfunc_addr` (both of its ROM-version arms are
+   taken). Nothing else writes the table or `rom_phyFuns`; the only writes of `g_phyFuns` and
+   `phy_param_rom` are `phy_get_romfunc_addr` (table pointer) and `rom_phy_param_addr`
+   (&phy_param); no ALU op is applied to the table pointer; the only time it leaves the model is
+   as a leftover register to `phy_set_tsens_power(bool)` (rev101, arity 1). An indirect call through a
+   slot reaches every value that slot can hold (ROM image and override); a slot with no known
+   content would be an open site.
+2. **Callees.** Direct calls resolve by name to the libphy body and, when a C3 ROM script binds
+   the name, to the ROM body as well (the union, whichever the link picks), and by address
+   through ROM `fixed.text` stubs. Switch `jr`s take their targets from the ROM image words or
+   the object's `.rodata` relocations. Hand summaries replace a body only for: `memcpy`/`memset`
+   (C contract: writes `[dst, dst+n)`), console printf (`phy_printf`, `ets_printf`,
+   `ets_vprintf`; no `%n`, pt-arity ruling), and the ESP-IDF strong overrides
+   `phy_get_tsens_value(void)` and `phy_set_tsens_power(bool)` (A-PROTO). Everything else with P
+   in an argument and no body is reported `open`.
+3. **Indices.** `P + i` keeps a lower bound when `i` is provably non-negative (zero-extending
+   loads, `andi`/`srli`/`zext`, bounded `mul`/`slli`, constant sets cut by branch refinement);
+   otherwise the offset is unknown and any store through it is a hit.
+4. **Reviewed rows** (`desk/phyparam_reviewed.json`, 14 rows) are hits read by hand: the two
+   setters, `phy_set_rate`/`_xiaomi` (cert-test-only / no-c3-caller bodies),
+   `phy_rfcal_data_sub` and `txcal_gain_check` (as above), and `rfcal_pwrctrl` +0x190/+0x1e6
+   (writes `a4 + [0, 127]`; the tool checks `a4 >= P+370` in every context it is applied to;
+   `PROOF-phyparam-summaries.md`). A reviewed key no row matches fails the run.
+5. **Coverage of the earlier census.** `--prior` checks that every call-site escape row of
+   `phyparam-writers.out.txt` and `romparam-revN.out.txt` is one of the summarised sites: 126
+   rows (rev3) and 133 (rev101), none missing.
+
+| | rev3 | rev101 |
+|---|---:|---:|
+| roots (functions that materialise P) | 113 | 118 |
+| summarised (callee, argument context) pairs | 629 | 665 |
+| call sites in the roots passing P (RAM / ROM) | 120 (79 / 41) | 126 (79 / 47) |
+| sites whose whole callee closure writes neither byte | 117 | 123 |
+| sites reaching only reviewed rows (`rfcal_pwrctrl`, reached from `tx_ict_stg0_cal`, `tx_pwctrl_init` and `bt_tx_pwctrl_init`) | 3 | 3 |
+| unreviewed hits | 0 | 0 |
+
+Outputs: `desk/phyparam-summaries-rev{3,101}.out.txt` (every context with its stores, calls and
+the site table) and `.json` (site table, overrides, census rows). Controls:
+`desk/check_summaries.sh` assembles `desk/ctl_summaries.S` (seven channels: table slot, spilled
+slot passed by address, ninth argument, retain, returned pointer, unresolved call, near miss)
+and checks each verdict, plus two mutations (no table install: the call becomes open; the callee
+writes 229: no hit). The real setters are the positive control in the run itself (the two
+reviewed setter rows must match, or the run reports them stale).
+
+**Setter callers.** `chan14_mic_enable`: no relocation names it in any pinned archive
+(`refscan.json`), no ESP-IDF source or C3 ROM script mentions it, no C3 ROM symbol has the name,
+and no table slot holds it. `phy_11p_set`: relocations only from `chip_v7_set_chan` +0xcc (gated
+on byte 239, whose only writer is `phy_11p_set` itself; `phy_param` starts with it 0) and
+`librftest.a` `run_rftest_case` (cert-test-only); no ESP-IDF source mention and no table slot.
+Neither setter has an in-domain caller, so neither flag byte becomes non-zero in the domain.
 
 ## Board proposal (1): P-SAR2-COLD, `rom_i2c_sar2_init_code`
 
@@ -158,4 +219,12 @@ python3 -I $D/phyparam_writers.py 230,239 $L/esp_phy/lib/esp32c3/libphy.a $L/esp
   $L/esp_wifi/lib/esp32c3/libnet80211.a > $D/phyparam-writers.out.txt
 # ROM listings are not committed: objdump -d ~/.espressif/tools/esp-rom-elfs/20260528/esp32c3_rev{3,101}_rom.elf
 python3 -I $D/romparam.py 3fcdf830 230,239 rev3.dis > $D/romparam-rev3.out.txt
+# callee summaries (per revision N in 3, 101; ~15 s each), then the controls
+R=~/.espressif/tools/esp-rom-elfs/20260528; LD=$L/esp_rom/esp32c3/ld
+python3 -I $D/phyparam_summaries.py --rev N --rom-dis revN.dis --rom-elf $R/esp32c3_revN_rom.elf \
+  --ld $LD/esp32c3.rom.ld --ld $LD/esp32c3.rom.eco3.ld --ld $LD/esp32c3.rom.api.ld --ld $LD/esp32c3.rom.libgcc.ld \
+  --reviewed $D/phyparam_reviewed.json --prior $D/phyparam-writers.out.txt --prior $D/romparam-revN.out.txt \
+  --json $D/phyparam-summaries-revN.json $L/esp_phy/lib/esp32c3/libphy.a $L/esp_phy/lib/esp32c3/libbtbb.a \
+  > phyparam-summaries-revN.out   # committed with an SPDX header as $D/phyparam-summaries-revN.out.txt
+$D/check_summaries.sh
 ```
