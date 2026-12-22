@@ -1,7 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # Ledger bodies with graded C sources that no integration block compiled, so the
-# reconstructed firmware still linked their retail code when referenced.
+# reconstructed firmware still linked their retail code when referenced. Since 2026-11-27
+# targets/esp32c3/baseline/CMakeLists.txt compiles every row into the removal build (the
+# retail body is edited out, the symbol pinned) and, since 2026-12-21, instruments it in
+# C3_COVERAGE images like any C3_RATE_SOURCE_DIR body.
 # Format: <symbol> <source relative to the repository root>; symbol "-" = source only
 esp_wifi_internal_get_fix_rate targets/esp32c3/candidates/parallel-rate/esp_wifi_internal_get_fix_rate.c
 esp_wifi_sta_get_negotiated_phymode_local targets/esp32c3/candidates/parallel-rate/esp_wifi_sta_get_negotiated_phymode_local.c
