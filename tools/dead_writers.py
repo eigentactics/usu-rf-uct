@@ -91,16 +91,13 @@ def check(names, idf, archives=None):
     if missing:
         raise DeadWriterRefused(f"not defined in any pinned archive: {sorted(missing)}")
     pat = re.compile(r"\b(" + "|".join(map(re.escape, sorted(names))) + r")\b")
-    scanned = 0
     for p in Path(idf, "components").rglob("*"):
         if p.suffix in (".c", ".cc", ".cpp", ".h", ".hpp", ".S", ".s", ".ld", ".lf", ".txt", ".cmake") \
                 and "/lib/" not in p.as_posix() and p.is_file():
-            scanned += 1
             hit = pat.search(p.read_text(errors="replace"))
             if hit:
                 raise DeadWriterRefused(f"{hit[1]} is named in ESP-IDF {p.relative_to(idf)}")
     return {"names": sorted(names), "defined_in": defined, "archives": len(archives), "members": members,
-            "idf_files_scanned": scanned,
             "rule": "no relocation outside the function's own section reaches it in the 17 pinned C3 radio "
                     "archives; no ESP-IDF components/ source, header, linker script or fragment names it "
                     "(prebuilt lib/ excluded; ROM scripts included)"}
