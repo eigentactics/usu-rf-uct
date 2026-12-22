@@ -395,7 +395,16 @@ def widen(old, new):
                 lo, hi = hull([(x[2], x[3]) for x in o])
                 nlo = t[2] if (lo is not None and t[2] is not None and t[2] >= lo) else (None if t[2] != lo else lo)
                 nhi = t[3] if (hi is not None and t[3] is not None and t[3] <= hi) else (None if t[3] != hi else hi)
-                out.add(('P', t[1], nlo, nhi, t[4]))
+                # The hint is informational (the INDEXED/BULK "base"), but a loop that steps a pointer
+                # down gives a new, smaller hint every pass, and norm() keeps the smallest, so the
+                # state never stabilises (pp-refresh 2026-12-22: libpp ppTxFragmentProc). Widen the
+                # hint too: once unknown (None) it stays unknown, and a hint below every old one
+                # becomes unknown. Ranges, and so every STORE/INDEXED/ESC decision, are unchanged.
+                nh = t[4]
+                oh = [x[4] for x in o]
+                if nh is not None and (None in oh or nh < min(oh)):
+                    nh = None
+                out.add(('P', t[1], nlo, nhi, nh))
             else:
                 out.add(t)
         elif t[0] in ('R', 'C') and t not in old and oldr:
@@ -589,6 +598,10 @@ class World:
         return out
 
     def store_cell(self, f, addr, val):
+        # Memory keeps no hints (pp-refresh 2026-12-22). A hint is only the reported "base", but a
+        # pointer stepped through memory (load p, store p-8, ...) gives a new hint every round, so
+        # cells never stabilise. Ranges are kept, so every STORE/INDEXED/ESC decision is unchanged.
+        val = frozenset(('P', t[1], t[2], t[3], None) if t[0] == 'P' else t for t in val)
         for at in addr:
             obj, lo, hi = at[1], at[2], at[3]
             changed = False
@@ -599,9 +612,17 @@ class World:
                     c[lo] = n
                     changed = True
             else:
-                ent = (lo, hi, val)
-                if not any(e[0] == lo and e[1] == hi and val <= e[2] for e in self.rcells[obj]):
-                    self.rcells[obj].append(ent)
+                # one entry per (lo, hi), holding the union of every value stored there (the
+                # same may-contents as appending entries, which load_cell unions anyway)
+                lst = self.rcells[obj]
+                for k, e in enumerate(lst):
+                    if e[0] == lo and e[1] == hi:
+                        if not val <= e[2]:
+                            lst[k] = (lo, hi, e[2] | val)
+                            changed = True
+                        break
+                else:
+                    lst.append((lo, hi, val))
                     changed = True
             if changed:
                 for g in self.cellreaders.get(obj, ()):
