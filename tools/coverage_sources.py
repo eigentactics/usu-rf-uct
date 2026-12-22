@@ -16,7 +16,10 @@ instrumentation costs IRAM, and all 573 BT sources at once leave the BLE romov i
 heap for NimBLE to start (fixtures/romov-cov-02), so the BT reach is collected over N images.
 
 Any archive name also takes a shard suffix, "libpp.a@K/N" (shard K of N of that archive's sorted
-stems), and "!STEM" leaves one source uninstrumented. The C3 reach lane uses both to find which
+stems), and "!STEM" leaves one source uninstrumented. "held=PATH" leaves out every BT controller body
+(libbtdm_app.a, libbtdm_app_flash.a) that the coordinator's held list at PATH names (JSON with
+"members", "bodies" and name "substrings"; it is kept outside the repository), so a coverage round
+cannot record reach for a held body. The C3 reach lane uses both to find which
 libpp/libphy/libcoexist sources the startup hang above comes from and leave out only those.
 """
 import json
@@ -43,6 +46,12 @@ def main():
             wanted.add("rom-override-bt")
     excluded = {option[1:] for option in wanted if option.startswith("!")}
     wanted -= {"!" + stem for stem in excluded}
+    held = None
+    for option in [o for o in wanted if o.startswith("held=")]:
+        wanted.discard(option)
+        held = json.loads(Path(option[5:]).read_text())
+        if not all(isinstance(held.get(key), list) for key in ("members", "bodies", "substrings")):
+            sys.exit(f"{option}: expected members, bodies and substrings lists")
     archive_shards = {}
     for option in list(wanted):
         if "@" in option and not option.startswith("rom-override"):
@@ -54,6 +63,16 @@ def main():
             wanted.discard(option)
             wanted.add(archive)
     entries = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
+    if held is not None:
+        for name, entry in entries.items():
+            if Path(entry.get("archive", "")).name not in ("libbtdm_app.a", "libbtdm_app_flash.a"):
+                continue
+            base = name.split("@", 1)[0]
+            if (entry.get("member") in held["members"] or base in held["bodies"]
+                    or any(fragment in base for fragment in held["substrings"])):
+                excluded.add(name)
+                if entry.get("source"):
+                    excluded.add(Path(entry["source"]).stem)
     stems = set()
     by_archive = {}
     for name, entry in entries.items():
