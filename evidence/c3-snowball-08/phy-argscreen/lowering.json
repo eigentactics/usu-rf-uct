@@ -1,0 +1,454 @@
+{
+ "about": "Ledger changes claude/a1222-fix 206224bb -> claude/phy-argscreen (libphy domain screen (ii), then review 73's approval of PROOF-entry-branches.md). No coverage changed. one_way_sites_after: sites reached both ways at 206224bb and one way now; cases: [before, after].",
+ "rows": [
+  {
+   "key": "freq_get_i2c_data",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "1/2",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0xec"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    41,
+    82
+   ]
+  },
+  {
+   "key": "freq_i2c_write_set",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "19/19",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "16/19",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x152",
+    "0x300",
+    "0xd4"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    64,
+    126
+   ]
+  },
+  {
+   "key": "gen_rx_gain_table",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "9/9",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "7/9",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x10c",
+    "0xd8"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    42,
+    210
+   ]
+  },
+  {
+   "key": "get_power_atten",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "9/9",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "8/9",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x98"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    52,
+    307
+   ]
+  },
+  {
+   "key": "get_rfcal_rxiq_data",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "9/9",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "8/9",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x4a"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    66,
+    132
+   ]
+  },
+  {
+   "key": "pbus_rx_dco_cal",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "25/25",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "21/25",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x140",
+    "0x2f2",
+    "0x314",
+    "0x330"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    106,
+    424
+   ]
+  },
+  {
+   "key": "phy_freq_correct",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/3",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/3",
+    "evidence_strength": "strong"
+   },
+   "one_way_sites_after": [
+    "0x0"
+   ],
+   "infeasible_sites_after": [
+    "0x0"
+   ],
+   "cases": [
+    41,
+    79
+   ]
+  },
+  {
+   "key": "phy_rfcal_data_sub",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/3",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/3",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x2c"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    44,
+    80
+   ]
+  },
+  {
+   "key": "ram2_rfpll_cap_correct",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "16/16",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "12/16",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x108",
+    "0x8e",
+    "0xc6",
+    "0xd4"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    96,
+    169
+   ]
+  },
+  {
+   "key": "rfcal_pwrctrl",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "22/22",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "18/22",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x12c",
+    "0x1ee",
+    "0x82",
+    "0x9e"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    114,
+    241
+   ]
+  },
+  {
+   "key": "rfcal_txcap",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "11/11",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "9/11",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0xa2",
+    "0xf0"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    55,
+    80
+   ]
+  },
+  {
+   "key": "rom2_tsens_read_init1",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "0/1",
+    "evidence_strength": "strong"
+   },
+   "one_way_sites_after": [
+    "0x4"
+   ],
+   "infeasible_sites_after": [
+    "0x4"
+   ],
+   "cases": [
+    40,
+    74
+   ]
+  },
+  {
+   "key": "rom2_ulp_ext_code_set",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "0/1",
+    "evidence_strength": "strong"
+   },
+   "one_way_sites_after": [
+    "0xe"
+   ],
+   "infeasible_sites_after": [
+    "0xe"
+   ],
+   "cases": [
+    40,
+    74
+   ]
+  },
+  {
+   "key": "rx_11b_opt",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "0/1",
+    "evidence_strength": "strong"
+   },
+   "one_way_sites_after": [
+    "0xa"
+   ],
+   "infeasible_sites_after": [
+    "0xa"
+   ],
+   "cases": [
+    40,
+    77
+   ]
+  },
+  {
+   "key": "rxiq_get_mis",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "1/2",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0xfe"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    40,
+    79
+   ]
+  },
+  {
+   "key": "set_rx_gain_cal_dc",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "16/16",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "14/16",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x110",
+    "0x15e"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    41,
+    201
+   ]
+  },
+  {
+   "key": "set_rx_gain_cal_iq",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "13/14",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "9/14",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x1b6",
+    "0x264",
+    "0x2a4",
+    "0x50"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    54,
+    108
+   ]
+  },
+  {
+   "key": "stop_tx_tone",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/3",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "0/3",
+    "evidence_strength": "strong"
+   },
+   "one_way_sites_after": [
+    "0x14",
+    "0x2",
+    "0x8"
+   ],
+   "infeasible_sites_after": [
+    "0x14",
+    "0x2",
+    "0x8"
+   ],
+   "cases": [
+    40,
+    77
+   ]
+  },
+  {
+   "key": "txdc_cal_init",
+   "archive": "libphy.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/3",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/3",
+    "evidence_strength": "partial"
+   },
+   "one_way_sites_after": [
+    "0x76"
+   ],
+   "infeasible_sites_after": null,
+   "cases": [
+    40,
+    80
+   ]
+  }
+ ]
+}

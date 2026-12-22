@@ -1,0 +1,15866 @@
+{
+"about": "libphy screen (ii) input (tools/phy_caller_args.py): per graded libphy body, its default-build direct call sites (offset: the call or tail-call instruction, the jalr of an auipc/jalr pair, from the caller's first byte) with each argument register's constants (\"addr\": an address; null: unknown), after pass-through propagation; live: the argument registers it may read; unconstrained: why every argument is admitted.",
+"anchor_resolution": {
+"address_via_anchor": 0,
+"calls_unresolved": 0,
+"calls_via_anchor": 0,
+"unrelocated_transfers": 0
+},
+"bodies": {
+"RFChannelSel": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "rftest_set_chan",
+"offset": 26,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"ant_btrx_cfg": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ant_rx_cfg",
+"offset": 44,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"ant_bttx_cfg": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ant_tx_cfg",
+"offset": 30,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"ant_dft_cfg": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "wifi_ant_update",
+"offset": 116,
+"tuples": [
+[
+null,
+null,
+null,
+1,
+null,
+"addr:g_ic",
+null,
+null
+],
+[
+null,
+null,
+null,
+2,
+null,
+"addr:g_ic",
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"idf_source"
+]
+},
+"ant_rx_cfg": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"ant_tx_cfg": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"ant_wifirx_cfg": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "wifi_ant_update",
+"offset": 142,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ant_rx_cfg",
+"offset": 20,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"ant_wifitx_cfg": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "wifi_ant_update",
+"offset": 128,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ant_tx_cfg",
+"offset": 14,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"bb_init": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 2754,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 268,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"bias_dreg_i2c_set": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+]
+],
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bias_reg_set",
+"offset": 30,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "bias_reg_set's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 50,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_close_rf",
+"offset": 28,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"bias_dreg_i2c_set.part.0": {
+"constant_args": {},
+"live": [
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bias_dreg_i2c_set",
+"offset": 6,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "bias_dreg_i2c_set's 3 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "bias_reg_set",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "bias_reg_set's 1 sites"
+}
+],
+"unconstrained": []
+},
+"bias_reg_set": {
+"constant_args": {},
+"live": [
+0,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 42,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"bt_chan_pwr_interp": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_txpwr_freq",
+"offset": 58,
+"tuples": [
+[
+"addr:phy_param+0x179",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "bt_txpwr_freq's 1 sites"
+}
+],
+"unconstrained": []
+},
+"bt_track_pll_cap": {
+"constant_args": {},
+"live": [
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "libbttestmode.a",
+"caller": "rw_le_pq_master_test",
+"offset": 836,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "libbttestmode.a",
+"caller": "bt_pll_track_debug",
+"offset": 26,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "libbttestmode.a",
+"caller": "ble_pll_track_refesh",
+"offset": 68,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rftest_set_chan",
+"offset": 98,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "libbtdm_app_flash.a",
+"caller": "ble_try_turn_on_pll_track",
+"offset": 64,
+"why": "BT_CTRL_RUN_IN_FLASH_ONLY (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libbtdm_app.a",
+"caller": "ble_try_turn_on_pll_track",
+"offset": 70,
+"tuples": [
+[
+0,
+null,
+null,
+3200,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"idf_source"
+]
+},
+"bt_tx_gain_init": {
+"constant_args": {},
+"live": [
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 196,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"bt_tx_pwctrl_init": {
+"constant_args": {},
+"live": [
+0,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5938,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_tx_gain_init",
+"offset": 24,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"bt_txdc_cal": {
+"constant_args": {},
+"live": [
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_tx_gain_init",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "bt_tx_gain_init's 1 sites"
+}
+],
+"unconstrained": []
+},
+"bt_txiq_cal": {
+"constant_args": {},
+"live": [
+0,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5878,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_tx_gain_init",
+"offset": 16,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"bt_txpwr_freq": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "esp_set_bt_correct",
+"offset": 96,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_tx_gain_init",
+"offset": 54,
+"tuples": [
+[
+"addr:phy_param+0x179",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"btbb_wifi_bb_cfg2": {
+"constant_args": {
+"a0": [
+1
+],
+"a2": [
+1610731520
+],
+"a3": [
+131072
+],
+"a4": [
+1610768384
+]
+},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rx_11b_opt",
+"offset": 134,
+"tuples": [
+[
+1,
+24576,
+1610731520,
+131072,
+1610768384,
+null,
+null,
+null
+],
+[
+1,
+null,
+1610731520,
+131072,
+1610768384,
+null,
+null,
+null
+]
+],
+"via": "rx_11b_opt's 2 sites"
+}
+],
+"unconstrained": []
+},
+"chan14_mic_cfg": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "chan14_mic_enable",
+"offset": 22,
+"tuples": [
+[
+null,
+null,
+null,
+"addr:phy_param",
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan",
+"offset": 190,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+14,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+14,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"chan14_mic_enable": {
+"constant_args": {},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"chip726_phyrom_version_num": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 9768,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_bound": {
+"override": true,
+"rom_only": true,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_get_romfunc_addr",
+"offset": 36,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"rom_only"
+]
+},
+"chip_v7_set_chan": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "ate_txframe_dut",
+"offset": 130,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "test_noise_floor",
+"offset": 26,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "phy_2480m_opt",
+"offset": 322,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "noise_init_check",
+"offset": 38,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "burnin_test_func",
+"offset": 90,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "burnin_test_func",
+"offset": 270,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "crystal_test",
+"offset": 224,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "crystal_test",
+"offset": 426,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "tx_chan_atten",
+"offset": 70,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_gain_comp",
+"offset": 136,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_chan_noise_all",
+"offset": 50,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_chan_noise",
+"offset": 20,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "txpwr_backoff_test",
+"offset": 60,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3146,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "RFChannelSel",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_txtone_stop",
+"offset": 84,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+"addr:phy_param",
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 304,
+"tuples": [
+[
+11,
+0,
+null,
+null,
+null,
+4294966912,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_chanfreq",
+"offset": 24,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 52,
+"tuples": [
+[
+14,
+0,
+null,
+null,
+null,
+3368601800,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "rx_table_track",
+"offset": 94,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"chip_v7_set_chan_ana": {
+"constant_args": {},
+"live": [
+0,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_dc",
+"offset": 94,
+"tuples": [
+[
+14,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_dc",
+"offset": 346,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+14,
+2,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+2,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"chip_v7_set_chan_misc": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "esp_phy_apply_phy_init_data",
+"offset": 38,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan",
+"offset": 158,
+"tuples": [
+[
+11,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+14,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "chip_v7_set_chan's 6 sites"
+}
+],
+"unconstrained": []
+},
+"chip_v7_set_chan_offset": {
+"constant_args": {
+"a0": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "esp_chg_freqoff",
+"offset": 182,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3868,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 384,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"correct_rfpll_offset": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+],
+[
+2,
+"addr"
+]
+],
+[
+[
+2,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_chan_freq_sw_start",
+"offset": 44,
+"tuples": [
+[
+0,
+0,
+"addr:phy_param+0xe2",
+33554432,
+1610670080,
+null,
+null,
+null
+],
+[
+null,
+null,
+"addr:phy_param+0xe2",
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_chan_freq_sw_start's 2 sites"
+}
+],
+"unconstrained": []
+},
+"esp_tx_state_out": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"force_txrx_off": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+]
+],
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan",
+"offset": 86,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan",
+"offset": 218,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rx_table_track",
+"offset": 14,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rx_table_track's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rx_table_track",
+"offset": 112,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_track",
+"offset": 82,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_track",
+"offset": 176,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"freq_get_i2c_data": {
+"constant_args": {
+"a7": [
+10
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+],
+[
+7,
+10
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "freq_i2c_data_write",
+"offset": 30,
+"tuples": [
+[
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+10
+]
+]
+}
+],
+"unconstrained": []
+},
+"freq_i2c_data_write": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_chan_freq_hw_init",
+"offset": 38,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 144,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"freq_i2c_write_set": {
+"constant_args": {
+"a7": [
+10
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+],
+[
+7,
+10
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "freq_i2c_data_write",
+"offset": 60,
+"tuples": [
+[
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+"addr:stack",
+10
+]
+]
+}
+],
+"unconstrained": []
+},
+"gen_rx_gain_table": {
+"constant_args": {
+"a1": [
+22,
+36
+],
+"a5": [
+5,
+7,
+8,
+9
+],
+"a6": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+],
+[
+1,
+22
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+7
+],
+[
+6,
+0
+]
+],
+[
+[
+0,
+"addr"
+],
+[
+1,
+22
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+9
+],
+[
+6,
+0
+]
+],
+[
+[
+0,
+"addr"
+],
+[
+1,
+36
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+5
+],
+[
+6,
+0
+]
+],
+[
+[
+0,
+"addr"
+],
+[
+1,
+36
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+8
+],
+[
+6,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 228,
+"tuples": [
+[
+"addr:stack",
+22,
+"addr:stack",
+"addr:stack",
+"addr:stack",
+7,
+0,
+null
+],
+[
+"addr:stack",
+22,
+"addr:stack",
+"addr:stack",
+"addr:stack",
+9,
+0,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 264,
+"tuples": [
+[
+"addr:stack",
+36,
+"addr:stack",
+"addr:stack",
+"addr:stack",
+5,
+0,
+null
+],
+[
+"addr:stack",
+36,
+"addr:stack",
+"addr:stack",
+"addr:stack",
+8,
+0,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_bias_ref_code": {
+"constant_args": {
+"a0": [
+0,
+2
+]
+},
+"live": [
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_get_vdd33",
+"offset": 18,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "phy_get_vdd33's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "set_chan_freq_hw_init",
+"offset": 14,
+"tuples": [
+[
+2,
+4,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_chan_freq_hw_init's 1 sites"
+}
+],
+"unconstrained": []
+},
+"get_chip_version": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"get_dc_value": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 510,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 584,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 658,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 730,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"get_fm_sar_dout": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+],
+[
+1,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_power_db",
+"offset": 26,
+"tuples": [
+[
+"addr:stack",
+"addr:stack",
+null,
+null,
+1610637312,
+null,
+null,
+null
+],
+[
+"addr:stack",
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "get_power_db's 4 sites"
+}
+],
+"unconstrained": []
+},
+"get_iq_value": {
+"constant_args": {
+"a2": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 84,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 124,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 272,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 404,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 442,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+],
+[
+2,
+0
+]
+],
+[
+[
+0,
+"addr"
+],
+[
+2,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 684,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 720,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 784,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 1088,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 1214,
+"tuples": [
+[
+"addr:stack",
+null,
+1,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 1252,
+"tuples": [
+[
+"addr:stack",
+null,
+1,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check_value",
+"offset": 452,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check_value",
+"offset": 468,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check_value",
+"offset": 560,
+"tuples": [
+[
+"addr:stack",
+null,
+1,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check_value",
+"offset": 576,
+"tuples": [
+[
+"addr:stack",
+null,
+1,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check_value",
+"offset": 660,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check_value",
+"offset": 676,
+"tuples": [
+[
+"addr:stack",
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_max_power": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"get_phy_version_str": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"public",
+"idf_source",
+"no_default_caller"
+]
+},
+"get_pll_ref_code": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"get_power_atten": {
+"constant_args": {
+"a4": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+128
+],
+[
+1,
+80
+],
+[
+2,
+40
+],
+[
+4,
+0
+]
+],
+[
+[
+0,
+128
+],
+[
+2,
+40
+],
+[
+4,
+0
+]
+],
+[
+[
+0,
+128
+],
+[
+4,
+0
+]
+],
+[
+[
+2,
+30
+],
+[
+4,
+0
+]
+],
+[
+[
+2,
+56
+],
+[
+4,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfcal_txiq",
+"offset": 230,
+"tuples": [
+[
+null,
+null,
+30,
+null,
+0,
+1610637312,
+null,
+null
+],
+[
+null,
+null,
+56,
+null,
+0,
+1610637312,
+null,
+null
+]
+],
+"via": "rfcal_txiq's 3 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "tx_cap_init",
+"offset": 212,
+"tuples": [
+[
+128,
+80,
+40,
+null,
+0,
+null,
+null,
+null
+],
+[
+128,
+null,
+40,
+null,
+0,
+null,
+null,
+null
+],
+[
+128,
+null,
+null,
+null,
+0,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_power_db": {
+"constant_args": {},
+"live": [
+0,
+2,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_txtone_pwr",
+"offset": 118,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "test_txtone_pwr",
+"offset": 204,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 7406,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "meas_tone_pwr_db",
+"offset": 42,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "get_power_atten",
+"offset": 94,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_pwrctrl",
+"offset": 256,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+1610637312,
+null,
+null,
+null
+]
+],
+"via": "rfcal_pwrctrl's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_pwrctrl",
+"offset": 268,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rfcal_pwrctrl's 2 sites"
+}
+],
+"unconstrained": []
+},
+"get_rc_dout": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rc_cal",
+"offset": 78,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+"addr:.LANCHOR2",
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rc_cal's 1 sites"
+}
+],
+"unconstrained": []
+},
+"get_rf_freq_cap": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"get_rf_freq_init": {
+"constant_args": {},
+"live": [
+0,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 6992,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_wakeup_init",
+"offset": 36,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_chan_freq_hw_init",
+"offset": 30,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+"addr:phy_param+0xde",
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_rfcal_rxiq_data": {
+"constant_args": {
+"a0": [
+128
+],
+"a2": [
+0
+]
+},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+128
+],
+[
+2,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_iq",
+"offset": 658,
+"tuples": [
+[
+128,
+null,
+0,
+null,
+120,
+null,
+null,
+null
+],
+[
+128,
+null,
+0,
+null,
+null,
+16384,
+null,
+null
+],
+[
+128,
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_rx_gain_cal_iq's 1 sites"
+}
+],
+"unconstrained": []
+},
+"get_rfrx_sat": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 734,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 742,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_sar_sig_ref": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+]
+],
+[
+[
+1,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_fm_sar_dout",
+"offset": 28,
+"tuples": [
+[
+null,
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "get_fm_sar_dout's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "txtone_linear_pwr",
+"offset": 40,
+"tuples": [
+[
+null,
+"addr:stack",
+"addr:stack",
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "pocket_sar_power",
+"offset": 42,
+"tuples": [
+[
+null,
+"addr:stack",
+"addr:stack",
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_temp_init": {
+"constant_args": {},
+"live": [
+0,
+1,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 296,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_tone_sar_dout": {
+"constant_args": {
+"a0": [
+1,
+2,
+4
+]
+},
+"live": [
+0,
+1,
+2,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 7346,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1
+]
+],
+[
+[
+0,
+2
+],
+[
+1,
+"addr"
+]
+],
+[
+[
+0,
+2
+]
+],
+[
+[
+0,
+4
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_fm_sar_dout",
+"offset": 16,
+"tuples": [
+[
+2,
+"addr:stack",
+null,
+null,
+1610637312,
+null,
+null,
+null
+],
+[
+2,
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "get_fm_sar_dout's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "txtone_linear_pwr",
+"offset": 26,
+"tuples": [
+[
+2,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "txtone_linear_pwr's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "pwdet_ref_code",
+"offset": 54,
+"tuples": [
+[
+4,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "pwdet_ref_code",
+"offset": 92,
+"tuples": [
+[
+4,
+null,
+null,
+null,
+null,
+21845,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_txcap",
+"offset": 152,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_pwrctrl",
+"offset": 312,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+24,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"get_txcap_data": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan",
+"offset": 166,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"i2c_bbpll_set": {
+"constant_args": {},
+"live": [
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 58,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"mac_debug": {
+"constant_args": {},
+"live": [
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"meas_tone_pwr_db": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 6386,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"noise_check_loop": {
+"constant_args": {
+"a0": [
+1
+],
+"a1": [
+1
+]
+},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "WifiRxStart",
+"offset": 16,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "WifiRxStart",
+"offset": 60,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libpp.a",
+"caller": "pm_noise_check",
+"offset": 74,
+"tuples": [
+[
+1,
+1,
+1,
+null,
+null,
+null,
+null,
+null
+],
+[
+1,
+1,
+2,
+null,
+null,
+null,
+null,
+null
+],
+[
+1,
+1,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"pa_i2c_track": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"pbus_print": {
+"constant_args": {},
+"live": [
+0,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 11582,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"pbus_rx_dco_cal": {
+"constant_args": {
+"a2": [
+10
+],
+"a3": [
+0
+],
+"a4": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "rx_gain_comp",
+"offset": 190,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 2914,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+2048
+],
+[
+1,
+"addr"
+],
+[
+2,
+10
+],
+[
+3,
+0
+],
+[
+4,
+0
+]
+],
+[
+[
+0,
+4000
+],
+[
+1,
+"addr"
+],
+[
+2,
+10
+],
+[
+3,
+0
+],
+[
+4,
+0
+]
+],
+[
+[
+1,
+"addr"
+],
+[
+2,
+10
+],
+[
+3,
+0
+],
+[
+4,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_ftm_delay_cal",
+"offset": 220,
+"tuples": [
+[
+2048,
+"addr:stack",
+10,
+0,
+0,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_ftm_delay_cal",
+"offset": 384,
+"tuples": [
+[
+4000,
+"addr:stack",
+10,
+0,
+0,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_cal_init",
+"offset": 116,
+"tuples": [
+[
+4000,
+"addr:stack",
+10,
+0,
+0,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_adc_rand",
+"offset": 158,
+"tuples": [
+[
+4000,
+"addr:stack",
+10,
+0,
+0,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_iq",
+"offset": 352,
+"tuples": [
+[
+null,
+"addr:stack",
+10,
+0,
+0,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 424,
+"tuples": [
+[
+4000,
+"addr:stack",
+10,
+0,
+0,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rx_gain_check",
+"offset": 200,
+"tuples": [
+[
+4000,
+"addr:stack",
+10,
+0,
+0,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"pbus_rx_dco_cal_1step_new": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+]
+],
+[
+[
+0,
+1
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_dc",
+"offset": 622,
+"tuples": [
+[
+0,
+null,
+null,
+"addr:stack",
+"addr:stack",
+null,
+null,
+null
+],
+[
+1,
+null,
+null,
+"addr:stack",
+"addr:stack",
+null,
+null,
+null
+]
+],
+"via": "set_rx_gain_cal_dc's 1 sites"
+}
+],
+"unconstrained": []
+},
+"phy_11p_set": {
+"constant_args": {},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10428,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan",
+"offset": 208,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_bbpll_en_usb": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_bt_power_track": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 7598,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_cal_print": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "module_test_cal_print",
+"offset": 8,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_chan_dump_cfg": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libpp.a",
+"caller": "ic_csi_set_config",
+"offset": 32,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "ic_csi_set_config's 1 sites"
+}
+],
+"unconstrained": []
+},
+"phy_chan_filt_set": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libpp.a",
+"caller": "ic_csi_set_config",
+"offset": 48,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_chan_pwr_backoff": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10812,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_change_channel": {
+"constant_args": {
+"a1": [
+1
+],
+"a2": [
+0
+]
+},
+"live": [
+0,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+2,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "chm_phy_change_channel.constprop.0",
+"offset": 38,
+"tuples": [
+[
+null,
+1,
+0,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "chm_phy_change_channel.constprop.0's 1 sites"
+}
+],
+"unconstrained": []
+},
+"phy_check_rx_sat": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 230,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_close_pa": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_close_rf": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 956,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_current_level_set": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 9540,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_delay_cal_phase": {
+"constant_args": {
+"a0": [
+64,
+80
+],
+"a1": [
+12,
+24,
+48
+]
+},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+64
+],
+[
+1,
+12
+]
+],
+[
+[
+0,
+64
+],
+[
+1,
+24
+]
+],
+[
+[
+0,
+64
+],
+[
+1,
+48
+]
+],
+[
+[
+0,
+80
+],
+[
+1,
+12
+]
+],
+[
+[
+0,
+80
+],
+[
+1,
+24
+]
+],
+[
+[
+0,
+80
+],
+[
+1,
+48
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_ftm_delay_cal",
+"offset": 400,
+"tuples": [
+[
+80,
+12,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+80,
+24,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+80,
+48,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_ftm_delay_cal",
+"offset": 418,
+"tuples": [
+[
+64,
+12,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+64,
+24,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+64,
+48,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"phy_dig_ldo_cal": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_dig_reg_backup": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_disable_low_rate": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10220,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libpp.a",
+"caller": "hal_mac_disable_low_rate",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "hal_mac_disable_low_rate's 2 sites"
+}
+],
+"unconstrained": []
+},
+"phy_eco_version_sel": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_enable_low_rate": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10158,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libpp.a",
+"caller": "hal_mac_enable_low_rate",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "hal_mac_enable_low_rate's 1 sites"
+}
+],
+"unconstrained": []
+},
+"phy_fft_scale_force": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_force_rx_gain": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_force_rx_gain_trig": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram_iq_est_enable",
+"offset": 138,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_check_rx_sat",
+"offset": 64,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_freq_correct": {
+"constant_args": {
+"a0": [
+1
+]
+},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan_offset",
+"offset": 82,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_freq_mem_backup": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 8138,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_freq_module_resetn": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "wait_freq_set_busy",
+"offset": 48,
+"tuples": [
+[
+null,
+1000,
+1610829824,
+null,
+1610670080,
+null,
+null,
+null
+]
+],
+"via": "wait_freq_set_busy's 5 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 58,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 66,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_ftm_delay_cal": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 8608,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_adc_rand": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 4600,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_cca": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_cca_cnt": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 11278,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_fetx_delay": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_i2c_data": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 194,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_get_mac_addr": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_most_tpw": {
+"constant_args": {},
+"live": [
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3678,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "esp_wifi_get_max_tx_power",
+"offset": 42,
+"tuples": [
+[
+258,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+]
+]
+},
+{
+"archive": "libnet80211.a",
+"caller": "ieee80211_regdomain_max_tx_power",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"phy_get_noise_floor": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3516,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_get_rssi",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"phy_get_rf_cal_version": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "esp_wr_cal_data",
+"offset": 84,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_phy_version_str",
+"offset": 10,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_version_print",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 168,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 346,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"idf_source"
+]
+},
+"phy_get_rfdata_num": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_romfunc_addr": {
+"constant_args": {
+"a5": [
+1145456202
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "wifi_init",
+"offset": 8,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "phy_test_init",
+"offset": 24,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rftest_init",
+"offset": 48,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+5,
+1145456202
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 106,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+1145456202,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_get_rssi": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3568,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_rx_gain": {
+"constant_args": {},
+"live": [
+0,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_sig_phase": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_delay_cal_phase",
+"offset": 106,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_get_tsens_value": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_tsens_temp_read",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": [
+"idf_source",
+"address_taken"
+]
+},
+"phy_get_tx_rate": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_txpwr_param": {
+"constant_args": {},
+"live": [
+0,
+1,
+3
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_get_vdd33": {
+"constant_args": {
+"a0": [
+0
+]
+},
+"live": [
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 4954,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "txpwr_offset",
+"offset": 38,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "txpwr_offset's 1 sites"
+}
+],
+"unconstrained": []
+},
+"phy_i2c_bbtop_wakeup": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 300,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_i2c_check": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 9002,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_i2c_enter_critical": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_i2c_master_reset",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_chip_i2c_readReg",
+"offset": 34,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_chip_i2c_writeReg",
+"offset": 36,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_phy_i2c_init1",
+"offset": 32,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": [
+"idf_source",
+"address_taken"
+]
+},
+"phy_i2c_exit_critical": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_i2c_master_reset",
+"offset": 68,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+1610670080,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+1610670080,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_chip_i2c_readReg",
+"offset": 88,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_chip_i2c_writeReg",
+"offset": 100,
+"tuples": [
+[
+null,
+null,
+83886080,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_phy_i2c_init1",
+"offset": 448,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"idf_source",
+"address_taken"
+]
+},
+"phy_i2c_init2": {
+"constant_args": {},
+"live": [
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_i2c_bbtop_wakeup",
+"offset": 72,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+16,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 218,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_init_flag": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_init_param_set": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"public",
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_param_set": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_param_track": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_param_track_tot": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_bt_track_pll_cap",
+"offset": 8,
+"tuples": [
+[
+0,
+1,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "ram1_bt_track_pll_cap's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "ram_tx_pwctrl_background",
+"offset": 8,
+"tuples": [
+[
+1,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "ram_tx_pwctrl_background's 1 sites"
+}
+],
+"unconstrained": [
+"idf_source"
+]
+},
+"phy_reg_check": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_rfcal_data_check": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+3
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "esp_wr_cal_data",
+"offset": 106,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+]
+],
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 184,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 362,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"phy_rfcal_data_check_value": {
+"constant_args": {
+"a2": [
+0,
+1
+],
+"a5": [
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+1,
+"addr"
+],
+[
+2,
+0
+],
+[
+5,
+1
+]
+],
+[
+[
+1,
+"addr"
+],
+[
+2,
+1
+],
+[
+5,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 240,
+"tuples": [
+[
+null,
+"addr:stack",
+0,
+null,
+null,
+1,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 324,
+"tuples": [
+[
+null,
+"addr:stack",
+1,
+null,
+null,
+1,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"phy_rfcal_data_sub": {
+"constant_args": {
+"a1": [
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+1,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rf_cal_data_backup",
+"offset": 10,
+"tuples": [
+[
+null,
+1,
+null,
+null,
+null,
+1,
+null,
+null
+],
+[
+null,
+1,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rf_cal_data_backup's 1 sites"
+}
+],
+"unconstrained": []
+},
+"phy_rx11blr_cfg": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_rx_band_set": {
+"constant_args": {},
+"live": [
+0,
+1,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_rx_gain_check": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 11754,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_rx_rifs_en": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_rx_sense_set": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_rx_table_init": {
+"constant_args": {},
+"live": [
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 212,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_set_11b_param": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10660,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_set_cca_cnt": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 11220,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_set_freq": {
+"constant_args": {},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [
+{
+"archive": "libbttestmode.a",
+"caller": "ble_xtal_freq_cal",
+"offset": 256,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "ate_txframe_dut",
+"offset": 142,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "phy_2480m_opt",
+"offset": 36,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "test_div_adc",
+"offset": 56,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_2440m_opt",
+"offset": 76,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 2998,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_set_mac_data": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check",
+"offset": 32,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "phy_rfcal_data_check's 2 sites"
+}
+],
+"unconstrained": []
+},
+"phy_set_most_tpw": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3624,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "wifi_set_max_tpw",
+"offset": 12,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "chan14_mic_cfg",
+"offset": 44,
+"tuples": [
+[
+null,
+null,
+1610727424,
+8192,
+"addr:phy_param",
+null,
+null,
+null
+],
+[
+null,
+null,
+24576,
+1610727424,
+"addr:phy_param",
+null,
+null,
+null
+]
+],
+"via": "chan14_mic_cfg's 2 sites"
+}
+],
+"unconstrained": []
+},
+"phy_set_pwdet_power": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 18,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "bb_init's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 314,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"idf_source"
+]
+},
+"phy_set_rate": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "pa_reg_opt",
+"offset": 4,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "WifiTxStart",
+"offset": 94,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_set_rate_xiaomi": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_set_tsens_power": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_xpd_tsens",
+"offset": 30,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "rom2_tsens_read_init1",
+"offset": 94,
+"tuples": [
+[
+1,
+null,
+null,
+32768,
+1610874880,
+null,
+null,
+null
+]
+],
+"via": "rom2_tsens_read_init1's 2 sites"
+}
+],
+"unconstrained": [
+"idf_source",
+"address_taken"
+]
+},
+"phy_set_wifi_mode_only": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_track_temp_debug": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5566,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_tx_gain_print": {
+"constant_args": {},
+"live": [
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 1638,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"phy_txpwr_backoff": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_txtone_start": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 472,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_txtone_stop": {
+"constant_args": {},
+"live": [
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"phy_version_print": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "rf_version_print",
+"offset": 8,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "module_test_print",
+"offset": 32,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 34,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": [
+"idf_source"
+]
+},
+"phy_wait_freq_hw_hop_done": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_wakeup_init": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 6810,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"phy_wifi_enable_set": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 352,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 338,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"public",
+"idf_source"
+]
+},
+"phy_xpd_tsens": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"pll_cap_print": {
+"constant_args": {},
+"live": [
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"pocket_sar_power": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 4544,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"pwdet_code_cal": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 7460,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 128,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+524288,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"pwdet_ref_code": {
+"constant_args": {
+"a0": [
+80,
+120
+]
+},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+120
+]
+],
+[
+[
+0,
+80
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "pwdet_code_cal",
+"offset": 42,
+"tuples": [
+[
+120,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_init",
+"offset": 82,
+"tuples": [
+[
+80,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"pwdet_tone_start": {
+"constant_args": {},
+"live": [
+1,
+2,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_tone_sar_dout",
+"offset": 52,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+24,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+2,
+"addr:stack",
+null,
+null,
+1610637312,
+null,
+null,
+null
+],
+[
+2,
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+2,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+4,
+null,
+null,
+null,
+null,
+21845,
+null,
+null
+],
+[
+4,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "get_tone_sar_dout's 6 sites"
+}
+],
+"unconstrained": []
+},
+"ram1_bt_track_pll_cap": {
+"constant_args": {},
+"live": [
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_track_pll_cap",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"ram1_fe_i2c_reg_renew": {
+"constant_args": {},
+"live": [
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 180,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 112,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"ram1_phy_close_rf": {
+"constant_args": {
+"a5": [
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_close_rf",
+"offset": 48,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"ram1_phy_dis_hw_set_freq": {
+"constant_args": {},
+"live": [
+1,
+2,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"ram1_phy_wakeup_init": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_wakeup_init",
+"offset": 18,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"ram1_set_pbus_reg": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"ram1_wifi_set_tx_gain": {
+"constant_args": {},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "esp_set_wifi_index",
+"offset": 70,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "set_tx_power",
+"offset": 46,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "force_tx_gain",
+"offset": 54,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 8304,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 1558,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_set_most_tpw",
+"offset": 22,
+"tuples": [
+[
+null,
+0,
+1610727424,
+8192,
+"addr:phy_param",
+"addr:phy_param",
+null,
+null
+],
+[
+null,
+0,
+24576,
+1610727424,
+"addr:phy_param",
+"addr:phy_param",
+null,
+null
+],
+[
+null,
+0,
+null,
+null,
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "phy_set_most_tpw's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_chan_pwr_backoff",
+"offset": 22,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan_misc",
+"offset": 98,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_txpwr_cal_track",
+"offset": 332,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_track",
+"offset": 120,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "target_power_backoff",
+"offset": 26,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "target_power_backoff's 2 sites"
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"ram2_rfpll_cap_correct": {
+"constant_args": {
+"a1": [
+1
+]
+},
+"live": [
+0,
+1,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "rftest_set_chan",
+"offset": 56,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+1,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_track",
+"offset": 112,
+"tuples": [
+[
+null,
+1,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"ram2_rfpll_cap_track": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_tx_frame",
+"offset": 450,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "phy_timer_funs_test",
+"offset": 24,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_param_track_tot",
+"offset": 72,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"ram_check_noise_floor": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"ram_iq_est_enable": {
+"constant_args": {},
+"live": [
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"ram_pbus_force_mode": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"ram_pkdet_vol_start": {
+"constant_args": {},
+"live": [
+1,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"ram_pll_vol_cal": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"ram_tx_pwctrl_background": {
+"constant_args": {},
+"live": [
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_background",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rc_cal": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5310,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 210,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"read_hw_noisefloor": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_noise_floor",
+"offset": 40,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10044,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 188,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_sense",
+"offset": 12,
+"tuples": [
+[
+4294967197,
+"addr:stack",
+"addr:ieee80211_ethbroadcast",
+"addr:ieee80211_ethbroadcast",
+4294967197,
+"addr:.LANCHOR18",
+0,
+0
+],
+[
+4294967197,
+"addr:stack",
+"addr:ieee80211_ethbroadcast",
+"addr:ieee80211_ethbroadcast",
+4294967197,
+"addr:.LANCHOR18",
+1,
+0
+],
+[
+4294967197,
+"addr:stack",
+"addr:ieee80211_ethbroadcast",
+"addr:ieee80211_ethbroadcast",
+4294967197,
+"addr:.LANCHOR18",
+1,
+1
+],
+[
+4294967197,
+"addr:stack",
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+0,
+0
+],
+[
+4294967197,
+"addr:stack",
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+1,
+0
+],
+[
+4294967197,
+"addr:stack",
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+1,
+1
+],
+[
+4294967197,
+null,
+null,
+1,
+4294967197,
+"addr:.LANCHOR18",
+null,
+null
+],
+[
+4294967197,
+null,
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+null,
+null
+],
+[
+null,
+null,
+null,
+999999,
+null,
+"addr:.LANCHOR18",
+null,
+null
+]
+],
+"via": "set_rx_sense's 2 sites"
+}
+],
+"unconstrained": []
+},
+"register_chipv7_phy": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_rf_cal_level",
+"offset": 86,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "phy_init",
+"offset": 68,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "crystal_test",
+"offset": 212,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"idf_source",
+"no_default_caller"
+]
+},
+"register_chipv7_phy_init_param": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "RF_init_ram_sel",
+"offset": 186,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "esp_chg_freqoff",
+"offset": 172,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "set_tx_power",
+"offset": 32,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 2642,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "esp_phy_apply_phy_init_data",
+"offset": 26,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 154,
+"tuples": [
+[
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"restart_cal": {
+"constant_args": {},
+"live": [
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rfpll_freq",
+"offset": 78,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rf_cal_data_backup": {
+"constant_args": {},
+"live": [
+0,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "esp_wr_cal_data",
+"offset": 76,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 338,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rf_cal_data_recovery": {
+"constant_args": {
+"a5": [
+1
+]
+},
+"live": [
+0,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+5,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_rfcal_data_check_value",
+"offset": 40,
+"tuples": [
+[
+null,
+"addr:stack",
+0,
+null,
+null,
+1,
+null,
+null
+],
+[
+null,
+"addr:stack",
+1,
+null,
+null,
+1,
+null,
+null
+]
+],
+"via": "phy_rfcal_data_check_value's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 206,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rf_cal_level_check": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 26,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rf_init": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3938,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 260,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+4294901215,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rfcal_pwrctrl": {
+"constant_args": {
+"a2": [
+1
+],
+"a7": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "tx_chan_atten",
+"offset": 102,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+128
+],
+[
+1,
+"addr"
+],
+[
+2,
+1
+],
+[
+3,
+40
+],
+[
+4,
+"addr"
+],
+[
+7,
+0
+]
+],
+[
+[
+1,
+"addr"
+],
+[
+2,
+1
+],
+[
+7,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_init_cal",
+"offset": 230,
+"tuples": [
+[
+null,
+"addr:stack",
+1,
+null,
+null,
+null,
+null,
+0
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "tx_ict_stg0_cal",
+"offset": 106,
+"tuples": [
+[
+128,
+"addr:stack",
+1,
+40,
+"addr:phy_param+0x172",
+null,
+null,
+0
+]
+]
+}
+],
+"unconstrained": []
+},
+"rfcal_rxiq": {
+"constant_args": {
+"a0": [
+14
+],
+"a1": [
+128
+],
+"a4": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+14
+],
+[
+1,
+128
+],
+[
+3,
+"addr"
+],
+[
+4,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_rfcal_rxiq_data",
+"offset": 70,
+"tuples": [
+[
+14,
+128,
+null,
+"addr:stack",
+0,
+null,
+null,
+null
+]
+],
+"via": "get_rfcal_rxiq_data's 1 sites"
+}
+],
+"unconstrained": []
+},
+"rfcal_track": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5576,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_param_track_tot",
+"offset": 132,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rfcal_txcap": {
+"constant_args": {
+"a0": [
+128
+],
+"a2": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+128
+],
+[
+2,
+0
+],
+[
+3,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "tx_cap_init",
+"offset": 244,
+"tuples": [
+[
+128,
+null,
+0,
+"addr:phy_param+0x158",
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rfcal_txiq": {
+"constant_args": {
+"a0": [
+0
+],
+"a3": [
+32,
+128
+],
+"a5": [
+0,
+1,
+2
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+128
+],
+[
+5,
+0
+]
+],
+[
+[
+0,
+0
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+128
+],
+[
+5,
+2
+]
+],
+[
+[
+0,
+0
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+32
+],
+[
+5,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_txiq_cal",
+"offset": 160,
+"tuples": [
+[
+0,
+"addr:phy_param+0x182",
+"addr:phy_param+0x180",
+32,
+null,
+1,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_cal_init",
+"offset": 82,
+"tuples": [
+[
+0,
+"addr:phy_param+0x124",
+"addr:phy_param+0x14c",
+128,
+null,
+0,
+null,
+null
+]
+],
+"via": "txiq_cal_init's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_cal_init",
+"offset": 134,
+"tuples": [
+[
+0,
+"addr:stack",
+"addr:phy_param+0x162",
+128,
+null,
+2,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rfpll_cap_init_cal": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rfpll_freq",
+"offset": 116,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rfpll_set_freq": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 286,
+"tuples": [
+[
+null,
+null,
+0,
+"addr:stack",
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rfpll_freq",
+"offset": 60,
+"tuples": [
+[
+2400,
+null,
+0,
+"addr:stack",
+null,
+null,
+null,
+null
+],
+[
+2437,
+null,
+0,
+"addr:stack",
+null,
+null,
+null,
+null
+],
+[
+2464,
+null,
+0,
+"addr:stack",
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+"addr:stack",
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_rfpll_freq's 6 sites"
+}
+],
+"unconstrained": []
+},
+"rfrx_sat_cal_init": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 11460,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"rfrx_sat_check": {
+"constant_args": {},
+"live": [
+0,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"rfrx_sat_rst": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+]
+],
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 222,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 256,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 352,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rfrx_sat_rst.part.1": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_rst",
+"offset": 6,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rfrx_sat_rst's 3 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 918,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom1_bt_get_tx_gain_new": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_bt_set_tx_gain",
+"offset": 98,
+"tuples": [
+[
+"addr:phy_param+0x179",
+null,
+null,
+"addr:phy_param+0x68",
+"addr:phy_param+0x20",
+"addr:phy_param+0x76",
+"addr:phy_param+0x1aa",
+"addr:phy_param+0x19a"
+]
+]
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"rom1_bt_set_tx_gain": {
+"constant_args": {
+"a0": [
+0
+]
+},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "esp_set_bt_correct",
+"offset": 80,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "force_ble_tx_gain",
+"offset": 30,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 8314,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": [
+[
+[
+0,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_txpwr_cal_track",
+"offset": 204,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "target_power_backoff",
+"offset": 40,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bt_tx_gain_init",
+"offset": 34,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom1_chip_i2c_readReg": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_chip_i2c_writeReg": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_disable_wifi_agc": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_enable_wifi_agc": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_get_chan_target_power": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": [
+[
+[
+0,
+1
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+]
+],
+[
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_get_most_tpw",
+"offset": 92,
+"tuples": [
+[
+1,
+null,
+"addr:stack",
+"addr:phy_param+0xf4",
+null,
+"addr:chip7_phy_init_ctrl",
+"addr:phy_param+0x105",
+null
+],
+[
+null,
+null,
+"addr:stack",
+"addr:phy_param+0xf4",
+null,
+"addr:chip7_phy_init_ctrl",
+"addr:phy_param+0x105",
+null
+]
+],
+"via": "phy_get_most_tpw's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_wifi_set_tx_gain",
+"offset": 104,
+"tuples": [
+[
+null,
+null,
+"addr:stack",
+"addr:stack",
+null,
+"addr:chip7_phy_init_ctrl",
+"addr:phy_param+0x105",
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rom1_get_i2c_hostid": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_get_rate_fcc_index": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_i2c_master_reset": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 132,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"rom1_phy_en_hw_set_freq": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_phy_i2c_init1": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 244,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 202,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"rom1_read_sar2_code": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_set_noise_floor": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_tsens_temp_read": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_tx_frame",
+"offset": 406,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "esp_set_wifi_cali_data",
+"offset": 84,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "esp_set_bt_cali_data",
+"offset": 76,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rftest_pll_track",
+"offset": 16,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 7512,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_close_rf",
+"offset": 28,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_cal_print",
+"offset": 46,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 204,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_param_track",
+"offset": 28,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_param_track_tot",
+"offset": 140,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "get_temp_init",
+"offset": 14,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "get_temp_init's 1 sites"
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"rom1_tx_paon_set": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom1_txpwr_cal_track": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom_bt_track_tx_power",
+"offset": 10,
+"tuples": [
+[
+1,
+1,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rom_bt_track_tx_power's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rom_wifi_track_tx_power",
+"offset": 10,
+"tuples": [
+[
+0,
+1,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rom_wifi_track_tx_power's 2 sites"
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"rom1_wifi_get_tx_gain": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_wifi_set_tx_gain",
+"offset": 194,
+"tuples": [
+[
+null,
+"addr:phy_param+0x16f",
+"addr:stack",
+null,
+null,
+"addr:phy_param+0xe",
+"addr:phy_param+0x20",
+"addr:phy_param+0x44"
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"rom1_wifi_tx_dig_gain": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "force_tx_gain",
+"offset": 170,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_set_rate",
+"offset": 254,
+"tuples": [
+[
+"addr:phy_param+0x1ba",
+null,
+null,
+14,
+0,
+null,
+null,
+null
+],
+[
+"addr:phy_param+0x1ba",
+null,
+null,
+14,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_set_rate_xiaomi",
+"offset": 316,
+"tuples": [
+[
+"addr:phy_param+0x1ba",
+null,
+null,
+14,
+0,
+null,
+null,
+null
+],
+[
+"addr:phy_param+0x1ba",
+null,
+null,
+14,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 200,
+"tuples": [
+[
+"addr:.LANCHOR1",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_wifi_set_tx_gain",
+"offset": 242,
+"tuples": [
+[
+"addr:phy_param+0x1ba",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": [
+"address_taken"
+]
+},
+"rom2_get_tx_gain_value1": {
+"constant_args": {
+"a7": [
+14,
+18
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": [
+[
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+7,
+14
+]
+],
+[
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+7,
+18
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_bt_get_tx_gain_new",
+"offset": 158,
+"tuples": [
+[
+null,
+"addr:stack",
+"addr:stack",
+"addr:stack",
+null,
+null,
+null,
+14
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_wifi_get_tx_gain",
+"offset": 130,
+"tuples": [
+[
+null,
+"addr:stack",
+"addr:stack",
+"addr:stack",
+null,
+null,
+null,
+18
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rom2_pll_cap_mem_update": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10606,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_correct",
+"offset": 472,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom2_read_pll_cap": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 206,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 236,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_chan_freq_sw_start",
+"offset": 186,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_correct",
+"offset": 40,
+"tuples": [
+[
+null,
+1,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "ram2_rfpll_cap_correct's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rfpll_cap_init_cal",
+"offset": 30,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rfpll_cap_init_cal's 1 sites"
+}
+],
+"unconstrained": []
+},
+"rom2_temp_to_power1": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_txpwr_cal_track",
+"offset": 146,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rom2_tsens_read_init1": {
+"constant_args": {
+"a0": [
+0
+]
+},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": [
+[
+[
+0,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 100,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 96,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom2_ulp_code_track": {
+"constant_args": {},
+"live": [
+0,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_track",
+"offset": 166,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "ram2_rfpll_cap_track's 1 sites"
+}
+],
+"unconstrained": []
+},
+"rom2_ulp_ext_code_set": {
+"constant_args": {
+"a0": [
+0
+]
+},
+"live": [
+0,
+1,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "rftest_optimize",
+"offset": 66,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": [
+[
+[
+0,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom2_ulp_code_track",
+"offset": 104,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom2_wait_hw_freq_busy_new": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_track",
+"offset": 98,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom2_write_pll_cap": {
+"constant_args": {},
+"live": [
+0,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 52,
+"tuples": [
+[
+200,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "get_rf_freq_init's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_correct",
+"offset": 154,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_correct",
+"offset": 248,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+1,
+9,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+1,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_correct",
+"offset": 278,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+0,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram2_rfpll_cap_correct",
+"offset": 408,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfpll_cap_init_cal",
+"offset": 96,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfpll_cap_init_cal",
+"offset": 180,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_agc_reg_init": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_bb_reg_init": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_bt_filter_reg": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom_phy_reg_init",
+"offset": 120,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_bt_track_tx_power": {
+"constant_args": {},
+"live": [
+0,
+1,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_param_track",
+"offset": 52,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_param_track_tot",
+"offset": 96,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_bt_tx_dig_gain": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "force_ble_tx_gain",
+"offset": 124,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": [
+[
+[
+0,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 212,
+"tuples": [
+[
+"addr:.LANCHOR1",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_bt_set_tx_gain",
+"offset": 158,
+"tuples": [
+[
+"addr:phy_param+0x1aa",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_i2c_sar2_init_code": {
+"constant_args": {
+"a0": [
+1400
+]
+},
+"live": [
+0,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": [
+[
+[
+0,
+1400
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom1_phy_i2c_init1",
+"offset": 440,
+"tuples": [
+[
+1400,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_index_to_txbbgain": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_noise_check_loop": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+6,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"rom_open_i2c_xpd": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_pbus_xpd_tx_on": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_phy_ant_init": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom_phy_reg_init",
+"offset": 112,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_phy_bbpll_cal": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "libbttestmode.a",
+"caller": "ble_xtal_freq_cal",
+"offset": 200,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "libbttestmode.a",
+"caller": "ble_xtal_freq_cal",
+"offset": 854,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": [
+[
+[
+0,
+0
+]
+],
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 40,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 336,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_close_rf",
+"offset": 56,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 22,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+4294901215,
+null,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rf_init's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "register_chipv7_phy",
+"offset": 394,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_txpwr_cal_track",
+"offset": 174,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_txpwr_cal_track",
+"offset": 264,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_phy_dig_reg_backup": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_dig_reg_backup",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rom_phy_freq_mem_backup": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_freq_mem_backup",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"rom_phy_param_addr": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": [
+[
+[
+0,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_get_romfunc_addr",
+"offset": 56,
+"tuples": [
+[
+"addr:.LANCHOR1",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_phy_reg_init": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 264,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 264,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rx_table_init",
+"offset": 76,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_phy_xpd_rf": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_phy_xpd_tsens": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"rom_set_chan_reg": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": [
+[
+[
+0,
+0
+]
+],
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 284,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan_misc",
+"offset": 84,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_set_tx_dig_gain": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_set_tx_gain_mem": {
+"constant_args": {
+"a0": [
+0,
+1
+],
+"a1": [
+14,
+16
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "force_ble_tx_gain",
+"offset": 114,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "force_tx_gain",
+"offset": 160,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+14
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+]
+],
+[
+[
+0,
+1
+],
+[
+1,
+16
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_wifi_set_tx_gain",
+"offset": 230,
+"tuples": [
+[
+0,
+14,
+"addr:phy_param+0x1e4",
+"addr:phy_param+0x1c8",
+"addr:phy_param+0x124",
+"addr:phy_param+0x14c",
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom1_bt_set_tx_gain",
+"offset": 138,
+"tuples": [
+[
+1,
+16,
+"addr:phy_param+0x19a",
+"addr:phy_param+0x17e",
+"addr:phy_param+0x182",
+"addr:phy_param+0x180",
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_set_txcap_reg": {
+"constant_args": {},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_tsens_code_read": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_txbbgain_to_index": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rom_wifi_agc_sat_gain": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rom_phy_reg_init",
+"offset": 56,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_wifi_track_tx_power": {
+"constant_args": {},
+"live": [
+0,
+1,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld"
+],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_param_track",
+"offset": 40,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_param_track_tot",
+"offset": 114,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rom_write_txrate_power_offset": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_bound": {
+"override": true,
+"rom_only": false,
+"scripts": [
+"esp32c3.rom.eco3.ld"
+],
+"table_init": []
+},
+"rom_ld": [
+"esp32c3.rom.eco3.ld",
+"esp32c3.rom.eco7.ld"
+],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"address_taken",
+"no_default_caller"
+]
+},
+"rx_11b_opt": {
+"constant_args": {
+"a0": [
+1
+]
+},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "get_rx_buffer1",
+"offset": 94,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 10870,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 274,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 274,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rx_agc_reg_opt": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rx_11b_opt",
+"offset": 146,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rx_blocking_set": {
+"constant_args": {},
+"live": [
+0,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"rx_chan_dc_sort": {
+"constant_args": {},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+],
+[
+1,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_dc",
+"offset": 200,
+"tuples": [
+[
+"addr:phy_param+0x21c",
+"addr:stack",
+null,
+null,
+14,
+null,
+null,
+null
+],
+[
+"addr:phy_param+0x21c",
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_rx_gain_cal_dc's 1 sites"
+}
+],
+"unconstrained": []
+},
+"rx_table_track": {
+"constant_args": {},
+"live": [
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfcal_track",
+"offset": 130,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rfcal_track's 1 sites"
+}
+],
+"unconstrained": []
+},
+"rxdc_est_min_new": {
+"constant_args": {
+"a1": [
+1
+]
+},
+"live": [
+0,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+2,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "pbus_rx_dco_cal_1step_new",
+"offset": 252,
+"tuples": [
+[
+null,
+1,
+"addr:stack",
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "pbus_rx_dco_cal_1step_new's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "pbus_rx_dco_cal_1step_new",
+"offset": 724,
+"tuples": [
+[
+null,
+1,
+"addr:stack",
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "pbus_rx_dco_cal_1step_new",
+"offset": 766,
+"tuples": [
+[
+null,
+1,
+"addr:stack",
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"rxiq_cover_mg_mp": {
+"constant_args": {
+"a0": [
+14
+],
+"a3": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+14
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfcal_rxiq",
+"offset": 74,
+"tuples": [
+[
+14,
+"addr:stack",
+"addr:stack",
+0,
+null,
+null,
+null,
+null
+]
+],
+"via": "rfcal_rxiq's 1 sites"
+}
+],
+"unconstrained": []
+},
+"rxiq_get_mis": {
+"constant_args": {
+"a0": [
+14
+],
+"a2": [
+0
+]
+},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+14
+],
+[
+1,
+"addr"
+],
+[
+2,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rxiq_cover_mg_mp",
+"offset": 126,
+"tuples": [
+[
+14,
+"addr:stack",
+0,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rxiq_cover_mg_mp's 1 sites"
+}
+],
+"unconstrained": []
+},
+"rxiq_set_reg": {
+"constant_args": {
+"a1": [
+0,
+1
+]
+},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+],
+[
+[
+1,
+0
+]
+],
+[
+[
+1,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rxiq_cover_mg_mp",
+"offset": 82,
+"tuples": [
+[
+null,
+1,
+"addr:stack",
+0,
+null,
+null,
+null,
+null
+],
+[
+null,
+1,
+null,
+null,
+null,
+1,
+null,
+null
+]
+],
+"via": "rxiq_cover_mg_mp's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rxiq_cover_mg_mp",
+"offset": 96,
+"tuples": [
+[
+0,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rxiq_cover_mg_mp",
+"offset": 240,
+"tuples": [
+[
+null,
+1,
+null,
+null,
+null,
+31,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rxiq_cover_mg_mp",
+"offset": 256,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"save_pbus_reg": {
+"constant_args": {
+"a0": [
+1610637312
+]
+},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1610637312
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_pbus_mem",
+"offset": 468,
+"tuples": [
+[
+1610637312,
+null,
+4,
+"addr:stack",
+null,
+null,
+null,
+1
+],
+[
+1610637312,
+null,
+null,
+"addr:stack",
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"set_adc_rand": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_get_adc_rand",
+"offset": 30,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+"addr:phy_param+0xe8",
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"set_chan_freq_hw_init": {
+"constant_args": {
+"a0": [
+2
+],
+"a1": [
+4
+]
+},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+2
+],
+[
+1,
+4
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rf_init",
+"offset": 230,
+"tuples": [
+[
+2,
+4,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"set_chan_freq_sw_start": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "freq_stable_test",
+"offset": 52,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "freq_stable_test",
+"offset": 118,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "bt_tx_tone",
+"offset": 40,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libbtbb.a",
+"caller": "bt_set_chn",
+"offset": 30,
+"tuples": [
+[
+null,
+0,
+0,
+33554432,
+1610670080,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "set_channel_rfpll_freq",
+"offset": 84,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_channel_rfpll_freq's 7 sites"
+}
+],
+"unconstrained": []
+},
+"set_chanfreq": {
+"constant_args": {
+"a2": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+2,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_change_channel",
+"offset": 10,
+"tuples": [
+[
+null,
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "phy_change_channel's 1 sites"
+}
+],
+"unconstrained": []
+},
+"set_channel_rfpll_freq": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan",
+"offset": 106,
+"tuples": [
+[
+11,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+14,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "chip_v7_set_chan's 6 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan_offset",
+"offset": 110,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan_ana",
+"offset": 28,
+"tuples": [
+[
+14,
+null,
+0,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+0,
+null,
+14,
+2,
+null,
+null
+],
+[
+null,
+null,
+0,
+null,
+null,
+2,
+null,
+null
+]
+],
+"via": "chip_v7_set_chan_ana's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "tx_cap_init",
+"offset": 116,
+"tuples": [
+[
+null,
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_init_cal",
+"offset": 170,
+"tuples": [
+[
+null,
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "tx_ict_stg0_cal",
+"offset": 42,
+"tuples": [
+[
+1,
+null,
+0,
+null,
+null,
+56,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_init",
+"offset": 46,
+"tuples": [
+[
+1,
+null,
+0,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"set_pbus_mem": {
+"constant_args": {},
+"live": [
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 62,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"set_rf_freq_offset": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5112,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_txtone_start",
+"offset": 40,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "set_channel_rfpll_freq",
+"offset": 54,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_channel_rfpll_freq's 7 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 292,
+"tuples": [
+[
+null,
+2437,
+0,
+null,
+null,
+79,
+null,
+null
+]
+],
+"via": "set_rx_gain_table's 3 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 352,
+"tuples": [
+[
+null,
+2437,
+0,
+null,
+null,
+17,
+null,
+null
+]
+],
+"via": "set_rx_gain_table's 3 sites"
+}
+],
+"unconstrained": []
+},
+"set_rfpll_freq": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_cap",
+"offset": 30,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+"addr:phy_param+0xf3",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 106,
+"tuples": [
+[
+null,
+2437,
+0,
+"addr:stack",
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 198,
+"tuples": [
+[
+null,
+2400,
+0,
+"addr:stack",
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 228,
+"tuples": [
+[
+null,
+2464,
+0,
+"addr:stack",
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rf_freq_offset",
+"offset": 10,
+"tuples": [
+[
+null,
+2437,
+0,
+"addr:stack",
+null,
+17,
+null,
+null
+],
+[
+null,
+2437,
+0,
+"addr:stack",
+null,
+79,
+null,
+null
+],
+[
+null,
+null,
+null,
+"addr:stack",
+null,
+"addr:phy_param",
+null,
+null
+],
+[
+null,
+null,
+null,
+"addr:stack",
+null,
+null,
+null,
+null
+]
+],
+"via": "set_rf_freq_offset's 4 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_set_freq",
+"offset": 22,
+"tuples": [
+[
+null,
+null,
+null,
+"addr:stack",
+null,
+"addr:phy_param+0xf3",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"set_rx_gain_cal_dc": {
+"constant_args": {
+"a0": [
+0,
+1
+],
+"a1": [
+0
+],
+"a2": [
+1,
+3
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+],
+[
+2,
+3
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+],
+[
+7,
+9
+]
+],
+[
+[
+0,
+0
+],
+[
+1,
+0
+],
+[
+2,
+3
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+]
+],
+[
+[
+0,
+1
+],
+[
+1,
+0
+],
+[
+2,
+1
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+],
+[
+7,
+9
+]
+],
+[
+[
+0,
+1
+],
+[
+1,
+0
+],
+[
+2,
+1
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+6,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_param",
+"offset": 234,
+"tuples": [
+[
+0,
+0,
+3,
+"addr:stack",
+"addr:phy_param+0x2c4",
+"addr:phy_param+0x308",
+"addr:phy_param+0x21c",
+9
+],
+[
+0,
+0,
+3,
+"addr:stack",
+"addr:phy_param+0x2c4",
+"addr:phy_param+0x308",
+"addr:phy_param+0x21c",
+null
+],
+[
+1,
+0,
+1,
+"addr:stack",
+"addr:phy_param+0x2c4",
+"addr:phy_param+0x308",
+"addr:phy_param+0x21c",
+9
+],
+[
+1,
+0,
+1,
+"addr:stack",
+"addr:phy_param+0x2c4",
+"addr:phy_param+0x308",
+"addr:phy_param+0x21c",
+null
+]
+],
+"via": "set_rx_gain_param's 2 sites"
+}
+],
+"unconstrained": []
+},
+"set_rx_gain_cal_iq": {
+"constant_args": {
+"a0": [
+0
+],
+"a1": [
+128
+],
+"a3": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+128
+],
+[
+2,
+"addr"
+],
+[
+3,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_param",
+"offset": 380,
+"tuples": [
+[
+0,
+128,
+"addr:phy_param+0x150",
+0,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"set_rx_gain_param": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+]
+],
+[
+[
+0,
+1
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+5,
+9
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 326,
+"tuples": [
+[
+1,
+"addr:phy_param+0x120",
+"addr:stack",
+null,
+"addr:stack",
+9,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 382,
+"tuples": [
+[
+0,
+"addr:phy_param+0x120",
+"addr:stack",
+null,
+"addr:stack",
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"set_rx_gain_table": {
+"constant_args": {
+"a0": [
+2437
+]
+},
+"live": [
+0,
+1,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 6008,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+2437
+],
+[
+1,
+0
+],
+[
+3,
+1610768384
+]
+],
+[
+[
+0,
+2437
+],
+[
+1,
+0
+]
+],
+[
+[
+0,
+2437
+],
+[
+3,
+4294835647
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 246,
+"tuples": [
+[
+2437,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rx_blocking_set",
+"offset": 36,
+"tuples": [
+[
+2437,
+null,
+null,
+4294835647,
+null,
+"addr:phy_param",
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "rx_table_track",
+"offset": 68,
+"tuples": [
+[
+2437,
+0,
+null,
+1610768384,
+null,
+"addr:phy_param",
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"set_rx_sense": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 7238,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libnet80211.a",
+"caller": "update_cs_thres",
+"offset": 114,
+"tuples": [
+[
+null,
+null,
+null,
+999999,
+null,
+"addr:.LANCHOR18",
+null,
+null
+]
+],
+"via": "update_cs_thres's 1 sites"
+},
+{
+"archive": "libnet80211.a",
+"caller": "reset_cs_thres",
+"offset": 38,
+"tuples": [
+[
+4294967197,
+"addr:stack",
+"addr:ieee80211_ethbroadcast",
+"addr:ieee80211_ethbroadcast",
+4294967197,
+"addr:.LANCHOR18",
+0,
+0
+],
+[
+4294967197,
+"addr:stack",
+"addr:ieee80211_ethbroadcast",
+"addr:ieee80211_ethbroadcast",
+4294967197,
+"addr:.LANCHOR18",
+1,
+0
+],
+[
+4294967197,
+"addr:stack",
+"addr:ieee80211_ethbroadcast",
+"addr:ieee80211_ethbroadcast",
+4294967197,
+"addr:.LANCHOR18",
+1,
+1
+],
+[
+4294967197,
+"addr:stack",
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+0,
+0
+],
+[
+4294967197,
+"addr:stack",
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+1,
+0
+],
+[
+4294967197,
+"addr:stack",
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+1,
+1
+],
+[
+4294967197,
+null,
+null,
+1,
+4294967197,
+"addr:.LANCHOR18",
+null,
+null
+],
+[
+4294967197,
+null,
+null,
+null,
+4294967197,
+"addr:.LANCHOR18",
+null,
+null
+]
+],
+"via": "reset_cs_thres's 4 sites"
+}
+],
+"unconstrained": []
+},
+"start_tx_tone": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "get_rx_tone_pwr",
+"offset": 32,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "force_txtone",
+"offset": 54,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 2116,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"start_tx_tone_step": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_txtone_pwr",
+"offset": 56,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "test_txtone_pwr",
+"offset": 190,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "phy_corr_pwr_sum",
+"offset": 38,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "phy_corr_pwr_sum",
+"offset": 120,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "freq_stable_test",
+"offset": 38,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "freq_stable_test",
+"offset": 88,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "bt_tx_tone",
+"offset": 102,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "bt_tx_tone",
+"offset": 178,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "wifiscwout",
+"offset": 136,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "wifiscwout",
+"offset": 192,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_gain_comp",
+"offset": 214,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_2440m_opt",
+"offset": 230,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_2440m_opt",
+"offset": 294,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rf_freq_debug",
+"offset": 138,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 2220,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_delay_cal_phase",
+"offset": 30,
+"tuples": [
+[
+1,
+64,
+12,
+0,
+0,
+0,
+null,
+null
+],
+[
+1,
+64,
+24,
+0,
+0,
+0,
+null,
+null
+],
+[
+1,
+64,
+48,
+0,
+0,
+0,
+null,
+null
+],
+[
+1,
+80,
+12,
+0,
+0,
+0,
+null,
+null
+],
+[
+1,
+80,
+24,
+0,
+0,
+0,
+null,
+null
+],
+[
+1,
+80,
+48,
+0,
+0,
+0,
+null,
+null
+]
+],
+"via": "phy_delay_cal_phase's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_ftm_delay_cal",
+"offset": 242,
+"tuples": [
+[
+1,
+80,
+12,
+0,
+0,
+0,
+null,
+null
+],
+[
+1,
+80,
+24,
+0,
+0,
+0,
+null,
+null
+],
+[
+1,
+80,
+48,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_cal_init",
+"offset": 138,
+"tuples": [
+[
+1,
+128,
+null,
+0,
+0,
+0,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "phy_txtone_start",
+"offset": 202,
+"tuples": [
+[
+1,
+0,
+null,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_txtone_stop",
+"offset": 30,
+"tuples": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "meas_tone_pwr_db",
+"offset": 30,
+"tuples": [
+[
+1,
+null,
+null,
+0,
+0,
+0,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "start_tx_tone",
+"offset": 70,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+4095,
+5
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+5,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_rxiq",
+"offset": 54,
+"tuples": [
+[
+1,
+128,
+null,
+0,
+0,
+0,
+null,
+null
+]
+],
+"via": "rfcal_rxiq's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_iq",
+"offset": 410,
+"tuples": [
+[
+1,
+128,
+null,
+0,
+0,
+0,
+null,
+null
+]
+],
+"via": "set_rx_gain_cal_iq's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 472,
+"tuples": [
+[
+1,
+64,
+null,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 716,
+"tuples": [
+[
+1,
+64,
+null,
+0,
+0,
+0,
+null,
+"addr:stack"
+],
+[
+1,
+64,
+null,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfrx_sat_check",
+"offset": 800,
+"tuples": [
+[
+0,
+64,
+null,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rx_gain_check",
+"offset": 224,
+"tuples": [
+[
+1,
+128,
+64,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "get_power_atten",
+"offset": 84,
+"tuples": [
+[
+1,
+null,
+null,
+0,
+0,
+0,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "pwdet_ref_code",
+"offset": 34,
+"tuples": [
+[
+1,
+128,
+null,
+0,
+0,
+0,
+null,
+null
+]
+],
+"via": "pwdet_ref_code's 2 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_txcap",
+"offset": 48,
+"tuples": [
+[
+1,
+128,
+null,
+0,
+0,
+0,
+null,
+null
+]
+],
+"via": "rfcal_txcap's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_pwrctrl",
+"offset": 234,
+"tuples": [
+[
+1,
+null,
+null,
+0,
+0,
+0,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"stop_tx_tone": {
+"constant_args": {
+"a0": [
+1
+]
+},
+"live": [
+0
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_txtone_pwr",
+"offset": 216,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "get_rx_tone_pwr",
+"offset": 126,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "force_txtone",
+"offset": 78,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rx_gain_comp",
+"offset": 246,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 2288,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_ftm_delay_cal",
+"offset": 628,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "txcal_work_mode",
+"offset": 12,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+3,
+null,
+null
+],
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "txcal_work_mode's 5 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "meas_tone_pwr_db",
+"offset": 62,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_rxiq",
+"offset": 84,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_iq",
+"offset": 534,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_rx_gain_check",
+"offset": 322,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_txcap",
+"offset": 342,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+3,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_pwrctrl",
+"offset": 110,
+"tuples": [
+[
+1,
+"addr:stack",
+1,
+40,
+"addr:phy_param+0x172",
+null,
+null,
+0
+],
+[
+1,
+"addr:stack",
+1,
+null,
+null,
+null,
+null,
+0
+],
+[
+1,
+null,
+null,
+4294967272,
+null,
+null,
+null,
+null
+]
+],
+"via": "rfcal_pwrctrl's 2 sites"
+}
+],
+"unconstrained": []
+},
+"target_power_backoff": {
+"constant_args": {},
+"live": [
+0,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "ate_txframe_dut",
+"offset": 950,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "esp_txrx_test",
+"offset": 30,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "wifitxout_func",
+"offset": 190,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "wifitxout_func",
+"offset": 326,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "esp_tx_func_org",
+"offset": 206,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "esp_tx_func_org",
+"offset": 320,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "burnin_test_func",
+"offset": 120,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "crystal_test",
+"offset": 256,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "crystal_test",
+"offset": 372,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 3206,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_txtone_start",
+"offset": 66,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+127,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "phy_txtone_stop",
+"offset": 10,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"tsens_dac_cal1": {
+"constant_args": {},
+"live": [
+0,
+1,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "tsens_temp_read1",
+"offset": 106,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"tsens_dac_to_index": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "tsens_temp_read1",
+"offset": 36,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"tsens_temp_read1": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_get_tsens_value",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"tx_cap_init": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5636,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 136,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"tx_ict_stg0_cal": {
+"constant_args": {},
+"live": [
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"tx_pwctrl_background": {
+"constant_args": {},
+"live": [
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_tx_frame",
+"offset": 370,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "rftest_set_chan",
+"offset": 84,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"tx_pwctrl_init": {
+"constant_args": {
+"a0": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5758,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 168,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"tx_pwctrl_init_cal": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+]
+],
+[
+[
+0,
+1
+],
+[
+1,
+"addr"
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_init",
+"offset": 124,
+"tuples": [
+[
+0,
+"addr:phy_param+0x16f",
+"addr:phy_param+0x175",
+"addr:phy_param+0x172",
+null,
+80,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bt_tx_pwctrl_init",
+"offset": 380,
+"tuples": [
+[
+1,
+"addr:phy_param+0x179",
+"addr:phy_param+0x17c",
+"addr:phy_param+0x176",
+16,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"tx_state_set": {
+"constant_args": {
+"a0": [
+1
+]
+},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "esp_tx_state_out",
+"offset": 6,
+"tuples": [
+[
+1,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"txcal_debuge_mode": {
+"constant_args": {},
+"live": [
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_txtone_pwr",
+"offset": 28,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "wifiscwout",
+"offset": 84,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "tx_chan_atten",
+"offset": 28,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "txpwr_backoff_test",
+"offset": 68,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfcal_txiq",
+"offset": 98,
+"tuples": [
+[
+0,
+"addr:phy_param+0x124",
+"addr:phy_param+0x14c",
+4294963199,
+null,
+1610637312,
+null,
+null
+],
+[
+0,
+"addr:phy_param+0x182",
+"addr:phy_param+0x180",
+4294963199,
+null,
+1610637312,
+null,
+null
+],
+[
+0,
+"addr:stack",
+"addr:phy_param+0x162",
+4294963199,
+null,
+1610637312,
+null,
+null
+]
+],
+"via": "rfcal_txiq's 3 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "pwdet_code_cal",
+"offset": 30,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "pwdet_code_cal's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "tx_cap_init",
+"offset": 80,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+1,
+null,
+null
+]
+],
+"via": "tx_cap_init's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_init",
+"offset": 30,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "tx_pwctrl_init's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "bt_tx_pwctrl_init",
+"offset": 220,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txcal_gain_check": {
+"constant_args": {},
+"live": [
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 34,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txcal_work_mode": {
+"constant_args": {},
+"live": [],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "test_txtone_pwr",
+"offset": 168,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "wifiscwout",
+"offset": 206,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "tx_chan_atten",
+"offset": 130,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+},
+{
+"archive": "librftest.a",
+"caller": "txpwr_backoff_test",
+"offset": 176,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfcal_txiq",
+"offset": 254,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "pwdet_code_cal",
+"offset": 50,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "tx_cap_init",
+"offset": 262,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+3,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "tx_pwctrl_init",
+"offset": 132,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "bt_tx_pwctrl_init",
+"offset": 472,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txdc_cal_init": {
+"constant_args": {
+"a1": [
+15
+],
+"a2": [
+32
+],
+"a3": [
+0
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5458,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+"addr"
+],
+[
+1,
+15
+],
+[
+2,
+32
+],
+[
+3,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 106,
+"tuples": [
+[
+"addr:.LANCHOR1",
+15,
+32,
+0,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_track",
+"offset": 106,
+"tuples": [
+[
+"addr:phy_param+0x124",
+15,
+32,
+0,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txdc_cal_v70": {
+"constant_args": {},
+"live": [
+0,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "txdc_stable_sub",
+"offset": 108,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bt_txdc_cal",
+"offset": 174,
+"tuples": [
+[
+"addr:phy_param+0x182",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "txdc_cal_init",
+"offset": 200,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rfcal_txiq",
+"offset": 198,
+"tuples": [
+[
+"addr:phy_param+0x124",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+"addr:phy_param+0x182",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rfcal_txiq's 3 sites"
+}
+],
+"unconstrained": []
+},
+"txiq_cal_init": {
+"constant_args": {},
+"live": [
+0,
+6,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5818,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 180,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txiq_cover": {
+"constant_args": {},
+"live": [
+0,
+1,
+2
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+2,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "rfcal_txiq",
+"offset": 246,
+"tuples": [
+[
+null,
+null,
+"addr:stack",
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txiq_get_mis_pwr": {
+"constant_args": {
+"a0": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+]
+],
+[
+[
+0,
+1
+],
+[
+1,
+0
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+]
+],
+[
+[
+0,
+1
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "txiq_cover",
+"offset": 114,
+"tuples": [
+[
+1,
+0,
+null,
+"addr:stack",
+"addr:stack",
+null,
+null,
+null
+],
+[
+1,
+null,
+null,
+"addr:stack",
+"addr:stack",
+null,
+null,
+null
+]
+],
+"via": "txiq_cover's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_cover",
+"offset": 174,
+"tuples": [
+[
+0,
+null,
+null,
+"addr:stack",
+"addr:stack",
+null,
+null,
+null
+]
+],
+"via": "txiq_cover's 1 sites"
+}
+],
+"unconstrained": []
+},
+"txiq_set_reg": {
+"constant_args": {
+"a1": [
+0,
+1
+]
+},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+]
+],
+[
+[
+0,
+0
+],
+[
+1,
+1
+]
+],
+[
+[
+1,
+0
+]
+],
+[
+[
+1,
+1
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_iq",
+"offset": 246,
+"tuples": [
+[
+null,
+1,
+null,
+4294963199,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_cal_iq",
+"offset": 258,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_cover",
+"offset": 78,
+"tuples": [
+[
+0,
+1,
+"addr:stack",
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+1,
+null,
+null,
+null,
+7,
+null,
+null
+]
+],
+"via": "txiq_cover's 1 sites"
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_cover",
+"offset": 92,
+"tuples": [
+[
+0,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_cover",
+"offset": 340,
+"tuples": [
+[
+null,
+1,
+null,
+null,
+null,
+1,
+null,
+null
+],
+[
+null,
+1,
+null,
+null,
+null,
+7,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_cover",
+"offset": 352,
+"tuples": [
+[
+null,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txpwr_offset": {
+"constant_args": {
+"a0": [
+0
+]
+},
+"live": [
+0,
+7
+],
+"non_default_sites": [
+{
+"archive": "librftest.a",
+"caller": "run_rftest_case",
+"offset": 5696,
+"why": "CONFIG_ESP_PHY_ENABLE_CERT_TEST (default n)"
+}
+],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "bb_init",
+"offset": 154,
+"tuples": [
+[
+0,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"txtone_linear_pwr": {
+"constant_args": {},
+"live": [
+1,
+2,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "txiq_get_mis_pwr",
+"offset": 96,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "txiq_get_mis_pwr",
+"offset": 152,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"wait_freq_set_busy": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_wait_freq_hw_hop_done",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+},
+{
+"archive": "libphy.a",
+"caller": "set_chan_freq_sw_start",
+"offset": 98,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_chan_freq_sw_start",
+"offset": 148,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "ram1_phy_wakeup_init",
+"offset": 292,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "rom2_wait_hw_freq_busy_new",
+"offset": 8,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "rom2_wait_hw_freq_busy_new's 1 sites"
+}
+],
+"unconstrained": []
+},
+"wait_rfpll_cal_end": {
+"constant_args": {},
+"live": [
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rfpll_freq",
+"offset": 86,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"wifi_rifs_mode_en": {
+"constant_args": {},
+"live": [
+0
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "phy_rx_rifs_en",
+"offset": 4,
+"tuples": [
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "unconstrained caller"
+}
+],
+"unconstrained": []
+},
+"wr_rf_freq_mem": {
+"constant_args": {},
+"live": [
+0,
+1
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+"addr"
+]
+],
+[
+[
+1,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "write_freq_mem_all",
+"offset": 102,
+"tuples": [
+[
+0,
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "get_rf_freq_init",
+"offset": 384,
+"tuples": [
+[
+null,
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null
+]
+]
+}
+],
+"unconstrained": []
+},
+"wr_rx_gain_mem": {
+"constant_args": {
+"a0": [
+0,
+1
+],
+"a1": [
+0,
+1
+]
+},
+"live": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": [
+[
+[
+0,
+0
+],
+[
+1,
+0
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+7,
+"addr"
+]
+],
+[
+[
+0,
+0
+],
+[
+1,
+1
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+7,
+0
+]
+],
+[
+[
+0,
+1
+],
+[
+1,
+0
+],
+[
+2,
+"addr"
+],
+[
+3,
+"addr"
+],
+[
+4,
+"addr"
+],
+[
+5,
+"addr"
+],
+[
+7,
+"addr"
+]
+]
+],
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "chip_v7_set_chan_misc",
+"offset": 74,
+"tuples": [
+[
+0,
+1,
+"addr:stack",
+"addr:phy_param+0x2e8",
+"addr:phy_param+0x308",
+"addr:phy_param+0x21c",
+null,
+0
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 434,
+"tuples": [
+[
+1,
+0,
+"addr:stack",
+"addr:phy_param+0x2c4",
+"addr:phy_param+0x308",
+"addr:phy_param+0x21c",
+null,
+"addr:stack"
+]
+]
+},
+{
+"archive": "libphy.a",
+"caller": "set_rx_gain_table",
+"offset": 478,
+"tuples": [
+[
+0,
+0,
+"addr:stack",
+"addr:phy_param+0x2e8",
+"addr:phy_param+0x308",
+"addr:phy_param+0x21c",
+null,
+"addr:stack"
+]
+]
+}
+],
+"unconstrained": []
+},
+"write_freq_mem_all": {
+"constant_args": {},
+"live": [
+0,
+1,
+2,
+3,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [],
+"unconstrained": [
+"no_default_caller"
+]
+},
+"write_rfpll_sdm": {
+"constant_args": {},
+"live": [
+0,
+4,
+6,
+7
+],
+"non_default_sites": [],
+"rom_ld": [],
+"screen": null,
+"sites": [
+{
+"archive": "libphy.a",
+"caller": "set_rfpll_freq",
+"offset": 70,
+"tuples": [
+[
+"addr:stack",
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+[
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+],
+"via": "set_rfpll_freq's 6 sites"
+}
+],
+"unconstrained": []
+}
+}
+}
