@@ -85,10 +85,10 @@ link or an oracle pass as reach; 6,998 of them were demoted to `candidate` when 
 mechanical. `candidate_class` says why a body is still a candidate (for example linked but not
 shown reached, ROM-bound, not linked). The strength columns are the oracle grade and did not change.
 
-What the table does not show (counts at main `100692af`, 2026-12-21; the table itself is current):
+What the table does not show (counts at main `37e196ae`, 2026-12-22; the table itself is current):
 - **`whole` says the C was reached, not that its grade stands.** 66 `whole` bodies are
   `unreproduced` and 3 `revoked`.
-- **Published reach evidence.** 1,663 of the 2,863 reach receipts cite at least one file published
+- **Published reach evidence.** 1,673 of the 2,873 reach receipts cite at least one file published
   under `evidence/` (1,082 of them under `evidence/c3-reach-NN/`); the other 1,200 cite only run
   records in the unpublished evidence archive.
 - **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
@@ -270,8 +270,8 @@ the ledger is authoritative.
    Arm M33 model alone (`oracle/armv8m/`).
 2. **Coverage.** Case sets come from searches that try to drive every retail conditional branch
    both ways (`branch_coverage`). They do not always succeed: the C3 table above has the totals per
-   archive, and at main `100692af` (2026-12-21) 78% of the measured C3 sites were recorded both ways
-   (31,454 of 40,268). A one-way site needs a reviewed infeasibility proof
+   archive, and at main `37e196ae` (2026-12-22) 78% of the measured C3 sites were recorded both ways
+   (31,473 of 40,268). A one-way site needs a reviewed infeasibility proof
    (`tools/infeasible_sites.json`), otherwise the grade is `partial`. On the EFR32 the sites are
    declared by hand in the fixture definitions.
 3. **Mutation gate (S3 and EFR32 only).** Every graded S3 and EFR32 retail body is mutated

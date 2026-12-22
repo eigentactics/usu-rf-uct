@@ -10,7 +10,7 @@ constructor/destructor alias pairs of `libopenthread_br` have two entries each, 
 entries are 8,315 distinct bodies.
 
 - `esp32c3.json`: 8,321 function entries (`entries`; the top-level README's C3 coverage table has
-  the current `whole`/`candidate` split, 2,863 and 5,456 at main `100692af`) and 750 retail data
+  the current `whole`/`candidate` split, 2,873 and 5,446 at main `37e196ae`) and 750 retail data
   objects (`data_entries`) for the 17 pinned ESP32-C3 archives of ESP-IDF v6.1.1
   (`sdk/c3-radio-archives.sha256`; `libble_mesh` is pinned in two build variants). The archives
   hold 8,353 function bodies; 38 of them, compiler-split fragments (`.part.0`, `.constprop.0`,
