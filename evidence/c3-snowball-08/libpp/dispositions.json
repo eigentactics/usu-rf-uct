@@ -1077,8 +1077,9 @@
   "tsf_hal_set_counter_value": {
    "member": "hal_tsf.o (libpp.a)",
    "now": "no-c3-caller",
-   "proposed_by": "pp-desk-1 2026-12-21 (desk proposal; awaiting the coordinator's ruling)",
-   "reason_and_attempts": "Transitively dead. Its only reference in the 11 pinned archives is the tail call in tsf_hal_set_time (hal_tsf.o .wifislpiram.17 +0x0, R_RISCV_CALL; hal-tsf-desk/refscan-61.json, anchor- and addend-aware, control ppTxPkt found). tsf_hal_set_time itself has 0 references and is already no-c3-caller in this file (coordinator 2026-12-19). Neither name has an esp32c3 ROM linker entry or a rev0/rev3/rev101 ROM symbol, and ESP-IDF mentions them only in the esp32c2 and esp32c6 ROM linker scripts (hal-tsf-desk/romidf-61.json; controls ppRecycleRxPkt and esp_wifi_statis_dump found). No pp_wdev_funcs slot (a slot would show as a wdev_funcs_init data reference in refscan). Not linked in reach-20261219T0840 (classification.json: unlinked_referenced_in_archives). Snowball 07 reached the same verdict (evidence/c3-snowball-07/dispositions.json)."
+   "proposed_by": "pp-desk-1 2026-12-21 (desk)",
+   "reason_and_attempts": "Transitively dead. Its only reference in the 11 pinned archives is the tail call in tsf_hal_set_time (hal_tsf.o .wifislpiram.17 +0x0, R_RISCV_CALL; hal-tsf-desk/refscan-61.json, anchor- and addend-aware, control ppTxPkt found). tsf_hal_set_time itself has 0 references and is already no-c3-caller in this file (coordinator 2026-12-19). Neither name has an esp32c3 ROM linker entry or a rev0/rev3/rev101 ROM symbol, and ESP-IDF mentions them only in the esp32c2 and esp32c6 ROM linker scripts (hal-tsf-desk/romidf-61.json; controls ppRecycleRxPkt and esp_wifi_statis_dump found). No pp_wdev_funcs slot (a slot would show as a wdev_funcs_init data reference in refscan). Not linked in reach-20261219T0840 (classification.json: unlinked_referenced_in_archives). Snowball 07 reached the same verdict (evidence/c3-snowball-07/dispositions.json).",
+   "ruling": "coordinator 2026-12-21: no-c3-caller approved (transitive: its only referrer, tsf_hal_set_time, is dead)"
   },
   "hal_set_sta_tbtt_interval": {
    "member": "hal_tsf.o (libpp.a)",
@@ -1104,6 +1105,6 @@
   "rig-gap": "terminal: reachable on the C3, but needs conditions this rig cannot produce (owner ruling via the coordinator 2026-12-18, evidence/c3-snowball-07/smartconfig/dispositions-supersede-06.json); reason and attempts per body"
  },
  "desk_notes": {
-  "pp-desk-1 2026-12-21 (hal_tsf.o)": "All 61 hal_tsf.o ledger entries with coverage != whole were checked. 58 already carry no-c3-caller (coordinator 2026-12-19), and the re-scan reconfirms them: refscan.py gives 0 outside references for each, and romidf_check.py finds no C3 ROM entry and no ESP-IDF mention (hal-tsf-desk/refscan-61.json, romidf-61.json). Three new entries are proposed: tsf_hal_set_counter_value (no-c3-caller, transitive); hal_set_sta_tbtt_interval and hal_set_sta_tbtt_ahead_time (disabled-by-esp-idf, coex-gated; coordinator 2026-12-21 ruling: gates whose only nonzero source is compiled-out code)."
+  "pp-desk-1 2026-12-21 (hal_tsf.o)": "All 61 hal_tsf.o ledger entries with coverage != whole were checked. 58 already carry no-c3-caller (coordinator 2026-12-19), and the re-scan reconfirms them: refscan.py gives 0 outside references for each, and romidf_check.py finds no C3 ROM entry and no ESP-IDF mention (hal-tsf-desk/refscan-61.json, romidf-61.json). Three new entries, all approved by the coordinator on 2026-12-21: tsf_hal_set_counter_value (no-c3-caller, transitive); hal_set_sta_tbtt_interval and hal_set_sta_tbtt_ahead_time (disabled-by-esp-idf, coex-gated; coordinator 2026-12-21 ruling: gates whose only nonzero source is compiled-out code)."
  }
 }

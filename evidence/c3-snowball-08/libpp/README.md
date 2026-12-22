@@ -552,7 +552,7 @@ All 61 hal_tsf.o entries with a coverage other than whole were checked. The deta
 
 **Results:**
 - **58 no-c3-caller bodies:** reconfirmed (refscan and romidf re-run).
-- **`tsf_hal_set_counter_value`:** proposed no-c3-caller (transitive). Its only referrer is the
+- **`tsf_hal_set_counter_value`:** no-c3-caller (transitive; coordinator 2026-12-21). Its only referrer is the
   dead `tsf_hal_set_time`.
 - **`hal_set_sta_tbtt_interval` and `hal_set_sta_tbtt_ahead_time`:** disabled-by-esp-idf under the
   coordinator's 2026-12-21 ruling, "gates whose only nonzero source is compiled-out code". Each

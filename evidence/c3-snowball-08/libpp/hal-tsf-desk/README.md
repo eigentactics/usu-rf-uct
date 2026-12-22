@@ -13,7 +13,7 @@ coverage other than whole. This was a desk pass with no hardware. The entries ar
 | Class | Bodies | Notes |
 |---|---|---|
 | no-c3-caller, already recorded (coordinator 2026-12-19) | 58 | Reconfirmed: no outside references, no C3 ROM entry, no ESP-IDF mention |
-| no-c3-caller, new (transitive) | 1 | `tsf_hal_set_counter_value`; its only referrer, `tsf_hal_set_time`, is dead |
+| no-c3-caller, new (transitive; coordinator 2026-12-21) | 1 | `tsf_hal_set_counter_value`; its only referrer, `tsf_hal_set_time`, is dead |
 | disabled-by-esp-idf (coordinator ruling 2026-12-21) | 2 | `hal_set_sta_tbtt_interval`, `hal_set_sta_tbtt_ahead_time`; gated on coexistence |
 | Board proposal | 0 | |
 | Held (private) | 0 | Nothing here touches the private leads or the BA/ADDBA/RSN paths |
