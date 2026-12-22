@@ -8,12 +8,19 @@ import sys
 import unittest
 from pathlib import Path
 
+import syspath_guard  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "oracle/rv32"))
-sys.path.insert(0, str(ROOT / "evidence/c3-snowball-08/libbtdm_app/screen-2"))
-import targets  # noqa: E402
-import label_realize  # noqa: E402
-import btscreen2_build as BB  # noqa: E402
+SCREEN2 = ROOT / "evidence/c3-snowball-08/libbtdm_app/screen-2"
+SLOTS = ROOT / "evidence/c3-snowball-08/libbtdm_app/slots"
+with syspath_guard.rv32_capacity(str(SCREEN2), str(SLOTS)):
+    import targets  # noqa: E402
+    import label_realize  # noqa: E402
+    import btscreen2_build as BB  # noqa: E402
+
+# rv32-capacity stays on sys.path only while this module's own tests run (syspath_guard.py).
+setUpModule = syspath_guard.enter
+tearDownModule = syspath_guard.leave
 
 ARENA = 0x400000
 
