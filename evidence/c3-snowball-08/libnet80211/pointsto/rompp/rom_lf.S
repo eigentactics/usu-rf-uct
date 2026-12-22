@@ -86,3 +86,16 @@ rom_lf_dw_l:
         .size rom_lf_dw, .-rom_lf_dw
         .section .rodata,"a",@progbits
         .word rom_lf_dw_l
+# review 90: negative, the data word lies in a non-ALLOC section (cf. the real ROM ELF .rodata.interface, .data_*_rom)
+        .section .text,"ax",@progbits
+        .globl rom_lf_dwn
+        .type rom_lf_dwn,@function
+rom_lf_dwn:
+        lui s1,0x3fce0
+        .globl rom_lf_dwn_l
+rom_lf_dwn_l:
+        sw a1,-1688(s1)
+        ret
+        .size rom_lf_dwn, .-rom_lf_dwn
+        .section .iface_tbl,"",@progbits
+        .word rom_lf_dwn_l
