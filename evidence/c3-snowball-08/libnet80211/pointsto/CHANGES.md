@@ -8,6 +8,34 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/n80-pt-eb (eb lane): additions, all opt-in except two soundness fixes
+
+New options (nothing changes when they are absent):
+- `--alloc TYPE=SLOT:*@FN`: an allocation site of any size, only at OS-adapter calls inside function
+  FN (eb: `ebd=344:*@esf_buf_alloc_dynamic`, `ebd=360:*@esf_buf_alloc_dynamic`). It returns the new
+  object or NULL (`('C', 0)`), not X.
+- `--layout TYPE=SUB@OFF,...`: sub-objects of an allocation (eb: `ebd=eb@0,lld@48,txd@60,buf@96`).
+  Arithmetic by an unknown amount gives `('T', 'TYPE.SUB', None)`, "somewhere inside SUB"
+  (assumption A-SUB). Escapes cover every sub-object of the allocation.
+- `--static-obj TYPE=MEMBER_SUFFIX:SYM:STRIDE`: a static array of objects; offsets are taken modulo the
+  stride (eb: `eb5=esf_buf.o:.LANCHOR5:48`, `txd5=esf_buf.o:.LANCHOR6:36` and the named symbols).
+- `--rom-elf ELF --rom-bound NAMES`: analyse the mask-ROM bodies of the names the retail link binds to
+  ROM, closed under direct calls, instead of their archive copies (`load_rom`; relocations are
+  synthesised from jal targets and lui+use pairs named by the ROM linker scripts).
+- `--esc-keep-offsets` (assumption A-EXT in eb/README.md): an escaped atom of a --layout or
+  --static-obj type keeps its offset instead of becoming "any offset".
+- `--writes-out FILE`: every recorded write and ESC as JSON (`eb/ebq.py` queries it).
+
+Changes in shared code paths (they affect every lane; review them):
+- Soundness: ESC is closed under field contents (outside code holding an escaped object can load its
+  fields), and a known-offset load from an escaped object's field also returns X | ESC.
+- A-NULL: a constant address below 0x1000 is in PMP entry 0's no-access region, so a store there writes
+  nothing (no escape) and a load reads nothing. NULL plus a small constant stays NULL; any other constant
+  after arithmetic is X (before, `addi` left a stale constant).
+- Widening: more than WIDEN distinct constants in one set collapse to X (NULL kept). This bounds the
+  work in large functions such as mesh_nwk_task_main.
+- Controls: `eb/controls-eb.sh` (positives, negatives, escape); `controls/run.sh` still passes.
+
 ## 18e17d2d (stage 0c): the base for the node and eb lanes
 
 - Command line: `ptsto.py [--osi-arity FILE] [--alloc TYPE=SLOT:SIZE]... [--field TYPE:OFF:SIZE]...
