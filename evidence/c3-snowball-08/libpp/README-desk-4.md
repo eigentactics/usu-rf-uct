@@ -259,3 +259,43 @@ open.
 - **Open:** `wDev_ftm_set_t1t4`. The desk found no setter of TX descriptor bit 29. The proposal is
   disabled-by-esp-idf once a descriptor-word writer census confirms that only attach-installed FTM
   sends set it.
+
+## Desk 4b, second commit: the FTM initiator API does not link (2026-12-21)
+
+**The ruling.** A default-config app that calls `esp_wifi_ftm_initiate_session` fails to link.
+`ftm_get_phy_comp` needs the `est_PHY_*_FTM_COMP_*` globals, which come from
+`ftm_load_calibration.c`, and ESP-IDF builds that file only under `CONFIG_ESP_WIFI_FTM_ENABLE`
+(board round apiz1). The coordinator ruled on this the same day (COORDINATOR-NOTES).
+
+**Moved to disabled-by-esp-idf (7).** These are the non-whole bodies whose only route ran under the
+initiator API:
+- `cnx_is_any_node_connected`, `ftm_initiator_offchan_negotiate_sess` and `ftm_request_timeout`. They
+  leave `withdrawn` in libnet80211 `dispositions.json`.
+- `ic_rx_disable_bssid_check`, `hal_rx_disable_bssid_check`, `ic_rx_enable_bssid_check` and
+  `hal_rx_enable_bssid_check`. They are added to libpp `dispositions.json`.
+
+**Whole entries are unchanged.**
+
+**Kept in domain, raised with the coordinator (5).** These are `lmac_record_txtime`,
+`wDev_record_ftm_data`, `wDev_record_ftm_data_local`, `hal_mac_ftm_get_t3` and
+`wDev_ftm_record_t2t3`.
+- **Why they are not on the API path.** Their route does not go through the FTM API.
+  - `wDev_ProcessRxSucData` and `lmacTxDone` call them on the live RX/TX path whenever
+    `feature_caps` bit 2 or bit 3 is set.
+  - Both callers link in every build, and `feature_caps` is a public field under the 12-18 ruling.
+- **Why the ruling may still cover them.** The ruling limits itself to FTM-only paths. These bodies
+  are FTM bodies, but their path is not FTM-only.
+- So I did not move them. If the coordinator still wants them disabled, they move with one edit each.
+
+**Counts now.**
+- FTM audit: 33 in domain (28 whole plus these 5), 43 disabled-by-esp-idf, 3 no-c3-caller, 1 open.
+- libpp desk 4:
+
+| Outcome | Bodies |
+|---|---:|
+| no-c3-caller | 15 |
+| disabled-by-esp-idf | 13 |
+| group_c | 1 |
+| board proposal | 42 |
+| held | 2 |
+| open | 3 |

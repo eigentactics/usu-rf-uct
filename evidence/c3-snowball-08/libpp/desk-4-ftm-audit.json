@@ -6,8 +6,8 @@
  "method": "desk-4/ftm_graph.py (refscan.py referrers attributed to functions) -> desk-4/ftm-graph.json; desk-4/ftm_reach.py (forward reach from non-FTM referrers and the public esp_wifi_ftm_* APIs, not through the stubbed bodies or ieee80211_register_ftm_timer, not across responder-session or descriptor-bit-29 gates)",
  "summary": {
   "entries": 80,
-  "in-domain": 40,
-  "disabled-by-esp-idf": 36,
+  "in-domain": 33,
+  "disabled-by-esp-idf": 43,
   "no-c3-caller": 3,
   "open": 1
  },
@@ -32,16 +32,17 @@
    "ieee80211_tx_ftm_msmt_process",
    "public_send_action_ftm_resp"
   ],
-  "stay_withdrawn_board_candidates": [
-   "cnx_is_any_node_connected",
-   "ftm_initiator_offchan_negotiate_sess",
-   "ftm_request_timeout"
-  ],
+  "stay_withdrawn_board_candidates": [],
   "added_disabled": [
    "ftm_record_t1t4_cb",
    "ftm_set_t1t4_cb",
    "ieee80211_ftm_measurement_txcb",
    "public_recv_action_ftm_req"
+  ],
+  "moved_after_link_ruling": [
+   "cnx_is_any_node_connected",
+   "ftm_initiator_offchan_negotiate_sess",
+   "ftm_request_timeout"
   ]
  },
  "whole_but_attach_only": [
@@ -88,14 +89,7 @@
   "wifi_ftm_start_initiator_process"
  ],
  "candidates_in_domain": [
-  "cnx_is_any_node_connected",
-  "ftm_initiator_offchan_negotiate_sess",
-  "ftm_request_timeout",
   "hal_mac_ftm_get_t3",
-  "hal_rx_disable_bssid_check",
-  "hal_rx_enable_bssid_check",
-  "ic_rx_disable_bssid_check",
-  "ic_rx_enable_bssid_check",
   "lmac_record_txtime",
   "wDev_ftm_record_t2t3",
   "wDev_record_ftm_data",
@@ -107,8 +101,8 @@
    "member": "wl_cnx.o",
    "coverage": "candidate",
    "previous": "withdrawn",
-   "class": "in-domain",
-   "basis": "reachable without the attach: cnx_is_any_node_connected <- ftm_get_phy_comp <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: cnx_is_any_node_connected <- ftm_get_phy_comp <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
   },
   "cnx_is_any_node_connecting": {
    "archive": "libnet80211.a",
@@ -275,8 +269,8 @@
    "member": "ieee80211_ftm.o",
    "coverage": "candidate",
    "previous": "withdrawn",
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_initiator_offchan_negotiate_sess <- roc_op_start"
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ftm_initiator_offchan_negotiate_sess <- roc_op_start"
   },
   "ftm_initiator_on_disconnect": {
    "archive": "libnet80211.a",
@@ -387,8 +381,8 @@
    "member": "ieee80211_ftm.o",
    "coverage": "candidate",
    "previous": "withdrawn",
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_request_timeout <- ftm_initiator_negotiate_session <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ftm_request_timeout <- ftm_initiator_negotiate_session <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
   },
   "ftm_resp_allocate_para": {
    "archive": "libnet80211.a",
@@ -500,23 +494,24 @@
    "coverage": "candidate",
    "previous": "libpp desk-4",
    "class": "in-domain",
-   "basis": "reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "basis": "reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "hal_rx_disable_bssid_check": {
    "archive": "libpp.a",
    "member": "hal_mac.o",
    "coverage": "candidate",
    "previous": "libpp desk-4",
-   "class": "in-domain",
-   "basis": "reachable without the attach: hal_rx_disable_bssid_check <- ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_disable_bssid_check <- ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
   },
   "hal_rx_enable_bssid_check": {
    "archive": "libpp.a",
    "member": "hal_mac.o",
    "coverage": "candidate",
    "previous": "libpp desk-4",
-   "class": "in-domain",
-   "basis": "reachable without the attach: hal_rx_enable_bssid_check <- ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_enable_bssid_check <- ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
   },
   "ic_register_ftm_callbacks": {
    "archive": "libpp.a",
@@ -531,16 +526,16 @@
    "member": "if_hwctrl.o",
    "coverage": "candidate",
    "previous": "libpp desk-4",
-   "class": "in-domain",
-   "basis": "reachable without the attach: ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
   },
   "ic_rx_enable_bssid_check": {
    "archive": "libpp.a",
    "member": "if_hwctrl.o",
    "coverage": "candidate",
    "previous": "libpp desk-4",
-   "class": "in-domain",
-   "basis": "reachable without the attach: ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+   "class": "disabled-by-esp-idf",
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
   },
   "ieee80211_ftm_attach": {
    "archive": "libnet80211.a",
@@ -652,7 +647,8 @@
    "coverage": "candidate",
    "previous": "libpp desk-4",
    "class": "in-domain",
-   "basis": "reachable without the attach: lmac_record_txtime <- lmacTxDone"
+   "basis": "reachable without the attach: lmac_record_txtime <- lmacTxDone",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "public_recv_action_ftm_req": {
    "archive": "libnet80211.a",
@@ -700,7 +696,8 @@
    "coverage": "candidate",
    "previous": "libpp desk-4",
    "class": "in-domain",
-   "basis": "reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "basis": "reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "wDev_ftm_set_t1t4": {
    "archive": "libpp.a",
@@ -716,7 +713,8 @@
    "coverage": "candidate",
    "previous": "libpp desk-4",
    "class": "in-domain",
-   "basis": "reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "basis": "reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "wDev_record_ftm_data_local": {
    "archive": "libpp.a",
@@ -724,7 +722,8 @@
    "coverage": "candidate",
    "previous": "libpp desk-4",
    "class": "in-domain",
-   "basis": "reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "basis": "reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "wdev_ftm_set_callbacks": {
    "archive": "libpp.a",
@@ -742,5 +741,6 @@
    "class": "in-domain",
    "basis": "reachable without the attach: wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
   }
- }
+ },
+ "ruling_2026_12_21b": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2)"
 }

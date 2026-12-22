@@ -1011,3 +1011,8 @@ re-audited on that basis. Method and per-entry basis: `../libpp/desk-4-ftm-audit
 
 **Whole entries.** 11 whole FTM entries are attach-only; the audit lists them in
 `whole_but_attach_only`. The initiator API set stays in domain. The ledger is unchanged.
+
+**2026-12-21, later: the FTM initiator API does not link in a default build.** Under that ruling,
+`cnx_is_any_node_connected`, `ftm_initiator_offchan_negotiate_sess` and `ftm_request_timeout` move
+from `withdrawn` to `bodies` as disabled-by-esp-idf. No FTM entry remains withdrawn, and the whole
+entries are unchanged.

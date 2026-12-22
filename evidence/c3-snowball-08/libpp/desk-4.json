@@ -27,11 +27,11 @@
  "method": "refscan.py (anchor- and addend-aware; control ppTxPkt: 7 references) -> desk-4/refscan.json; tools/caller_census.py --archive libpp.a (roots, ESP-IDF mentions, ROM ld/ELF); romslots2.py (slot set adapted) and desk-4/fnslots.py over the rev0/rev3/rev101 ROM listings; per-call-site guards read in objdump -dr --disassemble=NAME of the pinned members (not committed).",
  "summary": {
   "no-c3-caller": 15,
-  "board proposal": 46,
-  "open (analysis)": 3,
+  "board proposal": 42,
+  "open": 3,
   "held": 2,
-  "disabled-by-esp-idf": 9,
-  "group_c (rom-bound)": 1,
+  "disabled-by-esp-idf": 13,
+  "group_c": 1,
   "bodies": 76,
   "already_disposed": 63
  },
@@ -234,7 +234,8 @@
    ],
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "hal_mac_is_low_rate_enabled": {
    "member": "hal_mac.o",
@@ -283,9 +284,8 @@
    "references": [
     "libpp.a(if_hwctrl.o) .text.ic_rx_disable_bssid_check"
    ],
-   "proposal": "P-FTM-INIT",
-   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_rx_disable_bssid_check <- ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_disable_bssid_check <- ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "disposition": "disabled-by-esp-idf"
   },
   "hal_rx_enable_bssid_check": {
    "member": "hal_mac.o",
@@ -293,9 +293,8 @@
    "references": [
     "libpp.a(if_hwctrl.o) .text.ic_rx_enable_bssid_check"
    ],
-   "proposal": "P-FTM-INIT",
-   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: hal_rx_enable_bssid_check <- ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: hal_rx_enable_bssid_check <- ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave",
+   "disposition": "disabled-by-esp-idf"
   },
   "ic_beacon_offset_set_rx_beacon_standard": {
    "member": "if_hwctrl.o",
@@ -372,9 +371,8 @@
    "references": [
     "libnet80211.a(ieee80211_ftm.o) .text.ftm_start_initiator_local"
    ],
-   "proposal": "P-FTM-INIT",
-   "basis": "Public route under the default sdkconfig: esp_wifi_ftm_initiate_session (esp_wifi.h:1452, no #if) with hand-written feature_caps bit 2 (12-18 / 12-20 rulings) -> ftm_start_initiator_local, which calls ic_rx_disable_bssid_check at +0x154 when the STA is connected (it tail-calls hal_rx_disable_bssid_check). Scenario: the measured C3 joined to our rig AP, initiating FTM toward a peer C3 on the same channel. Caveat: see FTM-ATTACH-STUB.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_disable_bssid_check <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "disposition": "disabled-by-esp-idf"
   },
   "ic_rx_enable_bssid_check": {
    "member": "if_hwctrl.o",
@@ -383,9 +381,8 @@
     "libnet80211.a(ieee80211_ftm.o) .text.ftm_initiator_session_end",
     "libnet80211.a(ieee80211_ftm.o) .text.ftm_initiator_session_abort"
    ],
-   "proposal": "P-FTM-INIT",
-   "basis": "esp_wifi_ftm_end_session (esp_wifi.h:1463) -> esp_wifi_ftm_end_session_local -> ftm_initiator_end_session_local -> ftm_initiator_session_abort +0xc8, after an active initiator session (P-FTM-INIT). It is also reached by ftm_initiator_on_disconnect -> ftm_initiator_session_end. Caveat: see FTM-ATTACH-STUB.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave"
+   "basis": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2). Its only non-attach route is under the initiator API: reachable without the attach: ic_rx_enable_bssid_check <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave",
+   "disposition": "disabled-by-esp-idf"
   },
   "ic_set_bar_rate": {
    "member": "if_hwctrl.o",
@@ -453,7 +450,8 @@
    ],
    "proposal": "P-FTM-RESP",
    "basis": "lmacTxDone (flash under the default sdkconfig; whole) calls it at +0x3a on every TX completion when g_wifi_menuconfig+64 bit 3 (feature_caps responder) is set. Hand-written feature_caps bit 3 and any uplink frame. Its inner wDev_ftm_record_t1t4 arm needs a responder session; see that body.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: lmac_record_txtime <- lmacTxDone"
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: lmac_record_txtime <- lmacTxDone",
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "lmac_update_tx_statistic": {
    "member": "lmac.o",
@@ -697,7 +695,8 @@
    ],
    "proposal": "P-FTM-INIT",
    "basis": "wDev_record_ftm_data_local +0xb2, for a received unicast FTM frame (category 4, action 33) without the more-data/retry flags (byte1 & 0x48). It then calls the registered callback if there is one; under the default sdkconfig there is none (FTM-ATTACH-STUB), and the body still runs. A peer C3 sending FTM frames gives it, since received frame fields are in domain.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "wDev_ftm_set_t1t4": {
    "member": "wdev.o",
@@ -719,7 +718,8 @@
    ],
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "wDev_record_ftm_data_local": {
    "member": "wdev.o",
@@ -729,7 +729,8 @@
    ],
    "proposal": "P-FTM-INIT",
    "basis": "wDev_ProcessRxSucData +0x288 calls wDev_record_ftm_data for every received action frame (type/subtype 0xd0) when g_wifi_menuconfig+64 bit 2 (feature_caps initiator) is set. wDev_record_ftm_data forwards non-multicast ones to wDev_record_ftm_data_local, which calls hal_mac_ftm_get_t3 unconditionally. Hand-written feature_caps bit 2 plus any unicast action frame from our AP or a peer is enough. FTM attach is not needed.",
-   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData"
+   "ftm_reaudit_2026_12_21": "in domain without the attach: reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
+   "ftm_link_ruling_2026_12_21": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
   },
   "wdev_csi_hw_bug_check": {
    "member": "wdev.o",
