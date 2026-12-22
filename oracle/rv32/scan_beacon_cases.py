@@ -309,7 +309,7 @@ def queue_writes(rssis, tail_index=None):
 
 def add_ssid_case(case, *, rssis=(), new_rssi=-50, limit=0, scannum=None, zfail=0, mesh=0, mesh_ie=False,
                   mesh_ps_ie=False, mesh_ps=0, mesh_assoc=False, owe=0, owe_ie=False, owe_ret=1, owe_chan=6,
-                  owe_opclass=81, cap=1, rx_word=0x1234, rx_flag=1, raw_tail=None):
+                  owe_opclass=81, cap=1, rx_word=0x1234, rx_flag=1, raw_tail=None, owe_tail=bytes([81, 6])):
     f = Frame()
     fields = {4: 6, 112: 3}
     fields[36] = f.add("ssid", ie(0, b"HomeAP"))
@@ -320,7 +320,7 @@ def add_ssid_case(case, *, rssis=(), new_rssi=-50, limit=0, scannum=None, zfail=
     if mesh_assoc:
         fields[104] = f.add("massoc", ie(221, bytes(range(0x70, 0x7b))))
     if owe_ie:
-        fields[128] = f.add("owe", ie(221, bytes.fromhex("506f9a1c") + MAC_TRANS + bytes([4]) + b"OWE!" + bytes([81, 6])))
+        fields[128] = f.add("owe", ie(221, bytes.fromhex("506f9a1c") + MAC_TRANS + bytes([4]) + b"OWE!" + owe_tail))
     w = base_world()
     w += f.writes() + parsed_record(fields)
     w += queue_writes(list(rssis))
@@ -369,6 +369,15 @@ def add_ssid_cases(case):
     # capability / rx arguments are forwarded unchanged
     yield add_ssid_case(case, cap=0, rx_word=-1, rx_flag=0, rssis=(-40,))
     yield add_ssid_case(case, cap=0xffffffff, rx_word=0x7fff, rx_flag=0xffffffff, new_rssi=-128)
+    # n80-refresh (2026-12-21): in-domain twins of the four OWE cases hook-audit2 labelled
+    # (domain_overrides.json): the element's bytes after the SSID are set so the retail
+    # scan_parse_owe_opclass_chan agrees with the stub (tools/hook_value_check.py): one byte left
+    # returns 0 and writes nothing; two bytes (81, chan) return 1 and write them. Received-frame
+    # content, any bytes in domain. Appended last so the labelled indices stay put.
+    for ret, chan, tail in ((0, 6, bytes([81])), (1, 0, bytes([81, 0])), (7, 11, bytes([81, 11]))):
+        yield add_ssid_case(case, owe=1, owe_ie=True, owe_ret=ret, owe_chan=chan, rssis=(-40,), owe_tail=tail)
+    yield add_ssid_case(case, mesh=1, mesh_ie=True, mesh_assoc=True, owe=1, owe_ie=True, owe_ret=0,
+                        owe_tail=bytes([81]))
 
 
 def cases(name, arena, nvs, ic, case):
