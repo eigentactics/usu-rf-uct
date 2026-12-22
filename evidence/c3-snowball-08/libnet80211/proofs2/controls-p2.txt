@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# controls (globflow.py on libnet80211.a + esp32c3.rom.ld names; n80-proofs2 2026-12-21). Row lists of
+# s_wifi_nvs:4-7 are cut to the store the control is about (held site; see coordinator).
+## tool controls: --target g_mesh_is_started:0-0 --target s_wifi_nvs:4-7
+== g_mesh_is_started:0-0 2
+  STORE libnet80211.a ieee80211_mesh_quick_deinit 0x80 sb w1 0(a5) (0, 0) 0
+  STORE libnet80211.a ieee80211_mesh_quick_init 0x164 sb w1 0(a5) (0, 0) 0
+== s_wifi_nvs:4-7 (rows: 135)
+  STORE libnet80211.a wifi_station_set_config_local_2.constprop.0 0x40 sw w4 4(s0) (4, 4) 4
+## same, --no-anchors
+== g_mesh_is_started:0-0 0
+== s_wifi_nvs:4-7 (rows: 36); the 0x40 store: 0 rows
+## target controls, --no-anchors: --target g_wifi_menuconfig:97-97 --target g_ic:116-119
+== g_wifi_menuconfig:97-97 0
+== g_ic:116-119 117
+  STORE libnet80211.a ieee80211_mesh_quick_deinit 0x56 sw w4 116(s0) (116, 116) 116
+  STORE libnet80211.a ieee80211_mesh_quick_init 0xd0 sw w4 116(s1) (116, 116) 116
+interesting objects: 7 limits: 1 rom jr: 0
+  (g_ic:116-119 STORE rows above; ieee80211_ifattach 0x88 is lost without anchors)
+## target controls, --no-interproc (BULK/INDEXED rows of g_ic:116-119 omitted here)
+== g_wifi_menuconfig:97-97 3
+  BULK libnet80211.a wifi_menuconfig_init 0x18 memset len=(104, 104) (0, 0) 0
+  STORE libnet80211.a wifi_init_process 0x13a sb w1 97(s2) (97, 97) 97
+  STORE libnet80211.a wifi_init_process 0x174 sb w1 97(s2) (97, 97) 97
+== g_ic:116-119 81
+  STORE libnet80211.a ieee80211_ifattach 0x88 sw w4 116(s0) (116, 116) 116
+  STORE libnet80211.a ieee80211_mesh_quick_deinit 0x56 sw w4 116(s0) (116, 116) 116
+  STORE libnet80211.a ieee80211_mesh_quick_init 0xd0 sw w4 116(s1) (116, 116) 116
+interesting objects: 4 limits: 0 rom jr: 0

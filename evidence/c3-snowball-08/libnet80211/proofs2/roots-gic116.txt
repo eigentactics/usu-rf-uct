@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# cg.py lst classify F (roots of each direct/indexed/bulk writer of g_ic+116..119; IPC = address taken in a function that calls ieee80211_ioctl/esp_wifi_ipc_internal)
+== ieee80211_ifattach
+IPC 1
+    wifi_init_process
+== ieee80211_mesh_quick_init
+IPC 1
+    wifi_mesh_ie_init_progress
+== ieee80211_mesh_quick_deinit
+IPC 1
+    wifi_mesh_ie_deinit_progress
+== wifi_init_process
+IPC 1
+    wifi_init_process
+== ieee80211_ccmp_decrypt
+IEEE-TIMER 1
+    ieee80211_ampdu_age_handle
+NET80211-SLOT 9
+    ampdu_dispatch [also called]
+    ampdu_dispatch_all [also called]
+    ampdu_dispatch_as_many_as_possible [also called]
+    ampdu_dispatch_upto [also called]
+    hostap_input
+    ieee80211_ampdu_reorder [also called]
+    sta_input [also called]
+    sta_recv_ctl [also called]
+    sta_recv_mgmt [also called]
+OTHER:wifi_create_sta(code) 1
+    sta_rx_cb
+== ieee80211_set_appie
+IPC 1
+    wifi_set_appie_process
+== wifi_station_set_config_local_2.constprop.0
+IPC 1
+    wifi_set_config_process
+== esp_wifi_set_ap_key_internal
+NO-REFERRER 1
+    esp_wifi_set_ap_key_internal
+== ieee80211_mt_key_set_mask
+NO-REFERRER 2
+    esp_now_add_peer
+    esp_now_mod_peer
+== ieee80211_mt_key_clear_mask
+NO-REFERRER 3
+    esp_now_deinit
+    esp_now_del_peer
+    esp_now_mod_peer
