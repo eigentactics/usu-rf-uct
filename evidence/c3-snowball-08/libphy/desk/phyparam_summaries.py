@@ -36,6 +36,9 @@ is `open`. Switch jr: targets from ROM image words / the object's .rodata reloca
 hand summaries (memcpy/memset, console printf, two ESP-IDF strong overrides) replace bodies.
 Rows: store (bytes written), retain (P stored outside the frame), open, stack (stack address
 escapes while P is spilled), recursion, external, switch, pidx/pcalc/a-mask (index notes).
+Returns are tracked per register (a0, a1), also from callees passed no pointer (p-returners;
+their callers become roots). A pointer stored into phy_param is a retain (premise: it holds none).
+Non-negative indices are strict: below 2^31, never an unbounded value incremented or summed.
 A target byte is hit by a store whose range can include it or by any retain/open/stack row.
 Hits listed in --reviewed (NAME+OFF / 'rom NAME@ADDR', optional ctx_floor) are set apart.
 """
@@ -51,7 +54,8 @@ BR = {"beq", "bne", "blt", "bge", "bltu", "bgeu", "beqz", "bnez", "blez", "bgez"
 NO_RD = set(W) | BR | {"j", "jr", "ret", "fence", "ecall", "ebreak", "nop", "wfi", "mret", "unimp",
                        "csrw", "csrs", "csrc", "csrwi", "csrsi", "csrci", "fence.i", "sbreak", "tail"}
 PMAX = 12
-UNK = frozenset({("U",)})  # widen a register's exact P offsets beyond this many
+UNK = frozenset({("U",)})
+PUNK_RET = frozenset({("a0", ("P", None)), ("a1", ("P", None))})  # widen a register's exact P offsets beyond this many
 
 # Hand-written summaries for externals that receive P (checked against their C contract; README).
 # floor: the callee writes only at or above (pointer + 0) for the listed argument (forward copy
@@ -66,6 +70,11 @@ EXTERNAL = {
     "ets_vprintf": {"arity": None, "writes": None, "copies_from": None, "note": "ROM console text; no %n in any format (pt-arity ruling 2026-12-21)"},
     "esp_rom_printf": {"arity": None, "writes": None, "copies_from": None, "note": "ROM console text; no %n in any format (pt-arity ruling 2026-12-21)"},
     "phy_get_tsens_value": {"arity": 0, "writes": None, "copies_from": None, "note": "esp_phy/src/phy_override.c:95 int16_t phy_get_tsens_value(void), strong, overrides libphy's weak copy (A-PROTO)"},
+    "phy_enter_critical": {"arity": 0, "writes": None, "copies_from": None, "note": "esp_phy/src/phy_init.c:196 uint32_t phy_enter_critical(void) (A-PROTO)"},
+    "phy_exit_critical": {"arity": 1, "writes": None, "copies_from": None, "note": "esp_phy/src/phy_init.c:208 void phy_exit_critical(uint32_t level) (A-PROTO)"},
+    "phy_i2c_enter_critical": {"arity": 0, "writes": None, "copies_from": None, "note": "esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO)"},
+    "phy_i2c_exit_critical": {"arity": 0, "writes": None, "copies_from": None, "note": "esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO)"},
+    "phy_set_pwdet_power": {"arity": 1, "writes": None, "copies_from": None, "note": "esp_phy/src/phy_override.c:61 void phy_set_pwdet_power(bool), strong, overrides libphy's weak copy (A-PROTO)"},
     "phy_set_tsens_power": {"arity": 1, "writes": None, "copies_from": None, "note": "esp_phy/src/phy_override.c:78 void phy_set_tsens_power(bool), strong, overrides libphy's weak copy (A-PROTO)"},
 }
 
@@ -251,6 +260,8 @@ class Program:
         self.romwords = set()
         self.rorange = []
         self.seeded = set()
+        self.p_returners = set()
+        self.midcalls = set()
         if a.rom_elf:
             blob = Path(a.rom_elf).read_bytes()
             for l in run("riscv32-esp-elf-readelf", "-SW", a.rom_elf).splitlines():
@@ -325,7 +336,7 @@ class Program:
 
     # ---- per-function abstract interpretation
     def analyse(self, key, ctx):
-        """returns frozenset of return atoms (P/T) in a0/a1; records rows. Recursive cycles are
+        """returns frozenset of (register, atom) for P/T atoms in a0 and a1 at return; records rows. Recursive cycles are
         iterated until the return set is stable (at most 6 rounds, then P unknown)."""
         mk = (key, ctx)
         if mk in self.memo:
@@ -336,7 +347,7 @@ class Program:
         f = self.funcs.get(key)
         if key[0] == "rom-mid" or f is None or not f["ins"]:
             self.rows[mk].add(("open", "-", f"no body for {key}", "-"))
-            self.memo[mk] = frozenset({("P", None)})
+            self.memo[mk] = PUNK_RET
             return self.memo[mk]
         self.inprog.add(mk)
         for rnd in range(6):
@@ -347,7 +358,7 @@ class Program:
             self.partial[mk] = ret
         else:
             self.rows[mk].add(("recursion", "-", "return set not stable", "-"))
-            ret = frozenset({("P", None)})
+            ret = PUNK_RET
         self.inprog.discard(mk)
         self.memo[mk] = ret
         return ret
@@ -429,11 +440,13 @@ class Program:
                     continue
                 for r in CALLER_SAVED:
                     regs.pop(r, None)
-                if rv:
-                    regs["a0"] = frozenset(rv)
+                for r in ("a0", "a1"):
+                    v = frozenset(x for rr, x in rv if rr == r)
+                    if v:
+                        regs[r] = v
             elif op == "ret" or (op == "jr" and a and a[0] == "ra"):
                 for r in ("a0", "a1"):
-                    ret |= {x for x in regs.get(r, frozenset()) if x[0] in ("P", "T", "TO")}
+                    ret |= {(r, x) for x in regs.get(r, frozenset()) if x[0] in ("P", "T", "TO")}
                 if any(x[0] == "T" for r in ("a0", "a1") for x in regs.get(r, frozenset())):
                     self.trows.append((key, hex(i["ad"]), "returns T"))
                 continue
@@ -536,6 +549,10 @@ class Program:
             if x[0] == "P":
                 if lo12 and lo12[0] == "phy_param":
                     self.seeded.add(key)
+                if any(v[0] in ("P", "SP", "T", "TO") for v in val):
+                    # premise: phy_param holds no pointer (its .data has no relocations); a pointer
+                    # stored into it would be loaded back as a plain value, so it is a retain
+                    rows.add(("retain", hex(i["ad"]), f"{op} pointer into phy_param", "-"))
                 k = x[1]
                 rng = "unknown" if k is None else (("ge", k[1]) if isinstance(k, tuple) else (k, k + W[op] - 1))
                 rows.add(("store", hex(i["ad"]), op, rng))
@@ -619,8 +636,31 @@ class Program:
         hast = any(x[0] in ("T", "TO") for v in argp.values() for x in v)
         ret = set()
         if any(t == ("name", "phy_get_romfuncs") for t in targets):
-            ret.add(("T",))
+            ret.add(("a0", ("T",)))
         if not (hasp or hast):
+            # no pointer passed: the callee can still return one it materialised itself (a root,
+            # or a caller of one). Census: analyse every callee; summaries: the known returners.
+            for t in targets:
+                if t[0] == "unresolved":
+                    continue
+                nm0 = t[1] if t[0] == "name" else (self.funcs[self.rom_func_at(t[1])]["name"] if self.rom_func_at(t[1]) in self.funcs else None)
+                if nm0 in EXTERNAL:
+                    continue      # hand summaries: void or scalar returns
+                for k in self.resolve_target(t, label):
+                    if k[0] == "rom-mid":
+                        # a mid-function ROM entry with no pointer passed: it could only return P by
+                        # reading phy_param_rom itself; report() checks its enclosing function is not
+                        # a slot reader (seeded)
+                        self.midcalls.add(k[2]); continue
+                    if self.mode == "census" or k in self.p_returners:
+                        r = self.analyse(k, ())
+                        if any(x[0] == "P" for _, x in r):
+                            self.p_returners.add(k); self.seeded.add(key)
+                            rows.add(("p-return", hex(i["ad"]), f"{why} -> {fname(k)} returns P "
+                                      + ",".join(sorted(f"{rr}={fmt(((rr, frozenset({x})),)).split('=')[1]}" for rr, x in r if x[0] == "P")), "-"))
+                        ret |= r
+            if self.mode != "census":
+                ret = {(r, x) for r, x in ret if x[0] == "P"} | {(r, x) for r, x in ret if x == ("T",)}
             return frozenset(ret)
         ctx = widen_ctx(argp)
         for t in targets:
@@ -646,7 +686,7 @@ class Program:
                 rows.add(("call", hex(i["ad"]), f"{why} -> {fname(k)} with {fmt(ctx)}", (k, ctx)))
                 ret |= self.analyse(k, ctx)
         if self.mode != "census":
-            ret = {x for x in ret if x[0] == "P"} | ({("T",)} & ret)
+            ret = {(r, x) for r, x in ret if x[0] == "P"} | {(r, x) for r, x in ret if x == ("T",)}
         return frozenset(ret)
 
     def apply_external(self, ext, regs, stk, spd, argp):
@@ -721,8 +761,8 @@ class Program:
                     elif x[0] in ("T", "TO"):
                         val.add(("TO", (x[1] if x[0] == "TO" else 0) + imm))
                         self.trows.append((key, hex(i["ad"]), "addi on the table pointer (interior pointer tracked)"))
-                    elif x[0] == "NN" and imm >= 0:
-                        val.add(("NN", None if x[1] is None else x[1] + imm))
+                    elif x[0] == "NN" and imm >= 0 and x[1] is not None and x[1] + imm < 2 ** 31:
+                        val.add(("NN", x[1] + imm))   # strict: an unbounded NN + imm could pass 2^31
                     else:
                         val.add(("U",))
             elif op in ("zext.b", "zext.h") and len(a) == 2:
@@ -794,7 +834,7 @@ class Program:
                 val = {("ROB",)}
             elif op == "add" and len(a) == 3 and nn(regs.get(a[1], UNK)) is not False and nn(regs.get(a[2], UNK)) is not False:
                 b1, b2 = nn(regs[a[1]]), nn(regs[a[2]])
-                val = {("NN", None if b1 is None or b2 is None else b1 + b2)}
+                val = {("NN", b1 + b2)} if b1 is not None and b2 is not None and b1 + b2 < 2 ** 31 else None
         except ValueError:
             val = None
         regs.pop(rd, None)
@@ -1030,7 +1070,14 @@ def report(pg, roots, census_rows, a):
                 continue
             seen.add(m); todo += list(succ.get(m, ()))
         return seen
-    print(f"# roots (functions holding a P seed): {len(roots)}")
+    seeded_names = {f["name"] for k, f in pg.funcs.items() if k in pg.seeded and k[0] == "rom"}
+    bad = sorted(pg.midcalls & seeded_names)
+    print(f"# mid-function ROM entries called without a pointer: {len(pg.midcalls)} enclosing functions, "
+          f"{len(bad)} of them read phy_param_rom" + (f": {bad}" if bad else ""))
+    print(f"# functions returning P to a caller that passed none: {len(pg.p_returners)}")
+    for k in sorted(pg.p_returners, key=fname):
+        print("  p-returner", fname(k))
+    print(f"# roots (functions holding a P seed or receiving P from a call): {len(roots)}")
     print(f"# summarised (function, argument context) pairs: {len(contexts)}")
     for mk in contexts:
         k, ctx = mk
@@ -1099,7 +1146,7 @@ def report(pg, roots, census_rows, a):
                    "roots": sorted(fname(k) for k in roots), "sites": sites, "root_rows": root_rows,
                    "unreviewed": [str(u) for u in unrev], "stale_reviewed": stale},
                   open(a.json, "w"), indent=1, sort_keys=True)
-    return len(unrev) + len(stale)
+    return len(unrev) + len(stale) + len(bad)
 
 
 def prior_check(paths, sites, pg):

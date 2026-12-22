@@ -144,12 +144,16 @@ from table slots, and stack slots, and summarises every callee per argument cont
    through ROM `fixed.text` stubs. Switch `jr`s take their targets from the ROM image words or
    the object's `.rodata` relocations. Hand summaries replace a body only for: `memcpy`/`memset`
    (C contract: writes `[dst, dst+n)`), console printf (`phy_printf`, `ets_printf`,
-   `ets_vprintf`; no `%n`, pt-arity ruling), and the ESP-IDF strong overrides
-   `phy_get_tsens_value(void)` and `phy_set_tsens_power(bool)` (A-PROTO). Everything else with P
-   in an argument and no body is reported `open`.
-3. **Indices.** `P + i` keeps a lower bound when `i` is provably non-negative (zero-extending
-   loads, `andi`/`srli`/`zext`, bounded `mul`/`slli`, constant sets cut by branch refinement);
-   otherwise the offset is unknown and any store through it is a hit.
+   `ets_vprintf`; no `%n`, pt-arity ruling), and the ESP-IDF C definitions that override or fill
+   libphy names (`phy_override.c`: tsens value/power, I2C critical sections, pwdet power;
+   `phy_init.c`: `phy_enter_critical`/`phy_exit_critical`; A-PROTO). Everything else with P in an
+   argument and no body is reported `open`. Returns are tracked per register, also from callees
+   passed no pointer (their callers become roots: "p-returner" in the output).
+3. **Indices.** `P + i` keeps a lower bound when `i` is provably non-negative and below 2^31
+   (zero-extending loads, `andi`/`srli`/`zext`, bounded `mul`/`slli`/sums, constant sets cut by
+   branch refinement); otherwise the offset is unknown and any store through it is a hit. A
+   pointer stored into phy_param itself is a retain row (premise: it holds no pointer; none
+   occur).
 4. **Reviewed rows** (`desk/phyparam_reviewed.json`, 14 rows) are hits read by hand: the two
    setters, `phy_set_rate`/`_xiaomi` (cert-test-only / no-c3-caller bodies),
    `phy_rfcal_data_sub` and `txcal_gain_check` (as above), and `rfcal_pwrctrl` +0x190/+0x1e6
@@ -161,17 +165,19 @@ from table slots, and stack slots, and summarises every callee per argument cont
 
 | | rev3 | rev101 |
 |---|---:|---:|
-| roots (functions that materialise P) | 113 | 118 |
-| summarised (callee, argument context) pairs | 629 | 665 |
-| call sites in the roots passing P (RAM / ROM) | 120 (79 / 41) | 126 (79 / 47) |
-| sites whose whole callee closure writes neither byte | 117 | 123 |
+| roots (functions that materialise P or receive it from a call) | 119 | 125 |
+| summarised (callee, argument context) pairs | 629 | 677 |
+| call sites in the roots passing P (RAM / ROM) | 130 (88 / 42) | 140 (91 / 49) |
+| sites whose whole callee closure writes neither byte | 127 | 137 |
 | sites reaching only reviewed rows (`rfcal_pwrctrl`, reached from `tx_ict_stg0_cal`, `tx_pwctrl_init` and `bt_tx_pwctrl_init`) | 3 | 3 |
 | unreviewed hits | 0 | 0 |
 
-Outputs: `desk/phyparam-summaries-rev{3,101}.out.txt` (every context with its stores, calls and
+Independent review: `REVIEW-64-phyparam-summaries.md` (APPROVE-WITH-CHANGES; C1-C6 applied, see
+`PROOF-phyparam-summaries.md` §5). Outputs: `desk/phyparam-summaries-rev{3,101}.out.txt` (every context with its stores, calls and
 the site table) and `.json` (site table, overrides, census rows). Controls:
 `desk/check_summaries.sh` assembles `desk/ctl_summaries.S` (seven channels: table slot, spilled
-slot passed by address, ninth argument, retain, returned pointer, unresolved call, near miss)
+slot passed by address, ninth argument, retain, returned pointer, unresolved call, near miss;
+plus a pointer stored into phy_param and a pointer returned by a callee passed none)
 and checks each verdict, plus two mutations (no table install: the call becomes open; the callee
 writes 229: no hit). The real setters are the positive control in the run itself (the two
 reviewed setter rows must match, or the run reports them stale).

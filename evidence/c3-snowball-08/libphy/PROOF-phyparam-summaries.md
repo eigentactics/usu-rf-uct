@@ -41,17 +41,45 @@ A write to byte 230/239 needs an address equal to `&phy_param + 230/239`.
   - `memcpy`/`memset`: the C contract.
   - `phy_printf`, `ets_printf`, `ets_vprintf`: console text with no `%n` (pt-arity ruling,
     2026-12-21).
-  - `phy_get_tsens_value(void)` and `phy_set_tsens_power(bool)`, the strong
-    `esp_phy/src/phy_override.c` definitions: they read no pointer argument (A-PROTO, ruling of
-    2026-12-21).
+  - ESP-IDF C definitions that replace libphy's weak bodies or fill its undefined names, read
+    only through their C declarations (A-PROTO, ruling of 2026-12-21), none with a pointer
+    parameter:
+    - `esp_phy/src/phy_override.c`: `phy_get_tsens_value(void)`, `phy_set_tsens_power(bool)`,
+      `phy_i2c_enter_critical(void)`, `phy_i2c_exit_critical(void)`, `phy_set_pwdet_power(bool)`;
+    - `esp_phy/src/phy_init.c`: `phy_enter_critical(void)`, `phy_exit_critical(uint32_t)`.
 - **Name binding.** Where a C3 ROM linker script binds a name that libphy also defines, both
-  bodies are analysed.
-- **A-MASK** (accepted 2026-12-21). It is used once, at ROM `0x4003928c` (`zext.b` of a leftover
-  register).
-- **Index arithmetic.** For P + i with i provably non-negative, the offset is at least the base.
-  This holds without wrap because i < 2^31 and phy_param lies in DRAM below 0x40000000, so
-  P + i < 2^32. Constant sets are only ever cut by branch refinement on exact constant
-  comparands.
+  bodies are analysed. Only `esp32c3.rom.eco3.ld` binds such names (29). The other scripts a
+  default build links that could matter, `esp32c3.rom.bt_funcs.ld` and
+  `esp32c3.rom.eco3_bt_funcs.ld`, bind none of them (review 64), and `esp32c3.rom.eco7.ld` is
+  linked only with `CONFIG_ESP32C3_REV_MIN_101` (non-default). These are the reasons those
+  scripts are not passed with `--ld`.
+- **Returns.** A callee's returned pointer is tracked per register (a0, a1). This holds even
+  when the caller passed no pointer: such a callee materialised P itself. The tool lists these
+  callees as "p-returner" (13 in rev3, 14 in rev101, all returning a leftover P), and their
+  callers become roots. Callers outside the model are ESP-IDF C or other archives, which follow
+  the C declarations (A-PROTO: the returners are void or scalar-returning). Review 64 also read
+  the two libnet80211 callers, `esp_phy_apply_phy_init_data` and `wifi_set_max_tpw`; both
+  overwrite a0. A mid-function ROM entry called with no pointer could return P only by reading
+  `phy_param_rom` itself; the run checks that no enclosing function of such an entry does (4
+  functions, 0 readers).
+- **A-MASK.** It is no longer used. Review 64's single A-MASK row (ROM `0x4003928c`, rev3) came
+  from the earlier tool merging a returned a1 into a0. `rom_tsens_index_to_dac` returns a byte in
+  a0 and leaves a1 = P+170, so the masked value was never a pointer. It only fed an I2C command
+  word whose high bits are constants, not P's bits.
+- **phy_param holds no pointer.** `.data.phy_param` has no relocations. A pointer (P, a stack
+  address or the table pointer) stored into phy_param is reported as a retain row; there are
+  none in either revision. So loads from phy_param are plain values.
+- **Index arithmetic (strict).** P + i keeps the floor only when i is a non-negative value below
+  2^31: a zero-extending load, `andi`/`srli`/`srai`/`zext`, a bounded `mul`/`slli`, a bounded
+  sum, or a constant set. An unbounded non-negative value is never incremented or summed. phy_param
+  lies in DRAM below 0x40000000, so P + i < 2^32 and nothing wraps. Constant sets are only ever
+  cut by branch refinement on exact constant comparands.
+- **Starting state.** The table's starting content is the ROM `.data_phyrom` image: the ROM
+  boot code initialises it, and the region is ROM-reserved under `ets_rom_layout`.
+- **Values.** The analysis never depends on a loaded value. Loaded values are "non-negative
+  byte/halfword" or unknown, so malformed stored calibration or NVS data (in domain under the
+  2026-12-18 PHY-namespace ruling) is covered. The bounds read by hand in §3 do not depend on
+  data either.
 
 ## 3. Hand-reviewed rows (`desk/phyparam_reviewed.json`)
 
@@ -77,7 +105,25 @@ A write to byte 230/239 needs an address equal to `&phy_param + 230/239`.
 
 ## 4. Controls
 
-- `desk/check_summaries.sh`: seven channels with their expected verdicts, plus two mutations that
-  each flip a verdict.
+- `desk/check_summaries.sh`: seven channels with their expected verdicts, a pointer stored into
+  phy_param (retain), a pointer returned by a callee passed none, plus two mutations that each
+  flip a verdict.
 - `--prior`: every call-site escape row of the earlier censuses is a summarised site.
 - The reviewed setter rows: a missing match fails the run as stale.
+
+## 5. Review 64
+
+The independent review (`REVIEW-64-phyparam-summaries.md`, APPROVE-WITH-CHANGES) reproduced both
+runs. It re-derived 24 call sites by hand, and its binary and review-file mutations were caught.
+Its changes are applied:
+- **C1:** the hand-summary list in §2 is complete, with the overrides added to the tool.
+- **C2:** returns are tracked per register, including from callees passed no pointer, and the
+  A-MASK origin is explained.
+- **C3:** the phy_param-holds-no-pointer premise is stated and checked.
+- **C4:** the strict index bound.
+- **C5/C6:** the wording on linker scripts, starting state and values.
+
+After the changes:
+- rev3: 130 sites (127 write neither byte, 3 reviewed);
+- rev101: 140 sites (137 and 3);
+- no unreviewed hits in either revision.

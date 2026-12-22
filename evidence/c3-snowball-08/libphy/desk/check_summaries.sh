@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # phyparam_summaries.py controls. ctl_summaries.S passes phy_param + K to callees by seven channels
 # (table slot, spilled slot + stack pointer, ninth argument, retain, returned pointer, unresolved
-# indirect call, and a near miss); each site must get its expected verdict, and two mutations must
+# indirect call, and a near miss), stores the pointer into phy_param itself (retain), and returns a
+# pointer from a callee that was passed none; each site must get its expected verdict, and two mutations must
 # flip one: M1 (no table install: the slot's content is unknown, so the call is open) and M2 (the
 # callee writes 229 instead of 230: no hit). Needs riscv32-esp-elf-as on PATH; skips without it.
 set -uo pipefail
@@ -37,6 +38,8 @@ want base c_retain HIT || fail=1
 want base c_return no-write || fail=1
 want base c_return HIT store || fail=1
 want base c_open HIT || fail=1
+want base c_selfstore HIT retain || fail=1
+want base c_retcall HIT store || fail=1
 run m1 --defsym NOINSTALL=1
 want m1 c_indirect HIT || fail=1
 grep -q "slot 700 (no known content)" "$D/m1.out" && echo "ok   m1 c_indirect: slot 700 reported with no known content" || { echo "FAIL m1: slot 700 not reported unknown"; fail=1; }

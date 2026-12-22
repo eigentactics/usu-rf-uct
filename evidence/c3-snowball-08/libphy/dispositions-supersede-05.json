@@ -29,7 +29,7 @@
    "narrowing": "desk/phyparam_writers.py: the only RAM store reaching byte 230 is the setter; desk/romparam.py: no ROM store through phy_param_rom reaches it. Open: phy_param-derived pointers are live in argument registers at 107 RAM and 29 (rev3) / 36 (rev101) ROM call sites, mostly g_phyFuns/rom_phyFuns indirect calls.",
    "closes_when": "callee summaries (arity or stores through the argument) or resolved slot targets for those call sites, per the 2026-12-21 points-to ruling (A-EXT not a bare premise)",
    "ruling": "coordinator 2026-12-21: move to analysis debt",
-   "closed_by": "desk/phyparam_summaries.py callee summaries over every call site that passes a phy_param pointer (rev3 120, rev101 126 sites; table targets from the ROM .data_phyrom image plus the 39 phy_get_romfunc_addr overrides): no reachable callee writes byte 230 or retains the pointer; reviewed rows in desk/phyparam_reviewed.json; outputs desk/phyparam-summaries-rev{3,101}.out.txt/.json; controls desk/check_summaries.sh; PROOF-phyparam-summaries.md."
+   "closed_by": "desk/phyparam_summaries.py callee summaries over every call site that passes a phy_param pointer (rev3 130, rev101 140 sites; review 64 changes applied; table targets from the ROM .data_phyrom image plus the 39 phy_get_romfunc_addr overrides): no reachable callee writes byte 230 or retains the pointer; reviewed rows in desk/phyparam_reviewed.json; outputs desk/phyparam-summaries-rev{3,101}.out.txt/.json; controls desk/check_summaries.sh; PROOF-phyparam-summaries.md."
   },
   "phy_11p_set": {
    "was": "cert-test-only",
@@ -38,7 +38,7 @@
    "narrowing": "desk/phyparam_writers.py: the only RAM store reaching byte 239 is the setter; desk/romparam.py: no ROM store through phy_param_rom reaches it. Open: phy_param-derived pointers are live in argument registers at 107 RAM and 29 (rev3) / 36 (rev101) ROM call sites, mostly g_phyFuns/rom_phyFuns indirect calls.",
    "closes_when": "callee summaries (arity or stores through the argument) or resolved slot targets for those call sites, per the 2026-12-21 points-to ruling (A-EXT not a bare premise)",
    "ruling": "coordinator 2026-12-21: move to analysis debt",
-   "closed_by": "desk/phyparam_summaries.py callee summaries over every call site that passes a phy_param pointer (rev3 120, rev101 126 sites; table targets from the ROM .data_phyrom image plus the 39 phy_get_romfunc_addr overrides): no reachable callee writes byte 239 or retains the pointer; reviewed rows in desk/phyparam_reviewed.json; outputs desk/phyparam-summaries-rev{3,101}.out.txt/.json; controls desk/check_summaries.sh; PROOF-phyparam-summaries.md."
+   "closed_by": "desk/phyparam_summaries.py callee summaries over every call site that passes a phy_param pointer (rev3 130, rev101 140 sites; review 64 changes applied; table targets from the ROM .data_phyrom image plus the 39 phy_get_romfunc_addr overrides): no reachable callee writes byte 239 or retains the pointer; reviewed rows in desk/phyparam_reviewed.json; outputs desk/phyparam-summaries-rev{3,101}.out.txt/.json; controls desk/check_summaries.sh; PROOF-phyparam-summaries.md."
   }
  },
  "history": [

@@ -3,10 +3,11 @@
 # Output of: phyparam_summaries.py --rev 101 (README-desk.md, 'Callee summaries'); exit status 0
 # phyparam_summaries.py rev=101 targets=[230, 239]
 # table: g_phyFuns_instance=0x3fcdf35c size=696 rom_phyFuns=0x3fcdf614 (initial word 0x3fcdf35c); phy_param_rom=0x3fcdf830
-# table census: 7 rows to read (writes of the table/slot words; T leaving the model)
+# table census: 8 rows to read (writes of the table/slot words; T leaving the model)
   census libphy.a(phy_init.o):phy_get_romfunc_addr 0x1c word ('S', 'g_phyFuns', 0) <- ["('T',)"]
   census libphy.a(phy_rom.o):rom_phy_param_addr 0x4 word ('S', 'phy_param_rom', 0) <- []
   census libphy.a(phy_rom.o):rom_phy_param_addr 0x4 word ('S', 'phy_param_rom', 0) <- ["('P', 0)"]
+  census rom rom1_i2c_master_reset@0x4003b972 0x4003b9c4 T passed to bodiless phy_i2c_exit_critical
   census rom rom_phy_param_addr@0x4003dbf0 0x4003dbf4 word ('K', 1070463024) <- []
   census rom rom_phy_param_addr@0x4003dbf0 0x4003dbf4 word ('K', 1070463024) <- ["('P', 0)"]
   census rom phy_get_romfuncs@0x4003dc14 0x4003dc1c returns T
@@ -51,8 +52,24 @@
   slot 636: ["('name', 'rom1_tsens_temp_read')", "('rom', 1073998282)"] from ['phy_get_romfunc_addr@0x17a', 'rom .data image']
   slot 648: ["('name', 'ram1_wifi_set_tx_gain')", "('rom', 1074000012)"] from ['phy_get_romfunc_addr@0x1f0', 'rom .data image']
   slot 652: ["('name', 'rom1_txpwr_cal_track')", "('rom', 1073997240)"] from ['phy_get_romfunc_addr@0x214', 'rom .data image']
-# roots (functions holding a P seed): 118
-# summarised (function, argument context) pairs: 665
+# mid-function ROM entries called without a pointer: 4 enclosing functions, 0 of them read phy_param_rom
+# functions returning P to a caller that passed none: 14
+  p-returner libphy.a(phy_basic.o):chan14_mic_cfg
+  p-returner libphy.a(phy_init.o):phy_get_romfunc_addr
+  p-returner libphy.a(phy_init.o):register_chipv7_phy_init_param
+  p-returner libphy.a(phy_rfpll.o):chip_v7_set_chan_misc
+  p-returner libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain
+  p-returner libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain
+  p-returner libphy.a(phy_tx_gain.o):target_power_backoff
+  p-returner libphy.a(phy_tx_gain.o):txcal_gain_check
+  p-returner rom rom1_bt_set_tx_gain@0x4003f17a
+  p-returner rom rom1_bt_track_pll_cap@0x4003e478
+  p-returner rom rom1_txpwr_cal_track@0x4003e5b8
+  p-returner rom rom1_wifi_set_tx_gain@0x4003f08c
+  p-returner rom rom_bt_track_tx_power@0x4003e740
+  p-returner rom rom_wifi_track_tx_power@0x4003e754
+# roots (functions holding a P seed or receiving P from a call): 125
+# summarised (function, argument context) pairs: 677
 libphy.a(phy_analog_cal.o):rc_cal [root]: no hit (stores 28, calls 0)
     store 0x168 sb ('ge', 363)
     store 0x168 sb (363, 363)
@@ -90,6 +107,7 @@ libphy.a(phy_api.o):phy_close_rf [root]: no hit (stores 1, calls 0)
     store 0x70 sb (796, 796)
 libphy.a(phy_api.o):phy_current_level_set [root]: no hit (stores 1, calls 0)
     store 0x4 sb (1072, 1072)
+libphy.a(phy_api.o):phy_get_rf_cal_version [a1=P>=1]: no hit (stores 0, calls 0)
 libphy.a(phy_api.o):phy_init_param_set [root]: no hit (stores 1, calls 0)
     store 0x6 sb (1600, 1600)
 libphy.a(phy_api.o):phy_param_set [root]: no hit (stores 2, calls 0)
@@ -116,6 +134,7 @@ libphy.a(phy_basic.o):rom_set_chan_reg [root]: no hit (stores 0, calls 3)
     call 0xfe indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344
     call 0xfe indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344
 libphy.a(phy_debug.o):phy_cal_print [root]: no hit (stores 0, calls 0)
+    p-return 0x616 call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain returns P a0=P+442 -
 libphy.a(phy_debug.o):phy_tx_gain_print [root]: no hit (stores 0, calls 0)
 libphy.a(phy_feature.o):get_max_power [root]: no hit (stores 0, calls 0)
 libphy.a(phy_feature.o):phy_11p_set [root]: reviewed (stores 2, calls 1)
@@ -158,19 +177,23 @@ libphy.a(phy_feature.o):phy_set_rate_xiaomi [root]: reviewed (stores 7, calls 1)
     store 0xfa sb (191, 191)
     call 0x13c call rom1_wifi_tx_dig_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442;a2=P>=0
 libphy.a(phy_feature.o):phy_txtone_start [root]: no hit (stores 0, calls 1)
+    p-return 0x42 call target_power_backoff -> libphy.a(phy_tx_gain.o):target_power_backoff returns P a0=P+426 -
     call 0x28 call set_rf_freq_offset -> libphy.a(phy_rfpll.o):set_rf_freq_offset with a5=P+0
 libphy.a(phy_feature.o):phy_txtone_stop [root]: no hit (stores 0, calls 1)
+    p-return 0xa call target_power_backoff -> libphy.a(phy_tx_gain.o):target_power_backoff returns P a0=P+426 -
     call 0x54 call chip_v7_set_chan -> libphy.a(phy_rfpll.o):chip_v7_set_chan with a5=P+0
 libphy.a(phy_hw_freq.o):freq_get_i2c_data [root]: no hit (stores 0, calls 2)
     switch 0xf8 jr through a read-only table: 10 successors -
     call 0x8e indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344
     call 0x8e indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344
+libphy.a(phy_hw_freq.o):freq_i2c_data_write [a1=P>=1]: no hit (stores 0, calls 0)
 libphy.a(phy_hw_freq.o):get_rf_freq_init [root]: no hit (stores 2, calls 0)
     store 0x18c sh (226, 227)
     store 0x194 sw (288, 291)
 libphy.a(phy_hw_freq.o):phy_freq_module_resetn [stk68=P+370]: no hit (stores 0, calls 0)
 libphy.a(phy_hw_freq.o):phy_freq_module_resetn [stk68=P+374]: no hit (stores 0, calls 0)
 libphy.a(phy_hw_freq.o):phy_freq_module_resetn [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 0)
+libphy.a(phy_hw_freq.o):ram1_phy_dis_hw_set_freq [a0=P+0]: no hit (stores 0, calls 0)
 libphy.a(phy_hw_freq.o):set_chan_freq_hw_init [root]: no hit (stores 1, calls 0)
     store 0x16 sh (444, 445)
 libphy.a(phy_hw_freq.o):set_chan_freq_sw_start [root]: no hit (stores 1, calls 1)
@@ -208,9 +231,17 @@ libphy.a(phy_hw_freq.o):wait_freq_set_busy [stk72=P>=540;stk76=P>=540]: no hit (
     call 0x52 call phy_freq_module_resetn -> libphy.a(phy_hw_freq.o):phy_freq_module_resetn with stk88=P>=540;stk92=P>=540
 libphy.a(phy_hw_freq.o):write_freq_mem_all [root]: no hit (stores 1, calls 0)
     store 0x76 sw (288, 291)
+libphy.a(phy_i2c.o):bias_dreg_i2c_set [a1=P>=1]: no hit (stores 0, calls 1)
+    call 0x42 call bias_dreg_i2c_set.part.0 -> libphy.a(phy_i2c.o):bias_dreg_i2c_set.part.0 with a1=P>=1
+libphy.a(phy_i2c.o):bias_dreg_i2c_set.part.0 [a1=P>=1]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):bias_reg_set [root]: no hit (stores 2, calls 0)
     store 0x5a sb (159, 159)
     store 0x6c sb (160, 160)
+libphy.a(phy_i2c.o):bias_reg_set [a1=P>=1]: no hit (stores 2, calls 2)
+    store 0x5a sb (159, 159)
+    store 0x6c sb (160, 160)
+    call 0x8 call bias_dreg_i2c_set.part.0 -> libphy.a(phy_i2c.o):bias_dreg_i2c_set.part.0 with a1=P>=1
+    call 0x1e call bias_dreg_i2c_set -> libphy.a(phy_i2c.o):bias_dreg_i2c_set with a1=P>=1
 libphy.a(phy_i2c.o):i2c_bbpll_set [root]: no hit (stores 4, calls 0)
     store 0x8c sb (209, 209)
     store 0xa2 sb (210, 210)
@@ -224,39 +255,6 @@ libphy.a(phy_i2c.o):phy_get_i2c_data [root]: no hit (stores 7, calls 0)
     store 0x40 sw (204, 207)
     store 0x48 sb (208, 208)
     store 0xa sb (189, 189)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [a0=P+426]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk100=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk100=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk100=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk116=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk116=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk116=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk120=P>=540;stk124=P>=540]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk36=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk36=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk40=P>=540;stk44=P>=540]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk52=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk68=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk68=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk68=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk84=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_enter_critical [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk100=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk100=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk100=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk116=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk116=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk116=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk120=P>=540;stk124=P>=540]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk36=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk36=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk40=P>=540;stk44=P>=540]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk52=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk68=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk68=P+370]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk68=P+374]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk84=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):phy_i2c_exit_critical [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):phy_i2c_init2 [root]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [a4=P+0]: no hit (stores 0, calls 1)
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with a4=P+0
@@ -265,86 +263,86 @@ libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk100=P+374]: no hit (stores 0, call
 libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk116=P+370]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk116=P+374]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk120=P>=540;stk124=P>=540]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk52=P+336]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk52=P+336]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk84=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk84=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk84=P+336
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk84=P+336
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk84=P+336
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk84=P+336
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk84=P+336
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk84=P+336
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk84=P+336
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk84=P+336
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk56=P>=540;stk60=P>=540]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk56=P>=540;stk60=P>=540]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk88=P>=540;stk92=P>=540: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk88=P>=540;stk92=P>=540: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk88=P>=540;stk92=P>=540
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk88=P>=540;stk92=P>=540
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk88=P>=540;stk92=P>=540
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk88=P>=540;stk92=P>=540
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk88=P>=540;stk92=P>=540
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk88=P>=540;stk92=P>=540
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk88=P>=540;stk92=P>=540
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk88=P>=540;stk92=P>=540
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk68=P+336]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk68=P+336]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk100=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk100=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk100=P+336
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk100=P+336
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk100=P+336
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk100=P+336
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk100=P+336
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk100=P+336
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk100=P+336
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk100=P+336
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk68=P+370]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk68=P+370]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk100=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk100=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk100=P+370
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk100=P+370
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk100=P+370
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk100=P+370
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk100=P+370
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk100=P+370
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk100=P+370
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk100=P+370
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk68=P+374]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk68=P+374]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk100=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk100=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk100=P+374
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk100=P+374
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk100=P+374
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk100=P+374
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk100=P+374
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk100=P+374
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk100=P+374
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk100=P+374
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk84=P+336]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk84=P+336]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk116=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk116=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk116=P+336
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk116=P+336
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk116=P+336
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk116=P+336
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk116=P+336
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk116=P+336
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk116=P+336
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+336
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk84=P+370]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk84=P+370]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk116=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk116=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk116=P+370
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk116=P+370
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk116=P+370
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk116=P+370
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk116=P+370
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk116=P+370
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk116=P+370
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+370
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk84=P+374]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk84=P+374]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk116=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk116=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk116=P+374
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk116=P+374
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk116=P+374
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk116=P+374
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk116=P+374
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk116=P+374
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk116=P+374
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+374
-libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 8)
+libphy.a(phy_i2c.o):rom1_chip_i2c_readReg [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 6)
+    external 0x16e phy_i2c_enter_critical with stk120=P>=540;stk124=P>=540: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x1a4 phy_i2c_exit_critical with stk120=P>=540;stk124=P>=540: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x166 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk120=P>=540;stk124=P>=540
-    call 0x16e call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk120=P>=540;stk124=P>=540
     call 0x17c indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk120=P>=540;stk124=P>=540
     call 0x18a indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk120=P>=540;stk124=P>=540
     call 0x18a indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk120=P>=540;stk124=P>=540
     call 0x19c indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk120=P>=540;stk124=P>=540
-    call 0x1a4 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk120=P>=540;stk124=P>=540
     call 0x1b2 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk120=P>=540;stk124=P>=540
 libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [a4=P+0]: no hit (stores 0, calls 1)
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with a4=P+0
@@ -358,54 +356,54 @@ libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk116=P+374]: no hit (stores 0, cal
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+374
 libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk120=P>=540;stk124=P>=540]: no hit (stores 0, calls 1)
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk120=P>=540;stk124=P>=540
-libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk12=P>=540;stk8=P>=540]: no hit (stores 0, calls 6)
+libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk12=P>=540;stk8=P>=540]: no hit (stores 0, calls 4)
+    external 0x1e6 phy_i2c_enter_critical with stk40=P>=540;stk44=P>=540: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x226 phy_i2c_exit_critical with stk40=P>=540;stk44=P>=540: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk40=P>=540;stk44=P>=540
-    call 0x1e6 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk40=P>=540;stk44=P>=540
     call 0x1f4 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk40=P>=540;stk44=P>=540
     call 0x1f4 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk40=P>=540;stk44=P>=540
-    call 0x226 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk40=P>=540;stk44=P>=540
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk12=P>=540;stk8=P>=540
-libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk20=P+336]: no hit (stores 0, calls 6)
+libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk20=P+336]: no hit (stores 0, calls 4)
+    external 0x1e6 phy_i2c_enter_critical with stk52=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x226 phy_i2c_exit_critical with stk52=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk52=P+336
-    call 0x1e6 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk52=P+336
     call 0x1f4 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk52=P+336
     call 0x1f4 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk52=P+336
-    call 0x226 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk52=P+336
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk20=P+336
-libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk36=P+336]: no hit (stores 0, calls 6)
+libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk36=P+336]: no hit (stores 0, calls 4)
+    external 0x1e6 phy_i2c_enter_critical with stk68=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x226 phy_i2c_exit_critical with stk68=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk68=P+336
-    call 0x1e6 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk68=P+336
     call 0x1f4 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk68=P+336
     call 0x1f4 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk68=P+336
-    call 0x226 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk68=P+336
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk36=P+336
-libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk36=P+370]: no hit (stores 0, calls 6)
+libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk36=P+370]: no hit (stores 0, calls 4)
+    external 0x1e6 phy_i2c_enter_critical with stk68=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x226 phy_i2c_exit_critical with stk68=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk68=P+370
-    call 0x1e6 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk68=P+370
     call 0x1f4 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk68=P+370
     call 0x1f4 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk68=P+370
-    call 0x226 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk68=P+370
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk36=P+370
-libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk36=P+374]: no hit (stores 0, calls 6)
+libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk36=P+374]: no hit (stores 0, calls 4)
+    external 0x1e6 phy_i2c_enter_critical with stk68=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x226 phy_i2c_exit_critical with stk68=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk68=P+374
-    call 0x1e6 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk68=P+374
     call 0x1f4 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk68=P+374
     call 0x1f4 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk68=P+374
-    call 0x226 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk68=P+374
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk36=P+374
-libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk4=P+370]: no hit (stores 0, calls 6)
+libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk4=P+370]: no hit (stores 0, calls 4)
+    external 0x1e6 phy_i2c_enter_critical with stk36=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x226 phy_i2c_exit_critical with stk36=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk36=P+370
-    call 0x1e6 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk36=P+370
     call 0x1f4 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk36=P+370
     call 0x1f4 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk36=P+370
-    call 0x226 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk36=P+370
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk4=P+370
-libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk4=P+374]: no hit (stores 0, calls 6)
+libphy.a(phy_i2c.o):rom1_chip_i2c_writeReg [stk4=P+374]: no hit (stores 0, calls 4)
+    external 0x1e6 phy_i2c_enter_critical with stk36=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x226 phy_i2c_exit_critical with stk36=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x1de indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk36=P+374
-    call 0x1e6 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk36=P+374
     call 0x1f4 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk36=P+374
     call 0x1f4 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk36=P+374
-    call 0x226 call phy_i2c_exit_critical -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk36=P+374
     call 0x23e indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk4=P+374
 libphy.a(phy_i2c.o):rom1_get_i2c_hostid [stk100=P+336]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):rom1_get_i2c_hostid [stk100=P+370]: no hit (stores 0, calls 0)
@@ -424,8 +422,8 @@ libphy.a(phy_i2c.o):rom1_get_i2c_hostid [stk68=P+374]: no hit (stores 0, calls 0
 libphy.a(phy_i2c.o):rom1_get_i2c_hostid [stk84=P+336]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):rom1_get_i2c_hostid [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):rom1_phy_i2c_init1 [root]: no hit (stores 0, calls 0)
-libphy.a(phy_i2c.o):rom1_phy_i2c_init1 [a0=P+426]: no hit (stores 0, calls 1)
-    call 0x260 call phy_i2c_enter_critical -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with a0=P+426
+libphy.a(phy_i2c.o):rom1_phy_i2c_init1 [a0=P+426]: no hit (stores 0, calls 0)
+    external 0x260 phy_i2c_enter_critical with a0=P+426: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
 libphy.a(phy_i2c.o):rom_set_txcap_reg [a0=P+344]: no hit (stores 0, calls 0)
 libphy.a(phy_i2c.o):rom_set_txcap_reg [a0=P+344;a2=P+373;a3=P+370;stk4=P+370]: no hit (stores 0, calls 2)
     call 0x11e indirect slot 444 -> rom rom_i2c_writeReg_Mask@0x4003c0d0 with stk36=P+370
@@ -439,13 +437,22 @@ libphy.a(phy_i2c.o):rom_set_txcap_reg [a0=P+344;stk4=P+370]: no hit (stores 0, c
 libphy.a(phy_i2c.o):rom_set_txcap_reg [a0=P+344;stk4=P+374]: no hit (stores 0, calls 2)
     call 0x11e indirect slot 444 -> rom rom_i2c_writeReg_Mask@0x4003c0d0 with stk36=P+374
     call 0x146 indirect slot 436 -> rom rom_i2c_writeReg@0x4003c08c with stk4=P+374
-libphy.a(phy_init.o):bb_init [root]: no hit (stores 4, calls 1)
+libphy.a(phy_init.o):bb_init [root]: no hit (stores 4, calls 5)
+    p-return 0x22 call txcal_gain_check -> libphy.a(phy_tx_gain.o):txcal_gain_check returns P a1=P> -
     store 0x124 sh (356, 357)
     store 0x128 sh (504, 505)
     store 0x4a sw (288, 291)
     store 0x78 sw (288, 291)
+    call 0x3e call set_pbus_mem -> libphy.a(phy_pbus.o):set_pbus_mem with a1=P>=1
     call 0x6a call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292
+    call 0x80 call pwdet_code_cal -> libphy.a(phy_tx_cal.o):pwdet_code_cal with a1=P>=1
+    call 0x88 call tx_cap_init -> libphy.a(phy_tx_cal.o):tx_cap_init with a1=P>=1
+    call 0x90 call freq_i2c_data_write -> libphy.a(phy_hw_freq.o):freq_i2c_data_write with a1=P>=1
 libphy.a(phy_init.o):get_txcap_data [root]: no hit (stores 2, calls 0)
+    pidx 0x2a P + non-negative index: offset >= base -
+    store 0x40 sb (189, 189)
+    store 0x44 sb (190, 190)
+libphy.a(phy_init.o):get_txcap_data [a0=P+442]: no hit (stores 2, calls 0)
     pidx 0x2a P + non-negative index: offset >= base -
     store 0x40 sb (189, 189)
     store 0x44 sb (190, 190)
@@ -478,11 +485,17 @@ libphy.a(phy_init.o):ram1_phy_wakeup_init [root]: no hit (stores 2, calls 8)
     call 0x1fc indirect slot 508 -> libphy.a(phy_reg.o):rom_open_i2c_xpd with a0=P+426
     call 0x1fc indirect slot 508 -> rom rom_open_i2c_xpd@0x4003d57e with a0=P+426
     call 0x202 call rom1_phy_i2c_init1 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426
-libphy.a(phy_init.o):register_chipv7_phy [root]: no hit (stores 4, calls 0)
+libphy.a(phy_init.o):register_chipv7_phy [root]: no hit (stores 4, calls 4)
+    p-return 0x6a call phy_get_romfunc_addr -> libphy.a(phy_init.o):phy_get_romfunc_addr returns P a0=P+0 -
+    p-return 0x9a call register_chipv7_phy_init_param -> libphy.a(phy_init.o):register_chipv7_phy_init_param returns P a1=P> -
     store 0x1ac sb (229, 229)
     store 0x62 sb (162, 162)
     store 0xde sw (288, 291)
     store 0xf4 sw (288, 291)
+    call 0x7e indirect slot 552 -> libphy.a(phy_hw_freq.o):ram1_phy_dis_hw_set_freq with a0=P+0
+    call 0x7e indirect slot 552 -> rom rom1_phy_dis_hw_set_freq@0x4003bc2e with a0=P+0
+    call 0xa8 call phy_get_rf_cal_version -> libphy.a(phy_api.o):phy_get_rf_cal_version with a1=P>=1
+    call 0x104 call rf_init -> libphy.a(phy_init.o):rf_init with a1=P>=1
 libphy.a(phy_init.o):register_chipv7_phy_init_param [root]: no hit (stores 35, calls 0)
     store 0x108 sb (282, 282)
     store 0x11a sh (284, 285)
@@ -556,9 +569,23 @@ libphy.a(phy_init.o):rf_cal_level_check [root]: no hit (stores 31, calls 0)
     store 0x8a sw (584, 587)
     store 0xa2 sw (288, 291)
 libphy.a(phy_init.o):rf_init [root]: no hit (stores 0, calls 0)
+libphy.a(phy_init.o):rf_init [a1=P>=1]: no hit (stores 0, calls 3)
+    call 0x16 call rom_phy_bbpll_cal -> libphy.a(phy_reg.o):rom_phy_bbpll_cal with a1=P>=1
+    call 0x16 call rom_phy_bbpll_cal -> rom rom_phy_bbpll_cal@0x4003d698 with a1=P>=1
+    call 0x2a call bias_reg_set -> libphy.a(phy_i2c.o):bias_reg_set with a1=P>=1
 libphy.a(phy_init.o):rom_phy_reg_init [root]: no hit (stores 0, calls 0)
-libphy.a(phy_pbus.o):ram_pbus_force_mode [a1=P+288]: no hit (stores 0, calls 1)
+libphy.a(phy_pbus.o):ram_pbus_force_mode [a1=P+288]: no hit (stores 0, calls 2)
     call 0x52 call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+288
+    call 0x7c call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+288
+libphy.a(phy_pbus.o):ram_pbus_force_mode [a1=P+292]: no hit (stores 0, calls 2)
+    call 0x52 call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+292
+    call 0x7c call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+292
+libphy.a(phy_pbus.o):ram_pbus_force_mode [a1=P+386]: no hit (stores 0, calls 2)
+    call 0x52 call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+386
+    call 0x7c call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+386
+libphy.a(phy_pbus.o):ram_pbus_force_mode [a1=P>=1]: no hit (stores 0, calls 2)
+    call 0x52 call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P>=1
+    call 0x7c call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P>=1
 libphy.a(phy_pbus.o):save_pbus_reg [root]: no hit (stores 6, calls 0)
     store 0x10 sw (804, 807)
     store 0x18 sw (808, 811)
@@ -566,6 +593,8 @@ libphy.a(phy_pbus.o):save_pbus_reg [root]: no hit (stores 6, calls 0)
     store 0x28 sw (816, 819)
     store 0x30 sw (820, 823)
     store 0x38 sw (824, 827)
+libphy.a(phy_pbus.o):set_pbus_mem [a1=P>=1]: no hit (stores 0, calls 0)
+    switch 0x1e6 jr through a read-only table: 10 successors -
 libphy.a(phy_pbus.o):txcal_debuge_mode [root]: no hit (stores 0, calls 2)
     pcalc 0x6a add on P -
     pidx 0x16 P + non-negative index: offset >= base -
@@ -577,14 +606,21 @@ libphy.a(phy_pbus.o):txcal_debuge_mode [a1=P+292;a2=P+332]: no hit (stores 0, ca
     pidx 0x16 P + non-negative index: offset >= base -
     pidx 0x1e P + non-negative index: offset >= base -
     call 0x36 indirect slot 80 -> rom rom_set_txclk_en@0x4003d5c2 with a1=P+292;a2=P+332;a4=P>=0
-    call 0x40 indirect slot 468 -> rom rom_pbus_debugmode@0x4003c908 with a0=P+292
+    call 0x40 indirect slot 468 -> rom rom_pbus_debugmode@0x4003c908 with a1=P+292
     call 0x6c indirect slot 496 -> rom rom_pbus_set_dco@0x4003cb46 with a0=P?
 libphy.a(phy_pbus.o):txcal_debuge_mode [a1=P+386;a2=P+384]: no hit (stores 0, calls 3)
     pcalc 0x6a add on P -
     pidx 0x16 P + non-negative index: offset >= base -
     pidx 0x1e P + non-negative index: offset >= base -
     call 0x36 indirect slot 80 -> rom rom_set_txclk_en@0x4003d5c2 with a1=P+386;a2=P+384;a4=P>=0
-    call 0x40 indirect slot 468 -> rom rom_pbus_debugmode@0x4003c908 with a0=P+386
+    call 0x40 indirect slot 468 -> rom rom_pbus_debugmode@0x4003c908 with a1=P+386
+    call 0x6c indirect slot 496 -> rom rom_pbus_set_dco@0x4003cb46 with a0=P?
+libphy.a(phy_pbus.o):txcal_debuge_mode [a1=P>=1]: no hit (stores 0, calls 3)
+    pcalc 0x6a add on P -
+    pidx 0x16 P + non-negative index: offset >= base -
+    pidx 0x1e P + non-negative index: offset >= base -
+    call 0x36 indirect slot 80 -> rom rom_set_txclk_en@0x4003d5c2 with a1=P>=1;a4=P>=0
+    call 0x40 indirect slot 468 -> rom rom_pbus_debugmode@0x4003c908 with a1=P>=1
     call 0x6c indirect slot 496 -> rom rom_pbus_set_dco@0x4003cb46 with a0=P?
 libphy.a(phy_pbus.o):txcal_debuge_mode [a2=P+354]: no hit (stores 0, calls 2)
     pcalc 0x6a add on P -
@@ -650,12 +686,18 @@ libphy.a(phy_pwdet.o):pwdet_tone_start [stk64=P>=370]: no hit (stores 0, calls 2
 libphy.a(phy_pwdet.o):pwdet_tone_start [stk64=P>=374]: no hit (stores 0, calls 2)
     call 0x18 call ets_delay_us -> rom ets_delay_us@0x40047e8e with stk80=P>=374
     call 0x34 call ets_delay_us -> rom ets_delay_us@0x40047e8e with stk80=P>=374
+libphy.a(phy_reg.o):force_txrx_off [a1=P+0]: no hit (stores 0, calls 3)
+    call 0x2e call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+0
+    call 0x54 call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+0
+    call 0x66 call ets_delay_us -> rom ets_delay_us@0x40047e8e with a1=P+0
 libphy.a(phy_reg.o):ram1_fe_i2c_reg_renew [root]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):ram1_set_pbus_reg [root]: no hit (stores 0, calls 0)
+libphy.a(phy_reg.o):rom1_disable_wifi_agc [a1=P+0]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):rom1_set_noise_floor [a4=P+0]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):rom_agc_reg_init [a5=P+0]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):rom_bt_tx_dig_gain [a0=P+426]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):rom_open_i2c_xpd [a0=P+426]: no hit (stores 0, calls 0)
+libphy.a(phy_reg.o):rom_phy_bbpll_cal [a1=P>=1]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):rx_agc_reg_opt [root]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):rxiq_set_reg [a2=SP+79;stk196=P+336]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):start_tx_tone_step [stk100=P+370;stk108=P>=370;stk16=P>=370]: no hit (stores 0, calls 0)
@@ -667,22 +709,29 @@ libphy.a(phy_reg.o):stop_tx_tone [a1=SP+31;a4=P?;stk12=P>=374;stk4=P+374]: no hi
 libphy.a(phy_reg.o):stop_tx_tone [a4=P?]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):stop_tx_tone [stk20=P+336]: no hit (stores 0, calls 0)
 libphy.a(phy_reg.o):txiq_set_reg [stk20=P+336]: no hit (stores 0, calls 0)
-libphy.a(phy_rfpll.o):chip_v7_set_chan [root]: no hit (stores 4, calls 0)
+libphy.a(phy_rfpll.o):chip_v7_set_chan [root]: no hit (stores 4, calls 1)
+    p-return 0x9e call chip_v7_set_chan_misc -> libphy.a(phy_rfpll.o):chip_v7_set_chan_misc returns P a0=P+442 -
+    p-return 0xbe call chan14_mic_cfg -> libphy.a(phy_basic.o):chan14_mic_cfg returns P a0=P+442 -
     store 0x2e sb (499, 499)
     store 0x34 sb (801, 801)
     store 0x3c sb (498, 498)
     store 0x40 sb (500, 500)
-libphy.a(phy_rfpll.o):chip_v7_set_chan [a5=P+0]: no hit (stores 4, calls 0)
+    call 0xa6 call get_txcap_data -> libphy.a(phy_init.o):get_txcap_data with a0=P+442
+libphy.a(phy_rfpll.o):chip_v7_set_chan [a5=P+0]: no hit (stores 4, calls 1)
+    p-return 0x9e call chip_v7_set_chan_misc -> libphy.a(phy_rfpll.o):chip_v7_set_chan_misc returns P a0=P+442 -
+    p-return 0xbe call chan14_mic_cfg -> libphy.a(phy_basic.o):chan14_mic_cfg returns P a0=P+442 -
     store 0x2e sb (499, 499)
     store 0x34 sb (801, 801)
     store 0x3c sb (498, 498)
     store 0x40 sb (500, 500)
+    call 0xa6 call get_txcap_data -> libphy.a(phy_init.o):get_txcap_data with a0=P+442
 libphy.a(phy_rfpll.o):chip_v7_set_chan_ana [root]: no hit (stores 1, calls 0)
     store 0x22 sb (498, 498)
 libphy.a(phy_rfpll.o):chip_v7_set_chan_ana [stk12=P>=540;stk8=P>=540]: no hit (stores 1, calls 1)
     store 0x22 sb (498, 498)
     call 0x1c call set_channel_rfpll_freq -> libphy.a(phy_rfpll.o):set_channel_rfpll_freq with stk24=P>=540;stk28=P>=540
 libphy.a(phy_rfpll.o):chip_v7_set_chan_misc [root]: no hit (stores 0, calls 1)
+    p-return 0x62 call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain returns P a0=P+442 -
     call 0x4a call wr_rx_gain_mem -> libphy.a(phy_rx_gain.o):wr_rx_gain_mem with a3=P+744;a4=P+776;a5=P+540
 libphy.a(phy_rfpll.o):chip_v7_set_chan_offset [root]: no hit (stores 2, calls 0)
     store 0x2e sh (224, 225)
@@ -965,9 +1014,10 @@ libphy.a(phy_rx_gain.o):set_rx_gain_param [root]: no hit (stores 1, calls 2)
     store 0x188 sw (288, 291)
     call 0xea call set_rx_gain_cal_dc -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_dc with a4=P+708;a5=P+776;a6=P+540
     call 0x17c call set_rx_gain_cal_iq -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_iq with a2=P+336
-libphy.a(phy_rx_gain.o):set_rx_gain_param [a1=P+288]: no hit (stores 1, calls 3)
+libphy.a(phy_rx_gain.o):set_rx_gain_param [a1=P+288]: no hit (stores 1, calls 4)
     store 0x188 sw (288, 291)
     call 0x42 indirect slot 468 -> rom rom_pbus_debugmode@0x4003c908 with a1=P+288
+    call 0x4e indirect slot 484 -> rom rom_pbus_xpd_rx_on@0x4003c9de with a1=P+288
     call 0xea call set_rx_gain_cal_dc -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_dc with a4=P+708;a5=P+776;a6=P+540
     call 0x17c call set_rx_gain_cal_iq -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_iq with a2=P+336
 libphy.a(phy_rx_gain.o):set_rx_gain_table [root]: no hit (stores 8, calls 4)
@@ -1017,16 +1067,35 @@ libphy.a(phy_rx_gain.o):wr_rx_gain_mem [a3=P+744;a4=P+776;a5=P+540]: no hit (sto
     call 0x272 indirect slot 44 -> rom rom_write_gain_mem@0x4003cfe2 with a5=P+0;stk4=P+744;stk8=P+776
 libphy.a(phy_track.o):pa_i2c_track [root]: no hit (stores 1, calls 0)
     store 0x3a sb (191, 191)
-libphy.a(phy_track.o):phy_param_track_tot [root]: no hit (stores 0, calls 0)
+libphy.a(phy_track.o):phy_param_track [root]: no hit (stores 0, calls 0)
+    external 0x48 phy_exit_critical with a1=P+0: esp_phy/src/phy_init.c:208 void phy_exit_critical(uint32_t level) (A-PROTO) no-hit
+    p-return 0x28 call rom_wifi_track_tx_power -> rom rom_wifi_track_tx_power@0x4003e754 returns P a1=P+0 -
+    p-return 0x34 call rom_bt_track_tx_power -> rom rom_bt_track_tx_power@0x4003e740 returns P a1=P+0 -
+libphy.a(phy_track.o):phy_param_track_tot [root]: no hit (stores 0, calls 2)
+    p-return 0x60 call rom_bt_track_tx_power -> rom rom_bt_track_tx_power@0x4003e740 returns P a1=P+0 -
+    p-return 0x72 call rom_wifi_track_tx_power -> rom rom_wifi_track_tx_power@0x4003e754 returns P a1=P+0 -
+    call 0x84 call rfcal_track -> libphy.a(phy_track.o):rfcal_track with a1=P+0
+    call 0x8c call rom1_tsens_temp_read -> libphy.a(phy_tsens.o):rom1_tsens_temp_read with a1=P+0
 libphy.a(phy_track.o):ram2_rfpll_cap_track [root]: no hit (stores 4, calls 0)
     store 0x4c sb (797, 797)
     store 0x54 sb (801, 801)
     store 0x96 sh (148, 149)
     store 0xb4 sb (797, 797)
 libphy.a(phy_track.o):rfcal_track [root]: no hit (stores 1, calls 1)
+    p-return 0x78 call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain returns P a0=P+442 -
     store 0xa8 sh (532, 533)
     call 0x6a call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292
+libphy.a(phy_track.o):rfcal_track [a1=P+0]: no hit (stores 1, calls 5)
+    p-return 0x78 call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain returns P a0=P+442 -
+    store 0xa8 sh (532, 533)
+    call 0x3e indirect slot 256 -> rom rom_abs_temp@0x4003b72a with a1=P+0
+    call 0x4a indirect slot 8 -> libphy.a(phy_reg.o):rom1_disable_wifi_agc with a1=P+0
+    call 0x4a indirect slot 8 -> rom rom1_disable_wifi_agc@0x4003cf5e with a1=P+0
+    call 0x52 call force_txrx_off -> libphy.a(phy_reg.o):force_txrx_off with a1=P+0
+    call 0x6a call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292
 libphy.a(phy_track.o):rom1_txpwr_cal_track [root]: no hit (stores 4, calls 0)
+    p-return 0x14c call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain returns P a0=P+442 -
+    p-return 0xcc call rom1_bt_set_tx_gain -> libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain returns P a0=P+426 -
     store 0x144 sb (507, 507)
     store 0xb6 sb (506, 506)
     store 0xba sh (150, 151)
@@ -1046,6 +1115,9 @@ libphy.a(phy_tsens.o):get_temp_init [root]: no hit (stores 5, calls 0)
     store 0x4c sh (148, 149)
     store 0x50 sh (532, 533)
 libphy.a(phy_tsens.o):rom1_tsens_temp_read [root]: no hit (stores 1, calls 0)
+    store 0x12 sh (292, 293)
+libphy.a(phy_tsens.o):rom1_tsens_temp_read [a1=P+0]: no hit (stores 1, calls 0)
+    external 0x8 phy_get_tsens_value with a1=P+0: esp_phy/src/phy_override.c:95 int16_t phy_get_tsens_value(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     store 0x12 sh (292, 293)
 libphy.a(phy_tsens.o):tsens_temp_read1 [root]: no hit (stores 1, calls 0)
     store 0x38 sb (170, 170)
@@ -1070,6 +1142,9 @@ libphy.a(phy_tx_cal.o):bt_txpwr_freq [a0=P+377]: no hit (stores 0, calls 1)
     call 0x3a call bt_chan_pwr_interp -> libphy.a(phy_tx_gain.o):bt_chan_pwr_interp with a0=P+377
 libphy.a(phy_tx_cal.o):pwdet_code_cal [root]: no hit (stores 1, calls 0)
     store 0x40 sw (288, 291)
+libphy.a(phy_tx_cal.o):pwdet_code_cal [a1=P>=1]: no hit (stores 1, calls 1)
+    store 0x40 sw (288, 291)
+    call 0x1e call txcal_debuge_mode -> libphy.a(phy_pbus.o):txcal_debuge_mode with a1=P>=1
 libphy.a(phy_tx_cal.o):pwdet_ref_code [root]: no hit (stores 2, calls 0)
     store 0x4e sh (218, 219)
     store 0x6c sh (220, 221)
@@ -1189,6 +1264,15 @@ libphy.a(phy_tx_cal.o):rfcal_txiq [a2=P+354]: no hit (stores 1, calls 1)
 libphy.a(phy_tx_cal.o):tx_cap_init [root]: no hit (stores 2, calls 5)
     store 0x114 sw (288, 291)
     store 0xe0 sb (216, 216)
+    call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344
+    call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347
+    call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347|P+350
+    call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347|P+350|P+353
+    call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P>=344
+libphy.a(phy_tx_cal.o):tx_cap_init [a1=P>=1]: no hit (stores 2, calls 6)
+    store 0x114 sw (288, 291)
+    store 0xe0 sb (216, 216)
+    call 0x50 call txcal_debuge_mode -> libphy.a(phy_pbus.o):txcal_debuge_mode with a1=P>=1
     call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344
     call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347
     call 0xf4 call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347|P+350
@@ -1398,6 +1482,7 @@ libphy.a(phy_tx_cal.o):txiq_cal_init [root]: no hit (stores 1, calls 2)
     call 0x86 call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a2=P+354
 libphy.a(phy_tx_gain.o):bt_chan_pwr_interp [a0=P+377]: no hit (stores 0, calls 0)
 libphy.a(phy_tx_gain.o):bt_tx_gain_init [root]: no hit (stores 0, calls 1)
+    p-return 0x22 call rom1_bt_set_tx_gain -> libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain returns P a0=P+426 -
     call 0x36 call bt_txpwr_freq -> libphy.a(phy_tx_cal.o):bt_txpwr_freq with a0=P+377
 libphy.a(phy_tx_gain.o):phy_get_txpwr_param [root]: no hit (stores 0, calls 0)
 libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain [root]: no hit (stores 0, calls 5)
@@ -1494,6 +1579,7 @@ libphy.a(phy_tx_gain.o):rom_set_tx_gain_mem [a2=P+484;a3=P+456;a4=P+292;a5=P+332
 libphy.a(phy_tx_gain.o):rom_txbbgain_to_index [a2=P+410;a3=P+382]: no hit (stores 0, calls 0)
 libphy.a(phy_tx_gain.o):rom_txbbgain_to_index [a2=P+484;a3=P+456;stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0]: no hit (stores 0, calls 0)
 libphy.a(phy_tx_gain.o):target_power_backoff [root]: no hit (stores 1, calls 1)
+    p-return 0x28 call rom1_bt_set_tx_gain -> libphy.a(phy_tx_gain.o):rom1_bt_set_tx_gain returns P a0=P+426 -
     store 0xc sb (154, 154)
     call 0x1a call ram1_wifi_set_tx_gain -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain with a5=P+0
 libphy.a(phy_tx_gain.o):txcal_gain_check [root]: reviewed (stores 93, calls 0)
@@ -1590,10 +1676,26 @@ libphy.a(phy_tx_gain.o):txcal_gain_check [root]: reviewed (stores 93, calls 0)
     store 0xf0 sh (138, 139)
     store 0xf0 sh (140, 141)
     store 0xfa sb (164, 164)
+rom __call_rom1_bt_set_tx_gain@0x40001c10 [root]: no hit (stores 0, calls 0)
+    p-return 0x40001c10 call 0x4003f17a -> rom rom1_bt_set_tx_gain@0x4003f17a returns P a0=P+426 -
+rom __call_rom1_bt_track_pll_cap@0x40001bfc [root]: no hit (stores 0, calls 0)
+    p-return 0x40001bfc call 0x4003e478 -> rom rom1_bt_track_pll_cap@0x4003e478 returns P a1=P+0 -
+rom __call_rom1_txpwr_cal_track@0x40001c08 [root]: no hit (stores 0, calls 0)
+    p-return 0x40001c08 call 0x4003e5b8 -> rom rom1_txpwr_cal_track@0x4003e5b8 returns P a1=P+0 -
+rom __call_rom1_wifi_set_tx_gain@0x40001c04 [root]: no hit (stores 0, calls 0)
+    p-return 0x40001c04 call 0x4003f08c -> rom rom1_wifi_set_tx_gain@0x4003f08c returns P a0=P+442,a1=P+0 -
+rom __call_rom_bt_track_tx_power@0x40001c28 [root]: no hit (stores 0, calls 0)
+    p-return 0x40001c28 call 0x4003e740 -> rom rom_bt_track_tx_power@0x4003e740 returns P a1=P+0 -
+rom __call_rom_wifi_track_tx_power@0x40001c2c [root]: no hit (stores 0, calls 0)
+    p-return 0x40001c2c call 0x4003e754 -> rom rom_wifi_track_tx_power@0x4003e754 returns P a1=P+0 -
 rom __clzsi2@0x40054882 [stk80=P+370]: no hit (stores 0, calls 0)
 rom __clzsi2@0x40054882 [stk80=P>=370]: no hit (stores 0, calls 0)
 rom __clzsi2@0x40054882 [stk80=P>=374]: no hit (stores 0, calls 0)
+rom ets_delay_us@0x40047e8e [a1=P+0]: no hit (stores 0, calls 0)
 rom ets_delay_us@0x40047e8e [a1=P+288]: no hit (stores 0, calls 0)
+rom ets_delay_us@0x40047e8e [a1=P+292]: no hit (stores 0, calls 0)
+rom ets_delay_us@0x40047e8e [a1=P+386]: no hit (stores 0, calls 0)
+rom ets_delay_us@0x40047e8e [a1=P>=1]: no hit (stores 0, calls 0)
 rom ets_delay_us@0x40047e8e [a1=SP+110;stk144=P+370]: no hit (stores 0, calls 0)
 rom ets_delay_us@0x40047e8e [a1=SP+110;stk144=P>=370;stk228=P+370;stk236=P>=370]: no hit (stores 0, calls 0)
 rom ets_delay_us@0x40047e8e [a1=SP+110;stk144=P>=374;stk228=P+374;stk236=P>=374]: no hit (stores 0, calls 0)
@@ -1625,9 +1727,10 @@ rom rom1_bt_set_tx_gain@0x4003f17a [root]: no hit (stores 0, calls 4)
     call 0x4003f1cc indirect slot 572 -> rom rom1_bt_get_tx_gain@0x4003eada with a0=P+377;a3=P+104;a4=P+32;a5=P+118;a6=P+426;a7=P+410
     call 0x4003f1ee indirect slot 564 -> rom rom_set_tx_gain_mem@0x4003ed30 with a2=P+410;a3=P+382;a4=P+386;a5=P+384
     call 0x4003f208 indirect slot 568 -> rom rom_bt_tx_dig_gain@0x4003d7f2 with a0=P+426
-rom rom1_bt_track_pll_cap@0x4003e478 [root]: no hit (stores 0, calls 2)
+rom rom1_bt_track_pll_cap@0x4003e478 [root]: no hit (stores 0, calls 3)
     call 0x4003e4b6 indirect slot 68 -> rom rom2_rfpll_cap_track@0x4003e506 with a4=P+0
     call 0x4003e4d0 indirect slot 684 -> rom rom_bt_track_tx_power@0x4003e740 with a5=P+0
+    call 0x4003e4e6 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with a1=P+0
 rom rom1_chip_i2c_readReg@0x4003bd18 [a4=P+0]: no hit (stores 0, calls 1)
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with a4=P+0
 rom rom1_chip_i2c_readReg@0x4003bd18 [stk100=P+370]: no hit (stores 0, calls 0)
@@ -1635,103 +1738,103 @@ rom rom1_chip_i2c_readReg@0x4003bd18 [stk100=P+374]: no hit (stores 0, calls 0)
 rom rom1_chip_i2c_readReg@0x4003bd18 [stk116=P+370]: no hit (stores 0, calls 0)
 rom rom1_chip_i2c_readReg@0x4003bd18 [stk116=P+374]: no hit (stores 0, calls 0)
 rom rom1_chip_i2c_readReg@0x4003bd18 [stk120=P>=540;stk124=P>=540]: no hit (stores 0, calls 0)
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk52=P+336]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk52=P+336]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk84=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk84=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk84=P+336
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk84=P+336
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk84=P+336
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk84=P+336
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk84=P+336
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk84=P+336
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk84=P+336
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk84=P+336
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk84=P+336
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk84=P+336
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk56=P>=540;stk60=P>=540]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk56=P>=540;stk60=P>=540]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk88=P>=540;stk92=P>=540: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk88=P>=540;stk92=P>=540: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk88=P>=540;stk92=P>=540
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk88=P>=540;stk92=P>=540
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk88=P>=540;stk92=P>=540
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk88=P>=540;stk92=P>=540
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk88=P>=540;stk92=P>=540
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk88=P>=540;stk92=P>=540
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk88=P>=540;stk92=P>=540
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk88=P>=540;stk92=P>=540
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk88=P>=540;stk92=P>=540
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk88=P>=540;stk92=P>=540
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk68=P+336]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk68=P+336]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk100=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk100=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk100=P+336
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk100=P+336
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk100=P+336
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk100=P+336
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk100=P+336
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk100=P+336
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk100=P+336
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk100=P+336
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk100=P+336
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk100=P+336
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk68=P+370]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk68=P+370]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk100=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk100=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk100=P+370
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk100=P+370
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk100=P+370
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk100=P+370
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk100=P+370
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk100=P+370
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk100=P+370
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk100=P+370
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk100=P+370
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk100=P+370
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk68=P+374]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk68=P+374]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk100=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk100=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk100=P+374
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk100=P+374
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk100=P+374
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk100=P+374
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk100=P+374
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk100=P+374
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk100=P+374
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk100=P+374
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk100=P+374
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk100=P+374
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk84=P+336]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk84=P+336]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk116=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk116=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk116=P+336
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk116=P+336
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk116=P+336
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk116=P+336
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk116=P+336
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk116=P+336
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk116=P+336
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk116=P+336
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk116=P+336
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+336
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk84=P+370]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk84=P+370]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk116=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk116=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk116=P+370
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk116=P+370
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk116=P+370
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk116=P+370
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk116=P+370
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk116=P+370
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk116=P+370
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk116=P+370
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk116=P+370
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+370
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk84=P+374]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk84=P+374]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk116=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk116=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk116=P+374
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk116=P+374
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk116=P+374
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk116=P+374
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk116=P+374
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk116=P+374
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk116=P+374
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk116=P+374
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk116=P+374
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+374
-rom rom1_chip_i2c_readReg@0x4003bd18 [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 10)
+rom rom1_chip_i2c_readReg@0x4003bd18 [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 8)
+    external 0x4003bd3e phy_i2c_enter_critical with stk120=P>=540;stk124=P>=540: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003bd74 phy_i2c_exit_critical with stk120=P>=540;stk124=P>=540: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003bd32 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk120=P>=540;stk124=P>=540
-    call 0x4003bd3e indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk120=P>=540;stk124=P>=540
     call 0x4003bd3e indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk120=P>=540;stk124=P>=540
     call 0x4003bd4a indirect slot 376 -> rom rom_get_i2c_read_mask@0x4003bc66 with stk120=P>=540;stk124=P>=540
     call 0x4003bd58 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk120=P>=540;stk124=P>=540
     call 0x4003bd58 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk120=P>=540;stk124=P>=540
     call 0x4003bd6a indirect slot 396 -> rom rom_chip_i2c_readReg_org@0x4003bce2 with stk120=P>=540;stk124=P>=540
-    call 0x4003bd74 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk120=P>=540;stk124=P>=540
     call 0x4003bd74 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk120=P>=540;stk124=P>=540
     call 0x4003bd80 indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk120=P>=540;stk124=P>=540
 rom rom1_chip_i2c_writeReg@0x4003c00c [a4=P+0]: no hit (stores 0, calls 1)
@@ -1746,69 +1849,70 @@ rom rom1_chip_i2c_writeReg@0x4003c00c [stk116=P+374]: no hit (stores 0, calls 1)
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk116=P+374
 rom rom1_chip_i2c_writeReg@0x4003c00c [stk120=P>=540;stk124=P>=540]: no hit (stores 0, calls 1)
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk120=P>=540;stk124=P>=540
-rom rom1_chip_i2c_writeReg@0x4003c00c [stk12=P>=540;stk8=P>=540]: no hit (stores 0, calls 8)
+rom rom1_chip_i2c_writeReg@0x4003c00c [stk12=P>=540;stk8=P>=540]: no hit (stores 0, calls 6)
+    external 0x4003c034 phy_i2c_enter_critical with stk40=P>=540;stk44=P>=540: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003c074 phy_i2c_exit_critical with stk40=P>=540;stk44=P>=540: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c028 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk40=P>=540;stk44=P>=540
-    call 0x4003c034 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk40=P>=540;stk44=P>=540
     call 0x4003c034 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk40=P>=540;stk44=P>=540
     call 0x4003c040 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk40=P>=540;stk44=P>=540
     call 0x4003c040 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk40=P>=540;stk44=P>=540
-    call 0x4003c074 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk40=P>=540;stk44=P>=540
     call 0x4003c074 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk40=P>=540;stk44=P>=540
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk12=P>=540;stk8=P>=540
-rom rom1_chip_i2c_writeReg@0x4003c00c [stk20=P+336]: no hit (stores 0, calls 8)
+rom rom1_chip_i2c_writeReg@0x4003c00c [stk20=P+336]: no hit (stores 0, calls 6)
+    external 0x4003c034 phy_i2c_enter_critical with stk52=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003c074 phy_i2c_exit_critical with stk52=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c028 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk52=P+336
-    call 0x4003c034 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk52=P+336
     call 0x4003c034 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk52=P+336
     call 0x4003c040 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk52=P+336
     call 0x4003c040 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk52=P+336
-    call 0x4003c074 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk52=P+336
     call 0x4003c074 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk52=P+336
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk20=P+336
-rom rom1_chip_i2c_writeReg@0x4003c00c [stk36=P+336]: no hit (stores 0, calls 8)
+rom rom1_chip_i2c_writeReg@0x4003c00c [stk36=P+336]: no hit (stores 0, calls 6)
+    external 0x4003c034 phy_i2c_enter_critical with stk68=P+336: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003c074 phy_i2c_exit_critical with stk68=P+336: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c028 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk68=P+336
-    call 0x4003c034 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk68=P+336
     call 0x4003c034 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk68=P+336
     call 0x4003c040 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk68=P+336
     call 0x4003c040 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk68=P+336
-    call 0x4003c074 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk68=P+336
     call 0x4003c074 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk68=P+336
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk36=P+336
-rom rom1_chip_i2c_writeReg@0x4003c00c [stk36=P+370]: no hit (stores 0, calls 8)
+rom rom1_chip_i2c_writeReg@0x4003c00c [stk36=P+370]: no hit (stores 0, calls 6)
+    external 0x4003c034 phy_i2c_enter_critical with stk68=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003c074 phy_i2c_exit_critical with stk68=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c028 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk68=P+370
-    call 0x4003c034 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk68=P+370
     call 0x4003c034 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk68=P+370
     call 0x4003c040 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk68=P+370
     call 0x4003c040 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk68=P+370
-    call 0x4003c074 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk68=P+370
     call 0x4003c074 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk68=P+370
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk36=P+370
-rom rom1_chip_i2c_writeReg@0x4003c00c [stk36=P+374]: no hit (stores 0, calls 8)
+rom rom1_chip_i2c_writeReg@0x4003c00c [stk36=P+374]: no hit (stores 0, calls 6)
+    external 0x4003c034 phy_i2c_enter_critical with stk68=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003c074 phy_i2c_exit_critical with stk68=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c028 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk68=P+374
-    call 0x4003c034 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk68=P+374
     call 0x4003c034 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk68=P+374
     call 0x4003c040 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk68=P+374
     call 0x4003c040 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk68=P+374
-    call 0x4003c074 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk68=P+374
     call 0x4003c074 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk68=P+374
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk36=P+374
-rom rom1_chip_i2c_writeReg@0x4003c00c [stk4=P+370]: no hit (stores 0, calls 8)
+rom rom1_chip_i2c_writeReg@0x4003c00c [stk4=P+370]: no hit (stores 0, calls 6)
+    external 0x4003c034 phy_i2c_enter_critical with stk36=P+370: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003c074 phy_i2c_exit_critical with stk36=P+370: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c028 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk36=P+370
-    call 0x4003c034 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk36=P+370
     call 0x4003c034 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk36=P+370
     call 0x4003c040 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk36=P+370
     call 0x4003c040 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk36=P+370
-    call 0x4003c074 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk36=P+370
     call 0x4003c074 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk36=P+370
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk4=P+370
-rom rom1_chip_i2c_writeReg@0x4003c00c [stk4=P+374]: no hit (stores 0, calls 8)
+rom rom1_chip_i2c_writeReg@0x4003c00c [stk4=P+374]: no hit (stores 0, calls 6)
+    external 0x4003c034 phy_i2c_enter_critical with stk36=P+374: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
+    external 0x4003c074 phy_i2c_exit_critical with stk36=P+374: esp_phy/src/phy_override.c:56 void phy_i2c_exit_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c028 indirect slot 388 -> rom rom_enter_critical_phy@0x4003b724 with stk36=P+374
-    call 0x4003c034 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with stk36=P+374
     call 0x4003c034 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with stk36=P+374
     call 0x4003c040 indirect slot 384 -> libphy.a(phy_i2c.o):rom1_get_i2c_hostid with stk36=P+374
     call 0x4003c040 indirect slot 384 -> rom rom1_get_i2c_hostid@0x4003bcaa with stk36=P+374
-    call 0x4003c074 indirect slot 48 -> libphy.a(phy_i2c.o):phy_i2c_exit_critical with stk36=P+374
     call 0x4003c074 indirect slot 48 -> rom rom2_phy_i2c_exit_critical@0x4003bc64 with stk36=P+374
     call 0x4003c08a indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with stk4=P+374
+rom rom1_disable_wifi_agc@0x4003cf5e [a1=P+0]: no hit (stores 0, calls 0)
 rom rom1_get_chan_target_power@0x4003eed8 [root]: no hit (stores 0, calls 0)
 rom rom1_get_chan_target_power@0x4003eed8 [a6=P+261]: no hit (stores 0, calls 2)
     call 0x4003ef0c indirect slot 296 -> libphy.a(phy_tx_gain.o):rom1_get_rate_fcc_index with a3=P+261;a6=P+261
@@ -1831,9 +1935,10 @@ rom rom1_get_i2c_hostid@0x4003bcaa [stk84=P+336]: no hit (stores 0, calls 0)
 rom rom1_get_i2c_hostid@0x4003bcaa [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 0)
 rom rom1_get_rate_fcc_index@0x4003ee5a [a3=P+261;a6=P+261]: no hit (stores 0, calls 0)
     pcalc 0x4003ee76 add on P -
+rom rom1_phy_dis_hw_set_freq@0x4003bc2e [a0=P+0]: no hit (stores 0, calls 0)
 rom rom1_phy_i2c_init1@0x4003c20e [root]: no hit (stores 0, calls 0)
-rom rom1_phy_i2c_init1@0x4003c20e [a0=P+426]: no hit (stores 0, calls 2)
-    call 0x4003c226 indirect slot 312 -> libphy.a(phy_i2c.o):phy_i2c_enter_critical with a0=P+426
+rom rom1_phy_i2c_init1@0x4003c20e [a0=P+426]: no hit (stores 0, calls 1)
+    external 0x4003c226 phy_i2c_enter_critical with a0=P+426: esp_phy/src/phy_override.c:51 void phy_i2c_enter_critical(void), strong, overrides libphy's weak copy (A-PROTO) no-hit
     call 0x4003c226 indirect slot 312 -> rom rom2_phy_i2c_enter_critical@0x4003bc62 with a0=P+426
 rom rom1_phy_wakeup_init@0x4003c58c [root]: no hit (stores 0, calls 13)
     call 0x4003c5cc indirect slot 516 -> rom rom2_tsens_read_init1@0x4003e90c with a4=P+0
@@ -1852,13 +1957,15 @@ rom rom1_phy_wakeup_init@0x4003c58c [root]: no hit (stores 0, calls 13)
 rom rom1_set_noise_floor@0x4003d670 [a4=P+0]: no hit (stores 0, calls 0)
 rom rom1_tsens_temp_read@0x4003e9ca [root]: no hit (stores 1, calls 0)
     store 0x4003e9f0 sh (146, 147)
-rom rom1_txpwr_cal_track@0x4003e5b8 [root]: no hit (stores 4, calls 3)
+rom rom1_txpwr_cal_track@0x4003e5b8 [root]: no hit (stores 4, calls 4)
     external 0x4003e6ba ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21) no-hit
+    p-return 0x4003e69e indirect slot 660 -> rom rom1_bt_set_tx_gain@0x4003f17a returns P a0=P+426 -
     store 0x4003e684 sb (506, 506)
     store 0x4003e688 sh (150, 151)
     store 0x4003e690 sb (508, 508)
     store 0x4003e718 sb (507, 507)
     call 0x4003e626 indirect slot 40 -> rom rom_get_data_sat@0x4003b7be with a5=P+0
+    call 0x4003e6dc indirect slot 612 -> rom rom_phy_bbpll_cal@0x4003d698 with a1=P+0
     call 0x4003e726 indirect slot 648 -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain with a5=P+0
     call 0x4003e726 indirect slot 648 -> rom rom1_wifi_set_tx_gain@0x4003f08c with a5=P+0
 rom rom1_wifi_get_tx_gain@0x4003ebf4 [a1=P+367;a2=SP+32;a5=P+14;a6=P+32;a7=P+68;stk0=P+442;stk12=P+0;stk4=P+456;stk8=P+484]: no hit (stores 3, calls 3)
@@ -1964,13 +2071,17 @@ rom rom2_ulp_code_track@0x4003e768 [root]: no hit (stores 1, calls 0)
 rom rom2_ulp_ext_code_set@0x4003e808 [root]: no hit (stores 2, calls 0)
     store 0x4003e836 sb (159, 159)
     store 0x4003e846 sb (160, 160)
+rom rom_abs_temp@0x4003b72a [a1=P+0]: no hit (stores 0, calls 0)
 rom rom_abs_temp@0x4003b72a [stk100=P+336]: no hit (stores 0, calls 0)
 rom rom_abs_temp@0x4003b72a [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 0)
 rom rom_agc_reg_init@0x4003d42e [a5=P+0]: no hit (stores 0, calls 0)
 rom rom_bb_bss_cbw40@0x4003b822 [a5=P+0]: no hit (stores 0, calls 0)
 rom rom_bt_bb_to_index@0x4003ea40 [a2=P+410;a3=P+382]: no hit (stores 0, calls 0)
 rom rom_bt_bb_to_index@0x4003ea40 [a2=P+484;a3=P+456;stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0]: no hit (stores 0, calls 0)
+rom rom_bt_track_tx_power@0x4003e740 [root]: no hit (stores 0, calls 0)
+    p-return 0x4003e752 indirect slot 652 -> rom rom1_txpwr_cal_track@0x4003e5b8 returns P a1=P+0 -
 rom rom_bt_track_tx_power@0x4003e740 [a5=P+0]: no hit (stores 0, calls 0)
+    p-return 0x4003e752 indirect slot 652 -> rom rom1_txpwr_cal_track@0x4003e5b8 returns P a1=P+0 -
 rom rom_bt_tx_dig_gain@0x4003d7f2 [a0=P+426]: no hit (stores 0, calls 0)
 rom rom_chan_to_freq@0x4003d9be [a3=P+370;a4=P>=367;stk36=P+370]: no hit (stores 0, calls 0)
     external 0x4003d9d4 ets_printf with a3=P+370;a4=P>=367;stk52=P+370: ROM console text; no %n in any format (pt-arity ruling 2026-12-21) no-hit
@@ -2021,6 +2132,7 @@ rom rom_enter_critical_phy@0x4003b724 [stk68=P+370]: no hit (stores 0, calls 0)
 rom rom_enter_critical_phy@0x4003b724 [stk68=P+374]: no hit (stores 0, calls 0)
 rom rom_enter_critical_phy@0x4003b724 [stk84=P+336]: no hit (stores 0, calls 0)
 rom rom_enter_critical_phy@0x4003b724 [stk88=P>=540;stk92=P>=540]: no hit (stores 0, calls 0)
+rom rom_exit_critical_phy@0x4003b728 [a1=P+0]: no hit (stores 0, calls 0)
 rom rom_exit_critical_phy@0x4003b728 [stk100=P+336]: no hit (stores 0, calls 0)
 rom rom_exit_critical_phy@0x4003b728 [stk100=P+370]: no hit (stores 0, calls 0)
 rom rom_exit_critical_phy@0x4003b728 [stk100=P+374]: no hit (stores 0, calls 0)
@@ -2204,13 +2316,30 @@ rom rom_noise_check_loop@0x4003e1cc [root]: no hit (stores 3, calls 2)
     call 0x4003e2d6 indirect slot 140 -> libphy.a(phy_reg.o):rom1_set_noise_floor with a4=P+0
     call 0x4003e2d6 indirect slot 140 -> rom rom1_set_noise_floor@0x4003d670 with a4=P+0
 rom rom_open_i2c_xpd@0x4003d57e [a0=P+426]: no hit (stores 0, calls 0)
-rom rom_pbus_debugmode@0x4003c908 [a0=P+292]: no hit (stores 0, calls 0)
-rom rom_pbus_debugmode@0x4003c908 [a0=P+386]: no hit (stores 0, calls 0)
 rom rom_pbus_debugmode@0x4003c908 [a1=P+288]: no hit (stores 0, calls 2)
     call 0x4003c916 indirect slot 448 -> libphy.a(phy_pbus.o):ram_pbus_force_mode with a1=P+288
     call 0x4003c916 indirect slot 448 -> rom rom_pbus_force_mode@0x4003c740 with a1=P+288
-rom rom_pbus_force_mode@0x4003c740 [a1=P+288]: no hit (stores 0, calls 1)
+rom rom_pbus_debugmode@0x4003c908 [a1=P+292]: no hit (stores 0, calls 2)
+    call 0x4003c916 indirect slot 448 -> libphy.a(phy_pbus.o):ram_pbus_force_mode with a1=P+292
+    call 0x4003c916 indirect slot 448 -> rom rom_pbus_force_mode@0x4003c740 with a1=P+292
+rom rom_pbus_debugmode@0x4003c908 [a1=P+386]: no hit (stores 0, calls 2)
+    call 0x4003c916 indirect slot 448 -> libphy.a(phy_pbus.o):ram_pbus_force_mode with a1=P+386
+    call 0x4003c916 indirect slot 448 -> rom rom_pbus_force_mode@0x4003c740 with a1=P+386
+rom rom_pbus_debugmode@0x4003c908 [a1=P>=1]: no hit (stores 0, calls 2)
+    call 0x4003c916 indirect slot 448 -> libphy.a(phy_pbus.o):ram_pbus_force_mode with a1=P>=1
+    call 0x4003c916 indirect slot 448 -> rom rom_pbus_force_mode@0x4003c740 with a1=P>=1
+rom rom_pbus_force_mode@0x4003c740 [a1=P+288]: no hit (stores 0, calls 2)
     call 0x4003c7a0 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P+288
+    call 0x4003c7c6 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P+288
+rom rom_pbus_force_mode@0x4003c740 [a1=P+292]: no hit (stores 0, calls 2)
+    call 0x4003c7a0 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P+292
+    call 0x4003c7c6 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P+292
+rom rom_pbus_force_mode@0x4003c740 [a1=P+386]: no hit (stores 0, calls 2)
+    call 0x4003c7a0 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P+386
+    call 0x4003c7c6 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P+386
+rom rom_pbus_force_mode@0x4003c740 [a1=P>=1]: no hit (stores 0, calls 2)
+    call 0x4003c7a0 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P>=1
+    call 0x4003c7c6 call 0x40047e8e -> rom ets_delay_us@0x40047e8e with a1=P>=1
 rom rom_pbus_force_test@0x4003c876 [a4=P+336;stk52=P+336]: no hit (stores 0, calls 0)
 rom rom_pbus_force_test@0x4003c876 [stk12=P+540;stk8=P>=540]: no hit (stores 0, calls 0)
 rom rom_pbus_force_test@0x4003c876 [stk12=P>=540;stk8=P>=540]: no hit (stores 0, calls 0)
@@ -2249,6 +2378,9 @@ rom rom_pbus_set_rxgain@0x4003c928 [a4=P>=708|SP+76;stk12=P>=540;stk8=P>=540]: n
 rom rom_pbus_set_rxgain@0x4003c928 [stk12=P+540;stk8=P>=540]: no hit (stores 0, calls 2)
     call 0x4003c982 indirect slot 460 -> rom rom_pbus_force_test@0x4003c876 with stk24=P>=540;stk28=P+540
     call 0x4003c99c indirect slot 460 -> rom rom_pbus_force_test@0x4003c876 with stk12=P+540;stk8=P>=540
+rom rom_pbus_xpd_rx_on@0x4003c9de [a1=P+288]: no hit (stores 0, calls 0)
+rom rom_phy_bbpll_cal@0x4003d698 [a1=P+0]: no hit (stores 0, calls 0)
+rom rom_phy_bbpll_cal@0x4003d698 [a1=P>=1]: no hit (stores 0, calls 0)
 rom rom_phy_param_addr@0x4003dbf0 [a0=P+0]: no hit (stores 0, calls 0)
     slot-store 0x4003dbf4 P+0 to phy_param_rom (the modelled ROM channel: its loads seed P+0) -
 rom rom_phy_reg_init@0x4003c45e [root]: no hit (stores 0, calls 3)
@@ -2325,6 +2457,7 @@ rom rom_set_txcap_reg@0x4003c13a [a0=P+344;stk4=P+374]: no hit (stores 0, calls 
     call 0x4003c1c6 indirect slot 436 -> rom rom_i2c_writeReg@0x4003c08c with stk4=P+374
 rom rom_set_txclk_en@0x4003d5c2 [a1=P+292;a2=P+332;a4=P>=0]: no hit (stores 0, calls 0)
 rom rom_set_txclk_en@0x4003d5c2 [a1=P+386;a2=P+384;a4=P>=0]: no hit (stores 0, calls 0)
+rom rom_set_txclk_en@0x4003d5c2 [a1=P>=1;a4=P>=0]: no hit (stores 0, calls 0)
 rom rom_set_txclk_en@0x4003d5c2 [a2=P+354;a4=P>=0]: no hit (stores 0, calls 0)
 rom rom_set_txclk_en@0x4003d5c2 [a4=P>=0]: no hit (stores 0, calls 0)
 rom rom_set_txclk_en@0x4003d5c2 [stk12=P>=540;stk8=P>=540]: no hit (stores 0, calls 0)
@@ -2335,14 +2468,16 @@ rom rom_tx_pwctrl_bg_init@0x4003ce9a [a0=P+426]: no hit (stores 0, calls 1)
 rom rom_txbbgain_to_index@0x4003ea88 [a2=P+410;a3=P+382]: no hit (stores 0, calls 0)
 rom rom_txbbgain_to_index@0x4003ea88 [a2=P+484;a3=P+456;stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0]: no hit (stores 0, calls 0)
 rom rom_wifi_agc_sat_gain@0x4003d68c [a4=P+0]: no hit (stores 0, calls 0)
+rom rom_wifi_track_tx_power@0x4003e754 [root]: no hit (stores 0, calls 0)
+    p-return 0x4003e766 indirect slot 652 -> rom rom1_txpwr_cal_track@0x4003e5b8 returns P a1=P+0 -
 rom rom_write_chan_freq@0x4003d3d4 [a4=P+0]: no hit (stores 0, calls 1)
     call 0x4003d3ea indirect slot 504 -> rom rom_chan_to_freq@0x4003d9be with a4=P+0
 rom rom_write_gain_mem@0x4003cfe2 [a5=P+0]: no hit (stores 0, calls 0)
 rom rom_write_gain_mem@0x4003cfe2 [a5=P+0;stk4=P+708;stk8=P+776]: no hit (stores 0, calls 0)
 rom rom_write_gain_mem@0x4003cfe2 [a5=P+0;stk4=P+744;stk8=P+776]: no hit (stores 0, calls 0)
 rom rom_write_gain_mem@0x4003cfe2 [stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0]: no hit (stores 0, calls 0)
-# call sites in the roots that pass P: 126 (RAM 79, ROM 47)
-#   no-write: 123
+# call sites in the roots that pass P: 140 (RAM 91, ROM 49)
+#   no-write: 137
 #   reviewed: 3
 #   HIT: 0
   site libphy.a(phy_basic.o):rom_set_chan_reg 0xca no-write (1 contexts) indirect slot 208 -> rom rom_set_rx_comp@0x4003d36e with a1=P+182;a2=P+185
@@ -2357,7 +2492,7 @@ rom rom_write_gain_mem@0x4003cfe2 [stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0
   site libphy.a(phy_feature.o):phy_set_rate 0xfe no-write (1 contexts) call rom1_wifi_tx_dig_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442;a2=P>=0
   site libphy.a(phy_feature.o):phy_set_rate_xiaomi 0x13c no-write (1 contexts) call rom1_wifi_tx_dig_gain -> libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain with a0=P+442;a2=P>=0
   site libphy.a(phy_feature.o):phy_txtone_start 0x28 no-write (2 contexts) call set_rf_freq_offset -> libphy.a(phy_rfpll.o):set_rf_freq_offset with a5=P+0
-  site libphy.a(phy_feature.o):phy_txtone_stop 0x54 no-write (1 contexts) call chip_v7_set_chan -> libphy.a(phy_rfpll.o):chip_v7_set_chan with a5=P+0
+  site libphy.a(phy_feature.o):phy_txtone_stop 0x54 no-write (2 contexts) call chip_v7_set_chan -> libphy.a(phy_rfpll.o):chip_v7_set_chan with a5=P+0
   site libphy.a(phy_hw_freq.o):freq_get_i2c_data 0x8e no-write (1 contexts) indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344
   site libphy.a(phy_hw_freq.o):freq_get_i2c_data 0x8e no-write (1 contexts) indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344
   site libphy.a(phy_hw_freq.o):set_chan_freq_sw_start 0x2c no-write (1 contexts) call correct_rfpll_offset -> libphy.a(phy_rfpll.o):correct_rfpll_offset with a2=P+226
@@ -2368,32 +2503,44 @@ rom rom_write_gain_mem@0x4003cfe2 [stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0
   site libphy.a(phy_init.o):ram1_phy_wakeup_init 0x1f4 no-write (3 contexts) indirect slot 352 -> rom rom_tx_pwctrl_bg_init@0x4003ce9a with a0=P+426
   site libphy.a(phy_init.o):ram1_phy_wakeup_init 0x1fc no-write (1 contexts) indirect slot 508 -> libphy.a(phy_reg.o):rom_open_i2c_xpd with a0=P+426
   site libphy.a(phy_init.o):ram1_phy_wakeup_init 0x1fc no-write (1 contexts) indirect slot 508 -> rom rom_open_i2c_xpd@0x4003d57e with a0=P+426
-  site libphy.a(phy_init.o):ram1_phy_wakeup_init 0x202 no-write (2 contexts) call rom1_phy_i2c_init1 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426
+  site libphy.a(phy_init.o):ram1_phy_wakeup_init 0x202 no-write (1 contexts) call rom1_phy_i2c_init1 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426
   site libphy.a(phy_init.o):phy_get_romfunc_addr 0x38 no-write (1 contexts) call rom_phy_param_addr -> libphy.a(phy_rom.o):rom_phy_param_addr with a0=P+0
   site libphy.a(phy_init.o):phy_get_romfunc_addr 0x38 no-write (1 contexts) call rom_phy_param_addr -> rom rom_phy_param_addr@0x4003dbf0 with a0=P+0
   site libphy.a(phy_init.o):rf_cal_data_recovery 0x22 no-write (0 contexts) external: memcpy with a0=P+288: C contract: writes [a0, a0+n), reads [a1, a1+n); retains nothing
+  site libphy.a(phy_init.o):bb_init 0x3e no-write (1 contexts) call set_pbus_mem -> libphy.a(phy_pbus.o):set_pbus_mem with a1=P>=1
   site libphy.a(phy_init.o):bb_init 0x6a no-write (2 contexts) call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292
+  site libphy.a(phy_init.o):bb_init 0x80 no-write (8 contexts) call pwdet_code_cal -> libphy.a(phy_tx_cal.o):pwdet_code_cal with a1=P>=1
+  site libphy.a(phy_init.o):bb_init 0x88 no-write (13 contexts) call tx_cap_init -> libphy.a(phy_tx_cal.o):tx_cap_init with a1=P>=1
+  site libphy.a(phy_init.o):bb_init 0x90 no-write (1 contexts) call freq_i2c_data_write -> libphy.a(phy_hw_freq.o):freq_i2c_data_write with a1=P>=1
+  site libphy.a(phy_init.o):register_chipv7_phy 0x7e no-write (1 contexts) indirect slot 552 -> libphy.a(phy_hw_freq.o):ram1_phy_dis_hw_set_freq with a0=P+0
+  site libphy.a(phy_init.o):register_chipv7_phy 0x7e no-write (1 contexts) indirect slot 552 -> rom rom1_phy_dis_hw_set_freq@0x4003bc2e with a0=P+0
+  site libphy.a(phy_init.o):register_chipv7_phy 0xa8 no-write (1 contexts) call phy_get_rf_cal_version -> libphy.a(phy_api.o):phy_get_rf_cal_version with a1=P>=1
+  site libphy.a(phy_init.o):register_chipv7_phy 0x104 no-write (6 contexts) call rf_init -> libphy.a(phy_init.o):rf_init with a1=P>=1
   site libphy.a(phy_pbus.o):txcal_debuge_mode 0x36 no-write (1 contexts) indirect slot 80 -> rom rom_set_txclk_en@0x4003d5c2 with a4=P>=0
   site libphy.a(phy_pbus.o):txcal_debuge_mode 0x6c no-write (1 contexts) indirect slot 496 -> rom rom_pbus_set_dco@0x4003cb46 with a0=P?
   site libphy.a(phy_rfpll.o):chip_v7_set_chan_misc 0x4a no-write (2 contexts) call wr_rx_gain_mem -> libphy.a(phy_rx_gain.o):wr_rx_gain_mem with a3=P+744;a4=P+776;a5=P+540
+  site libphy.a(phy_rfpll.o):chip_v7_set_chan 0xa6 no-write (1 contexts) call get_txcap_data -> libphy.a(phy_init.o):get_txcap_data with a0=P+442
   site libphy.a(phy_rx_cal.o):rom_noise_check_loop 0x82 no-write (0 contexts) external: phy_printf with a4=P+0: esp_phy/src/lib_printf.c console text; no %n in any format (pt-arity ruling 2026-12-21)
   site libphy.a(phy_rx_gain.o):wr_rx_gain_mem 0x272 no-write (1 contexts) indirect slot 44 -> rom rom_write_gain_mem@0x4003cfe2 with a5=P+0
-  site libphy.a(phy_rx_gain.o):set_rx_gain_param 0xea no-write (97 contexts) call set_rx_gain_cal_dc -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_dc with a4=P+708;a5=P+776;a6=P+540
-  site libphy.a(phy_rx_gain.o):set_rx_gain_param 0x17c no-write (98 contexts) call set_rx_gain_cal_iq -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_iq with a2=P+336
-  site libphy.a(phy_rx_gain.o):set_rx_gain_table 0x146 no-write (200 contexts) call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288
-  site libphy.a(phy_rx_gain.o):set_rx_gain_table 0x17e no-write (200 contexts) call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288
+  site libphy.a(phy_rx_gain.o):set_rx_gain_param 0xea no-write (91 contexts) call set_rx_gain_cal_dc -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_dc with a4=P+708;a5=P+776;a6=P+540
+  site libphy.a(phy_rx_gain.o):set_rx_gain_param 0x17c no-write (88 contexts) call set_rx_gain_cal_iq -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_iq with a2=P+336
+  site libphy.a(phy_rx_gain.o):set_rx_gain_table 0x146 no-write (185 contexts) call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288
+  site libphy.a(phy_rx_gain.o):set_rx_gain_table 0x17e no-write (185 contexts) call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288
   site libphy.a(phy_rx_gain.o):set_rx_gain_table 0x1b2 no-write (2 contexts) call wr_rx_gain_mem -> libphy.a(phy_rx_gain.o):wr_rx_gain_mem with a3=P+708;a4=P+776;a5=P+540
   site libphy.a(phy_rx_gain.o):set_rx_gain_table 0x1de no-write (2 contexts) call wr_rx_gain_mem -> libphy.a(phy_rx_gain.o):wr_rx_gain_mem with a3=P+744;a4=P+776;a5=P+540
-  site libphy.a(phy_rx_gain.o):rx_blocking_set 0x24 no-write (205 contexts) call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0
-  site libphy.a(phy_rx_gain.o):rx_table_track 0x44 no-write (205 contexts) call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0
+  site libphy.a(phy_rx_gain.o):rx_blocking_set 0x24 no-write (190 contexts) call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0
+  site libphy.a(phy_rx_gain.o):rx_table_track 0x44 no-write (190 contexts) call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0
+  site libphy.a(phy_track.o):phy_param_track 0x48 no-write (0 contexts) external: phy_exit_critical with a1=P+0: esp_phy/src/phy_init.c:208 void phy_exit_critical(uint32_t level) (A-PROTO)
   site libphy.a(phy_track.o):rfcal_track 0x6a no-write (2 contexts) call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292
+  site libphy.a(phy_track.o):phy_param_track_tot 0x84 no-write (8 contexts) call rfcal_track -> libphy.a(phy_track.o):rfcal_track with a1=P+0
+  site libphy.a(phy_track.o):phy_param_track_tot 0x8c no-write (1 contexts) call rom1_tsens_temp_read -> libphy.a(phy_tsens.o):rom1_tsens_temp_read with a1=P+0
   site libphy.a(phy_tx_cal.o):bt_txdc_cal 0xae no-write (1 contexts) call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386
   site libphy.a(phy_tx_cal.o):bt_txdc_cal 0xae no-write (1 contexts) call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386|P+394
   site libphy.a(phy_tx_cal.o):bt_txdc_cal 0xae no-write (1 contexts) call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386|P+394|P+402
   site libphy.a(phy_tx_cal.o):bt_txdc_cal 0xae no-write (1 contexts) call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P+386|P+394|P+402|P+410
   site libphy.a(phy_tx_cal.o):bt_txdc_cal 0xae no-write (1 contexts) call txdc_cal_v70 -> libphy.a(phy_tx_cal.o):txdc_cal_v70 with a0=P>=386
-  site libphy.a(phy_tx_cal.o):bt_txiq_cal 0xa0 no-write (7 contexts) call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+386;a2=P+384
-  site libphy.a(phy_tx_cal.o):txiq_cal_init 0x52 no-write (7 contexts) call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+292;a2=P+332
+  site libphy.a(phy_tx_cal.o):bt_txiq_cal 0xa0 no-write (10 contexts) call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+386;a2=P+384
+  site libphy.a(phy_tx_cal.o):txiq_cal_init 0x52 no-write (10 contexts) call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+292;a2=P+332
   site libphy.a(phy_tx_cal.o):txiq_cal_init 0x86 no-write (4 contexts) call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a2=P+354
   site libphy.a(phy_tx_cal.o):tx_cap_init 0xf4 no-write (1 contexts) call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344
   site libphy.a(phy_tx_cal.o):tx_cap_init 0xf4 no-write (1 contexts) call rfcal_txcap -> libphy.a(phy_tx_cal.o):rfcal_txcap with a3=P+344|P+347
@@ -2411,11 +2558,11 @@ rom rom_write_gain_mem@0x4003cfe2 [stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0
       reviewed rfcal_pwrctrl+0x1e6
   site libphy.a(phy_tx_cal.o):tx_pwctrl_init 0x48 no-write (1 contexts) indirect slot 276 -> libphy.a(phy_i2c.o):rom_set_txcap_reg with a0=P+344
   site libphy.a(phy_tx_cal.o):tx_pwctrl_init 0x48 no-write (1 contexts) indirect slot 276 -> rom rom_set_txcap_reg@0x4003c13a with a0=P+344
-  site libphy.a(phy_tx_cal.o):tx_pwctrl_init 0x7c reviewed (107 contexts) call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+367;a2=P+373;a3=P+370
+  site libphy.a(phy_tx_cal.o):tx_pwctrl_init 0x7c reviewed (99 contexts) call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+367;a2=P+373;a3=P+370
       reviewed rfcal_pwrctrl+0x190
       reviewed rfcal_pwrctrl+0x1e6
   site libphy.a(phy_tx_cal.o):bt_tx_pwctrl_init 0x14e no-write (1 contexts) indirect slot 496 -> rom rom_pbus_set_dco@0x4003cb46 with a0=P>=0
-  site libphy.a(phy_tx_cal.o):bt_tx_pwctrl_init 0x17c reviewed (107 contexts) call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+377;a2=P+380;a3=P+374
+  site libphy.a(phy_tx_cal.o):bt_tx_pwctrl_init 0x17c reviewed (99 contexts) call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+377;a2=P+380;a3=P+374
       reviewed rfcal_pwrctrl+0x190
       reviewed rfcal_pwrctrl+0x1e6
   site libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain 0x68 no-write (3 contexts) call rom1_get_chan_target_power -> libphy.a(phy_tx_gain.o):rom1_get_chan_target_power with a6=P+261
@@ -2449,8 +2596,8 @@ rom rom_write_gain_mem@0x4003cfe2 [stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0
   site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c670 no-write (3 contexts) indirect slot 352 -> rom rom_tx_pwctrl_bg_init@0x4003ce9a with a0=P+426
   site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c67a no-write (1 contexts) indirect slot 508 -> libphy.a(phy_reg.o):rom_open_i2c_xpd with a0=P+426
   site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c67a no-write (1 contexts) indirect slot 508 -> rom rom_open_i2c_xpd@0x4003d57e with a0=P+426
-  site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c684 no-write (2 contexts) indirect slot 632 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426
-  site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c684 no-write (3 contexts) indirect slot 632 -> rom rom1_phy_i2c_init1@0x4003c20e with a0=P+426
+  site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c684 no-write (1 contexts) indirect slot 632 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426
+  site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c684 no-write (2 contexts) indirect slot 632 -> rom rom1_phy_i2c_init1@0x4003c20e with a0=P+426
   site rom rom1_phy_wakeup_init@0x4003c58c 0x4003c696 no-write (2 contexts) indirect slot 216 -> rom rom_write_chan_freq@0x4003d3d4 with a4=P+0
   site rom rom_noise_check_loop@0x4003e1cc 0x4003e246 no-write (0 contexts) external: ets_printf with a4=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)
   site rom rom_noise_check_loop@0x4003e1cc 0x4003e2d6 no-write (1 contexts) indirect slot 140 -> libphy.a(phy_reg.o):rom1_set_noise_floor with a4=P+0
@@ -2460,10 +2607,12 @@ rom rom_write_gain_mem@0x4003cfe2 [stk64=P+442;stk68=P+456;stk72=P+484;stk76=P+0
   site rom rom2_tester_wifi_cali@0x4003e34a 0x4003e3b4 no-write (1 contexts) indirect slot 272 -> rom rom_set_chan_cal_interp@0x4003b734 with a0=P+521
   site rom rom1_bt_track_pll_cap@0x4003e478 0x4003e4b6 no-write (6 contexts) indirect slot 68 -> rom rom2_rfpll_cap_track@0x4003e506 with a4=P+0
   site rom rom1_bt_track_pll_cap@0x4003e478 0x4003e4d0 no-write (1 contexts) indirect slot 684 -> rom rom_bt_track_tx_power@0x4003e740 with a5=P+0
+  site rom rom1_bt_track_pll_cap@0x4003e478 0x4003e4e6 no-write (1 contexts) indirect slot 392 -> rom rom_exit_critical_phy@0x4003b728 with a1=P+0
   site rom rom2_rfpll_cap_track@0x4003e506 0x4003e55a no-write (5 contexts) indirect slot 64 -> rom rom2_rfpll_cap_correct@0x4003da06 with a4=P+0
   site rom rom2_rfpll_cap_track@0x4003e506 0x4003e576 no-write (0 contexts) external: ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)
   site rom rom1_txpwr_cal_track@0x4003e5b8 0x4003e626 no-write (1 contexts) indirect slot 40 -> rom rom_get_data_sat@0x4003b7be with a5=P+0
   site rom rom1_txpwr_cal_track@0x4003e5b8 0x4003e6ba no-write (0 contexts) external: ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)
+  site rom rom1_txpwr_cal_track@0x4003e5b8 0x4003e6dc no-write (1 contexts) indirect slot 612 -> rom rom_phy_bbpll_cal@0x4003d698 with a1=P+0
   site rom rom1_txpwr_cal_track@0x4003e5b8 0x4003e726 no-write (15 contexts) indirect slot 648 -> libphy.a(phy_tx_gain.o):ram1_wifi_set_tx_gain with a5=P+0
   site rom rom1_txpwr_cal_track@0x4003e5b8 0x4003e726 no-write (17 contexts) indirect slot 648 -> rom rom1_wifi_set_tx_gain@0x4003f08c with a5=P+0
   site rom rom2_ulp_code_track@0x4003e768 0x4003e7f8 no-write (0 contexts) external: ets_printf with a5=P+0: ROM console text; no %n in any format (pt-arity ruling 2026-12-21)

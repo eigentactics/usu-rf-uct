@@ -130,6 +130,31 @@ FUNC c_open
         jr a5
         .size c_open, .-c_open
 
+# HIT retain: the address of phy_param stored into phy_param itself (premise: it holds no pointer)
+FUNC c_selfstore
+        lui a5,%hi(phy_param)
+        addi a5,a5,%lo(phy_param)
+        sw a5,0(a5)
+        ret
+        .size c_selfstore, .-c_selfstore
+
+# HIT store 230: no pointer passed, the callee materialises P+230 and returns it; the caller writes
+FUNC c_retcall
+        addi sp,sp,-16
+        sw ra,12(sp)
+        call w_mk
+        sb zero,0(a0)
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size c_retcall, .-c_retcall
+
+FUNC w_mk
+        lui a0,%hi(phy_param+230)
+        addi a0,a0,%lo(phy_param+230)
+        ret
+        .size w_mk, .-w_mk
+
 FUNC w_230
 .ifdef MISS                     # mutation M2: the callee writes byte 229, not 230
         sb zero,29(a0)

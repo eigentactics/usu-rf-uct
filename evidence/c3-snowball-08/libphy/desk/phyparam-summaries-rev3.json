@@ -281,6 +281,11 @@
   "libphy.a(phy_tx_gain.o):rom1_wifi_tx_dig_gain",
   "libphy.a(phy_tx_gain.o):target_power_backoff",
   "libphy.a(phy_tx_gain.o):txcal_gain_check",
+  "rom __call_rom_bt_set_tx_gain@0x40001c10",
+  "rom __call_rom_bt_track_pll_cap@0x40001bfc",
+  "rom __call_rom_tsens_temp_read@0x40001bf8",
+  "rom __call_rom_wifi_set_tx_gain@0x40001c04",
+  "rom __call_rom_wifi_track_pll_cap@0x40001c00",
   "rom rom_bt_set_tx_gain@0x4003b4aa",
   "rom rom_bt_track_pll_cap@0x4003b198",
   "rom rom_noise_check_loop@0x4003b530",
@@ -289,6 +294,7 @@
   "rom rom_phy_wakeup_init@0x4003adc2",
   "rom rom_set_chan_reg@0x4003ad14",
   "rom rom_tsens_temp_read@0x4003b11c",
+  "rom rom_tx_pwctrl_background@0x4003b45e",
   "rom rom_txpwr_cal_track@0x4003b322",
   "rom rom_wifi_set_tx_gain@0x4003b24c",
   "rom rom_wifi_track_pll_cap@0x4003b202"
@@ -416,7 +422,7 @@
   },
   {
    "call": "call chip_v7_set_chan -> libphy.a(phy_rfpll.o):chip_v7_set_chan with a5=P+0",
-   "contexts": 1,
+   "contexts": 2,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -526,7 +532,7 @@
   },
   {
    "call": "call rom1_phy_i2c_init1 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426",
-   "contexts": 2,
+   "contexts": 1,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -565,6 +571,16 @@
    "verdict": "no-write"
   },
   {
+   "call": "call set_pbus_mem -> libphy.a(phy_pbus.o):set_pbus_mem with a1=P>=1",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x3e",
+   "verdict": "no-write"
+  },
+  {
    "call": "call txdc_cal_init -> libphy.a(phy_tx_cal.o):txdc_cal_init with a0=P+292",
    "contexts": 2,
    "hits": [],
@@ -572,6 +588,76 @@
    "reviewed": [],
    "root": "libphy.a(phy_init.o):bb_init",
    "site": "0x6a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call pwdet_code_cal -> libphy.a(phy_tx_cal.o):pwdet_code_cal with a1=P>=1",
+   "contexts": 8,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x80",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call tx_cap_init -> libphy.a(phy_tx_cal.o):tx_cap_init with a1=P>=1",
+   "contexts": 13,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x88",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call freq_i2c_data_write -> libphy.a(phy_hw_freq.o):freq_i2c_data_write with a1=P>=1",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):bb_init",
+   "site": "0x90",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 552 -> libphy.a(phy_hw_freq.o):ram1_phy_dis_hw_set_freq with a0=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0x7e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 552 -> rom rom_phy_dis_hw_set_freq@0x40039ad8 with a0=P+0",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0x7e",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call phy_get_rf_cal_version -> libphy.a(phy_api.o):phy_get_rf_cal_version with a1=P>=1",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0xa8",
+   "verdict": "no-write"
+  },
+  {
+   "call": "call rf_init -> libphy.a(phy_init.o):rf_init with a1=P>=1",
+   "contexts": 6,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_init.o):register_chipv7_phy",
+   "site": "0x104",
    "verdict": "no-write"
   },
   {
@@ -605,6 +691,16 @@
    "verdict": "no-write"
   },
   {
+   "call": "call get_txcap_data -> libphy.a(phy_init.o):get_txcap_data with a0=P+442",
+   "contexts": 1,
+   "hits": [],
+   "kind": "ram",
+   "reviewed": [],
+   "root": "libphy.a(phy_rfpll.o):chip_v7_set_chan",
+   "site": "0xa6",
+   "verdict": "no-write"
+  },
+  {
    "call": "external: phy_printf with a4=P+0: esp_phy/src/lib_printf.c console text; no %n in any format (pt-arity ruling 2026-12-21)",
    "contexts": 0,
    "hits": [],
@@ -626,7 +722,7 @@
   },
   {
    "call": "call set_rx_gain_cal_dc -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_dc with a4=P+708;a5=P+776;a6=P+540",
-   "contexts": 91,
+   "contexts": 85,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -636,7 +732,7 @@
   },
   {
    "call": "call set_rx_gain_cal_iq -> libphy.a(phy_rx_cal.o):set_rx_gain_cal_iq with a2=P+336",
-   "contexts": 88,
+   "contexts": 78,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -646,7 +742,7 @@
   },
   {
    "call": "call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288",
-   "contexts": 184,
+   "contexts": 169,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -656,7 +752,7 @@
   },
   {
    "call": "call set_rx_gain_param -> libphy.a(phy_rx_gain.o):set_rx_gain_param with a1=P+288",
-   "contexts": 184,
+   "contexts": 169,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -686,7 +782,7 @@
   },
   {
    "call": "call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0",
-   "contexts": 189,
+   "contexts": 174,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -696,7 +792,7 @@
   },
   {
    "call": "call set_rx_gain_table -> libphy.a(phy_rx_gain.o):set_rx_gain_table with a5=P+0",
-   "contexts": 189,
+   "contexts": 174,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -766,7 +862,7 @@
   },
   {
    "call": "call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+386;a2=P+384",
-   "contexts": 7,
+   "contexts": 10,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -776,7 +872,7 @@
   },
   {
    "call": "call rfcal_txiq -> libphy.a(phy_tx_cal.o):rfcal_txiq with a1=P+292;a2=P+332",
-   "contexts": 7,
+   "contexts": 10,
    "hits": [],
    "kind": "ram",
    "reviewed": [],
@@ -939,7 +1035,7 @@
   },
   {
    "call": "call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+367;a2=P+373;a3=P+370",
-   "contexts": 99,
+   "contexts": 91,
    "hits": [],
    "kind": "ram",
    "reviewed": [
@@ -962,7 +1058,7 @@
   },
   {
    "call": "call tx_pwctrl_init_cal -> libphy.a(phy_tx_cal.o):tx_pwctrl_init_cal with a1=P+377;a2=P+380;a3=P+374",
-   "contexts": 99,
+   "contexts": 91,
    "hits": [],
    "kind": "ram",
    "reviewed": [
@@ -1275,7 +1371,7 @@
   },
   {
    "call": "indirect slot 632 -> libphy.a(phy_i2c.o):rom1_phy_i2c_init1 with a0=P+426",
-   "contexts": 2,
+   "contexts": 1,
    "hits": [],
    "kind": "rom",
    "reviewed": [],
@@ -1325,12 +1421,22 @@
   },
   {
    "call": "indirect slot 532 -> rom rom_tsens_dac_cal@0x40039930 with a1=P+170",
-   "contexts": 3,
+   "contexts": 2,
    "hits": [],
    "kind": "rom",
    "reviewed": [],
    "root": "rom rom_tsens_temp_read@0x4003b11c",
    "site": "0x4003b17a",
+   "verdict": "no-write"
+  },
+  {
+   "call": "indirect slot 392 -> rom rom_exit_critical_phy@0x40038e56 with a1=P+170",
+   "contexts": 1,
+   "hits": [],
+   "kind": "rom",
+   "reviewed": [],
+   "root": "rom rom_bt_track_pll_cap@0x4003b198",
+   "site": "0x4003b200",
    "verdict": "no-write"
   },
   {
