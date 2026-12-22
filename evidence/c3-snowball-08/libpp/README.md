@@ -849,3 +849,26 @@ so it did not open this gate.
   writer of node+172) decides whether this is rig-gap.
 - `rcLoRaRate2SchedIdx`: not entered, although `rcUpdateRate` ran. The rc+14 arm is left to the PP-D1
   census.
+
+## libpp board rounds q3m4 and q3g (triage Q3+pp): 2 bodies whole (2026-12-22)
+
+These are the Q3 ride-alongs: the n80-triage mesh scenarios M4 and g. In both, the measured board is the
+child of our peer C3's fixed root on channel 1, with no AP. Both rounds instrument
+`libnet80211.a;!ieee80211_sta_new_state;libpp.a`, i.e. all of libpp, not the shards. Retail and source
+passed in both. TX was 10 dBm, read back on both boards. Both boards were restored and read back
+(factory-ok / as-found-ok). Evidence: `q3m4-20261222T021208/` and `q3g-20261222T022855/`.
+
+**Promoted candidate → whole (2, libpp):**
+- `is_off_channel` (q3m4; caller `send_wake_null_timeout_process`, which apif-b had entered on the child);
+- `pm_is_dream` (q3g; caller `esp_mesh_pm_tbtt_timeout_process`).
+
+**Not measured: `pm_enable_send_wake_null_on_channel` (naked source, JTAG only).** In q3m4 its caller
+`send_wake_null_timeout_process` ran. Two JTAG attempts both failed for the same reason: after "C3JTAG
+armed", gdb's final `continue` found the target already running ("Cannot execute this command while the
+target is running"), so gdb exited and removed the breakpoint.
+- The first attempt was attached to the running app (`--attach`); openocd's memory-protection reset
+  intervened.
+- The rerun used gdb's own `monitor reset halt`. It left the target running in the same way.
+
+The same failure appears in earlier JTAG runs on this bench. The body stays open until the JTAG
+procedure is fixed. The rerun's files are kept locally only; it adds nothing to the receipts.

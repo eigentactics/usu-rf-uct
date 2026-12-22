@@ -30899,16 +30899,15 @@
       "section": ".text.is_off_channel",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/is_off_channel.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for is_off_channel (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (reach not shown) \u2014 100% of libpp.a retired)",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-22) \u2014 100% of libpp.a retired) 2026-12-22 c3-reach: reached on a board; see reach_receipt.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/is_off_channel.json",
+      "promoted": "2026-12-22 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libpp/q3m4-20261222T021208 (2026-12-22), caller send_wake_null_timeout_process"
     },
     "pm_active_timeout": {
       "archive": "libpp.a",
@@ -32254,16 +32253,15 @@
       "section": ".text.pm_is_dream",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/pm_is_dream.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_is_dream (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (reach not shown) \u2014 100% of libpp.a retired)",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-22) \u2014 100% of libpp.a retired) 2026-12-22 c3-reach: reached on a board; see reach_receipt.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/pm_is_dream.json",
+      "promoted": "2026-12-22 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libpp/q3g-20261222T022855 (2026-12-22), caller esp_mesh_pm_tbtt_timeout_process"
     },
     "pm_is_force_return_home_chan": {
       "archive": "libpp.a",
