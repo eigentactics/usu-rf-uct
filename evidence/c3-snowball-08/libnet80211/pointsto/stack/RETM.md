@@ -408,9 +408,21 @@ Either action marked its frame "leaked", so every spilled argument (the caller's
 2. A word store of an own-frame address at a known offset of the own frame does not leak it. S tracks the slot,
    so a later word load hands the address back, and the existing leak checks apply to it.
 
-One premise needs a ruling. An app vprintf hook (`esp_log_set_vprintf`) receives the va_list. W-LOG-HOOK-WRITE
-already makes a hook that writes through the arguments out of domain. A hook that *keeps* an argument pointer past
-the call is assumed out of domain by the same contract; this is not stated in any ruling yet.
+An app vprintf hook (`esp_log_set_vprintf`) receives the va_list. W-LOG-HOOK-WRITE makes a hook that writes
+through its arguments out of domain. The ruling of 2026-12-22 (COORDINATOR-NOTES, pt-getie) covers keeping them: "An
+app vprintf hook (esp_log_set_vprintf) must not use its va_list, or any pointer derived from it, after it returns ...
+Keeping and later using it is out of domain." With both, the premise stands.
+
+**Agreement with `proofs2/livein.py` (rule R3, accepted by review 85 for txcbflow2).** livein.py fixes wifi_log's
+consumed registers at a0..a3: the variadic registers are only formatted (no `%n` in any pinned archive string), so
+they carry no write-through. `--su-quiet-frame` reaches the same conclusion for the stack summaries, mechanically
+rather than by name: wifi_log's a4..a7 spill slots stay unretained because the frame they sit in reaches only quiet
+(console) adapter slots. Both rest on the console ruling (no `%n`) and the vprintf-hook rulings above. They differ in
+scope:
+- R3 is a per-name table entry, used by livein.py's liveness.
+- `--su-quiet-frame` is a general rule over own-frame addresses, checked per function, and it applies to any function
+  with the same shape. Its controls show it does not fire when the frame reaches a non-quiet slot, a global, or a
+  reloaded slot passed to an external.
 
 **Controls** (`c_qf.S`):
 
@@ -441,4 +453,34 @@ Mutants: `qf-any-slot-quiet`, `qf-any-store` and `cb-any-site`.
   read and write nothing.
 - The next site, `+0x4fc`, is a call through the `wpa_funcs` table (`g_ic+436`) at slot +12, which this branch's
   `cb_tables.json` (d66e299e) does not declare. That is the cb-tables lane's data (pt-stack / pt-maclist).
+
+### Follow-up 3: wpa_funcs slot +12 (cnx_auth_done+0x4fc)
+
+**The site.** At `cnx_auth_done+0x4fc` the call goes through `g_ic+436` (the wpa_funcs table) at offset 12, with a0
+pointing at the node's MAC field. Offset 12 is `struct wpa_funcs`'s fourth member, `wpa_sta_connected_cb`
+(`esp_wifi_driver.h:142`). esp_wpa_main.c:541 installs `wpa_sta_connected_cb` (:313) there. That function only
+calls `supplicant_sta_conn_handler(bssid)` (esp_common.c:340). Under the default `CONFIG_IEEE80211KV` (RRM and WNM
+support default y), the handler passes bssid only to `wpa_bss_get_bssid`, which memcmp's 6 bytes of it. The function
+reads its argument and keeps and writes nothing.
+
+**Where the entry lives.** pt-maclist owns the cb-tables data, so the slot and its ext entry are committed on
+claude/pt-maclist (5ebbe4bb86b5bdce9931de8c400ae7ac114ac869): `"12": "wpa_sta_connected_cb"`, with one pointer
+argument that is not retained and a scalar return. This branch's `cb_tables.json` (d66e299e) is left unchanged.
+
+**Measurement.** C3 pass 1, with the Follow-up 2 configuration and a local copy of this branch's `cb_tables.json`
+plus that one slot and its ext entry:
+- the counts are unchanged (205 / 203 / 207; g_ic+16 18, g_ic+436 22, eb 24/23/20);
+- the table applies (`CBTABLE wpa_funcs ... applied`);
+- vap and node still first escape at `cnx_auth_done+0x4fc` (indirect-unresolved).
+
+**Why the escape stays.** A print-only debug copy shows the call target. It is
+`wpa_sta_connected_cb` plus X and escaped atoms, so the slot resolves, but the holder load at `+0x4f6`
+(`g_ic+436`) also yields X. Candidate writers of g_ic+436..439 in this run include `ieee80211_set_tim+0x4a/+0x66`,
+byte stores at the element set g_ic+431..759 (the TIM bitmap). That is the unbounded INDEXED row of the review-71
+ruling ("TIM bitmap from +431 ... must be bounded away from +436..439"). A load from the holder therefore includes
+the bytes those stores may leave there, and a call through anything loaded from it is unresolved.
+
+**Next step.** Bound ieee80211_set_tim's bitmap index (the AID range) away from +436..439, by a census or a reviewed
+bound. The zero stores at E320..756/4 (cnx_node_alloc, cnx_node_remove, esp_wifi_set_ap_key_internal) only write 0
+and are harmless here.
 
