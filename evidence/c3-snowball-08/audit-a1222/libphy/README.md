@@ -54,7 +54,7 @@ test_w5x_stub_domain):
 - **negative controls**: with the range removed (the pre-fix state) the 2149 case goes through unlabelled;
   with the argument domain removed the argument-0 case goes through unlabelled.
 
-## Regrade (maldoror, at 33b29418; pools regenerated from the manifest)
+## Regrade (at 33b29418; pools regenerated from the manifest)
 
 All 293 libphy bodies pass. The 37 screened bodies were graded before (main 4014be75) and after:
 21 gained labelled cases and twins (15 to 43 labels each); only `set_rx_sense` changed coverage.
