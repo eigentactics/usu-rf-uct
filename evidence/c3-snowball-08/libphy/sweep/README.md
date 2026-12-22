@@ -58,14 +58,14 @@ with the saved-cap flag (phy_param+801) set retail leaves the trial loop at its 
 loop's status arms run in domain only with the flag clear. The family cases put every status
 sequence that reaches 0xc6's taken arm or 0xd4's not-taken arm on the flag set, so after screen (ii)
 those arms were reached only by labelled cases. `oracle/rv32/phy_hook_cases/ram2_rfpll_cap_correct.py`
-runs the family's sequences with use_saved = 1 and the flag clear (18 cases).
+runs the family's sequences with use_saved = 1 and the flag clear (18 cases; 169 -> 187).
 
 **`register_chipv7_phy` 0xa2.** Review 65 rejected the single-threaded proof with a schedule: an
 application task's public `esp_phy_load_cal_and_init()` completes `register_chipv7_phy` (setting
 phy_param+229) while the stack's activation is inside `register_chipv7_phy_init_param`, between the
 two reads. Concurrency is in domain. The cases appended to
 `oracle/rv32/phy_hook_cases/register_chipv7_phy.py` model it with a phy_hooks OUT entry that stores 1
-into byte 229 during that call (8 cases); the C matches retail on the arm. The verify.py
+into byte 229 during that call (4 cases; the stub screen labels them for their fill-valued `phy_get_rf_cal_version` result and runs each again as an in-domain twin, which reaches the arm: 178 -> 186 cases); the C matches retail on the arm. The verify.py
 "not reached" exemption for 0xa2 is removed.
 - **For the coordinator:** the OUT hook is documented as a helper filling its caller's
   out-parameter; here it is addressed from the init-data buffer argument to reach phy_param+229 and
