@@ -39,8 +39,8 @@ def s32(x):
 
 def decide(mn, x, y):
     u = lambda v: v & 0xffffffff  # noqa: E731
-    return {'beq': x == y, 'bne': x != y, 'blt': s32(x) < s32(y), 'bge': s32(x) >= s32(y), 'bltu': u(x) < u(y),
-            'bgeu': u(x) >= u(y), 'beqz': x == 0, 'bnez': x != 0, 'bltz': s32(x) < 0, 'bgez': s32(x) >= 0,
+    return {'beq': u(x) == u(y), 'bne': u(x) != u(y), 'blt': s32(x) < s32(y), 'bge': s32(x) >= s32(y), 'bltu': u(x) < u(y),
+            'bgeu': u(x) >= u(y), 'beqz': u(x) == 0, 'bnez': u(x) != 0, 'bltz': s32(x) < 0, 'bgez': s32(x) >= 0,
             'blez': s32(x) <= 0, 'bgtz': s32(x) > 0, 'bgt': s32(x) > s32(y), 'ble': s32(x) <= s32(y),
             'bgtu': u(x) > u(y), 'bleu': u(x) <= u(y)}[mn]
 
@@ -49,7 +49,7 @@ def walk(member, fn, reg, const):
     ins, addrs, succ = callconst.cfg(member, fn)
     if succ is None:
         return ins, addrs, None
-    IN = {addrs[0]: {reg: const}}
+    IN = {addrs[0]: {reg: const & 0xffffffff}}   # review 94: values are 32-bit, masked
     work = collections.deque([addrs[0]])
     outs = {}
     while work:
@@ -66,6 +66,7 @@ def walk(member, fn, reg, const):
                 val = lambda r: 0 if r == 'zero' else st.get(r)  # noqa: E731
                 if mn == 'li' and len(ops) == 2:
                     v = callconst.imm(ops[1])
+                    v = None if v is None else v & 0xffffffff
                 elif mn == 'mv' and len(ops) == 2:
                     v = val(ops[1])
                 elif mn == 'addi' and len(ops) == 3 and callconst.imm(ops[2]) is not None and val(ops[1]) is not None:

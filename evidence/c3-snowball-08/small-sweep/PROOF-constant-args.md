@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-constant-args (libmesh): branch sites fixed by constant arguments
 
-Author: small-sweep (claude/small-sweep), 2026-12-22. **For independent review.** Not in
+Author: small-sweep (claude/small-sweep), 2026-12-22. **Approved by independent review 94** (2026-12-22, all sites; [REVIEW-94.md](REVIEW-94.md)). The entries are in
 `tools/infeasible_sites.json`.
 
 Archive: `libmesh.a` sha256 `5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70`
@@ -30,7 +30,7 @@ reached only under the caller constants that select the in-domain arm.
 | `esp_mesh_ap_list_find_invalid` | 0x78 | P | s2 (a0) | a0: 1, 2 or 3 at six call sites | 1: 0x7c; 2, 3: unreached | 0x7c | 0x46 |
 | `esp_mesh_send_root_switch` | 0x7c | P | s0 (a1) | a1: 1 (`mesh_process_mgmt_root_switch` +0x168), 0 (`mesh_vote_root_candidate` +0x51c) | 1: 0x80; 0: unreached | 0x80 | 0x6e |
 | `mesh_nwk_process_child_event` | 0x1a | P | s0 (a0) | a0: 3, 15, 16 at four call sites | 3: 0x1e; 15, 16: unreached | 0x1e | 0xb4 |
-| `scan_result_print` | 0x1a0 | P | (not an argument test) | a0: 0 at both call sites | 0: site unreached | none | both (0x1a4 and 0x64, reached only by cases with a0 = 1, labelled) |
+| `scan_result_print` | 0x1a0 | P (site unreachable: both arms) | (not an argument test) | a0: 0 at both call sites | 0: site unreached | none | both (0x1a4 and 0x64, reached only by cases with a0 = 1, labelled) |
 | `mesh_tx_tid_stop` | 0x15e | P | s0 (a0) | a0: 0 (three sites in `mesh_tx_task_main`), 1 (three in `mesh_xon_task_main`) | 1: 0x162; 0: unreached | 0x162 | 0x1fa |
 
 Call sites and constants: [callconst.out](callconst.out); arms: [pathconst.out](pathconst.out) and, for
@@ -100,6 +100,16 @@ At these sites a caller constant reaches the missing arm in the walk, so they ar
 0x26, `esp_mesh_send_xon` 0x17a, `mesh_update_route_table` 0xa2 and 0x1ea, `candidate_monitor_timer_start`
 0x46, 0x4c and 0x160, `mesh_set_self_organized` 0xf8. `esp_mesh_send_xon` 0xf0 has no constant
 reaching its missing arm, but no in-domain case reaches the site, so its other arm has no witness.
+
+## Tool fix after review 94
+
+Review 94 found that `pathconst.decide` compared `beq`/`bne`/`beqz`/`bnez` on raw values while `li` and
+the entry constant stayed signed and `addi` results were masked, so equal 32-bit values could compare
+unequal (controls `pc_neg`, `pc_neg2` in [controls/c94b.S](controls/c94b.S)). pathconst.py now masks
+`li` values and the entry constant to 32 bits and compares equality unsigned; callconst.py masks `li` and
+`addi` the same way. No verdict here changed: every decisive comparison uses small non-negative
+constants, and the regenerated outputs match. [controls.py](controls.py) runs the reviewer's
+c94.S/c94b.S controls and eight mutants (one per defect class, including this one).
 
 ## Reproduce
 

@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-log-slot-B (libmesh): nine _log_write NULL tests under the approved class-B argument
 
-Author: small-sweep (claude/small-sweep), 2026-12-22. **For independent review.** Not in
+Author: small-sweep (claude/small-sweep), 2026-12-22. **Approved by independent review 94** (2026-12-22, all sites; [REVIEW-94.md](REVIEW-94.md)). The entries are in
 `tools/infeasible_sites.json`.
 
 Archive: `libmesh.a` sha256 `5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70`.
@@ -42,9 +42,10 @@ This is the approved class-B argument (infeasible review 02, domain as amended b
    +332 (`_log_write`) whose base's every reaching definition is a load of `g_osi_funcs_p`
    (`lui`/`lw` with `R_RISCV_HI20`/`LO12_I` of the symbol). The tested registers are callee-saved, kept
    across the calls in between (RV32 psABI, rd.py's default).
-2. **Before esp_wifi_init.** `g_osi_funcs_p` is NULL; the load at +332 from it addresses 332, below
-   0x20000000, and faults under [P-abort-PMP] (review 70). Execution never reaches the site with a NULL
-   adapter. (This is the pre-init addendum reviews 70 and 74 accepted for the approved class A/B rows.)
+2. **Before esp_wifi_init.** Each +332 load is reached only after the body's explicit non-NULL test of
+   the `g_osi_funcs_p` value (the class-A site before it), so with a NULL adapter the site is not
+   reached. (Text fixed after review 94: the first version argued a fault on the load; [P-abort-PMP] is
+   not needed.)
 3. **After esp_wifi_init.** In the domain, every `esp_wifi_init()` since reset passed ESP-IDF's default,
    unmodified `g_wifi_osi_funcs` (the amended domain of review 05), whose `_log_write` is
    `esp_log_write_wrapper`, and nothing writes the table. `g_osi_funcs_p`'s only writer,
