@@ -1662,3 +1662,35 @@ Every scan returned `ESP_FAIL`, in both retail and source. So no beacon was pars
 mesh started, and the 0x54 NULL arm was not reached. Had it been reached, retail would fault at the vap
 dereference that follows the test; no fault occurred. The board was restored and read back (factory-ok).
 Evidence: `apiqs6-20261222T101301/`.
+
+## OWE join diagnosis resolved; cnx_owe_resync_data whole (2026-12-22)
+
+The OWE join matrix (probe `qs2`) was run against our hostapd OWE BSS in three configurations. Each round
+also joins the peer C3's open BSS, which advertises a standard OWE Transition Mode element naming the
+hostapd BSS. Results were the same in retail and source.
+
+| hostapd OWE BSS | OWE SSID joined directly (threshold OPEN or OWE, PMF capable or required) | open SSID with OWE on (threshold OPEN, PMF capable or required; also with `bssid_set`) |
+|---|---|---|
+| broadcast, with `owe_transition_*` (round-z9 rig; `apiqs2owet1-20261222T110052/`) | no (reason 201) | no (201) |
+| broadcast, without `owe_transition_*` (`apiqs2owet0-20261222T111800/`) | yes (authmode 9) | no (201) |
+| hidden, with `owe_transition_*` (`apiqs2owet2-20261222T113200/`) | no (201) | **yes, over OWE (authmode 9)** |
+
+**Diagnosis.**
+- The station never joins a transition-mode OWE BSS (one carrying `owe_transition_*`) directly.
+- The station follows an open BSS's transition element only when the OWE BSS is hidden with its own
+  transition element back. That is the canonical OWE transition setup, the one `tools/owe_pair.py` builds
+  but which does not start on the bench card.
+- `security_ap`'s owe profile broadcasts the OWE SSID. Earlier rounds apiz9, apiqs2, apiqr1 and
+  apiqs2d/c/c2 therefore never had a joinable OWE BSS.
+- The OWE SSID with `bssid_set` failed in every configuration (201). It joined only by SSID, and only
+  without the transition lines.
+
+**Promoted candidate → whole (1):** `cnx_owe_resync_data` (round apiqs2owet2; first recorded caller
+`finish_choice`).
+
+**R1 rerun on the working rig (`apiqr1t2-20261222T114500/`, reach-only).**
+- With Wi-Fi NVS on, the OWE-transition connect and both reconnects from the stored configuration joined
+  over OWE.
+- The R1 target was still not entered. Recorded as an attempt.
+
+All boards were restored and read back after every round.
