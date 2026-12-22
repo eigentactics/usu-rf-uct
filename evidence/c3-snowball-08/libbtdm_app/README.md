@@ -328,3 +328,18 @@ Evidence: `vhci-dtm-20261222T065718/`.
 - The board's factory image was read back before every session and restored afterwards (factory-ok).
 
 **Promoted candidate → whole:** 20 libbtdm_app bodies, none held or disposed.
+
+## BLE VHCI round 3 (extadv, legacy PDUs): 3 bodies whole (2026-12-22)
+
+Round 3 of `ROUNDS.md` on one board with no peer:
+- non-connectable, non-scannable legacy advertising on channels 37–39, about 5 s at -12 dBm;
+- no scanning, no AUX or periodic advertising (round 3b stays unrun).
+
+Evidence: `vhci-extadv-20261222T074803/`.
+- Retail, removed and removed-romov passed with identical BLE HCI, PASS and VALUE lines, and all 8 coverage
+  shards passed.
+- The override shards are registered as in rounds 1–2.
+- The board was restored and read back (factory-ok).
+
+**Promoted candidate → whole:** 3 libbtdm_app bodies, none held or disposed. Round 1's sweep had already
+reached most of this round's routes.
