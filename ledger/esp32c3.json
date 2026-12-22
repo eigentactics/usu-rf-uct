@@ -87879,7 +87879,7 @@
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/hci_host_buf_size_cmd_handler.json",
       "promoted": "2026-12-22 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/cov4of4 (2026-12-22), caller r_llm_hci_command_handler",
-      "prior_coverage": "candidate",
+      "prior_coverage": "whole",
       "unverified_reason": "infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of retail branch(es) []"
     },
     "hci_host_nb_cmp_pkts_cmd_handler": {
@@ -89044,7 +89044,7 @@
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/hci_vendor_ble_clear_adv_cmd_handler.json",
       "promoted": "2026-12-22 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/cov4of4 (2026-12-22), caller r_ke_task_schedule_hack",
-      "prior_coverage": "candidate",
+      "prior_coverage": "whole",
       "unverified_reason": "infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of retail branch(es) []"
     },
     "hci_vendor_ble_csa_select_cmd_handler": {
