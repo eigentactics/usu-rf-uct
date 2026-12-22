@@ -44,8 +44,7 @@ rom-equiv-01, triage-02, triage-03 and triage-04 work, which the private fixture
 | `llm_rpa_renew_to_handler` (static twin) | libbtdm_app | DIFFERS (archive assert stub, ROM full handler); **the archive static is discarded in a retail link** | propose no-c3-caller; correct the libbtdm_app README |
 | 18 option-gated BT handlers (`PENDING_EQUIV`) | libbtdm_app | **pending on a domain ruling (R1)** | the gate bytes are identified; both values are 1 under the default config |
 | 8 hook-gated BT bodies (`PENDING_EQUIV`) + 1 `PENDING_HIGH_SLOT` | libbtdm_app | pending (unchanged: the #1320 build guard) | no change |
-| 3 held BT bodies (one hook-gated, one high-slot, one `ROM_ONLY`) | libbtdm_app | not examined (held; see coordinator) | — |
-| `ppResortTxAMPDU` | libpp | not examined (held; see coordinator) | — |
+| 1 held Wi-Fi body and 3 held BT bodies | libpp, libbtdm_app | not examined (held; see coordinator) | — |
 | 6 coex pointer-slot bodies, `rom1_txpwr_cal_track` | libcoexist, libphy | closed earlier (snowball-07 `PAIRS-coex-6.md`; libphy `dispositions-supersede-05.json`) | — |
 
 ### `ieee80211_search_node`
@@ -230,7 +229,7 @@ So the verdict turns on the domain (R1):
   (`rom_override.RULED_1221_ROM_ONLY`).
 - **R3:** no-c3-caller, with the note "ROM copy runs instead, differs", for the non-held `ROM_ONLY`
   candidates:
-  - libpp: `rssi_margin` (which leaves group_c) and `pm_enable_sleep_delay_timer`;
+  - libpp: `rssi_margin` (the new entry supersedes its group_c row) and `pm_enable_sleep_delay_timer`;
   - libbtdm_app: the 18 above plus 11 more.
   - Not applied:
     - the five CCA bodies and `lld_con_estab_ind_handler`, which are already
