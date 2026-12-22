@@ -85,17 +85,17 @@ link or an oracle pass as reach; 6,998 of them were demoted to `candidate` when 
 mechanical. `candidate_class` says why a body is still a candidate (for example linked but not
 shown reached, ROM-bound, not linked). The strength columns are the oracle grade and did not change.
 
-What the table does not show (counts at main `726abe2f`, after the reproduction sweep; the table itself is current):
-- **`whole` says the C was reached, not that its grade stands.** 59 `whole` bodies were
-  `unreproduced` and 4 `revoked`.
-- **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
-  `evidence/c3-reach-NN/`; the other 1,200 cite only run records in the unpublished evidence
-  archive.
+What the table does not show (counts at main `100692af`, 2026-12-21; the table itself is current):
+- **`whole` says the C was reached, not that its grade stands.** 66 `whole` bodies are
+  `unreproduced` and 3 `revoked`.
+- **Published reach evidence.** 1,663 of the 2,863 reach receipts cite at least one file published
+  under `evidence/` (1,082 of them under `evidence/c3-reach-NN/`); the other 1,200 cite only run
+  records in the unpublished evidence archive.
 - **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
   the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
   world-model cases reach, and no screen yet shows those cases (or the generic ones) to be in the
   BT domain (`evidence/c3-snowball-08/libbtdm_app/hook-audit/`).
-- **Branch-free bodies.** 2,502 of the `strong` bodies have no conditional branch in retail, so
+- **Branch-free bodies.** 2,510 of the `strong` bodies have no conditional branch in retail, so
   the both-ways criterion is empty for them: `strong` there rests on the matching cases and the
   empty-body control alone. The last column sums only the entries that have branch sites.
 
@@ -118,15 +118,17 @@ Every other entry kept the label of its recorded grade. A reproduction sweep has
 `libnet80211` on today's oracle (`evidence/c3-reproduce-01/`), which is why the table's
 `unreproduced` and `revoked` counts are higher than the audit's.
 
-Eight bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
+Five bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
 (`r_hci_cmd_received`, `r_lld_scan_frm_eof_isr`, `r_llm_scan_start`) run the chip's mask ROM in every image, including
-the ROM-override build, which no longer selects revoked bodies. The other five have no fallback that
-keeps their archive out of the link (linking the retail body would put retail radio code back in), so
-they still run as C in the images that link them: the BLE images for the two `libbtdm_app` bodies,
-the ESP-WIFI-MESH peer image for the three `libmesh` ones. Until they are fixed, treat board results
+the ROM-override build, which no longer selects revoked bodies. The other two, both `libbtdm_app`, have no
+fallback that keeps their archive out of the link (linking the retail body would put retail radio code back
+in), so they still run as C in the BLE images that link them. Until they are fixed, treat board results
 from those images as covering this known-divergent C; tier 1 keeps this list equal to the ledger's.
 Two of the ROM-bound ones (`r_hci_cmd_received`, `r_llm_scan_start`) are still labelled `whole`, on
-reach receipts from ROM-override builds made before they were revoked.
+reach receipts from ROM-override builds made before they were revoked. Three `libmesh` bodies revoked on
+2026-12-07 (`esp_mesh_best_effort_tx`, `esp_mesh_ap_list_update_invalid`, `mesh_select_parent`) are no
+longer `revoked`: the 2026-12-20 libmesh regrades on domain-screened case pools (reviews 47 and 49,
+`evidence/c3-snowball-08/screen-dyn/` and `label-realize-r47/`) graded them `partial`.
 
 Known-divergent C in the removal images: `r_lld_adv_pkt_rx_connect_ind_hack`, `f_llc_op_phy_upd_ind_handler`
 
@@ -268,8 +270,8 @@ the ledger is authoritative.
    Arm M33 model alone (`oracle/armv8m/`).
 2. **Coverage.** Case sets come from searches that try to drive every retail conditional branch
    both ways (`branch_coverage`). They do not always succeed: the C3 table above has the totals per
-   archive, and at main `726abe2f` 78% of the measured C3 sites were recorded both ways (31,498 of
-   40,268). A one-way site needs a reviewed infeasibility proof
+   archive, and at main `100692af` (2026-12-21) 78% of the measured C3 sites were recorded both ways
+   (31,454 of 40,268). A one-way site needs a reviewed infeasibility proof
    (`tools/infeasible_sites.json`), otherwise the grade is `partial`. On the EFR32 the sites are
    declared by hand in the fixture definitions.
 3. **Mutation gate (S3 and EFR32 only).** Every graded S3 and EFR32 retail body is mutated
