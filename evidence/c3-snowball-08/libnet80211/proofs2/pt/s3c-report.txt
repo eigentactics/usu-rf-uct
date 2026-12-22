@@ -1,0 +1,527 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# step 3c run (ctxdelta.py report out.npS3c.txt NAME...): DISPATCH/GUARD/REGALIAS/REGWORD lines, leaky and ONLY counts, CTX rows and FESC rows of the section-1 names, FESC first-site groups
+DISPATCH	ic_beacon_offset_configure+0xc	applied	27 registered, X replaced by the registered set
+DISPATCH	ic_beacon_offset_set_rx_beacon_standard+0xc	applied	27 registered, X replaced by the registered set
+DISPATCH	ieee80211_ioctl_process+0xa6	applied	106 registered, X replaced by the registered set
+DISPATCH	ieee80211_recv_action+0x50	applied	11 registered, X replaced by the registered set
+DISPATCH	ieee80211_send_action+0x62	applied	7 registered, X replaced by the registered set
+DISPATCH	ieee80211_timer_do_process+0x90	applied	26 registered, X replaced by the registered set
+DISPATCH	mesh_timer_do_process+0xa0	applied	7 registered, X replaced by the registered set
+DISPATCH	pm_beacon_add_loss_counter+0x1e	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_beacon_add_total_counter+0x1e	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_beacon_monitor_tbtt_allowed+0x5e	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_on_beacon_rx+0x128	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_on_beacon_rx+0xc8	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_on_sample_beacon+0x2c	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_on_sample_beacon+0x36	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_start+0x42	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_stop+0x160	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_tbtt_quick_wake_configure+0x16	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_update_next_tbtt+0x84	applied	27 registered, X replaced by the registered set
+DISPATCH	pm_update_next_tbtt+0xb2	applied	27 registered, X replaced by the registered set
+DISPATCH	ppProcTxCallback+0x5e	applied	14 registered, plus outside handlers
+DISPATCH	ppProcessRxPktHdr+0x1c	applied	14 registered, plus outside handlers
+DISPATCH	ppRxPkt+0x106	applied	14 registered, plus outside handlers
+DISPATCH	ppRxPkt+0x124	applied	14 registered, plus outside handlers
+DISPATCH	pp_timer_do_process+0xa4	applied	14 registered, X replaced by the registered set
+DISPATCH	pp_timer_resample+0x12	applied	27 registered, X replaced by the registered set
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ampdu_rx_start.constprop.0+0x8e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ampdu_rx_start.constprop.0+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@cnx_add_to_blacklist+0x5e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@cnx_update_bss_more+0x16c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@cnx_update_bss_more+0x1c4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@cnx_update_bss_more+0x3ee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@cnx_update_bss_more+0x43e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@cnx_update_bss_more+0x468', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@cnx_update_bss_more+0xea', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esf_buf_alloc_dynamic+0xbe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_ipc_internal+0x86', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_ipc_internal+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_promiscuous_scan_start+0x2c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_scan_start+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_send_mgmt_frm_internal+0x80', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_set_ap_key_internal+0x116', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_set_config+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_set_csi_config+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_set_mac+0x2e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_set_scan_parameters+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_stop+0x192', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_stop+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_stop+0xfe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@esp_wifi_vnd_lora_enable+0x70', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ftm_create_responder_session+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ftm_initiator_process_resp+0x102', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ftm_start_initiator_local+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@hostap_add_in_mac_list+0x98', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_alloc_challenge+0x1e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_ampdu_request+0x62', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_crypto_aes_128_cmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_crypto_bip_encrypt+0xf8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_crypto_bip_encrypt_with_key+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_crypto_bip_verify_with_key+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_crypto_gmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_mesh_quick_init+0x66', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_recv_action_vendor_esp_now+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_set_appie+0x160', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_set_appie+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ieee80211_timer_process+0x90', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@mesh_malloc+0x14', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@offchan_action_tx_req+0x112', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@offchan_action_tx_req+0xe2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@offchan_roc_req+0x10e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@pm_beacon_offset_sample_start+0x74', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@pm_funcs_init+0x16', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@pm_register_connectionless_wake_window+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@ppInstallKey+0x5c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@rc_enable_trc+0x3c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@scan_add_ssid.isra.0+0x10c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@scan_add_ssid.isra.0+0x32', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@scan_add_ssid.isra.0+0xc6', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@trc_init+0x1c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@trc_init+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wDev_IndicateCtrlFrame+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wDev_Rxbuf_Init+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wDev_Rxbuf_Init+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wDev_SnifferRxAmpdu+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wDev_SnifferRxAmpdu+0x4e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wDev_SnifferRxData+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wDev_SnifferRxData+0xb4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wdev_csi_rx_process+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wdev_mac_sleep_init+0x24', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wifi_nvs_cfg_init+0x48', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wifi_nvs_load+0x26', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wifi_set_user_ie+0x104', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wifi_set_user_ie+0xee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wifi_set_vnd_ie_process+0x9e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', '@wifi_set_vnd_ie_process+0xba', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', 'ipc', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', 'node', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	('T', 'vap', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_average+0x108	X
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ampdu_rx_start.constprop.0+0x8e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ampdu_rx_start.constprop.0+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@cnx_add_to_blacklist+0x5e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@cnx_update_bss_more+0x16c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@cnx_update_bss_more+0x1c4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@cnx_update_bss_more+0x3ee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@cnx_update_bss_more+0x43e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@cnx_update_bss_more+0x468', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@cnx_update_bss_more+0xea', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esf_buf_alloc_dynamic+0xbe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_ipc_internal+0x86', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_ipc_internal+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_promiscuous_scan_start+0x2c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_scan_start+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_send_mgmt_frm_internal+0x80', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_set_ap_key_internal+0x116', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_set_config+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_set_csi_config+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_set_mac+0x2e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_set_scan_parameters+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_stop+0x192', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_stop+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_stop+0xfe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@esp_wifi_vnd_lora_enable+0x70', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ftm_create_responder_session+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ftm_initiator_process_resp+0x102', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ftm_start_initiator_local+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@hostap_add_in_mac_list+0x98', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_alloc_challenge+0x1e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_ampdu_request+0x62', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_crypto_aes_128_cmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_crypto_bip_encrypt+0xf8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_crypto_bip_encrypt_with_key+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_crypto_bip_verify_with_key+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_crypto_gmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_mesh_quick_init+0x66', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_recv_action_vendor_esp_now+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_set_appie+0x160', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_set_appie+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ieee80211_timer_process+0x90', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@mesh_malloc+0x14', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@offchan_action_tx_req+0x112', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@offchan_action_tx_req+0xe2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@offchan_roc_req+0x10e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@pm_beacon_offset_sample_start+0x74', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@pm_funcs_init+0x16', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@pm_register_connectionless_wake_window+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@ppInstallKey+0x5c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@rc_enable_trc+0x3c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@scan_add_ssid.isra.0+0x10c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@scan_add_ssid.isra.0+0x32', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@scan_add_ssid.isra.0+0xc6', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@trc_init+0x1c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@trc_init+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wDev_IndicateCtrlFrame+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wDev_Rxbuf_Init+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wDev_Rxbuf_Init+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wDev_SnifferRxAmpdu+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wDev_SnifferRxAmpdu+0x4e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wDev_SnifferRxData+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wDev_SnifferRxData+0xb4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wdev_csi_rx_process+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wdev_mac_sleep_init+0x24', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wifi_nvs_cfg_init+0x48', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wifi_nvs_load+0x26', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wifi_set_user_ie+0x104', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wifi_set_user_ie+0xee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wifi_set_vnd_ie_process+0x9e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', '@wifi_set_vnd_ie_process+0xba', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', 'ipc', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', 'node', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	('T', 'vap', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ea	X
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ampdu_rx_start.constprop.0+0x8e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ampdu_rx_start.constprop.0+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@cnx_add_to_blacklist+0x5e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@cnx_update_bss_more+0x16c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@cnx_update_bss_more+0x1c4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@cnx_update_bss_more+0x3ee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@cnx_update_bss_more+0x43e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@cnx_update_bss_more+0x468', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@cnx_update_bss_more+0xea', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esf_buf_alloc_dynamic+0xbe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_ipc_internal+0x86', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_ipc_internal+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_promiscuous_scan_start+0x2c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_scan_start+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_send_mgmt_frm_internal+0x80', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_set_ap_key_internal+0x116', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_set_config+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_set_csi_config+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_set_mac+0x2e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_set_scan_parameters+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_stop+0x192', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_stop+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_stop+0xfe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@esp_wifi_vnd_lora_enable+0x70', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ftm_create_responder_session+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ftm_initiator_process_resp+0x102', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ftm_start_initiator_local+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@hostap_add_in_mac_list+0x98', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_alloc_challenge+0x1e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_ampdu_request+0x62', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_crypto_aes_128_cmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_crypto_bip_encrypt+0xf8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_crypto_bip_encrypt_with_key+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_crypto_bip_verify_with_key+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_crypto_gmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_mesh_quick_init+0x66', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_recv_action_vendor_esp_now+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_set_appie+0x160', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_set_appie+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ieee80211_timer_process+0x90', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@mesh_malloc+0x14', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@offchan_action_tx_req+0x112', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@offchan_action_tx_req+0xe2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@offchan_roc_req+0x10e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@pm_beacon_offset_sample_start+0x74', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@pm_funcs_init+0x16', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@pm_register_connectionless_wake_window+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@ppInstallKey+0x5c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@rc_enable_trc+0x3c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@scan_add_ssid.isra.0+0x10c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@scan_add_ssid.isra.0+0x32', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@scan_add_ssid.isra.0+0xc6', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@trc_init+0x1c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@trc_init+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wDev_IndicateCtrlFrame+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wDev_Rxbuf_Init+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wDev_Rxbuf_Init+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wDev_SnifferRxAmpdu+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wDev_SnifferRxAmpdu+0x4e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wDev_SnifferRxData+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wDev_SnifferRxData+0xb4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wdev_csi_rx_process+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wdev_mac_sleep_init+0x24', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wifi_nvs_cfg_init+0x48', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wifi_nvs_load+0x26', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wifi_set_user_ie+0x104', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wifi_set_user_ie+0xee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wifi_set_vnd_ie_process+0x9e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', '@wifi_set_vnd_ie_process+0xba', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', 'ipc', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', 'node', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	('T', 'vap', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1ec	X
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ampdu_rx_start.constprop.0+0x8e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ampdu_rx_start.constprop.0+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@cnx_add_to_blacklist+0x5e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@cnx_update_bss_more+0x16c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@cnx_update_bss_more+0x1c4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@cnx_update_bss_more+0x3ee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@cnx_update_bss_more+0x43e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@cnx_update_bss_more+0x468', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@cnx_update_bss_more+0xea', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esf_buf_alloc_dynamic+0xbe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_ipc_internal+0x86', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_ipc_internal+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_promiscuous_scan_start+0x2c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_scan_start+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_send_mgmt_frm_internal+0x80', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_set_ap_key_internal+0x116', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_set_config+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_set_csi_config+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_set_mac+0x2e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_set_scan_parameters+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_stop+0x192', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_stop+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_stop+0xfe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@esp_wifi_vnd_lora_enable+0x70', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ftm_create_responder_session+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ftm_initiator_process_resp+0x102', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ftm_start_initiator_local+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@hostap_add_in_mac_list+0x98', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_alloc_challenge+0x1e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_ampdu_request+0x62', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_crypto_aes_128_cmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_crypto_bip_encrypt+0xf8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_crypto_bip_encrypt_with_key+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_crypto_bip_verify_with_key+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_crypto_gmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_mesh_quick_init+0x66', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_recv_action_vendor_esp_now+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_set_appie+0x160', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_set_appie+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ieee80211_timer_process+0x90', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@mesh_malloc+0x14', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@offchan_action_tx_req+0x112', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@offchan_action_tx_req+0xe2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@offchan_roc_req+0x10e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@pm_beacon_offset_sample_start+0x74', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@pm_funcs_init+0x16', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@pm_register_connectionless_wake_window+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@ppInstallKey+0x5c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@rc_enable_trc+0x3c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@scan_add_ssid.isra.0+0x10c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@scan_add_ssid.isra.0+0x32', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@scan_add_ssid.isra.0+0xc6', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@trc_init+0x1c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@trc_init+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wDev_IndicateCtrlFrame+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wDev_Rxbuf_Init+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wDev_Rxbuf_Init+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wDev_SnifferRxAmpdu+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wDev_SnifferRxAmpdu+0x4e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wDev_SnifferRxData+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wDev_SnifferRxData+0xb4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wdev_csi_rx_process+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wdev_mac_sleep_init+0x24', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wifi_nvs_cfg_init+0x48', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wifi_nvs_load+0x26', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wifi_set_user_ie+0x104', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wifi_set_user_ie+0xee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wifi_set_vnd_ie_process+0x9e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', '@wifi_set_vnd_ie_process+0xba', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', 'ipc', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', 'node', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x1f0	('T', 'vap', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ampdu_rx_start.constprop.0+0x8e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ampdu_rx_start.constprop.0+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@cnx_add_to_blacklist+0x5e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@cnx_update_bss_more+0x16c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@cnx_update_bss_more+0x1c4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@cnx_update_bss_more+0x3ee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@cnx_update_bss_more+0x43e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@cnx_update_bss_more+0x468', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@cnx_update_bss_more+0xea', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esf_buf_alloc_dynamic+0xbe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_ipc_internal+0x86', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_ipc_internal+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_promiscuous_scan_start+0x2c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_scan_start+0xda', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_send_mgmt_frm_internal+0x80', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_set_ap_key_internal+0x116', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_set_config+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_set_csi_config+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_set_mac+0x2e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_set_scan_parameters+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_stop+0x192', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_stop+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_stop+0xfe', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@esp_wifi_vnd_lora_enable+0x70', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ftm_create_responder_session+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ftm_initiator_process_resp+0x102', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ftm_start_initiator_local+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@hostap_add_in_mac_list+0x98', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_alloc_challenge+0x1e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_ampdu_request+0x62', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_crypto_aes_128_cmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_crypto_bip_encrypt+0xf8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_crypto_bip_encrypt_with_key+0xae', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_crypto_bip_verify_with_key+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_crypto_gmac_decrypt+0xe4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_mesh_quick_init+0x66', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_recv_action_vendor_esp_now+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_set_appie+0x160', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_set_appie+0xa8', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ieee80211_timer_process+0x90', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@mesh_malloc+0x14', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@offchan_action_tx_req+0x112', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@offchan_action_tx_req+0xe2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@offchan_roc_req+0x10e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@pm_beacon_offset_sample_start+0x74', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@pm_funcs_init+0x16', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@pm_register_connectionless_wake_window+0x22', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@ppInstallKey+0x5c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@rc_enable_trc+0x3c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@scan_add_ssid.isra.0+0x10c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@scan_add_ssid.isra.0+0x32', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@scan_add_ssid.isra.0+0xc6', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@trc_init+0x1c', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@trc_init+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wDev_IndicateCtrlFrame+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wDev_Rxbuf_Init+0x106', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wDev_Rxbuf_Init+0x34', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wDev_SnifferRxAmpdu+0x30', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wDev_SnifferRxAmpdu+0x4e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wDev_SnifferRxData+0xa2', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wDev_SnifferRxData+0xb4', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wdev_csi_rx_process+0x4a', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wdev_mac_sleep_init+0x24', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wifi_nvs_cfg_init+0x48', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wifi_nvs_load+0x26', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wifi_set_user_ie+0x104', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wifi_set_user_ie+0xee', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wifi_set_vnd_ie_process+0x9e', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', '@wifi_set_vnd_ie_process+0xba', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', 'ipc', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', 'node', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	('T', 'vap', None)
+REGALIAS	g_pp_timer_info	pm_beacon_offset_get_expect+0x20c	X
+REGWORD	@esp_wifi_promiscuous_scan_start+0x2c+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_scan_start+0xda+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_send_mgmt_frm_internal+0x80+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_set_config+0x30+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_set_csi_config+0x4a+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_set_mac+0x2e+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_set_scan_parameters+0x34+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_stop+0x192+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_stop+0x30+4	ipc	filtered 1 times
+REGWORD	@esp_wifi_stop+0xfe+4	ipc	filtered 1 times
+REGWORD	ipc+4	ipc	filtered 1 times
+GUARD	ieee80211_ioctl+0x1d4	task:ppTask	ieee80211_ioctl_process
+## leaky address-taken functions: 399 of 621
+## ONLY task:mesh_nwk_task_main: 139 functions
+## ONLY task:mesh_rx_task_main: 3 functions
+## ONLY task:mesh_send_block_main: 2 functions
+## ONLY task:mesh_tx_task_main: 2 functions
+## ONLY task:mesh_xon_task_main: 7 functions
+## ONLY task:ppTask: 78 functions
+CTXWHY	hostap_input	task:ppTask	root	hostap_input <- ap_rx_cb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	hostap_input	ext	leaky	hostap_input
+CTXNOLEAK	hostap_input	ext,task:ppTask
+CTXWHY	cnx_node_join	task:ppTask	root	cnx_node_join <- hostap_recv_mgmt <- hostap_input <- ap_rx_cb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	cnx_node_join	ext	leaky	cnx_node_join <- hostap_recv_mgmt <- hostap_input
+CTXNOLEAK	cnx_node_join	ext,task:ppTask
+CTXWHY	ieee80211_hostap_attach	task:ppTask	root	ieee80211_hostap_attach <- wifi_softap_start <- ieee80211_hostapd_beacon_txcb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	ieee80211_hostap_attach	ext	leaky	ieee80211_hostap_attach <- wifi_softap_start
+CTXNOLEAK	ieee80211_hostap_attach	ext,task:ppTask
+CTXWHY	wifi_softap_start	task:ppTask	root	wifi_softap_start <- ieee80211_hostapd_beacon_txcb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	wifi_softap_start	ext	leaky	wifi_softap_start
+CTXNOLEAK	wifi_softap_start	ext,task:ppTask
+CTXWHY	wifi_softap_set_config	task:ppTask	root	wifi_softap_set_config <- wifi_set_config_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	wifi_softap_set_config	ext	leaky	wifi_softap_set_config
+CTXNOLEAK	wifi_softap_set_config	task:ppTask
+CTXWHY	ieee80211_hostapd_beacon_txcb	task:ppTask	root	ieee80211_hostapd_beacon_txcb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	ieee80211_hostapd_beacon_txcb	ext	leaky	ieee80211_hostapd_beacon_txcb
+CTXNOLEAK	ieee80211_hostapd_beacon_txcb	ext,task:ppTask
+CTXWHY	pm_stop	task:ppTask	root	pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_process_bar_info <- ieee80211_recv_bar <- hostap_recv_ctl <- hostap_input <- ap_rx_cb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	pm_stop	ext	entry	pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch
+CTXNOLEAK	pm_stop	ext,task:ppTask
+CTXWHY	sta_rx_eapol	task:ppTask	root	sta_rx_eapol <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_process_bar_info <- ieee80211_recv_bar <- hostap_recv_ctl <- hostap_input <- ap_rx_cb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	sta_rx_eapol	ext	entry	sta_rx_eapol <- sta_input <- ampdu_dispatch
+CTXNOLEAK	sta_rx_eapol	ext,task:ppTask
+CTXWHY	sta_input	task:ppTask	root	sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_process_bar_info <- ieee80211_recv_bar <- hostap_recv_ctl <- hostap_input <- ap_rx_cb <- ppProcTxCallback <- lmacTxDone <- lmacDiscardMSDU <- lmacDiscardAgedMSDU <- lmacRetryTxFrame <- lmacProcessShortRetryFail <- lmacProcessAckTimeout <- lmacProcessTxComplete <- ppTask
+CTXWHY	sta_input	ext	entry	sta_input <- ampdu_dispatch
+CTXNOLEAK	sta_input	ext,task:ppTask
+CTXWHY	wifi_connect_process	task:ppTask	root	wifi_connect_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	wifi_connect_process	ext	leaky	wifi_connect_process
+CTXNOLEAK	wifi_connect_process	task:ppTask
+CTXWHY	ieee80211_crypto_encap	task:ppTask	root	ieee80211_crypto_encap <- ieee80211_encap_esfbuf <- ieee80211_output_process <- ppTask
+CTXWHY	ieee80211_crypto_encap	esp_timer	root	ieee80211_crypto_encap <- ieee80211_encap_esfbuf <- ieee80211_output_process <- pp_process_hmac_waiting_txq <- ppTxPkt <- ieee80211_pm_tx_null_process <- pm_send_nullfunc <- pm_go_to_wake <- pm_on_channel <- scan_done <- scan_start <- cnx_obss_scan <- cnx_obss_scan_timeout
+CTXWHY	ieee80211_crypto_encap	ext	entry	ieee80211_crypto_encap
+CTXNOLEAK	ieee80211_crypto_encap	esp_timer,ext,task:ppTask
+CTXWHY	pp_process_hmac_waiting_txq	task:ppTask	root	pp_process_hmac_waiting_txq <- ppProcTxDone <- ppTask
+CTXWHY	pp_process_hmac_waiting_txq	esp_timer	root	pp_process_hmac_waiting_txq <- ppTxPkt <- ieee80211_pm_tx_null_process <- pm_send_nullfunc <- pm_go_to_wake <- pm_on_channel <- scan_done <- scan_start <- cnx_obss_scan <- cnx_obss_scan_timeout
+CTXWHY	pp_process_hmac_waiting_txq	ext	entry	pp_process_hmac_waiting_txq
+CTXNOLEAK	pp_process_hmac_waiting_txq	esp_timer,ext,task:ppTask
+CTXWHY	ieee80211_send_beacon	task:ppTask	root	ieee80211_send_beacon <- ieee80211_timer_do_process <- ppTask
+CTXWHY	ieee80211_send_beacon	ext	leaky	ieee80211_send_beacon
+CTXNOLEAK	ieee80211_send_beacon	task:ppTask
+CTXWHY	ieee80211_hostap_send_beacon_process	task:ppTask	root	ieee80211_hostap_send_beacon_process <- ieee80211_send_beacon <- ieee80211_timer_do_process <- ppTask
+CTXWHY	ieee80211_hostap_send_beacon_process	ext	leaky	ieee80211_hostap_send_beacon_process <- ieee80211_send_beacon
+CTXNOLEAK	ieee80211_hostap_send_beacon_process	task:ppTask
+CTXWHY	esp_mesh_pm_tbtt_timeout_process	ext	leaky	esp_mesh_pm_tbtt_timeout_process
+CTXNOLEAK	esp_mesh_pm_tbtt_timeout_process	
+CTXWHY	pm_mesh_set_next_tbtt	task:ppTask	root	pm_mesh_set_next_tbtt <- pm_tbtt_process <- pp_timer_tbtt <- pp_timer_do_process <- ppTask
+CTXWHY	pm_mesh_set_next_tbtt	ext	entry	pm_mesh_set_next_tbtt <- pm_tbtt_process <- pm_on_tbtt
+CTXNOLEAK	pm_mesh_set_next_tbtt	ext,task:ppTask
+CTXWHY	pm_tbtt_process	task:ppTask	root	pm_tbtt_process <- pp_timer_tbtt <- pp_timer_do_process <- ppTask
+CTXWHY	pm_tbtt_process	ext	entry	pm_tbtt_process <- pm_on_tbtt
+CTXNOLEAK	pm_tbtt_process	ext,task:ppTask
+CTXWHY	ieee80211_ioctl_process	task:ppTask	root	ieee80211_ioctl_process <- ppTask
+CTXNOLEAK	ieee80211_ioctl_process	task:ppTask
+CTXWHY	wifi_set_config_process	task:ppTask	root	wifi_set_config_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	wifi_set_config_process	ext	leaky	wifi_set_config_process
+CTXNOLEAK	wifi_set_config_process	task:ppTask
+CTXWHY	_do_wifi_start	task:ppTask	root	_do_wifi_start <- wifi_set_mode_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	_do_wifi_start	ext	leaky	_do_wifi_start <- wifi_set_mode_process
+CTXNOLEAK	_do_wifi_start	task:ppTask
+CTXWHY	esp_wifi_set_ap_key_internal	ext	entry	esp_wifi_set_ap_key_internal
+CTXNOLEAK	esp_wifi_set_ap_key_internal	ext
+## CTXNOLEAK: 1518 functions ext, 619 single-task-only (diagnostic)
+## slot table: 497 slots hold function addresses, 72 of them may also hold X
+# FESC first-site groups:
+    100 copy-to-untracked	mesh_add_option
+     41 indirect-ext-content	wifi_softap_stop
+     26 extern-content:misc_nvs_deinit	wifi_deinit_in_caller_task
+     17 field-of-escaped	pm_beacon_offset_funcs_init
+     16 indirect-ext	cnx_connect_op
+     11 field-of-escaped	ppRecycleRxPkt
+     10 osi-content:_coex_wifi_request	pm_coex_update_wifi_time_slice_state
+      8 store-through-untracked	net80211_softap_funcs_init
+      6 indirect-ext-content	ieee80211_public_action_send_mesh_awake
+      4 field-of-escaped	rcUpdatePhyMode
+      3 indirect-ext-content	cnx_update_bss_more
+      2 indirect-ext	ppProcTxCallback
+      2 spill-to-escaped-stack	scan_parse_beacon
+      2 field-of-escaped	hostap_del_mac_info_from_list
+      2 return-to-outside	ieee80211_ioctl
+      2 indirect-ext	wifi_internal_ioctl_process
+      2 stack-escape	wifi_set_wps_start_flag
+      1 stack-escape	esp_wifi_ap_get_sta_aid
+      1 stack-escape	esp_wifi_internal_band_get_config_channel
+      1 stack-escape	esp_wifi_ftm_end_session
+      1 stack-escape	esp_wifi_ftm_get_report
+      1 stack-escape	esp_wifi_ftm_resp_set_offset
+      1 stack-escape	esp_wifi_internal_get_config_channel
+      1 stack-escape	esp_wifi_get_inactive_time
+      1 stack-escape	esp_wifi_internal_get_negotiated_bandwidth
+      1 stack-escape	esp_wifi_internal_get_negotiated_channel
+      1 osi-slot:_coex_schm_register_cb	ic_init
+      1 osi-slot:_coex_register_start_cb	ic_init
+      1 stack-escape	esp_wifi_internal_reg_netstack_buf_cb
+      1 stack-escape	esp_wifi_internal_issue_disconnect
+      1 stack-escape	esp_wifi_set_inactive_time
+      1 stack-escape	esp_wifi_sta_get_aid
+      1 stack-escape	esp_wifi_sta_get_negotiated_phymode
+      1 return-to-outside	ieee80211_ftm_attach
+      1 return-to-outside	pp_unregister_tx_cb
+      1 extern-untabled:misc_nvs_deinit	wifi_deinit_in_caller_task
+      1 field-of-escaped	mesh_stop_recv
+      1 ext-retain:esp_event_handler_register	mesh_wifi_event_init
+      1 stack-escape	ieee80211_sta_scan
+      1 stack-escape	esp_wifi_internal_on_coex_schm_phase
+      1 stack-escape	esp_wifi_internal_on_coex_start
+      1 stack-escape	esp_wifi_sta_connect_internal
+FESC	esp_mesh_map_stop_beacon	indirect-ext-content	('wifi_softap_stop', '0x1be')
+FESC	esp_mesh_pm_tbtt_timeout_process	indirect-ext-content	('wifi_softap_stop', '0x1be')
+FESC	hostap_input	store-through-untracked	('net80211_softap_funcs_init', '0x20')
+FESC	ieee80211_hostapd_beacon_txcb	field-of-escaped	('ppRecycleRxPkt', '0xc')
+FESC	ieee80211_send_beacon	extern-content:misc_nvs_deinit	('wifi_deinit_in_caller_task', '0x1a')
+FESC	wifi_connect_process	copy-to-untracked	('mesh_add_option', '0x116')
+FESC	wifi_set_config_process	indirect-ext-content	('ieee80211_public_action_send_mesh_awake', '0xb6')
+FESC	wifi_softap_set_config	store-through-untracked	('net80211_softap_funcs_init', '0x52')
+FESC	wifi_softap_start	store-through-untracked	('net80211_softap_funcs_init', '0x3e')
