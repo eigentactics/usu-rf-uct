@@ -1,0 +1,166 @@
+libphy.a(phy_basic.o) .iram1 rom_set_chan_reg:
+    ('escape', '0xca', 'call indirect with a1=182;a2=185', '-')
+    ('escape', '0xfe', 'call indirect with a0=344', '-')
+libphy.a(phy_basic.o) .text.chan14_mic_cfg chan14_mic_cfg:
+    ('escape', '0x28', 'call phy_set_most_tpw with a4=0', '-')
+libphy.a(phy_basic.o) .text.chan14_mic_enable chan14_mic_enable:
+    ('escape', '0x12', 'call chan14_mic_cfg with a3=0;a5=0', '-')
+    ('store', '0x8', 'sb', (230, 230))
+libphy.a(phy_feature.o) .text.phy_set_most_tpw phy_set_most_tpw:
+    ('escape', '0x12', 'call ram1_wifi_set_tx_gain with a5=0', '-')
+libphy.a(phy_feature.o) .text.phy_chan_pwr_backoff phy_chan_pwr_backoff:
+    ('escape', '0x12', 'call ram1_wifi_set_tx_gain with a5=0', '-')
+libphy.a(phy_feature.o) .text.phy_get_most_tpw phy_get_most_tpw:
+    ('escape', '0x58', 'call rom1_get_chan_target_power with a3=244;a6=261', '-')
+libphy.a(phy_feature.o) .text.phy_11p_set phy_11p_set:
+    ('escape', '0x80', 'call indirect with a4=0', '-')
+    ('store', '0x1a', 'sb', (239, 239))
+libphy.a(phy_feature.o) .text.phy_set_rate phy_set_rate:
+    ('escape', '0xfa', 'call rom1_wifi_tx_dig_gain with a0=442;a2=None', '-')
+    ('store', '0xde', 'sb', 'unknown')
+libphy.a(phy_feature.o) .text.phy_set_rate_xiaomi phy_set_rate_xiaomi:
+    ('escape', '0x138', 'call rom1_wifi_tx_dig_gain with a0=442;a2=None', '-')
+    ('store', '0x11a', 'sb', 'unknown')
+libphy.a(phy_feature.o) .text.phy_txtone_start phy_txtone_start:
+    ('escape', '0x24', 'call set_rf_freq_offset with a5=0', '-')
+libphy.a(phy_feature.o) .text.phy_txtone_stop phy_txtone_stop:
+    ('escape', '0x50', 'call chip_v7_set_chan with a5=0', '-')
+libphy.a(phy_hw_freq.o) .text.freq_get_i2c_data freq_get_i2c_data:
+    ('escape', '0x8e', 'call indirect with a0=344', '-')
+libphy.a(phy_hw_freq.o) .text.set_chan_freq_sw_start set_chan_freq_sw_start:
+    ('escape', '0x28', 'call correct_rfpll_offset with a2=226', '-')
+libphy.a(phy_init.o) .iram1 ram1_phy_wakeup_init:
+    ('escape', '0x1d2', 'call rom1_wifi_tx_dig_gain with a0=442', '-')
+    ('escape', '0x1de', 'call rom_bt_tx_dig_gain with a0=426', '-')
+libphy.a(phy_init.o) .text.phy_get_romfunc_addr phy_get_romfunc_addr:
+    ('escape', '0x34', 'call rom_phy_param_addr with a0=0', '-')
+libphy.a(phy_init.o) .text.phy_rfcal_data_sub phy_rfcal_data_sub:
+    ('store', '0x68', 'sw', ('ge', 0))
+libphy.a(phy_init.o) .text.rf_cal_data_recovery rf_cal_data_recovery:
+    ('escape', '0x1e', 'call memcpy with a0=288', '-')
+libphy.a(phy_init.o) .text.bb_init bb_init:
+    ('escape', '0x66', 'call txdc_cal_init with a0=292', '-')
+libphy.a(phy_pbus.o) .text.txcal_debuge_mode txcal_debuge_mode:
+    ('escape', '0x36', 'call indirect with a4=None', '-')
+    ('escape', '0x6c', 'call indirect with a0=None', '-')
+libphy.a(phy_rfpll.o) .text.chip_v7_set_chan_misc chip_v7_set_chan_misc:
+    ('escape', '0x46', 'call wr_rx_gain_mem with a3=744;a4=776;a5=540', '-')
+libphy.a(phy_rx_cal.o) .text.rom_noise_check_loop rom_noise_check_loop:
+    ('escape', '0x7e', 'call phy_printf with a4=0', '-')
+libphy.a(phy_rx_gain.o) .text.wr_rx_gain_mem wr_rx_gain_mem:
+    ('escape', '0x272', 'call indirect with a5=0', '-')
+libphy.a(phy_rx_gain.o) .text.set_rx_gain_param set_rx_gain_param:
+    ('escape', '0x178', 'call set_rx_gain_cal_iq with a2=336', '-')
+    ('escape', '0xe6', 'call set_rx_gain_cal_dc with a4=708;a5=776;a6=540', '-')
+libphy.a(phy_rx_gain.o) .text.set_rx_gain_table set_rx_gain_table:
+    ('escape', '0x142', 'call set_rx_gain_param with a1=288', '-')
+    ('escape', '0x17a', 'call set_rx_gain_param with a1=288', '-')
+    ('escape', '0x1ae', 'call wr_rx_gain_mem with a3=708;a4=776;a5=540', '-')
+    ('escape', '0x1da', 'call wr_rx_gain_mem with a3=744;a4=776;a5=540', '-')
+libphy.a(phy_rx_gain.o) .text.rx_blocking_set rx_blocking_set:
+    ('escape', '0x20', 'call set_rx_gain_table with a5=0', '-')
+libphy.a(phy_rx_gain.o) .text.rx_table_track rx_table_track:
+    ('escape', '0x40', 'call set_rx_gain_table with a5=0', '-')
+libphy.a(phy_track.o) .text.rfcal_track rfcal_track:
+    ('escape', '0x66', 'call txdc_cal_init with a0=292', '-')
+libphy.a(phy_tx_cal.o) .text.bt_txdc_cal bt_txdc_cal:
+    ('escape', '0xaa', "call txdc_cal_v70 with a0=('ge', 386)", '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514|522', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514|522|530', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514|522|530|538', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514|522|530|538|546', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514|522|530|538|546|554', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514|522|530|538|546|554|562', '-')
+    ('escape', '0xaa', 'call txdc_cal_v70 with a0=386|394|402|410|418|426|434|442|450|458|466|474|482|490|498|506|514|522|530|538|546|554|562|570', '-')
+libphy.a(phy_tx_cal.o) .text.bt_txiq_cal bt_txiq_cal:
+    ('escape', '0x9c', 'call rfcal_txiq with a1=386;a2=384', '-')
+libphy.a(phy_tx_cal.o) .text.txiq_cal_init txiq_cal_init:
+    ('escape', '0x4e', 'call rfcal_txiq with a1=292;a2=332', '-')
+    ('escape', '0x82', 'call rfcal_txiq with a2=354', '-')
+libphy.a(phy_tx_cal.o) .text.tx_cap_init tx_cap_init:
+    ('escape', '0xf0', "call rfcal_txcap with a3=('ge', 344)", '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392|395', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392|395|398', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392|395|398|401', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392|395|398|401|404', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392|395|398|401|404|407', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392|395|398|401|404|407|410', '-')
+    ('escape', '0xf0', 'call rfcal_txcap with a3=344|347|350|353|356|359|362|365|368|371|374|377|380|383|386|389|392|395|398|401|404|407|410|413', '-')
+libphy.a(phy_tx_cal.o) .text.tx_pwctrl_init_cal tx_pwctrl_init_cal:
+    ('escape', '0x7a', 'call indirect with a0=344', '-')
+    ('escape', '0xc2', 'call indirect with a0=344', '-')
+libphy.a(phy_tx_cal.o) .text.tx_ict_stg0_cal tx_ict_stg0_cal:
+    ('escape', '0x44', 'call indirect with a0=344', '-')
+    ('escape', '0x66', 'call rfcal_pwrctrl with a4=370', '-')
+libphy.a(phy_tx_cal.o) .text.tx_pwctrl_init tx_pwctrl_init:
+    ('escape', '0x48', 'call indirect with a0=344', '-')
+    ('escape', '0x78', 'call tx_pwctrl_init_cal with a1=367;a2=373;a3=370', '-')
+libphy.a(phy_tx_cal.o) .text.bt_tx_pwctrl_init bt_tx_pwctrl_init:
+    ('escape', '0x14e', 'call indirect with a0=None', '-')
+    ('escape', '0x178', 'call tx_pwctrl_init_cal with a1=377;a2=380;a3=374', '-')
+libphy.a(phy_tx_gain.o) .text.ram1_wifi_set_tx_gain ram1_wifi_set_tx_gain:
+    ('escape', '0x64', 'call rom1_get_chan_target_power with a6=261', '-')
+    ('escape', '0x7e', 'sw stores a derived value', '-')
+    ('escape', '0x88', 'sw stores a derived value', '-')
+    ('escape', '0x92', 'sw stores a derived value', '-')
+    ('escape', '0xbc', 'sw stores a derived value', '-')
+    ('escape', '0xbe', 'call rom1_wifi_get_tx_gain with a1=367;a5=14;a6=32;a7=68', '-')
+    ('escape', '0xe2', 'call rom_set_tx_gain_mem with a2=484;a3=456;a4=292;a5=332', '-')
+    ('escape', '0xee', 'call rom1_wifi_tx_dig_gain with a0=442', '-')
+libphy.a(phy_tx_gain.o) .text.rom1_bt_set_tx_gain rom1_bt_set_tx_gain:
+    ('escape', '0x5e', 'call rom1_bt_get_tx_gain_new with a0=377;a3=104;a4=32;a5=118;a6=426;a7=410', '-')
+    ('escape', '0x86', 'call rom_set_tx_gain_mem with a2=410;a3=382;a4=386;a5=384', '-')
+    ('escape', '0x9a', 'call rom_bt_tx_dig_gain with a0=426', '-')
+libphy.a(phy_tx_gain.o) .text.target_power_backoff target_power_backoff:
+    ('escape', '0x16', 'call ram1_wifi_set_tx_gain with a5=0', '-')
+libphy.a(phy_tx_gain.o) .text.bt_tx_gain_init bt_tx_gain_init:
+    ('escape', '0x32', 'call bt_txpwr_freq with a0=377', '-')
+libphy.a(phy_tx_gain.o) .text.txcal_gain_check txcal_gain_check:
+    ('store', '0x94', 'sb', ('ge', 14))
+    ('store', '0xa0', 'sh', ('ge', 32))
+    ('store', '0xaa', 'sh', ('ge', 68))
+    ('store', '0xb6', 'sh', ('ge', 68))
+    ('store', '0xd8', 'sb', ('ge', 104))
+    ('store', '0xe4', 'sh', ('ge', 118))
+    ('store', '0xf0', 'sh', ('ge', 118))
+# libphy.a: 82 functions write through or pass a phy_param-derived register
+# libbtbb.a: 0 functions write through or pass a phy_param-derived register
+# libcoexist.a: 0 functions write through or pass a phy_param-derived register
+# libbtdm_app.a: 0 functions write through or pass a phy_param-derived register
+# libbtdm_app_flash.a: 0 functions write through or pass a phy_param-derived register
+# libpp.a: 0 functions write through or pass a phy_param-derived register
+# libnet80211.a: 0 functions write through or pass a phy_param-derived register

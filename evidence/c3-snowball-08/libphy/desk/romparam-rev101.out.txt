@@ -1,0 +1,54 @@
+# functions accessing the slot word 0x3fcdf830: 17
+rom_set_chan_reg: slot accesses [('0x4003b8cc', 'lw'), ('0x4003b8e8', 'lw'), ('0x4003b910', 'lw'), ('0x4003b92c', 'lw'), ('0x4003b942', 'lw')]
+    ('escape', '0x4003b8e6', 'call indirect with a5=0', '-')
+    ('escape', '0x4003b92a', 'call indirect with a1=182;a2=185', '-')
+    ('escape', '0x4003b93c', 'call indirect with a4=0', '-')
+    ('escape', '0x4003b962', 'call indirect with a0=344', '-')
+rom1_phy_i2c_init1: slot accesses [('0x4003c22c', 'lw')]; no hit
+rom_phy_reg_init: slot accesses [('0x4003c478', 'lw'), ('0x4003c48e', 'lw')]
+    ('escape', '0x4003c48c', 'call indirect with a5=0', '-')
+    ('escape', '0x4003c49e', 'call indirect with a4=0', '-')
+rom1_phy_wakeup_init: slot accesses [('0x4003c5ba', 'lw'), ('0x4003c5d2', 'lw'), ('0x4003c5f8', 'lw'), ('0x4003c63e', 'lw'), ('0x4003c650', 'lw'), ('0x4003c686', 'lw')]
+    ('escape', '0x4003c5cc', 'call indirect with a4=0', '-')
+    ('escape', '0x4003c5f6', 'call indirect with a4=0', '-')
+    ('escape', '0x4003c610', 'call indirect with a4=0', '-')
+    ('escape', '0x4003c64a', 'call indirect with a0=442', '-')
+    ('escape', '0x4003c65c', 'call indirect with a0=426', '-')
+    ('escape', '0x4003c696', 'call indirect with a4=0', '-')
+rom_phy_param_addr: slot accesses [('0x4003dbf4', 'sw')]; no hit
+rom_noise_check_loop: slot accesses [('0x4003e214', 'lw'), ('0x4003e280', 'lw'), ('0x4003e2e2', 'lw')]
+    ('escape', '0x4003e246', 'call 0x4004a216 with a4=0', '-')
+    ('escape', '0x4003e2d6', 'call indirect with a4=0', '-')
+    ('escape', '0x4003e2f2', 'call 0x4004a216 with a5=0', '-')
+rom2_tester_wifi_cali: slot accesses [('0x4003e352', 'lw'), ('0x4003e3a6', 'lw'), ('0x4003e3b6', 'lw'), ('0x4003e416', 'lw'), ('0x4003e45e', 'lw')]
+    ('escape', '0x4003e39e', 'call indirect with a0=518;a4=0', '-')
+    ('escape', '0x4003e3b4', 'call indirect with a0=521', '-')
+rom1_bt_track_pll_cap: slot accesses [('0x4003e4a0', 'lw'), ('0x4003e4b8', 'lw')]
+    ('escape', '0x4003e4b6', 'call indirect with a4=0', '-')
+    ('escape', '0x4003e4d0', 'call indirect with a5=0', '-')
+rom2_rfpll_cap_track: slot accesses [('0x4003e50e', 'lw'), ('0x4003e54c', 'lw'), ('0x4003e562', 'lw'), ('0x4003e57a', 'lw')]
+    ('escape', '0x4003e55a', 'call indirect with a4=0', '-')
+    ('escape', '0x4003e576', 'call 0x4004a216 with a5=0', '-')
+rom1_txpwr_cal_track: slot accesses [('0x4003e5d6', 'lw'), ('0x4003e612', 'lw'), ('0x4003e628', 'lw'), ('0x4003e660', 'lw'), ('0x4003e67c', 'lw'), ('0x4003e6a4', 'lw'), ('0x4003e704', 'lw')]
+    ('escape', '0x4003e626', 'call indirect with a5=0', '-')
+    ('escape', '0x4003e6ba', 'call 0x4004a216 with a5=0', '-')
+    ('escape', '0x4003e726', 'call indirect with a5=0', '-')
+rom2_ulp_code_track: slot accesses [('0x4003e770', 'lw'), ('0x4003e7a8', 'lw'), ('0x4003e7da', 'lw')]
+    ('escape', '0x4003e7f8', 'call 0x4004a216 with a5=0', '-')
+rom2_ulp_ext_code_set: slot accesses [('0x4003e82c', 'lw'), ('0x4003e832', 'lw')]; no hit
+rom1_tsens_temp_read: slot accesses [('0x4003e9e2', 'lw'), ('0x4003e9e8', 'lw')]; no hit
+rom1_get_chan_target_power: slot accesses [('0x4003ef5a', 'lw')]; no hit
+rom1_wifi_tx_dig_gain: slot accesses [('0x4003f000', 'lw')]; no hit
+rom1_wifi_set_tx_gain: slot accesses [('0x4003f094', 'lw'), ('0x4003f0c2', 'lw'), ('0x4003f0f0', 'lw'), ('0x4003f138', 'lw'), ('0x4003f15a', 'lw')]
+    ('escape', '0x4003f0ee', 'call indirect with a6=261', '-')
+    ('escape', '0x4003f104', 'sw stores P-derived a2', '-')
+    ('escape', '0x4003f10a', 'sw stores P-derived a2', '-')
+    ('escape', '0x4003f110', 'sw stores P-derived a1', '-')
+    ('escape', '0x4003f112', 'sw stores P-derived a2', '-')
+    ('escape', '0x4003f132', 'call indirect with a1=367;a5=14;a6=32;a7=68', '-')
+    ('escape', '0x4003f154', 'call indirect with a2=484;a3=456;a4=292;a5=332', '-')
+    ('escape', '0x4003f166', 'call indirect with a0=442', '-')
+rom1_bt_set_tx_gain: slot accesses [('0x4003f182', 'lw'), ('0x4003f1d2', 'lw'), ('0x4003f1f4', 'lw')]
+    ('escape', '0x4003f1cc', 'call indirect with a0=377;a3=104;a4=32;a5=118;a6=426;a7=410', '-')
+    ('escape', '0x4003f1ee', 'call indirect with a2=410;a3=382;a4=386;a5=384', '-')
+    ('escape', '0x4003f208', 'call indirect with a0=426', '-')
