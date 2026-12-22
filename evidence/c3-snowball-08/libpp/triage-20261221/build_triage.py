@@ -18,7 +18,7 @@ Statuses (exactly one per candidate):
   disposed-new              terminal entry added by this triage under the coordinator's 2026-12-21
                             rulings (dispositions.json)
   reached-pending-merge     promoted by an unmerged board round (none for libpp)
-  held                      held (private); see coordinator. Name only.
+  held                      held (private); see coordinator. Counted only; names not tracked.
   already-run-not-entered   a libpp-instrumented round ran its route and it was not entered or not
                             credited; "why" says why, "route" gives the fix
   board-route               no libpp-instrumented round has run its route; "route" names the round
@@ -29,6 +29,7 @@ libpp shard holding it, a JTAG breakpoint on it, or override coverage that gives
 libnet80211-only round that called the public API is noted, not counted.
 """
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -54,10 +55,10 @@ DESK = {
     "d0e86f9a": "README-desk-4.md 'Desk 4b, second commit: the FTM initiator API does not link'",
 }
 
-# Held (private); see coordinator. Names only.
-HELD = ["ppCalTkipMic", "pp_gettid", "pp_default_event_handler", "ppResortTxAMPDU",
-        "hal_agreement_clr_rx_ba", "hal_ba_session_restore_by_hw_index",
-        "ic_obtain_key", "hal_crypto_is_key_valid"]
+# Held (private); see coordinator. The list is the coordinator's and is not tracked (coordinator
+# 2026-12-21, "rulings: claims audit"). Default path: local/embargo/pp-triage-held.json (a JSON list of
+# ledger keys); override with PP_TRIAGE_HELD.
+HELD = json.loads(Path(os.environ.get("PP_TRIAGE_HELD", ROOT / "local/embargo/pp-triage-held.json")).read_text())
 
 # Terminal dispositions added by this triage (written into dispositions.json "dispositions").
 NEW_DISPOSITIONS = {
@@ -138,7 +139,7 @@ DECIDED = {
     "ic_set_bar_rate": (R, "PP1-I", "esp_wifi_config_11b_rate",
         "P-11B. apih called the API under libnet80211-only coverage (it reached the +0x8a call)."),
     "ppSetBarRate": (R, "PP1-I", "ic_set_bar_rate", "P-11B; cleared to run (coordinator 2026-12-21, desk-3 questions)"),
-    "rcSetBarRate": (R, "PP1-I", "ppSetBarRate", "P-11B; outside the F-08 hold (coordinator 2026-12-21, desk-4 questions)"),
+    "rcSetBarRate": (R, "PP1-I", "ppSetBarRate", "P-11B; not held (coordinator 2026-12-21, desk-4 questions)"),
     "ic_trc_update_def_rate": (R, "PP1-I", "esp_wifi_config_11b_rate", "P-11B"),
     "trc_update_def_rate": (R, "PP1-I", "ic_trc_update_def_rate", "P-11B; four arms (ifx 0/1 x disable 0/1)"),
     "esp_mesh_set_6m_rate": (R, "PP1-I", "app (public esp_mesh_internal.h)", "P-6M"),
@@ -333,7 +334,6 @@ PREREQS = [
 ]
 
 NOT_QUEUED = {
-    "P-TKIPFRAG": "Its two bodies stay held, with no reach round (coordinator 2026-12-21); see coordinator.",
     "P-FTM-INIT / P-FTM-RESP": "Done: apiz3/apiz3b promoted wDev_record_ftm_data, wDev_record_ftm_data_local, "
                                "hal_mac_ftm_get_t3 and lmac_record_txtime; the API-path bodies and "
                                "wDev_ftm_record_t2t3 are disabled-by-esp-idf (2026-12-21 link ruling).",
@@ -385,12 +385,14 @@ def main():
     cand = sorted(k for k, v in ledger.items() if v.get("archive") == "libpp.a" and v.get("coverage") != "whole")
     blame = blame_commits(disp_path)
     rows = {}
+    held_count = 0
     for key in cand:
+        if key in HELD:
+            held_count += 1
+            continue
         row = {"member": ledger[key]["member"]}
         d = disp["dispositions"].get(key)
-        if key in HELD:
-            row.update(status="held", cite="held (private); see coordinator")
-        elif key in NEW_DISPOSITIONS:
+        if key in NEW_DISPOSITIONS:
             row.update(status="disposed-new", disposition=NEW_DISPOSITIONS[key]["now"],
                        cite="dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); "
                             "README 'Triage (2026-12-21)'")
@@ -409,7 +411,7 @@ def main():
         else:
             row.update(status="untriaged")
         rows[key] = row
-    counts = {}
+    counts = {"held": held_count} if held_count else {}
     for row in rows.values():
         counts[row["status"]] = counts.get(row["status"], 0) + 1
     for q in QUEUE:
@@ -422,7 +424,8 @@ def main():
         "date": "2026-12-21",
         "base": "origin/main at the commit that adds this file",
         "pending_refs": {},
-        "candidates": len(rows),
+        "candidates": len(rows) + held_count,
+        "held": {"count": held_count, "note": "held (private); see coordinator; names not tracked"},
         "counts": dict(sorted(counts.items())),
         "rounds_already_run": ALREADY_RUN,
         "board_queue": sorted(QUEUE, key=lambda q: q["priority"]),

@@ -5,6 +5,10 @@
  "base": "origin/main at the commit that adds this file",
  "pending_refs": {},
  "candidates": 328,
+ "held": {
+  "count": 8,
+  "note": "held (private); see coordinator; names not tracked"
+ },
  "counts": {
   "already-run-not-entered": 7,
   "blocked": 7,
@@ -213,7 +217,6 @@
   }
  ],
  "not_queued": {
-  "P-TKIPFRAG": "Its two bodies stay held, with no reach round (coordinator 2026-12-21); see coordinator.",
   "P-FTM-INIT / P-FTM-RESP": "Done: apiz3/apiz3b promoted wDev_record_ftm_data, wDev_record_ftm_data_local, hal_mac_ftm_get_t3 and lmac_record_txtime; the API-path bodies and wDev_ftm_record_t2t3 are disabled-by-esp-idf (2026-12-21 link ruling).",
   "P-MACSLEEP": "Dropped: the six callees are disabled-by-esp-idf (CONFIG_MAC_BB_PD, default n; no opt-in round, coordinator 2026-12-21).",
   "pm_illegal_beacon_logger": "rig-gap (crafted beacons are not allowed; coordinator 2026-12-21)."
@@ -473,21 +476,11 @@
    "disposition": "rig-gap",
    "cite": "dispositions.json, last written in 4bd6e037: README 'libpp group C: TKIP and PMF' (Results)"
   },
-  "hal_agreement_clr_rx_ba": {
-   "member": "hal_ampdu.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "hal_ba_session_restore": {
    "member": "hal_ampdu.o",
    "status": "disposed-new",
    "disposition": "disabled-by-esp-idf",
    "cite": "dispositions.json (pp-triage 2026-12-21, coordinator rulings of 2026-12-21); README 'Triage (2026-12-21)'"
-  },
-  "hal_ba_session_restore_by_hw_index": {
-   "member": "hal_ampdu.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
   },
   "hal_ba_session_store": {
    "member": "hal_ampdu.o",
@@ -512,11 +505,6 @@
    "status": "disposed",
    "disposition": "no-c3-caller",
    "cite": "dispositions.json, last written in 3bcdb9d8: README 'libpp: 193 no-c3-caller dispositions (2026-12-19)'"
-  },
-  "hal_crypto_is_key_valid": {
-   "member": "hal_crypto.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
   },
   "hal_crypto_mgmt_rx_enabled": {
    "member": "hal_crypto.o",
@@ -761,11 +749,6 @@
    "status": "disposed",
    "disposition": "no-c3-caller",
    "cite": "dispositions.json, last written in 3bcdb9d8: README 'libpp: 193 no-c3-caller dispositions (2026-12-19)'"
-  },
-  "ic_obtain_key": {
-   "member": "if_hwctrl.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
   },
   "ic_pp_post": {
    "member": "if_hwctrl.o",
@@ -1151,11 +1134,6 @@
    "disposition": "rig-gap",
    "cite": "dispositions.json, last written in 4bd6e037: README 'libpp group C: TKIP and PMF' (Results)"
   },
-  "ppCalTkipMic": {
-   "member": "pp.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "ppDirectRecycleAmpdu": {
    "member": "pp.o",
    "status": "disposed",
@@ -1210,11 +1188,6 @@
    "disposition": "no-c3-caller",
    "cite": "dispositions.json, source desk-3.json (pp-desk-3, merged 9d3e8609; rulings applied in 16c82e9e; copied 2026-12-21); README-desk-3.md"
   },
-  "ppResortTxAMPDU": {
-   "member": "pp.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "ppRollBackTxQ": {
    "member": "pp.o",
    "status": "disposed",
@@ -1246,21 +1219,11 @@
    "disposition": "no-c3-caller",
    "cite": "dispositions.json, last written in 3bcdb9d8: README 'libpp: 193 no-c3-caller dispositions (2026-12-19)'"
   },
-  "pp_default_event_handler": {
-   "member": "pp.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "pp_delete_task_manually": {
    "member": "pp.o",
    "status": "disposed",
    "disposition": "rig-gap",
    "cite": "dispositions.json, last written in fe310bfe: README 'libpp downlink image' (Disposition)"
-  },
-  "pp_gettid": {
-   "member": "pp.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
   },
   "pp_set_cut_evt": {
    "member": "pp.o",
@@ -1675,7 +1638,7 @@
    "status": "board-route",
    "route": "PP1-I",
    "expected_caller": "ppSetBarRate",
-   "note": "P-11B; outside the F-08 hold (coordinator 2026-12-21, desk-4 questions)"
+   "note": "P-11B; not held (coordinator 2026-12-21, desk-4 questions)"
   },
   "rc_get_G6M_sched": {
    "member": "trc.o",

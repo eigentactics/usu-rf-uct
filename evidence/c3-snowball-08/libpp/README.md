@@ -616,7 +616,7 @@ rulings:
 - Desk 3's 28 terminal entries are copied into `dispositions.json` with source tags.
 - No opt-in round for the MAC power-down callees. A caller census decides them instead (below).
 - PP4: only our own devices' control frames count.
-- `ic_obtain_key` and `hal_crypto_is_key_valid` stay held, with no reach round.
+- Two held bodies get no reach round (held (private); see coordinator).
 
 | Status | Bodies | Meaning |
 |---|---:|---|
@@ -705,7 +705,6 @@ bodies.
 
 **Not queued.**
 - **P-MACSLEEP:** disposed.
-- **P-TKIPFRAG:** held, with no reach round; see coordinator.
 - **P-FTM-INIT/RESP:** done in apiz3/apiz3b; the rest is disposed.
 - **`pm_illegal_beacon_logger`:** rig-gap.
 
