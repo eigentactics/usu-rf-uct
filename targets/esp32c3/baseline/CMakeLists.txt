@@ -1283,7 +1283,20 @@ if(C3_RATE_HELPERS)
         string(REPLACE " " ";" row "${row}")
         list(GET row 0 symbol)
         list(GET row 1 source)
-        target_sources(${unintegrated_main} PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../../../${source}")
+        # Normalised, so the path is the one any other block would use for the same file.
+        get_filename_component(source "${CMAKE_CURRENT_LIST_DIR}/../../../${source}" ABSOLUTE)
+        target_sources(${unintegrated_main} PRIVATE "${source}")
+        # integration.cmake's C3_COVERAGE pass ran before these sources were added, and it only
+        # matches C3_RATE_SOURCE_DIR paths, so it never flagged these (oracle/rv32/candidates/,
+        # candidates/parallel-rate/): board coverage rounds entered their C without recording it.
+        # Instrument them here, under the same coverage_sources.py selection (naked bodies excluded).
+        if(C3_COVERAGE)
+            get_filename_component(stem "${source}" NAME_WLE)
+            if(stem IN_LIST coverage_stems)
+                set_property(SOURCE "${source}" TARGET_DIRECTORY ${unintegrated_main} APPEND PROPERTY
+                             COMPILE_OPTIONS -finstrument-functions)
+            endif()
+        endif()
         if(NOT symbol STREQUAL "-")  # "-": source only (static retail bodies behind a C descriptor)
             list(APPEND archive_edits ${symbol})
             target_link_options(${CMAKE_PROJECT_NAME}.elf PRIVATE "LINKER:--undefined=${symbol}")

@@ -1258,3 +1258,35 @@ step, which timed out by design.
     deauthentication.
 
 README counts: libnet80211 whole 940 / candidate 282; total whole 2,858 / candidate 5,461.
+
+## Triage P1: unintegrated-bodies sources in coverage images (2026-12-21, n80-integrate)
+
+**Correction to desk A E and the triage P1 rows.** The sources in `tools/unintegrated-bodies.txt`
+(including `candidates/parallel-rate/` and `oracle/rv32/candidates/`) were linked: since 2026-11-27,
+`targets/esp32c3/baseline/CMakeLists.txt` compiles every row into the removal build, edits the retail
+body out of the archive and pins the symbol. What they lacked was coverage. `integration.cmake`'s
+`C3_COVERAGE` pass runs before those rows are added and matches only `C3_RATE_SOURCE_DIR` paths, so
+no board image instrumented them. When rounds apip and apiy reached them, our C ran, but no `COVER`
+line recorded it.
+
+**Fix.** Each row's path is now normalised, and the row is instrumented under the same
+`coverage_sources.py` selection as other bodies. Images built without `C3_COVERAGE` compile the same
+sources as before.
+
+**Check.** Coverage builds of scenarios y and p were made at `ae8b37a3` and with the fix (no board
+run). In both, each of the five P1 bodies that the scenario links comes from `libmain.a` (its own
+`.c.obj`). At `ae8b37a3` none of them calls `__cyg_profile_func_enter`. With the fix, all five do:
+- scenario y: `ieee80211_add_ie_vendor_esp_now`, `ieee80211_regdomain_get_country_info`,
+  `scan_set_max_offchan_duration` and `wifi_nvs_get_sta_listen_interval`;
+- scenario p: `esp_wifi_sta_get_negotiated_phymode_local`.
+
+The scenario y and p builds show no difference between the two in placement (0 misplaced),
+ownership (`link_owners` retail_owned 0) or `graded_built_audit` (0 findings).
+
+**The other parallel-rate bodies** (`esp_wifi_internal_get_fix_rate`, `ftm_map_bw_param_to_phybw`,
+`ieee80211_iserp_rateset`, `ieee80211_set_user_sup_rate`, `phymode2str`) link in neither image, so
+nothing calls them there. The fix covers them in any image that links them. Their reach still needs
+a workload that calls them.
+
+**Next.** Rerun apiy steps 2, 3, 6 and 7 and apip step 3 on a coverage image built at or after
+this commit.
