@@ -34,8 +34,8 @@ import random
 import sys
 from functools import lru_cache
 
-NKEYS = 25            # mt_get_key_idx scans 24..0 (li s0,24 / li s1,-1)
-PEER_MAX_CHECK = 19   # mt_add_peer 0x5c..0x64: li a5,19; bge a5,P -> continue, else ESP_ERR_ESPNOW_FULL
+NKEYS = 25            # mt_get_key_idx scans 24..0
+PEER_MAX_CHECK = 19   # mt_add_peer 0x5c..0x64: P <= 19 continues, else ESP_ERR_ESPNOW_FULL
 ENC_LIMIT = 7         # g_wifi_menuconfig+80 = cfg+140 = CONFIG_ESP_WIFI_ESPNOW_MAX_ENCRYPT_NUM default 7
 NO_KEY = 0xFFFF
 ESP_OK, ESP_ERR_ESPNOW_FULL, ESP_ERR_ESPNOW_NOT_FOUND, ESP_ERR_ESPNOW_EXIST = 0, 0x3068, 0x3069, 0x306B
@@ -110,7 +110,7 @@ def add_peer(st, mac, ifidx, lock, trace):
     if k == NO_KEY:                              # mt_set_lmk 0x46 -> 0x140: returns 0x3068
         yield ('give', lock)
         return ESP_ERR_ESPNOW_FULL
-    # ieee80211_mt_key_set_mask(ifidx, k): 0x16 lw a1,8(a5); 0x18 or; 0x1a sw a1,8(a5)
+    # ieee80211_mt_key_set_mask(ifidx, k): 0x16 load the word; 0x18 OR in bit k; 0x1a store it
     yield ('pt', 'set_mask:0x16')                # interrupt taken before the load (mepc = 0x16)
     w = st.mask[ifidx]                           # lw  0x16
     yield ('pt', 'set_mask:0x18')                # interrupt after the load, before the store
@@ -145,7 +145,7 @@ def del_peer(st, mac, lock, trace):
         yield ('give', lock)
         return ESP_ERR_ESPNOW_NOT_FOUND
     st.peers.remove(n)                           # 0x8c..0x10c unlink
-    if n.key is not None:                        # 0xa4 lw a5,20(s0); beqz
+    if n.key is not None:                        # 0xa4: key state (+20) present?
         w = st.mask[n.ifidx]                     # ieee80211_mt_key_clear_mask 0x10 lw
         st.mask[n.ifidx] = w & ~(1 << n.key)     # 0x1e sw
         st.E -= 1                                # 0xc2..0xc6

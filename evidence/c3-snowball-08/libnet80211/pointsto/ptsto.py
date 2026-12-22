@@ -444,6 +444,14 @@ def main():
                     "load from the caller's frame reads no pointer (the main loop's own rule for sub-word loads); block reads still count")
     ap.add_argument('--subword-store-scalar', action='store_true', help='pt-stack (ruling 2026-12-22): a byte or halfword store writes a '
                     'scalar, except in functions that shift a value that may be a pointer (byte-assembled pointers keep their values)')
+    ap.add_argument('--scalar-objects', default=None, help='pt-stack: scalar-objects/1 JSON: ranges of globals that a writer census shows hold '
+                    'only scalars; loads and copies inside them read X; an exact-offset write by an unlisted function voids the claim')
+    ap.add_argument('--scalar-rodata-strings', action='store_true', help='pt-stack: mergeable string sections without relocations are '
+                    'pointer-free objects (as --scalar-objects, no writers)')
+    ap.add_argument('--ret-uses', default=None, help='pt-stack, with --fnptr: ret-uses/1 JSON: entry points whose outside callers '
+                    '(by a source census) only test the returned value against NULL; their returns do not escape while their address has not')
+    ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
+                    'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -459,6 +467,14 @@ def main():
         # pt-channels and pt-types both model function pointers (channels.py / --fnptr); one at a time
         ap.error('--channels and --fnptr are alternative function-pointer models: use one')
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
+    RETNULL, FNADDR = set(), set()
+    if A.ret_uses:
+        # pt-stack --ret-uses: only 'null-test' is defined: every outside call site compares the result with NULL and uses
+        # it no other way, so the returned pointer reaches no outside code
+        ru_ = json.load(open(A.ret_uses)); assert ru_.get('schema') == 'ret-uses/1', 'ret-uses schema'
+        for n_, e_ in ru_['functions'].items():
+            assert e_.get('use') == 'null-test', ('ret-uses', n_)
+            RETNULL.add(n_)
     CBT = json.load(open(A.cb_tables)) if A.cb_tables else None
     if CBT is not None:
         # pt-stack --cb-tables: the slot functions' ext-table entries join the table
@@ -620,6 +636,14 @@ def main():
     RET = collections.defaultdict(frozenset)
     FM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
     GM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
+    SCALOBJ, SCALBAD, SCALUNK = {}, {}, collections.defaultdict(set)   # pt-stack --scalar-objects: section -> [(lo, hi, writers, name)]
+    def scal_range(sec, lo_, hi_):
+        # pt-stack --scalar-objects: [lo_, hi_) of the global section lies inside a census-backed pointer-free range
+        if sec not in SCALOBJ or sec in SCALBAD: return False
+        dep(('GM', sec))
+        return any(l <= lo_ and hi_ <= h for l, h, _, _ in SCALOBJ[sec])
+    GUNKSEEN = set()
+    LOADC = {}   # pt-stack byte-copy guard: (function id, sub-word load site) -> pointer atoms the loaded object may hold
     SHIFTPTR, SUBWSITES = {}, set()   # pt-stack --subword-store-scalar: guarded functions; scalarised sites with a pointer value
     CBHOLD, CBBAD = {}, {}   # pt-stack --cb-tables: holder (section, offset) -> (table, permitted writers, pseudo-global); voided holders
     ESCSITES = collections.defaultdict(set); CURLOC = [None]
@@ -712,13 +736,13 @@ def main():
             if A.exact_ret:
                 nv1 = join(RET1[id(f)], val1)
                 if nv1 != RET1[id(f)]: RET1[id(f)] = nv1; bump(('RET', id(f)))
-                if A.fnptr and id(f) in entry_ext and not (f.name in ENTRY_VOID and f.name not in FNESC): esc_add(val1, 'return-to-external')
+                if A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val1, 'return-to-external')
                 if xcallable(f):
                     ni = join(RET_IND[0], val1)
                     if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
             else: val = join(val, val1)
         # pt-types --fnptr: what an external entry point returns reaches its outside caller
-        if A.fnptr and id(f) in entry_ext and not (f.name in ENTRY_VOID and f.name not in FNESC): esc_add(val, 'return-to-external')
+        if A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val, 'return-to-external')
         nv = join(RET[id(f)], val)
         if nv != RET[id(f)]:
             RET[id(f)] = nv; bump(('RET', id(f)))
@@ -759,6 +783,10 @@ def main():
             if not (isinstance(x, tuple) and x[0] == 'G'): continue
             if fnatom(x):
                 g = FNKEY[(x[1], x[2])]
+                if g.name not in FNADDR:
+                    # pt-stack --ret-uses: an escaped address voids a null-test claim (outside code may call it anywhere)
+                    FNADDR.add(g.name)
+                    if g.name in RETNULL: DIRTY.add(id(g)); changed[0] = True
                 if id(g) not in entry_ext:
                     entry_ext.add(id(g)); FNESC.add(g.name); DIRTY.add(id(g)); changed[0] = True
                     # it now reads PARAM_IND and returns into RET_IND (xcallable)
@@ -789,6 +817,9 @@ def main():
             return ('T', sub, None) if asub_ok(sub) else ('T', x[1], None)
         if x[0] == 'T' and x[1] in SUBRANGE and A.asub_sites is not None and x[2] is None:
             return x if asub_ok(x[1]) else ('T', SUBRANGE[x[1]][0], None)
+        if DEBUG and DEBUG.startswith('gunk:') and x[0] == 'G' and x[2] is not None and DEBUG[5:] in str(x[1]):
+            k_ = (CURLOC[0], x)
+            if k_ not in GUNKSEEN: GUNKSEEN.add(k_); print('GUNK-SITE', x, CURLOC[0], file=sys.stderr)   # pt-stack diagnostic
         return (x[0], x[1], None)
     # ---- pt-index (--index): scalar ranges and element offsets
     # ('R', lo, hi, step) is an unsigned 32-bit scalar. Bounded (hi an int): lo <= v <= hi, v = lo (mod step), no
@@ -883,8 +914,10 @@ def main():
         return out
     def pure(sv): return bool(sv) and all(sc(y) is not None for y in sv)
     def scal(sv): return bool(sv) and all(sc(y) is not None or y == X for y in sv)   # scalars or X, no pointer atom
+    def nobl(v0): return lambda r: frozenset(x for x in v0(r) if not (isinstance(x, tuple) and x[0] == 'BL'))   # pt-stack: byte tags
     def idx_op(mn, o, v):
         """pt-index: transfer of andi/slli/srli/mul/add on ranges. None: the instruction keeps the old transfer."""
+        v = nobl(v)
         # an operand with no value yet (bottom: not reached, e.g. a parameter before its callers ran) gives bottom;
         # the function reruns when it changes. (The old transfer turns bottom into X, which then sticks.)
         if any(not v(r) for r in o[1:] if re.fullmatch(r'[a-z][a-z0-9]*', r) and r != 'zero'): return frozenset()
@@ -1005,6 +1038,7 @@ def main():
         CLOOP[key] = ok
         return ok
     def cbr_refine(rel, v):
+        v = nobl(v)
         """pt-index: registers narrowed on an edge where `r1 op r2` holds (one side a constant)."""
         op, r1, r2 = rel; out = {}
         def const(r):
@@ -1070,7 +1104,10 @@ def main():
     # Every load from the object sees them (a later known-offset load may read the smeared word).
     SMEAR = collections.defaultdict(frozenset)
     def smear(kind, obj, v):
+        if kind == 'G' and SCALOBJ and obj in SCALOBJ and scal_range(obj, 0, GSIZE.get(obj, 1 << 30)): v = frozenset({X})   # pt-stack
         old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
+        if DEBUG and DEBUG.startswith('smear:') and DEBUG[6:] in str(obj) and not frozenset(v) <= old:
+            print('SMEAR-SITE', obj, CURLOC[0], sorted(map(str, frozenset(v) - old))[:8], file=sys.stderr)   # pt-stack diagnostic
         if new != old:
             SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
             # pt-arity: as setFM, what is smeared into an escaped object escapes with it
@@ -1108,6 +1145,10 @@ def main():
             if fn_ not in CBHOLD[(s, off)][1] and not (v and v <= {('C', 0), NUL}):
                 CBBAD[(s, off)] = '%s+%s' % CURLOC[0] if CURLOC[0] else '?'; bump(('GM', s))
                 print('# cb-tables: %s written by %s: table not applied' % (CBHOLD[(s, off)][0], CBBAD[(s, off)]), file=sys.stderr)
+        if SCALOBJ and s in SCALOBJ and scal_range(s, off if isinstance(off, int) else 0, (off + 4) if isinstance(off, int) else 1 << 30):
+            # pt-stack --scalar-objects: the census shows no pointer is stored here; a pointer value can only arrive through
+            # an aliased base (counted in SCALUNK), so the word keeps a scalar and nothing escapes through it
+            v = frozenset({X})
         old = GM[s][off]; new = join(old, v)
         if new != old:
             GM[s][off] = new; bump(('GM', s))
@@ -1144,10 +1185,17 @@ def main():
                 elif isE(x[2]):
                     # pt-index: an element set reads each element's word
                     for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], o_ + off)) or romzero(x[1], o_ + off) or datazero(x[1], o_ + off)) else {X})
+                elif scal_range(x[1], x[2] + off, x[2] + off + 4):
+                    out.add(X); continue   # pt-stack --scalar-objects: the census shows only scalars are stored there
                 elif (x[1], x[2] + off) in CBHOLD and (x[1], x[2] + off) not in CBBAD:
                     # pt-stack --cb-tables: the holder holds NULL or the outside table (its permitted writers store only those;
                     # stores at unknown offsets still arrive through SMEAR, and an escaped holder object adds X | ESC below)
-                    dep(('GM', x[1])); out |= C0S | {('G', CBHOLD[(x[1], x[2] + off)][2], 0)}
+                    dep(('GM', x[1])); out |= C0S | ({('G', CBHOLD[(x[1], x[2] + off)][2], 0)} if CBHOLD[(x[1], x[2] + off)][2] else set())
+                    if CBHOLD[(x[1], x[2] + off)][3]:
+                        # pt-stack: the table's census (smear_census) covers unknown-offset writes into the holder's object:
+                        # its smear is not read here (an escaped holder object still adds X | ESC)
+                        if A.fnptr and x[1] in GESC: dep(('GESC',)); out.add(X); out |= EV()
+                        continue
                 else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], x[2] + off)) or romzero(x[1], x[2] + off) or datazero(x[1], x[2] + off)) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
@@ -1196,6 +1244,23 @@ def main():
                 if k not in ZBLOCK: ZBLOCK.add(k); bump(('FM', k[1]) if x[0] == 'T' else ('GM', k[1]))
     def record_write(f, a, kind, base, off, width, val, txt):
         if width is None and not kind.startswith(('sw', 'sh', 'sb')): zblock(base, kind, ZERO_VAL[0])
+        if SCALOBJ:
+            # pt-stack --scalar-objects: an exact-offset write into a declared range, by a function the census does not list,
+            # through a base that can only be the object, voids the object's claim. Unknown-offset writes, and writes through
+            # bases that may also be other objects (points-to imprecision the anchor-aware census resolves), are listed
+            # (SCALUNK) for review: the census is their authority.
+            only_ = {(y[0], y[1]) if isinstance(y, tuple) else y for y in base if not (y == NUL or isnull(y))}
+            for x in base:
+                if not (isinstance(x, tuple) and x[0] == 'G' and x[1] in SCALOBJ and x[1] not in SCALBAD): continue
+                for l, h, wr, nm in SCALOBJ[x[1]]:
+                    if isinstance(x[2], int):
+                        wo_ = x[2] + off; we_ = wo_ + (width if width is not None else 1 << 20)
+                        if wo_ < h and l < we_ and f.name not in wr and len(only_) > 1:
+                            SCALUNK[nm].add('%s+0x%x' % (f.name, a))
+                        elif wo_ < h and l < we_ and f.name not in wr:
+                            SCALBAD[x[1]] = '%s+0x%x' % (f.name, a); bump(('GM', x[1]))
+                            print('# scalar-objects: %s written by %s: claim not applied' % (nm, SCALBAD[x[1]]), file=sys.stderr)
+                    elif f.name not in wr: SCALUNK[nm].add('%s+0x%x' % (f.name, a))
         for x in base:
             if isinstance(x, tuple) and x[0] == 'G':
                 if A.merge_writes:
@@ -1549,6 +1614,10 @@ def main():
                         # that overlap [k, k+n), plus the object's smear
                         n_ = {x[1] for x in v('a2') if isinstance(x, tuple) and x[0] == 'C'}
                         n_ = next(iter(n_)) if len(n_) == 1 and all(isinstance(x, tuple) and x[0] == 'C' for x in v('a2')) else None
+                        # pt-stack --range-copies: the copy length, or its bound under --index
+                        rc_a2_ = nobl(v)('a2')
+                        rc_len_ = n_ if n_ is not None else (max(sc(y)[2] for y in rc_a2_) if (A.index and rc_a2_ and all(sc(y) is not None and sc(y)[2] is not None for y in rc_a2_)) else None)
+                        if rc_len_ is not None and not (0 <= rc_len_ <= 4096): rc_len_ = None
                         def words(m, k):
                             if k is None or n_ is None: return set().union(*m.values()) if m else set()
                             return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
@@ -1561,6 +1630,16 @@ def main():
                                 if any(y[1] == x[1] or base_of(y[1]) == x[1] for y in ESC): content |= {X} | EV()
                             elif isinstance(x, tuple) and x[0] == 'T': content |= (fm_union(x[1]) if (x[1] in SUBRANGE or x[2] is None or x[1] not in LAYOUT) else fm_union(subof(x[1], x[2]))) | SMEAR[('T', base_of(x[1]))]
                             elif isinstance(x, tuple) and x[0] == 'G':
+                                # pt-stack --scalar-objects: the copy's extent (a constant length, or the length register's range
+                                # under --index) lies in a census-backed pointer-free range: it copies scalars only
+                                a2_ = nobl(v)('a2')
+                                ln_ = n_ if n_ is not None else max((r[2] for r in (sc(y) for y in a2_) if r is not None and r[2] is not None), default=None) \
+                                    if A.index and a2_ and all(sc(y) is not None and sc(y)[2] is not None for y in a2_) else n_
+                                # an unknown length stays inside the object, as the copy model already assumes (its words(...) are the
+                                # object's): the rest of the section
+                                if ln_ is None and isinstance(x[2], int) and x[1] in GSIZE: ln_ = max(GSIZE[x[1]] - x[2], 0)
+                                if isinstance(x[2], int) and ln_ is not None and scal_range(x[1], x[2], x[2] + ln_):
+                                    content |= {X}; continue
                                 if A.index and isE(x[2]):
                                     # pt-stack: a copy from an element set reads only the elements' words (before: every word)
                                     for o_ in eoffs(x[2]): content |= words(GM[x[1]], o_)
@@ -1577,6 +1656,12 @@ def main():
                                 for off in fm_keys(tt): setFM(base_of(tt), off, frozenset(content))
                                 if tt not in SUBRANGE: setFM(x[1], 0, frozenset(content))
                                 smear('T', base_of(tt), content)
+                            elif isinstance(x, tuple) and x[0] == 'G' and A.range_copies and rc_len_ is not None and (isinstance(x[2], int) or isE(x[2])) \
+                                    and len(list(eoffs(x[2]))) * (rc_len_ + 3) <= 4096:
+                                # pt-stack --range-copies: a copy of a known (or, under --index, bounded) length into a global at a
+                                # known offset or an element set writes only the words that overlap each [o, o + n): no smear
+                                for o_ in eoffs(x[2]):
+                                    for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))
                             elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if isinstance(x[2], int) else 0, frozenset(content)); smear('G', x[1], content)
                             elif x == NUL or isnull(x): pass
                             elif isinstance(x, tuple) and x[0] == 'S':
@@ -1771,6 +1856,24 @@ def main():
                     s_, k = symadd(hi[0]); setr(o[0], {('H',) + gkey(f.mem, s_, k)})
                 elif mn in STORES:
                     val = v(o[0]); m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); off, b = int(m[1]), m[2]
+                    bl_ = [x for x in val if isinstance(x, tuple) and x[0] == 'BL'] if mn in ('sb', 'sh') else []
+                    if bl_:
+                        # pt-stack: a sub-word store of a byte loaded from memory: the byte-copy guard (a block copy)
+                        cont = set()
+                        for x in bl_: dep(('BL', x[1:])); cont |= LOADC.get(x[1:], frozenset())
+                        cont = frozenset(cont)
+                        if cont:
+                            sb_ = v(b)
+                            if lo: s_, k = symadd(lo[0]); sb_ = frozenset({gatom(f.mem, s_, k)})
+                            for x in absmap(sb_, 0 if lo else off):
+                                if isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), cont)
+                                elif isinstance(x, tuple) and x[0] == 'G': smear('G', x[1], cont)
+                                elif isinstance(x, tuple) and x[0] == 'S':
+                                    if x[1] is None: escst = True; esc_add(cont, 'bytecopy-to-stack')
+                                    else:
+                                        for k in range(x[1] + off - 3, x[1] + off + STORES[mn]): M[k] = join(M.get(k, frozenset({X})), cont | {X})
+                                elif x == NUL or isnull(x): pass
+                                else: esc_add(cont, 'bytecopy-to-untracked')
                     if A.subword_store_scalar and mn in ('sb', 'sh') and id(f) not in SHIFTPTR:
                         # pt-stack --subword-store-scalar: a byte or halfword store writes a scalar (the dual of the sub-word
                         # load rule); a function that shifts a possible pointer keeps its values (SHIFTPTR guard)
@@ -1831,6 +1934,38 @@ def main():
                         else: out |= loadfield(frozenset({x}), off, LOADS[mn])
                     # pt-index: a zero-extending byte or halfword load is a value below 256 or 65536 (no pointer)
                     if A.index and out and mn in ('lbu', 'lhu'): out = {mkR(0, 255 if mn == 'lbu' else 65535, 1)}
+                    if LOADS[mn] < 4 and any(not isnull(x) and x != NUL for x in base):
+                        # pt-stack soundness fix (ruling 2026-12-22): a sub-word load is a scalar, but the byte may be stored
+                        # again (a byte-copy loop): it carries a tag ('BL', load site), whose LOADC entry holds what the
+                        # loaded object may contain; a sub-word store of a tagged value is a block copy of that content
+                        out = set(out) | {('BL', id(f), a)}
+                        cont = set()
+                        for x in base:
+                            # a byte at a known offset belongs to the words that overlap it (keys A-3..A); else the whole object
+                            if isinstance(x, tuple) and x[0] == 'T' and x[2] is not None and x[1] not in STRIDE and x[1] not in SUBRANGE and x[1] not in LAYOUT:
+                                dep(('ESC',)); dep(('FM', x[1])); A_ = x[2] + off
+                                cont |= set().union(*[vv for k_, vv in FM[x[1]].items() if k_ is None or A_ - 3 <= k_ <= A_]) if FM[x[1]] else set()
+                                cont |= SMEAR[('T', base_of(x[1]))]
+                                if any(y[1] == x[1] or base_of(y[1]) == base_of(x[1]) for y in ESC): cont |= set(EV())
+                            elif isinstance(x, tuple) and x[0] == 'T':
+                                dep(('ESC',)); cont |= fm_union(x[1]) | SMEAR[('T', base_of(x[1]))]
+                                if any(y[1] == x[1] or base_of(y[1]) == base_of(x[1]) for y in ESC): cont |= set(EV())
+                            elif isinstance(x, tuple) and x[0] == 'G' and isinstance(x[2], int) and scal_range(x[1], x[2] + off, x[2] + off + LOADS[mn]): pass
+                            elif isinstance(x, tuple) and x[0] == 'G' and isinstance(x[2], int):
+                                dep(('GM', x[1])); A_ = x[2] + off
+                                cont |= set().union(*[vv for k_, vv in GM[x[1]].items() if k_ is None or (isinstance(k_, int) and A_ - 3 <= k_ <= A_)]) if GM[x[1]] else set()
+                                cont |= SMEAR[('G', x[1])]
+                                if A.fnptr and x[1] in GESC: dep(('GESC',)); cont |= {X} | EV()
+                            elif isinstance(x, tuple) and x[0] == 'G':
+                                dep(('GM', x[1])); cont |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); cont |= SMEAR[('G', x[1])]
+                                if A.fnptr and x[1] in GESC: dep(('GESC',)); cont |= {X} | EV()
+                            elif isinstance(x, tuple) and x[0] == 'S' and x[1] is not None:
+                                A_ = x[1] + off; cont |= set().union(*[vv for k_, vv in M.items() if A_ - 3 <= k_ <= A_]) if M else set()
+                            elif isinstance(x, tuple) and x[0] == 'S': cont |= set().union(*M.values()) if M else set()
+                            else: dep(('ESC',)); cont |= {X} | EV()
+                        cont = frozenset(y for y in cont if isptr(y))
+                        k_ = (id(f), a); nc_ = LOADC.get(k_, frozenset()) | cont
+                        if nc_ != LOADC.get(k_): LOADC[k_] = nc_; bump(('BL', k_))
                     setr(o[0], out); succ = [nxt[a]]
                 elif mn in ('addi', 'mv') and lo:
                     s_, k = symadd(lo[0]); setr(o[0], {gatom(f.mem, s_, k)}); succ = [nxt[a]]
@@ -1843,9 +1978,10 @@ def main():
                 elif A.index and mn == 'add' and len(EDG.get(a, ())) > 1 and (ixv := idx_split(o)) is not None:
                     setr(o[0], ixv); succ = [nxt[a]]   # pt-index: an add at a join point, once per incoming edge
                 elif A.index and mn == 'zext.b' and len(o) == 2 and (ixv := idx_op('andi', [o[0], o[1], '255'], v)) is not None:
-                    setr(o[0], ixv); succ = [nxt[a]]   # pt-stack: zext.b is andi 255 (0..255, as for andi)
+                    setr(o[0], ixv | {x for x in v(o[1]) if isinstance(x, tuple) and x[0] == 'BL'}); succ = [nxt[a]]   # pt-stack: zext.b is andi 255 (0..255, as for andi)
                 elif A.index and mn in ('andi', 'slli', 'srli', 'mul', 'add') and (ixv := idx_op(mn, o, v)) is not None:
-                    setr(o[0], ixv); succ = [nxt[a]]   # pt-index: ranges and element offsets
+                    # pt-stack: a masked byte (andi) is still that byte (byte-copy guard tag)
+                    setr(o[0], ixv | ({x for x in v(o[1]) if isinstance(x, tuple) and x[0] == 'BL'} if mn == 'andi' else set())); succ = [nxt[a]]   # pt-index: ranges and element offsets
                 elif mn in ('add', 'sub', 'or', 'xor', 'and'):
                     l1, l2 = v(o[1]), v(o[2]); ptr = {x for x in l1 | l2 if isptr(x)}
                     setr(o[0], (unknown_off(frozenset(ptr)) | {X}) if ptr else {X}); succ = [nxt[a]]
@@ -1860,7 +1996,8 @@ def main():
                     if o and re.fullmatch(r'[a-z][a-z0-9]*', o[0]) and mn not in ('fence', 'nop', 'ecall', 'ebreak', 'csrw', 'csrs', 'csrc'):
                         srcs = set().union(*[v(r) for r in o[1:] if re.fullmatch(r'[a-z][a-z0-9]*', r)]) if len(o) > 1 else set()
                         ptr = {x for x in srcs if isptr(x)}
-                        setr(o[0], (unknown_off(frozenset(ptr)) | {X}) if ptr else {X})
+                        bl_ = {x for x in srcs if isinstance(x, tuple) and x[0] == 'BL'} if mn in ('andi', 'zext.b', 'zext.h') else set()   # pt-stack
+                        setr(o[0], ((unknown_off(frozenset(ptr)) | {X}) if ptr else {X}) | bl_)
                     succ = [nxt[a]]
             ns = (R, M, escst); nsnn = None
             if mn in ('beqz', 'bnez') and NUL in R.get(o[0], ()):
@@ -1896,7 +2033,7 @@ def main():
                     R3 = dict(st_[0])
                     for r_, nv_ in edge_ov[t].items():
                         if st_ is nsnn and r_ == o[0]: nv_ = (nv_ - {NUL}) or R3.get(r_, nv_)   # keep the non-NULL edge's removal
-                        R3[r_] = nv_
+                        R3[r_] = nv_ | frozenset(x for x in st_[0].get(r_, ()) if isinstance(x, tuple) and x[0] == 'BL')   # pt-stack: keep byte tags
                     st_ = (R3, st_[1], st_[2])
                 WR[0] = t <= a
                 if A.index: EDG.setdefault(t, {})[a] = st_   # pt-index: the latest state on each edge (idx_split)
@@ -1939,7 +2076,12 @@ def main():
             # of its ESP-IDF function (an undefined symbol, so a call through it is a call to that external), others read X
             for t_ in CBT['tables']:
                 hs_, ho_ = t_['holder'].rsplit(':', 1); hk_ = canon(None, hs_, int(ho_))
-                CBHOLD[hk_] = (t_['name'], set(t_['writers']), '@cb:' + t_['name'])
+                # null_in_default_config: the only non-NULL writers (disabled_writers) are reachable only under a non-default
+                # Kconfig option (a ruling names it): in the default configuration the holder stays NULL
+                nd_ = bool(t_.get('null_in_default_config'))
+                assert not nd_ or not t_['slots'], ('null_in_default_config tables have no slots', t_['name'])
+                CBHOLD[hk_] = (t_['name'], set(t_['writers']) | set(t_.get('disabled_writers', [])), None if nd_ else '@cb:' + t_['name'],
+                               bool(t_.get('smear_census')))
                 for so_, fn_ in t_['slots'].items():
                     assert fn_ is None or (fn_ in EXT and fn_ not in GDEF), ('--cb-tables slot function', fn_)
                     GM['@cb:' + t_['name']][int(so_)] = frozenset({('C', 0)} if fn_ is None else {('G', fn_, 0)})
@@ -1988,6 +2130,29 @@ def main():
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)
+    if A.scalar_rodata_strings:
+        # pt-stack: a mergeable string section (SHF_MERGE|SHF_STRINGS) with no relocation against its contents holds only
+        # characters; no instruction may write it (no writer is listed: any exact-offset write through an object-only base
+        # voids it, aliased writes are counted)
+        for p in A.objs:
+            relsec = set(); secs = {}
+            for l in sh(READELF, '-SW', p).splitlines():
+                m = re.match(r'\s*\[\s*\d+\]\s+(\S+)\s+(\S+)\s+[0-9a-f]+\s+[0-9a-f]+\s+([0-9a-f]+)\s+\S+\s+([A-Za-z]*)', l)
+                if not m: continue
+                if m[2] == 'RELA': relsec.add(m[1][len('.rela'):])
+                elif m[2] == 'PROGBITS' and 'M' in m[4] and 'S' in m[4]: secs[m[1]] = int(m[3], 16)
+            for sn, sz in secs.items():
+                if sn in relsec: continue
+                k_ = '%s:%s' % (p.split('/')[-1], sn); GSIZE.setdefault(k_, sz)
+                SCALOBJ.setdefault(k_, []).append((0, sz, set(), '@rodata-str'))
+    if A.scalar_objects:
+        so_ = json.load(open(A.scalar_objects)); assert so_.get('schema') == 'scalar-objects/1', 'scalar-objects schema'
+        for ob_ in so_['objects']:
+            sec_, base_ = canon(None, ob_['sym'], 0)
+            # writers by name, or by sha256 of the name (names that tracked text must not carry)
+            import hashlib
+            wr_ = set(ob_.get('writers', [])) | {f.name for f in funcs if hashlib.sha256(f.name.encode()).hexdigest() in set(ob_.get('writers_sha256', []))}
+            for l_, h_ in ob_['ranges']: SCALOBJ.setdefault(sec_, []).append((base_ + l_, base_ + h_, wr_, ob_['sym']))
     it = 0
     DIRTY.update(id(f) for f in funcs)
     while DIRTY:
@@ -2049,7 +2214,16 @@ def main():
     if A.subword_store_scalar:
         print('## SUBWORD %d scalarised sub-word stores of possible pointers; %d functions guarded' % (len(SUBWSITES), len(SHIFTPTR)))
         for fid_, st_ in sorted(SHIFTPTR.items(), key=lambda t: t[1]): print('SUBWGUARD\t%s' % st_)
-    for hk_, (tn_, wr_, _) in sorted(CBHOLD.items(), key=str):
+    strs_ = [sec_ for sec_, rs_ in SCALOBJ.items() if rs_[0][3] == '@rodata-str']
+    if strs_:
+        print('SCALAROBJ\t@rodata-str\t%d sections\t%d void%s\tunknown-offset or aliased writes: %d' % (len(strs_), sum(1 for x in strs_ if x in SCALBAD),
+              ''.join(' (%s: %s)' % (x, SCALBAD[x]) for x in sorted(strs_) if x in SCALBAD), len(SCALUNK['@rodata-str'])))
+    for sec_, rs_ in sorted(SCALOBJ.items()):
+        nm_ = rs_[0][3]
+        if nm_ == '@rodata-str': continue
+        print('SCALAROBJ\t%s\t%s\t%s\tunknown-offset or aliased writes outside the census list: %d' % (nm_, ','.join('%d..%d' % (l, h) for l, h, _, _ in rs_),
+              ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
+    for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))

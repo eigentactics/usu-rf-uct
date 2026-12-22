@@ -412,10 +412,335 @@ untracked memory (`copy-to-untracked`). That carries `&g_ic`, vap and node. `s4`
 (an SSID-style element). A per-type "byte string" layout, or a census that its object holds no pointers past +4,
 would resolve it.
 
+## Step 7: byte-copy loops, and a census-backed pointer-free `s_wifi_nvs`
+
+**The byte-copy guard** (ruling 2026-12-22: byte-copy loops must be modelled as block copies). It is a shared
+fix in the main loop, not behind an option, and it only adds values.
+
+- A sub-word load now also yields a tag `('BL', load site)`. `LOADC[site]` records the pointers the loaded
+  object may hold at that byte:
+  - at a known offset: the words overlapping the byte, plus the object's smear, plus ESC if the object escaped;
+  - otherwise: the whole object.
+- A sub-word store of a tagged value copies that content into the destination: smeared into a tracked or
+  global object, joined into the frame words, or escaped (`bytecopy-to-untracked`).
+- The tag survives moves, `andi`/`zext`, and the `--index` branch narrowing.
+
+Before, a byte loop copying a pointer between objects lost it. The guard costs precision: on its own it moved
+`g_ic`'s first escape earlier.
+
+**The `+0x24a` source.** `s4` is either `*g_wifi_nvs + 4` or the return of `sta_get_owe_data`, which is
+`*g_wifi_nvs + 1052`. `g_wifi_nvs` is written only by `net80211_data_ptr_init`, which stores `&s_wifi_nvs`
+(census row). So the copy reads the static 1484-byte NVS configuration object `s_wifi_nvs`.
+
+**The census** ([census-s_wifi_nvs.txt](census-s_wifi_nvs.txt)). `globflow.py` (anchor- and addend-aware)
+was run over libnet80211.a for `s_wifi_nvs:0-1483`. It found 117 STORE, 4 INDEXED and 48 BULK rows and 14
+escape groups (68 sites). Rows in three held (private) functions are withheld (24 rows; see coordinator).
+
+- **Word stores.** Every word store (`sw`, 16 STORE rows plus the INDEXED one) stores a constant, a length
+  clamped to 32, an enum value from the API, 0, or a copy of another `s_wifi_nvs` word.
+- **Sub-word stores.** These are scalars under the sub-word ruling. None of the 26 functions that make them is
+  guarded (none shifts a possible pointer: compared with the run's SUBWGUARD list).
+- **BULK rows.** They copy configuration strings, BSSIDs, frame bytes or country data, sprintf text, or memset.
+- **Escape groups:**
+  - the NVS adapter calls (`nvs_open`'s handle and `nvs_get_*`/`set_*` data, through the item table that
+    `wifi_nvs_cfg_item_init` builds);
+  - console text (`wifi_log`);
+  - `hexstr2bin` (bytes);
+  - three callees that receive `s_wifi_nvs+0` in a4 or a5. None reads either register (step 8).
+- **Other archives.** libpp, libespnow and libsmartconfig also reference `g_wifi_nvs`. Each use there is a
+  load (`lbu`/`lw` at +1185, +1341, +1480 and +0). The ROM linker scripts do not name it.
+- **Incomplete.** A globflow run over all eight Wi-Fi archives plus the ROM bodies was started. It did not
+  finish within the slot and was stopped, so those two scopes rest on the read-only check above.
+
+**`--scalar-objects FILE`** (scalar-objects/1; C3 file [scalar_objects.json](scalar_objects.json): `s_wifi_nvs`
+[0, 1484)):
+
+- Loads inside a declared range read X.
+- A block copy whose extent lies inside a range copies X. The extent is the constant length; or, under
+  `--index`, the length register's range; or the rest of the section when the length is unknown, as the copy
+  model already keeps copies inside their object.
+- A byte load inside a range records no content.
+- In-run check:
+  - an exact-offset write into a range, by a function the census does not list, through a base that can only be
+    the object, voids the claim (`SCALAROBJ ... void:written by SITE`);
+  - unknown-offset writes and writes through bases that may also be other objects are counted for review
+    (`unknown-offset or aliased writes outside the census list: N`). The anchor-aware census is their
+    authority.
+- Writers may be listed by sha256 (`writers_sha256`), so held function names stay out of tracked text.
+
+On C3 the claim stays applied. 348 aliased or unknown-offset writes are listed. One of them is
+`ieee80211_assoc_resp_construct+0x22e`, a node-field store whose base also holds `s_wifi_nvs` in the points-to
+result.
+
+**Results** (pass 1, seeded; pt-ppbases options plus `--cb-tables --osi-tail --osi-timer-extent
+--subword-store-scalar --stack-subword-scalar`). The byte-copy guard is in every column.
+
+| | step 6 (no byte-copy guard) | + byte-copy guard | + `--scalar-objects` | + `--scalar-objects`, no stack summaries |
+|---|---|---|---|---|
+| vap+312 / +324 | 566 / 564 | 595 / 593 | 502 / 500 | 623 / 621 |
+| node+0 | 560 | 589 | 497 | 617 |
+| g_ic+16 | 436 | 464 | 422 | 423 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same | the same | the same |
+| `G-ESC g_ic` | `ieee80211_assoc_req_construct+0x24a` | `wifi_create_sta+0x56` | `ieee80211_encap_esfbuf+0x2de` | `hostap_input+0x64` |
+| vap / node | the same site as `g_ic` | `wifi_create_softap+0xb2` | `ieee80211_encap_esfbuf+0x2de` | `wifi_create_softap` |
+
+**The next root:** `ieee80211_encap_esfbuf+0x2de`, `global-content-escaped`.
+
+## Step 8: the a4/a5 callees, and aliased stores into pointer-free objects
+
+**The three callees that receive `s_wifi_nvs+0` in a4/a5** (census escape rows; checked before any proof cites
+the census). Results of stackuse's entry liveness over the libpp members:
+
+- `ic_get_next_bcnoffset` tail-calls `wDev_Get_Next_BcnOffset`; `wDev_enable_low_rate` tail-calls
+  `hal_mac_enable_low_rate`, which calls `phy_enable_low_rate` (ext table: 0 arguments).
+- For all four bodies, USE is empty (no argument register is read before it is written). PASS does not
+  contain a4 or a5, so neither may reach a return unwritten.
+- `pm_wake_done` writes a4 and a5 before it reads them.
+
+So none of the three reads the `s_wifi_nvs` address. None of them is ROM-bound (the C3 ROM linker scripts do not
+name them).
+
+**`ieee80211_encap_esfbuf+0x2de`** (`sw a4,0(a2)`). `a4` is a word loaded from the TX descriptor with one flag
+bit OR-ed in. `a2` is the descriptor pointer, which the points-to result also lets be several escaped globals:
+
+- `s_wifi_nvs`;
+- three `.rodata...str1.4` string sections;
+- `bars` (pp.o `.dram1.3`).
+
+`a4` carries pointer atoms from that load. Its store into an escaped global escapes them
+(`global-content-escaped`), `&g_ic` among them.
+
+- `--scalar-objects`: a store into a claimed range now keeps a scalar in that word. With an escaped object,
+  nothing escapes through it, and smears into a wholly claimed object are scalar. By the census no pointer is
+  stored there, so a pointer can only come through an aliased base, and those are counted.
+- `--scalar-rodata-strings`: every mergeable string section (`SHF_MERGE|SHF_STRINGS`) with no relocation
+  section is a claimed object with no listed writers. It holds characters only. The same in-run check applies:
+  an exact-offset write through a string-only base voids that section.
+  - On C3, 10 of 445 sections are void. Each void comes from an OS-adapter call (task names, NVS keys); the
+    adapter model records a possible write through every pointer argument of a slot outside `OSI_NOWRITE`.
+  - Output: one `SCALAROBJ @rodata-str` line.
+
+**Results** (pass 1, seeded and stable; as step 7 plus `--scalar-rodata-strings`):
+
+| | step 7 | + aliased-store rule + `--scalar-rodata-strings` |
+|---|---|---|
+| vap+312 / +324 | 502 / 500 | 410 / 408 |
+| node+0 | 497 | 412 |
+| g_ic+16 | 422 | 127 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same |
+| `G-ESC g_ic` | `ieee80211_encap_esfbuf+0x2de` | `esp_wifi_get_appie_internal+0x16` return-to-external |
+| vap / node | `ieee80211_encap_esfbuf+0x2de` | `scan_profile_check+0x1f8` indirect-unresolved / field-of-escaped |
+
+**The next roots:**
+
+- `g_ic`: `esp_wifi_get_appie_internal` returns a pointer into `g_ic` (its app-IE storage) to ESP-IDF. That
+  return is real. The candidate is a per-entry return extent: what the ESP-IDF callers do with the returned
+  struct, a source census as for `--cb-tables`.
+- vap/node: an indirect call at `scan_profile_check+0x1f8` that `--fnptr` does not resolve.
+
+## Step 9: s_wifi_nvs census re-run; next roots (app-IE return, wpa_funcs slot 60)
+
+**s_wifi_nvs re-checked with the order-independent globflow** (claude/pp-refresh 397ec7fd, merged).
+
+- The STORE, INDEXED and BULK rows are unchanged (117 / 4 / 48), so no new store writes into the object.
+- The escape groups rose from 14 to 24 (90 sites). The new ones are frame-slot escapes (`ESC_STK`): a frame slot
+  holds an `s_wifi_nvs`-derived address, and the frame is handed to a callee.
+- [census-s_wifi_nvs.txt](census-s_wifi_nvs.txt) is re-run. It withholds 30 rows, plus 5 group headers, in
+  three held functions.
+
+The new rows:
+
+| Function | Frame slot | Holds | Callees | Argument |
+|---|---|---|---|---|
+| `scan_prefer_chan` | 12 | `s_wifi_nvs+164+...` | memset/memcpy | Their ranges are sp+24..56, sp+64..93 and sp+60..92 (ext table: they touch only those). Slot 12 is outside all of them, and the memcpy at 0x1c6 only reads `s_wifi_nvs`. |
+| `wifi_log` | 64, 68, 76 | va_list slots | log output | Console text (ruling 2026-12-21, no `%n`). |
+| held function | 32 | `s_wifi_nvs+1052` | 6 calls | Not argued here (held). |
+
+(Step 10: these rows were since verified privately, and the full range is restored.) The held function's rows
+were why the declaration shrank: `scalar_objects.json` now covers [0, 1052) and
+[1140, 1484). It excludes [1052, 1140), the 88-byte block `owe_trans_data_del` clears. With the shrink, the
+`+0x24a` copy's OWE path (from `s_wifi_nvs+1056`) is no longer covered, and `+0x24a` is the first escape of
+`g_ic`, vap and node again. Everything below that is measured with the full [0, 1484) range is diagnostic until
+the held rows are settled.
+
+**g_ic: `esp_wifi_get_appie_internal` (`--ret-uses FILE`, ret-uses/1).**
+
+- The function returns the word `g_ic+40+4*type` (a `struct wifi_appie *`) to ESP-IDF.
+- Its only callers in v6.1.1 are `esp_wps.c:1305` and `:1309`. Both are `== NULL` tests. Its declaration is
+  only in `esp_supplicant/src/esp_wifi_driver.h` (not public), and no other prebuilt C3 archive references it.
+- `ret_uses.json` lists it as `null-test`: its return does not escape to outside callers while its address has
+  not escaped. `FNADDR` tracks escaped function addresses, entry points included.
+- Diagnostic run (full range): `g_ic`'s first escape moves from `esp_wifi_get_appie_internal+0x16` to
+  `cnx_sta_leave+0x156` (indirect-unresolved).
+
+**vap/node: `scan_profile_check+0x1f8`.**
+
+- The call is `jalr` through `*(*(g_ic+436)+60)`: `wpa_funcs` field 15, `wpa_parse_wpa_ie`. Its only assignment
+  is `esp_wpa_main.c:556`, to `wpa_parse_wpa_ie_wrapper`, unconditionally.
+- `cb_tables.json` gains slot 60 and its ext entry. The entry, from the interface only: 3 arguments; `wpa_ie`
+  retained (conservatively, since `data->pmkid` may point into it); `data` written [0, 36) with possible
+  pointers.
+- The site still resolved to `TOP`: the holder load also reads `g_ic`'s smear (unknown-offset stores into
+  `g_ic`).
+- New cb-tables flag `smear_census`: a table whose census covers the holder object's unknown-offset writes
+  reads the holder without the smear. An escaped holder object still adds X | ESC.
+- `wpa_funcs` gets the flag only once a globflow census for `g_ic:436-439` shows no INDEXED or BULK row reaching
+  the holder. That census (order-independent globflow over libnet80211, libpp and libespnow) had not finished
+  at handover, so the committed `cb_tables.json` does not set the flag.
+
+**Results** (pass 1, seeded). The evidence configuration is the one above: the shrunk `s_wifi_nvs` claim, and
+`--ret-uses`. The diagnostic columns add the full [0, 1484) claim and, in the last column, `smear_census` on
+`wpa_funcs`.
+
+| | evidence | diagnostic: full range | diagnostic: full range + smear_census |
+|---|---|---|---|
+| vap+312 / +324 | 567 / 565 | 410 / 408 | 404 / 402 |
+| node+0 | 562 | 412 | 406 |
+| g_ic+16 | 435 | 127 | 127 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same | the same |
+| `G-ESC g_ic` | `ieee80211_assoc_req_construct+0x24a` | `cnx_sta_leave+0x156` indirect-unresolved | `cnx_sta_leave+0x156` |
+| vap / node | `ieee80211_assoc_req_construct+0x24a` | `scan_profile_check+0x1f8` | held (private); see coordinator |
+
+**The next roots:**
+
+- the held `[1052, 1140)` rows (they gate `+0x24a` on the evidence configuration);
+- the `g_ic:436-439` census, to settle `smear_census`;
+- `cnx_sta_leave+0x156`, an indirect call.
+
+
+## Step 10: the WAPI callback table (`cnx_sta_leave+0x156`)
+
+**The site.** `cnx_sta_leave+0x156` is `jalr` through `*(*(g_ic+628)+16)`, guarded by NULL tests of both the
+holder and the slot.
+
+- `g_ic+628` holds the WAPI callback table. `ieee80211_register_wapi_cb` stores its argument there;
+  `ieee80211_unregister_wapi_cb` stores 0.
+- An objdump scan of the C3 archives finds no other flash store to `g_ic+628..631`. `romflow.py` finds no ROM
+  store to them (rev0, rev3, rev101).
+- The register function's only caller is `wapi_sm_init` in libwapi.a. That is reached only through
+  `esp_wifi_internal_wapi_init`, which ESP-IDF v6.1.1 calls only under `#if CONFIG_ESP_WIFI_WAPI_PSK`
+  (`esp_wpa_main.c:584-586`, default n).
+- Ruling 2026-12-21 (claims audit): libwapi is archive-level disabled-by-esp-idf.
+- So in the default configuration the holder stays NULL, and the call is never made.
+
+**Model.** New cb-tables/1 fields:
+
+- `null_in_default_config` (a table with no slots) and `disabled_writers` (the writers reachable only under the
+  non-default option);
+- the holder then loads NULL only, and the disabled writers do not void it;
+- `cb_tables.json` adds `wapi_funcs`.
+
+Control: the existing CASE 1 binary with `cb_ctl_nd.json`, plus a mutant that gives the table a pseudo-object.
+
+**The held `[1052, 1140)` rows are settled.** 6 frame-slot rows in one held function were verified by a private
+review (coordinator, 2026-12-22): no callee can reach the slot or retain the address. `scalar_objects.json` is
+back to the full `[0, 1484)`, and the step-9 shrink is undone.
+
+**Results** (pass 1, seeded and stable; evidence configuration: full claim, `--ret-uses`, both tables, no
+`smear_census`):
+
+- The `+0x24a` root is gone.
+- vap+312 410, vap+324 408, node+0 412, g_ic+16 127, eb+4/+64/+76 24/23/20.
+- `g_ic` first escapes at `cnx_sta_leave+0x156`, and vap/node at `scan_profile_check+0x1f8`. Both
+  `wapi_funcs` and `wpa_funcs` apply. Both sites still resolve to `TOP`, because the holder loads also read
+  `g_ic`'s smear (unknown-offset stores into `g_ic`).
+- Diagnostic, not evidence: adding `smear_census` to both tables moves `g_ic` to `coex_core_lock+0x3e`
+  (spill-to-escaped-stack), and vap/node to a site in a held function (held, private; see coordinator).
+  - vap+312 404, node+0 406, g_ic+16 67.
+  - In that run `wpa_funcs` is void, from an exact store at `coex_rom_osi_funcs_init+0xaa` through a base that
+    the points-to result also lets be `g_ic`.
+
+**Open:**
+
+- The `g_ic:436-439` census (order-independent globflow, libnet80211, libpp and libespnow) was still running at
+  handover, on the largest build host. It has run for over an hour.
+- The a1222-n80 lane reports open INDEXED rows and a held BULK row reaching `+436`, so `smear_census` does not
+  qualify yet for `wpa_funcs`, and very likely not for `wapi_funcs` (its holder load also reads `g_ic`'s smear).
+- Both tables therefore stay without `smear_census` in the committed file.
+
+## Step 11: g_ic's indexed-store smear, and range-limited copies
+
+**What feeds `g_ic`'s smear in ptsto.** Both callback holders read it. `PTSTO_DEBUG=smear:.bss.g_ic` prints each
+site that adds to it, and `PTSTO_DEBUG=gunk:.bss.g_ic` prints each site where a `g_ic` address loses its
+offset. Both are diagnostics, not evidence.
+
+In the evidence configuration, the smear sites are not the census INDEXED rows. The writers that use bounded
+`--index` element sets (the `+320` key table from `cnx_node_alloc`/`cnx_node_remove`/`esp_wifi_set_ap_key_internal`,
+and `ieee80211_set_tim`) already write element by element, not into the smear. Into the holder word they store
+only NULL, or bytes that `--subword-store-scalar` makes scalar. The smear comes from four kinds of site:
+
+1. **Block copies into `g_ic` at a known offset or element set.**
+   - `wifi_connect_process+0x2ba` (`g_ic+720+6*i`, 6 bytes);
+   - `wifi_sta_change_mac_internal+0x86` (`g_ic+526`, 6 bytes);
+   - `scan_profile_check+0x644` (`g_ic+492`, 5 or 13 bytes).
+
+   The copy model smeared every block copy into a global over the whole object.
+2. **Queue-head addresses used as element pointers.** `g_ic+420` (the pending-eb STAILQ head, whose `stqh_last`
+   points back at it when the queue is empty) and `g_ic+304` reach registers that also hold eb or element
+   pointers. That happens in libmesh (`esp_mesh_push_to_tx_queue`, `esp_mesh_txupQ_pending`, `mesh_tx_task_main`,
+   `mesh_xon_task_main`), libespnow (`mt_*_peer`) and the pp ROM bodies (`ppAMPDU2Normal`, `ppSubFromAMPDU`). Field
+   stores through them land at unknown or wrong offsets of `g_ic`.
+
+   This is the census's "stores through `g_ic+420` at offset 16" (`ieee80211_encap_esfbuf`,
+   `ieee80211_output_raw_process`, `ieee80211_set_tx_desc`). The pointer is `STAILQ_LAST`/container_of of an
+   empty-queue tail. It is ruled out only by the emptiness test on the path, which the path-insensitive
+   analyses do not see.
+3. **Coexistence ROM bodies** (`coex_rom_osi_funcs_init`, `coex_hw_timer_*`, `coex_wifi_channel_get`). Their
+   bases carry `g_ic` through the same polluted cells.
+4. **ROM eb helpers** (`ieee80211_align_eb`, `ieee80211_recycle_cache_eb`, `ppEnqueueRxq`).
+
+**`--range-copies`** (opt-in). A block copy into a global at a known offset or element set, whose length is a
+constant or (under `--index`) a bounded range, writes only the words that overlap each `[o, o + n)`. It no longer
+smears the object.
+
+- Control: `c_rcopy.S`.
+  - A constant-length copy no longer reaches a far word.
+  - A byte length bounded under `--index` likewise.
+  - Without `--index` the length is unbounded and the copy still reaches it.
+  - A copy onto the word itself still reaches it.
+  - A mutant that drops the writes is caught.
+- On C3 this removes kind 1. The `wpa_funcs` slot-60 site at `scan_profile_check+0x1f8` then resolves.
+- vap and node now first escape at a site in a held function (held, private; see coordinator), and `g_ic` still at
+  `cnx_sta_leave+0x156`: the `wapi_funcs` holder load still reads the kind 2–4 smear.
+
+**The census rows the coordinator listed** (`CENSUS-a1222-gic436.md` rows 7–13 and this lane's
+`census-gic436.txt`). For each row, the bound and what it rests on:
+
+| Rows | Index source | Bound from the code | What still blocks a closed census |
+|---|---|---|---|
+| 7–9: `cnx_node_alloc +0xee`, `cnx_node_remove +0x98`, `hostap_recv_mgmt +0xafc` | node byte +308 | The only exact-offset writer of node+308 in ptsto's view is `cnx_node_alloc+0xb8`, plus two MAC memcpys into node+4 (6 bytes, ending before +308). At +0xb8 the value is `zext(s0+7)`, where `s0` is the free slot found by the loop at +0x32, which runs 1..nvs[+1014]. If nvs[+1014] ≤ 15 (lemma N below), the slot is 8..22 (+352..+408). | node is in ESC: 401 unknown-offset writes to node come from escaped-node aliasing. It needs node not to escape; its first escape is now at the held-function site (vap's field). Plus lemma N. |
+| 10–11: `ieee80211_set_tim +0x4a/+0x66` | node halfword +38 (AID) | The byte written is `g_ic + 431 + ((AID >> 3) & 2047)`. The globflow census gives the AID writers: `cnx_node_join+0x2fa` stores `0xc000 \| i`, with `i` from the same 1..nvs[+1014] slot loop (+0x96), and `cnx_node_leave+0x1f4` stores 0. So the byte offset is 431 + (i >> 3). Under lemma N that is at most +432. Reaching +436 needs i ≥ 40. ptsto sees both writers only as unknown-offset node writes, because node escapes. | The node lemma (as rows 7–9), so that no other offset-38 store reaches node. Plus lemma N. |
+| 12–13: `ieee80211_ccmp_decrypt +0x194/+0x196` | key pointer from a +320 cell | Cell contents: ptsto's element-set writes into the +320 table store key or node heap objects, or NULL. | The cell-content lemma needs the same element-set bound (rows 7–9) and no other writer into the table. |
+| census STOREs: `16(a4)` with `a4 = g_ic+420` | STAILQ empty-queue head | Real stores go through eb pointers. | Path sensitivity at the emptiness test, or a per-site proof (kind 2). |
+| held BULK row | (held) | | Counted open row; held (private). |
+
+**Lemma N: s_wifi_nvs+1014 (max connections) ≤ 15.**
+
+- The exact writers in `census-s_wifi_nvs.txt` are `wifi_softap_set_config +0x6ba` and `+0xabe`. On the
+  +0x6b2 branch they store min(`config.ap.max_connection`, `wifi_softap_max_support_num()`).
+- `wifi_softap_max_support_num` returns 0 when its word is > 16, else min(17 − word, 15). So it returns 0..15
+  for every input.
+- `wifi_nvs_cfg_init` memsets the object to 0.
+- `wifi_nvs_load` (+0x1a2) writes +1012, not +1014.
+
+Not yet closed: 5 BULK rows with unknown destinations and 3 INDEXED rows with unknown ranges, all in the
+station set/connect path. Each needs a destination bound like row 4 of CENSUS-a1222-gic436.md. The census's
+held rows are bounded only by private review; see coordinator. The public ESP-IDF limit is
+`ESP_WIFI_MAX_CONN_NUM` = 15.
+
+So `smear_census` stays off for both tables. The census rows reduce to three lemmas: node not escaping, lemma N, and the
+empty-queue head never used as an element. In ptsto, the smear's kinds 2–4 are the same queue-head pollution.
+
+**Results** (pass 1, seeded; evidence configuration plus `--range-copies`):
+
+- vap+312 404, vap+324 402, node+0 406, g_ic+16 127, eb+4/+64/+76 24/23/20.
+- First escapes: vap/node held (private), `g_ic` `cnx_sta_leave+0x156`.
+- Without `--range-copies`: 410 / 408 / 412 / 127, with vap/node at `scan_profile_check+0x1f8`.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 63 checks and 23 mutants (`c_subw.S` added). Each check runs
+has 91 checks and 30 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -472,6 +797,32 @@ without and with the option where both matter.
   - a zero-extended low half (`slli 16; li; srli 16`) does not trip the guard.
 - Sub-word frame reads (step 6): a callee that reassembles the node's slot from four byte loads and keeps the
   word still escapes it under `--stack-subword-scalar`. So does one that loads the word and only compares it.
+- Byte copies (step 7, `c_bcopy.S`). Each of these carries the node:
+  - a counted `lbu`/`sb` loop from a global holding a node pointer to an untracked destination;
+  - the same loop under `--index --subword-store-scalar`;
+  - a strcpy-style loop that compares the byte before storing it;
+  - the same loop into a tracked global, whose reload is then a writer.
+  A single byte from a scalar word does not.
+- Scalar objects (step 7, `c_sobj.S`, `sobj_ctl.json`). The `+0x24a` shape is a byte-length copy from a
+  declared range:
+  - the node escapes without the claim, and not with it (with `--index` for the length's range);
+  - without `--index` it is unproven and escapes;
+  - an unlisted exact-offset pointer store voids the claim, and the node escapes;
+  - an unlisted write through an aliased base is listed and the claim stays applied.
+- Aliased stores (step 8, `c_sobj2.S`). A node pointer is stored through a base that may be a claimed `g_cfg`
+  word, an escaped string literal, or a second node.
+  - Without the claims the node escapes as global content. With them it does not, and nothing escapes through
+    `ext_sink`.
+  - An exact store into the string through a string-only base voids that section.
+- Return uses (step 9, `c_ret.S`, `ret_ctl.json`). An entry named outside returns `&g_obj`:
+  - it escapes as `return-to-external` without the claim and not with it;
+  - when the entry's address also escapes, it escapes again.
+- Holder smear (step 9, `c_cb.S` CASE 6). An unknown-index store smears the holder object:
+  - without `smear_census` the call is unresolved;
+  - with it (`cb_ctl_sc.json`) the table applies.
+- A holder that is NULL in the default configuration (step 10, `cb_ctl_nd.json`): the call through it calls
+  nothing.
+- Range-limited copies (step 11, `c_rcopy.S`): see step 11.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -488,6 +839,9 @@ without and with the option where both matter.
   - the timer slot's argument not escaping, the callback not escaping, no timer write;
   - sub-word reads widened to every load; element copies reading every word; no GESC on copies;
   - no sub-word store guard; the reassembly guard ignored;
+  - no byte-copy guard; byte tags dropped at branch narrowing; no scalar-object write check;
+  - pointer values kept in claimed words;
+  - the `--ret-uses` claim kept after the address escapes; the smear ignored without a census;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,
