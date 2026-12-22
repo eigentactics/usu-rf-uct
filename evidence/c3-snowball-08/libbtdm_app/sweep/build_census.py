@@ -363,7 +363,9 @@ def main():
     twoway = []
     for body in sorted(pc):
         e = entries[body]
-        partial = e.get("evidence_strength") == "partial" or (body in PROMOTED and e.get("evidence_strength") == "strong")
+        approved_now = {hex(int(r["site"], 16)) for r in inf.get(body, []) if "libbtdm_app" in r.get("archive", "")}
+        partial = e.get("evidence_strength") == "partial" or (e.get("evidence_strength") == "strong" and (
+            body in PROMOTED or {hex(int(x, 16)) for x in pc[body]["sites"]} <= approved_now))
         if e.get("archive_sha256") != SHA or not partial or e.get("strength_hold"):
             missing_cls.append(f"{body}: not an unheld partial libbtdm_app.a entry")
             continue

@@ -23415,6 +23415,192 @@
         "reviewed": "2026-12-22",
         "review_notes": "Review 79 (evidence/c3-snowball-08/libbtdm_app/ptrscreen/REVIEW-79.md) re-derived the caller set: its own relocation scan of all 102 libbtdm_app.a members (one funcs-table word, slot 134 of r_ip_funcs_ro), a forward trace of every r_ip_funcs_p load in flash (4 readers of the slot, the four DTM test-command handlers) and in ROM rev3/rev101 (none), no ROM word or formed address naming the body or its trampoline; each handler's store of the constant 0 or 1 to the object's first byte after its last call and with no join or call before the slot call; s1 unchanged to both sites; single predecessors. Mutation control (a handler storing the HCI channel byte instead) caught by the reviewer's checker and by btptr.py frames. Sound. Scope: default BT domain (DTM enabled, RUN_IN_FLASH_ONLY=n)."
       }
+    ],
+    "r_ke_event_callback_set": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0xe",
+        "argument": "class F (review 84 rule): the site tests the event index (unsigned) at most 14, on a0; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1..11, 13, 14, so the branch always goes to 0x12; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x4c",
+        "argument": "class F (review 84 rule): the site tests the event index at most 14, on a0 (callee-saved copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1..11, 13, 14, so the branch always goes to 0x14; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_ke_event_clear": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0xc",
+        "argument": "class F (review 84 rule): the site tests the event index at most 14, on a0; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1..11, 13, 14, so the branch always goes to 0x2a; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x38",
+        "argument": "class F (review 84 rule): the site tests the event index at most 14, on a0 (callee-saved copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1..11, 13, 14, so the branch always goes to 0x3c; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_ke_event_set": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0xc",
+        "argument": "class F (review 84 rule): the site tests the event index at most 14, on a0; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1..11, 13, 14, so the branch always goes to 0x2a; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x38",
+        "argument": "class F (review 84 rule): the site tests the event index at most 14, on a0 (callee-saved copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1..11, 13, 14, so the branch always goes to 0x3c; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_llc_proc_err_ind": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x2a",
+        "argument": "class F (review 84 rule): the site tests the procedure type at most 1, on a1; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 0, 1, so the branch always goes to 0x46; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_llc_proc_get": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x1c",
+        "argument": "class F (review 84 rule): the site tests the procedure type at most 1, on a1; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 0, 1, so the branch always goes to 0x38; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_llc_proc_reg": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x46",
+        "argument": "class F (review 84 rule): the site tests the procedure type at most 1, on a1 (callee-saved copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 0, 1, so the branch always goes to 0x66; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_llc_proc_timer_pause_set": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x2e",
+        "argument": "class F (review 84 rule): the site tests the procedure type at most 1, on a1; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 0, 1, so the branch always goes to 0x4a; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_llc_proc_unreg": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x42",
+        "argument": "class F (review 84 rule): the site tests the procedure type at most 1, on a1 (callee-saved copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 0, 1, so the branch always goes to 0x62; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_lld_con_activity_offset_compute": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x54",
+        "argument": "class F (review 84 rule): the site tests a4 zero, on a4 (callee-saved copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 0, so the branch always goes to 0x5c; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_rw_crypto_aes_encrypt": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x24",
+        "argument": "class F (review 84 rule): the site tests a2 non-zero, on a2 (copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1, so the branch always goes to 0x46; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_rw_crypto_aes_result_handler": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x36",
+        "argument": "class F (review 84 rule): the site tests a0 zero, on a0 (callee-saved copy); every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 0, so the branch always goes to 0x6e; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_rwip_wlcoex_set": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x12",
+        "argument": "class F (review 84 rule): the site tests a0 zero, on a0; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 1, so the branch always goes to 0x14; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
+    ],
+    "r_sch_slice_fg_remove": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x24",
+        "argument": "class F (review 84 rule): the site tests a0 against 2, on a0; every real caller (funcs-table slot calls in flash and ROM rev3/rev101) passes 2, so the branch always goes to 0x28; the other arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-constant-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
+      }
     ]
   }
 }

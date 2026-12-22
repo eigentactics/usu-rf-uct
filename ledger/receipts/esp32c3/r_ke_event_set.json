@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".text.r_ke_event_set"
  },
- "branch_coverage": "2/2",
+ "branch_coverage": "0/2",
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-22",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -19,15 +19,15 @@
  },
  "evidence_strength": "strong",
  "fixture": {
-  "cases": 17,
+  "cases": 24,
   "digest": "29ce86108fd13620f0a52e7f243dd962eaa772247ae894434822eb98021e97e6"
  },
  "historical": false,
  "ledger_key": "r_ke_event_set",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "e97ae9bdd99cee8aebefcd7b0201dad3ad0d57f5bccc808906a6440aa3b428fe",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "9dc7b46de1864ba9ce9cdfa5ff3e0d51f4cc91876a482232ae43d452968e8445",
+  "recorded_in_commit": "cbeb5d1bf369a49f859981a97f35217ff9e3cdb3"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

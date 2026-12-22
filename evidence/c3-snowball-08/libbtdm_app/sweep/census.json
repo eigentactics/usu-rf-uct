@@ -26,16 +26,16 @@
    "bodies": 276
   },
   "approved": {
-   "sites": 2,
-   "bodies": 1
+   "sites": 18,
+   "bodies": 14
   },
   "case debt": {
    "sites": 66,
    "bodies": 51
   },
   "constant-args F (review 84)": {
-   "sites": 23,
-   "bodies": 17
+   "sites": 7,
+   "bodies": 4
   },
   "domain-excluded (ruling)": {
    "sites": 51,
@@ -6062,8 +6062,8 @@
      "outcomes_reached": [
       "0x12"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x619699cf: no real call site passes them, and the body uses them"
      ]
@@ -6073,8 +6073,8 @@
      "outcomes_reached": [
       "0x14"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x619699cf: no real call site passes them, and the body uses them"
      ]
@@ -6093,8 +6093,8 @@
      "outcomes_reached": [
       "0x2a"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x425000: no real call site passes them, and the body uses them"
      ]
@@ -6104,8 +6104,8 @@
      "outcomes_reached": [
       "0x3c"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x425000: no real call site passes them, and the body uses them"
      ]
@@ -6156,8 +6156,8 @@
      "outcomes_reached": [
       "0x2a"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x425000, a4 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -6167,8 +6167,8 @@
      "outcomes_reached": [
       "0x3c"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x425000, a4 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -7210,8 +7210,8 @@
      "outcomes_reached": [
       "0x46"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x3, a2 = 0x2: no real call site passes them, and the body uses them"
      ]
@@ -7230,8 +7230,8 @@
      "outcomes_reached": [
       "0x38"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x3: no real call site passes them, and the body uses them"
      ]
@@ -7250,8 +7250,8 @@
      "outcomes_reached": [
       "0x66"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x3, a4 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -7270,8 +7270,8 @@
      "outcomes_reached": [
       "0x4a"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x3, a2 = 0x2: no real call site passes them, and the body uses them"
      ]
@@ -7290,8 +7290,8 @@
      "outcomes_reached": [
       "0x62"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x3: no real call site passes them, and the body uses them"
      ]
@@ -8068,8 +8068,8 @@
      "outcomes_reached": [
       "0x5c"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a4 = 0x1: no real call site passes them, and the body uses them"
      ]
@@ -10295,8 +10295,8 @@
      "outcomes_reached": [
       "0x46"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a2 = 0x0, a4 = 0x402e00: no real call site passes them, and the body uses them"
      ]
@@ -10345,8 +10345,8 @@
      "outcomes_reached": [
       "0x6e"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x1: no real call site passes them, and the body uses them"
      ]
@@ -10890,8 +10890,8 @@
      "outcomes_reached": [
       "0x14"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -11786,8 +11786,8 @@
      "outcomes_reached": [
       "0x28"
      ],
-     "class": "constant-args F (review 84)",
-     "note": "every real call site passes a constant that takes the in-domain arm (screen (ii)); PROOF-constant-args-bt.md, for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-87, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x402800: no real call site passes them, and the body uses them"
      ]

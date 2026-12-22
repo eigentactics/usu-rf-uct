@@ -4,7 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF: 16 libbtdm_app branch sites on constant arguments are one-way in the BT domain
 
-**Status.** For independent review (bt-sweep, 2026-12-22). Not yet in `tools/infeasible_sites.json`.
+**Status.** Approved by review 87 (independent Claude reviewer, coordinator-run, 2026-12-22;
+[REVIEW-87.md](REVIEW-87.md)): all 16 sites. They are in `tools/infeasible_sites.json`. The
+non-blocking notes are applied (P1's closure, the claim-table wording).
 
 **Rule.** This is review 84's class F (libphy `PROOF-constant-args.md`, approved 2026-12-22) applied
 to libbtdm_app.a: the site tests a register that holds an incoming argument (the argument register
@@ -30,12 +32,12 @@ Offsets are from each body's first byte in the pinned `libbtdm_app.a` (sha256 `2
 
 | Body | Site | What the site tests | Argument: values at the real call sites | In-domain successor |
 |---|---|---|---|---|
-| `r_ke_event_callback_set` | 0xe | the event index above 14 (unsigned) | a0: 1..11, 13, 14 | 0x12 |
-| `r_ke_event_callback_set` | 0x4c | its copy of the event index above 14 | a0 (same) | 0x14 |
+| `r_ke_event_callback_set` | 0xe | the event index at most 14 (unsigned) | a0: 1..11, 13, 14 | 0x12 |
+| `r_ke_event_callback_set` | 0x4c | its copy of the event index at most 14 (reached from 0x12 when the callback a1 is NULL) | a0 (same) | 0x14 |
 | `r_ke_event_clear` | 0xc | the event index at most 14 | a0: 1..11, 13, 14 | 0x2a |
-| `r_ke_event_clear` | 0x38 | its copy of the event index above 14 | a0 (same) | 0x3c |
+| `r_ke_event_clear` | 0x38 | its copy of the event index at most 14 | a0 (same) | 0x3c |
 | `r_ke_event_set` | 0xc | the event index at most 14 | a0: 1..11, 13, 14 | 0x2a |
-| `r_ke_event_set` | 0x38 | its copy of the event index above 14 | a0 (same) | 0x3c |
+| `r_ke_event_set` | 0x38 | its copy of the event index at most 14 | a0 (same) | 0x3c |
 | `r_llc_proc_err_ind` | 0x2a | the procedure type at most 1 | a1: 0, 1 | 0x46 |
 | `r_llc_proc_get` | 0x1c | the procedure type at most 1 | a1: 0, 1 | 0x38 |
 | `r_llc_proc_reg` | 0x46 | its copy of the procedure type at most 1 | a1: 0, 1 | 0x66 |
@@ -73,6 +75,19 @@ windowed scan). rev0 sites are excluded (CONFIG_ESP32C3_REV_MIN 3). `CONFIG_BT_C
 (the `libbtdm_app_flash.a` build) is default n. Screen (ii)'s own controls (planted argument, planted
 site table, an injected ROM caller with a new constant) are in `../screen-2/SCREEN-2.md`.
 
+**Closure: no reference elsewhere, and full load attribution** (named after review 87). The census
+covers flash `libbtdm_app.a` and ROM rev3/rev101. Code outside it (ESP-IDF, the application, the other
+16 archives) could call a body only through a table base or slot value it received. That is excluded
+by two checked facts:
+- no other archive and no ESP-IDF source references the bodies, `r_ip_funcs_p` or `r_modules_funcs_p`
+  (the C3 linker scripts only bind the names); the two pointers are written only by
+  `btdm_controller_init` (allocation plus copy of the `_ro` tables) and `btdm_funcs_table_destroy`;
+- every load at a target slot offset in BT flash and ROM code, at an exact or a folded offset, is
+  attributed: either to a table base (the slot calls counted below) or to some other base (other
+  funcs tables, env objects, MMIO, Wi-Fi or flash-driver structures). No table base or slot value is
+  stored to memory, no function returns a slot value, and the three functions that return a table
+  base are void in bt.c or have their result overwritten by the caller.
+
 | Body | Call sites (screen (ii)) | Distinct argument vectors |
 |---|---:|---:|
 | `r_ke_event_callback_set` | 27 | 13 |
@@ -95,11 +110,10 @@ register a constant (no site leaves it open, and none passes an address). The un
 event 12 is not passed by any site, and 0 is not either; neither matters, since the claim needs only
 an upper bound of 14.
 
-This premise rests on screen (ii)'s constant propagation, which this proof does not re-derive
-independently (libphy's proof had a second path walk, `callsite_args.py`, for flash callers only). The
-reviewer is asked to re-derive the caller sets and constants, as review 79 did for
-`r_lld_test_start` (relocation scan of all members, forward trace of every load of the body's funcs
-table pointer in flash and ROM rev3/rev101, ROM word and formed-address search).
+This premise rested on screen (ii)'s constant propagation. Review 87 re-derived the caller sets and
+the constants independently, with its own full-CFG analysis of every function that loads the two
+table pointers in flash and both ROMs: the slot-call counts equal the table above and the values are
+identical ([REVIEW-87.md](REVIEW-87.md)).
 
 **P3: callee-saved registers.** Every callee in the windows between entry and a site is compiled
 code, so it preserves s0..s11 and sp (RISC-V psABI). The calls that can precede a site are all
@@ -143,7 +157,7 @@ listed constants there; by P3 and the check (D, I, K) the tested register still 
 visit of the site; by C the other operand is the listed bound; and by O each constant selects the
 in-domain successor. Each of the 16 sites takes only its listed successor in the BT domain.
 
-If approved, these bodies have no other one-way site and would be `strong` after `ledger_sync`:
+After review 87 these bodies have no other unproven one-way site and are `strong` (`ledger_sync`):
 `r_ke_event_callback_set`, `r_ke_event_clear`, `r_ke_event_set`, `r_llc_proc_err_ind`,
 `r_llc_proc_get`, `r_llc_proc_reg`, `r_llc_proc_timer_pause_set`, `r_llc_proc_unreg`,
 `r_lld_con_activity_offset_compute`, `r_rw_crypto_aes_encrypt` and `r_rwip_wlcoex_set` (11).

@@ -46,8 +46,8 @@ constant, a screened argument, an exact callee result or a screened global field
 
 | Class | Sites | Bodies | What it means here |
 |---|---:|---:|---|
-| approved | 2 | 1 | `r_lld_test_start` 0x342, 0x69e (review 79); the body is partial for other sites |
-| constant-args F (review 84) | 23 | 17 | every real call site passes a constant (screen (ii)) and none takes the missing arm. **16 of them are in [PROOF-constant-args-bt.md](PROOF-constant-args-bt.md), for independent review**; 4 test a shift, mask or offset of the argument, and 3 were not attempted |
+| approved | 18 | 14 | `r_lld_test_start` 0x342, 0x69e (review 79; the body is partial for other sites) and the 16 sites of [PROOF-constant-args-bt.md](PROOF-constant-args-bt.md) (review 87, [REVIEW-87.md](REVIEW-87.md)) |
+| constant-args F (review 84) | 7 | 4 | every real call site passes a constant (screen (ii)) and none takes the missing arm, but not in the approved proof: 4 test a shift, mask or offset of the argument, and 3 were not attempted |
 | guarded-args (review 78) | 15 | 11 | an entry NULL test of an argument that every real call site passes an address in (screen (ii)'s "addr"). **14 of them are in [PROOF-guarded-args-bt.md](PROOF-guarded-args-bt.md), for independent review** (each address shown a caller stack slot or a defined object by [addr_args.py](addr_args.py)); `llm_util_check_mesh_adv_report_list` 0x1a has no in-domain case reaching it and is left out |
 | case debt | 66 | 51 | a value the screens admit takes the missing arm: 44 are callee results whose callee is coupled (the case must make the result consistent with the state the callee reads), 2 uncoupled callee results, 15 real call sites' arguments or global values no twin used, 5 HCI parameter bytes. 51 of the 66 arms were reached only by labelled cases; an in-domain case must also put the labelled inputs (mostly coupled callee results) in their sets |
 | domain-excluded (ruling) | 51 | 31 | the body's terminal disposition is outside the default domain (no-c3-caller or disabled-by-esp-idf) |
@@ -102,10 +102,18 @@ largest class an approved rule covers is constant-args F. [PROOF-constant-args-b
 carries review 84's class F over to 16 sites in 13 bodies, with the caller set from screen (ii) and the
 body-side check [site_regs_bt.py](site_regs_bt.py) (review 84's D, I and K, plus a check of the
 branch's second operand and an outcome check over every caller constant; six controls, each fails;
-[site-regs-bt.out.txt](site-regs-bt.out.txt)). If review approves it, 11 bodies have no other one-way
-site and `ledger_sync` would make them strong.
+[site-regs-bt.out.txt](site-regs-bt.out.txt)). Review 87 approved it, and the 11 bodies with no
+other one-way site are now strong (below).
 
-**Ledger.** Only the seven promotions above; the constant-args sites wait for review 87, the guarded-args sites for their review.
+**Ledger.** The seven promotions above, and after review 87 (all 16 sites approved; `tools/infeasible_sites.json`;
+regrade of the 13 bodies at cbeb5d1b, 13/13 accepted; `grade_reproduce --write`, `ledger_sync --apply`) 11
+more partial → strong: `r_ke_event_callback_set`, `r_ke_event_clear`, `r_ke_event_set`, `r_llc_proc_err_ind`,
+`r_llc_proc_get`, `r_llc_proc_reg`, `r_llc_proc_timer_pause_set`, `r_llc_proc_unreg`,
+`r_lld_con_activity_offset_compute`, `r_rw_crypto_aes_encrypt`, `r_rwip_wlcoex_set`.
+`r_rw_crypto_aes_result_handler` and `r_sch_slice_fg_remove` stay partial on other sites. The top-level
+README is recounted (libbtdm_app 831 strong, 368 partial). The guarded-args sites wait for their review.
+census.json keeps its base-commit scope (the 351 bodies partial at f3b588a7); the 16 sites are now class
+`approved`.
 
 ## Files
 
@@ -113,7 +121,7 @@ site and `ledger_sync` would make them strong.
 |---|---|
 | [census.json](census.json), [build_census.py](build_census.py) | the census and its generator |
 | [sitefacts.py](sitefacts.py) | reaching definitions of the tested registers (output local: it holds instruction text) |
-| [PROOF-constant-args-bt.md](PROOF-constant-args-bt.md) | 16 class-F sites, for independent review |
+| [PROOF-constant-args-bt.md](PROOF-constant-args-bt.md), [REVIEW-87.md](REVIEW-87.md) | 16 class-F sites; approved by review 87 |
 | [site_regs_bt.py](site_regs_bt.py), [site-regs-bt.out.txt](site-regs-bt.out.txt) | the proofs' body-side check and its output (controls included) |
 | [PROOF-guarded-args-bt.md](PROOF-guarded-args-bt.md) | 14 guarded-args sites, for independent review (coordinator request 2026-12-22) |
 | [addr_args.py](addr_args.py), [addr-args.out.txt](addr-args.out.txt) | the guarded proof's caller-side check: what every call site passes (held callers written "(held)"; its input, screen (ii)'s full site list, stays in local/embargo) |
