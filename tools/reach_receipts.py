@@ -254,6 +254,17 @@ OVERRIDE_RUNS = {
         "c4of4": ("48ee90fa90bce441e875a3276a8c3fae19097aee16c07ca429baec81345c1777",
                    "c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731", "pass"),
     },
+    # snowball 08 BLE VHCI connection round, measured peripheral (round 4b), four C3_ROM_OVERRIDE coverage shards (board-3)
+    "evidence/c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011/reached-bt.json": {
+        "c1of4": ("697c679a7f24a0def6f7c3a74261cb01f2cdeb1db8beff103067ee3d4c7d3629",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
+        "c2of4": ("343e3062edea5b76c04810429c4292a836bc881e6da479ce3b7053141943e092",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
+        "c3of4": ("44cef0ea97acae5e98e8ab4c06bbf485c61b67ad123ff5d84ada74c40b807b6c",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
+        "c4of4": ("71b135a386689286ef2171e24d072f61d9411bf9f234d939ab54db5e9c2c7fb8",
+                   "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011", "pass"),
+    },
     "evidence/romov-cov-04/reached-bt-union.json": {
         "fixed1of2": ("bee7edf949b8bfefc80c5d741fef38850530a359b0eca2b8b7915267d3d11255", "romov-cov-04/fixed-half-1of2", "pass"),
         "c2of8": ("4ff8095be039d127a9314dd3d90644b556047c6d3529687db8db488997cb16eb", "romov-cov-04/shard-2of8", "pass"),

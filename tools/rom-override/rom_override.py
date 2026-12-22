@@ -90,6 +90,7 @@ REACHED = {
     "evidence/romov-cov-01/reached.json": "wifi",  # C3_COVERAGE app-ab runs on p6 (coord-3)
     "evidence/romov-cov-02/reached-bt-healthy.json": "btdm",  # BLE soak, coverage shard 1/2 (healthy run c3s1)
     "evidence/romov-cov-04/reached-bt-union.json": "btdm",
+    "evidence/c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011/reached-bt.json": "btdm",  # snowball 08 BLE VHCI connection round, measured peripheral (round 4b), four C3_ROM_OVERRIDE coverage shards (board-3)
     "evidence/c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731/reached-bt.json": "btdm",  # snowball 08 BLE VHCI connection round, measured central (round 4a), four C3_ROM_OVERRIDE coverage shards (board-3)
     "evidence/c3-snowball-08/libbtdm_app/vhci-extadv-20261222T074803/reached-bt.json": "btdm",  # snowball 08 BLE VHCI extadv (round 3), four C3_ROM_OVERRIDE coverage shards (board-3)
     "evidence/c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526/reached-bt.json": "btdm",
