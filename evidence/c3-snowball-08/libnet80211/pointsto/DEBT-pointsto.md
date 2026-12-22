@@ -177,6 +177,18 @@ Reproduction (extracted members under ignored `local/`):
         --field node:0:4 --gfield g_ic:16:4 --max-passes 1 <pp net80211 mesh espnow core smartconfig wapi coexist members>
     ext/run.sh
 
+## Step 2 done as far as types go: tracked eb, descriptor and container types (pt-types, 2026-12-21)
+
+`types/README.md` has the measurements. eb, its lldesc and descriptor, and every heap container (allocation
+sites, `--auto-alloc`) are tracked, and the two first escapes above are gone as root escapes. Getting there
+needed four more precision options (`--exact-ret`, `--fnptr` with `--entry-refs`, `--zero-init`,
+`--copy-exact`), and `--fnptr` closes three soundness gaps of the earlier model (unresolved indirect calls,
+returns to outside callers, escaped globals). vap, node and every eb sub-object are still in ESC; the
+remaining root escapes are listed there by owner. The lemmas stay analysis debt. Two new assumptions need
+a ruling: the closed world over ESP-IDF's sources (`--entry-refs`) and A-PROTO (outside callers follow the C
+declarations). A-SUB is now applied per listed site (`--asub-sites`); no per-site proof is written, because
+no lemma can close while eb is in ESC.
+
 ## Unblock plan (three items) and effort
 
 1. **Arity and retain table for every named external** (≈1–2 days).
