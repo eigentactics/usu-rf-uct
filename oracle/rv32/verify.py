@@ -6699,11 +6699,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "wapi_parse_wapi_ie": {0x14},  # libwapi: out NULL arm (both slot-4 callers pass a stack buffer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_set_assoc_wapi_ie": {0x14},  # libwapi: ie NULL arm (the frame write pointer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_set_bssid": {0xc},  # libwapi: bssid NULL arm (bss+4 or ieee80211_ethbroadcast), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
-        "wapi_sm_get_param": {0x4, 0xc, 0x14},  # libwapi: 3 one-way, not reached by fixture cases (no case_search.py config)
         # 0x34: the only caller (wapi_set_assoc_wapi_ie) passes &len with len = 32, never < 24.
         # 0x14a: dead; written is 24 once the suites are appended, never negative.
         "wapi_sm_set_assoc_wapi_ie_default": {0x34, 0x11e, 0x14a, 0x150},  # libwapi: capacity is 32 and the IE written is 24 bytes (assert/hang exits 0x11e, 0x150), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
-        "wapi_sm_wpi_calc_mic": {0x3e, 0x44},  # libwapi: 2 one-way, not reached by fixture cases (no case_search.py config)
         "get_rx_buffer1": {0x1f8},  # librftest: 1 one-way, not reached by case_search.py search
         "get_rx_buffer": {0xc8},  # librftest: 1 one-way, not reached by case_search.py search
         "crystal_test": {0x2f2},  # librftest: 1 one-way, not reached by case_search.py search
