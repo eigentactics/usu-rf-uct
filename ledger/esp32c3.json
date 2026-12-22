@@ -45669,7 +45669,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_chain_header_add_ttl": {
       "archive": "libmesh.a",
@@ -46622,7 +46623,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_set_attempts": {
       "archive": "libmesh.a",
@@ -47574,7 +47576,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_ap_list_update_invalid": {
       "archive": "libmesh.a",
@@ -48762,7 +48765,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_ie_update_capacity.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_ie_update_capacity.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller esp_mesh_ie_monitor"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller esp_mesh_ie_monitor",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_check_nonassociated_children": {
       "archive": "libmesh.a",
@@ -48838,7 +48842,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_copy_mgmt_announce.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_copy_mgmt_announce.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller mesh_process_mgmt_announce"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller mesh_process_mgmt_announce",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_process_redundant_subchildren": {
       "archive": "libmesh.a",
@@ -48877,7 +48882,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_check_multi_redundant_ack": {
       "archive": "libmesh.a",
@@ -48895,7 +48901,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_check_multi_redundant_ack.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_check_multi_redundant_ack.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller esp_mesh_refresh_routing_table"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller esp_mesh_refresh_routing_table",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_refresh_routing_table": {
       "archive": "libmesh.a",
@@ -50073,7 +50080,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_pm_rx_beacon_process": {
       "archive": "libmesh.a",
@@ -50092,7 +50100,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_pm_tx_data_process": {
       "archive": "libmesh.a",
@@ -50498,7 +50507,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_free_context.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_free_context.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller mesh_rx_task_main"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller mesh_rx_task_main",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_create_task": {
       "archive": "libmesh.a",
@@ -51464,7 +51474,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_ps_control_get_min_duty": {
       "archive": "libmesh.a",
@@ -52453,7 +52464,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_init_rcandidate": {
       "archive": "libmesh.a",
@@ -52587,7 +52599,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_select_parent_compute_rank": {
       "archive": "libmesh.a",
@@ -52606,7 +52619,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_select_set_ignore": {
       "archive": "libmesh.a",
@@ -52913,7 +52927,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_nwk_process_no_parent": {
       "archive": "libmesh.a",
@@ -54366,7 +54381,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_mesh_ssid_ie.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/ieee80211_add_mesh_ssid_ie.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller ieee80211_beacon_construct"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller ieee80211_beacon_construct",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "ieee80211_add_mesh_ext_assoc_ie": {
       "archive": "libmesh.a",
@@ -54384,7 +54400,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_mesh_ext_assoc_ie.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/ieee80211_add_mesh_ext_assoc_ie.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller ieee80211_beacon_construct"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller ieee80211_beacon_construct",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "ieee80211_add_mesh_ps_ie": {
       "archive": "libmesh.a",
@@ -54402,7 +54419,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_mesh_ps_ie.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/ieee80211_add_mesh_ps_ie.json",
-      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-c-20261218T193922 (2026-12-18), caller ieee80211_beacon_construct"
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-c-20261218T193922 (2026-12-18), caller ieee80211_beacon_construct",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "ieee80211_add_mesh_duty_signaling": {
       "archive": "libmesh.a",
@@ -54421,7 +54439,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "ieee80211_init_mesh_assoc_ie": {
       "archive": "libmesh.a",
@@ -54650,7 +54669,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_is_mesh_roots_announce.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/ieee80211_is_mesh_roots_announce.json",
-      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_check_conflict_beacon_impl"
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_check_conflict_beacon_impl",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "ieee80211_is_mesh_roots_yield": {
       "archive": "libmesh.a",
@@ -54723,7 +54743,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "ieee80211_is_mesh_roots_gone": {
       "archive": "libmesh.a",
@@ -54742,7 +54763,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_get_vnd_roots_len": {
       "archive": "libmesh.a",
@@ -54893,7 +54915,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "is_esp_mesh_duty_signaling": {
       "archive": "libmesh.a",
@@ -54932,7 +54955,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_nwk_duty_post_event": {
       "archive": "libmesh.a",
@@ -55404,7 +55428,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "_mesh_roots_process_yield": {
       "archive": "libmesh.a",
@@ -55595,7 +55620,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_process_roots_ie_ttl": {
       "archive": "libmesh.a",
@@ -55824,7 +55850,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_post_parent_weak_rssi": {
       "archive": "libmesh.a",
@@ -55861,7 +55888,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_post_parent_assoc_ie.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mesh_post_parent_assoc_ie.json",
-      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-b-20261218T183611 (2026-12-18), caller esp_mesh_monitor_parent_ie"
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-b-20261218T183611 (2026-12-18), caller esp_mesh_monitor_parent_ie",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "esp_mesh_monitor_parent_candidate_ie": {
       "archive": "libmesh.a",
@@ -56046,7 +56074,8 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_parse_beacon.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_parse_beacon.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller sta_recv_mgmt"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller sta_recv_mgmt",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; small-sweep two-tree check 2026-12-22: arms lost without the searched pools); restore after pool pinning + domain screen"
     },
     "mesh_set_rssi_threshold": {
       "archive": "libmesh.a",
