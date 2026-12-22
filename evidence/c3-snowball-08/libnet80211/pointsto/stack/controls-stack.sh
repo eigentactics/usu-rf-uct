@@ -10,6 +10,9 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -o "$D/c3b.o" c_stack.S || exit 1
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
+for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/osi$c.o" c_osi.S || exit 1; done
+echo '{"228": ["_timer_disarm", 1, false], "400": ["_queue_send", 3, false]}' > "$D/osi_t.json"
+for c in 1 2 3 4 5; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/cb$c.o" c_cb.S || exit 1; done
 checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL lines
     local PT=$1
     run() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 "$@" 2>/dev/null; }
@@ -65,6 +68,22 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'osi base'     "$(cesc $S "$D/c18.o")" stack-escape
     lacks 'osi-arity'   "$(cesc $S --fnptr "$D/c18.o")" stack-escape
     has  'osi-a0'       "$(cesc $S --fnptr "$D/c19.o")" stack-escape
+    # --cb-tables (c_cb.S): a holder word filled from outside; its table's slot names an ESP-IDF function
+    cbg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --ext-table cb_ext_ctl.json "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_-]*' | awk '{print $NF}' | xargs; }
+    cbl() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --ext-table cb_ext_ctl.json --cb-tables cb_ctl.json "$@" 2>/dev/null | awk -F'\t' '/^CBTABLE/{print $4}' | cut -d: -f1; }
+    has  'cb base'      "$(cbg "$D/cb1.o")" indirect-unresolved
+    e=$(cbg --cb-tables cb_ctl.json "$D/cb1.o"); [[ -z $e ]] && echo "ok   cb: g_obj does not escape" || echo "FAIL cb: g_obj escapes [$e]"
+    [[ $(cbl "$D/cb1.o") == applied ]] && echo "ok   cb: CBTABLE applied" || echo "FAIL cb: CBTABLE not applied"
+    has  'cb-retain'    "$(cbg --cb-tables cb_ctl.json "$D/cb2.o")" ext-retain:ctl_slot_fn
+    has  'cb-void'      "$(cbg --cb-tables cb_ctl.json "$D/cb3.o")" indirect-unresolved
+    [[ $(cbl "$D/cb3.o") == void ]] && echo "ok   cb-void: CBTABLE void" || echo "FAIL cb-void: CBTABLE not void"
+    [[ $(cbl "$D/cb5.o") == applied ]] && echo "ok   cb-null: an unlisted NULL store keeps the table" || echo "FAIL cb-null: CBTABLE not applied"
+    [[ $(cbl --index "$D/cb4.o") == applied ]] && echo "ok   cb-zext: indexed store (zext.b) leaves the holder" || echo "FAIL cb-zext: CBTABLE not applied"
+    # --osi-tail: an adapter call made as a tail jump
+    ot() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi_t.json" --fnptr "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_|-]*' | awk '{print $NF}' | xargs; }
+    has  'osi-tail base' "$(ot "$D/osi1.o")" indirect-unresolved
+    e=$(ot --osi-tail "$D/osi1.o"); [[ -z $e ]] && echo "ok   osi-tail: g_obj does not escape" || echo "FAIL osi-tail: g_obj escapes [$e]"
+    has  'osi-tail-retain' "$(ot --osi-tail "$D/osi2.o")" osi-slot:_queue_send
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -90,5 +109,9 @@ mutant ind-calls-nothing stackuse.py "s.replace('r2 = apply_callee(g, R, site); 
 mutant no-ind-report   ptsto.py    "s.replace('if SU.note_indirect(f, a, r_): bump((\\'SU\\',))', 'pass')" || fail=1
 mutant callees-read-nothing stackuse.py "s.replace('return S.USE[id(g)], S.PASS[id(g)]', 'return frozenset(), frozenset()')" || fail=1
 mutant osi-no-retain   stackuse.py "s.replace(\"for i in params(v(r)): retain(i, 'osi %s at %s'\", \"for i in (): retain(i, 'osi %s at %s'\")" || fail=1
+mutant cb-no-writer-check ptsto.py "s.replace('if fn_ not in CBHOLD[(s, off)][1] and', 'if False and')" || fail=1
+mutant cb-unseeded     ptsto.py    "s.replace(\"GM['@cb:' + t_['name']][int(so_)] = \", 'None and ')" || fail=1
+mutant no-zext-range   ptsto.py    "s.replace(\"elif A.index and mn == 'zext.b'\", 'elif False')" || fail=1
+mutant osi-tail-off    ptsto.py    "s.replace('if A.osi_tail and mn == ', 'if False and mn == ')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail
