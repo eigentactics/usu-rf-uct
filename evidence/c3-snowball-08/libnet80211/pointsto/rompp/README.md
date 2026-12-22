@@ -174,8 +174,9 @@ functions and 503 FESC atoms; step 1 (npS1m) had 438 of 621, 50 and 318.
     them.
 
 **Proposal.** Run step 3 (or a step-2 rerun) with `--rom-elf --rom-bound --rom-init --rom-lui-flow`
-stacked on step 1, once this option is reviewed. A full-scope npD (libmesh included) with the option
-was started for the record; see the handover note for its status.
+stacked on step 1, once this option is reviewed. A full-scope run with the option (npD,
+libmesh included) was stopped unfinished at global pass 5 after 1 h 30 min and about 32 GB, to free the host
+before the handover; it gives no numbers. The full-scope effect is still to be measured.
 
 ## Reproduce
 
