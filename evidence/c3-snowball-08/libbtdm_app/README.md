@@ -151,10 +151,10 @@ Each has no route from anything a C3 image runs in any configuration. The reason
 - **`llm_rpa_renew_to_handler` (open-static).** The ledger has `runs_from: stub`, and that is right
   for the C: the C defines the global name, which `ble_test.ld` binds to 0, and tier 2's
   `graded_built_audit` confirms it (it fails if the field is removed). The retail body, however, is
-  a static (LOCAL) function in `llm_task.o`, and the assignment does not reach it. The retail
-  `llm_task.o` stays linked, and its `llm_msg_handler_tab` still reaches the retail body. So the
-  retail body is live, and the C can stand in for it only once the whole of `llm_task.o` (table
-  included) is reconstructed. The ledger is left unchanged. (An earlier fix, dropping `runs_from` and
+  a static (LOCAL) function in `llm_task.o`, and the assignment does not reach it. Correction
+  (2026-12-21, `../rom-equiv-debt/`): the retail link discards that body and its
+  `llm_msg_handler_tab`, because `r_llm_msg_handler_tab_p_get` is ROM-bound, so the body is
+  no-c3-caller (ruling R5). The ledger is left unchanged. (An earlier fix, dropping `runs_from` and
   excluding static symbols from `rom_override.py`'s stub list, failed tier 2 on exactly this and was
   withdrawn.)
 

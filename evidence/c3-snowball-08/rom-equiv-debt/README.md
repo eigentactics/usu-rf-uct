@@ -224,6 +224,24 @@ So the verdict turns on the domain (R1):
   libbtdm_app README paragraph also needs a correction (another lane's file, so it is not edited
   here).
 
+## Rulings applied (coordinator, 2026-12-21)
+
+- **R1:** the 18 option-gated handlers left `PENDING_EQUIV` and are now `ROM_ONLY`
+  (`rom_override.RULED_1221_ROM_ONLY`).
+- **R3:** no-c3-caller, with the note "ROM copy runs instead, differs", for the non-held `ROM_ONLY`
+  candidates:
+  - libpp: `rssi_margin` (which leaves group_c) and `pm_enable_sleep_delay_timer`;
+  - libbtdm_app: the 18 above plus 11 more.
+  - Not applied:
+    - the five CCA bodies and `lld_con_estab_ind_handler`, which are already
+      disabled-by-esp-idf;
+    - the `whole` entries;
+    - held bodies.
+- **R5:** `llm_rpa_renew_to_handler` is no-c3-caller.
+- **R2:** goes to the points-to lane.
+- **R4:** a JTAG hit on the EQUAL ROM copy counts. It is a board item for
+  `vnd_hci_command_handler_wrapper`.
+
 ## Regenerate
 
     . ~/esp/esp-idf/export.sh

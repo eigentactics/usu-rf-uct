@@ -161,7 +161,9 @@ class RomOverrideTest(unittest.TestCase):
         }
         self.assertEqual(len(tool["TRIAGE_03_ALL"]), 236)
         triage04 = triage04_rows()
-        t04_rom_only = {n for n, r in triage04.items() if r["disposition"] == "ROM_ONLY"}
+        # 2026-12-21 ruling R1 moved the 18 option-gated pending pairs to ROM_ONLY.
+        t04_rom_only = ({n for n, r in triage04.items() if r["disposition"] == "ROM_ONLY"}
+                        | set(tool["RULED_1221_ROM_ONLY"]))
         self.assertEqual(len(tool["PENDING_EQUIV"]), 127 - len(tool["TRIAGE_04_EQUAL"]) - len(t04_rom_only))
         self.assertEqual(len(tool["PENDING_DEPENDENCY"]), 4)
         self.assertEqual(tool["PENDING_HIGH_SLOT"], {
@@ -204,6 +206,7 @@ class RomOverrideTest(unittest.TestCase):
         hazards = {"r_lld_adv_frm_isr", "r_lld_init_start"}
         triage04 = triage04_rows()
         hazards |= {n for n, r in triage04.items() if r["disposition"] == "ROM_ONLY"}
+        hazards |= set(tool["RULED_1221_ROM_ONLY"])
         expected_pending = ({name for name, row in found.items()
                              if row["class"] in {"similar", "differs"}} - hazards - set(tool["TRIAGE_04_EQUAL"]))
         self.assertEqual(set(tool["PENDING_EQUIV"]), expected_pending)
@@ -239,12 +242,18 @@ class RomOverrideTest(unittest.TestCase):
                 self.assertIn(name, tool["PENDING_EQUIV"])
             else:
                 self.assertEqual((row["verdict"], disposition), ("DIFFERS", "pending"), name)
-                self.assertIn(name, tool["PENDING_EQUIV"] | tool["PENDING_HIGH_SLOT"])
+                if name in tool["RULED_1221_ROM_ONLY"]:
+                    self.assertIn(name, tool["ROM_ONLY"])
+                else:
+                    self.assertIn(name, tool["PENDING_EQUIV"] | tool["PENDING_HIGH_SLOT"])
         self.assertEqual(set(tool["TRIAGE_04_EQUAL"]),
                          {n for n, r in rows.items() if r["disposition"] == "selectable"})
         self.assertEqual(set(tool["TRIAGE_04_EQUAL"]) & tool["PENDING"], set())
         self.assertEqual(set(tool["PENDING_EQUIV"]) | set(tool["PENDING_HIGH_SLOT"]),
-                         {n for n, r in rows.items() if r["disposition"] in {"pending", "second-read"}})
+                         {n for n, r in rows.items() if r["disposition"] in {"pending", "second-read"}}
+                         - set(tool["RULED_1221_ROM_ONLY"]))
+        self.assertLessEqual(set(tool["RULED_1221_ROM_ONLY"]),
+                             {n for n, r in rows.items() if r["disposition"] == "pending"})
 
     def test_revoked_bodies_are_never_selected(self):
         # evidence/c3-strength-audit-01: a revoked body's C diverges from retail; the mask ROM copy runs.
