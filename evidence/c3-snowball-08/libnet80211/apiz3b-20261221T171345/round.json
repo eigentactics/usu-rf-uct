@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz3b",
+ "image": {
+  "bin_sha256": "d0ae8e907adb87369582f11fa3fd63e68728bdd033a04f557a44039447134f69",
+  "elf_sha256": "68e0ee22b2916e66721c383542a74c80289f300968046bdab387ca718fa38df7"
+ },
+ "conditions": "as round apiz3 (one C3 board and the rig's own hostapd AP, wpa2-plain plus bss_transition=1, channel 1, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm; board TX capped at 10 dBm and read back after every Wi-Fi start; phase F feature_caps|=(1<<2)|(1<<3) with no FTM API call, uplink, a hostapd bss_tm_req and AP-to-board frames; phase A privacy_enhancements=1, rmac_auto_reset_int=1, join, rejoin, smartconfig scan on channel 1 only); all three joins completed on both images; counts only, nothing foreign logged; the passphrase, hostapd config and log deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
