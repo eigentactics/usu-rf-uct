@@ -6968,7 +6968,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_add_mesh_ps_ie": {0x1c, 0x64},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_add_mesh_roots_ie": {0x5e, 0x6c, 0xd6, 0x108},  # libmesh: 3 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_add_mesh_ssid_ie": {0x3e, 0xb0},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
-        "ieee80211_init_mesh_assoc_ie": {0x30, 0x54},  # libmesh: 2 one-way, not reached by mesh_cases.py search
         "ieee80211_is_mesh_roots_announce": {0x40, 0x6c, 0x6e, 0x88, 0x8c, 0x92, 0xae},  # libmesh: 6 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_is_mesh_roots_fixed": {0x2c, 0x50},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_is_mesh_roots_gone": {0x2c, 0x50},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
