@@ -631,6 +631,13 @@ def main():
             elif len(rs) > 1:
                 h = rhull([x for x in a if isinstance(x, tuple) and x[0] == 'R'] if WR[0] else None, rs)
                 u = u.difference(rs) | {h}
+        # n80-proofs2 (convergence): X covers every constant and absolute address (the two collapses below
+        # put X in their place), so a set holding X keeps only NULL among them. Without this the widening
+        # was not monotone: after a collapse to {X, NULL} the same call sites re-added constants one at a
+        # time, the set changed on every pass, and the global fixpoint never settled.
+        if X in u and any(isinstance(x, tuple) and ((x[0] == 'C' and x[1] != 0) or x[0] == 'A') for x in u):
+            u = frozenset(x for x in u if not (isinstance(x, tuple) and ((x[0] == 'C' and x[1] != 0) or x[0] == 'A')))
+            if u == a: return a
         # eb lane: more than WIDEN distinct constants collapse to X (NULL is kept: A-NULL)
         if sum(1 for x in u if isinstance(x, tuple) and x[0] == 'C') > WIDEN:
             u = frozenset(x for x in u if not (isinstance(x, tuple) and x[0] == 'C' and x[1] != 0)) | {X}
