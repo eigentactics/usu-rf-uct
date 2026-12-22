@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".text.r_lld_con_evt_sd_evt_time_get"
  },
- "branch_coverage": "5/5",
+ "branch_coverage": "3/5",
  "coverage": "candidate",
- "date": "2026-12-07",
+ "date": "2026-12-22",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -26,8 +26,8 @@
  "ledger_key": "r_lld_con_evt_sd_evt_time_get",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "8461d054fe8cac192908c3001341b1de84f7f839a38fd4c9d6052d954d21f516",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "830e7a957df9cf5b1a60ce201ec459946ac3d72ca60db301723122667e30e5d2",
+  "recorded_in_commit": "cbeb5d1bf369a49f859981a97f35217ff9e3cdb3"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

@@ -4,7 +4,10 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF: 14 libbtdm_app entry NULL tests on caller-supplied addresses are one-way in the BT domain
 
-**Status.** For independent review (bt-sweep, 2026-12-22). Not yet in `tools/infeasible_sites.json`.
+**Status.** Approved by review 91 (independent Claude reviewer, coordinator-run, 2026-12-22;
+[REVIEW-91.md](REVIEW-91.md)): all 14 sites. They are in `tools/infeasible_sites.json`. The
+non-blocking notes are applied (P1's closure, the claim-table wording, a shipped caller-side mutant
+control, a shipped site list).
 
 **Rule.** Review 78's guarded-argument rule (an entry NULL test whose argument every real caller shows
 non-NULL), with the 2026-12-18 guarded-value ruling (review 16) for what counts as non-NULL. Here every
@@ -32,8 +35,8 @@ described, not quoted.
 | `r_bt_rf_coex_cfg_set` | 0x10 | a0 zero | 1 | a caller stack slot | 0x12 |
 | `r_bt_rtp_apply_rule_cs_idx` | 0x2a | a1 zero | 3 | a caller stack slot | 0x2c |
 | `r_co_list_extract_after` | 0x10 | a0 non-zero | 6 | `ecc_env` or `sch_arb_env`+12 (ROM-bound DRAM objects) | 0x2a |
-| `r_co_list_extract_sublist` | 0x10 | a0 zero | 3 | `sch_arb_env` | 0x2a |
-| `r_co_util_read_array_size` | 0x8 | a0 zero | 6 | a caller stack slot | 0x22 |
+| `r_co_list_extract_sublist` | 0x10 | a0 non-zero | 3 | `sch_arb_env` | 0x2a |
+| `r_co_util_read_array_size` | 0x8 | a0 non-zero | 6 | a caller stack slot | 0x22 |
 | `r_lld_con_evt_sd_evt_time_get` | 0x40 | its copy of a1 zero | 9 | a caller stack slot | 0x44 |
 | `r_lld_con_evt_sd_evt_time_get` | 0x4a | its copy of a2 zero | 9 | a caller stack slot | 0x4c |
 | `rw_crypto_aes_encrypt_sync` | 0x26 | a1 zero | 1 | a caller stack slot | 0x28 |
@@ -52,8 +55,18 @@ needs a case first).
 listed in PROOF-constant-args-bt.md P1 (not named in ESP-IDF sources; address taken only in a funcs
 table or installer; no slot hazard; at least one call site). The call sites are screen (ii)'s: flash
 direct and funcs-slot calls in `libbtdm_app.a`, and ROM rev3/rev101 calls. Screen (ii) records "addr"
-for the tested register at every one of them. As in the constant-args proof, the reviewer is asked to
-re-derive the caller sets.
+for the tested register at every one of them. Review 91 re-derived the caller sets independently
+(relocations over all 17 archives; full-CFG slot-read analysis in flash and both ROMs; an independent
+syntactic cross-check): exactly the proof's 50 (call site, register) pairs.
+
+**Closure: no reference elsewhere, and full load attribution** (as in PROOF-constant-args-bt.md P1,
+named after reviews 87 and 91). The census covers flash `libbtdm_app.a` and ROM rev3/rev101. Code outside
+it could reach a ROM-bound body only through a table base or slot value it received in a register.
+That is excluded by checked facts: nothing outside libbtdm_app (the other 16 archives, ESP-IDF
+sources) references the bodies or the `r_ip_funcs`/`r_modules_funcs` tables, apart from the C3 ROM
+scripts binding the names; nothing stores a table base or a target slot value to memory; and every load
+at a target slot offset, exact or folded, in BT flash and ROM code is attributed (to a table base, or
+to a different base). The four flash-only bodies are reached only by their direct calls.
 
 **P2: what each site passes** ([addr_args.py](addr_args.py), [addr-args.out.txt](addr-args.out.txt)).
 For each of the 50 (call site, register) pairs, the tool lists the caller (flash: the archive member;
@@ -78,7 +91,10 @@ of the rows above.
 
 Controls (each refused): a register set by a load, a weakly defined symbol, an address constant outside
 internal memory, the caller's incoming argument, and an undefined name with no `esp32c3.rom.ld`
-assignment.
+assignment (k1–k5, on the classifier). Two caller-side mutants run through the whole definition
+collection on a patched copy of a real caller's listing (after review 91's m1): m1 loads the address-type
+byte from the stack slot instead of passing its address (refused: a load result), and m2 sets the
+object base register to 0 instead of the symbol's upper part (refused: not an internal-memory address).
 
 **P3: callee-saved registers.** As PROOF-constant-args-bt.md P3: every callee before a site is compiled
 code. Twelve of the 14 sites test the argument register before any call. The two
@@ -100,7 +116,7 @@ defined object, which is non-zero (review 16: C3 memory lies far from 0). By P3 
 register still holds it at the site, and by O a non-zero value selects the in-domain successor. Each of
 the 14 sites takes only its listed successor in the BT domain.
 
-If approved, these bodies have no other one-way site and would be `strong` after `ledger_sync`:
+After review 91 these bodies have no other unproven one-way site and are `strong` (`ledger_sync`):
 `r_bt_rf_coex_cfg_set`, `r_bt_rtp_apply_rule_cs_idx`, `r_co_util_read_array_size` and
 `r_lld_con_evt_sd_evt_time_get` (4). The other six keep other one-way sites (census.json).
 `rw_crypto_aes_encrypt_sync` would need its 0x20 too, which is outside both proofs.
@@ -111,6 +127,7 @@ If approved, these bodies have no other one-way site and would be `strong` after
     S=evidence/c3-snowball-08/libbtdm_app/sweep; A=$IDF_PATH/components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a
     R=~/.espressif/tools/esp-rom-elfs/20260528
     python3 -B $S/site_regs_bt.py $A
-    # SITES: the 10 bodies' site lists from screen (ii)'s full census (btscreen2.py build; local/embargo)
-    python3 -B $S/addr_args.py $A $R/esp32c3_rev3_rom.elf $R/esp32c3_rev101_rom.elf SITES.json \
-        $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.ld HELD.json
+    # guarded-sites.json: the 10 bodies' site lists from screen (ii)'s full census, without the held
+    # caller's 3 sites (held_sites_omitted); the complete list stays in local/embargo (coordinator)
+    python3 -B $S/addr_args.py $A $R/esp32c3_rev3_rom.elf $R/esp32c3_rev101_rom.elf $S/guarded-sites.json \
+        $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.ld

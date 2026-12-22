@@ -294,6 +294,25 @@ def main():
             hit = bool(site_ok(k, sy))
             fails += not hit
             print(f"control k{i + 1}: " + ("refused as expected" if hit else "PASSED (control failed)"))
+        # Caller-side mutants (each must be refused), applied to the parsed listing of a real caller and run
+        # through the whole definition collection (review 91's m1, plus a NULL constant):
+        #  m1  the address-type argument loaded from the stack slot instead of passing its address;
+        #  m2  the object base register set to the constant 0 instead of the symbol's upper part.
+        for name, caller, at, mut_mn, mut_ops, call, reg in (
+                ("m1", "hci_le_add_dev_to_wlst_cmd_handler", 0x4c, "lbu", "a1,7(sp)", 0x52, "a1"),
+                ("m2", "r_sch_arb_insert", 0x128, "li", "s1,0", 0x13e, "a0")):
+            insns, relocs = objdump(Path(d) / func[caller], caller, True)
+            assert any(o == at for o, _, _ in insns), (name, at)
+            insns = [(o, mut_mn, mut_ops) if o == at else (o, mn, op) for o, mn, op in insns]
+            relocs = {k: v for k, v in relocs.items() if k != at}
+            succ = cfg(insns, relocs)
+            kinds = []
+            for x in defs_at(insns, succ, call, reg):
+                kinds += resolve(insns, succ, relocs, x, reg)
+            bad = site_ok(kinds, syms) if kinds else ["no definition"]
+            fails += not bad
+            print(f"control {name} {caller}+{at:#x}: " + ("refused as expected: " + "; ".join(map(str, bad)) if bad
+                                                          else "PASSED (control failed)"))
     print(f"failures: {fails}")
     sys.exit(1 if fails else 0)
 

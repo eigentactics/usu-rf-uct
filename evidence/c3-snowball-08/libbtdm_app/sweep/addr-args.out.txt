@@ -56,4 +56,6 @@ control k2: refused as expected
 control k3: refused as expected
 control k4: refused as expected
 control k5: refused as expected
+control m1 hci_le_add_dev_to_wlst_cmd_handler+0x4c: refused as expected: OPEN: lbu result
+control m2 r_sch_arb_insert+0x128: refused as expected: 0x0: not an internal-memory address
 failures: 0

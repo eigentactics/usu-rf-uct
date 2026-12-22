@@ -46,9 +46,9 @@ constant, a screened argument, an exact callee result or a screened global field
 
 | Class | Sites | Bodies | What it means here |
 |---|---:|---:|---|
-| approved | 18 | 14 | `r_lld_test_start` 0x342, 0x69e (review 79; the body is partial for other sites) and the 16 sites of [PROOF-constant-args-bt.md](PROOF-constant-args-bt.md) (review 87, [REVIEW-87.md](REVIEW-87.md)) |
+| approved | 32 | 24 | `r_lld_test_start` 0x342, 0x69e (review 79; the body is partial for other sites), the 16 sites of [PROOF-constant-args-bt.md](PROOF-constant-args-bt.md) (review 87, [REVIEW-87.md](REVIEW-87.md)) and the 14 of [PROOF-guarded-args-bt.md](PROOF-guarded-args-bt.md) (review 91, [REVIEW-91.md](REVIEW-91.md)) |
 | constant-args F (review 84) | 7 | 4 | every real call site passes a constant (screen (ii)) and none takes the missing arm, but not in the approved proof: 4 test a shift, mask or offset of the argument, and 3 were not attempted |
-| guarded-args (review 78) | 15 | 11 | an entry NULL test of an argument that every real call site passes an address in (screen (ii)'s "addr"). **14 of them are in [PROOF-guarded-args-bt.md](PROOF-guarded-args-bt.md), for independent review** (each address shown a caller stack slot or a defined object by [addr_args.py](addr_args.py)); `llm_util_check_mesh_adv_report_list` 0x1a has no in-domain case reaching it and is left out |
+| guarded-args (review 78) | 1 | 1 | `llm_util_check_mesh_adv_report_list` 0x1a: an entry NULL test of an argument every real call site passes an address in, but no in-domain case reaches the site, so it needs a case first (the other 14 guarded sites are approved, above) |
 | case debt | 66 | 51 | a value the screens admit takes the missing arm: 44 are callee results whose callee is coupled (the case must make the result consistent with the state the callee reads), 2 uncoupled callee results, 15 real call sites' arguments or global values no twin used, 5 HCI parameter bytes. 51 of the 66 arms were reached only by labelled cases; an in-domain case must also put the labelled inputs (mostly coupled callee results) in their sets |
 | domain-excluded (ruling) | 51 | 31 | the body's terminal disposition is outside the default domain (no-c3-caller or disabled-by-esp-idf) |
 | analysis debt | 791 | 276 | no screen fixes the tested value; `lemma` names what is missing (below) |
@@ -111,8 +111,12 @@ more partial → strong: `r_ke_event_callback_set`, `r_ke_event_clear`, `r_ke_ev
 `r_llc_proc_get`, `r_llc_proc_reg`, `r_llc_proc_timer_pause_set`, `r_llc_proc_unreg`,
 `r_lld_con_activity_offset_compute`, `r_rw_crypto_aes_encrypt`, `r_rwip_wlcoex_set`.
 `r_rw_crypto_aes_result_handler` and `r_sch_slice_fg_remove` stay partial on other sites. The top-level
-README is recounted (libbtdm_app 831 strong, 368 partial). The guarded-args sites wait for their review.
-census.json keeps its base-commit scope (the 351 bodies partial at f3b588a7); the 16 sites are now class
+README is recounted. After review 91 (all 14 guarded sites approved; regrade of the 10 bodies at
+cbeb5d1b, 10/10 accepted; `grade_reproduce --write`, `ledger_sync --apply`) 4 more partial → strong:
+`r_bt_rf_coex_cfg_set`, `r_bt_rtp_apply_rule_cs_idx`, `r_co_util_read_array_size`,
+`r_lld_con_evt_sd_evt_time_get`; the other six keep other one-way sites. The top-level README now reads
+libbtdm_app 835 strong, 364 partial.
+census.json keeps its base-commit scope (the 351 bodies partial at f3b588a7); the 30 proved sites are now class
 `approved`.
 
 ## Files
@@ -123,8 +127,8 @@ census.json keeps its base-commit scope (the 351 bodies partial at f3b588a7); th
 | [sitefacts.py](sitefacts.py) | reaching definitions of the tested registers (output local: it holds instruction text) |
 | [PROOF-constant-args-bt.md](PROOF-constant-args-bt.md), [REVIEW-87.md](REVIEW-87.md) | 16 class-F sites; approved by review 87 |
 | [site_regs_bt.py](site_regs_bt.py), [site-regs-bt.out.txt](site-regs-bt.out.txt) | the proofs' body-side check and its output (controls included) |
-| [PROOF-guarded-args-bt.md](PROOF-guarded-args-bt.md) | 14 guarded-args sites, for independent review (coordinator request 2026-12-22) |
-| [addr_args.py](addr_args.py), [addr-args.out.txt](addr-args.out.txt) | the guarded proof's caller-side check: what every call site passes (held callers written "(held)"; its input, screen (ii)'s full site list, stays in local/embargo) |
+| [PROOF-guarded-args-bt.md](PROOF-guarded-args-bt.md), [REVIEW-91.md](REVIEW-91.md) | 14 guarded-args sites; approved by review 91 |
+| [addr_args.py](addr_args.py), [addr-args.out.txt](addr-args.out.txt) | the guarded proof's caller-side check: what every call site passes (held callers written "(held)"; its input [guarded-sites.json](guarded-sites.json) is screen (ii)'s site list without the held caller's 3 sites, whose complete form stays in local/embargo; controls k1–k5 and caller mutants m1, m2) |
 
 ## Commands
 

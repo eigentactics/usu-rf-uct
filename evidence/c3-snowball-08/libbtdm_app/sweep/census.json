@@ -26,8 +26,8 @@
    "bodies": 276
   },
   "approved": {
-   "sites": 18,
-   "bodies": 14
+   "sites": 32,
+   "bodies": 24
   },
   "case debt": {
    "sites": 66,
@@ -42,8 +42,8 @@
    "bodies": 31
   },
   "guarded-args (review 78)": {
-   "sites": 15,
-   "bodies": 11
+   "sites": 1,
+   "bodies": 1
   }
  },
  "total_sites": 948,
@@ -3608,8 +3608,8 @@
      "outcomes_reached": [
       "0x1c"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -3619,8 +3619,8 @@
      "outcomes_reached": [
       "0x20"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -3670,8 +3670,8 @@
      "outcomes_reached": [
       "0x40"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a2 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -3826,8 +3826,8 @@
      "outcomes_reached": [
       "0x14"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -3837,8 +3837,8 @@
      "outcomes_reached": [
       "0x18"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -4644,8 +4644,8 @@
      "outcomes_reached": [
       "0x12"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a0 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -4742,8 +4742,8 @@
      "outcomes_reached": [
       "0x2c"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -4897,8 +4897,8 @@
      "outcomes_reached": [
       "0x2a"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)"
     },
     "0x2a": {
      "regress_class": "a",
@@ -4951,8 +4951,8 @@
      "outcomes_reached": [
       "0x2a"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)"
     },
     "0x2a": {
      "regress_class": "a",
@@ -5170,8 +5170,8 @@
      "outcomes_reached": [
       "0x22"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)"
     }
    }
   },
@@ -8250,8 +8250,8 @@
      "outcomes_reached": [
       "0x44"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -8261,8 +8261,8 @@
      "outcomes_reached": [
       "0x4c"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a2 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -11970,8 +11970,8 @@
      "outcomes_reached": [
       "0x28"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a1 = 0x0: no real call site passes them, and the body uses them"
      ]
@@ -11981,8 +11981,8 @@
      "outcomes_reached": [
       "0x2a"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every real call site passes an address in the tested argument (screen (ii)); PROOF-guarded-args-bt.md (stack slots or defined objects, addr_args.py), for independent review",
+     "class": "approved",
+     "note": "tools/infeasible_sites.json (independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22)",
      "beyond_domain": [
       "arguments a2 = 0x2, a3 = 0x0: no real call site passes them, and the body uses them"
      ]

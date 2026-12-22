@@ -23601,6 +23601,166 @@
         "reviewed": "2026-12-22",
         "review_notes": "Review 87 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-87.md) re-derived the caller set without screen (ii): relocation scan of all 17 archives (only r_ip_funcs_ro/r_modules_funcs_ro words name the bodies), ROM rev3/rev101 direct-call, word and formed-address searches (none), and a full-CFG forward analysis of every function loading r_ip_funcs_p/r_modules_funcs_p in flash and both ROMs (slot-call counts equal the proof's P1), closed by attributing every exact- and folded-offset load at the slots and by the absence of any reference elsewhere; argument constants re-derived identical to screen (ii); body-side D/I/K/C/O re-checked by its own forward analysis. Mutation controls: a caller passing event 15 (caught by the reviewer's census) and a body copying the wrong argument (caught by both checkers). Sound. Scope: BT domain of 2026-12-21, override-image caller domain (review 79)."
       }
+    ],
+    "lld_peer_rpa_to_id": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x1a",
+        "argument": "guarded argument (review 78 rule): zero test of a1 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x1c; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x1e",
+        "argument": "guarded argument (review 78 rule): zero test of a0 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x20; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "lld_priv_rpa_res": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x1c",
+        "argument": "guarded argument (review 78 rule): non-zero test of a2 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x40; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "lld_wl_rpa_res": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x12",
+        "argument": "guarded argument (review 78 rule): zero test of a1 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x14; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x16",
+        "argument": "guarded argument (review 78 rule): zero test of a0 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x18; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "r_bt_rf_coex_cfg_set": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x10",
+        "argument": "guarded argument (review 78 rule): zero test of a0 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x12; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "r_bt_rtp_apply_rule_cs_idx": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x2a",
+        "argument": "guarded argument (review 78 rule): zero test of a1 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x2c; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "r_co_list_extract_after": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x10",
+        "argument": "guarded argument (review 78 rule): non-zero test of a0 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x2a; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "r_co_list_extract_sublist": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x10",
+        "argument": "guarded argument (review 78 rule): non-zero test of a0 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x2a; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "r_co_util_read_array_size": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x8",
+        "argument": "guarded argument (review 78 rule): non-zero test of a0 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x22; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "r_lld_con_evt_sd_evt_time_get": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x40",
+        "argument": "guarded argument (review 78 rule): zero test of a1 (callee-saved copy) at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x44; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x4a",
+        "argument": "guarded argument (review 78 rule): zero test of a2 (callee-saved copy) at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x4c; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "rw_crypto_aes_encrypt_sync": [
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x26",
+        "argument": "guarded argument (review 78 rule): zero test of a1 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x28; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      },
+      {
+        "archive": "libbtdm_app.a",
+        "site": "0x28",
+        "argument": "guarded argument (review 78 rule): zero test of a3 at entry; every real call site passes a caller stack slot or the address of a defined object (non-NULL, review 16), so the branch always goes to 0x2a; the NULL arm is never taken",
+        "evidence": "evidence/c3-snowball-08/libbtdm_app/sweep/PROOF-guarded-args-bt.md",
+        "author": "agent/bt-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
     ]
   }
 }

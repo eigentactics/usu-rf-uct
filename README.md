@@ -72,11 +72,11 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtbb | 35 | 19 | 16 | 22 | 0 | 0 | 0 | 0 | 13 | 11 / 11 |
 | librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 0 | 768 / 792 |
 | libbttestmode | 217 | 0 | 217 | 196 | 16 | 0 | 5 | 0 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 735 | 748 | 831 | 368 | 0 | 99 | 5 | 180 | 4,965 / 6,262 |
+| libbtdm_app | 1,515 | 735 | 748 | 835 | 364 | 0 | 99 | 5 | 180 | 4,965 / 6,262 |
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **3,054** | **5,233** | **3,588** | **974** | **95** | **298** | **5** | **3,327** | |
+| **Total** | **8,321** | **3,054** | **5,233** | **3,592** | **970** | **95** | **298** | **5** | **3,327** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
@@ -128,7 +128,8 @@ What the table does not show (counts at main `37e196ae`, 2026-12-22; the table i
   fully shown to rest on in-domain cases: heap fields, escaped objects and argument objects whose
   callers are unknown are not screened yet. After the screens, 7 fully two-way bodies whose every arm
   has a screen-unlabelled witness went partial → strong (coordinator ruling 2026-12-22), and review 87
-  approved 16 constant-argument sites, which made 11 more strong (`evidence/c3-snowball-08/libbtdm_app/sweep/`).
+  approved 16 constant-argument sites and review 91 14 guarded-argument sites, which made 11 and 4 more
+  strong (`evidence/c3-snowball-08/libbtdm_app/sweep/`).
 - **Branch-free bodies.** 2,510 of the `strong` bodies have no conditional branch in retail, so
   the both-ways criterion is empty for them: `strong` there rests on the matching cases and the
   empty-body control alone. The last column sums only the entries that have branch sites.
