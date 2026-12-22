@@ -18,7 +18,13 @@ Seven directions remain one-way (open: overlap geometry around +0x1d0..+0x254, a
 the conflict store at +0x170/+0x22c, which looks reachable only through mode 1, whose
 overlap ends the scan); they are not argued infeasible.
 Domain: intervals and durations in slots 0..64 (0 is the labelled assert value),
-parities 0/1, handles 1..3."""
+parities 0/1, handles 1..3.
+
+bt-cases (2026-12-22): every scenario above passes both request pointers, which no real call
+site does, so screen (ii) labels each one whose run reads the unused pointer register. Real
+call sites (btdm_caller_args.json) pass (0, 0, request, NULL), (0, 1, request, NULL) and
+(1, 0, NULL, fixed request). The scenarios in that set are therefore replayed once more, after
+every earlier case, with the unused pointer NULL (SCREENED)."""
 from struct import pack
 
 from btdm_app_fixtures import case_memory
@@ -54,13 +60,15 @@ def elt(nxt=None, period=16, off=2, dur=4, alt_dur=6, hdl=2):
     return pack("<IIIIIH2x", 0 if nxt is None else N(nxt), period, off, dur, alt_dur, hdl)
 
 
-def _case(base, mode, alt, r=None, f=None, elts=(), msb_prev=0, now_low=0):
+def _case(base, mode, alt, r=None, f=None, elts=(), msb_prev=0, now_low=0, screened=False):
     args, mem = base[0]
     overlay = [(R, bytes(0x200)), (REQ, r or bytes(32)), (FIXED, f or bytes(16)),
                (SCH_PLAN_ENV, pack("<I", N(0) if elts else 0)), (G_TIME_MSB, bytes([msb_prev])),
                (G_CONFLICT, bytes(4))]
     overlay += [(N(k), e) for k, e in enumerate(elts)]
     model = {"w55_now": (now_low, 0), "ip_slot_2148": 0, "ip_slot_1768": 0x33}
+    if screened:
+        return (mode, alt, 0 if mode == 1 else REQ, FIXED if mode == 1 else 0), case_memory(mem, overlay, model)
     return (mode, alt, REQ, FIXED), case_memory(mem, overlay, model)
 
 
@@ -99,6 +107,12 @@ SCENARIOS = [
 ]
 
 
+CALLER_MODES = ((0, 0), (0, 1), (1, 0))   # (mode, alternate) of the real call sites
+
+
 def cases(base):
     for mode, alt, kw in SCENARIOS:
         yield _case(base, mode, alt, **kw)
+    for mode, alt, kw in SCENARIOS:
+        if (mode, alt) in CALLER_MODES:
+            yield _case(base, mode, alt, screened=True, **kw)
