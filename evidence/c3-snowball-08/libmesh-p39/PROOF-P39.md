@@ -62,7 +62,7 @@ two review-22 entries in `tools/infeasible_sites.json`, so that the ledger stays
 - There are 40 `R_RISCV_CALL esp_mesh_push_to_nwk_queue` sites. Review 22's count of 41 includes a call
   made from inside the function.
 - Of the 40 sites:
-  - 38 push an object whose word 0 is a `li` constant other than 39 on every store, or the id 39 of
+  - 38 push an object whose word 0 is a load-immediate constant other than 39 on every store, or the id 39 of
     `mesh_set_io_process` (review 76);
   - `esp_mesh_nwk_task_init` pushes its sp+72 object only when the id is not 48, and the values reaching
     it are 6, 43 and 36 (review 76 item 1, sp+72 half);
@@ -178,17 +178,18 @@ justification, so none rests on a bare premise:
   `scan_result_print`.
   - `rows_r3.py` lists the spilled slots and every call in the two callees that passes an address
     derived from their pointer argument, with the callee's unknown-offset reads.
-  - **Count 1 at every call.** All six calls of `mesh_parent_insert_candidate` pass a1 = 1 (`li a1,1`
-    immediately before the call):
+  - **Count 1 at every call.** All six calls of `mesh_parent_insert_candidate` pass a1 = 1 (a load of the
+    constant 1 into a1 immediately before the call):
     - `esp_mesh_scan_done` +0x3a6, +0x428, +0x516 and +0x5ec;
     - `esp_mesh_scan_done_vote` +0x21a and +0x268.
 
-    In the callee, +0x8e `mv s4,a1`, +0x90 `li s1,0`, the loop test is +0xa2 `bne s1,s4` and the step is
-    +0xf4 `addi s1,s1,1`. So the element loop runs for element 0 only, and the `addi s0,s0,108` step
-    never reaches a second element.
+    In the callee, +0x8e copies a1 into s4 and +0x90 sets s1 to 0. The loop test at +0xa2 is a branch
+    when s1 != s4, and the step at +0xf4 adds 1 to s1. So the element loop runs for element 0 only, and
+    the step that adds 108 to s0 never reaches a second element.
   - The a0-derived accesses are therefore a0+0, +6, +8 and +92 (a pointer load). The only write through
     a0 is `memcpy(a0+6, …)` of at most 32 bytes (`strnlen` bound), inside the 108-byte record.
-  - The `addi s0,s0,8` at +0x30/+0xc2 completes `lui s0,0x4`, a log constant, not an address.
+  - The additions of 8 to s0 at +0x30/+0xc2 complete an upper-immediate load of 0x4000 into s0: a log
+    constant (0x4008), not an address.
   - `scan_result_print` passes a1+0 (memcmp) and a1+6 (`mesh_ie_type2str`, `mesh_printf`). Its summary's
     single `?` read is the unknown extent of memcmp/`mesh_printf` from those non-negative starts.
   - Every offset is non-negative. The spilled slots lie 24 bytes (scan_done) and 8 to 12 bytes (vote)
@@ -218,20 +219,21 @@ memcpy and `__floatunsisf`, which all have ext-table entries.
   - a counting loop that reaches the word.
 - `controls/mutations.sh` mutates the retail listing:
   - M1 (`reselect` stores 39 instead of 43): 39 appears in PUSH;
-  - M2 (the +0x3144 kill moved to sp+620): PUSH becomes {X};
+  - M2 (the +0x3144 kill's store offset changed to 620): PUSH becomes {X};
   - M3 (the `remove_conflict_roots` loop bound 10 → 90): PUSH becomes {X};
-  - M4 (the +0x30d4 store moved to sp+612): PUSH unchanged.
+  - M4 (the +0x30d4 store's offset changed to 612): PUSH unchanged.
 
   All four behave as stated.
 
 ## 3. The +0x30d4 → +0x3144 kill (item 2), on every path
 
-- `.L3338` (+0x30ce) is entered from +0x30ca (`bnez a5`) and by fall-through from +0x30cc.
-- +0x30d4 `sw a2,616(sp)` is followed by straight-line code to the call of
+- `.L3338` (+0x30ce) is entered from +0x30ca (a branch when a5 is non-zero) and by fall-through from +0x30cc.
+- +0x30d4 (a word store of a2 to sp+616) is followed by straight-line code to the call of
   `esp_mesh_send_rmv_announcement` (+0x30e0). Its a2 = sp+616 summary reads only.
-- Then +0x30e8 `beqz a0,.L3339`. The fall-through runs +0x30ea..+0x313c without a branch: calls to
+- Then +0x30e8 is a branch to `.L3339` when a0 is zero. The fall-through runs +0x30ea..+0x313c without a branch: calls to
   `mesh_mutex_lock`, `memset(.LANCHOR60 + 64·k + 40, 0, 24)` and `mesh_mutex_unlock`.
-- That code falls into `.L3339` (+0x3140): `li a5,48`, +0x3144 `sw a5,616(sp)`, +0x3148 `j .L3084`.
+- That code falls into `.L3339` (+0x3140): the constant 48 is loaded into a5, +0x3144 stores that word to
+  sp+616, and +0x3148 jumps to `.L3084`.
 - No label lies between +0x30d4 and +0x3140. `.L3339`'s only relocations are +0x30e8 and the fall-through.
   So every path from +0x30d4 passes +0x3144 before `.L3084` and the push.
 - A callee that never returns, by hang or fault, reaches no push. This is not used as an infeasibility

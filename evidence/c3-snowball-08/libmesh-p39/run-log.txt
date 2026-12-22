@@ -10,11 +10,11 @@ components/esp_wifi/lib/esp32c3/libsmartconfig.a: OK
 components/esp_wifi/lib/esp32c3/libwapi.a: OK
 # root call closure: 357 functions (380 with the --summary functions added)
 # 200 analyses, 181 queued
-# slow: mesh_nwk_task_main 13.6s
+# slow: mesh_nwk_task_main 15.4s
 # converged after 385 analyses
 # root call closure: 357 functions (380 with the --summary functions added)
 # 200 analyses, 181 queued
-# slow: mesh_nwk_task_main 14.1s
+# slow: mesh_nwk_task_main 14.8s
 # converged after 385 analyses
 census deterministic (PYTHONHASHSEED 0 and 12345: identical)
 libmesh.a	0

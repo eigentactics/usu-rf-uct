@@ -774,7 +774,8 @@ def main():
     ap.add_argument('--osi-read', action='append', default=[], help='SLOTNAME:ARG:LEN: the slot only reads (copies out) LEN bytes at +0 of argument ARG and keeps nothing')
     ap.add_argument('--summary', action='append', default=[], help='FN: also print the summaries of FN (every argument register)')
     ap.add_argument('--report-push', default='esp_mesh_push_to_nwk_queue')
-    ap.add_argument('--mutate', default=None, help='control: FILE of sed-like edits "archive|FN|ADDR|old|new"')
+    ap.add_argument('--mutate', default=None, help='control: FILE of operand edits "archive|FN|ADDR|imm|OLD|NEW" (the last operand, an '
+                    'immediate, OLD -> NEW) or "archive|FN|ADDR|off|OLD|NEW" (the memory operand\'s offset OLD -> NEW)')
     ap.add_argument('--json', default=None)
     A_ = ap.parse_args()
     log = lambda m: print(m, file=sys.stderr)
@@ -789,11 +790,19 @@ def main():
         for line in lines:
             m = re.match(r'^Disassembly of section \.text\.(\S+):', line)
             if m: sec = m.group(1)
-            for (a, fn, ad, old, new) in muts:
+            for (a, fn, ad, kind, old, new) in muts:
                 if a == nm and fn == sec:
                     m2 = INS.match(line)
                     if m2 and int(m2.group(1), 16) == int(ad, 16):
-                        assert old in line, (line, old); line = line.replace(old, new); log('# MUTATED %s %s+%s: %s' % (a, fn, ad, line.strip()))
+                        head, _, tail = line.rpartition('\t')
+                        ops = tail.split('#')[0].strip().split(',')
+                        if kind == 'imm':
+                            assert ops[-1] == old, (line, old); ops[-1] = new
+                        else:
+                            mm = MEMOP.match(ops[-1]); assert mm and mm.group(1) == old, (line, old)
+                            ops[-1] = '%s(%s)' % (new, mm.group(2))
+                        line = head + '\t' + ','.join(ops)
+                        log('# MUTATED %s %s+%s: %s %s -> %s' % (a, fn, ad, kind, old, new))
             out.append(line)
         return out
     fns, bymem, glob, _ = load(A_.lst, A_.archives.split(','), mutate)
