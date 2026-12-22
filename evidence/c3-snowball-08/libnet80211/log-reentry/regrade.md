@@ -98,6 +98,8 @@ The branch was then rebased onto ba0df29b (claude/n80-loghook after its own reba
 rebased tree the same 246-key sample grades identically to the pre-rebase branch, key by key
 (outcome, cases, branch totals, one-way sites, negative control, exit).
 With the review 63 C1 layout check added, the sample again grades identically.
+Finally rebased onto origin/main 696b7139: main vs branch on the same sample, every key matches
+except wifi_connect_process (20 → 22 cases, 17/23 → 18/23, 0x26e no longer one-way).
 
 ## 1. Images
 
