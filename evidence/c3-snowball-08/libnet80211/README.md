@@ -12,7 +12,7 @@ bodies that have no reach receipt yet, grouped by how each could be reached:
 - no caller or reference;
 - a ROM linker-script binding.
 
-It is a desk census only. No board round has used it yet.
+It began as a desk census only; the board rounds below (apih onward, from 2026-12-20) were planned from it.
 
 `caller_census.py` now treats a ledger entry without an `archive` field as `libnet80211.a`, the
 convention `tools/rom-override/rom_override.py` already uses.
