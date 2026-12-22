@@ -1,0 +1,8065 @@
+{
+ "schema": "libpp-desk3-romcallers/1",
+ "rom_elfs": {
+  "rev0": "20260528/esp32c3_rev0_rom.elf",
+  "rev3": "20260528/esp32c3_rev3_rom.elf",
+  "rev101": "20260528/esp32c3_rev101_rom.elf"
+ },
+ "names": {
+  "pm_on_beacon_rx": {
+   "rev0": {
+    "body": "0x4003e018",
+    "stub": "0x4000167c",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "4000167c",
+      "in": "__call_pm_on_beacon_rx",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x4003ead4",
+    "stub": "0x4000167c",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "4000167c",
+      "in": "__call_pm_on_beacon_rx",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x400412a0",
+    "stub": "0x4000167c",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "4000167c",
+      "in": "__call_pm_on_beacon_rx",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "pm_tbtt_process": {
+   "rev0": {
+    "body": "0x4003d7a2",
+    "stub": "0x400016a0",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016a0",
+      "in": "__call_pm_tbtt_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x4003e24c",
+    "stub": "0x400016a0",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016a0",
+      "in": "__call_pm_tbtt_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x40040a0e",
+    "stub": "0x400016a0",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016a0",
+      "in": "__call_pm_tbtt_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "ppRxFragmentProc": {
+   "rev0": {
+    "body": "0x40040548",
+    "stub": "0x40001704",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001704",
+      "in": "__call_ppRxFragmentProc",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x40041020",
+    "stub": "0x40001704",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001704",
+      "in": "__call_ppRxFragmentProc",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x4004354e",
+    "stub": "0x40001704",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001704",
+      "in": "__call_ppRxFragmentProc",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "pm_rx_data_process": {
+   "rev0": {
+    "body": "0x4003df40",
+    "stub": "0x40001694",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001694",
+      "in": "__call_pm_rx_data_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x4003e9fc",
+    "stub": "0x40001694",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001694",
+      "in": "__call_pm_rx_data_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x400411b8",
+    "stub": "0x40001694",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001694",
+      "in": "__call_pm_rx_data_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "pm_tx_data_done_process": {
+   "rev0": {
+    "body": "0x4003e174",
+    "stub": "0x40001808",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001808",
+      "in": "__call_pm_tx_data_done_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x4003ec30",
+    "stub": "0x40001808",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001808",
+      "in": "__call_pm_tx_data_done_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x40041418",
+    "stub": "0x40001808",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001808",
+      "in": "__call_pm_tx_data_done_process",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "ppGetTxQFirstAvail_Locked": {
+   "rev0": {
+    "body": "0x4003c1da",
+    "stub": "0x400016d0",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016d0",
+      "in": "__call_ppGetTxQFirstAvail_Locked",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x4003cca6",
+    "stub": "0x400016d0",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016d0",
+      "in": "__call_ppGetTxQFirstAvail_Locked",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x4003f694",
+    "stub": "0x400016d0",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016d0",
+      "in": "__call_ppGetTxQFirstAvail_Locked",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "ppResortTxAMPDU": {
+   "rev0": {
+    "body": "0x4003f7b8",
+    "stub": "0x400016fc",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016fc",
+      "in": "__call_ppResortTxAMPDU",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x4004027a",
+    "stub": "0x400016fc",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016fc",
+      "in": "__call_ppResortTxAMPDU",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x40042892",
+    "stub": "0x400016fc",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "400016fc",
+      "in": "__call_ppResortTxAMPDU",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "pm_enable_sleep_delay_timer": {
+   "rev0": {
+    "body": "0x4003dfc2",
+    "stub": "0x40001664",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001664",
+      "in": "__call_pm_enable_sleep_delay_timer",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x4003ea7e",
+    "stub": "0x40001664",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001664",
+      "in": "__call_pm_enable_sleep_delay_timer",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x4004124a",
+    "stub": "0x40001664",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001664",
+      "in": "__call_pm_enable_sleep_delay_timer",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "ppTask": {
+   "rev0": {
+    "body": "0x4003fc96",
+    "stub": "0x40001720",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001720",
+      "in": "__call_ppTask",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x40040758",
+    "stub": "0x40001720",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001720",
+      "in": "__call_ppTask",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x40042cc4",
+    "stub": "0x40001720",
+    "direct": [],
+    "stub_jump": [
+     {
+      "at": "40001720",
+      "in": "__call_ppTask",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "memcpy": {
+   "rev0": {
+    "body": "0x40057e52",
+    "stub": "0x40000358",
+    "direct": [
+     {
+      "at": "40002022",
+      "in": "r_aes_ccm_process_e",
+      "op": "jal"
+     },
+     {
+      "at": "40002302",
+      "in": "r_aes_cmac_start",
+      "op": "jal"
+     },
+     {
+      "at": "4000239c",
+      "in": "r_aes_cmac_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400024b2",
+      "in": "r_aes_cmac_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400024e6",
+      "in": "r_aes_k1_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400025d2",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "40002628",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000263a",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000266a",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000267c",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000268e",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400026fe",
+      "in": "r_rw_crypto_aes_k2",
+      "op": "jal"
+     },
+     {
+      "at": "4000275a",
+      "in": "r_aes_k3_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400027fe",
+      "in": "r_aes_k4_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400029d4",
+      "in": "r_rw_crypto_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "400029e2",
+      "in": "r_rw_crypto_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "40002c28",
+      "in": "btdm_controller_rom_data_init",
+      "op": "j"
+     },
+     {
+      "at": "400046d8",
+      "in": "r_AddP256",
+      "op": "jal"
+     },
+     {
+      "at": "400047c4",
+      "in": "r_AddPdiv2_256",
+      "op": "jal"
+     },
+     {
+      "at": "4000487a",
+      "in": "r_SubtractFromSelfBigHexSign256",
+      "op": "jal"
+     },
+     {
+      "at": "400048c2",
+      "in": "r_SubtractFromSelfBigHexSign256",
+      "op": "jal"
+     },
+     {
+      "at": "40004a7a",
+      "in": "r_SubtractBigHexUint32_256",
+      "op": "jal"
+     },
+     {
+      "at": "40004bc4",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40004c08",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40004c40",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40005072",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005088",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "4000509c",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400050b2",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400050cc",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400050e4",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005176",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005190",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400051a8",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400051ee",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005204",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "4000522c",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005242",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400054b4",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "400054ca",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "400054e0",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "4000574e",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005766",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "4000596a",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005980",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005a7e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005a98",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005ab2",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005ade",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005af4",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005b0a",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005b3e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005b54",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005b6a",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005be0",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005bfc",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c14",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c48",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c66",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c84",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005cb0",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005cce",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005cec",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d18",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d36",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d54",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "400062ca",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400062de",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400062fa",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006310",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006328",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006340",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006356",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "4000637a",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006392",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400063aa",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400063e4",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400063fe",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006418",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40007010",
+      "in": "r_h4tl_out_of_sync_check",
+      "op": "jal"
+     },
+     {
+      "at": "400082f6",
+      "in": "r_hci_pack_bytes",
+      "op": "jal"
+     },
+     {
+      "at": "4000892c",
+      "in": "r_hci_evt_mask_set",
+      "op": "jal"
+     },
+     {
+      "at": "4000893e",
+      "in": "r_hci_evt_mask_set",
+      "op": "jal"
+     },
+     {
+      "at": "40008bdc",
+      "in": "r_hci_cmd_reject",
+      "op": "jal"
+     },
+     {
+      "at": "400093be",
+      "in": "r_hci_tl_save_pkt",
+      "op": "j"
+     },
+     {
+      "at": "4000952c",
+      "in": "r_hci_tl_hci_pkt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000af00",
+      "in": "r_llc_rem_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000af48",
+      "in": "llc_llcp_ch_map_update_ind_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000affc",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b0c0",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b10c",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b278",
+      "in": "ll_channel_map_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000b3ea",
+      "in": "hci_le_rd_chnl_map_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000be8c",
+      "in": "r_llc_rem_con_upd_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000e328",
+      "in": "r_llc_aes_res_cb",
+      "op": "jal"
+     },
+     {
+      "at": "4000e3e8",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e3f4",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e400",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e438",
+      "in": "llc_ll_enc_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e444",
+      "in": "llc_ll_enc_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000ed76",
+      "in": "r_llc_hci_ltk_request_evt_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000f13e",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f14c",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f15a",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f1f6",
+      "in": "ll_enc_rsp_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f204",
+      "in": "ll_enc_rsp_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f3ce",
+      "in": "hci_le_start_enc_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f3e4",
+      "in": "hci_le_start_enc_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f4dc",
+      "in": "hci_le_ltk_req_reply_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f700",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f70e",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f764",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f772",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f876",
+      "in": "llc_ll_feature_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000f8c8",
+      "in": "llc_ll_feature_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000f950",
+      "in": "r_llc_hci_feats_info_send",
+      "op": "jal"
+     },
+     {
+      "at": "40010d60",
+      "in": "r_llc_llcp_tx_check",
+      "op": "jal"
+     },
+     {
+      "at": "40010f92",
+      "in": "r_lld_llcp_rx_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40011302",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "40011318",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "40011374",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001436a",
+      "in": "r_lld_adv_sync_info_set",
+      "op": "jal"
+     },
+     {
+      "at": "40014714",
+      "in": "r_lld_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400147b4",
+      "in": "r_lld_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40015b56",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40015c26",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40015db6",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40016044",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40016050",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001605c",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001613e",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "40016174",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "400161f2",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "400173fc",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "40017a26",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "400180c6",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "40018bd2",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001c8ae",
+      "in": "r_lld_con_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "4001dc1c",
+      "in": "r_lld_init_process_pkt_rx_adv_ind_or_direct_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001dd22",
+      "in": "r_lld_init_process_pkt_rx_adv_ext_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001dd82",
+      "in": "r_lld_init_process_pkt_rx_adv_ext_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001e042",
+      "in": "r_lld_init_process_pkt_rx_aux_connect_rsp",
+      "op": "jal"
+     },
+     {
+      "at": "4001e430",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e48c",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e4c8",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e4fa",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e51a",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e548",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e5f4",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001ef30",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ef3c",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ef48",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ef90",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ef9c",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001efae",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001f116",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001f18e",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001f2bc",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ff2a",
+      "in": "r_lld_ral_search",
+      "op": "jal"
+     },
+     {
+      "at": "40020882",
+      "in": "r_lld_white_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020b46",
+      "in": "r_lld_per_adv_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020e6a",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020e8a",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020eac",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40021136",
+      "in": "r_lld_res_list_peer_rpa_get",
+      "op": "jal"
+     },
+     {
+      "at": "400211bc",
+      "in": "r_lld_res_list_local_rpa_get",
+      "op": "jal"
+     },
+     {
+      "at": "4002249c",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400224c4",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40022c92",
+      "in": "r_lld_per_adv_evt_start_cbk",
+      "op": "jal"
+     },
+     {
+      "at": "40022f6c",
+      "in": "r_lld_per_adv_evt_start_cbk",
+      "op": "jal"
+     },
+     {
+      "at": "40024076",
+      "in": "r_lld_per_adv_sync_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "400240cc",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "400240d8",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "400240e4",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "40024142",
+      "in": "r_lld_per_adv_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "4002481e",
+      "in": "r_lld_scan_process_pkt_rx_legacy_adv",
+      "op": "jal"
+     },
+     {
+      "at": "40024914",
+      "in": "r_lld_scan_process_pkt_rx_legacy_adv",
+      "op": "j"
+     },
+     {
+      "at": "40024a18",
+      "in": "r_lld_scan_process_pkt_rx_adv_rep",
+      "op": "jal"
+     },
+     {
+      "at": "40024af6",
+      "in": "r_lld_scan_process_pkt_rx_adv_rep",
+      "op": "jal"
+     },
+     {
+      "at": "40024cc8",
+      "in": "r_lld_scan_process_pkt_rx_ext_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40024d86",
+      "in": "r_lld_scan_process_pkt_rx_ext_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40024f82",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "400250f8",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40025344",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40025500",
+      "in": "r_lld_scan_process_pkt_rx_aux_scan_rsp",
+      "op": "jal"
+     },
+     {
+      "at": "400256ea",
+      "in": "r_lld_scan_process_pkt_rx_aux_chain_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40025b3e",
+      "in": "r_lld_scan_trunc_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40025be0",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40025c10",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40025c2e",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40025d8a",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "40025e36",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "40025e7c",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "40027066",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "40027ca6",
+      "in": "r_lld_scan_params_update",
+      "op": "jal"
+     },
+     {
+      "at": "40027d48",
+      "in": "r_lld_scan_create_sync",
+      "op": "jal"
+     },
+     {
+      "at": "40028518",
+      "in": "r_lld_sync_process_pkt_rx_pkt_check",
+      "op": "jal"
+     },
+     {
+      "at": "400294a2",
+      "in": "r_lld_sync_start",
+      "op": "jal"
+     },
+     {
+      "at": "40029b78",
+      "in": "r_lld_sync_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "4002a73c",
+      "in": "r_lld_test_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002af60",
+      "in": "lld_scan_req_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b108",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b322",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b510",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b530",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b548",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b70a",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b762",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002ba26",
+      "in": "r_llm_aes_res_cb",
+      "op": "jal"
+     },
+     {
+      "at": "4002baea",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002baf6",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bb30",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bc7a",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bd9a",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bdb2",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bdca",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bf4a",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002c84c",
+      "in": "r_llm_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002c9e6",
+      "in": "r_llm_adv_reports_list_check",
+      "op": "jal"
+     },
+     {
+      "at": "4002cc4e",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cc9c",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cce6",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cd84",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cde0",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cf68",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cf78",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cfca",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cfe4",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d0a6",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d10e",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d122",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d15c",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d1b6",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d210",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d280",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d452",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d578",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d676",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d70e",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d8ec",
+      "in": "lld_per_adv_rx_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dcec",
+      "in": "llm_dh_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dd48",
+      "in": "llm_pub_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dd58",
+      "in": "llm_pub_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002ddc6",
+      "in": "llm_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002def4",
+      "in": "r_bt_rf_coex_cfg_set",
+      "op": "jal"
+     },
+     {
+      "at": "4002e05e",
+      "in": "r_rf_em_init",
+      "op": "jal"
+     },
+     {
+      "at": "4002ebbc",
+      "in": "r_rwip_crypt_evt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002f41c",
+      "in": "r_rwip_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "4003148e",
+      "in": "r_sdk_config_set_opts",
+      "op": "j"
+     },
+     {
+      "at": "4003153c",
+      "in": "r_btdm_task_post",
+      "op": "jal"
+     },
+     {
+      "at": "400318e2",
+      "in": "__utoa",
+      "op": "jal"
+     },
+     {
+      "at": "40032a92",
+      "in": "__sfvwrite_r",
+      "op": "jal"
+     },
+     {
+      "at": "400333e4",
+      "in": "tdefl_flush_output_buffer",
+      "op": "jal"
+     },
+     {
+      "at": "40033b04",
+      "in": "tdefl_start_dynamic_block",
+      "op": "jal"
+     },
+     {
+      "at": "40033b14",
+      "in": "tdefl_start_dynamic_block",
+      "op": "jal"
+     },
+     {
+      "at": "400344dc",
+      "in": "tdefl_flush_block",
+      "op": "jal"
+     },
+     {
+      "at": "40034a90",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40034f1e",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40034f36",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40036a88",
+      "in": "MD5Update",
+      "op": "j"
+     },
+     {
+      "at": "40036a90",
+      "in": "MD5Update",
+      "op": "jal"
+     },
+     {
+      "at": "40036ad2",
+      "in": "MD5Update",
+      "op": "jal"
+     },
+     {
+      "at": "40036b4a",
+      "in": "MD5Final",
+      "op": "jal"
+     },
+     {
+      "at": "40036c4e",
+      "in": "hmac_md5_vector",
+      "op": "jal"
+     },
+     {
+      "at": "40036caa",
+      "in": "hmac_md5_vector",
+      "op": "jal"
+     },
+     {
+      "at": "4003a0fa",
+      "in": "rom_linear_to_db",
+      "op": "jal"
+     },
+     {
+      "at": "4003f846",
+      "in": "ppResortTxAMPDU",
+      "op": "jal"
+     },
+     {
+      "at": "40040154",
+      "in": "esf_buf_alloc_dynamic",
+      "op": "jal"
+     },
+     {
+      "at": "40040344",
+      "in": "esf_buf_alloc",
+      "op": "jal"
+     },
+     {
+      "at": "400408ee",
+      "in": "ppRxFragmentProc",
+      "op": "jal"
+     },
+     {
+      "at": "400429a2",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "400429bc",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "400429d8",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "40042a08",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "40042b58",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "40042b76",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "40042d06",
+      "in": "wDev_IndicateAmpdu",
+      "op": "jal"
+     },
+     {
+      "at": "40042d64",
+      "in": "wDev_IndicateAmpdu",
+      "op": "jal"
+     },
+     {
+      "at": "40042e82",
+      "in": "wDev_IndicateAmpdu",
+      "op": "jal"
+     },
+     {
+      "at": "40042ed8",
+      "in": "wDev_IndicateAmpdu",
+      "op": "jal"
+     },
+     {
+      "at": "40043838",
+      "in": "ieee80211_copy_eb_header",
+      "op": "jal"
+     },
+     {
+      "at": "40043bcc",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "4004518c",
+      "in": "ieee80211_decap",
+      "op": "jal"
+     },
+     {
+      "at": "4004575e",
+      "in": "ets_aes_setkey",
+      "op": "jal"
+     },
+     {
+      "at": "40045798",
+      "in": "ets_aes_block",
+      "op": "jal"
+     },
+     {
+      "at": "400457b8",
+      "in": "ets_aes_block",
+      "op": "j"
+     },
+     {
+      "at": "40045918",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40045924",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40045930",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "4004593c",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "400459ec",
+      "in": "ets_bigint_multiply",
+      "op": "jal"
+     },
+     {
+      "at": "400459fa",
+      "in": "ets_bigint_multiply",
+      "op": "jal"
+     },
+     {
+      "at": "40045a8c",
+      "in": "ets_bigint_getz",
+      "op": "jal"
+     },
+     {
+      "at": "40045b68",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40045b82",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40045b9a",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40045bae",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40045c24",
+      "in": "ets_ds_finish_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40045d16",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d22",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d30",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d3e",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d4a",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d56",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d76",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d88",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045d92",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045dda",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40045e2c",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "4004620a",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "40046222",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "4004622e",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "4004638e",
+      "in": "ets_jtag_enable_temporarily",
+      "op": "jal"
+     },
+     {
+      "at": "40047056",
+      "in": "hmac_write_block",
+      "op": "jal"
+     },
+     {
+      "at": "400470f8",
+      "in": "ets_hmac_calculate_message",
+      "op": "jal"
+     },
+     {
+      "at": "40047140",
+      "in": "ets_hmac_calculate_message",
+      "op": "jal"
+     },
+     {
+      "at": "40047474",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40047ffe",
+      "in": "ets_mgf1_sha256",
+      "op": "jal"
+     },
+     {
+      "at": "400480d8",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "400480f0",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "40048196",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "400483ee",
+      "in": "digest_matches",
+      "op": "jal"
+     },
+     {
+      "at": "400483fa",
+      "in": "digest_matches",
+      "op": "jal"
+     },
+     {
+      "at": "400489d2",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "400489f8",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40048a36",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40048a8c",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40048b20",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40048b62",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40048df6",
+      "in": "ets_sha_get_state",
+      "op": "jal"
+     },
+     {
+      "at": "40048e18",
+      "in": "ets_sha_clone",
+      "op": "jal"
+     },
+     {
+      "at": "40048e58",
+      "in": "ets_sha_process",
+      "op": "jal"
+     },
+     {
+      "at": "40048e8c",
+      "in": "ets_sha_process",
+      "op": "jal"
+     },
+     {
+      "at": "40048f4a",
+      "in": "ets_sha_update",
+      "op": "jal"
+     },
+     {
+      "at": "40048f78",
+      "in": "ets_sha_update",
+      "op": "jal"
+     },
+     {
+      "at": "40049084",
+      "in": "ets_sha_finish",
+      "op": "jal"
+     },
+     {
+      "at": "4004923c",
+      "in": "ets_common_command",
+      "op": "jal"
+     },
+     {
+      "at": "4004953a",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049594",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "400496fe",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004ad14",
+      "in": "MemPacketSendReqMsgProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004b268",
+      "in": "GetSecurityInfoProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004e1fe",
+      "in": "esp_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "4004e318",
+      "in": "esp_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "4004e86a",
+      "in": "spi_flash_chip_generic_write",
+      "op": "jal"
+     },
+     {
+      "at": "4004ebc2",
+      "in": "spi_flash_chip_generic_read",
+      "op": "jal"
+     },
+     {
+      "at": "4004eda6",
+      "in": "esp_rom_spiflash_write_encrypted_dest",
+      "op": "jal"
+     },
+     {
+      "at": "4004ee92",
+      "in": "spimem_flash_ll_set_buffer_data",
+      "op": "jal"
+     },
+     {
+      "at": "4004eede",
+      "in": "spimem_flash_ll_get_buffer_data",
+      "op": "j"
+     },
+     {
+      "at": "4004ef20",
+      "in": "spimem_flash_ll_get_buffer_data",
+      "op": "jal"
+     },
+     {
+      "at": "4004fc82",
+      "in": "spi_flash_write_config_set",
+      "op": "jal"
+     },
+     {
+      "at": "4004fd4a",
+      "in": "spi_flash_write_encrypted_chip",
+      "op": "jal"
+     },
+     {
+      "at": "4004ff76",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "4004ffca",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "40050040",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "400501b4",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40050298",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40050320",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40050378",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "400504c0",
+      "in": "spi_flash_read_encrypted",
+      "op": "jal"
+     },
+     {
+      "at": "40050f4e",
+      "in": "Cache_Travel_Tag_Memory",
+      "op": "jal"
+     },
+     {
+      "at": "40051528",
+      "in": "spi_slave_rom_init",
+      "op": "jal"
+     },
+     {
+      "at": "40058482",
+      "in": "_strdup_r",
+      "op": "jal"
+     },
+     {
+      "at": "400586e8",
+      "in": "_strndup_r",
+      "op": "jal"
+     }
+    ],
+    "stub_jump": [
+     {
+      "at": "40000358",
+      "in": "__call_memcpy",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev3": {
+    "body": "0x400587ba",
+    "stub": "0x40000358",
+    "direct": [
+     {
+      "at": "40002122",
+      "in": "r_aes_ccm_process_e",
+      "op": "jal"
+     },
+     {
+      "at": "40002402",
+      "in": "r_aes_cmac_start",
+      "op": "jal"
+     },
+     {
+      "at": "4000249c",
+      "in": "r_aes_cmac_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400025b2",
+      "in": "r_aes_cmac_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400025e6",
+      "in": "r_aes_k1_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400026d2",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "40002728",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000273a",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000276a",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000277c",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000278e",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400027fe",
+      "in": "r_rw_crypto_aes_k2",
+      "op": "jal"
+     },
+     {
+      "at": "4000285a",
+      "in": "r_aes_k3_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400028fe",
+      "in": "r_aes_k4_continue",
+      "op": "jal"
+     },
+     {
+      "at": "40002ad4",
+      "in": "r_rw_crypto_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "40002ae2",
+      "in": "r_rw_crypto_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "40002d32",
+      "in": "btdm_controller_rom_data_init",
+      "op": "j"
+     },
+     {
+      "at": "400047f2",
+      "in": "r_AddP256",
+      "op": "jal"
+     },
+     {
+      "at": "400048de",
+      "in": "r_AddPdiv2_256",
+      "op": "jal"
+     },
+     {
+      "at": "40004994",
+      "in": "r_SubtractFromSelfBigHexSign256",
+      "op": "jal"
+     },
+     {
+      "at": "400049dc",
+      "in": "r_SubtractFromSelfBigHexSign256",
+      "op": "jal"
+     },
+     {
+      "at": "40004b94",
+      "in": "r_SubtractBigHexUint32_256",
+      "op": "jal"
+     },
+     {
+      "at": "40004cde",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40004d22",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40004d5a",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "4000518c",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400051a2",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400051b6",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400051cc",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400051e6",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400051fe",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005290",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400052aa",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400052c2",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005308",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "4000531e",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005346",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "4000535c",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400055ce",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "400055e4",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "400055fa",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "40005868",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005880",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005a84",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005a9a",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005b98",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005bb2",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005bcc",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005bf8",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c0e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c24",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c58",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c6e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c84",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005cfa",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d16",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d2e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d62",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d80",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d9e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005dca",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005de8",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e06",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e32",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e50",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e6e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "400063e4",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400063f8",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006414",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "4000642a",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006442",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "4000645a",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006470",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006494",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400064ac",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400064c4",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400064fe",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006518",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006532",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "4000712a",
+      "in": "r_h4tl_out_of_sync_check",
+      "op": "jal"
+     },
+     {
+      "at": "40008410",
+      "in": "r_hci_pack_bytes",
+      "op": "jal"
+     },
+     {
+      "at": "40008a46",
+      "in": "r_hci_evt_mask_set",
+      "op": "jal"
+     },
+     {
+      "at": "40008a58",
+      "in": "r_hci_evt_mask_set",
+      "op": "jal"
+     },
+     {
+      "at": "40008cf6",
+      "in": "r_hci_cmd_reject",
+      "op": "jal"
+     },
+     {
+      "at": "400094d8",
+      "in": "r_hci_tl_save_pkt",
+      "op": "j"
+     },
+     {
+      "at": "40009646",
+      "in": "r_hci_tl_hci_pkt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40009ba4",
+      "in": "ip_funcs_eco_init",
+      "op": "j"
+     },
+     {
+      "at": "4000b032",
+      "in": "r_llc_rem_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b07a",
+      "in": "llc_llcp_ch_map_update_ind_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000b12e",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b1f2",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b23e",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b3aa",
+      "in": "ll_channel_map_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000b51c",
+      "in": "hci_le_rd_chnl_map_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000bfbe",
+      "in": "r_llc_rem_con_upd_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000e45a",
+      "in": "r_llc_aes_res_cb",
+      "op": "jal"
+     },
+     {
+      "at": "4000e51a",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e526",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e532",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e56a",
+      "in": "llc_ll_enc_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000e576",
+      "in": "llc_ll_enc_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000eea8",
+      "in": "r_llc_hci_ltk_request_evt_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000f270",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f27e",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f28c",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f328",
+      "in": "ll_enc_rsp_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f336",
+      "in": "ll_enc_rsp_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f500",
+      "in": "hci_le_start_enc_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f516",
+      "in": "hci_le_start_enc_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f60e",
+      "in": "hci_le_ltk_req_reply_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f832",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f840",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f896",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f8a4",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f9a8",
+      "in": "llc_ll_feature_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000f9fa",
+      "in": "llc_ll_feature_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000fa82",
+      "in": "r_llc_hci_feats_info_send",
+      "op": "jal"
+     },
+     {
+      "at": "40010e92",
+      "in": "r_llc_llcp_tx_check",
+      "op": "jal"
+     },
+     {
+      "at": "400110c4",
+      "in": "r_lld_llcp_rx_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40011434",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001144a",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "400114a6",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001447e",
+      "in": "r_lld_adv_sync_info_set",
+      "op": "jal"
+     },
+     {
+      "at": "40014bfa",
+      "in": "r_lld_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40014c9e",
+      "in": "r_lld_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40015f8c",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "40015faa",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "40015fb6",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "40015fc2",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "400160ac",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001617c",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001630c",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001645e",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "40016494",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "40016512",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "400176d6",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "40017ab8",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "400182ca",
+      "in": "r_lld_adv_start_update_filter_policy",
+      "op": "jal"
+     },
+     {
+      "at": "40018316",
+      "in": "r_lld_adv_start_update_filter_policy",
+      "op": "jal"
+     },
+     {
+      "at": "40018448",
+      "in": "r_lld_adv_start_update_filter_policy",
+      "op": "jal"
+     },
+     {
+      "at": "4001c682",
+      "in": "r_lld_con_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "4001da04",
+      "in": "r_lld_init_process_pkt_rx_adv_ind_or_direct_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001db0a",
+      "in": "r_lld_init_process_pkt_rx_adv_ext_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001db6a",
+      "in": "r_lld_init_process_pkt_rx_adv_ext_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001de2a",
+      "in": "r_lld_init_process_pkt_rx_aux_connect_rsp",
+      "op": "jal"
+     },
+     {
+      "at": "4001e226",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e282",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e2be",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e2f0",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e310",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e33e",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001e3ea",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4001ed5e",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ed6a",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ed76",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001edbe",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001edca",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001eddc",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001ef44",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001efbc",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001f0ea",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001fd58",
+      "in": "r_lld_ral_search",
+      "op": "jal"
+     },
+     {
+      "at": "400206b0",
+      "in": "r_lld_white_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020974",
+      "in": "r_lld_per_adv_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020c98",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020cb8",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020cda",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40020f64",
+      "in": "r_lld_res_list_peer_rpa_get",
+      "op": "jal"
+     },
+     {
+      "at": "40020fea",
+      "in": "r_lld_res_list_local_rpa_get",
+      "op": "jal"
+     },
+     {
+      "at": "4002232c",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40022354",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40022af8",
+      "in": "r_lld_per_adv_evt_start_chm_upd",
+      "op": "jal"
+     },
+     {
+      "at": "40022c74",
+      "in": "r_lld_per_adv_evt_start_chm_upd",
+      "op": "jal"
+     },
+     {
+      "at": "40023f34",
+      "in": "r_lld_per_adv_sync_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "40023f8a",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "40023f96",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "40023fa2",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "40024000",
+      "in": "r_lld_per_adv_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "40024712",
+      "in": "r_lld_scan_process_pkt_rx_legacy_adv",
+      "op": "jal"
+     },
+     {
+      "at": "40024808",
+      "in": "r_lld_scan_process_pkt_rx_legacy_adv",
+      "op": "j"
+     },
+     {
+      "at": "4002490c",
+      "in": "r_lld_scan_process_pkt_rx_adv_rep",
+      "op": "jal"
+     },
+     {
+      "at": "400249ea",
+      "in": "r_lld_scan_process_pkt_rx_adv_rep",
+      "op": "jal"
+     },
+     {
+      "at": "40024bbc",
+      "in": "r_lld_scan_process_pkt_rx_ext_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40024c7a",
+      "in": "r_lld_scan_process_pkt_rx_ext_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40024e76",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40024fec",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40025238",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "400253f4",
+      "in": "r_lld_scan_process_pkt_rx_aux_scan_rsp",
+      "op": "jal"
+     },
+     {
+      "at": "400255de",
+      "in": "r_lld_scan_process_pkt_rx_aux_chain_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40025a32",
+      "in": "r_lld_scan_trunc_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40025ad4",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40025b04",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40025b22",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40025c7e",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "40025d2a",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "40025d70",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "40026fa6",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "40027be6",
+      "in": "r_lld_scan_params_update",
+      "op": "jal"
+     },
+     {
+      "at": "40027c88",
+      "in": "r_lld_scan_create_sync",
+      "op": "jal"
+     },
+     {
+      "at": "40028458",
+      "in": "r_lld_sync_process_pkt_rx_pkt_check",
+      "op": "jal"
+     },
+     {
+      "at": "4002945e",
+      "in": "r_lld_sync_start",
+      "op": "jal"
+     },
+     {
+      "at": "40029b34",
+      "in": "r_lld_sync_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "4002a6f8",
+      "in": "r_lld_test_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002af1c",
+      "in": "lld_scan_req_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b0c4",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b2de",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b4cc",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b4ec",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b504",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b6c6",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b71e",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002b9e2",
+      "in": "r_llm_aes_res_cb",
+      "op": "jal"
+     },
+     {
+      "at": "4002baa6",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bab2",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002baec",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bc36",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bd56",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bd6e",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bd86",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002bf06",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002c808",
+      "in": "r_llm_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002c9a2",
+      "in": "r_llm_adv_reports_list_check",
+      "op": "jal"
+     },
+     {
+      "at": "4002cc0a",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cc58",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cca2",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cd40",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cd9c",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cf24",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cf34",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cf86",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002cfa0",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d062",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d0ca",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d0de",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d118",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d172",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d1cc",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d23c",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d40e",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d534",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d632",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d6ca",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002d8a8",
+      "in": "lld_per_adv_rx_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dca8",
+      "in": "llm_dh_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dd04",
+      "in": "llm_pub_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dd14",
+      "in": "llm_pub_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dd82",
+      "in": "llm_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002deb0",
+      "in": "r_bt_rf_coex_cfg_set",
+      "op": "jal"
+     },
+     {
+      "at": "4002e01a",
+      "in": "r_rf_em_init",
+      "op": "jal"
+     },
+     {
+      "at": "4002eb7a",
+      "in": "r_rwip_crypt_evt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002f3da",
+      "in": "r_rwip_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "4003147c",
+      "in": "r_sdk_config_set_opts",
+      "op": "j"
+     },
+     {
+      "at": "4003152a",
+      "in": "r_btdm_task_post",
+      "op": "jal"
+     },
+     {
+      "at": "400318d0",
+      "in": "__utoa",
+      "op": "jal"
+     },
+     {
+      "at": "40032a80",
+      "in": "__sfvwrite_r",
+      "op": "jal"
+     },
+     {
+      "at": "400333d2",
+      "in": "tdefl_flush_output_buffer",
+      "op": "jal"
+     },
+     {
+      "at": "40033af2",
+      "in": "tdefl_start_dynamic_block",
+      "op": "jal"
+     },
+     {
+      "at": "40033b02",
+      "in": "tdefl_start_dynamic_block",
+      "op": "jal"
+     },
+     {
+      "at": "400344ca",
+      "in": "tdefl_flush_block",
+      "op": "jal"
+     },
+     {
+      "at": "40034a7e",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40034f0c",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40034f24",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40036a76",
+      "in": "MD5Update",
+      "op": "j"
+     },
+     {
+      "at": "40036a7e",
+      "in": "MD5Update",
+      "op": "jal"
+     },
+     {
+      "at": "40036ac0",
+      "in": "MD5Update",
+      "op": "jal"
+     },
+     {
+      "at": "40036b38",
+      "in": "MD5Final",
+      "op": "jal"
+     },
+     {
+      "at": "40036c3c",
+      "in": "hmac_md5_vector",
+      "op": "jal"
+     },
+     {
+      "at": "40036c98",
+      "in": "hmac_md5_vector",
+      "op": "jal"
+     },
+     {
+      "at": "4003a00a",
+      "in": "rom_linear_to_db",
+      "op": "jal"
+     },
+     {
+      "at": "40040308",
+      "in": "ppResortTxAMPDU",
+      "op": "jal"
+     },
+     {
+      "at": "40040c14",
+      "in": "esf_buf_alloc_dynamic",
+      "op": "jal"
+     },
+     {
+      "at": "40040e14",
+      "in": "esf_buf_alloc",
+      "op": "jal"
+     },
+     {
+      "at": "400413c6",
+      "in": "ppRxFragmentProc",
+      "op": "jal"
+     },
+     {
+      "at": "400434f6",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "40043512",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "4004352e",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "4004355c",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "4004367c",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "400436a4",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "40043fd0",
+      "in": "ieee80211_copy_eb_header",
+      "op": "jal"
+     },
+     {
+      "at": "40044396",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "400459b8",
+      "in": "ieee80211_decap",
+      "op": "jal"
+     },
+     {
+      "at": "40045f8a",
+      "in": "ets_aes_setkey",
+      "op": "jal"
+     },
+     {
+      "at": "40045fc4",
+      "in": "ets_aes_block",
+      "op": "jal"
+     },
+     {
+      "at": "40045fe4",
+      "in": "ets_aes_block",
+      "op": "j"
+     },
+     {
+      "at": "40046144",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40046150",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "4004615c",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40046168",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40046218",
+      "in": "ets_bigint_multiply",
+      "op": "jal"
+     },
+     {
+      "at": "40046226",
+      "in": "ets_bigint_multiply",
+      "op": "jal"
+     },
+     {
+      "at": "400462b8",
+      "in": "ets_bigint_getz",
+      "op": "jal"
+     },
+     {
+      "at": "40046394",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "400463ae",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "400463c6",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "400463da",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40046450",
+      "in": "ets_ds_finish_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40046542",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "4004654e",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "4004655c",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "4004656a",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40046576",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40046582",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "400465a2",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "400465b4",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "400465be",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40046606",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40046658",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40046a36",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "40046a4e",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "40046a5a",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "40046bba",
+      "in": "ets_jtag_enable_temporarily",
+      "op": "jal"
+     },
+     {
+      "at": "4004787e",
+      "in": "hmac_write_block",
+      "op": "jal"
+     },
+     {
+      "at": "40047920",
+      "in": "ets_hmac_calculate_message",
+      "op": "jal"
+     },
+     {
+      "at": "40047968",
+      "in": "ets_hmac_calculate_message",
+      "op": "jal"
+     },
+     {
+      "at": "40047c74",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400487e0",
+      "in": "ets_mgf1_sha256",
+      "op": "jal"
+     },
+     {
+      "at": "400488ba",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "400488d2",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "40048978",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "40048bd0",
+      "in": "digest_matches",
+      "op": "jal"
+     },
+     {
+      "at": "40048bdc",
+      "in": "digest_matches",
+      "op": "jal"
+     },
+     {
+      "at": "4004915a",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40049180",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "400491be",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40049214",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "400492a8",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "400492ea",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004957e",
+      "in": "ets_sha_get_state",
+      "op": "jal"
+     },
+     {
+      "at": "400495a0",
+      "in": "ets_sha_clone",
+      "op": "jal"
+     },
+     {
+      "at": "400495e0",
+      "in": "ets_sha_process",
+      "op": "jal"
+     },
+     {
+      "at": "40049614",
+      "in": "ets_sha_process",
+      "op": "jal"
+     },
+     {
+      "at": "400496d2",
+      "in": "ets_sha_update",
+      "op": "jal"
+     },
+     {
+      "at": "40049700",
+      "in": "ets_sha_update",
+      "op": "jal"
+     },
+     {
+      "at": "4004980c",
+      "in": "ets_sha_finish",
+      "op": "jal"
+     },
+     {
+      "at": "400499d2",
+      "in": "ets_common_command",
+      "op": "jal"
+     },
+     {
+      "at": "40049dc0",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049e44",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049fae",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004b5b0",
+      "in": "MemPacketSendReqMsgProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004bb04",
+      "in": "GetSecurityInfoProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004eb70",
+      "in": "esp_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "4004ec8a",
+      "in": "esp_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "4004f1dc",
+      "in": "spi_flash_chip_generic_write",
+      "op": "jal"
+     },
+     {
+      "at": "4004f534",
+      "in": "spi_flash_chip_generic_read",
+      "op": "jal"
+     },
+     {
+      "at": "4004f718",
+      "in": "esp_rom_spiflash_write_encrypted_dest",
+      "op": "jal"
+     },
+     {
+      "at": "4004f804",
+      "in": "spimem_flash_ll_set_buffer_data",
+      "op": "jal"
+     },
+     {
+      "at": "4004f850",
+      "in": "spimem_flash_ll_get_buffer_data",
+      "op": "j"
+     },
+     {
+      "at": "4004f892",
+      "in": "spimem_flash_ll_get_buffer_data",
+      "op": "jal"
+     },
+     {
+      "at": "400505f4",
+      "in": "spi_flash_write_config_set",
+      "op": "jal"
+     },
+     {
+      "at": "400506bc",
+      "in": "spi_flash_write_encrypted_chip",
+      "op": "jal"
+     },
+     {
+      "at": "400508e8",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "4005093c",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "400509b2",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "40050b26",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40050c0a",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40050c92",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40050cea",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40050e32",
+      "in": "spi_flash_read_encrypted",
+      "op": "jal"
+     },
+     {
+      "at": "400518c0",
+      "in": "Cache_Travel_Tag_Memory",
+      "op": "jal"
+     },
+     {
+      "at": "40051e9a",
+      "in": "spi_slave_rom_init",
+      "op": "jal"
+     },
+     {
+      "at": "40058dea",
+      "in": "_strdup_r",
+      "op": "jal"
+     },
+     {
+      "at": "40059050",
+      "in": "_strndup_r",
+      "op": "jal"
+     }
+    ],
+    "stub_jump": [
+     {
+      "at": "40000358",
+      "in": "__call_memcpy",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   },
+   "rev101": {
+    "body": "0x40058bdc",
+    "stub": "0x40000358",
+    "direct": [
+     {
+      "at": "40002322",
+      "in": "r_aes_ccm_process_e",
+      "op": "jal"
+     },
+     {
+      "at": "40002602",
+      "in": "r_aes_cmac_start",
+      "op": "jal"
+     },
+     {
+      "at": "4000269c",
+      "in": "r_aes_cmac_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400027b2",
+      "in": "r_aes_cmac_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400027e6",
+      "in": "r_aes_k1_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400028d2",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "40002928",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000293a",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000296a",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000297c",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000298e",
+      "in": "r_aes_k2_continue",
+      "op": "jal"
+     },
+     {
+      "at": "400029fe",
+      "in": "r_rw_crypto_aes_k2",
+      "op": "jal"
+     },
+     {
+      "at": "40002a5a",
+      "in": "r_aes_k3_continue",
+      "op": "jal"
+     },
+     {
+      "at": "40002afe",
+      "in": "r_aes_k4_continue",
+      "op": "jal"
+     },
+     {
+      "at": "40002cd4",
+      "in": "r_rw_crypto_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "40002ce2",
+      "in": "r_rw_crypto_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "40002f28",
+      "in": "btdm_controller_rom_data_init",
+      "op": "j"
+     },
+     {
+      "at": "400049e8",
+      "in": "r_AddP256",
+      "op": "jal"
+     },
+     {
+      "at": "40004ad4",
+      "in": "r_AddPdiv2_256",
+      "op": "jal"
+     },
+     {
+      "at": "40004b8a",
+      "in": "r_SubtractFromSelfBigHexSign256",
+      "op": "jal"
+     },
+     {
+      "at": "40004bd2",
+      "in": "r_SubtractFromSelfBigHexSign256",
+      "op": "jal"
+     },
+     {
+      "at": "40004d8a",
+      "in": "r_SubtractBigHexUint32_256",
+      "op": "jal"
+     },
+     {
+      "at": "40004ed4",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40004f18",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40004f50",
+      "in": "r_MultiplyBigHexModP256",
+      "op": "jal"
+     },
+     {
+      "at": "40005382",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005398",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400053ac",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400053c2",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400053dc",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400053f4",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005486",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400054a0",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400054b8",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400054fe",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005514",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "4000553c",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "40005552",
+      "in": "r_GF_Jacobian_Point_Addition256",
+      "op": "jal"
+     },
+     {
+      "at": "400057c4",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "400057da",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "400057f0",
+      "in": "r_GF_Jacobian_Point_Double256",
+      "op": "jal"
+     },
+     {
+      "at": "40005a5e",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005a76",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c7a",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005c90",
+      "in": "r_bigHexInversion256",
+      "op": "jal"
+     },
+     {
+      "at": "40005d8e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005da8",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005dc2",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005dee",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e04",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e1a",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e4e",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e64",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005e7a",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005ef0",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005f0c",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005f24",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005f58",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005f76",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005f94",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005fc0",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005fde",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40005ffc",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40006028",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40006046",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "40006064",
+      "in": "r_ecc_point_multiplication_win_256",
+      "op": "jal"
+     },
+     {
+      "at": "400065da",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400065ee",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "4000660a",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006620",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006638",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006650",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006666",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "4000668a",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400066a2",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400066ba",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "400066f4",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "4000670e",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40006728",
+      "in": "r_ecc_generate_key256",
+      "op": "jal"
+     },
+     {
+      "at": "40007320",
+      "in": "r_h4tl_out_of_sync_check",
+      "op": "jal"
+     },
+     {
+      "at": "40008606",
+      "in": "r_hci_pack_bytes",
+      "op": "jal"
+     },
+     {
+      "at": "40008c3c",
+      "in": "r_hci_evt_mask_set",
+      "op": "jal"
+     },
+     {
+      "at": "40008c4e",
+      "in": "r_hci_evt_mask_set",
+      "op": "jal"
+     },
+     {
+      "at": "40008eec",
+      "in": "r_hci_cmd_reject",
+      "op": "jal"
+     },
+     {
+      "at": "400096ce",
+      "in": "r_hci_tl_save_pkt",
+      "op": "j"
+     },
+     {
+      "at": "4000983c",
+      "in": "r_hci_tl_hci_pkt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000b3d4",
+      "in": "r_llc_rem_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b41c",
+      "in": "llc_llcp_ch_map_update_ind_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000b4d0",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b58e",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b5da",
+      "in": "r_llc_loc_ch_map_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000b746",
+      "in": "ll_channel_map_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000b8b8",
+      "in": "hci_le_rd_chnl_map_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000c3f4",
+      "in": "r_llc_rem_con_upd_proc_continue",
+      "op": "jal"
+     },
+     {
+      "at": "4000ea2e",
+      "in": "r_llc_aes_res_cb",
+      "op": "jal"
+     },
+     {
+      "at": "4000eaee",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000eafa",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000eb06",
+      "in": "llc_ll_enc_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000eb3e",
+      "in": "llc_ll_enc_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000eb4a",
+      "in": "llc_ll_enc_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000f520",
+      "in": "r_llc_hci_ltk_request_evt_send",
+      "op": "jal"
+     },
+     {
+      "at": "4000f8e8",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f8f6",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f904",
+      "in": "ll_enc_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f9a0",
+      "in": "ll_enc_rsp_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000f9ae",
+      "in": "ll_enc_rsp_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000fb78",
+      "in": "hci_le_start_enc_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000fb8e",
+      "in": "hci_le_start_enc_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000fc86",
+      "in": "hci_le_ltk_req_reply_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000feae",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000febc",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000ff12",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4000ff20",
+      "in": "llc_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40010024",
+      "in": "llc_ll_feature_req_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "40010076",
+      "in": "llc_ll_feature_rsp_pdu_send",
+      "op": "jal"
+     },
+     {
+      "at": "400100fe",
+      "in": "r_llc_hci_feats_info_send",
+      "op": "jal"
+     },
+     {
+      "at": "400115fa",
+      "in": "r_llc_llcp_tx_check",
+      "op": "jal"
+     },
+     {
+      "at": "40011806",
+      "in": "r_lld_llcp_rx_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40011c56",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "40011c6c",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "40011cc8",
+      "in": "r_llc_start",
+      "op": "jal"
+     },
+     {
+      "at": "40014eb0",
+      "in": "r_lld_adv_sync_info_set",
+      "op": "jal"
+     },
+     {
+      "at": "4001562c",
+      "in": "r_lld_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400156d0",
+      "in": "r_lld_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400169e0",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "400169fe",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "40016a0a",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "40016a16",
+      "in": "r_lld_adv_pkt_rx_connect_post",
+      "op": "jal"
+     },
+     {
+      "at": "40016b00",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40016bd0",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40016d60",
+      "in": "r_lld_adv_pkt_rx_connect_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40016eb2",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "40016ee8",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "40016f66",
+      "in": "r_lld_adv_pkt_rx_send_scan_req_evt",
+      "op": "jal"
+     },
+     {
+      "at": "40018242",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "40018636",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "40018e66",
+      "in": "r_lld_adv_start_update_filter_policy",
+      "op": "jal"
+     },
+     {
+      "at": "40018eb2",
+      "in": "r_lld_adv_start_update_filter_policy",
+      "op": "jal"
+     },
+     {
+      "at": "40018fe4",
+      "in": "r_lld_adv_start_update_filter_policy",
+      "op": "jal"
+     },
+     {
+      "at": "4001e7a6",
+      "in": "r_lld_con_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "4001fb6e",
+      "in": "r_lld_init_process_pkt_rx_adv_ind_or_direct_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001fc74",
+      "in": "r_lld_init_process_pkt_rx_adv_ext_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001fcd4",
+      "in": "r_lld_init_process_pkt_rx_adv_ext_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4001ff94",
+      "in": "r_lld_init_process_pkt_rx_aux_connect_rsp",
+      "op": "jal"
+     },
+     {
+      "at": "400203ac",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "40020406",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "40020442",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "40020474",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "40020494",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "400204c2",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "4002057e",
+      "in": "r_lld_init_process_pkt_tx",
+      "op": "jal"
+     },
+     {
+      "at": "40021014",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "40021020",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002102c",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "40021076",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "40021082",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "40021096",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "400211fc",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "40021274",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "400213a2",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "40022000",
+      "in": "r_lld_ral_search",
+      "op": "jal"
+     },
+     {
+      "at": "40022958",
+      "in": "r_lld_white_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40022c1c",
+      "in": "r_lld_per_adv_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40022f40",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40022f60",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "40022f82",
+      "in": "r_lld_res_list_add",
+      "op": "jal"
+     },
+     {
+      "at": "4002320c",
+      "in": "r_lld_res_list_peer_rpa_get",
+      "op": "jal"
+     },
+     {
+      "at": "40023292",
+      "in": "r_lld_res_list_local_rpa_get",
+      "op": "jal"
+     },
+     {
+      "at": "400246ac",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400246d4",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40024e78",
+      "in": "r_lld_per_adv_evt_start_chm_upd",
+      "op": "jal"
+     },
+     {
+      "at": "40024ff4",
+      "in": "r_lld_per_adv_evt_start_chm_upd",
+      "op": "jal"
+     },
+     {
+      "at": "40026358",
+      "in": "r_lld_per_adv_sync_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "400263ae",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "400263ba",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "400263c6",
+      "in": "r_lld_per_adv_init_info_get",
+      "op": "jal"
+     },
+     {
+      "at": "40026424",
+      "in": "r_lld_per_adv_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "40026bb8",
+      "in": "r_lld_scan_process_pkt_rx_legacy_adv",
+      "op": "jal"
+     },
+     {
+      "at": "40026cae",
+      "in": "r_lld_scan_process_pkt_rx_legacy_adv",
+      "op": "j"
+     },
+     {
+      "at": "40026da6",
+      "in": "r_lld_scan_process_pkt_rx_adv_rep",
+      "op": "jal"
+     },
+     {
+      "at": "40026e84",
+      "in": "r_lld_scan_process_pkt_rx_adv_rep",
+      "op": "jal"
+     },
+     {
+      "at": "40027056",
+      "in": "r_lld_scan_process_pkt_rx_ext_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40027114",
+      "in": "r_lld_scan_process_pkt_rx_ext_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40027310",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40027486",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "400276d2",
+      "in": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+      "op": "jal"
+     },
+     {
+      "at": "4002788e",
+      "in": "r_lld_scan_process_pkt_rx_aux_scan_rsp",
+      "op": "jal"
+     },
+     {
+      "at": "40027a78",
+      "in": "r_lld_scan_process_pkt_rx_aux_chain_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40027fa2",
+      "in": "r_lld_scan_trunc_ind",
+      "op": "jal"
+     },
+     {
+      "at": "40028044",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40028074",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "40028092",
+      "in": "r_lld_scan_sync_info_unpack",
+      "op": "jal"
+     },
+     {
+      "at": "400281ee",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "4002829a",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "400282e0",
+      "in": "r_lld_scan_sync_accept",
+      "op": "jal"
+     },
+     {
+      "at": "4002976a",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002a62a",
+      "in": "r_lld_scan_params_update",
+      "op": "jal"
+     },
+     {
+      "at": "4002a6cc",
+      "in": "r_lld_scan_create_sync",
+      "op": "jal"
+     },
+     {
+      "at": "4002aec4",
+      "in": "r_lld_sync_process_pkt_rx_pkt_check",
+      "op": "jal"
+     },
+     {
+      "at": "4002bf6a",
+      "in": "r_lld_sync_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002c70c",
+      "in": "r_lld_sync_ch_map_update",
+      "op": "jal"
+     },
+     {
+      "at": "4002d2d0",
+      "in": "r_lld_test_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002daf4",
+      "in": "lld_scan_req_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002dc9c",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002deb6",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e0a4",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e0c4",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e0dc",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e29e",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e2f6",
+      "in": "lld_adv_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e5ba",
+      "in": "r_llm_aes_res_cb",
+      "op": "jal"
+     },
+     {
+      "at": "4002e6a4",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e6b0",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e6ea",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e834",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e952",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e96a",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002e982",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002eb0c",
+      "in": "lld_init_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002f452",
+      "in": "r_llm_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002f61e",
+      "in": "r_llm_adv_reports_list_check",
+      "op": "jal"
+     },
+     {
+      "at": "4002fa02",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fa46",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fa90",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fb46",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fba2",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fd2a",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fd3a",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fd8c",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fda6",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fe66",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fece",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002fee2",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002ff1c",
+      "in": "lld_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002ff76",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4002ffd0",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030040",
+      "in": "lld_sync_start_req_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030212",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030338",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030436",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400304ce",
+      "in": "lld_per_adv_rep_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400306ac",
+      "in": "lld_per_adv_rx_end_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030b50",
+      "in": "llm_dh_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030bac",
+      "in": "llm_pub_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030bbc",
+      "in": "llm_pub_key_gen_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030c2a",
+      "in": "llm_encrypt_ind_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40030d58",
+      "in": "r_bt_rf_coex_cfg_set",
+      "op": "jal"
+     },
+     {
+      "at": "40030ee2",
+      "in": "r_rf_em_init",
+      "op": "jal"
+     },
+     {
+      "at": "40031ace",
+      "in": "r_rwip_crypt_evt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4003232e",
+      "in": "r_rwip_aes_encrypt",
+      "op": "jal"
+     },
+     {
+      "at": "400345ee",
+      "in": "r_sdk_config_set_opts",
+      "op": "j"
+     },
+     {
+      "at": "4003466e",
+      "in": "r_btdm_task_post_impl",
+      "op": "jal"
+     },
+     {
+      "at": "40034b08",
+      "in": "hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40034c2e",
+      "in": "__utoa",
+      "op": "jal"
+     },
+     {
+      "at": "40035dde",
+      "in": "__sfvwrite_r",
+      "op": "jal"
+     },
+     {
+      "at": "40036730",
+      "in": "tdefl_flush_output_buffer",
+      "op": "jal"
+     },
+     {
+      "at": "40036e50",
+      "in": "tdefl_start_dynamic_block",
+      "op": "jal"
+     },
+     {
+      "at": "40036e60",
+      "in": "tdefl_start_dynamic_block",
+      "op": "jal"
+     },
+     {
+      "at": "40037828",
+      "in": "tdefl_flush_block",
+      "op": "jal"
+     },
+     {
+      "at": "40037ddc",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "4003826a",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40038282",
+      "in": "tinfl_decompress",
+      "op": "jal"
+     },
+     {
+      "at": "40039dd4",
+      "in": "MD5Update",
+      "op": "j"
+     },
+     {
+      "at": "40039ddc",
+      "in": "MD5Update",
+      "op": "jal"
+     },
+     {
+      "at": "40039e1e",
+      "in": "MD5Update",
+      "op": "jal"
+     },
+     {
+      "at": "40039e96",
+      "in": "MD5Final",
+      "op": "jal"
+     },
+     {
+      "at": "40039f9a",
+      "in": "hmac_md5_vector",
+      "op": "jal"
+     },
+     {
+      "at": "40039ff6",
+      "in": "hmac_md5_vector",
+      "op": "jal"
+     },
+     {
+      "at": "4003ccde",
+      "in": "rom_linear_to_db",
+      "op": "jal"
+     },
+     {
+      "at": "40042918",
+      "in": "ppResortTxAMPDU",
+      "op": "jal"
+     },
+     {
+      "at": "4004318e",
+      "in": "esf_buf_alloc_dynamic",
+      "op": "jal"
+     },
+     {
+      "at": "400432ee",
+      "in": "esf_buf_alloc",
+      "op": "jal"
+     },
+     {
+      "at": "40043828",
+      "in": "ppRxFragmentProc",
+      "op": "jal"
+     },
+     {
+      "at": "400438f2",
+      "in": "ppRxFragmentProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004570c",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "4004572c",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "4004575c",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "40045794",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "400457c4",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "400458b0",
+      "in": "wDev_IndicateFrame",
+      "op": "jal"
+     },
+     {
+      "at": "4004611a",
+      "in": "ieee80211_copy_eb_header",
+      "op": "jal"
+     },
+     {
+      "at": "40046126",
+      "in": "ieee80211_copy_eb_header",
+      "op": "jal"
+     },
+     {
+      "at": "400463dc",
+      "in": "wifi_get_macaddr",
+      "op": "jal"
+     },
+     {
+      "at": "400464ec",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "40046632",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "40046640",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "4004664c",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "400468d6",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "400468e2",
+      "in": "ieee80211_encap_esfbuf",
+      "op": "jal"
+     },
+     {
+      "at": "4004766a",
+      "in": "ieee80211_decap",
+      "op": "jal"
+     },
+     {
+      "at": "4004770a",
+      "in": "ieee80211_decap",
+      "op": "jal"
+     },
+     {
+      "at": "40047792",
+      "in": "ieee80211_decap",
+      "op": "jal"
+     },
+     {
+      "at": "400477a2",
+      "in": "ieee80211_decap",
+      "op": "jal"
+     },
+     {
+      "at": "40047b4c",
+      "in": "ets_aes_setkey",
+      "op": "jal"
+     },
+     {
+      "at": "40047b86",
+      "in": "ets_aes_block",
+      "op": "jal"
+     },
+     {
+      "at": "40047ba6",
+      "in": "ets_aes_block",
+      "op": "j"
+     },
+     {
+      "at": "40047d06",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40047d12",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40047d1e",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40047d2a",
+      "in": "ets_bigint_modcommon",
+      "op": "jal"
+     },
+     {
+      "at": "40047dda",
+      "in": "ets_bigint_multiply",
+      "op": "jal"
+     },
+     {
+      "at": "40047de8",
+      "in": "ets_bigint_multiply",
+      "op": "jal"
+     },
+     {
+      "at": "40047e7a",
+      "in": "ets_bigint_getz",
+      "op": "jal"
+     },
+     {
+      "at": "40047f56",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40047f70",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40047f88",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40047f9c",
+      "in": "ets_ds_start_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40048012",
+      "in": "ets_ds_finish_sign",
+      "op": "jal"
+     },
+     {
+      "at": "40048104",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40048110",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "4004811e",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "4004812c",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40048138",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40048144",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40048164",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40048176",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "40048180",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "400481ca",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "4004823a",
+      "in": "ets_ds_encrypt_params",
+      "op": "jal"
+     },
+     {
+      "at": "400485fa",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "40048612",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "4004861e",
+      "in": "ets_efuse_write_key",
+      "op": "jal"
+     },
+     {
+      "at": "4004877e",
+      "in": "ets_jtag_enable_temporarily",
+      "op": "jal"
+     },
+     {
+      "at": "40049410",
+      "in": "hmac_write_block",
+      "op": "jal"
+     },
+     {
+      "at": "400494b2",
+      "in": "ets_hmac_calculate_message",
+      "op": "jal"
+     },
+     {
+      "at": "400494fa",
+      "in": "ets_hmac_calculate_message",
+      "op": "jal"
+     },
+     {
+      "at": "400497fc",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "4004a322",
+      "in": "ets_mgf1_sha256",
+      "op": "jal"
+     },
+     {
+      "at": "4004a3fc",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "4004a414",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "4004a4ba",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "4004a712",
+      "in": "digest_matches",
+      "op": "jal"
+     },
+     {
+      "at": "4004a71e",
+      "in": "digest_matches",
+      "op": "jal"
+     },
+     {
+      "at": "4004ac9e",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004acc4",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004ad02",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004ad58",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004adec",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004ae2e",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004b0be",
+      "in": "ets_sha_get_state",
+      "op": "jal"
+     },
+     {
+      "at": "4004b0e0",
+      "in": "ets_sha_clone",
+      "op": "jal"
+     },
+     {
+      "at": "4004b120",
+      "in": "ets_sha_process",
+      "op": "jal"
+     },
+     {
+      "at": "4004b154",
+      "in": "ets_sha_process",
+      "op": "jal"
+     },
+     {
+      "at": "4004b212",
+      "in": "ets_sha_update",
+      "op": "jal"
+     },
+     {
+      "at": "4004b240",
+      "in": "ets_sha_update",
+      "op": "jal"
+     },
+     {
+      "at": "4004b34c",
+      "in": "ets_sha_finish",
+      "op": "jal"
+     },
+     {
+      "at": "4004b512",
+      "in": "ets_common_command",
+      "op": "jal"
+     },
+     {
+      "at": "4004b904",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004b988",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004baf2",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004d0f4",
+      "in": "MemPacketSendReqMsgProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004d648",
+      "in": "GetSecurityInfoProc",
+      "op": "jal"
+     },
+     {
+      "at": "4005064a",
+      "in": "esp_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "4005076a",
+      "in": "esp_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "40050d4a",
+      "in": "spi_flash_chip_generic_write",
+      "op": "jal"
+     },
+     {
+      "at": "400510c0",
+      "in": "spi_flash_chip_generic_read",
+      "op": "jal"
+     },
+     {
+      "at": "400512b8",
+      "in": "esp_rom_spiflash_write_encrypted_dest",
+      "op": "jal"
+     },
+     {
+      "at": "400513a4",
+      "in": "spimem_flash_ll_set_buffer_data",
+      "op": "jal"
+     },
+     {
+      "at": "400513f0",
+      "in": "spimem_flash_ll_get_buffer_data",
+      "op": "j"
+     },
+     {
+      "at": "40051432",
+      "in": "spimem_flash_ll_get_buffer_data",
+      "op": "jal"
+     },
+     {
+      "at": "400521b6",
+      "in": "spi_flash_write_config_set",
+      "op": "jal"
+     },
+     {
+      "at": "4005227e",
+      "in": "spi_flash_write_encrypted_chip",
+      "op": "jal"
+     },
+     {
+      "at": "400524aa",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "400524fe",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "40052574",
+      "in": "spi_flash_write",
+      "op": "jal"
+     },
+     {
+      "at": "400526e8",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "400527cc",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "40052854",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "400528ac",
+      "in": "spi_flash_read",
+      "op": "jal"
+     },
+     {
+      "at": "400529f4",
+      "in": "spi_flash_read_encrypted",
+      "op": "jal"
+     },
+     {
+      "at": "40053482",
+      "in": "Cache_Travel_Tag_Memory",
+      "op": "jal"
+     },
+     {
+      "at": "40053a5c",
+      "in": "spi_slave_rom_init",
+      "op": "jal"
+     },
+     {
+      "at": "4005920c",
+      "in": "_strdup_r",
+      "op": "jal"
+     },
+     {
+      "at": "40059472",
+      "in": "_strndup_r",
+      "op": "jal"
+     }
+    ],
+    "stub_jump": [
+     {
+      "at": "40000358",
+      "in": "__call_memcpy",
+      "op": "j"
+     }
+    ],
+    "data_words": []
+   }
+  },
+  "ets_printf": {
+   "rev0": {
+    "body": "0x40047ef2",
+    "stub": "0x40000040",
+    "direct": [
+     {
+      "at": "40002bc8",
+      "in": "btdm_controller_rom_data_init",
+      "op": "jal"
+     },
+     {
+      "at": "40002c0c",
+      "in": "btdm_controller_rom_data_init",
+      "op": "jal"
+     },
+     {
+      "at": "400037ea",
+      "in": "r_cali_phase_match_p",
+      "op": "jal"
+     },
+     {
+      "at": "400038f6",
+      "in": "r_cali_phase_match_p",
+      "op": "jal"
+     },
+     {
+      "at": "40003922",
+      "in": "r_cali_phase_match_p",
+      "op": "j"
+     },
+     {
+      "at": "4000670a",
+      "in": "r_h4tl_eif_register",
+      "op": "jal"
+     },
+     {
+      "at": "4000672e",
+      "in": "r_h4tl_eif_register",
+      "op": "jal"
+     },
+     {
+      "at": "400067de",
+      "in": "r_emi_em_base_reg_show",
+      "op": "jal"
+     },
+     {
+      "at": "4000683e",
+      "in": "r_emi_base_reg_lut_show",
+      "op": "jal"
+     },
+     {
+      "at": "40006b36",
+      "in": "r_emi_alloc_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40006be4",
+      "in": "r_emi_alloc_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40006d20",
+      "in": "r_emi_free_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40006d78",
+      "in": "r_emi_free_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "4000955e",
+      "in": "r_hci_tl_hci_pkt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40014b34",
+      "in": "r_lld_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40015606",
+      "in": "r_lld_adv_adv_data_set",
+      "op": "jal"
+     },
+     {
+      "at": "40015930",
+      "in": "r_lld_adv_scan_rsp_data_set",
+      "op": "jal"
+     },
+     {
+      "at": "4001796c",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "40017f92",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "400182a0",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001878c",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "40018b28",
+      "in": "r_lld_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "40019166",
+      "in": "r_lld_adv_coex_check_ext_adv_synced",
+      "op": "jal"
+     },
+     {
+      "at": "4001ada6",
+      "in": "r_lld_con_tx_prog",
+      "op": "jal"
+     },
+     {
+      "at": "4001c090",
+      "in": "r_lld_con_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001c140",
+      "in": "r_lld_con_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001f52a",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001fe16",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "400215de",
+      "in": "r_lld_update_rxbuf",
+      "op": "jal"
+     },
+     {
+      "at": "40021752",
+      "in": "r_lld_update_rxbuf",
+      "op": "jal"
+     },
+     {
+      "at": "4002178c",
+      "in": "r_lld_update_rxbuf_isr",
+      "op": "jal"
+     },
+     {
+      "at": "400218aa",
+      "in": "lld_update_rxbuf_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40021928",
+      "in": "lld_update_rxbuf_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40022774",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40023aca",
+      "in": "r_lld_per_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "40027906",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "40027a56",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "400299b6",
+      "in": "r_lld_sync_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002dbc0",
+      "in": "r_llm_env_adv_dup_filt_init",
+      "op": "jal"
+     },
+     {
+      "at": "4002e042",
+      "in": "r_rf_em_init",
+      "op": "jal"
+     },
+     {
+      "at": "4002e738",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e7c4",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e7e8",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e80e",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e83e",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e87c",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002f714",
+      "in": "r_rwip_assert",
+      "op": "j"
+     },
+     {
+      "at": "40031574",
+      "in": "r_btdm_task_post",
+      "op": "jal"
+     },
+     {
+      "at": "400316a2",
+      "in": "r_vhci_send_to_host",
+      "op": "jal"
+     },
+     {
+      "at": "400316ca",
+      "in": "r_vhci_send_to_host",
+      "op": "jal"
+     },
+     {
+      "at": "40039756",
+      "in": "rom_chan_to_freq",
+      "op": "jal"
+     },
+     {
+      "at": "40039c3a",
+      "in": "rom_pll_vol_cal",
+      "op": "jal"
+     },
+     {
+      "at": "40039cd8",
+      "in": "rom_pll_vol_cal",
+      "op": "jal"
+     },
+     {
+      "at": "40039d00",
+      "in": "rom_pll_vol_cal",
+      "op": "jal"
+     },
+     {
+      "at": "4003bd7c",
+      "in": "chip726_phyrom_version",
+      "op": "j"
+     },
+     {
+      "at": "40045868",
+      "in": "ets_backup_dma_copy",
+      "op": "jal"
+     },
+     {
+      "at": "40045f16",
+      "in": "get_key_rd_dis_bit.part.0",
+      "op": "jal"
+     },
+     {
+      "at": "40047562",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400475a2",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400475b6",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400475ce",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400475e4",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "4004761c",
+      "in": "print_other_reset_reason",
+      "op": "jal"
+     },
+     {
+      "at": "40047630",
+      "in": "print_other_reset_reason",
+      "op": "jal"
+     },
+     {
+      "at": "400476ce",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "400476e2",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004775a",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "400477ae",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "400477de",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004784c",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047878",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "400478de",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047900",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047930",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047982",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004799a",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004803c",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "400481cc",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "400481f6",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "40048778",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "4004879a",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "40048878",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "400488f2",
+      "in": "ets_secure_boot_verify_signature",
+      "op": "jal"
+     },
+     {
+      "at": "4004892e",
+      "in": "ets_secure_boot_verify_signature",
+      "op": "jal"
+     },
+     {
+      "at": "40048aa6",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40048cbe",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40048cce",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40048cde",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40048cee",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40048cfa",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049144",
+      "in": "print_hash",
+      "op": "jal"
+     },
+     {
+      "at": "4004915e",
+      "in": "print_hash",
+      "op": "jal"
+     },
+     {
+      "at": "4004917a",
+      "in": "print_hash",
+      "op": "j"
+     },
+     {
+      "at": "40049288",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "400492a8",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "400492ca",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "4004930a",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "40049382",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "400493ca",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "400493d8",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "40049418",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "40049478",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "4004956a",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049582",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "400495f4",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004963a",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049738",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049750",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "400497e0",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049860",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049884",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "400498d0",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049924",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049952",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004998e",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "400499e8",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004b2c2",
+      "in": "UartDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004b5c2",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004b628",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004b738",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004c4ee",
+      "in": "SetSpiDrvs",
+      "op": "jal"
+     },
+     {
+      "at": "4004f942",
+      "in": "spi_flash_mmap_dump",
+      "op": "jal"
+     },
+     {
+      "at": "4004f964",
+      "in": "spi_flash_mmap_dump",
+      "op": "jal"
+     },
+     {
+      "at": "4004fbec",
+      "in": "dump_counter",
+      "op": "j"
+     },
+     {
+      "at": "40051708",
+      "in": "spi_slave_download",
+      "op": "jal"
+     },
+     {
+      "at": "4005176c",
+      "in": "spi_slave_download",
+      "op": "jal"
+     },
+     {
+      "at": "40051ebe",
+      "in": "__assert_func",
+      "op": "jal"
+     },
+     {
+      "at": "4005208e",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400520dc",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400520ea",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052128",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052144",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052160",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4005217e",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052196",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     }
+    ],
+    "stub_jump": [
+     {
+      "at": "40000040",
+      "in": "__call_ets_printf",
+      "op": "j"
+     }
+    ],
+    "data_words": [
+     {
+      "word": "0x40000040",
+      "at": "0x3ff1a12b"
+     },
+     {
+      "word": "0x40000040",
+      "at": "0x3ff1a175"
+     }
+    ]
+   },
+   "rev3": {
+    "body": "0x400486d4",
+    "stub": "0x40000040",
+    "direct": [
+     {
+      "at": "40002cd2",
+      "in": "btdm_controller_rom_data_init",
+      "op": "jal"
+     },
+     {
+      "at": "40002d16",
+      "in": "btdm_controller_rom_data_init",
+      "op": "jal"
+     },
+     {
+      "at": "40003904",
+      "in": "r_cali_phase_match_p",
+      "op": "jal"
+     },
+     {
+      "at": "40003a10",
+      "in": "r_cali_phase_match_p",
+      "op": "jal"
+     },
+     {
+      "at": "40003a3c",
+      "in": "r_cali_phase_match_p",
+      "op": "j"
+     },
+     {
+      "at": "40006824",
+      "in": "r_h4tl_eif_register",
+      "op": "jal"
+     },
+     {
+      "at": "40006848",
+      "in": "r_h4tl_eif_register",
+      "op": "jal"
+     },
+     {
+      "at": "400068f8",
+      "in": "r_emi_em_base_reg_show",
+      "op": "jal"
+     },
+     {
+      "at": "40006958",
+      "in": "r_emi_base_reg_lut_show",
+      "op": "jal"
+     },
+     {
+      "at": "40006c50",
+      "in": "r_emi_alloc_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40006cfe",
+      "in": "r_emi_alloc_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40006e3a",
+      "in": "r_emi_free_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40006e92",
+      "in": "r_emi_free_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40009678",
+      "in": "r_hci_tl_hci_pkt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400149d8",
+      "in": "r_lld_adv_ext_pkt_prepare_set",
+      "op": "jal"
+     },
+     {
+      "at": "400158a4",
+      "in": "r_lld_adv_adv_data_set",
+      "op": "jal"
+     },
+     {
+      "at": "40015bce",
+      "in": "r_lld_adv_scan_rsp_data_set",
+      "op": "jal"
+     },
+     {
+      "at": "40017984",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "40017c80",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "400181ba",
+      "in": "r_lld_adv_start_set_cs",
+      "op": "jal"
+     },
+     {
+      "at": "40018e98",
+      "in": "r_lld_adv_coex_check_ext_adv_synced",
+      "op": "jal"
+     },
+     {
+      "at": "4001a804",
+      "in": "r_lld_con_tx_prog_new_packet_coex",
+      "op": "jal"
+     },
+     {
+      "at": "4001be64",
+      "in": "r_lld_con_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001bf14",
+      "in": "r_lld_con_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001f358",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001fc44",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002140c",
+      "in": "r_lld_update_rxbuf",
+      "op": "jal"
+     },
+     {
+      "at": "40021580",
+      "in": "r_lld_update_rxbuf",
+      "op": "jal"
+     },
+     {
+      "at": "400215ba",
+      "in": "r_lld_update_rxbuf_isr",
+      "op": "jal"
+     },
+     {
+      "at": "400216d8",
+      "in": "lld_update_rxbuf_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40021756",
+      "in": "lld_update_rxbuf_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40022604",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40023988",
+      "in": "r_lld_per_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "40027846",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "40027996",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "40029972",
+      "in": "r_lld_sync_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002db7c",
+      "in": "r_llm_env_adv_dup_filt_init",
+      "op": "jal"
+     },
+     {
+      "at": "4002dffe",
+      "in": "r_rf_em_init",
+      "op": "jal"
+     },
+     {
+      "at": "4002e6f4",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e780",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e7a4",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e7ca",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e7fa",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002e838",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4002f6d2",
+      "in": "r_rwip_assert",
+      "op": "j"
+     },
+     {
+      "at": "40031562",
+      "in": "r_btdm_task_post",
+      "op": "jal"
+     },
+     {
+      "at": "40031690",
+      "in": "r_vhci_send_to_host",
+      "op": "jal"
+     },
+     {
+      "at": "400316b8",
+      "in": "r_vhci_send_to_host",
+      "op": "jal"
+     },
+     {
+      "at": "40039774",
+      "in": "rom_chan_to_freq",
+      "op": "jal"
+     },
+     {
+      "at": "40039bf8",
+      "in": "rom_pll_vol_cal",
+      "op": "jal"
+     },
+     {
+      "at": "40039c8a",
+      "in": "rom_pll_vol_cal",
+      "op": "jal"
+     },
+     {
+      "at": "40039cb2",
+      "in": "rom_pll_vol_cal",
+      "op": "jal"
+     },
+     {
+      "at": "4003a874",
+      "in": "rom_bt_get_tx_gain",
+      "op": "jal"
+     },
+     {
+      "at": "4003ab0c",
+      "in": "rom_wifi_get_tx_gain",
+      "op": "jal"
+     },
+     {
+      "at": "4003b406",
+      "in": "rom_txpwr_cal_track",
+      "op": "jal"
+     },
+     {
+      "at": "4003c81c",
+      "in": "chip726_phyrom_version",
+      "op": "j"
+     },
+     {
+      "at": "40046094",
+      "in": "ets_backup_dma_copy",
+      "op": "jal"
+     },
+     {
+      "at": "40046742",
+      "in": "get_key_rd_dis_bit.part.0",
+      "op": "jal"
+     },
+     {
+      "at": "40047d62",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40047da2",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40047db6",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40047dce",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40047de4",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40047e1c",
+      "in": "print_other_reset_reason",
+      "op": "jal"
+     },
+     {
+      "at": "40047e30",
+      "in": "print_other_reset_reason",
+      "op": "jal"
+     },
+     {
+      "at": "40047ece",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047ee2",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047f50",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047f9a",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40047fca",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004802e",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004805a",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "400480c0",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "400480e2",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40048112",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40048164",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004817c",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004881e",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "400489ae",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "400489d8",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "40048f08",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "40048f2a",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "40049008",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "40049082",
+      "in": "ets_secure_boot_verify_signature",
+      "op": "jal"
+     },
+     {
+      "at": "400490be",
+      "in": "ets_secure_boot_verify_signature",
+      "op": "jal"
+     },
+     {
+      "at": "4004922e",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "40049446",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049456",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049466",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049476",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049482",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "400498cc",
+      "in": "print_hash",
+      "op": "jal"
+     },
+     {
+      "at": "400498e6",
+      "in": "print_hash",
+      "op": "jal"
+     },
+     {
+      "at": "40049902",
+      "in": "print_hash",
+      "op": "j"
+     },
+     {
+      "at": "40049a1e",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "40049a3e",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "40049a60",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "40049aa0",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "40049b14",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "40049b5c",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "40049b6a",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "40049baa",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "40049c0a",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "40049c8e",
+      "in": "ets_run_direct_boot",
+      "op": "jal"
+     },
+     {
+      "at": "40049cbe",
+      "in": "ets_run_direct_boot",
+      "op": "jal"
+     },
+     {
+      "at": "40049cf0",
+      "in": "ets_run_direct_boot",
+      "op": "jal"
+     },
+     {
+      "at": "40049e1c",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049e32",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049ea4",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049eea",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "40049fe8",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a000",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a090",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a110",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a134",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a180",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a1d4",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a202",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a234",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004a28e",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bb5e",
+      "in": "UartDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004be5e",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004bec4",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004bfd4",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004cd8a",
+      "in": "SetSpiDrvs",
+      "op": "jal"
+     },
+     {
+      "at": "400502b4",
+      "in": "spi_flash_mmap_dump",
+      "op": "jal"
+     },
+     {
+      "at": "400502d6",
+      "in": "spi_flash_mmap_dump",
+      "op": "jal"
+     },
+     {
+      "at": "4005055e",
+      "in": "dump_counter",
+      "op": "j"
+     },
+     {
+      "at": "4005207a",
+      "in": "spi_slave_download",
+      "op": "jal"
+     },
+     {
+      "at": "400520de",
+      "in": "spi_slave_download",
+      "op": "jal"
+     },
+     {
+      "at": "40052830",
+      "in": "__assert_func",
+      "op": "jal"
+     },
+     {
+      "at": "400529f6",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052a44",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052a52",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052a90",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052aac",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052ac8",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052ae6",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40052afe",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     }
+    ],
+    "stub_jump": [
+     {
+      "at": "40000040",
+      "in": "__call_ets_printf",
+      "op": "j"
+     }
+    ],
+    "data_words": [
+     {
+      "word": "0x40000040",
+      "at": "0x3ff1a133"
+     },
+     {
+      "word": "0x40000040",
+      "at": "0x3ff1a17d"
+     }
+    ]
+   },
+   "rev101": {
+    "body": "0x4004a216",
+    "stub": "0x40000040",
+    "direct": [
+     {
+      "at": "40002ec8",
+      "in": "btdm_controller_rom_data_init",
+      "op": "jal"
+     },
+     {
+      "at": "40002f0c",
+      "in": "btdm_controller_rom_data_init",
+      "op": "jal"
+     },
+     {
+      "at": "40003afa",
+      "in": "r_cali_phase_match_p",
+      "op": "jal"
+     },
+     {
+      "at": "40003c06",
+      "in": "r_cali_phase_match_p",
+      "op": "jal"
+     },
+     {
+      "at": "40003c32",
+      "in": "r_cali_phase_match_p",
+      "op": "j"
+     },
+     {
+      "at": "40006a1a",
+      "in": "r_h4tl_eif_register",
+      "op": "jal"
+     },
+     {
+      "at": "40006a3e",
+      "in": "r_h4tl_eif_register",
+      "op": "jal"
+     },
+     {
+      "at": "40006aee",
+      "in": "r_emi_em_base_reg_show",
+      "op": "jal"
+     },
+     {
+      "at": "40006b4e",
+      "in": "r_emi_base_reg_lut_show",
+      "op": "jal"
+     },
+     {
+      "at": "40006e46",
+      "in": "r_emi_alloc_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40006ef4",
+      "in": "r_emi_alloc_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40007030",
+      "in": "r_emi_free_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "40007088",
+      "in": "r_emi_free_em_mapping_by_offset",
+      "op": "jal"
+     },
+     {
+      "at": "4000986e",
+      "in": "r_hci_tl_hci_pkt_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4001540a",
+      "in": "r_lld_adv_ext_pkt_prepare_set",
+      "op": "jal"
+     },
+     {
+      "at": "400162f8",
+      "in": "r_lld_adv_adv_data_set",
+      "op": "jal"
+     },
+     {
+      "at": "40016622",
+      "in": "r_lld_adv_scan_rsp_data_set",
+      "op": "jal"
+     },
+     {
+      "at": "40018504",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "400187fe",
+      "in": "r_lld_adv_start_init_evt_param",
+      "op": "jal"
+     },
+     {
+      "at": "40018d56",
+      "in": "r_lld_adv_start_set_cs",
+      "op": "jal"
+     },
+     {
+      "at": "40019bf8",
+      "in": "r_lld_adv_coex_check_ext_adv_synced",
+      "op": "jal"
+     },
+     {
+      "at": "4001c2ea",
+      "in": "r_lld_con_tx_prog_new_packet_coex",
+      "op": "jal"
+     },
+     {
+      "at": "4001de9c",
+      "in": "r_lld_con_start",
+      "op": "jal"
+     },
+     {
+      "at": "4001df4c",
+      "in": "r_lld_con_start",
+      "op": "jal"
+     },
+     {
+      "at": "40021610",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "40021ef0",
+      "in": "r_lld_init_start",
+      "op": "jal"
+     },
+     {
+      "at": "400236b4",
+      "in": "r_lld_update_rxbuf",
+      "op": "jal"
+     },
+     {
+      "at": "40023828",
+      "in": "r_lld_update_rxbuf",
+      "op": "jal"
+     },
+     {
+      "at": "40023862",
+      "in": "r_lld_update_rxbuf_isr",
+      "op": "jal"
+     },
+     {
+      "at": "40023980",
+      "in": "lld_update_rxbuf_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400239fe",
+      "in": "lld_update_rxbuf_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40024984",
+      "in": "r_lld_per_adv_ext_pkt_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40025dae",
+      "in": "r_lld_per_adv_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002a00a",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002a15a",
+      "in": "r_lld_scan_start",
+      "op": "jal"
+     },
+     {
+      "at": "4002c47e",
+      "in": "r_lld_sync_start",
+      "op": "jal"
+     },
+     {
+      "at": "40030980",
+      "in": "r_llm_env_adv_dup_filt_init",
+      "op": "jal"
+     },
+     {
+      "at": "40030ec6",
+      "in": "r_rf_em_init",
+      "op": "jal"
+     },
+     {
+      "at": "40031644",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "400316f8",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4003171e",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4003174e",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "4003178c",
+      "in": "r_rwble_isr",
+      "op": "jal"
+     },
+     {
+      "at": "40032626",
+      "in": "r_rwip_assert",
+      "op": "j"
+     },
+     {
+      "at": "400346a6",
+      "in": "r_btdm_task_post_impl",
+      "op": "jal"
+     },
+     {
+      "at": "4003493c",
+      "in": "r_vhci_send_to_host",
+      "op": "jal"
+     },
+     {
+      "at": "40034964",
+      "in": "r_vhci_send_to_host",
+      "op": "jal"
+     },
+     {
+      "at": "4003d9d4",
+      "in": "rom_chan_to_freq",
+      "op": "jal"
+     },
+     {
+      "at": "4003da8e",
+      "in": "rom2_rfpll_cap_correct",
+      "op": "jal"
+     },
+     {
+      "at": "4003dc3e",
+      "in": "chip726_phyrom_version",
+      "op": "j"
+     },
+     {
+      "at": "4003e246",
+      "in": "rom_noise_check_loop",
+      "op": "jal"
+     },
+     {
+      "at": "4003e2f2",
+      "in": "rom_noise_check_loop",
+      "op": "jal"
+     },
+     {
+      "at": "4003e40c",
+      "in": "rom2_tester_wifi_cali",
+      "op": "jal"
+     },
+     {
+      "at": "4003e576",
+      "in": "rom2_rfpll_cap_track",
+      "op": "jal"
+     },
+     {
+      "at": "4003e6ba",
+      "in": "rom1_txpwr_cal_track",
+      "op": "jal"
+     },
+     {
+      "at": "4003e7f8",
+      "in": "rom2_ulp_code_track",
+      "op": "j"
+     },
+     {
+      "at": "4003ebbe",
+      "in": "rom1_bt_get_tx_gain",
+      "op": "jal"
+     },
+     {
+      "at": "4003ece6",
+      "in": "rom1_wifi_get_tx_gain",
+      "op": "jal"
+     },
+     {
+      "at": "40047c56",
+      "in": "ets_backup_dma_copy",
+      "op": "jal"
+     },
+     {
+      "at": "400498ea",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "4004992a",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "4004993e",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "40049956",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "4004996c",
+      "in": "boot_prepare",
+      "op": "jal"
+     },
+     {
+      "at": "400499a4",
+      "in": "print_other_reset_reason",
+      "op": "jal"
+     },
+     {
+      "at": "400499b8",
+      "in": "print_other_reset_reason",
+      "op": "jal"
+     },
+     {
+      "at": "40049a56",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049a6a",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049ad8",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049b22",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049b52",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049bb6",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049be0",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049c46",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049c68",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049c98",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049cea",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "40049d02",
+      "in": "main",
+      "op": "jal"
+     },
+     {
+      "at": "4004a360",
+      "in": "ets_emsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "4004a4f0",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "4004a51a",
+      "in": "ets_rsa_pss_verify",
+      "op": "jal"
+     },
+     {
+      "at": "4004aa4e",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "4004aa70",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "4004ab4e",
+      "in": "secure_boot_verify_block",
+      "op": "jal"
+     },
+     {
+      "at": "4004abc8",
+      "in": "ets_secure_boot_verify_signature",
+      "op": "jal"
+     },
+     {
+      "at": "4004ac04",
+      "in": "ets_secure_boot_verify_signature",
+      "op": "jal"
+     },
+     {
+      "at": "4004ad72",
+      "in": "ets_secure_boot_verify_bootloader_with_keys",
+      "op": "jal"
+     },
+     {
+      "at": "4004af88",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004af98",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004afa8",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004afb8",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004afc4",
+      "in": "ets_secure_boot_verify_stage_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004b40c",
+      "in": "print_hash",
+      "op": "jal"
+     },
+     {
+      "at": "4004b426",
+      "in": "print_hash",
+      "op": "jal"
+     },
+     {
+      "at": "4004b442",
+      "in": "print_hash",
+      "op": "j"
+     },
+     {
+      "at": "4004b55e",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "4004b57e",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "4004b5a0",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "4004b5e0",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "4004b654",
+      "in": "ets_loader_map_range",
+      "op": "jal"
+     },
+     {
+      "at": "4004b69c",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "4004b6aa",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "4004b6ea",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "4004b74a",
+      "in": "ets_config_flash_by_image_hdr",
+      "op": "jal"
+     },
+     {
+      "at": "4004b7ce",
+      "in": "ets_run_direct_boot",
+      "op": "jal"
+     },
+     {
+      "at": "4004b7fe",
+      "in": "ets_run_direct_boot",
+      "op": "jal"
+     },
+     {
+      "at": "4004b830",
+      "in": "ets_run_direct_boot",
+      "op": "jal"
+     },
+     {
+      "at": "4004b960",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004b976",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004b9e8",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004ba2e",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bb2c",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bb44",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bbd4",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bc54",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bc78",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bcc4",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bd18",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bd46",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bd78",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004bdd2",
+      "in": "ets_run_flash_bootloader",
+      "op": "jal"
+     },
+     {
+      "at": "4004d6a2",
+      "in": "UartDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004d9a2",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004da08",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004db18",
+      "in": "UartSecureDwnLdProc",
+      "op": "jal"
+     },
+     {
+      "at": "4004e866",
+      "in": "SetSpiDrvs",
+      "op": "jal"
+     },
+     {
+      "at": "40051e76",
+      "in": "spi_flash_mmap_dump",
+      "op": "jal"
+     },
+     {
+      "at": "40051e98",
+      "in": "spi_flash_mmap_dump",
+      "op": "jal"
+     },
+     {
+      "at": "40052120",
+      "in": "dump_counter",
+      "op": "j"
+     },
+     {
+      "at": "40053c3c",
+      "in": "spi_slave_download",
+      "op": "jal"
+     },
+     {
+      "at": "40053ca0",
+      "in": "spi_slave_download",
+      "op": "jal"
+     },
+     {
+      "at": "40054294",
+      "in": "__assert_func",
+      "op": "jal"
+     },
+     {
+      "at": "40054406",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40054454",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "40054462",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400544a0",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400544bc",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400544d8",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "400544f6",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     },
+     {
+      "at": "4005450e",
+      "in": "ets_fatal_exception_handler",
+      "op": "jal"
+     }
+    ],
+    "stub_jump": [
+     {
+      "at": "40000040",
+      "in": "__call_ets_printf",
+      "op": "j"
+     }
+    ],
+    "data_words": [
+     {
+      "word": "0x40000040",
+      "at": "0x3ff1a369"
+     }
+    ]
+   }
+  }
+ }
+}

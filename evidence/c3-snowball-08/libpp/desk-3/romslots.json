@@ -1,0 +1,385 @@
+{
+ "schema": "libpp-desk3-romslots/1",
+ "table": "pp_wdev_funcs",
+ "revs": {
+  "rev0": {
+   "elf": "esp32c3_rev0_rom.elf",
+   "table_pointer_loads": 333,
+   "readers": {
+    "160": [
+     {
+      "in": "ppRxFragmentProc",
+      "at": "400408a8"
+     }
+    ],
+    "200": [
+     {
+      "in": "lmacEndFrameExchangeSequence",
+      "at": "4003cfec"
+     },
+     {
+      "in": "lmacEndFrameExchangeSequence",
+      "at": "4003d05c"
+     },
+     {
+      "in": "ppTask",
+      "at": "4003fe2e"
+     }
+    ],
+    "356": [
+     {
+      "in": "ppTask",
+      "at": "4003fe72"
+     }
+    ],
+    "428": [
+     {
+      "in": "ppTask",
+      "at": "4003fe0c"
+     },
+     {
+      "in": "ppRxProtoProc",
+      "at": "40040510"
+     }
+    ],
+    "584": [
+     {
+      "in": "pm_tbtt_process",
+      "at": "4003d820"
+     }
+    ],
+    "644": [
+     {
+      "in": "pm_on_beacon_rx",
+      "at": "4003e0e8"
+     }
+    ],
+    "684": [
+     {
+      "in": "pm_rx_data_process",
+      "at": "4003dfbc"
+     }
+    ],
+    "716": [
+     {
+      "in": "ppTask",
+      "at": "4003fd26"
+     }
+    ],
+    "740": [],
+    "4": [
+     {
+      "in": "lmacTxDone",
+      "at": "4003bf7e"
+     },
+     {
+      "in": "lmacRxDone",
+      "at": "4003d18e"
+     },
+     {
+      "in": "ppTxPkt",
+      "at": "4003e948"
+     },
+     {
+      "in": "ppMapWaitTxq",
+      "at": "40040e32"
+     },
+     {
+      "in": "lmacProcessRxSucData",
+      "at": "400421ee"
+     },
+     {
+      "in": "lmacPostTxComplete",
+      "at": "40042200"
+     },
+     {
+      "in": "lmacProcessAllTxTimeout",
+      "at": "40042212"
+     },
+     {
+      "in": "lmacProcessCollisions",
+      "at": "40042224"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042282"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042294"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "400422a8"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "400422bc"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "400422ce"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "400422e2"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "400422f4"
+     }
+    ]
+   }
+  },
+  "rev3": {
+   "elf": "esp32c3_rev3_rom.elf",
+   "table_pointer_loads": 326,
+   "readers": {
+    "160": [
+     {
+      "in": "ppRxFragmentProc",
+      "at": "40041380"
+     }
+    ],
+    "200": [
+     {
+      "in": "lmacEndFrameExchangeSequence",
+      "at": "4003daba"
+     },
+     {
+      "in": "lmacEndFrameExchangeSequence",
+      "at": "4003db2a"
+     },
+     {
+      "in": "ppTask",
+      "at": "400408f0"
+     }
+    ],
+    "356": [
+     {
+      "in": "ppTask",
+      "at": "40040934"
+     }
+    ],
+    "428": [
+     {
+      "in": "ppTask",
+      "at": "400408ce"
+     },
+     {
+      "in": "ppRxProtoProc",
+      "at": "40040fe8"
+     }
+    ],
+    "584": [
+     {
+      "in": "pm_tbtt_process",
+      "at": "4003e2ca"
+     }
+    ],
+    "644": [
+     {
+      "in": "pm_on_beacon_rx",
+      "at": "4003eba4"
+     }
+    ],
+    "684": [
+     {
+      "in": "pm_rx_data_process",
+      "at": "4003ea78"
+     }
+    ],
+    "716": [
+     {
+      "in": "ppTask",
+      "at": "400407e8"
+     }
+    ],
+    "740": [],
+    "4": [
+     {
+      "in": "lmacTxDone",
+      "at": "4003ca30"
+     },
+     {
+      "in": "lmacRxDone",
+      "at": "4003dc5c"
+     },
+     {
+      "in": "ppTxPkt",
+      "at": "4003f404"
+     },
+     {
+      "in": "ppMapWaitTxq",
+      "at": "4004194c"
+     },
+     {
+      "in": "lmacProcessRxSucData",
+      "at": "40042d02"
+     },
+     {
+      "in": "lmacPostTxComplete",
+      "at": "40042d14"
+     },
+     {
+      "in": "lmacProcessAllTxTimeout",
+      "at": "40042d26"
+     },
+     {
+      "in": "lmacProcessCollisions",
+      "at": "40042d38"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042d96"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042da8"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042dbc"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042dd0"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042de2"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042df6"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40042e08"
+     }
+    ]
+   }
+  },
+  "rev101": {
+   "elf": "esp32c3_rev101_rom.elf",
+   "table_pointer_loads": 319,
+   "readers": {
+    "160": [
+     {
+      "in": "ppRxFragmentProc",
+      "at": "40043916"
+     }
+    ],
+    "200": [
+     {
+      "in": "lmacEndFrameExchangeSequence",
+      "at": "400402ce"
+     },
+     {
+      "in": "lmacEndFrameExchangeSequence",
+      "at": "400403e2"
+     },
+     {
+      "in": "ppTask",
+      "at": "40042e60"
+     }
+    ],
+    "356": [
+     {
+      "in": "ppTask",
+      "at": "40042d94"
+     }
+    ],
+    "428": [
+     {
+      "in": "ppTask",
+      "at": "40042ea4"
+     },
+     {
+      "in": "ppRxProtoProc",
+      "at": "40043540"
+     }
+    ],
+    "584": [],
+    "644": [
+     {
+      "in": "pm_on_beacon_rx",
+      "at": "40041374"
+     }
+    ],
+    "684": [
+     {
+      "in": "pm_rx_data_process",
+      "at": "40041222"
+     },
+     {
+      "in": "pm_tx_data_done_process",
+      "at": "4004147c"
+     }
+    ],
+    "716": [
+     {
+      "in": "ppTask",
+      "at": "40042ee6"
+     }
+    ],
+    "740": [
+     {
+      "in": "ppTask",
+      "at": "40042eda"
+     }
+    ],
+    "4": [
+     {
+      "in": "lmacTxDone",
+      "at": "4003f430"
+     },
+     {
+      "in": "lmacRxDone",
+      "at": "400404f6"
+     },
+     {
+      "in": "ppTxPkt",
+      "at": "40041b44"
+     },
+     {
+      "in": "ppMapWaitTxq",
+      "at": "40043ee8"
+     },
+     {
+      "in": "lmacProcessRxSucData",
+      "at": "40044f60"
+     },
+     {
+      "in": "lmacPostTxComplete",
+      "at": "40044f72"
+     },
+     {
+      "in": "lmacProcessAllTxTimeout",
+      "at": "40044f84"
+     },
+     {
+      "in": "lmacProcessCollisions",
+      "at": "40044f96"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40044ffc"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "4004500c"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40045020"
+     },
+     {
+      "in": "wDev_ProcessFiq",
+      "at": "40045034"
+     }
+    ]
+   }
+  }
+ }
+}

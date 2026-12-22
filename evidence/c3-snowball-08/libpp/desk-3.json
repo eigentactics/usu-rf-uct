@@ -1,0 +1,848 @@
+{
+ "schema": "c3-libpp-desk/1 (proposal; the coordinator decides)",
+ "archive": "libpp.a",
+ "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+ "desk": "pp-desk-3",
+ "date": "2026-12-21",
+ "scope": "ledger/esp32c3.json libpp.a entries with coverage != whole in members pp.o, pm.o, pm_beacon_offset.o",
+ "statuses": {
+  "no-c3-caller": "dispositions.json meaning",
+  "disabled-by-esp-idf": "dispositions.json meaning (code absent from the image or every caller compiled out by a non-default Kconfig; not runtime gates)",
+  "board": "a proposed board route with its callers",
+  "ruling": "needs a coordinator ruling before any route",
+  "held": "private lead or embargo area; no tracked route",
+  "existing": "already disposed in libpp/dispositions.json; unchanged"
+ },
+ "entries": {
+  "DefFreqCalTimerCB": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "RxNodeNum": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "SigSpaceFree": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "SigSpaceMalloc": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "TxNodeNum": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "empty_func_p_pconfg_r_void": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Slot 20's only reader is ic_beacon_offset_configure, whose only caller is esp_wifi_beacon_offset_configure (esp_private/wifi.h:1280; libnet80211 dispositions: disabled-by-esp-idf, ESP-IDF calls it only under #if CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE, wifi_init.c:229-232 and 526-529). The empty body sits in slot 20 only when that option is off (the ESP-IDF override calls pm_beacon_offset_funcs_empty_init); when it is on, libpp's pm_beacon_offset_funcs_init installs the real pm_beacon_offset_configure there. So no configuration both installs this body and compiles a caller of the slot. (If the coordinator prefers to follow the libnet80211 root, disabled-by-esp-idf with the same Kconfig citation also fits.) ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json)."
+  },
+  "empty_func_p_pvoid_r_void": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Slot 24's only reader is pp_timer_resample (pp_timer.o), entered only from pp_timer_do_process for timer id 12 (g_pp_timer_info entry 12). Timer ids come only from pp_timer_process(id, arg) (it posts ppTask signal 8 through the registered ieee80211_timer_process; ieee80211_timer_process's 25 other call sites pass signal 7, and the ROM pp_post callers (desk-3/romslots.json, slot 4) pass constants other than 8 or the TX AC nibble). Its 12 call sites pass the constants 2-13 and the only one passing 12 is pm_beacon_offset_resample_timeout, a static timer callback armed only by the real pm_beacon_offset_init, which is installed only when CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=y, and then slot 24 holds the real pm_beacon_offset_resample_timeout_process, not this body. ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json)."
+  },
+  "empty_func_p_u8_r_void": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Slot 28's only reader is ic_beacon_offset_set_rx_beacon_standard, whose only caller is esp_wifi_beacon_offset_set_rx_beacon_standard (libnet80211 dispositions: no-c3-caller, no reference anywhere). ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json)."
+  },
+  "empty_func_p_u8_u8_float_float_pparams_r_void": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Installed only at ptr_beacon_offset_funcs+60 by pm_beacon_offset_funcs_empty_init; no reader of slot 60 exists. ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json)."
+  },
+  "empty_func_p_u8_u8_pu16_pfloat_r_void": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Installed only at ptr_beacon_offset_funcs+56 by pm_beacon_offset_funcs_empty_init; no reader of slot 56 exists. ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json)."
+  },
+  "empty_func_p_void_r_float": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Installed only by pm_beacon_offset_funcs_empty_init, at ptr_beacon_offset_funcs+32. Nothing in any pinned archive reads slot 32 (the real get_rx_beacon_success_rate is called directly by pm_beacon_offset_check, never through the slot). ptr_beacon_offset_funcs slot map (pm_beacon_offset_funcs_init / _empty_init stores): 0 sample_start, 4 sample, 8 reset, 12 is_sampling, 16 is_enabled, 20 configure, 24 resample_timeout_process, 28 set_rx_beacon_standard, 32 get_rx_beacon_success_rate, 36 add_total_counter, 40 add_loss_counter, 44 check, 48 init, 52 deinit, 56 get_average, 60 get_expect, 64 get_params. Readers (every load of the table pointer in the pinned archives; only libpp references the symbol): offsets 0 4 8 12 16 36 40 44 48 52 (pm.o), 20 (if_hwctrl ic_beacon_offset_configure), 24 (pp_timer.o pp_timer_resample), 28 (if_hwctrl ic_beacon_offset_set_rx_beacon_standard). No reader of 32, 56, 60 or 64. No esp32c3 ROM linker entry or ROM symbol names the table or any pm_beacon_offset body (desk-3/romidf.json)."
+  },
+  "emul_timeout": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "esp_wifi_enable_easy_fragment": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "No relocation outside its own body in the 11 pinned archives; declared only in esp_private/wifi.h:1291 (\"for internal test only\"), which is not public API (ruling 2026-12-20: esp_private-only bodies with no ESP-IDF or archive caller take no-c3-caller); no ESP-IDF source calls it; no ROM entry."
+  },
+  "getle32": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  },
+  "is_off_channel": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "board",
+   "reason": "Two callers. (1) send_wake_null_timeout_process <- send_wake_null_timeout, a 300 ms timer that ieee80211_sta_new_state (+0xdea..0xe30) sets up and arms on association when g_ic+508 (the Wi-Fi mode) is not 1 or 2, i.e. in APSTA mode; it calls is_off_channel unconditionally. (2) wifi_set_band_mode_process +0x1aa (esp_wifi_set_band_mode, public; whole from libnet80211 apih) when the home and current channel's band match the requested mode. Proposal: APSTA mode, STA connects to the rig AP, with C3_COVERAGE=libpp.a; no new rig conditions. Straight-line body: check coverage instruments it, else a JTAG breakpoint.",
+   "callers": [
+    "send_wake_null_timeout_process (ieee80211_sta.o)",
+    "wifi_set_band_mode_process (ieee80211_ioctl.o)"
+   ]
+  },
+  "pm_allow_to_enable_bcn_filter": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "4/4",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_beacon_loss_info_clean": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_beacon_loss_info_get": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_beacon_misc_process": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "No flash reference except its pp_wdev_funcs store (wdev_funcs_init, slot 644; desk-3/wdevslots.json). Slot 644's only ROM reader is ROM pm_on_beacon_rx (rev0/rev3/rev101; desk-3/romslots.json); the flash pm_on_beacon_rx does not call it. Not ROM-bound itself. The ROM bodies that read the slot are entered only through their __call_ stubs (no jal/j to body or stub and no data word in any ROM revision: desk-3/romcallers.json), and a stub is entered only by flash code linked against it; the esp32c3 linker scripts carry the reader's binding commented out in esp32c3.rom.ld and esp32c3.rom.eco7.ld (eco3 has none), so the image always links the flash reader instead. Precedent: lmacReachLongLimit/lmacReachShortLimit (dead ROM slot readers, no-c3-caller, 2026-12-19)."
+  },
+  "pm_beacon_offset_configure": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Referenced only by libpp's pm_beacon_offset_funcs_init (slot 20). Under the opt-in, wifi_init.c:528 -> esp_wifi_beacon_offset_configure -> ic_beacon_offset_configure (whole, opt-in round) reaches it.",
+   "opt_in_route": "pp-features app (CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT + CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE): existing whole entries in this member were reached that way (c3-snowball-07 feature batch). Not needed for the disposition; listed so the coordinator can decide whether opt-in reach is worth recording, as for FTM."
+  },
+  "pm_beacon_offset_get_average": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "4/4",
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called by pm_beacon_offset_get_expect and pm_beacon_offset_get_params only; slot 56 has no reader.",
+   "opt_in_route": "pp-features app (CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT + CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE): existing whole entries in this member were reached that way (c3-snowball-07 feature batch). Not needed for the disposition; listed so the coordinator can decide whether opt-in reach is worth recording, as for FTM."
+  },
+  "pm_beacon_offset_get_expect": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "4/4",
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called by pm_beacon_offset_get_params only; slot 60 has no reader.",
+   "opt_in_route": "pp-features app (CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT + CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE): existing whole entries in this member were reached that way (c3-snowball-07 feature batch). Not needed for the disposition; listed so the coordinator can decide whether opt-in reach is worth recording, as for FTM."
+  },
+  "pm_beacon_offset_get_params": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "12/12",
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called by pm_beacon_offset_sample (.wifislpiram.9; whole under the opt-in) once the sample count is reached; its slot 64 has no reader.",
+   "opt_in_route": "pp-features app (CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT + CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE): existing whole entries in this member were reached that way (c3-snowball-07 feature batch). Not needed for the disposition; listed so the coordinator can decide whether opt-in reach is worth recording, as for FTM."
+  },
+  "pm_beacon_offset_get_rx_beacon_success_rate": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Called directly by pm_beacon_offset_check (slot 44, real body, whole under the opt-in); its own slot 32 has no reader.",
+   "opt_in_route": "pp-features app (CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT + CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE): existing whole entries in this member were reached that way (c3-snowball-07 feature batch). Not needed for the disposition; listed so the coordinator can decide whether opt-in reach is worth recording, as for FTM."
+  },
+  "pm_beacon_offset_resample_timeout": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Static timer callback; referenced only by the real pm_beacon_offset_init (timer setfn). The resample timer runs in hours (CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_RESAMPLE_PERIOD, default 3 h) even under the opt-in.",
+   "opt_in_route": "pp-features app (CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT + CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE): existing whole entries in this member were reached that way (c3-snowball-07 feature batch). Not needed for the disposition; listed so the coordinator can decide whether opt-in reach is worth recording, as for FTM."
+  },
+  "pm_beacon_offset_resample_timeout_process": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives). Referenced only by libpp's pm_beacon_offset_funcs_init (slot 24, read by pp_timer_resample for timer id 12).",
+   "opt_in_route": "pp-features app (CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT + CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE): existing whole entries in this member were reached that way (c3-snowball-07 feature batch). Not needed for the disposition; listed so the coordinator can decide whether opt-in reach is worth recording, as for FTM."
+  },
+  "pm_beacon_offset_set_rx_beacon_standard": {
+   "member": "pm_beacon_offset.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Referenced only by libpp's pm_beacon_offset_funcs_init (slot 28). Slot 28's only reader is ic_beacon_offset_set_rx_beacon_standard <- esp_wifi_beacon_offset_set_rx_beacon_standard, which is no-c3-caller in the libnet80211 dispositions. So there is no caller even with CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=y (and without it the body is not linked: CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE (esp_wifi/Kconfig:533, bool, default n; depends on ESP_WIFI_SLP_BEACON_LOST_OPT (Kconfig:468, bool with no default, so n) && !ESP_WIFI_ENHANCED_LIGHT_SLEEP). With it off (the default) esp_wifi/src/wifi_init.c:791-797 (`#ifndef CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE`) defines a strong pm_beacon_offset_funcs_init that only calls pm_beacon_offset_funcs_empty_init, so libpp's weak pm_beacon_offset_funcs_init (the only code that installs the real pm_beacon_offset_* bodies in ptr_beacon_offset_funcs) is not linked, and every real body is absent from the image (reach-20261219T0840 classification: unlinked_referenced_in_archives).)"
+  },
+  "pm_clear_wakeup_signal": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_coex_go_to_sleep": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "18/18",
+    "evidence_strength": "strong"
+   },
+   "status": "board",
+   "reason": "Route: pp_timer_coex_slice (timer id 4, posted by pm_coex_slice_wifi_timeout) -> pm_coex_slice_timeout_process -> tail call pm_coex_go_to_sleep(1). All three callers are whole from c3-snowball-07/libpp-coex-cov-wpa2-20261218T111025 (apps/coex-station: BLE advertising, Wi-Fi default PS), and that round's coverage records pm_coex_go_to_sleep as the caller of pm_go_to_sleep, so it ran there but its C body was not counted entered (the image evidently linked the retail body). Proposal: rerun coex-station with C3_COVERAGE=libpp.a and pm_coex_go_to_sleep's C linked; check the coverage image lists it as instrumented before the round.",
+   "callers": [
+    "pm_coex_slice_timeout_process (pm.o)"
+   ]
+  },
+  "pm_enable_send_wake_null_on_channel": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "board",
+   "reason": "Only caller: send_wake_null_timeout_process, when is_off_channel() is true when the 300 ms APSTA wake-null timer fires. The tw1 JTAG pass did not hit it (no APSTA connect in that image). Proposal: in the APSTA round above, start a scan (esp_wifi_scan_start, public) right at the STA CONNECTED event so the timer fires off the home channel; JTAG breakpoint (classification: linked_uninstrumented).",
+   "callers": [
+    "send_wake_null_timeout_process (ieee80211_sta.o)"
+   ]
+  },
+  "pm_enable_sleep_delay_timer": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "ruling",
+   "reason": "ROM-bound (esp32c3.rom.ld:715, active) and in rom_override.ROM_ONLY (triage-02 hazard 2: the archive copy, and our C, also set g_pm+440, which ROM's does not), so its C runs in no image we build. Callers: six flash sites in pm.o (bound to the ROM stub in retail) and pp_wdev_funcs+684 (ROM pm_rx_data_process all revisions, eco7-bound only; ROM pm_tx_data_done_process rev101). No board proposal is possible while it stays ROM_ONLY; it is open ROM-equivalence debt.",
+   "callers": [
+    "pm.o x6 (ROM stub in retail)",
+    "pp_wdev_funcs+684"
+   ]
+  },
+  "pm_get_beacon_duration": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_get_idle_wait_time": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_illegal_beacon_logger": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "board",
+   "reason": "Route: pm_on_beacon_rx -> pm_parse_beacon calls it (once per pm_start, latched by g_pm+17, which pm_parse_beacon sets and pm_stop clears) when a beacon from the associated AP has beacon interval 0 (+0x50) or carries no TIM element (+0xc2). Peer-controlled frame fields (received-frame ruling). Our NetworkManager/hostapd AP cannot send such a beacon. Proposal: the second C3 (own device, 10 dBm, ch1/6) transmits raw beacons with the rig AP's BSSID (esp_wifi_80211_tx) and interval 0 or no TIM while the measured board is associated in modem sleep; otherwise rig-gap. Coordinator to confirm the route (pm_parse_beacon; see coordinator).",
+   "callers": [
+    "pm_parse_beacon (pm.o, x2)"
+   ]
+  },
+  "pm_is_dream": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "board",
+   "reason": "Route: libmesh esp_mesh_pm_tbtt_timeout_process (installed by esp_mesh_quick_funcs_init) calls ppCheckTxQIdle and, when it returns nonzero, pm_is_waked / pm_is_dream / pm_is_sleeping. The meshg-gnorm round (libpp/meshg-gnorm-20261219T233130) entered ppCheckTxQIdle from that caller but instrumented only shard libpp.a@2/8. Proposal: rerun scenario g (non-root child under mesh PS, stock root) with the shard holding pm_is_dream (or a targeted shard), keeping the child's TX idle at TBTT so ppCheckTxQIdle returns nonzero. Not ROM-bound, no slot. (libmesh is parked; this uses the existing mesh rig only as a caller.)",
+   "callers": [
+    "esp_mesh_pm_tbtt_timeout_process (libmesh mesh_sleep.o)"
+   ]
+  },
+  "pm_is_hw_beacon_filter_active": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_noise_check_process": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Empty body (`ret`). Only reference: pp_timer_noise_check (pp_timer.o), the g_pp_timer_info entry for timer id 0, dispatched by pp_timer_do_process on the id byte of a ppTask signal-8 message. Those messages come only from pp_timer_process(id, arg); its 12 call sites (pm.o x11, pm_beacon_offset.o x1) pass the constants 2-13, never 0 (and never 1: pp_timer_tbtt is likewise never entered). See empty_func_p_pvoid_r_void for the poster census. Related, outside this desk: pp_timer_noise_check and pp_timer_tbtt (pp_timer.o) have the same status."
+  },
+  "pm_on_probe_resp_rx": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "4/4",
+    "evidence_strength": "strong"
+   },
+   "status": "board",
+   "reason": "Route: sta_recv_mgmt (+0x56e) calls it for a probe response from the associated AP's BSSID while the beacon-loss probe is pending (send_ap_probe -> pm_send_probe_start, both whole), then pm_send_probe_stop. Its body acts only when g_pm+14 is set (power save running). Earlier rounds took the AP down (pp-features) or paused beacons for 2 s (ps-a1), so the probe got no answer or was never sent. Proposal: modem sleep, then suppress the AP's beacons long enough for cnx_beacon_timeout to start the AP probe while the AP still answers unicast probe requests (first check on the bench whether hostapd STOP_AP keeps answering probes; if not, a rig-gap with that attempt recorded). Default sdkconfig; ordinary frames only.",
+   "callers": [
+    "sta_recv_mgmt (libnet80211 ieee80211_sta.o)"
+   ]
+  },
+  "pm_on_tsf_timer": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "ruling",
+   "reason": "Callers: flash ppTask signal 27 (+0x1f6; flash ppTask runs only in the ROM-override image, ppTask is bound to ROM in esp32c3.rom.ld) and ROM ppTask rev101 via pp_wdev_funcs+740 (rev0/rev3 ppTask do not read +740). Signal 27's only poster is wdev_process_tsf_timer, called by the flash wDev_ProcessFiq when the PWR interrupt status word (hal_pwr_interrupt_get_event) has a bit in 0x1e0. No code in the pinned archives or ROMs sets those enable bits (store census on the enable register, flash and ROM: only tsf_hal_set_timer_intr_enable and hal_enable_tsf_timer, both no-c3-caller). The register is not documented in the C3 TRM, so by the 12-18 ruling its read is unconstrained; proposed rig-gap (a hardware status the rig cannot induce), or out of domain if the coordinator accepts the enable-bit census. Further detail with the coordinator.",
+   "callers": [
+    "ppTask (flash, override image) signal 27",
+    "ROM ppTask rev101 slot 740"
+   ]
+  },
+  "pm_parse_beacon_trace": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_pend_noise_check": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Empty body (`ret`). No flash reference except its pp_wdev_funcs store (slot 584). Slot 584's only ROM reader is ROM pm_tbtt_process (rev0, rev3; rev101 has none). Not ROM-bound itself. The ROM bodies that read the slot are entered only through their __call_ stubs (no jal/j to body or stub and no data word in any ROM revision: desk-3/romcallers.json), and a stub is entered only by flash code linked against it; the esp32c3 linker scripts carry the reader's binding commented out in esp32c3.rom.ld and esp32c3.rom.eco7.ld (eco3 has none), so the image always links the flash reader instead. Precedent: lmacReachLongLimit/lmacReachShortLimit (dead ROM slot readers, no-c3-caller, 2026-12-19)."
+  },
+  "pm_scan_lock": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_scan_unlock": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_tbtt_quick_wake_configure": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Only reference: wifi_tbtt_quick_wake_configure_process (ieee80211_ioctl.o), whose only caller esp_wifi_tbtt_quick_wake_configure is a libnet80211 dead root (no-c3-caller: no relocation, no ESP-IDF reference, not ROM-bound). Not ROM-bound, no pp_wdev_funcs slot (desk-3/refscan.json, romidf.json)."
+  },
+  "pm_try_scan_unlock": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pm_update_modem_sleep_default_params": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "Only reference: ic_update_modem_sleep_default_params <- esp_wifi_internal_update_modem_sleep_default_params (libnet80211 dispositions: disabled-by-esp-idf; its only ESP-IDF caller, wifi_init.c:395, is the #else of CONFIG_PM_ENABLE inside #if CONFIG_ESP_WIFI_SLP_IRAM_OPT, not default on the C3). ic_update_modem_sleep_default_params is whole from an opt-in image, so the body is reachable under that opt-in (straight-line store)."
+  },
+  "pm_update_tsf_tick_interval": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "Only reference: ic_update_tsf_tick_interval <- wifi_update_tsf_tick_interval_process <- esp_wifi_update_tsf_tick_interval (libnet80211 dispositions: disabled-by-esp-idf; its only ESP-IDF use, wifi_init.c:452, is compiled only under CONFIG_FREERTOS_USE_TICKLESS_IDLE (freertos/Kconfig:319, default n, depends on PM_ENABLE, default n), SOC_WIFI_HW_TSF and CONFIG_SW_COEXIST_ENABLE || CONFIG_EXTERNAL_COEX_ENABLE). Not ROM-bound, no slot."
+  },
+  "ppAdd2AMPDUTail": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppAddTimCount": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "22/25",
+    "evidence_strength": "partial"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppAssembleMicHdr": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "4/4",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  },
+  "ppCalTkipMic": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "status": "held",
+   "reason": "held (private); see coordinator. Callers: ppRxFragmentProc (+0x3d6) and pp_wdev_funcs+160 (read only by ROM ppRxFragmentProc, whose binding is commented out).",
+   "callers": [
+    "ppRxFragmentProc (pp.o)"
+   ]
+  },
+  "ppDirectRecycleAmpdu": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  },
+  "ppDiscardMPDU": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppFetchTxQFirstAvail": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "5/5",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppGetTxQFirstAvail_Locked": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "4/4",
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "esp32c3.rom.ld:742 binds the name (active, all configurations) to the ROM stub 0x400016d0, so a normal link never uses the libpp body; refscan finds no reference to the libpp body anywhere, and it has no pp_wdev_funcs slot (not stored by wdev_funcs_init). In ROM nothing calls the stub or the ROM body (rev0/rev3/rev101: no jal/j, no data word equal to either address; desk-3/romcallers.json, controls memcpy/ets_printf found). So even the C3_ROM_OVERRIDE image has no caller. Same shape as wDev_IndicateAmpdu (no-c3-caller, 2026-12-19); per the 12-18 ROM caller-set ruling it is also open ROM-equivalence debt (no one-site proofs)."
+  },
+  "ppMessageInQ": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppProcessWaitQ": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppRecycleAmpdu": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  },
+  "ppRecycleTxBuf": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppRegisterTxDoneUserActionCallback": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "Only reference: ic_register_pp_tx_done_cb (if_hwctrl.o), whose only caller is esp_wifi_set_tx_done_cb (declared only in esp_private/wifi.h:961; libnet80211 dispositions: no-c3-caller). Not ROM-bound, no slot."
+  },
+  "ppResortTxAMPDU": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "39/40",
+    "evidence_strength": "partial"
+   },
+   "status": "held",
+   "reason": "held; see coordinator. Also ROM-bound with rom_override.ROM_ONLY (triage-02 hazard 5) and already in dispositions.json group_c; no change proposed.",
+   "callers": [
+    "lmac.o x3, ppTask signal 18 (ROM-bound)",
+    "pp_wdev_funcs+200"
+   ]
+  },
+  "ppRollBackTxQ": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "ppSetBarRate": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "board",
+   "reason": "Only caller: ic_set_bar_rate <- esp_wifi_config_11b_rate (public esp_wifi.h:1511; whole from libnet80211 apih, which reached the ic_set_bar_rate call at +0x8a on every successful toggle). It loops over the four per-AC BAR frames that pp_attach prepares and calls rcSetBarRate on each. Proposal: esp_wifi_config_11b_rate(WIFI_IF_STA, true) then false after esp_wifi_start, with C3_COVERAGE=libpp.a (ic_set_bar_rate is a pass-through: trace or JTAG for it). Flag: it configures BAR rates only (no BA/ADDBA frame handling), but it touches the BAR descriptors; coordinator to confirm it may be run.",
+   "callers": [
+    "ic_set_bar_rate (if_hwctrl.o)"
+   ]
+  },
+  "ppTxFragmentProc": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "23/23",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  },
+  "pp_can_cut_evt": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "1/1",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pp_can_cut_sevt": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pp_default_event_handler": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "held",
+   "reason": "held; see coordinator. Reached only through ppTask's unexpected-signal arm: flash ppTask (override image) for signals 9-12, 28 and >29, and ROM ppTask through pp_wdev_funcs+716. Signal census and per-revision routing with the coordinator.",
+   "callers": [
+    "ppTask (ROM, slot 716)",
+    "ppTask (flash, override)"
+   ]
+  },
+  "pp_delete_task_manually": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  },
+  "pp_gettid": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": "2/2",
+    "evidence_strength": "strong"
+   },
+   "status": "held",
+   "reason": "held (private); see coordinator. Callers: ppRxFragmentProc (+0x264, +0x270, the fragment-continuation path) and ppAssembleMicHdr (rig-gap). The same caller is already the 'one held caller' of ppAssembleMicHdr/getle32/xswap.",
+   "callers": [
+    "ppRxFragmentProc (pp.o)",
+    "ppAssembleMicHdr (pp.o)"
+   ]
+  },
+  "pp_set_cut_evt": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "pp_set_cut_rx": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "putle32": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  },
+  "rotl": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "no-c3-caller"
+  },
+  "rotr": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "no-c3-caller",
+   "reason": "No relocation outside its own body in the 11 pinned archives; no ROM entry. The only ESP-IDF mention is wpa_supplicant/src/crypto/aes_i.h:70, a `static inline u32 rotr()` of its own (internal linkage), so it never binds to libpp's global rotr."
+  },
+  "wifi_pm_sleep_lock_acquire": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "Weak empty body in pm.o; no archive references it. Its only ESP-IDF caller is the OS-adapter wrapper esp_wifi/esp32c3/esp_adapter.c:282-294 (g_wifi_osi_funcs._wifi_pm_sleep_lock_acquire/_release), which calls it only under #ifdef CONFIG_PM_ENABLE (esp_pm/Kconfig:14, default n). Coordinator precedent 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf. Note: when CONFIG_PM_ENABLE=y, wifi_init.c:579-591 defines strong versions, so the libpp body is superseded there too; it runs in no configuration (no-c3-caller would also be accurate)."
+  },
+  "wifi_pm_sleep_lock_release": {
+   "member": "pm.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "disabled-by-esp-idf",
+   "reason": "Weak empty body in pm.o; no archive references it. Its only ESP-IDF caller is the OS-adapter wrapper esp_wifi/esp32c3/esp_adapter.c:282-294 (g_wifi_osi_funcs._wifi_pm_sleep_lock_acquire/_release), which calls it only under #ifdef CONFIG_PM_ENABLE (esp_pm/Kconfig:14, default n). Coordinator precedent 2026-12-20: PM-gated wifi_init.c hooks take disabled-by-esp-idf. Note: when CONFIG_PM_ENABLE=y, wifi_init.c:579-591 defines strong versions, so the libpp body is superseded there too; it runs in no configuration (no-c3-caller would also be accurate)."
+  },
+  "xswap": {
+   "member": "pp.o",
+   "ledger": {
+    "coverage": "candidate",
+    "branch_coverage": null,
+    "evidence_strength": "strong"
+   },
+   "status": "existing",
+   "disposition": "rig-gap"
+  }
+ },
+ "counts": {
+  "existing": 38,
+  "no-c3-caller": 15,
+  "board": 7,
+  "disabled-by-esp-idf": 11,
+  "ruling": 2,
+  "held": 4
+ }
+}
