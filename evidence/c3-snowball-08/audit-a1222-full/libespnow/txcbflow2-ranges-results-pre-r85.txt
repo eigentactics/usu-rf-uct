@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# txcbflow2.py --ranges --wdev-slots --rom-reach --wifi-log-fixed --global-ranges (espnow-ranges, 2026-12-22; PROOF-mt_send_cb-0x24.md)
+# txcbflow2.py --ranges --wdev-slots --rom-reach --wifi-log-fixed --global-ranges (espnow-ranges, 2026-12-22; PROOF-mt_send_cb-0x24.md). SUPERSEDED by txcbflow2-ranges-results.txt (review-85 fixes): computed on a CFG that drops jump-table case blocks.
 # Inputs: the 12 Wi-Fi/PHY/BT flash listings (objdump -dr) plus one C3 ROM (esp-rom-elfs 20260528); names bound with
 # esp32c3.rom.ld + rom.eco3.ld; --rom-reach roots: the ROM ld scripts the configuration links (rev3: all but eco7;
-# rev101: all) plus rangeopen.py's ROM words, formed addresses and source literals. run-ranges.sh reproduces it.
+# rev101: all) plus rangeopen.py's ROM words, formed addresses and source literals. the espnow-ranges run-ranges.sh (git history) reproduced it.
 # Rows naming a held body are counted, not listed. Stale-a1 rows are counted per kind. Addresses, names, offsets only.
 
 ## flash + ROM rev3, --no-cells

@@ -103,14 +103,15 @@ No coverage (whole/candidate) changed.
 | `libpp/PROOF-hal_crypto_set_key_entry-gcmp.md` | approved (review 72) |
 | `libespnow/CONSTRUCTION-espnow-crypto-aborted-init.md` | approved (review 75 re-review) |
 | `libespnow/PROOF-mt_get_peer_info-0x8.md`, `census-gchm.txt` | conditional (review 72). The review-72 census was added on 2026-12-22 (espnow-res): `g_chm` → the `.bss` global `gChmCxt`; exact writer sets with escapes classed; four of the five ctx sites and the deferred slot bounded. The `roc_sess_handler` ctx (the app's `rx_cb`) **needs a ruling**. For re-review. |
-| `libespnow/PROOF-mt_send_cb-0x24.md`, `txcbflow.py`, `txcbflow-results.txt`, `txcbflow2.py`, `txcbflow2-results.txt` | changes requested (review 72). The escape rows are now followed by `txcbflow2.py` (espnow-res, 2026-12-22): the invokers are still only `ppProcTxCallback`, and the residue is classed but not closed (index ranges; non-OS-adapter indirect a1 readers). 0x24 stays one-way. The espnow-ranges section (integer ranges) is under changes (review 85): its class (a) result is provisional until the CFG follows jump tables. For review. |
+| `libespnow/PROOF-mt_send_cb-0x24.md`, `txcbflow.py`, `txcbflow-results.txt`, `txcbflow2.py`, `txcbflow2-results.txt` | changes requested (review 72). The escape rows are now followed by `txcbflow2.py` (espnow-res, 2026-12-22): the invokers are still only `ppProcTxCallback`, and the residue is classed but not closed (index ranges; non-OS-adapter indirect a1 readers). 0x24 stays one-way. The espnow-ranges section (integer ranges) got changes from review 85; its fixes (espnow-ranges2: jump tables and relocation-formed labels in the CFG, computed jumps, per-edge slot entry states, R1/R2/R4/R5 checks) close class (a) in the default configuration (rev3 and v1.1 silicon) and rev-min 101 on new rules that are for review; (b)-(d) stay open. 0x24 stays one-way. For review. |
 
 ## Debt
 
 - **mt_send_cb.**
   - The census's escape rows (libpp 157, ROM rev3 33, ROM rev101 28) are followed by `txcbflow2.py`.
-    Its residue stays open: congruence rows need index ranges, and stale-a1 rows need the non-OS-adapter
-    indirect call sites that read a1 resolved (see the proof).
+    Its residue stays open: class (a), the index-range rows, closes with the review-85 fixes (for review); the queue
+    tails (b), the stale a1 at non-OS-adapter indirect call sites (c) and `ppProcTxCallback`'s callback arguments
+    (d) remain (see the proof).
   - 0x62 (eb+44 NULL) needs a heap invariant.
 - **mt_get_peer_info:** a ruling on the `wifi_roc_req_t.rx_cb` value domain, or a serialisation lemma for `chm_start_op` (the current context tables give {esp_timer, ext, ppTask}).
 - **libwapi:** the `wapi_sm_parse_wapi_ie` model is by hand and covers only the minimal IE.
