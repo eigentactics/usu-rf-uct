@@ -103,7 +103,7 @@ No coverage (whole/candidate) changed.
 | `libpp/PROOF-hal_crypto_set_key_entry-gcmp.md` | approved (review 72) |
 | `libespnow/CONSTRUCTION-espnow-crypto-aborted-init.md` | approved (review 75 re-review) |
 | `libespnow/PROOF-mt_get_peer_info-0x8.md`, `census-gchm.txt` | conditional (review 72). The review-72 census was added on 2026-12-22 (espnow-res): `g_chm` → the `.bss` global `gChmCxt`; exact writer sets with escapes classed; four of the five ctx sites and the deferred slot bounded. The `roc_sess_handler` ctx (the app's `rx_cb`) **needs a ruling**. For re-review. |
-| `libespnow/PROOF-mt_send_cb-0x24.md`, `txcbflow.py`, `txcbflow-results.txt`, `txcbflow2.py`, `txcbflow2-results.txt` | changes requested (review 72). The escape rows are now followed by `txcbflow2.py` (espnow-res, 2026-12-22): the invokers are still only `ppProcTxCallback`, and the residue is classed but not closed (index ranges; non-OS-adapter indirect a1 readers). 0x24 stays one-way. For review. |
+| `libespnow/PROOF-mt_send_cb-0x24.md`, `txcbflow.py`, `txcbflow-results.txt`, `txcbflow2.py`, `txcbflow2-results.txt` | changes requested (review 72). The escape rows are now followed by `txcbflow2.py` (espnow-res, 2026-12-22): the invokers are still only `ppProcTxCallback`, and the residue is classed but not closed (index ranges; non-OS-adapter indirect a1 readers). 0x24 stays one-way. The espnow-ranges section (integer ranges) is under changes (review 85): its class (a) result is provisional until the CFG follows jump tables. For review. |
 
 ## Debt
 

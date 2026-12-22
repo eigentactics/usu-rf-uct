@@ -186,8 +186,14 @@ Tried and dropped:
 ## Integer ranges, pp_wdev_funcs slots and ROM reachability (espnow-ranges, 2026-12-22)
 
 Author: espnow-ranges (Claude). For independent review. **0x24 stays one-way. No entry is added to
-`tools/infeasible_sites.json`.** This section closes residue class (a) in the default configuration, and narrows
-(d). Classes (b) and (c) stay open; what each still needs is listed below.
+`tools/infeasible_sites.json`.** This section narrows residue classes (a) and (d). Classes (b) and (c) stay open;
+what each still needs is listed below.
+
+> **Status (review 85, 2026-12-22): class (a) is provisional, not closed.** Review 85 found that the tool's CFG
+> treats every indirect `jr` other than `ret` as an exit, so jump-table case blocks (36 rev3 ROM functions,
+> including ROM `ppTask`, and 19 flash functions) were never analysed. The results below were computed on that
+> incomplete CFG. Class (a) stands only once a CFG that follows jump tables reproduces it; the R2b never-run list
+> is withdrawn until then.
 
 ### What was added to `txcbflow2.py`
 
@@ -295,7 +301,7 @@ Without `--ranges`, every one of the range controls is a row.
 Results: [txcbflow2-ranges-results.txt](txcbflow2-ranges-results.txt). Reproduction:
 [run-ranges.sh](run-ranges.sh), plus [rangeopen.py](rangeopen.py).
 
-**(a) index-range rows: closed.** The espnow-res run had 10 flash and 7 ROM `load888` rows other than the
+**(a) index-range rows: closed on the incomplete CFG (provisional; see the review-85 status above).** The espnow-res run had 10 flash and 7 ROM `load888` rows other than the
 invoker, plus 1 held. The `--no-cells` run with all the options above leaves only the invoker,
 `ppProcTxCallback`, in flash (+0x58, `jalr` +0x5e) and in ROM (0x40041650, `jalr` 0x40041656), plus the one held
 row (counted only). Its index is not bounded, which is correct: it is the dispatcher, and it is the positive
