@@ -332,9 +332,5 @@ WRITER	ieee80211_recv_action_register+0x4c	STORE_ANY_OFFSET	sw a2,0(a5)  (struct
 # LOADONLY rows: 1
 ## act10
 ESCAPE	ESCAPE_ARG	ieee80211_recv_action+0x28	jalr ra -> wifi_log with {'a3': [0]}
-Traceback (most recent call last):
-  File "/home/bethany/code/github/usu-rf-uct-wt/n80-proofs2/evidence/c3-snowball-08/libnet80211/proofs2/regcensus.py", line 43, in <module>
-    k, fn, a = r['kind'], r['function'], int(r['addr'], 16)
-                                         ^^^^^^^^^^^^^^^^^^
-TypeError: int() can't convert non-string with explicit base
+ESCAPE	UNRESOLVED	wifi_log+0x0	tagged {'a3': [0]}
 # LOADONLY rows: 0
