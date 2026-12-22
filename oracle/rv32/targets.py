@@ -798,20 +798,37 @@ FUZZ_CASES = "fuzz_cases"  # standing fuzzer-found cases (oracle/rv32/fuzz_cases
 DOMAIN_OVERRIDES = "domain_overrides.json"  # per-case beyond-domain labels (hook value audit)
 
 
+def case_digest(args, memory):
+    """The key a domain_overrides.json label checks: the SHA-256 of the case's arguments, its memory
+    and any extra case attributes (overlays, ret_by_cb, ...), so a label cannot follow its memory to
+    a sibling case with other arguments."""
+    import hashlib
+    h = hashlib.sha256()
+    h.update(repr(tuple(args)).encode())
+    h.update(b"\0")
+    h.update(bytes(memory))
+    extra = getattr(memory, "__dict__", None)
+    if extra:
+        h.update(b"\0")
+        h.update(repr(sorted(extra.items())).encode())
+    return h.hexdigest()
+
+
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
     oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
-    index and by the SHA-256 of its memory, and a mismatch fails closed: a label never moves to
-    another case."""
+    index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
+    never moves to another case. A missing table raises for every caller."""
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
+    if not path.is_file():
+        raise FileNotFoundError(f"{path}: the domain-override table is missing")
     stream = _cases_unlabelled(name, arena, nvs, ic, case, mesh_base_only, base_only)
     if base_only or mesh_base_only:
         yield from stream
         return
-    import hashlib
-    import json
-    from pathlib import Path
-    path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
-    table = json.loads(path.read_text()).get(name, {}) if path.is_file() else {}
+    table = json.loads(path.read_text()).get(name, {})
     if not table:
         yield from stream
         return
@@ -821,16 +838,20 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     for index, (args, memory) in enumerate(stream):
         entry = table.get(str(index))
         if entry is not None:
-            digest = hashlib.sha256(bytes(memory)).hexdigest()
+            digest = case_digest(args, memory)
             if digest != entry["sha256"]:
-                raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} memory changed ({digest[:12]})")
+                raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} changed ({digest[:12]})")
             if entry.get("twin_zero"):
                 # An in-domain twin: the same case with the out-of-domain word(s) cleared (for example
                 # g_ic+628 NULL, as in the default sdkconfig). Twins run after every other case, so
                 # the indices the table names never move.
                 raw = bytearray(memory)
                 for address, length in entry["twin_zero"]:
-                    raw[address - arena:address - arena + length] = bytes(length)
+                    off = address - arena
+                    if not (0 <= off and length > 0 and off + length <= len(raw)):
+                        raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} twin_zero "
+                                         f"[{address:#x}, {length}] is outside the case memory")
+                    raw[off:off + length] = bytes(length)
                 if type(memory) in (bytes, bytearray):
                     twin = bytes(raw)
                 else:

@@ -45,11 +45,20 @@ class AgainstEspIdf(unittest.TestCase):
         table = re.findall(r'\{"(..)", ESP_WIFI_REGULATORY_TYPE_(\w+)\}', sec)
         data = sec[sec.index("regulatory_data[]"):]
         prof = {}
-        for name, _, body in re.findall(r"/\* ESP_WIFI_REGULATORY_TYPE_(\w+) \*/\s*\{\s*(\d+),[^{]*\{(.*?)\}\s*\}",
-                                        data, re.S):
+        for name, count, body in re.findall(r"/\* ESP_WIFI_REGULATORY_TYPE_(\w+) \*/\s*\{\s*(\d+),[^{]*\{(.*?)\}\s*\}",
+                                            data, re.S):
             rules = re.findall(r"\{\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\s*\}", body)
+            self.assertEqual(len(rules), int(count), name)
             prof[name] = tuple((int(a), int(b), int(d)) for a, b, c, d, e, f in rules)
-        expected = {cc: prof[t] for cc, t in table if t in prof}
+        # Fail closed: every country row and every profile must parse (183 countries plus the "##"
+        # sentinel, 20 profiles).
+        self.assertEqual(table[-1], ("##", "MAX"))
+        table = table[:-1]
+        self.assertEqual(len(table), 183)
+        self.assertEqual(len({cc for cc, _ in table}), 183)
+        self.assertEqual(len(prof), 20)
+        self.assertEqual({t for _, t in table} - set(prof), set())
+        expected = {cc: prof[t] for cc, t in table}
         self.assertEqual(regdomain_model.COUNTRIES, expected)
 
 

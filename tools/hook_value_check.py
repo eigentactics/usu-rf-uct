@@ -20,9 +20,15 @@ hook did. Each mismatch is reported with its case index.
   The same model checks wave22's asm stub, which returns its OWE_OPCL_RET word and stores
       only *a2 = 6.
   chm_set_snd_chan (wave24): retail chm_set_snd_chan writes primary+1 = 2 when channel > min+3,
-      else 1 when channel < min(max-3, 10), else 0 (channel 14: 0), with the regulatory range
-      min 1 and max 11, 13 or 14 (any country an application can set). A value outside every
-      max is a mismatch.
+      else 1 when channel < max-3 and channel < 10, else 0 (channel 14: always 0), where (min, max)
+      is (1, 14) under the auto country policy and (schan, schan+nchan-1) of the stored country
+      otherwise. A fixture value is a mismatch only when no stored country gives it: schan and nchan
+      run over 1..14, a superset of what esp_wifi_set_country accepts (schan+nchan <= 15) and what
+      wifi_nvs_load leaves (wifi_nvs_validate_country resets the country unless schan and nchan
+      are 1..14 and the policy is 0 or 1).
+
+Digests are targets.case_digest (arguments, memory, extras) of the unlabelled case stream, the key
+oracle/rv32/domain_overrides.json checks.
 
     uv run --script tools/hook_value_check.py NAME... --out DIR
 """
@@ -36,7 +42,7 @@ import hook_audit  # noqa: E402
 
 CURRENT = {"case": None, "name": None}
 FINDINGS = []
-DIGESTS = {}  # case index -> SHA-256 of the case memory as generated (first run of that case)
+DIGESTS = {}  # case index -> targets.case_digest of the unlabelled case (twins have none)
 
 
 def u8(cpu, a):
@@ -65,15 +71,19 @@ def owe_model(cpu, ie, nvs_ptr_addr):
     return 1, (0, 0)
 
 
+def snd_mode(chan, lo, hi):
+    """Retail chm_get_snd_chan_mode then chm_set_snd_chan: the byte written to primary+1."""
+    if chan == 14:
+        return 0
+    mode = (1 if (chan < hi - 3 and chan < 10) else 0) | (2 if chan > lo + 3 else 0)
+    return 2 if mode & 2 else mode & 1
+
+
 def snd_values(chan):
-    out = set()
-    for mx in (11, 13, 14):
-        if chan == 14:
-            out.add(0)
-            continue
-        above = 1 if (chan < mx - 3 and chan < 10) else 0
-        below = chan > 1 + 3
-        out.add(2 if below else above)
+    out = {snd_mode(chan, 1, 14)}                     # auto policy: ieee80211_regdomain_min/max_chan
+    for schan in range(1, 15):
+        for nchan in range(1, 15):
+            out.add(snd_mode(chan, schan, (schan + nchan - 1) & 0xFF))
     return out
 
 
@@ -142,9 +152,6 @@ def install(verify):
         if not getattr(self, "_audit", False):
             return base_run(self, args, memory, index)
         CURRENT["case"] = index
-        if index not in DIGESTS:
-            import hashlib
-            DIGESTS[index] = hashlib.sha256(bytes(memory)).hexdigest()
         try:
             return base_run(self, args, memory, index)
         finally:
@@ -164,6 +171,9 @@ def main():
     for name in a.names:
         FINDINGS.clear()
         DIGESTS.clear()
+        import targets
+        DIGESTS.update({i: targets.case_digest(args, memory) for i, (args, memory) in enumerate(
+            targets._cases_unlabelled(name, verify.shared.ARENA, verify.NVS, verify.IC, verify.case))})
         receipt = a.out / f"{name}.receipt.json"
         sys.argv = ["verify.py", name, "--receipt", str(receipt)]
         try:
@@ -173,7 +183,7 @@ def main():
         outcome = json.loads(receipt.read_text()).get("outcome") if receipt.exists() else "no-receipt"
         (a.out / f"{name}.json").write_text(json.dumps({"function": name, "outcome": outcome,
                                                         "mismatches": FINDINGS,
-                                                        "digests": {str(c): DIGESTS[c] for c in sorted({f["case"] for f in FINDINGS})}},
+                                                        "digests": {str(c): DIGESTS.get(c) for c in sorted({f["case"] for f in FINDINGS})}},
                                                        indent=1) + "\n")
         print(name, outcome, len(FINDINGS), sorted({f["case"] for f in FINDINGS})[:40], flush=True)
 
