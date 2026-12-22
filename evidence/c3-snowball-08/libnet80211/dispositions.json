@@ -24,6 +24,161 @@
   "wifi_set_phy_2nd_chan_process": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)"
  },
  "bodies": {
+  "wifi_softap_cur_max_ap_bss_num": {
+   "member": "ieee80211_hostap.o",
+   "census_callers": [
+    "net80211_softap_funcs_init"
+   ],
+   "roots": [
+    "esp_wifi_init_internal"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "its only relocation is `net80211_softap_funcs_init`'s address formation, which stores it in the heap table `net80211_funcs` points to, at table offset 184 (+0x68 after the `addi 128` rebase). No flash code reads that slot: review 56's CFG tracer (`infeasible-review-56/tools/taint56.py flash`) over every member of the 17 pinned archives that references `net80211_funcs` (six members) reports slot reads at 132 and 192-212 only. In the rev0, rev3 and rev101 ROM ELFs (`taint56.py rom`) the only readers of slot 184 are the ROM copies of `cnx_node_search` and `cnx_node_is_existing`. Nothing reaches those ROM copies: ESP-IDF's esp32c3.rom.ld comments out both bindings (lines 884-885, so the flash bodies are linked), no ROM instruction calls or jumps to their jump-table entries 0x40001840/0x4000183c or to the bodies themselves, and the tracer reports no computed slot index and no escape of the table pointer in ROM. So no C3 image calls the body (n80-triage 2026-12-21).",
+   "rom": false
+  },
+  "scan_parse_ht2040_coex": {
+   "member": "ieee80211_scan.o",
+   "census_callers": [
+    "scan_parse_beacon"
+   ],
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_set_config",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_init_internal",
+    "esp_wifi_start",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only call (`scan_parse_beacon` +0x214) is guarded by bit 0 of the word at g_ic+572 (+0x20a). That is the HT20/40 OBSS-scan flag of desk B's `cnx_obss_scan` entries: its only stores are in `wifi_ioctl_ht2040_set` (`no-c3-caller` in this file; coordinator 2026-12-19: HT2040 coex is off by default and only that private ioctl turns it on), and desk B's anchor- and addend-aware writer check covers the word. g_ic is .bss (n80-triage 2026-12-21).",
+   "rom": false
+  },
+  "ieee80211_parse_obss_scan_param": {
+   "member": "ieee80211_sta.o",
+   "census_callers": [
+    "cnx_update_bss_more",
+    "sta_recv_assoc"
+   ],
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_set_config",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_init_internal",
+    "esp_wifi_start",
+    "g_timer_info"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "both calls are guarded by the same g_ic+572 bit 0 as desk B's `cnx_obss_scan` entries: `sta_recv_assoc` tests it at +0x3b8 before the call at +0x3f0, and `cnx_update_bss_more` at +0x3b0 before its tail call at +0x3d6. Its only stores are in `wifi_ioctl_ht2040_set` (`no-c3-caller` here; coordinator 2026-12-19). Board round apiz4a step 7 (HT40+, obss_interval=10) did not enter it, as this predicts (n80-triage 2026-12-21).",
+   "rom": false
+  },
+  "ieee80211_add_htcap_vendor": {
+   "member": "ieee80211_ht.o",
+   "census_callers": [
+    "ieee80211_assoc_req_construct",
+    "ieee80211_assoc_resp_construct"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "both calls need a vendor-form (pre-11n) HT capability path that only vap+324 bit 28 opens. `ieee80211_assoc_req_construct` +0x400 tests that bit directly before the call at +0x41a; `ieee80211_assoc_resp_construct` +0x268 needs node flags 0xc0 both set, and flag 0x80 is set only by `ieee80211_parse_htcap` +0x48 for an element of ID 221, which the IE parsers (`ieee80211_parse_beacon` +0x45e, `sta_recv_assoc` +0x572) capture only when vap+324 bit 28 is set. No flash store sets that bit: the vap word's writers are `ieee80211_ht_attach` (initial 0x84080000 or 0x04080000, then ORs of 0x9000000, 0x200000, 0x100000, 0x400000, 0x800000), `ieee80211_ht_deattach`, `ieee80211_ifattach` (zero) and `ieee80211_max_bandwidth_negotiation_process` (0x9000000 set, 0x8000000 clear); the ROM stores at offset 324 are PHY and ECC code on other objects. The vap is a heap object (`wifi_create_sta` allocates 580 bytes), so this is a heap-field writer census of the same kind as desk B's; it needs the coordinator's acceptance without a points-to lemma. Round apiz4a step 6 (vendor HT elements from hostapd) did not enter it, as this predicts (n80-triage 2026-12-21).",
+   "rom": false
+  },
+  "ieee80211_add_htinfo_vendor": {
+   "member": "ieee80211_ht.o",
+   "census_callers": [
+    "ieee80211_assoc_resp_construct"
+   ],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "its only call (`ieee80211_assoc_resp_construct` +0x286) sits in the same node-flags 0xc0 arm as `ieee80211_add_htcap_vendor`'s SoftAP call; flag 0x80 needs vap+324 bit 28, which no flash code sets (see `ieee80211_add_htcap_vendor`; heap-field census, coordinator to accept) (n80-triage 2026-12-21).",
+   "rom": false
+  },
+  "ieee80211_recv_sa_query_resp": {
+   "member": "ieee80211.o",
+   "census_callers": [
+    "ieee80211_setup_pmf"
+   ],
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_set_config",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_init_internal",
+    "esp_wifi_start"
+   ],
+   "disposition": "rig-gap",
+   "gate": "the SA Query Response receive handler that `ieee80211_setup_pmf` registers. Our C3 sends an SA Query Request only as a STA that receives an unprotected deauthentication or disassociation from its associated PMF AP, or as a SoftAP that receives an association request from a still-associated PMF station. In both cases an ordinary peer that answers the query is one that did not send the triggering frame: our hostapd, wpa_supplicant and C3 peers send protected teardown frames while they hold keys and cannot answer after losing them (apif-b reached the query and timeout bodies this way, never the response). Only a third party forging the trigger produces a response, which is crafted-frame injection (not approved, coordinator 2026-12-20). Attempts: apif-b (SA Query timeout, no response) (n80-triage 2026-12-21).",
+   "rom": false
+  },
   "cannel_scan_connect_state": {
    "member": "ieee80211_scan.o",
    "census_callers": [],
