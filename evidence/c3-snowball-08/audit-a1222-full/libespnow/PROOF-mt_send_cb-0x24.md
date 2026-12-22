@@ -174,3 +174,11 @@ flash and in each ROM. No other function in the 12 archives or either ROM calls 
 With both, the remaining TQ rows reduce to "tail users store at offset 0", which the follow-cells mode
 checks mechanically. Until then 0x24 stays debt. 0x62 stays debt as before.
 
+Tried and dropped:
+- **Following stale a1 through indirect calls.** Giving every non-OS-adapter indirect call site the
+  union of the address-taken functions' return summaries did not reach a fixpoint within the step
+  budget (rev3 and rev101, more than 650k function analyses, dirty set steady near 1,000). A debug
+  run counts 4,032 such call sites that read a1 after the call (flash + rev3), most of them in the BT
+  controller ROM. That is why the slot targets have to be resolved rather than unioned.
+- **Following in-object cells without ranges** (the default mode): 16 spurious invokers, as above.
+
