@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# pt-getie controls: ptsto.py --ret-uses with use 'read-bytes' and --null-edges (RETM.md; scenarios in c_retm.S). Needs
+# riscv32-esp-elf-as on PATH. Each check runs without and with the option; every mutant of the implementation must
+# fail at least one check.
+set -uo pipefail
+cd "$(dirname "$0")"
+D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; fail=0
+for c in 1 2 3 4 5 6 7 8; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r$c.o" c_retm.S || exit 1; done
+printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
+echo '{"372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
+checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
+    local PT=$1
+    # escaped names: node/buf (ESC-TYPE) and the globals' short names (G-ESC), each as NAME:REASON
+    esc() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --alloc buf=372:64 \
+              --fnptr --exact-ret --entry-refs "$D/refs.txt" "$@" 2>&1 >/dev/null |
+            awk '/^ESC-TYPE/{print $2 ":" $NF} /^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF}' | sort -u | xargs; }
+    has()  { [[ " $2 " == *" $3 "* ]] && echo "ok   $1: has $3" || echo "FAIL $1: [$2] lacks $3"; }
+    lacks(){ [[ " $2 " != *" $3"* ]] && echo "ok   $1: no $3" || echo "FAIL $1: [$2] has $3"; }
+    R='--ret-uses retm_ctl.json'
+    # CASE=1: an interior pointer node+600
+    e=$(esc "$D/r1.o")
+    has   'base'          "$e" node:return-to-external
+    has   'base'          "$e" g_past:field-of-escaped
+    e=$(esc $R "$D/r1.o")
+    lacks 'read'          "$e" node:
+    has   'read-inside'   "$e" g_in:ret-read-content
+    has   'read-edge'     "$e" g_edge:ret-read-content
+    lacks 'read-past'     "$e" g_past:
+    lacks 'read-before'   "$e" g_lo:
+    lacks 'read-buf'      "$e" buf:
+    lacks 'read-bin'      "$e" g_bin:
+    # CASE=2: getie's address escapes, so outside code may call it anywhere: the claim is void
+    e=$(esc $R "$D/r2.o")
+    has   'fnaddr'        "$e" node:return-to-external
+    has   'fnaddr'        "$e" g_past:field-of-escaped
+    # CASE=3: a pointer loaded from the node (an IE buffer): only its read words' contents escape
+    has   'loaded base'   "$(esc "$D/r3.o")" buf:return-to-external
+    e=$(esc $R "$D/r3.o")
+    lacks 'loaded'        "$e" buf:
+    lacks 'loaded'        "$e" node:
+    has   'loaded'        "$e" g_bin:ret-read-content
+    # CASE=4: an unknown offset into the node: every word's contents escape, the node itself does not
+    e=$(esc $R "$D/r4.o")
+    lacks 'unknown-off'   "$e" node:
+    has   'unknown-off'   "$e" g_past:ret-read-content
+    has   'unknown-off'   "$e" g_lo:ret-read-content
+    has   'unknown-off'   "$e" buf:ret-read-content
+    # CASE=8: a1 is outside the claim (A-PROTO is not assumed for a1): the node in a1 escapes
+    e=$(esc $R "$D/r8.o")
+    has   'a1'            "$e" node:return-to-external
+    # --null-edges (CASE=5..7): the register a beqz/bnez found zero holds 0 on that edge only
+    for c in 5 6 7; do has "null-edges base $c" "$(esc "$D/r$c.o")" node:return-to-external; done
+    lacks 'null-edges beqz'    "$(esc --null-edges "$D/r5.o")" node:
+    lacks 'null-edges bnez'    "$(esc --null-edges "$D/r6.o")" node:
+    has   'null-edges nonzero' "$(esc --null-edges "$D/r7.o")" node:return-to-external
+    # the schema refuses a read-bytes entry without a bound
+    echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
+    if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
+         "$D/r1.o" >/dev/null 2>&1; then echo "FAIL no-max: accepted"
+    else echo "ok   no-max: refused"; fi
+    # read-bytes without --exact-ret is refused (a1 would join a0 under the claim)
+    if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --entry-refs "$D/refs.txt" --ret-uses retm_ctl.json \
+         "$D/r1.o" >/dev/null 2>&1; then echo "FAIL no-exact-ret: accepted"
+    else echo "ok   no-exact-ret: refused"; fi
+}
+out=$(checks ..); echo "$out"; [[ $out == *FAIL* ]] && fail=1
+echo "checks: $(grep -c '^ok' <<<"$out") ok, $(grep -c '^FAIL' <<<"$out") failed"
+mutant() {   # $1 name, $2 python expression applied to ptsto.py's text s
+    local M; M=$(mktemp -d); cp ../*.py "$M/"; mkdir -p "$M/node"; cp ../node/*.py "$M/node/" 2>/dev/null
+    python3 - "$M/ptsto.py" "$2" <<'PY' || { echo "FAIL mutant $1: did not apply"; rm -rf "$M"; return 1; }
+import sys
+p, e = sys.argv[1], sys.argv[2]; s = open(p).read(); t = eval(e)
+assert t != s, 'no change'; open(p, 'w').write(t)
+PY
+    local n; n=$(checks "$M" | grep -c '^FAIL'); rm -rf "$M"
+    if [[ $n -gt 0 ]]; then echo "ok   mutant $1: $n check(s) fail"; else echo "FAIL mutant $1: every check passes"; return 1; fi
+}
+mutant retread-ptr-escapes  "s.replace(\"esc_add(c | SMEAR[('T', b)], why)\", 'esc_add(frozenset({x}), why)')" || fail=1
+mutant retread-no-content   "s.replace('ret_read(val, RETREAD[f.name])', 'pass')" || fail=1
+mutant retread-fnaddr-kept  "s.replace('f.name in RETREAD and f.name not in FNADDR: ret_read', 'f.name in RETREAD: ret_read')" || fail=1
+mutant retread-short-range  "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] - 3 <= o < x[2] + n - 1]) if FM[b]\")" || fail=1
+mutant retread-low-overlap  "s.replace(\"x[2] - 3 <= o < x[2] + n]) if FM[b]\", \"x[2] - 4 <= o < x[2] + n]) if FM[b]\")" || fail=1
+mutant retread-a1-covered   "s.replace(\"(f.name in RETNULL and f.name not in FNADDR)): esc_add(val1, 'return-to-external')\", \"(f.name in RETNULL and f.name not in FNADDR) or f.name in RETREAD): esc_add(val1, 'return-to-external')\")" || fail=1
+mutant retread-no-exact-ret "s.replace(\"if RETREAD and not (A.fnptr and A.exact_ret):\", \"if False:\")" || fail=1
+mutant retread-no-max-check "s.replace(\"assert isinstance(e_.get('max'), int) and 0 < e_['max'] <= 4096, ('ret-uses read-bytes max', n_)\", \"e_.setdefault('max', 4096)\")" || fail=1
+mutant null-edge-swapped    "s.replace(\"((mn == 'beqz' and t == int(o[-1], 16) and t != nxt[a]) or (mn == 'bnez' and t == nxt[a] and t != int(o[-1], 16))): st_ = nsz\", \"((mn == 'bnez' and t == int(o[-1], 16) and t != nxt[a]) or (mn == 'beqz' and t == nxt[a] and t != int(o[-1], 16))): st_ = nsz\")" || fail=1
+mutant null-edge-off        "s.replace('if A.null_edges and mn in', 'if False and mn in')" || fail=1
+exit $fail
