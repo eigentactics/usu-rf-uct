@@ -31,6 +31,13 @@
    "was": "gap-rig (open debt)",
    "now": "rig-gap",
    "reason_and_attempts": "sc_is_sync_frame calls it when a v2 sync frame is heard on a channel other than its AP's channel in the scan list ('fix channel'). Tried (coordinator's route): beacons for a second locally administered BSSID with a DS Parameter Set naming channel 5, then v2 frames from it, all on channel 6 (phase 'd' of c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-log-beaconB-20261218T072143): no 'fix channel' and no reach in any image; frames whose transmitter is not the rig AP interface's own address do not reach the air on this rig (as for ToDS above). Otherwise only adjacent-channel reception would trigger it."
+  },
+  "sc_decode_data.part.0": {
+   "member": "sc_esptouch_v2.o",
+   "was": "candidate (held: private ESP-Touch lead area; demoted by the 2026-12-19 coverage_report attribution audit)",
+   "now": "rig-gap",
+   "date": "2026-12-21",
+   "reason_and_attempts": "Coordinator 2026-12-21: the 2026-12-21 ruling 'reach-only receipts in private-lead areas' allows a reach-only receipt from ordinary ESP-Touch v2 provisioning, but that needs a real phone running ESP-Touch v2 on our own network. The snowball-06 method (FromDS frames injected through an AR9271 monitor interface) is crafted traffic, which the current board rules do not allow, and the board bench has no AR9271 attached. No board attempt was made. Its retail callers are sc_decode_data (whole) and sc_recv_completed +0x8a (whole)."
   }
  }
 }

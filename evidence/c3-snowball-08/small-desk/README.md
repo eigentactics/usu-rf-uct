@@ -17,7 +17,7 @@ pass leaves them as they are.
 |---|---:|---|---|
 | libcoexist | 29 | `evidence/c3-snowball-03/dispositions.json`: 24 no-c3-caller, 5 gpio-debug-only | unchanged |
 | libbtbb | 16 | `evidence/c3-snowball-01/dispositions.json`: 13 no-c3-caller, 3 cert-test-only | unchanged |
-| libsmartconfig | 22 | 16 no-c3-caller and 1 unreachable-on-c3 (`c3-snowball-06`); 4 rig-gap (`c3-snowball-07/smartconfig/dispositions-supersede-06.json`) | 21 unchanged; `sc_decode_data.part.0` held (below) |
+| libsmartconfig | 22 | 16 no-c3-caller and 1 unreachable-on-c3 (`c3-snowball-06`); 4 rig-gap (`c3-snowball-07/smartconfig/dispositions-supersede-06.json`) | 21 unchanged; `sc_decode_data.part.0` rig-gap (below) |
 | libwapi | 5 | 4 no-c3-caller (`c3-snowball-04`); `wapi_validate_pdu` rig-gap (`c3-snowball-08/libwapi/dispositions-supersede-04.json`) | unchanged |
 
 **Recheck.** All 17 pinned archives were scanned again with `riscv32-esp-elf-objdump -r`, looking
@@ -31,7 +31,7 @@ no referrer outside the ones the recorded dispositions already account for:
 - The two exceptions are `sc_decode_data.part.0`, covered below, and `wapi_validate_pdu`, whose
   only referrer is `wapi_process_packet_type` (rig-gap).
 
-**`sc_decode_data.part.0`: held (private); see coordinator.**
+**`sc_decode_data.part.0`: rig-gap (2026-12-21).**
 
 - 2026-12-19: the coverage_report attribution audit demoted it to candidate. No disposition has
   been recorded since.
@@ -41,8 +41,13 @@ no referrer outside the ones the recorded dispositions already account for:
   - `sc_recv_completed` at +0x8a, which is `whole`.
 - A reach receipt would need a trace probe on `.part.0` during a snowball-06-style ESP-Touch v2
   provisioning round. That would be a board proposal.
-- The body is ESP-Touch v2 decoding, though, so it falls inside the scope of the private
-  ESP-Touch leads, and it is held until the coordinator rules.
+- The body is ESP-Touch v2 decoding, so it falls inside the scope of the private ESP-Touch leads.
+  The ruling "2026-12-21 ruling: reach-only receipts in private-lead areas" allows a reach-only
+  receipt from ordinary ESP-Touch v2 provisioning, but case and proof work on it stays held.
+- **Rig-gap (coordinator, 2026-12-21).** Ordinary provisioning needs a real phone running ESP-Touch v2.
+  The snowball-06 method injects frames, which the current board rules do not allow, and the board
+  bench has no AR9271 attached. The disposition is recorded in
+  `c3-snowball-07/smartconfig/dispositions-supersede-06.json`. No board attempt was made.
 
 ## Partial entries
 
