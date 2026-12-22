@@ -45,6 +45,16 @@ The twins recover arms the audit counted as out of domain:
 
 The three DOUBT bodies keep strong: their labelled cases reach only sites that approved proofs cover.
 
+**Blast radius.** Some verifier inputs are shared: wave22/27/28/30.py and domain_overrides.json. So
+all 389 ledger bodies of the wave22, wave27, wave28 and wave30 families were regraded before
+(origin/main) and after (this branch), in `git archive` trees on a build host. 379 are identical in
+outcome, both-way count and one-way sites. The 10 that differ are exactly this lane's keys in those
+families.
+
+The other four keys are in other families: phy_init (phy), setup_ratetable (rate_tail),
+recv_action (wave8) and wifi_mode_set (wave11). For those the only edits are per-body entries in
+domain_overrides.json and catalog.py, so no other body's case stream or mutant changes.
+
 ## What changed
 
 **Labels** (`oracle/rv32/domain_overrides.json`, keyed by case index and case digest; each reason is in

@@ -53,9 +53,19 @@ So 0xee's taken arm is infeasible, given that limitation.
 
 ## 0x62 (not claimed)
 
-A NULL handler at msg+4 needs every one of the 123 `ieee80211_ioctl` call sites to store a function
-address there. That census is not done, so case 1 is labelled fail-closed and 0x62 stays one-way
-analysis debt.
+A NULL handler at msg+4 would need one of the 123 `ieee80211_ioctl` call sites to post a message
+without a function address at +4. That means 118 functions in libnet80211 and 2 in libespnow
+(esp_now_remain_on_channel, esp_now_switch_channel_tx).
+
+A first, per-function scan of the 118 libnet80211 callers finds that every one contains a store
+`sw rX,4(rY)` with rX formed by a HI20/LO12 pair naming a defined libnet80211 function. That is
+supporting evidence, not a proof:
+- the scan is not path-sensitive;
+- it does not tie rY to the message passed at each call;
+- it does not cover the two libespnow callers.
+
+So case 1 stays labelled fail-closed, and 0x62 stays one-way analysis debt until a per-call census is
+done.
 
 ## Reproduce
 
