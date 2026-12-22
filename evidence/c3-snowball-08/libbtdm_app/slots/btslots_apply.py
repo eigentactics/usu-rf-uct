@@ -26,6 +26,7 @@ Per site:
 """
 import collections, json, os, re, subprocess, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # siblings under python3 -I
 import btslots as B
 
 ARCHS = [l.split()[1] for l in open(os.path.join(os.path.dirname(__file__), "../../../../tools/c3-radio-archives.sha256"))
@@ -124,9 +125,8 @@ def body_probe(idf, census):
     return out
 
 
-def scrub(obj, idf):
-    """Held bodies (BT embargo): any held name in the output becomes "(held)"; load-site tags (LK)
-    are dropped. Needs BTSLOTS_HELD (the Claude-only held list); without it nothing is written."""
+def held_checker(idf):
+    """is_held(name) from the Claude-only held list (BTSLOTS_HELD); refuses to run without it."""
     path = os.environ.get("BTSLOTS_HELD")
     if not path:
         raise SystemExit("BTSLOTS_HELD is not set: refusing to write output that may name held bodies")
@@ -139,8 +139,15 @@ def scrub(obj, idf):
             member.setdefault(m.group(3), m.group(1))
 
     def is_held(n):
-        return n in held["bodies"] or member.get(n) in held["members"] or any(x in n for x in held["substrings"])
+        return (n in held["bodies"] or n in held["members"] or member.get(n) in held["members"]
+                or any(x in n for x in held["substrings"]))
+    return is_held
 
+
+def scrub(obj, idf):
+    """Held bodies (BT embargo): any held name in the output becomes "(held)"; load-site tags (LK)
+    are dropped. Needs BTSLOTS_HELD (the Claude-only held list); without it nothing is written."""
+    is_held = held_checker(idf)
     word = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*")
 
     def fix(x):

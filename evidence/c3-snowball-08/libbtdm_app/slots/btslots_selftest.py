@@ -5,6 +5,8 @@
 Each case is a hand-written function in objdump's text form; the expected events are listed.
 Mutations change one instruction and must change the result in the stated way."""
 import re
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # siblings under python3 -I
 import btslots as B
 
 
