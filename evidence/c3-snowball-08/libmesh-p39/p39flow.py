@@ -551,8 +551,9 @@ class Analyzer:
             tail = op == 'jr'
             if tail and reg == 'ra':
                 S.ret = (cap(S.ret[0] | st.get('a0')), cap(S.ret[1] | st.get('a1'))); return None
-            fnv = [a for a in v if isinstance(a, tuple) and a[0] == 'FN']
-            osv = [a for a in v if isinstance(a, tuple) and a[0] == 'OS']
+            # sorted: the order of the call records must not depend on set iteration (PYTHONHASHSEED)
+            fnv = sorted(a for a in v if isinstance(a, tuple) and a[0] == 'FN')
+            osv = sorted(a for a in v if isinstance(a, tuple) and a[0] == 'OS')
             if tail and v and all(isinstance(a, tuple) and a[0] == 'GV' and a[1].startswith('.L') for a in v) and f.jt:
                 return sorted(set(f.jt))
             if fnv and len(v) == 1:
@@ -773,7 +774,8 @@ def main():
     ap.add_argument('--osi-read', action='append', default=[], help='SLOTNAME:ARG:LEN: the slot only reads (copies out) LEN bytes at +0 of argument ARG and keeps nothing')
     ap.add_argument('--summary', action='append', default=[], help='FN: also print the summaries of FN (every argument register)')
     ap.add_argument('--report-push', default='esp_mesh_push_to_nwk_queue')
-    ap.add_argument('--mutate', default=None, help='control: FILE of sed-like edits "archive|FN|ADDR|old|new"')
+    ap.add_argument('--mutate', default=None, help='control: FILE of operand edits "archive|FN|ADDR|imm|OLD|NEW" (the last operand, an '
+                    'immediate, OLD -> NEW) or "archive|FN|ADDR|off|OLD|NEW" (the memory operand\'s offset OLD -> NEW)')
     ap.add_argument('--json', default=None)
     A_ = ap.parse_args()
     log = lambda m: print(m, file=sys.stderr)
@@ -788,11 +790,19 @@ def main():
         for line in lines:
             m = re.match(r'^Disassembly of section \.text\.(\S+):', line)
             if m: sec = m.group(1)
-            for (a, fn, ad, old, new) in muts:
+            for (a, fn, ad, kind, old, new) in muts:
                 if a == nm and fn == sec:
                     m2 = INS.match(line)
                     if m2 and int(m2.group(1), 16) == int(ad, 16):
-                        assert old in line, (line, old); line = line.replace(old, new); log('# MUTATED %s %s+%s: %s' % (a, fn, ad, line.strip()))
+                        head, _, tail = line.rpartition('\t')
+                        ops = tail.split('#')[0].strip().split(',')
+                        if kind == 'imm':
+                            assert ops[-1] == old, (line, old); ops[-1] = new
+                        else:
+                            mm = MEMOP.match(ops[-1]); assert mm and mm.group(1) == old, (line, old)
+                            ops[-1] = '%s(%s)' % (new, mm.group(2))
+                        line = head + '\t' + ','.join(ops)
+                        log('# MUTATED %s %s+%s: %s %s -> %s' % (a, fn, ad, kind, old, new))
             out.append(line)
         return out
     fns, bymem, glob, _ = load(A_.lst, A_.archives.split(','), mutate)
@@ -807,18 +817,22 @@ def main():
     A = Analyzer(fns, bymem, glob, osi, ext, ow, orr)
     # analyse the direct-call closure of the root (indirect calls are escapes, so nothing else can be reached
     # with a root frame address)
-    seen, q = set(), [glob[A_.root][0]] + [glob[x][0] for x in A_.summary]
-    while q:
-        f = q.pop()
-        if id(f) in seen: continue
-        seen.add(id(f))
-        for ad, rl in f.rel.items():
-            for t, sym in rl:
-                if t in ('R_RISCV_CALL', 'R_RISCV_CALL_PLT', 'R_RISCV_JAL') and not sym.startswith('.L'):
-                    g = A.resolve(f, sym)
-                    if g is not None and id(g) not in seen: q.append(g)
+    def closure_of(starts):
+        seen, q = set(), list(starts)
+        while q:
+            f = q.pop()
+            if id(f) in seen: continue
+            seen.add(id(f))
+            for ad, rl in f.rel.items():
+                for t, sym in rl:
+                    if t in ('R_RISCV_CALL', 'R_RISCV_CALL_PLT', 'R_RISCV_JAL') and not sym.startswith('.L'):
+                        g = A.resolve(f, sym)
+                        if g is not None and id(g) not in seen: q.append(g)
+        return seen
+    root_only = closure_of([glob[A_.root][0]])
+    seen = closure_of([glob[A_.root][0]] + [glob[x][0] for x in A_.summary])
     cl = [f for f in fns if id(f) in seen]
-    log('# %d functions, %d in the root call closure' % (len(fns), len(cl)))
+    log('# root call closure: %d functions (%d with the --summary functions added)' % (len(root_only), len(seen)))
     conv = solve(A, cl, log)
     root = glob[A_.root][0]
     # frame size from the prologue
@@ -839,7 +853,8 @@ def main():
     RS = A.analyse(root, rec)
     record_hook[0] = None
     out = collections.OrderedDict()
-    print('# p39flow: root %s frame %d, %d functions, converged=%s' % (A_.root, fr, len(fns), conv))
+    print('# p39flow: root %s frame %d, %d functions, root call closure %d (%d analysed with the --summary functions), converged=%s'
+          % (A_.root, fr, len(fns), len(root_only), len(seen), conv))
     print('## WATCHED STORES (root frame, sp-relative after prologue: site, offset, width, values, source)')
     for x in sorted(set(stores)): print('STORE\t%s+0x%x\tsp+%d\t%d\t%s\t%s' % (A_.root, x[0], x[1], x[2], x[3], x[4]))
     print('## ROOT FLAGS (unknown-offset frame writes, frame escapes, pointer-in-read-slot, outside-frame)')
@@ -874,7 +889,7 @@ def main():
             for r2, v2 in regs2.items():
                 if any(isinstance(a, tuple) and a[0] == 'P' and a[1] == k for a in v2):
                     q.append((desc2, r2, '%s+0x%x' % (g.name, addr2), fmt(v2)))
-    for c in closure: print('CALLEE\t' + '\t'.join(str(x) for x in c))
+    for c in sorted(closure, key=lambda c: tuple(str(x) for x in c)): print('CALLEE\t' + '\t'.join(str(x) for x in c))
     for nm in A_.summary:
         g = glob[nm][0]; U = A.SUM[id(g)]
         for k in range(8):

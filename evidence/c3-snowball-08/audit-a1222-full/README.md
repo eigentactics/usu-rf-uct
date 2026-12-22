@@ -102,16 +102,24 @@ No coverage (whole/candidate) changed.
 | `libespnow/PROOF-mt_send-0xe.md` | approved (review 72) |
 | `libpp/PROOF-hal_crypto_set_key_entry-gcmp.md` | approved (review 72) |
 | `libespnow/CONSTRUCTION-espnow-crypto-aborted-init.md` | approved (review 75 re-review) |
-| `libespnow/PROOF-mt_get_peer_info-0x8.md` | conditional (review 72). Needs the points-to run review 72 specifies: the `g_chm` writers, and the ctx value at all five `chm_start_op` sites, including the `pm_offchan_ready_or_defer` path. |
-| `libespnow/PROOF-mt_send_cb-0x24.md`, `txcbflow.py`, `txcbflow-results.txt` | changes requested (review 72); census done, escape rows to class |
+| `libespnow/PROOF-mt_get_peer_info-0x8.md`, `census-gchm.txt` | conditional (review 72). The review-72 census was added on 2026-12-22 (espnow-res): `g_chm` → the `.bss` global `gChmCxt`; exact writer sets with escapes classed; four of the five ctx sites and the deferred slot bounded. The `roc_sess_handler` ctx (the app's `rx_cb`) **needs a ruling**. For re-review. |
+| `libespnow/PROOF-mt_send_cb-0x24.md`, `txcbflow.py`, `txcbflow-results.txt`, `txcbflow2.py`, `txcbflow2-results.txt` | changes requested (review 72). The escape rows are now followed by `txcbflow2.py` (espnow-res, 2026-12-22): the invokers are still only `ppProcTxCallback`, and the residue is classed but not closed (index ranges; non-OS-adapter indirect a1 readers). 0x24 stays one-way. For review. |
 
 ## Debt
 
 - **mt_send_cb.**
-  - The census's escape rows (libpp 157, ROM rev3 33, ROM rev101 28) are not yet classed.
+  - The census's escape rows (libpp 157, ROM rev3 33, ROM rev101 28) are followed by `txcbflow2.py`.
+    Its residue stays open: congruence rows need index ranges, and stale-a1 rows need the non-OS-adapter
+    indirect call sites that read a1 resolved (see the proof).
   - 0x62 (eb+44 NULL) needs a heap invariant.
-- **mt_get_peer_info:** the points-to run above.
+- **mt_get_peer_info:** a ruling on the `wifi_roc_req_t.rx_cb` value domain, or a serialisation lemma for `chm_start_op` (the current context tables give {esp_timer, ext, ppTask}).
 - **libwapi:** the `wapi_sm_parse_wapi_ie` model is by hand and covers only the minimal IE.
 
 Retail listings stay outside the repository. To regenerate them, run
 `riscv32-esp-elf-objdump -dr --disassemble=SYM` on the pinned archives.
+
+## libsmartconfig and libmesh
+
+The libsmartconfig and libmesh fixes are in [README-scmesh.md](README-scmesh.md) (lane a1222-scmesh).
+That file covers the screens, the proofs (class L included), reviews 74 and 76, and the lowering
+tables (`lowering.json`).

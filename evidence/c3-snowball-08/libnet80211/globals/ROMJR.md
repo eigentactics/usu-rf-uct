@@ -40,7 +40,7 @@ gpm-close lane found this through 15 g_pm sites (libpp/refresh/ADDENDUM-gpm-esca
 
   The intra-function successors are kept as before, so classification can cost precision but not
   soundness.
-- **romflow.py** takes an optional ROM ELF argument:
+- **romflow.py** takes an optional `--elf ROM_ELF` (after main's optional fourth argument, the pointer cell):
   - a proven table continues at its targets (before, the cases were unreached);
   - a tail call gets a call row `tail jr rX with g_ic in ...` and ends the path;
   - without the ELF, no `jr` is a proven table, so each is reported as a tail call and its path also
@@ -80,6 +80,7 @@ escape sites are order-independent); all three ROM revisions for romflow.
 | libpp/refresh/census-gpm.txt (scope A) | yes | re-run: +15 ROM tail-call sites (the 15 that gpm-close already classed), +1 flash site `pm_check_state` 0x50 (a0 = g_pm+260.. at slot 400 `_coex_status_get(void)`: not-passed; it appears because a ROM tail now returns a0), and flash escape offsets widened (sites unchanged) | 16 sites | no: all settled in the gpm-close addendum's classes (re-run below); reviews 43/46 are already on hold for that addendum |
 | ptapply/rom-gic16.txt (romflow, g_ic+16..19 and +113..119), ESCAPES-rom.md's ROM rows, review 68's approved ROM parts (PROOF-mbn-gic16, PROOF-wcp-gic116, PROOF-esc-crypto_encap) | yes | re-run, rev0/rev3/rev101: byte-identical output | none | no |
 | romflow at the other cited ranges: g_ic+572..575 (REVIEW-71), +582..583 (controls), +628..631 and +444..447 (pointsto/stack README) | yes | re-run, all three revisions: byte-identical output | none | no |
+| romflow with cell 0x3fcdf864 (g_chm; audit-a1222-full/libespnow PROOF-mt_get_peer_info-0x8's ROM part, ranges 0..591 and 16..19) | yes | re-run, all three revisions: byte-identical (only `chm_is_at_home_channel` derives the object; no `jr` with it) | none | no |
 
 Why romflow does not change: the g_ic-deriving ROM functions (18 in rev3) contain three non-return
 `jr`s, all tail calls (`ampdu_dispatch` ×2, `wifi_rf_phy_disable`). At none of them is a g_ic-derived
@@ -87,7 +88,7 @@ value in a0-a7, and none of those functions has a jump table.
 
 **Not covered here** (other tools, not changed by this fix): review 56's `taint56.py`/`romref56.py`
 (sweep2 ROM slot readers), the snowball-07 reviewer copies of an older `romflow.py` (lemma-Q),
-`libpp/hal-tsf-desk`'s rom-census, and `libmesh-p39`'s p39flow. Whether they handle ROM `jr` the same
+`libpp/hal-tsf-desk`'s rom-census, `libmesh-p39`'s p39flow, and `audit-a1222-full/libespnow/txcbflow.py` (which already reports a `jr` through loaded words as a tail row, line ~176). Whether they handle ROM `jr` the same
 way needs a separate check. The points-to tool (`pointsto/ptsto.py`) already has its own split: a
 `jr` right after `lw rX,0(rY)` that follows an `add` is a switch, and anything else is an indirect tail
 call (ptsto.py around lines 280 and 1830). Unlike romjr.py, it does not check the table word against the
@@ -100,7 +101,8 @@ function's range.
     ptapply/controls/run-romflow.sh ROM_LISTING_DIR
     python3 -I globals/romjr.py esp32c3_rev3_rom.elf rom_rev3.s | tail -1          # class counts
     for r in rev0 rev3 rev101; do for rg in "16 19" "113 119" "572 575" "582 583" "628 631" "444 447"; do
-      python3 -B ptapply/romflow.py rom_$r.s $rg esp32c3_${r}_rom.elf; done; done          # vs main's romflow.py
+      python3 -B ptapply/romflow.py rom_$r.s $rg --elf esp32c3_${r}_rom.elf; done; done    # vs main's romflow.py
+    # and with the g_chm cell: romflow.py rom_$r.s 0 591 3fcdf864 --elf ... (and 16 19 3fcdf864)
     # globflow, main's vs fixed (and ROMJR_MUTANT=1), each census's own scope and targets:
     #   sweep2: --archives libnet80211.a --rom-elf rev3 rev101 --rom-ld rom.ld rom.eco3.ld
     #           --target g_ic:20-23 g_ic:580-583 g_ic:628-631 g_ic:572-575 g_ic:116-119

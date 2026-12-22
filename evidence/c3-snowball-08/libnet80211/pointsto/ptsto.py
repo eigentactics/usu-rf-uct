@@ -53,7 +53,8 @@ COPY = {'memcpy', 'memmove', 'memcpy_s'}
 # later use by other code (callbacks, queues, events, NVS): their arguments and contents escape.
 OSI_RETAIN = {'_set_isr', '_task_create', '_task_create_pinned_to_core', '_timer_setfn', '_queue_send',
               '_queue_send_from_isr', '_queue_send_to_back', '_queue_send_to_front', '_event_post',
-              '_nvs_set_blob', '_coex_wifi_request'}
+              '_nvs_set_blob', '_coex_wifi_request',
+              '_coex_schm_register_cb', '_coex_register_start_cb'}   # pt-stack fix: the adapter keeps the registered callback
 # slots that write nothing through their arguments (handles are opaque, no out-parameters)
 OSI_NOWRITE = {'_free', '_mutex_lock', '_mutex_unlock', '_mutex_delete', '_semphr_give', '_semphr_take',
                '_semphr_delete', '_log_write', '_log_writev', '_malloc', '_wifi_malloc', '_wifi_zalloc',
@@ -104,6 +105,7 @@ def canon(mem, sym, k):
     return (sym, k)
 GDEF = {}
 OSIKEY = [None]
+COAKEY = [None]; COA_BASE = 0x10000   # pt-stack --coa-arity
 
 def load_member(path, tag):
     secs = {}
@@ -377,6 +379,8 @@ def main():
     ap.add_argument('--dump', default=None)
     ap.add_argument('--trace-args', action='append', default=[], help='FN: print the a0-a7 atoms every analysed call site passes to FN (TRACE lines)')
     ap.add_argument('--osi-arity', default=None, help='osi_arity.py output: argument counts of the OS adapter slots')
+    ap.add_argument('--coa-arity', default=None, help='pt-stack: osi_arity.py --coex output: the coexistence adapter table '
+                    '(g_coa_funcs_p) is an adapter table as g_osi_funcs_p is; its slots keep their own key space (offset + 0x10000)')
     ap.add_argument('--rom', default=None, help='C3 ROM ELF: analyse its pp/net80211 code (node/romview.py)')
     ap.add_argument('--rom-live-ld', action='append', default=[], help='linker scripts whose live names bind flash references to ROM bodies')
     ap.add_argument('--layout', action='append', default=[], help='TYPE=SUB@OFF,SUB@OFF,...: sub-objects of an allocation')
@@ -452,8 +456,14 @@ def main():
                     'pointer-free objects (as --scalar-objects, no writers)')
     ap.add_argument('--ret-uses', default=None, help='pt-stack, with --fnptr: ret-uses/1 JSON: entry points whose outside callers '
                     '(by a source census) only test the returned value against NULL; their returns do not escape while their address has not')
+    ap.add_argument('--bytecopy-offsets', action='store_true', help='pt-stack: a byte-copy-guarded sub-word store at a known offset '
+                    'of a global or plain heap object writes the copied content to the overlapping words instead of smearing the object')
     ap.add_argument('--osi-event-copy', action='store_true', help='pt-stack: the adapter _event_post copies size bytes of its '
                     'data argument (esp_event_post): only those bytes\' contents escape, nothing is written through it')
+    ap.add_argument('--ind-arity', default=None, help='pt-stack: JSON {"sites": {"FN+0xADDR": {"nargs": N, "provenance": ...}}}: '
+                    'the callee type at an indirect call passes only the first N argument registers')
+    ap.add_argument('--copy-bounds', default=None, help='pt-stack: JSON {"sites": {"FN+0xADDR": {"max": N, "provenance": ...}}}: '
+                    'a reviewed bound on a block copy\'s length at that call (used by --range-copies)')
     ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
                     'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
     ap.add_argument('objs', nargs='+')
@@ -488,6 +498,19 @@ def main():
         for n_ in CBEXT: assert n_ not in EXT, ('--cb-tables ext entry already in the ext table', n_)
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
+    COPYB, COPYB_USED = None, set()
+    INDAR, INDAR_USED = {}, set()
+    if A.ind_arity:
+        iaj_ = json.load(open(A.ind_arity)); assert iaj_.get('schema') == 'ind-arity/1', 'ind-arity schema'
+        assert all(e.get('provenance') for e in iaj_['sites'].values()), 'ind-arity: every site needs a provenance'
+        for k_, e_ in iaj_['sites'].items():
+            fn_, ad_ = k_.rsplit('+', 1); INDAR[(fn_, int(ad_, 16))] = int(e_['nargs'])
+    if A.copy_bounds:
+        cbj_ = json.load(open(A.copy_bounds)); assert cbj_.get('schema') == 'copy-bounds/1', 'copy-bounds schema'
+        COPYB = {k: int(e['max']) for k, e in cbj_['sites'].items()}
+        assert all(e.get('provenance') for e in cbj_['sites'].values()), 'copy-bounds: every site needs a provenance'
+        if not A.range_copies: ap.error('--copy-bounds needs --range-copies')
+    if A.coa_arity: OSI.update({COA_BASE + int(k): v for k, v in json.load(open(A.coa_arity)).items()})   # pt-stack
     allocs = {}
     for s in A.alloc:
         # TYPE=SLOT:SIZE, or TYPE=SLOT:*@FN (any size, only at calls inside function FN)
@@ -544,15 +567,17 @@ def main():
         print('# rom: %d bodies, %d address-taken, %d live names, %d out-of-function branches' % (len(rfns), len(rtaken), len(rlive), len(ROMODD)), file=sys.stderr)
         for x in ROMODD: print('# rom odd branch', x, file=sys.stderr)
     OSI_ABS = ABS.get('g_osi_funcs_p')
+    COA_ABS = ABS.get('g_coa_funcs_p') if A.coa_arity else None   # pt-stack --coa-arity
     def gkey(mem, s_, k):
         # flash relocations of ROM-script data names and ROM absolute addresses share the @abs object;
         # every other address is anchor-aware (canon)
-        if s_ in ABS and s_ != 'g_osi_funcs_p': return ('@abs', ABS[s_] + k)
+        if s_ in ABS and s_ != 'g_osi_funcs_p' and not (A.coa_arity and s_ == 'g_coa_funcs_p'): return ('@abs', ABS[s_] + k)
         return canon(mem, s_, k)
     def resolve(mem, sym):
         r = byname.get((mem, sym)) or byname.get((None, sym))
         return r[0] if r and len(r) == 1 else (r[0] if r else None)
     OSIKEY[0] = canon(None, 'g_osi_funcs_p', 0)
+    if A.coa_arity: COAKEY[0] = canon(None, 'g_coa_funcs_p', 0)
     # pt-index: section sizes (a global's object is its defining section, as for the unknown-offset atom) and
     # the declared tables, by section: (base, stride, n)
     GSIZE, TABLES = {}, collections.defaultdict(list)
@@ -1192,6 +1217,10 @@ def main():
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
+            elif isinstance(x, tuple) and x[0] == 'G' and COAKEY[0] is not None and ((x[1], x[2]) == COAKEY[0] or (x[1] == '@abs' and COA_ABS is not None and isinstance(x[2], int) and x[2] + off == COA_ABS)) and width == 4:
+                out.add(('OC',))   # pt-stack --coa-arity: the coexistence adapter table
+            elif x == ('OC',) and width == 4:
+                out.add(('F', COA_BASE + off))
             elif x == NUL:
                 # pt-types --zero-init: a load through the allocation's NULL faults and reads nothing (A-NULL)
                 if not A.zero_init: out.add(X)
@@ -1545,10 +1574,17 @@ def main():
                             if not u.plain(): return fb('%s:%s:%s' % (g.name, r, u))
                             # a register the callee never dereferences, keeps or returns (e.g. a stale a1 holding an
                             # earlier stack address): its offset does not matter
-                            if not u.reads and not u.writes and not u.ret: continue
-                            if x[1] is None and (u.reads or u.writes): return fb('unknown-offset:%s:%s' % (g.name, r))
+                            if not u.reads and not u.writes and not u.ret and not u.vreads: continue
+                            if x[1] is None and (u.reads or u.writes or u.vreads): return fb('unknown-offset:%s:%s' % (g.name, r))
                             rets = rets | u.ret
                             for (o_, w_) in u.reads: reads.append((x[1] + o_, x[1] + o_ + w_, g.name))
+                            for (o_, j_) in u.vreads:
+                                # pt-stack --osi-event-copy: a read whose length is our argument j_ (bounded or constant)
+                                ls_ = [sc(y) for y in nobl(v)(ARGS[j_])]
+                                if not ls_ or any(y is None or y[2] is None for y in ls_): return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
+                                n_ = max(y[2] for y in ls_)
+                                if n_ > 4096: return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
+                                if n_: reads.append((x[1] + o_, x[1] + o_ + n_, g.name))
                             for (o_, w_) in u.writes: writes.append((x[1] + o_, x[1] + o_ + w_, g.name))
                 for lo_, hi_, gn in reads + writes:
                     if hi_ > 0: return fb('outside-frame:%s:%d..%d' % (gn, lo_, hi_))
@@ -1636,6 +1672,11 @@ def main():
                         rc_a2_ = nobl(v)('a2')
                         rc_len_ = n_ if n_ is not None else (max(sc(y)[2] for y in rc_a2_) if (A.index and rc_a2_ and all(sc(y) is not None and sc(y)[2] is not None for y in rc_a2_)) else None)
                         if rc_len_ is not None and not (0 <= rc_len_ <= 4096): rc_len_ = None
+                        # pt-stack --copy-bounds: a reviewed per-site bound on the copy length (the file's provenance)
+                        cb_key_ = '%s+0x%x' % (f.name, a)
+                        if COPYB is not None and cb_key_ in COPYB:
+                            COPYB_USED.add(cb_key_)
+                            rc_len_ = COPYB[cb_key_] if rc_len_ is None else min(rc_len_, COPYB[cb_key_])
                         def words(m, k):
                             if k is None or n_ is None: return set().union(*m.values()) if m else set()
                             return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
@@ -1835,6 +1876,12 @@ def main():
                         setRET(f, v('a0'), v('a1') if A.exact_ret else None); succ = []
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
+                    if (f.name, a) in INDAR:
+                        # pt-stack --ind-arity: the reviewed callee type passes only the first n argument registers (the
+                        # others are caller-saved: the call clobbers them, and the callee does not read them)
+                        INDAR_USED.add((f.name, a))
+                        for r in ARGS[INDAR[(f.name, a)]:]:
+                            if r != jreg(o): setr(r, {X})
                     if CHN is not None:   # pt-channels
                         tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); succ = [nxt[a]]; tg = 'done'
                     else: tg = resolve_ind(v(o[-1])); ires_note(tg)
@@ -1851,6 +1898,10 @@ def main():
                     if sw_ is not None and a in sw_: succ = sorted(t for t in jt_ if t in f.ins) if jt_ else sorted(f.ins)
                     elif jt_ and sw_ is None: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
+                        if (f.name, a) in INDAR:   # pt-stack --ind-arity (an indirect tail call)
+                            INDAR_USED.add((f.name, a))
+                            for r in ARGS[INDAR[(f.name, a)]:]:
+                                if r != jreg(o): setr(r, {X})
                         if CHN is not None:   # pt-channels
                             tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); tg = 'done'
                         else: tg = resolve_ind(v(o[0])); ires_note(tg)
@@ -1903,7 +1954,16 @@ def main():
                             sb_ = v(b)
                             if lo: s_, k = symadd(lo[0]); sb_ = frozenset({gatom(f.mem, s_, k)})
                             for x in absmap(sb_, 0 if lo else off):
-                                if isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), cont)
+                                # pt-stack --bytecopy-offsets: a byte at a known offset A of a global or plain heap object can
+                                # only become part of the words that overlap it (keys A-3..A+width-1); elsewhere the object smears
+                                if A.bytecopy_offsets and isinstance(x, tuple) and x[0] == 'G' and isinstance(x[2], int):
+                                    A_ = x[2] + (0 if lo else off)
+                                    for k in range(A_ - 3, A_ + STORES[mn]): setGM(x[1], k, cont)
+                                elif (A.bytecopy_offsets and isinstance(x, tuple) and x[0] == 'T' and isinstance(x[2], int)
+                                        and x[1] not in SUBRANGE and x[1] not in LAYOUT):
+                                    A_ = x[2] + off
+                                    for k in range(A_ - 3, A_ + STORES[mn]): setFM(x[1], k % STRIDE[x[1]] if x[1] in STRIDE else k, cont)
+                                elif isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), cont)
                                 elif isinstance(x, tuple) and x[0] == 'G': smear('G', x[1], cont)
                                 elif isinstance(x, tuple) and x[0] == 'S':
                                     if x[1] is None: escst = True; esc_add(cont, 'bytecopy-to-stack')
@@ -2164,7 +2224,7 @@ def main():
                 else: val = ('osi', r_[1], frozenset(r_[2]))
                 seeds[(id(g_), int(a_))] = val
         SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
-                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar)
+                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy, ind_arity=INDAR)
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)
@@ -2263,6 +2323,9 @@ def main():
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
+    if COPYB is not None:
+        for k_ in sorted(COPYB): print('COPYBOUND\t%s\t%d\t%s' % (k_, COPYB[k_], 'used' if k_ in COPYB_USED else 'unused'))
+    for k_ in sorted(INDAR): print('INDARITY\t%s+0x%x\t%d\t%s' % (k_[0], k_[1], INDAR[k_], 'used' if k_ in INDAR_USED else 'unused'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
     if SU is not None and A.stack_ires:

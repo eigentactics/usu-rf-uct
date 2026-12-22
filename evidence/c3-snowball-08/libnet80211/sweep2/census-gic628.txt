@@ -1,0 +1,155 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# n80-sweep2: globals/globflow.py (order-independent, main a7088e06) --target g_ic:628-631 over libnet80211.a + ROM rev3/rev101 (see README Commands)
+# rows naming a held body withheld: 6
+== g_ic:628-631 156
+  BULK libnet80211.a ieee80211_regdomain_update 0x12e memcpy len=(12, 12) (288, 288) 288
+  BULK libnet80211.a ieee80211_user_ie_init 0x30 memset len=(40, 40) (160, 160) 160
+  BULK libnet80211.a scan_add_ssid_do.constprop.0 0x214 strncpy len=(0, 255) (218, 218) 218
+  BULK libnet80211.a scan_add_ssid_do.constprop.0 0x6c memcpy len=(6, 6) (212, 212) 212
+  BULK libnet80211.a scan_add_ssid_do.constprop.0 0x80 memset len=(32, 32) (218, 218) 218
+  BULK libnet80211.a scan_profile_check 0x640 memcpy len=? (492, 492) 492
+  BULK libnet80211.a wifi_connect_process 0x2b6 memcpy len=(6, 6) (None, None) 720
+  BULK libnet80211.a wifi_init_process 0x4c memset len=(760, 760) (0, 0) 0
+  BULK libnet80211.a wifi_set_mac_process 0x72 memcpy len=(6, 6) (526, 526) 526
+  BULK libnet80211.a wifi_set_mac_process 0xd4 memcpy len=(6, 6) (520, 520) 520
+  BULK libnet80211.a wifi_sta_change_mac_internal 0x82 memcpy len=(6, 6) (526, 526) 526
+  BULK libnet80211.a wifi_sta_change_mac_internal 0xdc memcpy len=(6, 6) (526, 526) 526
+  ESC_EXT libnet80211.a cnx_node_alloc 0xc2 ic_del_key a5 (420, 420) None
+  ESC_EXT libnet80211.a esp_wifi_set_ap_key_internal 0x6c ic_del_ptk_and_gtk_alg a5 (0, 0) None
+  ESC_EXT libnet80211.a ht_recv_action_ba_addba_response 0x15a ic_ampdu_op a5 (0, 0) 0
+  ESC_EXT libnet80211.a ieee80211_ampdu_age_all 0x42 __ctzsi2 a5 (0, 0) 0
+  ESC_EXT libnet80211.a ieee80211_ampdu_age_bss.isra.0 0x58 __ctzsi2 a5 (0, 0) 0
+  ESC_EXT libnet80211.a ieee80211_construct_action_vendor_spec 0x256 ic_get_default_sched a3 (0, 0) None
+  ESC_EXT libnet80211.a ieee80211_freedom_deinit 0xa pp_unregister_tx_cb a5 (448, 448) None
+  ESC_EXT libnet80211.a ieee80211_freedom_init 0x14 ic_register_tx_cb a5 (448, 448) None
+  ESC_EXT libnet80211.a ieee80211_hostapd_beacon_txcb 0x38 ic_get_next_tbtt a3 (0, 0) 0
+  ESC_EXT libnet80211.a ieee80211_ioctl_process 0x9a pm_wake_up a4 (0, 0) None
+  ESC_EXT libnet80211.a ieee80211_sta_disconnect 0x32 pm_wake_up a0 (700, 700) 700
+  ESC_EXT libnet80211.a ppInstallKey 0x40 ppClearRxFragment a6 (492, 492) 492
+  ESC_EXT libnet80211.a ppInstallKey 0x7c ic_del_key a6 (492, 492) 492
+  ESC_EXT libnet80211.a ppInstallKey 0xbc ic_set_key a5 (492, 492) 492
+  ESC_EXT libnet80211.a wifi_ant_update 0x70 ant_dft_cfg a5 (0, 0) 0
+  ESC_EXT libnet80211.a wifi_destroy_softap 0x86 ic_set_interface a5 (0, 0) 0
+  ESC_EXT libnet80211.a wifi_destroy_sta 0x9a ic_set_interface a5 (0, 0) 0
+  ESC_EXT libnet80211.a wifi_hw_stop 0x11e pm_disconnected_stop a4 (0, 0) 0
+  ESC_EXT libnet80211.a wifi_hw_stop 0x128 ic_mac_deinit a4 (0, 0) 0
+  ESC_EXT libnet80211.a wifi_rf_phy_disable 0x54 ic_mac_deinit a3 (0, 0) 0
+  ESC_EXT libnet80211.a wifi_set_default_ssid 0x44 sprintf a5 (0, 0) 0
+  ESC_EXT libnet80211.a wifi_set_rx_policy 0x10a ic_set_mac a1 (520, 520) 520
+  ESC_EXT libnet80211.a wifi_set_rx_policy 0x118 ic_set_bssid a1 (520, 520) 520
+  ESC_EXT libnet80211.a wifi_set_rx_policy 0x3c ic_set_mac a1 (526, 526) 526
+  ESC_EXT libnet80211.a wifi_set_rx_policy 0x4e ic_set_mac a1 (520, 520) 520
+  ESC_EXT libnet80211.a wifi_set_rx_policy 0x84 ic_set_mac a1 (526, 526) 526
+  ESC_EXT libnet80211.a wifi_set_rx_policy 0x92 ic_set_bssid a1 (526, 526) 526
+  ESC_EXT libnet80211.a wifi_softap_start 0xb6 ic_set_vif a2 (520, 520) 520
+  ESC_EXT libnet80211.a wifi_sta_change_mac_internal 0x90 ic_set_mac a1 (526, 526) 526
+  ESC_EXT libnet80211.a wifi_station_start 0x7e ic_set_vif a2 (526, 526) 526
+  ESC_IND libnet80211.a _do_wifi_stop 0x64 a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a _do_wifi_stop 0x7a a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a ap_rx_cb 0x1e jr a6 (tail or switch) a5 (0, 0) 0
+  ESC_IND libnet80211.a cnx_node_alloc 0xe0 a0 via a4 (420, 420) None
+  ESC_IND libnet80211.a cnx_node_alloc 0xe0 a5 via a4 (320, 1340) 0
+  ESC_IND libnet80211.a cnx_node_remove 0x88 a0 via a4 (420, 420) None
+  ESC_IND libnet80211.a cnx_node_remove 0x88 a5 via a4 (320, 1340) 0
+  ESC_IND libnet80211.a esp_wifi_set_ap_key_internal 0x64 a0 via a5 (420, 420) None
+  ESC_IND libnet80211.a esp_wifi_unregister_wpa2_cb_internal 0x24 a4 via a5 (0, 0) 0
+  ESC_IND libnet80211.a esp_wifi_unregister_wpa_cb_internal 0x24 a4 via a5 (0, 0) 0
+  ESC_IND libnet80211.a free_bss_info 0x32 a4 via a5 (304, 304) 304
+  ESC_IND libnet80211.a free_bss_info 0x40 a4 via a5 (304, 304) 304
+  ESC_IND libnet80211.a free_bss_info 0x54 jr a5 (tail or switch) a0 (304, 304) None
+  ESC_IND libnet80211.a free_bss_info 0x54 jr a5 (tail or switch) a4 (304, 304) 304
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a3 via a5 (750, 750) 750
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (1, 1) 1
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (2, 2) 2
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (3, 3) 3
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (4, 4) 4
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (5, 5) 5
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (6, 6) 6
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (7, 7) 7
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x2a a4 via a5 (8, None) 8
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a3 via a5 (750, 750) 750
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (1, 1) 1
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (2, 2) 2
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (3, 3) 3
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (4, 4) 4
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (5, 5) 5
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (6, 6) 6
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (7, 7) 7
+  ESC_IND libnet80211.a ftm_initiator_cleanup 0x8c a4 via a5 (8, None) 8
+  ESC_IND libnet80211.a hostap_input 0x682 a5 via a4 (0, 0) 0
+  ESC_IND libnet80211.a hostap_recv_mgmt 0xaec a0 via a4 (420, 420) None
+  ESC_IND libnet80211.a hostap_recv_mgmt 0xaec a5 via a4 (320, 1340) 0
+  ESC_IND libnet80211.a ieee80211_ampdu_stop_age_timer.isra.0 0x26 jr a5 (tail or switch) a0 (588, 588) 588
+  ESC_IND libnet80211.a ieee80211_crypto_decap 0x9e a0 via a5 (304, 304) None
+  ESC_IND libnet80211.a ieee80211_crypto_decap 0x9e a0 via a5 (420, 420) None
+  ESC_IND libnet80211.a ieee80211_crypto_decap 0x9e a4 via a5 (0, 0) 0
+  ESC_IND libnet80211.a ieee80211_crypto_encap 0x72 a0 via a5 (420, 420) None
+  ESC_IND libnet80211.a ieee80211_ht_attach 0x120 a0 via a5 (588, 588) 588
+  ESC_IND libnet80211.a ieee80211_ht_deattach 0x82 jr a5 (tail or switch) a0 (588, 588) 588
+  ESC_IND libnet80211.a ieee80211_set_hmac_stop 0x1e a4 via a5 (0, 0) 0
+  ESC_IND libnet80211.a ieee80211_set_key 0x42 a4 via a5 (320, 416) 0
+  ESC_IND libnet80211.a ieee80211_unregister_wapi_cb 0x24 a4 via a5 (0, 0) 0
+  ESC_IND libnet80211.a scan_done 0x1c8 a0 via s4 (304, 304) None
+  ESC_IND libnet80211.a scan_done 0x1c8 a5 via s4 (304, 304) None
+  ESC_IND libnet80211.a wifi_deinit 0x48 a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a wifi_deinit 0x56 a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a wifi_get_user_ie 0x1c jr a4 (tail or switch) a5 (0, 0) 0
+  ESC_IND libnet80211.a wifi_init_process 0x96 a0 via a5 (526, 526) 526
+  ESC_IND libnet80211.a wifi_init_process 0xaa a0 via a5 (520, 520) 520
+  ESC_IND libnet80211.a wifi_log 0x62 a7 via a5 (304, 304) None
+  ESC_IND libnet80211.a wifi_set_config_process 0x58c a4 via a5 (533, 533) None
+  ESC_IND libnet80211.a wifi_set_rmac_timer 0x22 a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a wifi_set_rmac_timer 0x30 a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a wifi_set_rmac_timer 0x48 a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a wifi_set_rmac_timer 0x6e jr a5 (tail or switch) a0 (700, 700) 700
+  ESC_IND libnet80211.a wifi_set_rmac_timer 0x74 a0 via a5 (700, 700) 700
+  ESC_IND libnet80211.a wifi_set_rmac_timer 0x8c jr a5 (tail or switch) a0 (700, 700) 700
+  ESC_IND libnet80211.a wifi_set_vnd_ie_process 0x130 a3 via a5 (0, 0) 0
+  ESC_IND libnet80211.a wifi_set_vnd_ie_process 0x146 a3 via a5 (0, 0) 0
+  ESC_IND libnet80211.a wifi_set_wps_cb_process 0x28 a4 via a5 (0, 0) 0
+  ESC_IND rom_rev101 ieee80211_crypto_decap 0x400475ee a0 via a5 (420, 420) None
+  ESC_IND rom_rev101 ieee80211_crypto_decap 0x400475ee a4 via a5 (0, 0) None
+  ESC_IND rom_rev101 ieee80211_crypto_encap 0x40047574 a0 via a5 (420, 420) None
+  ESC_IND rom_rev101 ieee80211_crypto_encap 0x40047574 a4 via a5 (0, 0) None
+  ESC_IND rom_rev101 ieee80211_crypto_encap 0x40047574 a4 via a5 (320, 1340) None
+  ESC_IND rom_rev101 ieee80211_output_pending_eb 0x40045e78 a4 via a5 (420, 420) None
+  ESC_IND rom_rev101 ieee80211_output_process 0x400461bc a4 via a5 (0, 0) None
+  ESC_IND rom_rev101 wifi_rf_phy_disable 0x400474c2 a4 via a5 (0, 0) None
+  ESC_IND rom_rev3 ieee80211_crypto_decap 0x40045968 a0 via a5 (420, 420) None
+  ESC_IND rom_rev3 ieee80211_crypto_decap 0x40045968 a4 via a5 (0, 0) None
+  ESC_IND rom_rev3 ieee80211_crypto_encap 0x400458fa a0 via a5 (420, 420) None
+  ESC_IND rom_rev3 ieee80211_output_pending_eb 0x40043c80 a3 via a4 (420, 420) None
+  ESC_IND rom_rev3 ieee80211_output_process 0x40044064 a4 via a5 (0, 0) None
+  ESC_IND rom_rev3 wifi_rf_phy_disable 0x40045868 a4 via a5 (0, 0) None
+  ESC_IND rom_rev3 wifi_rf_phy_enable 0x400457b6 a4 via a5 (0, 0) None
+  ESC_MEM libnet80211.a chm_init 0xdc sw s6,0(a5) (0, 0) 0
+  ESC_MEM libnet80211.a clear_bss_queue 0x74 sw s1,308(s0) (304, 304) 304
+  ESC_MEM libnet80211.a ieee80211_scan_attach 0x9a sw a5,424(s0) (420, 420) 420
+  ESC_MEM libnet80211.a scan_add_ssid.isra.0 0x1ce sw a5,308(s1) (304, 304) 304
+  ESC_MEM libnet80211.a scan_start 0xe0 sw s3,64(a5) (304, 304) 304
+  ESC_MEM rom_rev101 ieee80211_output_pending_eb 0x40045e66 sw a4,424(a5) (420, 420) None
+  ESC_MEM rom_rev3 ieee80211_output_pending_eb 0x40043ca6 sw a3,424(a4) (420, 420) None
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 64) (533, 533) None
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 64) (304, 304) 304
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 64) (None, 0) None
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 68) (508, 508) None
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 68) (665, 665) None
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 68) (756, 756) None
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 68) (0, 0) 0
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 68) (None, None) 0
+  ESC_STK libnet80211.a wifi_log 0x98 indirect via a5 (frame slot 76) (304, 304) None
+  INDEXED libnet80211.a cnx_node_alloc 0xee sw w4 0(a5) (320, 1340) 0
+  INDEXED libnet80211.a cnx_node_remove 0x98 sw w4 0(a5) (320, 1340) 0
+  INDEXED libnet80211.a esp_wifi_set_ap_key_internal 0x66 sw w4 0(s0) (320, 1340) 0
+  INDEXED libnet80211.a hostap_recv_mgmt 0xafc sw w4 0(a5) (320, 1340) 0
+  INDEXED libnet80211.a ieee80211_ccmp_decrypt 0x194 sw w4 8(a5) (None, None) None
+  INDEXED libnet80211.a ieee80211_ccmp_decrypt 0x196 sw w4 12(a5) (None, None) None
+  INDEXED libnet80211.a ieee80211_mt_key_clear_mask 0x1e sw w4 8(a4) (None, None) 8
+  INDEXED libnet80211.a ieee80211_mt_key_set_mask 0x1a sw w4 8(a5) (None, None) 8
+  INDEXED libnet80211.a ieee80211_set_appie 0x13a sb w1 84(s0) (None, None) 84
+  INDEXED libnet80211.a ieee80211_set_tim 0x4a sb w1 0(a4) (431, 2478) 431
+  INDEXED libnet80211.a ieee80211_set_tim 0x66 sb w1 0(a4) (431, 2478) 431
+  INDEXED libnet80211.a wifi_station_set_config_local_2.constprop.0 0x456 sb w1 750(a5) (None, None) 750
+  STORE libnet80211.a ieee80211_register_wapi_cb 0x16 sw w4 628(a5) (628, 628) 628
+  STORE libnet80211.a ieee80211_unregister_wapi_cb 0x28 sw w4 628(s0) (628, 628) 628

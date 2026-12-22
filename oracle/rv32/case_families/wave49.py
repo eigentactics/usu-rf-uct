@@ -2011,12 +2011,31 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         mac_b = bytes([0xff, 0xff, 0xff, 0xff, 0xff, 0xff])
         mac_c = bytes([0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff])
         def _bc_case(state, sni0=0, is_sync=0, mac_ok=True, now=500, prev_t=50,
-                     seq=20, prev_seq=10, length=100, offset=10, data_f=1, grp_f=0,
+                     seq=20, prev_seq=10, length=None, offset=36, data_f=1, grp_f=0,
                      start_f=0, didx=1, gidx=8, e2=8, e3=8, e4=0, e5=1, e6=1, e7=60, e8=0,
                      e14=90, groups=1, score=55, cmp_ret=1, old_sc=40, repl_ret=0,
                      comp_ret=0, getsp_ret=1, snif24=1, slot=0, mode=1, mac12_ok=True,
                      mac16_ok=True, prev_seq12=None, old_sc_banks=None, other=None,
                      frame=0x08):
+            # Audit A-1222-full: sc_data_frame, sc_get_data_index, sc_group_frame, sc_start_frame and
+            # sc_get_group_index run as the retail bodies (wave49_callbacks.KEEP_REAL) on
+            # s1 = length - offset, so the packet length is chosen to give the frame kind the case names:
+            # a data frame with index k (1..8) at s1 = 64 * (2k - 1) + 26 (s1 = 90 for index 1, as before),
+            # a group frame with group index g at s1 = 127 + g / 8, a start frame at s1 = 1048, and
+            # s1 = 300 for none of them. The row offset (row+1) is 36, a value sc_is_sync_frame +0xd2
+            # stores (.rodata.sc_fixed_offset: 36, 44, 52, 56); the old 10 was stored by nothing.
+            # Index 0 and 9 are values no s1 gives (PROOF-sc_recv_callback_broadcast-pure-callees.md);
+            # such a case keeps index 1. g_touch_timeout is its only value, 30 (.data, no writer).
+            if length is None:
+                if data_f:
+                    s1 = 64 * (2 * (didx if 1 <= didx <= 8 else 1) - 1) + 26
+                elif grp_f:
+                    s1 = 127 + gidx // 8
+                elif start_f:
+                    s1 = 1048
+                else:
+                    s1 = 300
+                length = offset + s1
             pbuf = bytearray(0x40)
             pbuf[0] = frame
             pbuf[2:4] = pack("<H", length)
@@ -2074,7 +2093,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                         (arena + w49.LAYOUT["g_config_data"][1], pack("<I", cfg_addr)),
                         (arena + w49.LAYOUT["psni_info"][1], pack("<I", sni)),
                         (arena + w49.LAYOUT["br_addr"][1], mac_b),
-                        (arena + w49.LAYOUT["g_touch_timeout"][1], pack("<I", 15)),
+                        (arena + w49.LAYOUT["g_touch_timeout"][1], pack("<I", 30)),
                     ],
                 ),
                 (cfg_addr, bytes(cfg)), (pkt, bytes(pbuf)), (sni, bytes(sbuf)),
@@ -2085,7 +2104,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             dict(state=0, is_sync=0),
             dict(state=0, is_sync=1, sni0=0),
             dict(state=0, is_sync=1, sni0=1),
-            dict(state=2),
+            dict(state=7),                                            # completed row (sc_set_state stores 3 or 7)
             dict(state=3, mac_ok=False),
             dict(state=3, seq=10, prev_seq=10),                       # seq_delta == 0
             dict(state=3, seq=2000, prev_seq=10, now=100, prev_t=50), # seq_delta > 999, !long_gap
@@ -2096,7 +2115,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             dict(state=3, data_f=0, grp_f=0, start_f=1, snif24=0),    # start frame, no log
             dict(state=3, didx=9),                                    # last_index > 8
             dict(state=3, didx=1, e5=2, e8=1),                        # didx < e5 -> sync_pos, e8=1 -> pkg_save
-            dict(state=3, didx=1, e5=1, e14=50, length=100, e8=0),    # didx==e5 && e14!=len -> e8=1 -> pkg_save
+            dict(state=3, didx=1, e5=1, e14=50, e8=0),                # didx==e5 && e14!=len -> e8=1 -> pkg_save
             dict(state=3, didx=2, score=0),                           # score == 0
             dict(state=3, didx=0, e2=0, score=55),                    # position-1 (0xffff) > 310
             dict(state=3, didx=2, score=55, old_sc=40, cmp_ret=1, comp_ret=1, getsp_ret=0), # old < score, differs, complete->6!

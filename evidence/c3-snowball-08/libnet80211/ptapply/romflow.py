@@ -4,7 +4,7 @@
 """Flow-sensitive ROM g_ic tracker (adopted from review 68's romflow3.py, 2026-12-22, unchanged except
 this header; it replaces pt-apply's romgic.py, which review 68 showed unsound).
 
-    python3 -B romflow.py ROM_LISTING LO HI [ROM_ELF]
+    python3 -B romflow.py ROM_LISTING LO HI [CELL_ADDR_HEX] [--elf ROM_ELF]
 
 ROM_LISTING is `objdump -d --no-show-raw-insn` of a C3 ROM ELF. Per function that contains a
 `lui r,0x3fce0`, a forward may-analysis over the function's CFG tracks &g_ic_ptr+k (from lui/addi), and
@@ -20,17 +20,20 @@ different-global load through a recycled lui register rejected; on the real ROM 
 writers of g_ic+582 (wifi_rf_phy_enable/disable) and +583 (ieee80211_ampdu_start_age_timer) found."""
 import os, re, sys
 from collections import defaultdict
-GP = 0x3fcdf860
+_ELF = None
+if '--elf' in sys.argv:   # romjr (2026-12-22): the ROM ELF for jump-table words; removed before the positional args
+    _k = sys.argv.index('--elf'); _ELF = sys.argv[_k + 1]; del sys.argv[_k:_k + 2]
+GP = int(sys.argv[4], 16) if len(sys.argv) > 4 else 0x3fcdf860   # optional 4th arg: another ROM pointer cell (espnow-res: g_chm 0x3fcdf864)
 lo, hi = int(sys.argv[2]), int(sys.argv[3])
 # romjr fix (2026-12-22): a `jr rX` other than `jr ra` used to end the path with no row. It is now
 # classified by ../globals/romjr.py: a proven local jump table continues at the table's targets (before,
 # the switch cases were never analysed); anything else is an indirect tail call and gets a call row
-# ("tail jr") like jal/jalr. ROM_ELF supplies the table words; without it no jr is a proven table, so
+# ("tail jr") like jal/jalr. --elf ROM_ELF supplies the table words; without it no jr is a proven table, so
 # every one is reported as a tail call and its path also continues at every instruction (fails closed).
 import importlib.util as _ilu
 _sp = _ilu.spec_from_file_location('romjr', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'globals', 'romjr.py'))
 romjr = _ilu.module_from_spec(_sp); _sp.loader.exec_module(romjr)
-_img = romjr.RomImage(sys.argv[4]) if len(sys.argv) > 4 else None
+_img = romjr.RomImage(_ELF) if _ELF else None
 FN = re.compile(r'^([0-9a-f]{8}) <([^>]+)>:')
 INS = re.compile(r'^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$')
 body, cur = {}, None
