@@ -8,6 +8,51 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-types (step 2 of the unblock plan): additions, all opt-in
+
+Sibling lanes claude/pt-arity (external arity/retain table) and claude/pt-channels (OS-adapter
+channels) change ptsto.py in parallel. Every pt-types change is behind one of the options below and is
+marked `pt-types` in the source; with none of them given the output is unchanged (`controls/run.sh` and
+`eb/controls-eb.sh` pass as before). Controls: `types/controls-types.sh` (`types/c_fp.S`).
+
+- `--exact-ret`: a direct call to an analysed function returns exactly what the callee's `ret` and
+  tail-exit sites hold, a0 and a1 kept apart (RET/RET1), instead of that join plus X. Calls to
+  externals, to bodiless functions and unresolved indirect calls keep X (and ESC). This removes the X
+  that made `esf_buf_alloc_dynamic`'s own eb an untracked base after `esf_buf_alloc_dynamic_default_handler`
+  (which returns 0) and that a1 = X added to every allocation wrapper's result.
+- `--auto-alloc`: every OS-adapter allocation call (`ALLOC_SLOTS`: `_malloc`, `_wifi_malloc`, `_wifi_zalloc`,
+  `_wifi_calloc`, `_malloc_internal`, `_zalloc_internal`, `_calloc_internal`, the two reallocs) that no
+  `--alloc` names is its own tracked type `@FUNCTION+0xADDR` (allocation-site abstraction). Heap containers
+  (function tables, queues, BA/reorder state, per-node TX structures) are then tracked objects, so a
+  vap/node/eb pointer stored into them is a field write, not an escape. A realloc result is also the old
+  block, and the new block holds the old block's contents.
+- `--fnptr` (function-pointer and global-escape model):
+  - a function address is the G atom of its defining section and offset (`FNKEY`); an indirect call or
+    indirect tail jump whose target register holds only function atoms (and NULL, which faults) calls
+    exactly those functions, binding their parameters directly;
+  - an unresolved indirect target may be code outside the model (an application or ESP-IDF callback):
+    its arguments and their contents escape (`indirect-unresolved`; before, nothing escaped there), and
+    its result includes ESC;
+  - initial contents: each R_RISCV_32 data relocation seeds the word it initialises (function tables,
+    callback structs); before, a load saw only stored values;
+  - an escaped function address makes the function an external entry point (`FN-ESC` under
+    `PTSTO_DEBUG=esc|esctype|fnesc`): its parameters become X | ESC from then on;
+  - an escaped global (`GESC`: its address reached an external, untracked memory or an unresolved call;
+    or code outside the set names it) escapes its stored and initial contents, and later stores into it;
+    a load from it also returns X | ESC (outside code may have stored there);
+  - what an external entry point returns (a0 and a1) escapes (`return-to-external`; before, nothing
+    escaped there), unless every C declaration of it is `void` (`--entry-refs` third column) and its
+    address has not escaped;
+  - store-through-untracked also escapes G atoms (function and global addresses), not only T atoms.
+- `--entry-refs FILE` (with `--fnptr`; FILE from `types/entry_refs.py IDF_PATH OBJ...`): the closed world.
+  Only functions that code outside the analysed archives names (ESP-IDF sources and headers, other
+  prebuilt archives' undefined symbols), ROM bodies under `--rom-elf` with ROM-script names, and
+  `--extern-entry` are external entry points from the start; others become entry points only when their
+  address escapes. Without it every global or address-taken function is an entry point, as before.
+  Globals named by FILE or by `--rom-ld` scripts start escaped.
+- `--diag-no-cascade`: DIAGNOSTIC ONLY, unsound. Loads from untracked memory do not return ESC, so each
+  ESCAPE line is a root escape. The output says so; it is never evidence.
+
 ## claude/n80-pt-eb (eb lane): additions, all opt-in except two soundness fixes
 
 New options (nothing changes when they are absent):
