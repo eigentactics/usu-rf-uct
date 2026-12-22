@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "3c8d65c7f1d028d070a99b53d51043db993ba8bfa670736dec835412a0f31c59",
+  "retail": "574c9ad90c0110993045429eeec6ea49b587f104c67fa97bd4b15c7d06b9aa27"
+ },
+ "elf_sha256": "a2312dccb9141c860e51cff494da59047b6d7d96c35577e0f63209865dd540ed",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z7 (as round apiz7; n80-triage Q1r: the ROM-override image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "C3_ROM_OVERRIDE, C3_ROM_OVERRIDE_ONLY=wifi_is_started;ieee80211_is_tx_allowed;ieee80211_output_pending_eb, C3_ROM_OVERRIDE_TABLES=c",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

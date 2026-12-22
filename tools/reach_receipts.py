@@ -174,6 +174,11 @@ OVERRIDE_RUNS = {
         "z1r": ("1b7ae95fd234d605de0e95dac5cad5268f10397ca3bd6d3bb66b9f1e611488cc",
                 "c3-snowball-08/libnet80211/apiz1r-20261221T154834", "pass"),
     },
+    # libnet80211 round apiz7r (n80-triage Q1r): scenario z7, C3_ROM_OVERRIDE_ONLY the three Q1r bodies, tables c.
+    "evidence/c3-snowball-08/libnet80211/apiz7r-20261221T214923/reached.json": {
+        "z7r": ("3c8d65c7f1d028d070a99b53d51043db993ba8bfa670736dec835412a0f31c59",
+                "c3-snowball-08/libnet80211/apiz7r-20261221T214923", "pass"),
+    },
     "evidence/romov-cov-01/reached.json": {
         "http-wpa2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-wpa2", "pass"),
         "http-sae": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-sae", "pass"),
