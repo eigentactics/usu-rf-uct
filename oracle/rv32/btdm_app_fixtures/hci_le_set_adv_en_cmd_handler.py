@@ -92,13 +92,13 @@ SCENARIOS = [
     dict(enable=0, legacy_id=1, states=(0, 2, 0, 0)),             # stopped, hook (id, 0, 0)
     dict(enable=0, legacy_id=1, states=(0, 2, 0, 0), hooks=False),
     dict(enable=0, legacy_id=1, states=(0, 2, 0, 0), hooks="slot_null"),
-    dict(legacy_id=255, rets={"ip_slot_1196": 7}),                # no free activity -> 7
+    dict(legacy_id=255, states=(1, 1, 1, 1)),                       # no free activity -> 7
     dict(legacy_id=255, aux=[0, 3], states=(0, 1, 0, 0)),          # new legacy set 0, aux 3
     dict(legacy_id=1, states=(0, 2, 0, 0)),                        # already enabled -> 12
     dict(own_addr=1, rets={"mod_slot_0": 1}),                      # random address unset -> 18
     dict(own_addr=1, rets={"mod_slot_0": 0}),                      # random address copied
     dict(own_addr=3, props=0x10),                                  # RPA with random fallback
-    dict(props=0x13, rets={"ip_slot_1196": 7}),                    # no auxiliary activity -> 7
+    dict(props=0x13, states=(1, 1, 1, 1)),                           # no auxiliary activity -> 7
     dict(props=0x15, rets={"ip_slot_1240": 1}),                    # directed peer rejected -> 11
     dict(props=0x1d),                                              # high duty directed
     dict(props=0x12),                                              # scannable undirected

@@ -26,7 +26,7 @@ SCENARIOS = [
     (dict(), dict(states=(0, 7, 0, 0), scan_at=1)),            # scanning -> 12
     (dict(), dict(states=(1, 2, 3, 0), param_ptr=None)),       # new activity, block allocated
     (dict(), dict(states=(1, 2, 3, 0))),                       # new activity with a block
-    (dict(), dict(rets={"ip_slot_1196": 9})),                  # no free activity -> 9
+    (dict(), dict(states=(1, 2, 3, 1))),                         # no free activity -> 7 (bt-audit)
     (dict(interval=0x20, window=0x30), dict()),                # window above interval -> 18
     (dict(t=2), dict()),                                       # bad type -> 18
     (dict(interval=4, window=3), dict()),                      # window below 4 -> 18

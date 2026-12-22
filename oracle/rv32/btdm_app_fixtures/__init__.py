@@ -148,3 +148,40 @@ def snapshot(callback, cpu, rv, spec):
         except Exception:
             snaps.append(f"<unmapped {reg}>")
     return (callback + "#mem", *snaps)
+
+
+def activity_free_get(machine, cpu, rv, regs, env_slot):
+    """r_llm_activity_free_get(&id) (r_ip_funcs_p[1196/4]) as the mask ROM computes it (rev3,
+    bt-audit 2026-12-21): *id = 0; walk the activities (68-byte entries at p_llm_env+8, state byte
+    +64) below r_sdk_config_get_opts()[13] (ble_max_act); the first with state 0 is cleared at
+    +40..+63, gets 1650 at +48 and +58, and is returned with 0 and *id = its index; with none free
+    it returns 7 with *id = ble_max_act. (Retail also zeroes that activity's BLE-core register
+    word and calls two rule-deregister slots; the register is MMIO, and the slots are stubs here.)
+    The case must model the configuration (ret_by_cb "plf_slot_56", the stub of
+    r_sdk_config_get_opts) and p_llm_env (env_slot, an arena address). Returns False, writing
+    nothing, when it does not or the memory is unmapped: the caller then keeps its old answer,
+    which tools/bt_hook_value_check.py reports and domain_overrides.json labels."""
+    from struct import pack
+    model = getattr(machine, "ret_by_cb", None) or {}
+    cfg = model.get("plf_slot_56")
+    if cfg is None:
+        return False
+    try:
+        nb = bytes(cpu.mem_read(cfg + 13, 1))[0]
+        env = int.from_bytes(bytes(cpu.mem_read(env_slot, 4)), "little")
+        table = int.from_bytes(bytes(cpu.mem_read(env + 8, 4)), "little")
+        states = [bytes(cpu.mem_read(table + 68 * i + 64, 1))[0] for i in range(nb)]
+    except Exception:
+        return False
+    free = next((i for i, s in enumerate(states) if s == 0), None)
+    if free is None:
+        cpu.mem_write(regs[0], bytes([nb]))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, 7)
+        return True
+    act = table + 68 * free
+    cpu.mem_write(act + 40, bytes(24))
+    cpu.mem_write(act + 48, pack("<H", 1650))
+    cpu.mem_write(act + 58, pack("<H", 1650))
+    cpu.mem_write(regs[0], bytes([free]))
+    cpu.reg_write(rv.UC_RISCV_REG_A0, 0)
+    return True

@@ -6511,19 +6511,19 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "phy_i2c_enter_critical": {0xd6, 0x2a6, 0x2fe, 0x302},  # libphy: (x) 4 in another function of the same section
         "phy_i2c_exit_critical": {0xd4, 0x2a4, 0x2fc, 0x300},  # libphy: (x) 4 in another function of the same section
         "ram1_fe_i2c_reg_renew": {0xcc},  # libphy: (x) 1 in another function of the same section
-        # 0xa2: infeasible: re-read of phy_param+229 (the registered flag) after the call to
-        #   register_chipv7_phy_init_param; 0x8c found it clear, and that callee is a leaf that
-        #   stores only phy_param+242..287 and its .LANCHOR4 table. The only store to
-        #   phy_param+229 in libphy.a is this body's own at 0x1ac. librftest also references
-        #   phy_param, but its only stores to +229 write zero (test_rf_cal_level 0x4e, phy_init
-        #   0x18), so none can make the flag non-zero; ESP-IDF calls this body only under
-        #   s_phy_access_lock (review 2026-12-03: tools/infeasible_sites.json)
-        #   (phy_hook_cases/register_chipv7_phy.py, fixtures/phy-power-01).
-        "register_chipv7_phy": {0xa2},  # libphy: 1 one-way, infeasible (single-threaded re-read)
+        # 0xa2 (re-read of phy_param+229 after register_chipv7_phy_init_param): one-way, NOT
+        #   infeasible. Review 65 (2026-12-21) rejected the single-threaded infeasibility proof:
+        #   the public esp_phy_load_cal_and_init() takes no lock, so an application call racing
+        #   the stack's esp_phy_enable() can set the flag inside the window
+        #   (evidence/c3-snowball-08/libphy/REVIEW-65.md). Excused here only because no case
+        #   reaches it yet (as the "not reached" entries above); with no reviewed proof in
+        #   tools/infeasible_sites.json the body is evidence_strength "partial".
+        "register_chipv7_phy": {0xa2},  # libphy: 1 one-way, not reached (proof rejected, review 65)
         # 0x23e: infeasible: attenuation > 120 never holds. It starts at 24 per gain (0x134) and
         #   only the +20 step raises it, which needs the gain index at 6 first: from index 2 four
         #   increments leave no +20 step, from index 3 the fourth attempt is the only one, so
-        #   attenuation <= 44 (phy_hook_cases/set_rx_gain_cal_iq.py, fixtures/phy-power-01).
+        #   attenuation <= 44 (phy_hook_cases/set_rx_gain_cal_iq.py, fixtures/phy-power-01; reviewed
+        #   proof: evidence/c3-snowball-08/libphy/PROOF-set_rx_gain_cal_iq-0x23e.md, review 65).
         "set_rx_gain_cal_iq": {0x23e},  # libphy: 1 one-way, infeasible (attenuation <= 44)
         "rom1_chip_i2c_readReg": {0xd2, 0x2a2, 0x2fa, 0x2fe},  # libphy: (x) 4 in another function of the same section
         "rom1_chip_i2c_writeReg": {0x22c, 0x284, 0x288},  # libphy: (x) 3 in another function of the same section
@@ -7364,7 +7364,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "r_lld_legacy_adv_dynamic_pti_process": {0x4c, 0xb8, 0x162, 0x1d4, 0x256, 0x2b2, 0x306, 0x354},  # libbtdm_app: (a) assert/hang exit 0x4c, 0xb8, 0x162, 0x1d4, 0x256, 0x2b2, 0x306, 0x354
         "r_llm_adv_hdl_to_id": {0x52, 0x56, 0x94, 0x9c, 0xb0},  # libbtdm_app: 3 never executed; 2 one-way, not reached by case_search.py search
         "r_llm_adv_set_dft_params": {0xea, 0xee},  # libbtdm_app: 2 one-way, not reached by case_search.py search
-        "f_hci_le_set_ext_adv_en_cmd_handler": {0x2c4, 0x314},  # libbtdm_app: 2 one-way, not reached by case_search.py search
+        "f_hci_le_set_ext_adv_en_cmd_handler": {0x2c4, 0x314, 0x346, 0x5f8},  # libbtdm_app: 2 one-way, not reached by case_search.py search; 0x346, 0x5f8: one-way since the retail r_llm_activity_free_get model (bt-audit): the body finds a free activity itself before the call, so a failed allocation after it is not shown in domain (proof candidate)
         "f_ll_enc_rsp_handler": {0x6c},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "f_ll_pause_enc_rsp_handler": {0x78},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_hci_tl_hci_pkt_handler": {0x72, 0xa2},  # libbtdm_app: 2 one-way, not reached by case_search.py search

@@ -36,7 +36,7 @@ CALLBACK_EFFECTS = {"ip_slot_1348": L._lookup, "ip_slot_1196": E._free_act}
 
 
 def _case(base, legacy_id=1, env215=0, cfg37=1, cfg34=1, state=1, imin=0x20, imax=0x40,
-          typ=0, own=0, peer_type=0, chmap=7, policy=0, hooks=True, rets=None, aux=None):
+          typ=0, own=0, peer_type=0, chmap=7, policy=0, hooks=True, rets=None, aux=None, busy=False):
     args, mem = base[0]
     arena = bytearray(mem)
     cmd = bytearray(16)
@@ -59,13 +59,16 @@ def _case(base, legacy_id=1, env215=0, cfg37=1, cfg34=1, state=1, imin=0x20, ima
         table[s:s + 4] = pack("<I", PARAMS + 0x40 * i)
         table[s + 4:s + 10] = bytes([0xee] * 6)
         table[s + 61], table[s + 64] = 7, state if i == (legacy_id if legacy_id != 255 else 0) else 0
+        if busy and table[s + 64] == 0:
+            table[s + 64] = 1
     cfg240 = bytearray(64)
     cfg240[34], cfg240[37] = cfg34, cfg37
     overlay = [(ENV, bytes(env)), (TABLE, bytes(table)), (PARAMS, bytes(params)),
-               (CFG240, bytes(cfg240)), (E.CO_NULL, bytes(6)), (TYPE2PROP, ROM_TYPE2PROP)]
+               (CFG240, bytes(cfg240)), (E.CO_NULL, bytes(6)), (TYPE2PROP, ROM_TYPE2PROP),
+               (E.CFG, bytes(13) + bytes([4]) + bytes(2))]   # r_sdk_config_get_opts: ble_max_act 4
     if hooks == "slot_null":
         overlay.append((E.COEX_TBL + 4, bytes(4)))
-    model = {"plf_slot_240": CFG240, "w54_legacy_id": legacy_id, "w54_aux": list(aux or [2]),
+    model = {"plf_slot_56": E.CFG, "plf_slot_240": CFG240, "w54_legacy_id": legacy_id, "w54_aux": list(aux or [2]),
              "ip_slot_1196": 0, "mod_slot_0": 0}
     model.update(rets or {})
     return (E.CMD + E.ARENA, 0x2006), case_memory(arena, overlay, model)
@@ -74,7 +77,7 @@ def _case(base, legacy_id=1, env215=0, cfg37=1, cfg34=1, state=1, imin=0x20, ima
 SCENARIOS = [
     dict(env215=2),                                   # extended HCI in use -> 12
     dict(cfg37=0),                                    # legacy not allowed -> 12
-    dict(legacy_id=255, rets={"ip_slot_1196": 7}),    # no free activity -> 7
+    dict(legacy_id=255, busy=True),                   # no free activity -> 7
     dict(legacy_id=255, aux=[2]),                     # new legacy activity 2
     dict(state=2),                                    # set enabled -> 12
     dict(typ=5),                                      # bad type -> 18

@@ -1,28 +1,16 @@
 {
   "policy": "Owner-approved 2026-12-03. A one-way branch site whose other outcome is proven impossible counts toward evidence_strength 'strong' (ledger_sync.py) only when its written proof was reviewed by someone other than the author. The entry then lists the site in 'infeasible_sites' and keeps its literal branch_coverage. A codegen-changing edit that touches such a site's condition, or code reachable only through its never-taken arm, needs fresh evidence: a new reviewed proof or cases (HANDOFF.md refactoring policy). Sites are retail body offsets, as in verify.py's exemption table. Domain of the OS-adapter (class A/B logging-guard) proofs, as amended 2026-12-18 (infeasible-review-05; supersedes infeasible-review-02's wording for class A, class B unaffected): \"After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.\"",
   "sites": {
-    "register_chipv7_phy": [
-      {
-        "archive": "libphy.a",
-        "site": "0xa2",
-        "argument": "bnez on the 'registered' flag at phy_param+229, re-read right after the call to register_chipv7_phy_init_param; the read at 0x8c already found it clear. That callee is a leaf storing only phy_param+242..287 and its .LANCHOR4 table. Within libphy.a the only store to +229 is this body's own (0x1ac, after the branch). librftest, libbtbb and libbttestmode also reference phy_param; librftest's only stores to +229 write zero (test_rf_cal_level 0x4e, phy_init 0x18), libbtbb/libbttestmode have none. A non-zero value at 0xa2 would need a concurrent non-zero store, and ESP-IDF calls this body only from esp_phy_load_cal_and_init under s_phy_access_lock.",
-        "evidence": "evidence/phy-power-01/README.md; oracle/rv32/verify.py assert_hangs comment",
-        "author": "agent/phy-power",
-        "reviewer": "claude-integrator",
-        "reviewed": "2026-12-03",
-        "review_notes": "Checked against the pinned archives with objdump -dr: the only 'sb ...,229(base)' in libphy.a is register_chipv7_phy .L111+0x1ac; non-libphy archives with undefined phy_param are libbtbb (2 relocs), libbttestmode (2), librftest (141); stores at offset 229 there: librftest test_rf_cal_level 0x4e and phy_init 0x18, both 'sb zero'. The author's 'no other archive references phy_param' was wrong; the conclusion holds. Residual: a store via a base register already offset from phy_param would not match this grep."
-      }
-    ],
     "set_rx_gain_cal_iq": [
       {
         "archive": "libphy.a",
         "site": "0x23e",
         "argument": "bge 120, att (the attenuation > 120 clamp). Attenuation starts at 24 per gain (0x134); the only increase (+20) happens when gain_index is already 6; gain_index starts at 2 or 3 and changes by at most 1 per attempt; 4 attempts per gain. From 3 it reaches 6 after 3 attempts, leaving at most one +20 step (44); from 2 none. Decrements never raise attenuation. So attenuation <= 44 at the clamp.",
-        "evidence": "evidence/phy-power-01/README.md; targets/esp32c3/baseline/main/rate_helpers/set_rx_gain_cal_iq.c (oracle-equivalent to retail)",
+        "evidence": "evidence/c3-snowball-08/libphy/PROOF-set_rx_gain_cal_iq-0x23e.md",
         "author": "agent/phy-power",
-        "reviewer": "claude-integrator",
-        "reviewed": "2026-12-03",
-        "review_notes": "Re-derived from the reconstructed loop (tx_gain[gain_index], attempt < 4, +20 only in the gain_index == 6 arm, -20 only at gain_index == 0); maximum 44 confirmed. Sound."
+        "reviewer": "independent Claude reviewer, review 65, 2026-12-21",
+        "reviewed": "2026-12-21",
+        "review_notes": "Review 65 re-derived the bound from the retail disassembly (callee-saved loop state; s11 written only at 0x134, 0x25c, 0x31a; only caller set_rx_gain_param+0x178) and machine-checked it with tools/iqexplore.py: 3,715 states, 0x242 unreachable, s11 at 0x23e in {-16, 4, 24, 44}; two byte-patch mutants (step 100, 8 attempts) both reach 0x242. Supersedes the 2026-12-03 integrator review of the reconstructed C. Sound."
       }
     ],
     "rfrx_sat_check": [

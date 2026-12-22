@@ -35,7 +35,7 @@ Domain: the HCI ranges the body checks (scan 4..0x4000, intervals floor..3200, l
 0..499, timeout 10..3200) and one value past each bound."""
 from struct import pack
 
-from btdm_app_fixtures import case_memory
+from btdm_app_fixtures import activity_free_get, case_memory
 
 ARENA = 0x400000
 R = 0x427000
@@ -57,6 +57,10 @@ def _model(machine):
 
 
 def _free_act(machine, cpu, rv, n, regs):
+    # The retail callee over the case's activity table (bt-audit); the fixed answer below is
+    # only for cases that do not model the table and configuration (labelled beyond domain).
+    if activity_free_get(machine, cpu, rv, regs, ARENA + P_LLM_ENV):
+        return
     if cpu.reg_read(rv.UC_RISCV_REG_A0) == 0:
         cpu.mem_write(regs[0], bytes([_model(machine).get("w55_free", 2)]))
 
@@ -125,7 +129,7 @@ SCENARIOS = [
     dict(own=4),                                               # bad own type -> 18
     dict(peer_type=2),                                         # bad peer type -> 18
     dict(mask=8),                                              # bad PHY mask -> 18
-    dict(rets={"ip_slot_1196": 9}),                            # no free activity -> 9
+    dict(states=(1, 1, 1, 1)),                                 # no free activity -> 7 (retail answer, bt-audit)
     dict(mask=5, rets={"ip_slot_1784": [0, 1]}),               # second scheduler request rejected -> 59
     dict(rets={"ip_slot_1172": 0x0c}),                         # controller start rejected -> 3
     dict(phys=[dict(cmin=2, cmax=3)]),                         # minimum duration raised to 5

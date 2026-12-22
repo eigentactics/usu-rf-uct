@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Output of: python3 -I tools/iqexplore.py <obj> 0x0 for the retail phy_rx_cal.o and two byte-patch mutants (review 65; object paths are the reviewer scratch layout)
+obj=x/all/libphy/phy_rx_cal.o reach_0x242=False att_values_at_0x23e=[-16, 4, 24, 44] max=44 states=3715 ret_paths=1
+obj=control/mut_step100.o reach_0x242=True att_values_at_0x23e=[-16, 4, 24, 124] max=124 states=3716 ret_paths=1
+obj=control/mut_attempts8.o reach_0x242=True att_values_at_0x23e=[-20, -16, 0, 4, 24, 44, 64, 84, 104, 124] max=124 states=17197 ret_paths=1

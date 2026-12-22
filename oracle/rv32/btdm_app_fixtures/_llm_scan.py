@@ -23,7 +23,7 @@ reads it back). The coexistence hook bt_rf_coex_hooks_p[0](id, kind, enabled): i
 third argument is recorded (CALL_ARGS), as the family stub keeps two."""
 from struct import pack
 
-from btdm_app_fixtures import case_memory
+from btdm_app_fixtures import activity_free_get, case_memory
 
 ARENA = 0x400000
 R = 0x427000
@@ -38,6 +38,10 @@ CALL_ARGS = {"coex_slot_0": 3}
 
 
 def _free_act(machine, cpu, rv, n, regs):
+    # The retail callee over the case's activity table (bt-audit); the fixed answer below is
+    # only for cases that do not model the table and configuration (labelled beyond domain).
+    if activity_free_get(machine, cpu, rv, regs, ARENA + P_LLM_ENV):
+        return
     if cpu.reg_read(rv.UC_RISCV_REG_A0) == 0:
         model = getattr(machine, "ret_by_cb", None) or {}
         cpu.mem_write(regs[0], bytes([model.get("w57_free", 3)]))

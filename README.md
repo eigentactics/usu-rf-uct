@@ -63,7 +63,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libnet80211 | 1,222 | 952 | 270 | 1,141 | 79 | 0 | 0 | 0 | 6,754 / 6,969 |
 | libpp | 920 | 592 | 328 | 906 | 14 | 0 | 0 | 0 | 2,188 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
-| libphy | 293 | 193 | 100 | 293 | 0 | 0 | 0 | 0 | 711 / 716 |
+| libphy | 293 | 193 | 100 | 292 | 1 | 0 | 0 | 0 | 711 / 716 |
 | libcoexist | 96 | 67 | 29 | 96 | 0 | 0 | 0 | 0 | 259 / 259 |
 | libmesh | 560 | 272 | 286 | 134 | 386 | 0 | 40 | 0 | 3,565 / 6,256 |
 | libespnow | 51 | 51 | 0 | 51 | 0 | 0 | 0 | 0 | 226 / 423 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,870** | **5,449** | **6,171** | **1,751** | **95** | **297** | **5** | |
+| **Total** | **8,321** | **2,870** | **5,449** | **6,170** | **1,752** | **95** | **297** | **5** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
@@ -91,6 +91,10 @@ What the table does not show (counts at main `726abe2f`, after the reproduction 
 - **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
   `evidence/c3-reach-NN/`; the other 1,200 cite only run records in the unpublished evidence
   archive.
+- **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
+  the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
+  world-model cases reach, and no screen yet shows those cases (or the generic ones) to be in the
+  BT domain (`evidence/c3-snowball-08/libbtdm_app/hook-audit/`).
 - **Branch-free bodies.** 2,502 of the `strong` bodies have no conditional branch in retail, so
   the both-ways criterion is empty for them: `strong` there rests on the matching cases and the
   empty-body control alone. The last column sums only the entries that have branch sites.

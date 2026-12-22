@@ -33,7 +33,7 @@ CALLBACK_EFFECTS = {"ip_slot_1348": E._lookup, "ip_slot_1196": E._free_act}
 
 
 def _case(base, handle=1, env215=0, per_id=2, per_state=10, old=True, imin=0x50,
-          imax=0x90, props=0x00, phy2=2, coded=0, hooks=True, ids=None, aux=None, rets=None):
+          imax=0x90, props=0x00, phy2=2, coded=0, hooks=True, ids=None, aux=None, rets=None, busy=False):
     args, mem = base[0]
     arena = bytearray(mem)
     arena[E.CMD:E.CMD + 8] = bytes([handle, 0]) + pack("<HHH", imin, imax, 0x0040)
@@ -57,10 +57,14 @@ def _case(base, handle=1, env215=0, per_id=2, per_state=10, old=True, imin=0x50,
             table[68 * p:68 * p + 4] = pack("<I", OLD if old else 0)
             table[68 * p + 42:68 * p + 44] = pack("<H", 0x77)
             table[68 * p + 64] = per_state if p == per_id else 0
-    overlay = [(ENV, bytes(env)), (TABLE, bytes(table)), (PARAMS, bytes(params))]
+    if busy:
+        for i in range(4):
+            table[68 * i + 64] = table[68 * i + 64] or 1
+    overlay = [(ENV, bytes(env)), (TABLE, bytes(table)), (PARAMS, bytes(params)),
+               (E.CFG, bytes(13) + bytes([4]) + bytes(2))]   # r_sdk_config_get_opts: ble_max_act 4
     if hooks == "slot_null":
         overlay.append((E.COEX_TBL + 4, bytes(4)))
-    model = {"w54_ids": {str(k): v for k, v in (ids or {}).items()}, "w54_aux": list(aux or [3]),
+    model = {"plf_slot_56": E.CFG, "w54_ids": {str(k): v for k, v in (ids or {}).items()}, "w54_aux": list(aux or [3]),
              "ip_slot_1196": 0, "lld_phy_coded_500k_get": coded}
     model.update(rets or {})
     return (E.CMD + E.ARENA, 0x203e), case_memory(arena, overlay, model)
@@ -70,7 +74,7 @@ SCENARIOS = [
     dict(env215=1),                                   # legacy HCI in use -> 12
     dict(handle=240),                                 # reserved handle -> 18
     dict(ids={1: 255}),                               # unknown handle -> 66
-    dict(per_id=255, rets={"ip_slot_1196": 7}),       # no free activity -> 7
+    dict(per_id=255, busy=True),                      # no free activity -> 7
     dict(per_id=255, aux=[3]),                        # new periodic set 3
     dict(per_id=255, aux=[3], old=False),             # new periodic set without old block
     dict(per_state=11),                               # periodic set busy -> 12
