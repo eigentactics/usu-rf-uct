@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ieee80211_crypto_encap",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_crypto.o",
+  "section": ".text.ieee80211_crypto_encap",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "1b7ae95fd234d605de0e95dac5cad5268f10397ca3bd6d3bb66b9f1e611488cc",
+   "caller": "ieee80211_encap_esfbuf",
+   "site": null,
+   "workload": "c3-snowball-08/libnet80211/apiz1r-20261221T154834",
+   "result": "pass",
+   "date": "2026-12-21",
+   "evidence": "evidence/c3-snowball-08/libnet80211/apiz1r-20261221T154834/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

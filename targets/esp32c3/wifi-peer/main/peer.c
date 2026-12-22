@@ -84,7 +84,9 @@ static void on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
 #include "esp_mesh.h"
 // Mesh node: joins the board's fixed-root mesh (mesh ID C3_MESH_ID, the rig channel, the rig
 // AP as router) and answers "c3m ping N" from the root with "c3m pong N"; it also sends one
-// "c3m up" to the root when it joins. Everything stays on the rig channel (no channel switch).
+// "c3m up" to the root when it joins. Everything stays on the rig channel, except that as fixed root
+// it moves the mesh to channel 6 or 1 when a node asks ("c3m switch N", round F2) and signals its
+// duty under PS when asked ("c3m duty N", round F2).
 #ifdef C3_PEER_MESH_ID_BYTES
 // Mesh scenarios (C3_MESH_SCENARIOS on the board): per-round random mesh ID and mesh-AP password from
 // the environment, no router (the router SSID is random and nonexistent).
@@ -108,7 +110,11 @@ static void mesh_up(void)
 #ifdef C3_PEER_MESH_ROOT
     ESP_ERROR_CHECK(esp_mesh_set_type(MESH_ROOT));  // scenario b: the peer is the fixed root
 #endif
+#ifdef C3_PEER_MESH_SELF
+    ESP_ERROR_CHECK(esp_mesh_allow_root_conflicts(true));  // scenario x: self-organised, elected root
+#else
     ESP_ERROR_CHECK(esp_mesh_fix_root(true));
+#endif
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(2));
 #ifdef C3_PEER_MESH_PS
     ESP_ERROR_CHECK(esp_mesh_enable_ps());  // scenario c: mesh power save on both nodes
@@ -127,7 +133,9 @@ static void mesh_up(void)
     cfg.mesh_ap.max_connection = 1;
     cfg.mesh_ap.nonmesh_max_connection = 0;
     memcpy(cfg.mesh_ap.password, PEER_MESH_PSK, sizeof PEER_MESH_PSK - 1);
-#ifdef C3_PEER_MESH_ID_BYTES
+#if defined(C3_PEER_MESH_ID_BYTES) && defined(C3_PEER_MESH_FOLLOW)
+    cfg.allow_channel_switch = true;  // scenario w: follow the board root's switch (channels 1 and 6)
+#elif defined(C3_PEER_MESH_ID_BYTES)
     cfg.allow_channel_switch = false;
 #endif
     ESP_ERROR_CHECK(esp_mesh_set_config(&cfg));
@@ -202,6 +210,33 @@ static void mesh_main(void)
             esp_err_t terr = esp_mesh_send(&ds, &up, MESH_DATA_TODS, NULL, 0);
             mesh_data_t ok = {.data = (uint8_t *)"c3m tods sent", .size = 14, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_P2P};
             printf("PEER mesh tods err=0x%x reply=0x%x\n", (unsigned)terr, (unsigned)esp_mesh_send(NULL, &ok, MESH_DATA_P2P, NULL, 0));
+            continue;
+        }
+        if (strncmp((char *)buffer, "c3m switch", 10) == 0) {
+            // Round F2 (coordinator-approved 2026-12-20): the fixed root moves this mesh to channel 6 or 1
+            // with a channel switch announcement (5 beacons); any other channel is refused.
+            int ch = atoi((char *)buffer + 10);
+            if (esp_mesh_is_root() && (ch == 1 || ch == 6)) {
+                printf("PEER mesh switch %d err=0x%x\n", ch, (unsigned)esp_mesh_switch_channel(NULL, ch, 5));
+            } else {
+                printf("PEER mesh switch %d refused root=%d\n", ch, esp_mesh_is_root());
+            }
+            continue;
+        }
+        if (strcmp((char *)buffer, "c3m waive") == 0) {
+            // Scenario x (F1 redesign, coordinator-approved 2026-12-20): the elected root hands over its role.
+            mesh_vote_t vote = {.percentage = 0.9f, .is_rc_specified = false, .config = {.attempts = 15}};
+            printf("PEER mesh waive root=%d err=0x%x\n", esp_mesh_is_root(),
+                   esp_mesh_is_root() ? (unsigned)esp_mesh_waive_root(&vote, MESH_VOTE_REASON_ROOT_INITIATED) : 0u);
+            continue;
+        }
+        if (strncmp((char *)buffer, "c3m duty", 8) == 0) {
+            // Round F2 (coordinator-approved 2026-12-20), scenario v: duty signaling under mesh PS
+            // ("c3m duty N", N in 1..5 forwarding attempts).
+            int fwd = atoi((char *)buffer + 8);
+            fwd = fwd >= 1 && fwd <= 5 ? fwd : 1;
+            printf("PEER mesh duty signaling %d err=0x%x ps=%d\n", fwd, (unsigned)esp_mesh_ps_duty_signaling(fwd),
+                   esp_mesh_is_ps_enabled());
             continue;
         }
         if (strncmp((char *)buffer, "c3m ping", 8) == 0) {

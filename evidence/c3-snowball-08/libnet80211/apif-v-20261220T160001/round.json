@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apif-v",
+ "image": {
+  "bin_sha256": "318d8137fe7cdbd03eb5dcadc1f721c4f9ef1a6136b96af9b2e4b5774c626f90",
+  "elf_sha256": "447f43f1068a359784f75911077c610d3c79fdcc35a0d9a9de68cd66cc156b85"
+ },
+ "conditions": "round F2, scenario v: both boards run mesh power save, the peer as fixed root (device duty 25 request) and the measured board as its child; the child sets a 25 request duty, signals its own duty (esp_mesh_ps_duty_signaling(3)) three times and sends non-blocking requests and pings between idle stretches; channel 1 only; an earlier attempt the same day blocked the child in a MESH_TOS_P2P esp_mesh_send under PS (the behaviour scenario g documents), was stopped, and both boards were restored and read back (hash equal); two of our own C3 boards on channel 1 with TX capped at 10 dBm (sdkconfig cap; read back 40 qdBm on both); per-round random mesh ID, mesh-AP password and nonexistent router SSID, deleted with the builds and build logs after the round; no rig AP; the peer board runs targets/esp32c3/wifi-peer (retail image); nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

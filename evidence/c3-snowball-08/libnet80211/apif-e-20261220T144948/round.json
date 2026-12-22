@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apif-e",
+ "image": {
+  "bin_sha256": "dcde0bac1e45803f019fbcdcacbed03632b25ded129d950a435a483f108c3b21",
+  "elf_sha256": "df7d11e112c33f22410629a70578d75044f0d4aa9629d3ad274b3d9d6ec14f13"
+ },
+ "conditions": "round F1, scenario e: both boards are fixed roots of the same mesh ID; the measured board toggles root-conflict permission and asks to waive its root role (refused, 0x4016, as a fixed root); two of our own C3 boards on channel 1 with TX capped at 10 dBm (sdkconfig cap; read back 40 qdBm on both); per-round random mesh ID, mesh-AP password and nonexistent router SSID, deleted with the builds and build logs after the round; no rig AP; the peer board runs targets/esp32c3/wifi-peer (retail image); nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

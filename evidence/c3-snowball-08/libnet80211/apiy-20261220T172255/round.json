@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiy (queue item 3: public-API variants)",
+ "image": {
+  "bin_sha256": "a8f1b75de0f8fcc66e83511c05936be84cb508e2f1ee5cacc961d7c4a449b709",
+  "elf_sha256": "5499336f354b09d3bae6fd672b83669bb852b2ea8d7e7d255e91072212dea8fe"
+ },
+ "conditions": "one C3 board and the rig's own NetworkManager AP (wpa2-ccmp, channel 1, BSSID 02:43:33:50:52:01, per-round random SSID and PSK, AP card at 10 dBm requested, reported 3 dBm); board TX capped at 10 dBm and read back (also in APSTA); statistics dump, country code US with 802.11d, default scan parameters, a BSSID scan, vendor IEs in probe and association requests with an active scan and a join, max-modem PS with listen interval 3, the LR protocol bit on the STA and the SoftAP, ESP-NOW unicast to the AP's BSSID, an encrypted ESP-NOW peer on the AP interface (PMK/LMK from the per-round PSK), APSTA with a beacon vendor IE on channel 1, fast reconnect with BSSID and channel set, then the AP brought down (nmcli) before a last connect and brought back; joins use one retry and some did not complete (per image: retail 3 of 6, source 2 of 6); nothing foreign logged; the PSK deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

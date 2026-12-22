@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "8c2c47fd097ebc8c6778942a6a63929b6d441738ffb41c749e6429b858af9ffe",
+  "retail": "c61b5d70a2618ffd8ff5e3239ed596864076ba22b1fcec73b2fbb3285f7ffcfd"
+ },
+ "elf_sha256": "a426c3ef8aaaee63055fb2e0b8bef3543ee6c64a47f7220e8588bac41fda629b",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z1 (queue item 1 (g) and bit 8: default-config STA traffic, A-MSDU TX and BSS max idle from hand-written wifi_init_config_t fields, on the rig's hostapd AP)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (the one board)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

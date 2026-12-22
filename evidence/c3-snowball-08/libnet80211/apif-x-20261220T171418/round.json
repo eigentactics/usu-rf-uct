@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apif-x",
+ "image": {
+  "bin_sha256": "99e301f3c38b795ce2c769dc9f3f4cced8b206b8f687178fe5ac96375643b637",
+  "elf_sha256": "d3500ce402b89b27ac382ef1d0c768cf87e1b5e34a56130073454f029b2bba7a"
+ },
+ "conditions": "round F1 redesign, scenario x: both boards self-organised (no fixed root, root conflicts allowed) with the same mesh ID; the router is the rig's own hostapd WPA2 AP (security_ap profile wpa2-plain, channel 1, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm, hostapd stopped by exact PID, config and log deleted); the peer was elected root and the measured board joined as its child; on the child's request the root waived its role (vote 0.9, err 0); the child then disconnected and reconnected to its parent; two of our own C3 boards on channel 1 with TX capped at 10 dBm (sdkconfig cap; read back 40 qdBm on both); per-round random mesh ID, mesh-AP password and nonexistent router SSID, deleted with the builds and build logs after the round; no rig AP; the peer board runs targets/esp32c3/wifi-peer (retail image); nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

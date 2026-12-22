@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiq2 (round q2: encrypted ESP-NOW to a PMF-joined receiver)",
+ "image": {
+  "bin_sha256": "1788c697da2d4ac7e46b8d37bba9465a1e3f02bf2b0a7cba6de54c6ff68a3a9d",
+  "elf_sha256": "c2b136292655f90ef0470375eba4e893c2e593cdc4bbc4978ac57ca71ef6cca0"
+ },
+ "conditions": "two of our own C3 boards on channel 1 with TX capped at 10 dBm (sdkconfig cap; receiver read back 40 qdBm); the measured receiver first joins the rig's own hostapd AP (security_ap profile wpa3-sae: SAE, PMF required; channel 1, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm, hostapd stopped by exact PID); each board adds the other as an encrypted ESP-NOW peer (per-round random PMK and LMK); the sender (retail image) sends one 32-byte unicast frame every 500 ms to the receiver only; the receiver counts frames for 30 s and prints counts only; nothing foreign logged; the keys, passphrase, hostapd config and logs, builds and build logs deleted after the round; the receiver's full 4 MB factory image and the sender's as-found image read back before the first flash and written back and read back afterwards (hash equal). An earlier attempt the same day (14:31) failed the SAE join on both images and promoted nothing; its rerun is this round",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

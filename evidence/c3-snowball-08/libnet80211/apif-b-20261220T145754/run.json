@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "3e5ccb38f47538daa50e282761481a25a9d65f4693c76f3de2beeaa15b84a7e4",
+  "retail": "d4c71c4ca33a085b8a9e51576d7622d79b1ecd8bb9d2468e88b0f3518b8bd4d9",
+  "peer": "c69f3164cecab00edf75aab86abf76cec4503f7be9bd778e0d728bef5336bcae"
+ },
+ "elf_sha256": "5825a21b0ef79d3119aef1690f90cb8cc62a6f30f429fd50f940b57aff9fd779",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=b (the measured board is the child of the peer's fixed root; data, graceful and abrupt parent loss, rejoin; the peer board ran wifi-peer C3_PEER_MESH_ROOT, retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

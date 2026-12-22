@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apif-b",
+ "image": {
+  "bin_sha256": "3e5ccb38f47538daa50e282761481a25a9d65f4693c76f3de2beeaa15b84a7e4",
+  "elf_sha256": "5825a21b0ef79d3119aef1690f90cb8cc62a6f30f429fd50f940b57aff9fd779"
+ },
+ "conditions": "round F1, scenario b: the peer is the fixed root and the measured board its child; data both ways, then the root leaves gracefully for 25 s and later resets, and the child rejoins each time; two of our own C3 boards on channel 1 with TX capped at 10 dBm (sdkconfig cap; read back 40 qdBm on both); per-round random mesh ID, mesh-AP password and nonexistent router SSID, deleted with the builds and build logs after the round; no rig AP; the peer board runs targets/esp32c3/wifi-peer (retail image); nothing foreign logged; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

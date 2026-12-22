@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "99e301f3c38b795ce2c769dc9f3f4cced8b206b8f687178fe5ac96375643b637",
+  "retail": "b15def14c0e58ef992a24b3da9ee48f45ab715e01508a76e6b14500889d0b90c",
+  "peer": "215656141dcfaaa8ab022ab548c62b435b69ad5151eae1355d9ae60b6d980648"
+ },
+ "elf_sha256": "d3500ce402b89b27ac382ef1d0c768cf87e1b5e34a56130073454f029b2bba7a",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=x (two self-organised nodes, no fixed root, root conflicts allowed, the rig hostapd WPA2 AP as router; the elected root waives; the non-root disconnects and reconnects; the peer board ran wifi-peer C3_PEER_MESH_SELF, retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

@@ -782,3 +782,211 @@ measured SoftAP built with a hand-written init config that sets the responder bi
 **The rest** (84 bodies) go to the coordinator as board proposals. Twelve are ROM-bound and need an
 override round. The others need ordinary routes: public API variants (including a hand-written init
 config), our own hostapd AP, a SoftAP with our own stations, and two of our C3s.
+## Round apiq2 (2026-12-20): encrypted ESP-NOW to a PMF-joined receiver, scenarios s and r
+
+**Setup.** As in apiq, with one change: before ESP-NOW starts, the measured receiver (scenario s)
+joins the rig's own hostapd AP (`security_ap` profile `wpa3-sae`: SAE, PMF required, channel 1,
+per-round random SSID and passphrase). The PMK, LMK, passphrase, hostapd config and logs were
+deleted after the round. The sender (scenario r, retail image) and the TX caps are the same as in
+apiq. Both boards' images were read back before the first flash, then restored and read back
+afterwards.
+
+**Result.** Retail and source both passed, and each received 60 frames. The first attempt that
+day failed the SAE join on both images and promoted nothing. The rerun is this round.
+
+**Promotions.** `promote` moved 1 body from candidate to whole: `ieee80211_decrypt_espnow_pkt`,
+from `sta_recv_mgmt`. With the station associated under PMF, encrypted ESP-NOW frames take this
+path.
+
+README counts: libnet80211 whole 879 / candidate 343; total whole 2,793 / candidate 5,526.
+
+
+## Rounds apif-e and apif-b (2026-12-20): mesh scenarios e and b with libnet80211 coverage
+
+**Setup.** Two of our own C3 boards on channel 1, with TX capped at 10 dBm and read back on both.
+The peer board runs `targets/esp32c3/wifi-peer` (retail image) and is the fixed root. The mesh ID,
+mesh-AP password and nonexistent router SSID are random per round and were deleted after it. The
+earlier mesh rounds a to f instrumented libmesh only. These runs instrument libnet80211 on the
+measured board. Both boards' images were read back before the first flash, then
+restored and read back afterwards.
+
+- **e (round F1):** both boards are fixed roots of the same mesh ID. The measured board toggles
+  root-conflict permission and asks to waive its root role. As a fixed root, the stack refuses the
+  request with `0x4016`. Retail and source both passed. No candidate was entered, because a fixed
+  root never scans for a parent.
+- **b:** the measured board is the child of the peer's fixed root. Data flows both ways. The root
+  then leaves gracefully for 25 s, and later it resets. The child rejoins each time. Retail and
+  source both passed.
+
+**Promotions.** From b, `promote` moved 20 bodies from candidate to whole:
+- through the mesh parent search: `esp_mesh_is_roots_found`, `wifi_mesh_is_roots_found_progress`
+  and the three `esp_wifi_scan_sort_*` bodies;
+- through association and SA Query timers: `ieee80211_assoc`, `cnx_assoc_timeout(_process)`,
+  `ieee80211_sta_try_sa_query`, `ieee80211_sta_sa_query_timeout`, `sta_try_sa_query(_process)`,
+  `sta_sa_query_timeout` and `sta_sa_query_process_timeout`;
+- through wake-null sends: `ieee80211_send_wake_null` and `send_wake_null_timeout(_process)`;
+- through control-frame receive: `sta_recv_ctl`, `ieee80211_recv_bar` and
+  `ieee80211_process_bar_info`.
+
+The scan-sort bodies were reached by ordinary mesh scanning only.
+
+README counts: libnet80211 whole 899 / candidate 323; total whole 2,813 / candidate 5,506.
+
+
+## Rounds apif-u and apif-w (2026-12-20): mesh channel switch, scenarios u and w
+
+The conditions are the same as in apif-e/b, and the switches use channels 1 and 6 only.
+
+- **u (round F2):** the measured board is the child (allow_channel_switch on). It asks the peer's
+  fixed root to switch the mesh 1→6→1. The root switched to 6 (`esp_mesh_switch_channel` returned
+  0). The child lost its parent instead of following and stayed on channel 1, so the request to
+  switch back failed (no parent). Retail and source both passed. It reached no new candidates; the
+  mesh-scan bodies it reached were already promoted from b.
+- **w (the coordinator's "a + root channel switch"):** the measured board is the fixed root. The
+  peer is its child, built with `C3_PEER_MESH_FOLLOW`. The root sets a 1000 ms mesh beacon interval
+  and reads it back as 1000. It then switches the mesh 1→6→1. The child followed both moves, with
+  3/3 pongs after each. Retail and source both passed.
+
+**Promotions.** From w, `promote` moved 3 bodies from candidate to whole:
+- `esp_mesh_switch_channel_internal`;
+- `wifi_mesh_switch_channel_progress`;
+- `ieee80211_add_csa`.
+
+README counts: libnet80211 whole 902 / candidate 320; total whole 2,816 / candidate 5,503.
+
+
+## Round apif-v (2026-12-20): mesh duty signaling under power save, scenario v
+
+**Setup.** The conditions are the same as in apif-e/b, but both boards run mesh power save. The
+peer (fixed root) requests a device duty of 25. The measured board, its child, also requests a
+duty of 25. It then signals its own duty with `esp_mesh_ps_duty_signaling(3)` three times, sending
+non-blocking requests and pings between idle stretches.
+
+The first attempt blocked the child in a `MESH_TOS_P2P` `esp_mesh_send` under PS, which is the
+behaviour scenario g documents. That attempt was stopped, and both boards were restored and read
+back. In the rerun, the non-blocking default-TOS sends all returned `0x4008`, so the root never
+received the request to signal its duty. Retail and source both passed.
+
+**Promotions.** `promote` moved 1 body from candidate to whole:
+`ieee80211_public_action_send_mesh_awake`, from the child's own duty signaling.
+`ieee80211_public_action_recv_mesh_awake` was not entered and stays a candidate.
+
+README counts: libnet80211 whole 903 / candidate 319; total whole 2,817 / candidate 5,502.
+
+
+## Round apif-x (2026-12-20): self-organised mesh, the F1 redesign, scenario x
+
+**Setup.** Both boards are self-organised with the same mesh ID: no fixed root, and root conflicts
+allowed. The mesh router is the rig's own hostapd WPA2 AP (`security_ap` profile `wpa2-plain`,
+channel 1, per-round random SSID and passphrase). Its config, log and keys were deleted after the
+round. The peer runs `wifi-peer` with `C3_PEER_MESH_SELF`. The other conditions are those of
+apif-e/b.
+
+**Result.** The peer was elected root, and the measured board joined as its child. At the child's
+request the root waived its role (vote 0.9, err 0). The child then disconnected and reconnected to
+its parent (`esp_mesh_disconnect`/`esp_mesh_connect`). Retail and source both passed.
+
+**Promotions.** None. These bodies were not entered and stay candidates:
+- `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress`;
+- `esp_mesh_set_parent_candidate` and `wifi_mesh_parent_candidate_set_progress`;
+- `_cnx_start_connect_without_scan`.
+
+
+## Round apiy (2026-12-20): public-API variants, scenario y (board queue item 3)
+
+**Setup.** One C3 board and the rig's own NetworkManager AP, as in apip. The board runs, in order:
+1. a statistics dump (`WIFI_STATIS_RXTX`);
+2. country code US with 802.11d;
+3. default scan parameters;
+4. a scan for the AP's BSSID;
+5. vendor IEs in probe and association requests, with an active scan and a join;
+6. max-modem PS with listen interval 3;
+7. the LR bit on the STA, then ESP-NOW unicast to the AP's BSSID;
+8. APSTA with a beacon vendor IE, the LR bit on the SoftAP, and an encrypted ESP-NOW peer on the AP
+   interface (PMK and LMK from the per-round PSK);
+9. fast reconnect with BSSID and channel set, then the AP brought down before a last connect and
+   brought back.
+
+**Result.** Retail and source both passed. Joins use one retry, and some did not complete: retail
+joined 3 of 6, source 2 of 6. The BSSID-fixed fast connects did not join on either image. The source
+image ran the ESP-NOW unicast step; the retail image did not.
+
+**Promotions.** `promote` moved 6 bodies from candidate to whole:
+- `esp_wifi_vnd_lora_enable` and `ieee80211_add_ie_vendor_esp_head`;
+- `wl_is_ap_no_lr`;
+- `wifi_ap_pmf_enabled`, from `mt_set_lmk_impl`;
+- `scan_add_bssid`;
+- `dbg_hmac_rxtx_statis_dump`.
+
+README counts: libnet80211 whole 909 / candidate 313; total whole 2,823 / candidate 5,496.
+
+
+## Round apiz1 (2026-12-21): A-MSDU TX and BSS max idle from a hand-written config, scenario z1 (board queue item 1)
+
+**Setup.** One C3 board and the rig's own hostapd AP (`security_ap` profile `wpa2-plain`: WPA2-PSK/CCMP,
+HT, WMM, channel 1, per-round random SSID and passphrase). Board TX is capped at 10 dBm and read back
+after every Wi-Fi start. Wi-Fi is re-initialised between phases from hand-written public
+`wifi_init_config_t` fields (the 2026-12-18 and 2026-12-20 rulings):
+1. **Default config** (as booted): join, an uplink burst of 200 frames to the AP, 2 s of AP-to-board
+   frames, leave.
+2. **A-MSDU TX:** `amsdu_tx_enable = 1`, `ampdu_tx_enable = 0` (review 54's node premise),
+   `cache_tx_buf_num = 16` and `feature_caps |= 1<<1`. Join, 384 uplink frames in back-to-back bursts
+   (50-byte and 414-byte frames), AP traffic, a statistics dump, leave.
+3. **BSS max idle:** `feature_caps |= 1<<8`. The driver restarts hostapd with `bss_max_idle=1`
+   (`ap_max_inactivity=15`); the board joins and stays idle for 45 s. Then the same again with
+   `bss_max_idle=2` (protected keep-alive).
+
+Uplink frames go through `esp_wifi_internal_tx` with the local experimental EtherType 0x88b5, as in
+rounds n and o. The passphrase, hostapd config and log were deleted after the round. The board's image
+was read back before the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed. All four joins completed on both images, and neither
+image was disconnected while idle.
+
+**Promotions.** `promote` moved 5 bodies from candidate to whole:
+- `ieee80211_encap_amsdu` (from `ieee80211_output_process`) and `ieee80211_amsdu_send_check` (from
+  `ieee80211_encap_amsdu`);
+- `ieee80211_add_bss_max_idle` (from `ieee80211_assoc_req_construct`),
+  `ieee80211_set_bss_max_idle_period` (from `sta_recv_assoc`) and `ieee80211_encap_keep_alive_data`
+  (from `ieee80211_pm_tx_null_process`).
+
+The other A-MSDU helpers (`ieee80211_amsdu_length_check`, `_encap_check`, `_adjust_head`,
+`_adjust_last_length`) were not entered: no frame passed `send_check` on this rig, so nothing was
+aggregated.
+
+**FTM (item 1 F1–F3): not run.** With ESP-IDF's default sdkconfig, `wifi_init.c` defines a strong
+`ieee80211_ftm_attach` stub (`#ifndef CONFIG_ESP_WIFI_FTM_ENABLE`) that overrides the archive's weak
+definition, so the FTM action handlers are never registered. The default image links none of
+`public_recv_action_ftm_req`, `ftm_create_responder_session` or `ftm_send_initial_resp`.
+`esp_wifi_ftm_initiate_session` does not link either: its chain reaches `ftm_get_phy_comp`, which needs the
+`est_PHY_*` calibration globals that `ftm_load_calibration.c` defines only under the same option.
+Setting the `feature_caps` bits cannot change either fact. A default-image initiator round (scenario z2,
+feature_caps bit 2) failed to link the retail image on the `est_PHY_*` references. The coordinator's
+2026-12-21 ruling ("the FTM initiator API does not link in a default build") makes every FTM body
+`disabled-by-esp-idf`, with no further FTM rounds.
+
+
+## Round apiz1r (2026-12-21): the ROM override list on ordinary STA traffic, scenario z1 (board queue item 2)
+
+**Setup.** Scenario z1 and the conditions of round apiz1, with the source image built with
+`C3_ROM_OVERRIDE`, `C3_ROM_OVERRIDE_TABLES=rom` and `C3_ROM_OVERRIDE_ONLY` set to the 11 queue-item-2 bodies.
+Under the 2026-12-18 caller-set ruling, this image is the caller set for ROM-bound bodies.
+`ieee80211_search_node` is the twelfth body on the list. `rom_override.py` refuses to override it because
+its ROM-equivalence pair is still pending (rom-equiv-triage-04), so it stays on mask ROM and was not
+measured. `romov_reach.py` pooled the source run's coverage into `reached.json`. The override image's
+linked-C coverage is not shipped and gives no receipt.
+
+**Result.** Retail and source both passed, and all four joins completed on both images.
+
+**Promotions.** `promote` moved 8 bodies from candidate to whole (method `override`; the run is
+registered in `rom_override.REACHED` and `reach_receipts.OVERRIDE_RUNS`):
+- `chm_is_at_home_channel`, from `ieee80211_mgmt_output`;
+- `ieee80211_align_eb` and `ieee80211_crypto_encap`, from `ieee80211_encap_esfbuf`;
+- `ieee80211_copy_eb_header` and `ieee80211_recycle_cache_eb`, from `ieee80211_output_process`;
+- `ieee80211_gettid`, from `sta_input`;
+- `ieee80211_set_tx_desc` and `ieee80211_set_tx_pti`, from `ieee80211_send_probereq`.
+
+These were not entered and stay candidates: `ieee80211_is_tx_allowed`, `ieee80211_output_pending_eb` and
+`wifi_is_started`.
+
+README counts: libnet80211 whole 922 / candidate 300; total whole 2,836 / candidate 5,483.
