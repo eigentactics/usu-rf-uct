@@ -115,7 +115,11 @@ static void mesh_up(void)
 #else
     ESP_ERROR_CHECK(esp_mesh_fix_root(true));
 #endif
+#ifdef C3_PEER_MESH_LAYERS3
+    ESP_ERROR_CHECK(esp_mesh_set_max_layer(3));  /* QUEUE-2 S5 redesign: the measured board joins at layer 3 */
+#else
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(2));
+#endif
 #ifdef C3_PEER_MESH_PS
     ESP_ERROR_CHECK(esp_mesh_enable_ps());  // scenario c: mesh power save on both nodes
     ESP_ERROR_CHECK(esp_mesh_set_ap_assoc_expire(60));
@@ -134,7 +138,11 @@ static void mesh_up(void)
     memcpy(cfg.router.bssid, router_bssid, 6);
 #endif
     ESP_ERROR_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK));
+#ifdef C3_PEER_MESH_SLOTS2
+    cfg.mesh_ap.max_connection = 2;  /* QUEUE-2 S5 redesign: the root's second slot, set before esp_mesh_start */
+#else
     cfg.mesh_ap.max_connection = 1;
+#endif
     cfg.mesh_ap.nonmesh_max_connection = 0;
     memcpy(cfg.mesh_ap.password, PEER_MESH_PSK, sizeof PEER_MESH_PSK - 1);
 #if defined(C3_PEER_MESH_ID_BYTES) && defined(C3_PEER_MESH_FOLLOW)
