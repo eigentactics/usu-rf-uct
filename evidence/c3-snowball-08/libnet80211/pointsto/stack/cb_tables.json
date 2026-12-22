@@ -11,9 +11,26 @@
    "slots": {
     "48": "wpa_ap_rx_eapol",
     "60": "wpa_parse_wpa_ie_wrapper",
-    "28": "hostap_init"
+    "28": "hostap_init",
+    "88": "wpa_config_done"
    },
-   "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 ieee80211_supplicant.o esp_wifi_register_wpa_cb_internal stores its argument to g_ic+436 (after calling unregister); esp_wifi_unregister_wpa_cb_internal frees it and stores 0. Census of other writers: see README (ptsto GWRITE --gfield g_ic:436:4 in the C3 run, the in-run writer check, romflow.py on the rev0/rev3/rev101 ROM listings: no ROM store to g_ic+436..439). The only caller of register is esp_supplicant_init (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582) with wpa_cb, os_zalloc'd at :532; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Table: struct wpa_funcs (esp_wifi_driver.h:138), 28 pointers; offset 48 is field 12, wpa_ap_rx_eapol. Its only assignment in components/ is esp_wpa_main.c:549 (wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol, under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y), before registration; no whole-struct writes to wpa_cb besides the zeroing allocation. Slot 60 is field 15, wpa_parse_wpa_ie, assigned only at esp_wpa_main.c:556 (wpa_cb->wpa_parse_wpa_ie = wpa_parse_wpa_ie_wrapper, unconditional), before registration. Slot 28 is field 7, wpa_ap_init, assigned only at esp_wpa_main.c:551 (wpa_cb->wpa_ap_init = hostap_init), before registration."
+   "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 ieee80211_supplicant.o esp_wifi_register_wpa_cb_internal stores its argument to g_ic+436 (after calling unregister); esp_wifi_unregister_wpa_cb_internal frees it and stores 0. Census of other writers: see README (ptsto GWRITE --gfield g_ic:436:4 in the C3 run, the in-run writer check, romflow.py on the rev0/rev3/rev101 ROM listings: no ROM store to g_ic+436..439). The only caller of register is esp_supplicant_init (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582) with wpa_cb, os_zalloc'd at :532; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Table: struct wpa_funcs (esp_wifi_driver.h:138), 28 pointers; offset 48 is field 12, wpa_ap_rx_eapol. Its only assignment in components/ is esp_wpa_main.c:549 (wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol, under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y), before registration; no whole-struct writes to wpa_cb besides the zeroing allocation. Slot 60 is field 15, wpa_parse_wpa_ie, assigned only at esp_wpa_main.c:556 (wpa_cb->wpa_parse_wpa_ie = wpa_parse_wpa_ie_wrapper, unconditional), before registration. Slot 28 is field 7, wpa_ap_init, assigned only at esp_wpa_main.c:551 (wpa_cb->wpa_ap_init = hostap_init), before registration. Slot 88 is field 22, wpa_config_done, assigned only at esp_wpa_main.c:560 (wpa_cb->wpa_config_done = wpa_config_done, unconditional), before registration (pt-maclist)."
+  },
+  {
+   "name": "wpa2_funcs",
+   "holder": "g_ic:440",
+   "writers": [
+    "esp_wifi_register_wpa2_cb_internal",
+    "esp_wifi_unregister_wpa2_cb_internal"
+   ],
+   "slots": {
+    "0": "wpa2_ent_rx_eapol",
+    "4": "eap_start_eapol_timer",
+    "8": null,
+    "12": "eap_peer_sm_init",
+    "16": "eap_peer_sm_deinit"
+   },
+   "provenance": "ESP-IDF v6.1.1 (pt-maclist). Holder: libnet80211 esp_wifi_register_wpa2_cb_internal stores its argument to g_ic+440; esp_wifi_unregister_wpa2_cb_internal stores 0. Its only caller is esp_client_enable_fn (components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:844, queued by the public esp_wifi_sta_enterprise_enable, :887), with wpa2_cb os_zalloc'd at :850; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Census of other writers: romflow.py on the rev0/rev3/rev101 ROM listings finds no ROM store to g_ic+440..443 and no store through g_ic at an unknown offset (stack/romflow440.txt; the same tool finds the known +582/+583 writers); flash: the run's anchor-aware GWRITE census (--gfield g_ic:440:4) and the in-run writer check (CBTABLE wpa2_funcs). Table: struct wpa2_funcs (esp_wifi_driver.h:169), 5 pointers, each assigned once at :856-859 before registration: slot 0 wpa2_ent_rx_eapol, slot 4 eap_start_eapol_timer, slot 8 (wpa2_get_state) never assigned in components/ (NULL from the zeroing allocation), slot 12 eap_peer_sm_init, slot 16 eap_peer_sm_deinit. No whole-struct writes to wpa2_cb besides the zeroing allocation."
   },
   {
    "name": "wapi_funcs",
@@ -151,6 +168,55 @@
    "ret": "untracked",
    "basis": "source",
    "provenance": "void *hostap_init(void), components/wpa_supplicant/esp_supplicant/src/esp_hostap.c:61 (ESP-IDF v6.1.1): takes no arguments and returns a struct hostapd_data it allocates itself (os_zalloc), or NULL: memory outside the model (untracked). The libnet80211 functions it calls are entry roots of the run."
+  },
+  "wpa_config_done": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "void wpa_config_done(void), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:275 (ESP-IDF v6.1.1): takes no arguments, returns nothing, and only calls esp_set_scan_ie(). Reached from wifi_set_config_process through wpa_funcs slot 88 (pt-maclist)."
+  },
+  "wpa2_ent_rx_eapol": {
+   "nargs": 4,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int wpa2_ent_rx_eapol(u8 *src_addr, u8 *buf, u32 len, uint8_t *bssid), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:524 (ESP-IDF v6.1.1): the three pointers modelled as retained (conservative). Four arguments."
+  },
+  "eap_start_eapol_timer": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int eap_start_eapol_timer(void), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:658 (ESP-IDF v6.1.1). No arguments."
+  },
+  "eap_peer_sm_init": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int eap_peer_sm_init(void), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:720 (ESP-IDF v6.1.1). No arguments."
+  },
+  "eap_peer_sm_deinit": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static void eap_peer_sm_deinit(void), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:804 (ESP-IDF v6.1.1). No arguments."
   }
  }
 }

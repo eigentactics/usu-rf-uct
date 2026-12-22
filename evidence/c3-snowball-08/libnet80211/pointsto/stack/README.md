@@ -1079,10 +1079,131 @@ then declared from its source.
   itself. Its seed is the next thing to find.
 
 
+## Step 18 (pt-maclist): the MAC-info list elements
+
+Lane: claude/pt-maclist, from pt-stack's step-17 tip (dbf2be94). It continues step 17's open item: in pass 2 of a
+converged run, `g_ic`'s smear grew at `hostap_del_mac_info_from_list+0x104`. This section is written for
+independent review.
+
+**The lists (from relocations and ESP-IDF; no retail text).**
+
+- Four list heads, `g_deauth_mac_list`, `g_sa_query_mac_list`, `g_auth_mac_list` and `g_assoc_mac_list`
+  (`ieee80211_hostap.o`, 12-byte `.bss` objects each in its own section). Layout: a STAILQ head, `+0` first
+  element, `+4` pointer to the last link word, `+8` count.
+- They are reached through a 16-byte `.rodata` table of the four head addresses. `CSWTCH.228`, `.230` and `.232`
+  (in `hostap_query_mac_in_list`, `hostap_add_in_mac_list` and `hostap_del_mac_info_from_list`) and `.LANCHOR7`
+  (`clear_mac_queue`) all name that one section, indexed by the list type after a `<= 3` check.
+  `wifi_softap_start` initialises the heads through their own section anchors (`.LANCHOR27`, `.LANCHOR39`-`41`).
+  A census by symbol name alone finds no initialiser; the anchor-aware one does.
+- The elements are 12 bytes, allocated in `hostap_add_in_mac_list` through the adapter's `_wifi_zalloc` slot. With
+  `--auto-alloc` they form one type, `@hostap_add_in_mac_list+0x98`. Layout: `+0` link word, `+4..+9` the MAC,
+  copied from the caller's argument by a 6-byte `memcpy`. The element is appended with the usual STAILQ tail
+  insert and unlinked with STAILQ_REMOVE (the store at `+0x104` writes the successor into the predecessor's link
+  word). ESP-IDF's weak overrides of these three functions (`esp_wifi/src/wifi_init.c:680-696`, inside the `#ifndef CONFIG_ESP_WIFI_SOFTAP_SUPPORT` at `:606`) are compiled only
+  without `CONFIG_ESP_WIFI_SOFTAP_SUPPORT` (default y), so the retail bodies are the ones linked.
+
+**The seed: two imprecisions, found with `PTSTO_DEBUG=fm:`, `val:` and `smear:`.**
+
+1. *The MAC copy smeared the whole element.* A block copy into a tracked heap type wrote the copied content to
+   every known field of the type and to its smear, whatever the destination offset and length. The 6-byte MAC
+   copy at `hostap_add_in_mac_list+0xc4` copies from a frame buffer whose type holds pointers: the receive
+   buffers' types (`@wDev_Rxbuf_Init+0x34`, `+0x106`), `pp.o:.dram1.3`, X, and others. Through the smear, the link
+   word at `+0` then held them. The list walk in `hostap_del_mac_info_from_list` loads predecessors from link
+   words, and `+0x104` stores through them, so every object those pointers may name took a smear store. When the
+   loaded soup included `g_ic` (pass 2), `g_ic` was smeared.
+   `--range-copies` already limits such copies for globals (step 11); it never applied to heap types.
+2. *The element's MAC pointer escaped through stale `a1`.* After an external `kind: copy` call, ptsto puts the
+   external's return value (memcpy returns `dst`, here element `+4`) in `a0` and in `a1`. `hostap_add_in_mac_list`
+   returns with that `a1` on one path, so under `--exact-ret` its `RET1` holds `('T', elem, 4)`. From there it
+   reaches callers' `a1`, other callees' `PARAM a1` and their returns (more than 100 functions in pass 1,
+   `PTSTO_DEBUG=val:@hostap_add_in_mac_list`). At two unresolved indirect calls it escaped the element type:
+   - `wifi_set_config_process+0x592`, `wpa_funcs` slot 88;
+   - then (with that slot declared) `sta_rx_eapol+0x156`, slot 16 of the `wpa2_funcs` table held at
+     `g_ic+440`.
+
+   An escaped element reads X | ESC at every field, and that is the soup step 17 saw.
+
+**The rule: `--range-copies-heap`** (opt-in; needs `--range-copies`). A block copy (`kind: copy`) of a known
+length `n` (a constant, its `--index` bound, or a `--copy-bounds` entry, exactly as `--range-copies` computes it)
+into a tracked heap type `t` at a known offset `o` writes the copied content to `t`'s words at byte keys
+`o-3 .. o+n-1` only, with no smear. These are the words a load of any width at any byte offset that overlaps
+`[o, o+n)` reads, the same key range `--range-copies` uses for globals.
+
+- It applies only where the destination atom is `('T', t, o)` with `o` an integer, `t` a base type with no
+  `--layout`, `--stride` or sub-range. Every other destination keeps the old whole-type rule.
+- The update is weak (a join), as for every heap store: the type stands for all objects of its allocation site.
+- What the rule assumes: the copy stays inside the destination object, as `--range-copies` already assumes for
+  globals and as the old rule assumed for the object's own fields. A copy that overran its object would reach
+  the next heap block, which no rule here models.
+- Unchanged: the copy's source side (`--copy-exact`, the escaped-source X | ESC), the record of the write
+  (`COPY:` writes, `ZBLOCK`, so never-stored words of a zero-allocated type read X after any copy), and the
+  `field-of-escaped` escape of what is copied into an escaped type (through `setFM`).
+- Each run prints `## RCHEAP N` and one `RCHEAP site length` line per call site the rule applied at.
+
+**Data: two `cb_tables.json` additions** (the `--cb-tables` mechanism of step 4, with its in-run writer check).
+
+- `wpa_funcs` slot 88: field 22, `void (*wpa_config_done)(void)`, assigned only at `esp_wpa_main.c:560`
+  (unconditional), before registration. `wpa_config_done` (`:275`) takes no arguments and only calls
+  `esp_set_scan_ie()`.
+- `wpa2_funcs`, a new table at `g_ic+440`, `struct wpa2_funcs` (`esp_wifi_driver.h:169`, five pointers).
+  - Holder writers: `esp_wifi_register_wpa2_cb_internal` (stores its argument) and
+    `esp_wifi_unregister_wpa2_cb_internal` (stores 0).
+  - The register function's only caller is `esp_client_enable_fn` (`esp_eap_client.c:844`). It is queued by the
+    public `esp_wifi_sta_enterprise_enable`, with the table os_zalloc'd at `:850` and filled at `:856-859`
+    before registration: slot 0 `wpa2_ent_rx_eapol` (four arguments, the three pointers retained), slot 4
+    `eap_start_eapol_timer`, slot 12 `eap_peer_sm_init` and slot 16 `eap_peer_sm_deinit` (none of them takes
+    arguments). Slot 8 (`wpa2_get_state`) is never assigned in `components/`, so it is NULL.
+  - ROM census: `romflow.py` on the rev0, rev3 and rev101 listings finds no ROM store to `g_ic+440..443` and no
+    store through `g_ic` at an unknown offset ([romflow440.txt](romflow440.txt)). The same tool and listings find the known
+    writers of `g_ic+582`/`+583` (positive control).
+  - Flash census: the run's anchor-aware GWRITE census (`--gfield g_ic:440:4`) and the in-run writer check
+    (`CBTABLE wpa2_funcs`).
+
+**Controls** (`c_hcopy.S` in `controls-stack.sh`). A 12-byte element is allocated, its link word cleared, 6
+bytes of a global that holds a node pointer are copied to `elem+4`, and the element is linked into a global. A
+reader loads one word of the element and writes `node+40` through it.
+
+| Case | Word loaded | Without the option | With it |
+|---|---|---|---|
+| 1 | the link word, `+0` | writer (smear) | no writer, also without `--index` |
+| 2 | `+4` (copied) | writer | writer |
+| 3 | `+8` (bytes 8..9 copied) | writer | writer |
+| 4 | the link word, length unbounded | writer | writer (old rule) |
+
+Mutants: `hcopy-first-word` (only the first overlapping key written: case 3 fails) and `hcopy-unbounded` (an
+unknown length taken as 4: case 4 fails). The other control scripts are unaffected: the option is off by default
+and the diagnostics only print.
+
+**Diagnostics** (print only): `PTSTO_DEBUG=fm:SUBSTR`, exact-offset growth of a heap type's words, and
+`PTSTO_DEBUG=val:SUBSTR`, the first memory word, smear, parameter, indirect parameter or return that receives a
+tracked atom of a type containing SUBSTR.
+
+**The flash census of `g_ic+440..443`** (`--gfield g_ic:440:4`, pass 1) has 22 rows. They are the same sites as the
+`g_ic+436..439` census with the register and unregister functions swapped for the `wpa2` pair: the block writes,
+sub-word stores and aliased NULL stores that step 4 classes for `+436`. The in-run writer check reports
+`CBTABLE wpa2_funcs ... applied`.
+
+**Results, pass 1** (step 17's options, seeded with pt-stack's last resolutions; "+ maclist" adds `--range-copies-heap`
+and the two table entries):
+
+| | step 17 | + maclist |
+|---|---|---|
+| vap+312 / +324 | 257 / 255 | 257 / 255 |
+| node+0 | 255 | 255 |
+| `g_ic+16` / `+436` | 18 / 22 | 18 / 22 |
+| eb +4 / +64 / +76 | 24 / 23 / 20 | the same |
+| ESC types | 26 | 25: `@hostap_add_in_mac_list+0x98` no longer escapes |
+| `RCHEAP` sites | - | 74 |
+
+Pass 1 does not reach the step-17 symptom; the converged runs below do.
+
+**Converged runs:** in progress when this was committed; the results follow in the next commit.
+
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 118 checks and 38 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 124 checks and 40 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S`, `c_hcopy.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -1168,7 +1289,8 @@ without and with the option where both matter.
 - A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (steps 12 and 13, `c_evt.S`): see steps 12 and 13.
 - Byte copies at known offsets (step 14, `c_bcopy.S` CASE=5, 6) and the coexistence adapter (step 14, `c_coa.S`): see step 14.
 - Reviewed copy-length bounds (step 15, `c_rcopy.S` CASE=4): see step 15.
-- Reviewed indirect-call arity (step 16, `c_ind.S`): see step 16. The osi_arity.py fix: `controls-osiarity.sh`.
+- Reviewed indirect-call arity (step 16, `c_ind.S`): see step 16.
+- Heap range copies (step 18, `c_hcopy.S`): see step 18. The osi_arity.py fix: `controls-osiarity.sh`.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:

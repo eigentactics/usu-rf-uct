@@ -464,6 +464,8 @@ def main():
                     'a reviewed bound on a block copy\'s length at that call (used by --range-copies)')
     ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
                     'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
+    ap.add_argument('--range-copies-heap', action='store_true', help='pt-maclist: the same for a tracked heap type at a known offset '
+                    '(no --layout, --stride or sub-range): the copy writes only the words overlapping [o, o + n), no smear (needs --range-copies)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -497,6 +499,7 @@ def main():
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     COPYB, COPYB_USED = None, set()
+    RCHEAP = {}   # pt-maclist --range-copies-heap: (fn, addr) -> length of each heap copy written by range
     INDAR, INDAR_USED = {}, set()
     if A.ind_arity:
         iaj_ = json.load(open(A.ind_arity)); assert iaj_.get('schema') == 'ind-arity/1', 'ind-arity schema'
@@ -508,6 +511,7 @@ def main():
         COPYB = {k: int(e['max']) for k, e in cbj_['sites'].items()}
         assert all(e.get('provenance') for e in cbj_['sites'].values()), 'copy-bounds: every site needs a provenance'
         if not A.range_copies: ap.error('--copy-bounds needs --range-copies')
+    if A.range_copies_heap and not A.range_copies: ap.error('--range-copies-heap needs --range-copies')
     if A.coa_arity: OSI.update({COA_BASE + int(k): v for k, v in json.load(open(A.coa_arity)).items()})   # pt-stack
     allocs = {}
     for s in A.alloc:
@@ -757,6 +761,7 @@ def main():
             elif isinstance(x, tuple) and x[0] == 'G': esc_add(frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset(), why); dep(('GM', x[1]))
     RET1 = collections.defaultdict(frozenset)
     def setRET(f, val, val1=None):
+        val_dbg(('RET', f.name, None), val if val1 is None else join(val, val1))   # pt-maclist diagnostic
         if CHN is not None: CHN.ret(f, val if val1 is None else join(val, val1))   # pt-channels: returns to outside callers escape
         # pt-types --exact-ret: a1 is kept apart from a0 (RET1); without it a1 joins a0 as before
         if val1 is not None:
@@ -1133,6 +1138,7 @@ def main():
     def smear(kind, obj, v):
         if kind == 'G' and SCALOBJ and obj in SCALOBJ and scal_range(obj, 0, GSIZE.get(obj, 1 << 30)): v = frozenset({X})   # pt-stack
         old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
+        if new != old: val_dbg(('SM', obj, None), v)   # pt-maclist diagnostic
         if DEBUG and DEBUG.startswith('smear:') and DEBUG[6:] in str(obj) and not frozenset(v) <= old:
             print('SMEAR-SITE', obj, CURLOC[0], sorted(map(str, frozenset(v) - old))[:8], file=sys.stderr)   # pt-stack diagnostic
         if new != old:
@@ -1166,14 +1172,26 @@ def main():
                 if isinstance(y, tuple) and y[0] == 'G' and sub_ in str(y[1]) and str(y[2]) == off_:
                     k_ = (CURLOC[0], where)
                     if k_ not in GUNKSEEN: GUNKSEEN.add(k_); print('GLEAK-SITE', where, CURLOC[0], file=sys.stderr)
+    def val_dbg(where, v):
+        # pt-maclist diagnostic: PTSTO_DEBUG=val:SUBSTR prints each memory word that first receives a tracked atom whose
+        # type contains SUBSTR (where an allocation's pointer is stored)
+        if DEBUG and DEBUG.startswith('val:'):
+            for y in v:
+                if isinstance(y, tuple) and y[0] == 'T' and DEBUG[4:] in str(y[1]):
+                    k_ = (CURLOC[0], where[:2])
+                    if k_ not in GUNKSEEN: GUNKSEEN.add(k_); print('VAL-SITE', where, CURLOC[0], y, file=sys.stderr)
     def setFM(t, off, v):
         old = FM[t][off]; new = join(old, v)
         if new != old:
+            val_dbg(('FM', t, off), v)   # pt-maclist diagnostic
             gleak_dbg(('FM', t, off), v)   # pt-stack diagnostic
+            if DEBUG and DEBUG.startswith('fm:') and DEBUG[3:] in str(t):   # pt-maclist diagnostic: exact-offset growth of a heap type
+                print('FM-SITE', t, off, CURLOC[0], sorted(map(str, frozenset(v) - old))[:8], file=sys.stderr)
             FM[t][off] = new; bump(('FM', t))
             if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC): esc_add(v, 'field-of-escaped')
     def setGM(s, off, v):
         gleak_dbg(('GM', s, off), v)   # pt-stack diagnostic
+        val_dbg(('GM', s, off), v)   # pt-maclist diagnostic
         if CHN is not None: CHN.gstore(s, v)   # pt-channels: stores to globals outside code reads
         if (s, off) in CBHOLD and (s, off) not in CBBAD:
             # pt-stack --cb-tables: a store into a holder word voids the table unless it stores only NULL (the holder then
@@ -1613,7 +1631,7 @@ def main():
                     # every address-taken function reads PARAM_IND as well as its own parameters
                     for r in ARGS:
                         nv = join(PARAM_IND[r], fargs[r])
-                        if nv != PARAM_IND[r]: PARAM_IND[r] = nv; bump(('PIND',))
+                        if nv != PARAM_IND[r]: val_dbg(('PIND', r, None), nv - PARAM_IND[r]); PARAM_IND[r] = nv; bump(('PIND',))   # pt-maclist diagnostic
                     target_fns = extra   # pt-types --fnptr: the function atoms the target also held
                     dep(('RIND',)); ind_ret = RET_IND[0]
                 else: ind_ret = frozenset()
@@ -1625,6 +1643,7 @@ def main():
                         nv = join(P[r], fargs[r])
                         if nv != P[r]:
                             if DEBUG == 'bumps': print('PARAM', g.name, r, sorted(map(str, nv - P[r]))[:6], file=sys.stderr)
+                            val_dbg(('PARAM', g.name, r), nv - P[r])   # pt-maclist diagnostic
                             P[r] = nv; changed[0] = True; DIRTY.add(id(g))
                 sref = False
                 if stk and (target_fns or was_indirect):
@@ -1704,7 +1723,16 @@ def main():
                             else: content |= EV()
                         record_write(f, a, 'COPY:' + ext_name, dst, 0, None, frozenset(content), ext_name)
                         for x in dst:
-                            if isinstance(x, tuple) and x[0] == 'T':
+                            if isinstance(x, tuple) and x[0] == 'T' and A.range_copies_heap and rc_len_ is not None and isinstance(x[2], int) \
+                                    and x[1] == base_of(x[1]) and x[1] not in LAYOUT and x[1] not in STRIDE and x[1] not in SUBRANGE:
+                                # pt-maclist --range-copies-heap: as --range-copies for globals, a copy of a known (or bounded) length
+                                # into a heap type at a known offset writes only the words that overlap [o, o + n): no smear. Before,
+                                # it smeared the whole type, so the 6-byte MAC copy into a MAC-list element (+4) reached its link
+                                # word (+0), and the list code's loads and stores through that word then reached every pointer the
+                                # source buffer may hold
+                                RCHEAP[(f.name, a)] = rc_len_
+                                for k in range(x[2] - 3, x[2] + rc_len_): setFM(x[1], k, frozenset(content))
+                            elif isinstance(x, tuple) and x[0] == 'T':
                                 tt = subof(x[1], x[2]) if (x[1] in LAYOUT and x[2] is not None) else x[1]
                                 for off in fm_keys(tt): setFM(base_of(tt), off, frozenset(content))
                                 if tt not in SUBRANGE: setFM(x[1], 0, frozenset(content))
@@ -2316,6 +2344,9 @@ def main():
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
+    if A.range_copies_heap:
+        print('## RCHEAP %d heap copies written by range' % len(RCHEAP))
+        for k_ in sorted(RCHEAP): print('RCHEAP\t%s+0x%x\t%d' % (k_[0], k_[1], RCHEAP[k_]))
     if COPYB is not None:
         for k_ in sorted(COPYB): print('COPYBOUND\t%s\t%d\t%s' % (k_, COPYB[k_], 'used' if k_ in COPYB_USED else 'unused'))
     for k_ in sorted(INDAR): print('INDARITY\t%s+0x%x\t%d\t%s' % (k_[0], k_[1], INDAR[k_], 'used' if k_ in INDAR_USED else 'unused'))

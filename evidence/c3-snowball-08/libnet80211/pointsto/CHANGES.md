@@ -8,6 +8,21 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-maclist (MAC-info list elements): one opt-in option, two diagnostics, cb-tables data
+
+Branched from claude/pt-stack's step-17 tip (dbf2be94). See `stack/README.md`, "Step 18". Without the option the
+output is unchanged (the diagnostics only print under `PTSTO_DEBUG`).
+
+- `--range-copies-heap` (needs `--range-copies`): a block copy of a known or bounded length into a tracked heap
+  type at a known offset (no `--layout`, `--stride` or sub-range) writes only the words at byte keys
+  `o-3 .. o+n-1`, with no smear. Before, it reached every word of the type and its smear. Output: `## RCHEAP N`
+  plus one `RCHEAP site length` line per call site. Control `stack/c_hcopy.S` (4 cases, 2 mutants) in
+  `stack/controls-stack.sh`.
+- `PTSTO_DEBUG=fm:SUBSTR` (`FM-SITE` lines) and `PTSTO_DEBUG=val:SUBSTR` (`VAL-SITE` lines: the first memory word,
+  smear, `PARAM`, `PIND` or `RET` to receive a tracked atom of a type containing SUBSTR).
+- `stack/cb_tables.json`: `wpa_funcs` slot 88 (`wpa_config_done`) and a new `wpa2_funcs` table at `g_ic+440`
+  (ROM census `stack/romflow440.txt`).
+
 ## claude/pt-stack (stack-address escape refinement): one opt-in option, one shared-path fix
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix

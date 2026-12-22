@@ -15,6 +15,7 @@ for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sa$c.o" c_sobj2.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rt$c.o" c_ret.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/hc$c.o" c_hcopy.S || exit 1; done
 for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evt.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/coa$c.o" c_coa.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ind$c.o" c_ind.S || exit 1; done
@@ -184,6 +185,15 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'cbound base'   "$(rcw --index --range-copies "$D/rc4.o")" rc_copy
     lacks 'cbound'       "$(rcw --index --range-copies --copy-bounds cb_len_ctl.json "$D/rc4.o")" rc_copy
     has  'cbound-site'   "$(rcw --index --range-copies --copy-bounds cb_len_ctl_wrong.json "$D/rc4.o")" rc_copy
+    # --range-copies-heap (c_hcopy.S, pt-maclist): a bounded copy into a heap type at a known offset writes only the
+    # words it covers (the MAC-list element: a 6-byte MAC at +4 does not reach the link word at +0)
+    hcw() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --alloc elem=372:12 --field node:40:4 "$@" 2>/dev/null | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs; }
+    has  'hcopy base'      "$(hcw --index --range-copies "$D/hc1.o")" hc_use
+    lacks 'hcopy'          "$(hcw --index --range-copies --range-copies-heap "$D/hc1.o")" hc_use
+    lacks 'hcopy-noindex'  "$(hcw --range-copies --range-copies-heap "$D/hc1.o")" hc_use
+    has  'hcopy-word4'     "$(hcw --index --range-copies --range-copies-heap "$D/hc2.o")" hc_use
+    has  'hcopy-word8'     "$(hcw --index --range-copies --range-copies-heap "$D/hc3.o")" hc_use
+    has  'hcopy-unbounded' "$(hcw --index --range-copies --range-copies-heap "$D/hc4.o")" hc_use
     # --osi-event-copy (c_evt.S): _event_post copies size bytes of its data argument
     evg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi_e.json" --fnptr "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_-]*' | awk '{print $NF}' | xargs; }
     has  'evt base'      "$(evg "$D/ev1.o")" stack-escape
@@ -253,6 +263,8 @@ mutant ret-uses-ignore-addr ptsto.py "s.replace('(f.name in RETNULL and f.name n
 mutant cb-smear-always  ptsto.py   "s.replace('if CBHOLD[(x[1], x[2] + off)][3]:', 'if True:')" || fail=1
 mutant cb-nd-table     ptsto.py    "s.replace(\"None if nd_ else '@cb:' + t_['name']\", \"'@cb:' + t_['name']\")" || fail=1
 mutant rcopy-no-write  ptsto.py    "s.replace('for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))', 'pass')" || fail=1
+mutant hcopy-first-word  ptsto.py    "s.replace('for k in range(x[2] - 3, x[2] + rc_len_): setFM(x[1], k, frozenset(content))', 'for k in range(x[2], x[2] + 1): setFM(x[1], k, frozenset(content))')" || fail=1
+mutant hcopy-unbounded  ptsto.py    "s.replace('A.range_copies_heap and rc_len_ is not None and isinstance(x[2], int)', 'A.range_copies_heap and (rc_len_ := 4 if rc_len_ is None else rc_len_) is not None and isinstance(x[2], int)')" || fail=1
 mutant ext-retain-no-frame ptsto.py "s.replace(\"if hasS: escst = True; esc_add(stackvals, 'stack-escape')\", 'pass')" || fail=1
 mutant evt-no-range     ptsto.py    "s.replace('for k_ in [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + ev_n]:', 'for k_ in []:')" || fail=1
 mutant evt-vreads-dropped ptsto.py  "s.replace('for (o_, j_) in u.vreads:', 'for (o_, j_) in ():')" || fail=1
