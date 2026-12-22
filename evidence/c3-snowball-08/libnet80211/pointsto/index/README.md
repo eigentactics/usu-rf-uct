@@ -51,7 +51,7 @@ All runs use the pt-types option set and inputs (`../types/README.md`, "Reproduc
 `--ext-table`, `--merge-writes`, and `--exact-ret --fnptr --entry-refs --auto-alloc --zero-init --copy-exact`.
 "Index" adds `--index --gtable g_ic:320:4:25`.
 
-**First escapes** (`PTSTO_DEBUG=esctype`, after two global passes; maldoror):
+**First escapes** (`PTSTO_DEBUG=esctype`, after two global passes; build host):
 
 | | pt-types | index |
 |---|---|---|
@@ -86,7 +86,7 @@ one-pass diag numbers with `--tidx-sites /dev/null` are identical to those with 
 after one pass (diag): 844 with pt-types, 822 with index. indirect-unresolved goes from 209 to 201 and
 store-through-untracked from 117 to 105; global-content-escaped goes up, from 89 to 96.
 
-**Fixpoint: not reached.** On maldoror, under CPython, pass 2 takes about 20 minutes with either configuration
+**Fixpoint: not reached.** On a 123 GB build host, under CPython, pass 2 takes about 20 minutes with either configuration
 (ESC 202 for pt-types, 199 for index). The index run was still in pass 3 after 45 minutes at 85 GB and was
 stopped. Two `--max-passes 2` runs were stopped by a memory guard after pass 2, in the output stage (above 85 GB),
 so the pass-2 writer counts are missing; their first escapes are the table above. vap, node and every eb
@@ -124,5 +124,5 @@ vap-byte sites. The decap site stays held.
 ## Reproduction
 
 The same inputs and options as `../types/README.md`, plus `--index --gtable g_ic:320:4:25` (and
-`--tidx-sites /dev/null` for the configuration without A-TIDX). Run fixpoints on maldoror; they take 30 to 55 GB
+`--tidx-sites /dev/null` for the configuration without A-TIDX). Run fixpoints on the largest build host; they take 30 to 55 GB
 under CPython.
