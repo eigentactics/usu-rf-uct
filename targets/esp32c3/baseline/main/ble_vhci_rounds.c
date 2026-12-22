@@ -676,13 +676,8 @@ static void sweep_ext_adv(void)
     uint8_t d[4 + sizeof adv_data] = {0x00, 0x03, 0x01, sizeof adv_data};
     memcpy(d + 4, adv_data, sizeof adv_data);
     cmd("le_set_ext_adv_data", LE(0x0037), d, sizeof d);
-    /* periodic commands on a legacy set: each handler's rejection branch */
-    const uint8_t per[7] = {0x00, 0x50, 0x00, 0x50, 0x00, 0x00, 0x00};
-    cmd("le_set_per_adv_param_legacy_set", LE(0x003e), per, 7);
-    const uint8_t per_data[5] = {0x00, 0x03, 0x02, 0x01, 0x04};
-    cmd("le_set_per_adv_data_legacy_set", LE(0x003f), per_data, 5);
-    const uint8_t per_en[2] = {0x00, 0x00};
-    cmd("le_set_per_adv_en_off", LE(0x0040), per_en, 2);
+    /* The periodic-advertising commands on a legacy set are dropped as a block (a retail fault on this path;
+     * coordinator ruling 2026-12-22, consistent with the no-peradv BLE ruling). */
     const uint8_t ext_off[2] = {0x00, 0x00};  /* disable all sets */
     cmd("le_set_ext_adv_en_off_all", LE(0x0039), ext_off, 2);
     const uint8_t unknown_set[1] = {0x05};
