@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mt_get_key_idx.constprop.0 0x3a -> 0x3e: an in-domain state with all 25 key indices masked
 
-Status: **rejected** by review 70 (CHANGES, `../REVIEW-70.md` item 4): as written the schedule reaches at most
+Status: **superseded** by `CONSTRUCTION-mt_get_key_idx-0x3a-v2.md` (mask-bit leak; approved by review 70's
+re-review, 2026-12-22), which restores the six witnessing cases (labels removed). Earlier: **rejected** by review 70 (CHANGES, `../REVIEW-70.md` item 4): as written the schedule reaches at most
 23 adds with the default encrypt limit 7, not the 26 needed. The six witnessing cases (1, 5, 9, 15, 16, 17)
 are now labelled beyond domain (`label_key_idx.py`, `oracle/rv32/domain_overrides.json`) and the body is
 partial. Review 70 names three candidate constructions for a future review (a hand-written

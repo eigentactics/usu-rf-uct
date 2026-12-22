@@ -66,7 +66,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libphy | 293 | 193 | 100 | 242 | 1 | 0 | 0 | 0 | 50 | 703 / 716 |
 | libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
 | libmesh | 560 | 272 | 286 | 102 | 389 | 0 | 40 | 0 | 29 | 3,324 / 6,256 |
-| libespnow | 51 | 51 | 0 | 43 | 8 | 0 | 0 | 0 | 0 | 222 / 423 |
+| libespnow | 51 | 51 | 0 | 44 | 7 | 0 | 0 | 0 | 0 | 223 / 423 |
 | libsmartconfig | 102 | 80 | 22 | 74 | 12 | 0 | 0 | 0 | 16 | 945 / 1,357 |
 | libwapi | 42 | 37 | 5 | 36 | 1 | 0 | 0 | 0 | 5 | 140 / 158 |
 | libbtbb | 35 | 19 | 16 | 22 | 0 | 0 | 0 | 0 | 13 | 11 / 11 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,873** | **5,446** | **3,717** | **873** | **95** | **297** | **5** | **3,332** | |
+| **Total** | **8,321** | **2,873** | **5,446** | **3,718** | **872** | **95** | **297** | **5** | **3,332** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
@@ -101,8 +101,9 @@ What the table does not show (counts at main `37e196ae`, 2026-12-22; the table i
   records in the unpublished evidence archive.
 - **Audit A-1222 (2026-12-22).** A spot-check of 30 recent strong promotions found arms credited on
   fixture values no screen labelled. The libphy, libsmartconfig, libmesh and libespnow screens were
-  fixed and regraded, and reviews 70 and 75 settled the proofs: `set_rx_sense`, `mt_set_peer_rate_config`
-  and `esp_smartconfig_start_local` are strong again; the other A-1222 strength holds stay until their
+  fixed and regraded, and reviews 70 and 75 settled the proofs: `set_rx_sense`, `mt_set_peer_rate_config`,
+  `esp_smartconfig_start_local` and (on review 70's re-review of its construction) `mt_get_key_idx.constprop.0`
+  are strong again; the other A-1222 strength holds stay until their
   bodies have in-domain witnesses or approved proofs (`evidence/c3-snowball-08/audit-a1222/`).
 - **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
   the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
