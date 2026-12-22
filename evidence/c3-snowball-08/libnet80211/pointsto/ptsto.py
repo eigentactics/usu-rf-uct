@@ -37,7 +37,7 @@ TYPE whose byte range can overlap [OFF, OFF+SIZE): `WRITE`, with the stored valu
 ../pointsto/README.md (LEMMA-*.md cite them).
 
   ptsto.py --alloc node=372:1008 --field node:0:4 MEMBER.o... > out.txt"""
-import argparse, collections, json, re, subprocess, sys, time
+import argparse, collections, json, math, re, subprocess, sys, time
 
 OBJDUMP = 'riscv32-esp-elf-objdump'; READELF = 'riscv32-esp-elf-readelf'
 CAP = 48
@@ -367,6 +367,13 @@ def main():
     ap.add_argument('--zero-init', action='store_true', help='pt-types: never-stored words of zeroed heap objects and .bss globals read 0')
     ap.add_argument('--merge-writes', action='store_true', help='pt-types: one WRITE/GWRITE record per site with the values joined (memory)')
     ap.add_argument('--copy-exact', action='store_true', help='pt-types: memcpy of a constant length from a known offset of a tracked object copies only the overlapping words')
+    # pt-index: element-level precision for indexed global tables (all opt-in; see CHANGES.md)
+    ap.add_argument('--index', action='store_true', help='pt-index: scalar ranges (R atoms) from byte/half loads, masks, shifts and '
+                    'bounds-check guards; a global plus a ranged index is a set of element offsets (E) instead of any offset')
+    ap.add_argument('--gtable', action='append', default=[], help='pt-index, with --index: SYM:OFF:STRIDE:N, a table of N elements of '
+                    'STRIDE bytes at SYM+OFF (anchor-aware); an index the guards do not bound stays in the table only under A-TIDX')
+    ap.add_argument('--tidx-sites', default=None, help="pt-index: apply A-TIDX (an unbounded index into a --gtable stays in the table) "
+                    "only at the sites listed in this file (FN+0xADDR), or 'all' (the default when absent); every site is printed (TIDX)")
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
@@ -435,6 +442,18 @@ def main():
         r = byname.get((mem, sym)) or byname.get((None, sym))
         return r[0] if r and len(r) == 1 else (r[0] if r else None)
     OSIKEY[0] = canon(None, 'g_osi_funcs_p', 0)
+    # pt-index: section sizes (a global's object is its defining section, as for the unknown-offset atom) and
+    # the declared tables, by section: (base, stride, n)
+    GSIZE, TABLES = {}, collections.defaultdict(list)
+    if A.index:
+        for p in A.objs:
+            for l in sh(READELF, '-SW', p).splitlines():
+                m = re.match(r'\s*\[\s*\d+\]\s+(\S+)\s+\S+\s+[0-9a-f]+\s+[0-9a-f]+\s+([0-9a-f]+)', l)
+                if m: GSIZE['%s:%s' % (p.split('/')[-1], m[1])] = int(m[2], 16)
+        for spec in A.gtable:
+            sym, off, stride, n = spec.split(':'); sec, base = canon(None, sym, int(off))
+            if sec not in GSIZE: raise SystemExit('--gtable %s: %s is not a section of the analysed members' % (spec, sec))
+            TABLES[sec].append((base, int(stride), int(n)))
     rom_names = set()
     for ld in A.rom_ld:
         for l in open(ld):
@@ -516,15 +535,25 @@ def main():
         if DEBUG == 'bumps' and len(BUMPS) < 10**9 and BUMPS[key[0]] % 500 == 0: print('BUMP', key, file=sys.stderr)
         DIRTY.update(RDEPS.get(key, ()))
     JCACHE = {}
+    # pt-index: R bounds are widened (rhull) everywhere except at a function's forward edges (WR[0] False), so a
+    # guard's narrowing survives the join after it; back edges and interprocedural joins widen (termination)
+    WR = [True]
     # pt-types: the join cache keeps every cached pair's sets alive; PTSTO_JCACHE bounds it (memory, not results)
     JCAP = int(os.environ.get('PTSTO_JCACHE', '400000'))
     def join(a, b):
         # widening: more than WIDEN distinct offsets of one (kind, object) collapse to an unknown offset,
         # so loops that step a pointer terminate
         if b <= a: return a
-        key = (a, b); r = JCACHE.get(key)
+        key = (a, b, WR[0]) if A.index else (a, b); r = JCACHE.get(key)
         if r is not None: return r
         u = a | b
+        # pt-index: R atoms join into one (widened, rhull); X already covers them
+        if A.index:
+            rs = [x for x in u if isinstance(x, tuple) and x[0] == 'R']
+            if rs and X in u: u = u.difference(rs)
+            elif len(rs) > 1:
+                h = rhull([x for x in a if isinstance(x, tuple) and x[0] == 'R'] if WR[0] else None, rs)
+                u = u.difference(rs) | {h}
         # eb lane: more than WIDEN distinct constants collapse to X (NULL is kept: A-NULL)
         if sum(1 for x in u if isinstance(x, tuple) and x[0] == 'C') > WIDEN:
             u = frozenset(x for x in u if not (isinstance(x, tuple) and x[0] == 'C' and x[1] != 0)) | {X}
@@ -642,13 +671,236 @@ def main():
         if x[0] == 'T' and x[1] in SUBRANGE and A.asub_sites is not None and x[2] is None:
             return x if asub_ok(x[1]) else ('T', SUBRANGE[x[1]][0], None)
         return (x[0], x[1], None)
+    # ---- pt-index (--index): scalar ranges and element offsets
+    # ('R', lo, hi, step) is an unsigned 32-bit scalar. Bounded (hi an int): lo <= v <= hi, v = lo (mod step), no
+    # wrap. Congruence (hi None): v = lo (mod step) for a power of two step > 1, lo < step. R is X with numeric
+    # facts: every path that does not know R treats it as it treats X (a value the model does not track), so R
+    # never stands for a tracked object and dropping it for X is always sound.
+    # A global atom's offset may be ('E', lo, hi, step): one of lo, lo+step, ..., hi (element offsets of a table).
+    M32 = 1 << 32
+    RSNAP = (15, 255, 4095, 65535, M32 - 1)
+    EMAX = 512   # an element set with more offsets than this is the unknown offset (work bound, not precision)
+    def isE(o): return isinstance(o, tuple)
+    def oadd(o, d):
+        if o is None or d is None: return None
+        return ('E', o[1] + d, o[2] + d, o[3]) if isE(o) else o + d
+    def eoffs(o): return range(o[1], o[2] + 1, o[3]) if isE(o) else (o,)
+    def ioff(o): return o if isinstance(o, int) else None   # an exact offset, or None for unknown/element sets
+    def mkE(lo, hi, step): return lo if lo == hi else ('E', lo, hi, step)
+    def isR(x): return isinstance(x, tuple) and x[0] == 'R'
+    def mkR(lo, hi, step):
+        if hi is None:
+            step = (step & -step) if step > 0 else 1    # congruence needs a power of two (it survives the 2**32 wrap)
+            if step <= 1 or step >= M32: return X
+            return ('R', lo % step, None, step)
+        if lo < 0 or hi >= M32 or lo > hi: return X
+        if lo == hi: return ('R', lo, lo, 1)
+        step = max(step, 1)
+        return ('R', lo, lo + (hi - lo) // step * step, step)
+    def sc(x):
+        # the R view of a scalar atom (a constant, or the allocation NULL); None for X and pointers
+        if isR(x): return x
+        if isinstance(x, tuple) and x[0] == 'C': c = x[1] % M32; return ('R', c, c, 1)
+        if x == NUL: return ('R', 0, 0, 1)
+        return None
+    def rstep(r): return r[3] if (r[2] is None or r[1] != r[2]) else 0   # 0: an exact value
+    def radd(r, d):
+        lo, hi, st = r[1], r[2], r[3]
+        if hi is None: return mkR(lo + d, None, st)
+        if 0 <= lo + d and hi + d < M32: return mkR(lo + d, hi + d, st)
+        if lo == hi: c = (lo + d) % M32; return ('R', c, c, 1)
+        return mkR(lo + d, None, st)
+    def rhull(old, rs):
+        # join of R atoms (old: those of the left operand). A bound that grows snaps (RSNAP) so loops terminate.
+        if any(r[2] is None for r in rs):
+            g = 0
+            for r in rs: g = math.gcd(g, rstep(r)); g = math.gcd(g, abs(r[1] - rs[0][1]))
+            return mkR(rs[0][1], None, g) if g else rs[0]
+        lo = min(r[1] for r in rs); hi = max(r[2] for r in rs)
+        if old:
+            ohi = max(r[2] for r in old); olo = min(r[1] for r in old)
+            if hi > ohi: hi = next(t for t in RSNAP if t >= hi)
+            if lo < olo: lo = 0
+        g = 0
+        for r in rs: g = math.gcd(g, rstep(r)); g = math.gcd(g, r[1] - lo)
+        return mkR(lo, hi, g or 1)
+    TIDXSITES = collections.defaultdict(set)
+    TIDX_ALL = A.tidx_sites in (None, 'all')
+    TIDX_OK = set() if TIDX_ALL else {l.split()[0] for l in open(A.tidx_sites) if l.strip() and not l.startswith('#')}
+    def index_g(x, rs):
+        # a global atom plus a ranged index: the element offsets it can reach. Inside the object (its section),
+        # as for the unknown-offset atom. A range that starts in element 0 of a --gtable table (index >= 0 counted
+        # from the table's start) and that the guards do not bound inside the object stays in the table only
+        # under A-TIDX, per site (TIDX lines: bounded = the guards prove it, applied/refused = A-TIDX)
+        sec, k = x[1], x[2]; S = GSIZE[sec]; out = set()
+        site = '%s+%s' % CURLOC[0] if CURLOC[0] else '?'
+        for r in rs:
+            lo, hi, st = r[1], r[2], max(r[3], 1)
+            lo_, hi_ = k + lo, (None if hi is None else k + hi)
+            if lo_ == hi_: out.add(('G', sec, lo_)); continue
+            tbl = [t for t in TABLES.get(sec, ()) if t[0] <= lo_ < t[0] + t[1] and st % t[1] == 0]
+            if hi_ is not None and 0 <= lo_ and hi_ < S:
+                for t in tbl:
+                    if hi_ <= t[0] + (t[2] - 1) * t[1] + (lo_ - t[0]): TIDXSITES[site].add(('%s+%d' % (sec, t[0]), 'bounded'))
+                if (hi_ - lo_) // st + 1 > EMAX: out.add(unk(x)); continue
+                out.add(('G', sec, mkE(lo_, hi_, st))); continue
+            if tbl:
+                t = tbl[0]; ok = TIDX_ALL or site in TIDX_OK
+                TIDXSITES[site].add(('%s+%d' % (sec, t[0]), 'applied' if ok else 'refused'))
+                if ok:
+                    thi = t[0] + (t[2] - 1) * t[1] + (lo_ - t[0])
+                    if hi_ is not None: thi = min(thi, hi_)
+                    out.add(('G', sec, mkE(lo_, lo_ + (thi - lo_) // st * st, st))); continue
+            if hi_ is None:
+                first = lo_ % st   # congruence: every offset of the object with this residue
+                if first >= S or (S - 1 - first) // st + 1 > EMAX: out.add(unk(x)); continue
+                out.add(('G', sec, mkE(first, first + (S - 1 - first) // st * st, st))); continue
+            if lo_ < 0 or lo_ >= S: out.add(unk(x)); continue
+            hi2 = min(hi_, S - 1)
+            if (hi2 - lo_) // st + 1 > EMAX: out.add(unk(x)); continue
+            out.add(('G', sec, mkE(lo_, lo_ + (hi2 - lo_) // st * st, st)))
+        return out
+    def pure(sv): return bool(sv) and all(sc(y) is not None for y in sv)
+    def scal(sv): return bool(sv) and all(sc(y) is not None or y == X for y in sv)   # scalars or X, no pointer atom
+    def idx_op(mn, o, v):
+        """pt-index: transfer of andi/slli/srli/mul/add on ranges. None: the instruction keeps the old transfer."""
+        if mn == 'andi' and len(o) == 3 and re.fullmatch(r'0x[0-9a-f]+|\d+', o[2]) and int(o[2], 0) < 0x1000:
+            # the result is at most the mask (< 0x1000: no object address, A-NULL), whatever the operand was
+            imm = int(o[2], 0); hi = 0
+            for y in v(o[1]):
+                r = sc(y); hi = max(hi, min(imm, r[2]) if (r is not None and r[2] is not None) else imm)
+            return frozenset({mkR(0, hi, 1)})
+        if mn in ('slli', 'srli') and len(o) == 3 and re.fullmatch(r'0x[0-9a-f]+|\d+', o[2]):
+            sh_ = int(o[2], 0); val = v(o[1])
+            if not scal(val) or sh_ == 0: return None
+            out = set()
+            for y in val:
+                r = sc(y)
+                if mn == 'srli':
+                    out.add(mkR(r[1] >> sh_, r[2] >> sh_, 1) if (r is not None and r[2] is not None) else mkR(0, (M32 - 1) >> sh_, 1))
+                elif r is None: out.add(mkR(0, None, 1 << sh_))
+                elif r[2] is not None and (r[2] << sh_) < M32: out.add(mkR(r[1] << sh_, r[2] << sh_, max(rstep(r), 1) << sh_))
+                elif r[1] == r[2]: c = (r[1] << sh_) % M32; out.add(('R', c, c, 1))
+                else: out.add(mkR(r[1] << sh_, None, r[3] << sh_))
+            return frozenset(out)
+        if mn == 'mul' and len(o) == 3:
+            l1, l2 = v(o[1]), v(o[2])
+            for cs, other in ((l1, l2), (l2, l1)):
+                ns_ = {sc(y)[1] for y in cs if sc(y) is not None and sc(y)[1] == sc(y)[2]}
+                if not (pure(cs) and len(ns_) == 1 and all(rstep(sc(y)) == 0 for y in cs)) or not scal(other): continue
+                n_ = next(iter(ns_))
+                if n_ == 0: return frozenset({('R', 0, 0, 1)})
+                out = set()
+                for y in other:
+                    r = sc(y)
+                    if r is None: out.add(mkR(0, None, n_))
+                    elif r[2] is not None and r[2] * n_ < M32: out.add(mkR(r[1] * n_, r[2] * n_, max(rstep(r), 1) * n_))
+                    else: out.add(mkR(r[1] * n_, None, (r[3] if r[2] is None else max(rstep(r), 1)) * n_))
+                return frozenset(out)
+            return None
+        if mn == 'add' and len(o) == 3:
+            l1, l2 = v(o[1]), v(o[2])
+            if pure(l1) and pure(l2):
+                if not any(isR(y) for y in l1 | l2): return None
+                out = set()
+                for y1 in l1:
+                    for y2 in l2:
+                        r1, r2 = sc(y1), sc(y2)
+                        if r1[2] is not None and r2[2] is not None and r1[2] + r2[2] < M32:
+                            out.add(mkR(r1[1] + r2[1], r1[2] + r2[2], math.gcd(rstep(r1), rstep(r2)) or 1))
+                        else: out.add(mkR(r1[1] + r2[1], None, math.gcd(rstep(r1), rstep(r2))))
+                return frozenset(out)
+            for ps, ix in ((l1, l2), (l2, l1)):
+                if not (pure(ix) and any(isptr(y) for y in ps)): continue
+                rs = [sc(y) for y in ix]; out = set()
+                for y in ps:
+                    if isinstance(y, tuple) and y[0] == 'G' and isinstance(y[2], int) and y[1] in GSIZE: out |= index_g(y, rs)
+                    elif isptr(y): out |= unknown_off(frozenset({y}))
+                    else: out.add(X)
+                return frozenset(out)
+        return None
+    def rbound(val, lo_, hi_):
+        """pt-index: val on an edge where it is >= lo_ and <= hi_ (unsigned; None: no bound). Pointer atoms can not
+        lie below 0x1000 (A-NULL), so an upper bound below it drops them."""
+        out = set()
+        for y in val:
+            r = sc(y)
+            if r is not None:
+                rl, rh, st = r[1], r[2], max(r[3], 1)
+                if rh is None:
+                    if hi_ is None: out.add(y); continue
+                    base = lo_ or 0; first = base + ((rl - base) % st)
+                    if first <= hi_: out.add(mkR(first, first + (hi_ - first) // st * st, st))
+                    continue
+                nl = rl if lo_ is None or lo_ <= rl else rl + -(-(lo_ - rl) // st) * st
+                nh = rh if hi_ is None or hi_ >= rh else rl + (hi_ - rl) // st * st if hi_ >= rl else -1
+                if nl > nh: continue   # infeasible on this edge
+                out.add(y if (nl, nh) == (rl, rh) else mkR(nl, nh, st))
+            elif y == X:
+                out.add(mkR(lo_ or 0, hi_, 1) if hi_ is not None else X)
+            elif isptr(y) and hi_ is not None and hi_ < 0x1000: continue
+            else: out.add(y)
+        return frozenset(out) if out else val
+    CBRN = {'beq': 'eq', 'bne': 'ne', 'blt': 'lt', 'bge': 'ge', 'bltu': 'ltu', 'bgeu': 'geu'}
+    CBRNEG = {'ltu': 'geu', 'geu': 'ltu', 'lt': 'ge', 'ge': 'lt', 'eq': 'ne', 'ne': 'eq'}
+    def cbr_norm(mn, o):
+        if mn in ('beqz', 'bnez', 'blez', 'bgez', 'bltz', 'bgtz'):
+            r = o[0]
+            return {'beqz': ('eq', r, 'zero'), 'bnez': ('ne', r, 'zero'), 'blez': ('ge', 'zero', r), 'bgez': ('ge', r, 'zero'),
+                    'bltz': ('lt', r, 'zero'), 'bgtz': ('lt', 'zero', r)}[mn]
+        if mn in CBRN: return (CBRN[mn], o[0], o[1])
+        sw_ = {'bgt': 'lt', 'ble': 'ge', 'bgtu': 'ltu', 'bleu': 'geu'}
+        return (sw_[mn], o[1], o[0]) if mn in sw_ else None
+    def cbr_refine(rel, v):
+        """pt-index: registers narrowed on an edge where `r1 op r2` holds (one side a constant)."""
+        op, r1, r2 = rel; out = {}
+        def const(r):
+            cs = {sc(y) for y in v(r)}
+            if len(cs) == 1 and None not in cs:
+                c = next(iter(cs))
+                if c[1] == c[2]: return c[1]
+            return None
+        for reg, oth, flip in ((r1, r2, False), (r2, r1, True)):
+            if reg == 'zero': continue
+            c = const(oth)
+            if c is None or const(reg) is not None: continue
+            o_ = op
+            if flip: o_ = {'ltu': 'gtu', 'geu': 'leu', 'lt': 'gt', 'ge': 'le', 'eq': 'eq', 'ne': 'ne'}[op]
+            val = v(reg)
+            if o_ in ('lt', 'ge', 'gt', 'le'):
+                # signed: only for values known non-negative, against a non-negative constant
+                if not (pure(val) and all(sc(y)[2] is not None and sc(y)[2] < (1 << 31) for y in val) and 0 <= c < (1 << 31)): continue
+                o_ += 'u'
+            if o_ == 'ltu': nv = rbound(val, None, c - 1) if c > 0 else None
+            elif o_ == 'leu': nv = rbound(val, None, c)
+            elif o_ == 'geu': nv = rbound(val, c, None) if any(isR(y) for y in val) else None
+            elif o_ == 'gtu': nv = rbound(val, c + 1, None) if any(isR(y) for y in val) and c + 1 < M32 else None
+            elif o_ == 'eq': nv = rbound(val, c, c) if any(isR(y) for y in val) and pure(val) else None
+            else:
+                # ne: an R whose end is the constant loses that end
+                nv = None
+                if any(isR(y) for y in val):
+                    nv = set()
+                    for y in val:
+                        r = sc(y) if isR(y) else None
+                        if r is not None and r[2] is not None and r[1] != r[2] and c in (r[1], r[2]):
+                            y = mkR(r[1] + (r[3] if c == r[1] else 0), r[2] - (r[3] if c == r[2] else 0), r[3])
+                        elif r is not None and r[1] == r[2] == c: continue
+                        nv.add(y)
+                    nv = frozenset(nv) or None
+            if nv is not None and nv != val: out[reg] = nv
+        return out
     def shift(v, d):
         out = set()
         for x in v:
+            if A.index and (isR(x) or (d and (x == NUL or (isinstance(x, tuple) and x[0] == 'C')))):
+                # pt-index: a constant (or the allocation NULL) moved by d is the exact value, an R; one below 0x1000
+                # is still a no-access address (isnull, A-NULL)
+                out.add(radd(sc(x), d) if d is not None else X); continue
             if isinstance(x, tuple) and x[0] == 'T' and x[2] is not None and d is not None and x[1] in STRIDE: out.add(('T', x[1], (x[2] + d) % STRIDE[x[1]]))
             elif isinstance(x, tuple) and x[0] == 'T' and x[2] is None and x[1] in SUBRANGE and A.asub_sites is not None and d != 0:
                 out.add(unk(x))   # pt-types: "somewhere in SUB" moved by a known amount stays in SUB only under A-SUB
-            elif isinstance(x, tuple) and x[0] in 'TG': out.add(x if x[2] is None else (unk(x) if d is None else (x[0], x[1], x[2] + d)))
+            elif isinstance(x, tuple) and x[0] in 'TG': out.add(x if x[2] is None else (unk(x) if d is None else (x[0], x[1], oadd(x[2], d))))
             elif isinstance(x, tuple) and x[0] == 'S': out.add(('S', None if x[1] is None or d is None else x[1] + d))
             elif isinstance(x, tuple) and x[0] == 'A':
                 out.add(('A', (x[1] + d) & 0xffffffff) if d is not None else X)
@@ -660,7 +912,7 @@ def main():
         return frozenset(out)
     # eb lane: NULL. A constant address below 0x1000 lies in PMP entry 0's no-access region
     # (cpu_region_protect.c): a store there writes nothing and a load reads nothing (assumption A-NULL).
-    def isnull(x): return isinstance(x, tuple) and x[0] == 'C' and 0 <= x[1] < 0x1000
+    def isnull(x): return isinstance(x, tuple) and ((x[0] == 'C' and 0 <= x[1] < 0x1000) or (x[0] == 'R' and x[2] is not None and x[2] < 0x1000))
     # SMEAR[(kind, obj)]: atoms stored at an unknown offset of the object, or block-copied into it.
     # Every load from the object sees them (a later known-offset load may read the smeared word).
     SMEAR = collections.defaultdict(frozenset)
@@ -702,7 +954,7 @@ def main():
         for x in base:
             if isinstance(x, tuple) and x[0] == 'T': dep(('FM', base_of(x[1]))); dep(('ESC',))
             elif isinstance(x, tuple) and x[0] == 'G': dep(('GM', x[1]))
-            elif isinstance(x, tuple) and x[0] == 'C' and 0 <= x[1] < 0x1000: continue   # A-NULL: no value
+            elif isnull(x): continue   # A-NULL: no value (pt-index: also an R below 0x1000)
             else: dep(('ESC',))
             if isinstance(x, tuple) and x[0] == 'T':
                 if width != 4: out.add(X); continue
@@ -714,7 +966,7 @@ def main():
                     # eb lane: a field of an object that escaped may also hold what outside code stored
                     if any(y[1] == x[1] or base_of(y[1]) == x[1] for y in ESC): out.add(X); out |= EV()
                 out |= SMEAR[('T', base_of(x[1]))]
-            elif isinstance(x, tuple) and x[0] == 'G' and ((x[1], x[2]) == OSIKEY[0] or (x[1] == '@abs' and OSI_ABS is not None and x[2] is not None and x[2] + off == OSI_ABS)) and width == 4:
+            elif isinstance(x, tuple) and x[0] == 'G' and ((x[1], x[2]) == OSIKEY[0] or (x[1] == '@abs' and OSI_ABS is not None and isinstance(x[2], int) and x[2] + off == OSI_ABS)) and width == 4:
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
@@ -724,6 +976,9 @@ def main():
             elif isinstance(x, tuple) and x[0] == 'G':
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); out.add(X)
+                elif isE(x[2]):
+                    # pt-index: an element set reads each element's word
+                    for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if zdefault('G', x[1]) else {X})
                 else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if zdefault('G', x[1]) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
@@ -755,10 +1010,10 @@ def main():
         for x in base:
             if isinstance(x, tuple) and x[0] == 'G':
                 if A.merge_writes:
-                    k_ = ('G', f.mem, f.name, a, kind, x[1], None if (x[2] is None or off is None) else x[2] + off, width, txt)
+                    k_ = ('G', f.mem, f.name, a, kind, x[1], oadd(x[2], off), width, txt)
                     MERGED[k_] = MERGED.get(k_, frozenset()) | val
                     continue
-                key = (f.mem, f.name, a, kind, x[1], None if (x[2] is None or off is None) else x[2] + off, width, tuple(sorted(map(str, val))), txt)
+                key = (f.mem, f.name, a, kind, x[1], oadd(x[2], off), width, tuple(sorted(map(str, val))), txt)
                 if key not in seen_writes: seen_writes.add(key); GWRITES.append(key)
             if isinstance(x, tuple) and x[0] == 'T':
                 t, wo = x[1], (x[2] if x[2] is None else x[2] + off)
@@ -900,7 +1155,7 @@ def main():
                                         for k in range(x[2] + o_ - (x[2] + o_) % 4, x[2] + o_ + sz, 4):
                                             setFM(x[1], k % STRIDE[x[1]] if x[1] in STRIDE else k, wv)
                             elif isinstance(x, tuple) and x[0] == 'G':
-                                if w == 'any' or x[2] is None: smear('G', x[1], wv)
+                                if w == 'any' or not isinstance(x[2], int): smear('G', x[1], wv)
                                 else:
                                     for o_, sz in rngs:
                                         for k in range(x[2] + o_ - (x[2] + o_) % 4, x[2] + o_ + sz, 4): setGM(x[1], k, wv)
@@ -1002,7 +1257,7 @@ def main():
                                 dep(('FM', x[1])); content |= words(FM[x[1]], x[2]) | SMEAR[('T', x[1])]
                                 if any(y[1] == x[1] or base_of(y[1]) == x[1] for y in ESC): content |= {X} | EV()
                             elif isinstance(x, tuple) and x[0] == 'T': content |= (fm_union(x[1]) if (x[1] in SUBRANGE or x[2] is None or x[1] not in LAYOUT) else fm_union(subof(x[1], x[2]))) | SMEAR[('T', base_of(x[1]))]
-                            elif isinstance(x, tuple) and x[0] == 'G': content |= words(GM[x[1]], x[2]); content |= SMEAR[('G', x[1])]
+                            elif isinstance(x, tuple) and x[0] == 'G': content |= words(GM[x[1]], ioff(x[2])); content |= SMEAR[('G', x[1])]
                             elif isinstance(x, tuple) and x[0] == 'S': content |= set().union(*M.values()) if M else set(); content |= EV()
                             else: content |= EV()
                         record_write(f, a, 'COPY:' + ext_name, dst, 0, None, frozenset(content), ext_name)
@@ -1012,7 +1267,7 @@ def main():
                                 for off in fm_keys(tt): setFM(base_of(tt), off, frozenset(content))
                                 if tt not in SUBRANGE: setFM(x[1], 0, frozenset(content))
                                 smear('T', base_of(tt), content)
-                            elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if x[2] is not None else 0, frozenset(content)); smear('G', x[1], content)
+                            elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if isinstance(x[2], int) else 0, frozenset(content)); smear('G', x[1], content)
                             elif x == NUL or isnull(x): pass
                             else: esc_add(frozenset(content), 'copy-to-untracked')
                     elif ext_name in NOESC and EXT is None: pass
@@ -1156,7 +1411,9 @@ def main():
                                     WILD.add((f.mem, f.name, a, 'unknown-offset', x[1]))
                                 else: setFM(x[1], (x[2] + off) % STRIDE[x[1]] if x[1] in STRIDE else x[2] + off, val)
                         elif isinstance(x, tuple) and x[0] == 'G':
-                            if mn == 'sw': setGM(x[1], None if x[2] is None else x[2] + off, val)
+                            if mn == 'sw' and isE(x[2]):
+                                for o_ in eoffs(x[2]): setGM(x[1], o_ + off, val)   # pt-index: a weak update of each element
+                            elif mn == 'sw': setGM(x[1], None if x[2] is None else x[2] + off, val)
                             if mn == 'sw' and x[2] is None: smear('G', x[1], val)
                         elif isinstance(x, tuple) and x[0] == 'S':
                             if mn == 'sw' and x[1] is not None:
@@ -1185,6 +1442,8 @@ def main():
                                 if escst: dep(('ESC',)); out |= EV()
                         elif isnull(x): pass
                         else: out |= loadfield(frozenset({x}), off, LOADS[mn])
+                    # pt-index: a zero-extending byte or halfword load is a value below 256 or 65536 (no pointer)
+                    if A.index and out and mn in ('lbu', 'lhu'): out = {mkR(0, 255 if mn == 'lbu' else 65535, 1)}
                     setr(o[0], out); succ = [nxt[a]]
                 elif mn in ('addi', 'mv') and lo:
                     s_, k = symadd(lo[0]); setr(o[0], {gatom(f.mem, s_, k)}); succ = [nxt[a]]
@@ -1194,6 +1453,8 @@ def main():
                     setr(o[0], v(o[1])); succ = [nxt[a]]
                 elif mn == 'addi':
                     setr(o[0], shift(v(o[1]), int(o[2]))); succ = [nxt[a]]
+                elif A.index and mn in ('andi', 'slli', 'srli', 'mul', 'add') and (ixv := idx_op(mn, o, v)) is not None:
+                    setr(o[0], ixv); succ = [nxt[a]]   # pt-index: ranges and element offsets
                 elif mn in ('add', 'sub', 'or', 'xor', 'and'):
                     l1, l2 = v(o[1]), v(o[2]); ptr = {x for x in l1 | l2 if isptr(x)}
                     setr(o[0], (unknown_off(frozenset(ptr)) | {X}) if ptr else {X}); succ = [nxt[a]]
@@ -1213,11 +1474,27 @@ def main():
             ns = (R, M, escst); nsnn = None
             if mn in ('beqz', 'bnez') and NUL in R.get(o[0], ()):
                 R2 = dict(R); R2[o[0]] = R[o[0]] - {NUL}; nsnn = (R2, M, escst)
+            # pt-index: a compare against a constant narrows the compared register on each edge
+            edge_ov = {}
+            if A.index and mn in CBR and len(succ) == 2 and succ[0] != succ[1]:
+                rel = cbr_norm(mn, o)
+                if rel is not None:
+                    for t_, rl_ in ((int(o[-1], 16), rel), (nxt[a], (CBRNEG[rel[0]],) + rel[1:])):
+                        ov = cbr_refine(rl_, v)
+                        if ov: edge_ov[t_] = ov
             for t in succ:
                 if t is None or t not in f.ins: continue
                 st_ = ns
                 if nsnn is not None and ((mn == 'beqz' and t == nxt[a] and t != int(o[-1], 16)) or (mn == 'bnez' and t == int(o[-1], 16) and t != nxt[a])): st_ = nsnn
+                if t in edge_ov:
+                    R3 = dict(st_[0])
+                    for r_, nv_ in edge_ov[t].items():
+                        if st_ is nsnn and r_ == o[0]: nv_ = (nv_ - {NUL}) or R3.get(r_, nv_)   # keep the non-NULL edge's removal
+                        R3[r_] = nv_
+                    st_ = (R3, st_[1], st_[2])
+                WR[0] = t <= a
                 old = IN.get(t); new = st_ if old is None else jn(old, st_)
+                WR[0] = True
                 if old is None or new is not old:
                     IN[t] = new
                     if t not in inq: heapq.heappush(work, t); inq.add(t)
@@ -1282,7 +1559,11 @@ def main():
             mem, fn, a, kind, wk, wo, width, val, txt = w
             if wk != key: continue
             lo_ = base + off
-            if wo is None or width is None or (wo < lo_ + size and lo_ < wo + width):
+            if isE(wo):
+                # pt-index: an element-set write overlaps the field when one of its elements does
+                if width is None or any(o_ < lo_ + size and lo_ < o_ + width for o_ in eoffs(wo)):
+                    print('GWRITE\t%s\t%s+0x%x\t%s\toff=E%d..%d/%d\twidth=%s\tvalue=%s' % (mem.split('/')[-1], fn, a, txt, wo[1] - base, wo[2] - base, wo[3], width, '|'.join(val)))
+            elif wo is None or width is None or (wo < lo_ + size and lo_ < wo + width):
                 print('GWRITE\t%s\t%s+0x%x\t%s\toff=%s\twidth=%s\tvalue=%s' % (mem.split('/')[-1], fn, a, txt, None if wo is None else wo - base, width, '|'.join(val)))
     if A.diag_no_cascade: print('## DIAGNOSTIC --diag-no-cascade: unsound, root escapes only; not evidence')
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
@@ -1290,6 +1571,8 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    for site in sorted(TIDXSITES):
+        for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
     for site in sorted(ASUBSITES):
         for sub, ok in sorted(ASUBSITES[site]): print('ASUB\t%s\t%s\t%s' % (site, sub, 'applied' if ok else 'refused'))
     for k in sorted(TRACE, key=str):
