@@ -1041,3 +1041,60 @@ passed, and all three joins completed on both images.
 with the FTM option (a later two-board round).
 
 README counts: libnet80211 whole 925 / candidate 297; libpp whole 592 / candidate 328; total whole 2,843 / candidate 5,476.
+
+
+## Rounds apiz4a and apiz4b (2026-12-21): hostapd profiles and the desk-b routes, scenario z4 (board queue item 4)
+
+**Setup.** One C3 board and the rig's own hostapd AP on channel 1, with a per-round random SSID and
+passphrase. Board TX is capped at 10 dBm and read back after every Wi-Fi start. Before each step the driver
+rewrites the hostapd config and restarts hostapd. The steps, in order:
+1. WEP-104 shared-key authentication.
+2. SAE (PMF required) with `transition_disable=0x02`.
+3. WPA-PSK with no local passphrase and `wpa_psk_radius=3`, against an unreachable RADIUS server on
+   127.0.0.1. This gives a handshake timeout.
+4. `ieee80211d=1` with `spectrum_mgmt_required=1`.
+5. `wpa_group_rekey=10`, connected for 35 s.
+6. Pre-11n vendor HT capability and information elements, via `vendor_elements`.
+7. `ht_capab=[HT40+]` with `obss_interval=10`, brief.
+8. An open AP with a well-formed WAPI element (ID 68).
+9. A plain open AP: join, max-modem PS, a passive scan started during another, and
+   `esp_wifi_set_dynamic_cs`.
+10. APSTA while the host asks hostapd to `chan_switch` 1→6→1. On this card `hostapd_cli chan_switch`
+    returned FAIL every time, both with and without HT (rig gap). The AP and the board stayed on channel 1.
+11. APSTA with a manual country of channels 1–5, then a SoftAP config on channel 6.
+12. A PMF-required WPA2 AP.
+
+The OWE transition pair is not run: the card allows one AP interface (rig gap, coordinator 2026-12-21).
+There were no injected or crafted frames, and scans were passive on channel 1. The passphrase, RADIUS
+secret, hostapd config and log were deleted after each round.
+
+- **apiz4a (first version):** in the PMF step, the board did not notice the hostapd restart within 30 s.
+  The reset step was not reached.
+- **apiz4b (PMF step reordered):**
+  1. Join.
+  2. A board reset without deauthentication (`esp_rom_software_reset_system`). The first boot's coverage
+     table is printed before the reset and pooled with the second boot's.
+  3. A rejoin after the reboot.
+  4. A hostapd restart while associated (the board disconnected).
+  5. A last join.
+
+**Result.** Retail and source passed in both rounds. Every join completed on both images except the RADIUS
+step, which timed out by design.
+
+**Promotions.** `promote` moved 15 bodies from candidate to whole:
+- From apiz4a:
+  - `sta_auth_shared` and `update_cs_thres`, from `sta_recv_mgmt`;
+  - `ieee80211_alloc_challenge`, from `sta_auth_shared`;
+  - `ieee80211_handshake` and `cnx_handshake_timeout_process` (from `ieee80211_handshake`), and
+    `cnx_handshake_timeout`;
+  - `ieee80211_get_key`, from `sta_eapol_txdone_cb`;
+  - `esp_wifi_enable_sae_pk_only_mode_internal`, from `wpa_supplicant_transition_disable`;
+  - `ieee80211_parse_wapi`, from `scan_profile_check`;
+  - `ieee80211_addba`, `addba_timeout` and `addba_timeout_process`. These are reach only, by ordinary
+    traffic from our own AP; they stay held for cases and proofs.
+- From apiz4b:
+  - `sta_assoc_comeback`;
+  - `ieee80211_sta_retry_assoc` and `sta_retry_assoc`, from the rejoin after the reset without
+    deauthentication.
+
+README counts: libnet80211 whole 940 / candidate 282; total whole 2,858 / candidate 5,461.
