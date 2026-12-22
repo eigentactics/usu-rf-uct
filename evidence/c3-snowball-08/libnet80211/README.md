@@ -1500,3 +1500,27 @@ The other two bodies the fix made visible were promoted in round apiz7.
   as an attempt (coordinator 2026-12-22).
 
 README counts: libnet80211 whole 958 / candidate 264; total whole 2,876 / candidate 5,443.
+
+## Board round apiqs1 (QUEUE-2 S1): 4 bodies whole (2026-12-22)
+
+S1 of `QUEUE-2.md`, run as probe scenario `qs1` with wifi-peer `C3_PEER_S1`. The board's own SoftAP runs on
+channel 1 with WPA3-SAE and PMF required. One of our C3 stations joins with SAE and enters max-modem power
+save 10 s later. It sends nothing, and 45 s after joining it resets without deauthentication and rejoins.
+The board sends with `esp_wifi_internal_tx` on the AP interface (the z8 precedent), in four steps:
+- unicast to the dozing station until the first refusal: 15 accepted, then 0x101;
+- one broadcast frame;
+- 3 s later, broadcast until the first refusal: 16 accepted, then 0x101;
+- one unicast frame.
+
+There is no A-MSDU sender. Retail and source passed with the same counts. TX was 10 dBm, read back on both
+boards, and both boards were restored and read back. Evidence: `apiqs1-20261222T024034/`.
+
+**Promoted candidate → whole (4):**
+- `ieee80211_psq_find_max_bss`, `ieee80211_psq_drop_one_pkt` and `ieee80211_psq_send_one_pkt` (caller
+  `ieee80211_psq_is_buff_pkt`);
+- `ieee80211_psq_take_head` (first recorded caller `ieee80211_psq_drop_one_pkt`).
+
+**Not entered:** `ieee80211_is_robust_mgmt_frm`. The station's rejoin went through the SoftAP's SAE
+reauthentication ("WPA3 SAE … start reauthentication" in the board log), and no SA Query lines were logged.
+`wifi_send_mgmt_frame` ran (first recorded caller `ieee80211_ioctl_process`), but the PMF-node arm at +0x1c8
+was not shown.
