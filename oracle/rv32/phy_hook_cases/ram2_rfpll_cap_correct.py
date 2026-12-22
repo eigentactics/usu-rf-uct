@@ -18,7 +18,7 @@ at ram2_rfpll_cap_track +0x54, a few calls before the call at +0x70; review 84).
 
 The PLL status is bits 3:2 of the g_phyFuns slot-428 read (the STATUS_SEQ model of
 wave43_callbacks, any 2-bit value) and the cap reads lie within 9 bits. g_phyFuns slot 40 is
-modelled as the ROM clamp it is (wave43_callbacks.CLAMP_MODEL_TARGETS; review 84 found the
+modelled as the ROM clamp it is (wave43_callbacks.slot40_clamp; review 84 found the
 constant returns of an earlier version of these cases outside what the clamp can return)."""
 from struct import pack
 

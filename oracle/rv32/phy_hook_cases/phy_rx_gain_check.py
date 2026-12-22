@@ -7,7 +7,9 @@ target's ABS model), and the difference is used only when the first power is
 above 20.  The stub wrote (v, (v >> 1) ^ 0x15) and no power word, so the 49 limits
 and the power test were never on their boundaries (strict survivors '<='->'<',
 49->48/50, sample[0] > 20 with 20->19/21).  OUT entries give per-measurement I, Q
-(signed, a few tens of codes either side of 49) and powers (dB, around 20)."""
+(signed, a few tens of codes either side of 49) and powers (dB, around 20).  Slot 40 is
+the ROM clamp (wave43_callbacks.slot40_clamp, phy-clamp); these cases no longer set a
+constant slot-40 return."""
 import phy_hooks
 from phy_hook_cases import rets
 
@@ -19,7 +21,7 @@ def cases(ctx):
             ((5, 48), (5, 49), (20, 40)), ((1, 49), (2, 49), (19, 40)), ((0, -49), (0, 49), (22, 22)),
             ((0, 0), (0, 0), (21, 0x7fff)), ((0, 10), (0, 10), (0x8000, 21)))):
         for pe in (0, 1):
-            yield case((pe,), [*ctx["phy_base"], *rets(w43, k, phyfun_slot_40=k - 3),
+            yield case((pe,), [*ctx["phy_base"], *rets(w43, k),
                                *phy_hooks.writes(arena, [
                                    (phy_hooks.OUT, "phyfun_slot_268", list(i_v), phy_hooks.out_spec(2, 4, 0)),
                                    (phy_hooks.OUT, "phyfun_slot_268", list(q_v), phy_hooks.out_spec(2, 4, 4)),
@@ -30,7 +32,7 @@ def cases(ctx):
     # records it as passed (both passes, so a pattern rebuilt or changed between
     # passes is seen too).
     for k, (i_v, q_v, pw) in enumerate((((0, 49), (0, 49), (21, 25)), ((0, 50), (0, 3), (30, 10)))):
-        yield case((k,), [*ctx["phy_base"], *rets(w43, 0x40 + k, phyfun_slot_40=k),
+        yield case((k,), [*ctx["phy_base"], *rets(w43, 0x40 + k),
                           *phy_hooks.writes(arena, [
                               (phy_hooks.OUT, "phyfun_slot_268", list(i_v), phy_hooks.out_spec(2, 4, 0)),
                               (phy_hooks.OUT, "phyfun_slot_268", list(q_v), phy_hooks.out_spec(2, 4, 4)),

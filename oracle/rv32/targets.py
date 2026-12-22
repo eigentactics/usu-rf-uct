@@ -2476,7 +2476,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             # sample words.  Tags mix 0, 1 and 2 so each lane has slots to
             # skip (tag 1), candidates (tag 1 or 2, depending on whether any
             # tag 1 has been seen so far) and ties at equal distance, which
-            # the |dst - src| model of slot 256 (wave43_callbacks.ABS_MODEL_TARGETS)
+            # the |dst - src| model of slot 256 (ROM abs, wave43_callbacks)
             # makes observable.
             samples, tags = bufs[0] + 0x20, bufs[1] + 0x20
             for k in range(24):
@@ -2498,16 +2498,18 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             # no transition within ten attempts (restore), a late transition,
             # and the post-correction status read both zero and non-zero.
             # Retail cap reads are chosen so the correction is positive,
-            # negative (16-bit wrap) or zero.
+            # negative (16-bit wrap) or zero.  g_phyFuns slot 40 is the ROM
+            # clamp (wave43_callbacks.slot40_clamp); these cases set no
+            # slot-40 return (review 84; family audit phy-clamp).
             seqs = (
                 (1, 0, 0), (1, 0, 1), (0, 2, 0), (0, 2, 3), (2, 0, 0),
                 (2, 0, 2), (1, 1, 1), (0, 0, 0), (2, 2, 2), (3, 3, 3),
                 (1, 1, 1, 0, 0), (0, 0, 0, 0, 0, 0, 2, 0), (2, 3, 1, 0, 0),
                 (2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0), (1, 3, 0, 0), (0, 1, 2, 0),
             )
-            caps = ((0x100, 0x105), (0x10, 0xfff0), (0x1ff, 0x1ff), (0x8001, 0x7ff0))
+            caps = (0x100, 0x10, 0x1ff, 0x8001)
             for si, seq in enumerate(seqs):
-                for ci, (cap_raw, limit_ret) in enumerate(caps[: 3 + (si & 1)]):
+                for ci, cap_raw in enumerate(caps[: 3 + (si & 1)]):
                     log_enabled = (si + ci) & 1
                     use_saved = 1 if ci == 1 else 0
                     pp_bytes = bytearray(844)
@@ -2515,7 +2517,6 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
                     pp_bytes[802:804] = pack("<H", 0x1234 + si)
                     rets = {cb: 0 for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))}
                     rets["rom2_read_pll_cap"] = cap_raw
-                    rets["phyfun_slot_40"] = limit_ret + (0 if ci == 2 else si)
                     rets["phyfun_slot_428"] = (seq[0] << 2) | 0x3
                     yield case((log_enabled, use_saved), [
                         *phy_base,
@@ -2540,11 +2541,10 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             # including bit 5, and saved at 436/437.
             codes_p, samples_p, status_p = bufs[0] + 0x20, bufs[1] + 0x20, bufs[2] + 0x20
 
-            def dco_case(mode, path, mask, mag, ci, cq, s0, s1, s2, lim=3):
+            def dco_case(mode, path, mask, mag, ci, cq, s0, s1, s2):
                 rets = {cb: 0 for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))}
                 rets["phyfun_slot_464"] = mask
                 rets["phyfun_slot_256"] = mag
-                rets["phyfun_slot_40"] = lim
                 rets["phyfun_slot_460"] = 0x5a0 + (mask & 0xff)
                 return case((mode, path, 0x77, codes_p, samples_p, status_p), [
                     *phy_base,
@@ -2576,10 +2576,10 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             # Dual path: saved register around 436 (gating the slot-40 step
             # limit) and magnitudes around the mode threshold (1 or 6) and
             # the 9 and 49 cut-offs.  Above the threshold with saved > 436
-            # the limited step (slot-40 return) moves the codes.
+            # the limited step (slot 40, the ROM clamp: slot40_clamp) moves the codes.
             for saved in (435, 436, 437, 438, 0x1ff, 0x101b4, 0xffffffff):
                 for mode, mag in ((0, 0), (1, 5), (3, 6), (1, 7), (0, 1), (0, 2), (1, 9), (0, 10), (2, 50)):
-                    yield dco_case(mode, 0, saved, mag, 100 + mode, 400 - mode, 0, 0, 0, lim=saved & 7)
+                    yield dco_case(mode, 0, saved, mag, 100 + mode, 400 - mode, 0, 0, 0)
         if name == "rom_i2c_sar2_init_code":
             # Retail consumes the incoming a0 (the SAR2 initial code) despite
             # the void declaration: g_phyFuns slot 444 (i2c_write_mask) gets

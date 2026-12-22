@@ -373,16 +373,10 @@ class HalExternalCoex(FamilyMember):
 class _Phy(FamilyMember):
     archive = "libphy.a"
 
-    def setup_callbacks(self, module):
-        # g_phyFuns slot 256 is ROM abs(): wave43 returns |a0| only while the graded
-        # (outer) body is in ABS_MODEL_TARGETS and a constant otherwise, so that
-        # per-body exemption tables stay put. In a sequence the same real callee
-        # (pbus_rx_dco_cal, rx_chan_dc_sort, ...) runs under many outer entries:
-        # under set_rx_gain_cal_iq it saw the constant, every |a| < |b| test tied,
-        # and retail and C broke the tie differently (pbus_force_test 0/0x21 vs
-        # 0x100/0x100). Use the ROM semantics for every entry of the member.
-        if hasattr(module, "ABS_MODEL_TARGETS"):
-            module.ABS_MODEL_TARGETS = set(module.ABS_MODEL_TARGETS) | set(self.entries())
+    # g_phyFuns slot 256 (ROM abs) and slot 40 (ROM clamp) follow the ROM semantics for every
+    # wave43/wave44 target since the phy-clamp family audit, so sequences need no per-member
+    # override any more (before, under set_rx_gain_cal_iq the constant abs return tied every
+    # |a| < |b| test and retail and C broke the tie differently).
 
 
 def phy(member, family, representative, init, ops, fini=(), hi=8, doc=""):
