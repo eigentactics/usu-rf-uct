@@ -9,10 +9,11 @@
   "no-c3-caller": "dispositions.json meaning",
   "disabled-by-esp-idf": "dispositions.json meaning (code absent from the image or every caller compiled out by a non-default Kconfig; not runtime gates)",
   "board": "a proposed board route with its callers",
-  "ruling": "needs a coordinator ruling before any route",
-  "held": "private lead or embargo area; no tracked route",
+  "ruling": "needs a coordinator ruling before any route (none left after the 2026-12-21 rulings)",
+  "held": "held (private); see coordinator; entries not listed, counted in 'counts'",
   "rig-gap": "dispositions.json meaning (reachable on the C3, but needs conditions this rig cannot produce)",
-  "existing": "already disposed in libpp/dispositions.json; unchanged"
+  "existing": "already disposed in libpp/dispositions.json; unchanged",
+  "rom-equiv-debt": "ROM-bound and kept on mask ROM (ROM_ONLY); open ROM-equivalence debt, no board route (coordinator 2026-12-21)"
  },
  "entries": {
   "DefFreqCalTimerCB": {
@@ -339,7 +340,7 @@
     "branch_coverage": null,
     "evidence_strength": "strong"
    },
-   "status": "ruling",
+   "status": "rom-equiv-debt",
    "reason": "ROM-bound (esp32c3.rom.ld:715, active) and in rom_override.ROM_ONLY (triage-02 hazard 2: the archive copy, and our C, also set g_pm+440, which ROM's does not), so its C runs in no image we build. Callers: six flash sites in pm.o (bound to the ROM stub in retail) and pp_wdev_funcs+684 (ROM pm_rx_data_process all revisions, eco7-bound only; ROM pm_tx_data_done_process rev101). No board proposal is possible while it stays ROM_ONLY; it is open ROM-equivalence debt. Ruled: stays debt (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\").",
    "callers": [
     "pm.o x6 (ROM stub in retail)",
@@ -549,19 +550,6 @@
    "status": "existing",
    "disposition": "rig-gap"
   },
-  "ppCalTkipMic": {
-   "member": "pp.o",
-   "ledger": {
-    "coverage": "candidate",
-    "branch_coverage": "2/2",
-    "evidence_strength": "strong"
-   },
-   "status": "held",
-   "reason": "held (private); see coordinator. Callers: ppRxFragmentProc (+0x3d6) and pp_wdev_funcs+160 (read only by ROM ppRxFragmentProc, whose binding is commented out).",
-   "callers": [
-    "ppRxFragmentProc (pp.o)"
-   ]
-  },
   "ppDirectRecycleAmpdu": {
    "member": "pp.o",
    "ledger": {
@@ -652,20 +640,6 @@
    "status": "no-c3-caller",
    "reason": "Only reference: ic_register_pp_tx_done_cb (if_hwctrl.o), whose only caller is esp_wifi_set_tx_done_cb (declared only in esp_private/wifi.h:961; libnet80211 dispositions: no-c3-caller). Not ROM-bound, no slot."
   },
-  "ppResortTxAMPDU": {
-   "member": "pp.o",
-   "ledger": {
-    "coverage": "candidate",
-    "branch_coverage": "39/40",
-    "evidence_strength": "partial"
-   },
-   "status": "held",
-   "reason": "held; see coordinator. Also ROM-bound with rom_override.ROM_ONLY (triage-02 hazard 5) and already in dispositions.json group_c; no change proposed.",
-   "callers": [
-    "lmac.o x3, ppTask signal 18 (ROM-bound)",
-    "pp_wdev_funcs+200"
-   ]
-  },
   "ppRollBackTxQ": {
    "member": "pp.o",
    "ledger": {
@@ -719,20 +693,6 @@
    "status": "existing",
    "disposition": "no-c3-caller"
   },
-  "pp_default_event_handler": {
-   "member": "pp.o",
-   "ledger": {
-    "coverage": "candidate",
-    "branch_coverage": null,
-    "evidence_strength": "strong"
-   },
-   "status": "held",
-   "reason": "held; see coordinator. Reached only through ppTask's unexpected-signal arm: flash ppTask (override image) for signals 9-12, 28 and >29, and ROM ppTask through pp_wdev_funcs+716. Signal census and per-revision routing with the coordinator.",
-   "callers": [
-    "ppTask (ROM, slot 716)",
-    "ppTask (flash, override)"
-   ]
-  },
   "pp_delete_task_manually": {
    "member": "pp.o",
    "ledger": {
@@ -742,20 +702,6 @@
    },
    "status": "existing",
    "disposition": "rig-gap"
-  },
-  "pp_gettid": {
-   "member": "pp.o",
-   "ledger": {
-    "coverage": "candidate",
-    "branch_coverage": "2/2",
-    "evidence_strength": "strong"
-   },
-   "status": "held",
-   "reason": "held (private); see coordinator. Callers: ppRxFragmentProc (+0x264, +0x270, the fragment-continuation path) and ppAssembleMicHdr (rig-gap). The same caller is already the 'one held caller' of ppAssembleMicHdr/getle32/xswap.",
-   "callers": [
-    "ppRxFragmentProc (pp.o)",
-    "ppAssembleMicHdr (pp.o)"
-   ]
   },
   "pp_set_cut_evt": {
    "member": "pp.o",
@@ -843,8 +789,8 @@
   "no-c3-caller": 15,
   "board": 6,
   "disabled-by-esp-idf": 11,
-  "ruling": 1,
   "rig-gap": 2,
-  "held": 4
+  "held": 4,
+  "rom-equiv-debt": 1
  }
 }

@@ -254,8 +254,8 @@ Deduplication by `check_bss_queue` is a stated under-approximation: the harness 
    - The internal pop `esp_wifi_scan_get_cur_ap_record` frees the entry but never decrements
      scannum. Only the public pop does (`wifi_get_ap_record_process` +0x7c..0x8a).
    - The harness returns the current list length.
-4. `esp_wifi_scan_sort_ap_records` sizes its array by scannum, not by the list. A path where they
-   disagree is held (private); see coordinator. The harness returns 0 without changing anything.
+4. One path is held (private); see coordinator. The harness returns 0 without changing
+   anything.
 5. `esp_wifi_scan_sort_get_cur_ap_info` writes `*out = 0` (+0x44) before both −1 paths. The harness
    leaves `*out` as it was, so libmesh would see a stale value.
 6. A new scan start clears the list and scannum (`scan_start_handler` → `clear_bss_queue`). It does
@@ -283,8 +283,7 @@ Deduplication by `check_bss_queue` is a stated under-approximation: the harness 
    `sort_ap_records` and the scan-done event.
 4. Zero `*out` first in `sort_get_cur_ap_info`.
 5. Do not reset the sorted state on scan start.
-6. The path where scannum and the list disagree in `sort_ap_records`: held (private); see coordinator. Model that
-   path or state its exclusion.
+6. One held path (held (private); see coordinator): model it or state its exclusion.
 7. Correct the package text for (1).
 
 ## 6. Events and scheduling: APPROVE-WITH-CHANGES

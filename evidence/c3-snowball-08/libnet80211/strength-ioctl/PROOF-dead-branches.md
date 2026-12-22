@@ -113,7 +113,7 @@ a0: bnez  s0,f6         # the site
   `bne s9,a1` at 0x49c never branches, and its taken arm is infeasible.
 - This holds whatever bytes the received frame carries (the received-frame ruling): the argument
   uses only the relation between two masks of one loaded byte.
-- sta_input keeps one other one-way site, 0x5c. It is held (see README) and is not covered here.
+- sta_input keeps one other one-way site, which is not covered here.
 
 ## What a reviewer should check
 

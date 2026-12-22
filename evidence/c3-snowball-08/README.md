@@ -977,7 +977,8 @@ screened. In-domain state has to come from real transitions: the next step is a 
 No `strength_hold` body is fully screened (`screen-3/report.json`, `summary.bodies_fully_screened`:
 28 bodies, all with 0 or 1 branch sites, none held). The 186 holds stay until the chain harness
 gives those bodies real-state cases. The one fully screened partial body, `wifi_event_id2str`,
-has an infeasibility proof for its site +0x6, awaiting review: `PROOF-wifi_event_id2str-0x6.md`.
+has an infeasibility proof for its site +0x6: `PROOF-wifi_event_id2str-0x6.md` (awaiting review on
+2026-12-19; reviewed since in `infeasible-review-41/`, and the entry is `strong`).
 
 ## libmesh chain harness, P1: image, OS model, scheduler (2026-12-19)
 

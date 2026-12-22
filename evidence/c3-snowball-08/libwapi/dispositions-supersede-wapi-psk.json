@@ -1,0 +1,47 @@
+{
+ "schema": "c3-snowball-dispositions/1 (superseding record)",
+ "archive": "libwapi.a",
+ "date": "2026-12-21",
+ "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): libwapi takes archive-level disabled-by-esp-idf for its candidates (reachable only via esp_wifi_internal_wapi_init, called only under CONFIG_ESP_WIFI_WAPI_PSK, default n); the whole entries get an opt-in note (the libble_mesh precedent).",
+ "supersedes": "evidence/c3-snowball-04/dispositions.json (4 no-c3-caller) and evidence/c3-snowball-08/libwapi/dispositions-supersede-04.json (wapi_validate_pdu rig-gap)",
+ "dispositions": {
+  "disabled-by-esp-idf": "every route into the body starts at ESP-IDF code compiled only under a non-default Kconfig option"
+ },
+ "whole_kept": 37,
+ "bodies": {
+  "wapi_neg_complete": {
+   "member": "wapi_glue.o",
+   "was": "no-c3-caller (evidence/c3-snowball-04/dispositions.json)",
+   "now": "disabled-by-esp-idf",
+   "gate": "libwapi.a is linked in every C3 image, but every body is reachable only from esp_wifi_internal_wapi_init / esp_wifi_internal_wapi_deinit (evidence/c3-snowball-04/census.json), which ESP-IDF calls only from esp_supplicant_init / esp_supplicant_deinit under #if CONFIG_ESP_WIFI_WAPI_PSK (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, :598; Kconfig default n). No default-configuration image runs any libwapi body.",
+   "note": "Also has no caller even with CONFIG_ESP_WIFI_WAPI_PSK=y (the earlier no-c3-caller reasoning stands); the archive gate is the terminal disposition."
+  },
+  "wapi_sm_get_param": {
+   "member": "wapi_glue.o",
+   "was": "no-c3-caller (evidence/c3-snowball-04/dispositions.json)",
+   "now": "disabled-by-esp-idf",
+   "gate": "libwapi.a is linked in every C3 image, but every body is reachable only from esp_wifi_internal_wapi_init / esp_wifi_internal_wapi_deinit (evidence/c3-snowball-04/census.json), which ESP-IDF calls only from esp_supplicant_init / esp_supplicant_deinit under #if CONFIG_ESP_WIFI_WAPI_PSK (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, :598; Kconfig default n). No default-configuration image runs any libwapi body.",
+   "note": "Also has no caller even with CONFIG_ESP_WIFI_WAPI_PSK=y (the earlier no-c3-caller reasoning stands); the archive gate is the terminal disposition."
+  },
+  "wapi_sm_wpi_calc_mic": {
+   "member": "wapi_sms4_algo.o",
+   "was": "no-c3-caller (evidence/c3-snowball-04/dispositions.json)",
+   "now": "disabled-by-esp-idf",
+   "gate": "libwapi.a is linked in every C3 image, but every body is reachable only from esp_wifi_internal_wapi_init / esp_wifi_internal_wapi_deinit (evidence/c3-snowball-04/census.json), which ESP-IDF calls only from esp_supplicant_init / esp_supplicant_deinit under #if CONFIG_ESP_WIFI_WAPI_PSK (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, :598; Kconfig default n). No default-configuration image runs any libwapi body.",
+   "note": "Also has no caller even with CONFIG_ESP_WIFI_WAPI_PSK=y (the earlier no-c3-caller reasoning stands); the archive gate is the terminal disposition."
+  },
+  "wapi_sm_wpi_decrypt": {
+   "member": "wapi_sms4_algo.o",
+   "was": "no-c3-caller (evidence/c3-snowball-04/dispositions.json)",
+   "now": "disabled-by-esp-idf",
+   "gate": "libwapi.a is linked in every C3 image, but every body is reachable only from esp_wifi_internal_wapi_init / esp_wifi_internal_wapi_deinit (evidence/c3-snowball-04/census.json), which ESP-IDF calls only from esp_supplicant_init / esp_supplicant_deinit under #if CONFIG_ESP_WIFI_WAPI_PSK (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, :598; Kconfig default n). No default-configuration image runs any libwapi body.",
+   "note": "Also has no caller even with CONFIG_ESP_WIFI_WAPI_PSK=y (the earlier no-c3-caller reasoning stands); the archive gate is the terminal disposition."
+  },
+  "wapi_validate_pdu": {
+   "member": "wapi.o",
+   "was": "rig-gap (evidence/c3-snowball-08/libwapi/dispositions-supersede-04.json)",
+   "now": "disabled-by-esp-idf",
+   "gate": "libwapi.a is linked in every C3 image, but every body is reachable only from esp_wifi_internal_wapi_init / esp_wifi_internal_wapi_deinit (evidence/c3-snowball-04/census.json), which ESP-IDF calls only from esp_supplicant_init / esp_supplicant_deinit under #if CONFIG_ESP_WIFI_WAPI_PSK (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:584, :598; Kconfig default n). No default-configuration image runs any libwapi body."
+  }
+ }
+}

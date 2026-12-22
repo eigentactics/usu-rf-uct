@@ -164,8 +164,7 @@ Review 62's other corrections:
 So the earlier claim "no UB window is needed" is not accurate. None of this rescues the
 infeasibility claim.
 
-**Corollary P1 (one ppTask running handlers), kept for PROOF-wcp-gic116.md and
-PROOF-sta_rx_eapol.md.** At no time do two ppTask instances run Wi-Fi handlers concurrently.
+**Corollary P1 (one ppTask running handlers), kept for PROOF-wcp-gic116.md.** At no time do two ppTask instances run Wi-Fi handlers concurrently.
 
 - A ppTask is created only by `pp_create_task`, whose only caller chain is `ic_create_wifi_task` ←
   `wifi_init_in_caller_task` +0x8c. Before creating, it deletes the task registered in

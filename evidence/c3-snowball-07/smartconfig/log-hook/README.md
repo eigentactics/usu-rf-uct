@@ -72,4 +72,4 @@ now keeps retail's load order. That is a source change; no other behaviour chang
 
 ## Not covered here
 
-`KISS_Find_channel_direct` 0x4a4 stays held (private; see coordinator).
+One site: held (private); see coordinator.

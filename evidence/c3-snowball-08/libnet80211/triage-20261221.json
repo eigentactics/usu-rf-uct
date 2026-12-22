@@ -8,6 +8,10 @@
   "claude/pp-desk-4b": "d0e86f9ae2fd25f46231ae3ed7d616dfcbcaf638"
  },
  "candidates": 299,
+ "held": {
+  "count": 14,
+  "note": "held (private); see coordinator; names not tracked"
+ },
  "counts": {
   "already-run-not-entered": 19,
   "analysis-debt": 2,
@@ -198,40 +202,13 @@
    "member": "ieee80211_ht.o",
    "status": "reached-pending-merge",
    "round": "apiz4a",
-   "cite": "claude/c3-reach d4e25092 README round apiz4a",
-   "note": "reach only, by ordinary traffic from our own AP; held for cases and proofs"
+   "cite": "claude/c3-reach d4e25092 README round apiz4a"
   },
   "addba_timeout_process": {
    "member": "ieee80211_ht.o",
    "status": "reached-pending-merge",
    "round": "apiz4a",
-   "cite": "claude/c3-reach d4e25092 README round apiz4a",
-   "note": "reach only, by ordinary traffic from our own AP; held for cases and proofs"
-  },
-  "ampdu_dispatch_all": {
-   "member": "ieee80211_ht.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
-  "ampdu_dispatch_as_many_as_possible": {
-   "member": "ieee80211_ht.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
-  "ampdu_dispatch_movement": {
-   "member": "ieee80211_ht.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
-  "ampdu_dispatch_upto": {
-   "member": "ieee80211_ht.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
-  "ampdu_process_multicast_address_qos_frame": {
-   "member": "ieee80211_ht.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
+   "cite": "claude/c3-reach d4e25092 README round apiz4a"
   },
   "band2str": {
    "member": "ieee80211.o",
@@ -919,16 +896,6 @@
    "expected_caller": "esp_wifi_mesh_tx",
    "note": "esp_wifi_mesh_tx's 0x3006 arm (jump-table index 4): ieee80211_output_do found the vap not in RUN"
   },
-  "hostap_recv_ctl": {
-   "member": "ieee80211_hostap.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
-  "ht_send_action_ba_delba": {
-   "member": "ieee80211_ht.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "ieee80211_add_htcap_vendor": {
    "member": "ieee80211_ht.o",
    "status": "analysis-debt",
@@ -998,19 +965,13 @@
    "member": "ieee80211_timer.o",
    "status": "reached-pending-merge",
    "round": "apiz4a",
-   "cite": "claude/c3-reach d4e25092 README round apiz4a",
-   "note": "reach only, by ordinary traffic from our own AP; held for cases and proofs"
+   "cite": "claude/c3-reach d4e25092 README round apiz4a"
   },
   "ieee80211_alloc_challenge": {
    "member": "ieee80211_input.o",
    "status": "reached-pending-merge",
    "round": "apiz4a",
    "cite": "claude/c3-reach d4e25092 README round apiz4a"
-  },
-  "ieee80211_ampdu_start_age_timer": {
-   "member": "ieee80211_ht.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
   },
   "ieee80211_ampdu_stop": {
    "member": "ieee80211_ht.o",
@@ -1256,11 +1217,6 @@
    "round": "apiz4a",
    "cite": "claude/c3-reach d4e25092 README round apiz4a"
   },
-  "ieee80211_parse_wpa": {
-   "member": "ieee80211_input.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "ieee80211_phy_2nd_chan_is_valid": {
    "member": "ieee80211_ioctl.o",
    "status": "disposed",
@@ -1385,11 +1341,6 @@
    "status": "disposed",
    "disposition": "no-c3-caller",
    "cite": "dispositions.json bodies, added in f7172e57: README 'no-c3-caller dispositions (proposal)' (census no-caller group, triple-checked)"
-  },
-  "ieee80211_send_nulldata": {
-   "member": "ieee80211_output.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
   },
   "ieee80211_set_phy_2nd_chan": {
    "member": "ieee80211_ioctl.o",
@@ -1604,11 +1555,6 @@
    "disposition": "no-c3-caller",
    "cite": "dispositions.json bodies, added in 48028f29: README 'Desk B: the other members, dispositions'"
   },
-  "sta_is_11r_enabled": {
-   "member": "ieee80211_sta.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "sta_michael_mic_failure": {
    "member": "ieee80211_sta.o",
    "status": "disposed",
@@ -1782,11 +1728,6 @@
    "expected_caller": "pm_scale_listen_interval (libpp)",
    "why": "apiy step 6 (max-modem PS, listen interval 3); the C source is not in the image."
   },
-  "wifi_nvs_reset_current_ap_info": {
-   "member": "ieee80211_nvs.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "wifi_nvs_set_sta_listen_interval": {
    "member": "ieee80211_nvs.o",
    "status": "disposed",
@@ -1950,11 +1891,6 @@
    "disposition": "disabled-by-esp-idf",
    "cite": "dispositions.json bodies, added in c2a6066b: commit c2a6066b '11 transitive dispositions (only caller already disposed)'"
   },
-  "wifi_sta_restore_default_mac": {
-   "member": "ieee80211_ioctl.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
-  },
   "wifi_station_ap_check": {
    "member": "ieee80211_api.o",
    "status": "disposed",
@@ -1990,11 +1926,6 @@
    "status": "disposed",
    "disposition": "disabled-by-esp-idf",
    "cite": "dispositions.json bodies, added in c2a6066b: commit c2a6066b '11 transitive dispositions (only caller already disposed)'"
-  },
-  "wpa_cipher": {
-   "member": "ieee80211_input.o",
-   "status": "held",
-   "cite": "held (private); see coordinator"
   }
  }
 }

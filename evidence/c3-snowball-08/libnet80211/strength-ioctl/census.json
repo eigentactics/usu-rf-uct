@@ -7,10 +7,6 @@
  "scope": "evidence_strength == partial in ieee80211_ioctl.o, ieee80211_api.o, ieee80211_sta.o, ieee80211_supplicant.o",
  "graded_at": "claude/n80-s-ioctl3 (regress.py)",
  "sites": {
-  "esp_wifi_scan_sort_ap_records": {
-   "0x164": "held (private); see coordinator",
-   "0x178": "held (private); see coordinator"
-  },
   "wifi_assert": {
    "0x0": "open: the assert arm is the union of 44 libpp call sites' conditions (lmac*/rc* and IRAM bodies), several of which the libpp lane holds; no separate proof possible until those are settled"
   },
@@ -46,8 +42,6 @@
    "0x8a": "proof approved with text changes (applied): infeasible-review-51 (PROOF-scan-msg-arg.md); tools/infeasible_sites.json"
   },
   "wifi_send_mgmt_frame": {
-   "0x1c": "held (private); see coordinator",
-   "0x48": "held (private); see coordinator",
    "0x128": "proof approved: infeasible-review-57 (PROOF-msg-reread.md); tools/infeasible_sites.json",
    "0x1a0": "proof approved: infeasible-review-57 (PROOF-msg-reread.md, approved with text changes, applied); tools/infeasible_sites.json",
    "0x272": "proof approved: infeasible-review-57 (PROOF-msg-reread.md, approved with text changes, applied); tools/infeasible_sites.json",
@@ -68,20 +62,10 @@
   "wifi_station_set_config_local_2.constprop.0": {
    "0x34": "proof approved with text changes (applied): infeasible-review-51 (PROOF-strnlen-bound.md); tools/infeasible_sites.json"
   },
-  "ieee80211_sta_new_state": {
-   "0x240": "held (private); see coordinator",
-   "0x40e": "held (private); see coordinator"
-  },
   "sta_input": {
-   "0x5c": "held (private); see coordinator",
    "0x49c": "proof approved: infeasible-review-51 (PROOF-dead-branches.md); tools/infeasible_sites.json"
   },
-  "sta_recv_assoc": {
-   "0x22": "held (private); see coordinator",
-   "0x2a": "held (private); see coordinator"
-  },
   "sta_rx_eapol": {
-   "0x14c": "held (private); see coordinator",
    "0x1e2": "open (proof candidate): not frame-driven; the other arm needs the connection authmode (g_ic+509) to change between 0xf8 and 0x1c8, but the only call in that window is wifi_log at 0x1c0 at level 5 (VERBOSE), which never reaches the app's log hook under the default g_log_level 3 (log-reentry/README.md); no log-hook fixture applies. Needs a proof that no other task writes g_ic+509 in the window; Kconfig boundary: this holds under the default CONFIG_LOG_MAXIMUM_LEVEL (3); a non-default 4 or 5 would make the DEBUG/VERBOSE wifi_log hook-reaching and is outside the domain (Kconfig-gates ruling, 2026-12-20)",
    "0x1e8": "open (proof candidate): only after 0x1e2's other arm; Kconfig boundary: this holds under the default CONFIG_LOG_MAXIMUM_LEVEL (3); a non-default 4 or 5 would make the DEBUG/VERBOSE wifi_log hook-reaching and is outside the domain (Kconfig-gates ruling, 2026-12-20)"
   },
@@ -90,12 +74,14 @@
    "0x284": "as 0x27a",
    "0x290": "as 0x27a"
   },
-  "esp_wifi_wpa_ptk_init_done_internal": {
-   "0xe": "held (private); see coordinator"
-  },
   "ieee80211_set_gtk": {
    "0x6": "proof approved: infeasible-review-58 (PROOF-set-gtk.md); tools/infeasible_sites.json"
   }
+ },
+ "held_sites": {
+  "count": 11,
+  "bodies": 7,
+  "note": "held (private); see coordinator; sites and bodies not listed (coordinator 2026-12-21, 'rulings: claims audit')"
  },
  "domain_check": {
   "wifi_scan_start_process": "all counted arms in domain; strong (batch 2)",

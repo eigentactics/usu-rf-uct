@@ -53,54 +53,6 @@
     }
    ]
   },
-  "ieee80211_parse_beacon": {
-   "member": "ieee80211_input.o",
-   "branch_coverage": "77/80",
-   "one_way_sites": [
-    {
-     "site": "0x1e",
-     "arm": "(not described)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
-     "site": "0x24",
-     "arm": "(not described)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
-     "site": "0x188",
-     "arm": "(not described)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    }
-   ]
-  },
-  "ieee80211_parse_rsn": {
-   "member": "ieee80211_input.o",
-   "branch_coverage": "143/146",
-   "one_way_sites": [
-    {
-     "site": "0x596",
-     "arm": "(not described)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
-     "site": "0x618",
-     "arm": "(not described)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
-     "site": "0x820",
-     "arm": "(not described)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    }
-   ]
-  },
   "esp_wifi_mesh_tx": {
    "member": "ieee80211_output.o",
    "branch_coverage": "4/5",
@@ -319,12 +271,6 @@
    "branch_coverage": "3/5",
    "one_way_sites": [
     {
-     "site": "0x46",
-     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
      "site": "0x4a",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "analysis debt",
@@ -337,34 +283,10 @@
    "branch_coverage": "11/13",
    "one_way_sites": [
     {
-     "site": "0xc",
-     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
      "site": "0x12",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "analysis debt",
      "note": "analysis debt: an ni->vap non-NULL lemma needs the same heap points-to work plus a same-task argument (coordinator 2026-12-20)"
-    }
-   ]
-  },
-  "ieee80211_send_nulldata": {
-   "member": "ieee80211_output.o",
-   "branch_coverage": "2/4",
-   "one_way_sites": [
-    {
-     "site": "0x10",
-     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
-     "site": "0x18",
-     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
     }
    ]
   },
@@ -391,12 +313,6 @@
    "branch_coverage": "4/6",
    "one_way_sites": [
     {
-     "site": "0x18",
-     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
-     "class": "held",
-     "note": "held (private); see coordinator"
-    },
-    {
      "site": "0x46",
      "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
      "class": "analysis debt",
@@ -422,5 +338,10 @@
     }
    ]
   }
+ },
+ "held_sites": {
+  "count": 11,
+  "bodies": 6,
+  "note": "held (private); see coordinator; sites and bodies not listed (coordinator 2026-12-21, 'rulings: claims audit')"
  }
 }

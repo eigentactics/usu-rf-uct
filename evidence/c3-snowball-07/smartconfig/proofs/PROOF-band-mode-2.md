@@ -18,8 +18,7 @@ Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3
 
 - (A) `chm_get_band_from_chan` returns 1 for every argument: `li a0,1; ret` in libnet80211
   `wl_chm.o`, the only definition in the 19 C3 archives, and not ROM-bound.
-- (B′) the band-mode word `g_wifi_nvs->+1480` is in {0, 1} on the C3, never 2 or 3 (see coordinator
-  for the 0 path). This is the corrected basis on which review 29 approved the sites needing the
+- (B′) the band-mode word `g_wifi_nvs->+1480` is in {0, 1} on the C3, never 2 or 3. This is the corrected basis on which review 29 approved the sites needing the
   word to be 3.
 
 ## sc_recv_completed 0x3ae
@@ -54,7 +53,7 @@ is the approvable form: this is that claim. The sites behind the fall-through (0
 
 0x3a0, 0x4d6 and 0xe10 were first classified here as case-reachable. They are not: each re-tests a
 bound an earlier branch enforces. They are proven in `PROOF-TOUCH_Deal_with-bounds.md` (review 30).
-0x1388 is held (private); see coordinator.
+Any other one-way site is not covered here.
 
 ## Regenerating
 

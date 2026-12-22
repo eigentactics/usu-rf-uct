@@ -15,7 +15,7 @@ Statuses (exactly one per candidate):
   disposed-pending-merge    terminal entry on claude/pp-desk-4b (FTM attach/link rulings, 2026-12-21)
   disposed-new              terminal entry added by this triage (dispositions.json)
   reached-pending-merge     promoted by a board round on claude/c3-reach, not yet merged
-  held                      held (private); see coordinator. Name only.
+  held                      held (private); see coordinator. Counted only; names not tracked.
   already-run-not-entered   a run round targeted it and it was not entered or not credited;
                             "why" says why, "route" gives the fix (queue round or prerequisite)
   board-route               never targeted by a run round; "route" names the queue round
@@ -23,6 +23,7 @@ Statuses (exactly one per candidate):
   analysis-debt             no terminal disposition without a points-to lemma (heap-field gate)
 """
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -59,12 +60,10 @@ REACHED_PENDING = {
     "apiz4b": ["sta_assoc_comeback", "ieee80211_sta_retry_assoc", "sta_retry_assoc"],
 }
 
-# Held (private); see coordinator. Names only (desk A, desk B).
-HELD = ["ampdu_dispatch_all", "ampdu_dispatch_as_many_as_possible", "ampdu_dispatch_movement",
-        "ampdu_dispatch_upto", "ampdu_process_multicast_address_qos_frame", "ht_send_action_ba_delba",
-        "ieee80211_ampdu_start_age_timer", "ieee80211_parse_wpa", "wpa_cipher", "sta_is_11r_enabled",
-        "hostap_recv_ctl", "ieee80211_send_nulldata", "wifi_nvs_reset_current_ap_info",
-        "wifi_sta_restore_default_mac"]
+# Held (private); see coordinator. The list is the coordinator's and is not tracked (coordinator
+# 2026-12-21, "rulings: claims audit": tracked text gives held bodies by count only). Default path:
+# local/embargo/n80-triage-held.json (a JSON list of ledger keys); override with N80_TRIAGE_HELD.
+HELD = json.loads(Path(os.environ.get("N80_TRIAGE_HELD", ROOT / "local/embargo/n80-triage-held.json")).read_text())
 
 # Terminal dispositions added by this triage (written into dispositions.json "bodies").
 NEW_DISPOSITIONS = {
@@ -333,7 +332,11 @@ def main():
     blame = blame_commits()
     reached = {k: r for r, ks in REACHED_PENDING.items() for k in ks}
     rows = {}
+    held_count = 0
     for key in cand:
+        if key in HELD and key not in reached:
+            held_count += 1
+            continue
         row = {"member": ledger[key]["member"]}
         if key in NEW_DISPOSITIONS:
             row.update(status="disposed-new", disposition=NEW_DISPOSITIONS[key],
@@ -349,10 +352,6 @@ def main():
         elif key in reached:
             row.update(status="reached-pending-merge", round=reached[key],
                        cite=f"claude/c3-reach {PENDING['claude/c3-reach'][:8]} README round {reached[key]}")
-            if key in ("ieee80211_addba", "addba_timeout", "addba_timeout_process"):
-                row["note"] = "reach only, by ordinary traffic from our own AP; held for cases and proofs"
-        elif key in HELD:
-            row.update(status="held", cite="held (private); see coordinator")
         elif key in DECIDED:
             status, rnd, caller, why = DECIDED[key]
             row.update(status=status, route=rnd, expected_caller=caller)
@@ -361,7 +360,7 @@ def main():
         else:
             row.update(status="untriaged")
         rows[key] = row
-    counts = {}
+    counts = {"held": held_count} if held_count else {}
     for row in rows.values():
         counts[row["status"]] = counts.get(row["status"], 0) + 1
     for q in QUEUE:
@@ -373,7 +372,8 @@ def main():
         "date": "2026-12-21",
         "base": "origin/main at the commit that adds this file",
         "pending_refs": PENDING,
-        "candidates": len(rows),
+        "candidates": len(rows) + held_count,
+        "held": {"count": held_count, "note": "held (private); see coordinator; names not tracked"},
         "counts": dict(sorted(counts.items())),
         "rounds_already_run": ALREADY_RUN,
         "board_queue": QUEUE,

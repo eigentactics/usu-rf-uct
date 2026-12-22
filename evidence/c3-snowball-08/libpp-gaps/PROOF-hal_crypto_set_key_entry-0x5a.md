@@ -12,7 +12,7 @@ warning) needs a key buffer s0 that is not 4-aligned. s0 has one of two values:
   4-aligned at 0x14/0x24. The fall-through is impossible there by construction.
 - On the unaligned-key path (0x24 falls through), s0 is the buffer allocated at 0x28..0x38,
   `g_osi_funcs_p->[+360](round_up(len, 4))`, checked non-NULL at 0x3a. Its allocation-failure arm
-  (0x3a to 0x72) is held separately and is not part of this proof.
+  (0x3a to 0x72) is not part of this proof.
 
 So 0x5c needs the allocator at `g_osi_funcs_p`+360 to return a pointer that is not 4-aligned.
 

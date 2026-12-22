@@ -1108,7 +1108,8 @@
    "member": "hal_mac.o (libpp.a)",
    "now": "no-c3-caller",
    "reason_and_attempts": "ROM-bound (esp32c3.rom.ld:678). Under the 12-18 ROM caller-set ruling the caller set is the override image's: (1) flash: wDev_is_low_rate_enable, which has 0 outside references (refscan.py); (2) ROM through slot +96: romslots2.py finds only ROM rcGetSched (rev0/rev3/rev101). rcGetSched is not bound by any esp32c3 ROM linker script (rom.ld has no line; eco3.ld and eco7.ld comment it out), and its stub 0x40001764 is never called in ROM. The per-function pass also lists +96 loads in TRC_PER_IS_GOOD, rcUpSched, rcClearCurSched, rcLowerSched, rcUpdateTxDone, rcUpdateRate, rcUpdateTxDoneAmpdu2, rcTxUpdatePer and sta_input; with register tracking (a load counts only if its base was loaded from the table pointer, mv copies followed) only rcGetSched remains, apart from TRC_PER_IS_GOOD (rev101) and sta_input (rev0/rev101). Read by hand: TRC_PER_IS_GOOD's base is its rc argument (a0/s1, reused after the slot call), and sta_input's base is loaded from net80211_funcs (0x3fcdf86c), not pp_wdev_funcs. So no caller even under override. Same shape as wDev_IndicateAmpdu; per the ruling this is open ROM-equivalence debt, not a one-site proof.",
-   "source": "libpp/desk-4.json (pp-desk-4)"
+   "source": "libpp/desk-4.json (pp-desk-4)",
+   "ruling": "coordinator 2026-12-19 (wDev_IndicateAmpdu precedent), restated 2026-12-21 (bt-desk-1): a ROM-bound body with no flash referrer and an unreachable ROM copy takes no-c3-caller; under the 2026-12-18 ROM caller-set ruling its strength stays open ROM-equivalence debt (no one-site proofs)"
   },
   "hal_mac_rx_disable": {
    "member": "hal_mac.o (libpp.a)",
@@ -1156,7 +1157,8 @@
    "member": "lmac.o (libpp.a)",
    "now": "disabled-by-esp-idf",
    "reason_and_attempts": "Its only reference is slot +744 of pp_wdev_funcs; no flash body calls it, including libpp's lmacTxDone. The only ROM reader in any revision is rev101 ROM lmacTxDone at 0x4003f41e: both the romslots2.py census and the per-function pass agree, and the other lw-744 hits are BLE and crypto loads. ROM lmacTxDone runs only when esp32c3.rom.eco7.ld binds lmacTxDone (line 13). ESP-IDF links that script only for CONFIG_ESP32C3_REV_MIN_FULL >= 101 (esp_rom/CMakeLists.txt:246); the Kconfig default is ESP32C3_REV_MIN_3. Its stub 0x4000162c is not called from ROM. With the default sdkconfig, slot 132 holds flash lmacTxDone. Needs a ruling: the gate is a non-default Kconfig choice that changes which code is linked, not an #if in ESP-IDF source.",
-   "source": "libpp/desk-4.json (pp-desk-4)"
+   "source": "libpp/desk-4.json (pp-desk-4)",
+   "ruling": "coordinator 2026-12-21 (libpp desk-4 questions): a body read only by a ROM copy that a non-default chip-revision Kconfig binds is disabled-by-esp-idf (this answers the 'Needs a ruling' above)"
   },
   "pm_coex_pwr_configure": {
    "member": "pm_coex.o (libpp.a)",
@@ -1198,7 +1200,8 @@
    "member": "wdev.o (libpp.a)",
    "now": "no-c3-caller",
    "reason_and_attempts": "ROM-bound (esp32c3.rom.ld:798). No relocation in any pinned archive names it (refscan.py), and no pp_wdev_funcs slot holds it. In ROM, only its own stub (0x400017c0) jumps to it, and no ROM instruction calls the stub in rev0/rev3/rev101. Each address occurs once in the rev3 and rev101 ROM ELF files, as its symbol-table entry. The rev0 hit at 0x40001e22 is the startup clearloop's .bss end bound, which happens to equal the symbol's address. So no caller even under override: open ROM-equivalence debt per the 12-18 ruling.",
-   "source": "libpp/desk-4.json (pp-desk-4)"
+   "source": "libpp/desk-4.json (pp-desk-4)",
+   "ruling": "coordinator 2026-12-19 (wDev_IndicateAmpdu precedent), restated 2026-12-21 (bt-desk-1): a ROM-bound body with no flash referrer and an unreachable ROM copy takes no-c3-caller; under the 2026-12-18 ROM caller-set ruling its strength stays open ROM-equivalence debt (no one-site proofs)"
   },
   "wDev_RxSecError": {
    "member": "wdev.o (libpp.a)",

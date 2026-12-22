@@ -43,9 +43,6 @@
   "cnx_remove_rc": {
    "0x106": "debt (coordinator 2026-12-20: heap-field or shared-state analysis): re-read of the candidate count g_cnxMgr+0xfde after three _free calls and a memset of the entry; needs a writer/context census of that byte (ppTask only) and the entry's extent"
   },
-  "cnx_sta_associated": {
-   "0x17c": "held (private); see coordinator (the g_ic+440 index-bound census depends on a byte whose writer census reaches a private lead; PROOF-cnx_sta_associated.md records the closed rows)"
-  },
   "cnx_sta_scan_cmd": {
    "0x354": "infeasible: approved by infeasible-review-55 (tools/infeasible_sites.json); PROOF-cnx_sta_scan_cmd.md (request-block lifetime; excludes the COORDINATOR-NOTES 2026-12-20 API message lifetime UB window)"
   },
@@ -64,14 +61,7 @@
    "0x154": "debt (coordinator 2026-12-20: heap-field or shared-state analysis): re-test of vap == g_ic+16 (re-loaded from memory) after the 0x18 check; only ieee80211_is_40mhz_valid_bw (regdomain getters, no callback) runs between. Needs a writer/context census of g_ic+16 showing every writer runs on ppTask. Started: fieldflow --follow with ieee80211.o's anchor .LANCHOR5 (= .bss.g_ic) finds stores at wifi_create_sta 0x4c/0x120 and wifi_destroy_sta 0x4c (the symbol-only run finds none) and the wifi_init_process memset; still to classify: 32 widened-pointer stores, a memcpy at an unknown offset (wifi_connect_process 0x2ba), &g_ic stored by net80211_data_ptr_init (g_ic_ptr, read by ROM) and chm_init, and ROM writers through g_ic_ptr"
   },
   "scan_parse_beacon": {
-   "0xb0": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling); chm_get_chan_info() return",
-   "0x1c4": "held (private); see coordinator (s8 is derived from received IE bytes)"
-  },
-  "scan_add_ssid.isra.0": {
-   "0x1b2": "held (private); see coordinator",
-   "0x1b8": "held (private); see coordinator",
-   "0x1c4": "held (private); see coordinator",
-   "0x21c": "held (private); see coordinator"
+   "0xb0": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling); chm_get_chan_info() return"
   },
   "scan_add_ssid_do.constprop.0": {
    "0xfc": "debt (coordinator 2026-12-20: heap-field or shared-state analysis): taken arm is g_ic+436 (wpa_funcs table) == NULL, after which retail faults; same table-lifetime question as cnx_do_handoff 0x290",
@@ -120,20 +110,18 @@
    "0x120": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling); the body is in the net80211_funcs table (slot 204)"
   },
   "hostap_input": {
-   "0xc2": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling) (fifth argument)",
-   "0x428": "held (private); see coordinator",
-   "0x480": "held (private); see coordinator",
-   "0x4ac": "held (private); see coordinator",
-   "0x4d0": "held (private); see coordinator",
-   "0x4da": "held (private); see coordinator",
-   "0x4e8": "held (private); see coordinator"
+   "0xc2": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling) (fifth argument)"
   },
   "hostap_recv_mgmt": {
    "0x2c": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling)",
    "0x34": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling)",
    "0x686": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling)",
-   "0x68c": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling)",
-   "0xf96": "held (private); see coordinator"
+   "0x68c": "open (assert): wifi_log then `j .` on a NULL pointer; needs either a per-site proof over every caller (flash, ROM tables) or, if reachable in domain, a HANG_TARGETS case (per-body ruling)"
   }
+ },
+ "held_sites": {
+  "count": 13,
+  "bodies": 5,
+  "note": "held (private); see coordinator; sites and bodies not listed (coordinator 2026-12-21, 'rulings: claims audit')"
  }
 }

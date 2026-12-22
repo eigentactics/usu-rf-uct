@@ -11,8 +11,7 @@ fields.
 
 Scope note for the coordinator: these are the two *send-side* handlers registered by
 `ieee80211_ht_attach`. The site is the entry NULL test of their first argument. No frame field and no
-parsing branch is involved, and no receive-path body is covered. The receive-path BA bodies of this
-member are held (README.md).
+parsing branch is involved, and no receive-path body is covered.
 
 Archive: `libnet80211.a` sha256 `ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290`.
 

@@ -89,7 +89,7 @@ poster ranks at or below the loop task.
   - `ssid_len_ok(0)` reports "dropped by parse_beacon", and `f_ssid_source` asserts it. Neither is a retail fact.
 - **Hidden override SSIDs bypass the builder's rule.** An override SSID made of zero bytes is hidden in retail,
   but the harness treats it as a normal SSID.
-- **Override bytes outside the IE.** held (private); see coordinator. The model must refuse such frames.
+- **One input class:** held (private); see coordinator.
 
 Fix:
 1. Drop only when the length is above 32.

@@ -120,12 +120,12 @@ Every site stays as recorded. None is closable without ESC ∌ node.
 |---|---|---|---|
 | strength-out clause 2 (`ni->vap == NULL`) | getcapinfo 0x4, setup_phy_mode 0x12, alloc_proberesp 0x2c, assoc_req_construct 0x2c, assoc_resp_construct 0x18, beacon_alloc 0x2a, encap_esfbuf 0x3e, mgmt_output 0x1a, send_deauth_no_bss 0x4a, send_mgmt 0x12, send_proberesp 0xe, send_setup 0x46 | node+0 | debt: writer set not closed (ESC). Even with a closed writer set, each site also needs the ni provenance (every `ni` is a node from the three allocators: `--trace-args` output) and the window argument for the zero `ni_vap` between allocation and the first store (`cnx_node_alloc`/`cnx_bss_init` as RESULT.md; also `wifi_create_sta` 0x6a→0xbe and `wifi_create_softap` 0x6a→0xb2, where the node is published in vap+232/+236 while vap is already in g_ic+16/+20) |
 | strength-ht offset-0 back-pointer | setup_htrates 0x16, add_htcap_body 0x10, add_htinfo_body 0x12, ht_updateparams 0x22 | node+0 (assumed; confirm per body) | debt, as above |
-| strength-ht | ampdu_dispatch 0x6 | — | not attempted (BA reorder path, next to the F-08 area) |
+| strength-ht | ampdu_dispatch 0x6 | — | not attempted |
 | strength-ht | setup_htrates 0xbc (node rate count) | rate count | debt: a concurrent-writer claim; it needs the same writer census |
 | strength-ht | update_channel 0xf4 | node+171 | debt: the known-offset census finds no `sb …,171(node)` store in libnet80211/libpp (all writers are at unknown offset); not closable while ESC ∋ node |
 | strength-ioctl | wifi_get_sta_list_process 0x11c→0xdc, 0xd8→0xdc | node+50 | debt: the known writers (setup_phy_mode, set_max_rate) reach node+50 only at unknown offset in the model |
-| strength-cnx | cnx_sta_associated 0x17c | node+308 (key slot) | held (private); see coordinator. The writer `cnx_node_alloc`+0xb8 is the only known-offset one |
-| skipped as instructed | sta_recv_assoc node+228/+232; #287 hostap_recv_ctl; #291; #298 | — | held |
+| strength-cnx | one site | — | held (private); see coordinator |
+| skipped as instructed | held (private) sites; see coordinator | — | held |
 
 ## Reproduce
 

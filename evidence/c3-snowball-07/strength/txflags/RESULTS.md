@@ -4,8 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # TX descriptor word 0: who sets the flags `ppProcessLifeTime` tests
 
-C3 snowball 07, 2026-12-18. These are settled facts, not a site proof: `ppProcessLifeTime` 0x78 and
-0x8e stay open (`OPEN-0x78-0x8e.md`).
+C3 snowball 07, 2026-12-18. These are settled facts, not a site proof: two sites stay open (not covered
+here).
 
 The flags are bits of word 0 of the TX descriptor (`eb+44`): bit 5 (0x20), `TX_DISCARD` (0x10000),
 `PREFIXED` (0x40000) and `AMPDU` (0x400000).

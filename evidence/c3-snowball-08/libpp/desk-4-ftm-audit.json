@@ -6,8 +6,8 @@
  "method": "desk-4/ftm_graph.py (refscan.py referrers attributed to functions) -> desk-4/ftm-graph.json; desk-4/ftm_reach.py (forward reach from non-FTM referrers and the public esp_wifi_ftm_* APIs, not through the stubbed bodies or ieee80211_register_ftm_timer, not across responder-session or descriptor-bit-29 gates)",
  "summary": {
   "entries": 80,
-  "in-domain": 33,
-  "disabled-by-esp-idf": 43,
+  "in-domain": 24,
+  "disabled-by-esp-idf": 52,
   "no-c3-caller": 3,
   "open": 1
  },
@@ -63,38 +63,24 @@
   "esp_wifi_ftm_end_session_local",
   "esp_wifi_ftm_get_report",
   "esp_wifi_ftm_get_report_local",
-  "esp_wifi_ftm_initiate_session",
   "esp_wifi_ftm_resp_set_offset",
   "esp_wifi_ftm_resp_set_offset_local",
-  "ftm_burst_dur_to_usec",
-  "ftm_get_phy_comp",
   "ftm_get_resp_session_for_peer",
   "ftm_initiator_end_session_local",
   "ftm_initiator_get_report_local",
-  "ftm_initiator_negotiate_session",
   "ftm_initiator_on_disconnect",
   "ftm_initiator_post_event",
   "ftm_initiator_session_abort",
   "ftm_initiator_session_end",
-  "ftm_initiator_start_session",
   "ftm_is_initiator_supported",
   "ftm_is_responder_supported",
   "ftm_parse_data",
   "ftm_responder_cleanup",
   "ftm_responder_on_peer_leave",
   "ftm_responder_set_offset",
-  "ftm_start_initiator_local",
-  "ftm_validate_initiator_config",
-  "ieee80211_ftm_detach",
-  "wifi_ftm_start_initiator_process"
+  "ieee80211_ftm_detach"
  ],
- "candidates_in_domain": [
-  "hal_mac_ftm_get_t3",
-  "lmac_record_txtime",
-  "wDev_ftm_record_t2t3",
-  "wDev_record_ftm_data",
-  "wDev_record_ftm_data_local"
- ],
+ "candidates_in_domain": [],
  "entries": {
   "cnx_is_any_node_connected": {
    "archive": "libnet80211.a",
@@ -149,8 +135,9 @@
    "member": "ieee80211_api.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   },
   "esp_wifi_ftm_resp_set_offset": {
    "archive": "libnet80211.a",
@@ -181,8 +168,9 @@
    "member": "ieee80211_ftm.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_burst_dur_to_usec <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: ftm_burst_dur_to_usec <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   },
   "ftm_create_responder_session": {
    "archive": "libnet80211.a",
@@ -213,8 +201,9 @@
    "member": "ieee80211_ftm.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_get_phy_comp <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: ftm_get_phy_comp <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   },
   "ftm_get_resp_session_by_cookie": {
    "archive": "libnet80211.a",
@@ -261,8 +250,9 @@
    "member": "ieee80211_ftm.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_initiator_negotiate_session <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: ftm_initiator_negotiate_session <- ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   },
   "ftm_initiator_offchan_negotiate_sess": {
    "archive": "libnet80211.a",
@@ -317,8 +307,9 @@
    "member": "ieee80211_ftm.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: ftm_initiator_start_session <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   },
   "ftm_is_initiator_supported": {
    "archive": "libnet80211.a",
@@ -477,25 +468,28 @@
    "member": "ieee80211_ftm.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: ftm_start_initiator_local <- wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   },
   "ftm_validate_initiator_config": {
    "archive": "libnet80211.a",
    "member": "ieee80211_ftm.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: ftm_validate_initiator_config <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: ftm_validate_initiator_config <- esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   },
   "hal_mac_ftm_get_t3": {
    "archive": "libpp.a",
    "member": "hal_mac.o",
-   "coverage": "candidate",
+   "coverage": "whole",
    "previous": "libpp desk-4",
    "class": "in-domain",
    "basis": "reachable without the attach: hal_mac_ftm_get_t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "hal_rx_disable_bssid_check": {
    "archive": "libpp.a",
@@ -644,11 +638,12 @@
   "lmac_record_txtime": {
    "archive": "libpp.a",
    "member": "lmac.o",
-   "coverage": "candidate",
+   "coverage": "whole",
    "previous": "libpp desk-4",
    "class": "in-domain",
    "basis": "reachable without the attach: lmac_record_txtime <- lmacTxDone",
-   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "public_recv_action_ftm_req": {
    "archive": "libnet80211.a",
@@ -695,9 +690,10 @@
    "member": "wdev.o",
    "coverage": "candidate",
    "previous": "libpp desk-4",
-   "class": "in-domain",
+   "class": "disabled-by-esp-idf",
    "basis": "reachable without the attach: wDev_ftm_record_t2t3 <- wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): disabled-by-esp-idf (it needs a board-sent FTM request); recorded in libpp/dispositions.json by pp-triage b25e4426"
   },
   "wDev_ftm_set_t1t4": {
    "archive": "libpp.a",
@@ -710,20 +706,22 @@
   "wDev_record_ftm_data": {
    "archive": "libpp.a",
    "member": "wdev.o",
-   "coverage": "candidate",
+   "coverage": "whole",
    "previous": "libpp desk-4",
    "class": "in-domain",
    "basis": "reachable without the attach: wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "wDev_record_ftm_data_local": {
    "archive": "libpp.a",
    "member": "wdev.o",
-   "coverage": "candidate",
+   "coverage": "whole",
    "previous": "libpp desk-4",
    "class": "in-domain",
    "basis": "reachable without the attach: wDev_record_ftm_data_local <- wDev_record_ftm_data <- wDev_ProcessRxSucData",
-   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator."
+   "note_2026_12_21b": "kept in domain: the route is not through the FTM API but through a feature_caps runtime bit on the live RX/TX path (wDev_ProcessRxSucData / lmacTxDone), which links in a default build; the API link failure does not cut it (12-18/12-20 config rulings). Raised with the coordinator.",
+   "ruling": "coordinator 2026-12-21 (COORDINATOR-NOTES 'rulings: claims audit'): in domain; reached on the live RX/TX path when an app sets feature_caps bits 2/3, with no FTM API (12-18 config ruling)"
   },
   "wdev_ftm_set_callbacks": {
    "archive": "libpp.a",
@@ -738,9 +736,26 @@
    "member": "ieee80211_ioctl.o",
    "coverage": "whole",
    "previous": null,
-   "class": "in-domain",
-   "basis": "reachable without the attach: wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session"
+   "class": "disabled-by-esp-idf",
+   "basis": "reachable without the attach: wifi_ftm_start_initiator_process <- esp_wifi_ftm_initiate_session",
+   "note_2026_12_21b": "claims-audit 2026-12-21: moved in-domain -> disabled-by-esp-idf under the coordinator's 2026-12-21 ruling 'the FTM initiator API does not link in a default build'. Rerunning desk-4/ftm_reach.py with esp_wifi_ftm_initiate_session cut leaves this body reachable only under the initiator API (ftm_initiator_negotiate_session: only through ftm_initiator_offchan_negotiate_sess, which desk 4b already moved for the same reason). Coverage stays whole; the ledger note records reach under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE."
   }
  },
- "ruling_2026_12_21b": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2)"
+ "ruling_2026_12_21b": "coordinator 2026-12-21 ruling 'the FTM initiator API does not link in a default build': esp_wifi_ftm_initiate_session pulls ftm_get_phy_comp, which needs est_PHY_*_FTM_COMP_* from esp_wifi/src/ftm_load_calibration.c, built only under CONFIG_ESP_WIFI_FTM_ENABLE (default n); no default-config application can reach an FTM initiator body (board round apiz1, attempt z2)",
+ "whole_initiator_api_only": [
+  "esp_wifi_ftm_initiate_session",
+  "ftm_burst_dur_to_usec",
+  "ftm_get_phy_comp",
+  "ftm_initiator_negotiate_session",
+  "ftm_initiator_start_session",
+  "ftm_start_initiator_local",
+  "ftm_validate_initiator_config",
+  "wifi_ftm_start_initiator_process"
+ ],
+ "live_path_in_domain": [
+  "lmac_record_txtime",
+  "wDev_record_ftm_data",
+  "wDev_record_ftm_data_local",
+  "hal_mac_ftm_get_t3"
+ ]
 }

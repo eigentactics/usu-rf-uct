@@ -9,7 +9,7 @@ C3 snowball 08, libpp strength (group E). Desk only, from the pinned flash archi
 
 **Review 43 (2026-12-20):**
 - **0x24: approved** (infeasible). It is now in the ledger's `infeasible_sites`.
-- **0x28: held (private); see coordinator.** The body stays partial.
+- The other site is not covered here. The body stays partial.
 
 This file was first submitted on 2026-12-19 as a proof for both sites. It now carries the 0x24
 argument only, with the reviewer's corrections folded in.
