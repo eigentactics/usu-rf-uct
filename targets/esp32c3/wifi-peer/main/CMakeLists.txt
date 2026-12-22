@@ -28,3 +28,8 @@ if(C3_PEER_MESH)
         target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_MESH_FOLLOW)
     endif()
 endif()
+if(C3_PEER_STA_RELAY)
+    string(REPLACE ":" ",0x" relay "0x${C3_PEER_RELAY_MAC}")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_STA_RELAY "C3_PEER_RELAY_MAC_BYTES=${relay}"
+        "C3_PEER_ROUTER_SSID=\"${C3_PEER_ROUTER_SSID}\"" "C3_PEER_ROUTER_PSK=\"${C3_PEER_ROUTER_PSK}\"")
+endif()

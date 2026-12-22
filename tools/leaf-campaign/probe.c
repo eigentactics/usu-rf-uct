@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4) || defined(C3_MESH_SCENARIO_Z5)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2729,6 +2729,169 @@ static esp_err_t profiles_z4(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_Z5
+#include "esp_private/wifi.h"
+// Scenario z5 (coordinator-approved 2026-12-21, board queue item 5): the board's own SoftAP on channel 1 (SSID
+// C3_MESH_SCEN_ROUTER, passphrase C3_MESH_SCEN_PSK, per-round random) with our own stations: the peer C3
+// (C3_SCEN_QR_PEER_BYTES; targets/esp32c3/wifi-peer with C3_PEER_STA_RELAY: LR bit on, rejoins when dropped, sends
+// a frame every 200 ms to the rig card) and the rig card, which the host joins with nmcli ("CANDHOST rig-join",
+// "rig-join-ps" with NetworkManager power save on, "rig-join-sae", "rig-leave"). Steps: (1) WPA2: both stations
+// join, the peer's frames to the rig card are relayed for 10 s; (2) the rig card rejoins in power save and the
+// SoftAP sends it a downlink burst; (3) the SoftAP turns WPA3-SAE (PMF required): the peer and the rig card join
+// with SAE; (4) the LR protocol bit on the SoftAP: the peer rejoins with LR on both ends, downlink to it. TX capped at
+// C3_MESH_SCEN_TX_DBM and read back after every SoftAP (re)configuration. Counts only.
+#define Z5_CALL(call, what) printf("CANDINFO scen-z5 %s err=0x%x\n", what, (unsigned)(call))
+static const uint8_t scen_z5_peer[6] = {C3_SCEN_QR_PEER_BYTES};
+static uint8_t scen_z5_rig[6];
+static volatile bool scen_z5_peer_in, scen_z5_rig_in;
+static volatile unsigned scen_z5_joins, scen_z5_leaves;
+static void scen_z5_on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base;
+    if (id == WIFI_EVENT_AP_STACONNECTED) {
+        const wifi_event_ap_staconnected_t *e = data;
+        scen_z5_joins++;
+        if (memcmp(e->mac, scen_z5_peer, 6) == 0) {
+            scen_z5_peer_in = true;
+        } else {
+            memcpy(scen_z5_rig, e->mac, 6);
+            scen_z5_rig_in = true;
+        }
+    } else if (id == WIFI_EVENT_AP_STADISCONNECTED) {
+        const wifi_event_ap_stadisconnected_t *e = data;
+        scen_z5_leaves++;
+        if (memcmp(e->mac, scen_z5_peer, 6) == 0)
+            scen_z5_peer_in = false;
+        else
+            scen_z5_rig_in = false;
+    }
+}
+
+static bool scen_z5_wait(volatile bool *flag, bool want, unsigned seconds)
+{
+    for (unsigned i = 0; i < seconds * 10 && *flag != want; i++)
+        vTaskDelay(pdMS_TO_TICKS(100));
+    return *flag == want;
+}
+
+static esp_err_t scen_z5_ap(wifi_auth_mode_t mode, const char *what)
+{
+    wifi_config_t ap = {0};
+    memcpy(ap.ap.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    ap.ap.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;
+    memcpy(ap.ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    ap.ap.channel = 1;
+    ap.ap.authmode = mode;
+    ap.ap.max_connection = 2;
+    if (mode == WIFI_AUTH_WPA3_PSK) {
+        ap.ap.pmf_cfg.required = true;
+        ap.ap.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+    }
+    SCEN_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap), what);
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), what);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-z5 %s readback_qdbm=%d cap_qdbm=%d ok=%d\n", what, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    return ESP_OK;
+}
+
+static void scen_z5_host(const char *action)
+{
+    uint8_t mac[6];
+    esp_wifi_get_mac(WIFI_IF_AP, mac);
+    scen_i_host(action, mac);
+}
+
+static void scen_z5_downlink(const uint8_t *to, unsigned bursts, const char *what)
+{
+    uint8_t mac[6];
+    esp_wifi_get_mac(WIFI_IF_AP, mac);
+    static uint8_t frame[14 + 200];
+    memcpy(frame, to, 6);
+    memcpy(frame + 6, mac, 6);
+    frame[12] = 0x88;
+    frame[13] = 0xb5;
+    unsigned sent = 0, tried = 0;
+    for (unsigned b = 0; b < bursts; b++) {
+        for (unsigned i = 0; i < 20; i++, tried++)
+            sent += esp_wifi_internal_tx(WIFI_IF_AP, frame, sizeof frame) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    printf("CANDINFO scen-z5 %s downlink sent=%u of %u\n", what, sent, tried);
+}
+
+static void scen_z5_counts(const char *when)
+{
+    wifi_sta_list_t list = {0};
+    Z5_CALL(esp_wifi_ap_get_sta_list(&list), "ap_get_sta_list");
+    printf("CANDINFO scen-z5 %s stations=%d peer=%d rig=%d joins=%u leaves=%u\n", when, list.num, scen_z5_peer_in,
+           scen_z5_rig_in, scen_z5_joins, scen_z5_leaves);
+}
+
+static esp_err_t softap_stations_z5(void)
+{
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_z5_on_wifi, NULL), "scen", "events");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_AP), "scen-z5 ap mode");
+    ESP_RETURN_ON_ERROR(scen_z5_ap(WIFI_AUTH_WPA2_PSK, "softap wpa2"), "scen", "ap");
+
+    /* 1. WPA2: the peer and the rig card join; the peer's frames to the rig card are relayed. */
+    printf("CAND scen-z5 peer joined=%d\n", scen_z5_wait(&scen_z5_peer_in, true, 90));
+    scen_z5_host("rig-join");
+    printf("CAND scen-z5 rig joined=%d\n", scen_z5_wait(&scen_z5_rig_in, true, 60));
+    vTaskDelay(pdMS_TO_TICKS(10000));
+    scen_z5_counts("relay");
+
+    /* 2. The rig card in power save, a downlink burst to it. */
+    if (scen_z5_rig_in) {
+        scen_z5_host("rig-join-ps");
+        scen_z5_wait(&scen_z5_rig_in, false, 20);
+        printf("CAND scen-z5 rig ps joined=%d\n", scen_z5_wait(&scen_z5_rig_in, true, 60));
+        vTaskDelay(pdMS_TO_TICKS(5000));
+        if (scen_z5_rig_in) {
+            uint8_t rig[6];
+            memcpy(rig, scen_z5_rig, 6);
+            scen_z5_downlink(rig, 10, "rig ps");
+            vTaskDelay(pdMS_TO_TICKS(5000));
+        }
+        scen_z5_counts("ps");
+    }
+    scen_z5_host("rig-leave");
+    scen_z5_wait(&scen_z5_rig_in, false, 20);
+
+    /* 3. WPA3-SAE SoftAP: the peer and the rig card join with SAE. */
+    ESP_RETURN_ON_ERROR(scen_z5_ap(WIFI_AUTH_WPA3_PSK, "softap sae"), "scen", "ap sae");
+    scen_z5_wait(&scen_z5_peer_in, false, 10);
+    printf("CAND scen-z5 peer sae joined=%d\n", scen_z5_wait(&scen_z5_peer_in, true, 90));
+    scen_z5_host("rig-join-sae");
+    printf("CAND scen-z5 rig sae joined=%d\n", scen_z5_wait(&scen_z5_rig_in, true, 60));
+    vTaskDelay(pdMS_TO_TICKS(8000));
+    scen_z5_counts("sae");
+    scen_z5_host("rig-leave");
+    scen_z5_wait(&scen_z5_rig_in, false, 20);
+
+    /* 4. WPA2 with the LR bit on the SoftAP: the peer rejoins with LR on both ends. */
+    ESP_RETURN_ON_ERROR(scen_z5_ap(WIFI_AUTH_WPA2_PSK, "softap wpa2 again"), "scen", "ap");
+    Z5_CALL(esp_wifi_set_protocol(WIFI_IF_AP, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N |
+                                              WIFI_PROTOCOL_LR), "set_protocol ap bgn+lr");
+    scen_z5_wait(&scen_z5_peer_in, false, 10);
+    printf("CAND scen-z5 peer lr joined=%d\n", scen_z5_wait(&scen_z5_peer_in, true, 90));
+    if (scen_z5_peer_in) {
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        scen_z5_downlink(scen_z5_peer, 5, "peer lr");
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+    scen_z5_counts("lr");
+    Z5_CALL(esp_wifi_set_protocol(WIFI_IF_AP, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N),
+            "set_protocol ap bgn");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-z5 back to sta");
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_z5_on_wifi);
+    puts("CAND scen-z5 sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_Y
 #include "esp_now.h"
 // Scenario y (coordinator-approved 2026-12-20, board queue item 3): more public-API variants with the rig's own
@@ -3309,6 +3472,13 @@ static esp_err_t mesh_scenario_body(void)
     if (scen_qr_only) {
         ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
         return espnow_encrypted_qr();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_Z5
+    static volatile bool scen_z5_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_z5_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return softap_stations_z5();
     }
 #endif
 #ifdef C3_MESH_SCENARIO_Z4

@@ -48,5 +48,14 @@ option(C3_PEER_MESH_PS "Mesh scenarios: mesh power save on the peer node (scenar
 option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b)" OFF)
 option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the router is the rig AP (scenario x)" OFF)
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
+# Scenario z5 (board queue item 5): a station on the board's own SoftAP (SSID/PSK C3_PEER_ROUTER_SSID/_PSK, WPA2
+# or SAE as the SoftAP offers, LR protocol bit on) that sends a frame every 200 ms to C3_PEER_RELAY_MAC (the rig
+# card, also a station of that SoftAP) and rejoins whenever it is dropped.
+option(C3_PEER_STA_RELAY "Station on the board's SoftAP, relaying to C3_PEER_RELAY_MAC (scenario z5)" OFF)
+set(C3_PEER_RELAY_MAC "$ENV{C3_PEER_RELAY_MAC}" CACHE STRING "Unicast destination of the relayed frames (scenario z5)")
+if(C3_PEER_STA_RELAY AND (C3_PEER_ROUTER_SSID STREQUAL "" OR C3_PEER_ROUTER_PSK STREQUAL "" OR
+                          NOT C3_PEER_RELAY_MAC MATCHES "^[0-9a-f][02468ace]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$"))
+    message(FATAL_ERROR "C3_PEER_STA_RELAY needs C3_PEER_ROUTER_SSID/_PSK and a unicast lower-case C3_PEER_RELAY_MAC")
+endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_wifi_peer)

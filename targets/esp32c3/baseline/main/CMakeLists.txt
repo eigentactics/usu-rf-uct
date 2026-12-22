@@ -120,8 +120,8 @@ if(C3_MESH_SCENARIOS)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_MESH_SCENARIOS C3_MESH_SCENARIO_${c3_scen}
         "C3_MESH_SCEN_ID_BYTES=${c3_scen_id}" "C3_MESH_SCEN_PSK=\"${C3_MESH_SCEN_PSK}\""
         "C3_MESH_SCEN_ROUTER=\"${C3_MESH_SCEN_ROUTER}\"" C3_MESH_SCEN_TX_DBM=${C3_MESH_SCEN_TX_DBM})
-    # Scenarios q, r and s (encrypted ESP-NOW receiver, sender, and receiver joined to a PMF AP): the other board's station MAC.
-    if(C3_MESH_SCENARIO MATCHES "^[qrs]$" AND C3_PEER_STA_MAC)
+    # Scenarios q, r and s (encrypted ESP-NOW receiver, sender, and receiver joined to a PMF AP) and z5 (SoftAP stations): the other board's station MAC.
+    if(C3_MESH_SCENARIO MATCHES "^([qrs]|z5)$" AND C3_PEER_STA_MAC)
         string(REPLACE ":" ",0x" c3_scen_peer "0x${C3_PEER_STA_MAC}")
         target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_SCEN_QR_PEER_BYTES=${c3_scen_peer}")
     endif()
