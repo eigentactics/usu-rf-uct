@@ -34,7 +34,7 @@ The classes, as the 2026-12-22 rulings set them:
 |---|---|---:|
 | free (out-parameter only) | stored through, never loaded through or passed on (phy-argscreen ruling) | 27 |
 | free (stub-only) | never loaded through, only passed to callees, which the fixture stubs (phy-ptrscreen ruling) | 49 |
-| free (stores and passes to stubs only) | both of the above, no load | 32 |
+| free (stores and passes to stubs only) | both of the above, no load (coordinator ruling 2026-12-22, bt-ptrscreen (1)) | 32 |
 | free (no load, store or pass) | only returned | 7 |
 | unused | a site passes an address the body never reads | 39 |
 | needs field census | loaded through, escaped, or lost (fails closed) | 470 |
@@ -187,6 +187,14 @@ For `r_lld_test_start`, the cases with a first byte of 2 were the only witnesses
 0x69e. Every real caller stores 0 or 1 there. The twins hold 0 and so cannot reach those arms, and the arms have
 no in-domain witness. They now count as one-way: no real caller of the default build can reach them through this
 field.
+
+**Ruling (1) applied (2026-12-22).** The coordinator ruled that store-only plus stub-pass with no load is free.
+The census already classified the 32 registers that way and never screened them, so no table row, case or
+grade changes, and nothing is regraded.
+
+**Proof for review.** `PROOF-r_lld_test_start-0x342-0x69e.md` argues, from the census, that the two newly
+one-way sites are infeasible in domain (ruling (4)). If it is approved, both sites go into
+`tools/infeasible_sites.json`; the entry would still be partial (17/21).
 
 **Ledger.** `tools/ledger_sync.py --without-evidence --apply` on the report restricted to the two changed keys
 changes one entry: `r_lld_test_start` `branch_coverage` 17/21 → 15/21 (partial, unchanged), with a dated note
