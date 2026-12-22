@@ -41,7 +41,7 @@
      9,
      10
     ],
-    "why": "max_connection: esp_mesh_set_ap_connections stores 1..10 (blez, bge 10-nonmesh); esp_mesh_set_config checks <= 10; esp_mesh_init/stop memset 0"
+    "why": "max_connection: esp_mesh_set_ap_connections stores 1..10 (blez, bge 10-nonmesh); esp_mesh_set_config compares with 10 (not fully traced); esp_mesh_init/stop memset 0"
    }
   }
  }

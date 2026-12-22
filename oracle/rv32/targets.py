@@ -1078,10 +1078,12 @@ def _w5x_stub_domain(name, arena, family):
     # esp_mesh_init fails until then (review 40, item 5), so a NULL adapter is in domain only for a body
     # an app can call directly (w5x_caller_args "public"); every other body reads the installed table.
     # (c) Fields of argument memory that real callers fix (w5x_msg_fields.json). Each carries the reason it
-    # labels with; (a) and (b) are twinnable: an out-of-set value becomes the set's largest member when it
-    # is above it, else the smallest (a clamped log level, a C bool's 1, the installed adapter).
+    # labels with; (a) is twinnable: an out-of-set value becomes the set's largest member when it is above
+    # it, else the smallest (a clamped log level, a C bool's 1). (b) is not: installing the adapter opens
+    # paths (log calls) the case's other state was never built for, and the label is path-sensitive, so
+    # a case that never reads the adapter keeps its credit anyway.
     overrides = json.loads((here / "w5x_global_overrides.json").read_text())
-    gwhy = {}
+    gwhy, gtwin = {}, set()
     have = {(g[0], g[1]) for g in gfields}
     for gid, off, width in gw["loads"].get(name, ()):
         gname = (gw["objects"].get(gid) or {}).get("name", gid)
@@ -1090,6 +1092,7 @@ def _w5x_stub_domain(name, arena, family):
         if rule and base is not None and (gname, off) not in have:
             gfields.append((gname, off, width, base[1] + off, set(rule["values"])))
             gwhy[(gname, off)] = rule["why"]
+            gtwin.add((gname, off))
             have.add((gname, off))
     if callsites is not None and "public" not in callsites.get("unconstrained", ()):
         osi_tbl = arena + (0x2500 if family == "wave50" else 0x2600)
@@ -1100,7 +1103,7 @@ def _w5x_stub_domain(name, arena, family):
 
     def global_bad(memory, twinnable=False):
         for gname, off, width, at, values in gfields:
-            if twinnable and (gname, off) not in gwhy:
+            if twinnable and (gname, off) not in gtwin:
                 continue
             if at + width <= len(memory):
                 v = int.from_bytes(bytes(memory[at:at + width]), "little")
@@ -1110,7 +1113,7 @@ def _w5x_stub_domain(name, arena, family):
 
     def global_fix(mem):
         for gname, off, width, at, values in gfields:
-            if (gname, off) in gwhy and at + width <= len(mem):
+            if (gname, off) in gtwin and at + width <= len(mem):
                 v = int.from_bytes(bytes(mem[at:at + width]), "little")
                 if v not in values:
                     pick = max(values) if v > max(values) else min(values)
