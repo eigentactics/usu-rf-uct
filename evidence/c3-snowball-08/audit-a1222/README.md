@@ -48,7 +48,7 @@ Other screen and model changes:
 
 ## Lowering table
 
-All ledger changes are listed in `lowering.tsv` (111 entries). No coverage (`whole`/`candidate`) changed.
+All ledger changes are listed in `lowering.json` (111 entries). No coverage (`whole`/`candidate`) changed.
 
 | Change | Count |
 |---|---:|
