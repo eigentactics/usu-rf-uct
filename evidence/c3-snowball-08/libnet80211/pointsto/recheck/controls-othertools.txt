@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+ok   globflow: p_set+0 writer rom_set
+ok   globflow: nothing at p_set+1688
+ok   romcfg: store at 0x3fcdf968
+ok   romcfg: no store at 0x3fce0000
+ok   taint56: seed at -1940, slot 8 read
+ok   taint56: no seed at -1936
+ok   fieldflow: s_obj+8 writer f_ctl
+ok   fieldflow: nothing at s_obj+0
+ok   fieldflow: nothing at s_obj+16
