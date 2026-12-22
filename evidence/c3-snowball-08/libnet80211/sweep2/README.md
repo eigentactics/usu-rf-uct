@@ -177,6 +177,17 @@ If the NULL arm is observed, the fixture twin is one line in wave28.py's `cnx_up
 arm is not observed, the reachability question goes to a proof over the receive dispatch. No case
 was added: without the construction it would be a counted arm without an in-domain witness.
 
+**Static follow-up (n80-apmode, 2026-12-22).** The receive-dispatch part is settled: when `g_ic`+16
+is NULL at dispatch (`WIFI_MODE_AP` after `wifi_destroy_sta`), no received frame reaches
+`sta_recv_mgmt`, so no AP-mode scan result reaches `scan_parse_beacon` through the STA path. The
+board scenario above (mode AP, then `esp_wifi_scan_start`) therefore cannot reach the arm. Board
+round apiqs6 (claude/c3-reach 500c56df) agrees: every AP-mode `esp_wifi_scan_start` returned
+`ESP_FAIL` and the arm was not reached. The static reason is `wifi_scan_start_process`, which returns
+-1 unless the stored Wi-Fi mode is STA or APSTA (its first test, before any scan state is touched), so
+an AP-only device never starts a scan. The other route, `g_ic`+16 changing inside the receive window, is **held
+(private); see coordinator**. No witness case and no proof file: the site stays "proof candidate"
+until the coordinator rules.
+
 **`cnx_connect_to_bss` 0x13e** asserts that the STA vap is non-NULL. The vap is `g_ic`+16, loaded once
 into a register at +0x26. The +16 writer census is complete, so what remains is a lifecycle argument
 over the two callers: `cnx_csa_fn_process` (from `ieee80211_csa`) and `cnx_do_handoff_internal` (from
