@@ -1591,3 +1591,22 @@ failure as round apiz9 (Q4). It is still undiagnosed.
 `esp_mesh_set_ap_connections`, which esp_mesh.h documents as "shall be called before mesh is started".
 Calling it on the running root is outside the domain (documented API preconditions). The fallback, lowering
 the root's TX power, does not force the measured board under the peer child. S5 needs a redesign.
+
+## Board round apiqs3 (QUEUE-2 S3): ieee80211_output_pending_eb whole (2026-12-22)
+
+S3 of `QUEUE-2.md`, run as probe scenario `qs3` on the ROM-override image: `C3_ROM_OVERRIDE_ONLY` set to
+`ieee80211_output_pending_eb` with `C3_ROM_OVERRIDE_TABLES=c`, as in round apiz7r.
+
+The board joins our hostapd AP (wpa2-plain, channel 1). A normal-priority task streams uplink frames
+(1,300 sent, none refused) while, five times, the station remains on channel 6 for 200 ms with
+`esp_wifi_remain_on_channel` (`WIFI_ROC_REQ`, listen only; 5 of 5 accepted and done). After each request
+it streams for 2 s.
+
+Retail and source passed. TX was 10 dBm, read back. The board was restored and read back (factory-ok).
+`romov_reach.py` pooled the source run into `apiqs3-20261222T040458/reached.json`. The run is registered in
+`rom_override.REACHED` and `reach_receipts.OVERRIDE_RUNS`. The override image's linked-C coverage is not
+shipped.
+
+**Promoted candidate → whole (1):** `ieee80211_output_pending_eb` (method `override`; caller
+`ieee80211_output_process`). This is the route QUEUE-2 predicted: `roc_op_end` returns to the home channel
+without flushing the off-channel list, unlike the scans in apiz7r.
