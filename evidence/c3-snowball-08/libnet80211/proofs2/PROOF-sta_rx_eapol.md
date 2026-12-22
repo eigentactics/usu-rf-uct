@@ -6,7 +6,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
 Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. **Status: draft, held (private); see
 coordinator.** One writer row depends on a bound in the area of a private lead, and five more rows
-are open (§3, §4). It is written under the 2026-12-21 rulings (n80-proofs2 questions) and the
+are open or under review (§3, §4). It is written under the 2026-12-21 rulings (n80-proofs2 questions) and the
 review-62 correction. It is not for approval yet.
 
 Archive: the pinned C3 `libnet80211.a` (sha256 `ce1d11b7…1290`), member `ieee80211_sta.o`.
@@ -60,7 +60,7 @@ roots from `cg.py ctx`:
 | `ampdu_alloc_rx_ba_index`, `cnx_node_alloc`, `cnx_node_remove`, `hostap_recv_mgmt`, `ieee80211_ccmp_decrypt`, `ieee80211_set_appie`, `wifi_station_set_config_local_2.constprop.0` 0x456 (indexed) | index-dependent | Each runs only on ppTask (same root classes; for `ampdu_alloc_rx_ba_index`, a registered receive-action handler on the receive path). No index bound is used |
 | BULK `scan_profile_check` 0x640, `wifi_connect_process` 0x2b6, `wifi_init_process` 0x4c | | ppTask |
 | `ieee80211_mt_key_set_mask` 0x1a, `ieee80211_mt_key_clear_mask` 0x1e (libespnow, application task) | per-interface field from +456 | Not +509 for any interface index `esp_now_add_peer` accepts. Other indices reach these writers only inside the named window **W-ESPNOW** below |
-| `esp_wifi_set_ap_key_internal` 0x66 | `g_ic` + 320 + 4·s0 | **Open.** The caller is ESP-IDF hostapd, whose task context is not settled here (`esp_wpa3_hostap_task` exists), and s0 comes from a per-station index whose bound is in the area of a private lead |
+| `esp_wifi_set_ap_key_internal` 0x66 | `g_ic` + 320 + 4·s0 | Runs only on ppTask ([CONTEXT-census.md](CONTEXT-census.md) §1, subject to its slot scans and the mesh-slot residual). No index bound is used |
 | `ieee80211_set_tim` 0x4a/0x66 | `g_ic` + 431 + (aid >> 3) | **Held (private).** It is reachable through `ieee80211_pwrsave` from management/data output paths whose task context is not settled here. Its offset depends on a per-station heap field whose bound is in the area of a private lead |
 
 **W-ESPNOW (named UB window; 2026-12-21 rulings: n80-proofs2 questions).** "Executions after the
@@ -80,14 +80,14 @@ lists none in those functions).
 
 These are the same 81 rows as for `g_ic`+116 ([ESCAPES-gic.md](ESCAPES-gic.md)), and every settled
 class carries over to +509: T writes +588..+607/+700..+719, M writes +520..+531, and the other
-classes do not write through the address. The same 3 rows stay open.
+classes do not write through the address. The same 2 rows stay open.
 
 ## 5. What would close it
 
 - A ruling or proof for `ieee80211_set_tim`'s off-ppTask callers and its offset bound. This is held
   (private), because the bound is in a private lead's area.
-- A context census of ESP-IDF hostapd for `esp_wifi_set_ap_key_internal`.
-- The three open escape rows.
+- Review of [CONTEXT-census.md](CONTEXT-census.md) §1 (hostapd context).
+- The two open escape rows.
 
 With these closed, 0x1e2 fall-through is infeasible, and 0x1e8 is unreachable with it.
 

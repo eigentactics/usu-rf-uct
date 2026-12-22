@@ -22,10 +22,10 @@ Nothing here changes the ledger or `tools/infeasible_sites.json`.
 | Site | Field re-read | Outcome |
 |---|---|---|
 | `wifi_connect_process` 0xf6 | `g_wifi_menuconfig`+97 | **Analysis debt: in-domain race arm.** Review 62 rejected the proof: an aborted `ieee80211_ioctl` wait returns `ESP_OK`, so deinit and re-init can complete while a surviving ppTask is mid-connect, and the re-init's memset can land in the window. A per-body case cannot be built. The census sections of [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md) stand, and so does its Corollary P1 (one ppTask running handlers), re-justified |
-| `wifi_connect_process` 0xfc | `g_ic`+116 | **Conditional proof**: [PROOF-wcp-gic116.md](PROOF-wcp-gic116.md). The direct, indexed and bulk writers are settled without Lemma E (checked against review 62). Premise E is reduced to 3 open rows of 81 ([ESCAPES-gic.md](ESCAPES-gic.md)) |
+| `wifi_connect_process` 0xfc | `g_ic`+116 | **Conditional proof**: [PROOF-wcp-gic116.md](PROOF-wcp-gic116.md). The direct, indexed and bulk writers are settled without Lemma E (checked against review 62). Premise E is reduced to 2 open rows of 81 ([ESCAPES-gic.md](ESCAPES-gic.md)) |
 | `wifi_connect_process` 0x104 | stored STA SSID length (`s_wifi_nvs`+4) | **Analysis debt.** The window holds no call that can run application code (only `wifi_nvs_get`), so the question is other tasks. The writer census of this field includes stores through the NVS item table, whose destination pointers `wifi_nvs_cfg_item_init` keeps in heap memory (ESC_MEM). Closing it needs a heap points-to lemma, which this brief skips. Some census rows for this field are also withheld (private) |
 | `wifi_connect_process` 0x274 | stored STA SSID length | **Held (private); see coordinator.** The window contains the hook-reaching WARNING at 0x21c, so nested public-API calls on ppTask are in scope. The value bound of the field under those calls depends on writers in the area of a private lead |
-| `sta_rx_eapol` 0x1e2 | `g_ic`+509 | **Draft, held (private); see coordinator**: [PROOF-sta_rx_eapol.md](PROOF-sta_rx_eapol.md). It runs only on ppTask, and its window runs no application code. Most writers are settled by task, and the ESP-NOW writers by the named window W-ESPNOW. Open: `ieee80211_set_tim` (held, private), `esp_wifi_set_ap_key_internal`, and the same 3 escape rows |
+| `sta_rx_eapol` 0x1e2 | `g_ic`+509 | **Draft, held (private); see coordinator**: [PROOF-sta_rx_eapol.md](PROOF-sta_rx_eapol.md). It runs only on ppTask, and its window runs no application code. Most writers are settled by task, and the ESP-NOW writers by the named window W-ESPNOW. Open: `ieee80211_set_tim` (held, private) and the same 2 escape rows. `esp_wifi_set_ap_key_internal` is settled by [CONTEXT-census.md](CONTEXT-census.md) §1, pending review |
 | `sta_rx_eapol` 0x1e8 | (only after 0x1e2's other arm) | with 0x1e2 |
 
 ## What the timer-slot obligation found
@@ -53,6 +53,9 @@ So the windows of 0xf6, 0xfc and 0x104 run no application code that can return i
   their rev0/rev3/rev101 ROM bodies ([romnames.txt](romnames.txt)), and OS-adapter slot arities
   ([osi_arity.txt](osi_arity.txt)). Output with controls: [livein-esc.txt](livein-esc.txt). It is used by
   [ESCAPES-gic.md](ESCAPES-gic.md).
+- [CONTEXT-census.md](CONTEXT-census.md): the task context of ESP-IDF hostapd →
+  `esp_wifi_set_ap_key_internal` (settled, pending review) and of transmit →
+  `ieee80211_crypto_encap` (narrowed, still open).
 - [romslotscan.py](romslotscan.py): `net80211_funcs` slot reads in ROM (a cross-check). Output:
   [rom-n80slots.txt](rom-n80slots.txt).
 - `cg.py ctx F…`: the roots of F with their invocation classes (used for the "runs only on ppTask" rows).
