@@ -598,3 +598,22 @@ Infeasible review 60 (`strength/infeasible-review-60/REVIEW.md`) ruled:
 Both sites are in `tools/infeasible_sites.json` (reviewer `infeasible-review-60`). After
 `tools/ledger_sync.py` (regress 1/1 pass; `--without-evidence`), hal_crypto_set_key_entry is strong
 at 5/9, with infeasible sites 0x24, 0x3a, 0x5a and 0x160. README libpp row: strong 906, partial 14.
+
+## libpp refresh: one-way-site census of the 14 partial bodies (2026-12-21)
+
+Lane `claude/pp-refresh`. This applies the libnet80211 refresh method to libpp; the details are in
+[`libpp/refresh/README.md`](refresh/README.md). A full regrade of libpp.a at 046e03f5 (920/920
+accepted) leaves `tools/ledger_sync.py` nothing to apply, so the 14 ledger partials are libpp's
+whole partial set. Their 27 one-way sites:
+
+| Class | Sites |
+|---|---:|
+| approved (`tools/infeasible_sites.json`) | 7 |
+| no-c3-caller (body) | 4 |
+| held (private); see coordinator (counts only) | 16 |
+
+No site closes by a case or a proof in this pass, and the ledger is unchanged. The approved sites'
+premises were re-checked with the 2026-12-21 tools: a flow-insensitive slot-reader census (ROM and
+flash), an anchor-aware direct-store scan of `g_pm`, and the writers' call contexts. Every check
+agrees with the reviewed arguments. The `g_pm` escape rows were not re-run, because globflow did not
+finish (see the refresh README).

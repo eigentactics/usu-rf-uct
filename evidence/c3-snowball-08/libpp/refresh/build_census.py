@@ -56,10 +56,12 @@ RECHECK = {
                                   "ROM ppRxPkt only, in rev0/rev3/rev101; no flash reader",
     ("pm_coex_tbtt_process", "0x7c"): "slot +628 ROM reader re-censused (refresh/slots.txt): ROM "
                                       "pm_tbtt_process only; the coex gate is unaffected by callers",
-    ("pm_coex_tbtt_process", "0x11e"): "slot +628 as 0x7c; g_pm+15 writer set cross-checked with "
-                                       "globflow (refresh/census-gpm.txt)",
-    ("pm_handle_tbtt_interval", "0x24"): "g_pm+11 writer set cross-checked with globflow "
-                                         "(refresh/census-gpm.txt)",
+    ("pm_coex_tbtt_process", "0x11e"): "slot +628 as 0x7c; g_pm+15 direct writers and their "
+                                       "contexts re-checked (refresh/gpm-stores.txt, cg.py ctx); escape rows "
+                                       "not re-checked (globflow did not finish)",
+    ("pm_handle_tbtt_interval", "0x24"): "g_pm+11 direct writers re-checked: the six review 43 "
+                                         "lists (refresh/gpm-stores.txt); escape rows not re-checked "
+                                         "(globflow did not finish)",
 }
 
 
