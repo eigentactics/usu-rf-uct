@@ -357,32 +357,6 @@
    ]
   }
  },
- "mt_get_key_idx.constprop.0": {
-  "1": {
-   "sha256": "fd303b13277f7aa5ac0cdd37152f593bd082a8f5a4e0d0848206f877f50fa3ac",
-   "reason": "every ieee80211_mt_key_is_mask answer 1 (all 25 key indices masked): no in-domain state is shown to produce it; the A-1222 construction was rejected (review 70 item 4: at most 23 adds with the default encrypt limit 7)"
-  },
-  "5": {
-   "sha256": "e06352061358687e0e645080ebafe096e1aaa979c29bed43de5d43109448fbff",
-   "reason": "every ieee80211_mt_key_is_mask answer 1 (all 25 key indices masked): no in-domain state is shown to produce it; the A-1222 construction was rejected (review 70 item 4: at most 23 adds with the default encrypt limit 7)"
-  },
-  "9": {
-   "sha256": "6bdc02d0bf1f36f1806c09b81391968290b221d45a0380795936d4d2f240bc1a",
-   "reason": "every ieee80211_mt_key_is_mask answer 1 (all 25 key indices masked): no in-domain state is shown to produce it; the A-1222 construction was rejected (review 70 item 4: at most 23 adds with the default encrypt limit 7)"
-  },
-  "15": {
-   "sha256": "ba5f54fdd4ed041701a55891b17571605385df31b8f96557b474492e2d7223d8",
-   "reason": "every ieee80211_mt_key_is_mask answer 1 (all 25 key indices masked): no in-domain state is shown to produce it; the A-1222 construction was rejected (review 70 item 4: at most 23 adds with the default encrypt limit 7)"
-  },
-  "16": {
-   "sha256": "0c41999b71ddd153efa6c822cae83e963866a215e8355174f3ac76e16c96a8e7",
-   "reason": "every ieee80211_mt_key_is_mask answer 1 (all 25 key indices masked): no in-domain state is shown to produce it; the A-1222 construction was rejected (review 70 item 4: at most 23 adds with the default encrypt limit 7)"
-  },
-  "17": {
-   "sha256": "6c9ed50c0820fa1849bd3621682ec9e2576879a05e2f080f560f5145a8551f20",
-   "reason": "every ieee80211_mt_key_is_mask answer 1 (all 25 key indices masked): no in-domain state is shown to produce it; the A-1222 construction was rejected (review 70 item 4: at most 23 adds with the default encrypt limit 7)"
-  }
- },
  "mt_get_lmk": {
   "15": {
    "sha256": "8f69898dd1331a146fb584d92b29ebf41923ecb8ba8015fa6c4eea94bf605e92",

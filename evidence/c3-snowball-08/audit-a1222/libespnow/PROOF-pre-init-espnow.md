@@ -56,7 +56,7 @@ esp_now_add_peer; esp_now_unregister_send_cb is 2 bytes earlier, esp_now_set_pee
 0x0e  lw   a4, 0(%lo .LANCHOR0)        ; g_espnow_lock
 0x1c  lw   a5, 0(%lo g_osi_funcs_p)    ; P
 0x26  bnez a4, L                      ; lock exists
-0x28  lw   a5, 76(a5)                 ; P->_mutex_create   (address P+76)
+0x28  lw   a5, 76(a5)                 ; P->_recursive_mutex_create (address P+76)
 0x2a  jalr a5
 0x2c  sw   a0, 0(.LANCHOR0)
 0x30  bnez a0, L
