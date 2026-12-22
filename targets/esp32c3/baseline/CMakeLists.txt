@@ -31,6 +31,8 @@ option(C3_BLE_MESH "With C3_BLE_WORKLOAD: build the IDF BLE mesh onoff_server ex
 set(C3_BLE_MESH_MAIN "" CACHE FILEPATH "With C3_BLE_MESH: build this mesh example main.c instead of onoff_server")
 option(C3_BLE_HCI_REACH "With C3_BLE_WORKLOAD (GATT): a radio-free HCI command sweep after the exchange (main/ble_reach_hci.c)" OFF)
 option(C3_BLE_HCI_P256 "With C3_BLE_HCI_REACH: also the controller's P-256 commands (LE Read Local P-256 Public Key, LE Generate DHKey)" OFF)
+set(C3_BLE_VHCI "" CACHE STRING "With C3_BLE_WORKLOAD: a VHCI board round instead of the GATT workload (main/ble_vhci_rounds.c: sweep, dtm, extadv, peradv, conn-central, conn-peripheral; needs sdkconfig.ble-vhci)")
+option(C3_BLE_VHCI_PEER "With C3_BLE_VHCI conn-*: the peer board's image, which repeats its role until reset" OFF)
 option(C3_BLE_ADV_ONLY "With C3_BLE_WORKLOAD (GATT): advertise for a fixed time and finish without a host peer (main/ble_diagnostic.c)" OFF)
 option(C3_ESPNOW_LOCAL "With C3_BLE_WORKLOAD (GATT): run the local ESP-NOW peer-table workload instead of BLE (main/ble_espnow_local.c; no ESP-NOW send)" OFF)
 option(C3_WAPI_LOCAL "With C3_BLE_WORKLOAD (GATT): run the WAPI-PSK station workload instead of BLE (main/ble_wapi_local.c; needs sdkconfig.wapi)" OFF)

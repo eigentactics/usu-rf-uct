@@ -35,6 +35,28 @@ class CoverageSourcesTest(unittest.TestCase):
         self.assertNotIn("pm_disconnected_wake", stems("libpp.a"))
         self.assertNotIn("pm_disconnected_wake", stems("all"))
 
+    def test_held_list_leaves_out_matching_bt_bodies(self):
+        # A synthetic held list (the real one is the coordinator's and untracked): one member, one
+        # body and one name fragment, checked against the whole archive's stems.
+        import json
+        import tempfile
+        whole = stems("libbtdm_app.a")
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
+            json.dump({"members": ["llm_adv.o"], "bodies": ["hci_le_rd_wl_size_cmd_handler"],
+                       "substrings": ["_test_end_"]}, handle)
+        try:
+            kept = stems("libbtdm_app.a", "held=" + handle.name)
+            # other archives are untouched by the BT held list
+            self.assertEqual(stems("libpp.a", "held=" + handle.name), stems("libpp.a"))
+        finally:
+            Path(handle.name).unlink()
+        self.assertIn("adv_itf_version_is_legacy", whole)
+        self.assertNotIn("adv_itf_version_is_legacy", kept)       # member llm_adv.o
+        self.assertNotIn("hci_le_rd_wl_size_cmd_handler", kept)   # body
+        self.assertNotIn("hci_le_test_end_cmd_handler", kept)     # fragment
+        self.assertIn("hci_le_rd_supp_states_cmd_handler", kept)  # unrelated body stays
+        self.assertLess(len(kept), len(whole))
+
     def test_bad_shard_fails(self):
         result = subprocess.run([sys.executable, "-B", str(HERE / "coverage_sources.py"), "libpp.a@4/3"],
                                 capture_output=True, text=True)

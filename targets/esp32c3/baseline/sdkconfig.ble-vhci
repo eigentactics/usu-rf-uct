@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Layered after sdkconfig.defaults, in place of sdkconfig.ble, for the VHCI board rounds
+# (C3_BLE_VHCI, main/ble_vhci_rounds.c). The BT domain (coordinator 2026-12-21): ESP-IDF's
+# default sdkconfig plus CONFIG_BT_ENABLED=y, so the default host (Bluedroid) is linked, with
+# its default options; the app never starts it and drives the controller over VHCI. Linking a
+# host is what makes bt.c enable the ESP vendor HCI commands. Wi-Fi is linked but never started.
+# CONFIG_BT_CONTROLLER_ONLY is not set
+CONFIG_BT_BLUEDROID_ENABLED=y
