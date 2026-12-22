@@ -1,5 +1,5 @@
 {
- "about": "Audit A-1222: fields of a body's argument memory that every real caller fixes, checked as path-sensitive conditions by targets._w5x_stub_domain (no twins). evidence/c3-snowball-08/audit-a1222/libmesh/README.md.",
+ "about": "Audit A-1222: fields of a body's argument memory that every real caller fixes, checked as path-sensitive conditions by targets._w5x_stub_domain (no twins); \"nonnull\" entries: an argument no real call chain passes as NULL (a proof for review is named). evidence/c3-snowball-08/audit-a1222/libmesh/README.md.",
  "bodies": {
   "mesh_nwk_process_scan_done": [
    {
@@ -65,6 +65,13 @@
      0
     ],
     "why": "out[5] nonzero at entry: mesh_nwk_task_main zeroes its 184-byte out buffer (sp+616) on every receive before the call; only esp_mesh_scan_done_get_channel (passed out+5) writes it"
+   }
+  ],
+  "mesh_get_subnet_nodes_num": [
+   {
+    "arg": 0,
+    "nonnull": true,
+    "why": "child_mac NULL: esp_mesh_get_subnet_nodes_num returns ESP_ERR_MESH_ARGUMENT first, and the only other caller (mesh_nwk_io_process, io type 2) gets it from that wrapper's message (PROOF-mesh_get_subnet_nodes_num-nonnull.md, for review)"
    }
   ]
  }

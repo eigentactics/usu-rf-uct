@@ -359,7 +359,7 @@ class Session:
                 if arg_realized(c, used):
                     regs = sorted({k for w in c["wrong"] for k in w if k in used})
                     reasons.append("arguments " + ", ".join(f"a{k - 10} = {c['values'][str(k)]:#x}" for k in regs)
-                                   + ": no real call site passes them, and the body uses them")
+                                   + ": " + (c.get("why") or "no real call site passes them") + ", and the body uses them")
                 else:
                     unrealized.append("arguments " + "/".join(",".join(f"a{k - 10}" for k in w) for w in c["wrong"]))
             elif i in self.reasons and (i in self.direct or tag_of(i) in used):

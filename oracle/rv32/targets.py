@@ -1119,6 +1119,11 @@ def _w5x_stub_domain(name, arena, family):
     def msg_conds(args, size):
         out = []
         for f in msg_fields:
+            if f.get("nonnull"):
+                if f["arg"] < len(args) and not args[f["arg"]] & 0xffffffff:
+                    out.append({"kind": "arg", "wrong": [[10 + f["arg"]]], "values": {str(10 + f["arg"]): 0},
+                                "why": f["why"]})
+                continue
             ptr = (args[f["arg"]] & 0xffffffff) - arena if f["arg"] < len(args) else -1
             if 0 <= ptr and ptr + f["off"] + f["width"] <= size:
                 out.append({"kind": "global", "name": f"a{f['arg']}", "off": f["off"], "at": ptr + f["off"],
@@ -1127,6 +1132,8 @@ def _w5x_stub_domain(name, arena, family):
 
     def msg_bad(args, memory):
         for c in msg_conds(args, len(memory)):
+            if c["kind"] == "arg":
+                return c
             v = int.from_bytes(bytes(memory[c["at"]:c["at"] + c["width"]]), "little")
             if v not in c["values"]:
                 return c
