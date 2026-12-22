@@ -18,6 +18,8 @@ def kind(reason):
         return "arg"
     if reason.startswith("global "):
         return "global"
+    if "btdm_ptr_fields.json" in reason:   # bt-ptrscreen: a pointer-field label
+        return "ptr"
     if "not one the callee returns" in reason or "returned" in reason:
         return "stub"
     return "other"
@@ -54,7 +56,7 @@ def main(argv):
     for k in sorted(set(b) | set(a)):
         x, y = b.get(k, {}), a.get(k, {})
         changed = (x.get("outcome"), x.get("cov"), x.get("one_way")) != (y.get("outcome"), y.get("cov"), y.get("one_way"))
-        new = {t: y.get("labels", {}).get(t, 0) - x.get("labels", {}).get(t, 0) for t in ("arg", "global", "stub", "other")}
+        new = {t: y.get("labels", {}).get(t, 0) - x.get("labels", {}).get(t, 0) for t in ("arg", "global", "stub", "ptr", "other")}
         row = dict(before=dict(outcome=x.get("outcome"), cov=x.get("cov"), cases=x.get("cases")),
                    after=dict(outcome=y.get("outcome"), cov=y.get("cov"), cases=y.get("cases"), diag=y.get("diag")),
                    new_labels={t: n for t, n in new.items() if n}, changed=changed)

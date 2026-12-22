@@ -332,7 +332,9 @@ class Objects:
         return None
 
 
-def global_writers(roms, flash, binds):
+def global_writers(roms, flash, binds, escapes=True, extra_need=None):
+    """escapes=False and extra_need: used by ../ptrscreen/btptr_build.py (bt-ptrscreen) to refine escaped objects:
+    the census without escape poison (every other rule kept), over extra (object base, offset, width) fields."""
     objs = {r: Objects(roms[r], binds) for r in ROM_REVS}
     O = objs["rev3"]
     poison = collections.defaultdict(set)
@@ -359,6 +361,8 @@ def global_writers(roms, flash, binds):
         return None
 
     def escape(t, why):
+        if not escapes:
+            return
         a = tag_addr(t)
         if a is not None and B.DRAM[0] <= a < B.DRAM[1]:
             hit = O.find(a)
@@ -406,14 +410,14 @@ def global_writers(roms, flash, binds):
                                 poison[hit[0]].add(f"store at an unknown offset ({where})")
     for v, sites in roms["rev3"]["data_words"].items():
         hit = O.find(int(v, 16))
-        if hit and any(not s.startswith(".text") for s in sites):
+        if hit and any(not s.startswith(".text") for s in sites) and escapes:
             poison[hit[0]].add("address in a ROM data word")
     for member, sec, typ, sym, add in flash["relocs"]:
         if typ == "R_RISCV_32":
             a = sym_addr(sym)
             if a is not None:
                 hit = O.find(a + add)
-                if hit:
+                if hit and escapes:
                     poison[hit[0]].add(f"address in a flash data word ({member}:{sec})")
     loads = collections.defaultdict(set)
     for f, d in flash["functions"].items():
@@ -434,6 +438,8 @@ def global_writers(roms, flash, binds):
                         loads[body].add((hit[0], hit[1], w))
     objects, summary = {}, collections.Counter()
     need = collections.defaultdict(set)
+    for base, fs in (extra_need or {}).items():
+        need[base] |= set(fs)
     for body, ls in loads.items():
         for base, off, w in ls:
             need[base].add((off, w))

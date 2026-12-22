@@ -85,7 +85,7 @@ import spmem_extent
 from catalog import archive_for
 from ret_width import pair_return
 from scan_storage import SCAN_STORAGE
-from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES, btdm_stub_conditions, btdm_screen_active
+from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES, btdm_stub_conditions, btdm_screen_active, btdm_ptr_rows
 # libmesh domain screen (iv) (image_load.py; coordinator ruling 2026-12-20)
 IMAGE_LOAD_FAMILIES = ("wave50", "wave51")
 _PHY_PTR = None
@@ -959,6 +959,11 @@ class Machine(shared.Machine):
             # BT screen (iii) (bt-screen2): ROM-bound objects also live in the big-BSS block at arena + 0x10000
             self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA + 0x10000,
                               end=shared.ARENA + 0x20000 - 1)
+            if btdm_ptr_rows(name):
+                # BT pointer-field screen (bt-ptrscreen): loads and stores over the arena and the stack, as libphy's
+                for lo, hi in ((shared.ARENA, shared.ARENA + shared.ARENA_BYTES), (shared.STACK, shared.STACK + 0x4000)):
+                    self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read_abs, begin=lo, end=hi - 1)
+                    self.cpu.hook_add(shared.uc.UC_HOOK_MEM_WRITE, self._cond_write_abs, begin=lo, end=hi - 1)
         begin, end = label_realize.step_range(self.entry, self.size)
         self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=begin, end=end)
         self._log_targets = {module.ADDR_MAP[c] for c in label_realize.LOG_CALLEES if c in module.ADDR_MAP}
@@ -7688,6 +7693,8 @@ def main():
                   HERE / "label_realize.py"]
         # BT screens (ii) and (iii) (bt-screen2): caller-argument sites and global writer sets
         tools += [HERE / "btdm_caller_args.json", HERE / "btdm_global_writers.json"]
+        # BT pointer-field screen (bt-ptrscreen): its table
+        tools += [HERE / "btdm_ptr_fields.json"]
         if btdm_app_fixtures.path(args.name):
             # the body's module and every sibling module it imports, transitively (ruling 2026-12-22)
             tools += [btdm_app_fixtures.HERE / "__init__.py", *btdm_app_fixtures.paths(args.name)]

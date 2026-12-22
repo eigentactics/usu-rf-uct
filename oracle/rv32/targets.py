@@ -1020,10 +1020,45 @@ def btdm_screen2(name):
     return sites, gconds
 
 
+BTDM_PTR_FIELDS = "btdm_ptr_fields.json"
+
+
+def btdm_ptr_rows(name):
+    """{argument index: row} of NAME's BT pointer-field screen (bt-ptrscreen, 2026-12-22;
+    evidence/c3-snowball-08/libbtdm_app/ptrscreen): btdm_ptr_fields.json lists, per body and address register,
+    the bytes behind the pointer whose entry value every real call site fixes (the callers' stack objects at
+    the call in flash and ROM rev3/rev101), {offset: [byte values]}, and the span of the body's loads.
+    {} for any other body."""
+    if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return {}
+    rows = _btdm_screen2_table(BTDM_PTR_FIELDS)["bodies"].get(name, {})
+    return {int(reg[1:]): row for reg, row in rows.items()}
+
+
+def _btdm_ptr_conditions(name, rows, args):
+    """The label_realize "ptrfield" conditions of a case with register arguments ARGS (one per screened
+    register the case sets; the fixture's fill in an unset register is screen (ii)'s business)."""
+    return [{"kind": "ptrfield", "name": name, "reg": 10 + k, "base": args[k] & 0xFFFFFFFF, "span": row["span"],
+             "offsets": row["offsets"], "why": "no real call site's object holds it at entry (btdm_ptr_fields.json)"}
+            for k, row in sorted(rows.items()) if k < len(args)]
+
+
+def _btdm_ptr_fixes(conds, arena, memory):
+    """[(arena offset, value)]: the case's own pointed-to bytes that are out of set, each set to the smallest
+    in-set value (the in-domain twin)."""
+    fixes = []
+    for c in conds:
+        for o, vals in sorted(c["offsets"].items(), key=lambda x: int(x[0])):
+            off = c["base"] - arena + int(o)
+            if 0 <= off < len(memory) and memory[off] not in vals:
+                fixes.append((off, min(vals)))
+    return fixes
+
+
 def btdm_screen_active(name):
     """True when any BT screen attaches conditions to this body's cases (verify.py installs the realizer)."""
     sites, gconds = btdm_screen2(name)
-    return bool(btdm_stub_conditions(name) or sites or gconds)
+    return bool(btdm_stub_conditions(name) or sites or gconds or btdm_ptr_rows(name))
 
 
 def _btdm_admits(real, v, arena, size):
@@ -1105,7 +1140,8 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     stream = _cases_overridden(name, arena, nvs, ic, case, mesh_base_only, base_only)
     conds, twinnable = ([], {}) if (base_only or mesh_base_only) else btdm_stub_screen(name)
     sites, gconds = ([], []) if (base_only or mesh_base_only) else btdm_screen2(name)
-    if not conds and not sites and not gconds:
+    prows = {} if (base_only or mesh_base_only) else btdm_ptr_rows(name)
+    if not conds and not sites and not gconds and not prows:
         yield from stream
         return
     import domain_label
@@ -1116,12 +1152,34 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     global_bases = 0
 
     def case_conds(args, memory):
-        out = conds + gconds
+        out = conds + gconds + _btdm_ptr_conditions(name, prows, args)
         if sites:
             ac = _btdm_arg_condition(sites, args, arena, len(memory))
             if ac:
                 out = out + [ac]
         return out
+
+    ptr_twins, seen_ptr = [], set()
+
+    def ptr_twin(args, memory):
+        """Pointer-field screen (bt-ptrscreen): a case whose own pointed-to bytes are out of set gets one
+        in-domain twin with them set to the smallest in-set value (deduplicated)."""
+        fixes = _btdm_ptr_fixes(_btdm_ptr_conditions(name, prows, args), arena, memory)
+        if not fixes:
+            return
+        raw = bytearray(memory)
+        for off, v in fixes:
+            raw[off] = v
+        key = (tuple(args), hashlib.sha256(bytes(raw)).hexdigest(),
+               repr(sorted((k, v) for k, v in getattr(memory, "__dict__", {}).items() if k != domain_label.COND_KEY)))
+        if key in seen_ptr:
+            return
+        seen_ptr.add(key)
+        twin = CaseMemory(bytes(raw))
+        twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                              if k not in (domain_label.COND_KEY,)})
+        twin.domain_twin = True
+        ptr_twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
 
     for args, memory in stream:
         if domain_label.reason_of(memory):
@@ -1130,6 +1188,8 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         yield args, domain_label.conditional(memory, domain_label.conditions_of(memory) + case_conds(args, memory))
         if getattr(memory, "domain_twin", False):
             continue
+        if prows:
+            ptr_twin(args, memory)
         # Screen (ii) twin (the libmesh rule, targets._w5x_stub_domain): a case no real call site matches gets
         # one twin with the closest site's arguments (deduplicated; at most BTDM_ARG_TWINS_MAX per body)
         if sites and len(arg_twins) < BTDM_ARG_TWINS_MAX and _btdm_arg_condition(sites, args, arena, len(memory)):
@@ -1185,6 +1245,7 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
     yield from twins
     yield from arg_twins
+    yield from ptr_twins
 
 
 def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):

@@ -1,0 +1,11213 @@
+{
+"bodies": {
+"API_vhci_host_send_packet": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ble_cmd_handler_register": {
+"a1": {
+"body_loads": [],
+"exact": {},
+"objects": {
+"other object (not a ROM-bound global: unconstrained)": 9
+},
+"span": 0,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"ble_txpwr_lvl_range_get": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"bt_controller_txpwr_index_2_level": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"bt_rf_coex_hook_st_param_set": {
+"a1": {
+"body_loads": [],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+],
+[
+0,
+4
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"bt_rf_coex_hook_st_set": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"btdm_controller_init": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+23,
+1
+],
+[
+24,
+4
+],
+[
+30,
+1
+],
+[
+32,
+4
+],
+[
+4,
+4
+],
+[
+44,
+4
+],
+[
+48,
+1
+],
+[
+52,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"btdm_gpio_init": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"btdm_hli_funcs_register": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"btdm_osi_funcs_register": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"btdm_vnd_offload_task_register": {
+"a1": {
+"body_loads": [],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"coex_schm_ble_scan_stop_interval_num_get": {
+"a3": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"coex_schm_disable_flag_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"coex_schm_phase_end_ts_get": {
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"esp_ble_get_rxerr_cnt": {
+"a2": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"esp_ble_qa_set_scan_perfer_addr": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"esp_get_ble_isr_err_counter": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"f_hci_le_create_con_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+2
+],
+[
+12,
+1
+],
+[
+14,
+2
+],
+[
+16,
+2
+],
+[
+18,
+2
+],
+[
+2,
+2
+],
+[
+20,
+2
+],
+[
+22,
+2
+],
+[
+24,
+2
+],
+[
+4,
+1
+],
+[
+5,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_enh_rx_test_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_enh_tx_test_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_ext_create_con_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+2
+],
+[
+100,
+2
+],
+[
+102,
+2
+],
+[
+104,
+2
+],
+[
+106,
+2
+],
+[
+108,
+2
+],
+[
+110,
+2
+],
+[
+112,
+2
+],
+[
+114,
+2
+],
+[
+116,
+2
+],
+[
+118,
+2
+],
+[
+12,
+2
+],
+[
+120,
+2
+],
+[
+122,
+2
+],
+[
+124,
+2
+],
+[
+126,
+2
+],
+[
+128,
+2
+],
+[
+130,
+2
+],
+[
+132,
+2
+],
+[
+134,
+2
+],
+[
+136,
+2
+],
+[
+138,
+2
+],
+[
+140,
+2
+],
+[
+142,
+2
+],
+[
+144,
+2
+],
+[
+146,
+2
+],
+[
+148,
+2
+],
+[
+150,
+2
+],
+[
+152,
+2
+],
+[
+154,
+2
+],
+[
+156,
+2
+],
+[
+158,
+2
+],
+[
+16,
+2
+],
+[
+160,
+2
+],
+[
+162,
+2
+],
+[
+164,
+2
+],
+[
+166,
+2
+],
+[
+168,
+2
+],
+[
+170,
+2
+],
+[
+172,
+2
+],
+[
+174,
+2
+],
+[
+176,
+2
+],
+[
+178,
+2
+],
+[
+18,
+2
+],
+[
+180,
+2
+],
+[
+182,
+2
+],
+[
+184,
+2
+],
+[
+186,
+2
+],
+[
+188,
+2
+],
+[
+190,
+2
+],
+[
+192,
+2
+],
+[
+194,
+2
+],
+[
+196,
+2
+],
+[
+198,
+2
+],
+[
+2,
+1
+],
+[
+20,
+2
+],
+[
+200,
+2
+],
+[
+202,
+2
+],
+[
+204,
+2
+],
+[
+206,
+2
+],
+[
+208,
+2
+],
+[
+210,
+2
+],
+[
+212,
+2
+],
+[
+214,
+2
+],
+[
+216,
+2
+],
+[
+218,
+2
+],
+[
+22,
+2
+],
+[
+220,
+2
+],
+[
+222,
+2
+],
+[
+224,
+2
+],
+[
+226,
+2
+],
+[
+228,
+2
+],
+[
+230,
+2
+],
+[
+232,
+2
+],
+[
+234,
+2
+],
+[
+236,
+2
+],
+[
+238,
+2
+],
+[
+24,
+2
+],
+[
+240,
+2
+],
+[
+242,
+2
+],
+[
+244,
+2
+],
+[
+246,
+2
+],
+[
+248,
+2
+],
+[
+250,
+2
+],
+[
+252,
+2
+],
+[
+254,
+2
+],
+[
+256,
+2
+],
+[
+258,
+2
+],
+[
+26,
+2
+],
+[
+260,
+2
+],
+[
+262,
+2
+],
+[
+264,
+2
+],
+[
+270,
+2
+],
+[
+28,
+2
+],
+[
+30,
+2
+],
+[
+32,
+2
+],
+[
+34,
+2
+],
+[
+36,
+2
+],
+[
+38,
+2
+],
+[
+40,
+2
+],
+[
+42,
+2
+],
+[
+44,
+2
+],
+[
+46,
+2
+],
+[
+48,
+2
+],
+[
+50,
+2
+],
+[
+52,
+2
+],
+[
+54,
+2
+],
+[
+56,
+2
+],
+[
+58,
+2
+],
+[
+60,
+2
+],
+[
+62,
+2
+],
+[
+64,
+2
+],
+[
+66,
+2
+],
+[
+68,
+2
+],
+[
+70,
+2
+],
+[
+72,
+2
+],
+[
+74,
+2
+],
+[
+76,
+2
+],
+[
+78,
+2
+],
+[
+80,
+2
+],
+[
+82,
+2
+],
+[
+84,
+2
+],
+[
+86,
+2
+],
+[
+88,
+2
+],
+[
+9,
+1
+],
+[
+90,
+2
+],
+[
+92,
+2
+],
+[
+94,
+2
+],
+[
+96,
+2
+],
+[
+98,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_ltk_req_neg_reply_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_ltk_req_reply_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_rmv_adv_set_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_rx_test_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_adv_set_rand_addr_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_ext_adv_data_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_ext_adv_en_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+"unknown",
+2
+],
+[
+0,
+1
+],
+[
+0,
+2
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+32,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_ext_adv_param_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+19,
+1
+],
+[
+2,
+2
+],
+[
+20,
+1
+],
+[
+21,
+1
+],
+[
+22,
+1
+],
+[
+23,
+1
+],
+[
+24,
+1
+],
+[
+25,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_per_adv_data_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_per_adv_en_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_per_adv_param_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+2
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_phy_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+6,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_scan_en_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_set_scan_param_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+1
+],
+[
+7,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_start_enc_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+10,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_le_tx_test_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_vendor_ble_init_adv_flow_control_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+2
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_vendor_ble_update_adv_report_flow_control_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_ll_enc_req_handler": {
+"a1": {
+"body_loads": [
+[
+10,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_ll_phy_req_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_ll_phy_rsp_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_ll_phy_update_ind_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_lld_adv_rep_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+15,
+1
+],
+[
+16,
+2
+],
+[
+18,
+1
+],
+[
+19,
+1
+],
+[
+2,
+2
+],
+[
+20,
+1
+],
+[
+21,
+1
+],
+[
+22,
+1
+],
+[
+23,
+1
+],
+[
+24,
+1
+],
+[
+25,
+1
+],
+[
+26,
+1
+],
+[
+27,
+1
+],
+[
+28,
+1
+],
+[
+30,
+2
+],
+[
+32,
+1
+],
+[
+34,
+2
+],
+[
+36,
+4
+],
+[
+40,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_lld_scan_end_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"f_nvds_get": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"hci_acl_data_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+2
+],
+[
+2,
+2
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_dbg_common_echo_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_disconnect_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_host_buf_size_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+2
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_host_nb_cmp_pkts_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+],
+[
+0,
+1
+],
+[
+2,
+2
+],
+[
+24,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_host_nb_cmp_pkts_cmd_pkupk": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_add_dev_to_rslv_list_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_add_dev_to_wlst_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_adv_report_evt_pkupk": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+133,
+1
+],
+[
+174,
+1
+],
+[
+215,
+1
+],
+[
+256,
+1
+],
+[
+297,
+1
+],
+[
+338,
+1
+],
+[
+379,
+1
+],
+[
+420,
+1
+],
+[
+461,
+1
+],
+[
+502,
+1
+],
+[
+51,
+1
+],
+[
+543,
+1
+],
+[
+584,
+1
+],
+[
+625,
+1
+],
+[
+92,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_con_upd_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+10,
+2
+],
+[
+12,
+2
+],
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_con_upd_cmd_pre_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"hci_le_dir_adv_report_evt_pkupk": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_ext_create_con_cmd_upk": {
+"a0": {
+"body_loads": [
+[
+9,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rd_chnl_map_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rd_loc_rslv_addr_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rd_peer_rslv_addr_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rd_phy_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rem_con_param_req_neg_reply_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rem_con_param_req_reply_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rmv_dev_from_rslv_list_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_rmv_dev_from_wlst_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_addr_resol_en_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_adv_data_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_adv_en_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_adv_param_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+2
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+2,
+2
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_data_len_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+2,
+2
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_dft_phy_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_ext_adv_en_cmd_upk": {
+"a0": {
+"body_loads": [
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_host_ch_class_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+4,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_priv_mode_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+7,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_rslv_priv_addr_to_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_set_scan_rsp_data_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_wr_rf_path_comp_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+2
+],
+[
+2,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_le_wr_suggted_dft_data_len_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+2
+],
+[
+2,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_rd_auth_payl_to_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_rd_rssi_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_rd_tx_pwr_lvl_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_set_ctrl_to_host_flow_ctrl_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vendor_ble_csa_select_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vendor_ble_ext_cmd_upk": {
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vendor_ble_qa_test_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_dis_adv_delay_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_enable_cca_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_enable_ch_assess_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_get_txpwr_lvl_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_get_txpwr_lvl_enhanced_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_scan_forever_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_adv_aa_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_bb_agc_gain_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_dflt_priv_mode_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_rx_sense_thresh_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_scan_aa_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_scan_backoff_upperlimit_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_scan_chan_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_txpwr_lvl_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_set_txpwr_lvl_enhanced_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_switch_coded_phy_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_ble_qa_test_en_cmd_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_set_pref_slave_evt_dur_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+2,
+2
+],
+[
+4,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_vs_set_pref_slave_latency_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+2,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"hci_wr_auth_payl_to_cmd_handler": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+],
+[
+2,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ke_msg_find_by_id": {
+"a1": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"0:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfdd0",
+0
+],
+[
+"0x3fcdfdd0",
+8
+]
+],
+"objects": {
+"ROM-bound global object": 2
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"ll_channel_map_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+5,
+1
+],
+[
+6,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_connection_param_req_handler": {
+"a1": {
+"body_loads": [
+[
+10,
+1
+],
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+16,
+2
+],
+[
+18,
+2
+],
+[
+2,
+2
+],
+[
+20,
+2
+],
+[
+22,
+2
+],
+[
+24,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_connection_param_req_handler_pre": {
+"a1": {
+"body_loads": [
+[
+2,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"ll_connection_param_rsp_handler": {
+"a1": {
+"body_loads": [
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_connection_param_rsp_param_handler_pre": {
+"a1": {
+"body_loads": [
+[
+12,
+2
+],
+[
+14,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"ll_connection_update_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+10,
+2
+],
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_feature_req_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_feature_rsp_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_length_req_handler": {
+"a1": {
+"body_loads": [
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_length_rsp_handler": {
+"a1": {
+"body_loads": [
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_min_used_channels_ind_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_slave_feature_req_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_terminate_ind_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"ll_version_ind_handler": {
+"a1": {
+"body_loads": [
+[
+1,
+1
+],
+[
+2,
+2
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"llc_ll_connection_param_req_pdu_send": {
+"a1": {
+"body_loads": [
+[
+10,
+2
+],
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+20,
+4
+],
+[
+24,
+4
+],
+[
+28,
+4
+],
+[
+32,
+2
+],
+[
+39,
+1
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"llc_ll_connection_param_rsp_pdu_send": {
+"a1": {
+"body_loads": [
+[
+10,
+2
+],
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+20,
+4
+],
+[
+24,
+4
+],
+[
+28,
+4
+],
+[
+32,
+2
+],
+[
+39,
+1
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"llc_ll_connection_update_ind_pdu_send": {
+"a1": {
+"body_loads": [
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+34,
+2
+],
+[
+36,
+2
+],
+[
+38,
+1
+],
+[
+40,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"llc_ll_feature_rsp_pdu_send": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"llc_op_con_upd_ind_handler": {
+"a1": {
+"body_loads": [
+[
+45,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"llc_op_dl_upd_ind_handler": {
+"a1": {
+"body_loads": [
+[
+16,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"llc_op_feats_exch_ind_handler": {
+"a1": {
+"body_loads": [
+[
+8,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"llc_op_phy_upd_ind_handler": {
+"a1": {
+"body_loads": [
+[
+14,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"llc_op_ver_exch_ind_handler": {
+"a1": {
+"body_loads": [
+[
+8,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_acl_rx_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+0,
+2
+],
+[
+10,
+1
+],
+[
+4,
+4
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_adv_end_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+2
+],
+[
+27,
+1
+],
+[
+28,
+4
+],
+[
+30,
+2
+],
+[
+32,
+2
+],
+[
+32,
+4
+],
+[
+34,
+2
+],
+[
+36,
+4
+],
+[
+4,
+2
+],
+[
+40,
+1
+],
+[
+41,
+1
+],
+[
+42,
+1
+],
+[
+44,
+2
+],
+[
+48,
+4
+],
+[
+52,
+1
+],
+[
+53,
+1
+],
+[
+54,
+1
+],
+[
+55,
+1
+],
+[
+56,
+1
+],
+[
+6,
+2
+],
+[
+8,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_con_estab_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_con_evt_sd_evt_time_set": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_con_llcp_proc_type_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"lld_con_offset_upd_ind_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_disc_ind_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_init_end_ind_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+24,
+2
+],
+[
+26,
+2
+],
+[
+28,
+4
+],
+[
+32,
+1
+],
+[
+38,
+1
+],
+[
+39,
+1
+],
+[
+48,
+1
+],
+[
+49,
+1
+],
+[
+52,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_init_end_ind_pre_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"lld_le_pkt_err_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a2": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"lld_le_pkt_err_set": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"lld_peer_rpa_res": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"lld_peer_rpa_to_id": {
+"a0": {
+"body_loads": [
+[
+5,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 4
+},
+"span": 6,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 4
+},
+"span": 1,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"lld_per_adv_end_ind_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_priv_rpa_res": {
+"a0": {
+"body_loads": [
+[
+5,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+5,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 2,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"lld_rpa_res": {
+"a1": {
+"body_loads": [
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"lld_scan_req_ind_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_test_end_ind_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"lld_wl_res_rem": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"lld_wl_rpa_res": {
+"a0": {
+"body_loads": [
+[
+5,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 6,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 1,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"llm_adv_is_in_duplicate_scan_duplicate_exceptional_list": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+9,
+4
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 13,
+"status": "needs field census",
+"unknown_offset_loads": true
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"llm_adv_reports_list_remove": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"llm_hash_function_blob": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 16,
+"status": "needs field census",
+"unknown_offset_loads": true
+}
+},
+"llm_hdl_to_id": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"llm_scan_check_mesh_adv_data": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"llm_util_check_mesh_adv_report_list": {
+"a0": {
+"body_loads": [
+[
+10,
+1
+],
+[
+2,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 11,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"misc_free_em_buf_handler": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_aes_ccm_continue": {
+"a0": {
+"body_loads": [
+[
+28,
+4
+],
+[
+32,
+4
+],
+[
+44,
+2
+],
+[
+46,
+1
+],
+[
+62,
+1
+],
+[
+79,
+1
+],
+[
+80,
+1
+],
+[
+81,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_aes_ccm_process_e": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+20,
+4
+],
+[
+24,
+4
+],
+[
+36,
+4
+],
+[
+40,
+4
+],
+[
+44,
+2
+],
+[
+46,
+1
+],
+[
+63,
+1
+],
+[
+64,
+1
+],
+[
+65,
+1
+],
+[
+66,
+1
+],
+[
+67,
+1
+],
+[
+68,
+1
+],
+[
+69,
+1
+],
+[
+70,
+1
+],
+[
+71,
+1
+],
+[
+72,
+1
+],
+[
+73,
+1
+],
+[
+74,
+1
+],
+[
+75,
+1
+],
+[
+76,
+1
+],
+[
+77,
+1
+],
+[
+78,
+1
+],
+[
+79,
+1
+],
+[
+80,
+1
+],
+[
+81,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_aes_ccm_xor_128_lsb": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_aes_ccm_xor_128_msb": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+15,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_aes_cmac_continue": {
+"a0": {
+"body_loads": [
+[
+24,
+4
+],
+[
+28,
+4
+],
+[
+48,
+2
+],
+[
+50,
+1
+],
+[
+51,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+15,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_aes_cmac_start": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+},
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_aes_k1_continue": {
+"a0": {
+"body_loads": [
+[
+52,
+4
+],
+[
+56,
+1
+],
+[
+57,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_aes_k2_continue": {
+"a0": {
+"body_loads": [
+[
+20,
+4
+],
+[
+52,
+4
+],
+[
+56,
+1
+],
+[
+57,
+1
+],
+[
+90,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_aes_k3_continue": {
+"a0": {
+"body_loads": [
+[
+52,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_aes_k4_continue": {
+"a0": {
+"body_loads": [
+[
+52,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_aes_shift_left_128": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+-1,
+1
+],
+[
+-2,
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_aes_start": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_aes_xor_128": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_assert_err": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a3": {
+"body_loads": [],
+"status": "unused"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+},
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_assert_param": {
+"a2": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+},
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_assert_warn": {
+"a2": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_ble_util_buf_llcp_tx_alloc": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a2": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_bt_bb_intr_mask_set": {
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_bt_rf_coex_cfg_set": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_bt_rf_coex_st_param_get": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_bt_rma_apply_rule_cs_fmt": {
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+},
+"a2": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_bt_rma_apply_rule_cs_idx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a2": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_bt_rma_deregister_rule_cs_idx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_bt_rma_get_ant_by_act": {
+"a2": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_bt_rma_register_rule_cs_idx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_bt_rtp_apply_rule_cs_fmt": {
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_bt_rtp_apply_rule_cs_idx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_bt_rtp_deregister_rule_cs_idx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_bt_rtp_register_rule_cs_idx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_btdm_task_post_hack": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_btdm_task_recycle_hack": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 8,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_cmp_abs_time": {
+"a0": {
+"body_loads": [
+[
+8,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+8,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_cmp_dest_id": {
+"a0": {
+"body_loads": [
+[
+6,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_cmp_timer_id": {
+"a0": {
+"body_loads": [
+[
+4,
+2
+],
+[
+6,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_co_bdaddr_compare": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_ble_pkt_dur_in_us": {
+"a3": {
+"body_loads": [],
+"status": "unused"
+},
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_co_list_extract": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_list_extract_after": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"0:4": "unconstrained",
+"4:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfbac",
+12
+],
+[
+"0x3fcdff0c",
+0
+]
+],
+"objects": {
+"ROM-bound global object": 6
+},
+"span": 8,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_co_list_extract_sublist": {
+"a0": {
+"body_loads": [
+[
+4,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"4:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfbac",
+0
+]
+],
+"objects": {
+"ROM-bound global object": 3
+},
+"span": 8,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_list_find": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_co_list_init": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_co_list_insert_after": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"0:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfbac",
+0
+],
+[
+"0x3fcdfbc0",
+0
+]
+],
+"objects": {
+"ROM-bound global object": 9
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a2": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_list_insert_before": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_co_list_merge": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_co_list_pool_init": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_list_pop_front": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_co_list_push_back": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_list_push_back_sublist": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"0:4": "unconstrained",
+"4:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfbac",
+12
+]
+],
+"objects": {
+"ROM-bound global object": 3
+},
+"span": 8,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a2": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_list_push_front": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_list_size": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_nb_good_le_channels": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_util_pack": {
+"a0": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a4": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_co_util_read_array_size": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 6
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_co_util_unpack": {
+"a0": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+16,
+1
+],
+[
+17,
+1
+],
+[
+18,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 10,
+"other object (not a ROM-bound global: unconstrained)": 2
+},
+"span": 2,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a4": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_emi_get_mem_addr_by_offset": {
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_flash_erase": {
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_flash_identify": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_h4tl_eif_register": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_h4tl_init": {
+"a1": {
+"body_loads": [
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_h4tl_out_of_sync": {
+"a0": {
+"body_loads": [
+[
+19,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_h4tl_read_hdr": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_h4tl_read_next_out_of_sync": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_h4tl_read_payl": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_h4tl_read_start": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_h4tl_rx_acl_hdr_extract": {
+"a0": {
+"body_loads": [
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+]
+],
+"exact": {},
+"global_fields": {
+"10:1": "unconstrained",
+"11:1": "unconstrained",
+"12:1": "unconstrained",
+"13:1": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfe5c",
+0
+]
+],
+"objects": {
+"ROM-bound global object": 3
+},
+"span": 14,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_h4tl_rx_cmd_hdr_extract": {
+"a0": {
+"body_loads": [
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+]
+],
+"exact": {},
+"global_fields": {
+"10:1": "unconstrained",
+"11:1": "unconstrained",
+"12:1": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfe5c",
+0
+]
+],
+"objects": {
+"ROM-bound global object": 3
+},
+"span": 13,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_h4tl_rx_done": {
+"a0": {
+"body_loads": [
+[
+10,
+2
+],
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+16,
+2
+],
+[
+19,
+1
+],
+[
+20,
+1
+],
+[
+21,
+1
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_h4tl_tx_done": {
+"a0": {
+"body_loads": [
+[
+36,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_h4tl_write": {
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_ble_adv_report_filter_check": {
+"a0": {
+"body_loads": [
+[
+12,
+1
+],
+[
+14,
+1
+],
+[
+14,
+2
+],
+[
+19,
+1
+],
+[
+23,
+1
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_ble_adv_report_tx_check": {
+"a0": {
+"body_loads": [
+[
+12,
+1
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_ble_conhdl_register": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_ble_conhdl_unregister": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_build_acl_data": {
+"a0": {
+"body_loads": [
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+20,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_hci_build_cc_evt": {
+"a0": {
+"body_loads": [
+[
+10,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_build_cs_evt": {
+"a0": {
+"body_loads": [
+[
+12,
+1
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_build_evt": {
+"a0": {
+"body_loads": [
+[
+10,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_build_le_evt": {
+"a0": {
+"body_loads": [
+[
+10,
+2
+],
+[
+12,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_cmd_reject": {
+"a0": {
+"body_loads": [
+[
+2,
+1
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a3": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_evt_mask_check": {
+"a0": {
+"body_loads": [
+[
+12,
+1
+],
+[
+4,
+2
+],
+[
+8,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_evt_mask_set": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_hci_look_for_cmd_desc": {
+"a3": {
+"body_loads": [],
+"status": "unused"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_hci_look_for_evt_desc": {
+"a3": {
+"body_loads": [],
+"status": "unused"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_hci_look_for_le_evt_desc": {
+"a3": {
+"body_loads": [],
+"status": "unused"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_hci_pack_bytes": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 175
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 175
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_hci_send_2_controller": {
+"a0": {
+"body_loads": [
+[
+-4,
+2
+],
+[
+-8,
+2
+],
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_hci_send_2_host": {
+"a0": {
+"body_loads": [
+[
+-4,
+1
+],
+[
+-4,
+2
+],
+[
+-6,
+2
+],
+[
+-8,
+2
+],
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_hci_tl_send": {
+"a0": {
+"body_loads": [
+[
+4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_ke_event_callback_set": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_ke_free": {
+"a0": {
+"body_loads": [
+[
+-2,
+2
+],
+[
+-4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_ke_handler_search": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+2
+],
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_ke_is_free": {
+"a0": {
+"body_loads": [
+[
+-4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_ke_msg_alloc": {
+"a6": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_ke_msg_dest_id_get": {
+"a0": {
+"body_loads": [
+[
+-6,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_ke_msg_forward": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_ke_msg_forward_new_id": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_ke_msg_in_queue": {
+"a0": {
+"body_loads": [
+[
+-12,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_ke_msg_send": {
+"a5": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_ke_msg_src_id_get": {
+"a0": {
+"body_loads": [
+[
+-4,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_ke_queue_extract": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"0:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfdd0",
+8
+],
+[
+"0x3fcdfdd0",
+16
+]
+],
+"objects": {
+"ROM-bound global object": 9
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_ke_queue_insert": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"0:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfdd0",
+16
+]
+],
+"objects": {
+"ROM-bound global object": 3
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_ke_task_create": {
+"a1": {
+"body_loads": [],
+"exact": {},
+"global_objects": [
+[
+"0x3fcdfa04",
+0
+],
+[
+"0x3fcdfa10",
+0
+],
+[
+"0x3fcdfa1c",
+0
+]
+],
+"objects": {
+"ROM-bound global object": 5,
+"other object (not a ROM-bound global: unconstrained)": 3
+},
+"span": 0,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_ke_task_delete": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_ke_task_handler_end": {
+"a0": {
+"body_loads": [],
+"status": "free (no load, store or pass)"
+}
+},
+"r_ke_task_handler_get_overwrite": {
+"a0": {
+"body_loads": [
+[
+4,
+2
+],
+[
+6,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_ke_task_handler_pre": {
+"a0": {
+"body_loads": [
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_ke_timer_set": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_ch_map_up_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_con_conflict_check": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_con_plan_set_update": {
+"a1": {
+"body_loads": [
+[
+16,
+2
+],
+[
+18,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_disconnect_proc_continue": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_disconnect_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_dle_proc_err_cb": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_feats_exch_proc_err_cb": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_hci_command_handler_hack": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_hci_con_upd_info_send": {
+"a2": {
+"body_loads": [
+[
+12,
+2
+],
+[
+12,
+4
+],
+[
+14,
+2
+],
+[
+40,
+2
+],
+[
+45,
+1
+],
+[
+46,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_hci_con_upd_info_send_eco": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_llc_hci_version_info_send": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+2
+],
+[
+4,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_le_ping_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_ll_reject_ind_pdu_send": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_llcp_pdu_handler_end": {
+"a0": {
+"body_loads": [],
+"status": "free (no load, store or pass)"
+},
+"a2": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_llcp_pdu_handler_get_overwrite": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_llcp_pdu_handler_pre": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 2
+},
+"span": 1,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_llc_llcp_send": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_llcp_send_eco": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 72
+},
+"span": 1,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_llc_llcp_state_set": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_llcp_trans_timer_set": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_loc_con_upd_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_loc_encrypt_proc_continue": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_loc_encrypt_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_loc_phy_upd_proc_err_cb": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_pref_param_compute": {
+"a1": {
+"body_loads": [
+[
+10,
+2
+],
+[
+16,
+2
+],
+[
+18,
+2
+],
+[
+20,
+2
+],
+[
+22,
+2
+],
+[
+39,
+1
+],
+[
+45,
+1
+],
+[
+46,
+1
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_pref_param_compute_eco": {
+"a1": {
+"body_loads": [
+[
+22,
+2
+],
+[
+44,
+4
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_proc_err_ind": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_proc_get": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_proc_id_get": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_proc_reg": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_proc_state_get": {
+"a0": {
+"body_loads": [
+[
+5,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_proc_state_set": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_proc_timer_pause_set": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_proc_timer_set": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_proc_unreg": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_rem_con_upd_proc_continue_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_rem_con_upd_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_rem_dl_upd_proc": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_rem_encrypt_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_rem_phy_upd_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llc_role_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_llc_sk_gen": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llc_start": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+4
+],
+[
+10,
+2
+],
+[
+12,
+2
+],
+[
+12,
+4
+],
+[
+14,
+2
+],
+[
+16,
+4
+],
+[
+20,
+1
+],
+[
+21,
+1
+],
+[
+22,
+1
+],
+[
+24,
+2
+],
+[
+28,
+4
+],
+[
+32,
+4
+],
+[
+36,
+1
+],
+[
+37,
+1
+],
+[
+38,
+2
+],
+[
+4,
+2
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llc_start_eco_hack": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_llc_ver_proc_err_cb": {
+"a2": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_aa_gen": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_adv_adv_data_set_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_adv_data_update_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_coex_env_reset": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_adv_duration_update": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_dynamic_pti_process": {
+"a0": {
+"body_loads": [
+[
+116,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_evt_canceled_cbk": {
+"a0": {
+"body_loads": [
+[
+100,
+4
+],
+[
+116,
+2
+],
+[
+135,
+1
+],
+[
+137,
+1
+],
+[
+149,
+1
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+88,
+4
+],
+[
+92,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_evt_start_cbk": {
+"a0": {
+"body_loads": [
+[
+104,
+4
+],
+[
+116,
+2
+],
+[
+122,
+2
+],
+[
+135,
+1
+],
+[
+144,
+1
+],
+[
+145,
+1
+],
+[
+148,
+1
+],
+[
+149,
+1
+],
+[
+16,
+4
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+56,
+4
+],
+[
+88,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_ext_chain_connectable_construct": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_ext_chain_none_construct_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_ext_chain_scannable_construct_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_ext_pkt_prepare_set_hack": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a6": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a7": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_frm_isr_eco": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_pkt_rx_connect_post": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+16,
+2
+],
+[
+18,
+1
+],
+[
+19,
+1
+],
+[
+20,
+2
+],
+[
+22,
+2
+],
+[
+24,
+2
+],
+[
+26,
+2
+],
+[
+33,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_adv_rand_addr_update": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_restart": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_scan_rsp_data_update_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_set_tx_power": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_start": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+29,
+1
+],
+[
+3,
+1
+],
+[
+30,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_start_eco": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_adv_start_hook": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a2": {
+"body_loads": [
+[
+"unknown",
+2
+],
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a3": {
+"body_loads": [
+[
+24,
+2
+],
+[
+30,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_start_init_evt_param": {
+"a1": {
+"body_loads": [
+[
+12,
+4
+],
+[
+16,
+2
+],
+[
+18,
+2
+],
+[
+20,
+2
+],
+[
+22,
+2
+],
+[
+24,
+2
+],
+[
+28,
+1
+],
+[
+29,
+1
+],
+[
+30,
+1
+],
+[
+31,
+1
+],
+[
+33,
+1
+],
+[
+34,
+1
+],
+[
+35,
+1
+],
+[
+36,
+1
+],
+[
+37,
+1
+],
+[
+38,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_start_schedule_asap": {
+"a1": {
+"body_loads": [
+[
+26,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_start_set_cs": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_start_update_filter_policy_hack": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [
+[
+30,
+1
+],
+[
+31,
+1
+],
+[
+32,
+1
+],
+[
+39,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_adv_sync_info_update": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_chan_rssi_cal": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_chan_sel_1": {
+"a3": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_chan_sel_2": {
+"a2": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_chan_sel_remap": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_chan_unused_check": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+8,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_con_evt_start_handle": {
+"a0": {
+"body_loads": [
+[
+100,
+4
+],
+[
+114,
+2
+],
+[
+128,
+1
+],
+[
+132,
+2
+],
+[
+141,
+1
+],
+[
+142,
+1
+],
+[
+147,
+1
+],
+[
+148,
+1
+],
+[
+70,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_hw_handle": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_send_packet_header": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_cca_sw_chan_check": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_ch_map_set": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_channel_assess": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_activity_act_offset_compute": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a3": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_con_activity_offset_compute": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_ch_map_update": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_cleanup": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_con_current_tx_power_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+],
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_data_flow_set": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_con_data_len_update": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_data_tx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_enc_key_load": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+11,
+1
+],
+[
+13,
+1
+],
+[
+15,
+1
+],
+[
+17,
+1
+],
+[
+19,
+1
+],
+[
+21,
+1
+],
+[
+23,
+1
+],
+[
+25,
+1
+],
+[
+27,
+1
+],
+[
+29,
+1
+],
+[
+3,
+1
+],
+[
+31,
+1
+],
+[
+33,
+1
+],
+[
+5,
+1
+],
+[
+7,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_lld_con_event_counter_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_evt_canceled_cbk_eco": {
+"a0": {
+"body_loads": [
+[
+142,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_con_evt_canceled_cbk_hack": {
+"a0": {
+"body_loads": [
+[
+100,
+4
+],
+[
+126,
+2
+],
+[
+142,
+1
+],
+[
+143,
+1
+],
+[
+22,
+1
+],
+[
+72,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_evt_duration_min_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_evt_max_eff_time_cal": {
+"a0": {
+"body_loads": [
+[
+136,
+2
+],
+[
+138,
+2
+],
+[
+147,
+1
+],
+[
+148,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_evt_sd_evt_time_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+},
+"a2": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_con_evt_start_cbk": {
+"a0": {
+"body_loads": [
+[
+124,
+2
+],
+[
+126,
+2
+],
+[
+128,
+2
+],
+[
+132,
+2
+],
+[
+141,
+1
+],
+[
+142,
+1
+],
+[
+143,
+1
+],
+[
+16,
+4
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+52,
+1
+],
+[
+53,
+1
+],
+[
+54,
+1
+],
+[
+55,
+1
+],
+[
+56,
+1
+],
+[
+67,
+1
+],
+[
+68,
+2
+],
+[
+70,
+1
+],
+[
+76,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_con_evt_start_cbk_eco": {
+"a0": {
+"body_loads": [
+[
+114,
+2
+],
+[
+124,
+2
+],
+[
+126,
+2
+],
+[
+132,
+2
+],
+[
+142,
+1
+],
+[
+144,
+1
+],
+[
+53,
+1
+],
+[
+68,
+2
+],
+[
+70,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_con_evt_time_update": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_con_frm_isr": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_llcp_ind_info_clear": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_con_llcp_tx": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_max_lat_calc": {
+"a6": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_con_offset_get": {
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_con_param_update": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_sched_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_set_tx_power": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_start": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+],
+[
+10,
+2
+],
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+16,
+1
+],
+[
+17,
+1
+],
+[
+18,
+1
+],
+[
+19,
+1
+],
+[
+2,
+2
+],
+[
+20,
+1
+],
+[
+21,
+1
+],
+[
+22,
+1
+],
+[
+24,
+2
+],
+[
+28,
+4
+],
+[
+32,
+4
+],
+[
+36,
+1
+],
+[
+37,
+1
+],
+[
+38,
+1
+],
+[
+39,
+1
+],
+[
+4,
+2
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_start_eco": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_con_start_hook": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_con_stop_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_con_tx_enc": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_tx_len_update_for_rate": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_con_tx_prog_new_packet_coex": {
+"a0": {
+"body_loads": [
+[
+142,
+1
+],
+[
+145,
+1
+],
+[
+146,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_con_update_terminte_info_init": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_conn_dynamic_pti_process_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_ext_adv_dynamic_pti_get": {
+"a0": {
+"body_loads": [
+[
+108,
+4
+],
+[
+149,
+1
+],
+[
+152,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a3": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_lld_ext_adv_dynamic_pti_process": {
+"a0": {
+"body_loads": [
+[
+116,
+2
+],
+[
+135,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_hw_cca_isr": {
+"a1": {
+"body_loads": [],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_init_connect_req_pack": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+2
+],
+[
+12,
+2
+],
+[
+14,
+2
+],
+[
+16,
+1
+],
+[
+17,
+1
+],
+[
+18,
+1
+],
+[
+19,
+1
+],
+[
+2,
+1
+],
+[
+20,
+1
+],
+[
+21,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+2
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 9
+},
+"span": 22,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_lld_init_evt_canceled_cbk": {
+"a0": {
+"body_loads": [
+[
+22,
+1
+],
+[
+40,
+4
+],
+[
+44,
+2
+],
+[
+49,
+1
+],
+[
+61,
+1
+],
+[
+81,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_init_evt_start_cbk": {
+"a0": {
+"body_loads": [
+[
+16,
+4
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+61,
+1
+],
+[
+62,
+1
+],
+[
+8,
+4
+],
+[
+81,
+1
+],
+[
+82,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_init_frm_eof_isr": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_init_process_pkt_tx_cal_con_timestamp": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_lld_init_set_tx_power": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_init_start": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+],
+[
+"unknown",
+2
+],
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+16,
+1
+],
+[
+17,
+1
+],
+[
+18,
+1
+],
+[
+19,
+1
+],
+[
+2,
+1
+],
+[
+20,
+1
+],
+[
+21,
+1
+],
+[
+22,
+1
+],
+[
+23,
+1
+],
+[
+24,
+1
+],
+[
+24,
+2
+],
+[
+25,
+1
+],
+[
+26,
+1
+],
+[
+26,
+2
+],
+[
+27,
+1
+],
+[
+28,
+1
+],
+[
+28,
+2
+],
+[
+29,
+1
+],
+[
+3,
+1
+],
+[
+30,
+1
+],
+[
+30,
+2
+],
+[
+31,
+1
+],
+[
+32,
+1
+],
+[
+32,
+2
+],
+[
+33,
+1
+],
+[
+34,
+1
+],
+[
+34,
+2
+],
+[
+35,
+1
+],
+[
+36,
+1
+],
+[
+37,
+1
+],
+[
+38,
+1
+],
+[
+39,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+60,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_init_start_hack": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_init_start_hook": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a2": {
+"body_loads": [
+[
+19,
+1
+],
+[
+20,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_legacy_adv_dynamic_pti_get": {
+"a0": {
+"body_loads": [
+[
+100,
+4
+],
+[
+134,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_lld_legacy_adv_dynamic_pti_process": {
+"a0": {
+"body_loads": [
+[
+135,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_llcp_rx_ind_handler_hack": {
+"a1": {
+"body_loads": [
+[
+0,
+2
+],
+[
+2,
+1
+],
+[
+4,
+2
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_ch_map_update": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_chain_construct": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_coex_env_reset": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_per_adv_data_update_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_dynamic_pti_get": {
+"a0": {
+"body_loads": [
+[
+68,
+4
+],
+[
+82,
+1
+],
+[
+92,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_per_adv_dynamic_pti_process": {
+"a0": {
+"body_loads": [
+[
+82,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_evt_canceled_cbk": {
+"a0": {
+"body_loads": [
+[
+22,
+1
+],
+[
+82,
+1
+],
+[
+83,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_evt_start_cbk": {
+"a0": {
+"body_loads": [
+[
+16,
+4
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+76,
+2
+],
+[
+82,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_evt_start_chm_upd": {
+"a0": {
+"body_loads": [
+[
+52,
+2
+],
+[
+54,
+2
+],
+[
+56,
+1
+],
+[
+58,
+2
+],
+[
+60,
+1
+],
+[
+61,
+1
+],
+[
+76,
+2
+],
+[
+82,
+1
+],
+[
+89,
+1
+],
+[
+90,
+1
+],
+[
+91,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_ext_pkt_prepare": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a6": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 6
+},
+"span": 2,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a7": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 6
+},
+"span": 2,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_lld_per_adv_frm_isr": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_frm_isr_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_init_info_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a2": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_per_adv_set_tx_power": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_start": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+0,
+2
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+2,
+2
+],
+[
+4,
+2
+],
+[
+6,
+2
+],
+[
+8,
+2
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 2
+},
+"span": 13,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_lld_per_adv_start_hook": {
+"a1": {
+"body_loads": [],
+"status": "free (no load, store or pass)"
+}
+},
+"r_lld_per_adv_stop": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_per_adv_sync_info_get": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+},
+"a2": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_rpa_renew_evt_canceled_cbk": {
+"a0": {
+"body_loads": [
+[
+22,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_rpa_renew_evt_start_cbk": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_lld_test_evt_canceled_cbk": {
+"a0": {
+"body_loads": [
+[
+22,
+1
+],
+[
+42,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_test_evt_start_cbk": {
+"a0": {
+"body_loads": [
+[
+16,
+4
+],
+[
+22,
+1
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_lld_test_set_tx_power": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_lld_test_start": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+]
+],
+"exact": {
+"0": [
+0,
+1
+]
+},
+"objects": {
+"caller stack object": 4
+},
+"span": 5,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_lld_white_list_add": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_lld_white_list_rem": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_llm_activity_free_get": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 19
+},
+"span": 1,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_llm_adv_con_len_check": {
+"a0": {
+"body_loads": [
+[
+2,
+2
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llm_adv_hdl_to_id": {
+"a1": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_llm_adv_rep_flow_control_check": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_llm_adv_rep_flow_control_update": {
+"a1": {
+"body_loads": [],
+"status": "free (no load, store or pass)"
+}
+},
+"r_llm_adv_reports_list_check": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_llm_dev_list_search": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_llm_get_preferred_phys": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+},
+"a1": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_llm_is_dev_connected": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_llm_le_adv_report_ind_duplicate_check": {
+"a0": {
+"body_loads": [
+[
+21,
+1
+],
+[
+23,
+1
+],
+[
+32,
+1
+],
+[
+36,
+4
+],
+[
+40,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_llm_le_features_get_hack": {
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_llm_plan_elt_get": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_llm_scan_sync_acad_attach": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llm_scan_sync_acad_detach": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_llm_update_duplicate_scan_exceptional_list": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_nvds_browse_tag": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 3
+},
+"span": 2,
+"status": "needs field census",
+"unknown_offset_loads": false
+},
+"a2": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_nvds_walk_tag": {
+"a1": {
+"body_loads": [
+[
+0,
+1
+],
+[
+2,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a2": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"r_phy_upd_proc_start": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_readbyte": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_rf_pwr_tbl_get": {
+"a1": {
+"body_loads": [],
+"status": "free (no load, store or pass)"
+}
+},
+"r_rf_txpwr_dbm_get_hack": {
+"a0": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_rw_crypto_aes_ccm": {
+"a1": {
+"body_loads": [
+[
+"unknown",
+1
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_rw_crypto_aes_encrypt": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_rw_crypto_aes_result_handler": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_rw_rf_init": {
+"a0": {
+"body_loads": [],
+"status": "free (stores and passes to stubs only)"
+}
+},
+"r_rwip_aes_encrypt": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_rwip_lpcycles_2_hus": {
+"a1": {
+"body_loads": [
+[
+0,
+4
+]
+],
+"exact": {},
+"global_fields": {
+"0:4": "unconstrained"
+},
+"global_objects": [
+[
+"0x3fcdfc10",
+12
+]
+],
+"objects": {
+"ROM-bound global object": 4
+},
+"span": 4,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_sch_alarm_set": {
+"a0": {
+"body_loads": [
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_arb_conflict_check": {
+"a0": {
+"body_loads": [
+[
+16,
+4
+],
+[
+4,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a1": {
+"body_loads": [
+[
+16,
+4
+],
+[
+4,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_arb_elt_cancel": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+16,
+4
+],
+[
+4,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_arb_insert": {
+"a0": {
+"body_loads": [
+[
+12,
+4
+],
+[
+16,
+4
+],
+[
+20,
+2
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_arb_insert_hook": {
+"a1": {
+"body_loads": [],
+"status": "free (no load, store or pass)"
+}
+},
+"r_sch_arb_remove": {
+"a4": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_sch_plan_chk": {
+"a0": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"r_sch_plan_conflict_check": {
+"a0": {
+"body_loads": [
+[
+12,
+4
+],
+[
+20,
+2
+],
+[
+22,
+1
+],
+[
+24,
+4
+],
+[
+4,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_plan_interval_req": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+16,
+2
+],
+[
+18,
+1
+],
+[
+4,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_plan_offset_req": {
+"a2": {
+"body_loads": [
+[
+12,
+4
+],
+[
+16,
+2
+],
+[
+19,
+1
+],
+[
+20,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+},
+"a3": {
+"body_loads": [
+[
+0,
+4
+],
+[
+12,
+2
+],
+[
+4,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_plan_offset_req_hook": {
+"a1": {
+"body_loads": [],
+"status": "free (no load, store or pass)"
+}
+},
+"r_sch_plan_position_range_compute": {
+"a4": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+},
+"a5": {
+"body_loads": [
+[
+0,
+2
+]
+],
+"census": "unconstrained: callers unknown (screen (ii) unconstrained: handler tables, address taken, ESP-IDF-named, no site)",
+"status": "needs field census"
+}
+},
+"r_sch_plan_req": {
+"a0": {
+"body_loads": [
+[
+12,
+4
+],
+[
+8,
+4
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 6,
+"other object (not a ROM-bound global: unconstrained)": 1
+},
+"span": 16,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_sch_prog_ble_push_hack": {
+"a0": {
+"body_loads": [
+[
+20,
+1
+],
+[
+23,
+1
+],
+[
+24,
+1
+],
+[
+25,
+1
+],
+[
+26,
+1
+],
+[
+27,
+1
+],
+[
+28,
+1
+],
+[
+29,
+1
+],
+[
+30,
+1
+],
+[
+4,
+4
+],
+[
+8,
+4
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+},
+"r_sch_prog_push": {
+"a0": {
+"body_loads": [
+[
+0,
+4
+],
+[
+12,
+4
+],
+[
+16,
+4
+],
+[
+21,
+1
+],
+[
+22,
+1
+],
+[
+4,
+4
+],
+[
+6,
+2
+],
+[
+8,
+4
+]
+],
+"exact": {
+"21": [
+0
+]
+},
+"objects": {
+"caller stack object": 24
+},
+"span": 23,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_sch_slice_compute": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_sdk_config_get_hl_derived_opts": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_sdk_config_get_opts": {
+"a2": {
+"body_loads": [],
+"status": "unused"
+},
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_sdk_config_get_opts_ext": {
+"a4": {
+"body_loads": [],
+"status": "unused"
+}
+},
+"r_sdk_config_set_hl_derived_opts": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+]
+],
+"exact": {},
+"objects": {
+"caller stack object": 1
+},
+"span": 2,
+"status": "needs field census",
+"unknown_offset_loads": false
+}
+},
+"r_writebyte": {
+"a0": {
+"body_loads": [],
+"status": "free (out-parameter only)"
+}
+},
+"rw_crypto_aes_encrypt_sync": {
+"a1": {
+"body_loads": [],
+"status": "free (stub-only)"
+},
+"a3": {
+"body_loads": [],
+"status": "free (stub-only)"
+}
+},
+"rwip_aes_encrypt_sync": {
+"a0": {
+"body_loads": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+10,
+1
+],
+[
+11,
+1
+],
+[
+12,
+1
+],
+[
+13,
+1
+],
+[
+14,
+1
+],
+[
+15,
+1
+],
+[
+2,
+1
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+5,
+1
+],
+[
+6,
+1
+],
+[
+7,
+1
+],
+[
+8,
+1
+],
+[
+9,
+1
+]
+],
+"census": "unconstrained: a call site passes a value that is not a known address (pass-through, loaded or returned pointer)",
+"status": "needs field census"
+}
+}
+},
+"held_bodies_omitted": 93,
+"held_objects_omitted": 0,
+"refinement": {
+"0x3fcdf96c": {
+"address_passes": 15,
+"blocker_count": 19,
+"blockers": [
+"address in a ROM data word",
+"address returned (flash:r_sdk_config_get_priv_opts)",
+"address returned (rev101:r_sdk_config_get_priv_opts)",
+"address returned (rev3:r_sdk_config_get_priv_opts)",
+"flash:(held) passes a2 (passed from rev101:(held))",
+"flash:(held) passes a2 (passed from rev3:(held))",
+"flash:r_lld_con_cleanup passes a6 (passed from rev3:r_lld_con_sched)",
+"flash:r_lld_con_max_lat_calc passes a6 (passed from rev3:r_lld_con_sched)",
+"flash:r_lld_instant_proc_end passes a2 (passed from rev101:(held))",
+"flash:r_lld_instant_proc_end passes a2 (passed from rev3:(held))",
+"flash:r_lld_rxdesc_check_hack passes a5 (passed from flash:(held))",
+"flash:r_sch_arb_insert passes a6 (passed from rev3:r_lld_con_sched)",
+"rev101:(held) passes a2 (passed from rev101:(held))",
+"rev101:r_lld_instant_proc_end passes a2 (passed from rev101:(held))",
+"rev3:(held) passes a2 (passed from rev3:(held))",
+"rev3:r_lld_con_cleanup passes a6 (passed from rev3:r_lld_con_sched)",
+"rev3:r_lld_con_max_lat_calc passes a6 (passed from rev3:r_lld_con_sched)",
+"rev3:r_lld_instant_proc_end passes a2 (passed from rev3:(held))",
+"rev3:r_sch_arb_insert passes a6 (passed from rev3:r_lld_con_sched)"
+],
+"fields": [
+"0:4",
+"10:1",
+"11:1",
+"12:1",
+"14:2",
+"16:1",
+"16:2",
+"18:1",
+"18:2",
+"20:1",
+"20:2",
+"22:1",
+"24:1",
+"25:1",
+"26:1",
+"28:2",
+"30:2",
+"32:2",
+"36:4",
+"40:4",
+"46:2",
+"48:2",
+"50:2",
+"55:1",
+"56:1",
+"57:1",
+"59:1",
+"60:1",
+"62:2",
+"65:1",
+"66:1",
+"67:1",
+"6:1",
+"7:1",
+"8:1",
+"8:2",
+"9:1"
+],
+"names": [
+"sdk_cfg_priv_opts"
+],
+"refined": false
+},
+"0x3fcdf9d0": {
+"address_passes": 0,
+"blocker_count": 1,
+"blockers": [
+"address stored (rev3:r_hci_register_vendor_desc_tab)"
+],
+"fields": [
+"0:2",
+"16:1",
+"28:1",
+"4:2",
+"8:1"
+],
+"names": [
+"hci_cmd_desc_tab_vs_esp"
+],
+"refined": false
+},
+"0x3fcdfba4": {
+"address_passes": 9,
+"blocker_count": 21,
+"blockers": [
+"flash:r_co_list_extract stores/passes a0 (passed from flash:r_sch_plan_rem)",
+"flash:r_co_list_extract stores/passes a0 (passed from rev101:r_sch_plan_rem)",
+"flash:r_co_list_extract stores/passes a0 (passed from rev3:r_sch_plan_rem)",
+"flash:r_co_list_init stores/returned a0 (passed from flash:r_sch_plan_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev101:r_sch_plan_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev3:r_sch_plan_init)",
+"flash:r_co_list_push_back stores/returned a0 (passed from flash:r_sch_plan_set_hack)",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev101:r_sch_plan_set)",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev3:r_sch_plan_set)",
+"rev101:r_co_list_extract stores/passes a0 (passed from flash:r_sch_plan_rem)",
+"rev101:r_co_list_extract stores/passes a0 (passed from rev101:r_sch_plan_rem)",
+"rev101:r_co_list_init stores/returned a0 (passed from flash:r_sch_plan_init)",
+"rev101:r_co_list_init stores/returned a0 (passed from rev101:r_sch_plan_init)",
+"rev101:r_co_list_push_back stores/returned a0 (passed from flash:r_sch_plan_set_hack)",
+"rev101:r_co_list_push_back stores/returned a0 (passed from rev101:r_sch_plan_set)",
+"rev3:r_co_list_extract stores/passes a0 (passed from flash:r_sch_plan_rem)",
+"rev3:r_co_list_extract stores/passes a0 (passed from rev3:r_sch_plan_rem)",
+"rev3:r_co_list_init stores/returned a0 (passed from flash:r_sch_plan_init)",
+"rev3:r_co_list_init stores/returned a0 (passed from rev3:r_sch_plan_init)",
+"rev3:r_co_list_push_back stores/returned a0 (passed from flash:r_sch_plan_set_hack)",
+"rev3:r_co_list_push_back stores/returned a0 (passed from rev3:r_sch_plan_set)"
+],
+"fields": [
+"0:4"
+],
+"names": [
+"sch_plan_env"
+],
+"refined": false
+},
+"0x3fcdfbac": {
+"address_passes": 51,
+"blocker_count": 84,
+"blockers": [
+"flash:r_co_list_extract stores/passes a0 (passed from flash:r_sch_arb_remove)",
+"flash:r_co_list_extract stores/passes a0 (passed from rev101:r_sch_arb_remove)",
+"flash:r_co_list_extract stores/passes a0 (passed from rev3:r_sch_arb_remove)",
+"flash:r_co_list_extract_after stores/passes/returned a0 (passed from flash:r_sch_arb_elt_cancel)",
+"flash:r_co_list_extract_after stores/passes/returned a0 (passed from rev101:r_sch_arb_elt_cancel)",
+"flash:r_co_list_extract_after stores/passes/returned a0 (passed from rev3:r_sch_arb_elt_cancel)",
+"flash:r_co_list_extract_sublist stores/passes/returned a0 (passed from flash:r_sch_arb_insert)",
+"flash:r_co_list_extract_sublist stores/passes/returned a0 (passed from rev101:r_sch_arb_insert)",
+"flash:r_co_list_extract_sublist stores/passes/returned a0 (passed from rev3:r_sch_arb_insert)",
+"flash:r_co_list_init stores/returned a0 (passed from flash:r_sch_arb_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev101:r_sch_arb_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev3:r_sch_arb_init)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from flash:r_sch_arb_elt_cancel)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from flash:r_sch_arb_insert)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from rev101:r_sch_arb_elt_cancel)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from rev101:r_sch_arb_insert)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from rev3:r_sch_arb_elt_cancel)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from rev3:r_sch_arb_insert)",
+"flash:r_co_list_pop_front stores a0 (passed from flash:r_sch_arb_event_start_isr_hack)",
+"flash:r_co_list_pop_front stores a0 (passed from flash:r_sch_arb_remove)",
+"flash:r_co_list_pop_front stores a0 (passed from flash:r_sch_arb_sw_isr)",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:r_sch_arb_event_start_isr)",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:r_sch_arb_remove)",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:r_sch_arb_sw_isr)",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:r_sch_arb_event_start_isr)",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:r_sch_arb_remove)",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:r_sch_arb_sw_isr)",
+"flash:r_co_list_push_back stores/returned a0 (passed from flash:r_sch_arb_event_start_isr_hack)",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev101:r_sch_arb_event_start_isr)",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev3:r_sch_arb_event_start_isr)",
+"flash:r_co_list_push_back_sublist stores/returned a0 (passed from flash:r_sch_arb_insert)",
+"flash:r_co_list_push_back_sublist stores/returned a0 (passed from rev101:r_sch_arb_insert)",
+"flash:r_co_list_push_back_sublist stores/returned a0 (passed from rev3:r_sch_arb_insert)",
+"flash:r_co_list_push_front stores/returned a0 (passed from flash:r_sch_arb_insert)",
+"flash:r_co_list_push_front stores/returned a0 (passed from rev101:r_sch_arb_insert)",
+"flash:r_co_list_push_front stores/returned a0 (passed from rev3:r_sch_arb_insert)",
+"rev101:r_co_list_extract stores/passes a0 (passed from flash:r_sch_arb_remove)",
+"rev101:r_co_list_extract stores/passes a0 (passed from rev101:r_sch_arb_remove)",
+"rev101:r_co_list_extract_after stores/passes/returned a0 (passed from flash:r_sch_arb_elt_cancel)",
+"rev101:r_co_list_extract_after stores/passes/returned a0 (passed from rev101:r_sch_arb_elt_cancel)"
+],
+"fields": [
+"0:4",
+"12:4",
+"16:4",
+"4:4"
+],
+"names": [
+"sch_arb_env"
+],
+"refined": false
+},
+"0x3fcdfbc0": {
+"address_passes": 18,
+"blocker_count": 42,
+"blockers": [
+"flash:r_co_list_extract stores/passes a0 (passed from flash:r_sch_alarm_clear)",
+"flash:r_co_list_extract stores/passes a0 (passed from rev101:r_sch_alarm_clear)",
+"flash:r_co_list_extract stores/passes a0 (passed from rev3:r_sch_alarm_clear)",
+"flash:r_co_list_init stores/returned a0 (passed from flash:r_sch_alarm_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev101:r_sch_alarm_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev3:r_sch_alarm_init)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from flash:r_sch_alarm_set)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from rev101:r_sch_alarm_set)",
+"flash:r_co_list_insert_after stores/passes/returned a0 (passed from rev3:r_sch_alarm_set)",
+"flash:r_co_list_pop_front stores a0 (passed from flash:r_sch_alarm_clear)",
+"flash:r_co_list_pop_front stores a0 (passed from flash:r_sch_alarm_timer_isr)",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:r_sch_alarm_clear)",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:r_sch_alarm_timer_isr)",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:r_sch_alarm_clear)",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:r_sch_alarm_timer_isr)",
+"flash:r_co_list_push_front stores/returned a0 (passed from flash:r_sch_alarm_set)",
+"flash:r_co_list_push_front stores/returned a0 (passed from rev101:r_sch_alarm_set)",
+"flash:r_co_list_push_front stores/returned a0 (passed from rev3:r_sch_alarm_set)",
+"rev101:r_co_list_extract stores/passes a0 (passed from flash:r_sch_alarm_clear)",
+"rev101:r_co_list_extract stores/passes a0 (passed from rev101:r_sch_alarm_clear)",
+"rev101:r_co_list_init stores/returned a0 (passed from flash:r_sch_alarm_init)",
+"rev101:r_co_list_init stores/returned a0 (passed from rev101:r_sch_alarm_init)",
+"rev101:r_co_list_insert_after stores/passes/returned a0 (passed from flash:r_sch_alarm_set)",
+"rev101:r_co_list_insert_after stores/passes/returned a0 (passed from rev101:r_sch_alarm_set)",
+"rev101:r_co_list_pop_front stores a0 (passed from flash:r_sch_alarm_clear)",
+"rev101:r_co_list_pop_front stores a0 (passed from flash:r_sch_alarm_timer_isr)",
+"rev101:r_co_list_pop_front stores a0 (passed from rev101:r_sch_alarm_clear)",
+"rev101:r_co_list_pop_front stores a0 (passed from rev101:r_sch_alarm_timer_isr)",
+"rev101:r_co_list_push_front stores/returned a0 (passed from flash:r_sch_alarm_set)",
+"rev101:r_co_list_push_front stores/returned a0 (passed from rev101:r_sch_alarm_set)",
+"rev3:r_co_list_extract stores/passes a0 (passed from flash:r_sch_alarm_clear)",
+"rev3:r_co_list_extract stores/passes a0 (passed from rev3:r_sch_alarm_clear)",
+"rev3:r_co_list_init stores/returned a0 (passed from flash:r_sch_alarm_init)",
+"rev3:r_co_list_init stores/returned a0 (passed from rev3:r_sch_alarm_init)",
+"rev3:r_co_list_insert_after stores/passes/returned a0 (passed from flash:r_sch_alarm_set)",
+"rev3:r_co_list_insert_after stores/passes/returned a0 (passed from rev3:r_sch_alarm_set)",
+"rev3:r_co_list_pop_front stores a0 (passed from flash:r_sch_alarm_clear)",
+"rev3:r_co_list_pop_front stores a0 (passed from flash:r_sch_alarm_timer_isr)",
+"rev3:r_co_list_pop_front stores a0 (passed from rev3:r_sch_alarm_clear)",
+"rev3:r_co_list_pop_front stores a0 (passed from rev3:r_sch_alarm_timer_isr)"
+],
+"fields": [
+"0:4"
+],
+"names": [
+"sch_alarm_env"
+],
+"refined": false
+},
+"0x3fcdfbc8": {
+"address_passes": 4,
+"blocker_count": 4,
+"blockers": [
+"callee RW-OPAQUE not resolved (passed from flash:hci_rd_tx_pwr_lvl_cmd_handler)",
+"callee RW-OPAQUE not resolved (passed from rev101:hci_rd_tx_pwr_lvl_cmd_handler)",
+"callee RW-OPAQUE not resolved (passed from rev3:hci_rd_tx_pwr_lvl_cmd_handler)",
+"flash:r_rw_rf_init stores/passes a0 (passed from flash:r_rwip_init)"
+],
+"fields": [
+"0:4",
+"20:4",
+"24:4",
+"28:4",
+"32:4",
+"44:4",
+"48:1",
+"49:1",
+"4:4"
+],
+"names": [
+"rwip_rf"
+],
+"refined": false
+},
+"0x3fcdfc10": {
+"address_passes": 5,
+"blocker_count": 11,
+"blockers": [
+"callee RW-OPAQUE not resolved (passed from flash:r_rwip_driver_init)",
+"flash:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from flash:r_rwip_wakeup)",
+"flash:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from flash:rwip_time_get_us)",
+"flash:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from rev101:r_rwip_wakeup)",
+"flash:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from rev3:r_rwip_wakeup)",
+"rev101:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from flash:r_rwip_wakeup)",
+"rev101:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from flash:rwip_time_get_us)",
+"rev101:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from rev101:r_rwip_wakeup)",
+"rev3:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from flash:r_rwip_wakeup)",
+"rev3:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from flash:rwip_time_get_us)",
+"rev3:r_rwip_lpcycles_2_hus stores/passes/returned a1 (passed from rev3:r_rwip_wakeup)"
+],
+"fields": [
+"12:4",
+"20:2"
+],
+"names": [
+"rwip_env"
+],
+"refined": false
+},
+"0x3fcdff0c": {
+"address_passes": 18,
+"blocker_count": 42,
+"blockers": [
+"flash:r_co_list_extract_after stores/passes/returned a0 (passed from flash:(held))",
+"flash:r_co_list_extract_after stores/passes/returned a0 (passed from rev101:(held))",
+"flash:r_co_list_extract_after stores/passes/returned a0 (passed from rev3:(held))",
+"flash:r_co_list_init stores/returned a0 (passed from flash:(held))",
+"flash:r_co_list_init stores/returned a0 (passed from rev101:(held))",
+"flash:r_co_list_init stores/returned a0 (passed from rev3:(held))",
+"flash:r_co_list_pop_front stores a0 (passed from flash:(held))",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:(held))",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:(held))",
+"flash:r_co_list_push_back stores/returned a0 (passed from flash:(held))",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev101:(held))",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev3:(held))",
+"rev101:r_co_list_extract_after stores/passes/returned a0 (passed from flash:(held))",
+"rev101:r_co_list_extract_after stores/passes/returned a0 (passed from rev101:(held))",
+"rev101:r_co_list_init stores/returned a0 (passed from flash:(held))",
+"rev101:r_co_list_init stores/returned a0 (passed from rev101:(held))",
+"rev101:r_co_list_pop_front stores a0 (passed from flash:(held))",
+"rev101:r_co_list_pop_front stores a0 (passed from rev101:(held))",
+"rev101:r_co_list_push_back stores/returned a0 (passed from flash:(held))",
+"rev101:r_co_list_push_back stores/returned a0 (passed from rev101:(held))",
+"rev3:r_co_list_extract_after stores/passes/returned a0 (passed from flash:(held))",
+"rev3:r_co_list_extract_after stores/passes/returned a0 (passed from rev3:(held))",
+"rev3:r_co_list_init stores/returned a0 (passed from flash:(held))",
+"rev3:r_co_list_init stores/returned a0 (passed from rev3:(held))",
+"rev3:r_co_list_pop_front stores a0 (passed from flash:(held))",
+"rev3:r_co_list_pop_front stores a0 (passed from rev3:(held))",
+"rev3:r_co_list_push_back stores/returned a0 (passed from flash:(held))"
+],
+"fields": [
+"0:4",
+"4:4"
+],
+"names": [
+"ecc_env"
+],
+"refined": false
+},
+"0x3fcdff6c": {
+"address_passes": 12,
+"blocker_count": 28,
+"blockers": [
+"flash:r_co_list_init stores/returned a0 (passed from flash:r_rw_crypto_aes_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev101:r_rw_crypto_aes_init)",
+"flash:r_co_list_init stores/returned a0 (passed from rev3:r_rw_crypto_aes_init)",
+"flash:r_co_list_pop_front stores a0 (passed from flash:r_rw_crypto_aes_init)",
+"flash:r_co_list_pop_front stores a0 (passed from flash:r_rw_crypto_aes_result_handler)",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:r_rw_crypto_aes_init)",
+"flash:r_co_list_pop_front stores a0 (passed from rev101:r_rw_crypto_aes_result_handler)",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:r_rw_crypto_aes_init)",
+"flash:r_co_list_pop_front stores a0 (passed from rev3:r_rw_crypto_aes_result_handler)",
+"flash:r_co_list_push_back stores/returned a0 (passed from flash:r_aes_start)",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev101:r_aes_start)",
+"flash:r_co_list_push_back stores/returned a0 (passed from rev3:r_aes_start)",
+"rev101:r_co_list_init stores/returned a0 (passed from flash:r_rw_crypto_aes_init)",
+"rev101:r_co_list_init stores/returned a0 (passed from rev101:r_rw_crypto_aes_init)",
+"rev101:r_co_list_pop_front stores a0 (passed from flash:r_rw_crypto_aes_init)",
+"rev101:r_co_list_pop_front stores a0 (passed from flash:r_rw_crypto_aes_result_handler)",
+"rev101:r_co_list_pop_front stores a0 (passed from rev101:r_rw_crypto_aes_init)",
+"rev101:r_co_list_pop_front stores a0 (passed from rev101:r_rw_crypto_aes_result_handler)",
+"rev101:r_co_list_push_back stores/returned a0 (passed from flash:r_aes_start)",
+"rev101:r_co_list_push_back stores/returned a0 (passed from rev101:r_aes_start)",
+"rev3:r_co_list_init stores/returned a0 (passed from flash:r_rw_crypto_aes_init)",
+"rev3:r_co_list_init stores/returned a0 (passed from rev3:r_rw_crypto_aes_init)",
+"rev3:r_co_list_pop_front stores a0 (passed from flash:r_rw_crypto_aes_init)",
+"rev3:r_co_list_pop_front stores a0 (passed from flash:r_rw_crypto_aes_result_handler)",
+"rev3:r_co_list_pop_front stores a0 (passed from rev3:r_rw_crypto_aes_init)",
+"rev3:r_co_list_pop_front stores a0 (passed from rev3:r_rw_crypto_aes_result_handler)",
+"rev3:r_co_list_push_back stores/returned a0 (passed from flash:r_aes_start)",
+"rev3:r_co_list_push_back stores/returned a0 (passed from rev3:r_aes_start)"
+],
+"fields": [
+"0:4",
+"8:1"
+],
+"names": [
+"aes_env"
+],
+"refined": false
+},
+"0x3fcdffc0": {
+"address_passes": 1,
+"blocker_count": 1,
+"blockers": [
+"callee slot osi+100 not resolved (passed from flash:btdm_controller_init)"
+],
+"fields": [
+"0:4"
+],
+"names": [
+"g_rw_controller_task_handle"
+],
+"refined": false
+}
+},
+"schema": "bt-ptrscreen-census/1",
+"summary": {
+"analysis budget exceeded (failed closed): call sites": 0,
+"analysis budget exceeded (failed closed): functions": 1,
+"bodies with address arguments": 475,
+"escape refinement: candidate objects": 10,
+"escape refinement: objects refined": 0,
+"exact rows": 2,
+"needs: a call site passes a value that is not a known address": 233,
+"needs: callers unknown": 200,
+"needs: every call site passes an address": 37,
+"registers: free (no load, store or pass)": 7,
+"registers: free (out-parameter only)": 27,
+"registers: free (stores and passes to stubs only)": 32,
+"registers: free (stub-only)": 49,
+"registers: needs field census": 470,
+"registers: unused": 39
+}
+}
