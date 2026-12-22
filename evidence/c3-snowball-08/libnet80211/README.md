@@ -1719,3 +1719,12 @@ The earlier qr1 rounds set channel 1 in every station config, so the connect nev
 Scans with an SSID set do not take this route, because they register a probe SSID first.
 
 All boards were restored and read back after every round.
+
+**S2 on the hidden-BSS rig (`apiqs2h-20261222T133000/`): attempt.**
+- The join matrix repeated round apiqs2owet2's results.
+- Step 3 was 20 back-to-back passive scan starts. It added two variants:
+  - 3b: 20 start / `esp_wifi_scan_stop` / immediate start sequences, 0–57 ms apart;
+  - 3c: 20 back-to-back starts, 0–38 ms apart, while joined over OWE through the open SSID.
+- All starts and stops returned 0, and every pair completed.
+- `scan_inter_channel_timeout` and `ieee80211_scan_inter_chan` were not entered. They stay candidates.
+- Retail and source behaved the same.
