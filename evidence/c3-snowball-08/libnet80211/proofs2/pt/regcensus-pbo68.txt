@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# ctx-fix: regcensus.py over fieldflow.py --loads --pointer --follow of ptr_beacon_offset_funcs, field 0..68 (the whole
+# calloc(1, 68) table of pm_funcs_init; step 3b's census stopped at 64). Members: the four of libpp.a that name
+# ptr_beacon_offset_funcs (nm over the 17 pinned archives): pm_beacon_offset.o, pm.o, pp_timer.o, if_hwctrl.o.
+# Instruction text dropped; the struct offset of each store or load is the last column.
+# Command: python3 -B fieldflow.py --loads --pointer --follow pbo_all.dis=ptr_beacon_offset_funcs,.LANCHOR13 0 68 --json pbo68.json
+#          python3 -B regcensus.py pbo68.json pbo_all.dis   (pbo_all.dis = objdump -dr --no-show-raw-insn of the four members)
+DISPATCH	ic_beacon_offset_configure+0xc	from ic_beacon_offset_configure+0x8
+DISPATCH	ic_beacon_offset_set_rx_beacon_standard+0xc	from ic_beacon_offset_set_rx_beacon_standard+0x8
+WRITER	pm_beacon_offset_funcs_init+0x10	STORE_FIELD	(struct+0)
+WRITER	pm_beacon_offset_funcs_init+0x1a	STORE_FIELD	(struct+4)
+WRITER	pm_beacon_offset_funcs_init+0x24	STORE_FIELD	(struct+8)
+WRITER	pm_beacon_offset_funcs_init+0x2e	STORE_FIELD	(struct+12)
+WRITER	pm_beacon_offset_funcs_init+0x38	STORE_FIELD	(struct+16)
+WRITER	pm_beacon_offset_funcs_init+0x42	STORE_FIELD	(struct+20)
+WRITER	pm_beacon_offset_funcs_init+0x4c	STORE_FIELD	(struct+24)
+WRITER	pm_beacon_offset_funcs_init+0x56	STORE_FIELD	(struct+28)
+WRITER	pm_beacon_offset_funcs_init+0x60	STORE_FIELD	(struct+32)
+WRITER	pm_beacon_offset_funcs_init+0x6a	STORE_FIELD	(struct+36)
+WRITER	pm_beacon_offset_funcs_init+0x74	STORE_FIELD	(struct+40)
+WRITER	pm_beacon_offset_funcs_init+0x7e	STORE_FIELD	(struct+44)
+WRITER	pm_beacon_offset_funcs_init+0x88	STORE_FIELD	(struct+48)
+WRITER	pm_beacon_offset_funcs_init+0x92	STORE_FIELD	(struct+52)
+WRITER	pm_beacon_offset_funcs_init+0x9c	STORE_FIELD	(struct+56)
+WRITER	pm_beacon_offset_funcs_init+0xa6	STORE_FIELD	(struct+60)
+WRITER	pm_beacon_offset_funcs_init+0xb0	STORE_FIELD	(struct+64)
+WRITER	pm_beacon_offset_funcs_empty_init+0x10	STORE_FIELD	(struct+12)
+WRITER	pm_beacon_offset_funcs_empty_init+0x12	STORE_FIELD	(struct+16)
+WRITER	pm_beacon_offset_funcs_empty_init+0x1c	STORE_FIELD	(struct+20)
+WRITER	pm_beacon_offset_funcs_empty_init+0x2a	STORE_FIELD	(struct+24)
+WRITER	pm_beacon_offset_funcs_empty_init+0x38	STORE_FIELD	(struct+0)
+WRITER	pm_beacon_offset_funcs_empty_init+0x3a	STORE_FIELD	(struct+8)
+WRITER	pm_beacon_offset_funcs_empty_init+0x3c	STORE_FIELD	(struct+28)
+WRITER	pm_beacon_offset_funcs_empty_init+0x3e	STORE_FIELD	(struct+36)
+WRITER	pm_beacon_offset_funcs_empty_init+0x44	STORE_FIELD	(struct+40)
+WRITER	pm_beacon_offset_funcs_empty_init+0x46	STORE_FIELD	(struct+48)
+WRITER	pm_beacon_offset_funcs_empty_init+0x48	STORE_FIELD	(struct+52)
+WRITER	pm_beacon_offset_funcs_empty_init+0x5a	STORE_FIELD	(struct+32)
+WRITER	pm_beacon_offset_funcs_empty_init+0x5c	STORE_FIELD	(struct+56)
+WRITER	pm_beacon_offset_funcs_empty_init+0x72	STORE_FIELD	(struct+4)
+WRITER	pm_beacon_offset_funcs_empty_init+0x74	STORE_FIELD	(struct+44)
+WRITER	pm_beacon_offset_funcs_empty_init+0x76	STORE_FIELD	(struct+60)
+WRITER	pm_beacon_offset_funcs_empty_init+0x78	STORE_FIELD	(struct+64)
+WRITER	pm_funcs_init+0x1c	STORE_FIELD	(struct+0)
+ESCAPE	ESCAPE_ARG	pm_funcs_deinit+0x1e
+DISPATCH	pm_beacon_monitor_tbtt_allowed+0x5e	from pm_beacon_monitor_tbtt_allowed+0x5a
+LOADONLY	pm_beacon_monitor_tbtt_start+0xc	(struct+16)
+DISPATCH	pm_update_next_tbtt+0x84	from pm_update_next_tbtt+0x80
+DISPATCH	pm_update_next_tbtt+0xb2	from pm_update_next_tbtt+0xae
+DISPATCH	pm_on_sample_beacon+0x2c	from pm_on_sample_beacon+0x28
+DISPATCH	pm_on_sample_beacon+0x36	from pm_on_sample_beacon+0x32
+DISPATCH	pm_on_beacon_rx+0xc8	from pm_on_beacon_rx+0xc0
+DISPATCH	pm_on_beacon_rx+0x128	from pm_on_beacon_rx+0x120
+DISPATCH	pm_tbtt_quick_wake_configure+0x16	from pm_tbtt_quick_wake_configure+0x12
+DISPATCH	pm_start+0x42	from pm_start+0x32
+DISPATCH	pm_stop+0x160	from pm_stop+0x15c
+DISPATCH	pm_beacon_add_total_counter+0x1e	from pm_beacon_add_total_counter+0x1a
+LOADONLY	pm_enable_beacon_monitor_timer+0x22	(struct+16)
+LOADONLY	pm_enable_beacon_monitor_timer+0xee	(struct+12)
+DISPATCH	pm_beacon_add_loss_counter+0x1e	from pm_beacon_add_loss_counter+0x1a
+DISPATCH	pp_timer_resample+0x12	from pp_timer_resample+0x8
