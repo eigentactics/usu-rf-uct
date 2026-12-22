@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 76 checks and 25 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 80 checks and 26 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -133,6 +133,11 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
       Unknown-offset or aliased writes are counted.
     - New output line: `SCALAROBJ`.
     - `writers_sha256` lists writers by hash.
+- Step 8:
+  - `--scalar-objects`: `setGM` into a claimed range stores X, so nothing escapes through an escaped claimed
+    object. A smear into a wholly claimed object is X.
+  - `--scalar-rodata-strings`: mergeable string sections (AMS) without relocations are claimed objects with no
+    writers. Output: one `SCALAROBJ @rodata-str` line (sections, void ones, aliased writes).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

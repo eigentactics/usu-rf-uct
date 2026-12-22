@@ -446,6 +446,8 @@ def main():
                     'scalar, except in functions that shift a value that may be a pointer (byte-assembled pointers keep their values)')
     ap.add_argument('--scalar-objects', default=None, help='pt-stack: scalar-objects/1 JSON: ranges of globals that a writer census shows hold '
                     'only scalars; loads and copies inside them read X; an exact-offset write by an unlisted function voids the claim')
+    ap.add_argument('--scalar-rodata-strings', action='store_true', help='pt-stack: mergeable string sections without relocations are '
+                    'pointer-free objects (as --scalar-objects, no writers)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -1082,6 +1084,7 @@ def main():
     # Every load from the object sees them (a later known-offset load may read the smeared word).
     SMEAR = collections.defaultdict(frozenset)
     def smear(kind, obj, v):
+        if kind == 'G' and SCALOBJ and obj in SCALOBJ and scal_range(obj, 0, GSIZE.get(obj, 1 << 30)): v = frozenset({X})   # pt-stack
         old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
         if new != old:
             SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
@@ -1120,6 +1123,10 @@ def main():
             if fn_ not in CBHOLD[(s, off)][1] and not (v and v <= {('C', 0), NUL}):
                 CBBAD[(s, off)] = '%s+%s' % CURLOC[0] if CURLOC[0] else '?'; bump(('GM', s))
                 print('# cb-tables: %s written by %s: table not applied' % (CBHOLD[(s, off)][0], CBBAD[(s, off)]), file=sys.stderr)
+        if SCALOBJ and s in SCALOBJ and scal_range(s, off if isinstance(off, int) else 0, (off + 4) if isinstance(off, int) else 1 << 30):
+            # pt-stack --scalar-objects: the census shows no pointer is stored here; a pointer value can only arrive through
+            # an aliased base (counted in SCALUNK), so the word keeps a scalar and nothing escapes through it
+            v = frozenset({X})
         old = GM[s][off]; new = join(old, v)
         if new != old:
             GM[s][off] = new; bump(('GM', s))
@@ -2081,6 +2088,21 @@ def main():
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)
+    if A.scalar_rodata_strings:
+        # pt-stack: a mergeable string section (SHF_MERGE|SHF_STRINGS) with no relocation against its contents holds only
+        # characters; no instruction may write it (no writer is listed: any exact-offset write through an object-only base
+        # voids it, aliased writes are counted)
+        for p in A.objs:
+            relsec = set(); secs = {}
+            for l in sh(READELF, '-SW', p).splitlines():
+                m = re.match(r'\s*\[\s*\d+\]\s+(\S+)\s+(\S+)\s+[0-9a-f]+\s+[0-9a-f]+\s+([0-9a-f]+)\s+\S+\s+([A-Za-z]*)', l)
+                if not m: continue
+                if m[2] == 'RELA': relsec.add(m[1][len('.rela'):])
+                elif m[2] == 'PROGBITS' and 'M' in m[4] and 'S' in m[4]: secs[m[1]] = int(m[3], 16)
+            for sn, sz in secs.items():
+                if sn in relsec: continue
+                k_ = '%s:%s' % (p.split('/')[-1], sn); GSIZE.setdefault(k_, sz)
+                SCALOBJ.setdefault(k_, []).append((0, sz, set(), '@rodata-str'))
     if A.scalar_objects:
         so_ = json.load(open(A.scalar_objects)); assert so_.get('schema') == 'scalar-objects/1', 'scalar-objects schema'
         for ob_ in so_['objects']:
@@ -2150,8 +2172,13 @@ def main():
     if A.subword_store_scalar:
         print('## SUBWORD %d scalarised sub-word stores of possible pointers; %d functions guarded' % (len(SUBWSITES), len(SHIFTPTR)))
         for fid_, st_ in sorted(SHIFTPTR.items(), key=lambda t: t[1]): print('SUBWGUARD\t%s' % st_)
+    strs_ = [sec_ for sec_, rs_ in SCALOBJ.items() if rs_[0][3] == '@rodata-str']
+    if strs_:
+        print('SCALAROBJ\t@rodata-str\t%d sections\t%d void%s\tunknown-offset or aliased writes: %d' % (len(strs_), sum(1 for x in strs_ if x in SCALBAD),
+              ''.join(' (%s: %s)' % (x, SCALBAD[x]) for x in sorted(strs_) if x in SCALBAD), len(SCALUNK['@rodata-str'])))
     for sec_, rs_ in sorted(SCALOBJ.items()):
         nm_ = rs_[0][3]
+        if nm_ == '@rodata-str': continue
         print('SCALAROBJ\t%s\t%s\t%s\tunknown-offset or aliased writes outside the census list: %d' % (nm_, ','.join('%d..%d' % (l, h) for l, h, _, _ in rs_),
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
     for hk_, (tn_, wr_, _) in sorted(CBHOLD.items(), key=str):

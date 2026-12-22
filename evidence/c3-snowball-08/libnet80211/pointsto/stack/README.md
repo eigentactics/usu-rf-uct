@@ -446,8 +446,7 @@ escape groups (68 sites). Rows in three held (private) functions are withheld (2
     `wifi_nvs_cfg_item_init` builds);
   - console text (`wifi_log`);
   - `hexstr2bin` (bytes);
-  - three callees that receive `s_wifi_nvs+0` in a4 or a5. `pm_wake_done` overwrites both before reading
-    them. `ic_get_next_bcnoffset` and `wDev_enable_low_rate` are not checked here (open).
+  - three callees that receive `s_wifi_nvs+0` in a4 or a5. None reads either register (step 8).
 - **Other archives.** libpp, libespnow and libsmartconfig also reference `g_wifi_nvs`. Each use there is a
   load (`lbu`/`lw` at +1185, +1341, +1480 and +0). The ROM linker scripts do not name it.
 - **Incomplete.** A globflow run over all eight Wi-Fi archives plus the ROM bodies was started. It did not
@@ -487,10 +486,62 @@ result.
 
 **The next root:** `ieee80211_encap_esfbuf+0x2de`, `global-content-escaped`.
 
+## Step 8: the a4/a5 callees, and aliased stores into pointer-free objects
+
+**The three callees that receive `s_wifi_nvs+0` in a4/a5** (census escape rows; checked before any proof cites
+the census). Results of stackuse's entry liveness over the libpp members:
+
+- `ic_get_next_bcnoffset` tail-calls `wDev_Get_Next_BcnOffset`; `wDev_enable_low_rate` tail-calls
+  `hal_mac_enable_low_rate`, which calls `phy_enable_low_rate` (ext table: 0 arguments).
+- For all four bodies, USE is empty (no argument register is read before it is written). PASS does not
+  contain a4 or a5, so neither may reach a return unwritten.
+- `pm_wake_done` writes a4 and a5 before it reads them.
+
+So none of the three reads the `s_wifi_nvs` address. None of them is ROM-bound (the C3 ROM linker scripts do not
+name them).
+
+**`ieee80211_encap_esfbuf+0x2de`** (`sw a4,0(a2)`). `a4` is a word loaded from the TX descriptor with one flag
+bit OR-ed in. `a2` is the descriptor pointer, which the points-to result also lets be several escaped globals:
+
+- `s_wifi_nvs`;
+- three `.rodata...str1.4` string sections;
+- `bars` (pp.o `.dram1.3`).
+
+`a4` carries pointer atoms from that load. Its store into an escaped global escapes them
+(`global-content-escaped`), `&g_ic` among them.
+
+- `--scalar-objects`: a store into a claimed range now keeps a scalar in that word. With an escaped object,
+  nothing escapes through it, and smears into a wholly claimed object are scalar. By the census no pointer is
+  stored there, so a pointer can only come through an aliased base, and those are counted.
+- `--scalar-rodata-strings`: every mergeable string section (`SHF_MERGE|SHF_STRINGS`) with no relocation
+  section is a claimed object with no listed writers. It holds characters only. The same in-run check applies:
+  an exact-offset write through a string-only base voids that section.
+  - On C3, 10 of 445 sections are void. Each void comes from an OS-adapter call (task names, NVS keys); the
+    adapter model records a possible write through every pointer argument of a slot outside `OSI_NOWRITE`.
+  - Output: one `SCALAROBJ @rodata-str` line.
+
+**Results** (pass 1, seeded and stable; as step 7 plus `--scalar-rodata-strings`):
+
+| | step 7 | + aliased-store rule + `--scalar-rodata-strings` |
+|---|---|---|
+| vap+312 / +324 | 502 / 500 | 410 / 408 |
+| node+0 | 497 | 412 |
+| g_ic+16 | 422 | 127 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same |
+| `G-ESC g_ic` | `ieee80211_encap_esfbuf+0x2de` | `esp_wifi_get_appie_internal+0x16` return-to-external |
+| vap / node | `ieee80211_encap_esfbuf+0x2de` | `scan_profile_check+0x1f8` indirect-unresolved / field-of-escaped |
+
+**The next roots:**
+
+- `g_ic`: `esp_wifi_get_appie_internal` returns a pointer into `g_ic` (its app-IE storage) to ESP-IDF. That
+  return is real. The candidate is a per-entry return extent: what the ESP-IDF callers do with the returned
+  struct, a source census as for `--cb-tables`.
+- vap/node: an indirect call at `scan_profile_check+0x1f8` that `--fnptr` does not resolve.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 76 checks and 25 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S` added). Each check runs
+has 80 checks and 26 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -559,6 +610,11 @@ without and with the option where both matter.
   - without `--index` it is unproven and escapes;
   - an unlisted exact-offset pointer store voids the claim, and the node escapes;
   - an unlisted write through an aliased base is listed and the claim stays applied.
+- Aliased stores (step 8, `c_sobj2.S`). A node pointer is stored through a base that may be a claimed `g_cfg`
+  word, an escaped string literal, or a second node.
+  - Without the claims the node escapes as global content. With them it does not, and nothing escapes through
+    `ext_sink`.
+  - An exact store into the string through a string-only base voids that section.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -576,6 +632,7 @@ without and with the option where both matter.
   - sub-word reads widened to every load; element copies reading every word; no GESC on copies;
   - no sub-word store guard; the reassembly guard ignored;
   - no byte-copy guard; byte tags dropped at branch narrowing; no scalar-object write check;
+  - pointer values kept in claimed words;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,

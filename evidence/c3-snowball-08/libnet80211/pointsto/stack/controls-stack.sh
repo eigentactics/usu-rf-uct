@@ -12,6 +12,7 @@ riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sw$c.o" c_subw.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/bc$c.o" c_bcopy.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/so$c.o" c_sobj.S || exit 1; done
+for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sa$c.o" c_sobj2.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
@@ -142,6 +143,13 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'sobj-void'     "$e" copy-to-untracked:cfgcopy
     has  'sobj-void-line' "$e" g_cfg:void:written
     has  'sobj-aliased'  "$(soe --index --scalar-objects sobj_ctl.json "$D/so3.o")" g_cfg:applied
+    # aliased stores into pointer-free objects (c_sobj2.S): --scalar-objects and --scalar-rodata-strings
+    sae() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --fnptr "$@" 2>/dev/null | awk -F'\t' '/^ESCAPE/{print $2} /^SCALAROBJ/{split($4,q," "); print $2 ":" q[1] ":" q[2]}' | xargs; }
+    has  'alias base'    "$(sae "$D/sa1.o")" global-content-escaped
+    e=$(sae --scalar-objects sobj_ctl.json --scalar-rodata-strings "$D/sa1.o")
+    lacks 'alias'        "$e" global-content-escaped
+    lacks 'alias-ext'    "$e" extern-content:ext_sink
+    has  'alias-str-void' "$(sae --scalar-objects sobj_ctl.json --scalar-rodata-strings "$D/sa2.o")" @rodata-str:1:void
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -182,5 +190,6 @@ mutant subword-no-reasm stackuse.py "s.replace('    if reasm[0] is not None:', '
 mutant no-bytecopy     ptsto.py    "s.replace(\"[x for x in val if isinstance(x, tuple) and x[0] == 'BL'] if mn in ('sb', 'sh') else []\", '[]')" || fail=1
 mutant bytecopy-cbr-drop ptsto.py  "s.replace(\"R3[r_] = nv_ | frozenset(x for x in st_[0].get(r_, ()) if isinstance(x, tuple) and x[0] == 'BL')\", 'R3[r_] = nv_')" || fail=1
 mutant sobj-no-check   ptsto.py    "s.replace('if wo_ < h and l < we_ and f.name not in wr:', 'if False:')" || fail=1
+mutant sobj-store-kept ptsto.py    "s.replace('            v = frozenset({X})\n        old = GM[s][off]', '            pass\n        old = GM[s][off]')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail
