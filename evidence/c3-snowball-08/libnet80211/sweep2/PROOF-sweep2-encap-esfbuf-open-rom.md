@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-sweep2-encap-esfbuf-open-rom: ieee80211_encap_esfbuf 0x36, with its slot and ROM readers counted
 
-Author: n80-sweep2 (libnet80211 fan-out), 2026-12-22. **For independent review.** Not in
+Author: n80-sweep2 (libnet80211 fan-out), 2026-12-22. **Approved by independent review 78** (2026-12-22, site 0x36; [REVIEW-78.md](REVIEW-78.md)). The entries are in
 `tools/infeasible_sites.json`.
 
 Method: the same as PROOF-refresh-decap-open-rom (review 66, approved), which follows

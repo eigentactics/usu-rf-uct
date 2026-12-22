@@ -69,3 +69,10 @@ n_spbase:                      # NOT-NN: a stack access says nothing about a0
         sw a0,0(sp)
         call callee
         ret
+        .section .text.r78_copyload,"ax",@progbits
+        .globl r78_copyload
+r78_copyload:                  # NOT-NN: a0 overwritten by a load through its own copy s1 (review 78)
+        mv s1,a0
+        lw a0,0(s1)
+        call callee
+        ret
