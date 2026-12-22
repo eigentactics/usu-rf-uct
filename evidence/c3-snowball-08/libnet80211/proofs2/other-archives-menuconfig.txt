@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Uses of g_wifi_menuconfig outside libnet80211 (libcore, libespnow, libpp; no other pinned archive names it).
+# Raw: mcuse.py over objdump -dr --no-show-raw-insn of each archive: every instruction, in listing order after
+# the address is formed, that uses a register still believed to hold it (linear, path-insensitive, keeps a
+# register after some redefinitions: over-approximate, triage below).
+libcore.a misc_nvs_load USE 66 lw a5,36(a5)
+libcore.a misc_nvs_deinit USE 20 lw a5,36(a5)
+libespnow.a mt_mod_peer USE 148 lw a4,80(a4)
+libespnow.a mt_add_peer USE 1de lw a4,80(a4)
+libpp.a ic_set_interrupt_handler USE 20 lw a0,52(s1)
+libpp.a ic_set_interrupt_handler USE 30 lw a0,52(s1)
+libpp.a ic_set_interrupt_handler USE 58 lw s1,4(sp)
+libpp.a pp_create_task USE 12 lw s5,52(a5)
+libpp.a pp_create_task USE 16 lw a5,0(s0)
+libpp.a esf_buf_alloc USE 3c lw a5,8(a5)
+libpp.a esf_buf_alloc USE e0 lw a5,84(a5)
+libpp.a esf_buf_recycle USE 3c lw a5,8(a5)
+libpp.a esf_buf_recycle USE b4 lw a5,84(a5)
+libpp.a esf_buf_setup USE 46 lhu a4,4(a5)
+libpp.a esf_buf_setup USE 58 mv a5,s1
+libpp.a esf_buf_setup USE 60 sh a4,156(a5)
+libpp.a esf_buf_setup USE 76 lw a5,84(s2)
+libpp.a esf_buf_setup USE 7a lw a1,88(s2)
+libpp.a esf_buf_setup USE c0 lhu a4,60(s2)
+libpp.a esf_buf_setup USE e4 lw a5,8(s2)
+libpp.a esf_buf_setup USE ec lhu a5,12(s2)
+libpp.a esf_buf_setup USE 13a lw a1,20(s2)
+libpp.a esf_buf_setup USE 152 lw a4,20(s2)
+libpp.a esf_buf_setup USE 19a mv s2,s4
+libpp.a esf_buf_setup USE 1ac sw s1,44(s2)
+libpp.a esf_buf_setup USE 1b0 sb s4,26(s2)
+libpp.a esf_buf_setup USE 1b4 mv a0,s2
+libpp.a esf_buf_setup USE 1c2 addi s2,s2,48
+libpp.a esf_buf_setup USE 1d2 lw s2,16(sp)
+libpp.a lmacTxDone USE 2e lw a5,64(a5)
+libpp.a wDev_Rxbuf_Init USE 84 lw a5,24(a5)
+libpp.a wDev_Rxbuf_Init USE 138 lw a4,4(s4)
+libpp.a wDev_ProcessRxSucData USE 27e lw a5,64(a5)
+libpp.a wdev_data_init USE 6c sw a5,0(a4)
+libpp.a wdev_data_init USE 70 lui a5,0x0
+libpp.a hal_mac_set_csi USE 8 lw a5,24(a5)
+# Triage (objdump --disassemble=F of the archive):
+#  - every 'lw/lhu x,N(reg)' row is a field load (offsets 4, 8, 12, 20, 24, 36, 52, 60, 64, 80, 84, 88);
+#  - pp_create_task 16 'lw a5,0(s0)': s0 is g_osi_funcs_p, a false use;
+#  - esf_buf_setup 58 'mv a5,s1' / 60 'sh a4,156(a5)': a5 is redefined to .LANCHOR2 at 58 (LO12_I .LANCHOR2), so the
+#    store is not to g_wifi_menuconfig;
+#  - esf_buf_setup 19a 'mv s2,s4' redefines s2 to .LANCHOR5 (LO12_I .LANCHOR5); .L124 (1ac) is reached only from 1a8
+#    (after 19a) and from its own loop (1c6), so 1ac/1b0/1b4/1c2 use .LANCHOR5, not g_wifi_menuconfig;
+#  - ic_set_interrupt_handler 58 / esf_buf_setup 1d2: callee-saved register restores;
+#  - wdev_data_init 6c 'sw a5,0(a4)': stores the ADDRESS into the ROM cell g_wifi_menuconfig_ptr (a4 = HI20/LO12_S
+#    g_wifi_menuconfig_ptr); no write to the object.
+#  - ic_init 70 'lbu a5,72(a5)' and esp_now_init c8 'lbu a5,97(a5)' address the object with an addend
+#    (HI20/LO12_I g_wifi_menuconfig+0x48 / +0x61; not listed by mcuse.py, which follows the plain symbol): loads.
+#  - No R_RISCV_LO12_S (direct store) relocation names g_wifi_menuconfig in any pinned archive; the only
+#    LO12_S near it names g_wifi_menuconfig_ptr (wdev_data_init 6c).
+# Result: no store to g_wifi_menuconfig and no call argument derived from it outside libnet80211.

@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# romscan.py over objdump -d --no-show-raw-insn of esp-rom-elfs 20260528 esp32c3_{rev0,rev3,rev101}_rom.elf:
+# every function with an instruction that uses imm -1764 on a register that held lui 0x3fce0 (= g_wifi_menuconfig_ptr 0x3fcdf91c).
+# Columns: listing, function, hits, first hits. Triage (by reading each hit's next instruction) follows the raw list.
+rom_rev0.s.txt esf_buf_recycle 1 ['4003ff52 lw a5,-1764(a5)']
+rom_rev0.s.txt esf_buf_alloc 1 ['40040378 lw a5,-1764(a5)']
+rom_rev0.s.txt config_is_cache_tx_buf_enabled 1 ['4004339a lw a5,-1764(a5)']
+rom_rev3.s.txt esf_buf_recycle 1 ['400409f2 lw a5,-1764(a5)']
+rom_rev3.s.txt esf_buf_alloc 1 ['40040e50 lw a5,-1764(a5)']
+rom_rev3.s.txt config_is_cache_tx_buf_enabled 1 ['40043b42 lw a5,-1764(a5)']
+rom_rev101.s.txt r_lld_con_llcp_ind_info_clear 1 ['4001a65c lw a5,-1764(a5)']
+rom_rev101.s.txt r_lld_con_sched 1 ['4001b4e8 lw a5,-1764(a5)']
+rom_rev101.s.txt r_lld_con_tx_eco 1 ['4001c138 lw a5,-1764(a5)']
+rom_rev101.s.txt r_lld_con_tx_prog_new_packet 1 ['4001c5dc lw a4,-1764(a4)']
+rom_rev101.s.txt r_lld_con_update_terminte_info_init 1 ['4001cf78 lw a5,-1764(a5)']
+rom_rev101.s.txt r_lld_con_terminate_max_evt_update 1 ['4001cfc8 lw a5,-1764(a5)']
+rom_rev101.s.txt r_lld_con_stop 1 ['4001e2b6 lw a5,-1764(a5)']
+rom_rev101.s.txt esf_buf_recycle 2 ['40042f28 lw a5,-1764(a5)', '40042fa4 lw a5,-1764(a5)']
+rom_rev101.s.txt esf_buf_alloc 2 ['40043274 lw a5,-1764(a5)', '4004330a lw a5,-1764(a5)']
+rom_rev101.s.txt config_is_cache_tx_buf_enabled 1 ['40045cf8 lw a5,-1764(a5)']
+# triage:
+#  esf_buf_recycle, esf_buf_alloc, config_is_cache_tx_buf_enabled (all revisions): the loaded pointer is immediately
+#    replaced by a field load through it (lw a5,8(a5) | lw a5,84(a5) | lw a0,64(a5)); no store, call argument or offset 97.
+#  rev101 r_lld_*: false positives; the base register is r_ip_funcs_p+0x1000 (e.g. 4001b4e2 lw a5,-116(s5); add a5,a5,a1(0x1000)).

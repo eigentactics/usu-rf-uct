@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# livein.py over objdump -dr of the 17 pinned archives, ROM-bound names (esp32c3.rom.ld + eco3.ld assignments, romnames.txt)
+# analysed on their rev0/rev3/rev101 ROM bodies (union of live-in). n80-proofs2 2026-12-21.
+## escape-row queries (class NL / NR in ESCAPES-gic.md)
+ic_del_key:a5 dead live-in: a0 a1
+ic_del_ptk_and_gtk_alg:a5 dead live-in: a0 a1
+ic_ampdu_op:a5 dead live-in: a0 a1 a2 a3
+ic_get_default_sched:a3 dead live-in: a1
+pp_unregister_tx_cb:a5 dead live-in: a0
+ic_register_tx_cb:a5 dead live-in: a0 a1 a2
+ic_get_next_tbtt:a3 dead live-in: 
+pm_wake_up:a4 dead live-in: 
+pm_wake_up:a0 dead live-in: 
+ppClearRxFragment:a6 dead live-in: a0 a1
+ic_del_key:a6 dead live-in: a0 a1
+ant_dft_cfg:a5 dead live-in: a0 a1
+ic_set_interface:a5 dead live-in: a0 a1
+pm_disconnected_stop:a4 dead live-in: 
+hostap_input:a5 dead live-in: a0 a1 a2 a3 a4 a6 a7
+wifi_softap_set_config:a4 dead live-in: a0 a1
+ccmp_decap:a4 dead live-in: a0 a1 a2
+tkip_decap:a4 dead live-in: a0 a1 a2
+wep_decap:a4 dead live-in: a0 a1 a2
+gcmp_decap:a4 dead live-in: a0 a1 a2
+sms4_decap:a4 dead live-in: a0 a1 a2
+ic_ebuf_recycle_rx:a5 dead live-in: a0 a1 a2 a3 a4 a6 a7
+ic_ebuf_recycle_tx:a5 dead live-in: a0 a1 a2 a3 a4 a6 a7
+ic_mac_deinit:a3 dead live-in: a1 a2 a6 a7
+ic_mac_deinit:a4 dead live-in: a1 a2 a6 a7
+## positive controls: registers that are real arguments
+ic_set_mac:a1 LIVE live-in: a0 a1
+ic_set_bssid:a1 LIVE live-in: a0 a1
+ic_set_vif:a2 LIVE live-in: a0 a1 a2 a3 a4 a5 a7
+ic_set_key:a5 LIVE live-in: a0 a1 a2 a3 a4 a5 a6 a7
+ieee80211_mt_key_set_mask:a0 LIVE live-in: a0 a1
+ieee80211_mt_key_set_mask:a1 LIVE live-in: a0 a1
+hal_mac_set_addr:a1 LIVE live-in: a0 a1
+## negative control A: flash bodies for ROM-bound names and no osi_arity.txt; rows turn LIVE
+pm_wake_up:a4 LIVE live-in: a1 a2 a3 a4 a6 a7
+pm_disconnected_stop:a4 LIVE live-in: a1 a2 a3 a4 a6 a7
+## negative control B: ROM-bound names fully conservative (no ROM bodies)
+ic_ampdu_op:a5 LIVE live-in: a0 a1 a2 a3 a4 a5 a6 a7
+hostap_input:a5 LIVE live-in: a0 a1 a2 a3 a4 a5 a6 a7
+ccmp_decap:a4 LIVE live-in: a0 a1 a2 a3 a4 a6 a7
