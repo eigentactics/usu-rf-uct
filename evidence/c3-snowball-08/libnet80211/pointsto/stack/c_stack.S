@@ -24,6 +24,8 @@
 #          --zero-init), 17 keep (escape).
 #   CASE=18,19 an OS-adapter slot passes only its declared arguments: 18 a stale address in a1 at a slot of arity 1
 #          (no escape with --fnptr); 19 the address in a0 (escape).
+#   CASE=20,21 (built with SPILL=24) --stack-subword-scalar: 20 the callee loads one byte of the node's slot (no
+#          escape with the option, stack-read without); 21 the callee memcpy's the slot (a block read: escape either way).
 #   CASE=8 an unknown-offset stack address in a register the callee never uses: refined, no escape.
 #   CASE=6 write join: wr() stores a word loaded through an untracked pointer (X | ESC, and ESC holds the node
 #          because leak() hands one to an external) into p; the caller reloads it and writes node+40 through it.
@@ -123,6 +125,14 @@ FN caller                       # spill a node at SPILL(sp), pass sp+24 to the c
         mv a0,a1
         li a1,0
         call osicall            # the address in a0 reaches a non-quiet adapter slot: escape
+        .elseif CASE == 20 || CASE == 21
+        mv a0,a1                # a1 = sp+24; the node is spilled at SPILL(sp) (built with SPILL=24)
+        li a1,0
+        .if CASE == 20
+        call rdb                # reads byte 0 of the node's slot
+        .else
+        call cpy4               # memcpy(g_dst, p, 4): copies the node's slot
+        .endif
         .elseif CASE == 8
         li a2,4
         add a1,a1,a2            # a stack address at an unknown offset (as a stale a1 after a call that may return it)
@@ -268,6 +278,26 @@ FN keepa1                       # g_keep = a1
         sw a1,%lo(g_keep)(a5)
         ret
         .size keepa1, .-keepa1
+
+FN rdb                          # return *(uint8_t *)p
+        lbu a0,0(a0)
+        ret
+        .size rdb, .-rdb
+
+FN cpy4                         # memcpy(g_dst, p, 4)
+        addi sp,sp,-16
+        sw ra,12(sp)
+        mv a1,a0
+        lui a0,%hi(g_dst)
+        addi a0,a0,%lo(g_dst)
+        li a2,4
+        call memcpy
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size cpy4, .-cpy4
+        .section .bss.g_dst,"aw",@nobits
+g_dst:  .zero 4
 
 FN ign                          # ignores a1
         li a0,0

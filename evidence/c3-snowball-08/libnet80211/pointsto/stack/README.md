@@ -301,10 +301,73 @@ callback, but `--cb-tables` needs `--fnptr`, and the two function-pointer models
 vap and node still first escape at `wifi_create_softap` (through `g_ic`). No lemma closes and no PROOF file is
 written.
 
+## Step 5: OS-adapter timer slots, and copies from globals
+
+**Timer slots.** After step 4, `g_ic` first escaped at `ieee80211_ht_attach+0x120`, where the call is
+`_timer_setfn(&g_ic+588, ieee80211_ampdu_timeout, NULL)`. Any OS-adapter slot that retains (`OSI_RETAIN`)
+escaped all of its arguments and their contents. So a timer struct embedded in `g_ic` escaped `g_ic`.
+
+The C3 adapter's timer slots are `esp_coex_common_timer_*_wrapper` (`esp_coex/esp32c3/esp_coex_adapter.c`) and
+`timer_arm_wrapper` (`esp_wifi/esp32c3/esp_adapter.c`). They call ESP-IDF's `ets_timer_*`
+(`esp_timer/src/ets_timer_legacy.c`, built for every non-linux target). The C3 ROM linker scripts do not bind
+`ets_timer_*`. What those functions do with the `ETSTimer` (`esp_rom/esp32c3/include/esp32c3/rom/ets_sys.h:179`,
+20 bytes):
+
+- `ets_timer_setfn` zeroes the struct the first time and writes the magic value at +4. It then
+  `esp_timer_create`s with `.callback = pfunction, .arg = parg` and stores the handle at +16.
+- `arm`, `arm_us`, `disarm` and `done` read +4 and +16. `done` also writes them.
+- None of them keeps a pointer to the `ETSTimer`.
+
+`--osi-timer-extent` (with any function-pointer model, so with `--fnptr` and `--cb-tables`). For `_timer_setfn`,
+`_timer_arm`, `_timer_disarm`, `_timer_done` and `_timer_arm_us`:
+
+- a0 does not escape. Its 20 bytes take X; this is recorded as a write `off 0 width 20`, and zero-init falls
+  back to X for that object;
+- for `_timer_setfn`, the callback and its argument still escape (`osi-timer-cb:_timer_setfn`). The escaped
+  callback becomes an external entry (`FN-ESC`), so it is analysed as called from another context, with
+  a0 = X | ESC, which includes the bound argument;
+- the other arguments are scalars.
+
+**Copies from globals** (found by the next root, `wifi_connect_process+0x1b0`):
+
+- `memcpy(sp+24, g_ic + 720 + 6*i, 6)` with `i` a byte gives an element-set source under `--index`. The copy
+  read every word of `g_ic` (its `ioff` is None), including a word holding `&g_ic`. Now an element-set source
+  copies only the words its elements cover (`--index` only).
+- Soundness fix (shared, with `--fnptr`): a copy from an escaped global (GESC) now carries X | ESC. `loadfield`
+  already did this; the copy path did not, so outside stores into an escaped global were lost through memcpy.
+  Control: `c_ecopy.S` CASE 2; the step-4 tool misses that writer.
+
+**`--stack-subword-scalar`** (opt-in; needs a ruling to count). With it, a callee's byte or halfword loads from
+the caller's frame read no pointer. That matches the main loop's existing rule, which makes a sub-word load X.
+Block reads (memcpy) still count. It changed nothing on C3: the step-4 frame read was a memcpy.
+
+**Results** (pass 1; pt-ppbases options; the stack runs seeded, resolutions stable). Every run here includes
+`--cb-tables`, `--osi-tail` and `--osi-timer-extent`.
+
+| | step 4 (stack) | + timer extent | + element/GESC copies | + `--stack-subword-scalar` | no stack summaries |
+|---|---|---|---|---|---|
+| vap+312 / +324 | 653 / 651 | 593 / 591 | 565 / 563 | 565 / 563 | 621 / 619 |
+| node+0 | 588 | 586 | 559 | 559 | 614 |
+| g_ic+16 | 463 | 435 | 435 | 435 | 436 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same | the same | the same | the same |
+| `G-ESC g_ic` | `ieee80211_ht_attach+0x120` | `wifi_connect_process+0x1b0` stack-read | `ieee80211_assoc_req_construct+0x232` store-through-untracked | the same | `hostap_input+0x64` |
+| vap | `wifi_create_softap+0x4c` | the same | `ieee80211_assoc_req_construct+0x232` global-content-escaped | the same | `wifi_create_softap+0x4c` |
+| node | `wifi_create_softap+0x6c` | the same | `ieee80211_assoc_req_construct+0x232` field-of-escaped | the same | `wifi_create_softap+0x6c` |
+
+vap and node now first escape somewhere other than `wifi_create_softap`, but still only through `g_ic`'s escape.
+The `wpa_funcs` table stays `applied`. `hostap_input+0x682` is still `TOP` in this snapshot only because `g_ic`
+escapes first elsewhere.
+
+**The next root:** `ieee80211_assoc_req_construct+0x232`, `sb s6,1(a5)`. It is a byte store, through an untracked
+frame-buffer pointer, of a word loaded from a structure. The store path escapes a tracked value whatever the
+store's width. A byte store cannot carry a pointer that the model could load back as one, because sub-word loads
+are X. So an opt-in "sub-word stores carry X" (the store-side dual of `--stack-subword-scalar`) is the candidate.
+It needs the same ruling.
+
 ## Controls
 
-`controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`; one scenario per `--defsym CASE=n`) has 44 checks and 14
-mutants. Each check runs
+`controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
+has 58 checks and 20 mutants. Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -344,6 +407,17 @@ without and with the option where both matter.
 - OS-adapter tail calls (step 4, `c_osi.S`): a `_timer_disarm` tail jump with `&g_obj+40`.
   - Without `--osi-tail` it is unresolved and `g_obj` escapes; with it, `g_obj` does not escape.
   - A retaining slot (`_queue_send`) still escapes it.
+- Timer slots (step 5, `c_tmr.S`): `_timer_setfn`/`_timer_arm` on a timer embedded in `g_obj`, and
+  `_timer_disarm` as a tail jump.
+  - `g_obj` escapes without the option (`osi-slot:_timer_setfn`) and not with it.
+  - The bound argument escapes (`osi-timer-cb`).
+  - The callback is entered from outside (FN-ESC) and writes the node through its argument.
+  - The write covers `g_obj+40..59`, not `+60`.
+- Sub-word frame reads (step 5): with `--stack-subword-scalar`, a callee's byte load of the node's slot does not
+  escape it. A callee's memcpy of the slot does, and so does a word load.
+- Copies from globals (step 5, `c_ecopy.S`):
+  - an element-set copy under `--index` does not carry a word outside its elements;
+  - a copy from an escaped global carries ESC (soundness fix).
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -357,6 +431,8 @@ without and with the option where both matter.
   - callees reading no registers;
   - OS-adapter slots never retaining;
   - no writer check, an unseeded table slot, no `zext.b` range, `--osi-tail` off;
+  - the timer slot's argument not escaping, the callback not escaping, no timer write;
+  - sub-word reads widened to every load; element copies reading every word; no GESC on copies;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,

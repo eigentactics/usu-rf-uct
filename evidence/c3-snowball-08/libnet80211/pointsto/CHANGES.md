@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`), 44 checks and 14 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 58 checks and 20 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -97,6 +97,18 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   - `--osi-tail`: a `jr` whose target holds only OS-adapter slot atoms is that adapter call followed by the
     return. Before, it was an unresolved indirect tail call.
   - `--index`: `zext.b rd, rs` is `andi rd, rs, 255` (0..255). Before, it fell to the generic transfer (X).
+- Step 5:
+  - `--osi-timer-extent`: for `_timer_setfn`, `_timer_arm`, `_timer_disarm`, `_timer_done` and `_timer_arm_us`,
+    a0 (the ETSTimer) is not retained.
+    - Its 20 bytes take X: an `EXTW` write `off 0 width 20`, with setFM/setGM or smear, and zblock.
+    - `_timer_setfn`'s callback and argument escape (`osi-timer-cb:_timer_setfn`); the other arguments are scalars.
+    - Basis: ESP-IDF `esp_timer/src/ets_timer_legacy.c`, behind the C3 adapter wrappers.
+  - `--index`: a block copy from a global at an element set copies only the words its elements cover. Before,
+    it copied every word of the global.
+  - Soundness fix (with `--fnptr`): a block copy from an escaped global (GESC) carries X | ESC, as `loadfield`
+    already does.
+  - `--stack-subword-scalar` (with `--stack-summaries`): a callee's byte or halfword loads are not frame reads,
+    as the main loop treats sub-word loads as X.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
