@@ -6,10 +6,10 @@
  "counts": {
   "regraded": 1515,
   "accepted": 1488,
-  "synced": 139,
-  "strong_to_partial": 82,
+  "synced": 138,
+  "strong_to_partial": 81,
   "to_unverified": 25,
-  "arms_lost": 223,
+  "arms_lost": 222,
   "unreproduced_or_revoked_changed_not_synced": 28,
   "held_changed": 0
  },
@@ -29,8 +29,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "ble_ll_reset_rand_addr",
@@ -47,8 +46,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "ble_txpwr_set",
@@ -65,8 +63,7 @@
    },
    "arms_lost": -1,
    "outcome": "accepted",
-   "beyond_domain_cases": 3,
-   "twins": null
+   "beyond_domain_cases": 3
   },
   {
    "key": "btdm_controller_init",
@@ -83,8 +80,7 @@
    },
    "arms_lost": 39,
    "outcome": "accepted",
-   "beyond_domain_cases": 26,
-   "twins": null
+   "beyond_domain_cases": 26
   },
   {
    "key": "btdm_rw_run",
@@ -101,8 +97,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "coex_schm_btdm_callback",
@@ -119,8 +114,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "esp_ble_adv_aa_setting",
@@ -137,8 +131,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "esp_ble_clear_all_rxerr_cnt",
@@ -155,8 +148,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "esp_ble_clear_rand_addr",
@@ -173,8 +165,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "esp_ble_internal_test_reset",
@@ -191,8 +182,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "esp_ble_rxerr_record_en",
@@ -209,8 +199,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "esp_ble_scan_aa_setting",
@@ -227,8 +216,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "f_hci_le_set_ext_adv_data_cmd_handler",
@@ -245,8 +233,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "f_nvds_put",
@@ -263,8 +250,7 @@
    },
    "arms_lost": 6,
    "outcome": "accepted",
-   "beyond_domain_cases": 24,
-   "twins": null
+   "beyond_domain_cases": 24
   },
   {
    "key": "hci_le_add_dev_to_rslv_list_cmd_handler",
@@ -281,8 +267,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_clear_adv_sets_cmd_handler",
@@ -299,8 +284,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_clear_wlst_cmd_handler",
@@ -317,8 +301,7 @@
    },
    "arms_lost": 4,
    "outcome": "accepted",
-   "beyond_domain_cases": 14,
-   "twins": null
+   "beyond_domain_cases": 14
   },
   {
    "key": "hci_le_create_con_cancel_cmd_handler",
@@ -335,8 +318,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_create_con_cmd_handler",
@@ -353,8 +335,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_enc_cmd_handler",
@@ -371,8 +352,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_enh_rx_test_cmd_handler",
@@ -389,8 +369,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_enh_tx_test_cmd_handler",
@@ -407,8 +386,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_generate_dhkey_cmd_handler",
@@ -425,8 +403,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_ltk_req_neg_reply_cmd_handler",
@@ -443,8 +420,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_ltk_req_reply_cmd_handler",
@@ -461,8 +437,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_rd_loc_rslv_addr_cmd_handler",
@@ -479,8 +454,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 6,
-   "twins": null
+   "beyond_domain_cases": 6
   },
   {
    "key": "hci_le_rd_local_p256_public_key_cmd_handler",
@@ -497,8 +471,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_rd_max_adv_data_len_cmd_handler",
@@ -515,8 +488,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_rd_nb_supp_adv_sets_cmd_handler",
@@ -533,8 +505,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_rd_peer_rslv_addr_cmd_handler",
@@ -551,8 +522,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 6,
-   "twins": null
+   "beyond_domain_cases": 6
   },
   {
    "key": "hci_le_rmv_adv_set_cmd_handler",
@@ -569,8 +539,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_rx_test_cmd_handler",
@@ -587,8 +556,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_adv_set_rand_addr_cmd_handler",
@@ -605,8 +573,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_ext_adv_data_cmd_handler",
@@ -623,8 +590,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_ext_adv_en_cmd_handler",
@@ -641,8 +607,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_per_adv_data_cmd_handler",
@@ -659,8 +624,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_per_adv_en_cmd_handler",
@@ -677,8 +641,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_per_adv_param_cmd_handler",
@@ -695,8 +658,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_phy_cmd_handler",
@@ -713,8 +675,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_scan_en_cmd_handler",
@@ -731,8 +692,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_set_scan_param_cmd_handler",
@@ -749,8 +709,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_start_enc_cmd_handler",
@@ -767,8 +726,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_test_end_cmd_handler",
@@ -785,8 +743,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_le_tx_test_cmd_handler",
@@ -803,8 +760,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_set_ctrl_to_host_flow_ctrl_cmd_handler",
@@ -821,8 +777,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "hci_set_evt_mask_cmd_handler",
@@ -839,8 +794,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "hci_set_evt_mask_page_2_cmd_handler",
@@ -857,8 +811,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "hci_vendor_ble_clear_adv_cmd_handler",
@@ -875,8 +828,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "hci_vendor_ble_init_adv_flow_control_cmd_handler",
@@ -893,8 +845,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_vendor_ble_qa_test_cmd_handler",
@@ -911,8 +862,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_vendor_ble_update_adv_report_flow_control_cmd_handler",
@@ -929,8 +879,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler",
@@ -947,8 +896,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "hci_vs_ble_qa_clear_rand_addr_cmd_handler",
@@ -965,8 +913,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "hci_vs_ble_qa_set_scan_aa_cmd_handler",
@@ -983,8 +930,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "hci_vs_ble_qa_set_scan_backoff_upperlimit_cmd_handler",
@@ -1001,8 +947,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "hci_wr_auth_payl_to_cmd_handler",
@@ -1019,8 +964,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "ll_enc_req_handler",
@@ -1037,8 +981,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "ll_enc_rsp_handler",
@@ -1055,8 +998,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "ll_pause_enc_rsp_handler",
@@ -1073,8 +1015,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "ll_phy_rsp_handler",
@@ -1091,8 +1032,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "ll_ping_rsp_handler",
@@ -1109,8 +1049,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "ll_start_enc_req_handler",
@@ -1127,8 +1066,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "ll_start_enc_rsp_handler",
@@ -1145,8 +1083,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llc_auth_payl_nearly_to_handler",
@@ -1163,8 +1100,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llc_auth_payl_real_to_handler",
@@ -1181,8 +1117,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llc_encrypt_ind_handler",
@@ -1199,8 +1134,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llc_op_encrypt_ind_handler",
@@ -1217,8 +1151,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llc_op_le_ping_ind_handler",
@@ -1235,8 +1168,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llc_op_phy_upd_ind_handler",
@@ -1253,8 +1185,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llc_rem_llcp_rsp_to_handler",
@@ -1271,8 +1202,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "lld_adv_rep_ind_handler_hack",
@@ -1289,8 +1219,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "lld_peer_rpa_res",
@@ -1307,8 +1236,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "lld_peer_rpa_to_id",
@@ -1325,8 +1253,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "lld_phy_upd_cfm_handler",
@@ -1343,8 +1270,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "lld_priv_rpa_res",
@@ -1361,8 +1287,7 @@
    },
    "arms_lost": 7,
    "outcome": "accepted",
-   "beyond_domain_cases": 5,
-   "twins": null
+   "beyond_domain_cases": 5
   },
   {
    "key": "lld_scan_end_ind_handler_hack",
@@ -1379,8 +1304,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "lld_wl_rpa_res",
@@ -1397,8 +1321,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "llm_adv_reports_list_remove",
@@ -1415,8 +1338,7 @@
    },
    "arms_lost": 4,
    "outcome": "accepted",
-   "beyond_domain_cases": 3,
-   "twins": null
+   "beyond_domain_cases": 3
   },
   {
    "key": "llm_scan_period_to_handler_hack",
@@ -1433,8 +1355,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "llm_util_check_adv_report_list_by_hash",
@@ -1451,8 +1372,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "r_aes_cmac_start",
@@ -1469,8 +1389,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_aes_k1_continue",
@@ -1487,8 +1406,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_aes_k2_continue",
@@ -1505,8 +1423,7 @@
    },
    "arms_lost": 4,
    "outcome": "accepted",
-   "beyond_domain_cases": 15,
-   "twins": null
+   "beyond_domain_cases": 15
   },
   {
    "key": "r_aes_k3_continue",
@@ -1523,8 +1440,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_aes_k4_continue",
@@ -1541,8 +1457,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_ble_util_buf_acl_tx_alloc",
@@ -1559,8 +1474,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "r_ble_util_data_rx_buf_reset",
@@ -1577,8 +1491,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_bt_bb_isr_hack",
@@ -1595,8 +1508,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 8,
-   "twins": null
+   "beyond_domain_cases": 8
   },
   {
    "key": "r_btdm_task_post_from_isr_hack",
@@ -1613,8 +1525,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_btdm_task_post_hack",
@@ -1631,8 +1542,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_btdm_vnd_offload_post",
@@ -1649,8 +1559,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 7,
-   "twins": null
+   "beyond_domain_cases": 7
   },
   {
    "key": "r_btdm_vnd_offload_post_from_isr",
@@ -1667,8 +1576,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 7,
-   "twins": null
+   "beyond_domain_cases": 7
   },
   {
    "key": "r_emi_init",
@@ -1685,8 +1593,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_flash_init",
@@ -1703,8 +1610,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_h4tl_rx_done",
@@ -1721,8 +1627,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "r_hci_build_le_evt",
@@ -1739,8 +1644,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 13,
-   "twins": null
+   "beyond_domain_cases": 13
   },
   {
    "key": "r_hci_cmd_reject",
@@ -1757,8 +1661,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_hci_init",
@@ -1775,8 +1678,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 7,
-   "twins": null
+   "beyond_domain_cases": 7
   },
   {
    "key": "r_hci_tl_init",
@@ -1793,8 +1695,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 4,
-   "twins": null
+   "beyond_domain_cases": 4
   },
   {
    "key": "r_hci_tl_send",
@@ -1811,8 +1712,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_ke_task_init",
@@ -1829,8 +1729,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_ke_task_schedule_hack",
@@ -1847,8 +1746,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_ke_timer_init",
@@ -1865,8 +1763,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_llc_hci_command_handler_pre",
@@ -1883,8 +1780,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "r_llc_llcp_pdu_handler_pre",
@@ -1901,8 +1797,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "r_llc_rem_con_upd_proc_continue_hack",
@@ -1919,8 +1814,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "r_lld_adv_evt_start_cbk",
@@ -1937,26 +1831,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
-  },
-  {
-   "key": "r_lld_adv_pkt_rx",
-   "body": "r_lld_adv_pkt_rx",
-   "before": {
-    "strength": "strong",
-    "coverage": "candidate",
-    "branch_coverage": "5/5"
-   },
-   "after": {
-    "strength": "partial",
-    "coverage": "candidate",
-    "branch_coverage": "4/5"
-   },
-   "arms_lost": 1,
-   "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_adv_start",
@@ -1973,8 +1848,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 2,
-   "twins": null
+   "beyond_domain_cases": 2
   },
   {
    "key": "r_lld_con_cleanup",
@@ -1991,8 +1865,7 @@
    },
    "arms_lost": 7,
    "outcome": "accepted",
-   "beyond_domain_cases": 16,
-   "twins": null
+   "beyond_domain_cases": 16
   },
   {
    "key": "r_lld_con_frm_isr_eco",
@@ -2009,8 +1882,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_init_evt_start_cbk",
@@ -2027,8 +1899,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_init_frm_eof_isr",
@@ -2045,8 +1916,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_init_process_pkt_tx",
@@ -2063,8 +1933,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_init_start_hack",
@@ -2081,8 +1950,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_llcp_rx_ind_handler_hack",
@@ -2099,8 +1967,7 @@
    },
    "arms_lost": 12,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_per_adv_evt_start_cbk",
@@ -2117,8 +1984,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_lld_per_adv_frm_isr",
@@ -2135,8 +2001,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_llm_activity_free_get",
@@ -2153,8 +2018,7 @@
    },
    "arms_lost": 2,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_llm_adv_set_release",
@@ -2171,8 +2035,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_llm_env_adv_dup_filt_init_eco",
@@ -2189,8 +2052,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "r_llm_is_dev_synced",
@@ -2207,8 +2069,7 @@
    },
    "arms_lost": -1,
    "outcome": "accepted",
-   "beyond_domain_cases": 3,
-   "twins": null
+   "beyond_domain_cases": 3
   },
   {
    "key": "r_nvds_browse_tag",
@@ -2225,8 +2086,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_nvds_erase",
@@ -2243,8 +2103,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_nvds_init",
@@ -2261,8 +2120,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_nvds_purge",
@@ -2279,8 +2137,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_nvds_read",
@@ -2297,8 +2154,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_nvds_write",
@@ -2315,8 +2171,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_rwble_isr_hack",
@@ -2333,8 +2188,7 @@
    },
    "arms_lost": 5,
    "outcome": "accepted",
-   "beyond_domain_cases": 4,
-   "twins": null
+   "beyond_domain_cases": 4
   },
   {
    "key": "r_rwip_driver_init",
@@ -2351,8 +2205,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 7,
-   "twins": null
+   "beyond_domain_cases": 7
   },
   {
    "key": "r_rwip_sleep",
@@ -2369,8 +2222,7 @@
    },
    "arms_lost": 18,
    "outcome": "accepted",
-   "beyond_domain_cases": 25,
-   "twins": null
+   "beyond_domain_cases": 25
   },
   {
    "key": "r_sch_alarm_clear",
@@ -2387,8 +2239,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_sch_arb_insert",
@@ -2405,8 +2256,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 15,
-   "twins": null
+   "beyond_domain_cases": 15
   },
   {
    "key": "r_sch_arb_remove",
@@ -2423,8 +2273,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "r_sch_plan_offset_req",
@@ -2441,8 +2290,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 12,
-   "twins": null
+   "beyond_domain_cases": 12
   },
   {
    "key": "r_sch_plan_rem",
@@ -2459,8 +2307,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   },
   {
    "key": "r_sch_slice_fg_remove",
@@ -2477,8 +2324,7 @@
    },
    "arms_lost": 1,
    "outcome": "accepted",
-   "beyond_domain_cases": 1,
-   "twins": null
+   "beyond_domain_cases": 1
   },
   {
    "key": "rw_pre_main",
@@ -2495,8 +2341,7 @@
    },
    "arms_lost": 3,
    "outcome": "accepted",
-   "beyond_domain_cases": 14,
-   "twins": null
+   "beyond_domain_cases": 14
   },
   {
    "key": "sdk_config_set_derived_opts",
@@ -2513,8 +2358,7 @@
    },
    "arms_lost": null,
    "outcome": "infrastructure_failure",
-   "beyond_domain_cases": null,
-   "twins": null
+   "beyond_domain_cases": null
   }
  ]
 }

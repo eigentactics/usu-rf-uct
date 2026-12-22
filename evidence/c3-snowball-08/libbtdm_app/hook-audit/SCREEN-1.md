@@ -18,8 +18,9 @@ census, are not built yet (below). Until all three are in, `strong` for libbtdm_
     `ip_`/`mod_`/`plf_slot_N` is the function the pinned archive's `r_*_funcs_ro` table holds at
     byte N, from its `R_RISCV_32` relocations.
   - `tools/stub_retsets.py` derives each result set over the pinned libbtdm_app.a members. A set is
-    **exact** only if it is all constants with no marker: 605 callees.
-  - The other 2987 are unconstrained, with the reason recorded: OS-adapter,
+    **exact** only if it is all constants with no marker: 556 callees.
+  - 114 callees are held and left out of the table (held (private); see
+    coordinator); they are never screened. The other 2922 are unconstrained, with the reason recorded: OS-adapter,
     coexistence and PHY slots; empty slots; functions the archive does not define; loads, indirect
     calls, entry values or external callees.
   - For ROM-bound callees the set is the archive copy's. That is the ledger unit; ROM equivalence
@@ -27,8 +28,8 @@ census, are not built yet (below). Until all three are in, `strong` for libbtdm_
 - **Which callees each body meets** (`tools/bt_stub_callers.py` → `btdm_stub_callers.json`).
   - Most callees are reached through ROM tables, so the tool records the stubs that each body's
     tracked retail runs call, over all its cases, with the most calls in any one run.
-  - 207 non-held bodies meet 259 body/callee pairs with an
-    exact set (173 distinct callees). Held bodies are not in the tracked table and are not
+  - 206 non-held bodies meet 258 body/callee pairs with an
+    exact set (172 distinct callees). Held bodies are not in the tracked table and are not
     screened: held (private); see coordinator.
 - **Conditions.** `targets.cases()` attaches one label_realize `stub` condition per such callee to
   every case not already labelled. It does this after the domain-override check, so case digests
@@ -41,8 +42,8 @@ census, are not built yet (below). Until all three are in, `strong` for libbtdm_
     word) include an out-of-set value gets up to 3 in-domain twins after every other case. Twin j
     answers each such callee with the j-th value of its set.
   - This applies only when every such callee is uncoupled (`tools/bt_stub_coupling.py` →
-    `btdm_stub_coupling.json`, via `tools/mesh_stub_coupling.py --args-only`; 124
-    twinnable, 32 of the 173 met) and called at most once
+    `btdm_stub_coupling.json`, via `tools/mesh_stub_coupling.py --args-only`; 115
+    twinnable, 32 of the 172 met) and called at most once
     in any run.
   - Twins carry the conditions too.
 - All three tables, and label_realize.py, are hashed into the receipts' `oracle_files`.
@@ -52,11 +53,11 @@ census, are not built yet (below). Until all three are in, `strong` for libbtdm_
 - 1488 accepted. 27 fail as "fixture lacks cases, mutant
   detection, or both outcomes": every case realizes a condition, so no in-domain case is left to
   grade them.
-- `ledger_sync --without-evidence` was applied to the 139 non-held entries the screen
+- `ledger_sync --without-evidence` was applied to the 138 non-held entries the screen
   changed that are not already `unreproduced` or `revoked`:
-  - 82 go **strong → partial**;
+  - 81 go **strong → partial**;
   - 25 go **unverified** (prior coverage kept);
-  - 223 counted sites are lost in total.
+  - 222 counted sites are lost in total.
 - 28 `unreproduced`/`revoked` entries also changed
   and were left alone. Held bodies changed: 0.
 - One partial entry (`r_llm_is_dev_synced`, 4/5 → 5/5 through twins) was kept `partial`: no
@@ -162,7 +163,6 @@ is made. The arm stays uncovered until a searched or hand case with real results
 | `r_llc_hci_command_handler_pre` | 2/2 strong (whole) | 1/2 partial | 1 |
 | `r_llc_llcp_pdu_handler_pre` | 2/2 strong (whole) | 0/2 partial | 2 |
 | `r_llc_rem_con_upd_proc_continue_hack` | 15/15 strong (whole) | 14/15 partial | 1 |
-| `r_lld_adv_pkt_rx` | 5/5 strong (candidate) | 4/5 partial | 1 |
 | `r_lld_init_start_hack` | 1/1 strong (candidate) | 0/1 partial | 1 |
 | `r_llm_activity_free_get` | 3/3 strong (whole) | 1/3 partial | 2 |
 | `r_llm_adv_set_release` | 9/9 strong (whole) | unverified (prior whole) | — |

@@ -16,6 +16,9 @@ Everything else is "unconstrained", with the reason:
   - a callee the archive does not define.
 For a ROM-bound callee the set is its archive copy's: the archive body is the ledger unit, and
 ROM equivalence is the separate debt (2026-12-18 coex batch 4 ruling).
+Markers keep only their kind and offset (no instruction text). With --held FILE (the coordinator's
+private held list: members, bodies, substrings), held callees are left out of the table altogether
+and only counted: held (private); see coordinator. They are then never screened.
 
     . $IDF_PATH/export.sh
     python3 -B tools/bt_stub_returns.py --out oracle/rv32/btdm_stub_returns.json
@@ -71,6 +74,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--idf", type=Path, default=None)
+    ap.add_argument("--held", type=Path, help="private held list; held callees are left out and counted")
     a = ap.parse_args()
     import os
     idf = a.idf or Path(os.environ["IDF_PATH"])
@@ -115,6 +119,11 @@ def main():
                         sets[f] = sr.show(sr.retset(rd, where, f))
                     except Exception as exc:   # e.g. an empty section: no set, never a guess
                         sets[f] = [f"ANALYSIS-ERROR:{type(exc).__name__}"]
+    held = json.loads(a.held.read_text()) if a.held else {"members": [], "bodies": [], "substrings": []}
+
+    def is_held(n):
+        return n in held["bodies"] or any(x in n for x in held["substrings"])
+    dropped = {cb for cb in names if is_held(cb) or is_held(function.get(cb, cb))}
     exact = {}
     for cb, f in sorted(function.items()):
         if cb in unconstrained:
@@ -123,12 +132,14 @@ def main():
         if vals and all(re.fullmatch(r"-?0x[0-9a-f]+", v) for v in vals):
             exact[cb] = sorted({int(v, 16) & 0xffffffff for v in vals})
         else:
-            unconstrained[cb] = f"{f}: " + (" ".join(vals) or "no result")
-    out = {"about": __doc__.strip().splitlines()[0], "archive_sha256": SHA,
-           "function": {cb: f for cb, f in sorted(function.items()) if cb != f},
-           "exact": exact, "unconstrained": dict(sorted(unconstrained.items()))}
+            unconstrained[cb] = f"{f}: " + (" ".join(re.sub(r"\[.*$", "", v) for v in vals) or "no result")
+    out = {"about": __doc__.strip().splitlines()[0], "archive_sha256": SHA, "held_left_out": len(dropped),
+           "function": {cb: f for cb, f in sorted(function.items()) if cb != f and cb not in dropped},
+           "exact": {cb: v for cb, v in exact.items() if cb not in dropped},
+           "unconstrained": {cb: v for cb, v in sorted(unconstrained.items()) if cb not in dropped}}
     a.out.write_text(json.dumps(out, indent=1) + "\n")
-    print(f"{len(names)} callbacks: {len(exact)} exact, {len(unconstrained)} unconstrained")
+    print(f"{len(names)} callbacks: {len(out['exact'])} exact, {len(out['unconstrained'])} unconstrained, "
+          f"{len(dropped)} held left out")
 
 
 if __name__ == "__main__":
