@@ -1610,3 +1610,19 @@ shipped.
 **Promoted candidate → whole (1):** `ieee80211_output_pending_eb` (method `override`; caller
 `ieee80211_output_process`). This is the route QUEUE-2 predicted: `roc_op_end` returns to the home channel
 without flushing the off-channel list, unlike the scans in apiz7r.
+
+## Board round apiqs5 (QUEUE-2 S5 redesign): attempt, no promotion (2026-12-22)
+
+This is the coordinator-approved S5 redesign, probe scenario `qs5`. Three of our own C3 boards use our hostapd
+router on channel 1:
+- peer R: the fixed root, with two child slots from boot;
+- peer P: R's child;
+- max layer 3 on all three.
+
+Before `esp_mesh_start`, the measured board names P's mesh AP as its parent with `esp_mesh_set_parent`
+(MESH_NODE, layer 3). P's BSSID was seen in a passive scan, but without an SSID, so the stack's `ESPM_` form was
+used. The call returned `ESP_ERR_MESH_ARGUMENT` (0x4008) in both retail and source. The board then joined R
+directly at layer 2. Turning self-organised selection on and setting the high parent-RSSI threshold both
+returned 0, but no parent switch followed. None of `esp_mesh_set_parent_candidate`,
+`wifi_mesh_parent_candidate_set_progress` or `_cnx_start_connect_without_scan` was entered. All three boards
+were restored and read back. Evidence: `apiqs5-20261222T092453/`.
