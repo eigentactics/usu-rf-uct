@@ -1,0 +1,172 @@
+{
+ "schema": "rom-equiv-debt/1",
+ "date": "2026-12-21",
+ "lane": "claude/rom-equiv",
+ "rom_elf": "esp32c3_rev3_rom.elf (esp-rom-elfs 20260528)",
+ "method": "rom_equiv.py show + both raw objdump --disassemble listings per pair; caller sets per the 2026-12-18 ROM caller-set ruling (override image)",
+ "rows": [
+  {
+   "item": "ieee80211_search_node",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "tool_class": "differs",
+   "verdict": "pending",
+   "kind": "dead-difference once a1 != NULL at every caller",
+   "residual": "eb+4 (lldesc) and lldesc+4 (frame buffer) non-NULL on every eb reaching the TX output path (points-to L-EB4 plus an lld+4 lemma; none closed)",
+   "callers": {
+    "ieee80211_output_do+0xa4": "non-NULL (own beqz a1 at +0x16 returns first; s6 callee-saved)",
+    "ieee80211_amsdu_send_check+0x56": "*(*(eb+4)+4); dereferenced before the call (faults-first, not a basis)",
+    "ieee80211_amsdu_encap_check+0x4a": "*(*(eb2+4)+4); open",
+    "ieee80211_output_process+0xce,+0x1a6": "*(*(eb+4)+4); open",
+    "ROM ieee80211_output_process 0x40044102 via net80211_funcs+28": "*(*(eb+4)+4); open"
+   },
+   "next": "when the lemma closes: PENDING_EQUIV -> TRIAGE_04_EQUAL; board: apiz1r-style C3_ROM_OVERRIDE round, scenario z1, with ieee80211_search_node in C3_ROM_OVERRIDE_ONLY"
+  },
+  {
+   "item": "wDev_IndicateAmpdu",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "tool_class": "placeholder",
+   "verdict": "DIFFERS (moot)",
+   "kind": "rev3 ROM copy is a bare ret; archive 746 B",
+   "next": "none: terminal no-c3-caller already (libpp/dispositions.json); debt closed"
+  },
+  {
+   "item": "ppGetTxQFirstAvail_Locked",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "tool_class": "similar",
+   "verdict": "EQUAL",
+   "kind": "compiler-only (48*q by shifts vs mul; branchless select vs branch)",
+   "next": "none: no-c3-caller (desk 3); debt closed"
+  },
+  {
+   "item": "hal_mac_is_low_rate_enabled",
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "tool_class": "similar",
+   "verdict": "EQUAL",
+   "kind": "compiler-only (MMIO address materialisation)",
+   "next": "none: no-c3-caller (desk 4); debt closed"
+  },
+  {
+   "item": "wDev_GetNoiseFloor",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "tool_class": "differs",
+   "verdict": "EQUAL",
+   "kind": "designed-indirection (wDevCtrl_ptr = .LANCHOR2 in wdev_data_init) + compiler-only",
+   "next": "none: no-c3-caller (desk 4); debt closed"
+  },
+  {
+   "item": "rssi_margin",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "tool_class": "differs",
+   "verdict": "DIFFERS",
+   "kind": "no-RSSI sentinel 255 (ROM) vs 127 (archive); triage-02 hazard 4 re-confirmed",
+   "next": "stays ROM_ONLY/group_c; terminal disposition needs ruling R3; no board action"
+  },
+  {
+   "item": "pm_enable_sleep_delay_timer",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "tool_class": "differs",
+   "verdict": "DIFFERS",
+   "kind": "archive-only store of 1 to g_pm+440 (read by the image's pm_wake_done)",
+   "next": "stays ROM_ONLY; ruling R3; no board action"
+  },
+  {
+   "item": "pm_disable_sleep_delay_timer",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "tool_class": "differs",
+   "verdict": "DIFFERS",
+   "kind": "archive-only store of 0 to g_pm+440",
+   "next": "stays ROM_ONLY; ruling R3; ledger 'whole' rests on a pre-05975e31 override receipt (reach fact, still valid)"
+  },
+  {
+   "item": "vnd_hci_command_handler_wrapper",
+   "archive": "libbtdm_app.a",
+   "member": "vshci_task.o",
+   "tool_class": "equivalent",
+   "verdict": "EQUAL",
+   "kind": "compiler-only: tail-call target register t1 (ROM) vs a5 (archive); target r_vnd_hci_command_handler reads a0..a3 only",
+   "reach": "retail runs the ROM copy 0x400317c4 via ROM vshci_msg_handler_tab (0x3ff1b57c, msg 0x1105); flash wrapper section discarded in the retail BLE link",
+   "next": "override cannot route a caller to our C; ruling R4"
+  },
+  {
+   "item": "llm_rpa_renew_to_handler (static twin)",
+   "archive": "libbtdm_app.a",
+   "member": "llm_task.o",
+   "tool_class": null,
+   "verdict": "DIFFERS",
+   "kind": "archive LOCAL 38 B assert stub (llm_task.c:163) vs ROM LOCAL full handler 0x4002dc2c",
+   "retail_link_check": {
+    "image": "tools/check-ble-workload.sh retail at main 100692af (build host, NimBLE)",
+    "elf_sha256": "16842f080b0710d90bcc1205359fdc6c4c97295ed22aa3b0fddf84ea8486ea0f",
+    "discarded": [
+     ".text.llm_rpa_renew_to_handler (llm_task.o)",
+     ".rodata.llm_msg_handler_tab (llm_task.o)",
+     ".text.vnd_hci_command_handler_wrapper (vshci_task.o)"
+    ],
+    "nm": {
+     "llm_rpa_renew_to_handler": "0 A",
+     "r_llm_msg_handler_tab_p_get": "0x400013bc A",
+     "llm_rpa_renew_to_handler_hack": "flash T",
+     "r_ke_task_schedule_hack": "flash T",
+     "r_ke_task_handler_get_overwrite": "flash T"
+    }
+   },
+   "next": "propose no-c3-caller (ruling R5); correct the libbtdm_app README sentence on llm_msg_handler_tab"
+  },
+  {
+   "item": "18 option-gated BT handlers (PENDING_EQUIV)",
+   "archive": "libbtdm_app.a",
+   "verdict": "pending on ruling R1",
+   "gate": {
+    "slot": "r_plf_funcs_p+240 = r_sdk_config_get_opts_ext (flash) -> &sdk_cfg_opts_ext (.bss, 40 B) <- memcpy(cfg+32) in btdm_controller_init",
+    "byte+24 (cfg.ble_50_feat_supp)": [
+     "hci_le_set_phy_cmd_handler",
+     "ll_phy_req_handler",
+     "ll_phy_rsp_handler",
+     "llc_op_phy_upd_ind_handler",
+     "lld_phy_upd_cfm_handler",
+     "r_lld_adv_dynamic_pti_process"
+    ],
+    "byte+32 (cfg.enc_en)": [
+     "hci_le_ltk_req_neg_reply_cmd_handler",
+     "hci_le_ltk_req_reply_cmd_handler",
+     "hci_le_start_enc_cmd_handler",
+     "ll_enc_req_handler",
+     "ll_enc_rsp_handler",
+     "ll_pause_enc_req_handler",
+     "ll_pause_enc_rsp_handler",
+     "ll_start_enc_req_handler",
+     "ll_start_enc_rsp_handler",
+     "llc_encrypt_ind_handler",
+     "llc_op_encrypt_ind_handler",
+     "lld_con_param_upd_cfm_handler"
+    ],
+    "default_values": "both 1 (CONFIG_BT_CTRL_BLE_SECURITY_ENABLE=y; CONFIG_BT_BLE_50_FEATURES_SUPPORTED=y with Bluedroid); esp_bt_controller_init validates neither"
+   },
+   "next": "R1 pinned-config: EQUAL after a CFG-based writer census of sdk_cfg_opts_ext; desk: TRIAGE_04_EQUAL + removed-romov rebuild; board: BLE connection rounds (C3_BLE_SMP=ON; PHY update over VHCI). R1 hand-written-config: all 18 terminal DIFFERS -> ROM_ONLY"
+  },
+  {
+   "item": "8 hook-gated BT bodies + 1 PENDING_HIGH_SLOT (non-held)",
+   "archive": "libbtdm_app.a",
+   "verdict": "pending (unchanged)",
+   "next": "#1320 build guard pinning the linked hook body; not attempted"
+  },
+  {
+   "item": "held BT bodies",
+   "count": 3,
+   "verdict": "not examined (held; see coordinator)"
+  },
+  {
+   "item": "held Wi-Fi body",
+   "count": 1,
+   "verdict": "not examined (held; see coordinator)"
+  }
+ ]
+}
