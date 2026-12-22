@@ -314,3 +314,17 @@ BLE TX was -12 dBm, set and read back for every power type. Evidence: `vhci-swee
 
 **Promoted candidate → whole:** 109 libbtdm_app bodies (`promote --fixture
 c3-snowball-08/libbtdm_app/vhci-sweep-20261222T062526`). None of them is held or carries a disposition.
+
+## BLE VHCI round 2 (DTM): 20 bodies whole (2026-12-22)
+
+Round 2 of `ROUNDS.md` on one board with no peer:
+- DTM transmitter and receiver tests on BLE RF channels 39 (2480 MHz) and 12 (2426 MHz) only;
+- 14 TX tests of 150 ms at -24 dBm, with every BLE power type set and read back.
+
+Evidence: `vhci-dtm-20261222T065718/`.
+- Retail, removed and removed-romov passed, and their BLE HCI, PASS and VALUE lines are identical.
+- All 8 coverage shards passed.
+- The override shards are pooled by `romov_reach.py --bt` and registered as in round 1.
+- The board's factory image was read back before every session and restored afterwards (factory-ok).
+
+**Promoted candidate → whole:** 20 libbtdm_app bodies, none held or disposed.
