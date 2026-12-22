@@ -3643,14 +3643,15 @@ static bool scen_qs2_wait(volatile unsigned *counter, unsigned from, unsigned te
     return *counter != from;
 }
 
-static void scen_qs2_join(const char *ssid, size_t len, const uint8_t bssid[6], const char *what)
+static void scen_qs2_join(const char *ssid, size_t len, const uint8_t bssid[6], bool owe, const char *what)
 {
     wifi_config_t cfg = {0};
     memcpy(cfg.sta.ssid, ssid, len);
     cfg.sta.channel = 1;
-    cfg.sta.owe_enabled = 1;
-    cfg.sta.bssid_set = 1;
-    memcpy(cfg.sta.bssid, bssid, 6);
+    cfg.sta.owe_enabled = owe;
+    cfg.sta.bssid_set = bssid != NULL;
+    if (bssid)
+        memcpy(cfg.sta.bssid, bssid, 6);
     cfg.sta.pmf_cfg.capable = true;
     cfg.sta.failure_retry_cnt = 1;
     QS2_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), what);
@@ -3707,9 +3708,13 @@ static esp_err_t owe_bssid_qs2(void)
         esp_wifi_clear_ap_list();
     }
 
+    /* Diagnosis controls: the open BSS with OWE off and no bssid_set; the OWE BSS by SSID only. */
+    scen_qs2_join(open_ssid, sizeof open_ssid - 1, NULL, false, "join control open no-owe no-bssid");
+    scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, NULL, true, "join control owe ssid-only");
+
     /* 1 and 2: joins with bssid_set to the open, then the OWE BSS. */
-    scen_qs2_join(open_ssid, sizeof open_ssid - 1, open_bssid, "join open bssid_set");
-    scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, owe_bssid, "join owe bssid_set");
+    scen_qs2_join(open_ssid, sizeof open_ssid - 1, open_bssid, true, "join open bssid_set");
+    scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, owe_bssid, true, "join owe bssid_set");
 
     /* 3. Back-to-back passive scan starts, disconnected. */
     wifi_scan_config_t scan = {.scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 120,
