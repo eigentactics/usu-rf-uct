@@ -61,6 +61,34 @@ def path(name):
     return p if p.is_file() else None
 
 
+def paths(name):
+    """Every fixture module body `name`'s module imports, itself first, followed transitively
+    (`from btdm_app_fixtures import X [as Y], ...` lines naming a sibling module, e.g. _llm_scan or
+    another body's module, and `from btdm_app_fixtures.X import ...`), so verify.py can hash all of them (coordinator ruling 2026-12-22). []
+    for a body without a module. Names that are not module files (case_memory, activity_free_get)
+    are skipped; __init__.py itself is hashed by the caller."""
+    import re
+    first = path(name)
+    if first is None:
+        return []
+    out, todo = [], [first]
+    while todo:
+        p = todo.pop(0)
+        if p in out:
+            continue
+        out.append(p)
+        for line in p.read_text().splitlines():
+            m = re.match(r"\s*from btdm_app_fixtures(?:\.(\w+))? import (.+)$", line)
+            if not m:
+                continue
+            names = [m.group(1)] if m.group(1) else [item.strip().split()[0] for item in m.group(2).split(",")]
+            for item in names:
+                sib = HERE / f"{item}.py"
+                if sib.is_file() and sib not in out:
+                    todo.append(sib)
+    return out
+
+
 def case_memory(arena, overlay=(), ret_by_cb=None):
     """Arena bytes plus out-of-arena overlays and per-callback returns."""
     from targets import CaseMemory
