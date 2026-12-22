@@ -1446,6 +1446,73 @@ static esp_err_t mesh_scenario_b(void)
     return ESP_OK;
 }
 
+#if defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B)
+// Scenarios qs4a and qs4b (n80 QUEUE-2 S4, coordinator rulings 2026-12-22): two of our own C3 boards with the rig's own
+// hostapd AP as the mesh router on channel 1 (per-round random router SSID C3_MESH_SCEN_ROUTER and passphrase
+// C3_MESH_SCEN_PSK, also the mesh-AP password). No A-MSDU sender; normal-priority senders only.
+//   qs4a: the peer is the fixed root, connected to the router, with a 1000 TU beacon interval set before
+//         esp_mesh_start (wifi-peer C3_PEER_MESH_ROOT, C3_PEER_MESH_BI1000); this board is its child.
+//     A1. joined, 60 s in RUN; then one passive scan of channel 1;
+//     A2. "c3m duty30": the root calls esp_mesh_ps_duty_signaling(1) once a second for 30 s;
+//     A3. five times: "c3m deauth" (the root deauthenticates this child by AID), and in the same loop 30
+//         non-blocking esp_mesh_send packets to the root; then wait for the rejoin.
+//   qs4b: the peer is self-organised (C3_PEER_MESH_SELF) and becomes root first; this board starts later as a
+//         designated root (esp_mesh_fix_root(true), MESH_ROOT); 90 s of root conflict handling, events logged.
+static esp_err_t mesh_scenario_qs4(void)
+{
+#ifdef C3_MESH_SCENARIO_QS4A
+    bool joined = scen_wait(&scen_parent, true, 1200);
+    printf("CAND scen-qs4 parent joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
+    /* A1. The parent's 1000 TU beacons while in RUN; then a passive scan of channel 1. */
+    vTaskDelay(pdMS_TO_TICKS(60000));
+    scen_child_queries("a1");
+    wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 300};
+    printf("CANDINFO scen-qs4 a1 passive scan ch1 err=0x%x\n", (unsigned)esp_wifi_scan_start(&scan, true));
+    esp_wifi_clear_ap_list();
+    /* A2. The root's duty signaling once a second for 30 s. */
+    printf("CANDINFO scen-qs4 a2 ask duty30 err=0x%x\n", (unsigned)scen_send_root("c3m duty30"));
+    vTaskDelay(pdMS_TO_TICKS(35000));
+    scen_child_queries("a2");
+    /* A3. Non-blocking sends queued while the root deauthenticates this child. */
+    static const char text[] = "c3m qs4 data";
+    for (unsigned round = 0; round < 5; round++) {
+        if (!scen_wait(&scen_parent, true, 900)) {
+            printf("CANDINFO scen-qs4 a3 round %u no parent\n", round);
+            continue;
+        }
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        esp_err_t cue = scen_send_root("c3m deauth");
+        unsigned ok = 0, refused = 0;
+        for (unsigned i = 0; i < 30; i++) {
+            mesh_data_t data = {.data = (uint8_t *)text, .size = sizeof text, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_DEF};
+            if (esp_mesh_send(NULL, &data, MESH_DATA_P2P | MESH_DATA_NONBLOCK, NULL, 0) == ESP_OK)
+                ok++;
+            else
+                refused++;
+        }
+        bool lost = scen_wait(&scen_parent, false, 100);
+        printf("CANDINFO scen-qs4 a3 round %u cue=0x%x queued=%u refused=%u lost=%d\n", round, (unsigned)cue, ok, refused, lost);
+    }
+    bool back = scen_wait(&scen_parent, true, 1200);
+    printf("CAND scen-qs4 a3 rejoined=%d\n", back);
+    printf("CANDINFO scen-qs4 parent joins=%u losses=%u\n", scen_parent_joins, scen_parent_losses);
+#else
+    /* B. This board is a designated root next to the peer's elected root on the same mesh ID. */
+    for (unsigned t = 0; t < 90; t += 30) {
+        vTaskDelay(pdMS_TO_TICKS(30000));
+        scen_events("qs4b");
+        printf("CANDINFO scen-qs4b root=%d layer=%d total=%d\n", esp_mesh_is_root(), esp_mesh_get_layer(),
+               esp_mesh_get_total_node_num());
+    }
+    printf("CANDINFO scen-qs4b asked_yield=%u root_conflict=%u\n", scen_event_count[MESH_EVENT_ROOT_ASKED_YIELD],
+           scen_event_count[MESH_EVENT_ROOT_CONFLICT]);
+#endif
+    puts("CAND scen-qs4 sweep done");
+    return ESP_OK;
+}
+#endif
+
 // Scenario c: mesh power save. Both nodes enable PS before start; this board (fixed root) sets its
 // device duty and the network duty (the root is the NWK-DUTY-MASTER), the peer child joins with a
 // requested device duty; data both ways under PS, then the network duty changes (duty signaling to
@@ -3449,6 +3516,100 @@ static esp_err_t softap_sae_ps_qs1(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_QS2
+// Scenario qs2 (n80 QUEUE-2 S2, coordinator rulings 2026-12-22): one board and the rig's own OWE-transition pair
+// (tools/owe_pair.py on our card, channel 1): an open BSS C3_MESH_SCEN_ROUTER "-o" (BSSID 02:43:33:50:52:41) whose
+// beacons carry an OWE transition element, and a hidden OWE BSS C3_MESH_SCEN_ROUTER "-w" (BSSID 02:43:33:50:52:42).
+// Manual country channels 1-6; joins name channel 1; scans name channels 1 and 6 and are passive. TX capped at
+// C3_MESH_SCEN_TX_DBM and read back. Counts only.
+//   1. join the open SSID with owe_enabled, bssid_set to the open BSS;
+//   2. join the OWE SSID with owe_enabled, bssid_set to the OWE BSS;
+//   3. disconnected, 20 times: a non-blocking passive scan, then 5-40 ms later the same scan again; wait for
+//      WIFI_EVENT_SCAN_DONE between pairs.
+#define QS2_CALL(call, what) printf("CANDINFO scen-qs2 %s err=0x%x\n", what, (unsigned)(call))
+static volatile unsigned scen_qs2_conn, scen_qs2_disc, scen_qs2_scans;
+static void scen_qs2_on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+    if (id == WIFI_EVENT_STA_CONNECTED)
+        scen_qs2_conn++;
+    else if (id == WIFI_EVENT_STA_DISCONNECTED)
+        scen_qs2_disc++;
+    else if (id == WIFI_EVENT_SCAN_DONE)
+        scen_qs2_scans++;
+}
+
+static bool scen_qs2_wait(volatile unsigned *counter, unsigned from, unsigned tenths)
+{
+    for (unsigned i = 0; i < tenths && *counter == from; i++)
+        vTaskDelay(pdMS_TO_TICKS(100));
+    return *counter != from;
+}
+
+static void scen_qs2_join(const char *ssid, size_t len, const uint8_t bssid[6], const char *what)
+{
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, ssid, len);
+    cfg.sta.channel = 1;
+    cfg.sta.owe_enabled = 1;
+    cfg.sta.bssid_set = 1;
+    memcpy(cfg.sta.bssid, bssid, 6);
+    cfg.sta.pmf_cfg.capable = true;
+    cfg.sta.failure_retry_cnt = 1;
+    QS2_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), what);
+    unsigned conn = scen_qs2_conn;
+    QS2_CALL(esp_wifi_connect(), what);
+    bool joined = scen_qs2_wait(&scen_qs2_conn, conn, 400);
+    wifi_ap_record_t ap = {0};
+    esp_err_t info = joined ? esp_wifi_sta_get_ap_info(&ap) : ESP_FAIL;
+    printf("CANDINFO scen-qs2 %s joined=%d authmode=%d info=0x%x\n", what, joined, joined ? (int)ap.authmode : -1,
+           (unsigned)info);
+    unsigned disc = scen_qs2_disc;
+    QS2_CALL(esp_wifi_disconnect(), "disconnect");
+    scen_qs2_wait(&scen_qs2_disc, disc, 50);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+}
+
+static esp_err_t owe_bssid_qs2(void)
+{
+    static const uint8_t open_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x41};
+    static const uint8_t owe_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x42};
+    static const char open_ssid[] = C3_MESH_SCEN_ROUTER "-o";
+    static const char owe_ssid[] = C3_MESH_SCEN_ROUTER "-w";
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs2_on_wifi, NULL), "scen", "events");
+    wifi_country_t c16 = {.cc = "US", .schan = 1, .nchan = 6, .policy = WIFI_COUNTRY_POLICY_MANUAL};
+    SCEN_CHECK(esp_wifi_set_country(&c16), "scen-qs2 country US 1-6 manual");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-qs2 tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-qs2 tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+
+    /* 1 and 2: joins with bssid_set to the open, then the OWE BSS. */
+    scen_qs2_join(open_ssid, sizeof open_ssid - 1, open_bssid, "join open bssid_set");
+    scen_qs2_join(owe_ssid, sizeof owe_ssid - 1, owe_bssid, "join owe bssid_set");
+
+    /* 3. Back-to-back passive scan starts, disconnected. */
+    wifi_scan_config_t scan = {.scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 120,
+                               .channel_bitmap.ghz_2_channels = (1u << 1) | (1u << 6)};
+    unsigned first_ok = 0, second_ok = 0, done = 0;
+    for (unsigned n = 0; n < 20; n++) {
+        unsigned scans = scen_qs2_scans;
+        first_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS(5 + (n * 7) % 36));
+        second_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        done += scen_qs2_wait(&scen_qs2_scans, scans, 30);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        esp_wifi_clear_ap_list();
+    }
+    printf("CANDINFO scen-qs2 restarts first_ok=%u second_ok=%u done=%u of 20\n", first_ok, second_ok, done);
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs2_on_wifi);
+    puts("CAND scen-qs2 sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_Z9
 // Scenario z9 (n80-triage Q4, coordinator-approved 2026-12-21): OWE transition from two of our own devices. The rig's
 // hostapd runs an OWE BSS on channel 1 (security_ap owe, SSID C3_MESH_SCEN_ROUTER, owe_transition_* naming the
@@ -4479,6 +4640,13 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#ifdef C3_MESH_SCENARIO_QS2
+    static volatile bool scen_qs2_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_qs2_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return owe_bssid_qs2();
+    }
+#endif
 #ifdef C3_MESH_SCENARIO_QS1
     static volatile bool scen_qs1_only = true;  /* as scenario h: the body below stays linked */
     if (scen_qs1_only) {
@@ -4617,7 +4785,7 @@ static esp_err_t mesh_scenario_body(void)
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");
-#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G) && !defined(C3_MESH_SCENARIO_U) && !defined(C3_MESH_SCENARIO_V) && !defined(C3_MESH_SCENARIO_X) && !defined(C3_MESH_SCENARIO_M2) && !defined(C3_MESH_SCENARIO_M3) && !defined(C3_MESH_SCENARIO_M4)  // m2, m4: child of the peer root; m3: self-organised; b, f, g, u, v: this board is the child of the peer's fixed root; x: elected; this board is the child of the peer's fixed root
+#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G) && !defined(C3_MESH_SCENARIO_U) && !defined(C3_MESH_SCENARIO_V) && !defined(C3_MESH_SCENARIO_X) && !defined(C3_MESH_SCENARIO_M2) && !defined(C3_MESH_SCENARIO_M3) && !defined(C3_MESH_SCENARIO_M4) && !defined(C3_MESH_SCENARIO_QS4A)  // qs4a: child of the peer root; m2, m4: child of the peer root; m3: self-organised; b, f, g, u, v: this board is the child of the peer's fixed root; x: elected; this board is the child of the peer's fixed root
     SCEN_CHECK(esp_mesh_set_type(MESH_ROOT), "scen mesh root");
 #endif
 #if !defined(C3_MESH_SCENARIO_X) && !defined(C3_MESH_SCENARIO_M3)  // x, m3: self-organised, no fixed root
@@ -4641,7 +4809,7 @@ static esp_err_t mesh_scenario_body(void)
 #endif
     cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent: no router is joined (x: the rig AP)
     memcpy(cfg.router.ssid, C3_MESH_SCEN_ROUTER, cfg.router.ssid_len);
-#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3)
+#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3) || defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B)
     memcpy(cfg.router.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
 #endif
 #ifdef C3_MESH_SCENARIO_M4
@@ -4691,6 +4859,8 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_m3();
 #elif defined(C3_MESH_SCENARIO_M4)
     status = mesh_scenario_m4();
+#elif defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B)
+    status = mesh_scenario_qs4();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);

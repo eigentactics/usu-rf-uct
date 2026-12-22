@@ -143,6 +143,9 @@ static void mesh_up(void)
     cfg.allow_channel_switch = false;
 #endif
     ESP_ERROR_CHECK(esp_mesh_set_config(&cfg));
+#ifdef C3_PEER_MESH_BI1000
+    printf("PEER mesh beacon interval 1000 err=0x%x\n", (unsigned)esp_mesh_set_beacon_interval(1000));  /* QUEUE-2 S4 A1 */
+#endif
     ESP_ERROR_CHECK(esp_mesh_start());
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
 #ifdef C3_PEER_MESH_PS
@@ -232,6 +235,26 @@ static void mesh_main(void)
             mesh_vote_t vote = {.percentage = 0.9f, .is_rc_specified = false, .config = {.attempts = 15}};
             printf("PEER mesh waive root=%d err=0x%x\n", esp_mesh_is_root(),
                    esp_mesh_is_root() ? (unsigned)esp_mesh_waive_root(&vote, MESH_VOTE_REASON_ROOT_INITIATED) : 0u);
+            continue;
+        }
+        if (strcmp((char *)buffer, "c3m duty30") == 0) {
+            // QUEUE-2 S4 A2: duty signaling once a second for 30 s (one forwarding attempt each).
+            unsigned ok = 0;
+            esp_err_t last = ESP_OK;
+            for (int i = 0; i < 30; i++) {
+                last = esp_mesh_ps_duty_signaling(1);
+                ok += last == ESP_OK;
+                vTaskDelay(pdMS_TO_TICKS(1000));
+            }
+            printf("PEER mesh duty30 ok=%u last=0x%x ps=%d\n", ok, (unsigned)last, esp_mesh_is_ps_enabled());
+            continue;
+        }
+        if (strcmp((char *)buffer, "c3m deauth") == 0) {
+            // QUEUE-2 S4 A3: deauthenticate the asking child by its AID on this node's mesh AP.
+            uint16_t aid = 0;
+            esp_err_t aerr = esp_wifi_ap_get_sta_aid(from.addr, &aid);
+            printf("PEER mesh deauth aid err=0x%x deauth=0x%x\n", (unsigned)aerr,
+                   aerr == ESP_OK ? (unsigned)esp_wifi_deauth_sta(aid) : 0u);
             continue;
         }
         if (strncmp((char *)buffer, "c3m duty", 8) == 0) {

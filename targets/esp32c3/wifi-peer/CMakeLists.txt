@@ -48,6 +48,7 @@ option(C3_PEER_MESH_PS "Mesh scenarios: mesh power save on the peer node (scenar
 option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b)" OFF)
 option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the router is the rig AP (scenario x)" OFF)
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
+option(C3_PEER_MESH_BI1000 "Mesh scenarios: esp_mesh_set_beacon_interval(1000) before esp_mesh_start (QUEUE-2 S4)" OFF)
 option(C3_PEER_MESH_ROUTER_BSSID "Mesh scenarios: the mesh config carries the rig AP's BSSID as router BSSID (scenario m4)" OFF)
 # Scenario z9 (n80-triage Q4): an open SoftAP (SSID C3_PEER_SSID, MAC C3_PEER_AP_MAC, rig channel) whose beacons and probe
 # responses carry a standard OWE Transition Mode element (esp_wifi_set_vendor_ie, OUI 50:6F:9A type 0x1C) naming
