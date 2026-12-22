@@ -10,9 +10,14 @@ libnet80211). The fixes follow the audit's table and the two 2026-12-22 A-1222 r
 - in-domain twins are added where a real value exists;
 - the arms the labels leave one-way get a proof for review (files below) or stay analysis debt.
 
-No proof here is in `tools/infeasible_sites.json` yet. Each entry stays partial until its review
-approves it. No `strength_hold` was added or lifted in this lane: no WRONG body regrades strong with
-in-domain witnesses only.
+At first submission no proof here was in `tools/infeasible_sites.json`, and each entry stayed
+partial until its review approved it.
+
+**Update after review 71 (rebased on the A-1222 holds).** The audit-hold lane's `strength_hold` was
+lifted, with a dated note, on the 5 bodies that now regrade strong: recv_action, esp_wifi_mesh_tx,
+wifi_mode_set, cnx_auth_done and cnx_sta_scan_cmd. Their in-domain witnesses come from labels and
+twins, and their remaining one-way sites are review-71 approved. The other 6 WRONG bodies keep their
+holds.
 
 ## Before and after
 
