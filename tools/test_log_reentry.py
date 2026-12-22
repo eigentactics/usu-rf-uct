@@ -93,12 +93,22 @@ class Tests(unittest.TestCase):
         for name in ("wifi_connect_process", "wifi_softap_set_config"):
             m = Machine(name)
             lr.arm(m, Mem(bytes(16)), ARENA)
-            self.assertIsNone(m._lr)
+            self.assertIsNone(m._log_reentry_state)
             call_log(m, 1)
             lr.finish(m)
             self.assertEqual(m.band_calls, [])
         # only registered bodies map the request page
         self.assertEqual(len(Machine("x").cpu.regions), 1)
+
+    def test_leaves_other_machine_state_alone(self):
+        # verify.Machine keeps label_realize in self._lr (libmesh realize pass): the full regrade of
+        # 2026-12-21 caught an earlier version that reused that name.
+        m = Machine("esp_mesh_ie_init")
+        marker = object()
+        m._lr = marker
+        lr.arm(m, Mem(bytes(16)), ARENA)
+        lr.finish(m)
+        self.assertIs(m._lr, marker)
 
     def test_unregistered_body_or_api_fails_closed(self):
         mem = Mem(bytes(16))
@@ -117,7 +127,7 @@ class Tests(unittest.TestCase):
         call_log(m, 4)
         call_log(m, 5)
         call_log(m, 2, ra=0x2c000)  # not a call from the graded body
-        self.assertEqual(m._lr["state"], "armed")
+        self.assertEqual(m._log_reentry_state["state"], "armed")
         with self.assertRaises(ValueError):
             lr.finish(m)  # the ordinal was never reached: the case errors
 
@@ -128,7 +138,7 @@ class Tests(unittest.TestCase):
         lr.arm(m, mem, ARENA)
         outer_edges = m.edges
         call_log(m, 1)
-        self.assertEqual(m._lr["state"], "armed")
+        self.assertEqual(m._log_reentry_state["state"], "armed")
         call_log(m, 3)
         self.assertEqual(m.cpu.regs[Rv.UC_RISCV_REG_PC], ENTRY)
         self.assertEqual(m.cpu.regs[Rv.UC_RISCV_REG_A0], lr.LOG_REENTRY_PAGE + 20)
@@ -152,7 +162,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(begin, ENTRY + 0x26e)
         m.cpu.regs[Rv.UC_RISCV_REG_SP] = 0x802f00  # deeper frame: not the return
         fn(m.cpu, begin, 4, None)
-        self.assertEqual(m._lr["state"], "nested")
+        self.assertEqual(m._log_reentry_state["state"], "nested")
         m.cpu.regs[Rv.UC_RISCV_REG_SP] = 0x803000
         fn(m.cpu, begin, 4, None)
         self.assertIs(m.edges, outer)

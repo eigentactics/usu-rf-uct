@@ -82,14 +82,14 @@ TARGETS = {
 
 def arm(machine, memory, arena):
     """Per run: read the case's request once, before the run (code under test cannot change it)."""
-    prev = getattr(machine, "_lr", None)
+    prev = getattr(machine, "_log_reentry_state", None)
     if prev and "edges" in prev:
         machine.edges = prev.pop("edges")  # an earlier run stopped inside its nested call
-    for handle in getattr(machine, "_lr_hooks", ()):
+    for handle in getattr(machine, "_log_reentry_hooks", ()):
         machine.cpu.hook_del(handle)
-    machine._lr_hooks = []
+    machine._log_reentry_hooks = []
     spec = getattr(memory, "log_reentry", None)
-    machine._lr = None
+    machine._log_reentry_state = None
     effects = TARGETS.get(machine.name)
     if effects is not None:
         if not any(lo <= LOG_REENTRY_PAGE <= hi for lo, hi, _ in machine.cpu.mem_regions()):
@@ -99,12 +99,12 @@ def arm(machine, memory, arena):
         return
     if effects is None or spec.get("api") not in effects:
         raise ValueError(f"log re-entry {spec.get('api')!r} is not modelled for {machine.name}")
-    machine._lr = {"spec": dict(spec), "n": 0, "state": "armed", "arena": arena}
+    machine._log_reentry_state = {"spec": dict(spec), "n": 0, "state": "armed", "arena": arena}
 
 
 def on_wifi_log(machine, cpu, rv):
     """Called by a family's wifi_log stub after it recorded the call."""
-    st = getattr(machine, "_lr", None)
+    st = getattr(machine, "_log_reentry_state", None)
     if not st or st["state"] != "armed":
         return
     if cpu.reg_read(rv.UC_RISCV_REG_A2) > LOG_HOOK_LEVEL:
@@ -128,7 +128,7 @@ def on_wifi_log(machine, cpu, rv):
             machine.edges = st.pop("edges")
             st["state"] = "done"
 
-    machine._lr_hooks.append(cpu.hook_add(UC_HOOK_CODE, returned, begin=ra, end=ra))
+    machine._log_reentry_hooks.append(cpu.hook_add(UC_HOOK_CODE, returned, begin=ra, end=ra))
     for index, value in enumerate(regs):
         cpu.reg_write(rv.UC_RISCV_REG_A0 + index, value)
     cpu.reg_write(rv.UC_RISCV_REG_PC, pc)
@@ -136,7 +136,7 @@ def on_wifi_log(machine, cpu, rv):
 
 def finish(machine):
     """After a run: a requested re-entry must have fired and returned to its wifi_log call."""
-    st = getattr(machine, "_lr", None)
+    st = getattr(machine, "_log_reentry_state", None)
     if not st:
         return
     if st["state"] == "nested":
