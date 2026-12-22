@@ -6300,6 +6300,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
                                "args": [a if isinstance(a, int) else repr(a) for a in args],
                                "edges": {hex(pc - retail.entry): sorted(hex(t - retail.entry) for t in targets)
                                          for pc, targets in sorted(own.items()) if targets}})
+            stored = getattr(memory, "sc_chain_index", None)   # targets.SC_CHAIN_TAG (sc_pipeline.prune)
+            if stored is not None:
+                CASE_EDGES[-1]["stored"] = stored
         expected_mmio = list(retail.mmio_loads)
         receipt["mmio_loads_compared"] = receipt.get("mmio_loads_compared", 0) + len(expected_mmio)
         expected_callmem = list(retail.callmem)

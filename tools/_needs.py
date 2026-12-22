@@ -65,6 +65,7 @@ NEEDS = {
     "test_btdm_world": [("*", "sdk", []), ("*", "romelf", [])],
     "test_dead_writers": [("*", "sdk", [])],
     "test_amsdu_helper_model": [("*", "sdk", []), ("*", "uv", [])],
+    "test_wave49_touch_glob": [("*", "sdk", []), ("*", "uv", [])],
     "test_caller_domain": [("*", "uv", [])],
     "test_regdomain_model": [("AgainstEspIdf", "sdk", [])],
     "test_phy_arg_domain": [("Regenerate", "sdk", [])],

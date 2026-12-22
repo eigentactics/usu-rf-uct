@@ -395,6 +395,68 @@ def _log_hook(machine, cpu, arena):
                                                    begin=arena + lo, end=arena + hi - 1))
 
 
+def _fixture_alloc(machine, cpu, arena, slot, step):
+    """One allocation from the fixture window for allocator slot `slot`: `step` zeroed bytes, or 0
+    when the slot's result word is 0 or the case's ALLOC_FAIL mask fails this allocation (the run's
+    n-th, counted over every allocation the run makes, modelled ones included)."""
+    base = _u32(cpu, RET_MAP[slot])
+    n = getattr(machine, "_w49_alloc_n", 0)
+    machine._w49_alloc_n = n + 1
+    if n < 32 and (getattr(machine, "_w49_alloc_fail", 0) >> n) & 1:
+        base = 0
+    if base == 0:
+        return 0
+    bump = getattr(machine, "_w49_bump", 0)
+    addr = arena + ALLOC_BASE + bump
+    if addr + step > arena + ALLOC_END:
+        addr = arena + ALLOC_BASE
+        bump = 0
+    machine._w49_bump = bump + step
+    cpu.mem_write(addr, b"\x00" * step)
+    return addr
+
+
+# Allocating init bodies as stubbed callees. The stubs used to do nothing, so a case that reached the
+# call with the global NULL kept it NULL, which the real body never leaves on success. Each model
+# follows its pinned body: when the global is already set it returns (the bodies' own log call on
+# that path is not recorded); otherwise it makes one zeroed _wifi_calloc(size, 1) (OS adapter slot
+# 368), stores the result in the global and, on success, writes the body's initial bytes. The block
+# comes from the fixture allocator window at its full size (rounded to 16, past the window's usual
+# 0x180 cap) and counts as one allocation of the run (the shared allocator counter and its
+# ALLOC_FAIL mask). The models record no inner calls. Allocation-failure path not modelled: no new
+# case fails these allocations.
+#  TOUCH_Init_glob (sc_esptouch.o; callers TOUCH_Find_sync_ht20, _ht40, TOUCH_Find_sync_ht20_end
+#    .constprop.0): pTouchGlob, 420 bytes, +118 = 0xff.
+#  KISS_Init_Glob_Trans (sc_airkiss.o; caller KISS_Find_channel_end): pAkTrans, 216 bytes.
+#  KISS_Init_Glob_Diret (sc_airkiss.o; caller KISS_Find_channel_direct): pAkDiret, 216 bytes.
+#  KISS_Init_guide_glob (sc_airkiss.o; caller esp_smartconfig_start_local): pAKGuideGlob, 34 bytes.
+# tools/test_wave49_touch_glob.py runs each pinned body in Unicorn against its model.
+TOUCH_GLOB_SIZE, TOUCH_GLOB_INIT = 420, ((118, 0xff),)
+INIT_MODELS = {
+    "TOUCH_Init_glob": ("pTouchGlob", lambda: (TOUCH_GLOB_SIZE, TOUCH_GLOB_INIT)),
+    "KISS_Init_Glob_Trans": ("pAkTrans", lambda: (216, ())),
+    "KISS_Init_Glob_Diret": ("pAkDiret", lambda: (216, ())),
+    "KISS_Init_guide_glob": ("pAKGuideGlob", lambda: (34, ())),
+}
+
+
+def _init_glob(machine, cpu, arena, callee):
+    glob, shape = INIT_MODELS[callee]
+    size, init = shape()
+    slot = arena + LAYOUT[glob][1]
+    if _u32(cpu, slot):
+        return
+    block = _fixture_alloc(machine, cpu, arena, "osi_slot_368", (size + 15) & ~15)
+    cpu.mem_write(slot, block.to_bytes(4, "little"))
+    if block:
+        for off, value in init:
+            cpu.mem_write(block + off, bytes([value]))
+
+
+def _touch_init_glob(machine, cpu, arena):
+    _init_glob(machine, cpu, arena, "TOUCH_Init_glob")
+
+
 def observe(machine, callback, arena, cpu, rv_mod):
     if callback == "osi_slot_332":
         _log_hook(machine, cpu, arena)
@@ -434,24 +496,10 @@ def observe(machine, callback, arena, cpu, rv_mod):
         regs.append(data)
     machine.band_calls.append((callback, *regs))
     if callback in ("osi_slot_360", "osi_slot_368", "osi_slot_372"):
-        base = _u32(cpu, RET_MAP[callback])
-        n = getattr(machine, "_w49_alloc_n", 0)
-        machine._w49_alloc_n = n + 1
-        if n < 32 and (getattr(machine, "_w49_alloc_fail", 0) >> n) & 1:
-            base = 0
-        if base == 0:
-            cpu.reg_write(rv.UC_RISCV_REG_A0, 0)
-        else:
-            bump = getattr(machine, "_w49_bump", 0)
-            addr = arena + ALLOC_BASE + bump
-            step = max(32, min(0x180, ((a0 + 15) & ~15)))
-            if addr + step > arena + ALLOC_END:
-                addr = arena + ALLOC_BASE
-                bump = 0
-            machine._w49_bump = bump + step
-            cpu.mem_write(addr, b"\x00" * step)
-            cpu.reg_write(rv.UC_RISCV_REG_A0, addr)
+        cpu.reg_write(rv.UC_RISCV_REG_A0, _fixture_alloc(machine, cpu, arena, callback, max(32, min(0x180, (a0 + 15) & ~15))))
         return
+    if callback in INIT_MODELS:
+        _init_glob(machine, cpu, arena, callback)
     if callback == "esp_crc8":
         cpu.reg_write(rv.UC_RISCV_REG_A0, crc8_rom(cpu, a0, a1))
         return

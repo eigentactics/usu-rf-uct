@@ -174,9 +174,17 @@ static uint32_t touch_find_sync_ht40_impl(uint32_t input, uint32_t frame)
         int sum = delta[0] + delta[1] + delta[2];
         int product = delta[0] * delta[1] * delta[2];
         result = (uint32_t)(int32_t)(int16_t)product;
-        if (!sync_pattern(sum) || !sync_pattern(product)) {
+        if (!sync_pattern(sum)) {
             matches = 2;
             continue;
+        }
+        if (((uint16_t)product & 0xfffbu) != 2u) {
+            /* The second product test runs on the masked value, which stays in a0. */
+            result &= ~4u;
+            if (result != 0xfffffffau) {
+                matches = 2;
+                continue;
+            }
         }
 
         unsigned positives = (delta[0] > 0) + (delta[1] > 0) + (delta[2] > 0);
