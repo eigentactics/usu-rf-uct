@@ -102,7 +102,8 @@ default domain, with 7 open one-way sites; `sc_get_ssid_passwd` also carries the
 ## Remaining blockers
 
 - **TOUCH_Find_sync_ht20 and TOUCH_Find_sync_ht40 case debt: closed** by sc-lengths (section
-  below). TOUCH_Find_sync_ht20 0x6a0 is analysis debt, not case debt (below).
+  below). TOUCH_Find_sync_ht20 0x6a0 is analysis debt, not case debt; 0x972, first executed by
+  those cases, is new case debt (below).
 - **TOUCH_Find_sync_ht40 0x21c:** review 77 asked for changes, so it is analysis debt. Closing it
   needs frame provenance, a writer census bounding glob+84, write-set summaries for the timer, calloc,
   restart and log callees, and the named hook windows (PROOF-dead-writer-set_encrypt §5).
@@ -230,6 +231,8 @@ option above: the chain search now generates frames at the thresholds the bodies
      between (timer adapter slots, esp_wifi_set_channel, TOUCH_Init_glob, log callbacks) could do
      that, so closing it needs their write-set summaries and a points-to bound on the node, as for
      TOUCH_Find_sync_ht40 0x21c. Its old witnesses were twins at the dead writer's 474.
+     0x972 is executed for the first time (by the 0x89a case), one way only: the state word it
+     tests was 1 there; the other arm needs another non-zero state. It is case debt.
    - **TOUCH_Find_sync_ht40: 15/37 -> 26/37.** All ten case-debt sites are two-way: 0x10e, 0x116,
      0x11e, 0x124, 0x12c, 0x132, 0x154, 0x1c6, 0x292, 0x300. 0x21c is still analysis debt.
    - Both bodies stay partial. `ledger_sync.py --without-evidence` changed only these two

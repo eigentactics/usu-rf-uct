@@ -14,10 +14,16 @@
       "0x6d6"
      ],
      "status": "analysis debt: the missing (fall-through) arm needs the AP-list node's stored length, written earlier in the same call with this frame's length (already checked against g_sync_len_min 574), to read 573 or less; closing needs write-set summaries for the callees in between and a points-to bound on the node (same class as TOUCH_Find_sync_ht40 0x21c, review 77)"
+    },
+    "0x972": {
+     "reached": [
+      "0x976"
+     ],
+     "status": "case debt (first executed by sc-lengths, one way only: the state word it tests was 1 in the new cases; the other arm needs another non-zero state there)"
     }
    },
    "sc_fixture": "2026-12-22 sc-fixture (TOUCH_Init_glob stub models the real allocation, allocation-failure path not modelled; chains regenerated): closed 0xc6, 0x11a, 0x174, 0x230, 0x368, 0x4a2, 0x4f6, 0x500, 0x53a, 0x54a, 0x704, 0x73a, 0x854, 0x904, 0x984; 0xce, 0x37e and 0x4aa are now reached one way (never executed before)",
-   "sc_lengths": "2026-12-22 sc-lengths (search --sync-guide, stored chains, regrade of all 102 keys): closed 0xce, 0x37e, 0x4aa, 0x89a; 0x6a0 reclassified from case debt to analysis debt"
+   "sc_lengths": "2026-12-22 sc-lengths (search --sync-guide, stored chains, regrade of all 102 keys): closed 0xce, 0x37e, 0x4aa, 0x89a; 0x6a0 reclassified from case debt to analysis debt; 0x972 is now executed (one way), case debt"
   },
   "TOUCH_Find_sync_ht40": {
    "branch_coverage": "26/37",
