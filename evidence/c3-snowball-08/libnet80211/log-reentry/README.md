@@ -86,6 +86,10 @@ as a normal outcome:
 **Coverage.** Branch edges that the nested call executes go to a scratch table and are dropped.
 Only the outer frame's edges credit coverage.
 
+**Hook audit.** `tools/hook_audit.py` attributes stores by pc. It sees the nested call's stores as
+stores by the graded body, not as foreign writes. Each such window is a retail re-entry by
+construction, so it needs no (a)/(b) class.
+
 **Isolation.** Bodies and cases without `log_reentry` run as before. `arm()` maps the request page
 only for registered bodies. `verify.py` hashes `log_reentry.py` into `oracle_files` only for them.
 `stream_hashes.py` hashes the case attribute. `tools/test_log_reentry.py` (tier 1) covers the
