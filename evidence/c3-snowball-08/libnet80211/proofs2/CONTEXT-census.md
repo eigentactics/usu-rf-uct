@@ -100,30 +100,42 @@ P1, like the other ppTask-only rows, and no index bound is needed. Proposed clas
 transmit only queues work. The open part is whether every root of `pp_process_hmac_waiting_txq`
 and of the action-send table runs on ppTask.
 
-## 3. Census-grade replacement of the slot scans (in progress)
+## 3. Census-grade replacement of the slot scans
 
-The coordinator ruled that, for proof use, the register-tracked slot scans in §1 and §2 must be
-replaced by pt-channels' slot and context tables (`ptsto.py --channels --slots-out
---contexts-out`). Status at this commit:
+Run D and this lane's libmesh run never finished. They were stuck, not slow: `join`'s
+constant/address widening was not monotone, so some parameter and return sets changed on every pass.
+Both runs ran past 20 and 44 passes with ESC stable. The fix and its control are in
+`../pointsto/CHANGES.md` and `../pointsto/controls-conv/`. With it, and with the post-fixpoint memory
+fix, run D's options (libnet80211 + libpp) settle in 15 passes and write both tables:
+[pt/npD2.slots.json](pt/npD2.slots.json) and [pt/npD2.ctx.json](pt/npD2.ctx.json). The command is in
+[pt/run-npD2.sh](pt/run-npD2.sh).
 
-- **The `wpa_funcs` pointer, `g_ic`+436.** [ff-gic436.txt](ff-gic436.txt) gives an anchor-aware,
-  CFG-based census of every store and load of the word (`fieldflow.py --loads --follow`, the
-  reviewed lemma-Q tool):
-  - 2 writers, `esp_wifi_register_wpa_cb_internal` and `esp_wifi_unregister_wpa_cb_internal`;
-  - 73 field loads in 30 functions;
-  - 48 indexed `g_ic` loads in 25 functions that may overlap the word.
-
-  The table it points to is ESP-IDF's, outside every analysed set. So the slot table cannot name
-  its readers; the census of loads of the pointer stands in for that. Each reader's task context
-  comes from the context table.
-- **`net80211_funcs` and `esp_mesh_quick_funcs` fillers.** pt-channels' run D (libnet80211 +
-  libpp) and this lane's run (libnet80211 + libpp + libmesh) are both still running; neither
-  table had been written at this commit. Run D can only show the `net80211_funcs` table: the mesh
-  quick-funcs table is filled in libmesh. The libmesh run is needed for that table.
-  - This lane's run: [ptsto-npm.sh](ptsto-npm.sh), with the entry list
-    [entries-npm.txt](entries-npm.txt). It uses pt-channels' run-D options and ptsto.py/channels.py
-    at claude/pt-channels af299e1b.
-- **Until then, §1 stays at cross-check grade.**
+- **`net80211_funcs` (item 1): census grade.** The table is the heap object allocated at
+  `net80211_funcs_init`+0x38. Every slot holds exactly one function and none holds X
+  ([pt/net80211_funcs-slots.txt](pt/net80211_funcs-slots.txt)). The fillers that matter here:
+  +52 `ieee80211_encap_esfbuf`, +68 `ieee80211_crypto_encap`, +96 `ieee80211_crypto_decap`,
+  +104 `sta_rx_eapol`, +132 `hostap_input`, +200 `wifi_softap_start`, +204 `wifi_softap_stop`,
+  +208 `wifi_softap_set_config`. This confirms the slot contents the cross-check scans assumed.
+  Who reads each slot is still the scans' finding; the slot table lists contents, not readers.
+- **`esp_mesh_quick_funcs` (item 2): pending.** The table is filled in libmesh, so only the
+  libnet80211 + libpp + libmesh run can enumerate it. That run (fixed tool, CPython) was still
+  running at this commit.
+- **Contexts (item 3): the context table cannot settle these rows.** Every function that matters
+  here comes out `ext` (callable from any task): `hostap_input`, `cnx_node_join`,
+  `ieee80211_hostap_attach`, `wifi_softap_start`, `ieee80211_hostapd_beacon_txcb`,
+  `sta_rx_eapol`, `sta_input`, `wifi_connect_process` and `esp_wifi_set_ap_key_internal`. Only 3
+  functions are `task:ppTask`-only.
+  - The cause is the entry list. `entries.py` makes a function an external entry when its name
+    appears anywhere in the ESP-IDF tree, including other chips' ROM linker scripts. For example,
+    `sta_input` and `sta_rx_eapol` appear in esp32c2/esp32s31 ROM scripts.
+  - `ext` then flows down every call edge from those entries. ppTask dispatch (ROM `ppTask` →
+    `g_config_func`, receive slots) never gets the chance to make these functions ppTask-only.
+  - Settling §1 by context table needs a narrower, C3-specific entry list (pt-channels' design
+    choice, so a ruling). Until then §1 stays at cross-check grade for its readers. The
+    `ieee80211_crypto_encap` row is pt-apply's.
+- **The `wpa_funcs` pointer, `g_ic`+436.** [ff-gic436.txt](ff-gic436.txt) gives the anchor-aware
+  census of its loads and stores: 2 writers, 73 field loads in 30 functions, and 48 indexed `g_ic`
+  loads in 25 functions.
 
 ## Reproduce
 
