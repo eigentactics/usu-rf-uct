@@ -53,7 +53,8 @@ COPY = {'memcpy', 'memmove', 'memcpy_s'}
 # later use by other code (callbacks, queues, events, NVS): their arguments and contents escape.
 OSI_RETAIN = {'_set_isr', '_task_create', '_task_create_pinned_to_core', '_timer_setfn', '_queue_send',
               '_queue_send_from_isr', '_queue_send_to_back', '_queue_send_to_front', '_event_post',
-              '_nvs_set_blob', '_coex_wifi_request'}
+              '_nvs_set_blob', '_coex_wifi_request',
+              '_coex_schm_register_cb', '_coex_register_start_cb'}   # pt-stack fix: the adapter keeps the registered callback
 # slots that write nothing through their arguments (handles are opaque, no out-parameters)
 OSI_NOWRITE = {'_free', '_mutex_lock', '_mutex_unlock', '_mutex_delete', '_semphr_give', '_semphr_take',
                '_semphr_delete', '_log_write', '_log_writev', '_malloc', '_wifi_malloc', '_wifi_zalloc',
@@ -104,6 +105,7 @@ def canon(mem, sym, k):
     return (sym, k)
 GDEF = {}
 OSIKEY = [None]
+COAKEY = [None]; COA_BASE = 0x10000   # pt-stack --coa-arity
 
 def load_member(path, tag):
     secs = {}
@@ -377,6 +379,8 @@ def main():
     ap.add_argument('--dump', default=None)
     ap.add_argument('--trace-args', action='append', default=[], help='FN: print the a0-a7 atoms every analysed call site passes to FN (TRACE lines)')
     ap.add_argument('--osi-arity', default=None, help='osi_arity.py output: argument counts of the OS adapter slots')
+    ap.add_argument('--coa-arity', default=None, help='pt-stack: osi_arity.py --coex output: the coexistence adapter table '
+                    '(g_coa_funcs_p) is an adapter table as g_osi_funcs_p is; its slots keep their own key space (offset + 0x10000)')
     ap.add_argument('--rom', default=None, help='C3 ROM ELF: analyse its pp/net80211 code (node/romview.py)')
     ap.add_argument('--rom-live-ld', action='append', default=[], help='linker scripts whose live names bind flash references to ROM bodies')
     ap.add_argument('--layout', action='append', default=[], help='TYPE=SUB@OFF,SUB@OFF,...: sub-objects of an allocation')
@@ -451,17 +455,34 @@ def main():
     ap.add_argument('--scalar-rodata-strings', action='store_true', help='pt-stack: mergeable string sections without relocations are '
                     'pointer-free objects (as --scalar-objects, no writers)')
     ap.add_argument('--ret-uses', default=None, help='pt-stack, with --fnptr: ret-uses/1 JSON: entry points whose outside callers '
-                    '(by a source census) only test the returned value against NULL; their returns do not escape while their address has not')
+                    '(by a source census) only test the returned value against NULL (use null-test), or only read bytes [p, p+max) of it '
+                    '(use read-bytes, pt-getie: those words\' contents escape, p does not); claims hold while the address has not escaped')
+    ap.add_argument('--bytecopy-offsets', action='store_true', help='pt-stack: a byte-copy-guarded sub-word store at a known offset '
+                    'of a global or plain heap object writes the copied content to the overlapping words instead of smearing the object')
     ap.add_argument('--osi-event-copy', action='store_true', help='pt-stack: the adapter _event_post copies size bytes of its '
                     'data argument (esp_event_post): only those bytes\' contents escape, nothing is written through it')
+    ap.add_argument('--ind-arity', default=None, help='pt-stack: JSON {"sites": {"FN+0xADDR": {"nargs": N, "provenance": ...}}}: '
+                    'the callee type at an indirect call passes only the first N argument registers')
+    ap.add_argument('--copy-bounds', default=None, help='pt-stack: JSON {"sites": {"FN+0xADDR": {"max": N, "provenance": ...}}}: '
+                    'a reviewed bound on a block copy\'s length at that call (used by --range-copies)')
     ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
                     'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
+    ap.add_argument('--null-edges', action='store_true', help='pt-getie: on the zero edge of beqz/bnez r (taken for beqz, '
+                    'fall-through for bnez), r holds exactly 0: its pointer atoms are dropped on that edge')
+    ap.add_argument('--null-index', action='store_true', help='pt-getie, with --index: in an add of a pointer set and a bounded '
+                    'index, a scalar base (NULL) plus the index stays an exact R when it is below 0x1000 (A-NULL), instead of X')
+    ap.add_argument('--const-add', action='store_true', help='pt-getie, with --index: add of a pointer set and an exact constant '
+                    '(absolute lui value or constant) moves each pointer by it (as addi) instead of giving unknown offset plus X')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
         ap.error('--data-zero needs --zero-init')
     if A.ctz_range and not A.index:
         ap.error('--ctz-range needs --index')
+    if A.null_index and not A.index:
+        ap.error('--null-index needs --index')
+    if A.const_add and not A.index:
+        ap.error('--const-add needs --index')
     if A.count_loops and not A.index:
         ap.error('--count-loops needs --index')
     if A.rom_init and not (A.rom_elf and A.zero_init):
@@ -472,13 +493,23 @@ def main():
         ap.error('--channels and --fnptr are alternative function-pointer models: use one')
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
     RETNULL, FNADDR = set(), set()
+    RETREAD = {}   # pt-getie: ret-uses 'read-bytes' entries: name -> bytes read
     if A.ret_uses:
         # pt-stack --ret-uses: only 'null-test' is defined: every outside call site compares the result with NULL and uses
         # it no other way, so the returned pointer reaches no outside code
         ru_ = json.load(open(A.ret_uses)); assert ru_.get('schema') == 'ret-uses/1', 'ret-uses schema'
         for n_, e_ in ru_['functions'].items():
+            # pt-getie: 'read-bytes' {max: N}: every outside call site only reads bytes [p, p + N) of the result p (no
+            # store through it, no pointer derived from it kept or passed on beyond those reads); the read bytes may be
+            # copied into outside memory, so the contents of the words overlapping [p, p + N) escape, p itself does not
+            if e_.get('use') == 'read-bytes':
+                assert isinstance(e_.get('max'), int) and 0 < e_['max'] <= 4096, ('ret-uses read-bytes max', n_)
+                RETREAD[n_] = e_['max']; continue   # (needs --exact-ret: otherwise a1 joins a0, checked below)
             assert e_.get('use') == 'null-test', ('ret-uses', n_)
             RETNULL.add(n_)
+    if RETREAD and not (A.fnptr and A.exact_ret):
+        # pt-getie: without --exact-ret a1 joins a0 at returns and would be covered by the read-bytes claim too
+        ap.error('--ret-uses read-bytes needs --fnptr and --exact-ret')
     CBT = json.load(open(A.cb_tables)) if A.cb_tables else None
     if CBT is not None:
         # pt-stack --cb-tables: the slot functions' ext-table entries join the table
@@ -488,6 +519,19 @@ def main():
         for n_ in CBEXT: assert n_ not in EXT, ('--cb-tables ext entry already in the ext table', n_)
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
+    COPYB, COPYB_USED = None, set()
+    INDAR, INDAR_USED = {}, set()
+    if A.ind_arity:
+        iaj_ = json.load(open(A.ind_arity)); assert iaj_.get('schema') == 'ind-arity/1', 'ind-arity schema'
+        assert all(e.get('provenance') for e in iaj_['sites'].values()), 'ind-arity: every site needs a provenance'
+        for k_, e_ in iaj_['sites'].items():
+            fn_, ad_ = k_.rsplit('+', 1); INDAR[(fn_, int(ad_, 16))] = int(e_['nargs'])
+    if A.copy_bounds:
+        cbj_ = json.load(open(A.copy_bounds)); assert cbj_.get('schema') == 'copy-bounds/1', 'copy-bounds schema'
+        COPYB = {k: int(e['max']) for k, e in cbj_['sites'].items()}
+        assert all(e.get('provenance') for e in cbj_['sites'].values()), 'copy-bounds: every site needs a provenance'
+        if not A.range_copies: ap.error('--copy-bounds needs --range-copies')
+    if A.coa_arity: OSI.update({COA_BASE + int(k): v for k, v in json.load(open(A.coa_arity)).items()})   # pt-stack
     allocs = {}
     for s in A.alloc:
         # TYPE=SLOT:SIZE, or TYPE=SLOT:*@FN (any size, only at calls inside function FN)
@@ -544,15 +588,17 @@ def main():
         print('# rom: %d bodies, %d address-taken, %d live names, %d out-of-function branches' % (len(rfns), len(rtaken), len(rlive), len(ROMODD)), file=sys.stderr)
         for x in ROMODD: print('# rom odd branch', x, file=sys.stderr)
     OSI_ABS = ABS.get('g_osi_funcs_p')
+    COA_ABS = ABS.get('g_coa_funcs_p') if A.coa_arity else None   # pt-stack --coa-arity
     def gkey(mem, s_, k):
         # flash relocations of ROM-script data names and ROM absolute addresses share the @abs object;
         # every other address is anchor-aware (canon)
-        if s_ in ABS and s_ != 'g_osi_funcs_p': return ('@abs', ABS[s_] + k)
+        if s_ in ABS and s_ != 'g_osi_funcs_p' and not (A.coa_arity and s_ == 'g_coa_funcs_p'): return ('@abs', ABS[s_] + k)
         return canon(mem, s_, k)
     def resolve(mem, sym):
         r = byname.get((mem, sym)) or byname.get((None, sym))
         return r[0] if r and len(r) == 1 else (r[0] if r else None)
     OSIKEY[0] = canon(None, 'g_osi_funcs_p', 0)
+    if A.coa_arity: COAKEY[0] = canon(None, 'g_coa_funcs_p', 0)
     # pt-index: section sizes (a global's object is its defining section, as for the unknown-offset atom) and
     # the declared tables, by section: (base, stride, n)
     GSIZE, TABLES = {}, collections.defaultdict(list)
@@ -732,6 +778,27 @@ def main():
         for x in v:
             if isinstance(x, tuple) and x[0] == 'T': esc_add(frozenset().union(*FM[x[1]].values()) if FM[x[1]] else frozenset(), why); dep(('FM', x[1]))
             elif isinstance(x, tuple) and x[0] == 'G': esc_add(frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset(), why); dep(('GM', x[1]))
+    def ret_read(v, n):
+        # pt-getie: outside code reads bytes [p, p + n) of each returned pointer p and may copy them into its own memory:
+        # the contents of the words overlapping that range (and the object's smear) escape, p does not. An unknown offset,
+        # a strided/sub-object view or a stack pointer falls back (whole contents, or the pointer itself escapes).
+        why = 'ret-read-content'
+        for x in v:
+            if not isptr(x): continue
+            if x[0] == 'T':
+                b = base_of(x[1]); dep(('FM', b))
+                if isinstance(x[2], int) and x[1] == b and b not in STRIDE and b not in LAYOUT:
+                    c = frozenset().union(*[vv for o, vv in FM[b].items() if o is None or not isinstance(o, int) or x[2] - 3 <= o < x[2] + n]) if FM[b] else frozenset()
+                # a sub-object view (or a strided/unknown-offset one): N bytes from it may run past the sub-object,
+                # so the whole base's contents escape (review 82)
+                else: dep(('FM', b)); c = frozenset().union(*FM[b].values()) if FM[b] else frozenset()
+                esc_add(c | SMEAR[('T', b)], why)
+            elif x[0] == 'G' and not fnatom(x):
+                dep(('GM', x[1]))
+                if isinstance(x[2], int): c = frozenset().union(*[vv for o, vv in GM[x[1]].items() if o is None or not isinstance(o, int) or x[2] - 3 <= o < x[2] + n]) if GM[x[1]] else frozenset()
+                else: c = frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset()
+                esc_add(c | SMEAR[('G', x[1])], why)
+            else: esc_add(frozenset({x}), 'return-to-external')
     RET1 = collections.defaultdict(frozenset)
     def setRET(f, val, val1=None):
         if CHN is not None: CHN.ret(f, val if val1 is None else join(val, val1))   # pt-channels: returns to outside callers escape
@@ -746,7 +813,10 @@ def main():
                     if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
             else: val = join(val, val1)
         # pt-types --fnptr: what an external entry point returns reaches its outside caller
-        if A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val, 'return-to-external')
+        # pt-getie --ret-uses read-bytes: the outside callers read only [p, p + N) of the returned p (claim voided, as for
+        # null-test, once the function's address escapes). Only a0 is covered: a1 (above) escapes as before.
+        if A.fnptr and id(f) in entry_ext and f.name in RETREAD and f.name not in FNADDR: ret_read(val, RETREAD[f.name])
+        elif A.fnptr and id(f) in entry_ext and not ((f.name in ENTRY_VOID and f.name not in FNESC) or (f.name in RETNULL and f.name not in FNADDR)): esc_add(val, 'return-to-external')
         nv = join(RET[id(f)], val)
         if nv != RET[id(f)]:
             RET[id(f)] = nv; bump(('RET', id(f)))
@@ -790,7 +860,7 @@ def main():
                 if g.name not in FNADDR:
                     # pt-stack --ret-uses: an escaped address voids a null-test claim (outside code may call it anywhere)
                     FNADDR.add(g.name)
-                    if g.name in RETNULL: DIRTY.add(id(g)); changed[0] = True
+                    if g.name in RETNULL or g.name in RETREAD: DIRTY.add(id(g)); changed[0] = True
                 if id(g) not in entry_ext:
                     entry_ext.add(id(g)); FNESC.add(g.name); DIRTY.add(id(g)); changed[0] = True
                     # it now reads PARAM_IND and returns into RET_IND (xcallable)
@@ -971,12 +1041,33 @@ def main():
                             out.add(mkR(r1[1] + r2[1], r1[2] + r2[2], math.gcd(rstep(r1), rstep(r2)) or 1))
                         else: out.add(mkR(r1[1] + r2[1], None, math.gcd(rstep(r1), rstep(r2))))
                 return frozenset(out)
+            if A.const_add:
+                # pt-getie --const-add: a pointer set plus an exact constant (an absolute lui value, a constant or a
+                # one-value range) is each pointer moved by that constant, as addi does (shift); no X is added
+                for ps, cs in ((l1, l2), (l2, l1)):
+                    if not (ps and all(isptr(y) for y in ps)): continue
+                    ds = set()
+                    for y in cs:
+                        r = sc(y) if y != NUL else None
+                        if isinstance(y, tuple) and y[0] == 'A': ds.add(y[1])
+                        elif r is not None and r[1] == r[2]: ds.add(r[1])
+                        else: ds = None; break
+                    if not ds: continue
+                    out = set()
+                    for d in ds: out |= shift(frozenset(ps), d - (1 << 32) if d >= (1 << 31) else d)
+                    return frozenset(out)
             for ps, ix in ((l1, l2), (l2, l1)):
                 if not (pure(ix) and any(isptr(y) for y in ps)): continue
                 rs = [sc(y) for y in ix]; out = set()
                 for y in ps:
                     if isinstance(y, tuple) and y[0] == 'G' and isinstance(y[2], int) and y[1] in GSIZE: out |= index_g(y, rs)
                     elif isptr(y): out |= unknown_off(frozenset({y}))
+                    elif A.null_index and sc(y) is not None and sc(y)[2] is not None and all(r is not None and r[2] is not None for r in rs) \
+                            and sc(y)[2] + max(r[2] for r in rs) < 0x1000:
+                        # pt-getie --null-index: a scalar (NULL, or a constant/range) of the base set plus a bounded index
+                        # is the exact sum; below 0x1000 it stays an R, a no-access address (isnull, A-NULL), not X
+                        y_ = sc(y)
+                        for r in rs: out.add(mkR(y_[1] + r[1], y_[2] + r[2], math.gcd(rstep(y_), rstep(r)) or 1))
                     else: out.add(X)
                 return frozenset(out)
         return None
@@ -1192,6 +1283,10 @@ def main():
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
+            elif isinstance(x, tuple) and x[0] == 'G' and COAKEY[0] is not None and ((x[1], x[2]) == COAKEY[0] or (x[1] == '@abs' and COA_ABS is not None and isinstance(x[2], int) and x[2] + off == COA_ABS)) and width == 4:
+                out.add(('OC',))   # pt-stack --coa-arity: the coexistence adapter table
+            elif x == ('OC',) and width == 4:
+                out.add(('F', COA_BASE + off))
             elif x == NUL:
                 # pt-types --zero-init: a load through the allocation's NULL faults and reads nothing (A-NULL)
                 if not A.zero_init: out.add(X)
@@ -1545,10 +1640,17 @@ def main():
                             if not u.plain(): return fb('%s:%s:%s' % (g.name, r, u))
                             # a register the callee never dereferences, keeps or returns (e.g. a stale a1 holding an
                             # earlier stack address): its offset does not matter
-                            if not u.reads and not u.writes and not u.ret: continue
-                            if x[1] is None and (u.reads or u.writes): return fb('unknown-offset:%s:%s' % (g.name, r))
+                            if not u.reads and not u.writes and not u.ret and not u.vreads: continue
+                            if x[1] is None and (u.reads or u.writes or u.vreads): return fb('unknown-offset:%s:%s' % (g.name, r))
                             rets = rets | u.ret
                             for (o_, w_) in u.reads: reads.append((x[1] + o_, x[1] + o_ + w_, g.name))
+                            for (o_, j_) in u.vreads:
+                                # pt-stack --osi-event-copy: a read whose length is our argument j_ (bounded or constant)
+                                ls_ = [sc(y) for y in nobl(v)(ARGS[j_])]
+                                if not ls_ or any(y is None or y[2] is None for y in ls_): return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
+                                n_ = max(y[2] for y in ls_)
+                                if n_ > 4096: return fb('vread-length:%s:%s' % (g.name, ARGS[j_]))
+                                if n_: reads.append((x[1] + o_, x[1] + o_ + n_, g.name))
                             for (o_, w_) in u.writes: writes.append((x[1] + o_, x[1] + o_ + w_, g.name))
                 for lo_, hi_, gn in reads + writes:
                     if hi_ > 0: return fb('outside-frame:%s:%d..%d' % (gn, lo_, hi_))
@@ -1636,6 +1738,11 @@ def main():
                         rc_a2_ = nobl(v)('a2')
                         rc_len_ = n_ if n_ is not None else (max(sc(y)[2] for y in rc_a2_) if (A.index and rc_a2_ and all(sc(y) is not None and sc(y)[2] is not None for y in rc_a2_)) else None)
                         if rc_len_ is not None and not (0 <= rc_len_ <= 4096): rc_len_ = None
+                        # pt-stack --copy-bounds: a reviewed per-site bound on the copy length (the file's provenance)
+                        cb_key_ = '%s+0x%x' % (f.name, a)
+                        if COPYB is not None and cb_key_ in COPYB:
+                            COPYB_USED.add(cb_key_)
+                            rc_len_ = COPYB[cb_key_] if rc_len_ is None else min(rc_len_, COPYB[cb_key_])
                         def words(m, k):
                             if k is None or n_ is None: return set().union(*m.values()) if m else set()
                             return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
@@ -1835,6 +1942,12 @@ def main():
                         setRET(f, v('a0'), v('a1') if A.exact_ret else None); succ = []
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
+                    if (f.name, a) in INDAR:
+                        # pt-stack --ind-arity: the reviewed callee type passes only the first n argument registers (the
+                        # others are caller-saved: the call clobbers them, and the callee does not read them)
+                        INDAR_USED.add((f.name, a))
+                        for r in ARGS[INDAR[(f.name, a)]:]:
+                            if r != jreg(o): setr(r, {X})
                     if CHN is not None:   # pt-channels
                         tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); succ = [nxt[a]]; tg = 'done'
                     else: tg = resolve_ind(v(o[-1])); ires_note(tg)
@@ -1851,6 +1964,10 @@ def main():
                     if sw_ is not None and a in sw_: succ = sorted(t for t in jt_ if t in f.ins) if jt_ else sorted(f.ins)
                     elif jt_ and sw_ is None: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
+                        if (f.name, a) in INDAR:   # pt-stack --ind-arity (an indirect tail call)
+                            INDAR_USED.add((f.name, a))
+                            for r in ARGS[INDAR[(f.name, a)]:]:
+                                if r != jreg(o): setr(r, {X})
                         if CHN is not None:   # pt-channels
                             tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); tg = 'done'
                         else: tg = resolve_ind(v(o[0])); ires_note(tg)
@@ -1903,7 +2020,16 @@ def main():
                             sb_ = v(b)
                             if lo: s_, k = symadd(lo[0]); sb_ = frozenset({gatom(f.mem, s_, k)})
                             for x in absmap(sb_, 0 if lo else off):
-                                if isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), cont)
+                                # pt-stack --bytecopy-offsets: a byte at a known offset A of a global or plain heap object can
+                                # only become part of the words that overlap it (keys A-3..A+width-1); elsewhere the object smears
+                                if A.bytecopy_offsets and isinstance(x, tuple) and x[0] == 'G' and isinstance(x[2], int):
+                                    A_ = x[2] + (0 if lo else off)
+                                    for k in range(A_ - 3, A_ + STORES[mn]): setGM(x[1], k, cont)
+                                elif (A.bytecopy_offsets and isinstance(x, tuple) and x[0] == 'T' and isinstance(x[2], int)
+                                        and x[1] not in SUBRANGE and x[1] not in LAYOUT):
+                                    A_ = x[2] + off
+                                    for k in range(A_ - 3, A_ + STORES[mn]): setFM(x[1], k % STRIDE[x[1]] if x[1] in STRIDE else k, cont)
+                                elif isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), cont)
                                 elif isinstance(x, tuple) and x[0] == 'G': smear('G', x[1], cont)
                                 elif isinstance(x, tuple) and x[0] == 'S':
                                     if x[1] is None: escst = True; esc_add(cont, 'bytecopy-to-stack')
@@ -2039,6 +2165,12 @@ def main():
             ns = (R, M, escst); nsnn = None
             if mn in ('beqz', 'bnez') and NUL in R.get(o[0], ()):
                 R2 = dict(R); R2[o[0]] = R[o[0]] - {NUL}; nsnn = (R2, M, escst)
+            # pt-getie --null-edges: on the edge where beqz/bnez found r == 0, r holds exactly 0 (its pointer atoms are
+            # dropped; byte tags kept, as for the --index edge narrowing)
+            nsz = None
+            if A.null_edges and mn in ('beqz', 'bnez') and o[0] != 'zero':
+                R4 = dict(R); R4[o[0]] = frozenset({('C', 0)}) | frozenset(x for x in R.get(o[0], ()) if isinstance(x, tuple) and x[0] == 'BL')
+                nsz = (R4, M, escst)
             # pt-index: a compare against a constant narrows the compared register on each edge
             edge_ov = {}
             if A.index and mn in CBR and len(succ) == 2 and succ[0] != succ[1]:
@@ -2066,9 +2198,11 @@ def main():
                 if t is None or t not in f.ins: continue
                 st_ = ns
                 if nsnn is not None and ((mn == 'beqz' and t == nxt[a] and t != int(o[-1], 16)) or (mn == 'bnez' and t == int(o[-1], 16) and t != nxt[a])): st_ = nsnn
+                if nsz is not None and ((mn == 'beqz' and t == int(o[-1], 16) and t != nxt[a]) or (mn == 'bnez' and t == nxt[a] and t != int(o[-1], 16))): st_ = nsz
                 if t in edge_ov:
                     R3 = dict(st_[0])
                     for r_, nv_ in edge_ov[t].items():
+                        if st_ is nsz and r_ == o[0]: continue   # pt-getie --null-edges: already exact
                         if st_ is nsnn and r_ == o[0]: nv_ = (nv_ - {NUL}) or R3.get(r_, nv_)   # keep the non-NULL edge's removal
                         R3[r_] = nv_ | frozenset(x for x in st_[0].get(r_, ()) if isinstance(x, tuple) and x[0] == 'BL')   # pt-stack: keep byte tags
                     st_ = (R3, st_[1], st_[2])
@@ -2164,7 +2298,7 @@ def main():
                 else: val = ('osi', r_[1], frozenset(r_[2]))
                 seeds[(id(g_), int(a_))] = val
         SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
-                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar)
+                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy, ind_arity=INDAR)
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)
@@ -2263,6 +2397,9 @@ def main():
               ('void:written by ' + SCALBAD[sec_]) if sec_ in SCALBAD else 'applied', len(SCALUNK[nm_])))
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
+    if COPYB is not None:
+        for k_ in sorted(COPYB): print('COPYBOUND\t%s\t%d\t%s' % (k_, COPYB[k_], 'used' if k_ in COPYB_USED else 'unused'))
+    for k_ in sorted(INDAR): print('INDARITY\t%s+0x%x\t%d\t%s' % (k_[0], k_[1], INDAR[k_], 'used' if k_ in INDAR_USED else 'unused'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
     if SU is not None and A.stack_ires:

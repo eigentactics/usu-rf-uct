@@ -847,10 +847,242 @@ address is not taken), only `wifi_softap_set_config+0x6e2` passes item 29, with 
 | `ieee80211_update_phy_country+0x26`, `wifi_nvs_init+0x40` | OS adapter slots 216, 292 | +1028, +1040 | addresses past +1014 |
 | frame-slot and console groups | `scan_prefer_chan`, `wifi_log`, the item table | | as step 9 |
 
+## Step 13: event posts through a wrapper (stack summaries)
+
+`--osi-event-copy` now also reaches the stack summaries (stackuse.py). At the adapter's `_event_post`, the data
+argument is no longer retained. It is read over `[data, data + size)`, and a caller's stack frame already escapes
+the contents of exactly the words a callee reads (step 1).
+
+- A constant size gives an ordinary read range.
+- A size that is one of the function's own parameters, unshifted (the `wifi_event_post(id, data, size)` wrapper
+  shape), gives a new summary entry `vreads` = {(offset, j)}: a read whose length is the caller's argument j.
+  `apply_callee` passes it up through further wrappers. At a call with a frame argument, ptsto takes the length
+  from its own value of argument j (a constant, or a range under `--index`). An unbounded length falls back to
+  the frame escaping.
+- Anything else (an unknown offset, or a size neither constant nor a parameter) makes the read range unknown,
+  so the frame escapes as before.
+
+Control (`c_evt.S` CASE=5..7, through the wrapper `wpost`):
+
+- Posting a frame scalar keeps `&g_obj` from escaping; without the option the frame escapes.
+- Posting the word that holds `&g_obj` makes it escape (`stack-read:wpost`).
+- An unbounded size from the caller escapes the frame.
+- Mutant `evt-vreads-dropped` (variable-length reads ignored at the call site) is caught.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy`):
+
+- vap+312 403, vap+324 401, node+0 405 (each one fewer); `g_ic+16` 127; eb +4/+64/+76 24/23/20.
+- First escapes unchanged: vap/node at the held site (the `g_ic` smear, step 12), `g_ic` at
+  `cnx_sta_leave+0x156`.
+- Diagnostic only (not evidence; `smear_census` forced on `wpa_funcs` and `wps_funcs`): no first escape is left
+  in the held function. vap and node first escape at `esp_wifi_sta_get_ie+0x70` (`return-to-external`), and the
+  counts fall to 307 / 305 / 309.
+
+So once `g_ic`'s smear is bounded, the held function no longer blocks vap and node.
+
+## Step 14: the g_ic smear: byte copies at known offsets, the coexistence adapter
+
+**`--bytecopy-offsets`** (opt-in). The byte-copy guard (step 7) treats a sub-word store of a loaded byte as a
+block copy, and it smeared the whole destination object even when the store's offset was known. A byte stored at
+offset A can only become part of a word that overlaps it. A pointer reassembled from bytes ends up in one of the
+keys A-3..A+width-1, so the option writes the copied content there instead (`setGM`/`setFM`, so the holder
+checks of `--cb-tables` and `--scalar-objects` see it). Unknown offsets and sub-object layouts still smear.
+
+- Control (`c_bcopy.S` CASE=5, 6; CASE=2 kept):
+  - a node byte stored at `g_d+4` no longer makes the reload of `g_d` word 0 a node writer;
+  - stored at `g_d+1`, which overlaps word 0, it still does;
+  - the counted copy loop (CASE=2) still does;
+  - mutant `bcoff-no-write` is caught.
+- On C3 this removes `sta_rx_csa+0x14a` from the smear sites. That site is a frame byte (an IE field) stored at
+  `g_ic+488`; the IE pointer's abstraction includes escaped objects, so the guard carried node/vap.
+- It also turned two aliased stores in `coex_rom_osi_funcs_init` into exact-offset stores into the `wpa_funcs`
+  and `wps_funcs` holders. The writer check reported them, and the tables were voided (`CBTABLE ... void`)
+  until the next fix.
+
+**`--coa-arity FILE`** (opt-in; `osi_arity.py IDF_PATH --coex`). The coexistence adapter table `g_coa_funcs_p`
+(ESP-IDF `coex_adapter_funcs_t`, `components/esp_coex/include/private/esp_coexist_adapter.h`, C3 conditionals
+evaluated; cross-check: offset 36 `_malloc_internal`, 40 `_free`) is treated like `g_osi_funcs_p`. A call
+through one of its slots is an adapter call by slot name, so `--auto-alloc`, `--osi-timer-extent` and the
+retain sets apply. Its slots keep their own key space (offset + 0x10000).
+
+- `coex_rom_osi_funcs_init` allocates `coexist_funcs` through slot 36 (`_malloc_internal`). Before, that was an
+  unresolved indirect call whose result included every escaped address, including `g_ic+420`. Its field stores
+  (+16 from +420 is +436, the census pattern) then reached the callback holders. Now the result is a fresh
+  object.
+- Control (`c_coa.S`):
+  - an allocation through slot 36 is a fresh object, so `&g_obj` stored into it does not escape (without the
+    option it escapes, `store-through-untracked`);
+  - `&g_obj` given to slot 60 (`_timer_setfn`) still escapes (`osi-slot:_timer_setfn`);
+  - mutant `coa-off-by-base` (coex slots looked up in the Wi-Fi table) is caught.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy --bytecopy-offsets
+--coa-arity coa_arity.json`):
+
+| | vap+312 | vap+324 | node+0 | `g_ic+16` | `g_ic+436` | eb +4/+64/+76 |
+|---|---|---|---|---|---|---|
+| step 13 | 403 | 401 | 405 | 127 | 132 | 24/23/20 |
+| `--bytecopy-offsets` | 310 | 308 | 308 | 113 | 119 | 24/23/20 |
+| `--bytecopy-offsets --coa-arity` | 299 | 297 | 297 | 105 | 110 | 24/23/20 |
+
+- All three tables apply.
+- First escapes are unchanged (vap/node at the held site, `g_ic` at `cnx_sta_leave+0x156`): `g_ic`'s smear
+  still holds pointers.
+- The smear sites left (`PTSTO_DEBUG=smear:.bss.g_ic`) are:
+  - `scan_profile_check+0x644`: a memcpy whose source is the result of `wpa_funcs` slot 56
+    (`wpa_config_parse_string`, not declared) and whose length is a frame word that call writes;
+  - libmesh: `mesh_get_subnet_nodes_list+0xe4`, `mesh_tx_task_main+0x608`, `mesh_xon_task_main+0x56a/+0x69a`;
+  - libespnow: `mt_add_peer`, `mt_mod_peer`, `mt_del_peer`, `mt_set_peer_rate_config`;
+  - pp/net80211 ROM eb bodies: `ppAMPDU2Normal`, `ppSubFromAMPDU`, `ppResortTxAMPDU`, `ppEnqueueRxq`,
+    `ieee80211_recycle_cache_eb`, `ieee80211_align_eb`.
+
+## Step 15: a reviewed copy-length bound (scan_profile_check+0x644)
+
+The first site in pass order that put pointers into `g_ic`'s smear was `scan_profile_check+0x644`: a memcpy into
+`g_ic+492` whose length is reloaded from a frame word. ptsto is path-insensitive on frame memory, so the
+length was unbounded and the copy smeared `g_ic` with whatever the source (the unresolved `wpa_funcs` slot 56
+result) could hold. That fed the `cnx_sta_leave+0x156` escape, which fed the rest.
+
+**`--copy-bounds FILE`** (opt-in, with `--range-copies`; C3 file [copy_bounds.json](copy_bounds.json)). It holds
+a reviewed bound on the length at one call site, each with its argument as provenance. `--range-copies` then
+writes only the overlapping words. Each run reports `COPYBOUND SITE MAX used|unused`, so a stale address shows
+up.
+
+- The C3 entry: at `scan_profile_check+0x644` the length is at most 13. The only path to the reload at +0x60e
+  passes `beq ((*(sp+56)) & ~8), 5` at +0x5d6 (else the function returns), so the word is 5 or 13. Nothing
+  between +0x5ca and +0x60e writes the frame: the one call, `scan_reset_cipher_and_akm`, takes no arguments and
+  writes only `g_ic`. The full argument is in the file.
+- Control (`c_rcopy.S` CASE=4, an unbounded caller length):
+  - without a bound the copy smears and the far word's reload is a writer;
+  - with `cb_len_ctl.json` (naming the call) it is not;
+  - with `cb_len_ctl_wrong.json` (naming the auipc) the bound is reported unused and the writer stays;
+  - mutant `cbound-max-ignored` is caught.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy --bytecopy-offsets
+--coa-arity coa_arity.json --copy-bounds copy_bounds.json`):
+
+| | vap+312 | vap+324 | node+0 | `g_ic+16` | `g_ic+436` | eb +4/+64/+76 |
+|---|---|---|---|---|---|---|
+| step 14 | 299 | 297 | 297 | 105 | 110 | 24/23/20 |
+| step 15 | 258 | 256 | 256 | 18 | 22 | 24/23/20 |
+
+- All three tables apply, and `COPYBOUND scan_profile_check+0x644 13 used`.
+- **vap and node no longer first escape in the held function.** They now first escape at
+  `esp_wifi_sta_get_ie+0x70` (`return-to-external`): it returns a pointer into the node (`node+830`, or IE
+  buffers loaded from `node+824/952/956`) to ESP-IDF's `rsn_supp/wpa.c`. Modelling those callers is left to
+  the coordinator.
+- **`g_ic` no longer first escapes at `cnx_sta_leave+0x156`.** It now first escapes at
+  `coex_schm_change_phase+0x126` (libcoexist): a coex-scheme phase callback loaded from `*(s0+52)` is called with
+  `a0 = 0`, and as an unresolved call it escapes all eight argument registers, of which stale ones hold `g_ic`.
+  Next: the callback's registration (the arity of the coex scheme callbacks) or per-site argument liveness.
+
+## Fix: osi_arity.py and callback registrations (shared tool)
+
+`osi_arity.py`'s slot pattern was greedy. For a prototype with a callback parameter it took the callback's
+parentheses as the slot: `int (* _coex_schm_register_cb)(int, int (* cb)(int))` came out as slot `cb` with one
+argument. In the C3 table this hit two slots:
+
+- 456: `_coex_schm_register_cb`, 2 arguments (was `cb`, 1);
+- 460: `_coex_register_start_cb`, 1 argument (was `cb`).
+
+Neither registration slot was in `OSI_RETAIN`, so a callback registered through the adapter never escaped. The
+fix:
+
+- `osi_arity.py` takes the first `(* name)` and counts the top-level commas of the balanced parameter list
+  after it. Every other slot of the C3 table is unchanged.
+- `_coex_schm_register_cb` and `_coex_register_start_cb` are in `OSI_RETAIN`.
+
+Control (`controls-osiarity.sh`, `c_osireg.S`):
+
+- a generated header with three callback-parameter slots parses to the right names and counts (the old parser
+  gives `cb`, `cb`, `f`);
+- `&g_obj` passed as the registered callback escapes (`osi-slot:_coex_schm_register_cb`), and with the old
+  table entry it did not.
+
+The impact check is in the handover report (see coordinator).
+
+## Step 16: coex scheme callbacks (g_ic's first escape)
+
+After step 15, `g_ic` first escaped at `coex_schm_change_phase+0x126`: an unresolved call through the Wi-Fi
+scheme callback `coex_schm_env+52`, made with `a0 = 0` while stale argument registers held `g_ic`. Next to it,
++0x12c calls the BT scheme callback `coex_schm_env+20`.
+
+**`--ind-arity FILE`** (opt-in; ind-arity/1; C3 file [ind_arity.json](ind_arity.json)). It holds a reviewed
+callee type at one indirect call site: only the first n argument registers are passed. The others are
+caller-saved, so the call clobbers them and the callee does not read them; ptsto sets them to X just before the
+call, and stackuse.py drops them at that site. Each run reports `INDARITY SITE N used|unused`.
+
+- The C3 entry is `coex_schm_change_phase+0x126`, with one argument. ESP-IDF registers this callback as
+  `int (*cb)(int)` (`components/esp_wifi/esp32c3/esp_adapter.c:528`). The only flash store to
+  `coex_schm_env+52` is `coex_schm_register_callback+0x24`, and the ROM bodies that load `coex_schm_env_ptr`
+  store only to +12.
+- Control (`c_ind.S`):
+  - a stale `&g_obj` in a1 at a declared one-argument call does not escape; without the declaration, or with
+    the declaration at another address, it does;
+  - `&g_obj` in a0 escapes either way;
+  - the stack-summary path: a caller's frame address left in a1 does not escape the frame;
+  - mutants `iar-no-mask` (ptsto) and `iar-su-no-mask` (stackuse) are caught.
+
+**Both scheme callbacks are NULL in the default configuration** (`cb_tables.json`: `coex_schm_wifi_cb`
+`coex_schm_env:52`, `coex_schm_bt_cb` `coex_schm_env:20`; `null_in_default_config`, `disabled_writers`
+`coex_schm_register_callback`):
+
+- No code in the pinned archives calls `coex_schm_register_callback`. ESP-IDF calls it only from the Wi-Fi
+  adapter wrapper and from bt.c, both under `#if CONFIG_SW_COEXIST_ENABLE`; otherwise they return 0.
+- `ESP_COEX_SW_COEXIST_ENABLE` needs Wi-Fi together with BT or 802.15.4. `BT_ENABLED` defaults to n and the
+  C3 has no 802.15.4. `ESP_COEX_EXTERNAL_COEXIST_ENABLE` defaults to n.
+- This is the basis of the existing libnet80211 dispositions of `esp_wifi_internal_on_coex_*`
+  (`disabled-by-esp-idf`).
+- The `--ind-arity` entry still holds in configurations where the callbacks are registered.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy --bytecopy-offsets
+--coa-arity coa_arity.json --copy-bounds copy_bounds.json --ind-arity ind_arity.json`, with the fixed
+`osi.json`):
+
+- All five tables apply; `COPYBOUND ... used`; `INDARITY ... used`.
+- vap+312 257, vap+324 255, node+0 255, `g_ic+16` 18, `g_ic+436` 22, eb +4/+64/+76 24/23/20.
+- **`g_ic` does not escape in pass 1.** Pass 1 is a lower bound. In pass 2 of a converged run (same options, still
+  running at the commit), `g_ic` first escapes at `rcUpdateTxDoneAmpdu2+0x104` (libpp): an unresolved call
+  through a function pointer at +116 of the rate-control state, made with `a0 = 16` while stale argument
+  registers hold `g_ic`. That is the next site.
+- vap and node first escape at `esp_wifi_sta_get_ie+0x70` (unchanged; left to the coordinator, step 15).
+
+## Step 17: converged runs; rate-control calls and wpa_ap_init
+
+Step 16's pass-1 result (`g_ic` does not escape) is a lower bound. Converged runs with the step 16 options show
+`g_ic` escaping in pass 2, at sites the pass-1 snapshot does not reach yet. Each site below was found that way,
+then declared from its source.
+
+- **`rcUpdateTxDoneAmpdu2+0x104`** (and the other calls through `+116` of the libpp rate-control state:
+  `rcGetAmpduSched` +0x5e/+0x70/+0x7a, `rcUpdateTxDoneAmpdu2` +0xdc, `rcUpdateRate` +0x8e, and their ROM rev3
+  bodies). `ind_arity.json` gives them one argument.
+  - The field is written only by `rcUpdatePhyMode` (+0xac, +0xe6, +0x126, +0x27c, +0x2ec), with one of
+    `rc11BRate2SchedIdx`, `rc11NRate2SchedIdx`, `rc11GRate2SchedIdx` or `rcLoRaRate2SchedIdx`. These are leaf
+    functions that read only a0.
+  - No ROM body stores a word at +116 apart from unrelated code (deflate, PHY, JPEG, SPI, BT).
+  - In each caller the state is the function's a0, kept in `s0`, which is only reloaded in epilogues.
+  - The run uses the ROM body of `rcGetAmpduSched` and the flash bodies of the other two; `INDARITY` reports
+    the unused alternates.
+- **`ieee80211_hostap_attach+0xcc`**: the result of `wpa_funcs` slot 28 is stored at `vap+316`. Slot 28 is
+  field 7, `void *(*wpa_ap_init)(void)`, assigned only `hostap_init` (`esp_wpa_main.c:551`). `hostap_init`
+  (`esp_hostap.c:61`) takes no arguments and returns a block it allocates itself, so `cb_tables.json` declares
+  the slot with `ret: untracked`.
+
+**Result.**
+
+- Pass 1 is unchanged (vap+312 257, node+0 255, `g_ic+16` 18); `INDARITY` reports each rate-control entry
+  used for the body the run binds (ROM `rcGetAmpduSched`, flash `rcUpdateRate` and `rcUpdateTxDoneAmpdu2`).
+- In pass 2 of a converged run, `g_ic` still escapes at `ieee80211_hostap_attach+0xcc`, now as
+  `global-content-escaped`. `PTSTO_DEBUG=smear:.bss.g_ic` shows that `g_ic`'s smear grows again in pass 2,
+  first at `hostap_del_mac_info_from_list+0x104` and `hostap_recv_ctl` +0x100/+0x162. These are stores of
+  values read back from the MAC-info lists, reached through the list-head table `CSWTCH.232`. The values
+  are a mix of constants, `@cb:wpa_funcs` and function atoms at small offsets, so the pass-2 smear feeds
+  itself. Its seed is the next thing to find.
+
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 98 checks and 32 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 118 checks and 38 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -933,7 +1165,10 @@ without and with the option where both matter.
 - A holder that is NULL in the default configuration (step 10, `cb_ctl_nd.json`): the call through it calls
   nothing.
 - Range-limited copies (step 11, `c_rcopy.S`): see step 11.
-- A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (step 12, `c_evt.S`): see step 12.
+- A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (steps 12 and 13, `c_evt.S`): see steps 12 and 13.
+- Byte copies at known offsets (step 14, `c_bcopy.S` CASE=5, 6) and the coexistence adapter (step 14, `c_coa.S`): see step 14.
+- Reviewed copy-length bounds (step 15, `c_rcopy.S` CASE=4): see step 15.
+- Reviewed indirect-call arity (step 16, `c_ind.S`): see step 16. The osi_arity.py fix: `controls-osiarity.sh`.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:

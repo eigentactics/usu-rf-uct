@@ -256,7 +256,26 @@ tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in
   - Counts, step 0 → step 1: functions with `ext` 2,104 → 2,103; single-task-only 179 → 180;
     leaky 438 of 621 in both. Per-function table: [pt/delta-s0-s1.txt](pt/delta-s0-s1.txt); run
     lines: [pt/s01-report.txt](pt/s01-report.txt).
-- **What still leaks.** Of 318 FESC atoms, the largest groups by first site are:
+- **Step 2 (npS2m): `--rom-elf` rev3, `--rom-bound` (the 143 names the retail link binds to ROM,
+  regenerated from the C3 diagnostic ELF) and `--rom-init` (A-ROMBSS).** Run lines:
+  [pt/s2-report.txt](pt/s2-report.txt); deltas: [pt/delta-s1-s2.txt](pt/delta-s1-s2.txt). It
+  took 3 h 10 min and 74 GB.
+  - It fixes what it was meant to fix. The `net80211_softap_funcs_init` stores no longer go through
+    X, so `hostap_input`'s leak now comes from elsewhere (an unresolved call in ROM
+    `ic_ebuf_recycle_rx`).
+  - **Overall it is a regression for contexts.** ppTask-only functions fall from 50 to **0**, leaky
+    functions rise from 438 to 531, and `ext` rises from 2,103 to 2,173.
+    - With ROM bodies analysed in place of the 143 ROM-bound flash copies, `ppTask` itself
+      (ROM-bound) comes out leaky. So does every function it reaches: `ieee80211_ioctl_process`,
+      `pm_tbtt_process`, `pm_mesh_set_next_tbtt`.
+    - A new group of 193 functions leaks first at ROM `ppRecycleRxPkt` (`field-of-escaped`, the
+      pp_wdev_funcs callbacks).
+    - The cause of `ppTask`'s leakiness in this mode, which is not an FESC atom, is not yet found.
+  - Step 2 is therefore not stacked under step 3. Step 3 is run on step 1's configuration (step 3b
+    below); the `--rom-elf` interaction is open, for the pt-ppbases/eb owners.
+  - This run used the old OS-adapter table, as did steps 0 and 1.
+
+- **What still leaks (after step 1).** Of 318 FESC atoms, the largest groups by first site are:
   - stores of IPC handlers into the escaped message objects (`field-of-escaped`; 101 first seen at
     `mesh_stop_recv`);
   - `indirect-ext-content` at a few unresolved sites (`clear_mac_queue` 43,

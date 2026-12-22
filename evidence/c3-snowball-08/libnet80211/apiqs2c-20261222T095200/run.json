@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "9daef2906ef125a34395217086b877ecd91bf55868c0d02ffbb3fd092922296e",
+  "retail": "0ecdb167b777ca7a20813150a608ef3eb2ac68f426afc134448ec25bc31fe6fb",
+  "peer": "d5adeb5f6dc75394281559cef1788430521fd1dba815119969fe27300b752c98"
+ },
+ "elf_sha256": "fd7e31f591c1674b3fb1382532ec8abf6721796ff23653120f38f1664e58ad49",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs2 with the OWE join diagnosis and two control joins (the open BSS with OWE off and no bssid_set; the OWE BSS by SSID only); the round-z9 rig; peer: targets/esp32c3/wifi-peer with C3_PEER_OWE_OPEN, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

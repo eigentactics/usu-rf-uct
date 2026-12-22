@@ -1,0 +1,480 @@
+{
+ "about": "BT screens (ii)/(iii) regrade (bt-screen2): every libbtdm_app.a entry whose grade changed, before (regrade of bt-audit-3 8da11a80 on a build host) and after; new realized labels by screen. Held entries are counted only.",
+ "applied": [
+  {
+   "after": "1/2 partial (whole)",
+   "arg": 13,
+   "before": "2/2 strong (whole)",
+   "glob": 0,
+   "key": "ble_cmd_handler_register"
+  },
+  {
+   "after": "3/10 partial (whole)",
+   "arg": 14,
+   "before": "9/10 partial (whole)",
+   "glob": 0,
+   "key": "ble_txpwr_set_inter"
+  },
+  {
+   "after": "6/9 partial (whole)",
+   "arg": 0,
+   "before": "7/9 partial (whole)",
+   "glob": 13,
+   "key": "btdm_rw_run"
+  },
+  {
+   "after": "4/7 partial (candidate)",
+   "arg": 2,
+   "before": "6/7 partial (candidate)",
+   "glob": 0,
+   "key": "lld_peer_rpa_to_id"
+  },
+  {
+   "after": "14/26 partial (candidate)",
+   "arg": 1,
+   "before": "15/26 partial (candidate)",
+   "glob": 0,
+   "key": "lld_priv_rpa_res"
+  },
+  {
+   "after": "3/7 partial (candidate)",
+   "arg": 2,
+   "before": "5/7 partial (candidate)",
+   "glob": 0,
+   "key": "lld_wl_rpa_res"
+  },
+  {
+   "after": "0/7 partial (candidate)",
+   "arg": 2,
+   "before": "3/7 partial (candidate)",
+   "glob": 0,
+   "key": "llm_adv_reports_list_remove"
+  },
+  {
+   "after": "0/9 partial (candidate)",
+   "arg": 11,
+   "before": "9/9 strong (candidate)",
+   "glob": 0,
+   "key": "llm_util_check_mesh_adv_report_list"
+  },
+  {
+   "after": "None None (unverified)",
+   "arg": 0,
+   "before": "None strong (candidate)",
+   "glob": 0,
+   "key": "r_assert_warn"
+  },
+  {
+   "after": "0/1 partial (whole)",
+   "arg": 1,
+   "before": "1/1 strong (whole)",
+   "glob": 0,
+   "key": "r_bt_rf_coex_cfg_set"
+  },
+  {
+   "after": "2/2 None (unverified)",
+   "arg": 0,
+   "before": "2/2 strong (whole)",
+   "glob": 0,
+   "key": "r_bt_rf_coex_pti_table_get"
+  },
+  {
+   "after": "3/4 partial (whole)",
+   "arg": 1,
+   "before": "4/4 strong (whole)",
+   "glob": 0,
+   "key": "r_bt_rtp_apply_rule_cs_idx"
+  },
+  {
+   "after": "1/4 partial (whole)",
+   "arg": 12,
+   "before": "2/4 partial (whole)",
+   "glob": 0,
+   "key": "r_btdm_task_post_from_isr_impl"
+  },
+  {
+   "after": "0/1 None (unverified)",
+   "arg": 0,
+   "before": "0/1 partial (whole)",
+   "glob": 0,
+   "key": "r_btdm_task_post_hack"
+  },
+  {
+   "after": "1/6 partial (candidate)",
+   "arg": 1,
+   "before": "2/6 partial (candidate)",
+   "glob": 0,
+   "key": "r_co_list_extract_after"
+  },
+  {
+   "after": "22/29 partial (whole)",
+   "arg": 14,
+   "before": "27/29 partial (whole)",
+   "glob": 0,
+   "key": "r_co_util_pack"
+  },
+  {
+   "after": "20/32 partial (whole)",
+   "arg": 24,
+   "before": "31/32 partial (whole)",
+   "glob": 0,
+   "key": "r_co_util_unpack"
+  },
+  {
+   "after": "1/4 partial (candidate)",
+   "arg": 0,
+   "before": "3/4 partial (candidate)",
+   "glob": 2,
+   "key": "r_esp_vendor_hci_command_handler"
+  },
+  {
+   "after": "3/5 partial (whole)",
+   "arg": 13,
+   "before": "5/5 strong (whole)",
+   "glob": 0,
+   "key": "r_hci_evt_mask_set"
+  },
+  {
+   "after": "6/9 partial (whole)",
+   "arg": 0,
+   "before": "8/9 partial (whole)",
+   "glob": 2,
+   "key": "r_hci_look_for_cmd_desc"
+  },
+  {
+   "after": "1/3 partial (whole)",
+   "arg": 5,
+   "before": "3/3 strong (whole)",
+   "glob": 0,
+   "key": "r_ke_event_callback_set"
+  },
+  {
+   "after": "0/2 partial (whole)",
+   "arg": 6,
+   "before": "2/2 strong (whole)",
+   "glob": 0,
+   "key": "r_ke_event_clear"
+  },
+  {
+   "after": "0/2 partial (whole)",
+   "arg": 6,
+   "before": "2/2 strong (whole)",
+   "glob": 0,
+   "key": "r_ke_event_set"
+  },
+  {
+   "after": "9/17 partial (whole)",
+   "arg": 20,
+   "before": "14/17 partial (whole)",
+   "glob": 0,
+   "key": "r_ke_malloc"
+  },
+  {
+   "after": "1/2 partial (whole)",
+   "arg": 12,
+   "before": "2/2 strong (whole)",
+   "glob": 0,
+   "key": "r_ke_task_create"
+  },
+  {
+   "after": "None None (unverified)",
+   "arg": 0,
+   "before": "None strong (whole)",
+   "glob": 0,
+   "key": "r_ke_task_handler_end"
+  },
+  {
+   "after": "1/3 partial (candidate)",
+   "arg": 9,
+   "before": "3/3 strong (candidate)",
+   "glob": 0,
+   "key": "r_ke_timer_active"
+  },
+  {
+   "after": "None None (unverified)",
+   "arg": 0,
+   "before": "None strong (whole)",
+   "glob": 0,
+   "key": "r_llc_llcp_pdu_handler_end"
+  },
+  {
+   "after": "8/13 partial (whole)",
+   "arg": 7,
+   "before": "13/13 strong (whole)",
+   "glob": 0,
+   "key": "r_llc_llcp_state_set"
+  },
+  {
+   "after": "3/4 partial (candidate)",
+   "arg": 16,
+   "before": "4/4 strong (candidate)",
+   "glob": 0,
+   "key": "r_llc_proc_collision_check"
+  },
+  {
+   "after": "3/4 partial (whole)",
+   "arg": 10,
+   "before": "4/4 strong (whole)",
+   "glob": 0,
+   "key": "r_llc_proc_err_ind"
+  },
+  {
+   "after": "1/2 partial (whole)",
+   "arg": 4,
+   "before": "2/2 strong (whole)",
+   "glob": 0,
+   "key": "r_llc_proc_get"
+  },
+  {
+   "after": "2/3 partial (whole)",
+   "arg": 5,
+   "before": "3/3 strong (whole)",
+   "glob": 0,
+   "key": "r_llc_proc_reg"
+  },
+  {
+   "after": "10/11 partial (whole)",
+   "arg": 8,
+   "before": "11/11 strong (whole)",
+   "glob": 0,
+   "key": "r_llc_proc_timer_pause_set"
+  },
+  {
+   "after": "2/3 partial (whole)",
+   "arg": 5,
+   "before": "3/3 strong (whole)",
+   "glob": 0,
+   "key": "r_llc_proc_unreg"
+  },
+  {
+   "after": "12/15 partial (whole)",
+   "arg": 15,
+   "before": "14/15 partial (whole)",
+   "glob": 0,
+   "key": "r_llc_rem_con_upd_proc_continue_hack"
+  },
+  {
+   "after": "5/8 partial (whole)",
+   "arg": 9,
+   "before": "7/8 partial (whole)",
+   "glob": 0,
+   "key": "r_llc_rem_encrypt_proc_continue_eco"
+  },
+  {
+   "after": "3/4 partial (whole)",
+   "arg": 12,
+   "before": "4/4 strong (whole)",
+   "glob": 0,
+   "key": "r_lld_adv_adv_data_set_hack"
+  },
+  {
+   "after": "17/19 partial (candidate)",
+   "arg": 22,
+   "before": "19/19 partial (candidate)",
+   "glob": 0,
+   "key": "r_lld_adv_ext_pkt_prepare"
+  },
+  {
+   "after": "5/6 partial (whole)",
+   "arg": 13,
+   "before": "6/6 strong (whole)",
+   "glob": 0,
+   "key": "r_lld_con_activity_offset_compute"
+  },
+  {
+   "after": "4/9 partial (whole)",
+   "arg": 7,
+   "before": "9/9 strong (whole)",
+   "glob": 0,
+   "key": "r_lld_con_data_flow_set"
+  },
+  {
+   "after": "3/5 partial (candidate)",
+   "arg": 2,
+   "before": "5/5 strong (candidate)",
+   "glob": 0,
+   "key": "r_lld_con_evt_sd_evt_time_get"
+  },
+  {
+   "after": "0/1 None (unverified)",
+   "arg": 0,
+   "before": "0/1 partial (candidate)",
+   "glob": 0,
+   "key": "r_lld_init_start_hack"
+  },
+  {
+   "after": "2/4 partial (candidate)",
+   "arg": 10,
+   "before": "4/4 strong (candidate)",
+   "glob": 0,
+   "key": "r_lld_per_adv_data_set"
+  },
+  {
+   "after": "13/20 partial (whole)",
+   "arg": 46,
+   "before": "20/20 partial (whole)",
+   "glob": 0,
+   "key": "r_lld_per_adv_ext_pkt_prepare"
+  },
+  {
+   "after": "1/4 partial (whole)",
+   "arg": 0,
+   "before": "3/4 partial (whole)",
+   "glob": 14,
+   "key": "r_llm_adv_rep_flow_control_check"
+  },
+  {
+   "after": "1/3 partial (whole)",
+   "arg": 0,
+   "before": "3/3 strong (whole)",
+   "glob": 14,
+   "key": "r_llm_adv_rep_flow_control_update"
+  },
+  {
+   "after": "1/3 partial (candidate)",
+   "arg": 0,
+   "before": "3/3 strong (candidate)",
+   "glob": 14,
+   "key": "r_llm_send_adv_lost_event_to_host"
+  },
+  {
+   "after": "1/2 partial (candidate)",
+   "arg": 14,
+   "before": "2/2 strong (candidate)",
+   "glob": 0,
+   "key": "r_nvds_walk_tag"
+  },
+  {
+   "after": "1/3 None (unverified)",
+   "arg": 0,
+   "before": "1/3 partial (candidate)",
+   "glob": 0,
+   "key": "r_platform_reset"
+  },
+  {
+   "after": "0/1 partial (whole)",
+   "arg": 13,
+   "before": "1/1 strong (whole)",
+   "glob": 0,
+   "key": "r_rw_crypto_aes_encrypt"
+  },
+  {
+   "after": "3/6 partial (whole)",
+   "arg": 10,
+   "before": "5/6 partial (whole)",
+   "glob": 0,
+   "key": "r_rw_crypto_aes_result_handler"
+  },
+  {
+   "after": "1/1 None (unverified)",
+   "arg": 0,
+   "before": "1/1 strong (candidate)",
+   "glob": 0,
+   "key": "r_rwip_eif_get"
+  },
+  {
+   "after": "0/1 partial (whole)",
+   "arg": 9,
+   "before": "1/1 strong (whole)",
+   "glob": 0,
+   "key": "r_rwip_wlcoex_set"
+  },
+  {
+   "after": "3/5 partial (whole)",
+   "arg": 8,
+   "before": "4/5 partial (whole)",
+   "glob": 0,
+   "key": "r_sch_arb_remove"
+  },
+  {
+   "after": "None None (unverified)",
+   "arg": 0,
+   "before": "None strong (candidate)",
+   "glob": 0,
+   "key": "r_sch_plan_chk"
+  },
+  {
+   "after": "16/44 partial (whole)",
+   "arg": 47,
+   "before": "36/44 partial (whole)",
+   "glob": 0,
+   "key": "r_sch_plan_offset_req"
+  },
+  {
+   "after": "7/10 partial (whole)",
+   "arg": 1,
+   "before": "10/10 strong (whole)",
+   "glob": 0,
+   "key": "r_sch_prog_push"
+  },
+  {
+   "after": "0/1 partial (candidate)",
+   "arg": 9,
+   "before": "1/1 strong (candidate)",
+   "glob": 0,
+   "key": "r_sch_slice_fg_add"
+  },
+  {
+   "after": "1/3 partial (candidate)",
+   "arg": 13,
+   "before": "2/3 partial (candidate)",
+   "glob": 0,
+   "key": "r_sch_slice_fg_remove"
+  },
+  {
+   "after": "1/1 None (unverified)",
+   "arg": 0,
+   "before": "1/1 strong (candidate)",
+   "glob": 0,
+   "key": "r_sch_slice_per_add"
+  },
+  {
+   "after": "1/1 None (unverified)",
+   "arg": 0,
+   "before": "1/1 strong (whole)",
+   "glob": 0,
+   "key": "r_sch_slice_per_remove"
+  },
+  {
+   "after": "2/5 partial (candidate)",
+   "arg": 12,
+   "before": "5/5 strong (candidate)",
+   "glob": 0,
+   "key": "rw_crypto_aes_encrypt_sync"
+  },
+  {
+   "after": "0/6 partial (whole)",
+   "arg": 46,
+   "before": "3/6 partial (whole)",
+   "glob": 0,
+   "key": "rw_pre_main"
+  },
+  {
+   "after": "1/5 None (unverified)",
+   "arg": 0,
+   "before": "1/5 partial (whole)",
+   "glob": 0,
+   "key": "rw_schedule"
+  }
+ ],
+ "summary": {
+  "bodies_new_arg_labels": 117,
+  "bodies_new_global_labels": 9,
+  "bodies_new_stub_labels": 14,
+  "changed": 70,
+  "graded": 1341,
+  "held_changed": 0,
+  "held_graded": 174,
+  "new_arg_labels": 1240,
+  "new_global_labels": 95,
+  "new_stub_labels": 111,
+  "now_failing": 14
+ },
+ "unreproduced_left_alone": [
+  "llm_adv_is_in_duplicate_scan_duplicate_exceptional_list",
+  "r_btdm_task_recycle_hack",
+  "r_lld_adv_start_hook",
+  "r_lld_con_start_eco",
+  "r_lld_init_start_hook"
+ ]
+}

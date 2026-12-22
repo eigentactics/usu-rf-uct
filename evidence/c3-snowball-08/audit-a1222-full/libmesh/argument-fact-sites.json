@@ -4,8 +4,8 @@
   {
    "key": "mesh_set_router",
    "site": "0x16",
-   "fact": "a0 non-NULL: esp_mesh_set_router returns at +0x8 on NULL before the direct call or the io post",
-   "status": "conditional on P-39 (review 76 1a: dominated by the review-22 site 0xa; the p39 lane closes it)"
+   "fact": "dominated by the approved review-22 site 0xa (a0 == NULL arm): mesh_set_router has two references, both calls (esp_mesh_set_router +0x7e and mesh_nwk_io_process .L168, subtype 9); the only producer of subtype 9 is esp_mesh_set_router +0xa0..+0xa6, which stores its checked non-NULL argument (P-39: libmesh-p39/PROOF-P39.md)",
+   "status": "approved (review 76 1a by dominance; P-39 approved in review 76's follow-up)"
   },
   {
    "key": "esp_mesh_insert_group_addr",
