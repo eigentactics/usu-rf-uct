@@ -67,7 +67,7 @@ def candidate_reason(out, name):
                 return f"{c['cb']} result {bad:#x} is not one the callee returns"
         elif c["kind"] == "global":
             v = int.from_bytes(bytes(out[c["at"]:c["at"] + c["width"]]), "little")
-            if v not in c["values"]:
+            if (v in c["exclude"]) if "exclude" in c else (v not in c["values"]):
                 return f"global {c['name']}+{c['off']} = {v:#x}: " + (c.get("why") or "no in-domain writer stores it")
         else:
             r = c["wrong"][0][0]
@@ -330,6 +330,10 @@ class A1222Screens(unittest.TestCase):
             mem[off:off + 4] = min(EXACT[other]).to_bytes(4, "little")
         if adapter:
             mem = with_adapter(mem, body, arena)
+            if "g_log_level" in module.LAYOUT:
+                # after esp_wifi_init (adapter installed) a default build's g_log_level is 3 (a1222-fix ruling)
+                at = module.LAYOUT["g_log_level"][1]
+                mem[at:at + 4] = (3).to_bytes(4, "little")
         for name, off, width, value in fields:
             at = module.LAYOUT[name][1] + off if isinstance(name, str) else name + off
             mem[at:at + width] = value.to_bytes(width, "little")
@@ -370,15 +374,47 @@ class A1222Screens(unittest.TestCase):
     def test_log_level_out_of_set_labelled_and_clamped(self):
         body = "mesh_get_subnet_nodes_num"
         _, out, twins = self.case(body, [("g_log_level", 0, 4, 0xca4787af)])
-        self.assertIn("esp_wifi_internal_set_log_level", candidate_reason(out, body) or "")
+        self.assertIn("global g_log_level+0 = 0xca4787af", candidate_reason(out, body) or "")
         self.assertEqual(len(twins), 1)
         self.assertIsNone(candidate_reason(twins[0][1], body))
         module = MODULES["wave50" if targets.TARGETS[body][3] == "wave50" else "wave51"]
         at = module.LAYOUT["g_log_level"][1]
-        self.assertEqual(int.from_bytes(twins[0][1][at:at + 4], "little"), 7)
-        _, out, twins = self.case(body, [("g_log_level", 0, 4, 7)])
+        self.assertEqual(int.from_bytes(twins[0][1][at:at + 4], "little"), 3)
+        _, out, twins = self.case(body, [("g_log_level", 0, 4, 3)])
         self.assertIsNone(candidate_reason(out, body))
         self.assertEqual(twins, [])
+
+    def test_log_level_after_init_is_3(self):
+        # a1222-fix ruling 2026-12-22: no public API stores g_log_level after esp_wifi_init, which stores the
+        # default Kconfig level 3; with the adapter installed 0, 1, 2 and 7 are labelled and twinned at 3
+        body = "mesh_get_subnet_nodes_num"
+        at = MODULES[targets.TARGETS[body][3]].LAYOUT["g_log_level"][1]
+        for v in (0, 1, 2, 7):
+            _, out, twins = self.case(body, [("g_log_level", 0, 4, v)])
+            self.assertIn("g_log_level is 3 once the OS adapter is installed", candidate_reason(out, body) or "", v)
+            self.assertEqual([int.from_bytes(t[1][at:at + 4], "little") for t in twins], [3], v)
+            self.assertIsNone(candidate_reason(twins[0][1], body))
+
+    def test_log_level_post_init_body_ignores_the_adapter_word(self):
+        # review 70: {3} for a body an app cannot call directly, even in a case whose adapter word is NULL (that
+        # case labels for the adapter only on a path that reads it; a level-0 path never does)
+        body = "mesh_get_subnet_nodes_num"
+        _, out, _ = self.case(body, [("g_log_level", 0, 4, 0)], adapter=False)
+        conds = [c for c in getattr(out, "label_conditions", []) if c.get("name") == "g_log_level"]
+        self.assertEqual([c["values"] for c in conds], [[3]])
+
+    def test_log_level_before_init_is_0_or_3(self):
+        # a public body with the adapter absent: 0 (before the first esp_wifi_init) and 3 (its window) are in
+        # domain; 1 is labelled and twinned at 3
+        body = "esp_mesh_get_tx_pending"
+        _, out, _ = self.case(body, [("g_log_level", 0, 4, 0)], adapter=False)
+        self.assertIsNone(candidate_reason(out, body))
+        _, out, _ = self.case(body, [("g_log_level", 0, 4, 3)], adapter=False)
+        self.assertIsNone(candidate_reason(out, body))
+        _, out, twins = self.case(body, [("g_log_level", 0, 4, 1)], adapter=False)
+        self.assertIn("esp_wifi_internal_set_log_level", candidate_reason(out, body) or "")
+        at = MODULES[targets.TARGETS[body][3]].LAYOUT["g_log_level"][1]
+        self.assertEqual([int.from_bytes(t[1][at:at + 4], "little") for t in twins], [3])
 
     def test_max_connection_out_of_set_labelled_and_clamped(self):
         body = "mesh_get_subnet_nodes_num"
@@ -412,6 +448,104 @@ class A1222Screens(unittest.TestCase):
         self.assertIsNone(candidate_reason(twins[0][1], body))
 
 
+@unittest.skipUnless(HAVE_UNICORN, "unicorn not importable here (TwinsUnderUv runs these with it)")
+class A1222FullScreens(A1222Screens):
+    """Audit A-1222-full controls: closed result sets for open-set callees and OS-adapter NVS slots
+    (w5x_result_sets.json), argument-memory field and flag rules (w5x_msg_fields.json "nonzero", "mask"),
+    the g_mesh_topology value set. Each labels a case the old screen admitted and leaves an in-domain one alone."""
+
+    def arena(self, body):
+        return min(MODULES[targets.TARGETS[body][3]].RET_MAP.values())
+
+    def slot(self, body, cb):
+        module = MODULES[targets.TARGETS[body][3]]
+        return module.RET_MAP[cb] - min(module.RET_MAP.values())
+
+    def test_old_screen_admitted_these(self):
+        # the generated tables leave these open: no exact set for esp_mesh_get_child_idx or
+        # mesh_is_new_root_invalid, OS-adapter slots are not named callees, g_mesh_topology escapes
+        self.assertNotIn("esp_mesh_get_child_idx", EXACT)
+        self.assertNotIn("mesh_is_new_root_invalid", EXACT)
+        self.assertNotIn("osi_slot_304", CALLERS.get("esp_mesh_nvs_operate", {}))
+        fields = {o["name"]: o["fields"] for o in GLOBALS["objects"].values()}
+        self.assertNotIn("values", fields["g_mesh_topology"]["0:4"])
+
+    def test_nvs_slot_results(self):
+        body = "esp_mesh_nvs_operate"
+        for cb in ("osi_slot_300", "osi_slot_304", "osi_slot_308"):
+            for v, ok in ((0x4e, False), (0x402800, False), (0x80000000, False), (0, True), (0x1102, True),
+                          (0x1105, True), (0xffffffff, True)):
+                _, out, twins = self.case(body, [(self.slot(body, cb), 0, 4, v)])
+                self.assertEqual(candidate_reason(out, body) is None, ok, (cb, v))
+                self.assertEqual(len(twins), 0 if ok else 1, (cb, v))
+                if twins:
+                    self.assertIsNone(candidate_reason(twins[0][1], body))
+
+    def test_nvs_op_word(self):
+        body = "esp_mesh_nvs_operate"
+        for op, ok in ((0x40000, False), (4, False), (0, True), (3, True)):
+            _, out, twins = self.case(body, [(0x2800, 0, 4, op)])
+            self.assertEqual(candidate_reason(out, body) is None, ok, op)
+            self.assertEqual(twins, [])
+
+    def test_closed_callee_sets(self):
+        A = self.arena("mesh_get_subnet_nodes_list")
+        for body, cb, bad, good in (("mesh_get_subnet_nodes_list", "esp_mesh_get_child_idx", 61, (9, 0xffffffff)),
+                                    ("mesh_parse_conflict_roots_ie", "mesh_is_new_root_invalid", 0x39d59765, (1,))):
+            args = [A + 0x2800, A + 0x2980, 1, 0]
+            _, out, twins = self.case(body, [(self.slot(body, cb), 0, 4, bad)], args=args)
+            self.assertIn(cb, candidate_reason(out, body) or "")
+            # a twin only when the callee is twinnable (esp_mesh_get_child_idx is called in a loop: none)
+            self.assertEqual(len(twins), 0 if cb in untwinnable(body) else 1, cb)
+            for v in good:
+                _, out, _ = self.case(body, [(self.slot(body, cb), 0, 4, v)], args=args)
+                self.assertIsNone(candidate_reason(out, body), (cb, v))
+
+    def test_topology_set_and_twin(self):
+        body = "mesh_parse_conflict_roots_ie"
+        A = self.arena(body)
+        args = [A + 0x2800, A + 0x2980, A + 0x2a00, 0]
+        _, out, twins = self.case(body, [("g_mesh_topology", 0, 4, 0x402601)], args=args)
+        self.assertIn("g_mesh_topology", candidate_reason(out, body) or "")
+        self.assertEqual(len(twins), 1)
+        at = MODULES[targets.TARGETS[body][3]].LAYOUT["g_mesh_topology"][1]
+        self.assertEqual(int.from_bytes(twins[0][1][at:at + 4], "little"), 1)
+        _, out, _ = self.case(body, [("g_mesh_topology", 0, 4, 1)], args=args)
+        self.assertIsNone(candidate_reason(out, body))
+
+    def test_wrapper_checked_arguments(self):
+        A = self.arena("mesh_parse_conflict_roots_ie")
+        self.assertEqual(A, self.arena("mesh_get_subnet_nodes_list"))
+        for body, args, ok in (("mesh_parse_conflict_roots_ie", [0, A + 0x2980, A + 0x2a00, 0], False),
+                               ("mesh_parse_conflict_roots_ie", [A + 0x2800, A + 0x2980, 0, 0], False),
+                               ("mesh_parse_conflict_roots_ie", [A + 0x2800, 0, A + 0x2a00, 0], True),  # NULL IE: in domain
+                               ("mesh_get_subnet_nodes_list", [A + 0x2800, A + 0x2980, 0, 0], False),
+                               ("mesh_get_subnet_nodes_list", [A + 0x2800, 0, 2, 0], False),
+                               ("mesh_get_subnet_nodes_list", [A + 0x2800, A + 0x2980, 2, 0], True)):
+            _, out, twins = self.case(body, args=args)
+            self.assertEqual(candidate_reason(out, body) is None, ok, (body, args))
+            self.assertEqual(twins, [])
+
+    def test_send_process_flag(self):
+        body = "mesh_send_process_flag"
+        A = self.arena(body)
+        data = [(0x2800, 0, 4, A + 0x2b00)]
+        for args, fields, ok in (([0, 2], (), False), ([A + 0x2800, 2], (), False),  # ctx NULL, ctx->data NULL
+                                 ([A + 0x2800, 0x10], data, False), ([A + 0x2800, 1], data, False), ([A + 0x2800, 0], data, False),
+                                 ([A + 0x2800, 2], data, True), ([A + 0x2800, 8], data, True), ([A + 0x2800, 0x101a], data, True)):
+            _, out, twins = self.case(body, fields, args=args)
+            self.assertEqual(candidate_reason(out, body) is None, ok, (args, fields))
+            self.assertEqual(twins, [])
+
+    def test_exclude_condition_realizes_only_on_excluded_values(self):
+        with syspath_guard.rv32_capacity():
+            import label_realize
+        c = {"values": [], "exclude": [0]}
+        self.assertTrue(label_realize.global_realized(c, 0))
+        self.assertFalse(label_realize.global_realized(c, 0x402b00))
+        self.assertTrue(label_realize.global_realized({"values": [0, 1]}, 2))
+
+
 @unittest.skipIf(HAVE_UNICORN, "Twins ran in this process")
 class TwinsUnderUv(unittest.TestCase):
     def test_twins_with_pinned_unicorn(self):
@@ -420,11 +554,13 @@ class TwinsUnderUv(unittest.TestCase):
             self.skipTest("needs uv (pinned unicorn) or unicorn importable")
         here = Path(__file__).resolve().parent
         p = subprocess.run([uv, "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4",
-                            "python", "-B", "-m", "unittest", "-v", "test_w5x_stub_domain.Twins", "test_w5x_stub_domain.A1222Screens"],
+                            "python", "-B", "-m", "unittest", "-v", "test_w5x_stub_domain.Twins", "test_w5x_stub_domain.A1222Screens",
+                            "test_w5x_stub_domain.A1222FullScreens"],
                            cwd=here, capture_output=True, text=True, timeout=900,
                            env=dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [str(here), os.environ.get("PYTHONPATH")]))))
         self.assertEqual(p.returncode, 0, p.stderr[-2000:])
         names = [n for n in dir(Twins) if n.startswith("test_")] + [n for n in dir(A1222Screens) if n.startswith("test_")]
+        names += [n for n in vars(A1222FullScreens) if n.startswith("test_")]
         # the withheld-twin test needs a body with both a screened global field and a twinnable
         # stub; the current tables have none, so it may skip. Every other test must pass.
         may_skip = {"test_stub_twin_withheld_when_a_global_is_out_of_set"}

@@ -3724,7 +3724,7 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
         target_real = wave49_callbacks.KEEP_REAL.get(name, frozenset())
         selected = set(wave49_callbacks.CALLBACKS) - {name} - set(keep_real) - target_real
         obj_path = directory / "retail.o"
-        if target_real:
+        if target_real and wave49_callbacks.KEEP_REAL_SECTIONS[name]:
             # The candidate links without retail.o; give it the same retail callee bodies (and the
             # section their relocations name), so both images run identical callee bytes.
             real_obj = directory / "w49real.o"
@@ -6686,7 +6686,12 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x69a, review 33 (conditional on the NULL-g_config_data path staying outside
         # the proof basis): the re-entrant log-hook fixture grades that path as FAULT_TARGETS fault
         # outcomes (wave49_callbacks.LOG_HOOK_TARGETS; evidence/c3-snowball-07/smartconfig/log-hook/).
-        "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x410, 0x416, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
+        # 0x2b8 (data index > 8) and 0x464 (position - 1 > 310): no case reaches their taken arms since the
+        # frame-kind callees run as the retail bodies (wave49_callbacks.KEEP_REAL, audit A-1222-full): a data
+        # frame's index is 1..8 and the position is 1..263. Unproven until
+        # evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-sc_recv_callback_broadcast-pure-callees.md
+        # is reviewed; the strength audit keeps the body partial meanwhile.
+        "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x2b8, 0x410, 0x416, 0x464, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
         # TOUCH_Find_sync_ht20_end.constprop.0: the 14 remaining edges are the seven
         # g_osi_funcs_p == NULL tests (0x56, 0xb6, 0x242, 0x288, 0x2fa, 0x340, 0x3a0) and
         # the seven log-slot (+332) == NULL tests after them (0x5c, 0xbc, 0x248, 0x28e,
@@ -6874,7 +6879,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_decrypt_vnd_ie": {0x30},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_disconnect": {0x2e, 0x34},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_encrypt_vnd_ie": {0x30},  # libmesh: 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_beacon_interval": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_beacon_interval": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_conflict_root_state": {0xa6, 0xaa, 0xae, 0x132, 0x136, 0x138, 0x162, 0x17e, 0x186, 0x1c0, 0x1ce, 0x1d4},  # libmesh: 5 never executed; 7 one-way, not reached (c3-snowball-08 callee-return and memcmp cases reach the rest)
         "esp_mesh_get_vnd_ssid_len": {0x44, 0x4e, 0x56},  # libmesh: 2 never executed; 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_ie_monitor": {0x3a, 0x40, 0xb8},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08); 1 one-way, not reached (c3-snowball-08 callee-return cases reach the rest)
@@ -7022,25 +7027,25 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_delivery_toSelf": {0x5e, 0x64, 0xf0, 0xf6, 0x14a, 0x150, 0x1b8, 0x1fa, 0x23c, 0x250, 0x274, 0x28a, 0x292, 0x302, 0x314, 0x33c, 0x348, 0x3b6, 0x3be},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 3 never executed; 12 one-way, not reached by mesh_cases.py search
         "esp_mesh_discard_context": {0x2c, 0x32, 0x94, 0x9a, 0x114},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search
         "esp_mesh_flush_tcpip_queue": {0x66},  # libmesh: 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_flush_upstream_packets": {0x3c, 0x42, 0xaa, 0xb0, 0xd8, 0xde, 0x15e, 0x164},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 4 one-way, not reached by mesh_cases.py search
+        "esp_mesh_flush_upstream_packets": {0x42, 0xaa, 0xb0, 0xd8, 0xde, 0x15e, 0x164},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search; 0x3c reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_force_txupQ_pending": {0x2c, 0x32, 0x98, 0x9e, 0xd4, 0xda, 0xf0},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 4 one-way, not reached by mesh_cases.py search
         "esp_mesh_forward_packet": {0x42, 0x48, 0xac, 0xb2, 0x104, 0x10a, 0x158, 0x17c, 0x184, 0x21a, 0x292, 0x312, 0x324, 0x32c, 0x336, 0x344, 0x350, 0x356, 0x372},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 8 never executed; 8 one-way, not reached by mesh_cases.py search
         "esp_mesh_free_context": {0x26, 0x2c, 0x6e},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
         "esp_mesh_free_mbox": {0x2c},  # libmesh: 1 one-way, reviewed infeasible (tools/infeasible_sites.json)
-        "esp_mesh_get_attempts": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_config": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_group_list": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_id": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_attempts": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
+        "esp_mesh_get_config": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
+        "esp_mesh_get_group_list": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
+        "esp_mesh_get_id": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_ie_crypto_key": {0x30, 0x36, 0x68, 0x74, 0x86, 0x8c, 0xc8, 0xe2},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 4 never executed; 3 one-way, not reached by mesh_cases.py search
         "esp_mesh_get_optlen": {0x2c},  # libmesh: 1 one-way, reviewed infeasible (tools/infeasible_sites.json)
-        "esp_mesh_get_parent_bssid": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_parent_bssid": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_root_addr": {0x28, 0x2e, 0x9c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_router": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_router": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_routing_table": {0x48, 0xb0},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_get_rx_pending": {0x30, 0x36, 0x86, 0x8c, 0xe2, 0xe8, 0x120, 0x126, 0x148},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 5 one-way, not reached by mesh_cases.py search
         "esp_mesh_get_subnet_nodes_list": {0x34, 0x88, 0xde},  # libmesh: 3 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_get_subnet_nodes_num": {0x34, 0x88},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
-        "esp_mesh_get_switch_parent_paras": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_switch_parent_paras": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_tx_pending": {0x2e, 0x34},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_ie_update_capacity": {0x13c, 0x14c},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_init": {0x3a, 0x76, 0xa2, 0xac, 0xea},  # libmesh: 5 one-way, not reached by mesh_cases.py search
@@ -7087,7 +7092,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_send_xon": {0x44, 0x4a, 0xae, 0xb4, 0x18c, 0x298, 0x2a6, 0x2b2, 0x2b8, 0x33c, 0x342, 0x368, 0x374, 0x48e, 0x4b0, 0x4b6, 0x556, 0x55c, 0x60e, 0x618, 0x61e},  # libmesh: (c) 6 NULL _log_write slot (ESP-IDF always sets it); 3 never executed; 12 one-way, not reached by mesh_cases.py search
         "esp_mesh_set_ap_connections": {0x40, 0x46},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_set_ap_password": {0x2c, 0xca},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
-        "esp_mesh_set_attempts": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_set_attempts": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_set_capacity_num": {0x34},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_set_config": {0x3c, 0x42, 0x9a, 0xac, 0xb2, 0x130, 0x13c, 0x142, 0x178, 0x184, 0x18a, 0x1da, 0x1e6, 0x1ee, 0x228, 0x234, 0x23c, 0x2bc, 0x398, 0x4be},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 38 never executed; 2 one-way, not reached by mesh_cases.py search
         "esp_mesh_set_id": {0x34, 0x88},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
@@ -7096,7 +7101,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_set_non_mesh_connections": {0x46},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_set_parent": {0x38, 0x96, 0xd8},  # libmesh: 3 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_set_router": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_set_switch_parent_paras": {0x26, 0x2c, 0xa6, 0xc4},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search
+        "esp_mesh_set_switch_parent_paras": {0x2c, 0xa6, 0xc4},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search; 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_set_type": {0x34},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_start": {0x30, 0x36, 0x8e, 0x94, 0x138, 0x188, 0x1a0, 0x1e0},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 6 one-way, not reached by mesh_cases.py search
         "esp_mesh_stop": {0x3e, 0x44, 0xae, 0xb4, 0x138, 0x140, 0x158, 0x15e, 0x19a, 0x1a0, 0x1dc, 0x1e2, 0x21e, 0x224, 0x260, 0x266, 0x2aa, 0x2b0, 0x320, 0x326, 0x396, 0x39c, 0x3f2, 0x3f8, 0x466, 0x46c, 0x4b8, 0x4be, 0x548, 0x54e, 0x66a, 0x6bc, 0x6c2, 0x6fe, 0x726, 0x730},  # libmesh: (c) 17 NULL _log_write slot (ESP-IDF always sets it); 19 one-way, not reached by mesh_cases.py search
@@ -7626,6 +7631,15 @@ def main():
                                     HERE / "mesh_ret_unused.json", HERE / "mesh_wide_results.json",
                                     HERE / "wave50_callbacks.py", HERE / "wave51_callbacks.py",
                                     HERE / "mesh_state_cases.py", HERE / "mesh_null_args.py") if path.is_file()]
+        # the libmesh domain screens (targets._w5x_stub_domain) decide which cases count: their tables and the
+        # path-sensitive realizer are verifier input (audit A-1222-full)
+        tools += sorted(HERE.glob("w5x_*.json")) + [HERE / "label_realize.py"]
+    if TARGETS[args.name][3] == "wave49":
+        # the libsmartconfig domain screens (targets._w49_stub_domain): census, facts, stub tables and the
+        # family's callback models (STUB_RETURNS, KEEP_REAL), and the searched cases this body replays
+        tools += sorted(HERE.glob("w49_*.json")) + [path for path in (
+            HERE / "wave49_callbacks.py", HERE / "sc_cases" / f"{args.name}.json",
+            HERE / "sc_chains" / f"{args.name}.json") if path.is_file()]
     if TARGETS[args.name][3] == "scan_beacon":
         tools += [path for path in (HERE / "scan_beacon_callbacks.py", HERE / "scan_beacon_cases.py",
                                     HERE / "scan_beacon_parse_cases.py",
