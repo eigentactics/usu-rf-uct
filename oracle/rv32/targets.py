@@ -1102,7 +1102,7 @@ def btdm_stub_screen(name):
     callee is called at most once in any run. ([], {}) for any other body."""
     import json
     from pathlib import Path
-    if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
         return [], {}
     here = Path(__file__).resolve().parent
     callers = json.loads((here / BTDM_STUB_CALLERS).read_text()).get(name, {})
@@ -1154,7 +1154,7 @@ def btdm_screen2(name):
     covering it writes a constant at the same offset and width, the object's address never escapes, and
     A-BTIFINIT gives its initial value), placed at the object's arena offset in the family LAYOUT.
     ([], []) for any other body."""
-    if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
         return [], []
     import importlib
     args = _btdm_screen2_table(BTDM_CALLER_ARGS)["bodies"].get(name)
@@ -1189,7 +1189,7 @@ def btdm_ptr_rows(name):
     the bytes behind the pointer whose entry value every real call site fixes (the callers' stack objects at
     the call in flash and ROM rev3/rev101), {offset: [byte values]}, and the span of the body's loads.
     {} for any other body."""
-    if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
         return {}
     import json
     import os
