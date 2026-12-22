@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "1b7ae95fd234d605de0e95dac5cad5268f10397ca3bd6d3bb66b9f1e611488cc",
+  "retail": "5f1a02756ad404124502ebe1aec6df05e6cb29633f30dac68e3a305d7d3e0c58"
+ },
+ "elf_sha256": "432c189fff5a7bd2f9a3f35c03216568eb43554db62c7ea1f38fe2e03290df73",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z1 (as round apiz1; queue item 2: the ROM override list on ordinary STA traffic)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "C3_ROM_OVERRIDE, C3_ROM_OVERRIDE_ONLY=chm_is_at_home_channel;ieee80211_align_eb;ieee80211_copy_eb_header;ieee80211_crypto_encap;ieee80211_gettid;ieee80211_is_tx_allowed;ieee80211_output_pending_eb;ieee80211_recycle_cache_eb;ieee80211_set_tx_desc;ieee80211_set_tx_pti;wifi_is_started, C3_ROM_OVERRIDE_TABLES=rom",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

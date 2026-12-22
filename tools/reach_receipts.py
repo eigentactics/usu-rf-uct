@@ -169,6 +169,11 @@ OVERRIDE_RUNS = {
         "gover": ("e7e69dae2808c129902884670d46798da4898ceea185698de118a2990e9a5a73",
                   "c3-snowball-08/libpp/meshg-gover-20261219T233930", "pass"),
     },
+    # libnet80211 round apiz1r (board queue item 2): scenario z1, C3_ROM_OVERRIDE_ONLY the 11 ROM-bound bodies, tables rom.
+    "evidence/c3-snowball-08/libnet80211/apiz1r-20261221T154834/reached.json": {
+        "z1r": ("1b7ae95fd234d605de0e95dac5cad5268f10397ca3bd6d3bb66b9f1e611488cc",
+                "c3-snowball-08/libnet80211/apiz1r-20261221T154834", "pass"),
+    },
     "evidence/romov-cov-01/reached.json": {
         "http-wpa2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-wpa2", "pass"),
         "http-sae": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-sae", "pass"),

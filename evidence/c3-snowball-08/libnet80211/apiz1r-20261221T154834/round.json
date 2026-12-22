@@ -1,0 +1,30 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz1r (queue item 2: ROM override list on ordinary STA traffic)",
+ "image": {
+  "bin_sha256": "1b7ae95fd234d605de0e95dac5cad5268f10397ca3bd6d3bb66b9f1e611488cc",
+  "elf_sha256": "432c189fff5a7bd2f9a3f35c03216568eb43554db62c7ea1f38fe2e03290df73"
+ },
+ "conditions": "as round apiz1 (one C3 board, the rig's own hostapd wpa2-plain AP on channel 1 restarted with bss_max_idle=1 and =2, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm; board TX capped at 10 dBm and read back after every Wi-Fi start; all four joins completed on both images); the source image overrides the 11 listed ROM-bound libnet80211 bodies with their C (ieee80211_search_node is pending ROM equivalence and rom_override.py refuses it); nothing foreign logged; the passphrase, hostapd config and log deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ },
+ "override": {
+  "only": [
+   "chm_is_at_home_channel",
+   "ieee80211_align_eb",
+   "ieee80211_copy_eb_header",
+   "ieee80211_crypto_encap",
+   "ieee80211_gettid",
+   "ieee80211_is_tx_allowed",
+   "ieee80211_output_pending_eb",
+   "ieee80211_recycle_cache_eb",
+   "ieee80211_set_tx_desc",
+   "ieee80211_set_tx_pti",
+   "wifi_is_started"
+  ],
+  "tables": "rom",
+  "note": "the override image's linked-C coverage is not shipped and gives no receipt"
+ }
+}
