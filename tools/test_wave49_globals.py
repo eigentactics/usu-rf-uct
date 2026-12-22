@@ -145,7 +145,7 @@ class Wave49Globals(unittest.TestCase):
         self.assertEqual(self.r["mut_nofact"], [])
 
     def test_facts_override_only_non_constant_rows(self):
-        self.assertEqual(set(self.r["facts"]), {"g_SC_Select+0:4", "g_ET_TimeOut+0:4", "SnifGlob+20:4"})
+        self.assertEqual(set(self.r["facts"]), {"g_SC_Select+0:4", "g_ET_TimeOut+0:4", "SnifGlob+20:4", "mask_data+0:1"})
         for key, (escapes, unconstrained, initial_admitted, proof, reviewed) in self.r["facts"].items():
             with self.subTest(key=key):
                 if reviewed:   # an escaping row only under an independently reviewed fact
