@@ -14,7 +14,7 @@ printf 'f_ret\tcontrol\tscalar\n' > "$D/refs_void.txt"
 : > "$D/refs_none.txt"
 printf 'g_keep\tcontrol\t-\n' > "$D/refs_global.txt"
 fail=0
-run() { python3 ../ptsto.py --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:0:4 "$@" "$D/c_fp.o" 2>"$D/err"; }
+run() { python3 ../ptsto.py ${MW:-} --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:0:4 "$@" "$D/c_fp.o" 2>"$D/err"; }
 # escape sites (function names) of the run, and the functions with a node+0..3 WRITE
 # escape reasons and the functions of their sites, as words
 esc() { run "$@" | awk -F'\t' '/^ESCAPE/{print $2; print $4}' | grep -o "^[a-z0-9:_-]*\|'f_[a-z0-9_]*'" | tr -d "'" | sort -u | xargs; }

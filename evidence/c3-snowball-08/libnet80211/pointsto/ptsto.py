@@ -365,6 +365,7 @@ def main():
     ap.add_argument('--asub-sites', default=None, help="pt-types: apply A-SUB only at the sites listed in this file (FN+0xADDR), or 'all'; "
                     'print an ASUB line for every site that needed it')
     ap.add_argument('--zero-init', action='store_true', help='pt-types: never-stored words of zeroed heap objects and .bss globals read 0')
+    ap.add_argument('--merge-writes', action='store_true', help='pt-types: one WRITE/GWRITE record per site with the values joined (memory)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
@@ -730,6 +731,8 @@ def main():
                 out.add(X); out |= EV()
         return frozenset(out)
     seen_writes = set(); GWRITES = []
+    # pt-types --merge-writes: one record per write site (value atoms joined), stringified once at the end
+    MERGED = {}
     # pt-types --zero-init: a never-stored word of a zeroed heap object (born only at _wifi_zalloc,
     # _zalloc_internal, _calloc_internal or _wifi_calloc) or of a .bss/.sbss global reads 0, not X; an object
     # that a block write of unknown bytes may have reached (EXTW, CHARW, COPY, memset with a non-zero or
@@ -750,6 +753,10 @@ def main():
         if width is None and not kind.startswith(('sw', 'sh', 'sb')): zblock(base, kind, ZERO_VAL[0])
         for x in base:
             if isinstance(x, tuple) and x[0] == 'G':
+                if A.merge_writes:
+                    k_ = ('G', f.mem, f.name, a, kind, x[1], None if (x[2] is None or off is None) else x[2] + off, width, txt)
+                    MERGED[k_] = MERGED.get(k_, frozenset()) | val
+                    continue
                 key = (f.mem, f.name, a, kind, x[1], None if (x[2] is None or off is None) else x[2] + off, width, tuple(sorted(map(str, val))), txt)
                 if key not in seen_writes: seen_writes.add(key); GWRITES.append(key)
             if isinstance(x, tuple) and x[0] == 'T':
@@ -757,6 +764,10 @@ def main():
                 if wo is not None and t in STRIDE: wo %= STRIDE[t]
                 # a block write through a pointer into a sub-object covers (part of) that sub-object
                 if width is None and wo is not None and t in LAYOUT: t, wo = subof(t, wo), None
+                if A.merge_writes:
+                    k_ = ('T', f.mem, f.name, a, kind, t, wo, width, txt)
+                    MERGED[k_] = MERGED.get(k_, frozenset()) | val
+                    continue
                 key = (f.mem, f.name, a, kind, t, wo, width, tuple(sorted(map(str, val))), txt)
                 if key not in seen_writes: seen_writes.add(key); WRITES.append(key)
     TAKEN_FNS = [f for f in funcs if id(f) in taken]
@@ -1244,6 +1255,8 @@ def main():
             print('## NOT CONVERGED: stopped after %d passes with %d functions still dirty; every count below is a lower bound' % (it, len(DIRTY)))
             break
         if it > 400: raise SystemExit('no global convergence')
+    for k_, val in MERGED.items():
+        (WRITES if k_[0] == 'T' else GWRITES).append(k_[1:8] + (tuple(sorted(map(str, val))), k_[8]))
     for spec in A.field:
         t, off, size = spec.split(':'); off, size = int(off), int(size)
         print('## FIELD %s +%d..+%d' % (t, off, off + size - 1))
