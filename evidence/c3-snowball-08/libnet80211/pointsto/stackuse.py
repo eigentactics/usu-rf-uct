@@ -133,8 +133,9 @@ class Summaries:
     track, every indirect call may reach anything (TOP), as before."""
 
     def __init__(s, funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None,
-                 track=False, seeds=None):
+                 track=False, seeds=None, subword_scalar=False):
         s.funcs, s.resolve, s.symadd, s.ext, s.log, s.track = funcs, resolve, symadd, ext, log, track
+        s.subword_scalar = subword_scalar
         s.sets = (set(copy), set(zero), set(charw), set(noesc))
         s.SUM = {id(f): [Use() for _ in ARGS] for f in funcs}
         s.USE = {id(f): frozenset() for f in funcs}; s.PASS = {id(f): frozenset() for f in funcs}
@@ -588,7 +589,9 @@ def _analyse(f, ctx):
             m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); imm, b = int(m[1]), m[2]
             base = v(b) if not lo else E
             if lo: imm = 0
-            access(base, 'reads', imm, LOADS[mn], 'load at ' + site)
+            # subword_scalar (ptsto --stack-subword-scalar): a byte or halfword load yields a scalar, as ptsto's own load
+            # transfer already assumes (a sub-word load is X); such a load reads no pointer out of the caller's frame
+            if not (ctx.subword_scalar and LOADS[mn] < 4): access(base, 'reads', imm, LOADS[mn], 'load at ' + site)
             out = set()
             if LOADS[mn] == 4:
                 for x in base:

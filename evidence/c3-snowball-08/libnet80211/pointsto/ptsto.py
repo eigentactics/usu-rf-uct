@@ -63,6 +63,8 @@ OSI_NOWRITE = {'_free', '_mutex_lock', '_mutex_unlock', '_mutex_delete', '_semph
                '_spin_lock_delete', '_task_delete', '_esp_timer_get_time', '_log_timestamp', '_random',
                '_rand', '_get_free_heap_size', '_coex_pti_get', '_coex_event_duration_get'}
 ZERO = {'memset', 'bzero'}
+# pt-stack --osi-timer-extent: OS-adapter timer slots (osi_arity.py names)
+TIMER_SLOTS = {'_timer_arm', '_timer_disarm', '_timer_done', '_timer_setfn', '_timer_arm_us'}
 # pt-types --auto-alloc: OS-adapter slots that return a fresh heap block (osi_arity.py names)
 ALLOC_SLOTS = {'_malloc', '_malloc_internal', '_zalloc_internal', '_calloc_internal', '_realloc_internal', '_wifi_malloc',
                '_wifi_zalloc', '_wifi_calloc', '_wifi_realloc'}
@@ -436,6 +438,10 @@ def main():
                     'ext-table entries for the slot functions); checked during the run, a CBTABLE line per table')
     ap.add_argument('--osi-tail', action='store_true', help='pt-stack: a tail jump whose target holds only OS-adapter slot atoms is '
                     'that adapter call followed by a return (the jalr form already is)')
+    ap.add_argument('--osi-timer-extent', action='store_true', help='pt-stack: the OS-adapter timer slots write only the 20-byte '
+                    'ETSTimer their first argument points to (X) and keep no pointer to it; _timer_setfn still keeps its callback and argument')
+    ap.add_argument('--stack-subword-scalar', action='store_true', help='pt-stack, with --stack-summaries: a callee byte or halfword '
+                    "load from the caller's frame reads no pointer (the main loop's own rule for sub-word loads); block reads still count")
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -1531,7 +1537,14 @@ def main():
                                 dep(('FM', x[1])); content |= words(FM[x[1]], x[2]) | SMEAR[('T', x[1])]
                                 if any(y[1] == x[1] or base_of(y[1]) == x[1] for y in ESC): content |= {X} | EV()
                             elif isinstance(x, tuple) and x[0] == 'T': content |= (fm_union(x[1]) if (x[1] in SUBRANGE or x[2] is None or x[1] not in LAYOUT) else fm_union(subof(x[1], x[2]))) | SMEAR[('T', base_of(x[1]))]
-                            elif isinstance(x, tuple) and x[0] == 'G': content |= words(GM[x[1]], ioff(x[2])); content |= SMEAR[('G', x[1])]
+                            elif isinstance(x, tuple) and x[0] == 'G':
+                                if A.index and isE(x[2]):
+                                    # pt-stack: a copy from an element set reads only the elements' words (before: every word)
+                                    for o_ in eoffs(x[2]): content |= words(GM[x[1]], o_)
+                                else: content |= words(GM[x[1]], ioff(x[2]))
+                                content |= SMEAR[('G', x[1])]
+                                # pt-stack soundness fix: outside code may have stored into an escaped global (as loadfield)
+                                if A.fnptr and x[1] in GESC: dep(('GESC',)); content |= {X} | EV()
                             elif isinstance(x, tuple) and x[0] == 'S': content |= set().union(*M.values()) if M else set(); content |= EV()
                             else: content |= EV()
                         record_write(f, a, 'COPY:' + ext_name, dst, 0, None, frozenset(content), ext_name)
@@ -1630,8 +1643,31 @@ def main():
                     ires_note(('osi', n, frozenset(names)))   # pt-stack
                     chan = CHN.osi_call(f, a, names, v, M, escst) if CHN is not None else None   # pt-channels
                     if chan is not None: escst = chan[2]
-                    for r in ARGS[:n]:
+                    # pt-stack --osi-timer-extent: the timer slots (ESP-IDF esp_timer/src/ets_timer_legacy.c behind the C3
+                    # adapter) touch only the 20-byte ETSTimer a0 points to and keep no pointer to it; _timer_setfn keeps
+                    # its callback and argument (esp_timer_create), which therefore escape as before
+                    tmode = A.osi_timer_extent and names and names <= TIMER_SLOTS
+                    for i_, r in enumerate(ARGS[:n]):
                         if chan is not None and r in chan[0]: continue
+                        if tmode:
+                            tn_ = '|'.join(sorted(names))
+                            if i_ == 0:
+                                record_write(f, a, 'EXTW:' + tn_, v(r), 0, 20, frozenset({X}), 'osi-timer ' + tn_)
+                                zblock(v(r), 'EXTW:' + tn_, False)
+                                for x in v(r):
+                                    if isinstance(x, tuple) and x[0] == 'T' and x[2] is not None:
+                                        for k in range(x[2], x[2] + 20, 4): setFM(x[1], k % STRIDE[x[1]] if x[1] in STRIDE else k, frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'G' and isinstance(x[2], int):
+                                        for k in range(x[2], x[2] + 20, 4): setGM(x[1], k, frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'G': smear('G', x[1], frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'S': escst = True   # a timer on the stack: as before
+                                    elif not (x == NUL or isnull(x)): pass   # untracked: the adapter writes untracked memory
+                            elif names == {'_timer_setfn'} and i_ in (1, 2):
+                                esc_add(v(r), 'osi-timer-cb:_timer_setfn'); content_escape(v(r), 'osi-timer-cb-content:_timer_setfn')
+                                if any(isinstance(x, tuple) and x[0] == 'S' for x in v(r)):
+                                    escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                            continue
                         if not (names <= OSI_NOWRITE):
                             # the adapter may write through a pointer argument (unknown length, no tracked values)
                             record_write(f, a, 'EXTW:' + '|'.join(sorted(names)), v(r), 0, None, frozenset({X}), 'osi ' + '|'.join(sorted(names)))
@@ -1912,7 +1948,7 @@ def main():
                 else: val = ('osi', r_[1], frozenset(r_[2]))
                 seeds[(id(g_), int(a_))] = val
         SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
-                                track=bool(A.fnptr or A.channels), seeds=seeds)
+                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar)
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)

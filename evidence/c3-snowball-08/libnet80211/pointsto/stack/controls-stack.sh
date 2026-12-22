@@ -9,9 +9,13 @@ cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -o "$D/c3b.o" c_stack.S || exit 1
+for c in 20 21; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/osi$c.o" c_osi.S || exit 1; done
 echo '{"228": ["_timer_disarm", 1, false], "400": ["_queue_send", 3, false]}' > "$D/osi_t.json"
+riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/tmr.o" c_tmr.S || exit 1
+for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ec$c.o" c_ecopy.S || exit 1; done
+echo '{"224": ["_timer_arm", 3, false], "228": ["_timer_disarm", 1, false], "236": ["_timer_setfn", 3, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi_tmr.json"
 for c in 1 2 3 4 5; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/cb$c.o" c_cb.S || exit 1; done
 checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL lines
     local PT=$1
@@ -84,6 +88,30 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'osi-tail base' "$(ot "$D/osi1.o")" indirect-unresolved
     e=$(ot --osi-tail "$D/osi1.o"); [[ -z $e ]] && echo "ok   osi-tail: g_obj does not escape" || echo "FAIL osi-tail: g_obj escapes [$e]"
     has  'osi-tail-retain' "$(ot --osi-tail "$D/osi2.o")" osi-slot:_queue_send
+    # --osi-timer-extent (c_tmr.S): a timer embedded in a global
+    printf 'tmr_init\tcontrol\tvoid\n' > "$D/refs_tmr.txt"
+    TM="--osi-arity $D/osi_tmr.json --alloc node=372:1008 --fnptr --osi-tail --entry-refs $D/refs_tmr.txt"
+    tg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" $TM "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_|-]*' | awk '{print $NF}' | xargs; }
+    has  'timer base'   "$(tg "$D/tmr.o")" osi-slot:_timer_setfn
+    e=$(tg --osi-timer-extent "$D/tmr.o"); [[ -z $e ]] && echo "ok   timer: g_obj does not escape" || echo "FAIL timer: g_obj escapes [$e]"
+    e=$(python3 "$PT/ptsto.py" $TM --osi-timer-extent "$D/tmr.o" 2>/dev/null | awk -F'\t' '/^ESCAPE/{print $2}' | xargs)
+    has  'timer-arg'    "$e" osi-timer-cb:_timer_setfn
+    e=$(PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" $TM --osi-timer-extent "$D/tmr.o" 2>&1 >/dev/null | grep -c 'FN-ESC tmr_cb')
+    [[ $e -ge 1 ]] && echo "ok   timer-cb: tmr_cb entered from outside (FN-ESC)" || echo "FAIL timer-cb: no FN-ESC tmr_cb"
+    has  'timer-cb-writer' "$(python3 "$PT/ptsto.py" $TM --osi-timer-extent --field node:0:4 "$D/tmr.o" 2>/dev/null | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs)" tmr_cb
+    gw() { python3 "$PT/ptsto.py" $TM --osi-timer-extent --gfield "$1" "$D/tmr.o" 2>/dev/null | awk -F'\t' '/^GWRITE/{print $4}' | sort -u | xargs; }
+    has  'timer-extent-in'  "$(gw g_obj:56:4)" osi-timer
+    lacks 'timer-extent-out' "$(gw g_obj:60:4)" osi-timer
+    # --stack-subword-scalar
+    has  'subword base'   "$(cesc $S "$D/c20.o")" stack-read:rdb
+    lacks 'subword'       "$(cesc $S --stack-subword-scalar "$D/c20.o")" stack-read:rdb
+    has  'subword-block'  "$(cesc $S --stack-subword-scalar "$D/c21.o")" stack-read:cpy4
+    has  'subword-word'   "$(cesc $S --stack-subword-scalar "$D/c3b.o")" stack-read:rd
+    # copies from a global (c_ecopy.S): element sets copy only their words; an escaped global's copy carries ESC
+    ew() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:40:4 "$@" 2>/dev/null | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs; }
+    has  'ecopy base'   "$(ew "$D/ec1.o")" ecopy
+    lacks 'ecopy-index' "$(ew --index "$D/ec1.o")" ecopy
+    has  'gesc-copy'    "$(ew --fnptr "$D/ec2.o")" ecopy
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -113,5 +141,11 @@ mutant cb-no-writer-check ptsto.py "s.replace('if fn_ not in CBHOLD[(s, off)][1]
 mutant cb-unseeded     ptsto.py    "s.replace(\"GM['@cb:' + t_['name']][int(so_)] = \", 'None and ')" || fail=1
 mutant no-zext-range   ptsto.py    "s.replace(\"elif A.index and mn == 'zext.b'\", 'elif False')" || fail=1
 mutant osi-tail-off    ptsto.py    "s.replace('if A.osi_tail and mn == ', 'if False and mn == ')" || fail=1
+mutant timer-keeps-nothing ptsto.py "s.replace(\"esc_add(v(r), 'osi-timer-cb:_timer_setfn')\", 'pass')" || fail=1
+mutant timer-cb-not-escaped ptsto.py "s.replace(\"esc_add(v(r), 'osi-timer-cb:_timer_setfn')\", \"esc_add(frozenset(y for y in v(r) if not (isinstance(y, tuple) and y[0] == 'G')), 'osi-timer-cb:_timer_setfn')\")" || fail=1
+mutant timer-no-write  ptsto.py    "s.replace(\"record_write(f, a, 'EXTW:' + tn_, v(r), 0, 20,\", \"record_write(f, a, 'EXTW:' + tn_, v(r), 0, 0,\")" || fail=1
+mutant subword-all-loads stackuse.py "s.replace('ctx.subword_scalar and LOADS[mn] < 4', 'ctx.subword_scalar')" || fail=1
+mutant ecopy-all-words ptsto.py    "s.replace('if A.index and isE(x[2]):', 'if False:')" || fail=1
+mutant gesc-copy-off   ptsto.py    "s.replace('if A.fnptr and x[1] in GESC: dep((\\'GESC\\',)); content |=', 'if False: content |=')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail
