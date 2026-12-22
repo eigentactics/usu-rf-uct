@@ -41,13 +41,13 @@ reached, any beyond-domain label reasons, its class, the lemma it waits on (`lem
 | Class | Sites | Bodies | What it means here |
 |---|---:|---:|---|
 | approved | 28 | 18 | reviewed infeasible; the body is partial for other sites (or, for `wifi_get_sta_list_process`, for its strength-ioctl domain hold) |
-| proof for review | 3 | 3 | [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) (below) |
+| proof for review | 5 | 5 | [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) (4) and [PROOF-sweep2-encap-esfbuf-open-rom.md](PROOF-sweep2-encap-esfbuf-open-rom.md) (1), below |
 | proof pending (conditional) | 13 | 5 | a1222-n80 proofs waiting on the +436 census, the +572 residue, the vap lemma or PROOF-update-channel-local; all 5 bodies carry A-1222 holds |
-| proof candidate | 2 | 2 | `cnx_update_bss_more` 0x54 and `ieee80211_encap_esfbuf` 0x36, routes in the notes |
+| proof candidate | 1 | 1 | `cnx_update_bss_more` 0x54, route in the note |
 | debt: points-to | 62 | 37 | the `lemma` field names the lemma: node 25, g_ic index rows +628 (WAPI gate) 17 and +436 (wpa_funcs) 6, vap 7, eb 3, NVS item-table pointers 2, IPC message 1, g_cnxMgr entry 1 |
 | debt: global-writer | 7 | 7 | the `g_ic`+20 AP-vap tests (3) and the +581/582 state masks (4) |
 | debt: in-domain race arm | 1 | 1 | `wifi_connect_process` 0xf6 (review 62) |
-| open-caller | 7 | 7 | an entry NULL test with a caller that guardnn, with [P-abort-PMP], still cannot show non-NULL |
+| open-caller | 6 | 6 | an entry NULL test with a caller that guardnn, with [P-abort-PMP], still cannot show non-NULL |
 | open | 13 | 11 | frame-length asserts (3, memory-safety adjacent, not attempted), `chm_get_chan_info` NULL returns (2), and others |
 | held | 64 | 11 held + 8 with only held sites | held (private); see coordinator. Counts only |
 
@@ -92,45 +92,49 @@ needs node+50 writers, which is the node points-to lemma.
   direct writer is wifi_ioctl_ht2040_set (two stores). Its open INDEXED rows are the same three
   families as +628.
 
-### Proof for review: [P-abort-PMP] guarded arguments
+### Proofs for review
 
-[PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) covers three entry NULL asserts
-whose callers guardnn alone left NOT-NN:
+**[PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md)** covers four entry NULL
+asserts whose callers guardnn alone left NOT-NN:
 - `cnx_node_leave` 0xe (14 callers);
 - `ieee80211_setup_phy_mode` 0xa (3 callers);
-- `ieee80211_parse_htcap` 0xc (2 callers).
+- `ieee80211_parse_htcap` 0xc (2 callers);
+- `ieee80211_ampdu_reorder` 0x1c (`a1`, 2 callers).
 
 In each, the caller dereferences the argument register (offset 0..2047) before the call. Under
 review 70's approved [P-abort-PMP], a NULL there would end the execution in the panic handler.
+`ieee80211_ampdu_reorder` is also stored in net80211_funcs slot 92. Its slot readers are the ones
+PROOF-ht-open-rom (review 56) already counted, re-checked here in [rom-slots.txt](rom-slots.txt).
 
 The tool is [guardnn_pmp.py](guardnn_pmp.py): guardnn imported unmodified, plus that one transfer
 rule. It has 9 new controls and re-runs the 14 original ones ([controls/run.sh](controls/run.sh)).
 
-No body becomes strong from this proof alone: each of the three keeps node points-to or open-caller
-sites.
+If approved, **`ieee80211_ampdu_reorder` becomes strong**: 0x18 is already approved and the body has
+no other one-way site. The other three keep node points-to or open-caller sites.
 
 The same rule was applied mechanically at every non-held, non-approved `beqz`/`bnez` site, as an
-intra-body check. It closes none: every tested value is freshly loaded. With the rule:
-- `ieee80211_ampdu_reorder`'s flash callers become NN, but the body is also a net80211_funcs slot,
-  which this lane did not pursue;
-- `ieee80211_crypto_encap` keeps one NOT-NN caller;
-- `ieee80211_mgmt_output` keeps two.
+intra-body check. It closes none: every tested value is freshly loaded. With the rule,
+`ieee80211_crypto_encap` keeps one NOT-NN caller and `ieee80211_mgmt_output` keeps two.
 
-### Proof candidates
+**[PROOF-sweep2-encap-esfbuf-open-rom.md](PROOF-sweep2-encap-esfbuf-open-rom.md)** covers
+`ieee80211_encap_esfbuf` 0x36, an entry-`a0` NULL assert (`s2 = a0` at +0x1a), by the method of the
+approved PROOF-refresh-decap-open-rom:
+- both flash callers pass NN;
+- the address is also stored in net80211_funcs slot 52;
+- slot 52 is read only by the ROM copy of `ieee80211_output_process` (taint56, all three revisions),
+  whose `esp32c3.rom.ld` binding is commented out;
+- review 56's `romref56.py` finds no reference to that copy except its own `__call_` stub's jump,
+  and none to the stub.
 
-- **`ieee80211_encap_esfbuf` 0x36** is an entry-`a0` NULL assert (`s2 = a0` at +0x1a).
-  - Both flash callers pass NN.
-  - The address is also stored in net80211_funcs slot 52 (`net80211_funcs_init` +0xee).
-  - taint56 (commented and comment-stripped, rev0/rev3/rev101) finds slot 52 read only by the ROM copy
-    of `ieee80211_output_process`, whose binding is commented out in `esp32c3.rom.ld:895`.
+The body keeps 0x3e (node debt).
 
-  What is left is a reference census showing that ROM copy cannot run, as review 56 F2 did for ROM
-  `sta_input`. With that the site closes. The body would still have 0x3e (node debt).
-- **`cnx_update_bss_more` 0x54** is a `g_ic`+16 NULL test on the mesh path (g_ic+116 non-NULL). Both
-  writer censuses are complete: +16 in ptapply, approved by review 68; +116 is this lane's run,
-  `ieee80211_ifattach` and the mesh_quick init/deinit. What decides it is a domain question: can a
-  mode change that destroys the STA vap run while the mesh quick table is set? If yes it needs a
-  case; if no, a proof.
+### Proof candidate
+
+**`cnx_update_bss_more` 0x54** is a `g_ic`+16 NULL test on the mesh path (g_ic+116 non-NULL). Both
+writer censuses are complete: +16 in ptapply (approved, review 68) and +116 in this lane's run
+(`ieee80211_ifattach` and the mesh_quick init/deinit). What decides it is a domain question: can a
+mode change that destroys the STA vap run while the mesh quick table is set? If yes it needs a case;
+if no, a proof. This is listed in the handover as needing a ruling.
 
 ### In-domain witnesses
 
@@ -144,7 +148,8 @@ stop rule for retail hangs).
 | File | What |
 |---|---|
 | [census.json](census.json), [build_census.py](build_census.py) | the census and its generator |
-| [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) | for review (3 sites) |
+| [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) | for review (4 sites) |
+| [PROOF-sweep2-encap-esfbuf-open-rom.md](PROOF-sweep2-encap-esfbuf-open-rom.md), [rom-slots.txt](rom-slots.txt) | for review (1 site); slot 52 and 92 reader outputs |
 | [guardnn_pmp.py](guardnn_pmp.py), [controls/](controls/) | the [P-abort-PMP] rule over guardnn, and its controls |
 | [pmp-guarded-args.sh](pmp-guarded-args.sh), [pmp-guarded-args.txt](pmp-guarded-args.txt) | the proof's caller verdicts (pmp and plain) |
 | [census-gic20.txt](census-gic20.txt), [census-gic572.txt](census-gic572.txt), [census-gic628.txt](census-gic628.txt) | order-independent globflow rows, held rows withheld (counts in each header) |
@@ -162,5 +167,5 @@ stop rule for retail hangs).
       --rom-elf ROMELFS/esp32c3_rev3_rom.elf ROMELFS/esp32c3_rev101_rom.elf \
       --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.ld $IDF_PATH/components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld \
       --target g_ic:20-23 --target g_ic:580-583 --target g_ic:628-631 --target g_ic:572-575 --target g_ic:116-119 --json gf.json
-    # slot readers (encap_esfbuf slot 52, crypto_encap slot 68): review 56's taint56.py as in
-    # ../refresh/PROOF-refresh-decap-open-rom.md
+    # slot readers (slots 52, 68, 92): review 56's taint56.py and romref56.py, commands in
+    # PROOF-sweep2-encap-esfbuf-open-rom.md

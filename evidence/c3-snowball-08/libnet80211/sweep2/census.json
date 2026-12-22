@@ -24,9 +24,9 @@
   "debt: in-domain race arm": 1,
   "debt: points-to": 62,
   "open": 13,
-  "open-caller": 7,
-  "proof candidate": 2,
-  "proof for review": 3,
+  "open-caller": 6,
+  "proof candidate": 1,
+  "proof for review": 5,
   "proof pending (conditional)": 13
  },
  "lemma_counts": {
@@ -483,8 +483,8 @@
      "outcomes_reached": [
       "0x46"
      ],
-     "class": "open-caller",
-     "note": "a1 NULL test: both flash callers (hostap_input +0x5de, sta_input +0x510) NN with [P-abort-PMP], but the body is also in net80211_funcs slot 92 (ROM/libpp receive path); not pursued here"
+     "class": "proof for review",
+     "note": "a1 NULL test; PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (2 callers, both NN only with the rule); slot 92 entry as PROOF-ht-open-rom (re-checked in rom-slots.txt)"
     }
    }
   },
@@ -649,8 +649,8 @@
      "outcomes_reached": [
       "0x3a"
      ],
-     "class": "proof candidate",
-     "note": "entry a0 NULL assert (s2 = a0 at +0x1a): both flash callers (ieee80211_output_process +0x234, ieee80211_encap_keep_alive_data +0xea) NN; slot 52 of net80211_funcs is read only by the ROM ieee80211_output_process copy in rev0/rev3/rev101 (taint56, commented and comment-stripped); left: a review-56-F2-style reference census showing that ROM copy (commented out in esp32c3.rom.ld:895) cannot run"
+     "class": "proof for review",
+     "note": "entry a0 NULL assert (s2 = a0 at +0x1a); PROOF-sweep2-encap-esfbuf-open-rom.md: both flash callers NN; slot 52 of net80211_funcs is read only by the ROM ieee80211_output_process copy (taint56, rev0/rev3/rev101), which romref56 shows nothing references but its own stub, and the stub nothing"
     },
     "0x3e": {
      "regress_class": "a",
