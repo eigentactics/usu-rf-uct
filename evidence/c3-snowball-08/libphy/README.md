@@ -111,7 +111,7 @@ reads a disassembly that is not tracked. Regenerate it with
 ## libphy sweep: partial bodies' one-way sites (phy-sweep, 2026-12-22)
 
 All 33 one-way sites of the 15 libphy.a bodies that were `partial` at main 34bc2a2d are classified in
-[`sweep/`](sweep/README.md) (`sweep/census.json`): 3 closed by in-domain cases, 1 approved (review 65),
-29 in `sweep/PROOF-constant-args.md` for independent review; no case debt, guarded-args,
-domain-excluded or analysis-debt site remains. `register_chipv7_phy` goes partial → strong (11/11: the
-cases model review 65's race on phy_param+229) and `ram2_rfpll_cap_correct` 12/16 → 14/16.
+[`sweep/`](sweep/README.md) (`sweep/census.json`): 3 closed by in-domain cases (`register_chipv7_phy`
+0xa2, modelling review 65's race on phy_param+229; `ram2_rfpll_cap_correct` 0xc6/0xd4) and 30 approved
+(29 constant-argument sites, review 84; `set_rx_gain_cal_iq` 0x23e, review 65). All 15 entries are now
+strong, and no libphy.a entry is partial.

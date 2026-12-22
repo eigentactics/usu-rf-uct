@@ -6,7 +6,7 @@ ledger entry that was `partial` at main 34bc2a2d, classified with the rulings th
 Same method and schema as libpp/sweep2 and libnet80211/sweep2.
 
     python3 -B tools/regress.py --keys KEYS --receipts RC0 --case-edges CE0 --report R0.json   # at 34bc2a2d
-    python3 -B tools/regress.py --keys KEYS --receipts RC --case-edges CE --report R.json      # at c4d6a589
+    python3 -B tools/regress.py --keys KEYS --receipts RC --case-edges CE --report R.json      # at 69572025
     python3 -B tools/partial_classes.py RC --json PC.json
     python3 -B build_census.py PC.json RC RC0 > census.json
 
@@ -140,7 +140,7 @@ def main():
                lane="claude/phy-sweep", date="2026-12-22",
                scope=f"every one-way site of every libphy.a entry with evidence_strength partial at main 34bc2a2d "
                      f"({len(keys)} bodies); none held, none with a strength_hold",
-               graded_at="before: main 34bc2a2d; after: c4d6a589 (tools/regress.py --keys --case-edges on a build "
+               graded_at="before: main 34bc2a2d; after: 69572025, with review 84 applied (tools/regress.py --keys --case-edges on a build "
                          "host; 15/15 passed both times)",
                classes=VOCAB, counts=dict(sorted(counts.items())),
                total=sum(counts.values()) + withheld["sites"],
