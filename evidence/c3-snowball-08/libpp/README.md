@@ -598,3 +598,100 @@ Infeasible review 60 (`strength/infeasible-review-60/REVIEW.md`) ruled:
 Both sites are in `tools/infeasible_sites.json` (reviewer `infeasible-review-60`). After
 `tools/ledger_sync.py` (regress 1/1 pass; `--without-evidence`), hal_crypto_set_key_entry is strong
 at 5/9, with infeasible sites 0x24, 0x3a, 0x5a and 0x160. README libpp row: strong 906, partial 14.
+
+## Triage (2026-12-21): one status for every candidate, and the libpp board queue
+
+[`triage-20261221.json`](triage-20261221.json) gives each of the 328 libpp ledger candidates on main
+exactly one status. [`triage-20261221/build_triage.py`](triage-20261221/build_triage.py) builds it
+from the ledger, `dispositions.json`, `desk-3.json`, and the decisions in the script. It is the libpp
+counterpart of `../libnet80211/triage-20261221.json`. No unmerged ref carries libpp state:
+`claude/c3-reach`'s rounds apiz5 and apiz6 instrument libnet80211 only, and every pp-desk branch is
+merged.
+
+| Status | Bodies | Meaning |
+|---|---:|---|
+| disposed | 273 | 245 in `dispositions.json` (each row cites the commit and README section); 28 in `desk-3.json` (15 no-c3-caller, 11 disabled-by-esp-idf, 2 rig-gap; merged with the desk-3 rulings, not copied into `dispositions.json`) |
+| disposed-new | 1 | `wdev_process_tsf_timer`, rig-gap (below) |
+| reached-pending-merge | 0 | |
+| held | 8 | held (private); see coordinator |
+| already-run-not-entered | 14 | a libpp-instrumented round ran the route; the row says why it missed and what fixes it |
+| board-route | 25 | no libpp-instrumented round has run the route; the row names its queue round |
+| blocked | 7 | PP-D1 desk census (3 `rcGet*HighestRateIdx`), analysis debt (`esf_buf_recycle_default_handler`, `wDev_ftm_set_t1t4`), ROM equivalence (`rssi_margin`, `pm_enable_sleep_delay_timer`) |
+| untriaged | 0 | |
+
+A round counts as having run a route only if it instrumented the body. Before apiz3, libnet80211
+rounds carried no libpp coverage, so those that called a libpp route's public API (apih for
+`esp_wifi_config_11b_rate`, apiy and apiz1 for `esp_wifi_statis_dump`, apiy and apiz5 for LR) are
+noted in the rows, not counted. apiz3 and apiz3b carried libpp shards 1, 4, 5, 7 and 8.
+
+### New disposition (proposal)
+
+**`wdev_process_tsf_timer`, rig-gap.** `wDev_ProcessFiq` calls it on interrupt-status bits 0x1e0.
+That is the trigger of `pm_on_tsf_timer`, which this body posts. Desk 3's store census of the enable
+register found only two writers, both no-c3-caller. The coordinator ruled `pm_on_tsf_timer` rig-gap
+on that census. Desk 4 left this body open only because it had no census of that register.
+
+### What the earlier rounds missed
+
+- **tw1 step H** ran APSTA with the SoftAP on 6 and the STA joining our AP on 1, under full libpp
+  coverage. It entered none of `ic_get_next_bcnoffset`, `wDev_Get_Next_BcnOffset`, `is_off_channel`
+  or (JTAG) `pm_enable_send_wake_null_on_channel`. libnet80211 was not instrumented, so which gate
+  failed is not shown. Two differences from the desk routes stand out: tw1 set `WIFI_PS_NONE` just
+  before the step, and no station was associated with the SoftAP. PP1-C changes the first, and Q2's
+  ride-along changes the second.
+- **ps-a2** ran the overridden `wdev_mac_*` callers of the six MAC power-down callees. The override
+  image's linked-C coverage is not shipped, so nothing was credited (T1 or JTAG fixes it). Those
+  callers are registered only under `CONFIG_MAC_BB_PD`, which is not default. ps-a2 was therefore an
+  opt-in image, and PP2 would be one too.
+- **meshg-gnorm** reached `pm_is_dream`'s caller with only `libpp.a@2/8` instrumented. `pm_is_dream`
+  is in shard 6.
+- **The coex-station round** (snowball 07) ran `pm_coex_go_to_sleep` with the retail body linked.
+- **dl1 and dl1s** associated in 11g with saturating uplink. `rcUpdatePhyMode` and `rcUpdateRate`
+  ran, but `rcUpdateRate`'s rc+14 == 2 arm did not, so `rc11GRate2SchedIdx` waits on the PP-D1
+  writer census.
+- **apiz3b** instrumented `wDev_ftm_record_t2t3` with `feature_caps` bit 2. The body needs a
+  received unicast FTM frame addressed to the board, since `wDev_ProcessRxSucData` passes only
+  interface-matched frames to `wDev_record_ftm_data`. A peer sends such a frame only in reply to an
+  FTM request, which a default build cannot send. Without crafted frames there is no route. Proposed
+  rig-gap (R-FTM, a ruling).
+
+### Board queue
+
+Shard numbers are `libpp.a@K/8` under the current ledger (`tools/coverage_sources.py`), and they
+match apiz3/apiz3b.
+
+| Order | Round | Bodies | What |
+|---:|---|---:|---|
+| 1 | **PP1** | 24 | One board and our AP, full libpp coverage, JTAG attached. I: `esp_wifi_statis_dump` (P-STATIS), `esp_mesh_set_6m_rate` (P-6M), `esp_wifi_config_11b_rate` (P-11B) before start. J: join (`ic_set_bssid`, JTAG). P: 11b-only, 11bg and LR protocols with uplink (P-LR; the 11b/11g `Rate2SchedIdx` pair if rc+14 allows). B: `esp_wifi_set_band_mode` while connected. C: APSTA with default PS, SoftAP on 1, STA to our AP on 6, scan at CONNECTED (P-CSA and the wake-null pair). K: keep-alive during a long passive scan (P-KEEPALIVE-SCAN). R, last: smallest `static_rx_buf_num` and a downlink burst (P-RXEXHAUST). |
+| 2 | **PP2** | 8 | The ps-a2 image with `C3_ROM_OVERRIDE_ONLY` = the four `wdev_mac_*` callers plus `ic_ebuf_recycle_tx` and `lmacRxDone`. Credit through T1 or JTAG (P-MACSLEEP, P-ROMOV-JTAG). Opt-in Kconfig, as ps-a2. |
+| 3 | **Q2+pp** | 2 (+4) | Rides on n80 Q2 (measured SoftAP, two C3 stations, LR) with shards 2, 4, 6 and 8: `rcLoRaRate2SchedIdx` (LR phymode). Extra last step: the measured STA joins our AP on 6 with stations associated, giving CSA (`ic_get_next_bcnoffset`, `wDev_Get_Next_BcnOffset`) and `ic_update_trc_params` (P-SOFTAP-CHAN). Also P-LR on the AP side. |
+| 3 | **Q3+pp** | 1 (+2) | Rides on n80 Q3 (mesh): a scenario-g phase with shard 6 (`pm_is_dream`); M4 with shard 8 gives `is_off_channel` from the wake-null timer that apif-b entered on the child (plus JTAG `pm_enable_send_wake_null_on_channel`). |
+| 4 | **PP3** | 1 | Rerun `apps/coex-station` with `pm_coex_go_to_sleep`'s C linked. |
+| 5 | **Q1+pp** | 1 | Rides on n80 Q1 (our hostapd AP) with shard 4: `pm_on_probe_resp_rx` (beacons stopped, probes answered; precheck, else rig-gap). Q1's phase S could also carry P-KEEPALIVE-SCAN as an idle variant. |
+| 6 | **PP4** | 1 | P-CTRLFRAME count-only probe. Expected rig-gap; can fold into PP1 as a tail. |
+
+Q4 (OWE) carries no libpp route. The queue covers 38 bodies: all 25 board-route and 13 of the 14
+already-run-not-entered. The fourteenth, `wDev_ftm_record_t2t3`, waits on R-FTM.
+
+**Prerequisites.**
+- **T1 (tool):** `romov_reach.py` credits linked C callees entered from an overridden caller.
+- **PP-D1 (desk):** an anchor-aware writer census of rc+14 and of `ic_set_trc` config byte +25.
+- **R-FTM (ruling):** `wDev_ftm_record_t2t3` rig-gap.
+- **AD-1, AD-2 (points-to):** analysis debt.
+
+**Not queued.**
+- **P-TKIPFRAG:** both bodies are held (group C, 2026-12-19); see coordinator.
+- **P-FTM-INIT/RESP:** done in apiz3/apiz3b, apart from R-FTM.
+- **`pm_illegal_beacon_logger`:** rig-gap.
+
+**Rig constraints.**
+- Nothing in the queue injects or crafts frames. PP4 only counts, and Q2's CSA comes from the
+  board's own SoftAP.
+- No libpp route needs a power-on reset, so none waits on an owner replug (unlike P-SAR2-COLD).
+- PP2's light sleep may drop the USB-Serial-JTAG link, which is why T1 is preferred there.
+
+**Regenerate:**
+
+```sh
+python3 -B evidence/c3-snowball-08/libpp/triage-20261221/build_triage.py
+```

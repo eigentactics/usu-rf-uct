@@ -1279,6 +1279,12 @@
    "note": "ROM copy runs instead, differs",
    "reason_and_attempts": "Ruling R3 (2026-12-21): esp32c3.rom.ld binds the name to mask ROM, so a normal link never uses the libpp body; tools/rom-override keeps it ROM_ONLY because the ROM copy that runs instead differs: The archive copy (and our C) also stores 1 at g_pm+440 after arming the timer; ROM's only arms it (through g_pm_ptr, which the image's wdev_data_init sets to g_pm). The image's pm_wake_done skips pm_sleep while g_pm+440 is set, so an override station stayed awake until pm_sleep_delay_timeout_process where retail sleeps at once. In retail the byte is kept only by the image's *_disconnected_sleep_delay_timer pair and the two timeout handlers. triage-02 hazard 2; keep with pm_disable_sleep_delay_timer.",
    "source": "evidence/c3-snowball-08/rom-equiv-debt (coordinator rulings 2026-12-21, ROM-equivalence debt)"
+  },
+  "wdev_process_tsf_timer": {
+   "member": "wdev.o (libpp.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "Its only reference is wDev_ProcessFiq (whole), which calls it when the PWR interrupt status word (hal_pwr_interrupt_get_event) has a bit in 0x1e0 (desk-4.json, refscan). That is the same trigger as pm_on_tsf_timer, whose only route is signal 27 posted by this body: desk 3's store census of the interrupt-enable register over flash and the rev0/rev3/rev101 ROMs finds only tsf_hal_set_timer_intr_enable and hal_enable_tsf_timer, both no-c3-caller, and the register is undocumented, so its read is unconstrained (12-18 ruling). Coordinator 2026-12-21 ('libpp desk-3 questions') ruled pm_on_tsf_timer rig-gap on that basis: a hardware status the rig cannot induce. This body sits on the same trigger, one call earlier. Desk 4 left it open only because it had no writer census of the enable register; desk 3's census is that census. Attempts: none of the libpp rounds (reach R1-R5, tw1, ps-a1/a2, txop, dl, sec, pm-p1, meshg, apiz3/3b) entered it.",
+   "source": "libpp/triage-20261221 (pp-triage 2026-12-21)"
   }
  },
  "group_c": {
