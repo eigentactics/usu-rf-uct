@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "c3a3fec204fe71359b6b6579547c4cb3576eb89b569e259f359a984ce188b3ff",
+  "retail": "59f130a4a5363fd0db56236779dd83c81e22d18d8739ea6d0a1bfdc2a83fe803"
+ },
+ "elf_sha256": "7146e3f18981d428f566751f4bccdc2d41ce363bc8564bbe4be6b090471d574f",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z3 (queue item 3: random-MAC STA join, rejoin and a smartconfig scan on channel 1 only; plus feature_caps FTM bits 2 and 3 on ordinary traffic with a BSS Transition Management request)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state;libpp.a@1/8;libpp.a@7/8;libpp.a@8/8",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
