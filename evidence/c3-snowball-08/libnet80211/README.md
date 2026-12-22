@@ -1341,3 +1341,61 @@ about 1,100 per image.
 `withdrawn` group (CSI).
 
 README counts: libnet80211 whole 944 / candidate 278; total whole 2,862 / candidate 5,457.
+
+
+## Round apiz7 (2026-12-21): n80-triage Q1 phases S, H, W and B, scenario z7
+
+**Setup.** One C3 board and the rig's own hostapd AP on channel 1, with a per-round random SSID and
+passphrase. Board TX is capped at 10 dBm and read back after every Wi-Fi start. The image is built from
+origin/main and includes the coverage-instrumentation fix (ddfd0dd1). The phases:
+- **S:** default config. A normal-priority task streams uplink frames while three passive scans of channels
+  1 and 6 run with a 30 ms home-channel dwell.
+- **H:** hostapd with `ieee80211d=1`, `ieee80211h=1` and `spectrum_mgmt_required=1`; the board joins.
+- **W:** hostapd SAE; one join with a wrong (throwaway) passphrase. The board did not join and was
+  disconnected.
+- **B:** APSTA. The station joins, then the board sets a manual country of US channels 1–5 and a SoftAP config
+  on channel 6. The SoftAP stayed on channel 1.
+
+Q1 phase A (A-MSDU with a high-priority sender) is left out by coordinator decision (2026-12-21). Phase C is
+round apiz6. The passphrases, hostapd config and log were deleted after the round. The board's image was read
+back before the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed.
+
+**Promotions.** `promote` moved 4 bodies from candidate to whole:
+- `wifi_nvs_get_sta_listen_interval`, from `pm_scale_listen_interval`;
+- `ieee80211_regdomain_get_country_info`, from `wifi_set_country`. This body and the previous one were
+  linked but uninstrumented before ddfd0dd1.
+- `band2str`, from `wifi_softap_set_config`;
+- `wifi_nvs_reset_current_ap_info`, from `ieee80211_sta_new_state`. This is reach only, by ordinary traffic
+  from our own AP; it stays held (private) for cases and proofs.
+
+Not entered: `ieee80211_scan_inter_chan`, `scan_inter_channel_timeout`, `ieee80211_add_supportedchannels`,
+`ieee80211_auth`, `cnx_auth_timeout` and `cnx_auth_timeout_process`.
+
+
+## Round apiz7r (2026-12-21): n80-triage Q1r, scenario z7 on the ROM-override image
+
+**Setup.** Round apiz7's scenario and conditions. The source image is built with `C3_ROM_OVERRIDE`,
+`C3_ROM_OVERRIDE_ONLY` set to `wifi_is_started`, `ieee80211_is_tx_allowed` and `ieee80211_output_pending_eb`,
+and `C3_ROM_OVERRIDE_TABLES=c`.
+
+**ELF precheck.** I checked the override ELF before flashing:
+- With `tables=rom`, `net80211_funcs` keeps the ROM addresses. The C `wifi_is_started` and
+  `ieee80211_is_tx_allowed` were not linked at all: they have no flash caller.
+- With `tables=c`, `net80211_funcs_init` stores the C addresses of all three bodies. That is the image this
+  round ran.
+
+`romov_reach.py` pooled the source run's coverage into `reached.json`. The override image's linked-C
+coverage is not shipped and gives no receipt.
+
+**Result.** Retail and source both passed.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole (method `override`; the run is registered in
+`rom_override.REACHED` and `reach_receipts.OVERRIDE_RUNS`). Both were called from mask ROM through the C slot:
+- `wifi_is_started`, from ROM address 0x40043d28;
+- `ieee80211_is_tx_allowed`, from ROM address 0x40043d9a.
+
+`ieee80211_output_pending_eb` was not entered.
+
+README counts: libnet80211 whole 951 / candidate 271; total whole 2,869 / candidate 5,450.
