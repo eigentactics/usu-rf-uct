@@ -19,14 +19,13 @@
   "open": "no route with today's tools; the note says what is missing"
  },
  "counts": {
-  "approved": 28,
+  "approved": 33,
   "debt: global-writer": 7,
   "debt: in-domain race arm": 1,
   "debt: points-to": 63,
   "open": 11,
   "open-caller": 6,
   "proof candidate": 2,
-  "proof for review": 5,
   "proof pending (conditional)": 13
  },
  "lemma_counts": {
@@ -193,8 +192,8 @@
      "outcomes_reached": [
       "0x10"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (14 callers)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x16": {
      "regress_class": "a",
@@ -484,10 +483,11 @@
      "outcomes_reached": [
       "0x46"
      ],
-     "class": "proof for review",
-     "note": "a1 NULL test; PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (2 callers, both NN only with the rule); slot 92 entry as PROOF-ht-open-rom (re-checked in rom-slots.txt)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     }
-   }
+   },
+   "all_one_way_sites_approved": "strong after review 78 (0x1c approved; ledger_sync)"
   },
   "ieee80211_assoc_req_construct": {
    "branch_coverage": "52/57",
@@ -650,8 +650,8 @@
      "outcomes_reached": [
       "0x3a"
      ],
-     "class": "proof for review",
-     "note": "entry a0 NULL assert (s2 = a0 at +0x1a); PROOF-sweep2-encap-esfbuf-open-rom.md: both flash callers NN; slot 52 of net80211_funcs is read only by the ROM ieee80211_output_process copy (taint56, rev0/rev3/rev101), which romref56 shows nothing references but its own stub, and the stub nothing"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x3e": {
      "regress_class": "a",
@@ -857,8 +857,8 @@
      "outcomes_reached": [
       "0xe"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .) (a0); PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (2 callers)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0xe": {
      "regress_class": "a",
@@ -1070,8 +1070,8 @@
      "outcomes_reached": [
       "0xc"
      ],
-     "class": "proof for review",
-     "note": "entry NULL-argument assert (wifi_log, then j .); PROOF-sweep2-pmp-guarded-args.md: every caller NN with [P-abort-PMP] (review 70) (3 callers)"
+     "class": "approved",
+     "note": "tools/infeasible_sites.json"
     },
     "0x12": {
      "regress_class": "a",

@@ -30,7 +30,21 @@ excluded, per `tools/c3_dispositions.py`. Between them they have 200 one-way sit
 **Not touched.**
 - Held bodies and held sites appear as counts only.
 - The A-1222 holds are left alone: no body here regrades strong with in-domain witnesses only.
-- The ledger is unchanged: no case was added or changed, so ledger_sync had nothing to apply.
+- The ledger was unchanged at first submission (no case was added or changed). After review 78 it
+  changed by ledger_sync only (below).
+
+**Update after review 78 (2026-12-22).** [REVIEW-78.md](REVIEW-78.md) approved both proofs: all five
+sites are now in `tools/infeasible_sites.json` (reviewer "independent Claude reviewer
+(coordinator-run), infeasible-review-78, 2026-12-22").
+- The proof's member-name slip is fixed: `ieee80211_setup_phy_mode` is in `ieee80211_input.o`.
+- The reviewer's `r78_copyload` control (a load through a copy that overwrites the argument register)
+  is now in [controls/ctl_pmp.S](controls/ctl_pmp.S).
+- The five bodies were regraded (all accepted) and synced with `tools/ledger_sync.py`.
+  `ieee80211_ampdu_reorder` is now **strong** (0x18 and 0x1c infeasible); the other four stay
+  partial on the sites listed in census.json.
+- The README coverage table is recounted: libnet80211 strong 926, partial 78.
+- census.json is regenerated: the five sites are class "approved" (33 approved sites, 22 bodies,
+  no "proof for review" left). Its scope stays the 79 bodies partial at a7088e06.
 
 ## Outcome
 
@@ -40,8 +54,7 @@ reached, any beyond-domain label reasons, its class, the lemma it waits on (`lem
 
 | Class | Sites | Bodies | What it means here |
 |---|---:|---:|---|
-| approved | 28 | 18 | reviewed infeasible; the body is partial for other sites (or, for `wifi_get_sta_list_process`, for its strength-ioctl domain hold) |
-| proof for review | 5 | 5 | [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) (4) and [PROOF-sweep2-encap-esfbuf-open-rom.md](PROOF-sweep2-encap-esfbuf-open-rom.md) (1), below |
+| approved | 33 | 22 | reviewed infeasible, 5 of them by review 78 (the two sweep2 proofs, below); the body is partial for other sites, except `ieee80211_ampdu_reorder` (strong after review 78) and `wifi_get_sta_list_process` (its strength-ioctl domain hold) |
 | proof pending (conditional) | 13 | 5 | a1222-n80 proofs waiting on the +436 census, the +572 residue, the vap lemma or PROOF-update-channel-local; all 5 bodies carry A-1222 holds |
 | proof candidate | 2 | 2 | `cnx_update_bss_more` 0x54 and `cnx_connect_to_bss` 0x13e, routes below |
 | debt: points-to | 63 | 38 | the `lemma` field names the lemma: node 26, g_ic index rows +628 (WAPI gate) 17 and +436 (wpa_funcs) 6, vap 7, eb 3, NVS item-table pointers 2, IPC message 1, g_cnxMgr entry 1 |
@@ -94,7 +107,7 @@ needs node+50 writers, which is the node points-to lemma.
   direct writer is wifi_ioctl_ht2040_set (two stores). Its open INDEXED rows are the same three
   families as +628.
 
-### Proofs for review
+### Proofs (approved by review 78)
 
 **[PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md)** covers four entry NULL
 asserts whose callers guardnn alone left NOT-NN:
@@ -111,7 +124,7 @@ PROOF-ht-open-rom (review 56) already counted, re-checked here in [rom-slots.txt
 The tool is [guardnn_pmp.py](guardnn_pmp.py): guardnn imported unmodified, plus that one transfer
 rule. It has 9 new controls and re-runs the 14 original ones ([controls/run.sh](controls/run.sh)).
 
-If approved, **`ieee80211_ampdu_reorder` becomes strong**: 0x18 is already approved and the body has
+With the approval, **`ieee80211_ampdu_reorder` is strong**: 0x18 is already approved and the body has
 no other one-way site. The other three keep node points-to or open-caller sites.
 
 The same rule was applied mechanically at every non-held, non-approved `beqz`/`bnez` site, as an
@@ -134,9 +147,35 @@ The body keeps 0x3e (node debt).
 
 **`cnx_update_bss_more` 0x54** is a `g_ic`+16 NULL test on the mesh path (g_ic+116 non-NULL). Both
 writer censuses are complete: +16 in ptapply (approved, review 68) and +116 in this lane's run
-(`ieee80211_ifattach` and the mesh_quick init/deinit). What decides it is a domain question: can a
-mode change that destroys the STA vap run while the mesh quick table is set? If yes it needs a case;
-if no, a proof. This is listed in the handover as needing a ruling.
+(`ieee80211_ifattach` and the mesh_quick init/deinit).
+
+Review 78 ruled the state **in domain**. ESP-IDF forbids Wi-Fi API calls between `esp_mesh_start` and
+`esp_mesh_stop` only while self-organized networking is enabled. After
+`esp_mesh_set_self_organized(0, 0)`, `esp_wifi_set_mode(WIFI_MODE_AP)` is allowed and destroys the
+STA vap.
+
+What the witness still needs (checked after the ruling):
+- **Mode change.** Neither `esp_wifi_set_mode` nor `wifi_set_mode_process` tests any mesh state before
+  `wifi_mode_set`, which calls `wifi_destroy_sta` for an AP-only mode. g_ic+116 is cleared only by
+  `ieee80211_mesh_quick_deinit`, which `esp_mesh_stop` posts.
+- **Receive path.** `cnx_update_bss_more`'s only caller is `scan_parse_beacon` (+0xbb4, +0xd6c), and
+  `scan_parse_beacon`'s only caller is `sta_recv_mgmt`. So the witness needs a beacon (for example
+  during an AP-mode scan) to reach `sta_recv_mgmt` through `sta_input` with the STA vap destroyed.
+  `sta_input` takes its vap from the node it is handed, not from g_ic+16. Whether libpp's receive
+  dispatch hands it such a node in AP-only mode was not settled statically here. It crosses libpp/ROM
+  receive dispatch and a body whose sites are held.
+
+**Proposed next step: a board observation** (board agent), on the usual channel and power rules:
+1. mesh initialised and started on our own AP;
+2. `esp_mesh_set_self_organized(0, 0)`;
+3. `esp_wifi_set_mode(WIFI_MODE_AP)`;
+4. `esp_wifi_scan_start` with our AP beaconing, the image instrumented for `cnx_update_bss_more`'s
+   0x54 arms.
+
+If the NULL arm is observed, the fixture twin is one line in wave28.py's `cnx_update_bss_more` list:
+`mk_ubm(mesh=1, sp10=500, has_v=0, v320=5)`, i.e. +16 NULL with the mesh quick table set. If the
+arm is not observed, the reachability question goes to a proof over the receive dispatch. No case
+was added: without the construction it would be a counted arm without an in-domain witness.
 
 **`cnx_connect_to_bss` 0x13e** asserts that the STA vap is non-NULL. The vap is `g_ic`+16, loaded once
 into a register at +0x26. The +16 writer census is complete, so what remains is a lifecycle argument
@@ -156,8 +195,9 @@ stop rule for retail hangs).
 | File | What |
 |---|---|
 | [census.json](census.json), [build_census.py](build_census.py) | the census and its generator |
-| [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) | for review (4 sites) |
-| [PROOF-sweep2-encap-esfbuf-open-rom.md](PROOF-sweep2-encap-esfbuf-open-rom.md), [rom-slots.txt](rom-slots.txt) | for review (1 site); slot 52 and 92 reader outputs |
+| [PROOF-sweep2-pmp-guarded-args.md](PROOF-sweep2-pmp-guarded-args.md) | approved by review 78 (4 sites) |
+| [PROOF-sweep2-encap-esfbuf-open-rom.md](PROOF-sweep2-encap-esfbuf-open-rom.md), [rom-slots.txt](rom-slots.txt) | approved by review 78 (1 site); slot 52 and 92 reader outputs |
+| [REVIEW-78.md](REVIEW-78.md) | the review |
 | [guardnn_pmp.py](guardnn_pmp.py), [controls/](controls/) | the [P-abort-PMP] rule over guardnn, and its controls |
 | [pmp-guarded-args.sh](pmp-guarded-args.sh), [pmp-guarded-args.txt](pmp-guarded-args.txt) | the proof's caller verdicts (pmp and plain) |
 | [census-gic20.txt](census-gic20.txt), [census-gic572.txt](census-gic572.txt), [census-gic628.txt](census-gic628.txt) | order-independent globflow rows, held rows withheld (counts in each header) |
