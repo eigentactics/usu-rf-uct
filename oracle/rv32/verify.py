@@ -9,6 +9,7 @@
 import argparse
 from functools import partial
 import hashlib
+import importlib
 import json
 import os
 from pathlib import Path
@@ -84,7 +85,7 @@ import spmem_extent
 from catalog import archive_for
 from ret_width import pair_return
 from scan_storage import SCAN_STORAGE
-from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES
+from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES, btdm_stub_conditions
 # libmesh domain screen (iv) (image_load.py; coordinator ruling 2026-12-20)
 IMAGE_LOAD_FAMILIES = ("wave50", "wave51")
 import btdm_app_fixtures
@@ -934,7 +935,9 @@ class Machine(shared.Machine):
 
     def _install_realize(self, name, image):
         import label_realize
-        module = wave50_callbacks if TARGETS[name][3] == "wave50" else wave51_callbacks
+        # libmesh (wave50/51), or a libbtdm_app family with BT screen (i) conditions (bt-audit)
+        module = (wave50_callbacks if TARGETS[name][3] == "wave50" else wave51_callbacks) \
+            if TARGETS[name][3] in IMAGE_LOAD_FAMILIES else importlib.import_module(f"{TARGETS[name][3]}_callbacks")
         for cb, address in module.ADDR_MAP.items():
             self.cpu.hook_add(shared.uc.UC_HOOK_CODE, partial(self._cond_stub, cb), begin=address, end=address)
         self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA,
@@ -6120,7 +6123,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     shared.MUTATIONS = {name: TARGETS[name][-1]}
     retail_elf = directory / "retail.elf"
     retail = Machine(retail_elf, name, track=True, image_loads=TARGETS[name][3] in IMAGE_LOAD_FAMILIES,
-                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES)
+                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES or bool(btdm_stub_conditions(name)))
     mutant = Machine(retail_elf, name, mutate=True)
     has_candidate = candidate is not None or candidate_object is not None
     replacement = Machine(directory / "candidate.elf", name) if has_candidate else None
@@ -6202,7 +6205,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     domain_rom = domain_label.Accounting()
     for index, (args, memory) in enumerate(cases(name, shared.ARENA, NVS, IC, case)):
         beyond = domain_label.reason_of(memory)
-        if beyond or retail.image_loads is not None:
+        if beyond or retail.image_loads is not None or domain_label.conditions_of(memory):
             snapshot = domain.before(retail.edges)
             snapshot_rom = domain_rom.before(retail_rom.edges) if retail_rom is not None else None
         if retail.image_loads is not None:
@@ -7636,6 +7639,9 @@ def main():
             tools.append(HERE / "btdm_world.py")
         # libbtdm_app: the searched cases this body replays (case_search.py).
         tools += [path for path in (HERE / "btdm_cases" / f"{args.name}.json", HERE / "btdm_live_args.json") if path.is_file()]
+        # BT screen (i) (bt-audit): the conditions targets.cases() attaches, and their realizer
+        tools += [HERE / "btdm_stub_returns.json", HERE / "btdm_stub_callers.json", HERE / "btdm_stub_coupling.json",
+                  HERE / "label_realize.py"]
         if btdm_app_fixtures.path(args.name):
             tools += [btdm_app_fixtures.HERE / "__init__.py", btdm_app_fixtures.path(args.name)]
     if TARGETS[args.name][3] == "wave48":

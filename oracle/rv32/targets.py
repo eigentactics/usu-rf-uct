@@ -925,7 +925,97 @@ def case_digest(args, memory):
     return h.hexdigest()
 
 
+BTDM_STUB_RETURNS = "btdm_stub_returns.json"
+BTDM_STUB_CALLERS = "btdm_stub_callers.json"
+BTDM_STUB_COUPLING = "btdm_stub_coupling.json"
+BTDM_TWINS_MAX = 3
+
+
+def btdm_stub_screen(name):
+    """BT domain screen (i) (bt-audit; coordinator ruling 2026-12-21 "BT hook/value audit" (1)), as
+    (conditions, twinnable): one label_realize "stub" condition per callee with an exact retail result
+    set (btdm_stub_returns.json, tools/bt_stub_returns.py) that this body's retail runs call
+    (btdm_stub_callers.json, tools/bt_stub_callers.py). A case realizes one when the stub delivers a
+    value outside the set and the body uses it (label_realize.py); it is then labelled beyond domain.
+    twinnable: those callees that may take an in-domain twin: uncoupled (btdm_stub_coupling.json,
+    tools/bt_stub_coupling.py) and called at most once in any run. ([], {}) for any other body."""
+    import json
+    from pathlib import Path
+    if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return [], {}
+    here = Path(__file__).resolve().parent
+    callers = json.loads((here / BTDM_STUB_CALLERS).read_text()).get(name, {})
+    if not callers:
+        return [], {}
+    exact = json.loads((here / BTDM_STUB_RETURNS).read_text())["exact"]
+    twin_ok = set(json.loads((here / BTDM_STUB_COUPLING).read_text())["twinnable"])
+    conds = [{"kind": "stub", "cb": cb, "real": sorted(exact[cb])} for cb in sorted(callers) if cb in exact]
+    twinnable = {cb: sorted(exact[cb]) for cb, calls in callers.items() if cb in exact and cb in twin_ok and calls <= 1}
+    return conds, twinnable
+
+
+def btdm_stub_conditions(name):
+    return btdm_stub_screen(name)[0]
+
+
+def _btdm_delivered(name, memory, cb):
+    """The words the family stub of CB delivers in a case whose memory is MEMORY, before any fixture
+    effect: the case's ret_by_cb script, else the family's fallback word (wave53: the callee's RET_MAP
+    slot; wave54..57: the shared RET_SLOT word)."""
+    import importlib
+    script = (getattr(memory, "ret_by_cb", None) or {})
+    if cb in script:
+        v = script[cb]
+        return [(x[0] if isinstance(x, (list, tuple)) else x) & 0xffffffff for x in (v if isinstance(v, list) else [v])
+                if isinstance(x[0] if isinstance(x, (list, tuple)) else x, int)]
+    module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+    address = module.RET_MAP[cb] if TARGETS[name][3] == "wave53" else module.RET_SLOT
+    off = address - 0x400000
+    return [int.from_bytes(bytes(memory[off:off + 4]), "little")] if 0 <= off <= len(memory) - 4 else []
+
+
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (_cases_overridden), and for libbtdm_app bodies the BT screen (i)
+    conditions (btdm_stub_screen) attached to every case not already labelled. They are attached after
+    the domain-override check, so they never change a case's digest.
+
+    Twins (the libmesh rule, targets._w5x_stub_domain): a case whose static stub words include one
+    outside a checked callee's set gets in-domain twins after every other case, when every such callee
+    is twinnable. Twin j answers each of them through ret_by_cb with the j-th value of its set (cycling),
+    j < min(BTDM_TWINS_MAX, the largest set), so both a zero and a non-zero result can appear. A twin
+    carries the conditions too: one that realizes is recorded (verify.py twins_realized) and labelled."""
+    stream = _cases_overridden(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    conds, twinnable = ([], {}) if (base_only or mesh_base_only) else btdm_stub_screen(name)
+    if not conds:
+        yield from stream
+        return
+    import domain_label
+    real = {c["cb"]: set(c["real"]) for c in conds}
+    twins = []
+    for args, memory in stream:
+        if domain_label.reason_of(memory):
+            yield args, memory
+            continue
+        yield args, domain_label.conditional(memory, domain_label.conditions_of(memory) + conds)
+        if getattr(memory, "domain_twin", False):
+            continue
+        bad = [cb for cb in real if any(v not in real[cb] for v in _btdm_delivered(name, memory, cb))]
+        if not bad or any(cb not in twinnable for cb in bad):
+            continue
+        for j in range(min(BTDM_TWINS_MAX, max(len(twinnable[cb]) for cb in bad))):
+            twin = CaseMemory(bytes(memory))
+            twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                  if k not in (domain_label.COND_KEY,)})
+            script = dict(getattr(memory, "ret_by_cb", None) or {})
+            for cb in bad:
+                script[cb] = twinnable[cb][j % len(twinnable[cb])]
+            twin.ret_by_cb = script
+            twin.domain_twin = True
+            twins.append((args, domain_label.conditional(twin, conds)))
+    yield from twins
+
+
+def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
     oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
     index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
