@@ -47,7 +47,57 @@ assumption would buy.
 
 ## Results
 
-RESULTS_PLACEHOLDER
+All runs use the pt-types option set and inputs (`../types/README.md`, "Reproduction"): rev3 ROM bodies,
+`--ext-table`, `--merge-writes`, and `--exact-ret --fnptr --entry-refs --auto-alloc --zero-init --copy-exact`.
+"Index" adds `--index --gtable g_ic:320:4:25`.
+
+**First escapes** (`PTSTO_DEBUG=esctype`, after two global passes; maldoror):
+
+| | pt-types | index |
+|---|---|---|
+| `G-ESC g_ic` | `ieee80211_crypto_decap+0x9e` indirect-unresolved | `hostap_input+0x64` spill-to-escaped-stack |
+| vap | `wifi_create_softap+0x4c` global-content-escaped | the same site and reason (now via the hostap_input root) |
+| node | `wifi_create_softap+0x6c` field-of-escaped | the same |
+| ebd.eb | `ppTxFragmentProc+0x28e` store-through-untracked | `pp_attach+0xe6` store-through-untracked |
+
+The decap call now resolves through the key table, so `g_ic` escapes there no more. Its new first escape is
+`hostap_input+0x64` (`sw a5,24(sp)` with a5 = `&g_ic`). The frame counts as escaped because `sp+40` was passed
+at `+0x56` to `wifi_get_macaddr`, an analysed function. The model's existing rule is that a stack address passed
+to any callee escapes the whole frame (`stack-escape`, then `spill-to-escaped-stack`). That root belongs to the
+stack/channel lanes (pt-channels, pt-arity), not to table precision. vap's and node's first escapes do not move:
+they follow `g_ic` from whichever root makes it escape.
+
+**Candidate writers after one global pass** (lower bounds, as in `../types/README.md`):
+
+| Field | pt-types | index | Root escapes only (diag), pt-types | Root escapes only (diag), index |
+|---|---|---|---|---|
+| vap+312 | 786 | 711 | 398 | 393 |
+| vap+324 | 784 | 709 | 396 | 391 |
+| node+0 | 723 | 647 | 340 | 332 |
+| g_ic+16 | 767 | 523 | 586 | 382 |
+| ebd+4 (eb+4) | 1,152 | 898 | 497 | 408 |
+| ebd+64 | 1,150 | 897 | 497 | 408 |
+| ebd+76 | 1,149 | 895 | 493 | 401 |
+
+The pt-types diag column reproduces `../types/README.md` exactly. Do not read the one-pass index columns as the
+table's effect alone: with `--index`, arithmetic on a value not yet reached stays unreached instead of becoming X
+(`../CHANGES.md`). After one pass, `ieee80211_crypto_decap` has not been reached yet (no TIDX line for it). The
+one-pass diag numbers with `--tidx-sites /dev/null` are identical to those with `all`. Root escape sites of vap
+after one pass (diag): 844 with pt-types, 822 with index. indirect-unresolved goes from 209 to 201 and
+store-through-untracked from 117 to 105; global-content-escaped goes up, from 89 to 96.
+
+**Fixpoint: not reached.** On maldoror, under CPython, pass 2 takes about 20 minutes with either configuration
+(ESC 202 for pt-types, 199 for index). The index run was still in pass 3 after 45 minutes at 85 GB and was
+stopped. Two `--max-passes 2` runs were stopped by a memory guard after pass 2, in the output stage (above 85 GB),
+so the pass-2 writer counts are missing; their first escapes are the table above. vap, node and every eb
+sub-object are still in ESC from the first pass, so no lemma closes.
+
+## Verdict
+
+Element-level precision does what step 2 needed: the decap call resolves, and `g_ic`'s root escape moves to a
+stack-model root that another lane owns. No lemma closes yet. vap and node still enter ESC through `g_ic` at
+`wifi_create_softap`, and eb through `pp_attach`. No PROOF file is written. A-TIDX needs a ruling at the five
+vap-byte sites. The decap site stays held.
 
 ## Controls
 
