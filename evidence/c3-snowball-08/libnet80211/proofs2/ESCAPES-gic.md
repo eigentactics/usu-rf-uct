@@ -14,7 +14,7 @@ register at a call outside libnet80211, or at a function-pointer call or jump.
 
 For a row to be harmless to a window, the callee must not write `g_ic`+116..119 (or +509)
 through that address from another task, either during the call or later through a retained
-copy. The classes below settle 78 of the 81 rows; 3 stay open.
+copy. The classes below settle 79 of the 81 rows; 2 stay open.
 
 ## Classes
 
@@ -75,7 +75,7 @@ copy. The classes below settle 78 of the 81 rows; 3 stay open.
 | `cnx_node_alloc` | 0xe0 | ESC_IND | via a4 | a5 | [320, 1340] | NS | slot 176 `_free` takes a0 only |
 | `cnx_node_remove` | 0x88 | ESC_IND | via a4 | a0 | [420, 420] | P | slot 176 `_free(a0)`, loaded pointer; ppTask only |
 | `cnx_node_remove` | 0x88 | ESC_IND | via a4 | a5 | [320, 1340] | NS | slot 176 `_free` takes a0 only |
-| `esp_wifi_set_ap_key_internal` | 0x64 | ESC_IND | via a5 | a0 | [304, 304] [420, 420] | O | slot 176 `_free(a0)`, a0 loaded from the key table at a node-derived index; caller is ESP-IDF hostapd (context not settled here) |
+| `esp_wifi_set_ap_key_internal` | 0x64 | ESC_IND | via a5 | a0 | [304, 304] [420, 420] | P | `_free(a0)` with a0 loaded from the key table. [CONTEXT-census.md](CONTEXT-census.md) §1 shows the function runs only on ppTask (subject to its slot scans and the mesh-slot residual), so no index bound is needed |
 | `esp_wifi_unregister_wpa2_cb_internal` | 0x24 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 `_free` takes a0 only |
 | `esp_wifi_unregister_wpa_cb_internal` | 0x24 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 `_free` takes a0 only |
 | `free_bss_info` | 0x32 | ESC_IND | via a5 | a4 | [304, 304] | NS | slot 176 `_free` takes a0 only |
@@ -119,11 +119,10 @@ copy. The classes below settle 78 of the 81 rows; 3 stay open.
 | `wifi_set_wps_cb_process` | 0x28 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 |
 
 
-## The three open rows
+## The two open rows
 
 | Row | Why open |
 |---|---|
-| `esp_wifi_set_ap_key_internal` 0x64 a0 | `_free` of a key-table entry read at a node-derived index. Its caller is ESP-IDF hostapd. Some of hostapd's entry points run on ppTask (`wpa_funcs` calls, eloop timers via `esp_wifi_ipc_internal`), but ESP-IDF also runs `esp_wpa3_hostap_task`. Settling it needs either a context census of ESP-IDF's hostapd or the index bound, which is in the area of a private lead |
 | `free_bss_info` 0x54 a0 | `_free(bss)`. The record's provenance needs a heap points-to lemma, and callers include the mesh task and public mesh APIs |
 | `ieee80211_crypto_encap` 0x72 a0 | `key->cipher->encap(key, …)`, with key loaded at a node-derived index; transmit path, whose task context is not settled here |
 
