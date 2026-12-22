@@ -1109,7 +1109,29 @@ def _phy_stub_domain(name, arena):
     result_ranges: STUB_RANGES generated from the retail markers, HAND_RANGES proven by hand) are
     checked the same way, the twin taking the nearest in-range value; and a body with an argument
     domain (phy_stub_returns.ARG_DOMAIN: every in-domain caller passes a bounded value) has a case
-    whose argument lies outside it labelled, the twin taking the nearest in-domain argument."""
+    whose argument lies outside it labelled, the twin taking the nearest in-domain argument.
+
+    Screen (ii), arguments (phy-argscreen, 2026-12-22; the libmesh screen (ii) model): a case is in
+    domain only if some default-build call site could pass its arguments. phy_caller_args.json
+    (tools/phy_caller_args.py: anchor-aware call-site census over the default-build archives, relational
+    constants, pass-through propagation, conservative entry liveness) gives each screened body its
+    in-domain tuples over the registers it may read. A case matches a tuple when each register the tuple
+    fixes holds that constant, or, for "addr", points into the case memory, the image or the stack; a
+    register the case does not set holds the fixture's fill, which matches no constant (fail closed). A
+    case matching no tuple is labelled, naming the registers; it gets one twin per tuple (the case with
+    the differing registers set, extended to cover them; registers it adds outside the tuple are 0), so
+    every in-domain argument combination a labelled case could take is run. An "addr" register in a twin
+    points into the caller's frame above the callee's initial sp (PHY_TWIN_FRAME), as the stack-slot
+    addresses most callers pass do; the screen admits any address there.
+
+    Pointer fields (phy-ptrscreen, 2026-12-22; evidence/c3-snowball-08/phy-ptrscreen): phy_ptr_fields.json
+    lists, per body and address register, the bytes behind the pointer whose entry value every default-build
+    call site fixes (writer census of phy_param and chip7_phy_init_ctrl with values, and the callers' frame
+    stores before the call). Every case and twin of such a body carries label_realize "ptrfield" conditions
+    (path-sensitive: only a body load of an out-of-set entry byte whose value the body uses labels the case,
+    on the retail run; a byte stored to, or an object handed to a callee, is no longer checked). A case whose
+    own arena bytes there are out of set also gets an in-domain twin with those bytes set to the smallest
+    in-set value."""
     import importlib
     import json
     from pathlib import Path
@@ -1126,11 +1148,40 @@ def _phy_stub_domain(name, arena):
          if cb not in phy.STUB_RETURNS and phy.result_ranges(cb) and cb in module.RET_MAP
          and (name, cb) not in phy.RANGE_UNSCREENED]
     argdom = phy.ARG_DOMAIN.get(name, {})
+    argalts = phy_arg_screen(name)
     twins = []
+
+    def admits(real, v, size):
+        if v is None:   # the fixture's fill in a register the case does not set
+            return False
+        if real == "addr":
+            return arena <= v < arena + size or 0x10000 <= v < 0x30000 or 0x800000 <= v < 0x804000
+        return v == real
+
+    def arg_alts(args, size):
+        """None when a default-build tuple admits ARGS, else (the first tuple's wrong registers, the
+        twin argument lists: one per tuple whose wrong registers are all constants)."""
+        vals = [a & 0xFFFFFFFF for a in args] + [None] * (8 - len(args))
+        first, fixes = None, []
+        for alt in argalts:
+            wrong = [k for k, real in alt if not admits(real, vals[k], size)]
+            if not wrong:
+                return None
+            first = first or wrong
+            n = max(len(args), max(wrong) + 1)
+            fixed = [0 if v is None else v for v in vals[:n]]
+            for k, real in alt:
+                if k in wrong:
+                    # an address: a slot of the caller's frame, above the callee's initial sp (the kind of
+                    # address real callers pass; its contents are the fixture's stack fill)
+                    fixed[k] = PHY_TWIN_FRAME + 0x40 * k if real == "addr" else real
+            if fixed not in fixes:
+                fixes.append(fixed)
+        return first, fixes
 
     def label(item):
         args, memory = item
-        if not (checks or ranged or argdom) or domain_label.reason_of(memory):
+        if not (checks or ranged or argdom or argalts) or domain_label.reason_of(memory):
             return item
         # The words the stub really hands back: its RET_MAP slot, or a phy_hooks RET/RUNS sequence.
         hook = phy_hooks.HOOK_OFFSET   # memory is the arena from its base
@@ -1142,7 +1193,8 @@ def _phy_stub_domain(name, arena):
         bad_r = [b for b in bad_r if not phy.in_ranges(b[2], b[3])]
         bad_a = [(i, args[i], rg) for i, rg in sorted(argdom.items())
                  if i < len(args) and not phy.in_ranges(args[i], rg)]
-        if not (bad or bad_r or bad_a):
+        bad_s = arg_alts(args, len(memory)) if argalts else None
+        if not (bad or bad_r or bad_a or bad_s):
             return item
         mem = bytearray(memory)
         for cb, off, v in bad:
@@ -1151,13 +1203,19 @@ def _phy_stub_domain(name, arena):
             mem[off:off + 4] = (min(nonzero) if v and nonzero else min(real)).to_bytes(4, "little")
         for cb, off, v, rg in bad_r:
             mem[off:off + 4] = phy.twin_value(v, rg).to_bytes(4, "little")
-        twin_args = list(args)
-        for i, v, rg in bad_a:
-            twin_args[i] = phy.nearest(v, rg)
-        twin = CaseMemory(bytes(mem))
-        twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
-        twins.append((type(args)(twin_args) if isinstance(args, tuple) else twin_args, twin))
-        if bad:
+        for twin_args in (bad_s[1] if bad_s else [list(args)]):
+            twin_args = list(twin_args)
+            for i, v, rg in bad_a:
+                twin_args[i] = phy.nearest(v, rg)
+            twin = CaseMemory(bytes(mem))
+            twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
+            twins.append((type(args)(twin_args) if isinstance(args, tuple) else twin_args, twin))
+        if bad_s:
+            vals = [a & 0xFFFFFFFF for a in args]
+            why = ("arguments " + ", ".join(f"a{k} = " + (f"{vals[k]:#x}" if k < len(vals) else "fill")
+                                            for k in bad_s[0])
+                   + " match no default-build call site (phy_caller_args.json)")
+        elif bad:
             cb, _, v = bad[0]
             why = f"{cb} result {v:#x} is not one the callee returns"
         elif bad_r:
@@ -1167,8 +1225,88 @@ def _phy_stub_domain(name, arena):
             i, v, rg = bad_a[0]
             why = f"argument a{i} = {phy.signed32(v)} is outside what in-domain callers pass {list(rg)}"
         return args, domain_label.label(memory, why)
-    label.twins = twins
-    return label
+
+    ptrf = phy_ptr_rows(name)
+
+    def with_fields(args, memory):
+        """Pointer-field screen (phy-ptrscreen): ARGS/MEMORY with label_realize 'ptrfield' conditions
+        attached, and the arena byte fixes [(offset, value)] that make every checked byte in set."""
+        conds, fixes = [], []
+        for k, row in sorted(ptrf.items()):
+            if k >= len(args):
+                continue     # the fixture's fill: screen (ii) labels it
+            p = args[k] & 0xFFFFFFFF
+            conds.append({"kind": "ptrfield", "name": name, "reg": 10 + k, "base": p, "span": row["span"],
+                          "offsets": row["offsets"], "why": "no default-build call site's object holds it at entry "
+                          "(phy_ptr_fields.json)"})
+            for o, vals in sorted(row["offsets"].items(), key=lambda x: int(x[0])):
+                off = p - arena + int(o)
+                if 0 <= off < len(memory) and memory[off] not in vals:
+                    fixes.append((off, min(vals)))
+        kept = [c for c in domain_label.conditions_of(memory) if c.get("kind") != "ptrfield"]
+        return (domain_label.conditional(memory, kept + conds) if conds else memory), fixes
+
+    def fixed(args, memory, fixes):
+        raw = bytearray(memory)
+        for off, v in fixes:
+            raw[off] = v
+        twin = CaseMemory(bytes(raw))
+        twin.__dict__.update(getattr(memory, "__dict__", {}))
+        twin.domain_twin = True
+        return with_fields(args, twin)[0]
+
+    def label_fields(item):
+        """screen (ii)/(i) as above; then the pointer-field conditions on the case and on every twin it
+        added, and, when the case's own pointed-to bytes are out of set, an in-domain twin with them set."""
+        n = len(twins)
+        args, memory = label(item)
+        for t in range(n, len(twins)):
+            targs, tmem = twins[t]
+            mem, tfix = with_fields(targs, tmem)
+            twins[t] = (targs, fixed(targs, tmem, tfix) if tfix else mem)
+        if domain_label.reason_of(memory):
+            return args, memory
+        memory, fixes = with_fields(args, memory)
+        if fixes:
+            twins.append((args, fixed(args, memory, fixes)))
+        return args, memory
+
+    label_fields.twins = label.twins = twins
+    return label_fields if ptrf else label
+
+
+_PHY_PTR_ROWS = None
+
+
+def phy_ptr_rows(name):
+    """{argument index: row} of NAME's libphy pointer-field screen (phy_ptr_fields.json; phy-ptrscreen,
+    2026-12-22): the byte offsets from the pointer whose entry value every default-build call site fixes."""
+    global _PHY_PTR_ROWS
+    if _PHY_PTR_ROWS is None:
+        import json
+        from pathlib import Path
+        _PHY_PTR_ROWS = json.loads((Path(__file__).resolve().parent / "phy_ptr_fields.json").read_text())["bodies"]
+    return {int(reg[1:]): row for reg, row in _PHY_PTR_ROWS.get(name, {}).items()}
+
+
+_PHY_ARGS = None
+# Twin addresses for "addr" registers: caller-frame slots above the initial sp (tools/leaf-campaign
+# verify.py INITIAL_SP = STACK + 0x3000; incoming stack arguments use its first words)
+PHY_TWIN_FRAME = 0x803100
+
+
+def phy_arg_screen(name):
+    """libphy screen (ii): the body's in-domain argument tuples ([(register, int | "addr")] each) from
+    phy_caller_args.json, or [] when the body is unconstrained or not screened."""
+    global _PHY_ARGS
+    if _PHY_ARGS is None:
+        import json
+        from pathlib import Path
+        _PHY_ARGS = json.loads((Path(__file__).resolve().parent / "phy_caller_args.json").read_text())["bodies"]
+    row = _PHY_ARGS.get(name)
+    if not row or row["unconstrained"] or not row.get("screen"):
+        return []
+    return [tuple((int(k), v) for k, v in alt) for alt in row["screen"]]
 
 
 def _w5x_stub_domain(name, arena, family):

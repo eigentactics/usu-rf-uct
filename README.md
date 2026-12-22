@@ -63,7 +63,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libnet80211 | 1,222 | 955 | 267 | 925 | 79 | 0 | 0 | 0 | 216 | 6,712 / 6,969 |
 | libpp | 920 | 592 | 328 | 645 | 13 | 0 | 0 | 0 | 262 | 2,188 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
-| libphy | 293 | 193 | 100 | 242 | 1 | 0 | 0 | 0 | 50 | 703 / 716 |
+| libphy | 293 | 193 | 100 | 228 | 15 | 0 | 0 | 0 | 50 | 665 / 716 |
 | libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
 | libmesh | 560 | 272 | 286 | 102 | 389 | 0 | 40 | 0 | 29 | 3,324 / 6,256 |
 | libespnow | 51 | 51 | 0 | 44 | 7 | 0 | 0 | 0 | 0 | 223 / 423 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,873** | **5,446** | **3,718** | **872** | **95** | **297** | **5** | **3,332** | |
+| **Total** | **8,321** | **2,873** | **5,446** | **3,704** | **886** | **95** | **297** | **5** | **3,332** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
@@ -105,6 +105,15 @@ What the table does not show (counts at main `37e196ae`, 2026-12-22; the table i
   `esp_smartconfig_start_local` and (on review 70's re-review of its construction) `mt_get_key_idx.constprop.0`
   are strong again; the other A-1222 strength holds stay until their
   bodies have in-domain witnesses or approved proofs (`evidence/c3-snowball-08/audit-a1222/`).
+- **libphy argument screen (2026-12-22).** Cases whose arguments no default-build call site passes are
+  now labelled and twinned at the callers' values (screen (ii), as in libmesh). 19 libphy entries
+  went strong → partial. Review 73 then approved 7 of their sites as infeasible, which returned 5
+  entries to strong, so 14 stay partial (`evidence/c3-snowball-08/phy-argscreen/`).
+- **libphy pointer-field screen (2026-12-22).** The fields behind libphy pointer arguments are now
+  screened from a writer census with values (phy_param, chip7_phy_init_ctrl, caller frames). Every
+  phy_param field read through a pointer is unconstrained (init-data and calibration loaders); one
+  caller-frame row is screened (`wr_rf_freq_mem`), with no ledger change
+  (`evidence/c3-snowball-08/phy-ptrscreen/`).
 - **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
   the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
   world-model cases reach, and no screen yet shows those cases (or the generic ones) to be in the
