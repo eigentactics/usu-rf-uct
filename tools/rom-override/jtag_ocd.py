@@ -123,8 +123,7 @@ def run(ocd, wanted, pairs, log, seconds, poll=0.05):
         else:
             say(f"C3JTAG other-halt pc=0x{pc:08x}")
         ocd("resume")
-    for addr in pending:
-        ocd(f"rbp 0x{addr:08x}")
+    # Unhit breakpoints stay set: openocd refuses to remove one while the target runs, and its own exit clears them.
     say(f"C3JTAG done unhit={len(pending)}")
     return 0
 
