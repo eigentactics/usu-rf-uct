@@ -880,10 +880,65 @@ Control (`c_evt.S` CASE=5..7, through the wrapper `wpost`):
 
 So once `g_ic`'s smear is bounded, the held function no longer blocks vap and node.
 
+## Step 14: the g_ic smear: byte copies at known offsets, the coexistence adapter
+
+**`--bytecopy-offsets`** (opt-in). The byte-copy guard (step 7) treats a sub-word store of a loaded byte as a
+block copy, and it smeared the whole destination object even when the store's offset was known. A byte stored at
+offset A can only become part of a word that overlaps it. A pointer reassembled from bytes ends up in one of the
+keys A-3..A+width-1, so the option writes the copied content there instead (`setGM`/`setFM`, so the holder
+checks of `--cb-tables` and `--scalar-objects` see it). Unknown offsets and sub-object layouts still smear.
+
+- Control (`c_bcopy.S` CASE=5, 6; CASE=2 kept):
+  - a node byte stored at `g_d+4` no longer makes the reload of `g_d` word 0 a node writer;
+  - stored at `g_d+1`, which overlaps word 0, it still does;
+  - the counted copy loop (CASE=2) still does;
+  - mutant `bcoff-no-write` is caught.
+- On C3 this removes `sta_rx_csa+0x14a` from the smear sites. That site is a frame byte (an IE field) stored at
+  `g_ic+488`; the IE pointer's abstraction includes escaped objects, so the guard carried node/vap.
+- It also turned two aliased stores in `coex_rom_osi_funcs_init` into exact-offset stores into the `wpa_funcs`
+  and `wps_funcs` holders. The writer check reported them, and the tables were voided (`CBTABLE ... void`)
+  until the next fix.
+
+**`--coa-arity FILE`** (opt-in; `osi_arity.py IDF_PATH --coex`). The coexistence adapter table `g_coa_funcs_p`
+(ESP-IDF `coex_adapter_funcs_t`, `components/esp_coex/include/private/esp_coexist_adapter.h`, C3 conditionals
+evaluated; cross-check: offset 36 `_malloc_internal`, 40 `_free`) is treated like `g_osi_funcs_p`. A call
+through one of its slots is an adapter call by slot name, so `--auto-alloc`, `--osi-timer-extent` and the
+retain sets apply. Its slots keep their own key space (offset + 0x10000).
+
+- `coex_rom_osi_funcs_init` allocates `coexist_funcs` through slot 36 (`_malloc_internal`). Before, that was an
+  unresolved indirect call whose result included every escaped address, including `g_ic+420`. Its field stores
+  (+16 from +420 is +436, the census pattern) then reached the callback holders. Now the result is a fresh
+  object.
+- Control (`c_coa.S`):
+  - an allocation through slot 36 is a fresh object, so `&g_obj` stored into it does not escape (without the
+    option it escapes, `store-through-untracked`);
+  - `&g_obj` given to slot 60 (`_timer_setfn`) still escapes (`osi-slot:_timer_setfn`);
+  - mutant `coa-off-by-base` (coex slots looked up in the Wi-Fi table) is caught.
+
+**Result** (pass 1, seeded; evidence options plus `--range-copies --osi-event-copy --bytecopy-offsets
+--coa-arity coa_arity.json`):
+
+| | vap+312 | vap+324 | node+0 | `g_ic+16` | `g_ic+436` | eb +4/+64/+76 |
+|---|---|---|---|---|---|---|
+| step 13 | 403 | 401 | 405 | 127 | 132 | 24/23/20 |
+| `--bytecopy-offsets` | 310 | 308 | 308 | 113 | 119 | 24/23/20 |
+| `--bytecopy-offsets --coa-arity` | 299 | 297 | 297 | 105 | 110 | 24/23/20 |
+
+- All three tables apply.
+- First escapes are unchanged (vap/node at the held site, `g_ic` at `cnx_sta_leave+0x156`): `g_ic`'s smear
+  still holds pointers.
+- The smear sites left (`PTSTO_DEBUG=smear:.bss.g_ic`) are:
+  - `scan_profile_check+0x644`: a memcpy whose source is the result of `wpa_funcs` slot 56
+    (`wpa_config_parse_string`, not declared) and whose length is a frame word that call writes;
+  - libmesh: `mesh_get_subnet_nodes_list+0xe4`, `mesh_tx_task_main+0x608`, `mesh_xon_task_main+0x56a/+0x69a`;
+  - libespnow: `mt_add_peer`, `mt_mod_peer`, `mt_del_peer`, `mt_set_peer_rate_config`;
+  - pp/net80211 ROM eb bodies: `ppAMPDU2Normal`, `ppSubFromAMPDU`, `ppResortTxAMPDU`, `ppEnqueueRxq`,
+    `ieee80211_recycle_cache_eb`, `ieee80211_align_eb`.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 102 checks and 33 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 109 checks and 35 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -967,6 +1022,7 @@ without and with the option where both matter.
   nothing.
 - Range-limited copies (step 11, `c_rcopy.S`): see step 11.
 - A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (steps 12 and 13, `c_evt.S`): see steps 12 and 13.
+- Byte copies at known offsets (step 14, `c_bcopy.S` CASE=5, 6) and the coexistence adapter (step 14, `c_coa.S`): see step 14.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:

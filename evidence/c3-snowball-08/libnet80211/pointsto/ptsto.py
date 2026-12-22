@@ -104,6 +104,7 @@ def canon(mem, sym, k):
     return (sym, k)
 GDEF = {}
 OSIKEY = [None]
+COAKEY = [None]; COA_BASE = 0x10000   # pt-stack --coa-arity
 
 def load_member(path, tag):
     secs = {}
@@ -377,6 +378,8 @@ def main():
     ap.add_argument('--dump', default=None)
     ap.add_argument('--trace-args', action='append', default=[], help='FN: print the a0-a7 atoms every analysed call site passes to FN (TRACE lines)')
     ap.add_argument('--osi-arity', default=None, help='osi_arity.py output: argument counts of the OS adapter slots')
+    ap.add_argument('--coa-arity', default=None, help='pt-stack: osi_arity.py --coex output: the coexistence adapter table '
+                    '(g_coa_funcs_p) is an adapter table as g_osi_funcs_p is; its slots keep their own key space (offset + 0x10000)')
     ap.add_argument('--rom', default=None, help='C3 ROM ELF: analyse its pp/net80211 code (node/romview.py)')
     ap.add_argument('--rom-live-ld', action='append', default=[], help='linker scripts whose live names bind flash references to ROM bodies')
     ap.add_argument('--layout', action='append', default=[], help='TYPE=SUB@OFF,SUB@OFF,...: sub-objects of an allocation')
@@ -450,6 +453,8 @@ def main():
                     'pointer-free objects (as --scalar-objects, no writers)')
     ap.add_argument('--ret-uses', default=None, help='pt-stack, with --fnptr: ret-uses/1 JSON: entry points whose outside callers '
                     '(by a source census) only test the returned value against NULL; their returns do not escape while their address has not')
+    ap.add_argument('--bytecopy-offsets', action='store_true', help='pt-stack: a byte-copy-guarded sub-word store at a known offset '
+                    'of a global or plain heap object writes the copied content to the overlapping words instead of smearing the object')
     ap.add_argument('--osi-event-copy', action='store_true', help='pt-stack: the adapter _event_post copies size bytes of its '
                     'data argument (esp_event_post): only those bytes\' contents escape, nothing is written through it')
     ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
@@ -486,6 +491,7 @@ def main():
         for n_ in CBEXT: assert n_ not in EXT, ('--cb-tables ext entry already in the ext table', n_)
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
+    if A.coa_arity: OSI.update({COA_BASE + int(k): v for k, v in json.load(open(A.coa_arity)).items()})   # pt-stack
     allocs = {}
     for s in A.alloc:
         # TYPE=SLOT:SIZE, or TYPE=SLOT:*@FN (any size, only at calls inside function FN)
@@ -542,15 +548,17 @@ def main():
         print('# rom: %d bodies, %d address-taken, %d live names, %d out-of-function branches' % (len(rfns), len(rtaken), len(rlive), len(ROMODD)), file=sys.stderr)
         for x in ROMODD: print('# rom odd branch', x, file=sys.stderr)
     OSI_ABS = ABS.get('g_osi_funcs_p')
+    COA_ABS = ABS.get('g_coa_funcs_p') if A.coa_arity else None   # pt-stack --coa-arity
     def gkey(mem, s_, k):
         # flash relocations of ROM-script data names and ROM absolute addresses share the @abs object;
         # every other address is anchor-aware (canon)
-        if s_ in ABS and s_ != 'g_osi_funcs_p': return ('@abs', ABS[s_] + k)
+        if s_ in ABS and s_ != 'g_osi_funcs_p' and not (A.coa_arity and s_ == 'g_coa_funcs_p'): return ('@abs', ABS[s_] + k)
         return canon(mem, s_, k)
     def resolve(mem, sym):
         r = byname.get((mem, sym)) or byname.get((None, sym))
         return r[0] if r and len(r) == 1 else (r[0] if r else None)
     OSIKEY[0] = canon(None, 'g_osi_funcs_p', 0)
+    if A.coa_arity: COAKEY[0] = canon(None, 'g_coa_funcs_p', 0)
     # pt-index: section sizes (a global's object is its defining section, as for the unknown-offset atom) and
     # the declared tables, by section: (base, stride, n)
     GSIZE, TABLES = {}, collections.defaultdict(list)
@@ -1188,6 +1196,10 @@ def main():
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
+            elif isinstance(x, tuple) and x[0] == 'G' and COAKEY[0] is not None and ((x[1], x[2]) == COAKEY[0] or (x[1] == '@abs' and COA_ABS is not None and isinstance(x[2], int) and x[2] + off == COA_ABS)) and width == 4:
+                out.add(('OC',))   # pt-stack --coa-arity: the coexistence adapter table
+            elif x == ('OC',) and width == 4:
+                out.add(('F', COA_BASE + off))
             elif x == NUL:
                 # pt-types --zero-init: a load through the allocation's NULL faults and reads nothing (A-NULL)
                 if not A.zero_init: out.add(X)
@@ -1904,7 +1916,16 @@ def main():
                             sb_ = v(b)
                             if lo: s_, k = symadd(lo[0]); sb_ = frozenset({gatom(f.mem, s_, k)})
                             for x in absmap(sb_, 0 if lo else off):
-                                if isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), cont)
+                                # pt-stack --bytecopy-offsets: a byte at a known offset A of a global or plain heap object can
+                                # only become part of the words that overlap it (keys A-3..A+width-1); elsewhere the object smears
+                                if A.bytecopy_offsets and isinstance(x, tuple) and x[0] == 'G' and isinstance(x[2], int):
+                                    A_ = x[2] + (0 if lo else off)
+                                    for k in range(A_ - 3, A_ + STORES[mn]): setGM(x[1], k, cont)
+                                elif (A.bytecopy_offsets and isinstance(x, tuple) and x[0] == 'T' and isinstance(x[2], int)
+                                        and x[1] not in SUBRANGE and x[1] not in LAYOUT):
+                                    A_ = x[2] + off
+                                    for k in range(A_ - 3, A_ + STORES[mn]): setFM(x[1], k % STRIDE[x[1]] if x[1] in STRIDE else k, cont)
+                                elif isinstance(x, tuple) and x[0] == 'T': smear('T', base_of(x[1]), cont)
                                 elif isinstance(x, tuple) and x[0] == 'G': smear('G', x[1], cont)
                                 elif isinstance(x, tuple) and x[0] == 'S':
                                     if x[1] is None: escst = True; esc_add(cont, 'bytecopy-to-stack')
