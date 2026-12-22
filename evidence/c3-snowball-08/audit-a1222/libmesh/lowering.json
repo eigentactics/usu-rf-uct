@@ -1,0 +1,1595 @@
+{
+ "about": "Audit A-1222 libmesh screen fixes: ledger changes from the regrade (maldoror, 560 libmesh keys, origin/main baseline vs this branch on the same pools). Coverage (reach) never changes here; strength never rises (6 entries ledger_sync would raise were kept partial: out of scope).",
+ "rows": [
+  {
+   "key": "_mesh_find_root_competitor",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "46/52",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "41/52",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "candidate_monitor_timer_start",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "14/18",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "12/18",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_add_conflict_root",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "7/9",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "6/9",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_ap_list_clear_invalid",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "9/11",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "7/11",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_best_effort_tx",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/37",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/37",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_channel_enable_jp",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "3/4",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/4",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_check_multi_redundant_ack",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "17/20",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "16/20",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_clear_parent.part.0",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "3/5",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/5",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_combine_multi_redundant_ack",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "9/13",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "6/13",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_copy_mgmt_announce",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "16/24",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "12/24",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_delete_group_addr",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "10/17",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "8/17",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_delivery_toDS",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/24",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/24",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_force_txupQ_pending",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "6/13",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "4/13",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_forward_packet",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/44",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/44",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_free_context",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "4/5",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "3/5",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_get_optlen",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/5",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "3/5",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_get_root_addr",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "5/6",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "4/6",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_insert_group_addr",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "8/13",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "7/13",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_is_switch_parent",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "8/13",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "6/13",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_lookup_route",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "12/16",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "11/16",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "esp_mesh_lookup_sub_route",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "8/8",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/8",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_monitor_nonassociated_children",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "6/27",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "4/27",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "16/29",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "15/29",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "esp_mesh_nwk_redundant_route",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "8/14",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "6/14",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_operation_rxseqno",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "29/40",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "24/40",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_process_bcast",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "4/33",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "3/33",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_process_mcast",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "6/20",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "5/20",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_process_options",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "8/25",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "1/25",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_ps_duty_cycle_get_process",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "12/13",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "10/13",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); strong lost: newly one-way sites reached only by labelled cases have no reviewed proof"
+  },
+  {
+   "key": "esp_mesh_push_to_tcpip_queue",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "11/23",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "9/23",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_push_to_tx_queue",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "2/67",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "1/67",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_push_to_wnd_queue",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/13",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/13",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_recv_xon",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/17",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/17",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_refresh_routing_table",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "33/48",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "28/48",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_remove_child",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "4/4",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "3/4",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_remove_children",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "6/7",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "5/7",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_scan_done_vote",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/39",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/39",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_send_block_event",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "7/23",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "5/23",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_send_block_start",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "3/25",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/25",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_send_mgmt",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "2/24",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "1/24",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_send_rtable_ack",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "9/15",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "6/15",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_send_rtable_request",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "3/4",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/4",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_send_xon",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "2/44",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "1/44",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_set_non_mesh_connections",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "4/5",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "1/5",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_set_parent_candidate_config",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "5/6",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "4/6",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_set_router",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "4/6",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "3/6",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_start",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/22",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/22",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "esp_mesh_txupQ_pending_insert_child",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/6",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "3/6",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_add_option",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "9/11",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "7/11",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_encrypt_ie_plain_key",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "6/9",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "3/9",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_get_subnet_nodes_list",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "12/14",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "9/14",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); strong lost: newly one-way sites reached only by labelled cases have no reviewed proof"
+  },
+  {
+   "key": "mesh_get_subnet_nodes_num",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "8/10",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "4/10",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); strong lost: newly one-way sites reached only by labelled cases have no reviewed proof"
+  },
+  {
+   "key": "mesh_get_tx_pending",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "18/24",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "12/24",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "mesh_malloc_rmv_announcement",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "5/6",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "4/6",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_node_process_cycle",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "3/4",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/4",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_nwk_change_layer",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "6/8",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "5/8",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_nwk_check_layer",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "7/9",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "5/9",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_nwk_check_no_parent_found",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "5/6",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "4/6",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_nwk_io_process",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/8",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "1/8",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_nwk_process_conflict_discnx",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "2/2",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "1/2",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_nwk_process_ie_change",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "36/37",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "34/37",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); strong lost: newly one-way sites reached only by labelled cases have no reviewed proof"
+  },
+  {
+   "key": "mesh_nwk_process_look_for_network",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "19/27",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "13/27",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_nwk_process_no_parent",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "8/9",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "7/9",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "mesh_nwk_process_nvs_settings",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "20/22",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "14/22",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); strong lost: newly one-way sites reached only by labelled cases have no reviewed proof"
+  },
+  {
+   "key": "mesh_nwk_process_scan_done",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "18/22",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "6/22",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); strong lost: newly one-way sites reached only by labelled cases have no reviewed proof"
+  },
+  {
+   "key": "mesh_nwk_remove_conflict_roots",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "9/11",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "7/11",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_parse_conflict_roots_ie",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "20/26",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "16/26",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "mesh_parse_option",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "7/16",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "6/16",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_parse_ps_uplink_rule",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "13/15",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "12/15",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_print_txQ_waiting",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "9/10",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "8/10",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "mesh_process_mgmt_root_switch",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/15",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "3/15",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_process_mgmt_root_waive",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "8/20",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "6/20",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_process_mgmt_routing_table",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/28",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/28",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_process_roots_ie",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "30/32",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "29/32",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_ps_control_get_min_duty",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "18/19",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "17/19",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "mesh_ps_control_timeout_process",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "9/15",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "8/15",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_ps_get_duties",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/10",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "3/10",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_recv",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "26/34",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "25/34",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_recv_add_option",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "12/18",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "10/18",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_recv_process_flag",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "10/14",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "7/14",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_remove_myself_from_forwarding",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "6/14",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "4/14",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_select_parent",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "17/30",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "16/30",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_select_parent_limit_layer2_cap",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "21/27",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "17/27",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_select_parent_try_layer",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "18/20",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "15/20",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_send_block_main",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "4/50",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "3/50",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_send_process_flag",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "14/16",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "12/16",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "mesh_send_roots_fixed",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/5",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "3/5",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_send_roots_gone",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "3/4",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/4",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_send_roots_stop",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "3/4",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "2/4",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_set_id",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "4/5",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "3/5",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_set_parent",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "31/77",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "24/77",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_set_router",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "13/16",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "10/16",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_set_self_organized",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "8/11",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "3/11",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_set_type",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "16/26",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "14/26",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_stop_recv",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "7/17",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "6/17",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_timer_do_process",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "6/11",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "5/11",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_topo_get_ttl",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "6/8",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "4/8",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_update_current_parent",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "5/6",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "4/6",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_update_route_table",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "19/30",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "8/30",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "25/37",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "18/37",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_wifi_event_init",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/6",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/6",
+    "evidence_strength": "strong"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); stays strong: every newly one-way site already has a reviewed infeasible proof (class A/B)"
+  },
+  {
+   "key": "mesh_xon_deliver_packet",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "13/21",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "11/21",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_xon_process_disconnected",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "28/40",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "24/40",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "mesh_xon_process_expired",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "10/15",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "9/15",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  },
+  {
+   "key": "print_txupQ_pending",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "12/16",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "6/16",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL); strong lost: newly one-way sites reached only by labelled cases have no reviewed proof"
+  },
+  {
+   "key": "scan_result_print",
+   "archive": "libmesh.a",
+   "before": {
+    "coverage": "candidate",
+    "branch_coverage": "9/19",
+    "evidence_strength": "partial"
+   },
+   "after": {
+    "coverage": "candidate",
+    "branch_coverage": "8/19",
+    "evidence_strength": "partial"
+   },
+   "reason": "A-1222 libmesh screens: cases now labelled (g_log_level / g_mesh_self_organized / max_connection value sets, NULL adapter after init, scan_done message fields, child_mac non-NULL)"
+  }
+ ]
+}
