@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs2d",
+ "image": {
+  "bin_sha256": "e27cd847a3e7deff6821b1c69066c782b3afbe8e1921cf560e2c62bffdd2da5e",
+  "elf_sha256": "b1fe658950ca08cd82f73b3502bc14dcbd297ec1f7a17c5de06dfa3ecfc64673"
+ },
+ "conditions": "the round apiqs2 rig (our hostapd OWE BSS and the peer C3's open BSS with an OWE Transition Mode element, channel 1); before the joins, a passive scan of channel 1 counted only our own two BSSIDs: both seen (open: authmode 0; OWE: authmode 9), both on channel 1, neither hidden, in retail and source; the OWE-enabled bssid_set connects to the open and then the OWE BSS both ended with reason 201 (no AP found) without an authentication attempt; manual country channels 1-6; TX capped at 10 dBm and read back on both boards; counts only; SSIDs deleted with the builds; both boards read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "diagnosis: both BSSes visible; candidate matching at connect fails (reason 201); no promotion",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs2c",
+ "image": {
+  "bin_sha256": "9daef2906ef125a34395217086b877ecd91bf55868c0d02ffbb3fd092922296e",
+  "elf_sha256": "fd7e31f591c1674b3fb1382532ec8abf6721796ff23653120f38f1664e58ad49"
+ },
+ "conditions": "as round apiqs2d, with two control joins first: the open BSS with OWE off and no bssid_set joined (authmode 0); the OWE BSS by SSID only with OWE on ended with reason 201 (no AP found), as did both OWE-enabled bssid_set connects; same in retail and source; both BSSes seen in the count-only scan (open authmode 0, OWE authmode 9, channel 1, not hidden); TX capped at 10 dBm and read back on both boards; counts only; SSIDs deleted with the builds; both boards read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "diagnosis: plain open join works; every OWE-enabled connect ends NO_AP_FOUND; no promotion",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

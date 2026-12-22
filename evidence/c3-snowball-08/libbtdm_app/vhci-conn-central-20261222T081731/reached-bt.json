@@ -1,0 +1,1598 @@
+{
+ "listing": "bodies-bt.json",
+ "bodies": 822,
+ "reached_count": 266,
+ "runs": {
+  "c1of4": {
+   "elf": "removed-romov-cov1of4/c3_diagnostic.elf",
+   "serial": "removed-romov-cov1of4-serial.log",
+   "probe": {
+    "functions": 288,
+    "overflow": 0
+   },
+   "reached": 118
+  },
+  "c2of4": {
+   "elf": "removed-romov-cov2of4/c3_diagnostic.elf",
+   "serial": "removed-romov-cov2of4-serial.log",
+   "probe": {
+    "functions": 251,
+    "overflow": 0
+   },
+   "reached": 119
+  },
+  "c3of4": {
+   "elf": "removed-romov-cov3of4/c3_diagnostic.elf",
+   "serial": "removed-romov-cov3of4-serial.log",
+   "probe": {
+    "functions": 301,
+    "overflow": 0
+   },
+   "reached": 114
+  },
+  "c4of4": {
+   "elf": "removed-romov-cov4of4/c3_diagnostic.elf",
+   "serial": "removed-romov-cov4of4-serial.log",
+   "probe": {
+    "functions": 227,
+    "overflow": 0
+   },
+   "reached": 112
+  }
+ },
+ "reached": {
+  "btdm_dis_privacy_err_report_impl": {
+   "caller_c1of4": "esp_ble_dis_privacy_err_report",
+   "caller_c2of4": "esp_ble_dis_privacy_err_report"
+  },
+  "btdm_disable_adv_delay_impl": {
+   "caller_c2of4": "esp_ble_disable_adv_delay",
+   "caller_c4of4": "esp_ble_disable_adv_delay"
+  },
+  "btdm_switch_phy_coded_impl": {
+   "caller_c2of4": "esp_ble_switch_phy_coded",
+   "caller_c4of4": "esp_ble_switch_phy_coded"
+  },
+  "hci_disconnect_cmd_handler": {
+   "caller_c2of4": "r_llc_hci_command_handler_hack",
+   "caller_c3of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_le_rd_chnl_map_cmd_handler": {
+   "caller_c2of4": "r_llc_hci_command_handler_hack",
+   "caller_c3of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_le_rd_rem_feats_cmd_handler": {
+   "caller_c3of4": "r_llc_hci_command_handler_hack",
+   "caller_c4of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_le_set_data_len_cmd_handler": {
+   "caller_c2of4": "r_llc_hci_command_handler_hack",
+   "caller_c3of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_rd_auth_payl_to_cmd_handler": {
+   "caller_c1of4": "r_llc_hci_command_handler_hack",
+   "caller_c3of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_rd_rem_ver_info_cmd_handler": {
+   "caller_c2of4": "r_llc_hci_command_handler_hack",
+   "caller_c4of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_rd_rssi_cmd_handler": {
+   "caller_c1of4": "r_llc_hci_command_handler_hack",
+   "caller_c3of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_rd_tx_pwr_lvl_cmd_handler": {
+   "caller_c2of4": "r_llc_hci_command_handler_hack",
+   "caller_c4of4": "r_llc_hci_command_handler_hack"
+  },
+  "hci_wr_auth_payl_to_cmd_handler": {
+   "caller_c3of4": "r_llc_hci_command_handler_hack"
+  },
+  "ll_length_req_handler": {
+   "caller_c2of4": "r_lld_llcp_rx_ind_handler_hack",
+   "caller_c4of4": "r_lld_llcp_rx_ind_handler_hack"
+  },
+  "ll_length_rsp_handler": {
+   "caller_c1of4": "r_lld_llcp_rx_ind_handler_hack",
+   "caller_c3of4": "r_lld_llcp_rx_ind_handler_hack"
+  },
+  "ll_slave_feature_req_handler": {
+   "caller_c2of4": "r_lld_llcp_rx_ind_handler_hack",
+   "caller_c3of4": "r_lld_llcp_rx_ind_handler_hack"
+  },
+  "ll_version_ind_handler": {
+   "caller_c2of4": "r_lld_llcp_rx_ind_handler_hack",
+   "caller_c4of4": "r_lld_llcp_rx_ind_handler_hack"
+  },
+  "llc_ll_connection_param_req_pdu_send": {
+   "caller_c1of4": "r_llc_loc_con_upd_proc_continue_hack",
+   "caller_c3of4": "r_llc_loc_con_upd_proc_continue_hack"
+  },
+  "llc_ll_feature_rsp_pdu_send": {
+   "caller_c1of4": "ll_slave_feature_req_handler",
+   "caller_c3of4": "ll_slave_feature_req_handler"
+  },
+  "llc_ll_length_req_pdu_send": {
+   "caller_c2of4": "r_llc_loc_dl_upd_proc_continue",
+   "caller_c4of4": "r_llc_loc_dl_upd_proc_continue"
+  },
+  "llc_ll_length_rsp_pdu_send": {
+   "caller_c1of4": "r_llc_rem_dl_upd_proc",
+   "caller_c3of4": "r_llc_rem_dl_upd_proc"
+  },
+  "llc_ll_phy_req_pdu_send": {
+   "caller_c1of4": "r_llc_loc_phy_upd_proc_continue_hack",
+   "caller_c3of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "llc_ll_terminate_ind_pdu_send": {
+   "caller_c2of4": "r_llc_disconnect_proc_continue",
+   "caller_c4of4": "r_llc_disconnect_proc_continue"
+  },
+  "llc_llcp_phy_upd_ind_pdu_send": {
+   "caller_c2of4": "r_llc_loc_phy_upd_proc_continue_hack",
+   "caller_c3of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "r_ble_util_buf_acl_tx_alloc": {
+   "caller_c3of4": "r_hci_acl_tx_data_alloc",
+   "caller_c4of4": "r_hci_acl_tx_data_alloc"
+  },
+  "r_ble_util_buf_acl_tx_elt_get": {
+   "caller_c1of4": "0x4001038e",
+   "caller_c4of4": "0x4001038e"
+  },
+  "r_ble_util_buf_acl_tx_free": {
+   "caller_c1of4": "0x4002ddd8",
+   "caller_c2of4": "0x4002ddd8"
+  },
+  "r_ble_util_buf_acl_tx_free_in_isr": {
+   "caller_c2of4": "r_lld_con_tx",
+   "caller_c3of4": "r_lld_con_tx"
+  },
+  "r_ble_util_buf_env_init": {
+   "caller_c3of4": "btdm_controller_init",
+   "caller_c4of4": "btdm_controller_init"
+  },
+  "r_ble_util_buf_get_rx_buf_nb": {
+   "caller_c1of4": "r_lld_core_init",
+   "caller_c4of4": "r_lld_core_init"
+  },
+  "r_ble_util_buf_llcp_tx_alloc": {
+   "caller_c2of4": "r_llc_llcp_tx_check_hack",
+   "caller_c4of4": "r_llc_llcp_tx_check_hack"
+  },
+  "r_ble_util_buf_llcp_tx_free": {
+   "caller_c1of4": "r_lld_con_tx",
+   "caller_c3of4": "r_lld_con_tx"
+  },
+  "r_ble_util_buf_rx_alloc": {
+   "caller_c2of4": "r_lld_core_init",
+   "caller_c4of4": "r_lld_core_init"
+  },
+  "r_ble_util_buf_rx_alloc_in_isr": {
+   "caller_c1of4": "r_lld_rxdesc_check",
+   "caller_c3of4": "r_lld_rxdesc_check"
+  },
+  "r_ble_util_buf_rx_free": {
+   "caller_c2of4": "r_lld_llcp_rx_ind_handler_hack",
+   "caller_c4of4": "r_lld_llcp_rx_ind_handler_hack"
+  },
+  "r_ble_util_buf_rx_free_in_isr": {
+   "caller_c1of4": "r_lld_rxdesc_free",
+   "caller_c3of4": "r_lld_rxdesc_free"
+  },
+  "r_bt_rf_coex_cfg_set": {
+   "caller_c2of4": "bt_rf_coex_cfg_overwrite",
+   "caller_c3of4": "bt_rf_coex_cfg_overwrite"
+  },
+  "r_bt_rf_coex_conn_dynamic_pti_en_get": {
+   "caller_c3of4": "r_lld_conn_dynamic_pti_process_hack",
+   "caller_c4of4": "r_lld_conn_dynamic_pti_process_hack"
+  },
+  "r_bt_rf_coex_pti_table_get": {
+   "caller_c2of4": "r_rwip_wlcoex_set",
+   "caller_c4of4": "r_rwip_wlcoex_set"
+  },
+  "r_bt_rf_coex_st_param_get": {
+   "caller_c1of4": "0x4001f934",
+   "caller_c3of4": "0x4001f934"
+  },
+  "r_bt_rma_apply_rule_cs_fmt": {
+   "caller_c2of4": "r_bt_rma_get_ant_by_act",
+   "caller_c4of4": "r_bt_rma_get_ant_by_act"
+  },
+  "r_bt_rma_apply_rule_cs_idx": {
+   "caller_c1of4": "r_bt_rma_get_ant_by_act",
+   "caller_c3of4": "r_bt_rma_get_ant_by_act"
+  },
+  "r_bt_rma_deregister_rule_cs_idx": {
+   "caller_c2of4": "r_llm_activity_free_get",
+   "caller_c4of4": "r_llm_activity_free_get"
+  },
+  "r_bt_rma_get_ant_by_act": {
+   "caller_c1of4": "0x4001f544",
+   "caller_c3of4": "0x4001f544"
+  },
+  "r_bt_rma_init": {
+   "caller_c2of4": "r_rwip_init",
+   "caller_c4of4": "r_rwip_init"
+  },
+  "r_bt_rtp_apply_rule_cs_fmt": {
+   "caller_c1of4": "r_bt_rtp_get_txpwr_idx_by_act_hack",
+   "caller_c3of4": "r_bt_rtp_get_txpwr_idx_by_act_hack"
+  },
+  "r_bt_rtp_apply_rule_cs_idx": {
+   "caller_c2of4": "r_bt_rtp_get_txpwr_idx_by_act_hack",
+   "caller_c4of4": "r_bt_rtp_get_txpwr_idx_by_act_hack"
+  },
+  "r_bt_rtp_deregister_rule_cs_idx": {
+   "caller_c2of4": "r_llm_activity_free_get",
+   "caller_c4of4": "r_llm_activity_free_get"
+  },
+  "r_bt_rtp_init": {
+   "caller_c1of4": "r_rwip_init",
+   "caller_c4of4": "r_rwip_init"
+  },
+  "r_bt_rtp_register_rule_cs_fmt": {
+   "caller_c1of4": "set_module_power",
+   "caller_c2of4": "set_module_power"
+  },
+  "r_btdm_isr": {
+   "caller_c4of4": "r_rwbtdm_isr_wrapper_hack"
+  },
+  "r_cali_phase_match_p": {
+   "caller_c1of4": "btdm_controller_task",
+   "caller_c2of4": "btdm_controller_task"
+  },
+  "r_cmp_abs_time": {
+   "caller_c1of4": "r_ke_queue_insert",
+   "caller_c2of4": "r_ke_queue_insert"
+  },
+  "r_cmp_dest_id": {
+   "caller_c2of4": "r_ke_queue_extract",
+   "caller_c3of4": "r_ke_queue_extract"
+  },
+  "r_cmp_timer_id": {
+   "caller_c3of4": "r_ke_queue_extract",
+   "caller_c4of4": "r_ke_queue_extract"
+  },
+  "r_co_bdaddr_compare": {
+   "caller_c1of4": "hci_le_set_rand_addr_cmd_handler",
+   "caller_c4of4": "hci_le_set_rand_addr_cmd_handler"
+  },
+  "r_co_ble_pkt_dur_in_us": {
+   "caller_c1of4": "r_lld_init_process_pkt_rx_adv_ind_or_direct_ind",
+   "caller_c2of4": "r_lld_init_process_pkt_rx_adv_ind_or_direct_ind"
+  },
+  "r_co_list_extract": {
+   "caller_c2of4": "r_sch_arb_remove",
+   "caller_c3of4": "r_sch_arb_remove"
+  },
+  "r_co_list_init": {
+   "caller_c2of4": "r_hci_tl_init",
+   "caller_c3of4": "r_hci_tl_init"
+  },
+  "r_co_list_pool_init": {
+   "caller_c2of4": "r_ble_util_buf_init",
+   "caller_c3of4": "r_ble_util_buf_init"
+  },
+  "r_co_list_pop_front": {
+   "caller_c3of4": "drain_queue",
+   "caller_c4of4": "drain_queue"
+  },
+  "r_co_list_push_back": {
+   "caller_c1of4": "r_ke_msg_send",
+   "caller_c4of4": "r_ke_msg_send"
+  },
+  "r_co_list_push_front": {
+   "caller_c2of4": "r_sch_arb_insert",
+   "caller_c3of4": "r_sch_arb_insert"
+  },
+  "r_co_list_size": {
+   "caller_c3of4": "llm_duplicate_list_init",
+   "caller_c4of4": "llm_duplicate_list_init"
+  },
+  "r_co_nb_good_le_channels": {
+   "caller_c1of4": "hci_le_set_host_ch_class_cmd_handler",
+   "caller_c4of4": "hci_le_set_host_ch_class_cmd_handler"
+  },
+  "r_co_util_pack": {
+   "caller_c1of4": "r_hci_build_cc_evt",
+   "caller_c2of4": "r_hci_build_cc_evt"
+  },
+  "r_co_util_read_array_size": {
+   "caller_c2of4": "r_co_util_unpack",
+   "caller_c3of4": "r_co_util_unpack"
+  },
+  "r_co_util_unpack": {
+   "caller_c3of4": "0x400097b0",
+   "caller_c4of4": "0x400097b0"
+  },
+  "r_emi_alloc_em_mapping_by_offset": {
+   "caller_c2of4": "r_ble_util_buf_acl_tx_alloc",
+   "caller_c3of4": "r_ble_util_buf_acl_tx_alloc"
+  },
+  "r_emi_free_em_mapping_by_offset": {
+   "caller_c2of4": "call_slot",
+   "caller_c4of4": "r_ble_util_buf_acl_tx_free"
+  },
+  "r_emi_get_em_mapping_idx_by_offset": {
+   "caller_c1of4": "emi_reset_em_mapping_by_offset",
+   "caller_c3of4": "emi_reset_em_mapping_by_offset"
+  },
+  "r_emi_get_mem_addr_by_offset": {
+   "caller_c2of4": "r_rf_em_init",
+   "caller_c4of4": "r_rf_em_init"
+  },
+  "r_hci_acl_tx_data_alloc": {
+   "caller_c1of4": "r_hci_tl_hci_pkt_handler",
+   "caller_c4of4": "r_hci_tl_hci_pkt_handler"
+  },
+  "r_hci_acl_tx_data_received": {
+   "caller_c1of4": "r_hci_tl_hci_pkt_handler",
+   "caller_c2of4": "r_hci_tl_hci_pkt_handler"
+  },
+  "r_hci_ble_adv_report_filter_check": {
+   "caller_c3of4": "r_hci_tl_send",
+   "caller_c4of4": "r_hci_tl_send"
+  },
+  "r_hci_ble_adv_report_tx_check": {
+   "caller_c1of4": "r_hci_tx_done",
+   "caller_c4of4": "r_hci_tx_done"
+  },
+  "r_hci_ble_conhdl_register": {
+   "caller_c1of4": "0x4002bca0",
+   "caller_c2of4": "0x4002bca0"
+  },
+  "r_hci_ble_conhdl_unregister": {
+   "caller_c2of4": "r_llm_link_disc",
+   "caller_c3of4": "r_llm_link_disc"
+  },
+  "r_hci_build_acl_data": {
+   "caller_c3of4": "r_hci_tx_start",
+   "caller_c4of4": "r_hci_tx_start"
+  },
+  "r_hci_build_cc_evt": {
+   "caller_c1of4": "r_hci_tx_start",
+   "caller_c4of4": "r_hci_tx_start"
+  },
+  "r_hci_build_cs_evt": {
+   "caller_c1of4": "r_hci_tx_start",
+   "caller_c2of4": "r_hci_tx_start"
+  },
+  "r_hci_build_evt": {
+   "caller_c2of4": "r_hci_tx_start",
+   "caller_c3of4": "r_hci_tx_start"
+  },
+  "r_hci_build_le_evt": {
+   "caller_c3of4": "r_hci_tx_start",
+   "caller_c4of4": "r_hci_tx_start"
+  },
+  "r_hci_evt_mask_check": {
+   "caller_c3of4": "r_hci_send_2_host",
+   "caller_c4of4": "r_hci_send_2_host"
+  },
+  "r_hci_evt_mask_set": {
+   "caller_c1of4": "r_hci_init",
+   "caller_c4of4": "r_hci_init"
+  },
+  "r_hci_fc_acl_buf_size_set": {
+   "caller_c1of4": "hci_host_buf_size_cmd_handler",
+   "caller_c2of4": "hci_host_buf_size_cmd_handler"
+  },
+  "r_hci_fc_acl_en": {
+   "caller_c2of4": "hci_set_ctrl_to_host_flow_ctrl_cmd_handler",
+   "caller_c3of4": "hci_set_ctrl_to_host_flow_ctrl_cmd_handler"
+  },
+  "r_hci_fc_check_host_available_nb_acl_packets": {
+   "caller_c3of4": "r_hci_tx_start",
+   "caller_c4of4": "r_hci_tx_start"
+  },
+  "r_hci_fc_host_nb_acl_pkts_complete": {
+   "caller_c1of4": "hci_host_nb_cmp_pkts_cmd_handler",
+   "caller_c4of4": "hci_host_nb_cmp_pkts_cmd_handler"
+  },
+  "r_hci_look_for_cmd_desc": {
+   "caller_c2of4": "0x40009710"
+  },
+  "r_hci_look_for_evt_desc": {
+   "caller_c3of4": "r_hci_build_evt"
+  },
+  "r_hci_look_for_le_evt_desc": {
+   "caller_c4of4": "r_hci_build_le_evt"
+  },
+  "r_hci_pack_bytes": {
+   "caller_c2of4": "0x40007972"
+  },
+  "r_hci_send_2_host": {
+   "caller_c1of4": "r_llm_cmd_cmp_send",
+   "caller_c4of4": "r_llm_cmd_cmp_send"
+  },
+  "r_hci_tl_cmd_hdr_rx_evt_handler": {
+   "caller_c2of4": "r_ke_event_schedule_impl",
+   "caller_c3of4": "r_ke_event_schedule_impl"
+  },
+  "r_hci_tl_cmd_pld_rx_evt_handler": {
+   "caller_c3of4": "r_ke_event_schedule_impl",
+   "caller_c4of4": "r_ke_event_schedule_impl"
+  },
+  "r_hci_tl_get_pkt": {
+   "caller_c3of4": "r_hci_tl_cmd_hdr_rx_evt_handler",
+   "caller_c4of4": "r_hci_tl_cmd_hdr_rx_evt_handler"
+  },
+  "r_hci_tl_hci_pkt_handler": {
+   "caller_c1of4": "btdm_controller_task",
+   "caller_c4of4": "btdm_controller_task"
+  },
+  "r_hci_tl_hci_tx_done_evt_handler": {
+   "caller_c1of4": "r_ke_event_schedule_impl",
+   "caller_c2of4": "r_ke_event_schedule_impl"
+  },
+  "r_hci_tl_save_pkt": {
+   "caller_c3of4": "API_vhci_host_send_packet"
+  },
+  "r_hci_tl_send": {
+   "caller_c4of4": "r_hci_send_2_host"
+  },
+  "r_hci_tx_done": {
+   "caller_c1of4": "r_hci_tl_hci_tx_done_evt_handler"
+  },
+  "r_hci_tx_start": {
+   "caller_c2of4": "r_hci_tl_send"
+  },
+  "r_ke_event_callback_set": {
+   "caller_c1of4": "r_ke_task_init"
+  },
+  "r_ke_event_clear": {
+   "caller_c2of4": "r_hci_tl_cmd_hdr_rx_evt_handler"
+  },
+  "r_ke_event_get_all": {
+   "caller_c4of4": "r_ke_sleep_check"
+  },
+  "r_ke_event_init": {
+   "caller_c1of4": "r_ke_init"
+  },
+  "r_ke_event_set": {
+   "caller_c2of4": "r_hci_tl_hci_pkt_handler"
+  },
+  "r_ke_flush": {
+   "caller_c3of4": "r_rwip_reset"
+  },
+  "r_ke_free": {
+   "caller_c4of4": "r_ke_msg_free"
+  },
+  "r_ke_handler_search": {
+   "caller_c1of4": "r_ke_task_handler_get"
+  },
+  "r_ke_init": {
+   "caller_c2of4": "r_rwip_init"
+  },
+  "r_ke_is_free": {
+   "caller_c3of4": "r_ke_task_schedule_hack"
+  },
+  "r_ke_malloc": {
+   "caller_c4of4": "r_ke_msg_alloc"
+  },
+  "r_ke_mem_init": {
+   "caller_c1of4": "r_rwip_init"
+  },
+  "r_ke_mem_is_in_heap": {
+   "caller_c3of4": "r_ke_free"
+  },
+  "r_ke_msg_alloc": {
+   "caller_c4of4": "0x400098ac"
+  },
+  "r_ke_msg_free": {
+   "caller_c1of4": "r_ke_task_schedule_hack"
+  },
+  "r_ke_msg_send": {
+   "caller_c4of4": "0x4000993c"
+  },
+  "r_ke_queue_extract": {
+   "caller_c2of4": "r_ke_timer_set"
+  },
+  "r_ke_queue_insert": {
+   "caller_c3of4": "r_ke_timer_set"
+  },
+  "r_ke_sleep_check": {
+   "caller_c4of4": "r_rwip_sleep"
+  },
+  "r_ke_state_get": {
+   "caller_c1of4": "r_llc_proc_reg"
+  },
+  "r_ke_task_create": {
+   "caller_c3of4": "r_vshci_init"
+  },
+  "r_ke_task_handler_get": {
+   "caller_c1of4": "r_ke_task_handler_get_overwrite"
+  },
+  "r_ke_task_init": {
+   "caller_c2of4": "r_ke_init",
+   "caller_c4of4": "r_ke_init"
+  },
+  "r_ke_task_saved_update": {
+   "caller_c2of4": "ke_state_set_impl",
+   "caller_c4of4": "ke_state_set_impl"
+  },
+  "r_ke_time": {
+   "caller_c1of4": "r_ke_timer_set",
+   "caller_c4of4": "r_ke_timer_set"
+  },
+  "r_ke_time_cmp": {
+   "caller_c1of4": "r_ke_time_past",
+   "caller_c2of4": "r_ke_time_past"
+  },
+  "r_ke_time_past": {
+   "caller_c2of4": "r_ke_timer_set",
+   "caller_c3of4": "r_ke_timer_set"
+  },
+  "r_ke_timer_clear": {
+   "caller_c1of4": "r_llm_init",
+   "caller_c2of4": "r_llm_init"
+  },
+  "r_ke_timer_init": {
+   "caller_c2of4": "r_ke_init",
+   "caller_c3of4": "r_ke_init"
+  },
+  "r_ke_timer_schedule": {
+   "caller_c3of4": "r_ke_event_schedule_impl",
+   "caller_c4of4": "r_ke_event_schedule_impl"
+  },
+  "r_ke_timer_set": {
+   "caller_c1of4": "hci_le_set_host_ch_class_cmd_handler",
+   "caller_c4of4": "hci_le_set_host_ch_class_cmd_handler"
+  },
+  "r_llc_cleanup": {
+   "caller_c3of4": "0x4000d650",
+   "caller_c4of4": "0x4000d650"
+  },
+  "r_llc_cmd_cmp_send": {
+   "caller_c1of4": "hci_le_set_data_len_cmd_handler",
+   "caller_c4of4": "hci_le_set_data_len_cmd_handler"
+  },
+  "r_llc_cmd_stat_send": {
+   "caller_c1of4": "hci_le_rd_rem_feats_cmd_handler",
+   "caller_c2of4": "hci_le_rd_rem_feats_cmd_handler"
+  },
+  "r_llc_disconnect": {
+   "caller_c1of4": "r_llc_disconnect_proc_continue",
+   "caller_c2of4": "r_llc_disconnect_proc_continue"
+  },
+  "r_llc_disconnect_end": {
+   "caller_c2of4": "0x4000d642",
+   "caller_c3of4": "0x4000d642"
+  },
+  "r_llc_disconnect_proc_continue": {
+   "caller_c3of4": "0x4000d746",
+   "caller_c4of4": "0x4000d746"
+  },
+  "r_llc_dl_chg_check": {
+   "caller_c1of4": "r_llc_loc_phy_upd_proc_continue_hack",
+   "caller_c4of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "r_llc_hci_cmd_handler_tab_p_get": {
+   "caller_c1of4": "r_llc_hci_command_handler_search",
+   "caller_c3of4": "r_llc_hci_command_handler_search"
+  },
+  "r_llc_hci_con_upd_info_send": {
+   "caller_c1of4": "r_llc_hci_con_upd_info_send_eco",
+   "caller_c3of4": "r_llc_hci_con_upd_info_send_eco"
+  },
+  "r_llc_hci_dl_upd_info_send": {
+   "caller_c2of4": "r_llc_loc_dl_upd_proc_continue",
+   "caller_c3of4": "r_llc_loc_dl_upd_proc_continue"
+  },
+  "r_llc_hci_enc_evt_send": {
+   "caller_c3of4": "0x4000f920",
+   "caller_c4of4": "0x4000f920"
+  },
+  "r_llc_hci_feats_info_send": {
+   "caller_c1of4": "r_llc_loc_feats_exch_proc_continue",
+   "caller_c4of4": "r_llc_loc_feats_exch_proc_continue"
+  },
+  "r_llc_hci_le_phy_upd_cmp_evt_send": {
+   "caller_c1of4": "r_llc_loc_phy_upd_proc_continue_hack",
+   "caller_c2of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "r_llc_hci_nb_cmp_pkts_evt_send": {
+   "caller_c3of4": "0x40010590",
+   "caller_c4of4": "0x40010590"
+  },
+  "r_llc_hci_version_info_send": {
+   "caller_c1of4": "r_llc_ver_exch_loc_proc_continue",
+   "caller_c4of4": "r_llc_ver_exch_loc_proc_continue"
+  },
+  "r_llc_llcp_send": {
+   "caller_c2of4": "r_llc_llcp_send_eco",
+   "caller_c3of4": "r_llc_llcp_send_eco"
+  },
+  "r_llc_llcp_state_set": {
+   "caller_c1of4": "r_llc_disconnect_proc_continue",
+   "caller_c3of4": "r_llc_disconnect_proc_continue"
+  },
+  "r_llc_llcp_trans_timer_set": {
+   "caller_c2of4": "r_llc_proc_timer_set",
+   "caller_c4of4": "r_llc_proc_timer_set"
+  },
+  "r_llc_loc_con_upd_proc_err_cb": {
+   "caller_c1of4": "r_llc_proc_err_ind",
+   "caller_c2of4": "r_llc_proc_err_ind"
+  },
+  "r_llc_loc_dl_upd_proc_continue": {
+   "caller_c2of4": "0x4000e358",
+   "caller_c3of4": "0x4000e358"
+  },
+  "r_llc_loc_feats_exch_proc_continue": {
+   "caller_c2of4": "0x4000ff86",
+   "caller_c3of4": "0x4000ff86"
+  },
+  "r_llc_pref_param_compute": {
+   "caller_c2of4": "r_llc_pref_param_compute_eco",
+   "caller_c4of4": "r_llc_pref_param_compute_eco"
+  },
+  "r_llc_proc_err_ind": {
+   "caller_c3of4": "0x4000d6f0",
+   "caller_c4of4": "0x4000d6f0"
+  },
+  "r_llc_proc_get": {
+   "caller_c1of4": "r_llc_loc_phy_upd_proc_continue_hack",
+   "caller_c4of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "r_llc_proc_id_get": {
+   "caller_c1of4": "0x40012eb4",
+   "caller_c2of4": "0x40012eb4"
+  },
+  "r_llc_proc_reg": {
+   "caller_c2of4": "0x40012ee0",
+   "caller_c3of4": "0x40012ee0"
+  },
+  "r_llc_proc_state_get": {
+   "caller_c3of4": "0x40012ece",
+   "caller_c4of4": "0x40012ece"
+  },
+  "r_llc_proc_state_set": {
+   "caller_c1of4": "r_phy_upd_proc_start",
+   "caller_c4of4": "r_phy_upd_proc_start"
+  },
+  "r_llc_proc_timer_pause_set": {
+   "caller_c1of4": "r_llc_disconnect_proc_continue",
+   "caller_c2of4": "r_llc_disconnect_proc_continue"
+  },
+  "r_llc_proc_timer_set": {
+   "caller_c2of4": "r_llc_proc_unreg",
+   "caller_c3of4": "r_llc_proc_unreg"
+  },
+  "r_llc_proc_unreg": {
+   "caller_c3of4": "r_llc_loc_phy_upd_proc_continue_hack",
+   "caller_c4of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "r_llc_rem_dl_upd_proc": {
+   "caller_c3of4": "ll_length_req_handler"
+  },
+  "r_llc_start": {
+   "caller_c1of4": "r_llc_start_eco_hack",
+   "caller_c3of4": "r_llc_start_eco_hack"
+  },
+  "r_llc_stop": {
+   "caller_c1of4": "0x4000d5d8",
+   "caller_c2of4": "0x4000d5d8"
+  },
+  "r_llc_ver_exch_loc_proc_continue": {
+   "caller_c2of4": "0x40013302",
+   "caller_c3of4": "0x40013302"
+  },
+  "r_llcp_pdu_handler_tab_p_get": {
+   "caller_c3of4": "r_lld_llcp_rx_ind_handler_hack",
+   "caller_c4of4": "r_lld_llcp_rx_ind_handler_hack"
+  },
+  "r_lld_aa_gen": {
+   "caller_c1of4": "0x4001ed8a",
+   "caller_c4of4": "0x4001ed8a"
+  },
+  "r_lld_adv_init": {
+   "caller_c3of4": "r_lld_init",
+   "caller_c4of4": "r_lld_init"
+  },
+  "r_lld_ch_assess_data_get": {
+   "caller_c2of4": "r_llm_ch_map_update",
+   "caller_c4of4": "r_llm_ch_map_update"
+  },
+  "r_lld_ch_map_set": {
+   "caller_c1of4": "r_llm_ch_map_update",
+   "caller_c2of4": "r_llm_ch_map_update"
+  },
+  "r_lld_channel_assess": {
+   "caller_c2of4": "r_lld_con_rx_channel_assess_hack",
+   "caller_c3of4": "r_lld_con_rx_channel_assess_hack"
+  },
+  "r_lld_con_activity_offset_compute": {
+   "caller_c1of4": "r_llc_pref_param_compute",
+   "caller_c4of4": "r_llc_pref_param_compute"
+  },
+  "r_lld_con_current_tx_power_get": {
+   "caller_c3of4": "hci_rd_tx_pwr_lvl_cmd_handler",
+   "caller_c4of4": "hci_rd_tx_pwr_lvl_cmd_handler"
+  },
+  "r_lld_con_data_len_update": {
+   "caller_c1of4": "r_llc_loc_dl_upd_proc_continue",
+   "caller_c2of4": "r_llc_loc_dl_upd_proc_continue"
+  },
+  "r_lld_con_data_tx": {
+   "caller_c2of4": "0x40010408",
+   "caller_c3of4": "0x40010408"
+  },
+  "r_lld_con_event_counter_get": {
+   "caller_c1of4": "r_llc_loc_phy_upd_proc_continue_hack",
+   "caller_c4of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "r_lld_con_evt_max_eff_time_cal": {
+   "caller_c2of4": "r_lld_con_evt_time_update",
+   "caller_c3of4": "r_lld_con_evt_time_update"
+  },
+  "r_lld_con_evt_start_cbk": {
+   "caller_c1of4": "r_lld_con_evt_start_cbk_eco",
+   "caller_c4of4": "r_lld_con_evt_start_cbk_eco"
+  },
+  "r_lld_con_evt_time_update": {
+   "caller_c3of4": "r_lld_con_evt_time_update_eco"
+  },
+  "r_lld_con_free_all_tx_buf": {
+   "caller_c1of4": "r_lld_deinit",
+   "caller_c4of4": "r_lld_deinit"
+  },
+  "r_lld_con_frm_cbk": {
+   "caller_c1of4": "r_sch_prog_rx_isr",
+   "caller_c2of4": "r_sch_prog_rx_isr"
+  },
+  "r_lld_con_frm_isr": {
+   "caller_c2of4": "r_lld_con_frm_isr_eco",
+   "caller_c3of4": "r_lld_con_frm_isr_eco"
+  },
+  "r_lld_con_init": {
+   "caller_c1of4": "r_lld_init",
+   "caller_c4of4": "r_lld_init"
+  },
+  "r_lld_con_llcp_tx": {
+   "caller_c2of4": "r_llc_llcp_tx_check_hack"
+  },
+  "r_lld_con_offset_get": {
+   "caller_c4of4": "r_llc_pref_param_compute"
+  },
+  "r_lld_con_phys_update": {
+   "caller_c2of4": "r_llc_loc_phy_upd_proc_continue_hack"
+  },
+  "r_lld_con_rssi_get": {
+   "caller_c1of4": "hci_rd_rssi_cmd_handler"
+  },
+  "r_lld_con_set_tx_power": {
+   "caller_c3of4": "r_lld_con_start",
+   "caller_c4of4": "r_lld_con_start"
+  },
+  "r_lld_con_start": {
+   "caller_c1of4": "r_lld_con_start_eco",
+   "caller_c4of4": "r_lld_con_start_eco"
+  },
+  "r_lld_con_tx": {
+   "caller_c1of4": "r_lld_con_tx_eco",
+   "caller_c2of4": "r_lld_con_tx_eco"
+  },
+  "r_lld_con_tx_isr": {
+   "caller_c1of4": "r_lld_con_frm_cbk"
+  },
+  "r_lld_con_tx_len_update": {
+   "caller_c2of4": "r_lld_con_data_len_update"
+  },
+  "r_lld_con_tx_len_update_for_intv": {
+   "caller_c3of4": "r_llc_loc_con_upd_proc_continue_hack"
+  },
+  "r_lld_con_tx_prog": {
+   "caller_c1of4": "r_lld_con_llcp_tx"
+  },
+  "r_lld_con_tx_prog_new_packet_coex": {
+   "caller_c2of4": "r_lld_con_tx_prog_new_packet_hack"
+  },
+  "r_lld_init_compute_winoffset": {
+   "caller_c1of4": "0x4001e922"
+  },
+  "r_lld_init_connect_req_pack": {
+   "caller_c2of4": "0x4001ef2e"
+  },
+  "r_lld_init_end": {
+   "caller_c3of4": "r_lld_init_stop"
+  },
+  "r_lld_init_frm_cbk": {
+   "caller_c3of4": "r_sch_prog_end_isr_handler"
+  },
+  "r_lld_init_init": {
+   "caller_c3of4": "r_lld_init"
+  },
+  "r_lld_init_process_pkt_tx_cal_con_timestamp": {
+   "caller_c1of4": "0x4001e1ec"
+  },
+  "r_lld_init_set_tx_power": {
+   "caller_c1of4": "0x4001f4a6"
+  },
+  "r_lld_init_stop": {
+   "caller_c1of4": "f_hci_le_create_con_cancel_cmd_handler",
+   "caller_c3of4": "f_hci_le_create_con_cancel_cmd_handler"
+  },
+  "r_lld_instant_proc_end": {
+   "caller_c2of4": "r_lld_con_evt_start_cbk",
+   "caller_c4of4": "r_lld_con_evt_start_cbk"
+  },
+  "r_lld_per_adv_init": {
+   "caller_c1of4": "r_lld_init",
+   "caller_c4of4": "r_lld_init"
+  },
+  "r_lld_read_clock": {
+   "caller_c1of4": "r_llm_ch_map_update",
+   "caller_c3of4": "r_llm_ch_map_update"
+  },
+  "r_lld_rxdesc_check": {
+   "caller_c2of4": "r_lld_rxdesc_check_hack",
+   "caller_c4of4": "r_lld_rxdesc_check_hack"
+  },
+  "r_lld_rxdesc_free": {
+   "caller_c1of4": "0x4001df90",
+   "caller_c4of4": "0x4001df90"
+  },
+  "r_lld_test_cleanup": {
+   "caller_c1of4": "r_lld_deinit",
+   "caller_c3of4": "r_lld_deinit"
+  },
+  "r_lld_test_init": {
+   "caller_c1of4": "r_lld_init",
+   "caller_c4of4": "r_lld_init"
+  },
+  "r_llm_activity_free_get": {
+   "caller_c1of4": "f_hci_le_create_con_cmd_handler",
+   "caller_c2of4": "f_hci_le_create_con_cmd_handler"
+  },
+  "r_llm_adv_set_all_release": {
+   "caller_c1of4": "r_llm_deinit"
+  },
+  "r_llm_ch_map_update": {
+   "caller_c2of4": "r_llm_ch_map_update_hack",
+   "caller_c3of4": "r_llm_ch_map_update_hack"
+  },
+  "r_llm_cmd_cmp_send": {
+   "caller_c1of4": "hci_reset_cmd_handler",
+   "caller_c3of4": "hci_reset_cmd_handler"
+  },
+  "r_llm_cmd_stat_send": {
+   "caller_c2of4": "f_hci_le_create_con_cmd_handler",
+   "caller_c4of4": "f_hci_le_create_con_cmd_handler"
+  },
+  "r_llm_dev_list_search": {
+   "caller_c1of4": "0x4002bc6c",
+   "caller_c2of4": "0x4002bc6c"
+  },
+  "r_llm_init_ble_adv_report_flow_contol": {
+   "caller_c1of4": "esp_vshci_init"
+  },
+  "r_llm_is_dev_connected": {
+   "caller_c2of4": "f_hci_le_create_con_cmd_handler"
+  },
+  "r_llm_le_evt_mask_check": {
+   "caller_c2of4": "0x4002bd04",
+   "caller_c3of4": "0x4002bd04"
+  },
+  "r_llm_link_disc": {
+   "caller_c2of4": "0x4000d65c",
+   "caller_c3of4": "0x4000d65c"
+  },
+  "r_llm_plan_elt_get": {
+   "caller_c3of4": "r_llc_hci_con_upd_info_send",
+   "caller_c4of4": "r_llc_hci_con_upd_info_send"
+  },
+  "r_llm_rx_path_comp_get": {
+   "caller_c1of4": "hci_rd_rssi_cmd_handler",
+   "caller_c4of4": "hci_rd_rssi_cmd_handler"
+  },
+  "r_misc_free_em_buf_in_isr": {
+   "caller_c1of4": "r_ble_util_buf_acl_tx_free_in_isr",
+   "caller_c3of4": "r_ble_util_buf_acl_tx_free_in_isr"
+  },
+  "r_misc_init": {
+   "caller_c2of4": "r_rwip_init",
+   "caller_c4of4": "r_rwip_init"
+  },
+  "r_phy_upd_proc_start": {
+   "caller_c2of4": "r_llc_start",
+   "caller_c3of4": "r_llc_start"
+  },
+  "r_rf_em_init": {
+   "caller_c1of4": "r_rw_rf_init",
+   "caller_c2of4": "r_rw_rf_init"
+  },
+  "r_rf_rssi_convert": {
+   "caller_c1of4": "r_lld_con_rx_channel_assess_hack",
+   "caller_c3of4": "r_lld_con_rx_channel_assess_hack"
+  },
+  "r_rf_util_cs_fmt_convert": {
+   "caller_c2of4": "r_bt_rtp_register_rule_cs_fmt",
+   "caller_c4of4": "r_bt_rtp_register_rule_cs_fmt"
+  },
+  "r_rw_crypto_aes_init": {
+   "caller_c2of4": "r_rwip_reset",
+   "caller_c4of4": "r_rwip_reset"
+  },
+  "r_rwip_isr": {
+   "caller_c1of4": "rwble_isr_hack_body",
+   "caller_c2of4": "rwble_isr_hack_body"
+  },
+  "r_rwip_sleep": {
+   "caller_c3of4": "rw_schedule"
+  },
+  "r_rwip_time_get": {
+   "caller_c1of4": "r_rwble_init"
+  },
+  "r_rwip_timer_10ms_handler": {
+   "caller_c2of4": "rwip_call"
+  },
+  "r_rwip_timer_10ms_set": {
+   "caller_c3of4": "r_ke_timer_set"
+  },
+  "r_rwip_timer_hus_handler": {
+   "caller_c2of4": "r_rwip_timer_hus_handler_hack"
+  },
+  "r_rwip_timer_hus_set": {
+   "caller_c3of4": "r_sch_arb_prog_timer"
+  },
+  "r_rwip_wlcoex_set": {
+   "caller_c1of4": "r_rwip_init",
+   "caller_c3of4": "r_rwip_init"
+  },
+  "r_sch_alarm_init": {
+   "caller_c1of4": "r_rwip_reset",
+   "caller_c3of4": "r_rwip_reset"
+  },
+  "r_sch_arb_init": {
+   "caller_c1of4": "r_rwip_reset",
+   "caller_c4of4": "r_rwip_reset"
+  },
+  "r_sch_arb_insert": {
+   "caller_c1of4": "0x4001f434",
+   "caller_c2of4": "0x4001f434"
+  },
+  "r_sch_arb_insert_hook": {
+   "caller_c2of4": "r_sch_arb_insert",
+   "caller_c3of4": "r_sch_arb_insert"
+  },
+  "r_sch_arb_prog_timer": {
+   "caller_c3of4": "r_sch_arb_insert",
+   "caller_c4of4": "r_sch_arb_insert"
+  },
+  "r_sch_arb_remove": {
+   "caller_c1of4": "0x4001e4ca",
+   "caller_c4of4": "0x4001e4ca"
+  },
+  "r_sch_plan_init": {
+   "caller_c4of4": "r_rwip_reset"
+  },
+  "r_sch_plan_interval_req": {
+   "caller_c1of4": "r_sch_plan_req"
+  },
+  "r_sch_plan_offset_max_calc": {
+   "caller_c2of4": "r_sch_plan_offset_req"
+  },
+  "r_sch_plan_offset_req": {
+   "caller_c3of4": "r_sch_plan_req"
+  },
+  "r_sch_plan_offset_req_hook": {
+   "caller_c4of4": "r_sch_plan_offset_req"
+  },
+  "r_sch_plan_rem": {
+   "caller_c2of4": "r_llm_link_disc"
+  },
+  "r_sch_plan_req": {
+   "caller_c3of4": "f_hci_le_create_con_cmd_handler"
+  },
+  "r_sch_prog_init": {
+   "caller_c2of4": "r_rwip_reset",
+   "caller_c4of4": "r_rwip_reset"
+  },
+  "r_sch_prog_push": {
+   "caller_c1of4": "0x4001ea06",
+   "caller_c3of4": "0x4001ea06"
+  },
+  "r_sch_prog_rx_isr": {
+   "caller_c2of4": "rwble_isr_hack_body",
+   "caller_c4of4": "rwble_isr_hack_body"
+  },
+  "r_sch_prog_tx_isr": {
+   "caller_c3of4": "rwble_isr_hack_body",
+   "caller_c4of4": "rwble_isr_hack_body"
+  },
+  "r_sch_slice_bg_add": {
+   "caller_c1of4": "0x4001ea12",
+   "caller_c4of4": "0x4001ea12"
+  },
+  "r_sch_slice_bg_remove": {
+   "caller_c1of4": "0x4001d7de",
+   "caller_c2of4": "0x4001d7de"
+  },
+  "r_sch_slice_init": {
+   "caller_c1of4": "r_rwip_reset",
+   "caller_c4of4": "r_rwip_reset"
+  },
+  "r_sch_slice_per_remove": {
+   "caller_c1of4": "r_lld_con_cleanup_body",
+   "caller_c2of4": "r_lld_con_cleanup_body"
+  },
+  "r_sdk_config_get_hl_derived_opts": {
+   "caller_c4of4": "0x400097e2"
+  },
+  "r_sdk_config_get_opts": {
+   "caller_c1of4": "sdk_config_set_derived_opts"
+  },
+  "r_sdk_config_set_hl_derived_opts": {
+   "caller_c1of4": "btdm_controller_init",
+   "caller_c4of4": "btdm_controller_init"
+  },
+  "r_sdk_config_set_opts": {
+   "caller_c1of4": "btdm_controller_init",
+   "caller_c2of4": "btdm_controller_init"
+  },
+  "r_vshci_init": {
+   "caller_c1of4": "r_rwip_init"
+  }
+ },
+ "unreached": [
+  "bt_rf_coex_hooks_p_set",
+  "btdm_con_maxevtime_cal_impl",
+  "btdm_controller_get_compile_version_impl",
+  "btdm_controller_rom_data_init",
+  "btdm_enable_scan_continue_impl",
+  "btdm_enable_scan_forever_impl",
+  "btdm_get_power_state_impl",
+  "btdm_get_prevent_sleep_flag_impl",
+  "btdm_power_state_active_impl",
+  "hci_acl_data_handler",
+  "hci_le_con_upd_cmd_handler",
+  "hci_le_ltk_req_neg_reply_cmd_handler",
+  "hci_le_ltk_req_reply_cmd_handler",
+  "hci_le_rd_phy_cmd_handler",
+  "hci_le_rem_con_param_req_neg_reply_cmd_handler",
+  "hci_le_rem_con_param_req_reply_cmd_handler",
+  "hci_le_set_phy_cmd_handler",
+  "hci_le_start_enc_cmd_handler",
+  "hci_vs_set_pref_slave_evt_dur_cmd_handler",
+  "hci_vs_set_pref_slave_latency_cmd_handler",
+  "ll_channel_map_ind_handler",
+  "ll_connection_param_req_handler",
+  "ll_connection_param_rsp_handler",
+  "ll_connection_update_ind_handler",
+  "ll_enc_req_handler",
+  "ll_enc_rsp_handler",
+  "ll_feature_req_handler",
+  "ll_feature_rsp_handler",
+  "ll_min_used_channels_ind_handler",
+  "ll_pause_enc_req_handler",
+  "ll_pause_enc_rsp_handler",
+  "ll_phy_req_handler",
+  "ll_phy_rsp_handler",
+  "ll_phy_update_ind_handler",
+  "ll_ping_req_handler",
+  "ll_ping_rsp_handler",
+  "ll_start_enc_req_handler",
+  "ll_start_enc_rsp_handler",
+  "ll_terminate_ind_handler",
+  "llc_auth_payl_nearly_to_handler",
+  "llc_auth_payl_real_to_handler",
+  "llc_encrypt_ind_handler",
+  "llc_hci_command_handler_wrapper",
+  "llc_ll_connection_param_rsp_pdu_send",
+  "llc_ll_connection_update_ind_pdu_send",
+  "llc_ll_enc_req_pdu_send",
+  "llc_ll_enc_rsp_pdu_send",
+  "llc_ll_feature_req_pdu_send",
+  "llc_ll_pause_enc_req_pdu_send",
+  "llc_ll_pause_enc_rsp_pdu_send",
+  "llc_ll_phy_rsp_pdu_send",
+  "llc_ll_ping_req_pdu_send",
+  "llc_ll_ping_rsp_pdu_send",
+  "llc_ll_start_enc_req_pdu_send",
+  "llc_ll_start_enc_rsp_pdu_send",
+  "llc_ll_unknown_rsp_pdu_send",
+  "llc_llcp_ch_map_update_ind_pdu_send",
+  "llc_llcp_version_ind_pdu_send",
+  "llc_op_ch_map_upd_ind_handler",
+  "llc_op_con_upd_ind_handler",
+  "llc_op_disconnect_ind_handler",
+  "llc_op_dl_upd_ind_handler",
+  "llc_op_encrypt_ind_handler",
+  "llc_op_feats_exch_ind_handler",
+  "llc_op_le_ping_ind_handler",
+  "llc_op_phy_upd_ind_handler",
+  "llc_op_ver_exch_ind_handler",
+  "llc_stopped_ind_handler",
+  "lld_acl_rx_ind_handler",
+  "lld_acl_tx_cfm_handler",
+  "lld_adv_end_ind_handler",
+  "lld_adv_rep_ind_handler",
+  "lld_ch_map_upd_cfm_handler",
+  "lld_con_estab_ind_handler",
+  "lld_con_evt_sd_evt_time_set",
+  "lld_con_offset_upd_ind_handler",
+  "lld_con_param_upd_cfm_handler",
+  "lld_disc_ind_handler",
+  "lld_init_end_ind_handler",
+  "lld_llcp_rx_ind_handler_wrapper",
+  "lld_llcp_tx_cfm_handler",
+  "lld_per_adv_end_ind_handler",
+  "lld_per_adv_rep_ind_handler",
+  "lld_per_adv_rx_end_ind_handler",
+  "lld_phy_coded_500k_get",
+  "lld_phy_upd_cfm_handler",
+  "lld_scan_end_ind_handler",
+  "lld_scan_req_ind_handler",
+  "lld_sync_start_req_handler",
+  "lld_test_end_ind_handler",
+  "lld_update_rxbuf_handler",
+  "llm_ch_map_update_ind_handler",
+  "llm_hci_command_handler_wrapper",
+  "llm_scan_period_to_handler",
+  "r_Add2SelfBigHex256",
+  "r_AddBigHex256",
+  "r_AddBigHexModP256",
+  "r_AddP256",
+  "r_AddPdiv2_256",
+  "r_GF_Jacobian_Point_Addition256",
+  "r_GF_Jacobian_Point_Double256",
+  "r_GF_Point_Jacobian_To_Affine256",
+  "r_MultiplyBigHexByUint32_256",
+  "r_MultiplyBigHexModP256",
+  "r_MultiplyByU16ModP256",
+  "r_SubtractBigHex256",
+  "r_SubtractBigHexMod256",
+  "r_SubtractBigHexUint32_256",
+  "r_SubtractFromSelfBigHex256",
+  "r_SubtractFromSelfBigHexSign256",
+  "r_aes_alloc",
+  "r_aes_ccm_continue",
+  "r_aes_ccm_process_e",
+  "r_aes_ccm_xor_128_lsb",
+  "r_aes_ccm_xor_128_msb",
+  "r_aes_cmac_continue",
+  "r_aes_cmac_start",
+  "r_aes_k1_continue",
+  "r_aes_k2_continue",
+  "r_aes_k3_continue",
+  "r_aes_k4_continue",
+  "r_aes_shift_left_128",
+  "r_aes_start",
+  "r_aes_xor_128",
+  "r_assert_err",
+  "r_assert_param",
+  "r_assert_warn",
+  "r_bigHexInversion256",
+  "r_ble_sw_cca_check_isr",
+  "r_ble_util_buf_adv_tx_alloc",
+  "r_ble_util_buf_adv_tx_free",
+  "r_ble_util_buf_adv_tx_free_in_isr",
+  "r_ble_util_buf_env_deinit",
+  "r_ble_util_buf_get_rx_buf_size",
+  "r_ble_util_buf_set_rx_buf_nb",
+  "r_ble_util_buf_set_rx_buf_size",
+  "r_ble_util_data_rx_buf_reset",
+  "r_bt_bb_get_intr_mask",
+  "r_bt_bb_intr_clear",
+  "r_bt_bb_intr_mask_set",
+  "r_bt_rf_coex_ext_adv_dynamic_pti_en_get",
+  "r_bt_rf_coex_ext_scan_dynamic_pti_en_get",
+  "r_bt_rf_coex_legacy_adv_dynamic_pti_en_get",
+  "r_bt_rf_coex_per_adv_dynamic_pti_en_get",
+  "r_bt_rf_coex_st_param_set",
+  "r_bt_rf_coex_sync_scan_dynamic_pti_en_get",
+  "r_bt_rma_configure",
+  "r_bt_rma_deregister_rule_cs_fmt",
+  "r_bt_rma_register_rule_cs_fmt",
+  "r_bt_rma_register_rule_cs_idx",
+  "r_bt_rtp_deregister_rule_cs_fmt",
+  "r_bt_rtp_register_rule_cs_idx",
+  "r_co_list_extract_after",
+  "r_co_list_extract_sublist",
+  "r_co_list_find",
+  "r_co_list_insert_after",
+  "r_co_list_insert_before",
+  "r_co_list_merge",
+  "r_co_list_push_back_sublist",
+  "r_dl_upd_proc_start",
+  "r_dump_data",
+  "r_ecc_abort_key256_generation",
+  "r_ecc_gen_new_public_key",
+  "r_ecc_gen_new_secret_key",
+  "r_ecc_generate_key256",
+  "r_ecc_get_debug_Keys",
+  "r_ecc_init",
+  "r_ecc_is_valid_point",
+  "r_ecc_multiplication_event_handler",
+  "r_ecc_point_multiplication_win_256",
+  "r_emi_base_reg_lut_show",
+  "r_emi_em_base_reg_show",
+  "r_emi_overwrite_em_mapping_by_offset",
+  "r_esp_vendor_hci_command_handler",
+  "r_get_stack_usage",
+  "r_h4tl_acl_hdr_rx_evt_handler",
+  "r_h4tl_cmd_hdr_rx_evt_handler",
+  "r_h4tl_cmd_pld_rx_evt_handler",
+  "r_h4tl_eif_io_event_post",
+  "r_h4tl_eif_register",
+  "r_h4tl_init",
+  "r_h4tl_out_of_sync",
+  "r_h4tl_out_of_sync_check",
+  "r_h4tl_read_hdr",
+  "r_h4tl_read_next_out_of_sync",
+  "r_h4tl_read_payl",
+  "r_h4tl_read_start",
+  "r_h4tl_rx_acl_hdr_extract",
+  "r_h4tl_rx_cmd_hdr_extract",
+  "r_h4tl_rx_done",
+  "r_h4tl_start",
+  "r_h4tl_stop",
+  "r_h4tl_tx_done",
+  "r_h4tl_tx_evt_handler",
+  "r_h4tl_write",
+  "r_hci_basic_cmd_send_2_controller",
+  "r_hci_cmd_get_max_param_size",
+  "r_hci_cmd_received",
+  "r_hci_cmd_reject",
+  "r_hci_fc_acl_packet_sent",
+  "r_hci_fc_init",
+  "r_hci_look_for_le_evt_desc_esp",
+  "r_hci_send_2_controller",
+  "r_hci_tl_c2h_data_flow_on",
+  "r_hci_tl_inc_nb_h2c_cmd_pkts",
+  "r_hci_tx_trigger",
+  "r_isValidSecretKey_256",
+  "r_ke_check_malloc",
+  "r_ke_event_flush",
+  "r_ke_event_get",
+  "r_ke_event_schedule",
+  "r_ke_mem_is_empty",
+  "r_ke_msg_dest_id_get",
+  "r_ke_msg_discard",
+  "r_ke_msg_forward",
+  "r_ke_msg_forward_new_id",
+  "r_ke_msg_in_queue",
+  "r_ke_msg_save",
+  "r_ke_msg_send_basic",
+  "r_ke_msg_src_id_get",
+  "r_ke_state_set",
+  "r_ke_task_check",
+  "r_ke_task_delete",
+  "r_ke_task_msg_flush",
+  "r_ke_timer_active",
+  "r_ke_timer_adjust_all",
+  "r_led_init",
+  "r_led_set_all",
+  "r_llc_aes_res_cb",
+  "r_llc_ch_map_up_proc_err_cb",
+  "r_llc_con_move_cbk",
+  "r_llc_con_plan_set_update",
+  "r_llc_disconnect_proc_err_cb",
+  "r_llc_dle_proc_err_cb",
+  "r_llc_feats_exch_proc_err_cb",
+  "r_llc_hci_con_param_req_evt_send",
+  "r_llc_hci_disconnected_dis",
+  "r_llc_hci_ltk_request_evt_send",
+  "r_llc_init_term_proc",
+  "r_llc_iv_skd_rand_gen",
+  "r_llc_le_ping_proc_continue",
+  "r_llc_le_ping_proc_err_cb",
+  "r_llc_le_ping_set",
+  "r_llc_ll_pause_enc_rsp_ack_handler",
+  "r_llc_ll_reject_ind_ack_handler",
+  "r_llc_ll_reject_ind_pdu_send",
+  "r_llc_ll_start_enc_rsp_ack_handler",
+  "r_llc_ll_terminate_ind_ack",
+  "r_llc_ll_unknown_ind_handler",
+  "r_llc_loc_encrypt_proc_continue",
+  "r_llc_loc_encrypt_proc_continue_hook",
+  "r_llc_loc_encrypt_proc_err_cb",
+  "r_llc_loc_phy_upd_proc_continue_hook",
+  "r_llc_loc_phy_upd_proc_err_cb",
+  "r_llc_msg_handler_tab_p_get",
+  "r_llc_proc_collision_check",
+  "r_llc_rem_ch_map_proc_continue",
+  "r_llc_rem_con_upd_proc_err_cb",
+  "r_llc_rem_encrypt_proc_continue",
+  "r_llc_rem_encrypt_proc_err_cb",
+  "r_llc_rem_phy_upd_proc_continue",
+  "r_llc_rem_phy_upd_proc_continue_hook",
+  "r_llc_rem_phy_upd_proc_err_cb",
+  "r_llc_role_get",
+  "r_llc_sk_gen",
+  "r_llc_ver_proc_err_cb",
+  "r_lld_adv_adv_data_set",
+  "r_lld_adv_aux_ch_idx_set",
+  "r_lld_adv_aux_evt_canceled_cbk",
+  "r_lld_adv_aux_evt_start_cbk",
+  "r_lld_adv_aux_evt_start_cbk_hook",
+  "r_lld_adv_coex_check_ext_adv_synced",
+  "r_lld_adv_coex_env_reset",
+  "r_lld_adv_direct_adv_use_rpa_addr_state_get",
+  "r_lld_adv_direct_adv_use_rpa_addr_state_set",
+  "r_lld_adv_duration_update",
+  "r_lld_adv_dynamic_pti_process",
+  "r_lld_adv_end",
+  "r_lld_adv_evt_canceled_cbk",
+  "r_lld_adv_evt_start_cbk",
+  "r_lld_adv_evt_start_cbk_hook",
+  "r_lld_adv_ext_chain_connectable_construct",
+  "r_lld_adv_ext_chain_construct",
+  "r_lld_adv_ext_pkt_prepare",
+  "r_lld_adv_frm_cbk",
+  "r_lld_adv_frm_isr",
+  "r_lld_adv_frm_isr_hook",
+  "r_lld_adv_frm_skip_isr",
+  "r_lld_adv_pkt_rx",
+  "r_lld_adv_pkt_rx_connect_ind",
+  "r_lld_adv_pkt_rx_connect_post",
+  "r_lld_adv_rand_addr_update",
+  "r_lld_adv_restart",
+  "r_lld_adv_scan_rsp_data_set",
+  "r_lld_adv_set_tx_power",
+  "r_lld_adv_start",
+  "r_lld_adv_start_init_evt_param",
+  "r_lld_adv_start_init_evt_param_hook",
+  "r_lld_adv_start_schedule_asap",
+  "r_lld_adv_start_set_cs",
+  "r_lld_adv_stop",
+  "r_lld_adv_sync_info_set",
+  "r_lld_adv_sync_info_update",
+  "r_lld_calc_aux_rx",
+  "r_lld_cca_alloc",
+  "r_lld_cca_data_reset",
+  "r_lld_cca_free",
+  "r_lld_ch_idx_get",
+  "r_lld_con_activity_act_offset_compute",
+  "r_lld_con_ch_map_update",
+  "r_lld_con_cleanup",
+  "r_lld_con_data_flow_set",
+  "r_lld_con_enc_key_load",
+  "r_lld_con_evt_canceled_cbk_hook",
+  "r_lld_con_evt_duration_min_get",
+  "r_lld_con_evt_sd_evt_time_get",
+  "r_lld_con_evt_start_cbk_hook",
+  "r_lld_con_frm_isr_hook",
+  "r_lld_con_frm_skip_isr",
+  "r_lld_con_max_lat_calc",
+  "r_lld_con_param_update",
+  "r_lld_con_pref_slave_evt_dur_set",
+  "r_lld_con_pref_slave_latency_set",
+  "r_lld_con_rx_enc",
+  "r_lld_con_rx_hook",
+  "r_lld_con_rx_isr",
+  "r_lld_con_rx_link_info_check",
+  "r_lld_con_rx_llcp_check",
+  "r_lld_con_rx_sync_time_update",
+  "r_lld_con_tx_enc",
+  "r_lld_con_tx_hook",
+  "r_lld_con_tx_len_update_for_rate",
+  "r_lld_con_tx_prog_new_packet_hook",
+  "r_lld_continue_scan_rx_isr_end_process",
+  "r_lld_ext_adv_dynamic_aux_pti_process",
+  "r_lld_ext_adv_dynamic_pti_get",
+  "r_lld_ext_adv_dynamic_pti_process",
+  "r_lld_ext_scan_dynamic_pti_get",
+  "r_lld_ext_scan_dynamic_pti_process",
+  "r_lld_hw_cca_end_isr",
+  "r_lld_hw_cca_evt_handler",
+  "r_lld_hw_cca_isr",
+  "r_lld_init_cal_anchor_point",
+  "r_lld_init_evt_canceled_cbk",
+  "r_lld_init_evt_end_type_check_state_get",
+  "r_lld_init_evt_end_type_check_state_set",
+  "r_lld_init_evt_end_type_get",
+  "r_lld_init_evt_end_type_set",
+  "r_lld_init_evt_start_cbk",
+  "r_lld_init_evt_start_cbk_hook",
+  "r_lld_init_frm_eof_isr",
+  "r_lld_init_frm_eof_isr_hook",
+  "r_lld_init_frm_skip_isr",
+  "r_lld_init_process_pkt_rx",
+  "r_lld_init_process_pkt_rx_adv_ext_ind",
+  "r_lld_init_process_pkt_rx_adv_ind_or_direct_ind",
+  "r_lld_init_process_pkt_rx_aux_connect_rsp",
+  "r_lld_init_process_pkt_tx",
+  "r_lld_init_process_pkt_tx_hook",
+  "r_lld_init_sched",
+  "r_lld_init_sched_hook",
+  "r_lld_init_start",
+  "r_lld_legacy_adv_dynamic_pti_get",
+  "r_lld_legacy_adv_dynamic_pti_process",
+  "r_lld_per_adv_ch_map_update",
+  "r_lld_per_adv_chain_construct",
+  "r_lld_per_adv_cleanup",
+  "r_lld_per_adv_coex_env_reset",
+  "r_lld_per_adv_data_set",
+  "r_lld_per_adv_data_update",
+  "r_lld_per_adv_dynamic_pti_get",
+  "r_lld_per_adv_dynamic_pti_process",
+  "r_lld_per_adv_evt_canceled_cbk",
+  "r_lld_per_adv_evt_start_cbk",
+  "r_lld_per_adv_evt_start_cbk_hook",
+  "r_lld_per_adv_evt_start_chm_upd",
+  "r_lld_per_adv_ext_pkt_prepare",
+  "r_lld_per_adv_frm_cbk",
+  "r_lld_per_adv_frm_isr",
+  "r_lld_per_adv_frm_isr_hook",
+  "r_lld_per_adv_frm_skip_isr",
+  "r_lld_per_adv_init_info_get",
+  "r_lld_per_adv_list_add",
+  "r_lld_per_adv_list_rem",
+  "r_lld_per_adv_set_tx_power",
+  "r_lld_per_adv_start",
+  "r_lld_per_adv_start_hook",
+  "r_lld_per_adv_stop",
+  "r_lld_per_adv_sync_info_get",
+  "r_lld_process_cca_data",
+  "r_lld_ral_search",
+  "r_lld_res_list_add",
+  "r_lld_res_list_is_empty",
+  "r_lld_res_list_local_rpa_get",
+  "r_lld_res_list_peer_rpa_get",
+  "r_lld_reset_reg",
+  "r_lld_rpa_renew",
+  "r_lld_rpa_renew_evt_canceled_cbk",
+  "r_lld_rpa_renew_evt_start_cbk",
+  "r_lld_rpa_renew_instant_cbk",
+  "r_lld_scan_create_sync",
+  "r_lld_scan_create_sync_cancel",
+  "r_lld_scan_end",
+  "r_lld_scan_evt_canceled_cbk",
+  "r_lld_scan_evt_start_cbk",
+  "r_lld_scan_evt_start_cbk_hook",
+  "r_lld_scan_frm_cbk",
+  "r_lld_scan_frm_eof_isr",
+  "r_lld_scan_frm_eof_isr_hook",
+  "r_lld_scan_frm_rx_isr",
+  "r_lld_scan_frm_skip_isr",
+  "r_lld_scan_init",
+  "r_lld_scan_params_update",
+  "r_lld_scan_process_pkt_rx_aux_adv_ind",
+  "r_lld_scan_process_pkt_rx_aux_chain_ind",
+  "r_lld_scan_process_pkt_rx_aux_scan_rsp",
+  "r_lld_scan_process_pkt_rx_ext_adv",
+  "r_lld_scan_process_pkt_rx_ext_adv_hook",
+  "r_lld_scan_process_pkt_rx_ext_adv_ind",
+  "r_lld_scan_process_pkt_rx_legacy_adv",
+  "r_lld_scan_restart",
+  "r_lld_scan_sched",
+  "r_lld_scan_sched_hook",
+  "r_lld_scan_set_tx_power",
+  "r_lld_scan_start",
+  "r_lld_scan_stop",
+  "r_lld_scan_sync_accept",
+  "r_lld_scan_sync_info_unpack",
+  "r_lld_scan_trunc_ind",
+  "r_lld_sw_cca_evt_handler",
+  "r_lld_sw_cca_isr",
+  "r_lld_sync_ch_map_update",
+  "r_lld_sync_cleanup",
+  "r_lld_sync_evt_canceled_cbk",
+  "r_lld_sync_evt_start_cbk",
+  "r_lld_sync_evt_start_cbk_hook",
+  "r_lld_sync_frm_cbk",
+  "r_lld_sync_frm_eof_isr",
+  "r_lld_sync_frm_eof_isr_hook",
+  "r_lld_sync_frm_rx_isr",
+  "r_lld_sync_frm_skip_isr",
+  "r_lld_sync_init",
+  "r_lld_sync_insert",
+  "r_lld_sync_process_pkt_rx",
+  "r_lld_sync_process_pkt_rx_aux_sync_ind",
+  "r_lld_sync_process_pkt_rx_pkt_check",
+  "r_lld_sync_process_pkt_rx_pkt_check_hook",
+  "r_lld_sync_scan_dynamic_pti_process",
+  "r_lld_sync_sched",
+  "r_lld_sync_start",
+  "r_lld_sync_start_hook",
+  "r_lld_sync_stop",
+  "r_lld_sync_trunc_ind",
+  "r_lld_test_evt_canceled_cbk",
+  "r_lld_test_evt_start_cbk",
+  "r_lld_test_freq2chnl",
+  "r_lld_test_frm_cbk",
+  "r_lld_test_frm_isr",
+  "r_lld_test_rx_isr",
+  "r_lld_test_set_tx_power",
+  "r_lld_test_start",
+  "r_lld_update_rxbuf",
+  "r_lld_update_rxbuf_isr",
+  "r_lld_white_list_add",
+  "r_lld_white_list_rem",
+  "r_llm_activity_free_set",
+  "r_llm_activity_syncing_get",
+  "r_llm_adv_con_len_check",
+  "r_llm_adv_hdl_to_id",
+  "r_llm_adv_rep_flow_control_check",
+  "r_llm_adv_rep_flow_control_update",
+  "r_llm_adv_reports_list_check",
+  "r_llm_adv_set_dft_params",
+  "r_llm_adv_set_release",
+  "r_llm_aes_res_cb",
+  "r_llm_ble_update_adv_flow_control",
+  "r_llm_dev_list_empty_entry",
+  "r_llm_env_adv_dup_filt_deinit",
+  "r_llm_env_adv_dup_filt_init",
+  "r_llm_is_dev_synced",
+  "r_llm_is_non_con_act_ongoing_check",
+  "r_llm_is_wl_accessible",
+  "r_llm_master_ch_map_get",
+  "r_llm_msg_handler_tab_p_get",
+  "r_llm_no_activity",
+  "r_llm_per_adv_slot_dur",
+  "r_llm_scan_start",
+  "r_llm_scan_sync_acad_attach",
+  "r_llm_scan_sync_acad_detach",
+  "r_llm_send_adv_lost_event_to_host",
+  "r_llm_tx_path_comp_get",
+  "r_misc_deinit",
+  "r_misc_msg_handler_tab_p_get",
+  "r_notEqual256",
+  "r_platform_reset",
+  "r_rf_force_agc_enable",
+  "r_rf_reg_rd",
+  "r_rf_reg_wr",
+  "r_rf_reset",
+  "r_rf_rw_v9_le_disable",
+  "r_rf_rw_v9_le_enable",
+  "r_rf_sleep",
+  "r_rw_crypto_aes_ccm",
+  "r_rw_crypto_aes_encrypt",
+  "r_rw_crypto_aes_k1",
+  "r_rw_crypto_aes_k2",
+  "r_rw_crypto_aes_k3",
+  "r_rw_crypto_aes_k4",
+  "r_rw_crypto_aes_rand",
+  "r_rw_crypto_aes_result_handler",
+  "r_rw_crypto_aes_s1",
+  "r_rw_cryto_aes_cmac",
+  "r_rw_v9_init_em_radio_table",
+  "r_rwble_sleep_enter",
+  "r_rwble_sleep_wakeup_end",
+  "r_rwip_active_check",
+  "r_rwip_aes_encrypt",
+  "r_rwip_crypt_evt_handler",
+  "r_rwip_crypt_isr_handler",
+  "r_rwip_eif_get",
+  "r_rwip_half_slot_2_lpcycles",
+  "r_rwip_hus_2_lpcycles",
+  "r_rwip_lpcycles_2_hus",
+  "r_rwip_schedule",
+  "r_rwip_sw_int_handler",
+  "r_rwip_sw_int_req",
+  "r_rwip_timer_hs_handler",
+  "r_rwip_timer_hs_set",
+  "r_rwip_wakeup",
+  "r_sch_alarm_clear",
+  "r_sch_alarm_prog",
+  "r_sch_alarm_set",
+  "r_sch_alarm_timer_isr",
+  "r_sch_arb_conflict_check",
+  "r_sch_arb_elt_cancel",
+  "r_sch_arb_sw_isr",
+  "r_sch_plan_chk",
+  "r_sch_plan_clock_wrap_offset_update",
+  "r_sch_plan_position_range_compute",
+  "r_sch_prog_bt_push",
+  "r_sch_prog_skip_isr",
+  "r_sch_slice_compute",
+  "r_sch_slice_fg_add",
+  "r_sch_slice_fg_remove",
+  "r_sch_slice_per_add",
+  "r_sdk_config_get_bt_sleep_enable",
+  "r_sdk_config_get_priv_opts",
+  "r_sdk_config_set_bt_sleep_enable",
+  "r_specialModP256",
+  "r_unloaded_area_init",
+  "r_vhci_flow_off",
+  "r_vhci_flow_on",
+  "r_vhci_notify_host_send_available",
+  "r_vhci_send_to_host",
+  "r_vnd_hci_command_handler",
+  "vnd_hci_command_handler_wrapper"
+ ]
+}

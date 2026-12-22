@@ -1,0 +1,23 @@
+{
+ "schema": "c3-ble-vhci-round/1",
+ "round": "extadv (ROUNDS.md)",
+ "images": {
+  "removed": "4345aa907c995fd1cbe12be48acdca287aeff078aaffb4324de0c2f999f65e5c",
+  "removed-cov1of4": "c41d777004805c10a75936c19665aba2f629cad87e4743f8e46f88f00e00614f",
+  "removed-cov2of4": "107dec4b34382b3edcd9432a79cb8adc7a25d7aefd6f9c4636b1c051196d5815",
+  "removed-cov3of4": "39d1e49cbfe26fcd483b82fc276b7860026e4aa54e56d4d0631e201bbae89cf6",
+  "removed-cov4of4": "0ed6aa2f30a915108438809ec1deafd8f8bc9514ed20766bbe829a8665d88756",
+  "removed-romov": "5cd01244ba829a7807a4e08ff53d0507bd4d3dd721b244bd0d9c62a55804c27b",
+  "removed-romov-cov1of4": "453f59b0f331aff48c5845adc460095238bcc5def90f0caf261519dbfaa8b152",
+  "removed-romov-cov2of4": "1fc94733fda8d2bd9a2a4d3828d248ffbaca4e44615e9cfe5a6daf52c4ba9b1b",
+  "removed-romov-cov3of4": "d61669d7d603fb0f173d2c1c6fc947ee534c194c0062c7ab9736deb5dcede24b",
+  "removed-romov-cov4of4": "63fde1741641f83260472f45b9dde5a0cb6757f3c824a2f792a311b274b75612",
+  "retail": "90ec2e578f8e37531527f6f7eb266eed8e20bd195b2813c7cf5ac3b41611406c"
+ },
+ "conditions": "one C3 board (the measured board), no peer: non-connectable, non-scannable legacy advertising PDUs on channels 37-39, about 5 s in all, at -12 dBm (every BLE power type set and read back; the image refuses anything above 0 dBm); no scanning, no periodic or AUX advertising; VHCI commands only; the board's factory image read back before each session and written back and read back afterwards (factory-ok)",
+ "parity": "BLE HCI/PASS/VALUE lines identical in retail, removed and removed-romov",
+ "outcome": {
+  "every image": "passed",
+  "images": 11
+ }
+}

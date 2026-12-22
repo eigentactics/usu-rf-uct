@@ -1610,3 +1610,55 @@ shipped.
 **Promoted candidate → whole (1):** `ieee80211_output_pending_eb` (method `override`; caller
 `ieee80211_output_process`). This is the route QUEUE-2 predicted: `roc_op_end` returns to the home channel
 without flushing the off-channel list, unlike the scans in apiz7r.
+
+## Board round apiqs5 (QUEUE-2 S5 redesign): attempt, no promotion (2026-12-22)
+
+This is the coordinator-approved S5 redesign, probe scenario `qs5`. Three of our own C3 boards use our hostapd
+router on channel 1:
+- peer R: the fixed root, with two child slots from boot;
+- peer P: R's child;
+- max layer 3 on all three.
+
+Before `esp_mesh_start`, the measured board names P's mesh AP as its parent with `esp_mesh_set_parent`
+(MESH_NODE, layer 3). P's BSSID was seen in a passive scan, but without an SSID, so the stack's `ESPM_` form was
+used. The call returned `ESP_ERR_MESH_ARGUMENT` (0x4008) in both retail and source. The board then joined R
+directly at layer 2. Turning self-organised selection on and setting the high parent-RSSI threshold both
+returned 0, but no parent switch followed. None of `esp_mesh_set_parent_candidate`,
+`wifi_mesh_parent_candidate_set_progress` or `_cnx_start_connect_without_scan` was entered. All three boards
+were restored and read back. Evidence: `apiqs5-20261222T092453/`.
+
+## OWE join diagnosis: rounds apiqs2d, apiqs2c and apiqs2c2 (2026-12-22)
+
+These rounds diagnose why no OWE-transition join starts authentication on the round-z9 rig (rounds apiz9,
+apiqs2 and apiqr1). The rig is our hostapd OWE BSS plus the peer C3's open BSS with an OWE Transition Mode
+element, on channel 1. Each round first runs a count-only passive scan of channel 1 for our own two BSSIDs,
+and every connect logs its disconnect reason.
+
+Results, the same in retail and source:
+- Both BSSes are visible: open with authmode 0, OWE with authmode 9; both on channel 1, neither hidden.
+- The control join to the open BSS with OWE off and no `bssid_set` joined.
+- Every OWE-enabled connect ended with reason 201 (no AP found) without an authentication attempt:
+  - the open SSID with `bssid_set`;
+  - the OWE SSID with `bssid_set`;
+  - the OWE SSID alone, with scan threshold `WIFI_AUTH_OPEN` (ESP-IDF's documented setting for transition
+    mode);
+  - the OWE SSID alone, with scan threshold `WIFI_AUTH_OWE`.
+
+So the station never selects this hostapd OWE BSS as a candidate. The blocker is in OWE candidate selection
+against this hostapd configuration, not in discovery, `bssid_set` or the transition element. The next step
+needs a look at hostapd's OWE/RSN settings (`security_ap` owe profile) or verbose station logs. No promotion.
+Evidence: `apiqs2d-20261222T094115/`, `apiqs2c-20261222T095200/`, `apiqs2c2-20261222T100051/`.
+
+## Board round apiqs6 (cnx_update_bss_more 0x54 witness): attempt (2026-12-22)
+
+This round tests the witness proposed in `sweep2/README.md` (in domain per review 78), as probe scenario
+`qs6`. The board is the fixed mesh root, joined to our hostapd router on channel 1. It then:
+1. turns self-organised networking off: `esp_mesh_set_self_organized(0, 0)` returned 0;
+2. switches to AP-only mode: `esp_wifi_set_mode(WIFI_MODE_AP)` returned 0;
+3. re-caps TX and reads it back;
+4. runs five passive scans of channel 1.
+
+Every scan returned `ESP_FAIL`, in both retail and source. So no beacon was parsed in AP-only mode with the
+mesh started, and the 0x54 NULL arm was not reached. Had it been reached, retail would fault at the vap
+dereference that follows the test; no fault occurred. The board was restored and read back (factory-ok).
+Evidence: `apiqs6-20261222T101301/`.

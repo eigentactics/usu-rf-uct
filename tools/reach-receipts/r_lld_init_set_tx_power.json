@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_lld_init_set_tx_power",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_init.o",
+  "section": ".text.r_lld_init_set_tx_power",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "1f10efd3e84d36be91175462e3653d297eba45d51e155d09d07b2ce566476aef",
+   "caller": "0x4001f4a6",
+   "site": null,
+   "workload": "c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731",
+   "result": "pass",
+   "date": "2026-12-22",
+   "evidence": "evidence/c3-snowball-08/libbtdm_app/vhci-conn-central-20261222T081731/reached-bt.json"
+  }
+ ],
+ "observations_total": 1
+}

@@ -1,0 +1,17 @@
+{
+ "ble_peer": null,
+ "channel": null,
+ "images": {
+  "retail": "0da59e212b777306851c36e95b396a25b80e181990d28513eff5011b26fb51f0",
+  "source": "5560417910bccd3a0cdbb973c75a47cbbf2394f9f0e09930aba2a84acbb7aa15"
+ },
+ "elf_sha256": "8a13df0e15c8c65038b9a00f26482c2acd64383fb749214b80c366116a735379",
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-vhci-conn-peripheral (C3_BLE_VHCI=conn-peripheral, ROUNDS.md)",
+  "coverage=libbtdm_app.a@3/4 (C3_BLE_COV_SHARDS=4, held bodies uninstrumented)",
+  "retail and the uninstrumented images ran in the same build; HCI/PASS/VALUE lines identical"
+ ]
+}
