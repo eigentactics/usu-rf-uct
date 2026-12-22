@@ -1,0 +1,228 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# libbtdm_app desk 1: every outstanding BT controller body (2026-12-21)
+
+**Scope.** Every `libbtdm_app.a` ledger entry whose coverage is not `whole`: 930 entries. The
+ledger spells the archive two ways, with the same `archive_sha256` (2c503e2f…) and disjoint keys:
+- `libbtdm_app.a`: 1,175 entries, 683 outstanding;
+- `components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a`: 340 entries, 247 outstanding.
+
+They are one pinned archive, not duplicates; this pass covers both. The C3 archive holds no BR/EDR code: no member
+or defined symbol has a Classic name (`lm_`/`ld_`/`lc_` link manager or controller, BR/EDR, SCO/eSCO,
+inquiry, page, sniff; the only hits are the LE `llc_disconnect.o`, the variable `lc_mem_addr` and the
+LE command `hci_set_evt_mask_page_2_cmd_handler`), so no body is Classic-only. No earlier BT disposition file
+exists (`evidence/**/dispositions*.json` names no libbtdm_app body).
+
+This is a desk pass only: no board round, no ledger change. The records are `desk-1.json` (every
+entry, with its verdict) and `dispositions.json` (the proposals, in the snowball format).
+
+| Verdict | Entries | Short form |
+|---|---:|---|
+| board proposal (flash body, live) | 280 | `board` |
+| live, but the C cannot replace a static retail body | 1 | `open-static` |
+| ROM-bound, live under the override caller set | 355 | `rom-bound` |
+| held (private; see coordinator) | 125 | `held` |
+| **no-c3-caller** (proposed) | 95 | |
+| **disabled-by-esp-idf** (proposed) | 73 | |
+| ROM-bound, no C caller even under override, ROM copy reachable | 1 | `rom-equiv-debt` |
+
+## Domain used (needs a ruling)
+
+The project domain is ESP-IDF's default sdkconfig, where `CONFIG_BT_ENABLED` is n and no
+libbtdm_app body links at all. Earlier BT work did not use that: the reach rounds (c3-reach-03/09/10)
+and snowball 01 (libbtbb) built BLE images, and snowball 01 disposed only bodies with no caller in
+*any* C3 configuration or behind a further non-default option (cert test). This pass makes that
+explicit:
+
+> ESP-IDF v6.1.1's default sdkconfig with `CONFIG_BT_ENABLED=y`, every other option at its
+> default: Bluedroid host, BLE 5.0 features y, VHCI, DTM/scan/advertising/connection/security y,
+> CCA mode NONE, BLE QA test n, `ESP_PHY_MAC_BB_PD` n, `BLE_LOG_ENABLED` n,
+> `BT_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS` n, minimum chip revision 3.
+
+Any HCI packet an application sends through `esp_vhci_host_send_packet` (declared in the C3
+`esp_bt.h`) is in domain, as are peer actions over the air.
+
+## Method
+
+- **Graph (`btreach.py`).** Every relocation in every section of the pinned C3 archives becomes an
+  edge from the sized symbol that holds it to the symbol it names. Section symbols, `.LANCHORn` and
+  other local labels resolve by address and addend; static (LOCAL) names resolve within their object;
+  unnamed data (jump tables) stays a node of its own. `libbtdm_app_flash.a` is excluded:
+  `components/bt/controller/CMakeLists.txt` links it or `libbtdm_app.a`, never both. No other pinned
+  archive names any libbtdm_app global (`nm -u` over all of them: 0).
+- **Roots (`bt-roots.json`).** The only ESP-IDF source built for the C3 that names libbtdm_app
+  globals is `components/bt/controller/esp32c3/bt.c` (plus `lld_read_clock_us` in ble_log). Each
+  reference is listed with its preprocessor guard:
+  - 41 `live` roots, guarded only by `CONFIG_BT_ENABLED` and default-on options;
+  - 7 `gated` roots behind non-default options;
+  - 29 `stub` names that `esp32c3.rom.ble_cca.ld` and `esp32c3.rom.ble_test.ld` bind to 0 in the
+    default configuration (`esp_rom/CMakeLists.txt`); edges into them are cut in the live closure.
+- **Closures.** `live` = reachable from the live roots; `any_config` = reachable from all roots.
+  Edges into names retail binds to mask ROM are kept: under the 2026-12-18 ruling the caller set of a
+  ROM-bound body is the `C3_ROM_OVERRIDE` image, where flash references and the slots the
+  controller's C patches by name reach the C.
+- **Classification (`desk1.py`).** Held first, then: outside both closures → no-c3-caller (or, when
+  ROM-bound and `romrefs.py` finds mask-ROM code or data reaching the ROM copy, rom-equiv-debt);
+  inside `any_config` only → disabled-by-esp-idf, citing the gate;
+  live → board proposal or rom-bound, with a route derived from the name and member.
+
+**Controls.**
+- Positive: all 585 libbtdm_app bodies already `whole` (each with a board reach receipt) come out
+  `live`; none is gated or dead.
+- Cross-check: `evidence/c3-snowball-08/libpp/refscan.py` (independent anchor-aware scan) over the
+  110 bodies outside every closure: for each one, the sections holding its references are a subset of
+  btreach's in-edges (110/110); 37 have no reference at all. The refscan controls
+  `hci_le_set_adv_param_cmd_handler` (1 reference, the HCI table) and `btdm_controller_init`
+  (0 archive references; its caller is bt.c) behave as expected.
+- ROM check (`romrefs.py`, results in `romrefs.json`, no disassembly): for the 7 ROM-bound bodies
+  outside every closure it looks, in the rev0, rev3 and rev101 ROM ELFs, for direct calls or branches
+  to the jump-table entry or the body, lui/auipc pairs that materialise either address, and ROM words
+  that hold either. Controls: `hci_le_con_upd_cmd_handler` (in a ROM table) is found in every
+  revision, and the pair scan finds 20-22 materialised text addresses per revision.
+- A bug the controls caught on the way: the first graph run dropped relocations that name a static
+  function directly, so every handler in a static HCI table looked dead (161 instead of 110). The
+  fix (local names resolve within their object) is in `btreach.py`.
+
+Regenerate (about 2 s; the held list is the coordinator's, untracked):
+
+    . $IDF_PATH/export.sh
+    python3 -B evidence/c3-snowball-08/libbtdm_app/btreach.py evidence/c3-snowball-08/libbtdm_app/bt-roots.json local/bt/reach.json
+    python3 -B evidence/c3-snowball-08/libbtdm_app/romrefs.py evidence/c3-snowball-08/libbtdm_app/romrefs.json \
+        bt_rf_coex_hooks_p_set btdm_con_maxevtime_cal_impl btdm_controller_get_compile_version_impl \
+        btdm_enable_scan_continue_impl btdm_get_prevent_sleep_flag_impl lld_con_evt_sd_evt_time_set \
+        vnd_hci_command_handler_wrapper hci_le_con_upd_cmd_handler r_ke_msg_send
+    python3 -B evidence/c3-snowball-08/libbtdm_app/desk1.py local/bt/reach.json local/bt/held.json \
+        evidence/c3-snowball-08/libbtdm_app/desk-1.json evidence/c3-snowball-08/libbtdm_app/dispositions.json \
+        evidence/c3-snowball-08/libbtdm_app/romrefs.json
+    # the flash-only controller archive (second pass)
+    python3 -B evidence/c3-snowball-08/libbtdm_app/btreach.py evidence/c3-snowball-08/libbtdm_app/bt-flash-roots.json local/bt/reach-flash.json
+    python3 -B evidence/c3-snowball-08/libbtdm_app/desk1.py local/bt/reach-flash.json local/bt/held.json \
+        evidence/c3-snowball-08/libbtdm_app/desk-flash.json evidence/c3-snowball-08/libbtdm_app/dispositions-flash.json \
+        evidence/c3-snowball-08/libbtdm_app/romrefs.json
+
+## no-c3-caller (95, proposed)
+
+Each has no route from anything a C3 image runs in any configuration. The reason per body is in
+`dispositions.json`.
+- **No reference at all (32):** no relocation names the body, its section or an anchor alias,
+  apart from its own jump table. Examples: `ble_acl_data_cb_register`, `ble_con_evt_cb_register`,
+  `bt_plf_set_log_level`, `btdm_gpio_init`, `btdm_enable_scan_forever`, `esp_get_ble_isr_err_counter`,
+  `f_ll_ping_req_handler`, `pll_track_state_get`. `snap_elapsed_ms` is counted here too: its only
+  caller is `ble_debug_controller_snap`, which nothing references.
+- **Espressif-internal VS test commands (50):** reached only from `esp_ble_internalTestFeaturesEnable`,
+  which no ESP-IDF header declares. The C3 `esp_bt_vs.h` says these commands are not linked unless
+  it is called, are for Espressif's internal use, and that applications should not call it. This
+  covers the `hci_vs_ble_qa_*` handlers, `hci_vendor_ble_qa_test_cmd_handler`, the `esp_ble_qa_*` and
+  `ble_ll_*` helpers they call, and `esp_ble_controller_status_check`.
+- **Echo VS command (1):** `hci_dbg_common_echo_cmd_handler`, reached only from
+  `bt_stack_enableEchoVsCmd`. No header declares it, and `esp_bt_vs.h` says these init functions are
+  for Espressif's host only; neither ESP-IDF host calls it.
+- **Headerless exports (3):** the `lld_le_pkt_err_*` helpers, reached only from the undeclared
+  `esp_ble_*_rxerr_*` exports.
+- **Flash copies behind a ROM table (3):** `hci_le_ext_create_con_cmd_upk`, `hci_le_set_ext_adv_en_cmd_upk`
+  (via `hci_cmd_desc_tab_le`); `hci_host_nb_cmp_pkts_cmd_pkupk` (via `hci_cmd_desc_tab_ctrl_bb`) is
+  the third of this kind. `esp32c3.rom.ld` binds the table names to the mask-ROM tables, no flash code
+  references the flash tables, and the ROM tables point at the ROM's own copies, which carry the same
+  names in the rev0/rev3/rev101 ROM ELFs. This is the libpp `hal_mac_rx_*` situation.
+- **ROM-bound, reached by nothing (6):** `bt_rf_coex_hooks_p_set`, `btdm_con_maxevtime_cal_impl`,
+  `btdm_controller_get_compile_version_impl`, `btdm_enable_scan_continue_impl`,
+  `btdm_get_prevent_sleep_flag_impl`, `lld_con_evt_sd_evt_time_set`. `esp32c3.rom.bt_funcs.ld` binds
+  each name to mask ROM. No flash code names the body (three are named only by the dead exports
+  above), so the controller's C patches no slot with it and even the override image has no caller.
+  The ROM copies are not reached either (`romrefs.json`: in rev0, rev3 and rev101 only the
+  jump-table entry's own jump targets the body; nothing calls the entry, materialises either
+  address or stores it). This is the libpp `wDev_IndicateAmpdu` precedent (coordinator 2026-12-19).
+
+## disabled-by-esp-idf (73, proposed)
+
+| Gate (default) | Entries |
+|---|---:|
+| `CONFIG_BT_BLE_CCA_MODE` NONE: `btdm_cca_feature_enable` (only for mode SW), `ble_cca_funcs_reset` (mode != NONE), and 15 names `esp32c3.rom.ble_cca.ld` binds to 0 | 51 |
+| `CONFIG_BT_CTRL_BLE_TEST` n: 12 names `esp32c3.rom.ble_test.ld` binds to 0 | 12 |
+| `CONFIG_ESP_PHY_MAC_BB_PD` n (`CONFIG_MAC_BB_PD` in bt.c) | 6 |
+| `CONFIG_BT_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS` n | 2 |
+| `CONFIG_BLE_LOG_LL_ENABLED` (inside `BLE_LOG_ENABLED`, n) | 2 |
+
+- The 27 ld-stubbed names already carry `runs_from: stub` from `tools/rom-override` (`stubs.json`).
+  With their Kconfig option on, most of them resolve to mask ROM through `esp32c3.rom.bt_funcs.ld`
+  (the 2026-12-17 HW-CCA finding), so even then the C runs only in an override image.
+- **`llm_rpa_renew_to_handler` (open-static).** The ledger has `runs_from: stub`, and that is right
+  for the C: the C defines the global name, which `ble_test.ld` binds to 0, and tier 2's
+  `graded_built_audit` confirms it (it fails if the field is removed). The retail body, however, is
+  a static (LOCAL) function in `llm_task.o`, and the assignment does not reach it. The retail
+  `llm_task.o` stays linked, and its `llm_msg_handler_tab` still reaches the retail body. So the
+  retail body is live, and the C can stand in for it only once the whole of `llm_task.o` (table
+  included) is reconstructed. The ledger is left unchanged. (An earlier fix, dropping `runs_from` and
+  excluding static symbols from `rom_override.py`'s stub list, failed tier 2 on exactly this and was
+  withdrawn.)
+
+## ROM-equivalence debt (1)
+
+`vnd_hci_command_handler_wrapper` is ROM-bound (`esp32c3.rom.bt_funcs.ld`), and no flash code names
+it, so the override image has no caller. But a ROM data table holds the ROM copy's address in every
+revision (`romrefs.json`), so the ROM copy can run. Under the 2026-12-18 ruling it gets no one-site
+proofs and stays open ROM-equivalence debt.
+
+## Board proposals (280 flash, 355 ROM-bound)
+
+Every live body has an in-domain route. Routes by name and member (`desk-1.json` `route`):
+
+| Route | flash | ROM-bound |
+|---|---:|---:|
+| controller core (init/enable/disable/deinit, scheduler, radio, sleep) | 69 | 94 |
+| HCI command or event traffic over VHCI | 57 | 59 |
+| connection with the C3 peer: connection events, LLCP procedures, central create-connection | 47 | 127 |
+| advertising (legacy, extended, periodic) through HCI | 43 | 37 |
+| public controller APIs (`esp_bt_controller_*`, `esp_ble_tx_power_*`, sleep) | 28 | 12 |
+| DTM (HCI LE test commands; DTM is on by default) | 13 | 11 |
+| security: HCI LE encrypt/LTK/P-256 commands, pairing, LE ping | 12 | 15 |
+| vendor-specific or unknown HCI command over VHCI | 11 | 0 |
+
+Proposed rounds, in yield order (board agent only):
+1. **Controller-only VHCI sweep** (`CONFIG_BT_CONTROLLER_ONLY`, already in `sdkconfig.defaults`):
+   send each LE HCI command the controller supports, including the white list, resolving list, data
+   length, default PHY, host channel classification, random address, TX power reads, host flow
+   control and the ESP vendor commands that bt.c enables. No peer needed.
+2. **DTM round** over the same image: LE transmitter/receiver/enhanced test and test end, at the
+   0 dBm BLE cap, channels per the radio rules.
+3. **Extended and periodic advertising** through HCI (advertiser side only).
+4. **Connection rounds with the C3 peer:** both roles, connection-parameter update, PHY update,
+   channel-map update, data length, feature and version exchange, pairing and LE ping, disconnect.
+5. **Lifecycle round:** init/enable/disable/deinit/re-init cycles, TX power set/get, modem sleep.
+6. **ROM-override BT rounds** (`C3_ROM_OVERRIDE_BT`, as reach-10) for the 355 ROM-bound bodies, with
+   the same workloads.
+
+## libbtdm_app_flash.a (second pass)
+
+ESP-IDF links `libbtdm_app_flash.a` instead of `libbtdm_app.a` only with
+`CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY` (`components/bt/controller/CMakeLists.txt`). That option defaults
+to n and is selected only by `CONFIG_BT_CTRL_LE_LOG_EN`, which is itself default n (default y only
+under `BLE_LOG_LL_ENABLED`, inside `BLE_LOG_ENABLED`, default n). So no default-configuration image
+contains any of its bodies. The 1,539 entries (all candidates) were run through the same graph
+(`bt-flash-roots.json`: every bt.c reference becomes a gated root, plus its own guard; libbtdm_app.a
+is excluded from the graph) to separate the two terminal dispositions:
+
+| Verdict | Entries |
+|---|---:|
+| disabled-by-esp-idf (reachable in the flash-only configuration) | 1,145 |
+| no-c3-caller (unreachable even there) | 221 |
+| held (private; see coordinator) | 173 |
+
+- The no-c3-caller set includes the same internal VS-test, echo and headerless-export clusters as the
+  IRAM archive. It also includes bodies reachable only through `r_ip_funcs_ro`,
+  `r_modules_funcs_ro`, `r_plf_funcs_ro` and `r_cca_funcs_ro`. In this archive nothing references
+  those tables: no relocation in any pinned archive, and no ESP-IDF source.
+- Cross-check: `tools/caller_census.py --archive libbtdm_app_flash.a` finds no caller of a
+  no-c3-caller body outside the no-c3-caller set. There is no positive control here: no flash-archive
+  body has a reach receipt.
+- Records: `desk-flash.json`, `dispositions-flash.json`.
+
+BLE Mesh (`libble_mesh.a`, both variants) is in `../libble_mesh/README.md`: archive-level
+disabled-by-esp-idf (`CONFIG_BLE_MESH` default n).
+
+## Held (125)
+
+These stay candidates: held (private); see coordinator. Their names are not tracked:
+`desk-1.json` records only the count (coordinator 2026-12-21), and the list is the coordinator's.

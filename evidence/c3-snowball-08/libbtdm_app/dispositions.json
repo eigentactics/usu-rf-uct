@@ -1,0 +1,1832 @@
+{
+ "archive": "libbtdm_app.a",
+ "archive_fields": [
+  "libbtdm_app.a",
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a"
+ ],
+ "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+ "bodies": {
+  "ble_acl_data_cb_register": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "llc_hci.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_cca_funcs_reset": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "ble_cca_funcs_reset: bt.c:1384 #if (BT_BLE_CCA_MODE != 0); CONFIG_BT_BLE_CCA_MODE default BT_BLE_CCA_MODE_NONE (0)"
+   ],
+   "in_edges": [],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "ble_con_evt_cb_register": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "lld_con.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_debug_controller_snap": {
+   "dead_roots": [
+    "libbtdm_app.a:lld_debug_snap.o:.rodata.ble_debug_controller_snap"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "libbtdm_app.a:lld_debug_snap.o:.rodata.ble_debug_controller_snap"
+   ],
+   "member": "lld_debug_snap.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_deepsleep_recover_hw_logic": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_ble_power_down_dma_copy: bt.c:1655/1663 #if CONFIG_MAC_BB_PD (CONFIG_ESP_PHY_MAC_BB_PD, default n)"
+   ],
+   "in_edges": [
+    "btdm_ble_power_down_dma_copy"
+   ],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "ble_deepsleep_recover_hw_reg": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_ble_power_down_dma_copy: bt.c:1655/1663 #if CONFIG_MAC_BB_PD (CONFIG_ESP_PHY_MAC_BB_PD, default n)"
+   ],
+   "in_edges": [
+    "btdm_ble_power_down_dma_copy"
+   ],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "ble_deepsleep_reset_lc_bb_reg": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_ble_power_down_dma_copy: bt.c:1655/1663 #if CONFIG_MAC_BB_PD (CONFIG_ESP_PHY_MAC_BB_PD, default n)"
+   ],
+   "in_edges": [
+    "btdm_ble_power_down_dma_copy"
+   ],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "ble_ll_adv_aa_setting": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_adv_aa_setting"
+   ],
+   "member": "lld_adv.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_ll_get_adv_txed_cnt": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_qa_get_adv_txed_cnt"
+   ],
+   "member": "lld_adv.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_ll_get_scan_rxed_cnt": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_qa_get_scan_rxed_cnt"
+   ],
+   "member": "llm_scan.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_ll_qa_test_enable": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_qa_test_enable"
+   ],
+   "member": "lld_adv.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_ll_rand_addr_check": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_controller_status_check"
+   ],
+   "member": "llm_hci.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_ll_reset_rand_addr": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_clear_rand_addr"
+   ],
+   "member": "llm_hci.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_ll_scan_set_perfer_addr": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_qa_set_scan_perfer_addr"
+   ],
+   "member": "llm_scan.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "ble_txpwr_lvl_range_get": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_txpower_lvl_range_get"
+   ],
+   "member": "rf_txpwr.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "bt_plf_set_log_level": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "btdm_log.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "bt_rf_coex_hooks_p_set": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "rf_coexist_hook.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one; esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "rom"
+  },
+  "bt_stack_enableEchoVsCmd": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "vshci_task.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_aa_check_enhance_enable": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_aa_check_enhance_enable: bt.c:1352 #if BLE_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS_ENABLED = CONFIG_BT_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS (default n)"
+   ],
+   "in_edges": [],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "btdm_app_ref_init": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_ble_power_down_dma_copy": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_ble_power_down_dma_copy: bt.c:1655/1663 #if CONFIG_MAC_BB_PD (CONFIG_ESP_PHY_MAC_BB_PD, default n)"
+   ],
+   "in_edges": [],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "btdm_cca_feature_enable": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "btdm_coex_dynamic_pti_enable": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "rf_coexist.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_con_maxevtime_cal": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_con_maxevtime_cal_impl": {
+   "dead_roots": [
+    "btdm_con_maxevtime_cal"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "btdm_con_maxevtime_cal"
+   ],
+   "member": "lld_con.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: btdm_con_maxevtime_cal (exported or static, with no reference and no ESP-IDF declaration); esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "rom"
+  },
+  "btdm_controller_compile_version_check_impl": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_controller_get_compile_version_impl": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one; esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "rom"
+  },
+  "btdm_controller_sleep_enable": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_deep_sleep_mem_deinit": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_deep_sleep_mem_deinit: bt.c:1990 #if CONFIG_MAC_BB_PD (default n)",
+    "btdm_deep_sleep_mem_init: bt.c:1689 #if CONFIG_MAC_BB_PD (default n)"
+   ],
+   "in_edges": [
+    "btdm_deep_sleep_mem_init"
+   ],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "btdm_deep_sleep_mem_init": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_deep_sleep_mem_init: bt.c:1689 #if CONFIG_MAC_BB_PD (default n)"
+   ],
+   "in_edges": [],
+   "member": "arch_main.o",
+   "runs_from": "flash"
+  },
+  "btdm_dis_privacy_err_report": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_disable_adv_delay": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_enable_irq_fifo": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "sdk_config.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_enable_scan_continue": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_enable_scan_continue_impl": {
+   "dead_roots": [
+    "btdm_enable_scan_continue"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "btdm_enable_scan_continue"
+   ],
+   "member": "lld.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: btdm_enable_scan_continue (exported or static, with no reference and no ESP-IDF declaration); esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "rom"
+  },
+  "btdm_enable_scan_forever": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_get_power_state": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_get_prevent_sleep_flag": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_get_prevent_sleep_flag_impl": {
+   "dead_roots": [
+    "btdm_get_prevent_sleep_flag"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "btdm_get_prevent_sleep_flag"
+   ],
+   "member": "rwip.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: btdm_get_prevent_sleep_flag (exported or static, with no reference and no ESP-IDF declaration); esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "rom"
+  },
+  "btdm_gpio_init": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_gpio_set_level": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_linkbl_filter_init": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_set_cca_fifo_int_cnt": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "btdm_switch_phy_coded": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "coex_schm_disable_flag_get": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "coex_schm.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_adv_aa_setting": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_set_adv_aa_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_clear_all_rxerr_cnt": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_clear_rand_addr": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_clear_rand_addr_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_controller_status_check": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_get_ctrl_status_cmd_handler"
+   ],
+   "member": "llm.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_enable_ch_assess": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_enable_ch_assess_cmd_handler"
+   ],
+   "member": "llm.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_enable_scan_continue": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_get_rxerr_cnt": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_internalTestFeaturesEnable": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "vshci_task.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_qa_get_adv_txed_cnt": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_get_adv_txed_cnt_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_qa_get_scan_rxed_cnt": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_get_scan_rxed_cnt_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_qa_set_scan_perfer_addr": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_set_scan_prefer_addr_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_qa_test_enable": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_test_en_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_rxerr_record_en": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_scan_aa_setting": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_set_scan_aa_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_scan_channel_setting": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_set_scan_chan_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_ble_txpower_lvl_range_get": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:hci_vs_ble_qa_get_max_txpwr_cmd_handler",
+    "vshci_task.o:hci_vs_ble_qa_get_txpwr_lvl_range_cmd_handler"
+   ],
+   "member": "arch_main.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "esp_get_ble_isr_err_counter": {
+   "dead_roots": [
+    "libbtdm_app.a:rwble.o:.rodata.esp_get_ble_isr_err_counter"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "libbtdm_app.a:rwble.o:.rodata.esp_get_ble_isr_err_counter"
+   ],
+   "member": "rwble.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "f_ll_ping_req_handler": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "llc_le_ping.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "f_nvds_del": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "f_nvds_del: esp32c3.rom.ble_test.ld: 'f_nvds_del = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_nvds_del"
+   ],
+   "member": "nvds.o",
+   "runs_from": "stub"
+  },
+  "f_nvds_get": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "f_nvds_get: esp32c3.rom.ble_test.ld: 'f_nvds_get = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_nvds_get"
+   ],
+   "member": "nvds.o",
+   "runs_from": "stub"
+  },
+  "f_nvds_put": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "f_nvds_put: esp32c3.rom.ble_test.ld: 'f_nvds_put = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_nvds_put"
+   ],
+   "member": "nvds.o",
+   "runs_from": "stub"
+  },
+  "hci_dbg_common_echo_cmd_handler": {
+   "dead_roots": [
+    "bt_stack_enableEchoVsCmd"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "bt_stack_enableEchoVsCmd"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: bt_stack_enableEchoVsCmd (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) names it only in a comment and says these init functions are for Espressif's host only (no ESP-IDF host calls it)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_host_nb_cmp_pkts_cmd_pkupk": {
+   "dead_roots": [
+    "hci_cmd_desc_tab_ctrl_bb"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "hci_cmd_desc_tab_ctrl_bb"
+   ],
+   "member": "hci_msg.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: hci_cmd_desc_tab_ctrl_bb (as hci_cmd_desc_tab_le (esp32c3.rom.ld binds the name to the ROM table)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_le_ext_create_con_cmd_upk": {
+   "dead_roots": [
+    "hci_cmd_desc_tab_le"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "hci_cmd_desc_tab_le"
+   ],
+   "member": "hci_msg.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: hci_cmd_desc_tab_le (a flash table whose name esp32c3.rom.ld binds to the mask-ROM table (the assignment wins, so the flash table is never linked) and which no flash code references; the ROM table points at ROM's own copies, which the rev0/rev3/rev101 ROM ELFs carry under the same names). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_le_set_ext_adv_en_cmd_upk": {
+   "dead_roots": [
+    "hci_cmd_desc_tab_le"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "hci_cmd_desc_tab_le"
+   ],
+   "member": "hci_msg.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: hci_cmd_desc_tab_le (a flash table whose name esp32c3.rom.ld binds to the mask-ROM table (the assignment wins, so the flash table is never linked) and which no flash code references; the ROM table points at ROM's own copies, which the rev0/rev3/rev101 ROM ELFs carry under the same names). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vendor_ble_qa_test_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_clear_rand_addr_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_dis_adv_delay_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_enable_cca_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_enable_ch_assess_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_adv_txed_cnt_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_ctrl_compile_version_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_ctrl_status_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_max_txpwr_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_scan_backoff_upperlimit_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_scan_rxed_cnt_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_txpwr_lvl_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_txpwr_lvl_enhanced_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_get_txpwr_lvl_range_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_reset_vs_hci_params_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_scan_forever_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_adv_aa_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_bb_agc_gain_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_dflt_priv_mode_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_rx_sense_thresh_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_scan_aa_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_scan_backoff_upperlimit_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_scan_chan_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_scan_prefer_addr_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_txpwr_lvl_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_set_txpwr_lvl_enhanced_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_switch_coded_phy_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "hci_vs_ble_qa_test_en_cmd_handler": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "vshci_task.o:ble_ext_funcs_list"
+   ],
+   "member": "vshci_task.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "lld_acl_rx_ind_handler": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "lld_acl_rx_ind_handler: esp32c3.rom.ble_test.ld: 'lld_acl_rx_ind_handler = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "llc_task.o:llc_msg_handler_tab"
+   ],
+   "member": "llc_hci.o",
+   "runs_from": "stub"
+  },
+  "lld_adv_rep_ind_handler": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "lld_adv_rep_ind_handler: esp32c3.rom.ble_test.ld: 'lld_adv_rep_ind_handler = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "llm_task.o:llm_msg_handler_tab"
+   ],
+   "member": "llm_scan.o",
+   "runs_from": "stub"
+  },
+  "lld_con_estab_ind_handler": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "lld_con_estab_ind_handler: esp32c3.rom.ble_test.ld: 'lld_con_estab_ind_handler = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "llc_task.o:llc_msg_handler_tab"
+   ],
+   "member": "llc_con_upd.o",
+   "runs_from": "stub"
+  },
+  "lld_con_evt_sd_evt_time_set": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "lld_con.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one; esp32c3.rom.bt_funcs.ld binds the name to mask ROM, so a retail link would use the ROM copy, but nothing reaches that copy either: in rev0, rev3 and rev101 no instruction calls the jump-table entry or the body, no lui/auipc pair materialises either address and no ROM word holds one (romrefs.py), and no flash code names it, so no slot points at it. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "rom"
+  },
+  "lld_dtm_is_ongoing": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_controller_status_check"
+   ],
+   "member": "lld_test.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "lld_le_pkt_err_clear": {
+   "dead_roots": [
+    "esp_ble_clear_all_rxerr_cnt"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_clear_all_rxerr_cnt"
+   ],
+   "member": "lld.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_clear_all_rxerr_cnt (exported or static, with no reference and no ESP-IDF declaration). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "lld_le_pkt_err_en": {
+   "dead_roots": [
+    "esp_ble_rxerr_record_en"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_rxerr_record_en"
+   ],
+   "member": "lld.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_rxerr_record_en (exported or static, with no reference and no ESP-IDF declaration). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "lld_le_pkt_err_get": {
+   "dead_roots": [
+    "esp_ble_get_rxerr_cnt"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_get_rxerr_cnt"
+   ],
+   "member": "lld.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_get_rxerr_cnt (exported or static, with no reference and no ESP-IDF declaration). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "lld_le_pkt_err_state_check": {
+   "dead_roots": [
+    "esp_ble_internalTestFeaturesEnable"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "esp_ble_controller_status_check"
+   ],
+   "member": "lld.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: esp_ble_internalTestFeaturesEnable (exported, declared in no ESP-IDF header; esp_bt_vs.h (C3) calls the commands it installs Espressif-internal and says applications should not call it (headerless export: not public API)). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "lld_read_clock_us": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "lld_read_clock_us: common/ble_log/src/internal_include/ble_log_ts.h:34 #if CONFIG_BLE_LOG_LL_ENABLED (inside 'if BLE_LOG_ENABLED', default n); ble_log/deprecated/ble_log_spi_out.c (CONFIG_BT_BLE_LOG_SPI_OUT_ENABLED, default n)"
+   ],
+   "in_edges": [],
+   "member": "lld.o",
+   "runs_from": "flash"
+  },
+  "lld_scan_end_ind_handler": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "lld_scan_end_ind_handler: esp32c3.rom.ble_test.ld: 'lld_scan_end_ind_handler = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "llm_task.o:llm_msg_handler_tab"
+   ],
+   "member": "llm_scan.o",
+   "runs_from": "stub"
+  },
+  "llm_scan_period_to_handler": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "llm_scan_period_to_handler: esp32c3.rom.ble_test.ld: 'llm_scan_period_to_handler = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "llm_task.o:llm_msg_handler_tab"
+   ],
+   "member": "llm_scan.o",
+   "runs_from": "stub"
+  },
+  "pll_track_state_get": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "arch_main.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "r_ble_sw_cca_check_isr": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_ble_sw_cca_check_isr: esp32c3.rom.ble_cca.ld: 'r_ble_sw_cca_check_isr = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "rwble.o",
+   "runs_from": "stub"
+  },
+  "r_cca_init": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_cca_init: esp32c3.rom.ble_cca.ld: 'r_cca_init = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "rwble.o",
+   "runs_from": "stub"
+  },
+  "r_flash_env_deinit": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_flash_env_deinit: esp32c3.rom.ble_test.ld: 'r_flash_env_deinit = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_plf_funcs_ro"
+   ],
+   "member": "flash.o",
+   "runs_from": "stub"
+  },
+  "r_flash_env_init": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_flash_env_init: esp32c3.rom.ble_test.ld: 'r_flash_env_init = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_plf_funcs_ro"
+   ],
+   "member": "flash.o",
+   "runs_from": "stub"
+  },
+  "r_flash_init": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_flash_init: esp32c3.rom.ble_test.ld: 'r_flash_init = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_plf_funcs_ro"
+   ],
+   "member": "flash.o",
+   "runs_from": "stub"
+  },
+  "r_lld_adv_utils_verify_aa": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_aa_check_enhance_enable: bt.c:1352 #if BLE_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS_ENABLED = CONFIG_BT_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS (default n)"
+   ],
+   "in_edges": [
+    "btdm_aa_check_enhance_enable"
+   ],
+   "member": "lld_adv.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_alloc": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_lld_cca_alloc: esp32c3.rom.ble_cca.ld: 'r_lld_cca_alloc = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "lld.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_bb_sync_found_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE",
+    "r_lld_cca_bb_sync_found_handle: esp32c3.rom.ble_cca.ld: 'r_lld_cca_bb_sync_found_handle = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_busy_mode_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_avl_timeout_check": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_mam": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_perm": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_prn_e": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_prn_s": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_rev_8": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_rssi_cal": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_sel_1": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_sel_2": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_sel_remap": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chan_unused_check": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chm_restore": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_chm_update_check": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_con_end": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_con_evt_end_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE",
+    "r_lld_cca_con_evt_end_handle: esp32c3.rom.ble_cca.ld: 'r_lld_cca_con_evt_end_handle = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_con_evt_start_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE",
+    "r_lld_cca_con_evt_start_handle: esp32c3.rom.ble_cca.ld: 'r_lld_cca_con_evt_start_handle = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_con.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_con_start": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_config_init": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_data_handle_daa": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_data_handle_lbt": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_data_reset": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_lld_cca_data_reset: esp32c3.rom.ble_cca.ld: 'r_lld_cca_data_reset = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "lld.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_evt_cbk": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_force_tx": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_free": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_lld_cca_free: esp32c3.rom.ble_cca.ld: 'r_lld_cca_free = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "lld.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_get_cca_env": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_hw_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_idle_mode_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_lbt_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_scst_timeout_check": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_send_empty_packet": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_send_packet_header": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_set_thresh": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_short_control_signal_trans": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_sw_alloc": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE",
+    "r_lld_cca_sw_alloc: esp32c3.rom.ble_cca.ld: 'r_lld_cca_sw_alloc = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_sw_chan_check": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_sw_free": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE",
+    "r_lld_cca_sw_free: esp32c3.rom.ble_cca.ld: 'r_lld_cca_sw_free = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "stub"
+  },
+  "r_lld_cca_sw_handle": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "flash"
+  },
+  "r_lld_cca_sw_init": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "btdm_cca_feature_enable: bt.c:1349 #if BT_BLE_CCA_MODE == 2 (CONFIG_BT_BLE_CCA_MODE_SW, 'experimental'); default NONE",
+    "r_lld_cca_sw_init: esp32c3.rom.ble_cca.ld: 'r_lld_cca_sw_init = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_cca_funcs_ro"
+   ],
+   "member": "lld_cca.o",
+   "runs_from": "stub"
+  },
+  "r_lld_hw_cca_end_isr": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_lld_hw_cca_end_isr: esp32c3.rom.ble_cca.ld: 'r_lld_hw_cca_end_isr = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "lld.o",
+   "runs_from": "stub"
+  },
+  "r_lld_hw_cca_evt_handler": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_lld_hw_cca_evt_handler: esp32c3.rom.ble_cca.ld: 'r_lld_hw_cca_evt_handler = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "lld.o",
+   "runs_from": "stub"
+  },
+  "r_lld_hw_cca_isr_eco": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "ble_cca_funcs_reset: bt.c:1384 #if (BT_BLE_CCA_MODE != 0); CONFIG_BT_BLE_CCA_MODE default BT_BLE_CCA_MODE_NONE (0)",
+    "r_lld_hw_cca_isr_eco: esp32c3.rom.ble_cca.ld: 'r_lld_hw_cca_isr_eco = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "ble_cca_funcs_reset"
+   ],
+   "member": "lld.o",
+   "runs_from": "stub"
+  },
+  "r_lld_sw_cca_evt_handler": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_lld_sw_cca_evt_handler: esp32c3.rom.ble_cca.ld: 'r_lld_sw_cca_evt_handler = 0;' (applied when CONFIG_BT_BLE_CCA_MODE_NONE (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_ip_funcs_ro"
+   ],
+   "member": "lld.o",
+   "runs_from": "stub"
+  },
+  "r_lld_sw_cca_isr_eco": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "ble_cca_funcs_reset: bt.c:1384 #if (BT_BLE_CCA_MODE != 0); CONFIG_BT_BLE_CCA_MODE default BT_BLE_CCA_MODE_NONE (0)"
+   ],
+   "in_edges": [
+    "ble_cca_funcs_reset"
+   ],
+   "member": "lld.o",
+   "runs_from": "flash"
+  },
+  "r_nvds_init": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "r_nvds_init: esp32c3.rom.ble_test.ld: 'r_nvds_init = 0;' (applied when CONFIG_BT_CTRL_BLE_TEST is n (default); esp_rom/CMakeLists.txt)"
+   ],
+   "in_edges": [
+    "r_modules_funcs_ro"
+   ],
+   "member": "nvds.o",
+   "runs_from": "stub"
+  },
+  "rwip_time_get_us": {
+   "disposition": "disabled-by-esp-idf",
+   "gates": [
+    "lld_read_clock_us: common/ble_log/src/internal_include/ble_log_ts.h:34 #if CONFIG_BLE_LOG_LL_ENABLED (inside 'if BLE_LOG_ENABLED', default n); ble_log/deprecated/ble_log_spi_out.c (CONFIG_BT_BLE_LOG_SPI_OUT_ENABLED, default n)"
+   ],
+   "in_edges": [
+    "lld_read_clock_us"
+   ],
+   "member": "rwip_driver.o",
+   "runs_from": "flash"
+  },
+  "sdk_config_priv_update_prog_delay": {
+   "dead_roots": [],
+   "disposition": "no-c3-caller",
+   "in_edges": [],
+   "member": "sdk_config.o",
+   "reason": "No relocation names the body, its section symbol or a .LANCHOR alias in any section of the pinned C3 archives (btreach.py; refscan.py agrees), apart from its own jump table where it has one. No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  },
+  "snap_elapsed_ms": {
+   "dead_roots": [
+    "libbtdm_app.a:lld_debug_snap.o:.rodata.ble_debug_controller_snap"
+   ],
+   "disposition": "no-c3-caller",
+   "in_edges": [
+    "ble_debug_controller_snap"
+   ],
+   "member": "lld_debug_snap.o",
+   "reason": "Referenced only from code no C3 configuration reaches; every reference chain starts at: ble_debug_controller_snap (exported or static, with no reference and no ESP-IDF declaration). No ESP-IDF v6.1.1 source built for the C3 calls or declares it.",
+   "runs_from": "flash"
+  }
+ },
+ "date": "2026-12-21",
+ "desk": "bt-desk-1",
+ "dispositions": {
+  "disabled-by-esp-idf": "every route into the body starts at an ESP-IDF caller compiled only under a non-default Kconfig option, or passes through a name a default-configuration ROM linker script binds to 0; no archive or default-configuration caller reaches it",
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+ },
+ "domain": "BT desk domain (needs a coordinator ruling): ESP-IDF v6.1.1's default sdkconfig with CONFIG_BT_ENABLED=y and every other option at its default (Bluedroid host, BLE 5.0 features y, VHCI, DTM/scan/adv/connection/security y, CCA mode NONE, BLE QA test n, ESP_PHY_MAC_BB_PD n, BLE_LOG_ENABLED n, CHECK_CONNECT_IND_ACCESS_ADDRESS n, minimum chip revision 3). Any HCI packet an application sends through esp_vhci_host_send_packet (esp_bt.h) is in domain, as are peer actions.",
+ "method": "btreach.py builds an anchor- and addend-aware reference graph over every section of the pinned C3 archives (libbtdm_app_flash.a excluded: ESP-IDF links one or the other), then closes it from bt-roots.json: 'live' roots are the ESP-IDF bt.c references guarded only by default-on options; 'gated' roots are references behind non-default options; 'stub' names are bound to 0 by esp32c3.rom.ble_cca.ld and esp32c3.rom.ble_test.ld in the default configuration. refscan.py (evidence/c3-snowball-08/libpp) cross-checks every no-c3-caller body: its references are a subset of btreach's in-edges.",
+ "ruling": "",
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)"
+}
