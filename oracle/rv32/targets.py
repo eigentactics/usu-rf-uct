@@ -937,8 +937,9 @@ def btdm_stub_screen(name):
     set (btdm_stub_returns.json, tools/bt_stub_returns.py) that this body's retail runs call
     (btdm_stub_callers.json, tools/bt_stub_callers.py). A case realizes one when the stub delivers a
     value outside the set and the body uses it (label_realize.py); it is then labelled beyond domain.
-    twinnable: those callees that may take an in-domain twin: uncoupled (btdm_stub_coupling.json,
-    tools/bt_stub_coupling.py) and called at most once in any run. ([], {}) for any other body."""
+    twinnable: those callees that may take an in-domain twin: the (body, callee) pair is uncoupled in
+    the bt-slots ROM read/write-set census (btdm_stub_coupling.json, tools/bt_stub_coupling.py) and the
+    callee is called at most once in any run. ([], {}) for any other body."""
     import json
     from pathlib import Path
     if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
@@ -948,7 +949,8 @@ def btdm_stub_screen(name):
     if not callers:
         return [], {}
     exact = json.loads((here / BTDM_STUB_RETURNS).read_text())["exact"]
-    twin_ok = set(json.loads((here / BTDM_STUB_COUPLING).read_text())["twinnable"])
+    # Pair-level coupling (coordinator ruling 2026-12-22, item 2): the bt-slots ROM read/write-set census.
+    twin_ok = {cb for body, cb in json.loads((here / BTDM_STUB_COUPLING).read_text())["uncoupled_pairs"] if body == name}
     conds = [{"kind": "stub", "cb": cb, "real": sorted(exact[cb])} for cb in sorted(callers) if cb in exact]
     twinnable = {cb: sorted(exact[cb]) for cb, calls in callers.items() if cb in exact and cb in twin_ok and calls <= 1}
     return conds, twinnable

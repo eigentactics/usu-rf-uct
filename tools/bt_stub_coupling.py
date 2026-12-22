@@ -1,54 +1,50 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""BT domain screen (i), input: which stub callees may take an in-domain twin (bt-audit).
+"""BT domain screen (i), input: which (body, stub callee) pairs may take an in-domain twin (bt-audit).
 
 A twin replays a labelled case with its out-of-set stub results replaced by real ones. That is a real
-callee outcome only when the callee has no side effect coupled to its result: the libmesh twin rule
-(coordinator 2026-12-19), checked with tools/mesh_stub_coupling.py --args-only over the pinned
-libbtdm_app.a members. A callee is twinnable when that tool scanned its function (a .text.NAME
-section) and found it uncoupled. A function in an .iram1.N section, or one the archive does not
-define, is not scanned and is never twinnable. The per-run call count rule (more than one call in a
-run: no twin) is applied from btdm_stub_callers.json by targets.py.
+callee outcome only when the callee has no side effect coupled to its result and reads no state the
+case otherwise determines. Coordinator ruling 2026-12-22 ("BT domain screen", item 2) sets the
+standard: a ROM-table callee may be treated as uncoupled only when a ROM read-set census shows it
+reads no state the case otherwise determines (other stub results, globals the case sets, argument
+memory) and stores through no argument pointer; without that census the call stays coupled.
 
-    . $IDF_PATH/export.sh
-    python3 -B tools/bt_stub_coupling.py --out oracle/rv32/btdm_stub_coupling.json
+The census is bt-slots' evidence/c3-snowball-08/libbtdm_app/slots/coupling.json (rev3 and rev101
+decide; the printf ruling of 2026-12-22 applied). This tool copies its `uncoupled_pairs`, and the
+commit and SHA-256 of the census, into oracle/rv32/btdm_stub_coupling.json. Every other pair stays
+coupled. targets.py also refuses a twin for a callee called more than once in any run (the libmesh
+in-loop rule, from btdm_stub_callers.json).
+
+    python3 -B tools/bt_stub_coupling.py CENSUS.json --commit SHA --out oracle/rv32/btdm_stub_coupling.json
 """
 import argparse
+import hashlib
 import json
-import os
-import re
-import subprocess
-import tempfile
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
-ARCHIVE = "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a"
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("census", type=Path)
+    ap.add_argument("--commit", required=True, help="the bt-slots commit the census comes from")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    returns = json.loads((ROOT / "oracle/rv32/btdm_stub_returns.json").read_text())
-    with tempfile.TemporaryDirectory() as tmp:
-        members = Path(tmp) / "m"
-        members.mkdir()
-        subprocess.run(["riscv32-esp-elf-ar", "x", str(Path(os.environ["IDF_PATH"]) / ARCHIVE)], cwd=members, check=True)
-        empty = Path(tmp) / "callers.json"
-        empty.write_text("{}")
-        coupled_out = Path(tmp) / "coupled.json"
-        subprocess.run(["python3", "-B", str(ROOT / "tools/mesh_stub_coupling.py"), str(members), str(empty),
-                        str(coupled_out), "--args-only"], check=True, stdout=subprocess.DEVNULL)
-        coupled = set(json.loads(coupled_out.read_text())["coupled"])
-        scanned = set()
-        for obj in members.glob("*.o"):
-            text = subprocess.run(["riscv32-esp-elf-objdump", "-h", str(obj)], capture_output=True, text=True).stdout
-            scanned |= set(re.findall(r"\s\.text\.(\S+)\s", text))
-    twinnable = sorted(cb for cb in returns["exact"]
-                       if returns["function"].get(cb, cb) in scanned and returns["function"].get(cb, cb) not in coupled)
-    a.out.write_text(json.dumps({"about": __doc__.strip().splitlines()[0], "twinnable": twinnable}, indent=1) + "\n")
-    print(len(returns["exact"]), "exact-set callees;", len(twinnable), "twinnable")
+    raw = a.census.read_bytes()
+    census = json.loads(raw)
+    if census.get("schema") != "bt-stub-coupling-census/1":
+        raise SystemExit(f"{a.census}: not a bt-stub-coupling-census/1 file")
+    pairs = sorted(p.split(" ", 1) for p in census["uncoupled_pairs"])
+    for body, cb in pairs:
+        verdict = census["pairs"].get(f"{body} {cb}", {}).get("verdict")
+        if verdict != "uncoupled":
+            raise SystemExit(f"{body} {cb}: listed uncoupled, but its pair verdict is {verdict!r}")
+    out = {"about": __doc__.strip().splitlines()[0],
+           "census": {"path": "evidence/c3-snowball-08/libbtdm_app/slots/coupling.json", "commit": a.commit,
+                      "sha256": hashlib.sha256(raw).hexdigest(), "ruling": census.get("ruling")},
+           "uncoupled_pairs": [[b, c] for b, c in pairs]}
+    a.out.write_text(json.dumps(out, indent=1) + "\n")
+    print(f"{len(pairs)} uncoupled pairs of {len(census['pairs'])}")
 
 
 if __name__ == "__main__":
