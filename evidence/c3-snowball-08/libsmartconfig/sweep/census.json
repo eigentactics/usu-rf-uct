@@ -1,0 +1,242 @@
+{
+ "about": "sc-sweep census of libsmartconfig one-way branch sites not in tools/infeasible_sites.json, from the final regrade of this branch (all 102 libsmartconfig keys; tools/regress.py receipts). status: 'proof for review' names the proof; 'case debt' means the other arm is in domain but no in-domain case reaches it. Held sites are counted only. Bodies whose only open sites are held are not listed.",
+ "bodies": {
+  "TOUCH_Deal_with": {
+   "branch_coverage": "171/245",
+   "unproven_sites": {
+    "0x9e4": {
+     "reached": [
+      "0xc5a"
+     ],
+     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
+    },
+    "0xbfa": {
+     "reached": [
+      "0xc0c"
+     ],
+     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
+    },
+    "0x1714": {
+     "reached": [
+      "0x1986"
+     ],
+     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
+    },
+    "0x1926": {
+     "reached": [
+      "0x1938"
+     ],
+     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
+    }
+   }
+  },
+  "TOUCH_Find_sync_ht20": {
+   "branch_coverage": "27/77",
+   "unproven_sites": {
+    "0xc6": {
+     "reached": [
+      "0xd2"
+     ],
+     "status": "case debt"
+    },
+    "0x11a": {
+     "reached": [
+      "0x11e"
+     ],
+     "status": "case debt"
+    },
+    "0x174": {
+     "reached": [
+      "0x178"
+     ],
+     "status": "case debt"
+    },
+    "0x230": {
+     "reached": [
+      "0x288"
+     ],
+     "status": "case debt"
+    },
+    "0x368": {
+     "reached": [
+      "0x264"
+     ],
+     "status": "case debt"
+    },
+    "0x4a2": {
+     "reached": [
+      "0x4ae"
+     ],
+     "status": "case debt"
+    },
+    "0x4f6": {
+     "reached": [
+      "0x4fa"
+     ],
+     "status": "case debt"
+    },
+    "0x500": {
+     "reached": [
+      "0x504"
+     ],
+     "status": "case debt"
+    },
+    "0x53a": {
+     "reached": [
+      "0x546"
+     ],
+     "status": "case debt"
+    },
+    "0x54a": {
+     "reached": [
+      "0x554"
+     ],
+     "status": "case debt"
+    },
+    "0x6a0": {
+     "reached": [
+      "0x6d6"
+     ],
+     "status": "case debt"
+    },
+    "0x704": {
+     "reached": [
+      "0x71c"
+     ],
+     "status": "case debt"
+    },
+    "0x73a": {
+     "reached": [
+      "0x73e"
+     ],
+     "status": "case debt"
+    },
+    "0x854": {
+     "reached": [
+      "0x858"
+     ],
+     "status": "case debt"
+    },
+    "0x89a": {
+     "reached": [
+      "0x89c"
+     ],
+     "status": "case debt"
+    },
+    "0x904": {
+     "reached": [
+      "0x908"
+     ],
+     "status": "case debt"
+    },
+    "0x984": {
+     "reached": [
+      "0x4de"
+     ],
+     "status": "case debt"
+    }
+   }
+  },
+  "TOUCH_Find_sync_ht40": {
+   "branch_coverage": "9/37",
+   "unproven_sites": {
+    "0x7e": {
+     "reached": [
+      "0x82"
+     ],
+     "status": "case debt"
+    },
+    "0xac": {
+     "reached": [
+      "0xb0"
+     ],
+     "status": "case debt"
+    },
+    "0x10e": {
+     "reached": [
+      "0x112"
+     ],
+     "status": "case debt"
+    },
+    "0x116": {
+     "reached": [
+      "0x11a"
+     ],
+     "status": "case debt"
+    },
+    "0x11e": {
+     "reached": [
+      "0x122"
+     ],
+     "status": "case debt"
+    },
+    "0x124": {
+     "reached": [
+      "0x128"
+     ],
+     "status": "case debt"
+    },
+    "0x12c": {
+     "reached": [
+      "0x132"
+     ],
+     "status": "case debt"
+    },
+    "0x132": {
+     "reached": [
+      "0x13c"
+     ],
+     "status": "case debt"
+    },
+    "0x154": {
+     "reached": [
+      "0x158"
+     ],
+     "status": "case debt"
+    },
+    "0x1ae": {
+     "reached": [
+      "0x1b2"
+     ],
+     "status": "case debt"
+    },
+    "0x1c6": {
+     "reached": [
+      "0x1ca"
+     ],
+     "status": "case debt"
+    },
+    "0x21c": {
+     "reached": [
+      "0x252"
+     ],
+     "status": "proof for review: PROOF-dead-writer-set_encrypt.md (premise for the reviewer)"
+    },
+    "0x292": {
+     "reached": [
+      "0x498"
+     ],
+     "status": "case debt"
+    },
+    "0x300": {
+     "reached": [
+      "0x384"
+     ],
+     "status": "case debt"
+    },
+    "0x4a8": {
+     "reached": [
+      "0x98"
+     ],
+     "status": "case debt"
+    }
+   }
+  },
+  "sc_get_ssid_passwd": {
+   "branch_coverage": "67/110",
+   "unproven_sites": {},
+   "strength_hold": "audit A-1222 DOUBT: 0x256, 0x398 and 0x3ee now have screened in-domain witnesses (mask_data fact pending review); 0x6d6 -> 0x6d8 is still unchecked"
+  }
+ },
+ "held_sites": 6
+}
