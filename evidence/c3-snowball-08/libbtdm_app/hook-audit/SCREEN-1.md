@@ -193,3 +193,62 @@ is made. The arm stays uncovered until a searched or hand case with real results
   sections counts as coupled, so most status callees get no twin. A ROM-aware coupling census, or
   searched cases constrained to real results, would restore arms that are in domain.
 - **The counted-arms census** (`counted-arms.json`) predates this screen.
+
+
+## Update, bt-audit-3 (2026-12-22): pair-level coupling, imported fixtures hashed, held holds
+
+The coordinator's rulings of 2026-12-22 ("BT domain screen") change three things.
+
+- **Coupling.** A twin is allowed only for a (body, callee) pair that the bt-slots ROM
+  read/write-set census marks `uncoupled`. The census is
+  `evidence/c3-snowball-08/libbtdm_app/slots/coupling.json` at bt-slots 9de5ad5a, with the
+  printf ruling applied. It has 18 of 253 pairs uncoupled.
+  - `tools/bt_stub_coupling.py` copies those pairs, with the census's commit and SHA-256, into
+    `oracle/rv32/btdm_stub_coupling.json`.
+  - The earlier `mesh_stub_coupling --args-only` list is retired. It allowed twins for callees
+    that read state the case determines.
+  - The in-loop rule still applies (no twin for a callee called more than once in a run).
+  - Three uncoupled pairs are therefore still not twinned, because the callee is called 3, 4
+    and 44 times in a run.
+- **Fixture hashes.** verify.py's `oracle_files` now hashes every fixture module a body imports,
+  transitively (`btdm_app_fixtures.paths`), for example `_llm_scan` and
+  `f_hci_le_set_ext_adv_en_cmd_handler` as imported by other bodies. Before, only the body's own
+  module was hashed.
+- **Held bodies.** Screen (i) was run privately with the held callees included. 46 held
+  bodies realize labels or lose every in-domain case. Each now carries `strength_hold`
+  "pending domain check (held)"; 29 of them go strong →
+  partial. No labels are tracked for them, and the case list stays private.
+
+All 1,515 bodies were regraded. 26 non-held entries changed (`screen-1b.json`). Most lose
+arms that the retired coupling list's twins had reached. Six `unverified` entries come back:
+uncoupled census pairs now give them in-domain twins. One entry becomes `unverified`. Partial
+entries that reach every site again stay partial until the screen is complete.
+
+| Body | Before | After |
+|---|---|---|
+| `ble_txpwr_set` | 7/10 partial (candidate) | 5/10 partial (candidate) |
+| `bt_rf_coex_hook_st_set` | 8/8 strong (whole) | 5/8 partial (whole) |
+| `coex_schm_btdm_callback` | 0/2 partial (candidate) | 2/2 partial (candidate) |
+| `esp_ble_adv_aa_setting` | —  (unverified) | — strong (candidate) |
+| `esp_ble_clear_all_rxerr_cnt` | 0/1 partial (candidate) | 1/1 partial (candidate) |
+| `esp_ble_clear_rand_addr` | —  (unverified) | — strong (candidate) |
+| `esp_ble_rxerr_record_en` | —  (unverified) | — strong (candidate) |
+| `f_hci_le_generate_dhkey_cmd_handler` | 2/2 strong (candidate) | 1/2 partial (candidate) |
+| `hci_host_buf_size_cmd_handler` | — strong (candidate) | —  (unverified) |
+| `hci_le_set_rslv_priv_addr_to_cmd_handler` | 2/2 strong (candidate) | 1/2 partial (candidate) |
+| `lld_wl_search` | 4/4 strong (candidate) | 3/4 partial (candidate) |
+| `llm_rpa_renew_timer_start` | 1/1 strong (candidate) | 0/1 partial (candidate) |
+| `r_bt_bb_isr_hack` | 8/12 partial (candidate) | 11/12 partial (candidate) |
+| `r_ke_task_init` | —  (unverified) | — strong (whole) |
+| `r_ke_task_schedule_hack` | 2/8  (unverified) | 0/8 partial (whole) |
+| `r_ke_timer_init` | —  (unverified) | — strong (whole) |
+| `r_lld_adv_adv_data_update_hack` | 5/5 strong (candidate) | 4/5 partial (candidate) |
+| `r_lld_adv_dynamic_pti_process` | 5/5 strong (candidate) | 2/5 partial (candidate) |
+| `r_lld_adv_scan_rsp_data_update_hack` | 5/5 strong (candidate) | 4/5 partial (candidate) |
+| `r_lld_conn_dynamic_pti_process_hack` | 19/19 strong (whole) | 1/19 partial (whole) |
+| `r_lld_per_adv_dynamic_pti_process` | 7/15 partial (whole) | 1/15 partial (whole) |
+| `r_lld_ral_search` | 4/4 strong (whole) | 3/4 partial (whole) |
+| `r_llm_dev_list_search` | 4/4 strong (whole) | 3/4 partial (whole) |
+| `r_llm_is_dev_synced` | 5/5 partial (whole) | 1/5 partial (whole) |
+| `r_sch_arb_elt_cancel` | 11/11 strong (whole) | 6/11 partial (whole) |
+| `rw_pre_main` | 0/6 partial (whole) | 3/6 partial (whole) |
