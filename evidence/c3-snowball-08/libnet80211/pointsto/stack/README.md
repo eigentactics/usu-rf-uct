@@ -1212,10 +1212,10 @@ So the MAC-list seed is gone, but `g_ic` still escapes in pass 2 at the same sto
 smear (the table has no `smear_census`). The vap/node/`g_ic` writer counts after pass 2 and at convergence are not
 available:
 
-- a two-pass run (`--max-passes 2`) under the 14 GB address-space limit on kagemusha fails with MemoryError while
+- a two-pass run (`--max-passes 2`) under the 14 GB address-space limit on a 30 GB build host fails with MemoryError while
   stringifying the writes after `# pass 2`;
 - the step-17 converged run reached 14.7 GB and failed in pass 3 after 55 minutes;
-- on maldoror (40 GB limit), the maclist converged run was still in pass 3 after 100 minutes (25 GB). The
+- on the largest build host (40 GB limit), the maclist converged run was still in pass 3 after 100 minutes (25 GB). The
   baseline run beside it was stopped by the memory guard when the host's available memory fell below 15 GB.
 
 Only the pass-1 counts above are measured.
