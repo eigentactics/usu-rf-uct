@@ -77,6 +77,8 @@ functions load `g_ic_ptr` (`lui r,0x3fce0` with `-1952(r)`). None of them contai
 immediate offset of 113..119. That is an intra-procedural check only: a ROM callee that receives
 `g_ic` as an argument is not covered. It belongs to premise E.
 
+**Note (2026-12-22, review 68).** The 13/13/17 counts above came from a check review 68 found unsound; they are superseded by the flow-sensitive `../ptapply/romflow.py` (18/18/17 functions deriving `g_ic`, still no store to +113..119; `../ptapply/rom-gic16.txt`). The conclusion is unchanged.
+
 ## 4. Premise E: the escape residue (79 of 81 rows settled, 2 open)
 
 The census's 30 escape groups are 81 distinct (site, register) rows. In each, a `g_ic`-derived

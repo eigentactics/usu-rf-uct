@@ -17,8 +17,14 @@ the globals census tool (`../globals/globflow.py`). Nothing here changes the led
 | ESCAPES-gic row `ieee80211_crypto_encap` 0x72 | `g_ic` (any target outside +572..579) | **complete** on the decap row's premise C: the five cipher encap callees write `key`+152..159 only, keep no copy | [PROOF-esc-crypto_encap.md](PROOF-esc-crypto_encap.md) |
 | `ieee80211_max_bandwidth_negotiation_process` 0x86, 0xa6, 0xc6, 0xd0, 0xf4, 0x10a, 0x12c, 0x142, 0x154 | `g_ic`+16 | **complete given premise E** (79 rows under review with PROOF-wcp-gic116, 2 rows here) and the flagged W-ISR-API window | [PROOF-mbn-gic16.md](PROOF-mbn-gic16.md) |
 
-With the two row proofs, every row of [../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md) has a
-class, so premise E of [../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md)
+**Review 68 (CHANGES on all three) is applied** in the second commit: W-FREE-INVALID named; the
+crypto_encap row re-anchored on the ROM rev3 body the default image runs, with an addend-aware census;
+romgic.py retired for romflow.py; the census scope extended to the other archives; and the escape rows
+ESCAPES-gic.md never enumerated (ROM-originated, one in libespnow) listed and classed in
+[ESCAPES-rom.md](ESCAPES-rom.md).
+
+With the two row proofs and ESCAPES-rom.md, every escape row of
+[../proofs2/ESCAPES-gic.md](../proofs2/ESCAPES-gic.md) and every ROM-originated row has a class, so premise E of [../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic116.md)
 (`wifi_connect_process` 0xfc) has no open row left. The owning lane applies the row changes if the
 review accepts them. For `sta_rx_eapol` the two escape rows are settled the same way; the body stays
 held (private) for its other row.
@@ -35,11 +41,14 @@ worked (run D still iterating); they stay analysis debt.
   `--contexts-out` JSON; prints only names, offsets and context sets.
 - [rootclass.py](rootclass.py): union of the direct-call roots of a function list, by PROOF-started §C
   class (uses `../proofs2/cg.py`).
-- [romgic.py](romgic.py): ROM cross-check for a `g_ic` byte range (stores through registers in
-  functions that load `g_ic_ptr`), printing no instruction text.
+- [romflow.py](romflow.py): flow-sensitive ROM `g_ic` tracker (review 68's, adopted; replaces
+  romgic.py, which review 68 showed unsound). Controls: [controls/run-romflow.sh](controls/run-romflow.sh).
+- [datawords.py](datawords.py): addend-aware data-word census (review 68's, adopted). Control:
+  [controls/run-datawords.sh](controls/run-datawords.sh).
 
 Derived outputs: [census-gic16.txt](census-gic16.txt) (globflow), [roots-gic16.txt](roots-gic16.txt)
-(cg.py), [rom-gic16.txt](rom-gic16.txt) (romgic.py).
+(cg.py), [rom-gic16.txt](rom-gic16.txt) (romflow.py), [datawords-cipher.txt](datawords-cipher.txt)
+(datawords.py).
 
 ## Flagged for a ruling
 
