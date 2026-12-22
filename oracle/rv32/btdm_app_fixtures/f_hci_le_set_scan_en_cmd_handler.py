@@ -28,7 +28,7 @@ SCENARIOS = [
     ([0, 0], dict(states=(0, 7, 0, 0), scan_at=1, hooks="slot_null")),
     ([2, 0], dict()),                                          # bad enable -> 18
     ([1, 2], dict()),                                          # bad filter -> 18
-    ([1, 0], dict(rets={"ip_slot_1196": 9})),                  # no free activity -> 9
+    ([1, 0], dict(states=(1, 2, 3, 1))),                         # no free activity -> 7 (bt-audit)
     ([1, 0], dict(states=(1, 2, 3, 0), param_ptr=None)),       # default parameters allocated
     ([1, 1], dict(states=(1, 2, 3, 0))),                       # start, filter duplicates
     ([1, 0], dict(states=(0, 8, 0, 0), scan_at=1)),            # stopping -> 12

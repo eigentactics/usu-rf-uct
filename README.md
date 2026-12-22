@@ -91,6 +91,10 @@ What the table does not show (counts at main `726abe2f`, after the reproduction 
 - **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
   `evidence/c3-reach-NN/`; the other 1,200 cite only run records in the unpublished evidence
   archive.
+- **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
+  the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
+  world-model cases reach, and no screen yet shows those cases (or the generic ones) to be in the
+  BT domain (`evidence/c3-snowball-08/libbtdm_app/hook-audit/`).
 - **Branch-free bodies.** 2,502 of the `strong` bodies have no conditional branch in retail, so
   the both-ways criterion is empty for them: `strong` there rests on the matching cases and the
   empty-body control alone. The last column sums only the entries that have branch sites.

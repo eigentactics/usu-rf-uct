@@ -71,6 +71,124 @@
    "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
   }
  },
+ "f_hci_le_create_con_cmd_handler": {
+  "25": {
+   "sha256": "e4c32bebee8f62e6a21afb6a135986e825236c6a9344541940bed046de4a2144",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 141) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "27": {
+   "sha256": "6de697c7df80196083247dee2108a5d67e41c07b9ca8e804fe0fa68b3409e8e9",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "28": {
+   "sha256": "d4177ead895a08752dfbf3c1076236e881d8c63d3058600a64d87dc99995428d",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "29": {
+   "sha256": "f05730621041cd63aa26401c21381e0bb770d847b4ddd8411717511b22905910",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "30": {
+   "sha256": "1ad1a0f2546e70b851983c0965bdb46de02f3385f392072d45784e609fb5e7ce",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "31": {
+   "sha256": "2e392b21eea93203513943d3f7ee65c88602871360f9bc535f0f4dbc55fa7a0d",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "32": {
+   "sha256": "3f4e77671d96dffaba3255484449c05aac9dea372d5ce6c32673aae784c33fe6",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "33": {
+   "sha256": "14ca298fc0789a26836446bf5228c98a2d5455fa4ff2aeb9e934df48a4d8dc47",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "34": {
+   "sha256": "33379152ad5c31ba56fa017b03ade70bd3905da25b85dae9fa973320c99a20fd",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "35": {
+   "sha256": "389fc723a73ef25f1f51c1f28e4b527e32f22fb3d33cfbff0a177a1ed9af2b06",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 2) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  }
+ },
+ "f_hci_le_ext_create_con_cmd_handler": {
+  "25": {
+   "sha256": "8d41323357967b1c3368a2f285243c8e2d454649859d09a55046fe51026d0b28",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 162) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  }
+ },
+ "f_hci_le_set_per_adv_param_cmd_handler": {
+  "15": {
+   "sha256": "e6240eb377c8666d2b1b84723123cb30f0e4e34fcfbc7d8e94a7d9cb0f62b2c9",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 255) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "16": {
+   "sha256": "404d0de605a76f36fa379473cec738b201bff84c447bbc1d4a65622dc192411f",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 3) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  }
+ },
+ "f_hci_le_set_scan_en_cmd_handler": {
+  "16": {
+   "sha256": "9db2735d8bb5692c2401ad3669f2b952becf6aedb17e32e4b799ae4b7596d18c",
+   "reason": "r_llm_activity_free_get stub answers 0x64 (*id 0) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "24": {
+   "sha256": "c257f41a18d253c743084825921f66a5ecb3c28f07eac872fa8c5f679f855cb4",
+   "reason": "r_llm_activity_free_get stub answers 0x0 (*id 3) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  }
+ },
+ "f_hci_le_set_scan_param_cmd_handler": {
+  "0": {
+   "sha256": "1b6d1b87d39a26d4daaa00ac601712fa525b86f31c551ce1a48df71d4806c4b9",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "1": {
+   "sha256": "14aea42d8e8490847fed59c17c5278e0cead9d664263e6f170aee1fe8222a454",
+   "reason": "r_llm_activity_free_get stub answers 0x425900 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "2": {
+   "sha256": "3b7ccb9aab8bb09fb26417d2e91f9c939a1ff1fc7bd48c30cef2250dd90a5e98",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "3": {
+   "sha256": "0acbf37532d77099fb22f48b3c4a3b4edba2973bfd922298742773c315c9c95b",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "4": {
+   "sha256": "c040b38d3c6ed0007af974a0fa80036848b95ed5a8f6baa7ef93fd4e0013152f",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "5": {
+   "sha256": "e3499a6b72a263ff8a6eab4d6d48322ac7bca63ee092a8849b8b30943a46b15f",
+   "reason": "r_llm_activity_free_get stub answers 0x425900 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "6": {
+   "sha256": "9cb06935d2bcb864bccd8d36280142ab563f08a1ff58516187961464cbb3bb7c",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "7": {
+   "sha256": "487b4b99659d400ac097893ac7fa94b1440cfec5d3d0dd3e8b4b911f38e87170",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "8": {
+   "sha256": "5cc444682f87f439a6eb230580de265d4770c67947fe78db1dbe1ded2aa93d37",
+   "reason": "r_llm_activity_free_get stub answers 0x425800 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "9": {
+   "sha256": "2a37e1fff48d6cfe14caf8664e711afd0851b6a2dc8eb08a189aa01b6e313d71",
+   "reason": "r_llm_activity_free_get stub answers 0x425900 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "10": {
+   "sha256": "fe54845e0c0510d9b18d70f14b2b035c9b03d47eb3cd5b962e610cd383204b48",
+   "reason": "r_llm_activity_free_get stub answers 0x425a00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  },
+  "11": {
+   "sha256": "eed9b5bf82cf995ee06c86477575571ad1dd5ff3f972aa966cb3a141515677ba",
+   "reason": "r_llm_activity_free_get stub answers 0x425b00 (*id 84) in a case without the activity table and configuration the retail callee reads; retail returns 0 with the first free activity or 7: not shown retail-producible (bt-audit)"
+  }
+ },
  "ftm_initiator_start_session": {
   "5": {
    "sha256": "14148143af94768e364a5e91cbcdb3a022f7f81ca06803600868e58b06810964",
@@ -237,6 +355,16 @@
      4
     ]
    ]
+  }
+ },
+ "r_lld_per_adv_dynamic_pti_process": {
+  "16": {
+   "sha256": "e1a407fa7e96b3eeb488d17f8a3aa32c2a9e25328919e1bf6154693435e52d9d",
+   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)"
+  },
+  "17": {
+   "sha256": "932261fc9d9573c574d7a7f8faa4903fa5b9790ec0bc302a8d4e95380aa6dec0",
+   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)"
   }
  },
  "scan_add_ssid": {

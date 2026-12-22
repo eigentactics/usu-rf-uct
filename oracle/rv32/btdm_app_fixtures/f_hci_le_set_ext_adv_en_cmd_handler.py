@@ -47,7 +47,7 @@ Domain: handles 0..3 (240 is the reserved-range reject) mapped to ids 0..3, up t
 sets, durations 0..0xffff, states and property combinations the activity manager sets."""
 from struct import pack
 
-from btdm_app_fixtures import case_memory
+from btdm_app_fixtures import activity_free_get, case_memory
 
 ARENA = 0x400000
 R = 0x427000
@@ -73,6 +73,10 @@ def _lookup(machine, cpu, rv, n, regs):
 
 
 def _free_act(machine, cpu, rv, n, regs):
+    # The retail callee over the case's activity table (bt-audit); the scripted answer below is
+    # only for cases that do not model the table and configuration (labelled beyond domain).
+    if activity_free_get(machine, cpu, rv, regs, ARENA + P_LLM_ENV):
+        return
     if cpu.reg_read(rv.UC_RISCV_REG_A0) == 0:
         aux = _model(machine).get("w54_aux", [3])
         cpu.mem_write(regs[0], bytes([aux[min(n, len(aux) - 1)]]))
@@ -175,13 +179,13 @@ SCENARIOS = [
     dict(handles=(1,), states=(0, 2, 0, 0), aux_id=(255, 255, 255, 255)),  # already enabled: aux allocated
     dict(handles=(1,), states=(0, 2, 0, 0), aux_id=(255, 0, 255, 255)),    # ... aux set idle
     dict(handles=(1,), states=(0, 2, 1, 0), aux_id=(255, 2, 255, 255)),    # ... aux set busy
-    dict(handles=(1,), states=(0, 2, 0, 0), rets={"ip_slot_1196": 9}),     # ... aux allocation fails
+    dict(handles=(1,), states=(0, 2, 0, 0), rets={"ip_slot_1196": 9}),     # ... aux allocation fails (bt-audit: the retail model answers 0)
     dict(handles=(1,), props=(0, 0x00, 0, 0), states=(0, 2, 0, 0)),        # enabled, not connectable
     dict(handles=(1,), props=(0, 0x10, 0, 0), states=(1, 1, 1, 1), max_events=[7],
          durations=[300]),                                   # start: legacy block fields
     dict(handles=(1,), props=(0, 0x04, 0, 0), states=(1, 1, 1, 1)),        # directed non-connectable
     dict(handles=(1,), props=(0, 0x13, 0, 0), states=(0, 1, 0, 0), rets={"ip_slot_484": 0x0c}),  # start fails
-    dict(handles=(1,), props=(0, 0x13, 0, 0), states=(0, 1, 0, 0), rets={"ip_slot_1196": 7}),    # no aux set
+    dict(handles=(1,), props=(0, 0x13, 0, 0), states=(0, 1, 0, 0), rets={"ip_slot_1196": 7}),    # no aux set (bt-audit: the retail model answers 0)
     dict(handles=(1,), props=(0, 0x00, 0, 0), states=(1, 1, 11, 1), per_id=(255, 2, 255, 255)),  # periodic start
     dict(handles=(1,), props=(0, 0x00, 0, 0), states=(1, 1, 11, 1), per_id=(255, 2, 255, 255),
          rets={"ip_slot_1784": 1}),                          # periodic schedule refused

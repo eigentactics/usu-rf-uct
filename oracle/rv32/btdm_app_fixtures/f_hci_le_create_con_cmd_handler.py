@@ -71,7 +71,7 @@ SCENARIOS = [
     dict(own=4),                                      # bad own type -> 18
     dict(imax=0x28, lat=4, to=0x32),                  # (lat+1)*imax >= 4*timeout -> 18
     dict(imax=0x28, lat=4, to=0x33),                  # just inside
-    dict(rets={"ip_slot_1196": 9}),                   # no free activity -> 9
+    dict(states=(1, 1, 1, 1)),                        # no free activity -> 7 (retail answer, bt-audit)
     dict(rets={"ip_slot_1784": 1}),                   # no schedule -> 13
     dict(rets={"ip_slot_1172": 0x0c}),                # start refused -> 3
     dict(cmin=2, cmax=3),                             # event length floor

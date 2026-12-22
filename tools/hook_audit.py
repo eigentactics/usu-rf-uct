@@ -77,13 +77,30 @@ def arg_relation(u, address, const):
 
 
 def writer_frame():
-    """The callback frame that issued a Python mem_write: file:line, function, callee name."""
+    """The callback frame that issued a Python mem_write: file:line, function, callee name.
+
+    The innermost frame in a fixture module wins: a `*_callbacks.py` observer, or (libbtdm_app)
+    a module under btdm_app_fixtures/, case_families/ or another oracle/rv32 fixture file such as
+    btdm_world.py. verify.py itself is the fallback, so a fixture's helper call is attributed to
+    the fixture rather than to verify.py's shared write helpers."""
+    fallback = None
+    inner = None  # the innermost frame outside this tool, named when only verify.py's run frame matched
     for frame, line in traceback.walk_stack(None):
         path = frame.f_code.co_filename
-        if path.endswith("_callbacks.py") or path.endswith("verify.py") and "rv32" in path:
-            callee = frame.f_locals.get("name") or frame.f_locals.get("callback")
-            return f"{Path(path).name}:{line}:{frame.f_code.co_name}", callee if isinstance(callee, str) else None
-    return "?", None
+        if path.endswith("hook_audit.py"):
+            continue
+        if inner is None and "unicorn" not in path:
+            inner = f"{Path(path).parent.name}/{Path(path).name}:{line}:{frame.f_code.co_name}"
+        if "rv32" not in path:
+            continue
+        callee = frame.f_locals.get("name") or frame.f_locals.get("callback")
+        label = f"{Path(path).name}:{line}:{frame.f_code.co_name}", callee if isinstance(callee, str) else None
+        if path.endswith("verify.py"):
+            fallback = fallback or (f"{label[0]} <- {inner}", label[1])
+            continue
+        if path.endswith("_callbacks.py") or "/rv32/" in path:
+            return label
+    return fallback or ("?", None)
 
 
 def install(verify):
