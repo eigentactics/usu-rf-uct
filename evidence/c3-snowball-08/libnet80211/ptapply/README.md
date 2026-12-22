@@ -23,8 +23,11 @@ class, so premise E of [../proofs2/PROOF-wcp-gic116.md](../proofs2/PROOF-wcp-gic
 review accepts them. For `sta_rx_eapol` the two escape rows are settled the same way; the body stays
 held (private) for its other row.
 
-The heap-field sites (vap+312, vap+324) and the run-D context results are in the sections added below
-when the run finishes.
+The heap-field sites (`ieee80211_auth_construct` 0x118, `ieee80211_ht_attach` 0x172,
+`ieee80211_mgmt_output` 0x24e) have their window analysis in [WINDOWS-vap.md](WINDOWS-vap.md): the
+nested part is closed for 0x118 and (with one aliasing premise) 0x172, and open for 0x24e. Their
+other-context part needs the converged `--channels` contexts, which were not written when this lane
+worked (run D still iterating); they stay analysis debt.
 
 ## Tools here
 
