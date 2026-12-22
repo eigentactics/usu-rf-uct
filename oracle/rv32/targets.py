@@ -543,7 +543,8 @@ def _w49_stub_domain(name, arena):
             mem[boff:boff + 4] = (1).to_bytes(4, "little")
         if flag:
             mem[flag_off] = 0
-        for g, at, width, v, admitted in gbad:
+        # after the fixes above (a field they already set, such as g_change_ap := 0, keeps their value)
+        for g, at, width, v, admitted in _w49_global_bad(gfields, mem):
             mem[at:at + width] = _w49_nearest(admitted, v).to_bytes(width, "little")
         for cb, off, v, allowed, why in pre:
             mem[off:off + 4] = min(allowed).to_bytes(4, "little")

@@ -57,6 +57,12 @@ out["pre"] = [run("esp_smartconfig_start_local", [(sel, 4, 2), (status, 4, v)])[
 pre_twins = run("esp_smartconfig_start_local", [(sel, 4, 2), (status, 4, 3)])[1]
 out["pre_twin"] = int.from_bytes(pre_twins[0][status:status + 4], "little") if pre_twins else None
 
+# the twin keeps the other screens' fixes: a fill byte in g_change_ap (census {0, 1}) is cleared to 0 as
+# PROOF-g_change_ap.md requires, not moved to the nearest census value 1
+flag = W.LAYOUT["g_change_ap"][1]
+why, twins = run("sc_cmp_bssid_crc", [(flag, 1, 0x22)])
+out["flag_twin"] = [why, twins[0][flag] if twins else None]
+
 def screened(gw2, facts2):
     fields = T._w49_global_fields("esp_smartconfig_start_local", gw2, facts2)
     mem = bytearray(0x4000)
@@ -115,6 +121,11 @@ class Wave49Globals(unittest.TestCase):
         for why in (one, three):
             self.assertRegex(why, r"^smartconfig_get_status result 0x[13]: esp_smartconfig_start while a run is active")
         self.assertEqual(self.r["pre_twin"], 0)
+
+    def test_twin_keeps_the_flag_fix(self):
+        why, value = self.r["flag_twin"]
+        self.assertIn("g_change_ap", why)
+        self.assertEqual(value, 0)
 
     def test_census_mutations_miss_the_fill_pattern(self):
         self.assertEqual(self.r["screened"], ["g_SC_Select+0"])
