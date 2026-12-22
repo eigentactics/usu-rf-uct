@@ -402,12 +402,90 @@ def _w49_scan_list_domain(item, arena):
     return args, repaired
 
 
+# Documented API preconditions on a body's entry state, as callee results (coordinator ruling 2026-12-22, audit
+# A-1222): esp_smartconfig_start_local runs only from esp_smartconfig_start (IPC); esp_smartconfig.h @attention 2
+# forbids a second start before esp_smartconfig_stop, and in domain smartconfig_get_status is then 0 at entry
+# (SnifGlob+17 is 0: PROOF-esp_smartconfig_start_local-0xee.md).
+_W49_PRECONDITIONS = {
+    "esp_smartconfig_start_local": (("smartconfig_get_status", frozenset({0}),
+                                     "esp_smartconfig_start while a run is active (esp_smartconfig.h @attention 2; "
+                                     "ruling 2026-12-22; PROOF-esp_smartconfig_start_local-0xee.md)"),),
+}
+
+
+def _w49_global_fields(name, gw=None, facts=None):
+    """Audit A-1222: the libsmartconfig global fields the body (and its KEEP_REAL callees) load directly,
+    with the values an in-domain writer can leave there: [(label, arena offset, width, admitted)], where
+    admitted is a frozenset or an inclusive (lo, hi) range. From w49_global_writers.json
+    (tools/mesh_global_writers.py --bodies-archive libsmartconfig.a --all-archives --data: anchor- and
+    addend-aware, initial value plus every store constant; escaping, non-constant and mixed-width fields
+    are unconstrained and not checked), with w49_global_facts.json's proven values in place of a
+    non-constant census row. The fixture fills every LAYOUT global with a byte pattern, so without this
+    a case could reach arms through a value no writer stores (g_SC_Select >= 4, A-1222 finding 1)."""
+    import json
+    from pathlib import Path
+    import wave49_callbacks as w49
+    here = Path(__file__).resolve().parent
+    if gw is None:   # (tables are parameters only for the controls, tools/test_wave49_globals.py)
+        gw = json.loads((here / "w49_global_writers.json").read_text())
+    if facts is None:
+        facts = json.loads((here / "w49_global_facts.json").read_text())["fields"]
+    out, seen = [], set()
+    for body in (name, *sorted(w49.KEEP_REAL.get(name, ()))):
+        for gid, off, width in gw["loads"].get(body, ()):
+            row = gw["objects"].get(gid)
+            if row is None or (gid, off, width) in seen:
+                continue
+            seen.add((gid, off, width))
+            field = row["fields"].get(f"{off}:{width}", {})
+            fact = facts.get(f"{row['name']}+{off}:{width}")
+            if fact is not None and not row["escapes"] and field.get("unconstrained") == "non_constant":
+                admitted = frozenset(fact["values"]) if "values" in fact else tuple(fact["range"])
+            elif "values" in field:
+                admitted = frozenset(field["values"])
+            else:
+                continue
+            base = w49.LAYOUT.get(row["name"])
+            if base is None:
+                base = next((v for v in w49.LAYOUT.values() if row["section"] in v[0]), None)
+            if base is None or off + width > base[2]:
+                continue
+            out.append((f"{row['name']}+{off}", base[1] + off, width, admitted))
+    return out
+
+
+def _w49_admits(admitted, v):
+    return admitted[0] <= v <= admitted[1] if isinstance(admitted, tuple) else v in admitted
+
+
+def _w49_nearest(admitted, v):
+    """The admitted value nearest V (the twin's value; ties to the smaller)."""
+    if isinstance(admitted, tuple):
+        return min(max(v, admitted[0]), admitted[1])
+    return min(sorted(admitted), key=lambda x: abs(x - v))
+
+
+def _w49_global_bad(gfields, memory):
+    """[(label, at, width, value, admitted)] for each screened field the case's memory holds out of set."""
+    bad = []
+    for g, at, width, admitted in gfields:
+        if at + width <= len(memory):
+            v = int.from_bytes(bytes(memory[at:at + width]), "little")
+            if not _w49_admits(admitted, v):
+                bad.append((g, at, width, v, admitted))
+    return bad
+
+
 def _w49_stub_domain(name, arena):
     """Label a wave49 case beyond domain when its body calls a stub whose result in the case is not
     one the real callee returns (wave49_callbacks.STUB_RETURNS; tools/stub_retsets.py over retail).
     The label names the stub and the value. Bodies' direct stub calls: w49_stub_callers.json
     (relocations of the pinned archive). Each labelled case also gets an in-domain twin with real
-    results, yielded after all the body's other cases (label.twins)."""
+    results, yielded after all the body's other cases (label.twins).
+    Audit A-1222 (coordinator rulings 2026-12-22) adds two checks with the same label-and-twin rule:
+    a global field the body loads holding a value no in-domain writer stores (_w49_global_fields; the
+    twin takes the nearest admitted value), and a documented API precondition on a callee result
+    (_W49_PRECONDITIONS; the twin takes the allowed result)."""
     import json
     from pathlib import Path
     import domain_label
@@ -435,19 +513,24 @@ def _w49_stub_domain(name, arena):
         return off if 0 <= off <= len(memory) - 4 else None
 
     list_walker = "sc_cmp_bssid_crc" in w49.KEEP_REAL.get(name, ())
+    gfields = _w49_global_fields(name)
+    precond = [(cb, w49.RET_MAP[cb] - arena, allowed, why) for cb, allowed, why in _W49_PRECONDITIONS.get(name, ())]
 
     def label(item):
         if list_walker:
             item = _w49_scan_list_domain(item, arena)
         args, memory = item
-        if not (checks or band_reader or flag_reader) or domain_label.reason_of(memory):
+        if not (checks or band_reader or flag_reader or gfields or precond) or domain_label.reason_of(memory):
             return item
         bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
         bad = [b for b in bad if b[2] not in w49.STUB_RETURNS[b[0]]]
+        pre = [(cb, off, v, allowed, why) for cb, off, allowed, why in precond
+               for v in [int.from_bytes(bytes(memory[off:off + 4]), "little")] if v not in allowed]
         boff = band_off(memory) if band_reader else None
         band = int.from_bytes(bytes(memory[boff:boff + 4]), "little") if boff is not None else 1
         flag = memory[flag_off] if flag_reader else 0
-        if not bad and band == 1 and flag == 0:
+        gbad = _w49_global_bad(gfields, memory)
+        if not bad and band == 1 and flag == 0 and not gbad and not pre:
             return item
         # The in-domain twin: every out-of-table result replaced by the callee's first non-zero real
         # result (an impossible value was always non-zero: 0 is in every table). Twins run after all
@@ -460,10 +543,22 @@ def _w49_stub_domain(name, arena):
             mem[boff:boff + 4] = (1).to_bytes(4, "little")
         if flag:
             mem[flag_off] = 0
+        for g, at, width, v, admitted in gbad:
+            mem[at:at + width] = _w49_nearest(admitted, v).to_bytes(width, "little")
+        for cb, off, v, allowed, why in pre:
+            mem[off:off + 4] = min(allowed).to_bytes(4, "little")
         twin = CaseMemory(bytes(mem))
         if getattr(memory, LIST_REPAIRED, None):
             setattr(twin, LIST_REPAIRED, getattr(memory, LIST_REPAIRED))
         twins.append((args, twin))
+        if not bad and pre:
+            # a documented API precondition the case breaks (coordinator ruling 2026-12-22)
+            cb, _, v, _, why = pre[0]
+            return args, domain_label.label(memory, f"{cb} result {v:#x}: {why}")
+        if not bad and band == 1 and flag == 0:
+            g, at, width, v, _ = gbad[0]
+            return args, domain_label.label(memory, f"global {g} = {v:#x}: no in-domain writer stores it "
+                                                    "(w49_global_writers.json, w49_global_facts.json; audit A-1222)")
         if not bad and band == 1:
             return args, domain_label.label(memory, "band-mode flag (g_change_ap) set only for band AUTO; "
                                                     "out of domain on C3, review 29 (PROOF-g_change_ap.md)")
