@@ -458,6 +458,8 @@ def main():
                     'of a global or plain heap object writes the copied content to the overlapping words instead of smearing the object')
     ap.add_argument('--osi-event-copy', action='store_true', help='pt-stack: the adapter _event_post copies size bytes of its '
                     'data argument (esp_event_post): only those bytes\' contents escape, nothing is written through it')
+    ap.add_argument('--ind-arity', default=None, help='pt-stack: JSON {"sites": {"FN+0xADDR": {"nargs": N, "provenance": ...}}}: '
+                    'the callee type at an indirect call passes only the first N argument registers')
     ap.add_argument('--copy-bounds', default=None, help='pt-stack: JSON {"sites": {"FN+0xADDR": {"max": N, "provenance": ...}}}: '
                     'a reviewed bound on a block copy\'s length at that call (used by --range-copies)')
     ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
@@ -495,6 +497,12 @@ def main():
         EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     COPYB, COPYB_USED = None, set()
+    INDAR, INDAR_USED = {}, set()
+    if A.ind_arity:
+        iaj_ = json.load(open(A.ind_arity)); assert iaj_.get('schema') == 'ind-arity/1', 'ind-arity schema'
+        assert all(e.get('provenance') for e in iaj_['sites'].values()), 'ind-arity: every site needs a provenance'
+        for k_, e_ in iaj_['sites'].items():
+            fn_, ad_ = k_.rsplit('+', 1); INDAR[(fn_, int(ad_, 16))] = int(e_['nargs'])
     if A.copy_bounds:
         cbj_ = json.load(open(A.copy_bounds)); assert cbj_.get('schema') == 'copy-bounds/1', 'copy-bounds schema'
         COPYB = {k: int(e['max']) for k, e in cbj_['sites'].items()}
@@ -1862,6 +1870,12 @@ def main():
                         setRET(f, v('a0'), v('a1') if A.exact_ret else None); succ = []
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
+                    if (f.name, a) in INDAR:
+                        # pt-stack --ind-arity: the reviewed callee type passes only the first n argument registers (the
+                        # others are caller-saved: the call clobbers them, and the callee does not read them)
+                        INDAR_USED.add((f.name, a))
+                        for r in ARGS[INDAR[(f.name, a)]:]:
+                            if r != jreg(o): setr(r, {X})
                     if CHN is not None:   # pt-channels
                         tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); succ = [nxt[a]]; tg = 'done'
                     else: tg = resolve_ind(v(o[-1])); ires_note(tg)
@@ -1878,6 +1892,10 @@ def main():
                     if sw_ is not None and a in sw_: succ = sorted(t for t in jt_ if t in f.ins) if jt_ else sorted(f.ins)
                     elif jt_ and sw_ is None: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
+                        if (f.name, a) in INDAR:   # pt-stack --ind-arity (an indirect tail call)
+                            INDAR_USED.add((f.name, a))
+                            for r in ARGS[INDAR[(f.name, a)]:]:
+                                if r != jreg(o): setr(r, {X})
                         if CHN is not None:   # pt-channels
                             tg = CHN.resolve(f, v(jreg(o))); ires_note(tg); do_call(tg, None, True, ind_ext=ind_ext_of(tg, o)); tg = 'done'
                         else: tg = resolve_ind(v(o[0])); ires_note(tg)
@@ -2199,7 +2217,7 @@ def main():
                 else: val = ('osi', r_[1], frozenset(r_[2]))
                 seeds[(id(g_), int(a_))] = val
         SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
-                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy)
+                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy, ind_arity=INDAR)
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)
@@ -2300,6 +2318,7 @@ def main():
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     if COPYB is not None:
         for k_ in sorted(COPYB): print('COPYBOUND\t%s\t%d\t%s' % (k_, COPYB[k_], 'used' if k_ in COPYB_USED else 'unused'))
+    for k_ in sorted(INDAR): print('INDARITY\t%s+0x%x\t%d\t%s' % (k_[0], k_[1], INDAR[k_], 'used' if k_ in INDAR_USED else 'unused'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
     if SU is not None and A.stack_ires:
