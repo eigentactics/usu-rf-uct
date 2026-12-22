@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# run.sh log (pct_n, controls, mutations), 2026-12-22
+components/esp_wifi/lib/esp32c3/libcore.a: OK
+components/esp_wifi/lib/esp32c3/libespnow.a: OK
+components/esp_wifi/lib/esp32c3/libmesh.a: OK
+components/esp_wifi/lib/esp32c3/libnet80211.a: OK
+components/esp_wifi/lib/esp32c3/libpp.a: OK
+components/esp_wifi/lib/esp32c3/libsmartconfig.a: OK
+components/esp_wifi/lib/esp32c3/libwapi.a: OK
+# 2901 functions, 380 in the root call closure
+# 200 analyses, 181 queued
+# slow: mesh_nwk_task_main 14.5s
+# converged after 385 analyses
+libmesh.a	0
+libnet80211.a	0
+libpp.a	0
+libcore.a	0
+libespnow.a	0
+libsmartconfig.a	0
+libwapi.a	0
+ok   CASE 0: baseline push sees {48,6}
+ok   CASE 0: baseline has no escape
+ok   CASE 0: transitive callee listed (w_cond via w_chain, offset 8)
+ok   CASE 1: overlapping callee write 39
+ok   CASE 1: watched store from w_over
+ok   CASE 2: variable-offset writer flagged
+ok   CASE 3: callee keeps the address
+ok   CASE 4: function-pointer call
+ok   CASE 5: frame address in a slot the callee reads
+ok   CASE 6: direct store reaches the push
+ok   CASE 7: killed direct store does not reach the push
+ok   CASE 8: two-level write with an argument value
+ok   CASE 9: untabled external
+ok   CASE 10: conditional write joins (weak)
+ok   CASE 11: bounded counting loop: exact offsets, no unknown write
+ok   CASE 11: bounded counting loop: no unknown write
+ok   CASE 12: counting loop that reaches the word (byte 34)
+ok   CASE 12: the push sees a non-constant word
+ok   CASE 12: counting loop: no unknown write
+base: PUSH	mesh_nwk_task_main+0x2c2	a0={sp-248}	sp+616:{17,26,31,32,33,34,36,43,48,6,8}
+M1: PUSH	mesh_nwk_task_main+0x2c2	a0={sp-248}	sp+616:{17,26,31,32,33,34,36,39,43,48,6,8}
+ok   M1 (reselect stores 39): 39 reaches the push
+M2: PUSH	mesh_nwk_task_main+0x2c2	a0={sp-248}	sp+616:{X}
+ok   M2: a non-constant value reaches the push
+M3: PUSH	mesh_nwk_task_main+0x2c2	a0={sp-248}	sp+616:{X}
+ok   M3: a non-constant value reaches the push
+M4: PUSH	mesh_nwk_task_main+0x2c2	a0={sp-248}	sp+616:{17,26,31,32,33,34,36,43,48,6,8}
+ok   M4: unchanged
