@@ -206,7 +206,19 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
 
   Review 82 fix: a `--layout` sub-object view escapes its whole base's contents.
 
-  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`), 56 checks and 20 mutants.
+  Review 83: `--const-add` keeps a shifted offset only inside its object (`GSIZE`, or a fixed `--alloc` size), and
+  otherwise falls back; each run prints a `## CONSTADD` summary.
+
+  - follow-up 2 (stackuse.py and ptsto.py, all with `--stack-summaries`):
+    - `--a1-live` (with `--exact-ret`): A-RET32 as a checked fact. Interprocedural a1 liveness at returns, X for a
+      dead a1 after calls, and no PARAM binding of a register that is dead into the callee.
+    - `--su-quiet-frame`: an own-frame address handed to an `OSI_QUIET` slot, or word-stored at a known own-frame
+      offset, does not leak the frame (wifi_log's va_list).
+    - `--su-copy-bounds` (with `--copy-bounds`): the summaries use the reviewed copy bounds. C3 entry
+      `ieee80211_phy_mode_show+0x3a`, 6.
+
+  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`, `c_r83.S`, `c_r83b.S`, `c_a1.S`,
+  `c_qf.S`), 92 checks and 37 mutants.
   `stack/controls-stack.sh` passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# pt-getie controls: ptsto.py --ret-uses with use 'read-bytes', --null-edges, --null-index and --const-add (RETM.md;
-# scenarios in c_retm.S, c_nidx.S and c_cadd.S). Needs
+# pt-getie controls: ptsto.py --ret-uses with use 'read-bytes', --null-edges, --null-index, --const-add, --a1-live,
+# --su-quiet-frame and --su-copy-bounds (RETM.md; scenarios in c_retm.S, c_nidx.S, c_cadd.S, c_r83.S, c_a1.S, c_qf.S). Needs
 # riscv32-esp-elf-as on PATH. Each check runs without and with the option; every mutant of the implementation must
 # fail at least one check.
 set -uo pipefail
@@ -11,6 +11,14 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; fail=0
 for c in 1 2 3 4 5 6 7 8 9 10 11 12; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r$c.o" c_retm.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/n$c.o" c_nidx.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ca$c.o" c_cadd.S || exit 1; done
+for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/a1c$c.o" c_a1.S || exit 1; done
+printf 'c1\tcontrol\tscalar\nc2\tcontrol\tscalar\n' > "$D/refs_a1s.txt"; printf 'c1\tcontrol\t-\nc2\tcontrol\tscalar\n' > "$D/refs_a1n.txt"
+for c in 1 2 3 4 5 6 7 8 9; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/q$c.o" c_r83.S || exit 1; done
+printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nixa\tcontrol\tvoid\nixb\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_q.txt"
+for c in 1 2 3 4 5; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/qf$c.o" c_qf.S || exit 1; done
+printf 'cad\tcontrol\tscalar\n' > "$D/refs_qf.txt"
+echo '{"336": ["_log_writev", 4, false], "400": ["_queue_send", 3, false]}' > "$D/osi_qf.json"
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/b$c.o" c_r83b.S || exit 1; done
 printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
 printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_n.txt"
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
@@ -98,6 +106,55 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     e=$(cesc --const-add "$D/ca3.o")
     lacks 'const-add signed'     "$e" g_obj:
     has   'const-add signed'     "$e" w@off=4
+    # --a1-live (c_a1.S): a register dead into a call carries nothing into the shared callee; a1 dead after a call is X
+    aesc() { local r=$1; shift; PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret \
+               --stack-summaries --entry-refs "$D/$r" "$@" 2>&1 | awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF}' | sort -u | xargs; }
+    has   'a1 base 1'        "$(aesc refs_a1s.txt "$D/a1c1.o")" g_obj:extern:ext_sink
+    lacks 'a1 dead'          "$(aesc refs_a1s.txt --a1-live "$D/a1c1.o")" g_obj:
+    has   'a1 read'          "$(aesc refs_a1s.txt --a1-live "$D/a1c2.o")" g_obj:extern:ext_sink
+    has   'a1 callee-read'   "$(aesc refs_a1s.txt --a1-live "$D/a1c3.o")" g_obj:extern:ext_sink
+    has   'a1 base 4'        "$(aesc refs_a1s.txt "$D/a1c4.o")" g_obj:extern:ext_sink
+    lacks 'a1 tail dead'     "$(aesc refs_a1s.txt --a1-live "$D/a1c4.o")" g_obj:
+    has   'a1 tail read'     "$(aesc refs_a1s.txt --a1-live "$D/a1c7.o")" g_obj:extern:ext_sink
+    has   'a1 entry'         "$(aesc refs_a1n.txt --a1-live "$D/a1c5.o")" g_obj:return-to-external
+    has   'a1 taken'         "$(aesc refs_a1s.txt --a1-live "$D/a1c6.o")" g_obj:extern:ext_sink
+    if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --stack-summaries --a1-live "$D/a1c1.o" >/dev/null 2>&1; then echo "FAIL a1-live without --exact-ret: accepted"
+    else echo "ok   a1-live without --exact-ret: refused"; fi
+    # review 83 (c_r83.S): a non-zero NULL-page base, an index set, ranged and mixed const-add addends, the bounds check
+    q() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs_q.txt" \
+            --index --gfield g_big:28:4 --gfield g_big:4096:4 "$@" 2>&1 |
+          awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF} /^GWRITE/{print "w@" $6}' | sort -u | xargs; }
+    has   'r83 ni base-value'   "$(q --null-index "$D/q1.o")" g_obj:store-through-untracked
+    lacks 'r83 ni base-small'   "$(q --null-index "$D/q5.o")" g_obj:
+    has   'r83 ni index-set'    "$(q --null-index "$D/q2.o")" g_obj:store-through-untracked
+    has   'r83 ca ranged'       "$(q --const-add "$D/q3.o")" w@off=E0..28/4
+    has   'r83 ca partial'      "$(q --const-add "$D/q4.o")" g_obj:store-through-untracked
+    has   'r83 ca zero-or-X'    "$(q --const-add "$D/q6.o")" g_obj:store-through-untracked
+    has   'r83 ca lui-or-range' "$(q --const-add "$D/q7.o")" g_obj:store-through-untracked
+    has   'r83 ca in-bounds'    "$(q --const-add "$D/q8.o")" w@off=4096
+    lacks 'r83 ca in-bounds'    "$(q --const-add "$D/q8.o")" g_obj:
+    has   'r83 ca out-of-bounds' "$(q --const-add "$D/q9.o")" g_obj:store-through-untracked
+    # --su-quiet-frame / --su-copy-bounds (c_qf.S): the wifi_log va_list and the strcpy-of-constants callee
+    qf() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi_qf.json" --fnptr --exact-ret --stack-summaries \
+             --ext-table ../ext/ext_table.json --entry-refs "$D/refs_qf.txt" "$@" 2>&1 |
+           awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF} /^COPYBOUND/{print "cb:" $2 ":" $4}' | sort -u | xargs; }
+    for c in 1 2 3 4 5; do has "qf base $c" "$(qf "$D/qf$c.o")" g_obj:spill-to-escaped-stack; done
+    lacks 'qf quiet va_list'     "$(qf --su-quiet-frame "$D/qf1.o")" g_obj:
+    has   'qf loud slot'         "$(qf --su-quiet-frame "$D/qf2.o")" g_obj:spill-to-escaped-stack
+    has   'qf global store'      "$(qf --su-quiet-frame "$D/qf3.o")" g_obj:spill-to-escaped-stack
+    has   'qf reloaded'          "$(qf --su-quiet-frame "$D/qf4.o")" g_obj:spill-to-escaped-stack
+    e=$(qf --range-copies --copy-bounds qf_ctl.json --su-copy-bounds "$D/qf5.o")
+    lacks 'qf copy bound'        "$e" g_obj:
+    has   'qf copy bound'        "$e" cb:pm+0xe:used
+    e=$(qf --range-copies --copy-bounds qf_ctl_wrong.json --su-copy-bounds "$D/qf5.o")
+    has   'qf copy bound wrong'  "$e" g_obj:spill-to-escaped-stack
+    has   'qf copy bound wrong'  "$e" cb:pm+0xa:unused
+    # review 83 re-check (c_r83b.S): the bounds check's ends (negative global offset, past an allocation, inside one)
+    bq() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --fnptr --exact-ret \
+             --entry-refs "$D/refs_c.txt" --index --null-edges "$@" 2>&1 | awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF}' | sort -u | xargs; }
+    has   'r83b G negative'     "$(bq --const-add "$D/b1.o")" g_obj:store-through-untracked
+    has   'r83b T past alloc'   "$(bq --const-add "$D/b2.o")" g_obj:store-through-untracked
+    lacks 'r83b T in alloc'     "$(bq --const-add "$D/b3.o")" g_obj:
     # the schema refuses a read-bytes entry without a bound
     echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
     if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
@@ -110,13 +167,20 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
 }
 out=$(checks ..); echo "$out"; [[ $out == *FAIL* ]] && fail=1
 echo "checks: $(grep -c '^ok' <<<"$out") ok, $(grep -c '^FAIL' <<<"$out") failed"
-mutant() {   # $1 name, $2 python expression applied to ptsto.py's text s
+mutant() {   # $1 name, $2 python expression applied to ptsto.py's text s ('-': none); optional $3 FILE $4 expression for it
     local M; M=$(mktemp -d); cp ../*.py "$M/"; mkdir -p "$M/node"; cp ../node/*.py "$M/node/" 2>/dev/null
-    python3 - "$M/ptsto.py" "$2" <<'PY' || { echo "FAIL mutant $1: did not apply"; rm -rf "$M"; return 1; }
+    local name=$1; shift; set -- ptsto.py "$@"
+    while [[ $# -ge 2 ]]; do
+        if [[ $2 != - ]]; then
+            python3 - "$M/$1" "$2" <<'PY' || { echo "FAIL mutant $name: did not apply ($1)"; rm -rf "$M"; return 1; }
 import sys
 p, e = sys.argv[1], sys.argv[2]; s = open(p).read(); t = eval(e)
 assert t != s, 'no change'; open(p, 'w').write(t)
 PY
+        fi
+        shift 2
+    done
+    set -- "$name"
     local n; n=$(checks "$M" | grep -c '^FAIL'); rm -rf "$M"
     if [[ $n -gt 0 ]]; then echo "ok   mutant $1: $n check(s) fail"; else echo "FAIL mutant $1: every check passes"; return 1; fi
 }
@@ -138,8 +202,25 @@ mutant null-edge-off        "s.replace('if A.null_edges and mn in', 'if False an
 # (Dropping the < 0x1000 guard is an equivalent mutant: an R base past the page is untracked at its use, like X;
 # the guard only keeps the rule's scope to the A-NULL page. Not listed.)
 mutant null-index-x-as-null "s.replace('y_ = sc(y)\n', 'y_ = sc(y) or (\\'R\\', 0, 0, 1)\n').replace('elif A.null_index and sc(y) is not None and sc(y)[2] is not None', 'elif A.null_index and (sc(y) or (\\'R\\', 0, 0, 1))[2] is not None')" || fail=1
+mutant r83-ni-base-ignored  "s.replace('out.add(mkR(y_[1] + r[1], y_[2] + r[2],', 'out.add(mkR(r[1], r[2],').replace('and sc(y)[2] + max(r[2] for r in rs) < 0x1000', 'and max(r[2] for r in rs) < 0x1000')" || fail=1
+mutant r83-ca-ranged        "s.replace('elif r is not None and r[1] == r[2]: ds.add(r[1])', 'elif r is not None: ds.add(r[1])')" || fail=1
+mutant r83-ca-partial       "s.replace('                        else: ds = None; break\n', '                        else: continue\n')" || fail=1
+mutant const-add-unchecked  "s.replace('if ok_: out.add(z); CADD[0] += 1', 'if True: out.add(z); CADD[0] += 1')" || fail=1
 mutant null-index-off       "s.replace('elif A.null_index and sc(y) is not None', 'elif False and sc(y) is not None')" || fail=1
-mutant const-add-unsigned   "s.replace('d - (1 << 32) if d >= (1 << 31) else d)', 'd)')" || fail=1
-mutant const-add-no-shift   "s.replace('for d in ds: out |= shift(frozenset(ps), d - (1 << 32) if d >= (1 << 31) else d)', 'for d in ds: out |= shift(frozenset(ps), 0)')" || fail=1
+mutant const-add-unsigned   "s.replace('d = d - (1 << 32) if d >= (1 << 31) else d', 'd = d')" || fail=1
+mutant const-add-no-shift   "s.replace('for z in shift(frozenset({y}), d):', 'for z in shift(frozenset({y}), 0):')" || fail=1
 mutant const-add-off        "s.replace('            if A.const_add:\n', '            if False:\n')" || fail=1
+mutant a1-bind-always       "s.replace('dead_in = {r for r in ARGS if r not in SU.USE[id(g)] and not (r in SU.PASS[id(g)] and r in lo_)}', 'dead_in = set()')" || fail=1
+mutant a1-no-pass           "s.replace(' and not (r in SU.PASS[id(g)] and r in lo_)}', '}')" || fail=1
+mutant a1-site-always-dead  "s.replace('if not SU.live_after(f, a)[1]: R[\\'a1\\'] = frozenset({X})', 'R[\\'a1\\'] = frozenset({X})')" || fail=1
+mutant a1-tail-dead         "s.replace(\"if tail_: lo_ = {'a0'} | ({'a1'} if SU.A1 is None or SU.A1.get(id(f), True) else set())\", \"if tail_: lo_ = {'a0'}\")" || fail=1
+mutant a1-entry-unforced    "s.replace('(id(f) in entry_ext and f.name not in ENTRY_VOID) or id(f) in taken', 'id(f) in taken')" || fail=1
+mutant a1-taken-unforced    "s.replace('(id(f) in entry_ext and f.name not in ENTRY_VOID) or id(f) in taken', '(id(f) in entry_ext and f.name not in ENTRY_VOID)')" stackuse.py "s.replace('if s.A1 is not None and not s.A1.get(id(g), True): s.A1[id(g)] = True', 'if False:')" || fail=1
+mutant a1-tail-a1-not-propagated - stackuse.py "s.replace('(s.A1.get(id(c), True) if tail else', '(False if tail else')" || fail=1
+mutant qf-any-slot-quiet    - stackuse.py "s.replace('and not (ctx.quiet_frame and r_[2] <= OSI_QUIET)', 'and not ctx.quiet_frame')" || fail=1
+mutant qf-any-store         - stackuse.py "s.replace(\"and mn == 'sw' and sps and not others and all(x[1] is not None for x in sps))\", \"and mn == 'sw')\")" || fail=1
+mutant cb-any-site          - stackuse.py "s.replace('if ln is None and at is not None and at in ctx.copy_bounds: ln = ctx.copy_bounds[at]', 'if ln is None and ctx.copy_bounds: ln = next(iter(ctx.copy_bounds.values()))')" || fail=1
+mutant r83b-G-neg-ok        "s.replace('(z[0] == \\'G\\' and z[1] in GSIZE and 0 <= z[2] <= GSIZE[z[1]])', '(z[0] == \\'G\\' and z[1] in GSIZE and z[2] <= GSIZE[z[1]])')" || fail=1
+mutant r83b-T-no-upper      "s.replace('TSIZE.get(z[1]) is not None and 0 <= z[2] <= TSIZE[z[1]]', '0 <= z[2]')" || fail=1
+mutant r83b-G-no-upper      "s.replace('0 <= z[2] <= GSIZE[z[1]])', '0 <= z[2])')" || fail=1
 exit $fail

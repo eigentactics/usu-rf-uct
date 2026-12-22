@@ -138,9 +138,21 @@ class Summaries:
     track, every indirect call may reach anything (TOP), as before."""
 
     def __init__(s, funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None,
-                 track=False, seeds=None, subword_scalar=False, event_copy=False, ind_arity=None):
+                 track=False, seeds=None, subword_scalar=False, event_copy=False, ind_arity=None, a1_forced=None,
+                 quiet_frame=False, copy_bounds=None):
         s.funcs, s.resolve, s.symadd, s.ext, s.log, s.track = funcs, resolve, symadd, ext, log, track
+        # pt-getie --a1-live: A1[id(f)] says whether a1 may be read after f returns (by a direct caller, per that call
+        # site's liveness, or through a tail call, per the tail-caller's A1). Functions in a1_forced (entered from
+        # outside the analysed set or address-taken) always count as read. None: off (every return reads a1).
+        s.A1 = None if a1_forced is None else {id(f): (id(f) in a1_forced) for f in funcs}
+        s.a1_forced = a1_forced
         s.subword_scalar = subword_scalar
+        # pt-getie --su-quiet-frame: an own-frame address handed to an OSI_QUIET adapter slot, or word-stored at a known
+        # offset of the own frame (where S tracks it like a spilled parameter), does not leak the frame
+        s.quiet_frame = quiet_frame
+        # pt-getie --su-copy-bounds: reviewed copy lengths ({(function name, address): max bytes}) for copy-kind
+        # externals whose length the summary cannot see (e.g. strcpy of constant strings)
+        s.copy_bounds = copy_bounds or {}; s.cb_used = set()
         s.event_copy = event_copy   # pt-stack --osi-event-copy: _event_post reads [data, data + size), keeps nothing of it
         s.ind_arity = ind_arity or {}   # pt-stack --ind-arity: {(function name, address): number of argument registers}
         s.sets = (set(copy), set(zero), set(charw), set(noesc))
@@ -166,6 +178,11 @@ class Summaries:
                 if nx is None: stack.pop(); s.order[id(g)] = next(post); continue
                 s.order[id(nx)] = None; stack.append((nx, iter(sorted(s.callees[id(nx)], key=lambda h: (h.mem, h.name)))))
         s._run(list(funcs))
+        if s.A1 is not None:
+            s.SITES = {id(f): _call_sites(f, s) for f in funcs}
+            s._a1_fix(list(funcs))
+            if log: log('# stackuse: a1-live: a1 read after the return of %d of %d functions (%d forced)' % (
+                sum(1 for v in s.A1.values() if v), len(funcs), len(s.a1_forced)))
         if log: log('# stackuse: %d functions, %d runs' % (len(funcs), s.runs))
 
     def __getitem__(s, k): return s.SUM[k]
@@ -182,8 +199,27 @@ class Summaries:
         if isinstance(new, tuple) and new[0] == 'fns':
             for g in new[1]:
                 if id(g) in s.order: s.callers.setdefault(id(g), set()).add(f); s.callees[id(f)].add(g)
+                # pt-getie --a1-live: an indirect callee's return may be read by any caller (not tracked per site)
+                if s.A1 is not None and not s.A1.get(id(g), True): s.A1[id(g)] = True; s.version += 1; s._run([g]); s._a1_fix([g])
         v0 = s.version; s._run([f])
+        if s.A1 is not None: s._a1_fix([f])
         return s.version != v0
+
+    def _a1_fix(s, todo):
+        """pt-getie --a1-live: grow A1 to its least fixpoint from the call sites of the functions in todo (whose liveness
+        changed), rerunning the liveness of every function whose A1 becomes True"""
+        work = list(todo)
+        while work:
+            grow = set()
+            for c in work:
+                for a, g, tail in s.SITES.get(id(c), ()):
+                    if s.A1.get(id(g), True): continue
+                    if (s.A1.get(id(c), True) if tail else s.LA.get(id(c), {}).get(a, (True, True))[1]): grow.add(id(g))
+            for gid in grow: s.A1[gid] = True
+            if not grow: break
+            s.version += 1
+            work = [s.byid[gid] for gid in grow]
+            s._run(work)
 
     def _run(s, todo):
         work = [(s.order[id(f)], id(f)) for f in todo]; heapq.heapify(work); queued = {id(f) for f in todo}
@@ -326,7 +362,8 @@ def _liveness(f, S):
         return live, out_of
     live_u, _ = solve(frozenset())
     live_p, _ = solve(AS)
-    live_r, out_r = solve(frozenset(RETREGS))
+    # pt-getie --a1-live: a return reads a1 only when a caller may read it after f returns (S.A1)
+    live_r, out_r = solve(frozenset(RETREGS) if S.A1 is None or S.A1.get(id(f), True) else frozenset({'a0'}))
     la = {}
     for a in addrs:
         nd = node[a]
@@ -350,6 +387,26 @@ def _join_use(u, old):
 
 def _callrel(ins):
     return [s for t, s in ins['rel'] if t in ('R_RISCV_CALL', 'R_RISCV_CALL_PLT')]
+
+
+def _call_sites(f, S):
+    """pt-getie --a1-live: the direct call and tail-call sites of f, as (address, analysed callee, tail)"""
+    out = []; addrs = sorted(f.ins)
+    for i, a in enumerate(addrs):
+        ins = f.ins[a]; mn, o = ins['mn'], ins['ops']
+        prev = f.ins.get(addrs[i - 1]) if i > 0 else None
+        pc = _callrel(prev) if prev else []
+        name, tail = None, False
+        if mn in ('jalr', 'jr') and pc: name, tail = S.symadd(pc[0])[0], mn == 'jr' or (o and o[0] == 'zero')
+        elif mn in ('jal', 'j', 'c.j'):
+            rels = [x for t, x in ins['rel'] if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
+            if rels and not rels[0].startswith('.L'):
+                name, tail = S.symadd(rels[0])[0], mn in ('j', 'c.j') or (o and o[0] == 'zero')
+        if name is None: continue
+        g = S.resolve(f.mem, name)
+        if g is None or g is f and tail: continue
+        out.append((a, g, bool(tail)))
+    return out
 
 
 def _direct_callees(f, resolve, symadd):
@@ -437,7 +494,7 @@ def _analyse(f, ctx):
                 elif u.vreads:
                     for (o, jl) in u.vreads: vread(i, x[2] + o, R.get(ARGS[jl], E), 'via ' + g.name)
         return tuple(frozenset(('P', i, None) for i, _ in rets[rr]) for rr in ('a0', 'a1'))
-    def apply_ext(name, R):
+    def apply_ext(name, R, at=None):
         """a call to a named external: pt-arity's table (or the built-in sets without a table)"""
         e = ext.get(name) if ext is not None else None
         rets = set()
@@ -468,6 +525,7 @@ def _analyse(f, ctx):
             L = argv[lenreg] if lenreg is not None and kind != 'charw' else E
             cs = {x[1] for x in L if x[0] == 'C'}
             ln = next(iter(cs)) if (len(cs) == 1 and None not in cs and all(x[0] == 'C' for x in L) and 0 <= next(iter(cs)) <= MAXLEN) else None
+            if ln is None and at is not None and at in ctx.copy_bounds: ln = ctx.copy_bounds[at]; ctx.cb_used.add(at)   # pt-getie --su-copy-bounds
             access(argv[0], 'writes', 0, ln, name)
             if kind in ('copy', 'charw'): access(argv[1], 'reads', 0, ln, name)
             return (frozenset(('P', i, None) for i in rets), E)
@@ -514,7 +572,7 @@ def _analyse(f, ctx):
                     for r in ARGS:
                         for i in params(v(r)): retain(i, 'no-body:' + g.name)
                     return (E, E)
-                return apply_ext(name, R)
+                return apply_ext(name, R, (f.name, a))
             def analysed(name):
                 # an analysed callee's summary covers a0 and a1 at its returns; an external's table entry returns a
                 # 32-bit pointer (a0)
@@ -570,7 +628,7 @@ def _analyse(f, ctx):
                     rets = (E, E)
                     evc = ctx.event_copy and r_[2] == frozenset({'_event_post'}) and r_[1] == 5
                     for r in ARGS[:r_[1]]:
-                        if hassp(v(r)): leak[0] = leak[0] or ('own-frame-osi at ' + site)
+                        if hassp(v(r)) and not (ctx.quiet_frame and r_[2] <= OSI_QUIET): leak[0] = leak[0] or ('own-frame-osi at ' + site)
                         if evc and r == 'a2':
                             # esp_event_post copies `size` (a3) bytes of data and keeps no pointer to it
                             for x in v(r):
@@ -621,8 +679,9 @@ def _analyse(f, ctx):
                     for i in params(val): retain(i, 'stored at ' + site)
                 else:
                     for i in params(val): spilled.add(i)
-            if hassp(val):
-                # an own-frame address stored anywhere: treat the frame as leaked
+            if hassp(val) and not (ctx.quiet_frame and mn == 'sw' and sps and not others and all(x[1] is not None for x in sps)):
+                # an own-frame address stored anywhere: treat the frame as leaked (pt-getie --su-quiet-frame: except a
+                # word store at a known offset of the own frame, which S tracks; a later load hands it back)
                 leak[0] = leak[0] or ('own-frame-stored at ' + site)
             if sps and mn == 'sw':
                 if len(sps) == 1 and sps[0][1] is not None and not others: S[sps[0][1] + imm] = norm(val)

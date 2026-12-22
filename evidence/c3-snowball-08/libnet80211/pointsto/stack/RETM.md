@@ -227,6 +227,9 @@ These two rules came after the first handover (c3c1ad9f) and review 82's changes
 - Pointer members, unbounded indices and unknown scalars (X) are unchanged.
 - The 0x1000 guard only keeps the rule to the A-NULL page. An R above it is untracked at its use, as X is, so
   dropping the guard is an equivalent mutant. It is not listed.
+- **Scope: the rule is global**, not specific to this site. Review 83's instrumented C3 pass-1 run counted about 501
+  fires at about 70 sites (e.g. `mesh_tx_task_main+0x2b8`, 36 times). Every fire gives an R below 0x1000 by
+  construction.
 
 **`--const-add` (no assumption beyond the model's own).**
 
@@ -236,8 +239,22 @@ These two rules came after the first handover (c3c1ad9f) and review 82's changes
 - Now, when one operand set is all pointers and the other is all exact constants (an absolute `lui` value, a
   constant, or a one-value R), the result is each pointer moved by each constant, as `addi` does (`shift`). The
   constant is read as signed 32-bit.
-- This is the arithmetic itself. A pointer that leaves its object would break the model's existing in-bounds
-  premise, which `addi` already relies on. That premise is not new.
+- This is the arithmetic itself. A pointer that left its object would break the model's in-bounds premise, which
+  `addi` already relies on. With 32-bit constants that premise reaches much further, so (review 83) the rule now
+  **checks it**. Each shifted offset is exact, and it is kept only when it lies in `[0, size]`:
+  - for a global, `GSIZE`, its section's size;
+  - for an allocated type, its `--alloc` size, when every `--alloc` entry for the type has a fixed size.
+
+  Anything else falls back to the old transfer (unknown offset plus X): an out-of-range offset, an unknown size, a
+  stack, strided or sub-object view, or an unknown offset. Every run prints a `## CONSTADD` line with the number of
+  kept shifts, the number of fallbacks and the fallback sites.
+- **Scope: the rule is global.**
+  - In review 83's instrumented C3 pass-1 run it fired 139 times at about 110 sites.
+  - The reviewer checked every fire's largest offset against its object's size (for example g_cnxMgr 4096 of
+    4104, g_ic 720 of 760, the TOUCH_v2 allocation 2732 of 2824): all were in bounds.
+  - With the check, C3 pass 1 reports `## CONSTADD 128 exact shifts in bounds; 29 fallbacks ... at 16 sites`. The
+    fallbacks are unknown-size allocations (auto-allocated types), stack views and similar. None of them is an
+    out-of-range offset of a sized object, and the figures below are unchanged.
 
 **Controls** (`controls-retm.sh`):
 
@@ -257,7 +274,20 @@ These two rules came after the first handover (c3c1ad9f) and review 82's changes
   - `const-add-unsigned`;
   - `const-add-no-shift` (moved by 0);
   - `const-add-off`.
-- Totals, with the review-82 additions: 56 checks and 20 mutants.
+- Review 83's controls (`c_r83.S`, its `ctl/c_r83.S` CASE 1–7 unchanged) and the bounds check:
+  - CASE=1, a non-zero base (2040) plus an index up to 0xffc, which passes the page: it escapes;
+  - CASE=5, the same base with an index up to 0x7fc, which stays below the page: it does not escape;
+  - CASE=2, an index set whose largest member passes the page: it escapes;
+  - CASE=3, `&g_big` plus a ranged index: the store reaches the element set 0..28 (not g_big+0 only);
+  - CASE=4, 6 and 7, mixed addend sets (`{lui, X}`, `{0, X}`, `{lui, a range}`): each falls back, and g_obj escapes;
+  - CASE=8, `&g_big + 0x1000`, in bounds: a g_big+4096 writer, no escape;
+  - CASE=9, `&g_big + 0x2000`, past the object: the fallback, so g_obj escapes.
+- Review 83's mutants, each caught: `r83-ni-base-ignored`, `r83-ca-ranged`, `r83-ca-partial`, plus
+  `const-add-unchecked` (the bounds check dropped).
+- Totals: 66 checks and 24 mutants.
+- **Approved, review 83 re-check, 2026-12-22:** `--null-index` and `--const-add` (bounds-checked), with the re-check's
+  controls (`c_r83b.S` CASE 1–3: a negative global offset falls back, a 1008-byte node + 0x1000 falls back, node +
+  1000 is kept) and mutants `r83b-G-neg-ok`, `r83b-T-no-upper` and `r83b-G-no-upper`.
 
 **Results** (C3, pass 1, seeded; same configuration as above):
 
@@ -281,4 +311,134 @@ counts as escaped. The fallbacks, in order (`STACK` lines):
 - `+0x184` and `+0x208`: `wifi_log` retains through its variadic spill (`spilled to a leaked frame`).
 
 Either one escapes the frame, so both need settling before the spill stops escaping.
+
+## Follow-up 2: a1 liveness (`--a1-live`) and the cnx_auth_done blockers (`--su-quiet-frame`, `--su-copy-bounds`)
+
+All three options are opt-in and need `--stack-summaries`. Review status: not reviewed yet.
+
+### `--a1-live` (A-RET32 as a checked fact; needs `--exact-ret`)
+
+**The problem** (reported by pt-maclist).
+
+- At a call to an external, ptsto puts the external's return value in a1 as well as a0. After memcpy, a1 = dst.
+- hostap_add_in_mac_list returns an int, but on its early-error path after the MAC memcpy it returns with that a1.
+- Under `--exact-ret`, RET1 then carries the element pointer, and so do the PARAM a1 of every callee that the
+  callers reach afterwards. RET/RET1 are per function, not per call site, so a value one caller leaves in a dead
+  a1 reaches every caller of a shared callee.
+
+**The rule** has three parts, each a liveness fact rather than an assumption (ruling 2026-12-21: A-RET32 only as a
+checked fact per site).
+
+1. **Interprocedural a1 liveness at returns** (stackuse `A1`).
+   - A return reads a1 only if some caller may read a1 after the function returns. A1[f] is the least fixpoint of
+     the following, each making it true:
+     - f is forced;
+     - some direct call site of f has a1 live after the call (stackuse's per-site liveness, which now uses A1 at
+       the caller's own returns);
+     - some function that tail-calls f has A1 true;
+     - f is reached by an indirect call (`note_indirect`).
+   - Forced functions are those code outside the model may call: entries (not declared void/scalar in the entry
+     refs, A-PROTO), address-taken functions, ROM bodies, ROM-script names and `--extern-entry`. Their outside
+     caller may read a1.
+   - Before, every return read a1. That made a1 live after any call followed by a return.
+2. **Call sites.** Where a1 is dead after a call, it is X there, and ptsto's `setRET` records X for a1 when A1[f]
+   is false.
+3. **PARAM binding.** A register r carries nothing from a call site into the callee unless:
+   - r ∈ USE(callee), meaning the callee reads it for its own use; or
+   - r ∈ PASS(callee), meaning it may reach the callee's return unwritten, and r is live after the call. For a
+     tail call, a0 counts as live, and a1 counts as live when A1 of the tail caller is true.
+
+   Liveness after a call is computed only for a0 and a1, so a2..a7 always count as live there. A dead register is
+   bound as X.
+
+**Soundness.** Every exclusion rests on liveness. The register is written before any read on every path, or the
+callee neither reads it nor returns it to a reader of this call. The liveness model is pt-stack's: calls read USE ∪
+(PASS ∩ live-out), TOP and untabled externals read a0–a7, and unmodelled instructions read every register they name.
+Escapes happen only at reads, so this changes values only in dead registers.
+
+**C3 pass 1:**
+- A1 is true for 1,786 of 3,010 functions, 716 of them forced.
+- The counts and the first escape are unchanged.
+- The RET1 spread of the `@hostap_add_in_mac_list+0x98` element pointer falls from 508 to 297 functions. This was
+  measured with a print-only scratch copy. The a0 spread (RET) is unchanged at 118.
+- The rule makes no escape disappear in pass 1. Its value is the narrower value sets, which pt-maclist's diagnostics
+  read.
+
+**Controls** (`c_a1.S`; pass1 returns at once, so a1 passes through it):
+- CASE 1: c1 leaves &g_obj in a dead a1 and c2 hands its a1 to an external. g_obj escapes without the option, but
+  not with it.
+- CASE 2: c1 reads a1 after the call: it escapes.
+- CASE 3: pass1 reads a1 itself: it escapes.
+- CASE 4: the call goes through a tail-calling mid: no escape with the option.
+- CASE 7: as 4, with c1 reading a1, so the tail caller's reader counts: it escapes.
+- CASE 5: c1 is a non-void entry: it escapes.
+- CASE 6: pass1 is address-taken and called through a pointer: it escapes.
+- `--a1-live` without `--exact-ret` is refused.
+
+Mutants: `a1-bind-always`, `a1-no-pass`, `a1-site-always-dead`, `a1-tail-dead`, `a1-entry-unforced`,
+`a1-taken-unforced` (the taken set and the indirect hook) and `a1-tail-a1-not-propagated`.
+
+### The cnx_auth_done blockers
+
+The earlier reading of `+0x10a` (above: "the per-site a1 liveness check") was wrong.
+
+**`+0x10a`.** `ieee80211_phy_mode_show(node, buf)`'s summary for buf was "writes=?":
+
+- it tail-calls `strcpy(buf, s)`, and the ext table gives strcpy no length;
+- every path to that tail call loads s with one of seven constant strings, the longest 5 characters.
+
+`--su-copy-bounds` lets the summaries use reviewed `--copy-bounds` entries for copy-kind externals.
+[copy_bounds.json](copy_bounds.json) gains `ieee80211_phy_mode_show+0x3a`, max 6, with the string list as its
+provenance. Each run reports the entry as used or unused (`COPYBOUND`), whether ptsto or the summaries use it.
+
+**`+0x184` and `+0x208`.** `wifi_log` is variadic:
+
+- it spills a4..a7 into its frame;
+- it stores the va_list address (its own frame) in a local slot;
+- it hands that address only to OS-adapter slots `_log_write`, `_log_writev` and `_log_timestamp`, all in
+  `OSI_QUIET`.
+
+Either action marked its frame "leaked", so every spilled argument (the caller's %s buffer) counted as retained.
+
+`--su-quiet-frame` changes two things:
+
+1. An own-frame address handed to an `OSI_QUIET` slot does not leak the frame. Such a slot keeps nothing and writes
+   nothing, which is the definition the existing rule for caller pointers already uses. Its reads are console text,
+   which is outside the model (ruling 2026-12-21, no `%n`).
+2. A word store of an own-frame address at a known offset of the own frame does not leak it. S tracks the slot,
+   so a later word load hands the address back, and the existing leak checks apply to it.
+
+One premise needs a ruling. An app vprintf hook (`esp_log_set_vprintf`) receives the va_list. W-LOG-HOOK-WRITE
+already makes a hook that writes through the arguments out of domain. A hook that *keeps* an argument pointer past
+the call is assumed out of domain by the same contract; this is not stated in any ruling yet.
+
+**Controls** (`c_qf.S`):
+
+- CASE 1, the wifi_log shape: no escape with `--su-quiet-frame`.
+- These still escape:
+  - CASE 2, the va_list also handed to a non-quiet slot;
+  - CASE 3, the address stored into a global;
+  - CASE 4, the slot reloaded and passed to an external.
+- CASE 5, the strcpy shape:
+  - no escape with the bound (`used`);
+  - with an entry that names the auipc, the bound is `unused` and g_obj escapes.
+
+Mutants: `qf-any-slot-quiet`, `qf-any-store` and `cb-any-site`.
+
+`controls-retm.sh` totals, with review 83's re-check controls: 92 checks and 37 mutants, all caught.
+`controls-stack.sh` passes unchanged (the new options are off by default).
+
+**C3 pass 1** (step-16 evidence configuration with read-bytes, `--null-edges`, `--null-index`, `--const-add`,
+`--a1-live`, `--su-quiet-frame` and `--su-copy-bounds`; the bound file is this directory's `copy_bounds.json`):
+
+| Options | vap+312 / vap+324 / node+0 | g_ic+16 / g_ic+436 | eb +4/+64/+76 | vap/node first escape |
+|---|---|---|---|---|
+| up to `--const-add` | 209 / 207 / 209 | 18 / 22 | 24/23/20 | `cnx_auth_done+0x23e` |
+| `+ --a1-live` | 209 / 207 / 209 | 18 / 22 | 24/23/20 | the same |
+| `+ --su-quiet-frame --su-copy-bounds` | **205 / 203 / 207** | 18 / 22 | 24/23/20 | **`cnx_auth_done+0x4fc`** (indirect-unresolved) |
+
+- All of cnx_auth_done's frame calls are now refined (`STACK` lines): +0x10a writes 6 bytes, and +0x184/+0x208
+  read and write nothing.
+- The next site, `+0x4fc`, is a call through the `wpa_funcs` table (`g_ic+436`) at slot +12, which this branch's
+  `cb_tables.json` (d66e299e) does not declare. That is the cb-tables lane's data (pt-stack / pt-maclist).
 

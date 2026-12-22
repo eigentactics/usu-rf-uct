@@ -473,12 +473,27 @@ def main():
                     'index, a scalar base (NULL) plus the index stays an exact R when it is below 0x1000 (A-NULL), instead of X')
     ap.add_argument('--const-add', action='store_true', help='pt-getie, with --index: add of a pointer set and an exact constant '
                     '(absolute lui value or constant) moves each pointer by it (as addi) instead of giving unknown offset plus X')
+    ap.add_argument('--a1-live', action='store_true', help='pt-getie, with --stack-summaries and --exact-ret: A-RET32 as a checked '
+                    'fact. a1 after a call is X where liveness shows it written before any read, and a return defines no a1 '
+                    'value where no caller may read it (interprocedural: direct callers\' liveness; entries and address-taken '
+                    'functions always count as read, except entries declared void/scalar, A-PROTO)')
+    ap.add_argument('--su-quiet-frame', action='store_true', help='pt-getie, with --stack-summaries: an own-frame address handed '
+                    'to an OSI_QUIET adapter slot, or word-stored at a known offset of the own frame, does not leak the frame '
+                    '(wifi_log\'s va_list)')
+    ap.add_argument('--su-copy-bounds', action='store_true', help='pt-getie, with --stack-summaries and --copy-bounds: the summaries '
+                    'use the reviewed copy-bounds entries for copy-kind externals (e.g. strcpy of constant strings)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
         ap.error('--data-zero needs --zero-init')
     if A.ctz_range and not A.index:
         ap.error('--ctz-range needs --index')
+    if (A.su_quiet_frame or A.su_copy_bounds) and not A.stack_summaries:
+        ap.error('--su-quiet-frame and --su-copy-bounds need --stack-summaries')
+    if A.su_copy_bounds and not A.copy_bounds:
+        ap.error('--su-copy-bounds needs --copy-bounds')
+    if A.a1_live and not (A.stack_summaries and A.exact_ret):
+        ap.error('--a1-live needs --stack-summaries and --exact-ret')
     if A.null_index and not A.index:
         ap.error('--null-index needs --index')
     if A.const_add and not A.index:
@@ -538,6 +553,11 @@ def main():
         t, rest = s.split('='); slot, size = rest.split(':', 1)
         if size.startswith('*@'): allocs[(int(slot), '*', size[2:])] = t
         else: allocs[(int(slot), int(size))] = t
+    # pt-getie --const-add bounds check: an allocated type's size, when every --alloc entry for it has a fixed size
+    TSIZE = {}
+    for (k_, t_) in allocs.items():
+        sz_ = k_[1] if len(k_) == 2 else None
+        TSIZE[t_] = None if (sz_ is None or (t_ in TSIZE and TSIZE[t_] is None)) else max(TSIZE.get(t_, 0), sz_)
     # eb lane (n80-pt-eb): sub-objects. An allocation TYPE is split into sub-objects at fixed offsets;
     # pointer arithmetic with an unknown amount keeps a pointer inside the sub-object it pointed into
     # (assumption A-SUB in eb/README.md): ('T', 'TYPE.SUB', None) is "some offset inside SUB".
@@ -801,6 +821,10 @@ def main():
             else: esc_add(frozenset({x}), 'return-to-external')
     RET1 = collections.defaultdict(frozenset)
     def setRET(f, val, val1=None):
+        # pt-getie --a1-live: no caller may read a1 after this function returns (stackuse A1): it carries no value
+        if A.a1_live and val1 is not None and SU is not None and SU.A1 is not None:
+            dep(('SU',))
+            if not SU.A1.get(id(f), True): val1 = frozenset({X})
         if CHN is not None: CHN.ret(f, val if val1 is None else join(val, val1))   # pt-channels: returns to outside callers escape
         # pt-types --exact-ret: a1 is kept apart from a0 (RET1); without it a1 joins a0 as before
         if val1 is not None:
@@ -989,6 +1013,7 @@ def main():
     def pure(sv): return bool(sv) and all(sc(y) is not None for y in sv)
     def scal(sv): return bool(sv) and all(sc(y) is not None or y == X for y in sv)   # scalars or X, no pointer atom
     def nobl(v0): return lambda r: frozenset(x for x in v0(r) if not (isinstance(x, tuple) and x[0] == 'BL'))   # pt-stack: byte tags
+    CADD, CADDOOB = [0, 0], set()   # pt-getie --const-add: exact shifts kept / fallbacks, and the fallback sites
     def idx_op(mn, o, v):
         """pt-index: transfer of andi/slli/srli/mul/add on ranges. None: the instruction keeps the old transfer."""
         v = nobl(v)
@@ -1054,7 +1079,18 @@ def main():
                         else: ds = None; break
                     if not ds: continue
                     out = set()
-                    for d in ds: out |= shift(frozenset(ps), d - (1 << 32) if d >= (1 << 31) else d)
+                    for d in ds:
+                        d = d - (1 << 32) if d >= (1 << 31) else d
+                        for y in ps:
+                            # review 83: the shifted offset is exact, so check it: it must stay in [0, size] of a global
+                            # section (GSIZE) or of a fixed-size allocation (TSIZE); anything else (a stack, strided or
+                            # sub-object view, an unknown size, an unknown offset) falls back to the old transfer
+                            for z in shift(frozenset({y}), d):
+                                ok_ = isinstance(z, tuple) and len(z) == 3 and isinstance(z[2], int) and (
+                                    (z[0] == 'G' and z[1] in GSIZE and 0 <= z[2] <= GSIZE[z[1]]) or
+                                    (z[0] == 'T' and z[1] not in STRIDE and z[1] not in SUBRANGE and TSIZE.get(z[1]) is not None and 0 <= z[2] <= TSIZE[z[1]]))
+                                if ok_: out.add(z); CADD[0] += 1
+                                else: out |= unknown_off(frozenset({y})) | {X}; CADD[1] += 1; CADDOOB.add('%s+%s' % CURLOC[0] if CURLOC[0] else '?')
                     return frozenset(out)
             for ps, ix in ((l1, l2), (l2, l1)):
                 if not (pure(ix) and any(isptr(y) for y in ps)): continue
@@ -1693,8 +1729,18 @@ def main():
                     if g.name in TRACED:
                         for r in ARGS: TRACE[(g.name, f.name, a, 'indirect' if indirect else 'direct', r)] |= set(fargs[r])
                     P = PARAM[id(g)]
+                    # pt-getie --a1-live: a register the callee neither reads for its own use (USE) nor hands back to a
+                    # reader of this call (PASS, and live after the call here, or read after this function's return for a
+                    # tail call) carries nothing from this site into the callee (its RET/RET1 are shared by every caller)
+                    dead_in = set()
+                    if A.a1_live and SU is not None and not was_indirect and g.ins and id(g) in SU.USE:
+                        dep(('SU',)); tail_ = mn in ('jr', 'j', 'c.j') or (mn == 'jal' and o and o[0] == 'zero')
+                        if tail_: lo_ = {'a0'} | ({'a1'} if SU.A1 is None or SU.A1.get(id(f), True) else set())
+                        else: la_ = SU.live_after(f, a); lo_ = {r for r, l_ in zip(('a0', 'a1'), la_) if l_}
+                        lo_ |= set(ARGS[2:])   # a2..a7: liveness after the call is not computed; count them live
+                        dead_in = {r for r in ARGS if r not in SU.USE[id(g)] and not (r in SU.PASS[id(g)] and r in lo_)}
                     for r in ARGS:
-                        nv = join(P[r], fargs[r])
+                        nv = join(P[r], frozenset({X}) if r in dead_in else fargs[r])
                         if nv != P[r]:
                             if DEBUG == 'bumps': print('PARAM', g.name, r, sorted(map(str, nv - P[r]))[:6], file=sys.stderr)
                             P[r] = nv; changed[0] = True; DIRTY.add(id(g))
@@ -1830,6 +1876,10 @@ def main():
                     dep(('SU',)); l0, l1 = SU.live_after(f, a) if mn in ('jalr', 'jal') and not (mn == 'jal' and o and o[0] == 'zero') else (False, False)
                     if l0 and 'a0' in sref: R['a0'] = join(ret, frozenset({('S', None)}))
                     if l1 and 'a1' in sref: R['a1'] = join(ret1, frozenset({('S', None)}))
+                # pt-getie --a1-live: a1 is written before any read after this call (liveness): its value is irrelevant
+                if A.a1_live and SU is not None and mn in ('jalr', 'jal') and not (mn == 'jal' and o and o[0] == 'zero'):
+                    dep(('SU',))
+                    if not SU.live_after(f, a)[1]: R['a1'] = frozenset({X})
                 # pt-ppbases --ctz-range: the ROM's __ctzsi2 (0x40053020; the archives' calls bind to it) returns the
                 # index of the lowest set bit, 0..31, for a nonzero argument, and -1 (0xffffffff) for 0
                 # (neg/and leave 0, __clz_tab[0] = 0, plus the shift count 0 minus 1)
@@ -2297,8 +2347,16 @@ def main():
                 elif r_[0] == 'ext': val = ('ext', r_[1])
                 else: val = ('osi', r_[1], frozenset(r_[2]))
                 seeds[(id(g_), int(a_))] = val
+        A1F = None
+        if A.a1_live:
+            # pt-getie --a1-live: functions whose return may be read by code outside the analysed set: entries (not
+            # declared void/scalar: A-PROTO), address-taken functions, ROM bodies and ROM-script names
+            A1F = {id(f) for f in funcs if (id(f) in entry_ext and f.name not in ENTRY_VOID) or id(f) in taken
+                   or f.mem == 'ROM' or f.name in rom_names or f.name in A.extern_entry}
         SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
-                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy, ind_arity=INDAR)
+                                track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy, ind_arity=INDAR,
+                                a1_forced=A1F, quiet_frame=A.su_quiet_frame,
+                                copy_bounds={(k_.rsplit('+', 1)[0], int(k_.rsplit('+', 1)[1], 16)): v_ for k_, v_ in COPYB.items()} if A.su_copy_bounds else None)
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
         print('# stackuse: %.1fs, %d of %d (function, register) summaries plain' % (time.time() - t0_, np_, 8 * len(funcs)), file=sys.stderr)
@@ -2383,6 +2441,9 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    if A.const_add:
+        print('## CONSTADD %d exact shifts in bounds; %d fallbacks (out of bounds, unknown size, stack or unknown offset) at %d sites: %s' % (
+            CADD[0], CADD[1], len(CADDOOB), ' '.join(sorted(CADDOOB)[:40])))
     if A.subword_store_scalar:
         print('## SUBWORD %d scalarised sub-word stores of possible pointers; %d functions guarded' % (len(SUBWSITES), len(SHIFTPTR)))
         for fid_, st_ in sorted(SHIFTPTR.items(), key=lambda t: t[1]): print('SUBWGUARD\t%s' % st_)
@@ -2398,6 +2459,7 @@ def main():
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     if COPYB is not None:
+        if SU is not None and A.su_copy_bounds: COPYB_USED.update('%s+0x%x' % k_ for k_ in SU.cb_used)   # pt-getie: used by the summaries
         for k_ in sorted(COPYB): print('COPYBOUND\t%s\t%d\t%s' % (k_, COPYB[k_], 'used' if k_ in COPYB_USED else 'unused'))
     for k_ in sorted(INDAR): print('INDARITY\t%s+0x%x\t%d\t%s' % (k_[0], k_[1], INDAR[k_], 'used' if k_ in INDAR_USED else 'unused'))
     for site in sorted(TIDXSITES):

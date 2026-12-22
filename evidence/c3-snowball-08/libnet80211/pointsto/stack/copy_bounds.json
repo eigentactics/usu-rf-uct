@@ -4,6 +4,10 @@
   "scan_profile_check+0x644": {
    "max": 13,
    "provenance": "memcpy(g_ic+492, s2, a2) at +0x640/+0x644. a2 is reloaded from frame slot sp+56 at +0x60e. The only path to +0x60e is +0x5ca..+0x5d6: s5 = *(sp+56) & ~8 and beq s5,5 (else the function logs, frees and returns), so *(sp+56) is 5 or 13. Between +0x5ca and +0x60e the only store-capable instruction is the call to scan_reset_cipher_and_akm (+0x606), which takes no arguments and writes only g_ic (+508..+518, +656); no frame address is live in an argument register there. Of the function's five sp+56 accesses (+0xf6 sb, +0x104 lbu, +0x580 sw, +0x5ca lw, +0x60e lw), none lies between +0x5ca and +0x60e. So the copy is at most 13 bytes (g_ic+492..+504)."
+  },
+  "ieee80211_phy_mode_show+0x3a": {
+   "max": 6,
+   "provenance": "pt-getie (--su-copy-bounds; also bounds ptsto's own copy there). ieee80211_phy_mode_show (ieee80211_phy.o) returns at +0x1e/+0x26 without a write, or tail-calls strcpy(buf, s) at +0x36/+0x3a, where buf is its a1 (moved to a0 at +0x8). Every path to +0x36 sets a1 to one of seven constant strings: .rodata.ieee80211_phy_mode_show.str1.4 at offsets 0x0, 0x4, 0x8, 0x10, 0x14, 0x1c (lengths 3, 1, 4, 2, 5, 3) and .rodata.phymode2str.str1.4 at 0x1c (length 2) (relocations at +0x32, +0x42, +0x52, +0x5c, +0x6c, +0x76, +0x80; each block ends in a jump to +0x36). The longest is 5 characters, so strcpy writes at most 6 bytes (with the terminator) at buf. Mergeable string sections: the bytes are read-only (--scalar-rodata-strings has no writer)."
   }
  }
 }
