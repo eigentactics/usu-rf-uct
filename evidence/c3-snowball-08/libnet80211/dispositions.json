@@ -2381,21 +2381,24 @@
    "withdrawn_disposition": "disabled-by-esp-idf",
    "group": "amsdu",
    "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is amsdu_tx_enable of wifi_init_config_t (config +100, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+76, which ieee80211_encap_amsdu tests at +0x8); esp_wifi_init only warns about it under CONFIG_SPIRAM_IGNORE_NOTFOUND and rejects nothing. The arms are in domain; the body is a board candidate (README, desk A2).",
-   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n)."
+   "previous_gate": "its only caller is `ieee80211_encap_amsdu`, which returns at once unless `g_wifi_menuconfig.amsdu_tx_enable` is set; the init config sets that from `WIFI_AMSDU_TX_ENABLED` (components/esp_wifi/include/esp_wifi.h:171-174), 1 only under `CONFIG_ESP_WIFI_AMSDU_TX_ENABLED` (default n).",
+   "now": "whole since 2026-12-21 (tools/reach-receipts/ieee80211_amsdu_send_check.json); the withdrawal stands"
   },
   "wifi_csi_set_config": {
    "member": "ieee80211_ioctl.o",
    "withdrawn_disposition": "disabled-by-esp-idf",
    "group": "csi",
    "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is csi_enable of wifi_init_config_t (config +88, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+24, which esp_wifi_set_csi and esp_wifi_set_csi_config test); neither esp_wifi_init nor wifi_menuconfig_init rejects a non-zero value. The arms are in domain; the body is a board candidate (README, desk A2).",
-   "previous_gate": "its only caller is the public `esp_wifi_set_csi_config`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n)."
+   "previous_gate": "its only caller is the public `esp_wifi_set_csi_config`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
+   "now": "whole since 2026-12-21 (tools/reach-receipts/wifi_csi_set_config.json); the withdrawal stands"
   },
   "wifi_set_csi": {
    "member": "ieee80211_ioctl.o",
    "withdrawn_disposition": "disabled-by-esp-idf",
    "group": "csi",
    "reason": "coordinator 2026-12-20 re-audit under the 2026-12-18 hand-written wifi_init_config_t ruling: the gate is csi_enable of wifi_init_config_t (config +88, copied unvalidated by wifi_menuconfig_init to g_wifi_menuconfig+24, which esp_wifi_set_csi and esp_wifi_set_csi_config test); neither esp_wifi_init nor wifi_menuconfig_init rejects a non-zero value. The arms are in domain; the body is a board candidate (README, desk A2).",
-   "previous_gate": "its only caller is the public `esp_wifi_set_csi`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n)."
+   "previous_gate": "its only caller is the public `esp_wifi_set_csi`, which returns ESP_FAIL before queuing it unless `g_wifi_menuconfig.csi_enable` is set; the init config sets that from `WIFI_CSI_ENABLED` (components/esp_wifi/include/esp_wifi.h:153-156, :370), which is 1 only under `CONFIG_ESP_WIFI_CSI_ENABLED` (default n).",
+   "now": "whole since 2026-12-21 (tools/reach-receipts/wifi_set_csi.json); the withdrawal stands"
   }
  }
 }

@@ -33,7 +33,8 @@ three ways:
    section-relative calls refer to it.
 3. No ESP-IDF source, header, ld or lf file mentions it, and the C3 ROM linker scripts don't bind it.
 
-The coordinator decides how the ledger records them.
+The coordinator approved them on 2026-12-20 (census order, no-caller dispositions first). Dispositions
+live in `dispositions.json`, never in the ledger.
 
 ## Round apih (2026-12-20): the public-API sweep, scenario h
 
@@ -75,7 +76,8 @@ reconstructed source is in `main/`, which this coverage build does not instrumen
 hook in the linked body). It stays a candidate until a JTAG plain-reach run.
 
 **Not promoted yet.** `tools/reach_receipts.py promote` refuses libnet80211 (`PROMOTE_FENCED`: the
-Rust lane's fence). Promotion waits for the coordinator.
+Rust lane's fence). Promotion waits for the coordinator. (The coordinator lifted the fence on
+2026-12-20; the promotions follow.)
 
 
 ## Promotions (2026-12-20): 57 candidate -> whole
