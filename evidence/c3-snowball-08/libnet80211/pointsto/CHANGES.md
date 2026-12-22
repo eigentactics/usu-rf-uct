@@ -388,3 +388,8 @@ The command line and output format are unchanged. Model changes:
   other pass (`LOST` in the per-pass cause trace).
 - **Other controls.** Every other control (controls, controls-chan, eb, ext, index, node, ppbases, types)
   passes unchanged with the fix.
+- **Memory after the fixpoint.** With the fix, the libnet80211+libpp run settles in 15 passes, and so
+  does the run that adds libmesh. Both then ran out of memory rendering every merged write's value set as
+  strings (`MERGED` → `WRITES`), before the slot and context tables were written. Rendering now happens
+  only when something prints writes (`--field`, `--gfield`, `--writes-out`). Results are unchanged and
+  every control passes.

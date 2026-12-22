@@ -1774,8 +1774,13 @@ def main():
             print('## NOT CONVERGED: stopped after %d passes with %d functions still dirty; every count below is a lower bound' % (it, len(DIRTY)))
             break
         if it > 400: raise SystemExit('no global convergence')
-    for k_, val in MERGED.items():
-        (WRITES if k_[0] == 'T' else GWRITES).append(k_[1:8] + (tuple(sorted(map(str, val))), k_[8]))
+    # n80-proofs2: the merged writes are rendered only when something prints them (--field, --gfield,
+    # --writes-out). Rendering every write's value set as strings exhausted memory after the fixpoint on
+    # the libnet80211+libpp(+libmesh) runs, before the slot and context tables were written.
+    if A.field or A.gfield or A.writes_out:
+        for k_, val in MERGED.items():
+            (WRITES if k_[0] == 'T' else GWRITES).append(k_[1:8] + (tuple(sorted(map(str, val))), k_[8]))
+    MERGED.clear()
     for spec in A.field:
         t, off, size = spec.split(':'); off, size = int(off), int(size)
         print('## FIELD %s +%d..+%d' % (t, off, off + size - 1))
