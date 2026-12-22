@@ -48,6 +48,12 @@ VOCAB = {
     "case debt": "the missing arm looks reachable in domain: a default-build call site passes a constant under which "
                  "pathconst.py's walk reaches it (an over-approximation: a candidate path, not a witness); an in-domain "
                  "case with that value would close it",
+    "guarded-args (mesh-cases addendum)": "entry NULL test of an argument every call site passes non-NULL; the non-NULL "
+                                          "arm's in-domain witness is a hand case (mesh-cases); PROOF-mesh-cases.md, "
+                                          "for independent review",
+    "constant-args (path lemma, mesh-cases addendum)": "every call site passes a constant under which pathconst.py "
+                                                       "reaches only the arm a hand case witnesses in domain; "
+                                                       "PROOF-mesh-cases.md, for independent review",
     "domain-excluded (ruling)": "the body's terminal disposition puts it outside the default domain",
     "analysis debt": "no route with an approved rule or a short lemma in this pass; the note says what is missing",
 }
@@ -66,15 +72,18 @@ FP = ("constant-args (path lemma)",
 FP0 = ("constant-args (path lemma)",
        "every call site passes a0 = 0 (callconst); under it pathconst.py never reaches the site, and no in-domain "
        "case does (broadconst.out)")
-CASE = ("case debt", "pathconst.out: a caller constant under which the walk reaches the missing arm")
-CASE_1 = ("case debt", "pathconst.out: no caller constant reaches the missing arm, but no in-domain case reaches the site, "
-          "so the other arm needs an in-domain witness")
-CASE_N = ("case debt", "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case "
-          "reaches the site: the non-NULL arm needs an in-domain witness")
+
+
+GUARD2 = ("guarded-args (mesh-cases addendum)",
+          "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the "
+          "non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)")
+FP2 = ("constant-args (path lemma, mesh-cases addendum)",
+       "every call site passes a constant (callconst.out); under each one pathconst.py reaches only the arm an in-domain "
+       "hand case reaches (pathconst.out, hand-cases.json)")
 
 CLASSES = {
     "esp_mesh_ap_list_update_invalid": {"0x12": GUARD},
-    "esp_mesh_best_effort_tx": {"0x8e": GUARD, "0x122": CASE_N, "0x48": LOGB, "0x10e": LOGB},
+    "esp_mesh_best_effort_tx": {"0x8e": GUARD, "0x122": GUARD2, "0x48": LOGB, "0x10e": LOGB},
     "esp_mesh_get_conflict_root_state": {"0x1d4": GUARD},
     "esp_mesh_process_bcast": {"0x6e": GUARD},
     "esp_mesh_process_mcast": {"0x66": GUARD},
@@ -84,28 +93,41 @@ CLASSES = {
     "mesh_coding_ie_key": {"0x8": GUARD},
     "mesh_process_mgmt_root_switch": {"0x62": GUARD, "0xb8": GUARD},
     "mesh_process_mgmt_root_waive": {"0xb8": GUARD},
-    "mesh_process_mgmt_routing_table": {"0x88": CASE_N, "0x264": CASE_N},
+    "mesh_process_mgmt_routing_table": {"0x88": GUARD2, "0x264": GUARD2},
     "mesh_select_parent": {"0x16": GUARD, "0x68": GUARD, "0x16c": LOGB},
     "scan_result_print": {"0xe": GUARD, "0xd8": F, "0x196": F, "0xa2": LOGB, "0x1a0": FP0},
-    "_mesh_check_window_close_expire": {"0x2": F, "0xc2": CASE},
+    "_mesh_check_window_close_expire": {"0x2": F},
     "esp_mesh_operation_rxseqno": {"0x2c": F},
     "mesh_nwk_check_conflict_roots": {"0x10a": F, "0x114": FP},
-    "esp_mesh_delivery_toDS": {"0x6a": CASE_N},
-    "esp_mesh_forward_packet": {"0x8e": CASE_N},
-    "esp_mesh_recv_xon": {"0x68": CASE_N},
-    "esp_mesh_send_mgmt": {"0x90": CASE_N},
-    "esp_mesh_send_xon": {"0x90": CASE_N, "0x17a": CASE, "0xf0": CASE_1},
-    "_mesh_reset_window_open_time": {"0x76": CASE},
-    "esp_mesh_ap_list_find": {"0x26": CASE},
-    "mesh_update_route_table": {"0xac": FP, "0x1ea": CASE, "0xa2": CASE},
+    "esp_mesh_delivery_toDS": {"0x6a": GUARD2},
+    "esp_mesh_forward_packet": {"0x8e": GUARD2},
+    "esp_mesh_recv_xon": {"0x68": GUARD2},
+    "esp_mesh_send_mgmt": {"0x90": GUARD2},
+    "esp_mesh_send_xon": {"0x90": GUARD2, "0xf0": FP2},
+    "mesh_update_route_table": {"0xac": FP},
     "_mesh_roots_process_conflict_table": {"0x6a": FP},
-    "candidate_monitor_timer_start": {"0x46": CASE, "0x4c": CASE, "0x160": CASE},
     "esp_mesh_ap_list_find_invalid": {"0x78": FP},
     "esp_mesh_send_root_switch": {"0x7c": FP},
     "mesh_nwk_process_child_event": {"0x1a": FP},
-    "mesh_set_self_organized": {"0xf8": CASE},
     "mesh_tx_tid_stop": {"0x15e": FP},
 }
+
+# Case-debt sites closed by hand cases (mesh-cases, 2026-12-22): in-domain cases with a coherent per-body state in
+# oracle/rv32/mesh_ret_cases/<body>.json (generic base, no searched pool), each naming the arm it was written for. The
+# receipts of these bodies come from the regrade with the hand cases; their ledger branch coverage is left as it was
+# (every one of them still depends on the searched pools: README "Hand cases"), so the receipt may count more.
+CLOSED = {
+    "_mesh_check_window_close_expire": {"0xc2": ["0x19c"]},
+    "_mesh_reset_window_open_time": {"0x76": ["0x82"]},
+    "candidate_monitor_timer_start": {"0x46": ["0x4a"], "0x4c": ["0x50"], "0x160": ["0x16a"]},
+    "esp_mesh_ap_list_find": {"0x26": ["0x28", "0x38"]},
+    "esp_mesh_send_xon": {"0x17a": ["0x17e", "0x286"]},
+    "mesh_set_self_organized": {"0xf8": ["0xfc"]},
+    "mesh_update_route_table": {"0xa2": ["0x352"], "0x1ea": ["0x1ee", "0x26e"]},
+}
+# The bodies with hand cases (CLOSED plus those whose hand cases only witness one arm of a site, GUARD2/FP2).
+HAND = set(CLOSED) | {"esp_mesh_best_effort_tx", "esp_mesh_delivery_toDS", "esp_mesh_forward_packet", "esp_mesh_recv_xon",
+                      "esp_mesh_send_mgmt", "mesh_process_mgmt_routing_table"}
 
 LETTER = {
     "b": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins "
@@ -186,6 +208,10 @@ def main():
                     fam[f] += 1
             rows[h] = row
             counts[c["class"]] += 1
+        closed = CLOSED.get(body, {})
+        for h, arms in closed.items():
+            if h in rows or h in table or not set(arms) <= set(edges.get(h, [])) or len(edges.get(h, [])) != 2 or h in bd:
+                missing.append(f"{body} {h}: closed site is not two-way in domain")
         for h in table:
             if h not in rows:
                 missing.append(f"{body} {h}: table site is not an unapproved one-way site")
@@ -197,10 +223,22 @@ def main():
             continue
         bodies_by[col] += 1
         both = sum(1 for k, v in edges.items() if len(v) == 2 and k not in bd)
-        if f"{both}/{len(edges)}" != e.get("branch_coverage"):
-            missing.append(f"{body}: receipt {both}/{len(edges)} != ledger {e.get('branch_coverage')}")
-        out[body] = dict(readme_column=col, branch_coverage=e.get("branch_coverage"),
+        led = e.get("branch_coverage")
+        if body in HAND:
+            if both < int(led.split("/")[0]) or str(len(edges)) != led.split("/")[1]:
+                missing.append(f"{body}: receipt {both}/{len(edges)} below ledger {led}")
+        elif f"{both}/{len(edges)}" != led:
+            missing.append(f"{body}: receipt {both}/{len(edges)} != ledger {led}")
+        out[body] = dict(readme_column=col, branch_coverage=led,
                          classes=sorted({r["class"] for r in rows.values()}), sites=rows)
+        if body in HAND:
+            out[body]["regraded_branch_coverage"] = f"{both}/{len(edges)}"
+            if closed:
+                out[body]["closed_by_hand_cases"] = {h: dict(arms=a, cases=f"oracle/rv32/mesh_ret_cases/{body}.json")
+                                                     for h, a in sorted(closed.items(), key=lambda kv: int(kv[0], 16))}
+    for b in HAND:
+        if b not in out:
+            missing.append(f"{b}: hand-case body not partial in scope")
     for b in CLASSES:
         if b not in out:
             missing.append(f"{b}: table body not partial in scope")
@@ -216,7 +254,8 @@ def main():
                scope=("every unapproved one-way site of the 195 graded libmesh.a partial entries (165 have one); "
                       "strength_hold bodies (other lanes) as counts; "
                       "libespnow.a's 3 partial entries all carry a strength_hold; libwapi.a and libcore.a have none"),
-               graded_at="f3b588a7 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted)",
+               graded_at=("f3b588a7 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted); the 13 bodies "
+                          "with hand cases (CLOSED, hand_cases) regraded at 49a53809 with the searched pools (13/13 accepted)"),
                promoted_by_ledger_sync=sorted(synced),
                no_unapproved_site=dict(
                    note=("every one-way site is two-way through in-domain cases or approved, but the body grades "
@@ -225,6 +264,16 @@ def main():
                          "regress, README). Not promoted: the 2026-12-19 pool ruling (restore after pool pinning "
                          "plus the libmesh domain screen) applies to them as to the 181 held bodies."),
                    bodies=sorted(promoted)),
+               hand_cases=dict(
+                   note=("in-domain hand cases with a coherent per-body state (oracle/rv32/mesh_ret_cases/<body>.json, "
+                         "generic base, no searched pool) for the 19 case-debt sites of the small-sweep census (13 bodies). "
+                         "closed: sites now two-way in domain (closed_by_hand_cases per body); witnessed: one-way sites whose "
+                         "in-domain arm now has a witness, the other arm excluded by the classes above (PROOF-mesh-cases.md, "
+                         "for review). Ledger: branch coverage raised only where the body grades the same without the "
+                         "searched pools (esp_mesh_ap_list_find 4/11 -> 5/11); the others depend on the pools (README)."),
+                   closed=sum(len(v) for v in CLOSED.values()),
+                   witnessed=sum(1 for b in out.values() for r in b["sites"].values()
+                                 if r["class"].endswith("mesh-cases addendum)"))),
                strength_hold_counts=dict(sorted(other.items())),
                bodies_by_readme_column=dict(sorted(bodies_by.items())),
                classes=VOCAB, counts=dict(sorted(counts.items())), bodies_with_class=dict(sorted(per_body.items())),

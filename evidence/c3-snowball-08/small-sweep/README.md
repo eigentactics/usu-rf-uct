@@ -79,12 +79,54 @@ the proofs would complete, three keep their two-way arms without the pools (`esp
 1/2, `ieee80211_init_mesh_assoc_ie` 4/5, `mesh_coding_ie_key` 2/3); `esp_mesh_ap_list_find_invalid` does
 not (it fails without them), so it would stay under the pool ruling.
 
-## The 165 bodies with unapproved one-way sites: 1,175 sites
+## Hand cases for the 19 case-debt sites (mesh-cases, 2026-12-22)
+
+The 19 case-debt sites (13 bodies, below) now have in-domain hand cases in
+`oracle/rv32/mesh_ret_cases/<body>.json` (generator "hand (mesh-cases, 2026-12-22)"). Each case starts
+from one of the twelve generic base cases (no searched pool) and sets a coherent per-body state by hand:
+an arena diff plus, where needed, callee scripts (`ret_by_cb`). Each names the arm it was written for
+(`credited`) and its in-domain reasons (`domain`): the real call site whose arguments it uses
+(`w5x_caller_args.json`), the writer that leaves each global or field value (`g_log_level` 3 and the
+adapter installed after `esp_wifi_init`, `g_is_mesh_started` 1 from `esp_mesh_start`, ...), and callee
+results inside their sets. Census fields get no twins, so no case relies on one. The cases run after
+every other libmesh case, through the libmesh screens (i)-(iii); `tools/test_mesh_board_cases.py` checks
+the "hand" kind.
+
+Regrade of the 13 bodies at 49a53809 in two trees, with the searched mesh pools and with only the
+tracked `oracle/rv32/mesh_cases` files ([hand-cases.json](hand-cases.json) lists, per credited arm, the
+unlabelled cases that reach it in each tree):
+- **Every credited arm is reached by an unlabelled hand case in both trees.**
+- **Closed, 10 sites (7 bodies):** two-way in domain now: `_mesh_check_window_close_expire` 0xc2,
+  `_mesh_reset_window_open_time` 0x76, `candidate_monitor_timer_start` 0x46, 0x4c and 0x160,
+  `esp_mesh_ap_list_find` 0x26, `esp_mesh_send_xon` 0x17a, `mesh_set_self_organized` 0xf8,
+  `mesh_update_route_table` 0xa2 and 0x1ea (`closed_by_hand_cases` in census.json).
+- **Witnessed, 9 sites (7 bodies):** the in-domain arm now has a witness and the other arm stays
+  excluded: eight NULL tests of arguments every caller passes non-NULL and `esp_mesh_send_xon` 0xf0
+  (caller constants). They are claimed in [PROOF-mesh-cases.md](PROOF-mesh-cases.md), for review
+  (classes "guarded-args (mesh-cases addendum)" and "constant-args (path lemma, mesh-cases addendum)").
+- **Other sites:** the cases also make 11 other sites two-way in domain with the pools (for example
+  `mesh_update_route_table` 0x11c and 0x238, `mesh_set_self_organized` 0xac and 0x104); none is lost.
+  With the pools all 13 bodies grade accepted, and their regraded branch coverage is
+  `regraded_branch_coverage` in census.json.
+- **Without the pools** 12 of the 13 bodies still fail outright (the fixture lacks both outcomes of
+  other sites that only the pools reach), so the 2026-12-19 pool ruling keeps their ledger entries as
+  they were. `esp_mesh_ap_list_find` grades 5/11 both ways in both trees (one more hand case reaches
+  0x24's other arm), so `tools/ledger_sync.py` raised its branch coverage 4/11 -> 5/11 (still
+  partial: analysis debt).
+
+Not taken: `_mesh_check_window_close_expire` 0x70 and 0x7c are two-way with the pools only through
+their 0x166 arm, which needs the clock read to be earlier than the stored open time
+(`_esp_timer_get_time` is monotonic); a matter for the pool screen, noted here.
+
+## The 165 bodies with unapproved one-way sites: 1,175 sites (1,154 after the hand cases)
 
 [census.json](census.json) lists every site with its regress class letter, the outcomes reached, the
 labelled outcomes and label families, its class and a note. [build_census.py](build_census.py)
-regenerates it and fails on any table site that is not an unapproved one-way site, on a held name, and
-on any receipt whose branch coverage differs from the ledger's.
+regenerates it and fails on any table site that is not an unapproved one-way site, on a closed site
+that is not two-way in domain, on a held name, and on any receipt whose branch coverage differs from the
+ledger's (for the 13 hand-case bodies: falls below it). The table gives today's figures (census.json
+built from the f3b588a7 receipts with the 13 hand-case bodies' receipts from the 49a53809 regrade);
+before the hand cases, case debt was 19 sites in 13 bodies and analysis debt 1,113 sites.
 
 | Class | Sites | Bodies | What it means here |
 |---|---:|---:|---|
@@ -92,9 +134,10 @@ on any receipt whose branch coverage differs from the ledger's.
 | constant-args (review 84 class F) | 5 | 4 | [PROOF-constant-args.md](PROOF-constant-args.md), for review |
 | constant-args (path lemma) | 8 | 8 | the same proof, class P (new lemma), for review |
 | log-slot class B (review 02 rule) | 9 | 4 | [PROOF-log-slot-B.md](PROOF-log-slot-B.md), for review |
-| case debt | 19 | 13 | below |
+| guarded-args (mesh-cases addendum) | 8 | 7 | [PROOF-mesh-cases.md](PROOF-mesh-cases.md), for review |
+| constant-args (path lemma, mesh-cases addendum) | 1 | 1 | the same addendum, for review after pathconst.py's sign fix |
 | domain-excluded (ruling) | 7 | 3 | `mesh_select_parent_limit_layer2_cap`, `mesh_select_parent_try_layer`, `esp_mesh_process_ps_awake`: terminal no-c3-caller |
-| analysis debt | 1,113 | 157 | below |
+| analysis debt | 1,102 | 157 | below |
 
 If all three proofs are approved, four bodies have no other unapproved site: `esp_mesh_send_root_switch`,
 `ieee80211_init_mesh_assoc_ie` and `mesh_coding_ie_key` would become strong through `ledger_sync` (their
@@ -122,7 +165,7 @@ ruling (above).
 5. The nine class-c sites (the `_log_write` NULL test) that `tools/infeasible_sites.json` does not
    hold were checked with review 05's rd.py ([logslot-rd.tsv](logslot-rd.tsv)).
 
-### Case debt (19 sites, 13 bodies)
+### Case debt (19 sites, 13 bodies; all addressed by the hand cases above)
 
 The missing arm looks reachable in domain, but no in-domain case reaches it:
 - **A caller constant reaches it** in pathconst's walk (an over-approximation: a candidate path, not a
@@ -142,21 +185,22 @@ example, `_mesh_check_window_close_expire` 0xc2 needs the window-table entry for
 a0 = 0 cases leave clear). `_mesh_check_window_close_expire` is the one body where that case and the
 class-F proof would together make it strong.
 
-### Analysis debt (1,113 sites, 157 bodies; 131 bodies have nothing else)
+### Analysis debt (1,102 sites, 157 bodies; 135 bodies have nothing else)
 
+Figures after the hand cases (before: 1,113 sites; b 524, n 383, u 206; 131 bodies with nothing else).
 By regress class letter:
-- **b, 524 sites:** the other arm was reached only by labelled cases. Label families over these
-  sites: a callee result outside its set (213), `g_is_mesh_started` with no in-domain writer's value
-  (151), `g_log_level` other than 3 after init (113), arguments no real call site passes (37), the
+- **b, 513 sites:** the other arm was reached only by labelled cases. Label families over these
+  sites: a callee result outside its set (206), `g_is_mesh_started` with no in-domain writer's value
+  (134), `g_log_level` other than 3 after init (109), arguments no real call site passes (35), the
   image-load screen (24), other state globals (`g_is_standalone_sta`, `g_mesh_topology`,
-  `g_is_mesh_inited`, `g_mesh_ext_cfg`, `s_is_parent_set`, connect/disconnect flags; 63), a NULL
+  `g_is_mesh_inited`, `g_mesh_ext_cfg`, `s_is_parent_set`, connect/disconnect flags; 61), a NULL
   adapter (2). A site counts once per family its labels name. Closing these needs coherent-state
   in-domain cases (no twins for census fields), or a proof that the arm needs the labelled condition.
   The `g_is_mesh_started` family (the largest state-global one) would most likely be closed by a
   generator that sets the mesh-started state consistently with its writers (`esp_mesh_start`), which
   is a generator change for a ruling, not done here.
-- **n, 383 sites:** no in-domain case executes the site.
-- **u, 206 sites:** every case takes the same arm; not analysed site by site in this pass.
+- **n, 378 sites:** no in-domain case executes the site.
+- **u, 211 sites:** every case takes the same arm; not analysed site by site in this pass.
 
 ## Files
 
@@ -164,6 +208,8 @@ By regress class letter:
 |---|---|
 | [census.json](census.json), [build_census.py](build_census.py) | the census and its generator |
 | [PROOF-guarded-args.md](PROOF-guarded-args.md), [PROOF-constant-args.md](PROOF-constant-args.md), [PROOF-log-slot-B.md](PROOF-log-slot-B.md) | 36 sites for independent review |
+| [PROOF-mesh-cases.md](PROOF-mesh-cases.md) | 9 sites whose other arm the hand cases witness, for independent review |
+| [hand-cases.json](hand-cases.json) | per credited arm of every hand case: the unlabelled cases reaching it with and without the searched pools |
 | [run.sh](run.sh) | regenerates the screen outputs below |
 | [argtests.py](argtests.py), [argtests.out](argtests.out) | site shapes (register origins) |
 | [guard-rows.txt](guard-rows.txt) | `guardnn_pmp.py --callers` rows for every argument-test site |
@@ -186,3 +232,12 @@ By regress class letter:
     python3 -B tools/partial_classes.py RC --json PC.json
     python3 -B evidence/c3-snowball-08/small-sweep/build_census.py PC.json RC local/embargo/claims-audit-held-names.json > census.json
     bash evidence/c3-snowball-08/small-sweep/run.sh RC OUT    # screen outputs (about 20 minutes)
+    # mesh-cases (49a53809): the 13 hand-case bodies (KEYS13) in two trees, with the pools (tree P) and without (NP)
+    python3 -B tools/regress.py --keys KEYS13 -j 4 --receipts RCP --case-edges CEP --report RP.json   # tree P
+    python3 -B tools/regress.py --keys KEYS13 -j 4 --receipts RCNP --case-edges CENP --report RNP.json # tree NP
+    # esp_mesh_ap_list_find alone (5/11 in both trees), then
+    python3 -B tools/grade_reproduce.py RA.json --raw-receipts RCA --commit 49a53809... --out S.json --date 2026-12-22 --write
+    python3 -B tools/ledger_sync.py --without-evidence --apply RA.json
+    # census: the f3b588a7 receipts (RC) with the 13 bodies' receipts replaced by RCP
+    python3 -B tools/partial_classes.py RC --json PC.json
+    python3 -B evidence/c3-snowball-08/small-sweep/build_census.py PC.json RC local/embargo/claims-audit-held-names.json > census.json
