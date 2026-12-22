@@ -231,6 +231,43 @@ it, and `esp_mesh_quick_funcs_deinit` clears it with `memset`.
   - So the census above, not npm3, is the slot table of record. A narrowed npm run was stopped: it
     would not settle contexts (§3), and the census does not depend on it.
 
+## 5. Context table with the leaky-escape rulings, step by step
+
+These runs implement the rulings "n80-proofs2 contexts" and "contexts 2" (COORDINATOR-NOTES). The
+tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in [pt/](pt/).
+
+- **Step 0 (npS0): libmesh inside the model.** libnet80211 + libpp + libmesh, with the C3 entry
+  list `entries-c3-npm2.txt` (500 entries).
+  - ROM-script names count only for ROM-overridden bodies.
+  - The 18 coex-GPIO-debug mentions are excluded, and ppTask stays excluded.
+  - libmesh's tasks become roots: mesh_nwk_task_main and four others. `ieee80211_hostapd_beacon_txcb`,
+    `pm_stop` and `ieee80211_hostap_send_beacon_process` are no longer entries; they are now `ext`
+    only through leaky chains.
+- **Step 1 (npS1m): `--dispatch pt/dispatch-c3.json` and `--ctx-guard ieee80211_ioctl+0x1d4=task:ppTask`.**
+  - The IPC census site applies: the 106 handlers from [ipc-census.txt](ipc-census.txt), and X is
+    replaced by the census.
+  - `ieee80211_ioctl_process` drops from {ext, three mesh tasks, ppTask} to **{ppTask}**.
+  - Every IPC handler and every function they reach gains `task:ppTask`, including
+    `wifi_connect_process`, `wifi_set_config_process`, `_do_wifi_start`, `wifi_softap_start`,
+    `hostap_input`, `sta_input` and `sta_rx_eapol`. Before, they had no context or only `ext`.
+  - They keep `ext`, because they are still leaky.
+  - The two timer-table sites are void: smeared stores put non-function atoms (`g_ic`, `eb_space`)
+    into the tables. The pp_timer direct-index site was not reached.
+  - Counts, step 0 → step 1: functions with `ext` 2,104 → 2,103; single-task-only 179 → 180;
+    leaky 438 of 621 in both. Per-function table: [pt/delta-s0-s1.txt](pt/delta-s0-s1.txt); run
+    lines: [pt/s01-report.txt](pt/s01-report.txt).
+- **What still leaks.** Of 318 FESC atoms, the largest groups by first site are:
+  - stores of IPC handlers into the escaped message objects (`field-of-escaped`; 101 first seen at
+    `mesh_stop_recv`);
+  - `indirect-ext-content` at a few unresolved sites (`clear_mac_queue` 43,
+    `ieee80211_ampdu_stop_age_timer` 26, `cnx_owe_resync_data` 16, `pp_timer_resample` 14);
+  - the registration tables (`pm_beacon_offset_funcs*` 27, `ppRegisterTxCallback` 12,
+    recv/send action 16);
+  - `net80211_softap_funcs_init` 8, which is step 2.
+  The first group is the IPC posters' own stores. Registering them as census writers (the
+  registration-table mechanism, step 3) removes it; so does the timer tables' census with their
+  writers.
+
 ## Reproduce
 
 ```sh
