@@ -4,8 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-sweep2-pmp-guarded-args: entry NULL asserts whose callers dereference the argument first
 
-Author: n80-sweep2 (libnet80211 fan-out), 2026-12-22. **For independent review.** Not in
-`tools/infeasible_sites.json`; no ledger change rests on it yet.
+Author: n80-sweep2 (libnet80211 fan-out), 2026-12-22. **Approved by independent review 78** (2026-12-22, all 4 sites; [REVIEW-78.md](REVIEW-78.md)). The entries are in
+`tools/infeasible_sites.json`.
 
 Method: PROOF-refresh-guarded-args (review 66, approved) and PROOF-ht-guarded-args (review 52,
 approved), with one added rule, [P-abort-PMP] (audit-a1222/libespnow/PROOF-P-abort-pmp-null.md,
@@ -23,7 +23,7 @@ tested value is the entry value. The NULL arm calls `wifi_log` and then `j .` (a
 | Body | Member | Site | Test | Before it | Body's other one-way sites |
 |---|---|---|---|---|---|
 | `cnx_node_leave` | wl_cnx.o | 0xe | `a0` NULL | `addi sp`, six `sw` | 0x16, 0x1f8 (node/vap points-to debt) |
-| `ieee80211_setup_phy_mode` | ieee80211_phy.o | 0xa | `a0` NULL | `addi sp`, four `sw` | 0x12 (node points-to debt) |
+| `ieee80211_setup_phy_mode` | ieee80211_input.o | 0xa | `a0` NULL | `addi sp`, four `sw` | 0x12 (node points-to debt) |
 | `ieee80211_parse_htcap` | ieee80211_ht.o | 0xc | `a0` NULL | `addi sp`, five `sw` | 0xe (`a1` test, open-caller) |
 | `ieee80211_ampdu_reorder` | ieee80211_ht.o | 0x1c | `a1` NULL | `addi sp`, eleven `sw`, the `a0` test at 0x18 (approved, PROOF-ht-open-rom), `mv s2,a1` | none (0x18 is approved) |
 
@@ -59,10 +59,11 @@ This is not faults-first reasoning in the rejected sense: it uses the approved, 
 outcome, named, as the A-1222 ruling on [P-abort] requires.
 
 Controls ([controls/run.sh](controls/run.sh)):
-- 9 assembled functions, each checked with guardnn_pmp.py and with plain guardnn.py. The three
+- 10 assembled functions (the tenth, `r78_copyload`, added at review 78's suggestion: a load through
+  a copy that overwrites the argument register), each checked with guardnn_pmp.py and with plain guardnn.py. The three
   positives (`p_load`, `p_store` at offset 2047, `p_copy` through a callee-saved copy across a
   call) are NN only with the rule.
-- 6 negatives stay NOT-NN under both tools: negative offset, a load that redefines its own base, a
+- 7 negatives stay NOT-NN under both tools, including `r78_copyload`: negative offset, a load that redefines its own base, a
   dereference on one path only, a call clobbering `a0` after the dereference, a dereference of
   another register, and an `sp`-based store.
 - The 14 original guardnn controls give their recorded verdicts under the new rule.

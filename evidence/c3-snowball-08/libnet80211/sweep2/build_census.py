@@ -177,6 +177,7 @@ CLASSES = {
 
 # Bodies whose every one-way site is approved but which stay partial for another reason.
 ALL_APPROVED_NOTES = {
+    "ieee80211_ampdu_reorder": "strong after review 78 (0x1c approved; ledger_sync)",
     "wifi_get_sta_list_process": ("strength-ioctl domain check (strength_hold): counted arms 0x22, 0x11c->0xdc and "
                                   "0xd8->0xdc are reached only by cases not shown in domain; the node+50 writers need "
                                   "the node points-to lemma, so in-domain witnesses cannot be screened yet"),

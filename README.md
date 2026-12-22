@@ -60,7 +60,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Not in the default domain | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 965 | 257 | 925 | 79 | 0 | 0 | 0 | 216 | 6,712 / 6,969 |
+| libnet80211 | 1,222 | 965 | 257 | 926 | 78 | 0 | 0 | 0 | 216 | 6,712 / 6,969 |
 | libpp | 920 | 613 | 307 | 646 | 12 | 0 | 0 | 0 | 262 | 2,186 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 193 | 100 | 228 | 15 | 0 | 0 | 0 | 50 | 665 / 716 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **3,033** | **5,286** | **3,724** | **865** | **95** | **298** | **5** | **3,332** | |
+| **Total** | **8,321** | **3,033** | **5,286** | **3,725** | **864** | **95** | **298** | **5** | **3,332** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is

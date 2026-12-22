@@ -22862,6 +22862,16 @@
         "argument": "Entry NULL test (beqz a0 on the entry value; NULL arm = wifi_log then j .) never taken: its callers hostap_input +0x5de and sta_input +0x510 pass a guarded a0. The only other relocations are net80211_funcs_init storing the address into the net80211_funcs table; no flash code reads that slot, and the ROM readers of it (copies of encap_esfbuf, sta_input, ampdu_reorder in rev0/rev3/rev101) are unreachable: referenced only by their own __call_ stubs, which no ROM instruction or data word references and which the C3 ROM linker scripts do not bind (override image for the ROM-bound dispatch bodies). Register facts only; independent of concurrency and memory contents.",
         "evidence": "evidence/c3-snowball-08/libnet80211/strength-ht/PROOF-ht-open-rom.md; evidence/c3-snowball-08/libnet80211/strength-ht/romslots/results.txt; evidence/c3-snowball-08/libnet80211/strength-ht/guardnn/results.txt; evidence/c3-snowball-08/infeasible-review-56/REVIEW.md",
         "review_notes": "Independent reviewer re-derived the ROM slot reads with its own comment-free CFG dataflow (taint56; found the slot 76/92/136/144 readers the first romslots.py missed, fixed in v2), showed every ROM reader unreachable (romref56: stub-only references, no constant or data-word references; ROM sta_input/encap_esfbuf/reorder unbound in the C3 ROM scripts), confirmed slot numbers by simulating net80211_funcs_init, the flash readers (none of 76/92/136/144) and NN at all 11 caller (call, register) pairs (nn56); guard-mutation control flips the verdicts. Text changes C1-C4 applied."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x1c",
+        "argument": "Entry NULL test of a1 on the entry value (NULL arm = wifi_log then j .) never taken: every entry is a direct call (2 R_RISCV_CALL sites, plus the net80211_funcs slot-92 store), each passing a1 non-NULL on every path by guardnn's must-analysis plus the [P-abort-PMP] rule (review 70): a register the caller dereferenced at offset 0..2047 after its last definition is non-NULL, since a NULL base would fault on the locked PMP entry 0 and end the execution in the panic handler. Slot 92 is read by no flash code and in ROM only by the ROM sta_input copy, which cannot run (review 56 F2; re-checked in sweep2/rom-slots.txt and by review 78), so no other entry exists. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/sweep2/PROOF-sweep2-pmp-guarded-args.md; evidence/c3-snowball-08/libnet80211/sweep2/pmp-guarded-args.txt; evidence/c3-snowball-08/libnet80211/sweep2/REVIEW-78.md",
+        "author": "claude/n80-sweep2 (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-78, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf scan of all 17 archives), checked each rule-dependent call by hand, re-derived the [P-abort-PMP] rule from review 70 and the tool against mutations (two tool mutations; control r78_copyload added on the reviewer's suggestion); member-name text fix applied."
       }
     ],
     "chm_set_home_channel": [
@@ -23284,6 +23294,54 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-73, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 73 (evidence/c3-snowball-08/phy-argscreen/REVIEW-73.md) re-derived the caller set with its own scan of all 251,953 relocations in the 17 pinned archives (14 default-build sites, 8 librftest sites excluded under CONFIG_ESP_PHY_ENABLE_CERT_TEST=n), a0 at each site by its own back-walk (li of the constant, no join), the ROM ELFs (rev0/rev3/rev101) and the default REV_MIN 3 (eco7.ld not linked); mutants M1/M2 caught by the census, M3 (a cross-member SYMBOL+ADDEND data word) missed and fixed afterwards. Sound."
+      }
+    ],
+    "cnx_node_leave": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xe",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every entry is a direct call (14 R_RISCV_CALL sites; no address-forming or data relocation, no mid-body reference, not in the C3 ROM scripts), each passing a0 non-NULL on every path by guardnn's must-analysis plus the [P-abort-PMP] rule (review 70): a register the caller dereferenced at offset 0..2047 after its last definition is non-NULL, since a NULL base would fault on the locked PMP entry 0 and end the execution in the panic handler. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/sweep2/PROOF-sweep2-pmp-guarded-args.md; evidence/c3-snowball-08/libnet80211/sweep2/pmp-guarded-args.txt; evidence/c3-snowball-08/libnet80211/sweep2/REVIEW-78.md",
+        "author": "claude/n80-sweep2 (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-78, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf scan of all 17 archives), checked each rule-dependent call by hand, re-derived the [P-abort-PMP] rule from review 70 and the tool against mutations (two tool mutations; control r78_copyload added on the reviewer's suggestion); member-name text fix applied."
+      }
+    ],
+    "ieee80211_setup_phy_mode": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xa",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every entry is a direct call (3 R_RISCV_CALL sites; no address-forming or data relocation, no mid-body reference, not in the C3 ROM scripts), each passing a0 non-NULL on every path by guardnn's must-analysis plus the [P-abort-PMP] rule (review 70): a register the caller dereferenced at offset 0..2047 after its last definition is non-NULL, since a NULL base would fault on the locked PMP entry 0 and end the execution in the panic handler. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/sweep2/PROOF-sweep2-pmp-guarded-args.md; evidence/c3-snowball-08/libnet80211/sweep2/pmp-guarded-args.txt; evidence/c3-snowball-08/libnet80211/sweep2/REVIEW-78.md",
+        "author": "claude/n80-sweep2 (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-78, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf scan of all 17 archives), checked each rule-dependent call by hand, re-derived the [P-abort-PMP] rule from review 70 and the tool against mutations (two tool mutations; control r78_copyload added on the reviewer's suggestion); member-name text fix applied."
+      }
+    ],
+    "ieee80211_parse_htcap": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xc",
+        "argument": "Entry NULL test of a0 on the entry value (NULL arm = wifi_log then j .) never taken: every entry is a direct call (2 R_RISCV_CALL sites; no address-forming or data relocation, no mid-body reference, not in the C3 ROM scripts), each passing a0 non-NULL on every path by guardnn's must-analysis plus the [P-abort-PMP] rule (review 70): a register the caller dereferenced at offset 0..2047 after its last definition is non-NULL, since a NULL base would fault on the locked PMP entry 0 and end the execution in the panic handler. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/sweep2/PROOF-sweep2-pmp-guarded-args.md; evidence/c3-snowball-08/libnet80211/sweep2/pmp-guarded-args.txt; evidence/c3-snowball-08/libnet80211/sweep2/REVIEW-78.md",
+        "author": "claude/n80-sweep2 (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-78, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE: reviewer re-derived the caller census (own readelf scan of all 17 archives), checked each rule-dependent call by hand, re-derived the [P-abort-PMP] rule from review 70 and the tool against mutations (two tool mutations; control r78_copyload added on the reviewer's suggestion); member-name text fix applied."
+      }
+    ],
+    "ieee80211_encap_esfbuf": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x36",
+        "argument": "Entry NULL test of a0 (s2 = entry a0 at +0x1a, not rewritten before +0x36; NULL arm = wifi_log then j .) never taken: the two direct calls (ieee80211_output_process +0x234, ieee80211_encap_keep_alive_data +0xea) pass a0 non-NULL (guardnn); the only other reference stores the address into net80211_funcs slot 52, which no flash code reads and which in ROM only the ROM ieee80211_output_process copy reads (taint56, rev0/rev3/rev101); that copy is referenced by nothing but its own __call_ stub, and the stub by nothing (romref56: no jump, constant formation or data word), and its esp32c3.rom.ld binding is commented out. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/sweep2/PROOF-sweep2-encap-esfbuf-open-rom.md; evidence/c3-snowball-08/libnet80211/sweep2/rom-slots.txt; evidence/c3-snowball-08/libnet80211/sweep2/REVIEW-78.md",
+        "author": "claude/n80-sweep2 (libnet80211 fan-out)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-78, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVE: reviewer re-derived the reference census (own readelf scan), the slot-52 readers with an independent CFG may-analysis (flash and three ROM revisions, positive control on the known flash slot set) and the ROM copy's unreachability with an own reference tool."
       }
     ]
   }
