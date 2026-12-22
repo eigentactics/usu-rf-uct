@@ -421,6 +421,88 @@
    "reason": "UB window (coordinator ruling 2026-12-22, espnow-refresh line); held (private); see coordinator"
   }
  },
+ "mt_set_peer_rate_config": {
+  "1": {
+   "sha256": "d209283ade6d278fc2f00cea32acdd61dca82e9fcde8735efc09efe2e8b961ec",
+   "reason": "config rate 0xccb59e87 > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "5": {
+   "sha256": "e209d1b907e267edd787cb0bc1dce1deef9ff980f0a5c8780386fb9faaa53b3e",
+   "reason": "config rate 0x5c452e17 > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "9": {
+   "sha256": "78f96326f22768162b918a0fcc5af30b985a7efeb2d1d0526c420d29e9b43227",
+   "reason": "config rate 0xecd5bea7 > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "12": {
+   "sha256": "540c76f777f87c973bf63a78d56024cd5d606b236814c6c65345d238ab474aac",
+   "reason": "peer NULL: the only caller passes its malloc(36) result, checked non-NULL at +0x198 (A-1222)"
+  },
+  "13": {
+   "sha256": "8a34b7baf3c9262a93ec924c4bc61ceea33a95d5e905bf7cc1892afb14040213",
+   "reason": "config NULL: the only caller (esp_now_set_peer_rate_config +0x252) passes a config it checked non-NULL at +0xd4 (A-1222)"
+  },
+  "14": {
+   "sha256": "546296b2379ac35645145be227e8467616f2c94397c0f43c3c97122d6996160a",
+   "reason": "config phymode 0 with rate 0: the only caller admits phymode 0 only with rate 41 or 42 (+0x160..+0x166) (A-1222)"
+  },
+  "15": {
+   "sha256": "f0aa212e660e0aba83961b5cc0a4fba47d5e4c78796d4c7fe904826467988e9a",
+   "reason": "config phymode 0 with rate 0: the only caller admits phymode 0 only with rate 41 or 42 (+0x160..+0x166) (A-1222)"
+  },
+  "16": {
+   "sha256": "84046a675444f92b875f17a5b97cf70e99f673646f4a58b4356b990f0fc8b6bd",
+   "reason": "config phymode 0 with rate 0: the only caller admits phymode 0 only with rate 41 or 42 (+0x160..+0x166) (A-1222)"
+  },
+  "17": {
+   "sha256": "44bff3794e02e62a3c47fc395d93b2406dfb46f04abc55c23615c6c40ec1aaab",
+   "reason": "config phymode 0 with rate 0: the only caller admits phymode 0 only with rate 41 or 42 (+0x160..+0x166) (A-1222)"
+  },
+  "84": {
+   "sha256": "6d1b91804fcb95c8aaccce11fec32d126d7c535406f546f9a542b7166940cc3e",
+   "reason": "config NULL: the only caller (esp_now_set_peer_rate_config +0x252) passes a config it checked non-NULL at +0xd4 (A-1222)"
+  },
+  "85": {
+   "sha256": "5c4e8965b42c06c65507b0ab49eb73172b3e85e08d91f18d13d2e65a6a8f94cf",
+   "reason": "config rate 0xf0d9c2ab > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "86": {
+   "sha256": "9465149d32dba3e757596bc5e549efc454404aa3ed5ceec0ca45bcb28fa1190a",
+   "reason": "config rate 0x14fde6cf > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "87": {
+   "sha256": "32543a8d31385d141d9633fe5a9e6d2fed544d152b617f881c64135b6ea4b0e9",
+   "reason": "config rate 0x38210af3 > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "88": {
+   "sha256": "9eda87bbe9caa51ba424966857719b5aa83fce19ce87002ae24c4f03be82a4e0",
+   "reason": "config rate 0x8069523b > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "89": {
+   "sha256": "4cecee3fff073569efb0660a54e03f068322711e590d360edbb773f2ee7230b1",
+   "reason": "config rate 0xa48d765f > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "90": {
+   "sha256": "fb46ae031530780c120173f5b5ce84f8ca33c147319c392a4b0039d67452958e",
+   "reason": "config rate 0xc8b19a83 > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "91": {
+   "sha256": "52e9df32c8c0efd957ca267ab8e59140f02316006ffa0efd492db1ab92ee3d00",
+   "reason": "config rate 0x10f9e2cb > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "92": {
+   "sha256": "f210749b1057624090aee0a4ad1425ab99a81d5ba9ec54759e9c945ddcc0234d",
+   "reason": "config rate 0x78614a33 > 42: rejected by the only caller at +0xe0 (A-1222)"
+  },
+  "131": {
+   "sha256": "8ce0fa40a105e21f41f9078242257ce9d6a1c98f2f0c161a8ad94b4417529d1e",
+   "reason": "config phymode 0 with rate 0: the only caller admits phymode 0 only with rate 41 or 42 (+0x160..+0x166) (A-1222)"
+  },
+  "132": {
+   "sha256": "30d7b9604c7bfcb1b26c3583d74d14fa49c24ea7caac46a84db09b3ec2285ed5",
+   "reason": "config phymode 0 with rate 0: the only caller admits phymode 0 only with rate 41 or 42 (+0x160..+0x166) (A-1222)"
+  }
+ },
  "r_lld_per_adv_dynamic_pti_process": {
   "16": {
    "sha256": "e1a407fa7e96b3eeb488d17f8a3aa32c2a9e25328919e1bf6154693435e52d9d",

@@ -546,6 +546,29 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # Peer lookup compares exactly six bytes.
         extra.append(_rc(6, 0, 0, mac=pmac[:5] + bytes([pmac[5] ^ 1])))
         extra.append(_rc(6, 0, 0, extra_w=[(bufs[0] + 6, bytes([0xa5])), (peer_node + 16, bytes([0x5a]))]))
+        # Audit A-1222 (evidence/c3-snowball-08/audit-a1222/libespnow): caller-legal twins. The only
+        # caller, esp_now_set_peer_rate_config, passes a non-NULL config with phymode <= 6 and
+        # rate <= 42, phymode 0 only with rate 41 or 42, and a non-NULL copy of a peer that
+        # mt_get_peer found. The cases above with phymode 0 and rate 0 (or other values the caller
+        # rejects) are labelled beyond domain (domain_overrides.json); these reach the same arms
+        # with legal configurations. A peer missing from the list (0x2c6 -> 0x2c8) is a peer
+        # deleted between the caller's mt_get_peer and this walk by another task while the
+        # caller's lock wait was aborted (xTaskAbortDelay; coordinator ruling 2026-12-18).
+        other = bufs[3]
+        other_node = pack("<IIBB6s", peer_node, 0, 6, 0, bytes.fromhex("02aabbccddee"))
+        missing = pmac[:5] + bytes([pmac[5] ^ 1])
+        for rate in (41, 42):
+            extra.append(_rc(6, 0, rate))                                       # 0x30 -> 0x262, match
+        extra.append(_rc(6, 0, 42, extra_w=[(peer_node + 24, pack("<I", bufs[3]))]))  # 0x2ec -> 0x2ee
+        extra.append(_rc(6, 0, 41, extra_w=[ret("osi_slot_360", 0)]))            # 0x274 -> 0x276
+        extra.append(_rc(6, 0, 41, mac=missing))                                # 0x2c6 -> 0x2c8
+        extra.append(_rc(6, 0, 41, extra_w=[(bufs[0] + 6, bytes([0xa5])), (peer_node + 16, bytes([0x5a]))]))
+        extra.append(_rc(6, 1, 5, extra_w=[ret("osi_slot_360", 0)]))            # 0x274 -> 0x276
+        extra.append(_rc(6, 1, 5, mac=missing))                                 # 0x2c6 -> 0x2c8
+        extra.append(_rc(6, 1, 5, extra_w=[(gmt_addr + 28, pack("<I", other)), (other, other_node)]))
+        extra.append(_rc(6, 1, 5, mac=missing, extra_w=[(gmt_addr + 28, pack("<I", other)), (other, other_node)]))
+        extra.append(_rc(6, 6, 16, extra_w=[(gmt_addr + 28, pack("<I", other)), (other, other_node),
+                                            (peer_node + 24, pack("<I", bufs[0] + 0x100))]))
     if name == "mt_add_peer":
         def _add_info(b0=0x02, chan=0, ifidx=0, enc=0):
             b = bytearray(40)
