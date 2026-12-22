@@ -620,13 +620,13 @@ rulings:
 
 | Status | Bodies | Meaning |
 |---|---:|---|
-| disposed | 273 | in `dispositions.json`. 245 cite their commit and README section. 28 come from `desk-3.json` (15 no-c3-caller, 11 disabled-by-esp-idf, 2 rig-gap), copied with source tags |
+| disposed | 275 | in `dispositions.json`. 247 cite their commit and README section (2 are the ROM-equivalence R3 rulings, `5588f8a9`). 28 come from `desk-3.json` (15 no-c3-caller, 11 disabled-by-esp-idf, 2 rig-gap), copied with source tags |
 | disposed-new | 8 | `wdev_process_tsf_timer` (rig-gap), `wDev_ftm_record_t2t3` and the six MAC power-down callees (disabled-by-esp-idf); below |
 | reached-pending-merge | 0 | |
 | held | 8 | held (private); see coordinator |
 | already-run-not-entered | 7 | a libpp-instrumented round ran the route; the row says why it missed and what fixes it |
 | board-route | 25 | no libpp-instrumented round has run the route; the row names its queue round |
-| blocked | 7 | PP-D1 desk census (3 `rcGet*HighestRateIdx`), analysis debt (`esf_buf_recycle_default_handler`, `wDev_ftm_set_t1t4`), ROM equivalence (`rssi_margin`, `pm_enable_sleep_delay_timer`) |
+| blocked | 5 | PP-D1 desk census (3 `rcGet*HighestRateIdx`), analysis debt (`esf_buf_recycle_default_handler`, `wDev_ftm_set_t1t4`) |
 | untriaged | 0 | |
 
 A round counts as having run a route only if it instrumented the body. Before apiz3, libnet80211

@@ -41,6 +41,7 @@ EVID = HERE.parent
 DESK = {
     "3bcdb9d8": "README 'libpp: 193 no-c3-caller dispositions (2026-12-19)'",
     "39414d60": "README 'libpp dispositions: two no-c3-caller bodies; one body to the ROM-bound group'",
+    "5588f8a9": "ROM-equivalence rulings R1/R3/R5 (evidence/c3-snowball-08/rom-equiv-debt): no-c3-caller, ROM copy runs instead",
     "611203d6": "README 'libpp: two esf_buf default handlers out of domain'",
     "fe310bfe": "README 'libpp downlink image' (Disposition)",
     "4bd6e037": "README 'libpp group C: TKIP and PMF' (Results)",
@@ -221,10 +222,6 @@ DECIDED = {
     "wDev_ftm_set_t1t4": (B, "AD-2", "lmacTxFrame (TX descriptor bit 29)",
         "analysis debt: proposed disabled-by-esp-idf (only attach-installed FTM sends are known to set bit 29), "
         "but the TX descriptor is heap, so the writer census needs a points-to lemma."),
-    "rssi_margin": (B, "ROM-EQ", "ROM-bound; rom_override.ROM_ONLY",
-        "group_c (coordinator 2026-12-21): runs from ROM in every image; ROM-equivalence debt."),
-    "pm_enable_sleep_delay_timer": (B, "ROM-EQ", "ROM-bound; rom_override.ROM_ONLY (triage-02 hazard 2)",
-        "coordinator 2026-12-21 (desk-3 questions): stays ROM-equivalence debt; no board route is possible."),
 }
 
 QUEUE = [
@@ -329,8 +326,6 @@ PREREQS = [
      "esf_buf_recycle_default_handler."},
     {"id": "AD-2", "kind": "analysis-debt", "what": "Writer census of TX descriptor eb+44 word 0 bit 29 "
      "(points-to lemma); decides wDev_ftm_set_t1t4 (proposed disabled-by-esp-idf)."},
-    {"id": "ROM-EQ", "kind": "rom-equivalence", "what": "rssi_margin and pm_enable_sleep_delay_timer are "
-     "rom_override.ROM_ONLY; they stay ROM-equivalence debt (coordinator 2026-12-21)."},
 ]
 
 NOT_QUEUED = {

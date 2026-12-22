@@ -11,9 +11,9 @@
  },
  "counts": {
   "already-run-not-entered": 7,
-  "blocked": 7,
+  "blocked": 5,
   "board-route": 25,
-  "disposed": 273,
+  "disposed": 275,
   "disposed-new": 8,
   "held": 8
  },
@@ -209,11 +209,6 @@
    "id": "AD-2",
    "kind": "analysis-debt",
    "what": "Writer census of TX descriptor eb+44 word 0 bit 29 (points-to lemma); decides wDev_ftm_set_t1t4 (proposed disabled-by-esp-idf)."
-  },
-  {
-   "id": "ROM-EQ",
-   "kind": "rom-equivalence",
-   "what": "rssi_margin and pm_enable_sleep_delay_timer are rom_override.ROM_ONLY; they stay ROM-equivalence debt (coordinator 2026-12-21)."
   }
  ],
  "not_queued": {
@@ -1013,10 +1008,9 @@
   },
   "pm_enable_sleep_delay_timer": {
    "member": "pm.o",
-   "status": "blocked",
-   "route": "ROM-EQ",
-   "expected_caller": "ROM-bound; rom_override.ROM_ONLY (triage-02 hazard 2)",
-   "why": "coordinator 2026-12-21 (desk-3 questions): stays ROM-equivalence debt; no board route is possible."
+   "status": "disposed",
+   "disposition": "no-c3-caller",
+   "cite": "dispositions.json, last written in 5588f8a9: ROM-equivalence rulings R1/R3/R5 (evidence/c3-snowball-08/rom-equiv-debt): no-c3-caller, ROM copy runs instead"
   },
   "pm_get_beacon_duration": {
    "member": "pm.o",
@@ -1684,10 +1678,9 @@
   },
   "rssi_margin": {
    "member": "trc.o",
-   "status": "blocked",
-   "route": "ROM-EQ",
-   "expected_caller": "ROM-bound; rom_override.ROM_ONLY",
-   "why": "group_c (coordinator 2026-12-21): runs from ROM in every image; ROM-equivalence debt."
+   "status": "disposed",
+   "disposition": "no-c3-caller",
+   "cite": "dispositions.json, last written in 5588f8a9: ROM-equivalence rulings R1/R3/R5 (evidence/c3-snowball-08/rom-equiv-debt): no-c3-caller, ROM copy runs instead"
   },
   "trc_NeedRTS": {
    "member": "trc.o",
