@@ -3299,16 +3299,6 @@
       },
       {
         "archive": "libmesh.a",
-        "site": "0x3c",
-        "argument": "Class A logging guard (`beqz a5,74 <.L2150>`): every reaching definition of the tested register (a5) is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL, impossible in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. g_osi_funcs_p is ROM-owned .bss whose only writer, wifi_osi_funcs_register (libnet80211), is write-once and stores only a validated non-NULL table. Retail counts this site both ways only through generic cases with g_osi_funcs_p == NULL, which are outside the domain.",
-        "evidence": "evidence/c3-snowball-08/infeasible-review-06/REVIEW.md; evidence/c3-snowball-08/README.md",
-        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
-        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
-        "reviewed": "2026-12-18",
-        "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
-      },
-      {
-        "archive": "libmesh.a",
         "site": "0xaa",
         "argument": "Class A logging guard (`beqz a5,74 <.L2150>`): every reaching definition of the tested register (a5) is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL, impossible in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. g_osi_funcs_p is ROM-owned .bss whose only writer, wifi_osi_funcs_register (libnet80211), is write-once and stores only a validated non-NULL table. Retail counts this site both ways only through generic cases with g_osi_funcs_p == NULL, which are outside the domain.",
         "evidence": "evidence/c3-snowball-08/infeasible-review-06/REVIEW.md; evidence/c3-snowball-08/README.md",
@@ -6686,16 +6676,6 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
-      },
-      {
-        "archive": "libmesh.a",
-        "site": "0x26",
-        "argument": "Class A logging guard (`beqz a5,5e <.L1216>`): every reaching definition of the tested register (a5) is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL, impossible in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. g_osi_funcs_p is ROM-owned .bss whose only writer, wifi_osi_funcs_register (libnet80211), is write-once and stores only a validated non-NULL table. Retail counts this site both ways only through generic cases with g_osi_funcs_p == NULL, which are outside the domain.",
-        "evidence": "evidence/c3-snowball-08/infeasible-review-06/REVIEW.md; evidence/c3-snowball-08/README.md",
-        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
-        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
-        "reviewed": "2026-12-18",
-        "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
       }
     ],
     "esp_mesh_set_capacity_num": [
