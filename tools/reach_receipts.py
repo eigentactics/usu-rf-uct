@@ -103,6 +103,16 @@ JTAG_PLAIN_RUNS = {
         "pp1": ("783a2a7bb087f711e8c43aae03495fcb108cf32304e245dde39463f9fd688308",
                 "c3-snowball-08/libpp/pp1-20261222T012248", "pass"),
     },
+    # libpp triage PP2 (2026-12-22): the default STA chain (scenario pp1) on a ROM-override image,
+    # C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx;lmacRxDone (tables rom), breakpoints on the linked C (IRAM)
+    "evidence/c3-snowball-08/libpp/pp2-20261222T013715/reached.json": {
+        "pp2": ("80f607cf44f8721ae9cfdb79ffcc1de20e7a97b7d215b734b09ef1dd8de902e2",
+                "c3-snowball-08/libpp/pp2-20261222T013715", "pass"),
+    },
+    "evidence/c3-snowball-08/libpp/pp2b-20261222T014851/reached.json": {
+        "pp2b": ("1d86b9e7e3cc6bc5c68cb09d1eb379dd19caa0628ab11f84f44efa14f18efa5a",
+                 "c3-snowball-08/libpp/pp2b-20261222T014851", "pass"),
+    },
     # libnet80211 main/ bodies outside C3_COVERAGE (round apjt, 2026-12-20)
     "evidence/c3-snowball-08/libnet80211/apjt-20261220T090422/reached.json": {
         "apjt": ("baebfd9a7dbb1343243ec2984e89a0b1b2d97b174c31f66042f2cb337ed76828",

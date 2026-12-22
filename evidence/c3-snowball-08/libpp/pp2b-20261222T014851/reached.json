@@ -1,0 +1,21 @@
+{
+ "listing": "plain",
+ "method": "jtag-hardware-breakpoints",
+ "bodies": 1,
+ "reached_count": 1,
+ "runs": {
+  "pp2b": {
+   "elf": "build/removed/c3_diagnostic.elf",
+   "log": "gdb.log",
+   "reached": 1,
+   "armed": true,
+   "not_counted": {}
+  }
+ },
+ "reached": {
+  "ic_ebuf_recycle_tx": {
+   "caller_pp2b": "ieee80211_free_beacon_eb"
+  }
+ },
+ "unreached": []
+}
