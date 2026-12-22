@@ -10,6 +10,8 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -o "$D/c3b.o" c_stack.S || exit 1
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sw$c.o" c_subw.S || exit 1; done
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/bc$c.o" c_bcopy.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/so$c.o" c_sobj.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
@@ -122,6 +124,24 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     e=$(sg --subword-store-scalar "$D/sw1.o"); [[ -z $e ]] && echo "ok   sws: a byte store of a loaded word does not escape" || echo "FAIL sws: escapes [$e]"
     has  'sws-packed'    "$(sg --subword-store-scalar "$D/sw2.o")" store-through-untracked
     e=$(sg --subword-store-scalar "$D/sw3.o"); [[ -z $e ]] && echo "ok   sws-zexth: a zero-extended low half does not trip the guard" || echo "FAIL sws-zexth: escapes [$e]"
+    # the byte-copy guard (c_bcopy.S), with and without --index and --subword-store-scalar
+    bce() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:40:4 "$@" 2>/dev/null | awk -F'\t' '/^ESCAPE/{print $2}' | xargs; }
+    has  'bytecopy'          "$(bce "$D/bc1.o")" bytecopy-to-untracked
+    has  'bytecopy-idx-sws'  "$(bce --index --subword-store-scalar "$D/bc1.o")" bytecopy-to-untracked
+    has  'bytecopy-strcpy'   "$(bce --index "$D/bc3.o")" bytecopy-to-untracked
+    has  'bytecopy-tracked'  "$(ew "$D/bc2.o")" bcopy
+    lacks 'bytecopy-word'    "$(bce "$D/bc4.o")" bytecopy-to-untracked
+    # --scalar-objects (c_sobj.S, sobj_ctl.json)
+    soe() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:0:4 "$@" 2>/dev/null | awk -F'\t' '/^ESCAPE/{match($4,/[a-z_0-9]+/); print $2 ":" substr($4,RSTART,RLENGTH)} /^SCALAROBJ/{split($4,q," "); print $2 ":" q[1]}' | xargs; }
+    has  'sobj base'     "$(soe --index "$D/so1.o")" copy-to-untracked:cfgcopy
+    e=$(soe --index --scalar-objects sobj_ctl.json "$D/so1.o")
+    lacks 'sobj'         "$e" copy-to-untracked:cfgcopy
+    has  'sobj-applied'  "$e" g_cfg:applied
+    has  'sobj-noindex'  "$(soe --scalar-objects sobj_ctl.json "$D/so1.o")" copy-to-untracked:cfgcopy
+    e=$(soe --index --scalar-objects sobj_ctl.json "$D/so2.o")
+    has  'sobj-void'     "$e" copy-to-untracked:cfgcopy
+    has  'sobj-void-line' "$e" g_cfg:void:written
+    has  'sobj-aliased'  "$(soe --index --scalar-objects sobj_ctl.json "$D/so3.o")" g_cfg:applied
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -159,5 +179,8 @@ mutant ecopy-all-words ptsto.py    "s.replace('if A.index and isE(x[2]):', 'if F
 mutant gesc-copy-off   ptsto.py    "s.replace('if A.fnptr and x[1] in GESC: dep((\\'GESC\\',)); content |=', 'if False: content |=')" || fail=1
 mutant sws-no-guard    ptsto.py    "s.replace(\"mn in ('sb', 'sh') and id(f) not in SHIFTPTR:\", \"mn in ('sb', 'sh'):\")" || fail=1
 mutant subword-no-reasm stackuse.py "s.replace('    if reasm[0] is not None:', '    if False:')" || fail=1
+mutant no-bytecopy     ptsto.py    "s.replace(\"[x for x in val if isinstance(x, tuple) and x[0] == 'BL'] if mn in ('sb', 'sh') else []\", '[]')" || fail=1
+mutant bytecopy-cbr-drop ptsto.py  "s.replace(\"R3[r_] = nv_ | frozenset(x for x in st_[0].get(r_, ()) if isinstance(x, tuple) and x[0] == 'BL')\", 'R3[r_] = nv_')" || fail=1
+mutant sobj-no-check   ptsto.py    "s.replace('if wo_ < h and l < we_ and f.name not in wr:', 'if False:')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

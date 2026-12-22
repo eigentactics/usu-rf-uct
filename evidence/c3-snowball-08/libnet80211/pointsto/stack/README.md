@@ -412,10 +412,85 @@ untracked memory (`copy-to-untracked`). That carries `&g_ic`, vap and node. `s4`
 (an SSID-style element). A per-type "byte string" layout, or a census that its object holds no pointers past +4,
 would resolve it.
 
+## Step 7: byte-copy loops, and a census-backed pointer-free `s_wifi_nvs`
+
+**The byte-copy guard** (ruling 2026-12-22: byte-copy loops must be modelled as block copies). It is a shared
+fix in the main loop, not behind an option, and it only adds values.
+
+- A sub-word load now also yields a tag `('BL', load site)`. `LOADC[site]` records the pointers the loaded
+  object may hold at that byte:
+  - at a known offset: the words overlapping the byte, plus the object's smear, plus ESC if the object escaped;
+  - otherwise: the whole object.
+- A sub-word store of a tagged value copies that content into the destination: smeared into a tracked or
+  global object, joined into the frame words, or escaped (`bytecopy-to-untracked`).
+- The tag survives moves, `andi`/`zext`, and the `--index` branch narrowing.
+
+Before, a byte loop copying a pointer between objects lost it. The guard costs precision: on its own it moved
+`g_ic`'s first escape earlier.
+
+**The `+0x24a` source.** `s4` is either `*g_wifi_nvs + 4` or the return of `sta_get_owe_data`, which is
+`*g_wifi_nvs + 1052`. `g_wifi_nvs` is written only by `net80211_data_ptr_init`, which stores `&s_wifi_nvs`
+(census row). So the copy reads the static 1484-byte NVS configuration object `s_wifi_nvs`.
+
+**The census** ([census-s_wifi_nvs.txt](census-s_wifi_nvs.txt)). `globflow.py` (anchor- and addend-aware)
+was run over libnet80211.a for `s_wifi_nvs:0-1483`. It found 117 STORE, 4 INDEXED and 48 BULK rows and 14
+escape groups (68 sites). Rows in three held (private) functions are withheld (24 rows; see coordinator).
+
+- **Word stores.** Every word store (`sw`, 16 STORE rows plus the INDEXED one) stores a constant, a length
+  clamped to 32, an enum value from the API, 0, or a copy of another `s_wifi_nvs` word.
+- **Sub-word stores.** These are scalars under the sub-word ruling. None of the 26 functions that make them is
+  guarded (none shifts a possible pointer: compared with the run's SUBWGUARD list).
+- **BULK rows.** They copy configuration strings, BSSIDs, frame bytes or country data, sprintf text, or memset.
+- **Escape groups:**
+  - the NVS adapter calls (`nvs_open`'s handle and `nvs_get_*`/`set_*` data, through the item table that
+    `wifi_nvs_cfg_item_init` builds);
+  - console text (`wifi_log`);
+  - `hexstr2bin` (bytes);
+  - three callees that receive `s_wifi_nvs+0` in a4 or a5. `pm_wake_done` overwrites both before reading
+    them. `ic_get_next_bcnoffset` and `wDev_enable_low_rate` are not checked here (open).
+- **Other archives.** libpp, libespnow and libsmartconfig also reference `g_wifi_nvs`. Each use there is a
+  load (`lbu`/`lw` at +1185, +1341, +1480 and +0). The ROM linker scripts do not name it.
+- **Incomplete.** A globflow run over all eight Wi-Fi archives plus the ROM bodies was started. It did not
+  finish within the slot and was stopped, so those two scopes rest on the read-only check above.
+
+**`--scalar-objects FILE`** (scalar-objects/1; C3 file [scalar_objects.json](scalar_objects.json): `s_wifi_nvs`
+[0, 1484)):
+
+- Loads inside a declared range read X.
+- A block copy whose extent lies inside a range copies X. The extent is the constant length; or, under
+  `--index`, the length register's range; or the rest of the section when the length is unknown, as the copy
+  model already keeps copies inside their object.
+- A byte load inside a range records no content.
+- In-run check:
+  - an exact-offset write into a range, by a function the census does not list, through a base that can only be
+    the object, voids the claim (`SCALAROBJ ... void:written by SITE`);
+  - unknown-offset writes and writes through bases that may also be other objects are counted for review
+    (`unknown-offset or aliased writes outside the census list: N`). The anchor-aware census is their
+    authority.
+- Writers may be listed by sha256 (`writers_sha256`), so held function names stay out of tracked text.
+
+On C3 the claim stays applied. 348 aliased or unknown-offset writes are listed. One of them is
+`ieee80211_assoc_resp_construct+0x22e`, a node-field store whose base also holds `s_wifi_nvs` in the points-to
+result.
+
+**Results** (pass 1, seeded; pt-ppbases options plus `--cb-tables --osi-tail --osi-timer-extent
+--subword-store-scalar --stack-subword-scalar`). The byte-copy guard is in every column.
+
+| | step 6 (no byte-copy guard) | + byte-copy guard | + `--scalar-objects` | + `--scalar-objects`, no stack summaries |
+|---|---|---|---|---|
+| vap+312 / +324 | 566 / 564 | 595 / 593 | 502 / 500 | 623 / 621 |
+| node+0 | 560 | 589 | 497 | 617 |
+| g_ic+16 | 436 | 464 | 422 | 423 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | the same | the same | the same |
+| `G-ESC g_ic` | `ieee80211_assoc_req_construct+0x24a` | `wifi_create_sta+0x56` | `ieee80211_encap_esfbuf+0x2de` | `hostap_input+0x64` |
+| vap / node | the same site as `g_ic` | `wifi_create_softap+0xb2` | `ieee80211_encap_esfbuf+0x2de` | `wifi_create_softap` |
+
+**The next root:** `ieee80211_encap_esfbuf+0x2de`, `global-content-escaped`.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 63 checks and 23 mutants (`c_subw.S` added). Each check runs
+has 76 checks and 25 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -472,6 +547,18 @@ without and with the option where both matter.
   - a zero-extended low half (`slli 16; li; srli 16`) does not trip the guard.
 - Sub-word frame reads (step 6): a callee that reassembles the node's slot from four byte loads and keeps the
   word still escapes it under `--stack-subword-scalar`. So does one that loads the word and only compares it.
+- Byte copies (step 7, `c_bcopy.S`). Each of these carries the node:
+  - a counted `lbu`/`sb` loop from a global holding a node pointer to an untracked destination;
+  - the same loop under `--index --subword-store-scalar`;
+  - a strcpy-style loop that compares the byte before storing it;
+  - the same loop into a tracked global, whose reload is then a writer.
+  A single byte from a scalar word does not.
+- Scalar objects (step 7, `c_sobj.S`, `sobj_ctl.json`). The `+0x24a` shape is a byte-length copy from a
+  declared range:
+  - the node escapes without the claim, and not with it (with `--index` for the length's range);
+  - without `--index` it is unproven and escapes;
+  - an unlisted exact-offset pointer store voids the claim, and the node escapes;
+  - an unlisted write through an aliased base is listed and the claim stays applied.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -488,6 +575,7 @@ without and with the option where both matter.
   - the timer slot's argument not escaping, the callback not escaping, no timer write;
   - sub-word reads widened to every load; element copies reading every word; no GESC on copies;
   - no sub-word store guard; the reassembly guard ignored;
+  - no byte-copy guard; byte tags dropped at branch narrowing; no scalar-object write check;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,

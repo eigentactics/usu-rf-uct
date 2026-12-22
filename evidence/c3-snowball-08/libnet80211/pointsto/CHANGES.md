@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 63 checks and 23 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 76 checks and 25 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -118,6 +118,21 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   - `--stack-subword-scalar` guard: a dropped sub-word load through a parameter tags its result `('B', i)`. A
     tag that is combined (an ALU op other than andi/zext), stored, passed to a call or returned
     (call: a0-a7; return: a0/a1) restores the dropped reads.
+- Step 7:
+  - Shared soundness fix, the byte-copy guard (ruling 2026-12-22). A sub-word load adds `('BL', fid, site)`.
+    `LOADC` holds the pointer atoms the loaded byte's words may hold (the whole object at an unknown offset).
+    An `sb`/`sh` of a tagged value is a block copy of that content: smear, frame join, or
+    `bytecopy-to-untracked` / `bytecopy-to-stack`. Tags pass through moves, `andi`/`zext`, and `--index` edge
+    narrowing (`nobl` strips them inside `idx_op`/`cbr_refine`).
+  - `--scalar-objects FILE` (scalar-objects/1): census-backed pointer-free ranges of globals.
+    - Loads inside a range read X.
+    - Block copies whose extent lies inside a range copy X. The extent is the constant length; or, under
+      `--index`, the length's range; or the rest of the section when the length is unknown.
+    - Byte loads inside a range carry no content.
+    - An exact-offset write by an unlisted function, through a base that can only be the object, voids the claim.
+      Unknown-offset or aliased writes are counted.
+    - New output line: `SCALAROBJ`.
+    - `writers_sha256` lists writers by hash.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
