@@ -49,6 +49,33 @@ exclude a slot value read through an escaped pointer, stored, and called later. 
 interprocedural pass-through closure of the live-in sets, plus a decision on the H4 transport's
 reachability under VHCI (the default HCI mode). Both are recorded here as analysis debt.
 
+### Pass-through closure of the escapes (2026-12-22, `btrw.py escapes`, `escapes.json`)
+
+The read-set engine (`btrw.py`, below) gives each function a transitive set of argument registers
+it dereferences: reads, writes, or calls through. An escape of the `r_modules_funcs_p` pointer into
+callee register r is harmless only if both hold:
+- the callee's transitive summary never dereferences r;
+- its closure has no opaque, unresolved or stateful OS-adapter call that could pass r on unseen.
+
+| | harmless | opaque callee | unresolved | dereferences |
+|---|---:|---:|---:|---:|
+| rev0 | 90 | 34 | 5 | 0 |
+| rev3 | 91 | 34 | 5 | 0 |
+| rev101 | 90 | 34 | 5 | 0 |
+| flash | 28 | 15 | 6 | 1 |
+
+What is left:
+- **Opaque callee.** Mostly the AES callees behind `modules+796`/`+936` and the H4 transport's
+  receive handlers, whose closures hold callbacks.
+- **Unresolved.** The same 5 H4 transport callbacks in every revision. In flash there is also
+  `btdm_funcs_table_destroy` freeing the table through the OS adapter.
+- **Dereferences.** One: `btdm_controller_init`'s `memcpy`, which is the copy that fills the
+  table.
+
+So the closure removes about 70% of the escapes, but the four near misses stay debt until two
+things are settled: whether the H4 transport can be reached under VHCI, and the callbacks inside
+the AES and H4 callees.
+
 ## Tool (`btslots.py`, `btslots_apply.py`, `btslots_selftest.py`)
 
 **One engine for ROM and flash.** For each function it runs a forward dataflow over the CFG.
@@ -214,11 +241,15 @@ from `oracle/rv32/btdm_stub_returns.json` and `btdm_stub_callers.json` on `claud
 
 Callee keys are the stub names in `btdm_stub_returns.json`. Body names are its caller keys.
 
-**Result.** 253 pairs are listed; 5 more are held and counted only (held (private); see
-coordinator).
-- 17 pairs are `uncoupled`; the other 236 stay `coupled`.
-- 30 of the 167 callees are uncoupled on their own. 22 pairs with such a callee are coupled only
-  because the callee reads a global that the body's own code touches.
+**Result** (commit 2 of this section, with the printf ruling applied; below). 253 pairs are
+listed; 5 more are held and counted only (held (private); see coordinator).
+- **18 pairs are `uncoupled`**; the other 235 stay `coupled`.
+- Before the ruling, with the same rules otherwise, 14 were uncoupled. The ruling adds the 4
+  `mod_slot_256` pairs (`r_h4tl_init`, `r_hci_tl_init`, `r_ke_task_init`, `r_ke_timer_init`).
+- The first version of this census (2e532fbc) listed 17. It did not yet count a callee's writes
+  to the body's state (below). That rule moves 3 pairs to coupled; the ruling then adds 4.
+- 32 of the 167 callees are uncoupled on their own. 27 pairs with such a callee are still coupled,
+  because the callee reads or writes a global that the body's own code touches.
 
 Reasons for coupling (one pair can have several):
 
@@ -226,13 +257,50 @@ Reasons for coupling (one pair can have several):
 |---|---:|
 | reads state the body's case sets | 157 |
 | reads argument memory | 149 |
-| opaque indirect call (mostly ROM `ets_printf`'s output callback on assert and log paths) | 148 |
-| reads memory the census cannot name (pointers from unknown memory) | 141 |
+| writes state the body's case sets | 120 |
+| reads memory the census cannot name (pointers from unknown memory) | 111 |
+| opaque indirect call (callbacks other than the console output path) | 91 |
 | stores through an argument pointer | 83 |
 | unresolved call (an empty slot, a high-level-interrupt slot) | 66 |
 | OS-adapter call with a result or effect (malloc, free, queue, semaphore, rand, ...) | 48 |
 | callee or body not found (hook names the archive does not define) | 13 |
 | calls another callee the body stubs | 7 |
+
+### The printf ruling (COORDINATOR-NOTES 2026-12-22)
+
+The ruling: the ROM `ets_printf` output path through ESP-IDF's default putc handlers is state-free
+for coupling.
+
+**What a default ESP-IDF v6.1.1 C3 image installs**, checked in the source and the ROM:
+- `components/esp_system/port/cpu_start.c:264-266` (default UART console, not
+  `CONFIG_ESP_CONSOLE_NONE` and not USB-CDC) calls `esp_rom_install_uart_printf()`.
+- In `components/esp_rom/patches/esp_rom_sys.c:82-96` (`ESP_ROM_HAS_ETS_PRINTF_BUG` is 1 on the
+  C3), that sets `g_uart_print`/`g_usb_print` and calls the ROM's `ets_install_uart_printf`.
+- In every revision, the ROM's `ets_install_uart_printf` stores `ets_write_char_uart` into
+  `_putc1`: rev3 0x400486b8 stores 0x400481e2 at 0x3fcdf638.
+- Nothing in a default image writes `_putc2`, `ets_printf_lock` or `ets_printf_unlock`, so all
+  three stay NULL (ROM `.bss`) and `ets_printf`'s guarded calls through them are not made:
+  - in the ROM, the only stores to them are in `ets_install_putc2` and `ets_install_lock`, and
+    nothing calls either (no `jal` to the function or its `__call_` entry);
+  - no pinned archive names either function or the variables (`nm`);
+  - `esp_rom_install_channel_putc` is called only under `CONFIG_ESP_CONSOLE_NONE`, by the USB-CDC
+    console, by the bootloader, and by `esp_trace`'s USB-JTAG adapter (with NULL). None of these
+    is the default.
+
+**How it is applied** (`btrw.py`, `PUTC_DEFAULTS` and `PRINTF_PATH`):
+- An indirect call through `_putc1` resolves to `ets_write_char_uart` and is analysed. A call
+  through a NULL pointer above is no call.
+- `ets_vprintf`'s character callback is a function pointer argument. It resolves at the caller to
+  `ets_write_char`, which dispatches through `_putc1`.
+- When a callee reaches `ets_printf`, `ets_vprintf` or `ets_write_char`, the path's opaque calls,
+  unknown reads and MMIO are dropped, as the ruling says. Its named global reads and writes still
+  count.
+- So a printf path that reads or writes the body's case state keeps the pair coupled.
+- `BTRW_PUTC_OPAQUE=1` turns the ruling off. That run gives the pre-ruling count of 14.
+
+**Caveat for the coordinator.** `ets_install_putc1` is declared in the C3 `rom/ets_sys.h`, so an
+application could install its own console callback. The ruling covers the default handlers only,
+as applied here.
 
 Rev3 and rev101 decide the verdict. rev0 disagrees on 3 pairs, all dynamic-PTI callees
 (`r_lld_adv_dynamic_pti_process` with `mod_slot_396`/`404`, `r_lld_per_adv_dynamic_pti_process`
@@ -269,31 +337,36 @@ its own stubbed calls cut: the state its case sets. A pair is `uncoupled` only i
 in rev3 and in rev101:
 - the callee's transitive summary has no argument read and no argument store;
 - it has no unknown read, and no opaque, unresolved or stateful OS-adapter call;
-- it reads no global that the body's state contains;
+- it reads no global that the body's state contains, and writes none (a write to the case's state
+  is a side effect a twin would not reproduce; added in commit 2, as the printf control needs it);
 - it calls no other callee the body stubs.
 
 **Controls.**
-- **Synthetic** (`btrw.py selftest`, 11/11):
+- **Synthetic** (`btrw.py selftest`, 14/14):
   - a global read; a read through a loaded pointer (`*G`);
   - argument reads and stores; reading through a callee's return;
   - a callee that reads a global the body writes is coupled (ruling control 1);
   - a status reader of its own state is uncoupled, including across a critical-section OS call
     (ruling control 2);
   - an argument read through a sub-callee is coupled;
-  - mutation: when the body stops writing the global, the pair turns uncoupled.
+  - mutation: when the body stops writing the global, the pair turns uncoupled;
+  - printf: a call through `_putc1` to a handler that writes only MMIO is uncoupled. The same
+    handler writing the body's global is coupled. With the ruling off it is opaque.
 - **Retail rev3** (`coupling.json` `controls`):
-  - (a) 22 pairs are coupled only by shared state, each naming the global (e.g.
+  - (a) 16 pairs are coupled only by shared state, each naming the global (e.g.
     `ble_txpwr_get`/`adv_itf_version_is_legacy` on `p_llm_env`);
-  - (b) mutation: for each of the 6 uncoupled pairs whose callee reads a global, making the body
-    write that global turns the pair coupled (6/6).
+  - (b) mutation: for each of the 10 uncoupled pairs whose callee reads a global, making the body
+    write that global turns the pair coupled (10/10);
+  - (c) printf control: for each of the 3 uncoupled pairs whose callee reaches the output path,
+    making the default handler `ets_write_char_uart` write a global from the body's state turns
+    the pair coupled (3/3).
 
 **Limits.**
 - The pointer tags track one level of `*` (deeper loads keep the same identity), and argument
   memory is not split by depth.
 - A global the body never names, but which a case could reach through memory the body only
   reaches through an unknown pointer, is not counted as case state.
-- Log and assert paths count in full. A coordinator ruling that treats ROM `ets_printf` output
-  plumbing as state-free would uncouple more pairs; that is not applied.
+- Outside the ruled printf path, log and assert paths count in full.
 
 Reproduce (build host):
 

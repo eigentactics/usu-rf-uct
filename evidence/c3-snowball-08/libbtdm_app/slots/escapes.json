@@ -1,0 +1,1321 @@
+{
+ "about": "Each reachable escape of the table pointer into a callee argument register: is the register",
+ "revisions": {
+  "flash": {
+   "counts": {
+    "derefs": 1,
+    "harmless": 28,
+    "opaque-callee": 15,
+    "unresolved": 6
+   },
+   "not_harmless": [
+    {
+     "callee": [
+      "F:memcpy"
+     ],
+     "func": "btdm_controller_init",
+     "pc": "0x92",
+     "reg": "a0",
+     "verdict": "derefs"
+    },
+    {
+     "callee": [
+      "S:osi:124"
+     ],
+     "func": "btdm_funcs_table_destroy",
+     "pc": "0x34",
+     "reg": "a0",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "f_lld_scan_end_ind_handler_hack",
+     "pc": "0x124",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "f_lld_scan_end_ind_handler_hack",
+     "pc": "0xfc",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_hdr",
+     "pc": "0x20",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_next_out_of_sync",
+     "pc": "0x1c",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_payl",
+     "pc": "0x1a",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_start",
+     "pc": "0x20",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x1b0",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:112",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x34",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:108"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x8a",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:108"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0xce",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_tx_evt_handler",
+     "pc": "0x88",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "r_hci_cmd_reject",
+     "pc": "0x7c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_ccm",
+     "pc": "0x48",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k1",
+     "pc": "0x32",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k2",
+     "pc": "0x3a",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k3",
+     "pc": "0x22",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k4",
+     "pc": "0x22",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_s1",
+     "pc": "0x22",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_cryto_aes_cmac",
+     "pc": "0x2a",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:308"
+     ],
+     "func": "r_rwip_init",
+     "pc": "0x3c",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    }
+   ]
+  },
+  "rev0": {
+   "counts": {
+    "harmless": 90,
+    "opaque-callee": 34,
+    "unresolved": 5
+   },
+   "not_harmless": [
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_cryto_aes_cmac",
+     "pc": "0x400022b6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k2",
+     "pc": "0x400026e6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k3",
+     "pc": "0x400027aa",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k4",
+     "pc": "0x4000285c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_s1",
+     "pc": "0x40002b68",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:936"
+     ],
+     "func": "(held)",
+     "pc": "0x40004cc6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_start",
+     "pc": "0x40006ef4",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_hdr",
+     "pc": "0x40006f28",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_payl",
+     "pc": "0x40006f58",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_next_out_of_sync",
+     "pc": "0x40006f78",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_tx_evt_handler",
+     "pc": "0x4000714c",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:112",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x400071ae",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:112",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x400071ae",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:108"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x40007232",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x4000732a",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_cmd_hdr_rx_evt_handler",
+     "pc": "0x40007440",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_cmd_hdr_rx_evt_handler",
+     "pc": "0x40007488",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_cmd_pld_rx_evt_handler",
+     "pc": "0x400074ee",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_acl_hdr_rx_evt_handler",
+     "pc": "0x40007564",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_acl_hdr_rx_evt_handler",
+     "pc": "0x40007596",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_init",
+     "pc": "0x40007634",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:ip:92",
+      "S:modules:216",
+      "S:modules:224"
+     ],
+     "func": "r_hci_send_2_host",
+     "pc": "0x40008658",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "r_hci_cmd_reject",
+     "pc": "0x40008b7c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:376"
+     ],
+     "func": "r_ke_state_set",
+     "pc": "0x4000a954",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:820"
+     ],
+     "func": "r_llc_iv_skd_rand_gen",
+     "pc": "0x4000e35e",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_le_ping_restart",
+     "pc": "0x40010986",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x400110e8",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x400110e8",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:184"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x40011112",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:228"
+     ],
+     "func": "r_llc_stop",
+     "pc": "0x4001123c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:340"
+     ],
+     "func": "r_llc_proc_reg",
+     "pc": "0x40011768",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:340"
+     ],
+     "func": "r_llc_proc_unreg",
+     "pc": "0x40011850",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:228"
+     ],
+     "func": "r_lld_update_rxbuf_isr",
+     "pc": "0x400217bc",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "lld_scan_end_ind_handler",
+     "pc": "0x4002da72",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "lld_scan_end_ind_handler",
+     "pc": "0x4002da88",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:676"
+     ],
+     "func": "r_rwip_half_slot_2_lpcycles",
+     "pc": "0x4002eae2",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:260"
+     ],
+     "func": "r_rwip_schedule",
+     "pc": "0x4002f686",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:628"
+     ],
+     "func": "vnd_hci_command_handler_wrapper",
+     "pc": "0x400317e2",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:620"
+     ],
+     "func": "r_vnd_hci_command_handler",
+     "pc": "0x400318be",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    }
+   ]
+  },
+  "rev101": {
+   "counts": {
+    "harmless": 90,
+    "opaque-callee": 34,
+    "unresolved": 5
+   },
+   "not_harmless": [
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_cryto_aes_cmac",
+     "pc": "0x400025b6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k2",
+     "pc": "0x400029e6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k3",
+     "pc": "0x40002aaa",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k4",
+     "pc": "0x40002b5c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_s1",
+     "pc": "0x40002e68",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:936"
+     ],
+     "func": "(held)",
+     "pc": "0x40004fd6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_start",
+     "pc": "0x40007204",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_hdr",
+     "pc": "0x40007238",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_payl",
+     "pc": "0x40007268",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_next_out_of_sync",
+     "pc": "0x40007288",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_tx_evt_handler",
+     "pc": "0x4000745c",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:112",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x400074be",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:112",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x400074be",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:108"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x40007542",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x4000763a",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_cmd_hdr_rx_evt_handler",
+     "pc": "0x40007750",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_cmd_hdr_rx_evt_handler",
+     "pc": "0x40007798",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_cmd_pld_rx_evt_handler",
+     "pc": "0x400077fe",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_acl_hdr_rx_evt_handler",
+     "pc": "0x40007874",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_acl_hdr_rx_evt_handler",
+     "pc": "0x400078a6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_init",
+     "pc": "0x40007944",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:ip:92",
+      "S:modules:216",
+      "S:modules:224"
+     ],
+     "func": "r_hci_send_2_host",
+     "pc": "0x40008968",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "r_hci_cmd_reject",
+     "pc": "0x40008e8c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:376"
+     ],
+     "func": "r_ke_state_set",
+     "pc": "0x4000ae28",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:820"
+     ],
+     "func": "r_llc_iv_skd_rand_gen",
+     "pc": "0x4000ea64",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_le_ping_restart",
+     "pc": "0x400111dc",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x40011a3c",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x40011a3c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:184"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x40011a66",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:228"
+     ],
+     "func": "r_llc_stop",
+     "pc": "0x40011b90",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:340"
+     ],
+     "func": "r_llc_proc_reg",
+     "pc": "0x40012118",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:340"
+     ],
+     "func": "r_llc_proc_unreg",
+     "pc": "0x40012200",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:228"
+     ],
+     "func": "r_lld_update_rxbuf_isr",
+     "pc": "0x40023892",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "lld_scan_end_ind_handler",
+     "pc": "0x40030832",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "lld_scan_end_ind_handler",
+     "pc": "0x40030848",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:676"
+     ],
+     "func": "r_rwip_half_slot_2_lpcycles",
+     "pc": "0x400319f4",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:260"
+     ],
+     "func": "r_rwip_schedule",
+     "pc": "0x40032598",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:628"
+     ],
+     "func": "vnd_hci_command_handler_wrapper",
+     "pc": "0x40034a7c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:620"
+     ],
+     "func": "r_vnd_hci_command_handler",
+     "pc": "0x40034c0a",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    }
+   ]
+  },
+  "rev3": {
+   "counts": {
+    "harmless": 91,
+    "opaque-callee": 34,
+    "unresolved": 5
+   },
+   "not_harmless": [
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_cryto_aes_cmac",
+     "pc": "0x400023b6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k2",
+     "pc": "0x400027e6",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k3",
+     "pc": "0x400028aa",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_k4",
+     "pc": "0x4000295c",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:796"
+     ],
+     "func": "r_rw_crypto_aes_s1",
+     "pc": "0x40002c68",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:936"
+     ],
+     "func": "(held)",
+     "pc": "0x40004de0",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_start",
+     "pc": "0x4000700e",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_hdr",
+     "pc": "0x40007042",
+     "reg": "a4",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_payl",
+     "pc": "0x40007072",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_read_next_out_of_sync",
+     "pc": "0x40007092",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "opaque"
+     ],
+     "func": "r_h4tl_tx_evt_handler",
+     "pc": "0x40007266",
+     "reg": "a5",
+     "verdict": "unresolved"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:112",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x400072c8",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:112",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x400072c8",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:108"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x4000734c",
+     "reg": "a3",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_rx_done",
+     "pc": "0x40007444",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_cmd_hdr_rx_evt_handler",
+     "pc": "0x4000755a",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_cmd_hdr_rx_evt_handler",
+     "pc": "0x400075a2",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_cmd_pld_rx_evt_handler",
+     "pc": "0x40007608",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:100",
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_acl_hdr_rx_evt_handler",
+     "pc": "0x4000767e",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:116"
+     ],
+     "func": "r_h4tl_acl_hdr_rx_evt_handler",
+     "pc": "0x400076b0",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:120"
+     ],
+     "func": "r_h4tl_init",
+     "pc": "0x4000774e",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:ip:92",
+      "S:modules:216",
+      "S:modules:224"
+     ],
+     "func": "r_hci_send_2_host",
+     "pc": "0x40008772",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "r_hci_cmd_reject",
+     "pc": "0x40008c96",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:376"
+     ],
+     "func": "r_ke_state_set",
+     "pc": "0x4000aa86",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:820"
+     ],
+     "func": "r_llc_iv_skd_rand_gen",
+     "pc": "0x4000e490",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_le_ping_restart",
+     "pc": "0x40010ab8",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x4001121a",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x4001121a",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:184"
+     ],
+     "func": "r_llc_llcp_trans_timer_set",
+     "pc": "0x40011244",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:228"
+     ],
+     "func": "r_llc_stop",
+     "pc": "0x4001136e",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:340"
+     ],
+     "func": "r_llc_proc_reg",
+     "pc": "0x4001189a",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:340"
+     ],
+     "func": "r_llc_proc_unreg",
+     "pc": "0x40011982",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:228"
+     ],
+     "func": "r_lld_update_rxbuf_isr",
+     "pc": "0x400215ea",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:196"
+     ],
+     "func": "lld_scan_end_ind_handler",
+     "pc": "0x4002da2e",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:200"
+     ],
+     "func": "lld_scan_end_ind_handler",
+     "pc": "0x4002da44",
+     "reg": "a4",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:676"
+     ],
+     "func": "r_rwip_half_slot_2_lpcycles",
+     "pc": "0x4002eaa0",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:260"
+     ],
+     "func": "r_rwip_schedule",
+     "pc": "0x4002f644",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:628"
+     ],
+     "func": "vnd_hci_command_handler_wrapper",
+     "pc": "0x400317d0",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    },
+    {
+     "callee": [
+      "S:modules:620"
+     ],
+     "func": "r_vnd_hci_command_handler",
+     "pc": "0x400318ac",
+     "reg": "a5",
+     "verdict": "opaque-callee"
+    }
+   ]
+  }
+ },
+ "schema": "bt-slots-escapes/1",
+ "table": "modules"
+}
