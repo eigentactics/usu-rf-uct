@@ -5,7 +5,9 @@
 # the node escapes (bytecopy-to-untracked). CASE=2: the same loop copies into g_d; the reload of g_d's word writes
 # node+40. CASE=3: a strcpy-style loop (stop at a zero byte, the byte compared before the store) to an untracked
 # destination: the node escapes. CASE=4: one byte at g_src+4 (word 1, a scalar) to an untracked destination: only
-# the word holding that byte counts, so nothing escapes.
+# the word holding that byte counts, so nothing escapes. CASE=5: one byte of g_src word 0 (the node) stored at
+# g_d+4; the reload of g_d word 0 writes node+40 only if the store smears g_d (--bytecopy-offsets: it does not).
+# CASE=6: the byte stored at g_d+1 overlaps word 0: the reload is a writer either way.
         .option nopic
         .macro OSI slot
         lui a5,%hi(g_osi_funcs_p)
@@ -33,13 +35,19 @@ binit:
         .globl bcopy
         .type bcopy,@function
 bcopy:                          # (dst)
-        .if CASE == 2
+        .if CASE == 2 || CASE >= 5
         lui a0,%hi(g_d)
         addi a0,a0,%lo(g_d)
         .endif
         lui a1,%hi(g_src)
         addi a1,a1,%lo(g_src)
-        .if CASE == 4
+        .if CASE == 5
+        lbu a4,0(a1)
+        sb a4,4(a0)
+        .elseif CASE == 6
+        lbu a4,0(a1)
+        sb a4,1(a0)
+        .elseif CASE == 4
         lbu a4,4(a1)            # one byte of g_src word 1 (a scalar; word 0 holds the node)
         sb a4,0(a0)
         .elseif CASE == 3
@@ -59,7 +67,7 @@ bcopy:                          # (dst)
         addi a2,a2,-1
         bnez a2,1b
         .endif
-        .if CASE == 2
+        .if CASE == 2 || CASE >= 5
         lui a5,%hi(g_d)
         lw a5,%lo(g_d)(a5)
         sw zero,40(a5)

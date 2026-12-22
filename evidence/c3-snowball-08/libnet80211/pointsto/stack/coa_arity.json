@@ -1,0 +1,97 @@
+{
+ "0": [
+  "_version",
+  0,
+  false
+ ],
+ "4": [
+  "_task_yield_from_isr",
+  0,
+  false
+ ],
+ "8": [
+  "_semphr_create",
+  2,
+  false
+ ],
+ "12": [
+  "_semphr_delete",
+  1,
+  false
+ ],
+ "16": [
+  "_semphr_take_from_isr",
+  2,
+  false
+ ],
+ "20": [
+  "_semphr_give_from_isr",
+  2,
+  false
+ ],
+ "24": [
+  "_semphr_take",
+  2,
+  false
+ ],
+ "28": [
+  "_semphr_give",
+  1,
+  false
+ ],
+ "32": [
+  "_is_in_isr",
+  0,
+  false
+ ],
+ "36": [
+  "_malloc_internal",
+  1,
+  false
+ ],
+ "40": [
+  "_free",
+  1,
+  false
+ ],
+ "44": [
+  "_esp_timer_get_time",
+  0,
+  false
+ ],
+ "48": [
+  "_env_is_chip",
+  0,
+  false
+ ],
+ "52": [
+  "_timer_disarm",
+  1,
+  false
+ ],
+ "56": [
+  "_timer_done",
+  1,
+  false
+ ],
+ "60": [
+  "_timer_setfn",
+  3,
+  false
+ ],
+ "64": [
+  "_timer_arm_us",
+  3,
+  false
+ ],
+ "68": [
+  "_debug_matrix_init",
+  3,
+  false
+ ],
+ "72": [
+  "_xtal_freq_get",
+  0,
+  false
+ ]
+}

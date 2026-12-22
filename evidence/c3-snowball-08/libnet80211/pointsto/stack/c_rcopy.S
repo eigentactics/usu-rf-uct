@@ -4,6 +4,7 @@
 # g_tab+8 (CASE=1: constant length; CASE=2: a byte length, bounded only under --index), then loads the word at g_tab+40
 # and writes node+40 through it. Without the option the copy smears all of g_tab and the reload is a writer; with it
 # only g_tab+5..11 can hold the node. CASE=3: the copy lands on g_tab+40 itself: the reload is a writer either way.
+# CASE=4: the length is the caller's a0 (unbounded): the copy smears g_tab unless --copy-bounds bounds the site.
         .option nopic
         .macro OSI slot
         lui a5,%hi(g_osi_funcs_p)
@@ -35,6 +36,8 @@ rc_copy:                        # (n)
         .if CASE == 2
         zext.b a2,a0            # a byte length (0..255) ...
         andi a2,a2,7            # ... masked to 0..7
+        .elseif CASE == 4
+        mv a2,a0                # unbounded
         .else
         li a2,4
         .endif
