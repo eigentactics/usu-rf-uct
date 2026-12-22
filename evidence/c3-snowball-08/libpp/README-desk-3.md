@@ -16,8 +16,9 @@ Per-body text, with its callers, is in `desk-3.json`.
 | existing | 38 | unchanged (`dispositions.json`) |
 | no-c3-caller | 15 | 6 `empty_func_*` slot fillers, `pm_beacon_offset_set_rx_beacon_standard`, `pm_tbtt_quick_wake_configure`, `ppRegisterTxDoneUserActionCallback`, `esp_wifi_enable_easy_fragment`, `rotr`, `ppGetTxQFirstAvail_Locked`, `pm_beacon_misc_process`, `pm_pend_noise_check`, `pm_noise_check_process` |
 | disabled-by-esp-idf | 11 | 7 real `pm_beacon_offset_*` bodies, `pm_update_tsf_tick_interval`, `pm_update_modem_sleep_default_params`, `wifi_pm_sleep_lock_acquire`/`_release` |
-| board | 7 | `pm_coex_go_to_sleep`, `pm_is_dream`, `pm_on_probe_resp_rx`, `pm_illegal_beacon_logger`, `is_off_channel`, `pm_enable_send_wake_null_on_channel`, `ppSetBarRate` |
-| ruling | 2 | `pm_on_tsf_timer`, `pm_enable_sleep_delay_timer` |
+| board | 6 | `pm_coex_go_to_sleep`, `pm_is_dream`, `pm_on_probe_resp_rx`, `is_off_channel`, `pm_enable_send_wake_null_on_channel`, `ppSetBarRate` |
+| rig-gap | 2 | `pm_on_tsf_timer`, `pm_illegal_beacon_logger` (ruled) |
+| ruling | 1 | `pm_enable_sleep_delay_timer` (ruled: stays ROM-equivalence debt) |
 | held | 4 | `ppCalTkipMic`, `pp_gettid`, `ppResortTxAMPDU`, `pp_default_event_handler` |
 
 ## pm_beacon_offset.o: the Kconfig gate
@@ -103,25 +104,24 @@ That gives:
     `pm_enable_send_wake_null_on_channel`. That body needs JTAG.
   - `esp_wifi_set_band_mode` is a second caller of `is_off_channel`.
 - **`ppSetBarRate`:** toggle `esp_wifi_config_11b_rate` (a public API) with libpp coverage. The call goes through
-  `ic_set_bar_rate`. *Coordinator check:* confirm it may be run.
+  `ic_set_bar_rate`. Cleared to run (coordinator, "2026-12-21 rulings: libpp desk-3 questions").
 - **`pm_on_probe_resp_rx`:** suppress beacons long enough for the beacon-loss AP probe, while the AP keeps
   answering probe requests. First check whether hostapd `STOP_AP` still answers them; if it does not, this becomes
-  a rig-gap.
-- **`pm_illegal_beacon_logger`:** send a beacon from the associated BSSID with beacon interval 0 or no TIM.
-  - Our AP cannot send one. The proposal is raw beacon TX from our second C3, at 10 dBm on channel 1 or 6; if that
-    is not allowed, this becomes a rig-gap.
-  - *Coordinator check:* confirm the route (`pm_parse_beacon`; see coordinator).
+  a rig-gap. Ruled acceptable only if hostapd answers probes while not beaconing (coordinator, "2026-12-21 rulings: libpp desk-3 questions").
 
-## Rulings needed
+**Ruled rig-gap (coordinator, "2026-12-21 rulings: libpp desk-3 questions"):** `pm_illegal_beacon_logger` needs a beacon from the associated BSSID with beacon
+interval 0 or no TIM. Our AP cannot send one, and crafted frames are not used.
+
+## Rulings (coordinator, "2026-12-21 rulings: libpp desk-3 questions")
 
 - **`pm_on_tsf_timer`:** its only trigger is signal 27 from `wdev_process_tsf_timer`. The flash `wDev_ProcessFiq`
   posts it when the PWR interrupt status has a bit in 0x1e0.
   - No code sets those enable bits. A store census of the enable register over flash and all three ROMs finds only
     two writers, both no-c3-caller.
   - The register is undocumented, so under the 12-18 ruling its read is unconstrained.
-  - Proposed: **rig-gap**, or out of domain if the enable census is accepted.
+  - Ruled **rig-gap**: a hardware status the rig cannot induce.
 - **`pm_enable_sleep_delay_timer`:** it is in `rom_override.ROM_ONLY` (triage-02 hazard 2), so its C runs in no
-  image. It stays ROM-equivalence debt, and no board proposal is possible.
+  image. Ruled: it stays ROM-equivalence debt, and no board proposal is possible.
 
 ## Held
 

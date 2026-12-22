@@ -11,6 +11,7 @@
   "board": "a proposed board route with its callers",
   "ruling": "needs a coordinator ruling before any route",
   "held": "private lead or embargo area; no tracked route",
+  "rig-gap": "dispositions.json meaning (reachable on the C3, but needs conditions this rig cannot produce)",
   "existing": "already disposed in libpp/dispositions.json; unchanged"
  },
  "entries": {
@@ -339,7 +340,7 @@
     "evidence_strength": "strong"
    },
    "status": "ruling",
-   "reason": "ROM-bound (esp32c3.rom.ld:715, active) and in rom_override.ROM_ONLY (triage-02 hazard 2: the archive copy, and our C, also set g_pm+440, which ROM's does not), so its C runs in no image we build. Callers: six flash sites in pm.o (bound to the ROM stub in retail) and pp_wdev_funcs+684 (ROM pm_rx_data_process all revisions, eco7-bound only; ROM pm_tx_data_done_process rev101). No board proposal is possible while it stays ROM_ONLY; it is open ROM-equivalence debt.",
+   "reason": "ROM-bound (esp32c3.rom.ld:715, active) and in rom_override.ROM_ONLY (triage-02 hazard 2: the archive copy, and our C, also set g_pm+440, which ROM's does not), so its C runs in no image we build. Callers: six flash sites in pm.o (bound to the ROM stub in retail) and pp_wdev_funcs+684 (ROM pm_rx_data_process all revisions, eco7-bound only; ROM pm_tx_data_done_process rev101). No board proposal is possible while it stays ROM_ONLY; it is open ROM-equivalence debt. Ruled: stays debt (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\").",
    "callers": [
     "pm.o x6 (ROM stub in retail)",
     "pp_wdev_funcs+684"
@@ -372,8 +373,8 @@
     "branch_coverage": null,
     "evidence_strength": "strong"
    },
-   "status": "board",
-   "reason": "Route: pm_on_beacon_rx -> pm_parse_beacon calls it (once per pm_start, latched by g_pm+17, which pm_parse_beacon sets and pm_stop clears) when a beacon from the associated AP has beacon interval 0 (+0x50) or carries no TIM element (+0xc2). Peer-controlled frame fields (received-frame ruling). Our NetworkManager/hostapd AP cannot send such a beacon. Proposal: the second C3 (own device, 10 dBm, ch1/6) transmits raw beacons with the rig AP's BSSID (esp_wifi_80211_tx) and interval 0 or no TIM while the measured board is associated in modem sleep; otherwise rig-gap. Coordinator to confirm the route (pm_parse_beacon; see coordinator).",
+   "status": "rig-gap",
+   "reason": "Route: pm_on_beacon_rx -> pm_parse_beacon calls it (once per pm_start, latched by g_pm+17, which pm_parse_beacon sets and pm_stop clears) when a beacon from the associated AP has beacon interval 0 (+0x50) or carries no TIM element (+0xc2). Peer-controlled frame fields (received-frame ruling). Our NetworkManager/hostapd AP cannot send such a beacon. Proposal: the second C3 (own device, 10 dBm, ch1/6) transmits raw beacons with the rig AP's BSSID (esp_wifi_80211_tx) and interval 0 or no TIM while the measured board is associated in modem sleep; otherwise rig-gap. Ruled rig-gap (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\"): no crafted frames.",
    "callers": [
     "pm_parse_beacon (pm.o, x2)"
    ]
@@ -419,7 +420,7 @@
     "evidence_strength": "strong"
    },
    "status": "board",
-   "reason": "Route: sta_recv_mgmt (+0x56e) calls it for a probe response from the associated AP's BSSID while the beacon-loss probe is pending (send_ap_probe -> pm_send_probe_start, both whole), then pm_send_probe_stop. Its body acts only when g_pm+14 is set (power save running). Earlier rounds took the AP down (pp-features) or paused beacons for 2 s (ps-a1), so the probe got no answer or was never sent. Proposal: modem sleep, then suppress the AP's beacons long enough for cnx_beacon_timeout to start the AP probe while the AP still answers unicast probe requests (first check on the bench whether hostapd STOP_AP keeps answering probes; if not, a rig-gap with that attempt recorded). Default sdkconfig; ordinary frames only.",
+   "reason": "Route: sta_recv_mgmt (+0x56e) calls it for a probe response from the associated AP's BSSID while the beacon-loss probe is pending (send_ap_probe -> pm_send_probe_start, both whole), then pm_send_probe_stop. Its body acts only when g_pm+14 is set (power save running). Earlier rounds took the AP down (pp-features) or paused beacons for 2 s (ps-a1), so the probe got no answer or was never sent. Proposal: modem sleep, then suppress the AP's beacons long enough for cnx_beacon_timeout to start the AP probe while the AP still answers unicast probe requests (first check on the bench whether hostapd STOP_AP keeps answering probes; if not, a rig-gap with that attempt recorded). Default sdkconfig; ordinary frames only. Ruled acceptable only if hostapd answers probes while not beaconing (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\").",
    "callers": [
     "sta_recv_mgmt (libnet80211 ieee80211_sta.o)"
    ]
@@ -431,8 +432,8 @@
     "branch_coverage": "1/1",
     "evidence_strength": "strong"
    },
-   "status": "ruling",
-   "reason": "Callers: flash ppTask signal 27 (+0x1f6; flash ppTask runs only in the ROM-override image, ppTask is bound to ROM in esp32c3.rom.ld) and ROM ppTask rev101 via pp_wdev_funcs+740 (rev0/rev3 ppTask do not read +740). Signal 27's only poster is wdev_process_tsf_timer, called by the flash wDev_ProcessFiq when the PWR interrupt status word (hal_pwr_interrupt_get_event) has a bit in 0x1e0. No code in the pinned archives or ROMs sets those enable bits (store census on the enable register, flash and ROM: only tsf_hal_set_timer_intr_enable and hal_enable_tsf_timer, both no-c3-caller). The register is not documented in the C3 TRM, so by the 12-18 ruling its read is unconstrained; proposed rig-gap (a hardware status the rig cannot induce), or out of domain if the coordinator accepts the enable-bit census. Further detail with the coordinator.",
+   "status": "rig-gap",
+   "reason": "Callers: flash ppTask signal 27 (+0x1f6; flash ppTask runs only in the ROM-override image, ppTask is bound to ROM in esp32c3.rom.ld) and ROM ppTask rev101 via pp_wdev_funcs+740 (rev0/rev3 ppTask do not read +740). Signal 27's only poster is wdev_process_tsf_timer, called by the flash wDev_ProcessFiq when the PWR interrupt status word (hal_pwr_interrupt_get_event) has a bit in 0x1e0. No code in the pinned archives or ROMs sets those enable bits (store census on the enable register, flash and ROM: only tsf_hal_set_timer_intr_enable and hal_enable_tsf_timer, both no-c3-caller). The register is not documented in the C3 TRM, so by the 12-18 ruling its read is unconstrained; ruled rig-gap (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\"): a hardware status the rig cannot induce.",
    "callers": [
     "ppTask (flash, override image) signal 27",
     "ROM ppTask rev101 slot 740"
@@ -683,7 +684,7 @@
     "evidence_strength": "strong"
    },
    "status": "board",
-   "reason": "Only caller: ic_set_bar_rate <- esp_wifi_config_11b_rate (public esp_wifi.h:1511; whole from libnet80211 apih, which reached the ic_set_bar_rate call at +0x8a on every successful toggle). It loops over the four per-AC BAR frames that pp_attach prepares and calls rcSetBarRate on each. Proposal: esp_wifi_config_11b_rate(WIFI_IF_STA, true) then false after esp_wifi_start, with C3_COVERAGE=libpp.a (ic_set_bar_rate is a pass-through: trace or JTAG for it). Flag: it configures BAR rates only (no BA/ADDBA frame handling), but it touches the BAR descriptors; coordinator to confirm it may be run.",
+   "reason": "Only caller: ic_set_bar_rate <- esp_wifi_config_11b_rate (public esp_wifi.h:1511; whole from libnet80211 apih, which reached the ic_set_bar_rate call at +0x8a on every successful toggle). It loops over the four per-AC BAR frames that pp_attach prepares and calls rcSetBarRate on each. Proposal: esp_wifi_config_11b_rate(WIFI_IF_STA, true) then false after esp_wifi_start, with C3_COVERAGE=libpp.a (ic_set_bar_rate is a pass-through: trace or JTAG for it). Flag: it configures BAR rates only (no BA/ADDBA frame handling), but it touches the BAR descriptors; cleared to run (coordinator, \"2026-12-21 rulings: libpp desk-3 questions\").",
    "callers": [
     "ic_set_bar_rate (if_hwctrl.o)"
    ]
@@ -840,9 +841,10 @@
  "counts": {
   "existing": 38,
   "no-c3-caller": 15,
-  "board": 7,
+  "board": 6,
   "disabled-by-esp-idf": 11,
-  "ruling": 2,
+  "ruling": 1,
+  "rig-gap": 2,
   "held": 4
  }
 }
