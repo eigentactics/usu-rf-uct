@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# n80-refresh: review 56's taint56.py (ROM net80211_funcs slot dataflow) over the three C3 ROMs; slot-96 reads and per-revision totals
+# commands: see PROOF-refresh-decap-open-rom.md
+## rev0 sha256 11d565922e0a405b
+### commented seeds: SLOT-READ events 66; distinct slots 4 8 12 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 84 88 92 96 100 104 108 112 116 120 124 128 132 136 140 144 148 152 156 160 164 168 172 176 180 184 
+sta_input	0x400444ae	SLOT-READ	96
+### comment-stripped, LO12SEED=1: SLOT-READ events 66; distinct slots 4 8 12 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 84 88 92 96 100 104 108 112 116 120 124 128 132 136 140 144 148 152 156 160 164 168 172 176 180 184 
+sta_input	0x400444ae	SLOT-READ	96
+## rev3 sha256 19ac22e08707df92
+### commented seeds: SLOT-READ events 67; distinct slots 4 8 12 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 84 88 92 96 100 104 108 112 116 120 124 128 132 136 140 144 148 152 156 160 164 168 172 176 180 184 188 
+sta_input	0x40044cc8	SLOT-READ	96
+### comment-stripped, LO12SEED=1: SLOT-READ events 67; distinct slots 4 8 12 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 84 88 92 96 100 104 108 112 116 120 124 128 132 136 140 144 148 152 156 160 164 168 172 176 180 184 188 
+sta_input	0x40044cc8	SLOT-READ	96
+## rev101 sha256 9495e1453f36f7ee
+### commented seeds: SLOT-READ events 61; distinct slots 8 12 20 24 28 32 36 40 44 48 52 56 64 68 72 76 84 88 92 96 100 104 108 112 116 120 124 128 132 136 140 144 148 152 160 164 172 176 180 184 188 
+sta_input	0x40046ad6	SLOT-READ	96
+### comment-stripped, LO12SEED=1: SLOT-READ events 64; distinct slots 4 8 12 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 84 88 92 96 100 104 108 112 116 120 124 128 132 136 140 144 148 152 156 160 164 172 176 180 184 188 
+sta_input	0x40046ad6	SLOT-READ	96
+## flash: taint56.py flash over objdump -dr of each of the 17 pinned archives (seeds = R_RISCV_LO12 net80211_funcs relocations)
+libnet80211.a seeds=20 slotreads=18 slots: 132 192 196 200 204 208 212
+every other pinned archive: seeds=0 slotreads=0

@@ -45,7 +45,7 @@
       "coverage": "whole",
       "contract": "Complete body: drop out-of-range or mismatched channels, send one probe per passive channel when hidden-AP auto connect is supported, recognise both halves of an OWE transition pair, queue scan results for wildcard and specific SSID/BSSID scans, notify WPS and the supplicant, then check the security policy and create or refresh the BSS node for the configured SSID/BSSID. Host fixture and retirement bar: docs/scan-beacon-fixture.md. Board acceptance: docs/guarded-scan-retirement.md (job 20261128T182032-49da8c, reached from real linked callers).",
       "evidence": "evidence/gemini-trial-01-wave22-board/link-audit.json",
-      "branch_coverage": "164/179",
+      "branch_coverage": "177/179",
       "evidence_strength": "partial",
       "strict_logs": true,
       "reach_receipt": "tools/reach-receipts/scan_parse_beacon.json"
@@ -58,7 +58,7 @@
       "coverage": "whole",
       "contract": "Complete body (C name scan_add_ssid): allocate the 96-byte scan result, copy matching mesh elements, record the OWE opclass/channel, fill it with scan_add_ssid_do, link it in descending RSSI order under g_wifi_global_lock and evict the tail at max_scan_ap_num. Host fixture and retirement bar: docs/scan-beacon-fixture.md. Board acceptance: docs/guarded-scan-retirement.md (job 20261128T182032-49da8c, reached from real linked callers).",
       "evidence": "docs/beacon-oracle.md#first-beacon-insertion",
-      "branch_coverage": "20/26",
+      "branch_coverage": "22/26",
       "evidence_strength": "partial",
       "strict_logs": true,
       "reach_receipt": "tools/reach-receipts/scan_add_ssid.isra.0.json"
@@ -6969,9 +6969,13 @@
       "evidence": "evidence/gemini-trial-01-wave22-board/link-audit.json",
       "offset": 0,
       "strict_logs": true,
-      "branch_coverage": "120/125",
-      "evidence_strength": "partial",
-      "reach_receipt": "tools/reach-receipts/scan_profile_check.json"
+      "branch_coverage": "123/125",
+      "evidence_strength": "strong",
+      "reach_receipt": "tools/reach-receipts/scan_profile_check.json",
+      "infeasible_sites": [
+        "0x618",
+        "0x820"
+      ]
     },
     "scan_set_global_scan_times.constprop.0": {
       "member": "ieee80211_scan.o",

@@ -169,8 +169,79 @@ def parse_case(case, **kw):
     return case((ab(sb.RX), ab(sb.PARSED), p["flag"]), w)
 
 
+def owe_model(p):
+    """(return, written bytes or None) of retail scan_parse_owe_opclass_chan for profile p
+    (tools/hook_value_check.py's model): it needs g_wifi_nvs+1045 (owe_en) and an element longer
+    than 10 bytes; the SSID length is at +12; two remaining bytes are written, more write (0, 0)."""
+    ie_ = p["owe"]
+    if not p["owe_en"] or ie_ is None:
+        return 0, None
+    n = ie_[1]
+    if n <= 10 or len(ie_) < 13:
+        return 0, None
+    ssid = ie_[12]
+    if n <= ssid + 10:
+        return 0, None
+    rem = n - 11 - ssid
+    if rem == 1:
+        return 0, None
+    if rem == 2:
+        return 1, (ie_[ssid + 13], ie_[ssid + 14])
+    return 1, (0, 0)
+
+
+def owe_consistent_twin(kw):
+    """n80-refresh (2026-12-21): for a profile whose scan_parse_owe_opclass_chan stub result
+    (owe_ret, opclass, owe_chan) disagrees with the retail model on its own element bytes, the same
+    profile with received-frame element bytes the retail function agrees with the stub on (any
+    bytes are in domain). Only for an element that has exactly two remaining bytes after its SSID:
+    - owe_ret != 0: those two bytes become (opclass, owe_chan), so the retail function returns 1
+      and writes what the stub writes; the element keeps its length, BSSID and SSID;
+    - owe_ret == 0: the last byte is dropped (length - 1), so one byte remains and the retail
+      function returns 0 and writes nothing, as the stub does;
+    - owe_ret == 0 where the retail function returns 1 and writes (0, 0) (no two-byte tail): the
+      stub is given that real result instead (owe_ret 1, opclass 0, owe_chan 0).
+    None otherwise (no twin)."""
+    p = {**DEFAULT, **kw}
+    if not p["owe_ret"]:
+        # Stub returns 0 (writes nothing) where the retail function would return 1: drop the
+        # element's last byte (one byte remains, so the retail function returns 0 and writes nothing).
+        ie_ = p["owe"]
+        if (owe_model(p)[0] and ie_ is not None and len(ie_) == ie_[1] + 2
+                and ie_[1] - 11 - ie_[12] == 2):
+            return {**kw, "owe": bytes([ie_[0], ie_[1] - 1]) + ie_[2:-1]}
+        if owe_model(p) == (1, (0, 0)):
+            # The retail result on these bytes is "1, writes (0, 0)": give the stub that result.
+            return {**kw, "owe_ret": 1, "opclass": 0, "owe_chan": 0}
+        return None
+    want = (1, (p["opclass"], p["owe_chan"]))
+    got = owe_model(p)
+    if got[0] and got[1] == want[1]:
+        return None
+    if got != (1, None) and got[0] and p["owe"] is not None and len(p["owe"]) == p["owe"][1] + 2:
+        ie_ = p["owe"]
+        if ie_[1] - 11 - ie_[12] == 2:
+            return {**kw, "owe": ie_[:-2] + bytes([p["opclass"], p["owe_chan"]])}
+    return None
+
+
 def cases(case):
-    P = lambda **kw: parse_case(case, **kw)
+    profiles = []
+
+    def P(**kw):
+        profiles.append(kw)
+        return parse_case(case, **kw)
+
+    yield from _cases(P)
+    # In-domain twins of the profiles hook-audit2 labelled for the OWE stub (domain_overrides.json),
+    # appended after every other case so the labelled indices stay put.
+    for kw in profiles:
+        twin = owe_consistent_twin(kw)
+        if twin is not None:
+            yield parse_case(case, **twin)
+
+
+def _cases(P):
     # --- ordinary passive/active scan, new BSS ------------------------------------
     yield P()                                             # new BSS, profile match, passive wildcard
     yield P(profile=0)                                    # not our profile
