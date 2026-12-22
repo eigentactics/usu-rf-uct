@@ -78,14 +78,17 @@ Per site: [`census.json`](census.json).
 | Reviewed infeasible (review 58) | ieee80211_ioctl_process 0xc; ieee80211_set_gtk 0x6 |
 | Analysis debt | wifi_hw_start 0x1e, 0x54; wifi_hw_stop 0x1a, 0x50; wifi_rf_phy_disable 0x18; wifi_rf_phy_enable 0x1c; wifi_connect_process 0x124 |
 | Held (private); see coordinator | esp_wifi_scan_sort_ap_records 0x164, 0x178; wifi_send_mgmt_frame 0x1c, 0x48; ieee80211_sta_new_state 0x240, 0x40e; sta_input 0x5c; sta_recv_assoc 0x22, 0x2a; sta_rx_eapol 0x14c; esp_wifi_wpa_ptk_init_done_internal 0xe |
-| Open: case needs a re-entrant log-hook fixture | wifi_connect_process 0xf6, 0xfc, 0x104, 0x26e, 0x274; wifi_softap_set_config 0x586, 0x598; sta_rx_eapol 0x1e2, 0x1e8 |
+| Two-way: re-entrant app log hook cases ([log-reentry](../log-reentry/README.md)) | wifi_softap_set_config 0x586, 0x598 |
+| Open: case needs a STA effect for the log-hook fixture (not linked in this image) | wifi_connect_process 0x26e |
+| Open: proof candidate; no hook-reaching wifi_log in the window under the default CONFIG_LOG_MAXIMUM_LEVEL ([log-reentry](../log-reentry/README.md)) | wifi_connect_process 0xf6, 0xfc, 0x104, 0x274; sta_rx_eapol 0x1e2, 0x1e8 |
 | Open: depends on other lanes' held libpp sites | wifi_assert 0x0 |
 | No in-domain caller (disabled-by-esp-idf, MBO) | esp_wifi_op_class_supported_internal 0x27a, 0x284, 0x290 |
 
 The sta_rx_eapol 0x1e2 and 0x1e8 sites are not frame-driven. 0x1c8 re-reads the connection authmode
 (`g_ic+509`) that 0x108 and 0x116 already tested; `.L51` is reached only when that value is outside
 {4, 10, 13}. So the other arm needs the byte to change across the wifi_log at 0x1c0, and ordinary
-EAPOL frames cannot reach it.
+EAPOL frames cannot reach it. That wifi_log is at level 5 (VERBOSE), so it never runs the app's log
+hook under the default CONFIG_LOG_MAXIMUM_LEVEL (a Kconfig boundary) (2026-12-21, [log-reentry](../log-reentry/README.md)).
 
 ## Proofs
 

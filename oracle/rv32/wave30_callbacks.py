@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """Callback stubs and observers for Wave 30 (ieee80211_ioctl.o)."""
 
+import log_reentry
+
 CALLBACK_BASE = 0x2c000
 STUB_STRIDE = 8
 
@@ -583,6 +585,8 @@ def observe(machine, callback, arena, cpu, rv):
 
     if callback == "wifi_log":
         machine.band_calls.append(("wifi_log", a0, a1, a2))
+        # Opt-in re-entrant app log hook (log_reentry.py); a no-op for cases without one.
+        log_reentry.on_wifi_log(machine, cpu, rv)
         return
 
     if callback == "osi_cb_316":

@@ -110,11 +110,13 @@ for name in sorted(v.TARGETS):
                 h.update(repr((memory.world_ranges, memory.ret_by_cb)).encode())
             elif callback_returns and getattr(memory, "ret_by_cb", None):
                 h.update(repr(memory.ret_by_cb).encode())
+            if getattr(memory, "log_reentry", None):
+                h.update(repr(("log_reentry", memory.log_reentry)).encode())
             c = hashlib.sha256(repr(tuple(args)).encode() + bytes(memory)
                                + repr(getattr(memory, "overlay", ())).encode())
             if hasattr(memory, "world_ranges"):
                 c.update(repr(("world_ranges", memory.world_ranges)).encode())
-            for attr in ("ret_by_cb", "fill_by_cb", "mmio_reads", "read_seq"):
+            for attr in ("ret_by_cb", "fill_by_cb", "mmio_reads", "read_seq", "log_reentry"):
                 if getattr(memory, attr, None):
                     c.update(repr((attr, getattr(memory, attr))).encode())
             digests.append(c.hexdigest()[:12])

@@ -77,6 +77,7 @@ import hiword
 import gret
 import calleeargs
 import imgref
+import log_reentry
 import mmiow
 import spmem
 import spmem_extent
@@ -1558,6 +1559,8 @@ class Machine(shared.Machine):
         self.mmio_reads = getattr(args[1], "mmio_reads", None) if TARGETS[self.name][3] == "wave53" else None
         if self.name in READ_SEQ_TARGETS:
             self.read_seq, self._read_seq_n = getattr(args[1], "read_seq", None), {}
+        # Opt-in re-entrant app log hook (log_reentry.py): read once per run, before the run.
+        log_reentry.arm(self, args[1], shared.ARENA)
         self.hang_at = None  # per run: set only by hang_check (HANG_TARGETS bodies)
         self.fault_at = None  # per run: set only by fault_check (FAULT_TARGETS bodies)
         if TARGETS[self.name][3] == "wave49":
@@ -1606,6 +1609,7 @@ class Machine(shared.Machine):
                 if getattr(self, "_w49_uaf", None) is None:
                     raise
                 value = arena = calls = None   # the run was stopped at the use after free
+        log_reentry.finish(self)
         if getattr(self, "_w49_uaf", None) is not None:
             # A recorded log-hook transition freed this block; the body touched it afterwards.
             address, pc, kind = self._w49_uaf
@@ -6183,6 +6187,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
             try:
                 if mutant.run(args, memory, index) != expected:
                     caught = index
+            except log_reentry.LogReentryError as exc:
+                # A re-entry the mutant run could not perform (ordinal not reached, no return)
+                # is not a behavioural catch of the negative control (review 61 C2).
+                receipt.update(case=index, diagnostic=f"negative-control run: {exc}")
+                return 1
             except (ValueError, shared.uc.UcError):
                 caught = index
         def compare_case():
@@ -6517,17 +6526,18 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   runs in between
         "wifi_send_mgmt_frame": {0x1c, 0x48, 0x128, 0x1a0, 0x272, 0x288, 0x2ca},  # libnet80211: (a) assert/hang exit 0x1c, 0x48; 5 one-way, not reached by fixture cases (no case_search.py config)
         "wifi_station_set_config_local_2": {0x34},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # 0x586: infeasible: .L415 needs s5 == 0, set only at 0x232 after 0xa6-0xee found nvs+876 == cfg == nvs+1204 and
-        #   nvs+914 == cfg+32 == nvs+1236
-        # 0x598: infeasible: same, nvs+914 == nvs+1236 on the only path into .L415
+        # 0x586, 0x598: two-way through the re-entrant app log hook cases (log_reentry.py): equal at entry
+        #   on the only path into .L415, but the INFO wifi_log at 0x26a lets a nested esp_wifi_set_config
+        #   change nvs+876/+914 first (evidence/c3-snowball-08/libnet80211/log-reentry/README.md)
         # 0x79e: infeasible: 0x278 already rejected authmode > 9, and cfg+100 is rewritten only to 3 (0x24a)
-        "wifi_softap_set_config": {0x586, 0x598, 0x79e},  # libnet80211: 3 one-way, not reached by fixture cases (no case_search.py config)
+        "wifi_softap_set_config": {0x79e},  # libnet80211: 1 one-way, not reached by fixture cases (no case_search.py config)
         "hal_crypto_set_key_entry": {0x3a},  # libpp: 0x3a unreached under the 0x24 entry (review 60, tools/infeasible_sites.json)
         # 0xf6: infeasible: re-read of .LANCHOR7+97, which 0x3c found non-zero on the only path to .L810
         # 0xfc: infeasible: re-read of g_ic+116, which 0x4c found zero on the same path
         # 0x104: infeasible: re-read of the SSID length nvs+4, which 0xe4 already found to be neither 0 nor -1
         # 0x124: infeasible: s5 (SSID length) lies in 1..32 after 0x104/0x10c and is not changed in the loop
-        # 0x26e: infeasible: .L820 lies inside the loop after 0x104/0x10c; the SSID length re-read is non-zero
+        # 0x26e: open, not infeasible: the WARNING wifi_log at 0x21c reaches an app log hook, whose
+        #   esp_wifi_set_config(WIFI_IF_STA) can store length 0 before the re-read (log-reentry/README.md)
         # 0x274: infeasible: same re-read, at most 32
         "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x26e, 0x274},  # libnet80211: 6 one-way, not reached by fixture cases (no case_search.py config)
         "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
@@ -7482,6 +7492,10 @@ def main():
     tools.append(HERE / "altfill.py")
     tools.append(HERE / "hiword.py")
     tools.append(HERE / "gret.py")
+    # Run for every body: log_reentry.arm/finish in Machine.run, and wave30_callbacks is imported
+    # unconditionally (review 61 C1).
+    tools.append(HERE / "log_reentry.py")
+    tools.append(HERE / "wave30_callbacks.py")
     family_file = HERE / "case_families" / f"{TARGETS[args.name][3]}.py"
     if family_file.is_file():
         tools.append(family_file)  # this target's fixture cases (moved out of targets.py)
