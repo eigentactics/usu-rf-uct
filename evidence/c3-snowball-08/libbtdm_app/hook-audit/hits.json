@@ -208,7 +208,7 @@
    "ledger_strength": "unreproduced",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 1 consistent, 24 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 15 consistent, 10 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "f_hci_le_ext_create_con_cmd_handler",
@@ -245,7 +245,7 @@
    "ledger_strength": "partial",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 1 consistent, 19 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 19 consistent, 1 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "f_hci_le_set_ext_adv_en_cmd_handler",
@@ -266,7 +266,7 @@
    "ledger_strength": "unreproduced",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 1 consistent, 6 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 7 consistent, 0 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "f_hci_le_set_per_adv_param_cmd_handler",
@@ -288,7 +288,7 @@
    "ledger_strength": "partial",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 0 consistent, 5 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 3 consistent, 2 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "f_hci_le_set_scan_en_cmd_handler",
@@ -310,7 +310,7 @@
    "ledger_strength": "partial",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 2 consistent, 3 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 3 consistent, 2 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "f_hci_le_set_scan_param_cmd_handler",
@@ -341,7 +341,7 @@
    "ledger_strength": "strong",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 2 consistent, 23 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 13 consistent, 12 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "f_lld_adv_rep_ind_handler_hack",
@@ -482,7 +482,7 @@
    "ledger_strength": "strong",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 7 consistent, 3 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 10 consistent, 0 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "hci_le_set_adv_param_cmd_handler",
@@ -502,7 +502,7 @@
    "ledger_strength": "partial",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 0 consistent, 2 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 2 consistent, 0 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "lld_adv_end_ind_handler_hack",
@@ -542,7 +542,7 @@
    "ledger_strength": "unreproduced",
    "class": "a",
    "basis": "r_llm_activity_free_get (r_ip_funcs_p[1196]) stores the activity index through a0, the caller's stack slot",
-   "value": "checked per call (bt_hook_value_check.py): 0 consistent, 2 not; the inconsistent cases are labelled"
+   "value": "hook rebuilt to the retail model (bt-audit-2); checked per call: 2 consistent, 0 not (generic/searched cases without the table; labelled)"
   },
   {
    "body": "r_bt_bb_isr_hack",

@@ -72,7 +72,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtbb | 35 | 19 | 16 | 35 | 0 | 0 | 0 | 0 | 11 / 11 |
 | librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 768 / 792 |
 | libbttestmode | 217 | 0 | 217 | 196 | 16 | 0 | 5 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 585 | 930 | 1,136 | 275 | 0 | 99 | 5 | 5,338 / 6,262 |
+| libbtdm_app | 1,515 | 585 | 930 | 1,138 | 273 | 0 | 99 | 5 | 5,371 / 6,262 |
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 655 / 668 |
@@ -91,6 +91,10 @@ What the table does not show (counts at main `726abe2f`, after the reproduction 
 - **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
   `evidence/c3-reach-NN/`; the other 1,200 cite only run records in the unpublished evidence
   archive.
+- **libbtdm_app `strong` is pending the BT domain screen** (coordinator ruling, 2026-12-21). Of
+  the strong libbtdm_app bodies, 523 have counted arms that only searched, hand-written or
+  world-model cases reach, and no screen yet shows those cases (or the generic ones) to be in the
+  BT domain (`evidence/c3-snowball-08/libbtdm_app/hook-audit/`).
 - **Branch-free bodies.** 2,502 of the `strong` bodies have no conditional branch in retail, so
   the both-ways criterion is empty for them: `strong` there rests on the matching cases and the
   empty-body control alone. The last column sums only the entries that have branch sites.

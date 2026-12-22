@@ -2,19 +2,19 @@
  "schema": 1,
  "lane": "bt-audit",
  "date": "2026-12-21",
- "scope": "libbtdm_app.a strong entries (both spellings), held bodies excluded, after the hook value labels: 1,015 bodies, 1,828 two-way sites",
+ "scope": "libbtdm_app.a strong entries (both spellings), held bodies excluded, after the hook rebuild (bt-audit-2): 1,017 bodies, 1,868 two-way sites",
  "rule": "an arm of a two-way in-body site that no generic (base) case reaches: every case reaching it is searched (btdm_cases), hand-written (btdm_app_fixtures, bttm_cases) or a world-model case (btdm_world.py)",
  "counts": {
-  "arms": 1907,
-  "bodies": 521,
+  "arms": 1976,
+  "bodies": 523,
   "by_sources": {
    "searched": 1515,
-   "fixture": 215,
-   "fixture+searched": 117,
+   "fixture+searched": 127,
+   "fixture": 274,
    "searched+world": 60
   },
   "by_runs_from": {
-   "flash": 922,
+   "flash": 991,
    "rom": 962,
    "stub": 23
   }
@@ -926,6 +926,225 @@
     "arm": "0x56",
     "sources": [
      "searched"
+    ]
+   }
+  ],
+  "f_hci_le_set_scan_param_cmd_handler": [
+   {
+    "site": "0x20",
+    "arm": "0x1ce",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x20",
+    "arm": "0x24",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x4c",
+    "arm": "0x17a",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x4c",
+    "arm": "0x50",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x60",
+    "arm": "0x64",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x60",
+    "arm": "0x19c",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x7a",
+    "arm": "0x1ce",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x7a",
+    "arm": "0x7e",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x190",
+    "arm": "0x194",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x190",
+    "arm": "0x50",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x88",
+    "arm": "0x8c",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x88",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x92",
+    "arm": "0x96",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x92",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xa0",
+    "arm": "0xa4",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xa0",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xaa",
+    "arm": "0xae",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xaa",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xb4",
+    "arm": "0xb8",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xb4",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xbc",
+    "arm": "0xc0",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xbc",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xc8",
+    "arm": "0xca",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xc8",
+    "arm": "0xce",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xca",
+    "arm": "0xce",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xca",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xe4",
+    "arm": "0x100",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xe4",
+    "arm": "0xe6",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x1b0",
+    "arm": "0x1b2",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x1b0",
+    "arm": "0x156",
+    "sources": [
+     "fixture"
     ]
    }
   ],
@@ -2269,6 +2488,284 @@
     "arm": "0x3c",
     "sources": [
      "searched"
+    ]
+   }
+  ],
+  "hci_le_set_adv_en_cmd_handler": [
+   {
+    "site": "0x28",
+    "arm": "0x2c",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x44",
+    "arm": "0x2c",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x82",
+    "arm": "0x9e",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x9a",
+    "arm": "0xd4",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xac",
+    "arm": "0xae",
+    "sources": [
+     "fixture",
+     "searched"
+    ]
+   },
+   {
+    "site": "0x124",
+    "arm": "0x206",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x13c",
+    "arm": "0x140",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xe0",
+    "arm": "0xae",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0xe0",
+    "arm": "0xe2",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x100",
+    "arm": "0x102",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x100",
+    "arm": "0x10a",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x106",
+    "arm": "0x31a",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x106",
+    "arm": "0x10a",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x10e",
+    "arm": "0xbc",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x10e",
+    "arm": "0x110",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x214",
+    "arm": "0xae",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x214",
+    "arm": "0x218",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x160",
+    "arm": "0x162",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x160",
+    "arm": "0x228",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x16c",
+    "arm": "0x244",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x16c",
+    "arm": "0x16e",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x1f2",
+    "arm": "0x1f6",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x1f2",
+    "arm": "0x272",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x24e",
+    "arm": "0x252",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x24e",
+    "arm": "0xae",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x260",
+    "arm": "0x16e",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x260",
+    "arm": "0x262",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x2d0",
+    "arm": "0x2d4",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x2d0",
+    "arm": "0xae",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x2f0",
+    "arm": "0x2f2",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x2f0",
+    "arm": "0x306",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x30e",
+    "arm": "0x312",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x30e",
+    "arm": "0x10a",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x314",
+    "arm": "0x318",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x314",
+    "arm": "0x10a",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x23e",
+    "arm": "0x6e",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x23e",
+    "arm": "0x242",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x26c",
+    "arm": "0x26e",
+    "sources": [
+     "fixture"
+    ]
+   },
+   {
+    "site": "0x26c",
+    "arm": "0x16e",
+    "sources": [
+     "fixture"
     ]
    }
   ],

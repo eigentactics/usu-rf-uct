@@ -67,42 +67,70 @@ Each (a) writer was judged as VALUE-AUDIT.md judges them: consistent, labelled o
 | `lld_priv_rpa_res` | consistent (4 calls) | Two calls return 0 and store nothing; two return 1 with offsets 0x0c60 and 0x0c94, both 0x0c60 + 52k, k < 10, as the archive's loop stores. |
 | `r_lld_adv_ext_pkt_prepare` | consistent (45 calls) | ROM stores rem − min(rem, 254 − hdr) when rem ≠ 0, with hdr ≤ 63. Each call enters with rem 0 (30 calls; retail leaves it) or 4 (15; retail stores 0). The stub's return value (16) is a stub result, the counted-arm question of part 3. |
 | `r_nvds_walk_tag` | not judged | `f_nvds_put` is `runs_from: stub` (bound to 0 by default), so it has no in-domain caller (bt-strength class no-in-domain-caller). |
-| **`r_llm_activity_free_get`** | **87 cases labelled** | ROM sets \*id = 0, then walks the activities (68-byte entries at `p_llm_env`+8, state byte +64) up to `cfg[13]` = `ble_max_act` (1..10, validated by `esp_bt_controller_init`). It returns 0 with \*id = the first index whose state is 0, else 7 with \*id = `ble_max_act`. The hooks write a fixed index (2 or 3) whatever the table holds; the scripted failures return 7 while a free activity exists, or 9, which ROM never returns; and the generic and searched cases answer without the table or configuration ROM reads. `tools/bt_hook_value_check.py` replays the model on each call: 14 of 101 calls are consistent and 87 are not, one per case. |
+| **`r_llm_activity_free_get`** | **hooks rebuilt; 27 cases labelled** | ROM sets \*id = 0, then walks the activities (68-byte entries at `p_llm_env`+8, state byte +64) up to `cfg[13]` = `ble_max_act` (1..10, validated by `esp_bt_controller_init`). It returns 0 with \*id = the first index whose state is 0, else 7 with \*id = `ble_max_act`. The hooks write a fixed index (2 or 3) whatever the table holds; the scripted failures return 7 while a free activity exists, or 9, which ROM never returns; and the generic and searched cases answer without the table or configuration ROM reads. `tools/bt_hook_value_check.py` replays the model on each call: 14 of 101 calls are consistent and 87 are not, one per case. |
 | **`r_lld_per_adv_dynamic_pti_get`** | **2 cases labelled** | ROM writes out[0..8] from the coexistence PTI configuration (`bt_rf_coex_cfg_p`->[56]). The world output also writes out[10], and its PTI values would need a census of the `r_bt_rf_coex_cfg_set` callers. |
 
-The 89 inconsistent cases (87 + 2) are labelled through
-`oracle/rv32/domain_overrides.json`, each by index and `targets.case_digest` (arguments, memory and
-extras: fail closed, review 59). Every reason ends "(bt-audit)".
+The first pass (`1efb42c9`) labelled 89 cases: 87 on `r_llm_activity_free_get` (14 of 101 calls
+consistent) and the 2 above. bt-audit-2 then rebuilt the hooks (below), and the final check
+(`value-check.json`) finds 29 inconsistent calls in 29 cases: 27 `r_llm_activity_free_get` calls
+in generic or searched cases, which model neither the activity table nor the configuration, plus
+the 2 `r_lld_per_adv_dynamic_pti_get` cases. Those 29 are the labels in
+`oracle/rv32/domain_overrides.json` (every reason ends "(bt-audit)"), each keyed by index and
+`targets.case_digest` (arguments, memory and extras; fails closed, review 59). The labels match
+the check exactly.
 
     uv run --script tools/bt_hook_value_check.py NAME... --out FILE.json
 
-**Rebuild candidates (not done).** The `r_llm_activity_free_get` hooks could compute ROM's answer
-from the case's own activity table and configuration, as hook-audit2 did for the libnet80211
-regdomain hook. The fixture scenarios would then choose the index through activity states, not a
-fixed number. That would probably restore most of the arms lowered below. It changes verifier
-input for 10 bodies, so I left it for a separate change.
+## Rebuild of the `r_llm_activity_free_get` hooks (bt-audit-2, coordinator ruling 2)
 
-## Ledger effect (lowering exceptions needed)
+`btdm_app_fixtures.activity_free_get` computes the ROM answer from the case's own state: the
+configuration that the `r_sdk_config_get_opts` stub returns (`ble_max_act` at +13), and the
+activity table at `p_llm_env`+8. It also makes ROM's memory effects on the activity it hands out
+(+40..+63 cleared, 1650 at +48 and +58). The hooks of the five fixture modules
+(`f_hci_le_ext_create_con_cmd_handler`, `f_hci_le_set_ext_adv_en_cmd_handler`, `_llm_scan`,
+`lld_adv_end_ind_handler_hack`, and through them the modules that import their hooks) call it
+first. They keep their old answer only where the case models neither the table nor the
+configuration; those cases are the labels above.
 
-The labelled bodies were regraded (all accepted) and `tools/ledger_sync.py --without-evidence` was
-applied to the entries that are not `unreproduced`:
+Scenario changes:
+- The "no free activity" scenarios used to script a return of 7 or 9. They now get a full table
+  (or, in `lld_adv_end_ind_handler_hack`, `ble_max_act` 3), so ROM's own answer is 7.
+- `hci_le_set_adv_param_cmd_handler` and `f_hci_le_set_per_adv_param_cmd_handler` now model the
+  configuration (`ble_max_act` 4 at the shared CFG address) and have a `busy` option.
+- In `f_hci_le_set_ext_adv_en_cmd_handler`, the two scripted-failure scenarios keep their states,
+  and the model answers 0. The body counts free activities itself before the call, so no
+  table I tried (up to 8 variants) reached a failed allocation after its own check. Sites 0x346
+  and 0x5f8 are now one-way. They are added to verify.py's exemption entry for this body (it is
+  `unreproduced`) as a proof candidate.
 
-| Body | Ledger before | After | Strength |
-|---|---|---|---|
-| `f_hci_le_set_scan_param_cmd_handler` | 15/15 | 6/15 | **strong → partial** |
-| `hci_le_set_adv_en_cmd_handler` | 25/25 | 22/25 | **strong → partial** |
-| `f_hci_le_ext_create_con_cmd_handler` | 42/45 | 26/45 | partial |
-| `f_hci_le_set_per_adv_param_cmd_handler` | 13/14 | 11/14 | partial |
-| `f_hci_le_set_scan_en_cmd_handler` | 27/28 | 26/28 | partial |
-| `hci_le_set_adv_param_cmd_handler` | 25/26 | 23/26 | partial |
-| `r_lld_per_adv_dynamic_pti_process` | 7/15 | 7/15 | partial (labels change no counted arm) |
+Fixture modules of held bodies were not edited. Two held bodies share the `_llm_scan` hook, so the
+rebuilt model now answers in their cases too. Their regrade passes with unchanged coverage, and
+their remaining inconsistent cases are not labelled in tracked files: held (private); see
+coordinator.
 
-Three labelled bodies are `unreproduced`, and their ledger rows were left alone: ledger_sync would
-have set their strength from this regrade, which is outside this audit. Their measured coverage
-moves as follows: `f_hci_le_create_con_cmd_handler` 35/36 → 20/36,
-`f_hci_le_set_ext_adv_en_cmd_handler` 66/68 → 61/68 and `lld_adv_end_ind_handler_hack`
-47/48 → 44/48. The two strength changes carry a dated `notes` line, which
-`tools/grade_receipts.py` requires.
+## Ledger effect
+
+All 12 bodies that call the hook were regraded on a build host (all accepted).
+`tools/ledger_sync.py --without-evidence` was applied to the entries that are neither
+`unreproduced` nor held. The table compares main before this audit, the first pass (`1efb42c9`)
+and the rebuild:
+
+| Body | Main | First pass | Rebuild | Strength now |
+|---|---|---|---|---|
+| `f_hci_le_set_scan_param_cmd_handler` | 15/15 strong | 6/15 partial | 15/15 | **strong** |
+| `hci_le_set_adv_en_cmd_handler` | 25/25 strong | 22/25 partial | 25/25 | **strong** |
+| `f_hci_le_ext_create_con_cmd_handler` | 42/45 | 26/45 | 42/45 | partial |
+| `f_hci_le_set_per_adv_param_cmd_handler` | 13/14 | 11/14 | 13/14 | partial |
+| `f_hci_le_set_scan_en_cmd_handler` | 27/28 | 26/28 | 27/28 | partial |
+| `hci_le_set_adv_param_cmd_handler` | 25/26 | 23/26 | 25/26 | partial |
+| `r_lld_per_adv_dynamic_pti_process` | 7/15 | 7/15 | 7/15 | partial |
+| `f_hci_le_create_con_cmd_handler` (unreproduced; measured only) | 35/36 | 20/36 | 34/36 | unreproduced |
+| `f_hci_le_set_ext_adv_en_cmd_handler` (unreproduced; measured only) | 66/68 | 61/68 | 64/68 | unreproduced |
+| `lld_adv_end_ind_handler_hack` (unreproduced; measured only) | 47/48 | 44/48 | 47/48 | unreproduced |
+
+The ledger is back at main's figures for every synced entry. The two strength round trips carry
+dated `notes` lines. Strength for the whole archive is pending the BT domain screen (part 3,
+README "What the table does not show").
 
 ## 3. Counted arms reached only by searched or hand-written cases (`counted-arms.json`)
 
@@ -119,14 +147,14 @@ For each two-way in-body site of the strong, non-held bodies, `tools/counted_arm
 
 | | Count |
 |---|---:|
-| Strong, non-held bodies (after part 2) | 1,015 |
-| Two-way sites | 1,828 |
-| Arms reached only by searched / hand / world cases | **1,907 in 521 bodies** |
+| Strong, non-held bodies (after the rebuild) | 1,017 |
+| Two-way sites | 1,868 |
+| Arms reached only by searched / hand / world cases | **1,976 in 523 bodies** |
 | … searched only | 1,515 |
-| … fixture only | 215 |
-| … fixture and searched | 117 |
+| … fixture only | 274 |
+| … fixture and searched | 127 |
 | … searched and world | 60 |
-| … in ROM-bound / flash / `runs_from: stub` bodies | 962 / 922 / 23 |
+| … in ROM-bound / flash / `runs_from: stub` bodies | 962 / 991 / 23 |
 
 **Not done: deciding these arms.** Per the 2026-12-18 ruling, each arm needs one line: the callee
 returns the real callee can give, the globals some in-domain writer stores, and the arguments real
