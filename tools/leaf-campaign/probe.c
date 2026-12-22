@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4) || defined(C3_MESH_SCENARIO_Z5)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4) || defined(C3_MESH_SCENARIO_Z5) || defined(C3_MESH_SCENARIO_Z6)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2892,6 +2892,97 @@ static esp_err_t softap_stations_z5(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_Z6
+#include "esp_private/wifi.h"
+// Scenario z6 (coordinator-approved, board queue item 6): CSI from a hand-written wifi_init_config_t
+// (csi_enable = 1). Wi-Fi is re-initialised, the CSI config and receive callback are set and CSI is turned on;
+// the board joins the rig's own hostapd AP (security_ap wpa2-plain, channel 1, per-round random SSID and
+// passphrase), sends uplink frames and receives 4 s of AP-to-board frames ("CANDHOST traffic"); CSI is turned off,
+// the config changed and CSI turned on and off again; the board leaves. The callback only counts (no CSI data is
+// kept or printed). TX capped at C3_MESH_SCEN_TX_DBM and read back after the start.
+#define Z6_CALL(call, what) printf("CANDINFO scen-z6 %s err=0x%x\n", what, (unsigned)(call))
+static volatile unsigned scen_z6_csi;
+static void scen_z6_csi_cb(void *ctx, wifi_csi_info_t *info)
+{
+    (void)ctx;
+    (void)info;
+    scen_z6_csi++;  /* counted only, never stored */
+}
+
+static esp_err_t csi_z6(void)
+{
+    Z6_CALL(esp_wifi_stop(), "stop");
+    Z6_CALL(esp_wifi_deinit(), "deinit");
+    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+    init.csi_enable = 1;
+    init.nvs_enable = 0;  /* as the diagnostic's own init: this image does not initialise NVS flash */
+    SCEN_CHECK(esp_wifi_init(&init), "scen-z6 init csi_enable=1");
+    SCEN_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen-z6 storage");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-z6 sta");
+    SCEN_CHECK(esp_wifi_start(), "scen-z6 start");
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-z6 tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-z6 tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+
+    wifi_csi_config_t csi = {.lltf_en = true, .htltf_en = true, .stbc_htltf2_en = true, .ltf_merge_en = true,
+                             .channel_filter_en = true, .manu_scale = false};
+    Z6_CALL(esp_wifi_set_csi_config(&csi), "set_csi_config");
+    Z6_CALL(esp_wifi_set_csi_rx_cb(scen_z6_csi_cb, NULL), "set_csi_rx_cb");
+    Z6_CALL(esp_wifi_set_csi(true), "set_csi on");
+
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.failure_retry_cnt = 2;
+    Z6_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config");
+    unsigned conn = scen_i_conn;
+    Z6_CALL(esp_wifi_connect(), "connect");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+    printf("CAND scen-z6 joined=%d\n", joined);
+    if (joined) {
+        wifi_ap_record_t ap = {0};
+        uint8_t mac[6];
+        Z6_CALL(esp_wifi_sta_get_ap_info(&ap), "ap info");
+        esp_wifi_get_mac(WIFI_IF_STA, mac);
+        static uint8_t frame[14 + 100];
+        memcpy(frame, ap.bssid, 6);
+        memcpy(frame + 6, mac, 6);
+        frame[12] = 0x88;
+        frame[13] = 0xb5;
+        unsigned sent = 0;
+        for (unsigned i = 0; i < 50; i++) {
+            sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK;
+            vTaskDelay(pdMS_TO_TICKS(20));
+        }
+        printf("CANDINFO scen-z6 uplink sent=%u\n", sent);
+        scen_i_host("traffic", mac);
+        vTaskDelay(pdMS_TO_TICKS(6000));
+        printf("CANDINFO scen-z6 csi callbacks=%u\n", scen_z6_csi);
+        Z6_CALL(esp_wifi_set_csi(false), "set_csi off");
+        csi.ltf_merge_en = false;
+        csi.channel_filter_en = false;
+        csi.manu_scale = true;
+        csi.shift = 4;
+        Z6_CALL(esp_wifi_set_csi_config(&csi), "set_csi_config manual scale");
+        Z6_CALL(esp_wifi_set_csi(true), "set_csi on again");
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        Z6_CALL(esp_wifi_set_csi(false), "set_csi off again");
+        unsigned disc = scen_i_disc;
+        Z6_CALL(esp_wifi_disconnect(), "disconnect");
+        scen_i_wait(&scen_i_disc, disc, 10);
+    }
+    printf("CANDINFO scen-z6 csi callbacks total=%u\n", scen_z6_csi);
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    puts("CAND scen-z6 sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_Y
 #include "esp_now.h"
 // Scenario y (coordinator-approved 2026-12-20, board queue item 3): more public-API variants with the rig's own
@@ -3472,6 +3563,13 @@ static esp_err_t mesh_scenario_body(void)
     if (scen_qr_only) {
         ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
         return espnow_encrypted_qr();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_Z6
+    static volatile bool scen_z6_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_z6_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return csi_z6();
     }
 #endif
 #ifdef C3_MESH_SCENARIO_Z5
