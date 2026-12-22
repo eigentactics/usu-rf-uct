@@ -4,10 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # The returned IE pointer at esp_wifi_sta_get_ie (pt-getie)
 
-Lane: claude/pt-getie, based on pt-stack step 16 (d66e299e). This adds two opt-in options to `ptsto.py`:
+Lane: claude/pt-getie, based on pt-stack step 16 (d66e299e). This adds four opt-in options to `ptsto.py`:
 
 - `--null-edges`;
-- a second `--ret-uses` use kind, `read-bytes`.
+- a second `--ret-uses` use kind, `read-bytes`;
+- `--null-index` and `--const-add`, two `--index` add transfers added later for the next sites; see "Follow-up:
+  cnx_node_alloc and cnx_sta_leave" at the end.
 
 It also adds one entry to [ret_uses.json](ret_uses.json). It is written for independent review. Nothing here goes
 into `tools/infeasible_sites.json`, and there is no PROOF file.
@@ -205,3 +207,78 @@ See the handover report. In the d66e299e configuration `g_ic` escapes in pass 2 
 The evidence command line is pt-stack's step-16 one (README, step 16; `go2.sh` there), plus
 `--ret-uses ret_uses.json --null-edges`, with this directory's `ret_uses.json`. Pass 1 takes about 30 s under
 CPython.
+
+## Follow-up: cnx_node_alloc and cnx_sta_leave (`--null-index`, `--const-add`)
+
+These two rules came after the first handover (c3c1ad9f) and review 82's changes (18e3d9be), at the coordinator's request. Both change only the
+`--index` transfer of `add` (`idx_op`), and both need `--index`.
+
+**`--null-index` (A-NULL, already accepted).**
+
+- At `cnx_node_alloc+0x6c` the base is the word at `g_ic+20` (the AP vap) plus a scaled loop index. The index is
+  bounded to at most 10, so the offset is at most a few hundred bytes. The word may also be 0: it is never
+  stored in pass 1, and `--zero-init` reads that as 0.
+- Before, a scalar member of the pointer set (here the 0) plus any index became X, and the store through X escaped
+  the new node (`store-through-untracked`).
+- Now, in an add of a pointer set and a bounded index, each scalar member with a known upper bound gives the exact
+  sum as an R, provided the sum's upper end is below 0x1000. That R is a no-access address (`isnull`, A-NULL, the
+  2026-12-21 ruling), so the store writes no object memory, as the existing NULL-plus-small-offset rule already
+  says for `addi`.
+- Pointer members, unbounded indices and unknown scalars (X) are unchanged.
+- The 0x1000 guard only keeps the rule to the A-NULL page. An R above it is untracked at its use, as X is, so
+  dropping the guard is an equivalent mutant. It is not listed.
+
+**`--const-add` (no assumption beyond the model's own).**
+
+- At `cnx_sta_leave+0x192` the base of a store is `&g_cnxMgr` plus the absolute `lui` value 0x1000. The store lands
+  at `g_cnxMgr+4068`, inside the 4104-byte object.
+- The generic `add` transfer gave the pointer an unknown offset and added X, and the X escaped the node.
+- Now, when one operand set is all pointers and the other is all exact constants (an absolute `lui` value, a
+  constant, or a one-value R), the result is each pointer moved by each constant, as `addi` does (`shift`). The
+  constant is read as signed 32-bit.
+- This is the arithmetic itself. A pointer that leaves its object would break the model's existing in-bounds
+  premise, which `addi` already relies on. That premise is not new.
+
+**Controls** (`controls-retm.sh`):
+
+- `c_nidx.S` covers `--null-index`:
+  - CASE=1, NULL or `&g_tab` plus an index bounded to 28: g_obj does not escape with the option;
+  - CASE=2, an unbounded index: it still escapes;
+  - CASE=3, an index up to 0x1ffc, past the page: it still escapes;
+  - CASE=4, an unknown scalar instead of 0: it still escapes;
+  - `--null-index` without `--index` is refused.
+- `c_cadd.S` covers `--const-add`:
+  - CASE=1, `&g_big + 0x1000` and a store at -28: g_obj does not escape, and the store is a `g_big+4068` writer;
+  - CASE=2, a non-constant addend: it still escapes;
+  - CASE=3, `(&g_big+4100) + 0xfffff000`: the store is a `g_big+4` writer, so the constant is read as signed.
+- The new mutants, each caught:
+  - `null-index-x-as-null` (X treated as 0);
+  - `null-index-off`;
+  - `const-add-unsigned`;
+  - `const-add-no-shift` (moved by 0);
+  - `const-add-off`.
+- Totals, with the review-82 additions: 56 checks and 20 mutants.
+
+**Results** (C3, pass 1, seeded; same configuration as above):
+
+| Options | vap+312 | vap+324 | node+0 | `g_ic+16` | `g_ic+436` | eb +4/+64/+76 | vap/node first escape |
+|---|---|---|---|---|---|---|---|
+| read-bytes + `--null-edges` | 228 | 226 | 227 | 18 | 22 | 24/23/20 | `cnx_node_alloc+0x6c` (store-through-untracked) |
+| + `--null-index` | 226 | 224 | 238 | 18 | 22 | 24/23/20 | `cnx_sta_leave+0x192` (store-through-untracked) |
+| + `--null-index --const-add` | 209 | 207 | 209 | 18 | 22 | 24/23/20 | `cnx_auth_done+0x23e` (spill-to-escaped-stack) |
+
+- One-pass counts are lower bounds and need not be monotone. With `--null-index`, node+0 gains 12 writers (11
+  net), all of them ESP-MESH getters that memcpy into their app out-parameter, and loses `cnx_node_remove+0x18a`.
+  The out-parameter is X plus ESC, so whether it counts as a node writer depends on whether node is already in
+  ESC when the getter is analysed in this pass. Moving node's escape later in the pass changed that order.
+- With `--const-add` the count falls to 209.
+
+**Next first escape** (`cnx_auth_done+0x23e`, `spill-to-escaped-stack`): vap is spilled into a frame that already
+counts as escaped. The fallbacks, in order (`STACK` lines):
+
+- `+0x10a`: `ieee80211_phy_mode_show` on a1. The callee returns with a1 unchanged (`reta0/a1`), so a frame address
+  left in a1 counts as returned. This is the per-site a1 liveness check of the A-RET32 ruling (pt-stack).
+- `+0x184` and `+0x208`: `wifi_log` retains through its variadic spill (`spilled to a leaked frame`).
+
+Either one escapes the frame, so both need settling before the spill stops escaping.
+
