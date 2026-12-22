@@ -6561,14 +6561,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "phy_i2c_enter_critical": {0xd6, 0x2a6, 0x2fe, 0x302},  # libphy: (x) 4 in another function of the same section
         "phy_i2c_exit_critical": {0xd4, 0x2a4, 0x2fc, 0x300},  # libphy: (x) 4 in another function of the same section
         "ram1_fe_i2c_reg_renew": {0xcc},  # libphy: (x) 1 in another function of the same section
-        # 0xa2 (re-read of phy_param+229 after register_chipv7_phy_init_param): one-way, NOT
-        #   infeasible. Review 65 (2026-12-21) rejected the single-threaded infeasibility proof:
-        #   the public esp_phy_load_cal_and_init() takes no lock, so an application call racing
-        #   the stack's esp_phy_enable() can set the flag inside the window
-        #   (evidence/c3-snowball-08/libphy/REVIEW-65.md). Excused here only because no case
-        #   reaches it yet (as the "not reached" entries above); with no reviewed proof in
-        #   tools/infeasible_sites.json the body is evidence_strength "partial".
-        "register_chipv7_phy": {0xa2},  # libphy: 1 one-way, not reached (proof rejected, review 65)
         # 0x23e: infeasible: attenuation > 120 never holds. It starts at 24 per gain (0x134) and
         #   only the +20 step raises it, which needs the gain index at 6 first: from index 2 four
         #   increments leave no +20 step, from index 3 the fourth attempt is the only one, so

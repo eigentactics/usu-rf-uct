@@ -63,7 +63,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libnet80211 | 1,222 | 966 | 256 | 926 | 78 | 0 | 0 | 0 | 216 | 6,712 / 6,969 |
 | libpp | 920 | 613 | 307 | 646 | 12 | 0 | 0 | 0 | 262 | 2,186 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
-| libphy | 293 | 193 | 100 | 228 | 15 | 0 | 0 | 0 | 50 | 665 / 716 |
+| libphy | 293 | 193 | 100 | 243 | 0 | 0 | 0 | 0 | 50 | 668 / 716 |
 | libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
 | libmesh | 560 | 272 | 286 | 111 | 379 | 0 | 41 | 0 | 29 | 2,999 / 6,256 |
 | libespnow | 51 | 51 | 0 | 48 | 3 | 0 | 0 | 0 | 0 | 219 / 423 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **3,055** | **5,232** | **3,571** | **991** | **95** | **298** | **5** | **3,327** | |
+| **Total** | **8,321** | **3,055** | **5,232** | **3,586** | **976** | **95** | **298** | **5** | **3,327** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
@@ -108,7 +108,10 @@ What the table does not show (counts at main `37e196ae`, 2026-12-22; the table i
 - **libphy argument screen (2026-12-22).** Cases whose arguments no default-build call site passes are
   now labelled and twinned at the callers' values (screen (ii), as in libmesh). 19 libphy entries
   went strong → partial. Review 73 then approved 7 of their sites as infeasible, which returned 5
-  entries to strong, so 14 stay partial (`evidence/c3-snowball-08/phy-argscreen/`).
+  entries to strong, leaving 14 partial (`evidence/c3-snowball-08/phy-argscreen/`). The phy-sweep
+  (same day) closed the rest: in-domain cases for 3 sites (`register_chipv7_phy` 0xa2, a modelled
+  race; `ram2_rfpll_cap_correct` 0xc6/0xd4) and review 84's approval of 29 constant-argument sites,
+  so no libphy entry is partial (`evidence/c3-snowball-08/libphy/sweep/`).
 - **libphy pointer-field screen (2026-12-22).** The fields behind libphy pointer arguments are now
   screened from a writer census with values (phy_param, chip7_phy_init_ctrl, caller frames). Every
   phy_param field read through a pointer is unconstrained (init-data and calibration loaders); one

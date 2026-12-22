@@ -16,11 +16,20 @@ The first cases held only 0x220 or 0x00100220 there, so a wrong mask on any othe
 added cases hold every bit set, a sparse pattern and the single bits beside the
 cleared ones, as phy_param+288 holds whatever flags the previous run left.
 
-0xa2 (flag set between the two reads at 0x8c and 0x9e) stays one way and is excused in
-verify.py's assert_hangs as not reached. It is not proven infeasible: review 65
+0xa2 (flag set between the two reads at 0x88 and 0x9e) is not infeasible: review 65
 (2026-12-21) rejected the single-threaded proof, since an application call to the public,
 unlocked esp_phy_load_cal_and_init() can race the stack's esp_phy_enable() and set the
-flag inside the window (evidence/c3-snowball-08/libphy/REVIEW-65.md)."""
+flag inside the window (evidence/c3-snowball-08/libphy/REVIEW-65.md).
+
+0xa2 witness (phy-sweep, 2026-12-22): the last cases model review 65's schedule. Task A is
+inside register_chipv7_phy_init_param (the call between the reads at 0x88 and 0x9e) when an
+application task's esp_phy_load_cal_and_init() runs register_chipv7_phy to completion,
+whose last store sets byte 229. A phy_hooks OUT entry on register_chipv7_phy_init_param stores
+1 into byte 229 during that call (addressed from the init_data buffer argument, which lies
+below phy_param in the arena), so the re-read at 0x9e finds the flag set and 0xa2 takes its
+other arm. The racing task's other phy_param stores are not modelled: phy_param's other
+bytes are fixture fill, unconstrained in domain (PHY-namespace ruling, 2026-12-18)."""
+import phy_hooks
 from phy_hook_cases import rets
 
 
@@ -48,3 +57,14 @@ def cases(ctx):
                     (ctx["phy_param"] + 288, flags.to_bytes(4, "little")),
                     *rets(w43, 0x10 + k, phy_rfcal_data_check=check,
                           phy_rfcal_data_check_value=k & 1)])
+    # 0xa2 witnesses (appended last): the flag is set by the racing task during the init call.
+    flag_off = ctx["phy_param"] + 229 - init
+    assert 0 < flag_off < 0x10000
+    for mode, check in ((0, 0), (1, 0), (1, 1), (2, 1)):
+        k += 1
+        yield case((init, cal, mode), [
+            *ctx["phy_base"],
+            (ctx["phy_param"] + 288, (0x00100020 * (k & 1) | 0x220).to_bytes(4, "little")),
+            *rets(w43, 0x10 + k, phy_rfcal_data_check=check, phy_rfcal_data_check_value=k & 1),
+            *phy_hooks.writes(ctx["arena"], [(phy_hooks.OUT, "register_chipv7_phy_init_param", [1],
+                                              0 | 1 << 8 | flag_off << 16)], w43.CALLBACKS)])

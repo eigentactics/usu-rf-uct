@@ -107,3 +107,19 @@ reads a disassembly that is not tracked. Regenerate it with
     real outputs (0x32 in 26 cases, 0x36 in 14).
 - **Regrade:** all 293 bodies equal the ledger, with the labels and the model. The 293 receipts are
   re-recorded at the oracle commit. **No lowerings, no change.**
+
+## libphy sweep: partial bodies' one-way sites (phy-sweep, 2026-12-22)
+
+All 33 one-way sites of the 15 libphy.a bodies that were `partial` at main 34bc2a2d are classified in
+[`sweep/`](sweep/README.md) (`sweep/census.json`): 3 closed by in-domain cases (`register_chipv7_phy`
+0xa2, modelling review 65's race on phy_param+229; `ram2_rfpll_cap_correct` 0xc6/0xd4) and 30 approved
+(29 constant-argument sites, review 84; `set_rx_gain_cal_iq` 0x23e, review 65). All 15 entries are now
+strong, and no libphy.a entry is partial.
+
+## Family audit of constant g_phyFuns results (phy-clamp, 2026-12-22)
+
+Review 84 asked for the family audit of slot 40 (ROM clamp). [`clamp/`](clamp/README.md): slots 40, 256
+and 272 and `get_iq_value` are computed from their arguments and slots 428, 440, 464 and 336 return only
+values their ROM routine can, for every wave43/wave44 target (and slot 40 for libbtbb's wave46). Many
+arms had been reached only by cases with impossible results; under the models all are reached again
+(three needed new in-domain hook cases). Regrade 328/328 with identical branch coverage; no ledger change.
