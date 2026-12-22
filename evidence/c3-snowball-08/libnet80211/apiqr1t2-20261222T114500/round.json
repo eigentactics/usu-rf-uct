@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqr1t2",
+ "image": {
+  "bin_sha256": "579337ce41f006f348867be97f938966828c773af77ae2af3a7895296c097b54",
+  "elf_sha256": "2541d968e88818b6f056d4aec75391dcc2fef55bc379bb133a135ae1883dd5ab"
+ },
+ "conditions": "the canonical OWE transition pair on channel 1 (our hostapd OWE BSS hidden, with owe_transition lines naming the peer C3's open BSS; the peer's open BSS advertising an OWE Transition Mode element); NVS flash initialised and Wi-Fi run with nvs_enable = 1 and WIFI_STORAGE_FLASH; one connect to the open SSID with OWE enabled joined over OWE (authmode 9) and the stack stored the configuration (read back: owe_enabled 1, channel 1); Wi-Fi re-initialised from NVS twice, each stored-configuration connect joined over OWE; same in retail and source; nothing written to NVS by hand; manual country channels 1-6; TX capped at 10 dBm and read back after every start on both boards; counts only; SSIDs deleted with the builds; both boards' flash (NVS included) read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "attempt: the R1 target was not entered although every connect joined; no promotion",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

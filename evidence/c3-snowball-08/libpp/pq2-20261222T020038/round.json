@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "pq2",
+ "image": {
+  "bin_sha256": "d6431d776b91044e784b144bfb0a980067fecc825be3e140a8732250634af156",
+  "elf_sha256": "eea741e6b247cc925888e5854104493a6a77320d72376d90dbad47331d21f7d0"
+ },
+ "conditions": "three of our own C3 boards and our own hostapd AP: the measured board runs its own SoftAP on channel 1 (WPA2-PSK, PMF required, LR protocol bit, max 4 stations, default AP netif attached; per-round random SSID and passphrase); two peer C3 stations (LR bit, PMF capable) relay frames to each other through it, the lead also sends broadcast and 10 ESP-NOW frames to the SoftAP, runs max-modem power save with listen interval 10 and resets without deauthentication 75 s after joining, and the SoftAP queues a downlink burst to the sleeping lead (as round apiz8); last step: with both stations associated the measured board's STA joins our hostapd AP (wpa2-plain, channel 6, the bench card at its floor, reported 3.0 dBm), the SoftAP follows to channel 6 with a channel switch announcement and both stations stay associated (2 before, 2 after, in retail and source); no A-MSDU sender; TX capped at 10 dBm and read back on all three boards (the measured board also after the switch to APSTA); counts only, nothing foreign logged; the passphrase deleted with the builds and build logs; the measured board's full 4 MB factory image and both peers' as-found images read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

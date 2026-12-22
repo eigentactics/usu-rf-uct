@@ -9,6 +9,7 @@
 import argparse
 from functools import partial
 import hashlib
+import importlib
 import json
 import os
 from pathlib import Path
@@ -84,9 +85,20 @@ import spmem_extent
 from catalog import archive_for
 from ret_width import pair_return
 from scan_storage import SCAN_STORAGE
-from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES
+from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES, btdm_stub_conditions, btdm_screen_active, btdm_ptr_rows
 # libmesh domain screen (iv) (image_load.py; coordinator ruling 2026-12-20)
 IMAGE_LOAD_FAMILIES = ("wave50", "wave51")
+_PHY_PTR = None
+
+
+def phy_ptr_fields(name):
+    """The libphy pointer-field screen rows of NAME (phy_ptr_fields.json "bodies"), or None."""
+    global _PHY_PTR
+    if _PHY_PTR is None:
+        _PHY_PTR = json.loads((Path(__file__).resolve().parent / "phy_ptr_fields.json").read_text())["bodies"]
+    if TARGETS.get(name, (None,) * 4)[3] not in ("wave43", "wave44"):
+        return None
+    return _PHY_PTR.get(name)
 import btdm_app_fixtures
 
 HERE = Path(__file__).resolve().parent
@@ -929,16 +941,29 @@ class Machine(shared.Machine):
         # Path-sensitive labels (label_realize.py; review 45 R1), on the retail machine only. Installed
         # last, so a stub's hook here sees the a0 the family hook delivered.
         self._conds = None
-        if realize:
+        if realize and TARGETS[name][3] in ("wave43", "wave44"):
+            self._install_phy_realize(name)
+        elif realize:
             self._install_realize(name, image)
 
     def _install_realize(self, name, image):
         import label_realize
-        module = wave50_callbacks if TARGETS[name][3] == "wave50" else wave51_callbacks
+        # libmesh (wave50/51), or a libbtdm_app family with BT screen (i) conditions (bt-audit)
+        module = (wave50_callbacks if TARGETS[name][3] == "wave50" else wave51_callbacks) \
+            if TARGETS[name][3] in IMAGE_LOAD_FAMILIES else importlib.import_module(f"{TARGETS[name][3]}_callbacks")
         for cb, address in module.ADDR_MAP.items():
             self.cpu.hook_add(shared.uc.UC_HOOK_CODE, partial(self._cond_stub, cb), begin=address, end=address)
         self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA,
                           end=shared.ARENA + shared.ARENA_BYTES - 1)
+        if TARGETS[name][3] in BTDM_SEARCH_FAMILIES:
+            # BT screen (iii) (bt-screen2): ROM-bound objects also live in the big-BSS block at arena + 0x10000
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA + 0x10000,
+                              end=shared.ARENA + 0x20000 - 1)
+            if btdm_ptr_rows(name):
+                # BT pointer-field screen (bt-ptrscreen): loads and stores over the arena and the stack, as libphy's
+                for lo, hi in ((shared.ARENA, shared.ARENA + shared.ARENA_BYTES), (shared.STACK, shared.STACK + 0x4000)):
+                    self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read_abs, begin=lo, end=hi - 1)
+                    self.cpu.hook_add(shared.uc.UC_HOOK_MEM_WRITE, self._cond_write_abs, begin=lo, end=hi - 1)
         begin, end = label_realize.step_range(self.entry, self.size)
         self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=begin, end=end)
         self._log_targets = {module.ADDR_MAP[c] for c in label_realize.LOG_CALLEES if c in module.ADDR_MAP}
@@ -966,6 +991,31 @@ class Machine(shared.Machine):
         self._wide = tuple(sorted(cb for cb in module.ADDR_MAP if cb in wide))
         self._lr = label_realize
         self._session = None
+
+    def _install_phy_realize(self, name):
+        """libphy pointer-field conditions (label_realize "ptrfield"; phy_ptr_fields.json): loads and stores
+        over the arena and the stack, and the body's instructions for use tracking. Every callee counts as
+        reading a0..a7 (no live-argument table for libphy callees: conservative, a use is never missed)."""
+        import label_realize
+        for lo, hi in ((shared.ARENA, shared.ARENA + shared.ARENA_BYTES), (shared.STACK, shared.STACK + 0x4000)):
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read_abs, begin=lo, end=hi - 1)
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_WRITE, self._cond_write_abs, begin=lo, end=hi - 1)
+        first, last = label_realize.step_range(self.entry, self.size)
+        self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=first, end=last)
+        self._log_targets, self._arity, self._wide = set(), None, ()
+        self._callee_names = {}
+        self._returns = label_realize.returns_of(TARGETS[name][1])
+        self._lr = label_realize
+        self._session = None
+
+    def _cond_read_abs(self, cpu, access, address, size, value, user_data):
+        if self._session is not None:
+            pc = cpu.reg_read(shared.rv.UC_RISCV_REG_PC)  # the loading instruction
+            self._session.on_read_abs(address, size, lambda a: cpu.mem_read(a, 1)[0], pc, bytes(cpu.mem_read(pc, 4)))
+
+    def _cond_write_abs(self, cpu, access, address, size, value, user_data):
+        if self._session is not None:
+            self._session.on_write_abs(address, size)
 
     def conditions_begin(self, memory):
         """Start a case: its attached conditions (domain_label.conditions_of) become the ones to realize."""
@@ -3724,7 +3774,7 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
         target_real = wave49_callbacks.KEEP_REAL.get(name, frozenset())
         selected = set(wave49_callbacks.CALLBACKS) - {name} - set(keep_real) - target_real
         obj_path = directory / "retail.o"
-        if target_real:
+        if target_real and wave49_callbacks.KEEP_REAL_SECTIONS[name]:
             # The candidate links without retail.o; give it the same retail callee bodies (and the
             # section their relocations name), so both images run identical callee bytes.
             real_obj = directory / "w49real.o"
@@ -6120,7 +6170,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     shared.MUTATIONS = {name: TARGETS[name][-1]}
     retail_elf = directory / "retail.elf"
     retail = Machine(retail_elf, name, track=True, image_loads=TARGETS[name][3] in IMAGE_LOAD_FAMILIES,
-                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES)
+                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES or btdm_screen_active(name)
+                     or phy_ptr_fields(name) is not None)
     mutant = Machine(retail_elf, name, mutate=True)
     has_candidate = candidate is not None or candidate_object is not None
     replacement = Machine(directory / "candidate.elf", name) if has_candidate else None
@@ -6202,7 +6253,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     domain_rom = domain_label.Accounting()
     for index, (args, memory) in enumerate(cases(name, shared.ARENA, NVS, IC, case)):
         beyond = domain_label.reason_of(memory)
-        if beyond or retail.image_loads is not None:
+        # a case carrying path-sensitive conditions may become labelled on its run (label_realize.py)
+        if beyond or retail.image_loads is not None or domain_label.conditions_of(memory):
             snapshot = domain.before(retail.edges)
             snapshot_rom = domain_rom.before(retail_rom.edges) if retail_rom is not None else None
         if retail.image_loads is not None:
@@ -6509,14 +6561,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "phy_i2c_enter_critical": {0xd6, 0x2a6, 0x2fe, 0x302},  # libphy: (x) 4 in another function of the same section
         "phy_i2c_exit_critical": {0xd4, 0x2a4, 0x2fc, 0x300},  # libphy: (x) 4 in another function of the same section
         "ram1_fe_i2c_reg_renew": {0xcc},  # libphy: (x) 1 in another function of the same section
-        # 0xa2 (re-read of phy_param+229 after register_chipv7_phy_init_param): one-way, NOT
-        #   infeasible. Review 65 (2026-12-21) rejected the single-threaded infeasibility proof:
-        #   the public esp_phy_load_cal_and_init() takes no lock, so an application call racing
-        #   the stack's esp_phy_enable() can set the flag inside the window
-        #   (evidence/c3-snowball-08/libphy/REVIEW-65.md). Excused here only because no case
-        #   reaches it yet (as the "not reached" entries above); with no reviewed proof in
-        #   tools/infeasible_sites.json the body is evidence_strength "partial".
-        "register_chipv7_phy": {0xa2},  # libphy: 1 one-way, not reached (proof rejected, review 65)
         # 0x23e: infeasible: attenuation > 120 never holds. It starts at 24 per gain (0x134) and
         #   only the +20 step raises it, which needs the gain index at 6 first: from index 2 four
         #   increments leave no +20 step, from index 3 the fourth attempt is the only one, so
@@ -6686,7 +6730,12 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x69a, review 33 (conditional on the NULL-g_config_data path staying outside
         # the proof basis): the re-entrant log-hook fixture grades that path as FAULT_TARGETS fault
         # outcomes (wave49_callbacks.LOG_HOOK_TARGETS; evidence/c3-snowball-07/smartconfig/log-hook/).
-        "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x410, 0x416, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
+        # 0x2b8 (data index > 8) and 0x464 (position - 1 > 310): no case reaches their taken arms since the
+        # frame-kind callees run as the retail bodies (wave49_callbacks.KEEP_REAL, audit A-1222-full): a data
+        # frame's index is 1..8 and the position is 1..263. Unproven until
+        # evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-sc_recv_callback_broadcast-pure-callees.md
+        # is reviewed; the strength audit keeps the body partial meanwhile.
+        "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x2b8, 0x410, 0x416, 0x464, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
         # TOUCH_Find_sync_ht20_end.constprop.0: the 14 remaining edges are the seven
         # g_osi_funcs_p == NULL tests (0x56, 0xb6, 0x242, 0x288, 0x2fa, 0x340, 0x3a0) and
         # the seven log-slot (+332) == NULL tests after them (0x5c, 0xbc, 0x248, 0x28e,
@@ -6874,7 +6923,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_decrypt_vnd_ie": {0x30},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_disconnect": {0x2e, 0x34},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_encrypt_vnd_ie": {0x30},  # libmesh: 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_beacon_interval": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_beacon_interval": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_conflict_root_state": {0xa6, 0xaa, 0xae, 0x132, 0x136, 0x138, 0x162, 0x17e, 0x186, 0x1c0, 0x1ce, 0x1d4},  # libmesh: 5 never executed; 7 one-way, not reached (c3-snowball-08 callee-return and memcmp cases reach the rest)
         "esp_mesh_get_vnd_ssid_len": {0x44, 0x4e, 0x56},  # libmesh: 2 never executed; 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_ie_monitor": {0x3a, 0x40, 0xb8},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08); 1 one-way, not reached (c3-snowball-08 callee-return cases reach the rest)
@@ -7022,25 +7071,25 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_delivery_toSelf": {0x5e, 0x64, 0xf0, 0xf6, 0x14a, 0x150, 0x1b8, 0x1fa, 0x23c, 0x250, 0x274, 0x28a, 0x292, 0x302, 0x314, 0x33c, 0x348, 0x3b6, 0x3be},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 3 never executed; 12 one-way, not reached by mesh_cases.py search
         "esp_mesh_discard_context": {0x2c, 0x32, 0x94, 0x9a, 0x114},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search
         "esp_mesh_flush_tcpip_queue": {0x66},  # libmesh: 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_flush_upstream_packets": {0x3c, 0x42, 0xaa, 0xb0, 0xd8, 0xde, 0x15e, 0x164},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 4 one-way, not reached by mesh_cases.py search
+        "esp_mesh_flush_upstream_packets": {0x42, 0xaa, 0xb0, 0xd8, 0xde, 0x15e, 0x164},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search; 0x3c reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_force_txupQ_pending": {0x2c, 0x32, 0x98, 0x9e, 0xd4, 0xda, 0xf0},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 4 one-way, not reached by mesh_cases.py search
         "esp_mesh_forward_packet": {0x42, 0x48, 0xac, 0xb2, 0x104, 0x10a, 0x158, 0x17c, 0x184, 0x21a, 0x292, 0x312, 0x324, 0x32c, 0x336, 0x344, 0x350, 0x356, 0x372},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 8 never executed; 8 one-way, not reached by mesh_cases.py search
         "esp_mesh_free_context": {0x26, 0x2c, 0x6e},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
         "esp_mesh_free_mbox": {0x2c},  # libmesh: 1 one-way, reviewed infeasible (tools/infeasible_sites.json)
-        "esp_mesh_get_attempts": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_config": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_group_list": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_id": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_attempts": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
+        "esp_mesh_get_config": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
+        "esp_mesh_get_group_list": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
+        "esp_mesh_get_id": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_ie_crypto_key": {0x30, 0x36, 0x68, 0x74, 0x86, 0x8c, 0xc8, 0xe2},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 4 never executed; 3 one-way, not reached by mesh_cases.py search
         "esp_mesh_get_optlen": {0x2c},  # libmesh: 1 one-way, reviewed infeasible (tools/infeasible_sites.json)
-        "esp_mesh_get_parent_bssid": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_parent_bssid": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_root_addr": {0x28, 0x2e, 0x9c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
-        "esp_mesh_get_router": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_router": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_routing_table": {0x48, 0xb0},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_get_rx_pending": {0x30, 0x36, 0x86, 0x8c, 0xe2, 0xe8, 0x120, 0x126, 0x148},  # libmesh: (c) 4 NULL _log_write slot (ESP-IDF always sets it); 5 one-way, not reached by mesh_cases.py search
         "esp_mesh_get_subnet_nodes_list": {0x34, 0x88, 0xde},  # libmesh: 3 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_get_subnet_nodes_num": {0x34, 0x88},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
-        "esp_mesh_get_switch_parent_paras": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_get_switch_parent_paras": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_get_tx_pending": {0x2e, 0x34},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_ie_update_capacity": {0x13c, 0x14c},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_init": {0x3a, 0x76, 0xa2, 0xac, 0xea},  # libmesh: 5 one-way, not reached by mesh_cases.py search
@@ -7087,7 +7136,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_send_xon": {0x44, 0x4a, 0xae, 0xb4, 0x18c, 0x298, 0x2a6, 0x2b2, 0x2b8, 0x33c, 0x342, 0x368, 0x374, 0x48e, 0x4b0, 0x4b6, 0x556, 0x55c, 0x60e, 0x618, 0x61e},  # libmesh: (c) 6 NULL _log_write slot (ESP-IDF always sets it); 3 never executed; 12 one-way, not reached by mesh_cases.py search
         "esp_mesh_set_ap_connections": {0x40, 0x46},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_set_ap_password": {0x2c, 0xca},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
-        "esp_mesh_set_attempts": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "esp_mesh_set_attempts": {0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_set_capacity_num": {0x34},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_set_config": {0x3c, 0x42, 0x9a, 0xac, 0xb2, 0x130, 0x13c, 0x142, 0x178, 0x184, 0x18a, 0x1da, 0x1e6, 0x1ee, 0x228, 0x234, 0x23c, 0x2bc, 0x398, 0x4be},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 38 never executed; 2 one-way, not reached by mesh_cases.py search
         "esp_mesh_set_id": {0x34, 0x88},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
@@ -7096,7 +7145,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_set_non_mesh_connections": {0x46},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_set_parent": {0x38, 0x96, 0xd8},  # libmesh: 3 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_set_router": {0x26, 0x2c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_set_switch_parent_paras": {0x26, 0x2c, 0xa6, 0xc4},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search
+        "esp_mesh_set_switch_parent_paras": {0x2c, 0xa6, 0xc4},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search; 0x26 reached both ways (class A entry withdrawn 2026-12-22, esp_wifi_init window)
         "esp_mesh_set_type": {0x34},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_start": {0x30, 0x36, 0x8e, 0x94, 0x138, 0x188, 0x1a0, 0x1e0},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 6 one-way, not reached by mesh_cases.py search
         "esp_mesh_stop": {0x3e, 0x44, 0xae, 0xb4, 0x138, 0x140, 0x158, 0x15e, 0x19a, 0x1a0, 0x1dc, 0x1e2, 0x21e, 0x224, 0x260, 0x266, 0x2aa, 0x2b0, 0x320, 0x326, 0x396, 0x39c, 0x3f2, 0x3f8, 0x466, 0x46c, 0x4b8, 0x4be, 0x548, 0x54e, 0x66a, 0x6bc, 0x6c2, 0x6fe, 0x726, 0x730},  # libmesh: (c) 17 NULL _log_write slot (ESP-IDF always sets it); 19 one-way, not reached by mesh_cases.py search
@@ -7604,6 +7653,7 @@ def main():
     # Per-case beyond-domain labels (targets.cases()) change which cases count: verifier input
     # (coordinator ruling 2026-12-20, "domain overrides are verifier input").
     tools.append(HERE / "domain_overrides.json")
+    tools.append(HERE / "caller_domain.py")  # per-body caller-domain screen, applied in targets.cases()
     if TARGETS[args.name][3] == "rate_tail":
         tools.append(HERE / "rate_tail_callbacks.py")
     tools.append(REMOVE)
@@ -7626,6 +7676,15 @@ def main():
                                     HERE / "mesh_ret_unused.json", HERE / "mesh_wide_results.json",
                                     HERE / "wave50_callbacks.py", HERE / "wave51_callbacks.py",
                                     HERE / "mesh_state_cases.py", HERE / "mesh_null_args.py") if path.is_file()]
+        # the libmesh domain screens (targets._w5x_stub_domain) decide which cases count: their tables and the
+        # path-sensitive realizer are verifier input (audit A-1222-full)
+        tools += sorted(HERE.glob("w5x_*.json")) + [HERE / "label_realize.py"]
+    if TARGETS[args.name][3] == "wave49":
+        # the libsmartconfig domain screens (targets._w49_stub_domain): census, facts, stub tables and the
+        # family's callback models (STUB_RETURNS, KEEP_REAL), and the searched cases this body replays
+        tools += sorted(HERE.glob("w49_*.json")) + [path for path in (
+            HERE / "wave49_callbacks.py", HERE / "sc_cases" / f"{args.name}.json",
+            HERE / "sc_chains" / f"{args.name}.json") if path.is_file()]
     if TARGETS[args.name][3] == "scan_beacon":
         tools += [path for path in (HERE / "scan_beacon_callbacks.py", HERE / "scan_beacon_cases.py",
                                     HERE / "scan_beacon_parse_cases.py",
@@ -7636,8 +7695,22 @@ def main():
             tools.append(HERE / "btdm_world.py")
         # libbtdm_app: the searched cases this body replays (case_search.py).
         tools += [path for path in (HERE / "btdm_cases" / f"{args.name}.json", HERE / "btdm_live_args.json") if path.is_file()]
+        # BT screen (i) (bt-audit): the conditions targets.cases() attaches, and their realizer
+        tools += [HERE / "btdm_stub_returns.json", HERE / "btdm_stub_callers.json", HERE / "btdm_stub_coupling.json",
+                  HERE / "label_realize.py"]
+        # BT screens (ii) and (iii) (bt-screen2): caller-argument sites and global writer sets
+        tools += [HERE / "btdm_caller_args.json", HERE / "btdm_global_writers.json"]
+        # BT pointer-field screen (bt-ptrscreen): its table
+        tools += [HERE / "btdm_ptr_fields.json"]
         if btdm_app_fixtures.path(args.name):
-            tools += [btdm_app_fixtures.HERE / "__init__.py", btdm_app_fixtures.path(args.name)]
+            # the body's module and every sibling module it imports, transitively (ruling 2026-12-22)
+            tools += [btdm_app_fixtures.HERE / "__init__.py", *btdm_app_fixtures.paths(args.name)]
+    if TARGETS[args.name][3] in ("wave43", "wave44"):
+        # libphy domain screens (targets._phy_stub_domain): stub result sets and ranges, the callers table,
+        # and screen (ii)'s argument table (tools/phy_caller_args.py)
+        tools += [HERE / "phy_stub_returns.py", HERE / "phy_stub_callers.json", HERE / "phy_caller_args.json"]
+        # the pointer-field screen (phy-ptrscreen): its table and the realization it runs under
+        tools += [HERE / "phy_ptr_fields.json", HERE / "label_realize.py"]
     if TARGETS[args.name][3] == "wave48":
         # libespnow (evidence/c3-snowball-02): the family's callback models and the searched
         # cases this body replays (espnow_cases/<name>.json, case_search.py).

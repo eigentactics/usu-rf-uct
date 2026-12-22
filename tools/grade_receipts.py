@@ -385,6 +385,10 @@ def claim_problems(name, receipt, row):
             # ledger_sync.py: an oracle that stops passing makes the entry unverified, keeping the
             # receipt's coverage in prior_coverage and the reason in unverified_reason
             or (coverage == "unverified" and row.get("prior_coverage") == receipt.get("coverage")
+                and row.get("unverified_reason"))
+            # an entry promoted to whole (reach receipt) after its grade receipt was written, then made
+            # unverified by a regrade: the promotion record names the coverage change (bt-ptrscreen merge)
+            or (coverage == "unverified" and row.get("prior_coverage") == "whole" and row.get("promoted")
                 and row.get("unverified_reason"))):
         problems.append(f"{name}: receipt says coverage {receipt.get('coverage')}, the ledger {coverage}, "
                         "and no promoted/demoted record names the change")

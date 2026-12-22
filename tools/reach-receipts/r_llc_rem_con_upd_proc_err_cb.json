@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_llc_rem_con_upd_proc_err_cb",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_con_upd.o",
+  "section": ".text.r_llc_rem_con_upd_proc_err_cb",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "343e3062edea5b76c04810429c4292a836bc881e6da479ce3b7053141943e092",
+   "caller": "r_llc_proc_err_ind",
+   "site": null,
+   "workload": "c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011",
+   "result": "pass",
+   "date": "2026-12-22",
+   "evidence": "evidence/c3-snowball-08/libbtdm_app/vhci-conn-peripheral-20261222T085011/reached-bt.json"
+  }
+ ],
+ "observations_total": 1
+}

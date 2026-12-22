@@ -1,0 +1,18 @@
+{
+ "ble_peer": null,
+ "channel": null,
+ "images": {
+  "retail": "05ec3ba0687909337a888215647aaa5c81a41ba9e04ed2ecdfee4eb7e3037b2d",
+  "source": "c965c115662cf38050e3d51d638dfb1f3adcb219848f04d78e74908d6a3fa23c"
+ },
+ "elf_sha256": "5f1c2ddbb8ec954bfb257249024a5e8112355f4bf84bd44bd5b5e0e70c241b46",
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-vhci-sweep (C3_BLE_VHCI=sweep, round 1 of ROUNDS.md, no radio enable)",
+  "ble-tx=-12dBm",
+  "coverage=libbtdm_app.a@4/4 (C3_BLE_COV_SHARDS=4, held bodies uninstrumented)",
+  "retail ran in its own session of the same build (the passing run below); HCI/PASS/VALUE lines identical in retail, removed and removed-romov"
+ ]
+}

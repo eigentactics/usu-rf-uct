@@ -7,7 +7,7 @@ from unicorn import riscv_const as rv
 
 import phy_hooks
 
-from wave43_callbacks import PAYLOAD_ARITY, fill_pointer_args, pointed_bytes, record_print_call
+from wave43_callbacks import PAYLOAD_ARITY, fill_pointer_args, pointed_bytes, record_print_call, slot40_clamp, iq_value_model, slot_result_model
 
 CALLBACK_BASE = 0x2C000
 STUB_STRIDE = 4
@@ -176,6 +176,14 @@ def handle(machine, callback, cpu, arena):
             cpu.mem_write(a2, struct.pack("<II", v & 0xffffffff, ((v >> 1) ^ 0x15) & 0xffffffff))
         machine.band_calls.append((callback, a0, a1))
         cpu.reg_write(rv.UC_RISCV_REG_A0, v); return
+    if callback == "phyfun_slot_256":
+        # ROM rom_abs_temp (|a0|), as in wave43
+        machine.band_calls.append((callback, a0))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, abs(_s32(a0)) & 0xFFFFFFFF); return
+    if callback == "phyfun_slot_40":
+        # ROM rom_get_data_sat clamp, as in wave43 (wave43_callbacks.slot40_clamp)
+        machine.band_calls.append((callback, a0, a1, a2))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, slot40_clamp(a0, a1, a2)); return
 
     n = (TARGET_ARITY.get(getattr(machine, "name", None), {}).get(callback)
          or max(ARITY.get(callback, 2), PAYLOAD_ARITY.get(callback, 0)))
@@ -198,6 +206,19 @@ def observe(machine, callback, arena, cpu, rv_mod):
     # (phy_hooks.py); a no-op unless the case wrote phy_hooks.HOOK_MAGIC.
     machine.band_calls.extend(snaps)
     phy_hooks.after_callback(cpu, arena, CALLBACKS, callback, regs)
+    if callback == "phyfun_slot_40":
+        # the ROM clamp wins over any hook RET/RUNS entry (wave43_callbacks.slot40_clamp)
+        cpu.reg_write(rv.UC_RISCV_REG_A0, slot40_clamp(*regs[:3]))
+    elif callback == "get_iq_value":
+        # libphy get_iq_value(out, word, mode) stores the two signed fields of `word` through
+        # `out`; the stub (and a hook OUT entry) wrote values unrelated to the word (phy-clamp)
+        iq_value_model(cpu, *regs[:3])
+    elif callback == "phyfun_slot_256":
+        cpu.reg_write(rv.UC_RISCV_REG_A0, abs(_s32(regs[0])) & 0xFFFFFFFF)
+    else:
+        v = slot_result_model(cpu, callback, regs)   # wave43_callbacks: ROM result domains
+        if v is not None:
+            cpu.reg_write(rv.UC_RISCV_REG_A0, v)
 
 
 _HOOK_AREGS = [getattr(rv, f"UC_RISCV_REG_A{i}") for i in range(8)]

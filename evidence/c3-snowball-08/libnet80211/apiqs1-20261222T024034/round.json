@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs1",
+ "image": {
+  "bin_sha256": "f61b84db05a443861d3769f34c67f1b19b94d2200cc758f2b6239ebc3202859d",
+  "elf_sha256": "5b57b28b7237f8440dcbc5c317d97934b7ee62a2b97d0ffc50685830327ae286"
+ },
+ "conditions": "two of our own C3 boards, no rig AP: the measured board runs its own SoftAP on channel 1 (WPA3-SAE, H2E or hunting-and-pecking, PMF required, max 2 stations, default AP netif attached; per-round random SSID and passphrase); the peer C3 station joins with SAE, sets max-modem power save (listen interval 10) 10 s later, sends nothing, and 45 s after joining resets without deauthentication and rejoins with SAE; the board sends esp_wifi_internal_tx frames on the AP interface: unicast to the dozing station until the first refusal (15 accepted, then 0x101, in retail and source), one broadcast frame, 3 s later broadcast until the first refusal (16 accepted, then 0x101), then one unicast frame; no A-MSDU sender; TX capped at 10 dBm and read back on both boards; counts only, nothing foreign logged; the passphrase deleted with the builds and build logs; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

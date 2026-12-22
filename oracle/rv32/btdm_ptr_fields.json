@@ -1,0 +1,27 @@
+{
+ "about": "BT pointer-field screen (bt-ptrscreen; evidence/c3-snowball-08/libbtdm_app/ptrscreen). Per libbtdm_app.a body and address register: the bytes behind the pointer whose entry value every real call site fixes (caller stack objects at the call, ROM rev3/rev101 and flash), as {offset: [byte values]}; span: the extent of the body's exact-offset loads. Held bodies are not listed (counted).",
+ "bodies": {
+  "r_lld_test_start": {
+   "a0": {
+    "offsets": {
+     "0": [
+      0,
+      1
+     ]
+    },
+    "span": 5
+   }
+  },
+  "r_sch_prog_push": {
+   "a0": {
+    "offsets": {
+     "21": [
+      0
+     ]
+    },
+    "span": 23
+   }
+  }
+ },
+ "held_bodies_omitted": 93
+}

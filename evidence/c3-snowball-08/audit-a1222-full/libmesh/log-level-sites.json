@@ -1,0 +1,1325 @@
+{
+ "about": "Sites that became one-way when g_log_level was screened to 3 after esp_wifi_init (G_LOG_LEVEL.md); 'log_guard' = a g_log_level HI20 relocation within the 20 bytes before the site (heuristic, for review). Non-public log-guard sites are candidates for a class-L infeasibility proof (level <= 2 after init); public ones stay debt (level 0 occurs before init with a NULL adapter); 'other' lost their only witnesses with labelled cases.",
+ "nonpublic_log_guard": [
+  {
+   "key": "mesh_stop_recv",
+   "site": "0x2c"
+  },
+  {
+   "key": "mesh_parse_option",
+   "site": "0x14"
+  },
+  {
+   "key": "mesh_add_option",
+   "site": "0x1e"
+  },
+  {
+   "key": "mesh_add_option",
+   "site": "0x88"
+  },
+  {
+   "key": "esp_mesh_send_mgmt",
+   "site": "0x30"
+  },
+  {
+   "key": "mesh_recv_add_option",
+   "site": "0x22"
+  },
+  {
+   "key": "mesh_recv_add_option",
+   "site": "0xfa"
+  },
+  {
+   "key": "mesh_recv_process_flag",
+   "site": "0x14"
+  },
+  {
+   "key": "mesh_recv_process_flag",
+   "site": "0x74"
+  },
+  {
+   "key": "mesh_recv_process_flag",
+   "site": "0xa8"
+  },
+  {
+   "key": "mesh_recv",
+   "site": "0x4c"
+  },
+  {
+   "key": "mesh_encrypt_ie_plain_key",
+   "site": "0x76"
+  },
+  {
+   "key": "mesh_set_id",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_push_to_tcpip_queue",
+   "site": "0xaa"
+  },
+  {
+   "key": "esp_mesh_push_to_tcpip_queue",
+   "site": "0xe6"
+  },
+  {
+   "key": "mesh_set_parent",
+   "site": "0x36"
+  },
+  {
+   "key": "mesh_set_parent",
+   "site": "0xde"
+  },
+  {
+   "key": "mesh_set_parent",
+   "site": "0x132"
+  },
+  {
+   "key": "mesh_set_parent",
+   "site": "0x20a"
+  },
+  {
+   "key": "mesh_set_parent",
+   "site": "0x2c0"
+  },
+  {
+   "key": "esp_mesh_get_root_addr",
+   "site": "0x16"
+  },
+  {
+   "key": "esp_mesh_push_to_xmit_state_queue",
+   "site": "0x7e"
+  },
+  {
+   "key": "esp_mesh_insert_group_addr",
+   "site": "0xfe"
+  },
+  {
+   "key": "esp_mesh_delete_group_addr",
+   "site": "0xaa"
+  },
+  {
+   "key": "esp_mesh_ap_list_clear_invalid",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_ap_list_clear_invalid",
+   "site": "0x74"
+  },
+  {
+   "key": "esp_mesh_ap_enqueue",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_ap_enqueue",
+   "site": "0x84"
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "site": "0x104"
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "site": "0x274"
+  },
+  {
+   "key": "mesh_set_router",
+   "site": "0x16"
+  },
+  {
+   "key": "mesh_set_router",
+   "site": "0xb4"
+  },
+  {
+   "key": "mesh_set_router",
+   "site": "0x13a"
+  },
+  {
+   "key": "mesh_set_self_organized",
+   "site": "0x80"
+  },
+  {
+   "key": "mesh_set_type",
+   "site": "0xa2"
+  },
+  {
+   "key": "mesh_set_type",
+   "site": "0x1c0"
+  },
+  {
+   "key": "esp_mesh_get_optlen",
+   "site": "0xc"
+  },
+  {
+   "key": "mesh_remove_myself_from_forwarding",
+   "site": "0x24"
+  },
+  {
+   "key": "mesh_remove_myself_from_forwarding",
+   "site": "0x80"
+  },
+  {
+   "key": "esp_mesh_delivery_toDS",
+   "site": "0x20"
+  },
+  {
+   "key": "esp_mesh_process_mcast",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_process_bcast",
+   "site": "0x22"
+  },
+  {
+   "key": "mesh_process_mgmt_root_switch",
+   "site": "0x1c"
+  },
+  {
+   "key": "mesh_process_mgmt_root_waive",
+   "site": "0x1c"
+  },
+  {
+   "key": "mesh_process_mgmt_root_waive",
+   "site": "0x6e"
+  },
+  {
+   "key": "esp_mesh_forward_packet",
+   "site": "0x30"
+  },
+  {
+   "key": "esp_mesh_channel_enable_jp",
+   "site": "0x34"
+  },
+  {
+   "key": "esp_mesh_lookup_route",
+   "site": "0x20"
+  },
+  {
+   "key": "mesh_update_route_table",
+   "site": "0x3a"
+  },
+  {
+   "key": "mesh_update_route_table",
+   "site": "0x128"
+  },
+  {
+   "key": "mesh_update_route_table",
+   "site": "0x2b4"
+  },
+  {
+   "key": "esp_mesh_monitor_nonassociated_children",
+   "site": "0x80"
+  },
+  {
+   "key": "esp_mesh_copy_mgmt_announce",
+   "site": "0x24"
+  },
+  {
+   "key": "esp_mesh_copy_mgmt_announce",
+   "site": "0x94"
+  },
+  {
+   "key": "esp_mesh_combine_multi_redundant_ack",
+   "site": "0x23e"
+  },
+  {
+   "key": "esp_mesh_check_multi_redundant_ack",
+   "site": "0x58"
+  },
+  {
+   "key": "esp_mesh_check_multi_redundant_ack",
+   "site": "0x176"
+  },
+  {
+   "key": "esp_mesh_send_rtable_request",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_send_rtable_ack",
+   "site": "0x20"
+  },
+  {
+   "key": "esp_mesh_send_rtable_ack",
+   "site": "0xb4"
+  },
+  {
+   "key": "esp_mesh_nwk_redundant_route",
+   "site": "0xe0"
+  },
+  {
+   "key": "esp_mesh_nwk_redundant_route",
+   "site": "0x160"
+  },
+  {
+   "key": "mesh_print_txQ_waiting",
+   "site": "0xa"
+  },
+  {
+   "key": "mesh_get_tx_pending",
+   "site": "0x16"
+  },
+  {
+   "key": "mesh_get_tx_pending",
+   "site": "0x82"
+  },
+  {
+   "key": "mesh_get_tx_pending",
+   "site": "0xb8"
+  },
+  {
+   "key": "mesh_get_tx_pending",
+   "site": "0xee"
+  },
+  {
+   "key": "mesh_get_tx_pending",
+   "site": "0x124"
+  },
+  {
+   "key": "mesh_get_tx_pending",
+   "site": "0x15a"
+  },
+  {
+   "key": "esp_mesh_send_block_event",
+   "site": "0x20"
+  },
+  {
+   "key": "esp_mesh_send_block_start",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_push_to_ack_state_queue",
+   "site": "0x7c"
+  },
+  {
+   "key": "esp_mesh_best_effort_tx",
+   "site": "0x30"
+  },
+  {
+   "key": "esp_mesh_push_to_wnd_queue",
+   "site": "0x84"
+  },
+  {
+   "key": "esp_mesh_operation_rxseqno",
+   "site": "0x3e"
+  },
+  {
+   "key": "esp_mesh_operation_rxseqno",
+   "site": "0xc0"
+  },
+  {
+   "key": "esp_mesh_operation_rxseqno",
+   "site": "0x2ac"
+  },
+  {
+   "key": "esp_mesh_operation_rxseqno",
+   "site": "0x348"
+  },
+  {
+   "key": "esp_mesh_operation_rxseqno",
+   "site": "0x3d0"
+  },
+  {
+   "key": "esp_mesh_txupQ_pending_insert_child",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_push_to_tx_queue",
+   "site": "0x30"
+  },
+  {
+   "key": "esp_mesh_force_txupQ_pending",
+   "site": "0x1a"
+  },
+  {
+   "key": "esp_mesh_force_txupQ_pending",
+   "site": "0x86"
+  },
+  {
+   "key": "esp_mesh_tx_tid_flush",
+   "site": "0x1ca"
+  },
+  {
+   "key": "mesh_tx_tid_stop",
+   "site": "0x76"
+  },
+  {
+   "key": "mesh_tx_tid_stop",
+   "site": "0x196"
+  },
+  {
+   "key": "esp_mesh_send_xon",
+   "site": "0x32"
+  },
+  {
+   "key": "esp_mesh_recv_xon",
+   "site": "0x1e"
+  },
+  {
+   "key": "mesh_xon_deliver_packet",
+   "site": "0x14"
+  },
+  {
+   "key": "mesh_xon_deliver_packet",
+   "site": "0x7a"
+  },
+  {
+   "key": "mesh_xon_deliver_packet",
+   "site": "0x110"
+  },
+  {
+   "key": "mesh_xon_process_disconnected",
+   "site": "0x24"
+  },
+  {
+   "key": "mesh_xon_process_disconnected",
+   "site": "0x98"
+  },
+  {
+   "key": "mesh_xon_process_disconnected",
+   "site": "0xd6"
+  },
+  {
+   "key": "mesh_xon_process_disconnected",
+   "site": "0x1de"
+  },
+  {
+   "key": "mesh_xon_process_expired",
+   "site": "0x16"
+  },
+  {
+   "key": "mesh_flush_upstream_packets",
+   "site": "0x2c"
+  },
+  {
+   "key": "mesh_xon_task_main",
+   "site": "0x57c"
+  },
+  {
+   "key": "mesh_xon_task_main",
+   "site": "0x618"
+  },
+  {
+   "key": "mesh_timer_do_process",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_free_context",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_push_to_rx_queue",
+   "site": "0x82"
+  },
+  {
+   "key": "mesh_topo_get_ttl",
+   "site": "0x46"
+  },
+  {
+   "key": "mesh_nwk_change_layer",
+   "site": "0x22"
+  },
+  {
+   "key": "esp_mesh_set_parent_candidate_config",
+   "site": "0x42"
+  },
+  {
+   "key": "route_announce_timeout_process",
+   "site": "0x4e"
+  },
+  {
+   "key": "candidate_monitor_timer_start",
+   "site": "0x9e"
+  },
+  {
+   "key": "mesh_ps_control_get_min_duty",
+   "site": "0x112"
+  },
+  {
+   "key": "mesh_nwk_remove_conflict_roots",
+   "site": "0x20"
+  },
+  {
+   "key": "mesh_nwk_remove_conflict_roots",
+   "site": "0xd0"
+  },
+  {
+   "key": "mesh_send_roots_gone",
+   "site": "0x14"
+  },
+  {
+   "key": "mesh_send_roots_fixed",
+   "site": "0x14"
+  },
+  {
+   "key": "mesh_send_roots_stop",
+   "site": "0x14"
+  },
+  {
+   "key": "mesh_nwk_check_no_parent_found",
+   "site": "0x30"
+  },
+  {
+   "key": "mesh_nwk_process_scan_done",
+   "site": "0x20"
+  },
+  {
+   "key": "mesh_nwk_process_scan_done",
+   "site": "0x40"
+  },
+  {
+   "key": "scan_result_print",
+   "site": "0x8a"
+  },
+  {
+   "key": "mesh_update_current_parent",
+   "site": "0x18"
+  },
+  {
+   "key": "mesh_check_rc_expire",
+   "site": "0x13c"
+  },
+  {
+   "key": "mesh_add_invalid_rc",
+   "site": "0x16"
+  },
+  {
+   "key": "mesh_add_invalid_rc",
+   "site": "0xbe"
+  },
+  {
+   "key": "_mesh_find_root_competitor",
+   "site": "0x42"
+  },
+  {
+   "key": "_mesh_find_root_competitor",
+   "site": "0xd4"
+  },
+  {
+   "key": "_mesh_find_root_competitor",
+   "site": "0x10e"
+  },
+  {
+   "key": "mesh_select_parent_limit_layer2_cap",
+   "site": "0x1f8"
+  },
+  {
+   "key": "mesh_select_parent_try_layer",
+   "site": "0x44"
+  },
+  {
+   "key": "mesh_select_parent",
+   "site": "0x158"
+  },
+  {
+   "key": "mesh_nwk_process_no_parent",
+   "site": "0x2e"
+  },
+  {
+   "key": "mesh_connect_to_candidate",
+   "site": "0x1ec"
+  },
+  {
+   "key": "mesh_nwk_check_layer",
+   "site": "0x40"
+  },
+  {
+   "key": "mesh_nwk_check_layer",
+   "site": "0xba"
+  },
+  {
+   "key": "mesh_nwk_process_ie_change",
+   "site": "0x33c"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2f8"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x61a"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x7d8"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x83c"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x8e6"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0xa06"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0xa94"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0xb92"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0xcf2"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0xe88"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x12cc"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1a76"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1e06"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1fe2"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x21e8"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x236c"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2466"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2698"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x285a"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2944"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2b40"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2df6"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2fdc"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x33e0"
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x3468"
+  },
+  {
+   "key": "mesh_ps_get_duties",
+   "site": "0x24"
+  },
+  {
+   "key": "mesh_parse_ps_uplink_rule",
+   "site": "0x11c"
+  }
+ ],
+ "public_log_guard": [
+  {
+   "key": "esp_mesh_get_rx_pending",
+   "site": "0x1e"
+  },
+  {
+   "key": "esp_mesh_send",
+   "site": "0x30"
+  },
+  {
+   "key": "esp_mesh_recv",
+   "site": "0x1e"
+  },
+  {
+   "key": "esp_mesh_get_config",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_set_router",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_get_router",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_set_id",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_get_id",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_set_type",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_set_ap_password",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_set_ap_password",
+   "site": "0xb2"
+  },
+  {
+   "key": "esp_mesh_set_ap_connections",
+   "site": "0x2e"
+  },
+  {
+   "key": "esp_mesh_set_config",
+   "site": "0x2a"
+  },
+  {
+   "key": "esp_mesh_set_config",
+   "site": "0x1da"
+  },
+  {
+   "key": "esp_mesh_set_config",
+   "site": "0x228"
+  },
+  {
+   "key": "esp_mesh_get_parent_bssid",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_recv_toDS",
+   "site": "0x1e"
+  },
+  {
+   "key": "esp_mesh_set_parent",
+   "site": "0x20"
+  },
+  {
+   "key": "esp_mesh_set_attempts",
+   "site": "0xc"
+  },
+  {
+   "key": "esp_mesh_get_attempts",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_stop",
+   "site": "0x2c"
+  },
+  {
+   "key": "esp_mesh_start",
+   "site": "0x1e"
+  },
+  {
+   "key": "esp_mesh_set_switch_parent_paras",
+   "site": "0xc"
+  },
+  {
+   "key": "esp_mesh_get_switch_parent_paras",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_get_group_list",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_set_capacity_num",
+   "site": "0x14"
+  },
+  {
+   "key": "esp_mesh_set_ie_crypto_funcs",
+   "site": "0x1e"
+  },
+  {
+   "key": "esp_mesh_set_ie_crypto_key",
+   "site": "0x20"
+  },
+  {
+   "key": "esp_mesh_get_ie_crypto_key",
+   "site": "0x1e"
+  },
+  {
+   "key": "esp_mesh_get_subnet_nodes_num",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_get_subnet_nodes_list",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_switch_channel",
+   "site": "0x2c"
+  },
+  {
+   "key": "esp_mesh_switch_channel",
+   "site": "0x86"
+  },
+  {
+   "key": "esp_mesh_ps_get_duties",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_get_routing_table",
+   "site": "0x30"
+  },
+  {
+   "key": "esp_mesh_print_txQ_waiting",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_get_tx_pending",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_connect",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_disconnect",
+   "site": "0x1c"
+  },
+  {
+   "key": "esp_mesh_get_beacon_interval",
+   "site": "0xc"
+  }
+ ],
+ "other": [
+  {
+   "key": "esp_mesh_print_rxQ_waiting",
+   "site": "0x2e",
+   "public": true
+  },
+  {
+   "key": "mesh_set_parent",
+   "site": "0x194",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_start",
+   "site": "0x12",
+   "public": true
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "site": "0xf0",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "site": "0x188",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "site": "0x1d4",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "site": "0x2e4",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_nvs_operate",
+   "site": "0x318",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_delivery_toDS",
+   "site": "0x14",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_process_mcast",
+   "site": "0xbc",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_process_bcast",
+   "site": "0xc4",
+   "public": false
+  },
+  {
+   "key": "mesh_process_mgmt_routing_table",
+   "site": "0x2a",
+   "public": false
+  },
+  {
+   "key": "mesh_process_mgmt_routing_table",
+   "site": "0x2e",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_forward_packet",
+   "site": "0x24",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_look_for_network",
+   "site": "0x66",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_look_for_network",
+   "site": "0x114",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_look_for_network",
+   "site": "0x196",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_look_for_network",
+   "site": "0x1a4",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_monitor_nonassociated_children",
+   "site": "0xe",
+   "public": false
+  },
+  {
+   "key": "mesh_get_subnet_nodes_num",
+   "site": "0x62",
+   "public": false
+  },
+  {
+   "key": "mesh_tx_tid_stop",
+   "site": "0xea",
+   "public": false
+  },
+  {
+   "key": "mesh_tx_tid_stop",
+   "site": "0xfa",
+   "public": false
+  },
+  {
+   "key": "mesh_tx_tid_stop",
+   "site": "0x10a",
+   "public": false
+  },
+  {
+   "key": "mesh_tx_tid_stop",
+   "site": "0x11a",
+   "public": false
+  },
+  {
+   "key": "mesh_tx_tid_stop",
+   "site": "0x1e4",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_recv_xon",
+   "site": "0x12",
+   "public": false
+  },
+  {
+   "key": "mesh_xon_task_main",
+   "site": "0xbc",
+   "public": false
+  },
+  {
+   "key": "mesh_xon_task_main",
+   "site": "0x7bc",
+   "public": false
+  },
+  {
+   "key": "mesh_send_block_main",
+   "site": "0x5c",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_flush_upstream_packets",
+   "site": "0x2a",
+   "public": true
+  },
+  {
+   "key": "esp_mesh_flush_upstream_packets",
+   "site": "0x98",
+   "public": true
+  },
+  {
+   "key": "esp_mesh_flush_upstream_packets",
+   "site": "0xcc",
+   "public": true
+  },
+  {
+   "key": "esp_mesh_flush_upstream_packets",
+   "site": "0x144",
+   "public": true
+  },
+  {
+   "key": "esp_mesh_flush_upstream_packets",
+   "site": "0x156",
+   "public": true
+  },
+  {
+   "key": "esp_mesh_is_switch_parent",
+   "site": "0x2e",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_is_switch_parent",
+   "site": "0x9c",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_scan_done",
+   "site": "0x1a0",
+   "public": false
+  },
+  {
+   "key": "_mesh_find_root_competitor",
+   "site": "0x304",
+   "public": false
+  },
+  {
+   "key": "_mesh_find_root_competitor",
+   "site": "0x45c",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0xa4",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0xec",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x11c",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x12c",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x15e",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x38c",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x3cc",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x3dc",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x3e8",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x4a0",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x4b4",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x5a2",
+   "public": false
+  },
+  {
+   "key": "mesh_vote_root_candidate",
+   "site": "0x5a6",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_nvs_settings",
+   "site": "0x9c",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_nvs_settings",
+   "site": "0x128",
+   "public": false
+  },
+  {
+   "key": "mesh_select_parent",
+   "site": "0xea",
+   "public": false
+  },
+  {
+   "key": "mesh_select_parent",
+   "site": "0xf0",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_remove_children",
+   "site": "0xaa",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_process_no_parent",
+   "site": "0xa2",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_sta_connect",
+   "site": "0x36",
+   "public": false
+  },
+  {
+   "key": "esp_mesh_sta_connect",
+   "site": "0x70",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_manual_networking",
+   "site": "0x1f8",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x67a",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x736",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x828",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x938",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x9b6",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0xb54",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0xed2",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x10fa",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x124c",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1294",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x12a8",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x130c",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x131a",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1396",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1466",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x14c2",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x152c",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x15d2",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1790",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x17b8",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x185a",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1874",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x18ca",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x18d6",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x19a4",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1af8",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1b00",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1b4c",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1bde",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1c6a",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1d0c",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x1ec2",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2086",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2140",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2244",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2546",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x280a",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2838",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x29fe",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2a06",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2b10",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2e50",
+   "public": false
+  },
+  {
+   "key": "mesh_nwk_task_main",
+   "site": "0x2f06",
+   "public": false
+  }
+ ]
+}

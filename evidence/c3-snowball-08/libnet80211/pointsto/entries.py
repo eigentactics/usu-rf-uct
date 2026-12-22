@@ -22,7 +22,11 @@ components/soc/, or a file whose name starts with `OTHERCHIP.`), or an alias ass
 (`NAME =`, PROVIDE) in another linker script, or (c) as before, the map's cross references and the
 --outside archives' undefined symbols. Placement-only mentions (linker fragments *.lf, sections named
 in *.ld), CMake and Kconfig text and other chips' files no longer count; every name the narrowing
-drops is printed as a `# dropped` comment with the first place the loose test found it. Kconfig-guarded
+drops is printed as a `# dropped` comment with the first place the loose test found it.
+`--rom-overridden bodies.json` (ruling "n80-proofs2 contexts 2" (c)): a name assigned in a C3 ROM script
+counts only when the flash body is ROM-overridden (listed in tools/rom-override/bodies.json with a non-empty
+table_init: ROM reaches it through a table the flash code fills); otherwise the
+name binds the ROM copy and the flash body is not an entry from that script. Kconfig-guarded
 code still counts whatever the sdkconfig, and so do declarations in headers, so (b) still
 over-approximates the default image's callers.
 
@@ -36,7 +40,7 @@ pointers in a0/a1; 64-bit integers are scalar).
 
   python3 entries.py IDF_PATH [--target esp32c3 [--rev-min 3]] [--map APP.map [--map-skip SUBSTR]...] [--outside OTHER.a]... [--exclude NAME=REASON]... ARCHIVE.a... > entries.txt
 Output: one `name<TAB>ret=KIND` line per entry, then `# ` comment lines with the counts and paste sites."""
-import argparse, collections, os, re, subprocess, sys
+import argparse, collections, json, os, re, subprocess, sys
 
 EXT = ('.c', '.h', '.S', '.s', '.cpp', '.hpp', '.ld', '.lf', '.in', '.inc', '.cmake')
 IDENT = re.compile(rb'[A-Za-z_][A-Za-z0-9_]*')
@@ -93,13 +97,15 @@ def main():
     ap.add_argument('idf'); ap.add_argument('archives', nargs='+'); ap.add_argument('--map', action='append', default=[])
     ap.add_argument('--outside', action='append', default=[], help='ARCHIVE.a outside the analysed set: every symbol it leaves undefined is an entry')
     ap.add_argument('--map-skip', action='append', default=[], help='SUBSTR: a map cross reference from an object whose path contains SUBSTR does not count (the app\'s own code, e.g. esp-idf/main/ of a diagnostic image)')
+    ap.add_argument('--rom-overridden', default=None, help='with --target: tools/rom-override/bodies.json; a C3 ROM-script name is an entry only for these bodies')
     ap.add_argument('--target', help='narrow the source-text test to code a CHIP image can contain (see the docstring)')
     ap.add_argument('--rev-min', type=int, default=3, help='with --target: minimum chip revision (ESP32C3_REV_MIN_FULL; default 3)')
     ap.add_argument('--exclude', action='append', default=[], help='NAME=REASON: not an entry, with the reviewed reason (printed)')
     A = ap.parse_args()
     names = defined_globals(A.archives)
     want = set(names)
-    seen = {}; pastes = []; kinds = {}; headers = []; loose = {}; why = {}
+    seen = {}; pastes = []; kinds = {}; headers = []; loose = {}; why = {}; romonly = {}
+    ovr = {b['symbol'] for b in json.load(open(A.rom_overridden))['bodies'] if b.get('table_init', True)} if A.rom_overridden else None
     others = set()
     if A.target:
         others = {d for d in os.listdir(os.path.join(A.idf, 'components', 'soc')) if d.startswith('esp32')} - {A.target}
@@ -125,6 +131,11 @@ def main():
                         if s in want and s not in why: why[s] = '%s (%s)' % (rel, reason)
             for m in IDENT.findall(scan):
                 s = m.decode()
+                if A.target and cls == 'rom' and ovr is not None:
+                    # ruling "n80-proofs2 contexts 2" (c): a ROM-script name binds the ROM copy; it makes the flash
+                    # body an entry only when the body is ROM-overridden (ROM reaches it through override tables)
+                    if s in want and s not in ovr:
+                        romonly.setdefault(s, rel); continue
                 if s in want and s not in seen: seen[s] = rel
             if b'##' in b and any(k in p for k in ('/esp_wifi/', '/esp_coex/', '/esp_rom/', '/esp_phy/')):
                 for i, l in enumerate(b.split(b'\n')):
@@ -168,7 +179,8 @@ def main():
     if A.target:
         print('# --target %s --rev-min %d: %d names the loose source-text test finds; %d remain' % (A.target, A.rev_min, len(loose), len(seen)))
         for n in sorted(set(loose) - set(seen)):
-            print('# dropped %s (named at %s)%s' % (n, why.get(n, loose[n] + ' (comment only)'), '; still an entry: map or outside archive' if n in cref else ''))
+            w = (romonly[n] + ' (ROM script binds the ROM copy; body not ROM-overridden)') if n in romonly else why.get(n) or loose[n] + ' (comment only)'
+            print('# dropped %s (named at %s)%s' % (n, w, '; still an entry: map or outside archive' if n in cref else ''))
     for n, r in sorted(excl.items()): print('# excluded %s (named at %s): %s' % (n, seen.get(n, '-'), r))
     for p in pastes: print('# token-paste site (review):', p)
 

@@ -4,10 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mesh_get_subnet_nodes_num: child_mac (a0) is never NULL in domain (for review)
 
-Author: a1222-mesh (claude/a1222-mesh), 2026-12-22. Status: **incomplete; debt** (review 70: CHANGES,
-§1 and §2 checked; P-39 open, closure items in §3a). Not in
-`tools/infeasible_sites.json`; the cases it concerns are labelled beyond domain
-(`oracle/rv32/w5x_msg_fields.json`, "nonnull"), which only removes credit.
+Author: a1222-mesh (claude/a1222-mesh), 2026-12-22. Status: **approved**. Review 70 checked §1 and §2;
+the open premise P-39 (§3, §3a) is closed by `../../libmesh-p39/PROOF-P39.md`, which review 76's
+follow-up approved (2026-12-22). Site 0x6 is in `tools/infeasible_sites.json` (reviewer "independent
+Claude reviewer (coordinator-run), infeasible-review-76, 2026-12-22"); 0x12 (class L) and 0x2a (class A)
+were already there. The cases it concerns are labelled beyond domain (`oracle/rv32/w5x_msg_fields.json`,
+"nonnull").
 
 Archive: the pinned C3 `libmesh.a` (sha256 `5158635a…2c70`). Offsets are from the named function.
 
@@ -18,9 +20,9 @@ is non-NULL. Hence these arms have no in-domain execution:
 
 | Site | Instruction | Arm without witness |
 |---|---|---|
-| 0x6 | `bnez a0,.L832` | fall-through 0x8 (a0 = 0) |
-| 0x12 | `bltu a5,a4,.L833` (2 < `g_log_level`) | both arms: only reached from 0x8 |
-| 0x2a | `beqz a5,.L851` (`g_osi_funcs_p`) | both arms: only reached from 0x12 taken |
+| 0x6 | branch to `.L832` if a0 ≠ 0 | fall-through 0x8 (a0 = 0) |
+| 0x12 | branch to `.L833` if a5 < a4, unsigned (2 < `g_log_level`) | both arms: only reached from 0x8 |
+| 0x2a | branch to `.L851` if a5 = 0 (`g_osi_funcs_p`) | both arms: only reached from 0x12 taken |
 
 (0x2a is also a class A site; this proof does not rely on that.)
 
@@ -29,12 +31,12 @@ is non-NULL. Hence these arms have no in-domain execution:
 A relocation scan of all 17 pinned archives (`R_RISCV_CALL`/`_PLT`, `R_RISCV_32`, `%hi/%lo` against
 the symbol or `.text.mesh_get_subnet_nodes_num`) finds two references, both calls in `libmesh.a`:
 
-1. `esp_mesh_get_subnet_nodes_num` +0xe0 (tail call `jr t1`), reached only through `.L1662` (0xba).
-   `.L1662` is the taken arm of `bnez a0` at 0x64, with s0 = a0 (`mv s0,a0` at 0x62); at 0xd6 a0 = s0.
+1. `esp_mesh_get_subnet_nodes_num` +0xe0 (a tail call), reached only through `.L1662` (0xba).
+   `.L1662` is the taken arm of the a0 ≠ 0 branch at 0x64, with s0 = a0 (copied at 0x62); at 0xd6 a0 = s0.
    No instruction between 0x62 and 0xd6 writes s0 (the indirect call at 0xc8 and the call at 0xca
    preserve s0 under the psABI; review 40 item 4 states this assumption for the same archive).
    So a0 ≠ 0 at this site.
-2. `mesh_nwk_io_process` +0x11c (`.L175`): a0 = `lw 4(s0)`, a1 = `lw 8(s0)`, the io record's words
+2. `mesh_nwk_io_process` +0x11c (`.L175`): a0 = the word at s0+4, a1 = the word at s0+8, the io record's words
    +4 and +8. `.L175` is the io-type-2 case of the function's dispatch.
 
 No ESP-IDF source or header outside the prebuilt libraries names `mesh_get_subnet_nodes_num`
@@ -42,7 +44,7 @@ No ESP-IDF source or header outside the prebuilt libraries names `mesh_get_subne
 
 ## 2. Who builds io records of type 2
 
-`mesh_nwk_io_process` gets its record from `mesh_nwk_task_main` (+0x3390, `addi a0,sp,436`), i.e.
+`mesh_nwk_io_process` gets its record from `mesh_nwk_task_main` (+0x3390, a0 = sp+436), i.e.
 bytes 4.. of a received nwk-queue message whose id (+0) is `MESH_NWK_IO_CFG` (39).
 
 - `mesh_set_io_process` is the only function that copies an io record into such a message: it
@@ -56,7 +58,7 @@ bytes 4.. of a received nwk-queue message whose id (+0) is `MESH_NWK_IO_CFG` (39
   `esp_mesh_switch_channel` 10, `esp_mesh_look_for_network` 11, `esp_mesh_ps_get_duties` 12.
 - In `esp_mesh_get_subnet_nodes_num` the type-2 record is built at `.L1663` (0xe8: type 2 at
   sp+28, s0 at sp+32 = record+4, a1 at sp+36), reached only from 0xd4, i.e. after the same
-  `bnez a0` at 0x64 with s0 = a0. So record+4 ≠ 0.
+  the a0 ≠ 0 branch at 0x64 with s0 = a0. So record+4 ≠ 0.
 
 ## 3. Other producers of nwk message id 39 (premise P-39, for the reviewer)
 
@@ -67,14 +69,15 @@ constant id at +0 of the pushed stack object shortly before the call (window sca
 variable id:
 
 - `mesh_nwk_task_main` +0x2be pushes its sp+616 object. Its direct stores at sp+616 are the
-  constants 48 (skip: not pushed), 6, 8, 17, 32, 33, 34 and 0 (0x30d4, `li a2,0`); it also passes
+  constants 48 (skip: not pushed), 6, 8, 17, 32, 33, 34 and 0 (0x30d4, a2 = 0); it also passes
   sp+616 to callees (`mesh_nwk_process_scan_done` stores 32 or 43 at +0; the others, at 0x340,
   0x496, 0x56a, 0x79c, 0xcaa, 0xe46, 0x1072, 0x13ba, …, are not yet checked here).
 - `esp_mesh_nwk_task_init` +0x3ba pushes sp+72 after `mesh_process_parent_organized(sp+72)`.
 
-**Open:** that none of these callees stores 39 at +0 of the object it is given. Until that census
-is done (an anchor-aware store-through-argument scan of the callees, e.g. `globflow.py` with the
-object as an argument root), this proof is incomplete and the arms above are debt, not infeasible.
+**Closed (2026-12-22):** none of these callees stores 39 at +0 of the object it is given.
+`../../libmesh-p39/PROOF-P39.md` §2 has the census (sp+616 holds only {6, 8, 17, 26, 31, 32, 33, 34,
+36, 43, 48} at its push; review 76 re-derived the sp+72 half), with every escape row argued per function.
+Review 76's follow-up approved it.
 
 ## 3a. What closes P-39 (review 70; recorded as debt)
 
@@ -92,8 +95,8 @@ Review 70 checked §1 and §2 and listed what a closing proof must show. All thr
    review 21) receive does, and that no other handler writes the sp+432.. buffer between the receive and
    the type-2 dispatch (else a stale buffer could carry a modified +8).
 
-Until then sites 0x6, 0x12 and 0x2a stay one-way debt and the a0 = 0 cases stay labelled (which only
-removes credit).
+All three items are done: (1) PROOF-P39 §2; (2) PROOF-P39 §1 (review 76); (3) PROOF-P39 §4 (review 76).
+Sites 0x6, 0x12 and 0x2a are proven.
 
 ## 4. Consequence for the cases
 

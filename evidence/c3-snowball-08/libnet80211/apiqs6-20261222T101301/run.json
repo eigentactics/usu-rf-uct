@@ -1,0 +1,17 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "c1dac45a08ebcb05cc6f781fc32da6ccc93857369edaecf636e1560e2a5a3469",
+  "retail": "9b608e0bd1e0aa88336c997722df71601620b643dc60851a60bf03df91d165e2"
+ },
+ "elf_sha256": "3cef6a587dd366ea1aecc248039aaf88a949c4932fc8fc2c0fb154391278d486",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs6 (the cnx_update_bss_more 0x54 witness from sweep2/README.md: fixed mesh root on our hostapd router, esp_mesh_set_self_organized(0, 0), esp_wifi_set_mode(WIFI_MODE_AP), passive scans of channel 1)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

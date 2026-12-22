@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# pp-sweep: libnet80211/globals/globflow.py (order-independent, main a6f195e8) --target esp_mesh_quick_funcs:128-131
+# over the 17 pinned archives + C3 ROM rev0/rev3/rev101 ELFs + ROM ld names (README Commands).
+# order_sweep.py, 12 runs (PYTHONHASHSEED 0-3, --order-seed 0-7): raw rows equal across hash seeds, writer rows,
+# escape sites and escape offsets equal across orders; writer_sites 2, escape_sites 0, limits 0.
+# This is report.py's output for the union file, with the instruction-text column left out
+# (kind, archive, function, offset, then the access width or call and the offset range).
+== esp_mesh_quick_funcs:128-131  STORE 1  INDEXED 0  BULK 1  escape groups 0 (sites 0)
+  STORE   libmesh.a esp_mesh_quick_funcs_init 0x168 word store off=(128, 128)
+  BULK    libmesh.a esp_mesh_quick_funcs_deinit 0xe memset len=(176, 176) dest=(0, 0) base=0
+== limits/coarse: []
+== interesting objects: 2

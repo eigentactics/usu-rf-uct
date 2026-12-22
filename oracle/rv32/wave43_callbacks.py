@@ -20,17 +20,84 @@ STATUS_SEQ_MAX = 16
 # arguments.  They are opt-in by target name so every other wave-43 fixture
 # keeps its constant RET_MAP returns.
 #
-# phyfun_slot_256 returns |a0|.  Every libphy call site passes one difference
-# in a0 and compares the result with a small positive threshold or running
-# minimum (phy_init.o phy_rfcal_data_check_value, phy_rx_cal.o
-# rx_chan_dc_sort, get_rfcal_rxiq_data).  pbus_rx_dco_cal and phy_rx_gain_check compare
-# |a| with |b| or with 3|a|/2 at sites a constant return can never split; with the model,
-# case_search.py reaches them (and loses no site).  get_rfcal_rxiq_data,
-# pbus_rx_dco_cal_1step_new and txiq_cover keep the constant return: under the model
-# their present cases no longer reach some sites both ways and the search did not
-# recover them (local/regress/cs3-abs), so switching them would widen the exemption table.
-ABS_MODEL_TARGETS = {"rx_chan_dc_sort", "pbus_rx_dco_cal", "phy_rx_gain_check"}
+# phyfun_slot_256 is ROM rom_abs_temp: it returns |a0| (a0 as signed 32-bit; word 64 of
+# g_phyFuns_instance in the rev0, rev3 and rev101 ROMs, not overridden by phy_get_romfunc_addr).
+# Every libphy call site passes one difference in a0 and compares the result with a threshold
+# or a running minimum.  The model used to be opt-in (rx_chan_dc_sort, pbus_rx_dco_cal,
+# phy_rx_gain_check) and every other target got a constant return the real callee cannot give
+# for its argument; since the phy-clamp family audit it applies to every wave43 and wave44
+# target, after the phy_hooks entries (observe), like slot 40 below.  Two arms that only a
+# constant return had reached got in-domain hook cases (phy_rfcal_data_check_value 0x2be,
+# pbus_rx_dco_cal_1step_new 0x164/0x190); evidence/c3-snowball-08/libphy/clamp/README.md.
 STATUS_SEQ_TARGETS = {"ram2_rfpll_cap_correct"}
+# phyfun_slot_40 is ROM rom_get_data_sat(v, hi, lo) in the default image (rev3 g_phyFuns_instance
+# word 10; phy_get_romfunc_addr does not override it): hi when v > hi, else lo when v < lo, else v
+# (signed). A constant return gave values the real callee cannot return for its inputs (review 84,
+# ram2_rfpll_cap_correct; family audit phy-clamp: every libphy reader of the slot), so the clamp
+# model applies to every wave43 and wave44 target, and it is applied after the phy_hooks entries
+# (observe), so no RET_MAP value or hook RET entry can stand in for it.
+# evidence/c3-snowball-08/libphy/clamp/README.md.
+
+
+def iq_value_model(cpu, out, word, mode):
+    """libphy.a phy_debug.o get_iq_value(out, word, mode): out[0] = I, the signed field at bit 6 of
+    the halfword (6 bits when mode != 0, 5 bits when mode == 0), out[1] = Q, the signed 6-bit field
+    at bit 0.  Applied after the stub and any phy_hooks entry (observe), when out is fixture RAM."""
+    if not 0x400000 <= out <= 0x900000 - 2:
+        return
+    word &= 0xffff
+    f = (word >> 6) & 0xff
+    i = (f & 63) - (64 if f & 32 else 0) if mode else (f & 31) - (32 if f & 16 else 0)
+    q = (word & 63) - (64 if word & 32 else 0)
+    cpu.mem_write(out, bytes([i & 0xff, q & 0xff]))
+
+
+def chan_cal_interp(cpu, table, chan):
+    """ROM rom_set_chan_cal_interp(table, chan) (g_phyFuns slot 272): with c = (chan - 1) & 0xff
+    and t0..t2 the signed bytes at table, t0 + (t1 - t0) * c / 5 for c <= 5, t1 + (t2 - t1) *
+    (c - 5) / 5 for c <= 10, else t2 (C division), as a sign-extended byte."""
+    if not 0x400000 <= table <= 0x900000 - 3:
+        return None
+    t0, t1, t2 = (b - 256 if b > 127 else b for b in bytes(cpu.mem_read(table, 3)))
+    c = (chan - 1) & 0xff
+    div = lambda n: int(n / 5)
+    v = t2 if c > 10 else (t0 + div((t1 - t0) * c) if c <= 5 else t1 + div((t2 - t1) * (c - 5)))
+    v &= 0xff
+    return (v - 256 if v & 0x80 else v) & 0xFFFFFFFF
+
+
+def slot_result_model(cpu, callback, regs):
+    """ROM result domains of the g_phyFuns slots whose results drive libphy branches in the
+    fixture cases (phy-clamp per-slot perturbation scan): the stub's value (RET_MAP or a hook
+    entry) is mapped into what the ROM routine can return, leaving in-range values unchanged.
+      428 i2c_read (rom_i2c_readReg, via rom1_chip_i2c_readReg to rom_chip_i2c_readReg_org):
+          a register byte, 0..255;
+      440 i2c_read_mask (rom_i2c_readReg_Mask): (byte >> lsb) & ((1 << (msb - lsb + 1)) - 1),
+          zero-extended to 8 bits (a3 = msb, a4 = lsb);
+      464 pbus_rd (rom_pbus_rd): a 9-bit field, 0..511;
+      336 get_sar2_vol (rom_get_sar2_vol): the slot-332 result, rom1_read_sar2_code's halfword;
+      272 set_chan_cal_interp: computed exactly (chan_cal_interp).
+    Returns the new a0, or None to leave it."""
+    a0 = cpu.reg_read(rv.UC_RISCV_REG_A0)
+    if callback == "phyfun_slot_428":
+        return a0 & 0xff
+    if callback == "phyfun_slot_440":
+        msb, lsb = regs[3], regs[4]
+        mask = ((1 << ((msb - lsb + 1) & 31)) - 1) & 0xFFFFFFFF
+        return a0 & mask & (0xff >> (lsb & 31) if (lsb & 31) < 8 else 0)
+    if callback == "phyfun_slot_464":
+        return a0 & 0x1ff
+    if callback == "phyfun_slot_336":
+        return a0 & 0xffff
+    if callback == "phyfun_slot_272":
+        return chan_cal_interp(cpu, regs[0], regs[1])
+    return None
+
+
+def slot40_clamp(a0, a1, a2):
+    """rom_get_data_sat(v, hi, lo) on the call's a0..a2, as an unsigned 32-bit a0."""
+    v, hi, lo = _s32(a0), _s32(a1), _s32(a2)
+    return (hi if v > hi else (lo if v < lo else v)) & 0xFFFFFFFF
 # phy_ftm_delay_cal: per-call sequences at FTM_SEQ.  u32 power index, u32
 # power count, then up to FTM_SEQ_MAX u32 values that phyfun_slot_268 (the
 # tone measurement) stores as the third output word (the power retail
@@ -495,7 +562,11 @@ def handle(machine, callback, cpu, arena):
         cpu.reg_write(rv.UC_RISCV_REG_A0, v); return
 
     target = getattr(machine, "name", None)
-    if callback == "phyfun_slot_256" and target in ABS_MODEL_TARGETS:
+    if callback == "phyfun_slot_40":
+        machine.band_calls.append((callback, a0, a1, a2))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, slot40_clamp(a0, a1, a2)); return
+
+    if callback == "phyfun_slot_256":
         machine.band_calls.append((callback, a0))
         cpu.reg_write(rv.UC_RISCV_REG_A0, abs(_s32(a0)) & 0xFFFFFFFF); return
 
@@ -539,6 +610,20 @@ def observe(machine, callback, arena, cpu, rv_mod):
     # (phy_hooks.py); a no-op unless the case wrote phy_hooks.HOOK_MAGIC.
     machine.band_calls.extend(snaps)
     phy_hooks.after_callback(cpu, arena, CALLBACKS, callback, regs)
+    if callback == "phyfun_slot_40":
+        # the ROM clamp wins over any hook RET/RUNS entry (slot40_clamp above)
+        cpu.reg_write(rv.UC_RISCV_REG_A0, slot40_clamp(*regs[:3]))
+    elif callback == "get_iq_value":
+        # libphy get_iq_value(out, word, mode) stores the two signed fields of `word` through
+        # `out`; the stub (and a hook OUT entry) wrote values unrelated to the word (phy-clamp)
+        iq_value_model(cpu, *regs[:3])
+    elif callback == "phyfun_slot_256":
+        # ROM abs, likewise
+        cpu.reg_write(rv.UC_RISCV_REG_A0, abs(_s32(regs[0])) & 0xFFFFFFFF)
+    else:
+        v = slot_result_model(cpu, callback, regs)
+        if v is not None:
+            cpu.reg_write(rv.UC_RISCV_REG_A0, v)
 
 
 _HOOK_AREGS = [getattr(rv, f"UC_RISCV_REG_A{i}") for i in range(8)]

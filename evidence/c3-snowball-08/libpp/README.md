@@ -742,3 +742,172 @@ carry `strength_hold` "re-review pending: g_pm escape rows (2026-12-22)" in the 
 dated note. Both were already `partial` (held sites), so strength and the README counts do not
 change; the hold keeps `tools/ledger_sync.py` from raising them on the 0x24 and 0x11e approvals
 until the re-review.
+
+## libpp sweep2: post-audit census of the partial bodies (2026-12-22)
+
+Lane `claude/pp-sweep`; details in [`libpp/sweep2/README.md`](sweep2/README.md). The 14 partial
+bodies were regraded at a6f195e8 (14/14 passed, coverage equal to the ledger), and their 27 one-way
+sites classed under the 2026-12-22 rulings:
+
+| Class | Sites |
+|---|---:|
+| approved (`tools/infeasible_sites.json`) | 4 |
+| domain-excluded: terminal no-c3-caller (body) | 4 |
+| case debt / guarded-args (review 78) / analysis debt | 0 |
+| held (private); see coordinator (counts only) | 14 |
+| `strength_hold` bodies of another lane (counts only) | 5 |
+
+No site closes, and the ledger is unchanged. The one global-writer premise outside the holds,
+M' for `ppTxPkt` 0x16c/0x1b0 (the `esp_mesh_quick_funcs`+128 callback slot), was re-run with the
+order-independent globflow. It finds the proof's two writers and no INDEXED or escape row.
+
+## libpp board round pp1 (triage PP1): 15 bodies whole (2026-12-22)
+
+Round PP1 of the libpp triage board queue (`triage-20261221.json` on `claude/pp-triage-2`), run as
+probe scenario `pp1` (`tools/leaf-campaign/probe.c`, `C3_MESH_SCENARIO=pp1`). Evidence:
+`pp1-20261222T012248/` (`run.json`, `outcome.json`, `coverage.json`, `reached.json`, `round.json`); the JTAG
+run is registered in `tools/reach_receipts.py` `JTAG_PLAIN_RUNS`.
+
+**Conditions.** One board (the measured board) and our own hostapd AP (`security_ap` wpa2-plain) on channel 6 at the
+bench card's floor (reported 3.0 dBm). The board's SoftAP ran on channel 1 (phase C) or 6 (phase P) only.
+After every init the board sets a manual country of channels 1-6, and every scan names channels 1 and/or
+6. C3 TX is capped at 10 dBm and read back after every start and mode change (40 quarter-dBm each time).
+AP-to-board traffic is ordinary EtherType 0x88b5 frames through the AP's data path (`rig_traffic.py`,
+10 s). Nothing is crafted or injected; counts only. The SSID and passphrase were per-round random and
+deleted with the builds and build logs. The factory image was read back before the round and written
+back and read back afterwards (factory-ok).
+
+**Image.** One image carries both `C3_COVERAGE_ARCHIVES=libpp.a;libnet80211.a;!ieee80211_sta_new_state`
+(1,161,264 bytes), so phase C's libnet80211 gate is visible without a second run. JTAG plain breakpoints
+(`jtag_breakpoints.py --attach`) on `ic_set_bssid` and `pm_enable_send_wake_null_on_channel`, source
+image only. Retail and source both passed every phase (8 joins each).
+
+**JTAG note.** openocd reset the target when it attached (its log: "Memory protection is enabled. Reset
+target to disable it"; reset cause 3). The source image's first boot therefore stopped in phase J, and the
+board ran the whole scenario again from phase I with the breakpoints armed. That complete second pass passed;
+the coverage dump and the `ic_set_bssid` hit (phase J) both come from it. After that hit gdb's batch script
+ended and detached, so `pm_enable_send_wake_null_on_channel` was armed only until phase J. Its caller
+`send_wake_null_timeout_process` was not entered in the pass either (coverage).
+
+**Promoted candidate → whole (15, libpp):**
+- I (P-STATIS): `dbg_lmac_statis_dump` (caller `esp_wifi_statis_dump`), `dbg_lmac_rxtx_statis_dump`,
+  `dbg_lmac_hw_statis_dump`, `dbg_lmac_diag_statis_dump`, `dbg_lmac_ps_statis_dump`, `esf_buf_statis_dump`
+  (caller `dbg_lmac_statis_dump`);
+- I (P-11B): `ic_set_bar_rate`, `ic_trc_update_def_rate` (caller `esp_wifi_config_11b_rate`), `ppSetBarRate`,
+  `rcSetBarRate`, `trc_update_def_rate`;
+- I (P-6M): `esp_mesh_set_6m_rate` (the app's call);
+- P (P-LR): `wDev_enable_low_rate` (caller `ieee80211_phy_init`), `hal_mac_enable_low_rate`;
+- J: `ic_set_bssid` (JTAG, caller `wifi_set_rx_policy`).
+
+**Ran, not entered (9 of the 24 PP1 bodies):**
+- C: `cnx_softap_csa` ran, but `ic_get_next_bcnoffset` and `wDev_Get_Next_BcnOffset` were not entered.
+  No station was associated with the SoftAP, which is what Q2+pp adds.
+- B and C: `wifi_set_band_mode_process` ran, but `is_off_channel` was not entered.
+  `send_wake_null_timeout_process` did not run, so `pm_enable_send_wake_null_on_channel` was not
+  reached either (see the JTAG note). Both go next to Q3+pp (M4).
+- K: `pm_keep_alive_timeout_process` and `scan_op_end` both ran (25 scans of 1,500 ms on channel 6 across
+  the keep-alive time), but `pm_coex_customized_wifi_time_slice` was not entered.
+- R: with `static_rx_buf_num` 2 (the Kconfig minimum; no smaller value was tried), `rx_ba_win` 4 and 10 s
+  of AP-to-board frames (3,000 sent), `wDev_AppendRxBlocks` ran but `hal_mac_rx_set_base` was not entered.
+  `wdev_dump_rx_linked_list` was not entered either; the triage makes that rig-gap (a MAC stall the
+  rig cannot induce).
+- P: neither `rc11BRate2SchedIdx` (11b-only join, 10 s of uplink) nor `rc11GRate2SchedIdx` (11b/g) was
+  entered. `rcUpdateRate` ran, so the rc+14 == 2 arm is left to the PP-D1 census, as the triage planned.
+
+## libpp board rounds pp2 and pp2b (triage PP2, P-ROMOV-JTAG): 2 bodies whole (2026-12-22)
+
+The two PP2 bodies are ROM-bound and coverage does not instrument them. They were measured with JTAG plain
+breakpoints on a ROM-override image. The image is `C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx;lmacRxDone`,
+`C3_ROM_OVERRIDE_TABLES=rom`, with no coverage instrumentation, no light sleep and no opt-in Kconfig. Both
+breakpoints resolve to IRAM (0x4038xxxx), so they sit on our linked C, not on the mask-ROM copy.
+
+The workload is the station chain of scenario `pp1`: start, joins, uplink and AP-to-board frames, on our
+hostapd AP on channel 6. The conditions are those of round pp1 (channels 1 and 6 only, TX 10 dBm read back,
+factory image restored and read back). Retail and source passed in both rounds. Evidence:
+`pp2-20261222T013715/` and `pp2b-20261222T014851/` (`run.json`, `outcome.json`, `reached.json`, `round.json`);
+both runs are registered in `tools/reach_receipts.py` `JTAG_PLAIN_RUNS`.
+
+**Promoted candidate → whole (2, libpp):**
+- `lmacRxDone` (pp2; caller `wDev_IndicateFrame`);
+- `ic_ebuf_recycle_tx` (pp2b; caller `ieee80211_free_beacon_eb`, at the phase P disconnect).
+
+**JTAG notes (`round.json`).**
+- In both rounds openocd reset the target when it attached ("Memory protection is enabled. Reset target
+  to disable it"). The first boot stopped in phase J, and the whole scenario then ran again with the
+  breakpoints armed.
+- In pp2, after the `lmacRxDone` hit, gdb reported the next halt at `ic_ebuf_recycle_tx`'s entry and
+  detached without resuming, because its batch script had ended. The chip stayed halted until the
+  operator removed the breakpoint and resumed it through openocd's telnet port. That halt is in
+  openocd's log only, so it gives no receipt.
+- pp2b re-measured `ic_ebuf_recycle_tx` alone. With one breakpoint per run, gdb prints the hit and the
+  board runs on.
+
+## libpp board round pq2 (triage Q2+pp): the SoftAP CSA pair whole (2026-12-22)
+
+This is the Q2 ride-along: probe scenario `pq2` is z8 (n80-triage Q2 without the A-MSDU sender, as
+round apiz8) plus a last step. With both of our C3 stations associated, the board's STA joins our hostapd
+AP on channel 6. The SoftAP then moves from channel 1 to 6 with a channel switch announcement. Both
+stations stayed associated through it (2 before, 2 after, in retail and source).
+
+The coverage is `libnet80211.a;!ieee80211_sta_new_state;libpp.a`: all of libpp in one image (1,279,696
+bytes), not the four shards the triage allowed for. Retail and source passed. TX was 10 dBm, read back
+on all three boards. Every board was restored and read back (factory-ok / as-found-ok). Evidence:
+`pq2-20261222T020038/`.
+
+**Promoted candidate → whole (2, libpp):** `ic_get_next_bcnoffset` (caller `cnx_softap_csa`) and
+`wDev_Get_Next_BcnOffset` (caller `ic_get_next_bcnoffset`). Round pp1's phase C had no associated station,
+so it did not open this gate.
+
+**Not entered:**
+- `ic_update_trc_params` (P-SOFTAP-CHAN): `ieee80211_update_channel` ran (its first recorded caller was
+  `ieee80211_ht_updatehtcap`; coverage records only the first caller). The triage's open question (the
+  writer of node+172) decides whether this is rig-gap.
+- `rcLoRaRate2SchedIdx`: not entered, although `rcUpdateRate` ran. The rc+14 arm is left to the PP-D1
+  census.
+
+## libpp board rounds q3m4 and q3g (triage Q3+pp): 2 bodies whole (2026-12-22)
+
+These are the Q3 ride-alongs: the n80-triage mesh scenarios M4 and g. In both, the measured board is the
+child of our peer C3's fixed root on channel 1, with no AP. Both rounds instrument
+`libnet80211.a;!ieee80211_sta_new_state;libpp.a`, i.e. all of libpp, not the shards. Retail and source
+passed in both. TX was 10 dBm, read back on both boards. Both boards were restored and read back
+(factory-ok / as-found-ok). Evidence: `q3m4-20261222T021208/` and `q3g-20261222T022855/`.
+
+**Promoted candidate → whole (2, libpp):**
+- `is_off_channel` (q3m4; caller `send_wake_null_timeout_process`, which apif-b had entered on the child);
+- `pm_is_dream` (q3g; caller `esp_mesh_pm_tbtt_timeout_process`).
+
+**Not measured: `pm_enable_send_wake_null_on_channel` (naked source, JTAG only).** In q3m4 its caller
+`send_wake_null_timeout_process` ran. Two JTAG attempts both failed for the same reason: after "C3JTAG
+armed", gdb's final `continue` found the target already running ("Cannot execute this command while the
+target is running"), so gdb exited and removed the breakpoint.
+- The first attempt was attached to the running app (`--attach`); openocd's memory-protection reset
+  intervened.
+- The rerun used gdb's own `monitor reset halt`. It left the target running in the same way.
+
+The same failure appears in earlier JTAG runs on this bench. The body stays open until the JTAG
+procedure is fixed. The rerun's files are kept locally only; it adds nothing to the receipts.
+
+## JTAG without gdb, and pm_enable_send_wake_null_on_channel re-measured (2026-12-22)
+
+The gdb flow (`jtag_breakpoints.py` plus `riscv32-esp-elf-gdb -batch`) loses its breakpoints. openocd
+resets the C3 when it examines a running app with memory protection on. gdb's final `continue` then finds
+the target running and the batch script ends, so gdb detaches and removes every breakpoint. The log still
+says "C3JTAG armed".
+
+`tools/rom-override/jtag_ocd.py` (with `tools/test_jtag_ocd.py`) replaces gdb with openocd's Tcl port:
+1. `reset halt`;
+2. one hardware `bp` per target;
+3. `resume`.
+
+It prints "C3JTAG armed" only after every breakpoint was accepted and the target resumed. It then polls,
+records each first hit as a `C3HIT` line, removes that breakpoint and resumes. The log format is
+unchanged, so `jtag_reach.py` reads it as before.
+
+**Round q3m4j** (`q3m4j-20261222T045906/`) is mesh M4 as in q3m4, with JTAG on
+`pm_enable_send_wake_null_on_channel` and, as a positive control, `ic_set_bssid`.
+- The control hit after "armed", so the breakpoints were live.
+- The target was not hit, although coverage shows its caller `send_wake_null_timeout_process` and
+  `is_off_channel` entered in the same pass.
+- So the body stays a candidate: its own gate in `send_wake_null_timeout_process` did not open in M4.
+- Retail and source passed, and both boards were restored and read back.

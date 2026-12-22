@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # mt_get_key_idx.constprop.0 0x3a -> 0x3e: an in-domain state with all 25 key indices masked
 
-Status: **rejected** by review 70 (CHANGES, `../REVIEW-70.md` item 4): as written the schedule reaches at most
+Status: **superseded** by `CONSTRUCTION-mt_get_key_idx-0x3a-v2.md` (mask-bit leak; approved by review 70's
+re-review, 2026-12-22), which restores the six witnessing cases (labels removed). Earlier: **rejected** by review 70 (CHANGES, `../REVIEW-70.md` item 4): as written the schedule reaches at most
 23 adds with the default encrypt limit 7, not the 26 needed. The six witnessing cases (1, 5, 9, 15, 16, 17)
 are now labelled beyond domain (`label_key_idx.py`, `oracle/rv32/domain_overrides.json`) and the body is
 partial. Review 70 names three candidate constructions for a future review (a hand-written
@@ -37,16 +38,9 @@ Without concurrency the mask has at most one bit per encrypted peer, and `mt_add
 
 Both counters are updated by plain read-modify-write after the node is linked:
 
-```
-0x3d2 lw   a5, 36(s2)   ; peer count
-0x3d8 addi a5, a5, 1
-0x3da sw   a5, 36(s2)
-0x3de lw   a5, 20(s0)   ; key state present (encrypted)?
-0x3e0 beqz a5, return
-0x3e4 lw   a5, 40(s2)   ; encrypted count
-0x3e8 addi a5, a5, 1
-0x3ea sw   a5, 40(s2)
-```
+- 0x3d2..0x3da: load the peer count (`g_mt+36`), add 1, store it back;
+- 0x3de/0x3e0: return unless the node's key state (+20) is present (encrypted);
+- 0x3e4..0x3ea: load the encrypted count (`g_mt+40`), add 1, store it back.
 
 They are protected only by `g_espnow_lock`, taken by the public wrapper through the adapter's
 `_mutex_lock` (+84) with portMAX_DELAY and its result ignored (esp_now_add_peer +0x7e..0x80).

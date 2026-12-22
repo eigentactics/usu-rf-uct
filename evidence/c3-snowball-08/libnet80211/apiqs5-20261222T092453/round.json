@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs5",
+ "image": {
+  "bin_sha256": "3b58b2f76883f8b67da13e910372c6d2c96eb3f15aa78f1ff61c59216d04f538",
+  "elf_sha256": "48973f145754e4a427298b508c0ade4031b736bb18232f93524947e11a6aea45"
+ },
+ "conditions": "three of our own C3 boards and our own hostapd AP (wpa2-plain, channel 1, the bench card at its floor) as the mesh router: peer R is the fixed root with two child slots from boot, peer P its child, max layer 3 on all; the measured board, configured as a node, scanned channel 1 passively for P's mesh AP (P's BSSID seen without an SSID, so the stack's ESPM_ form was used) and called esp_mesh_set_parent(P, MESH_NODE, layer 3) before esp_mesh_start, which returned ESP_ERR_MESH_ARGUMENT (0x4008) in retail and source; it then joined R directly at layer 2, turned self-organised parent selection on (0x0) and set a high parent-RSSI threshold (0x0); no parent switch followed; TX capped at 10 dBm and read back on all three boards; per-round random mesh ID and router credentials, deleted with the builds and build logs; nothing foreign logged; all three boards' images read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "attempt: esp_mesh_set_parent_candidate, wifi_mesh_parent_candidate_set_progress and _cnx_start_connect_without_scan not entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

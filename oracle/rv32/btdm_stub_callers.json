@@ -1,0 +1,672 @@
+{
+ "API_vhci_host_send_packet": {
+  "plf_slot_208": 1
+ },
+ "ble_ll_reset_rand_addr": {
+  "llm_is_non_con_legacy_act_ongoing_check": 1
+ },
+ "ble_txpwr_get": {
+  "adv_itf_version_is_legacy": 1
+ },
+ "ble_txpwr_set": {
+  "adv_itf_version_is_legacy": 1
+ },
+ "ble_txpwr_set_inter": {
+  "mod_slot_496": 4,
+  "mod_slot_508": 1
+ },
+ "bt_rf_coex_hook_st_set": {
+  "coex_hook_check_coex_schm_st": 1
+ },
+ "btdm_controller_init": {
+  "btdm_hli_funcs_register": 1,
+  "ip_slot_228": 1,
+  "ip_slot_68": 1,
+  "plf_slot_232": 1,
+  "plf_slot_76": 1,
+  "sdk_config_set_derived_opts": 1
+ },
+ "btdm_controller_task": {
+  "ble_txpwr_set_inter": 1,
+  "btdm_vnd_offload_task_register": 1
+ },
+ "btdm_power_state_active": {
+  "btdm_power_state_active_impl": 1
+ },
+ "btdm_rw_run": {
+  "ble_try_turn_on_pll_track": 1
+ },
+ "coex_schm_btdm_callback": {
+  "btdm_controller_is_enabled": 1
+ },
+ "esp_ble_adv_aa_setting": {
+  "ble_ll_adv_aa_setting": 1
+ },
+ "esp_ble_clear_all_rxerr_cnt": {
+  "lld_le_pkt_err_clear": 1
+ },
+ "esp_ble_clear_rand_addr": {
+  "ble_ll_reset_rand_addr": 1
+ },
+ "esp_ble_controller_status_check": {
+  "ble_ll_rand_addr_check": 1,
+  "lld_dtm_is_ongoing": 1
+ },
+ "esp_ble_get_rxerr_cnt": {
+  "lld_le_pkt_err_get": 2
+ },
+ "esp_ble_internal_test_reset": {
+  "llm_csa_set": 1,
+  "sdk_config_set_derived_opts": 1
+ },
+ "esp_ble_rxerr_record_en": {
+  "lld_le_pkt_err_en": 1
+ },
+ "esp_ble_scan_aa_setting": {
+  "ble_ll_scan_aa_setting": 1
+ },
+ "f_hci_le_create_con_cmd_handler": {
+  "ip_slot_1196": 1,
+  "ip_slot_1240": 1,
+  "lld_peer_rpa_to_id": 1,
+  "mod_slot_0": 1
+ },
+ "f_hci_le_ext_create_con_cmd_handler": {
+  "ip_slot_1196": 1,
+  "ip_slot_1240": 1,
+  "lld_peer_rpa_to_id": 1,
+  "mod_slot_0": 1
+ },
+ "f_hci_le_generate_dhkey_cmd_handler": {
+  "mod_slot_872": 1
+ },
+ "f_hci_le_set_ext_adv_data_cmd_handler": {
+  "ip_slot_1344": 2
+ },
+ "f_hci_le_set_ext_adv_en_cmd_handler": {
+  "ip_slot_1196": 1,
+  "ip_slot_1240": 1,
+  "ip_slot_1344": 1,
+  "ip_slot_484": 2,
+  "mod_slot_0": 1
+ },
+ "f_hci_le_set_ext_adv_param_cmd_handler": {
+  "mod_slot_0": 1
+ },
+ "f_hci_le_set_per_adv_param_cmd_handler": {
+  "ip_slot_1196": 1
+ },
+ "f_hci_le_set_scan_en_cmd_handler": {
+  "ip_slot_1196": 1,
+  "ip_slot_1336": 1,
+  "ip_slot_636": 1,
+  "mod_slot_0": 2
+ },
+ "f_hci_le_set_scan_param_cmd_handler": {
+  "ip_slot_1196": 1
+ },
+ "f_lld_adv_rep_ind_handler_hack": {
+  "llm_scan_check_mesh_adv_data": 1
+ },
+ "f_nvds_put": {
+  "mod_slot_608": 3
+ },
+ "hci_host_buf_size_cmd_handler": {
+  "ip_slot_172": 1
+ },
+ "hci_le_add_dev_to_rslv_list_cmd_handler": {
+  "ip_slot_628": 1
+ },
+ "hci_le_add_dev_to_wlst_cmd_handler": {
+  "ip_slot_1240": 1,
+  "ip_slot_1288": 1,
+  "lld_peer_rpa_to_id": 1
+ },
+ "hci_le_clear_adv_sets_cmd_handler": {
+  "f_hci_le_clear_adv_sets_cmd_handler": 1
+ },
+ "hci_le_clear_wlst_cmd_handler": {
+  "ip_slot_1288": 1
+ },
+ "hci_le_create_con_cancel_cmd_handler": {
+  "f_hci_le_create_con_cancel_cmd_handler": 1
+ },
+ "hci_le_create_con_cmd_handler": {
+  "f_hci_le_create_con_cmd_handler": 1
+ },
+ "hci_le_enc_cmd_handler": {
+  "f_hci_le_enc_cmd_handler": 1
+ },
+ "hci_le_enh_rx_test_cmd_handler": {
+  "f_hci_le_enh_rx_test_cmd_handler": 1
+ },
+ "hci_le_enh_tx_test_cmd_handler": {
+  "f_hci_le_enh_tx_test_cmd_handler": 1
+ },
+ "hci_le_generate_dhkey_cmd_handler": {
+  "f_hci_le_generate_dhkey_cmd_handler": 1
+ },
+ "hci_le_ltk_req_neg_reply_cmd_handler": {
+  "f_hci_le_ltk_req_neg_reply_cmd_handler": 1
+ },
+ "hci_le_ltk_req_reply_cmd_handler": {
+  "f_hci_le_ltk_req_reply_cmd_handler": 1
+ },
+ "hci_le_rd_loc_rslv_addr_cmd_handler": {
+  "ip_slot_640": 1
+ },
+ "hci_le_rd_local_p256_public_key_cmd_handler": {
+  "f_hci_le_rd_local_p256_public_key_cmd_handler": 1
+ },
+ "hci_le_rd_max_adv_data_len_cmd_handler": {
+  "f_hci_le_rd_max_adv_data_len_cmd_handler": 1
+ },
+ "hci_le_rd_nb_supp_adv_sets_cmd_handler": {
+  "f_hci_le_rd_nb_supp_adv_sets_cmd_handler": 1
+ },
+ "hci_le_rd_peer_rslv_addr_cmd_handler": {
+  "ip_slot_644": 1
+ },
+ "hci_le_rmv_adv_set_cmd_handler": {
+  "f_hci_le_rmv_adv_set_cmd_handler": 1
+ },
+ "hci_le_rmv_dev_from_wlst_cmd_handler": {
+  "ip_slot_1288": 1,
+  "lld_peer_rpa_to_id": 1,
+  "lld_wl_rpa_res": 1
+ },
+ "hci_le_rx_test_cmd_handler": {
+  "f_hci_le_rx_test_cmd_handler": 1
+ },
+ "hci_le_set_adv_en_cmd_handler": {
+  "ip_slot_1196": 2,
+  "ip_slot_1240": 1,
+  "ip_slot_484": 1,
+  "mod_slot_0": 1
+ },
+ "hci_le_set_adv_param_cmd_handler": {
+  "ip_slot_1196": 1,
+  "mod_slot_0": 1
+ },
+ "hci_le_set_adv_set_rand_addr_cmd_handler": {
+  "f_hci_le_set_adv_set_rand_addr_cmd_handler": 1
+ },
+ "hci_le_set_evt_mask_cmd_handler": {
+  "ip_slot_128": 1
+ },
+ "hci_le_set_ext_adv_data_cmd_handler": {
+  "f_hci_le_set_ext_adv_data_cmd_handler": 1
+ },
+ "hci_le_set_ext_adv_en_cmd_handler": {
+  "f_hci_le_set_ext_adv_en_cmd_handler": 1
+ },
+ "hci_le_set_per_adv_data_cmd_handler": {
+  "f_hci_le_set_per_adv_data_cmd_handler": 1
+ },
+ "hci_le_set_per_adv_en_cmd_handler": {
+  "f_hci_le_set_per_adv_en_cmd_handler": 1
+ },
+ "hci_le_set_per_adv_param_cmd_handler": {
+  "f_hci_le_set_per_adv_param_cmd_handler": 1
+ },
+ "hci_le_set_phy_cmd_handler": {
+  "f_hci_le_set_phy_cmd_handler": 1
+ },
+ "hci_le_set_rand_addr_cmd_handler": {
+  "llm_is_non_con_legacy_act_ongoing_check": 1,
+  "mod_slot_0": 1
+ },
+ "hci_le_set_rslv_priv_addr_to_cmd_handler": {
+  "mod_slot_176": 1
+ },
+ "hci_le_set_scan_en_cmd_handler": {
+  "f_hci_le_set_scan_en_cmd_handler": 1
+ },
+ "hci_le_set_scan_param_cmd_handler": {
+  "f_hci_le_set_scan_param_cmd_handler": 1
+ },
+ "hci_le_start_enc_cmd_handler": {
+  "f_hci_le_start_enc_cmd_handler": 1
+ },
+ "hci_le_test_end_cmd_handler": {
+  "f_hci_le_test_end_cmd_handler": 1
+ },
+ "hci_le_tx_test_cmd_handler": {
+  "f_hci_le_tx_test_cmd_handler": 1
+ },
+ "hci_set_ctrl_to_host_flow_ctrl_cmd_handler": {
+  "ip_slot_176": 1
+ },
+ "hci_set_evt_mask_cmd_handler": {
+  "ip_slot_128": 1
+ },
+ "hci_set_evt_mask_page_2_cmd_handler": {
+  "ip_slot_128": 1
+ },
+ "hci_vendor_ble_clear_adv_cmd_handler": {
+  "llm_clear_adv": 1
+ },
+ "hci_vendor_ble_csa_select_cmd_handler": {
+  "llm_csa_set": 1
+ },
+ "hci_vendor_ble_init_adv_flow_control_cmd_handler": {
+  "f_hci_vendor_ble_init_adv_flow_control_cmd_handler": 1
+ },
+ "hci_vendor_ble_qa_test_cmd_handler": {
+  "hci_vs_ble_qa_set_dflt_priv_mode_cmd_handler": 1
+ },
+ "hci_vendor_ble_update_adv_report_flow_control_cmd_handler": {
+  "f_hci_vendor_ble_update_adv_report_flow_control_cmd_handler": 1
+ },
+ "hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler": {
+  "f_hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler": 1
+ },
+ "hci_vs_ble_qa_clear_rand_addr_cmd_handler": {
+  "esp_ble_clear_rand_addr": 1
+ },
+ "hci_vs_ble_qa_set_adv_aa_cmd_handler": {
+  "esp_ble_adv_aa_setting": 1
+ },
+ "hci_vs_ble_qa_set_scan_aa_cmd_handler": {
+  "esp_ble_scan_aa_setting": 1
+ },
+ "hci_vs_ble_qa_set_scan_backoff_upperlimit_cmd_handler": {
+  "ble_ll_scan_upperlimit_setting": 1
+ },
+ "hci_vs_ble_qa_set_scan_chan_cmd_handler": {
+  "esp_ble_scan_channel_setting": 1
+ },
+ "hci_wr_auth_payl_to_cmd_handler": {
+  "ip_slot_1556": 1
+ },
+ "ll_enc_req_handler": {
+  "f_ll_enc_req_handler": 1
+ },
+ "ll_enc_rsp_handler": {
+  "f_ll_enc_rsp_handler": 1
+ },
+ "ll_pause_enc_rsp_handler": {
+  "f_ll_pause_enc_rsp_handler": 1
+ },
+ "ll_phy_rsp_handler": {
+  "f_ll_phy_rsp_handler": 1
+ },
+ "ll_ping_rsp_handler": {
+  "f_ll_ping_rsp_handler": 1
+ },
+ "ll_start_enc_req_handler": {
+  "f_ll_start_enc_req_handler": 1
+ },
+ "ll_start_enc_rsp_handler": {
+  "f_ll_start_enc_rsp_handler": 1
+ },
+ "llc_auth_payl_nearly_to_handler": {
+  "f_llc_auth_payl_nearly_to_handler": 1
+ },
+ "llc_auth_payl_real_to_handler": {
+  "f_llc_auth_payl_real_to_handler": 1
+ },
+ "llc_encrypt_ind_handler": {
+  "f_llc_encrypt_ind_handler": 1
+ },
+ "llc_op_encrypt_ind_handler": {
+  "f_llc_op_encrypt_ind_handler": 1
+ },
+ "llc_op_le_ping_ind_handler": {
+  "f_llc_op_le_ping_ind_handler": 1
+ },
+ "llc_op_phy_upd_ind_handler": {
+  "f_llc_op_phy_upd_ind_handler": 1
+ },
+ "llc_rem_llcp_rsp_to_handler": {
+  "llc_loc_llcp_rsp_to_handler": 1
+ },
+ "lld_adv_end_ind_handler_hack": {
+  "ip_slot_1196": 1,
+  "ip_slot_1240": 1,
+  "ip_slot_484": 1
+ },
+ "lld_adv_rep_ind_handler_hack": {
+  "f_lld_adv_rep_ind_handler_hack": 1
+ },
+ "lld_con_param_upd_cfm_handler": {
+  "ip_slot_1556": 1
+ },
+ "lld_peer_rpa_res": {
+  "lld_rpa_res": 1
+ },
+ "lld_peer_rpa_to_id": {
+  "lld_peer_rpa_res": 1
+ },
+ "lld_phy_upd_cfm_handler": {
+  "f_lld_phy_upd_cfm_handler": 1
+ },
+ "lld_priv_rpa_res": {
+  "lld_peer_rpa_res": 1,
+  "lld_rpa_res": 1
+ },
+ "lld_scan_end_ind_handler_hack": {
+  "f_lld_scan_end_ind_handler_hack": 1
+ },
+ "lld_wl_rpa_res": {
+  "lld_rpa_res": 12
+ },
+ "lld_wl_search": {
+  "mod_slot_0": 1
+ },
+ "llm_adv_reports_list_remove": {
+  "mod_slot_0": 89
+ },
+ "llm_rpa_renew_timer_start": {
+  "mod_slot_176": 1
+ },
+ "llm_scan_period_to_handler_hack": {
+  "f_llm_scan_period_to_handler_hack": 1
+ },
+ "llm_util_check_adv_report_list_by_hash": {
+  "mod_slot_28": 1
+ },
+ "llm_util_check_mesh_adv_report_list": {
+  "mod_slot_28": 1
+ },
+ "r_aes_cmac_start": {
+  "mod_slot_832": 1
+ },
+ "r_aes_k1_continue": {
+  "mod_slot_832": 1
+ },
+ "r_aes_k2_continue": {
+  "mod_slot_832": 1
+ },
+ "r_aes_k3_continue": {
+  "mod_slot_832": 1
+ },
+ "r_aes_k4_continue": {
+  "mod_slot_832": 1
+ },
+ "r_ble_util_buf_acl_tx_alloc": {
+  "plf_slot_156": 1
+ },
+ "r_ble_util_buf_adv_tx_alloc": {
+  "plf_slot_156": 1
+ },
+ "r_ble_util_data_rx_buf_reset": {
+  "plf_slot_196": 66
+ },
+ "r_bt_bb_isr_hack": {
+  "plf_slot_252": 1
+ },
+ "r_bt_rma_get_ant_by_act": {
+  "mod_slot_464": 1,
+  "mod_slot_476": 1
+ },
+ "r_bt_rtp_get_txpwr_idx_by_act_hack": {
+  "mod_slot_504": 1,
+  "mod_slot_516": 1
+ },
+ "r_btdm_task_post_from_isr_hack": {
+  "plf_slot_264": 1
+ },
+ "r_btdm_task_post_hack": {
+  "plf_slot_260": 1
+ },
+ "r_btdm_vnd_offload_post": {
+  "plf_slot_260": 1
+ },
+ "r_btdm_vnd_offload_post_from_isr": {
+  "plf_slot_264": 1
+ },
+ "r_emi_init": {
+  "plf_slot_168": 1
+ },
+ "r_flash_init": {
+  "plf_slot_108": 1
+ },
+ "r_h4tl_init": {
+  "mod_slot_256": 4
+ },
+ "r_h4tl_rx_done": {
+  "mod_slot_104": 1
+ },
+ "r_hci_build_cc_evt": {
+  "mod_slot_16": 1
+ },
+ "r_hci_build_evt": {
+  "mod_slot_16": 1
+ },
+ "r_hci_build_le_evt": {
+  "mod_slot_16": 1
+ },
+ "r_hci_cmd_received": {
+  "mod_slot_24": 1
+ },
+ "r_hci_cmd_reject": {
+  "mod_slot_24": 1
+ },
+ "r_hci_init": {
+  "ip_slot_128": 2
+ },
+ "r_hci_tl_init": {
+  "mod_slot_256": 3
+ },
+ "r_hci_tl_send": {
+  "ip_slot_8": 1
+ },
+ "r_ke_task_init": {
+  "mod_slot_256": 1
+ },
+ "r_ke_task_msg_flush": {
+  "mod_slot_28": 2
+ },
+ "r_ke_task_schedule_hack": {
+  "mod_slot_284": 1
+ },
+ "r_ke_timer_init": {
+  "mod_slot_256": 1
+ },
+ "r_llc_hci_command_handler_pre": {
+  "hci_le_con_upd_cmd_pre_handler": 1
+ },
+ "r_llc_llcp_pdu_handler_pre": {
+  "ll_connection_param_req_handler_pre": 1,
+  "ll_connection_param_rsp_param_handler_pre": 1
+ },
+ "r_llc_llcp_send": {
+  "mod_slot_16": 1
+ },
+ "r_llc_llcp_tx_check_hack": {
+  "mod_slot_28": 1
+ },
+ "r_llc_loc_con_upd_proc_continue_hack": {
+  "ip_slot_968": 1
+ },
+ "r_llc_loc_encrypt_proc_continue": {
+  "ip_slot_2016": 2
+ },
+ "r_llc_loc_phy_upd_proc_continue_hack": {
+  "ip_slot_972": 1
+ },
+ "r_llc_rem_con_upd_proc_continue_hack": {
+  "ip_slot_968": 1
+ },
+ "r_llc_rem_phy_upd_proc_continue": {
+  "ip_slot_2024": 2,
+  "ip_slot_972": 1
+ },
+ "r_llc_start": {
+  "ip_slot_1556": 1
+ },
+ "r_lld_adv_adv_data_update_hack": {
+  "ke_msg_is_in_queue": 1
+ },
+ "r_lld_adv_dynamic_pti_process": {
+  "mod_slot_396": 1,
+  "mod_slot_404": 1
+ },
+ "r_lld_adv_evt_start_cbk": {
+  "ip_slot_2052": 2
+ },
+ "r_lld_adv_scan_rsp_data_update_hack": {
+  "ke_msg_is_in_queue": 1
+ },
+ "r_lld_adv_start": {
+  "ip_slot_1920": 1,
+  "mod_slot_508": 1
+ },
+ "r_lld_adv_start_eco": {
+  "ip_slot_2048": 2,
+  "r_lld_adv_start": 1
+ },
+ "r_lld_adv_start_init_evt_param": {
+  "ip_slot_2064": 2
+ },
+ "r_lld_con_cleanup": {
+  "mod_slot_472": 1,
+  "mod_slot_512": 1
+ },
+ "r_lld_con_frm_isr_eco": {
+  "ip_slot_2012": 1
+ },
+ "r_lld_con_sched_hack": {
+  "mod_slot_652": 44
+ },
+ "r_lld_con_start_eco": {
+  "ip_slot_2088": 2,
+  "r_lld_con_start": 1
+ },
+ "r_lld_conn_dynamic_pti_process_hack": {
+  "mod_slot_388": 1
+ },
+ "r_lld_init_evt_start_cbk": {
+  "ip_slot_2100": 2
+ },
+ "r_lld_init_frm_eof_isr": {
+  "ip_slot_2096": 2
+ },
+ "r_lld_init_process_pkt_tx": {
+  "ip_slot_2112": 2
+ },
+ "r_lld_init_sched": {
+  "ip_slot_2108": 2
+ },
+ "r_lld_init_start": {
+  "ip_slot_2104": 2
+ },
+ "r_lld_init_start_hack": {
+  "ip_slot_2104": 2
+ },
+ "r_lld_llcp_rx_ind_handler_hack": {
+  "ip_slot_1472": 1,
+  "mod_slot_24": 1
+ },
+ "r_lld_per_adv_dynamic_pti_process": {
+  "mod_slot_408": 1
+ },
+ "r_lld_per_adv_evt_start_cbk": {
+  "ip_slot_2116": 2
+ },
+ "r_lld_per_adv_frm_isr": {
+  "ip_slot_2120": 2
+ },
+ "r_lld_per_adv_start": {
+  "ip_slot_2124": 2,
+  "mod_slot_508": 1
+ },
+ "r_lld_ral_search": {
+  "mod_slot_0": 1
+ },
+ "r_llm_activity_free_get": {
+  "mod_slot_472": 1,
+  "mod_slot_512": 1
+ },
+ "r_llm_adv_reports_list_check": {
+  "mod_slot_0": 66
+ },
+ "r_llm_adv_set_release": {
+  "mod_slot_472": 2,
+  "mod_slot_512": 2
+ },
+ "r_llm_dev_list_search": {
+  "mod_slot_0": 1
+ },
+ "r_llm_env_adv_dup_filt_init_eco": {
+  "r_llm_env_adv_dup_filt_init": 1
+ },
+ "r_llm_env_init": {
+  "llm_hci_env_init": 1
+ },
+ "r_llm_is_dev_connected": {
+  "mod_slot_0": 1
+ },
+ "r_llm_is_dev_synced": {
+  "mod_slot_0": 1
+ },
+ "r_llm_le_adv_report_ind_duplicate_check": {
+  "llm_adv_is_in_duplicate_scan_duplicate_exceptional_list": 1,
+  "llm_util_check_adv_report_list_by_hash": 1,
+  "llm_util_check_mesh_adv_report_list": 1
+ },
+ "r_llm_scan_start": {
+  "ip_slot_1080": 1
+ },
+ "r_llm_update_duplicate_scan_exceptional_list": {
+  "mod_slot_28": 1
+ },
+ "r_nvds_browse_tag": {
+  "mod_slot_608": 1
+ },
+ "r_nvds_erase": {
+  "plf_slot_96": 1
+ },
+ "r_nvds_init": {
+  "mod_slot_592": 1,
+  "plf_slot_108": 1
+ },
+ "r_nvds_purge": {
+  "mod_slot_608": 1
+ },
+ "r_nvds_read": {
+  "plf_slot_104": 1
+ },
+ "r_nvds_write": {
+  "plf_slot_100": 1
+ },
+ "r_rwble_isr_hack": {
+  "ip_slot_2316": 1
+ },
+ "r_rwip_driver_init": {
+  "mod_slot_256": 3
+ },
+ "r_rwip_sleep": {
+  "mod_slot_312": 1,
+  "plf_slot_212": 1
+ },
+ "r_sch_alarm_clear": {
+  "mod_slot_28": 1
+ },
+ "r_sch_arb_elt_cancel": {
+  "ip_slot_1696": 1
+ },
+ "r_sch_arb_insert": {
+  "ip_slot_1696": 3,
+  "ip_slot_2144": 2
+ },
+ "r_sch_arb_remove": {
+  "mod_slot_28": 2
+ },
+ "r_sch_plan_offset_req": {
+  "ip_slot_2148": 2
+ },
+ "r_sch_plan_rem": {
+  "mod_slot_28": 1
+ },
+ "r_sch_slice_fg_remove": {
+  "ip_slot_1068": 1
+ },
+ "rw_pre_main": {
+  "mod_slot_576": 1
+ },
+ "sdk_config_set_derived_opts": {
+  "ble_txpwr_set_inter": 1
+ }
+}

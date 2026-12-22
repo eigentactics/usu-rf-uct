@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# gpm-close controls (2026-12-22). Scope: libpp.a + libmesh.a + libnet80211.a, no ROM (small); globflow.py of main edf8974f.
+# 1. --resolve positive control: target g_pm:21-22 with the three mesh-quick sites resolved (expect the callees' byte stores through a1/a2) and without (expect none of them).
+# 2. --seed positive control: --seed libpp.a:pm_beacon_monitor_timeout_process:a0=g_pm+-8 (expect its store sb 19(s0) as a g_pm+11 STORE).
+# lines: report header, the control-relevant STORE rows, then the total count of STORE lines in the log
+== ctl-res-on
+== g_pm:21-22 188
+  STORE libmesh.a esp_mesh_pm_go_to_sleep 0x26 sb w1 0(a2) (21, 21) 21
+  STORE libmesh.a esp_mesh_pm_go_to_sleep 0x2a sb w1 0(a1) (22, 22) 22
+  STORE libmesh.a esp_mesh_pm_go_to_sleep 0x8 sb w1 0(a1) (22, 22) 22
+  STORE libmesh.a esp_mesh_pm_go_to_sleep 0xc sb w1 0(a2) (21, 21) 21
+  STORE libmesh.a esp_mesh_pm_go_to_wake 0x26 sb w1 0(a2) (21, 21) 21
+  STORE libmesh.a esp_mesh_pm_go_to_wake 0x2a sb w1 0(a1) (22, 22) 22
+  STORE libmesh.a esp_mesh_pm_go_to_wake 0x8 sb w1 0(a1) (22, 22) 22
+  STORE libmesh.a esp_mesh_pm_go_to_wake 0xc sb w1 0(a2) (21, 21) 21
+22
+== ctl-res-off
+== g_pm:21-22 186
+14
+== ctl-seed-on
+== g_pm:11-11 180
+  STORE libpp.a pm_beacon_monitor_timeout_process 0x48 sb w1 19(s0) (11, 11) 11
+== g_pm:15-15 180
+14
+
+# 3. table_uses.py on controls-gpm-close/table-uses-control.s (expect STORE-THROUGH in ctl_store_through; a0 and a5 at the call in ctl_branch_escape; nothing in ctl_killed)
+ctl_store_through [('0x8', 'STORE-THROUGH', 'a4,12(a5)')]
+ctl_branch_escape [('0x12', "CALL-with-T ['a0', 'a5']", 'ra,0x0'), ('0x12', "CALL-with-T ['a5']", 'ra,0x0')]
+ctl_killed []
+
+# 4. romlive.py on rev3 (expect: call-only ENTERABLE via callers; code-addr; data-word; default ld; non-default ld; ld-line mutation DEAD -> ENTERABLE). Long spi_flash call lists trimmed to one line.
+# auipc instructions seen (not used as code-address forms): 9
+spi_flash_guard_start	0x400504ea	ENTERABLE
+  call	spi_flash_unlock 0x4005063c	(caller ENTERABLE)
+uart_rx_intr_handler	0x4004c052	ENTERABLE
+  code-addr	uartAttach 0x4004c150
+rom_disable_agc	0x4003b878	ENTERABLE
+  ld	rom_disable_agc=0x40001934 esp32c3.rom.ld (default)
+  data-word	0x3fcdf300
+pm_enable_sleep_delay_timer	0x4003ea7e	ENTERABLE
+  ld	pm_enable_sleep_delay_timer=0x40001664 esp32c3.rom.ld (default)
+pm_rx_data_process	0x4003e9fc	NON-DEFAULT
+  ld	pm_rx_data_process=0x40001694 esp32c3.rom.eco7.ld (non-default)
+# mutation: esp32c3.rom.ld line 730 (pm_tbtt_process) uncommented (expect ENTERABLE); unmodified (expect DEAD)
+pm_tbtt_process	0x4003e24c	ENTERABLE
+  ld	pm_tbtt_process=0x400016a0 esp32c3.rom.ld (default)
+pm_tbtt_process	0x4003e24c	DEAD
+
+# 5. ESC_ROMJR and the unchanged base: gpm_close_flow.py with no --resolve/--seed, full scope (17 archives + ROM rev0/rev3/rev101), default order.
+#    Its escape sites other than ESC_ROMJR equal escapes-gpm.tsv's 155 sites exactly (diff of kind/arch/function/site/text: empty);
+#    the 15 ESC_ROMJR sites are the only addition (plain globflow.py reports no ROM jr rows).
+#    (This control is from gpm_close_flow.py's first version; since the romjr fix globflow.py itself reports these sites as ESC_IND 'jr rX (rom tail) aN'; controls in ../../libnet80211/globals/ROMJR.md.)
+
+# 6. Classifier argument register (review 81): controls-gpm-close/run-classify-control.sh osi.json
+classifier: jr a0 -> timer-extent, jr a2 -> setfn parg open, call a5 to a 0-arity slot -> not-passed
+#    The first classifier (before review 81) labels all three synthetic rows not-passed (it read the call register a5 on jr rows).
+# 7. The second seed (--seed libpp.a:pm_beacon_monitor_tbtt_timeout_process:a0=g_pm+0) adds no row: census-gpm-close.txt's rows are identical with one seed and with two (union over 12 orders, both).

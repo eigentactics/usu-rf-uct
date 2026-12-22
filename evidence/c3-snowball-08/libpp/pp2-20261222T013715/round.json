@@ -1,0 +1,21 @@
+{
+ "schema": "c3-jtag-reach-round/1",
+ "method": "JTAG hardware breakpoints on plain linked C bodies of a ROM-override image (jtag_breakpoints.py --attach, jtag_reach.py --plain)",
+ "image": {
+  "bin_sha256": "80f607cf44f8721ae9cfdb79ffcc1de20e7a97b7d215b734b09ef1dd8de902e2",
+  "elf_sha256": "22a97506a0b338e83116bd44a8953165c4ec53d4236b025704c3e1ea057c338f"
+ },
+ "conditions": "one C3 board (the measured board) and our own hostapd AP (wpa2-plain) on channel 6 at the bench card's floor (reported 3.0 dBm); the board's STA joined on channel 6 and its SoftAP ran on channel 1 or 6 only; manual country channels 1-6 after every init, every scan limited to channels 1 and 6; C3 TX capped at 10 dBm and read back after every start and mode change; AP-to-board frames were ordinary EtherType 0x88b5 frames through the AP's data path (rig_traffic.py, 10 s); nothing crafted or injected; counts only; per-round random SSID and passphrase deleted with the builds and build logs; the board's factory image read back before the round and written back and read back afterwards (factory-ok)",
+ "breakpoints": {
+  "ic_ebuf_recycle_tx": "ic_ebuf_recycle_tx",
+  "lmacRxDone": "lmacRxDone"
+ },
+ "breakpoint_addresses": "both in IRAM (0x4038xxxx): the override links our C, not the mask-ROM copy",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ },
+ "result": "pass (retail and source)",
+ "reached": "lmacRxDone from wDev_IndicateFrame (gdb C3HIT); ic_ebuf_recycle_tx: not counted (see jtag_note)",
+ "jtag_note": "openocd reset the target when it attached (its log: 'Memory protection is enabled. Reset target to disable it', reset cause 3), as in round pp1: the first boot stopped in phase J and the board ran the whole scenario again with the breakpoints armed; that second pass passed. lmacRxDone was hit at once (gdb C3HIT). gdb then reported the next halt, at ic_ebuf_recycle_tx's entry (PC=0x4038C5D6, debug_reason 1) at the phase P disconnect, and detached without resuming (its batch script had ended), so no C3HIT line was printed for it and the chip stayed halted until the operator removed the breakpoint and resumed it through openocd's telnet port (rbp all; resume); the run then completed. That halt is in openocd.log only (not shipped) and gives no receipt; ic_ebuf_recycle_tx is measured alone in round pp2b."
+}

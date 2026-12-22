@@ -1,0 +1,347 @@
+{
+ "get_power_atten": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x84->0x98",
+   "0x8a->0x98",
+   "0xdc->0x11a",
+   "0xea->0x12c",
+   "0xf4->0xf8"
+  ],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 271
+  },
+  "two_way_sites": 8
+ },
+ "get_rf_freq_init": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 24
+  },
+  "two_way_sites": 2
+ },
+ "get_rfcal_rxiq_data": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [],
+  "callees": [
+   "phyfun_slot_256"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_256": 72
+  },
+  "two_way_sites": 8
+ },
+ "pbus_rx_dco_cal": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [],
+  "callees": [
+   "phyfun_slot_256"
+  ],
+  "cases_with_impossible_result": {},
+  "two_way_sites": 21
+ },
+ "pbus_rx_dco_cal_1step_new": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x108->0x10c",
+   "0x164->0x338",
+   "0x190->0x340",
+   "0x1e2->0x1e6",
+   "0x2a0->0xa0",
+   "0x38a->0x38e",
+   "0x398->0x39c",
+   "0x3aa->0x3ae",
+   "0x3b8->0x3bc"
+  ],
+  "callees": [
+   "phyfun_slot_256",
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_256": 442,
+   "phyfun_slot_40": 161
+  },
+  "two_way_sites": 36
+ },
+ "phy_cal_print": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x362->0x344",
+   "0x362->0x366",
+   "0x492->0x474",
+   "0x492->0x496",
+   "0x538->0x520",
+   "0x538->0x53c",
+   "0x57a->0x562",
+   "0x57a->0x57e",
+   "0x5bc->0x5a4",
+   "0x5bc->0x5c0",
+   "0x5fc->0x5e4",
+   "0x5fc->0x600",
+   "0xd4->0xb8",
+   "0xd4->0xd6"
+  ],
+  "callees": [
+   "get_iq_value"
+  ],
+  "cases_with_impossible_result": {
+   "get_iq_value": 65
+  },
+  "two_way_sites": 7
+ },
+ "phy_get_rx_gain": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 40
+  },
+  "two_way_sites": 0
+ },
+ "phy_rfcal_data_check_value": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x134->0x138",
+   "0x134->0x13e",
+   "0x152->0x156",
+   "0x152->0x15c",
+   "0x160->0x11c",
+   "0x160->0x164",
+   "0x180->0x184",
+   "0x180->0x18a",
+   "0x19e->0x1a2",
+   "0x19e->0x1a8",
+   "0x1ac->0x16c",
+   "0x1ac->0x1b0",
+   "0x1ec->0x1f0",
+   "0x1ec->0x1f6",
+   "0x20a->0x20e",
+   "0x20a->0x214",
+   "0x218->0x1b8",
+   "0x218->0x21c",
+   "0x22->0x106",
+   "0x258->0x25c",
+   "0x258->0x262",
+   "0x276->0x27a",
+   "0x276->0x280",
+   "0x284->0x224",
+   "0x284->0x288",
+   "0x2be->0x2c2",
+   "0x2be->0x2c8",
+   "0x2de->0x2e2",
+   "0x2de->0x2e8",
+   "0x308->0x30c",
+   "0x308->0x312",
+   "0x316->0x2f4",
+   "0x316->0x31a",
+   "0x334->0x338",
+   "0x334->0x33e",
+   "0x342->0x320",
+   "0x342->0x346",
+   "0x360->0x364",
+   "0x360->0x36a",
+   "0x36e->0x34c",
+   "0x36e->0x372"
+  ],
+  "callees": [
+   "get_iq_value",
+   "phyfun_slot_256"
+  ],
+  "cases_with_impossible_result": {
+   "get_iq_value": 80,
+   "phyfun_slot_256": 74
+  },
+  "two_way_sites": 24
+ },
+ "phy_rx_band_set": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x1e->0x4e",
+   "0x5c->0x60",
+   "0x5c->0x62"
+  ],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 34
+  },
+  "two_way_sites": 2
+ },
+ "phy_rx_gain_check": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x1cc->0x118",
+   "0x1dc->0x1e0"
+  ],
+  "callees": [
+   "phyfun_slot_256",
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 52
+  },
+  "two_way_sites": 6
+ },
+ "phy_txtone_start": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x34->0x38",
+   "0x34->0x3a"
+  ],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 40
+  },
+  "two_way_sites": 1
+ },
+ "ram2_rfpll_cap_correct": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {},
+  "two_way_sites": 14
+ },
+ "ram2_rfpll_cap_track": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x40->0x44",
+   "0x48->0x4a",
+   "0x48->0xb8",
+   "0x76->0x7a",
+   "0x76->0x92",
+   "0x9e->0xa0",
+   "0x9e->0xaa"
+  ],
+  "callees": [
+   "phyfun_slot_256"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_256": 38
+  },
+  "two_way_sites": 5
+ },
+ "rfcal_track": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x40->0x44",
+   "0x86->0x8a",
+   "0x86->0xa2"
+  ],
+  "callees": [
+   "phyfun_slot_256"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_256": 36
+  },
+  "two_way_sites": 3
+ },
+ "rom1_bt_get_tx_gain_new": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0xc2->0xc6",
+   "0xd2->0xd6",
+   "0xe6->0xea"
+  ],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 42
+  },
+  "two_way_sites": 4
+ },
+ "rom1_txpwr_cal_track": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x10e->0x112",
+   "0x10e->0x122",
+   "0x118->0x11c",
+   "0x118->0x122",
+   "0x22->0x10c",
+   "0x2a->0x122",
+   "0x4c->0x50",
+   "0x5c->0x60",
+   "0x84->0x88",
+   "0x98->0x9c",
+   "0x9c->0x138",
+   "0x9c->0xa0",
+   "0xa4->0x152",
+   "0xa4->0xa8",
+   "0xbe->0x13e",
+   "0xbe->0xc2",
+   "0xd0->0xd4",
+   "0xd0->0xee"
+  ],
+  "callees": [
+   "phyfun_slot_256",
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_256": 66,
+   "phyfun_slot_40": 66
+  },
+  "two_way_sites": 12
+ },
+ "rom2_ulp_code_track": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x28->0x2c",
+   "0x56->0x5a"
+  ],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 36
+  },
+  "two_way_sites": 3
+ },
+ "rx_chan_dc_sort": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [],
+  "callees": [
+   "phyfun_slot_256"
+  ],
+  "cases_with_impossible_result": {},
+  "two_way_sites": 8
+ },
+ "tx_pwctrl_init_cal": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [
+   "0x10a->0x112",
+   "0x10e->0x112"
+  ],
+  "callees": [
+   "phyfun_slot_40"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_40": 89
+  },
+  "two_way_sites": 7
+ },
+ "txiq_cover": {
+  "arms_lost_under_model": [],
+  "arms_only_impossible_at_base": [],
+  "callees": [
+   "phyfun_slot_256"
+  ],
+  "cases_with_impossible_result": {
+   "phyfun_slot_256": 36
+  },
+  "two_way_sites": 9
+ }
+}

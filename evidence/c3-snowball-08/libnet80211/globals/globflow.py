@@ -29,7 +29,8 @@ revision) get the caller's a0-a7 as entry state (context-insensitive union) and 
 saved registers survive the call. Function-pointer calls, calls outside the archives/ROMs, and stores
 of a tracked address into untracked memory are reported for review. A `jr` that is not a return or a
 relocated tail call takes every label of the function (flash) or every branch target and fall-through
-of the function (ROM) as successor.
+of the function (ROM) as successor. A ROM `jr` that romjr.py does not prove to be a local jump table is
+also reported as an indirect tail call (ESC_IND 'jr rX (rom tail) aN'; 2026-12-22).
 
 Reported per target (SYM is a data symbol defined in the archives or a ROM-ld name):
   STORE      direct or register-based store overlapping [LO, HI] of SYM (offsets relative to SYM)
@@ -47,6 +48,18 @@ import re
 import subprocess
 import sys
 from collections import defaultdict, deque
+
+
+def _load_romjr():
+    # ROM jr classification (romjr.py beside this file, 2026-12-22); loaded by path so sys.path is untouched
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('romjr', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'romjr.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+romjr = _load_romjr()
 
 OBJDUMP = 'riscv32-esp-elf-objdump'
 READELF = 'riscv32-esp-elf-readelf'
@@ -476,8 +489,11 @@ class World:
         for a in args.archives:
             self.fns += parse_flash(os.path.join(args.lst, os.path.relpath(a, args.idf).replace('/', '_') + '.s'), a)
         self.romfns = {}
+        self.romimg = {}
+        self._romjr = {}
         for e in args.rom_elf:
             rev = re.search(r'(rev\d+)', e).group(1)
+            self.romimg[rev] = romjr.RomImage(e)
             fs = parse_rom(os.path.join(args.lst, 'rom_%s.s' % rev), rev)
             self.romfns[rev] = fs
             self.fns += fs
@@ -539,6 +555,14 @@ class World:
         self.coarse = False
         self.NO_INTERPROC = args.no_interproc
         Flash.NO_ANCHORS = args.no_anchors
+
+    def romjr_class(self, f, i):
+        k = (f.key, i)
+        if k not in self._romjr:
+            img = self.romimg.get(f.rom)
+            rd = img.read_word if img else (lambda a: None)
+            self._romjr[k] = romjr.classify(f.insns[:i + 1], f.lo, f.hi, rd)[0]
+        return self._romjr[k]
 
     # --- call resolution
     def callees(self, f, sym):
@@ -867,6 +891,18 @@ class World:
             if rom:
                 self.romjr.add((f.arch, f.name, hex(o)))
                 tg = set(x for (x, _, _) in f.insns)
+                # romjr (2026-12-22): a ROM jr that romjr.classify does not prove to be a local jump
+                # table is an indirect tail call (e.g. `lw t1,228(a5); jr t1` through an OS-adapter
+                # slot): report it like a flash indirect tail call (ESC_IND per target-derived a0-a7,
+                # frame escape, return value). The intra-function successors are kept either way, so
+                # a switch the classifier misses costs precision, never soundness.
+                cls = self.romjr_class(f, i)
+                if cls != 'table':
+                    for r in AREGS:
+                        if r in regs and ptrs(regs[r]):
+                            self.note('ESC_IND', f, o, 'jr %s (rom tail) %s' % (a[0], r), ptrs(regs[r]))
+                    self.stack_escape(f, o, regs, stack, 'jr %s (rom tail)' % a[0])
+                    self.set_ret(f, regs.get('a0', frozenset()))
                 return sorted(tg)
             for r in AREGS:
                 if r in regs and ptrs(regs[r]):

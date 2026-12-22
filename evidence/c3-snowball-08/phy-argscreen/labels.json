@@ -1,0 +1,416 @@
+{
+ "bias_dreg_i2c_set": {
+  "added": 62,
+  "arg_labelled": 31,
+  "cases": 102,
+  "digest": "c94256b85cd821c0a450ca4d19725216ce23c84bfde065e838621aee553acbf8"
+ },
+ "bt_chan_pwr_interp": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 40,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "bt_txpwr_freq": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 55,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "btbb_wifi_bb_cfg2": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "b81d8d170370557485335cbcca4d184aaa3ef5171c123e4fcdbddc3e1d38c103"
+ },
+ "chip_v7_set_chan_offset": {
+  "added": 34,
+  "arg_labelled": 34,
+  "cases": 74,
+  "digest": "2e1aab9a5332d6ba3aa29f6bcdcad9ff8f4825ed3b075adc4a289253bd753839"
+ },
+ "correct_rfpll_offset": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 40,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "force_txrx_off": {
+  "added": 62,
+  "arg_labelled": 31,
+  "cases": 102,
+  "digest": "c94256b85cd821c0a450ca4d19725216ce23c84bfde065e838621aee553acbf8"
+ },
+ "freq_get_i2c_data": {
+  "added": 41,
+  "arg_labelled": 41,
+  "cases": 82,
+  "digest": "03abc8c1903437871ea5352d53054e9a01b79391a8ea3ad5334086dca1087964"
+ },
+ "freq_i2c_write_set": {
+  "added": 62,
+  "arg_labelled": 62,
+  "cases": 126,
+  "digest": "3f5a7c000879610d7af8c53c023d1e3c63977d0534fb58f27e3c7c887267788a"
+ },
+ "gen_rx_gain_table": {
+  "added": 168,
+  "arg_labelled": 42,
+  "cases": 210,
+  "digest": "6cb9118cfbf8d9fca083a2acdfdfde4c16cbc55da5cb9e6b0798bef4154bf665"
+ },
+ "get_fm_sar_dout": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 55,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "get_iq_value": {
+  "added": 44,
+  "arg_labelled": 22,
+  "cases": 84,
+  "digest": "f22bdc0dd6ed3bbfb3e79707eca29afe62f03a1ae72da14f7809166eea3f616f"
+ },
+ "get_power_atten": {
+  "added": 255,
+  "arg_labelled": 51,
+  "cases": 307,
+  "digest": "4beda2e23e5df074f94b340256a474f129447e48670e4ca32429d2c213abbd09"
+ },
+ "get_rfcal_rxiq_data": {
+  "added": 66,
+  "arg_labelled": 66,
+  "cases": 132,
+  "digest": "4422af34a3acc8bf347ecd6728f811f6f7629dee13fbb33180d469fbf0fe6ee3"
+ },
+ "get_sar_sig_ref": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 40,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "get_tone_sar_dout": {
+  "added": 116,
+  "arg_labelled": 29,
+  "cases": 156,
+  "digest": "7d764aca2f2f4d7d8144f34b6664c58863f9555ebbce788349409c3d53f3d0cd"
+ },
+ "noise_check_loop": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "b81d8d170370557485335cbcca4d184aaa3ef5171c123e4fcdbddc3e1d38c103"
+ },
+ "pbus_rx_dco_cal": {
+  "added": 318,
+  "arg_labelled": 106,
+  "cases": 424,
+  "digest": "dbc4a5b3e1210a81a6572a3cc5e4565a26f511fc5afdcbe61ede59f2b2419631"
+ },
+ "pbus_rx_dco_cal_1step_new": {
+  "added": 200,
+  "arg_labelled": 100,
+  "cases": 561,
+  "digest": "31cf272bcea68319fb3ea39a52d53cba5a7b8e7079038a963bc385a74e6b30bd"
+ },
+ "phy_change_channel": {
+  "added": 26,
+  "arg_labelled": 26,
+  "cases": 66,
+  "digest": "408dbc2775d8a4082e185331983e4f4245ec595f0bd3dee9f667e75d8b4791b4"
+ },
+ "phy_delay_cal_phase": {
+  "added": 240,
+  "arg_labelled": 40,
+  "cases": 280,
+  "digest": "488579386f6083a513519e32ac833fcdee7ce960828f6b45932f2200c00d07cf"
+ },
+ "phy_freq_correct": {
+  "added": 38,
+  "arg_labelled": 38,
+  "cases": 79,
+  "digest": "048d83e2745c1ba13c766e1402c57a018e3655526c8d1d3a9dec3665ad191107"
+ },
+ "phy_get_romfunc_addr": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "82b41375ebd401a7285bc157fb0368a2c68286ff60a6fedd402f765778c10139"
+ },
+ "phy_rfcal_data_check": {
+  "added": 62,
+  "arg_labelled": 31,
+  "cases": 102,
+  "digest": "02f2313099b62b0bca0a84ab5a3c766f113e23b02d50f99930f4918282b7fae5"
+ },
+ "phy_rfcal_data_check_value": {
+  "added": 96,
+  "arg_labelled": 48,
+  "cases": 144,
+  "digest": "16aef237ea68c10234a0b90953f32427a779a5fc94f436fc30ff347cf52ecca4"
+ },
+ "phy_rfcal_data_sub": {
+  "added": 36,
+  "arg_labelled": 36,
+  "cases": 80,
+  "digest": "99100e81f05904e4fbc07907b847707f0600909c8d35b654ab5397403adb3bcb"
+ },
+ "pwdet_ref_code": {
+  "added": 65,
+  "arg_labelled": 40,
+  "cases": 120,
+  "digest": "ecfbb831ee68068d2cce8ccd6b9092f6139e95121f1ae16d7eab594294098835"
+ },
+ "ram2_rfpll_cap_correct": {
+  "added": 73,
+  "arg_labelled": 73,
+  "cases": 169,
+  "digest": "a8723f6bee0f79776f30691359e5ed2feeae7b4ca114f939442dd76d515d074d"
+ },
+ "rf_cal_data_recovery": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "5213e46a2e5420a5f2035d4f4cd382abc59608de7edbf6b5f1a1727b39b3663e"
+ },
+ "rfcal_pwrctrl": {
+  "added": 127,
+  "arg_labelled": 71,
+  "cases": 241,
+  "digest": "e89b293f90d68dc1b553ab9c24edf685a0ac4a8e70fe18a24e71e4d3c0b7a29c"
+ },
+ "rfcal_rxiq": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "ff1c3d136df91244c9a6a59e8855352faa6c440070ca1c782ca19da9090580b2"
+ },
+ "rfcal_txcap": {
+  "added": 25,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "dc54b014c96e0d6bcb5bc2c076ad7e534a59c416393245e4187c3445335e65d0"
+ },
+ "rfcal_txiq": {
+  "added": 168,
+  "arg_labelled": 56,
+  "cases": 224,
+  "digest": "2b59959f4c0b417b11aedc004d14f741432da7cc5999191038952cddf57a6af2"
+ },
+ "rfrx_sat_rst": {
+  "added": 62,
+  "arg_labelled": 31,
+  "cases": 102,
+  "digest": "6eea92699d6b4a9af666dda3f66c1be9206c450299f85352981a9ac784b70de9"
+ },
+ "rom1_bt_set_tx_gain": {
+  "added": 34,
+  "arg_labelled": 34,
+  "cases": 74,
+  "digest": "2e1aab9a5332d6ba3aa29f6bcdcad9ff8f4825ed3b075adc4a289253bd753839"
+ },
+ "rom1_get_chan_target_power": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 40,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "rom2_get_tx_gain_value1": {
+  "added": 80,
+  "arg_labelled": 40,
+  "cases": 120,
+  "digest": "5da4500f6fe5537006e502a7520bfae846ffc9a1cf1ecf2392ece8a5eaf62904"
+ },
+ "rom2_tsens_read_init1": {
+  "added": 34,
+  "arg_labelled": 34,
+  "cases": 74,
+  "digest": "5b8794107b7f86c211fe7c74acbd4a34dd1b4caa8edb86812d7392a927a342b1"
+ },
+ "rom2_ulp_ext_code_set": {
+  "added": 34,
+  "arg_labelled": 34,
+  "cases": 74,
+  "digest": "a715e2e0ec4df15be6af14900350f553c52ecf55ffa3ee5c0415f1b0f2bd0426"
+ },
+ "rom_bt_tx_dig_gain": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 40,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "rom_i2c_sar2_init_code": {
+  "added": 56,
+  "arg_labelled": 56,
+  "cases": 112,
+  "digest": "99303574a1280dc8fa06d856422d2cb4647c943b93a546a0c2eda4f8b1cdbbe7"
+ },
+ "rom_phy_bbpll_cal": {
+  "added": 62,
+  "arg_labelled": 31,
+  "cases": 102,
+  "digest": "c94256b85cd821c0a450ca4d19725216ce23c84bfde065e838621aee553acbf8"
+ },
+ "rom_phy_param_addr": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 40,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "rom_set_chan_reg": {
+  "added": 62,
+  "arg_labelled": 31,
+  "cases": 102,
+  "digest": "c94256b85cd821c0a450ca4d19725216ce23c84bfde065e838621aee553acbf8"
+ },
+ "rom_set_tx_gain_mem": {
+  "added": 80,
+  "arg_labelled": 40,
+  "cases": 120,
+  "digest": "a6111c1ceeb909981ffe041bcaaf4e5b25dbbf211d912bb429f058018ec9406e"
+ },
+ "rx_11b_opt": {
+  "added": 37,
+  "arg_labelled": 37,
+  "cases": 77,
+  "digest": "95958f192c6ba948997cf34e1c95e799fd8f19f633b0d354ead058a5e5023cec"
+ },
+ "rx_chan_dc_sort": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 64,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "rxdc_est_min_new": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 85,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "rxiq_cover_mg_mp": {
+  "added": 39,
+  "arg_labelled": 39,
+  "cases": 79,
+  "digest": "52fdb757aea16faa47d38765e504f25796ba4b84c6d108f7cc08dccc9559ac8a"
+ },
+ "rxiq_get_mis": {
+  "added": 39,
+  "arg_labelled": 39,
+  "cases": 79,
+  "digest": "08e957e152f4d62101038cb6798fe844d60be17f9f053a758a48cd3d645c484f"
+ },
+ "rxiq_set_reg": {
+  "added": 68,
+  "arg_labelled": 23,
+  "cases": 108,
+  "digest": "dc48e9edcd4da208af3d2da21acefda02dadd975f422ef374ab6df28d6707c00"
+ },
+ "save_pbus_reg": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "728d5c190e6e711feda958cf51cb63b0c43b5ce0982f806b9a79358675d2406e"
+ },
+ "set_chan_freq_hw_init": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "77a029a0bb8358aa9a941baca07aa6ea0b6a068d29017ab874c8475fa16be1b1"
+ },
+ "set_chanfreq": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "26055f83ef0dffd4f832f7b3a7beec439eb949de2c1f902b98a74895e30f85b1"
+ },
+ "set_rx_gain_cal_dc": {
+  "added": 160,
+  "arg_labelled": 40,
+  "cases": 201,
+  "digest": "690c463a6d00cc7c6379698e38f308693f8032e65356d6f696b790f2f47d5604"
+ },
+ "set_rx_gain_cal_iq": {
+  "added": 54,
+  "arg_labelled": 54,
+  "cases": 108,
+  "digest": "788efc96edcbe3269d052c23e08858a682ab85cd1e16c792967832d058217132"
+ },
+ "set_rx_gain_param": {
+  "added": 80,
+  "arg_labelled": 40,
+  "cases": 120,
+  "digest": "7b12d6cb8569a38d82cd13b1f3ee14658f50049255b7161ee1df1216ba563b37"
+ },
+ "set_rx_gain_table": {
+  "added": 407,
+  "arg_labelled": 145,
+  "cases": 584,
+  "digest": "7d5067c66479d6771348c9f68b83a3657706943769dfc6814fbdca588cd3b8b0"
+ },
+ "stop_tx_tone": {
+  "added": 37,
+  "arg_labelled": 37,
+  "cases": 77,
+  "digest": "95958f192c6ba948997cf34e1c95e799fd8f19f633b0d354ead058a5e5023cec"
+ },
+ "tx_pwctrl_init": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "728d5c190e6e711feda958cf51cb63b0c43b5ce0982f806b9a79358675d2406e"
+ },
+ "tx_pwctrl_init_cal": {
+  "added": 62,
+  "arg_labelled": 31,
+  "cases": 102,
+  "digest": "70255887d096aac492330004810f649420060f993da6a4f5be0bcdd4b23ca5b0"
+ },
+ "tx_state_set": {
+  "added": 37,
+  "arg_labelled": 37,
+  "cases": 77,
+  "digest": "95958f192c6ba948997cf34e1c95e799fd8f19f633b0d354ead058a5e5023cec"
+ },
+ "txdc_cal_init": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "2ee13235922f16ecf98dede476863a359d005e58c0afd06c40ecfc8be74187ac"
+ },
+ "txiq_cover": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 50,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "txiq_get_mis_pwr": {
+  "added": 86,
+  "arg_labelled": 31,
+  "cases": 126,
+  "digest": "1998851035a14fd100163a2c2dbcbc2c0113a769631b0fd4d8cbe68fadf3cafa"
+ },
+ "txiq_set_reg": {
+  "added": 90,
+  "arg_labelled": 23,
+  "cases": 130,
+  "digest": "dc48e9edcd4da208af3d2da21acefda02dadd975f422ef374ab6df28d6707c00"
+ },
+ "txpwr_offset": {
+  "added": 40,
+  "arg_labelled": 40,
+  "cases": 80,
+  "digest": "728d5c190e6e711feda958cf51cb63b0c43b5ce0982f806b9a79358675d2406e"
+ },
+ "wr_rf_freq_mem": {
+  "added": 0,
+  "arg_labelled": 0,
+  "cases": 40,
+  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "wr_rx_gain_mem": {
+  "added": 81,
+  "arg_labelled": 27,
+  "cases": 165,
+  "digest": "ad4517297ff73efffbc6be875e4e60fa898144d581a254672b32511dd2feb5a3"
+ }
+}

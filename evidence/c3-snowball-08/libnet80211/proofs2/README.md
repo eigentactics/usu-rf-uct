@@ -55,8 +55,14 @@ So the windows of 0xf6, 0xfc and 0x104 run no application code that can return i
 - [ff-gic436.txt](ff-gic436.txt): writers and readers of the `wpa_funcs` pointer `g_ic`+436
   (fieldflow census). [ptsto-npm.sh](ptsto-npm.sh) and [entries-npm.txt](entries-npm.txt): the
   pt-channels run that will give the slot and context tables (CONTEXT-census.md §3).
+- [pt/](pt/): points-to runs with the fixed tool. npD2 uses the loose entry list. npN uses the C3
+  entry list ([pt/entries-c3-np.txt](pt/entries-c3-np.txt), `entries.py --target esp32c3`) with
+  otherwise the same options ([pt/run-nar.sh](pt/run-nar.sh)). Results are in CONTEXT-census.md §3.
 - [romslotscan.py](romslotscan.py): `net80211_funcs` slot reads in ROM (a cross-check). Output:
-  [rom-n80slots.txt](rom-n80slots.txt).
+  [rom-n80slots.txt](rom-n80slots.txt); with `--cell -1808` (the mesh quick-funcs cell),
+  [rom-mqslots.txt](rom-mqslots.txt).
+- [mq-slots.txt](mq-slots.txt) ([mqslots.py](mqslots.py)), [ff-meshq16.txt](ff-meshq16.txt),
+  [jtcheck.py](jtcheck.py): the `esp_mesh_quick_funcs` census, CONTEXT-census.md §4.
 - `cg.py ctx F…`: the roots of F with their invocation classes (used for the "runs only on ppTask" rows).
 - [mcuse.py](mcuse.py): the uses of `g_wifi_menuconfig` in the other archives. Output and triage:
   [other-archives-menuconfig.txt](other-archives-menuconfig.txt).

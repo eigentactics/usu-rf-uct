@@ -1,0 +1,3 @@
+{"schema": "dispatch/1",
+ "sites": [{"site": "d_msg+0x2", "handlers": ["h1", "h2"], "provenance": "control: c_post stores h1; h2 stands for outside posters' handlers"},
+           {"site": "d_tab+0x12", "table": "g_tab", "provenance": "control: initialised table {t1, t2}"}]}
