@@ -71,7 +71,7 @@ two review-22 entries in `tools/infeasible_sites.json`, so that the ledger stays
 
 `p39flow.py` (this directory) is a new tool. It is flow-sensitive within each function and interprocedural
 through context-insensitive summaries, iterated to a fixpoint over the direct-call closure of
-`mesh_nwk_task_main`: 379 functions in libmesh, libnet80211, libpp and libcore. Its root is the **whole
+`mesh_nwk_task_main`: 379 functions, out of the 2,901 in the seven archives' listings. Its root is the **whole
 frame** of `mesh_nwk_task_main` (864 bytes), not only sp+616. Any frame address handed to any callee is
 therefore followed, at any distance from the type word, through any depth of calls.
 
