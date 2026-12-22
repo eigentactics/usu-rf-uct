@@ -38,8 +38,8 @@ Each group was judged one of four ways:
 | `esp_wifi_op_class_supported_internal` | `esp_wifi_get_band_mode` | 5 labelled | Band mode 2 or 3 is not a C3 state. The stored mode is 0 or 1 (review 29, `PROOF-band-mode.md`). |
 | `scan_parse_beacon`, `scan_add_ssid` | `scan_parse_owe_opclass_chan` | 115 + 4 labelled | `tools/hook_value_check.py` replays the retail function on each call's element bytes and g_wifi_nvs+1045. The stub's result disagrees there. |
 | `scan_profile_check` | `scan_parse_owe_opclass_chan` (wave22 asm stub) | 1 labelled | Same check. |
-| `scan_profile_check` | `wpa_wep_cb` | 2 labelled | WEP key lengths 7 and 12. Keys are 5 or 13 bytes. |
-| `ftm_initiator_start_session`, `ftm_start_initiator_local` | `chm_set_snd_chan` | 8 + 4 labelled | Retail writes 2 if primary > min+3, else 1 if primary < min(max-3, 10), else 0 (channel 14 gives 0). The stub's value fits no regulatory max of 11, 13 or 14. FTM is judged as in domain, by hand-written `feature_caps`. |
+| `scan_profile_check` | `wpa_wep_cb` | consistent (review 59) | The slot is `wpa_config_parse_string` over the STA password (g_wifi_nvs+47), which returns any length: a quoted 7-character string gives 7, and 14 or 24 hex digits give 7 or 12. The password is app-set and raw from NVS (12-20 ruling), so lengths 7 and 12 occur. The labels of 2026-12-20 were wrong and are removed. |
+| `ftm_initiator_start_session` | `chm_set_snd_chan` | 4 labelled (cases 5, 10, 11, 14) | Retail writes 2 if primary > min+3, else 1 if primary < max-3 and primary < 10, else 0 (channel 14 gives 0). (min, max) is (1, 14) under the auto policy and the stored country's (schan, schan+nchan-1) otherwise (`ieee80211_regdomain_min/max_chan`). `esp_wifi_set_country` accepts schan in the code's range, nchan > 0 and schan+nchan <= 15. A stored country (NVS key 38, read by `wifi_nvs_cfg_init`) survives `wifi_nvs_load` only if `wifi_nvs_validate_country` passes it: schan and nchan 1..14, policy 0 or 1; otherwise it resets it. `tools/hook_value_check.py` checks every such range. No range gives ch10 → 1, ch4 → 2, ch14 → 2 or ch36 → 1 (min >= 1 and the `primary < 10` test hold however max is set), so those four stay labelled. Review 59 showed the other 8 labels of 2026-12-20 (initiator 2, 4, 9, 15; local 19, 21, 25, 26) were producible with a manual country, for example schan 3, nchan 11. They are removed. The bodies do not read the case's country words (arena fill). The domain is the opt-in image: by the coordinator ruling of 2026-12-21 (FTM attach is compiled out by default), the initiator API needs `CONFIG_ESP_WIFI_FTM_ENABLE`, and these bodies are reached from `esp_wifi_ftm_initiate_session` without the attach. |
 | `ftm_send_initial_resp` | `ftm_create_responder_session` | consistent | Retail's (status, return) pairs are (0, NULL), (2, NULL), (3, NULL) and (1, session). The cases use exactly those. |
 | `ieee80211_send_action_vendor_spec`, `offchan_txop_start` | `ieee80211_construct_action_vendor_spec` | consistent | Retail stores the eb through a6 (+0x336) and returns 0 only on success. Errors leave \*a6 alone, which matches the cases. |
 | `hostap_recv_mgmt` | `esp_wifi_get_event_mask` | consistent | The mask is any value an application sets with `esp_wifi_set_event_mask`. |
@@ -53,8 +53,10 @@ Each group was judged one of four ways:
 
 **Labels.** Labelled cases that come from generators carry a label in their family file. The stored and
 searched cases (the scan_beacon pools) are labelled through `oracle/rv32/domain_overrides.json`.
-`targets.cases()` applies it by case index and checks each entry against the SHA-256 of the case
-memory, failing closed if either is wrong.
+`targets.cases()` applies it by case index and checks each entry against `targets.case_digest`,
+the SHA-256 of the case's arguments, memory and extra attributes (review 59: memory alone let
+same-memory siblings with other arguments share a key). A wrong index or digest fails closed. So
+does a missing table, for every caller, and a `twin_zero` range outside the case memory.
 
 ## 2. `ieee80211_parse_wapi`: verified as K class
 
@@ -87,8 +89,23 @@ a retail write of 0 to vap+320 happens inside the window, on the Wi-Fi task:
 3. `esp_wifi_disconnect` goes through `ieee80211_ioctl`. On the Wi-Fi task,
    `current_task_is_wifi_task` holds, so it runs `ieee80211_ioctl_process` inline.
 4. That reaches `wifi_disconnect_process`, then `_do_wifi_disconnect` +0x70:
-   `sb zero,320(sta vap)`. The store is reached with the STA mode bit set, vap+152 == 0 and
-   +320 != 0, as in the case.
+   `sb zero,320(sta vap)`. The store is guarded by the STA mode bit, vap+152 == 0 and
+   +320 != 0. `cnx_do_handoff` reads neither vap+152 nor the mode byte, so case 14 does not pin
+   them (they hold arena fill). A WPS session in this state has them as the guard needs, which is
+   consistent with the case under the 12-19 rule.
+
+Preconditions of the chain, beyond the WPS PENDING status: g_ic+489 > 1 (otherwise
+`esp_wifi_disconnect_internal` returns 0x3002 without an ioctl; the case holds fill), Wi-Fi init
+completed, and the ioctl block allocation succeeds. All hold in a running station.
+
+Residual (review 59): no later non-zero writer of vap+320 inside the window is excluded. After
+`esp_wifi_disconnect`, `wps_handle_failure` runs `wps_send_event_and_disable`. Its reconnect
+(`esp_wifi_connect`) is under `CONFIG_ESP_WIFI_WPS_RECONNECT_ON_FAIL` (default n). Otherwise it
+posts an event (handlers run on the event task, not here) and calls `wifi_wps_disable_internal`,
+which disconnects again, stops the scan and deinitialises WPS. In `cnx_do_handoff` itself, between
+the callback (+0x120) and the re-read (+0x192), there are only memset, memcpy, `wifi_log`,
+`wifi_event_post` and `pm_coex_set_reconnect_policy`. A full writer census of vap+320 across those
+callees was not done.
 
 The cb_state = 0 case is therefore (a) and back in domain, which restores 0x196's other arm. No
 writer of 2 in that window is shown, so the cb_state = 2 case stays labelled. Result: 15/19 →
@@ -105,11 +122,11 @@ strict (1,211 pass), and then `ledger_sync` was applied.
 | `scan_parse_beacon` | 177/179, partial | 164/179, partial |
 | `scan_add_ssid.isra.0` | 22/26, partial | 20/26, partial |
 | `scan_add_ssid_do.constprop.0` | 135/138, partial | 132/138, partial |
-| `scan_profile_check` | 123/125, strong (0x618, 0x820 infeasible) | 119/125, **partial** |
+| `scan_profile_check` | 123/125, strong (0x618, 0x820 infeasible) | 120/125, **partial** |
 | `ieee80211_parse_wapi` | 8/8, strong | 2/8, **partial** |
 | `esp_wifi_op_class_supported_internal` | 34/37, partial | 33/37, partial |
-| `ftm_initiator_start_session` | 5/5, strong | 4/5, **partial** |
-| `ftm_start_initiator_local` | 32/32, strong | 30/32, **partial** |
+| `ftm_initiator_start_session` | 5/5, strong | 5/5, strong |
+| `ftm_start_initiator_local` | 32/32, strong | 32/32, strong |
 | `addba_response_txcb` | 11/11, strong | 10/11, **partial** |
 | `ieee80211_assoc_req_construct` | 54/57, partial | 52/57, partial |
 | `cnx_connect_op` | 10/10, strong | 8/10, **partial** |
