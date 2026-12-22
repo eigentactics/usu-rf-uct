@@ -78,14 +78,31 @@ def symadd(s):
 class Fn:
     def __init__(s, mem, name, sec, lo, hi): s.mem, s.name, s.sec, s.lo, s.hi = mem, name, sec, lo, hi; s.ins = {}
 
+LOCS = {}   # member path -> {symbol: (section, value)}
+def canon(mem, sym, k):
+    """anchor-aware global identity: (member:section, offset). A local anchor (.LANCHORn), a section
+    symbol and a global name that resolve to the same section and offset give the same key."""
+    if mem in LOCS and sym in LOCS[mem]:
+        sec, val = LOCS[mem][sym]; return ('%s:%s' % (mem.split('/')[-1], sec), val + k)
+    d = GDEF.get(sym)
+    if d: return ('%s:%s' % (d[0].split('/')[-1], d[1]), d[2] + k)
+    return (sym, k)
+GDEF = {}
+OSIKEY = [None]
+
 def load_member(path, tag):
     secs = {}
     for l in sh(READELF, '-SW', path).splitlines():
         m = re.match(r'\s*\[\s*(\d+)\]\s+(\S+)', l)
         if m: secs[m[1]] = m[2]
     fsyms, gdefs, und = [], set(), set()
+    locs = {}   # every symbol defined in a section of this member (incl. .LANCHORn, section symbols) -> (section, value)
+    for nm in secs.values(): locs.setdefault(nm, (nm, 0))
     for l in sh(READELF, '-sW', path).splitlines():
         q = l.split()
+        if len(q) >= 7 and q[0].endswith(':') and q[6] in secs:
+            nm = q[7] if len(q) >= 8 else secs[q[6]]
+            if nm: locs[nm] = (secs[q[6]], int(q[1], 16))
         if not (len(q) >= 8 and q[0].endswith(':')): continue
         if q[3] == 'FUNC' and q[6] in secs:
             fsyms.append((secs[q[6]], int(q[1], 16), int(q[2], 0) if not q[2].startswith('0x') else int(q[2], 16), q[7], q[4]))
@@ -123,12 +140,14 @@ def load_member(path, tag):
             f.ins[a] = dict(a=a, mn=m[2], ops=ops_of(m[3]), rel=[]); last = f.ins[a]; continue
         m = REL.match(l)
         if m and last is not None: last['rel'].append((m[2], m[3]))
+    LOCS[path] = locs
     return list(fns.values()), gdefs, und
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--alloc', action='append', default=[])
     ap.add_argument('--field', action='append', default=[])
+    ap.add_argument('--gfield', action='append', default=[], help='SYMBOL:OFF:SIZE, a field of a global (anchor-aware)')
     ap.add_argument('--extern-entry', action='append', default=[])
     ap.add_argument('--rom-ld', action='append', default=[])
     ap.add_argument('--dump', default=None)
@@ -142,11 +161,14 @@ def main():
     funcs, byname, glob_defs = [], collections.defaultdict(list), set()
     for i, p in enumerate(A.objs):
         fl, gd, _ = load_member(p, p)
+        for g in gd:
+            if g in LOCS[p]: GDEF.setdefault(g, (p, LOCS[p][g][0], LOCS[p][g][1]))
         funcs += fl; glob_defs |= gd
         for f in fl: byname[(p, f.name)].append(f); byname[(None, f.name)].append(f) if f.bind in ('GLOBAL', 'WEAK') else None
     def resolve(mem, sym):
         r = byname.get((mem, sym)) or byname.get((None, sym))
         return r[0] if r and len(r) == 1 else (r[0] if r else None)
+    OSIKEY[0] = canon(None, 'g_osi_funcs_p', 0)
     rom_names = set()
     for ld in A.rom_ld:
         for l in open(ld):
@@ -222,7 +244,10 @@ def main():
         t = {('T', x[1], None) for x in tracked(v)}
         if t: ESCSITES[why].add(CURLOC[0])
         if t and DEBUG == 'esc' and len(ESCSITES[why]) == 1: print('ESC-FIRST', why, CURLOC[0], file=sys.stderr)
-        if t - ESC: ESC.update(t); bump(('ESC',))
+        if t - ESC:
+            if DEBUG in ('esc', 'esctype'):
+                for x in sorted(t - ESC, key=str): print('ESC-TYPE', x[1], 'first escapes at', CURLOC[0], why, file=sys.stderr)
+            ESC.update(t); bump(('ESC',))
         if t: ESCAPES[why].update(t)
     def shift(v, d):
         out = set()
@@ -249,7 +274,7 @@ def main():
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*FM[x[1]].values()) if FM[x[1]] else set(); out.add(X); out |= ESC
                 else: out |= FM[x[1]].get(x[2] + off, frozenset()) or {X}
-            elif isinstance(x, tuple) and x[0] == 'G' and x[1] == 'g_osi_funcs_p' and x[2] == 0 and width == 4:
+            elif isinstance(x, tuple) and x[0] == 'G' and (x[1], x[2]) == OSIKEY[0] and width == 4:
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
@@ -260,9 +285,12 @@ def main():
             else:
                 out.add(X); out |= ESC
         return frozenset(out)
-    seen_writes = set()
+    seen_writes = set(); GWRITES = []
     def record_write(f, a, kind, base, off, width, val, txt):
         for x in base:
+            if isinstance(x, tuple) and x[0] == 'G':
+                key = (f.mem, f.name, a, kind, x[1], None if (x[2] is None or off is None) else x[2] + off, width, tuple(sorted(map(str, val))), txt)
+                if key not in seen_writes: seen_writes.add(key); GWRITES.append(key)
             if isinstance(x, tuple) and x[0] == 'T':
                 key = (f.mem, f.name, a, kind, x[1], x[2] if x[2] is None else x[2] + off, width, tuple(sorted(map(str, val))), txt)
                 if key not in seen_writes: seen_writes.add(key); WRITES.append(key)
@@ -429,12 +457,14 @@ def main():
                 hi = [s for t, s in relnames if t == 'R_RISCV_HI20']
                 succ = [nxt[a]]
                 if mn == 'lui' and hi:
-                    s_, k = symadd(hi[0]); setr(o[0], {('H', s_, k)})
+                    s_, k = symadd(hi[0]); setr(o[0], {('H',) + canon(f.mem, s_, k)})
                 elif mn in STORES:
                     val = v(o[0]); m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); off, b = int(m[1]), m[2]
                     base = v(b)
                     if lo:
-                        s_, k = symadd(lo[0]); base = frozenset({('G', s_, k)})
+                        # the address is symbol+addend; objdump also prints the addend as the displayed
+                        # immediate, so the displayed offset is not added again
+                        s_, k = symadd(lo[0]); base = frozenset({('G',) + canon(f.mem, s_, k)}); off = 0
                     if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     # stored values keep pointers and small constants (li immediates, NULL); anything else is X
@@ -462,7 +492,9 @@ def main():
                 elif mn in LOADS:
                     m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); off, b = int(m[1]), m[2]; base = v(b)
                     if lo:
-                        s_, k = symadd(lo[0]); base = frozenset({('G', s_, k)})
+                        # the address is symbol+addend; objdump also prints the addend as the displayed
+                        # immediate, so the displayed offset is not added again
+                        s_, k = symadd(lo[0]); base = frozenset({('G',) + canon(f.mem, s_, k)}); off = 0
                     out = set()
                     for x in base:
                         if isinstance(x, tuple) and x[0] == 'S':
@@ -474,7 +506,7 @@ def main():
                         else: out |= loadfield(frozenset({x}), off, LOADS[mn])
                     setr(o[0], out); succ = [nxt[a]]
                 elif mn in ('addi', 'mv') and lo:
-                    s_, k = symadd(lo[0]); setr(o[0], {('G', s_, k)}); succ = [nxt[a]]
+                    s_, k = symadd(lo[0]); setr(o[0], {('G',) + canon(f.mem, s_, k)}); succ = [nxt[a]]
                 elif mn == 'li' and len(o) == 2 and re.fullmatch(r'-?\d+', o[1]):
                     setr(o[0], {('C', int(o[1]))}); succ = [nxt[a]]
                 elif mn == 'mv':
@@ -521,6 +553,16 @@ def main():
             if wt != t: continue
             if wo is None or width is None or (wo < off + size and off < wo + width):
                 print('WRITE\t%s\t%s+0x%x\t%s\toff=%s\twidth=%s\tvalue=%s' % (mem.split('/')[-1], fn, a, txt, wo, width, '|'.join(val)))
+    for spec in A.gfield:
+        sym, off, size = spec.split(':'); off, size = int(off), int(size)
+        key, base = canon(None, sym, 0)
+        print('## GFIELD %s (%s+%d) +%d..+%d' % (sym, key, base, off, off + size - 1))
+        for w in sorted(GWRITES, key=str):
+            mem, fn, a, kind, wk, wo, width, val, txt = w
+            if wk != key: continue
+            lo_ = base + off
+            if wo is None or width is None or (wo < lo_ + size and lo_ < wo + width):
+                print('GWRITE\t%s\t%s+0x%x\t%s\toff=%s\twidth=%s\tvalue=%s' % (mem.split('/')[-1], fn, a, txt, None if wo is None else wo - base, width, '|'.join(val)))
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
     for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:20]))
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))

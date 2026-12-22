@@ -43,3 +43,14 @@ The command line and output format are unchanged. Model changes:
 - An indirect `jr` follows the function's jump table (R_RISCV_32 to its labels). Without a jump
   table it is an indirect tail call.
 - `PTSTO_DEBUG=progress` reports functions that take more than 2 s.
+
+## stage 0e (vap lane): anchor-aware globals
+
+- G atoms are `('G', 'member:section', offset)`. `canon()` resolves a global name, a local anchor
+  (`.LANCHORn`) or a section symbol to its defining section, so all three spellings of one address
+  agree (control set c).
+- An `HI20`/`LO12` load or store uses symbol+addend as the address. The displayed immediate, which
+  objdump fills with the addend, is not added again. Before this fix it was counted twice.
+- New `--gfield SYMBOL:OFF:SIZE` prints `GWRITE` lines, in the same format as `WRITE`, for stores
+  and block writes that can overlap that global field.
+- `PTSTO_DEBUG=esctype` prints where each tracked type first enters ESC.
