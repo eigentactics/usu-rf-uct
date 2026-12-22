@@ -975,6 +975,31 @@ up.
   `a0 = 0`, and as an unresolved call it escapes all eight argument registers, of which stale ones hold `g_ic`.
   Next: the callback's registration (the arity of the coex scheme callbacks) or per-site argument liveness.
 
+## Fix: osi_arity.py and callback registrations (shared tool)
+
+`osi_arity.py`'s slot pattern was greedy. For a prototype with a callback parameter it took the callback's
+parentheses as the slot: `int (* _coex_schm_register_cb)(int, int (* cb)(int))` came out as slot `cb` with one
+argument. In the C3 table this hit two slots:
+
+- 456: `_coex_schm_register_cb`, 2 arguments (was `cb`, 1);
+- 460: `_coex_register_start_cb`, 1 argument (was `cb`).
+
+Neither registration slot was in `OSI_RETAIN`, so a callback registered through the adapter never escaped. The
+fix:
+
+- `osi_arity.py` takes the first `(* name)` and counts the top-level commas of the balanced parameter list
+  after it. Every other slot of the C3 table is unchanged.
+- `_coex_schm_register_cb` and `_coex_register_start_cb` are in `OSI_RETAIN`.
+
+Control (`controls-osiarity.sh`, `c_osireg.S`):
+
+- a generated header with three callback-parameter slots parses to the right names and counts (the old parser
+  gives `cb`, `cb`, `f`);
+- `&g_obj` passed as the registered callback escapes (`osi-slot:_coex_schm_register_cb`), and with the old
+  table entry it did not.
+
+The impact check is in the handover report (see coordinator).
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)

@@ -172,6 +172,8 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
 - Step 15: `--copy-bounds FILE` (copy-bounds/1): a reviewed per-site bound on a block copy's length, used by
   `--range-copies`; each run reports every entry as used or unused. C3 file: `stack/copy_bounds.json`
   (`scan_profile_check+0x644`, at most 13).
+- Fix (shared): `osi_arity.py` parses slots with callback parameters (slots 456 `_coex_schm_register_cb`,
+  2 arguments, and 460 `_coex_register_start_cb`); both are in `OSI_RETAIN`. Control `stack/controls-osiarity.sh`.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

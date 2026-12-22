@@ -38,11 +38,23 @@ def main():
         if not all(keep) or not s or s.startswith('//') or s.startswith('/*') or s.startswith('*'): continue
         if s.startswith('int32_t _version'):
             out[off] = ['_version', 0, False]; off += 4; continue
-        m = re.match(r'.*\(\s*\*\s*(\w+)\s*\)\s*\((.*)\)\s*;', s)
+        # pt-stack fix: the slot is the first `(* name)`; its parameter list is the balanced group after it (a callback
+        # parameter such as `int (* cb)(int)` has its own parentheses, which a greedy match took for the slot)
+        m = re.match(r'[^(]*\(\s*\*\s*(\w+)\s*\)\s*\(', s)
         if not m: continue
-        params = m[2].strip()
-        variadic = '...' in params
-        n = 0 if params in ('void', '') else len([p for p in params.split(',') if p.strip() != '...'])
+        depth, i, parts, cur = 1, m.end(), [], ''
+        while i < len(s) and depth:
+            c = s[i]; i += 1
+            if c == '(': depth += 1
+            elif c == ')':
+                depth -= 1
+                if not depth: break
+            if c == ',' and depth == 1: parts.append(cur); cur = ''
+            else: cur += c
+        parts.append(cur)
+        params = ','.join(parts).strip()
+        variadic = any(p.strip() == '...' for p in parts)
+        n = 0 if params in ('void', '') else len([p for p in parts if p.strip() != '...'])
         out[off] = [m[1], n, variadic]; off += 4
     if coex: assert out[36][0] == '_malloc_internal' and out[40][0] == '_free', (out.get(36), out.get(40))
     else: assert out[372][0] == '_wifi_zalloc' and out[176][0] == '_free', (out.get(372), out.get(176))
