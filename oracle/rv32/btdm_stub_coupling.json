@@ -1,0 +1,83 @@
+{
+ "about": "BT domain screen (i), input: which (body, stub callee) pairs may take an in-domain twin (bt-audit).",
+ "census": {
+  "path": "evidence/c3-snowball-08/libbtdm_app/slots/coupling.json",
+  "commit": "9de5ad5a86e7d78df5db11aacadeda4755983c8c",
+  "sha256": "07563ea59d89f96e81951e3ff67744a0234b7ea1eb1800ed529e9af95ef48ae4",
+  "ruling": "COORDINATOR-NOTES 2026-12-22 rulings: BT domain screen, item 2"
+ },
+ "uncoupled_pairs": [
+  [
+   "btdm_controller_init",
+   "plf_slot_76"
+  ],
+  [
+   "btdm_power_state_active",
+   "btdm_power_state_active_impl"
+  ],
+  [
+   "coex_schm_btdm_callback",
+   "btdm_controller_is_enabled"
+  ],
+  [
+   "esp_ble_adv_aa_setting",
+   "ble_ll_adv_aa_setting"
+  ],
+  [
+   "esp_ble_clear_all_rxerr_cnt",
+   "lld_le_pkt_err_clear"
+  ],
+  [
+   "esp_ble_clear_rand_addr",
+   "ble_ll_reset_rand_addr"
+  ],
+  [
+   "esp_ble_controller_status_check",
+   "lld_dtm_is_ongoing"
+  ],
+  [
+   "esp_ble_internal_test_reset",
+   "llm_csa_set"
+  ],
+  [
+   "esp_ble_rxerr_record_en",
+   "lld_le_pkt_err_en"
+  ],
+  [
+   "hci_vendor_ble_csa_select_cmd_handler",
+   "llm_csa_set"
+  ],
+  [
+   "r_bt_bb_isr_hack",
+   "plf_slot_252"
+  ],
+  [
+   "r_h4tl_init",
+   "mod_slot_256"
+  ],
+  [
+   "r_hci_tl_init",
+   "mod_slot_256"
+  ],
+  [
+   "r_ke_task_init",
+   "mod_slot_256"
+  ],
+  [
+   "r_ke_timer_init",
+   "mod_slot_256"
+  ],
+  [
+   "r_lld_con_sched_hack",
+   "mod_slot_652"
+  ],
+  [
+   "r_rwip_sleep",
+   "mod_slot_312"
+  ],
+  [
+   "rw_pre_main",
+   "mod_slot_576"
+  ]
+ ]
+}

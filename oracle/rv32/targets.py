@@ -1085,6 +1085,201 @@ def case_digest(args, memory):
     return h.hexdigest()
 
 
+BTDM_STUB_RETURNS = "btdm_stub_returns.json"
+BTDM_STUB_CALLERS = "btdm_stub_callers.json"
+BTDM_STUB_COUPLING = "btdm_stub_coupling.json"
+BTDM_TWINS_MAX = 3
+
+
+def btdm_stub_screen(name):
+    """BT domain screen (i) (bt-audit; coordinator ruling 2026-12-21 "BT hook/value audit" (1)), as
+    (conditions, twinnable): one label_realize "stub" condition per callee with an exact retail result
+    set (btdm_stub_returns.json, tools/bt_stub_returns.py) that this body's retail runs call
+    (btdm_stub_callers.json, tools/bt_stub_callers.py). A case realizes one when the stub delivers a
+    value outside the set and the body uses it (label_realize.py); it is then labelled beyond domain.
+    twinnable: those callees that may take an in-domain twin: the (body, callee) pair is uncoupled in
+    the bt-slots ROM read/write-set census (btdm_stub_coupling.json, tools/bt_stub_coupling.py) and the
+    callee is called at most once in any run. ([], {}) for any other body."""
+    import json
+    from pathlib import Path
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return [], {}
+    here = Path(__file__).resolve().parent
+    callers = json.loads((here / BTDM_STUB_CALLERS).read_text()).get(name, {})
+    if not callers:
+        return [], {}
+    exact = json.loads((here / BTDM_STUB_RETURNS).read_text())["exact"]
+    # Pair-level coupling (coordinator ruling 2026-12-22, item 2): the bt-slots ROM read/write-set census.
+    twin_ok = {cb for body, cb in json.loads((here / BTDM_STUB_COUPLING).read_text())["uncoupled_pairs"] if body == name}
+    conds = [{"kind": "stub", "cb": cb, "real": sorted(exact[cb])} for cb in sorted(callers) if cb in exact]
+    twinnable = {cb: sorted(exact[cb]) for cb, calls in callers.items() if cb in exact and cb in twin_ok and calls <= 1}
+    return conds, twinnable
+
+
+def btdm_stub_conditions(name):
+    return btdm_stub_screen(name)[0]
+
+
+BTDM_CALLER_ARGS = "btdm_caller_args.json"
+BTDM_GLOBAL_WRITERS = "btdm_global_writers.json"
+BTDM_ARG_TWINS_MAX = 32
+BTDM_GLOBAL_TWIN_BASES = 4   # base cases per body that take screen (iii) twins
+# Values that stand for an address a real caller passes ("addr" in btdm_caller_args.json): the case's arena,
+# the image and stub area, and the oracle's stack (the fixture relocates every real address)
+BTDM_ADDR_RANGES = ((0x10000, 0x40000), (0x700000, 0x900000))
+# A private run (held bodies included) may point these at the full tables in local/embargo
+BTDM_SCREEN_ENV = "BTDM_SCREEN2_DIR"
+
+
+def _btdm_screen2_table(file):
+    import json
+    import os
+    from pathlib import Path
+    d = os.environ.get(BTDM_SCREEN_ENV)
+    path = (Path(d) if d else Path(__file__).resolve().parent) / file
+    return json.loads(path.read_text())
+
+
+def btdm_screen2(name):
+    """BT domain screens (ii) and (iii) (bt-screen2; coordinator ruling 2026-12-21 "BT hook/value audit" (1)),
+    as (sites, gconds).
+
+    sites: the distinct argument vectors of the body's real call sites (btdm_caller_args.json, from
+    evidence/c3-snowball-08/libbtdm_app/screen-2/btscreen2.py: flash calls, ROM rev3/rev101 jal and funcs
+    slot calls), each a0..a7 a list of constants ("addr" = an address) or None (not constant); [] when the
+    census leaves the body unconstrained (public or ESP-IDF-named, address taken outside the funcs tables,
+    slot hazards, no call site) or a site passes no constant at all.
+    gconds: one label_realize "global" condition per field of a ROM-bound object the body loads directly
+    whose writer set is exact (btdm_global_writers.json: every store in ROM rev3/rev101 and libbtdm_app.a
+    covering it writes a constant at the same offset and width, the object's address never escapes, and
+    A-BTIFINIT gives its initial value), placed at the object's arena offset in the family LAYOUT.
+    ([], []) for any other body."""
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return [], []
+    import importlib
+    args = _btdm_screen2_table(BTDM_CALLER_ARGS)["bodies"].get(name)
+    sites = []
+    if args and not args["unconstrained"] and args["sites"]:
+        sites = [[None if v is None else set(v) for v in site] for site in args["sites"]]
+        if any(all(v is None for v in site) for site in sites):
+            sites = []
+    gw = _btdm_screen2_table(BTDM_GLOBAL_WRITERS)
+    module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+    gconds = []
+    for obj, off, width in gw["loads"].get(name, ()):
+        row = gw["objects"].get(obj)
+        field = (row or {}).get("fields", {}).get(f"{off}:{width}", {})
+        if "values" not in field:
+            continue
+        for n in row["names"]:
+            lay = module.LAYOUT.get(n)
+            if lay is not None and not lay[0] and off + width <= lay[2]:
+                gconds.append({"kind": "global", "name": n, "off": off, "at": lay[1] + off, "width": width,
+                               "values": sorted(field["values"])})
+                break
+    return sites, gconds
+
+
+BTDM_PTR_FIELDS = "btdm_ptr_fields.json"
+
+
+def btdm_ptr_rows(name):
+    """{argument index: row} of NAME's BT pointer-field screen (bt-ptrscreen, 2026-12-22;
+    evidence/c3-snowball-08/libbtdm_app/ptrscreen): btdm_ptr_fields.json lists, per body and address register,
+    the bytes behind the pointer whose entry value every real call site fixes (the callers' stack objects at
+    the call in flash and ROM rev3/rev101), {offset: [byte values]}, and the span of the body's loads.
+    {} for any other body."""
+    if name not in TARGETS or TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return {}
+    import json
+    import os
+    from pathlib import Path
+    # a private run (BTDM_SCREEN2_DIR) may carry its own table; without one there, the tracked table applies
+    d = os.environ.get(BTDM_SCREEN_ENV)
+    path = Path(d) / BTDM_PTR_FIELDS if d and (Path(d) / BTDM_PTR_FIELDS).is_file() else \
+        Path(__file__).resolve().parent / BTDM_PTR_FIELDS
+    rows = json.loads(path.read_text())["bodies"].get(name, {})
+    return {int(reg[1:]): row for reg, row in rows.items()}
+
+
+def _btdm_ptr_conditions(name, rows, args):
+    """The label_realize "ptrfield" conditions of a case with register arguments ARGS (one per screened
+    register the case sets; the fixture's fill in an unset register is screen (ii)'s business)."""
+    return [{"kind": "ptrfield", "name": name, "reg": 10 + k, "base": args[k] & 0xFFFFFFFF, "span": row["span"],
+             "offsets": row["offsets"], "why": "no real call site's object holds it at entry (btdm_ptr_fields.json)"}
+            for k, row in sorted(rows.items()) if k < len(args)]
+
+
+def _btdm_ptr_fixes(conds, arena, memory):
+    """[(arena offset, value)]: the case's own pointed-to bytes that are out of set, each set to the smallest
+    in-set value (the in-domain twin)."""
+    fixes = []
+    for c in conds:
+        for o, vals in sorted(c["offsets"].items(), key=lambda x: int(x[0])):
+            off = c["base"] - arena + int(o)
+            if 0 <= off < len(memory) and memory[off] not in vals:
+                fixes.append((off, min(vals)))
+    return fixes
+
+
+def btdm_screen_active(name):
+    """True when any BT screen attaches conditions to this body's cases (verify.py installs the realizer)."""
+    sites, gconds = btdm_screen2(name)
+    return bool(btdm_stub_conditions(name) or sites or gconds or btdm_ptr_rows(name))
+
+
+def _btdm_admits(real, v, arena, size):
+    """A real call site's register value set REAL admits the case's value V (screen (ii))."""
+    return v in real or ("addr" in real and (arena <= v < arena + size
+                                             or any(lo <= v < hi for lo, hi in BTDM_ADDR_RANGES)))
+
+
+def _btdm_arg_condition(sites, args, arena, size):
+    """The screen (ii) condition of a case with register arguments ARGS, or None when a site matches."""
+    vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+    wrong = [[10 + k for k in range(8) if site[k] is not None and not _btdm_admits(site[k], vals[k], arena, size)]
+             for site in sites]
+    if not all(wrong):
+        return None
+    return {"kind": "arg", "wrong": wrong, "values": {str(r): vals[r - 10] for w in wrong for r in w}}
+
+
+def _btdm_arg_fix(sites, args, arena, size):
+    """The arguments of the site needing the fewest register changes, each changed register set to that
+    site's smallest constant; None when every closest site needs an address the emulator cannot supply."""
+    vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+    best = None
+    for site in sites:
+        wrong = [k for k in range(8) if site[k] is not None and not _btdm_admits(site[k], vals[k], arena, size)]
+        if not all(any(x != "addr" for x in site[k]) for k in wrong):
+            continue
+        if best is None or len(wrong) < len(best[1]):
+            best = (site, wrong)
+    if best is None:
+        return None
+    site, wrong = best
+    fixed = list(vals)
+    for k in wrong:
+        fixed[k] = min(x for x in site[k] if x != "addr")
+    return type(args)(fixed[:max(len(args), max(wrong) + 1)])
+
+
+def _btdm_delivered(name, memory, cb):
+    """The words the family stub of CB delivers in a case whose memory is MEMORY, before any fixture
+    effect: the case's ret_by_cb script, else the family's fallback word (wave53: the callee's RET_MAP
+    slot; wave54..57: the shared RET_SLOT word)."""
+    import importlib
+    script = (getattr(memory, "ret_by_cb", None) or {})
+    if cb in script:
+        v = script[cb]
+        return [(x[0] if isinstance(x, (list, tuple)) else x) & 0xffffffff for x in (v if isinstance(v, list) else [v])
+                if isinstance(x[0] if isinstance(x, (list, tuple)) else x, int)]
+    module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+    address = module.RET_MAP[cb] if TARGETS[name][3] == "wave53" else module.RET_SLOT
+    off = address - 0x400000
+    return [int.from_bytes(bytes(memory[off:off + 4]), "little")] if 0 <= off <= len(memory) - 4 else []
+
+
 def override_entries(name, table):
     """The domain_overrides.json entries of name that apply to this tree.
 
@@ -1131,6 +1326,127 @@ def _override_twins(name, index, entry, arena, size):
 
 
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (_cases_overridden), and for libbtdm_app bodies the BT screen (i)
+    conditions (btdm_stub_screen) attached to every case not already labelled. They are attached after
+    the domain-override check, so they never change a case's digest.
+
+    Twins (the libmesh rule, targets._w5x_stub_domain): a case whose static stub words include one
+    outside a checked callee's set gets in-domain twins after every other case, when every such callee
+    is twinnable. Twin j answers each of them through ret_by_cb with the j-th value of its set (cycling),
+    j < min(BTDM_TWINS_MAX, the largest set), so both a zero and a non-zero result can appear. A twin
+    carries the conditions too: one that realizes is recorded (verify.py twins_realized) and labelled."""
+    stream = _cases_caller_domain(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    conds, twinnable = ([], {}) if (base_only or mesh_base_only) else btdm_stub_screen(name)
+    sites, gconds = ([], []) if (base_only or mesh_base_only) else btdm_screen2(name)
+    prows = {} if (base_only or mesh_base_only) else btdm_ptr_rows(name)
+    if not conds and not sites and not gconds and not prows:
+        yield from stream
+        return
+    import domain_label
+    import hashlib
+    real = {c["cb"]: set(c["real"]) for c in conds}
+    twins = []
+    arg_twins, seen_twins = [], set()
+    global_bases = 0
+
+    def case_conds(args, memory):
+        out = conds + gconds + _btdm_ptr_conditions(name, prows, args)
+        if sites:
+            ac = _btdm_arg_condition(sites, args, arena, len(memory))
+            if ac:
+                out = out + [ac]
+        return out
+
+    ptr_twins, seen_ptr = [], set()
+
+    def ptr_twin(args, memory):
+        """Pointer-field screen (bt-ptrscreen): a case whose own pointed-to bytes are out of set gets one
+        in-domain twin with them set to the smallest in-set value (deduplicated)."""
+        fixes = _btdm_ptr_fixes(_btdm_ptr_conditions(name, prows, args), arena, memory)
+        if not fixes:
+            return
+        raw = bytearray(memory)
+        for off, v in fixes:
+            raw[off] = v
+        key = (tuple(args), hashlib.sha256(bytes(raw)).hexdigest(),
+               repr(sorted((k, v) for k, v in getattr(memory, "__dict__", {}).items() if k != domain_label.COND_KEY)))
+        if key in seen_ptr:
+            return
+        seen_ptr.add(key)
+        twin = CaseMemory(bytes(raw))
+        twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                              if k not in (domain_label.COND_KEY,)})
+        twin.domain_twin = True
+        ptr_twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
+
+    for args, memory in stream:
+        if domain_label.reason_of(memory):
+            yield args, memory
+            continue
+        yield args, domain_label.conditional(memory, domain_label.conditions_of(memory) + case_conds(args, memory))
+        if getattr(memory, "domain_twin", False):
+            continue
+        if prows:
+            ptr_twin(args, memory)
+        # Screen (ii) twin (the libmesh rule, targets._w5x_stub_domain): a case no real call site matches gets
+        # one twin with the closest site's arguments (deduplicated; at most BTDM_ARG_TWINS_MAX per body)
+        if sites and len(arg_twins) < BTDM_ARG_TWINS_MAX and _btdm_arg_condition(sites, args, arena, len(memory)):
+            fixed = _btdm_arg_fix(sites, args, arena, len(memory))
+            key = (tuple(fixed), hashlib.sha256(bytes(memory)).hexdigest(),
+                   repr(sorted((k, v) for k, v in getattr(memory, "__dict__", {}).items()
+                               if k != domain_label.COND_KEY))) if fixed is not None else None
+            if key is not None and key not in seen_twins:
+                seen_twins.add(key)
+                twin = CaseMemory(bytes(memory))
+                twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                      if k not in (domain_label.COND_KEY,)})
+                twin.domain_twin = True
+                arg_twins.append((fixed, domain_label.conditional(twin, case_conds(fixed, twin))))
+        # Screen (iii) twins: a screened field whose case value is out of its writer set (or set by the family
+        # fill outside the case's bytes) gets twins holding the j-th value of the set, j < min(3, set size), for
+        # the first BTDM_GLOBAL_TWIN_BASES cases; a twin carries every condition (one that realizes is labelled)
+        if gconds and global_bases < BTDM_GLOBAL_TWIN_BASES:
+            out = [c for c in gconds if not (c["at"] + c["width"] <= len(memory) and int.from_bytes(
+                bytes(memory[c["at"]:c["at"] + c["width"]]), "little") in c["values"])]
+            if out:
+                global_bases += 1
+                for j in range(min(BTDM_TWINS_MAX, max(len(c["values"]) for c in out))):
+                    raw = bytearray(memory)
+                    overlay = list(getattr(memory, "overlay", ()) or ())
+                    for c in out:
+                        v = c["values"][j % len(c["values"])].to_bytes(c["width"], "little")
+                        if c["at"] + c["width"] <= len(raw):
+                            raw[c["at"]:c["at"] + c["width"]] = v
+                        else:
+                            overlay.append((arena + c["at"], v))
+                    twin = CaseMemory(bytes(raw))
+                    twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                          if k not in (domain_label.COND_KEY,)})
+                    if overlay:
+                        twin.overlay = tuple(overlay)
+                    twin.domain_twin = True
+                    arg_twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
+        if not conds:
+            continue
+        bad = [cb for cb in real if any(v not in real[cb] for v in _btdm_delivered(name, memory, cb))]
+        if not bad or any(cb not in twinnable for cb in bad):
+            continue
+        for j in range(min(BTDM_TWINS_MAX, max(len(twinnable[cb]) for cb in bad))):
+            twin = CaseMemory(bytes(memory))
+            twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                  if k not in (domain_label.COND_KEY,)})
+            script = dict(getattr(memory, "ret_by_cb", None) or {})
+            for cb in bad:
+                script[cb] = twinnable[cb][j % len(twinnable[cb])]
+            twin.ret_by_cb = script
+            twin.domain_twin = True
+            twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
+    yield from twins
+    yield from arg_twins
+    yield from ptr_twins
+
+
+def _cases_caller_domain(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
     oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
     index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
@@ -1147,6 +1463,16 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
 
 
 def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
+    oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
+    index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
+    never moves to another case. A missing table raises for every caller. Labels on searched-pool
+    cases name their pool and apply only while it is present (override_entries).
+
+    An entry with "match": "digest" (its key is then only a name, e.g. "hand:0") labels the case(s) whose
+    case_digest equals its sha256, wherever they sit in the stream. Use it for cases after an untracked
+    searched pool (libbtdm_app hand fixtures follow btdm_cases/), whose index moves when the pool is absent.
+    It fails closed too: an entry that matches no case raises."""
     import json
     from pathlib import Path
     path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
@@ -1163,8 +1489,19 @@ def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_onl
     import domain_label
     seen = set()
     twins = []
+    by_digest = {e["sha256"]: k for k, e in table.items() if e.get("match") == "digest"}
     for index, (args, memory) in enumerate(stream):
-        entry = table.get(str(index))
+        key = str(index)
+        entry = table.get(key)
+        if entry is not None and entry.get("match") == "digest":
+            entry = None   # a digest entry's key is a name, not an index
+        if by_digest:
+            digest = case_digest(args, memory)
+            if digest in by_digest:
+                if entry is not None:
+                    raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} has an index and a digest label")
+                key = by_digest[digest]
+                entry = table[key]
         if entry is not None:
             digest = case_digest(args, memory)
             if digest != entry["sha256"]:
@@ -1191,9 +1528,9 @@ def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_onl
                 twins.append((type(args)(twin_spec["args"]) if twin_spec["args"] is not None else args, twin))
             if entry.get("label", True):
                 memory = domain_label.label(memory, entry["reason"])
-            seen.add(str(index))
+            seen.add(key)
         yield args, memory
-    missing = sorted(set(table) - seen, key=int)
+    missing = sorted(set(table) - seen, key=lambda k: (not k.isdigit(), int(k) if k.isdigit() else 0, k))
     if missing:
         raise ValueError(f"{DOMAIN_OVERRIDES}: {name} has no case {missing[0]}")
     yield from twins

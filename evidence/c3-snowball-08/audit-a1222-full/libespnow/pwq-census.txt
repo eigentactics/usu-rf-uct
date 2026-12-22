@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Lemma PWQ writer census (espnow-ranges, 2026-12-22): globflow.py (libnet80211/globals, the fixed 12-22 tool)
+# over the 17 pinned archives (objdump -dr) and the rev0/rev3/rev101 ROMs, every esp32c3.rom*.ld plus a one-line
+# ld naming the two bytes (pwq_rr_byte3 = 0x3fcdf2fc; pwq_rr_byte101 = 0x3fcdf348), targets pwq_rr_byte3:0-0 and
+# pwq_rr_byte101:0-0. Paraphrased from the JSON (no instruction text): kind, listing, function, site, width.
+# Result: 2 interesting objects, 0 LIMIT/COARSE rows, 19439 function analyses; no ESC_* row for either byte.
+pwq_rr_byte3:0-0     STORE rom_rev3   ppProcessWaitingQueue 0x400418b6 byte store through the register holding the byte's address, offset 0
+pwq_rr_byte3:0-0     STORE rom_rev3   ppProcessWaitingQueue 0x400418cc byte store of zero, same base, offset 0
+pwq_rr_byte101:0-0   STORE rom_rev101 ppProcessWaitingQueue 0x40043dfc byte store through the register holding the byte's address, offset 0
+pwq_rr_byte101:0-0   STORE rom_rev101 ppProcessWaitingQueue 0x40043e10 byte store of zero, same base, offset 0
+# Inductive step (txcbflow2 --global-ranges, Ranges.global_stores, free entry): with the byte in [0, 1] the
+# two writers store exactly 1 and exactly 0 (rev3 and rev101). Initial value: both bytes lie in the ROM reset
+# clear table (.bss_pp_rom: rev3 [0x3fcdf234, 0x3fcdf300), rev101 [0x3fcdf280, 0x3fcdf35c)), so A-ROMBSS gives 0.

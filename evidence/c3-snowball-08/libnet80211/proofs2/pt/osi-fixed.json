@@ -1,0 +1,597 @@
+{
+ "0": [
+  "_version",
+  0,
+  false
+ ],
+ "4": [
+  "_env_is_chip",
+  0,
+  false
+ ],
+ "8": [
+  "_set_intr",
+  4,
+  false
+ ],
+ "12": [
+  "_clear_intr",
+  2,
+  false
+ ],
+ "16": [
+  "_set_isr",
+  3,
+  false
+ ],
+ "20": [
+  "_ints_on",
+  1,
+  false
+ ],
+ "24": [
+  "_ints_off",
+  1,
+  false
+ ],
+ "28": [
+  "_is_from_isr",
+  0,
+  false
+ ],
+ "32": [
+  "_spin_lock_create",
+  0,
+  false
+ ],
+ "36": [
+  "_spin_lock_delete",
+  1,
+  false
+ ],
+ "40": [
+  "_wifi_int_disable",
+  1,
+  false
+ ],
+ "44": [
+  "_wifi_int_restore",
+  2,
+  false
+ ],
+ "48": [
+  "_task_yield_from_isr",
+  0,
+  false
+ ],
+ "52": [
+  "_semphr_create",
+  2,
+  false
+ ],
+ "56": [
+  "_semphr_delete",
+  1,
+  false
+ ],
+ "60": [
+  "_semphr_take",
+  2,
+  false
+ ],
+ "64": [
+  "_semphr_give",
+  1,
+  false
+ ],
+ "68": [
+  "_wifi_thread_semphr_get",
+  0,
+  false
+ ],
+ "72": [
+  "_mutex_create",
+  0,
+  false
+ ],
+ "76": [
+  "_recursive_mutex_create",
+  0,
+  false
+ ],
+ "80": [
+  "_mutex_delete",
+  1,
+  false
+ ],
+ "84": [
+  "_mutex_lock",
+  1,
+  false
+ ],
+ "88": [
+  "_mutex_unlock",
+  1,
+  false
+ ],
+ "92": [
+  "_queue_create",
+  2,
+  false
+ ],
+ "96": [
+  "_queue_delete",
+  1,
+  false
+ ],
+ "100": [
+  "_queue_send",
+  3,
+  false
+ ],
+ "104": [
+  "_queue_send_from_isr",
+  3,
+  false
+ ],
+ "108": [
+  "_queue_send_to_back",
+  3,
+  false
+ ],
+ "112": [
+  "_queue_send_to_front",
+  3,
+  false
+ ],
+ "116": [
+  "_queue_recv",
+  3,
+  false
+ ],
+ "120": [
+  "_queue_msg_waiting",
+  1,
+  false
+ ],
+ "124": [
+  "_event_group_create",
+  0,
+  false
+ ],
+ "128": [
+  "_event_group_delete",
+  1,
+  false
+ ],
+ "132": [
+  "_event_group_set_bits",
+  2,
+  false
+ ],
+ "136": [
+  "_event_group_clear_bits",
+  2,
+  false
+ ],
+ "140": [
+  "_event_group_wait_bits",
+  5,
+  false
+ ],
+ "144": [
+  "_task_create_pinned_to_core",
+  7,
+  false
+ ],
+ "148": [
+  "_task_create",
+  6,
+  false
+ ],
+ "152": [
+  "_task_delete",
+  1,
+  false
+ ],
+ "156": [
+  "_task_delay",
+  1,
+  false
+ ],
+ "160": [
+  "_task_ms_to_tick",
+  1,
+  false
+ ],
+ "164": [
+  "_task_get_current_task",
+  0,
+  false
+ ],
+ "168": [
+  "_task_get_max_priority",
+  0,
+  false
+ ],
+ "172": [
+  "_malloc",
+  1,
+  false
+ ],
+ "176": [
+  "_free",
+  1,
+  false
+ ],
+ "180": [
+  "_event_post",
+  5,
+  false
+ ],
+ "184": [
+  "_get_free_heap_size",
+  0,
+  false
+ ],
+ "188": [
+  "_rand",
+  0,
+  false
+ ],
+ "192": [
+  "_dport_access_stall_other_cpu_start_wrap",
+  0,
+  false
+ ],
+ "196": [
+  "_dport_access_stall_other_cpu_end_wrap",
+  0,
+  false
+ ],
+ "200": [
+  "_wifi_pm_sleep_lock_acquire",
+  0,
+  false
+ ],
+ "204": [
+  "_wifi_pm_sleep_lock_release",
+  0,
+  false
+ ],
+ "208": [
+  "_phy_disable",
+  0,
+  false
+ ],
+ "212": [
+  "_phy_enable",
+  0,
+  false
+ ],
+ "216": [
+  "_phy_update_country_info",
+  1,
+  false
+ ],
+ "220": [
+  "_read_mac",
+  2,
+  false
+ ],
+ "224": [
+  "_timer_arm",
+  3,
+  false
+ ],
+ "228": [
+  "_timer_disarm",
+  1,
+  false
+ ],
+ "232": [
+  "_timer_done",
+  1,
+  false
+ ],
+ "236": [
+  "_timer_setfn",
+  3,
+  false
+ ],
+ "240": [
+  "_timer_arm_us",
+  3,
+  false
+ ],
+ "244": [
+  "_wifi_reset_mac",
+  0,
+  false
+ ],
+ "248": [
+  "_wifi_clock_enable",
+  0,
+  false
+ ],
+ "252": [
+  "_wifi_clock_disable",
+  0,
+  false
+ ],
+ "256": [
+  "_wifi_rtc_enable_iso",
+  0,
+  false
+ ],
+ "260": [
+  "_wifi_rtc_disable_iso",
+  0,
+  false
+ ],
+ "264": [
+  "_esp_timer_get_time",
+  0,
+  false
+ ],
+ "268": [
+  "_nvs_set_i8",
+  3,
+  false
+ ],
+ "272": [
+  "_nvs_get_i8",
+  3,
+  false
+ ],
+ "276": [
+  "_nvs_set_u8",
+  3,
+  false
+ ],
+ "280": [
+  "_nvs_get_u8",
+  3,
+  false
+ ],
+ "284": [
+  "_nvs_set_u16",
+  3,
+  false
+ ],
+ "288": [
+  "_nvs_get_u16",
+  3,
+  false
+ ],
+ "292": [
+  "_nvs_open",
+  3,
+  false
+ ],
+ "296": [
+  "_nvs_close",
+  1,
+  false
+ ],
+ "300": [
+  "_nvs_commit",
+  1,
+  false
+ ],
+ "304": [
+  "_nvs_set_blob",
+  4,
+  false
+ ],
+ "308": [
+  "_nvs_get_blob",
+  4,
+  false
+ ],
+ "312": [
+  "_nvs_erase_key",
+  2,
+  false
+ ],
+ "316": [
+  "_get_random",
+  2,
+  false
+ ],
+ "320": [
+  "_get_time",
+  1,
+  false
+ ],
+ "324": [
+  "_random",
+  0,
+  false
+ ],
+ "328": [
+  "_slowclk_cal_get",
+  0,
+  false
+ ],
+ "332": [
+  "_log_write",
+  3,
+  true
+ ],
+ "336": [
+  "_log_writev",
+  4,
+  false
+ ],
+ "340": [
+  "_log_timestamp",
+  0,
+  false
+ ],
+ "344": [
+  "_malloc_internal",
+  1,
+  false
+ ],
+ "348": [
+  "_realloc_internal",
+  2,
+  false
+ ],
+ "352": [
+  "_calloc_internal",
+  2,
+  false
+ ],
+ "356": [
+  "_zalloc_internal",
+  1,
+  false
+ ],
+ "360": [
+  "_wifi_malloc",
+  1,
+  false
+ ],
+ "364": [
+  "_wifi_realloc",
+  2,
+  false
+ ],
+ "368": [
+  "_wifi_calloc",
+  2,
+  false
+ ],
+ "372": [
+  "_wifi_zalloc",
+  1,
+  false
+ ],
+ "376": [
+  "_wifi_create_queue",
+  2,
+  false
+ ],
+ "380": [
+  "_wifi_delete_queue",
+  1,
+  false
+ ],
+ "384": [
+  "_coex_init",
+  0,
+  false
+ ],
+ "388": [
+  "_coex_deinit",
+  0,
+  false
+ ],
+ "392": [
+  "_coex_enable",
+  0,
+  false
+ ],
+ "396": [
+  "_coex_disable",
+  0,
+  false
+ ],
+ "400": [
+  "_coex_status_get",
+  0,
+  false
+ ],
+ "404": [
+  "_coex_condition_set",
+  2,
+  false
+ ],
+ "408": [
+  "_coex_wifi_request",
+  3,
+  false
+ ],
+ "412": [
+  "_coex_wifi_release",
+  1,
+  false
+ ],
+ "416": [
+  "_coex_wifi_channel_set",
+  2,
+  false
+ ],
+ "420": [
+  "_coex_event_duration_get",
+  2,
+  false
+ ],
+ "424": [
+  "_coex_pti_get",
+  2,
+  false
+ ],
+ "428": [
+  "_coex_schm_status_bit_clear",
+  2,
+  false
+ ],
+ "432": [
+  "_coex_schm_status_bit_set",
+  2,
+  false
+ ],
+ "436": [
+  "_coex_schm_interval_set",
+  1,
+  false
+ ],
+ "440": [
+  "_coex_schm_interval_get",
+  0,
+  false
+ ],
+ "444": [
+  "_coex_schm_curr_period_get",
+  0,
+  false
+ ],
+ "448": [
+  "_coex_schm_curr_phase_get",
+  0,
+  false
+ ],
+ "452": [
+  "_coex_schm_process_restart",
+  0,
+  false
+ ],
+ "456": [
+  "_coex_schm_register_cb",
+  2,
+  false
+ ],
+ "460": [
+  "_coex_register_start_cb",
+  1,
+  false
+ ],
+ "464": [
+  "_coex_schm_flexible_period_set",
+  1,
+  false
+ ],
+ "468": [
+  "_coex_schm_flexible_period_get",
+  0,
+  false
+ ],
+ "472": [
+  "_coex_schm_get_phase_by_idx",
+  1,
+  false
+ ]
+}
