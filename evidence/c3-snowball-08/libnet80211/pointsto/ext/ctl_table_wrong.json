@@ -1,0 +1,75 @@
+{
+ "schema": "ext-table/1",
+ "note": "DELIBERATELY WRONG control table: each entry differs from ctl_table.json in one fact (run.sh must see every difference).",
+ "functions": {
+  "ext_read": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "scalar"
+  },
+  "ext_noargs": {
+   "nargs": 2,
+   "args": [
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "void"
+  },
+  "ext_fill": {
+   "nargs": 2,
+   "args": [
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       2
+      ]
+     ],
+     "wval": "data"
+    },
+    {}
+   ],
+   "ret": "scalar"
+  },
+  "ext_derive": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar"
+  },
+  "ext_keep": {
+   "nargs": 2,
+   "args": [
+    {},
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar"
+  },
+  "ext_xfer": {
+   "nargs": 2,
+   "args": [
+    {
+     "ptr": true
+    },
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar"
+  }
+ }
+}

@@ -1,0 +1,1255 @@
+{
+ "functions": {
+  "__adddf3": {
+   "args": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 4,
+   "provenance": "libgcc double(double, double) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x4000076c (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__addsf3": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc float(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000770 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__bswapsi2": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc uint32_t(uint32_t) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000788 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__clzsi2": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc int(unsigned) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x4000079c (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__ctzsi2": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc int(unsigned) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400007a8 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__divdi3": {
+   "args": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 4,
+   "provenance": "libgcc long long(long long, long long) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400007b4 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__divsf3": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc float(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400007bc (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__eqsf2": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc int(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400007c8 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__extendsfdf2": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc double(float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400007cc (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__fixunssfsi": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc unsigned(float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400007f0 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__floatsidf": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc double(int) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400007fc (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__floatsisf": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc float(int) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000800 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__floatundisf": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc float(unsigned long long) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000808 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__floatunsidf": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc double(unsigned) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x4000080c (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__floatunsisf": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc float(unsigned) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000810 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__gesf2": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc int(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x4000081c (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__gtsf2": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc int(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000824 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__lesf2": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc int(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x4000082c (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__lshrdi3": {
+   "args": [
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 3,
+   "provenance": "libgcc long long(long long, int) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000830 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__ltsf2": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc int(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000838 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__moddi3": {
+   "args": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 4,
+   "provenance": "libgcc long long(long long, long long) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x4000083c (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__muldf3": {
+   "args": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 4,
+   "provenance": "libgcc double(double, double) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000848 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__mulsf3": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc float(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000854 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__nesf2": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc int(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x4000087c (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__popcountsi2": {
+   "args": [
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "libgcc int(unsigned) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000888 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__subdf3": {
+   "args": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 4,
+   "provenance": "libgcc double(double, double) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000894 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__subsf3": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc float(float, float) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x40000898 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__truncdfsf2": {
+   "args": [
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "libgcc float(double) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400008a4 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__udivdi3": {
+   "args": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 4,
+   "provenance": "libgcc unsigned long long(unsigned long long, unsigned long long) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400008ac (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "__umoddi3": {
+   "args": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "arity_basis": "abi",
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 4,
+   "provenance": "libgcc unsigned long long(unsigned long long, unsigned long long) (GCC internals, \"The GCC low-level runtime library\"; ilp32 soft-float: a 64-bit argument takes a register pair). Body: ROM 0x400008bc (C3 rev3 ROM, bound by esp32c3.rom*.ld). Pure arithmetic: no stores outside its frame, no callee but other libgcc routines. The result is derived from the arguments (the ptsto model treats arithmetic on a pointer as an unknown-offset pointer, so the return carries every argument). Return \"unknown\": it, or its callee __clzsi2, indexes a constant table (__clz_tab) by an argument, which the model counts as a load through the argument.",
+   "ret": "unknown"
+  },
+  "ant_dft_cfg": {
+   "args": [
+    {}
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "mmio_note": "writes the argument's bits into PHY/RF configuration registers (0x6001c000.., 0x60006000..), no DMA address register",
+   "nargs": 1,
+   "provenance": "void ant_dft_cfg(bool default_ant) (esp_phy/include/esp_private/phy.h:188) (libphy.a phy_feature.o). Body: 0x42034336, libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "ant_wifirx_cfg": {
+   "args": [
+    {},
+    {},
+    {}
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "mmio_note": "writes the argument's bits into PHY/RF configuration registers (0x6001c000.., 0x60006000..), no DMA address register",
+   "nargs": 3,
+   "provenance": "void ant_wifirx_cfg(bool, uint8_t, uint8_t) (libphy.a phy_feature.o). Body: 0x42034386, libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "ant_wifitx_cfg": {
+   "args": [
+    {},
+    {}
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "mmio_note": "writes the argument's bits into PHY/RF configuration registers (0x6001c000.., 0x60006000..), no DMA address register",
+   "nargs": 2,
+   "provenance": "void ant_wifitx_cfg(uint8_t, uint8_t) (libphy.a phy_feature.o). Body: 0x42034358, libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "chip_v7_set_chan_misc": {
+   "args": [
+    {}
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 1,
+   "provenance": "void chip_v7_set_chan_misc(uint8_t chan): the argument is only used as `zext.b` (libphy.a phy_rfpll.o). Body: 0x4202f4c6, libphy.a(phy_rfpll.o).",
+   "ret": "void"
+  },
+  "coexist_printf": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "int coexist_printf(const char *format, ...) (esp_coex/src/lib_printf.c:44) -> lib_printf.c: vsnprintf(temp, 79, format, arg) into an 80-byte stack buffer, then ESP_LOGI(tag, \"%%s\", temp). An app log hook (esp_log_set_vprintf) receives only tag and the text in temp, never the caller's arguments. vsnprintf reads the format and the conversions' arguments (%%s reads through its pointer) and writes only temp: no conversion stores through an argument, since no format string in the 8 archives contains a %%n conversion (EXT-TABLE.md, \"%%n search\": 0 of 3,444 strings with a %%). Keeps nothing. Body: not linked in the station app.",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true
+   },
+   "variadic": true
+  },
+  "crc32_le": {
+   "args": [
+    {},
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "uint32_t crc32_le(uint32_t crc, const uint8_t *buf, uint32_t len) (esp_rom/include/esp_rom_crc.h): reads buf, table-driven; keeps and writes nothing. The result mixes loaded bytes: \"unknown\". Body: ROM 0x40000628 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": "unknown"
+  },
+  "esp_coex_rom_version_get": {
+   "args": [],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 0,
+   "provenance": "uint32_t esp_coex_rom_version_get(void): returns a constant. Body: ROM 0x400018ac (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": "scalar"
+  },
+  "esp_crc8": {
+   "args": [
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "len_args": [
+    1
+   ],
+   "nargs": 2,
+   "provenance": "uint8_t esp_crc8(const uint8_t *p, unsigned len) (esp_rom efuse.h): reads p; result mixes loaded bytes. Body: ROM 0x40000640 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": "unknown"
+  },
+  "esp_event_handler_register": {
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 4,
+   "provenance": "esp_err_t esp_event_handler_register(esp_event_base_t base, int32_t id, esp_event_handler_t handler, void *arg) (esp_event/default_event_loop.c:17-26 -> esp_event_handler_register_with -> esp_event.c:856 esp_event_handler_register_with_internal; handler_instances_add stores handler and arg, esp_event.c:162-189, and the base pointer in a base node). The loop later calls handler(arg, base, id, data): arg, base and handler are retained. Body: 0x42094a0e, libesp_event.a(default_event_loop.c.obj).",
+   "ret": "scalar"
+  },
+  "esp_event_handler_unregister": {
+   "args": [
+    {
+     "ptr": true
+    },
+    {},
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 3,
+   "provenance": "esp_err_t esp_event_handler_unregister(base, id, handler) (default_event_loop.c:46-55 -> esp_event_handler_unregister_with): compares base and handler with the registered ones and frees the matching node; keeps and writes through nothing passed in. Body: 0x42094a60, libesp_event.a(default_event_loop.c.obj).",
+   "ret": "scalar"
+  },
+  "esp_mesh_send_event_internal": {
+   "args": [
+    {},
+    {
+     "cesc": true,
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "source",
+   "nargs": 3,
+   "provenance": "esp_err_t esp_mesh_send_event_internal(int32_t id, void *data, size_t size) (esp_wifi/src/mesh_event.c:20-23) -> esp_event_post(MESH_EVENT, id, data, size, 0) -> esp_event_post_to (esp_event.c:1000-1045): copies size bytes of data into a calloc'd buffer the handlers receive (memcpy at esp_event.c:1031/1033/1045). The data pointer is not kept; its contents are (cesc). Body: not linked in the station app; defined in libesp_wifi.a(mesh_event.c.obj).",
+   "ret": "scalar"
+  },
+  "esp_net80211_rom_version_get": {
+   "args": [],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 0,
+   "provenance": "uint32_t esp_net80211_rom_version_get(void): returns a constant. Body: ROM 0x40001820 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": "scalar"
+  },
+  "esp_pp_rom_version_get": {
+   "args": [],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 0,
+   "provenance": "uint32_t esp_pp_rom_version_get(void): returns a constant. Body: ROM 0x400015b0 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": "scalar"
+  },
+  "esp_wifi_connect": {
+   "args": [],
+   "basis": "source",
+   "nargs": 0,
+   "provenance": "esp_err_t esp_wifi_connect(void) (esp_wifi/src/wifi_init.c:557-566): calls esp_wifi_connect_internal() in libnet80211 (an analysed global, so its parameters already carry ESC); CONFIG_ESP_WIFI_ENABLE_ROAMING_APP is off by default. No arguments. Body: 0x42016c46, libesp_wifi.a(wifi_init.c.obj).",
+   "ret": "scalar"
+  },
+  "esp_wifi_disconnect": {
+   "args": [],
+   "basis": "source",
+   "nargs": 0,
+   "provenance": "esp_err_t esp_wifi_disconnect(void) (esp_wifi/src/wifi_init.c:568-577): calls esp_wifi_disconnect_internal() in libnet80211 (an analysed global, so its parameters already carry ESC); CONFIG_ESP_WIFI_ENABLE_ROAMING_APP is off by default. No arguments. Body: not linked in the station app; defined in libesp_wifi.a(wifi_init.c.obj).",
+   "ret": "scalar"
+  },
+  "ets_backup_dma_copy": {
+   "args": [
+    {
+     "ptr": true,
+     "retain": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true,
+     "retain": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true,
+     "retain": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true,
+     "retain": true,
+     "write": "any",
+     "wval": "ptr"
+    }
+   ],
+   "basis": "conservative",
+   "nargs": 4,
+   "provenance": "void ets_backup_dma_copy(uint32_t reg, uint32_t mem_addr, uint32_t num, bool to_mem) (bt/controller/esp32c3/bt.c:309): copies num words between peripheral registers from reg and memory at mem_addr through the backup DMA and waits for it. Called by libpp wdev.o with mem_addr a wdev backup buffer. Body: ROM 0x4000005c (C3 rev3 ROM, bound by esp32c3.rom*.ld). CONSERVATIVE: the ROM body calls through a function pointer (0x400460be, 0x400460f8) the checker does not resolve, so every argument is treated as kept and written through.",
+   "ret": "void"
+  },
+  "ets_delay_us": {
+   "args": [
+    {}
+   ],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "void ets_delay_us(uint32_t us) (esp_rom_sys.h): busy-waits on the CPU cycle counter. Body: ROM 0x40000050 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": "void"
+  },
+  "ets_printf": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "rom-contract",
+   "nargs": 1,
+   "provenance": "int ets_printf(const char *fmt, ...) (esp_rom_sys.h): ROM printf to the ROM console; reads only. Checker stub (callee of ROM helpers); not called by the 8 archives.",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true
+   },
+   "variadic": true
+  },
+  "free": {
+   "args": [
+    {
+     "cesc": true,
+     "ptr": true,
+     "write": "any",
+     "wval": "data"
+    }
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "void free(void *) -> heap_caps_free (esp_libc/src/heap.c:32-35, heap/heap_caps_base.c) -> multi_heap_free -> tlsf_free. Keeps no pointer to the block for any live object: TLSF links the block into its free lists and writes free-list links (addresses of other free blocks) into it. cesc: the block's old contents stay in memory a later non-zeroing allocation hands to other code, so they escape (sound; dropping this needs a ruling on reads of indeterminate heap memory). Default sdkconfig: no heap tracing or poisoning hooks. Body: 0x40386994, libesp_libc.a(heap.c.obj).",
+   "ret": "void"
+  },
+  "hexstr2bin": {
+   "args": [
+    {
+     "ptr": true,
+     "xfer": 1
+    },
+    {
+     "ptr": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {}
+   ],
+   "basis": "app-disasm",
+   "check": {
+    "where": "app"
+   },
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "int hexstr2bin(const char *hex, u8 *buf, size_t len) (wpa_supplicant/src/utils/common.c:73): reads 2*len hex characters, writes len bytes to buf (byte stores, data). Body: 0x420789fa, libwpa_supplicant.a(common.c.obj). The characters of hex flow (converted) only into buf: a0 xfer to a1.",
+   "ret": "scalar"
+  },
+  "memcmp": {
+   "args": [
+    {
+     "ptr": true
+    },
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "int memcmp(const void *, const void *, size_t) (ISO C11 7.24.4.1): reads both arguments, keeps and writes nothing. Its result is a difference of loaded bytes: in the model a value loaded through an argument, so \"unknown\". Body: 0x403869e6, libesp_libc.a(memcmp.c.obj).",
+   "ret": "unknown"
+  },
+  "memcpy": {
+   "args": [
+    {
+     "ptr": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "kind": "copy",
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "void *memcpy(void *dst, const void *src, size_t n) (ISO C11 7.24.2.1): copies n bytes of src into dst, returns dst. kind copy: ptsto's block-copy model (contents of src flow into dst). Body: 0x40386a24, libesp_libc.a(memcpy.c.obj).",
+   "ret": {
+    "derived": [
+     0
+    ],
+    "offset": "same"
+   }
+  },
+  "memmove": {
+   "args": [
+    {
+     "ptr": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "kind": "copy",
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "void *memmove(void *dst, const void *src, size_t n) (ISO C11 7.24.2.2): copies n bytes of src into dst, returns dst. kind copy: ptsto's block-copy model (contents of src flow into dst). Body: 0x40386af8, libesp_libc.a(memmove.c.obj).",
+   "ret": {
+    "derived": [
+     0
+    ],
+    "offset": "same"
+   }
+  },
+  "memset": {
+   "args": [
+    {
+     "ptr": true,
+     "write": "any"
+    },
+    {},
+    {}
+   ],
+   "basis": "libc",
+   "kind": "zero",
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "void *memset(void *s, int c, size_t n) (ISO C11 7.24.6.1): writes the byte c to n bytes, returns s. kind zero. Body: ROM 0x40000354 (C3 rev3 ROM, bound by esp32c3.rom*.ld). Not machine-checked: the ROM body jumps into its unrolled store sequence through a computed address (ext_check.py cannot follow it).",
+   "ret": {
+    "derived": [
+     0
+    ],
+    "offset": "same"
+   }
+  },
+  "mesh_printf": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "int mesh_printf(const char *format, ...) (esp_wifi/src/lib_printf.c:99) -> lib_printf.c: vsnprintf(temp, 79, format, arg) into an 80-byte stack buffer, then ESP_LOGI(tag, \"%%s\", temp). An app log hook (esp_log_set_vprintf) receives only tag and the text in temp, never the caller's arguments. vsnprintf reads the format and the conversions' arguments (%%s reads through its pointer) and writes only temp: no conversion stores through an argument, since no format string in the 8 archives contains a %%n conversion (EXT-TABLE.md, \"%%n search\": 0 of 3,444 strings with a %%). Keeps nothing. Body: not linked in the station app; defined in libesp_wifi.a(lib_printf.c.obj).",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true
+   },
+   "variadic": true
+  },
+  "net80211_printf": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "int net80211_printf(const char *format, ...) (esp_wifi/src/lib_printf.c:72) -> lib_printf.c: vsnprintf(temp, 79, format, arg) into an 80-byte stack buffer, then ESP_LOGI(tag, \"%%s\", temp). An app log hook (esp_log_set_vprintf) receives only tag and the text in temp, never the caller's arguments. vsnprintf reads the format and the conversions' arguments (%%s reads through its pointer) and writes only temp: no conversion stores through an argument, since no format string in the 8 archives contains a %%n conversion (EXT-TABLE.md, \"%%n search\": 0 of 3,444 strings with a %%). Keeps nothing. Body: 0x4208e13c, libesp_wifi.a(lib_printf.c.obj).",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true
+   },
+   "variadic": true
+  },
+  "noise_check_loop": {
+   "args": [],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 0,
+   "provenance": "void noise_check_loop(...): the body reads no argument register (libpp pm.o passes a0=a1=1) (libphy.a phy_api.o). Body: 0x42034106, libphy.a(phy_api.o).",
+   "ret": "void"
+  },
+  "phy_chan_dump_cfg": {
+   "args": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "mmio_note": "writes the argument's bits into PHY/RF configuration registers (0x6001c000.., 0x60006000..), no DMA address register",
+   "nargs": 5,
+   "provenance": "void phy_chan_dump_cfg(5 x small integer) (libphy.a phy_feature.o). Body: not linked in the station app; defined in libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "phy_chan_filt_set": {
+   "args": [
+    {},
+    {}
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 2,
+   "provenance": "void phy_chan_filt_set(bool, bool): arguments only branched on (libphy.a phy_feature.o). Body: not linked in the station app; defined in libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "phy_change_channel": {
+   "args": [
+    {
+     "ptr": true,
+     "retain": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {},
+    {
+     "ptr": true,
+     "retain": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true,
+     "retain": true,
+     "write": "any",
+     "wval": "ptr"
+    }
+   ],
+   "basis": "conservative",
+   "nargs": 4,
+   "provenance": "int phy_change_channel(chan, a1, a2, a3): `mv a1,a3; call set_chanfreq`; returns 0 (wl_chm.o passes a0=chan, a1=1, a2=0, a3=a stack word) (libphy.a phy_api.o). Body: 0x420340e8, libphy.a(phy_api.o). CONSERVATIVE: set_chanfreq's call tree is deeper than the checker follows (a0, a2, a3 reach unanalysed callees), so a0, a2 and a3 are treated as kept and written through; a1 is overwritten before any read.",
+   "ret": "scalar"
+  },
+  "phy_disable_low_rate": {
+   "args": [],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 0,
+   "provenance": "void phy_disable_low_rate(void) (libphy.a phy_feature.o). Body: 0x420344ac, libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "phy_enable_low_rate": {
+   "args": [],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 0,
+   "provenance": "void phy_enable_low_rate(void) (libphy.a phy_feature.o). Body: 0x42034480, libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "phy_get_most_tpw": {
+   "args": [],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 0,
+   "provenance": "int8_t phy_get_most_tpw(void): reads phy_param (libphy.a phy_feature.o). Body: not linked in the station app; defined in libphy.a(phy_feature.o).",
+   "ret": "scalar"
+  },
+  "phy_set_most_tpw": {
+   "args": [
+    {
+     "narrow_store": true
+    }
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 1,
+   "provenance": "void phy_set_most_tpw(int8_t): `sb a0,152(phy_param)` then a tail call with phy_param bytes (libphy.a phy_feature.o). Body: 0x42034152, libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "pp_printf": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "int pp_printf(const char *format, ...) (esp_wifi/src/lib_printf.c:45) -> lib_printf.c: vsnprintf(temp, 79, format, arg) into an 80-byte stack buffer, then ESP_LOGI(tag, \"%%s\", temp). An app log hook (esp_log_set_vprintf) receives only tag and the text in temp, never the caller's arguments. vsnprintf reads the format and the conversions' arguments (%%s reads through its pointer) and writes only temp: no conversion stores through an argument, since no format string in the 8 archives contains a %%n conversion (EXT-TABLE.md, \"%%n search\": 0 of 3,444 strings with a %%). Keeps nothing. Body: 0x4208e112, libesp_wifi.a(lib_printf.c.obj).",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true
+   },
+   "variadic": true
+  },
+  "putchar": {
+   "args": [
+    {}
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "int putchar(int) (ISO C11 7.21.7.8): scalar argument. Body: not linked in the station app; defined in libc.a(libc_tinystdio_putchar.c.o).",
+   "ret": "scalar"
+  },
+  "puts": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "int puts(const char *) (ISO C11 7.21.7.9; picolibc tinystdio puts.c): writes the string's characters and a newline to stdout through the FILE's put function (ESP-IDF console/VFS), which copies characters; keeps no pointer. Body: 0x4209069c, libc.a(libc_tinystdio_puts.c.o).",
+   "ret": "scalar"
+  },
+  "register_chipv7_phy_init_param": {
+   "args": [
+    {
+     "cesc": true,
+     "ptr": true
+    }
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "nargs": 1,
+   "provenance": "void register_chipv7_phy_init_param(const void *param) (libphy.a phy_init.o): copies fields of the init parameter table into libphy globals: contents escape (cesc). Body: 0x4202d612, libphy.a(phy_init.o).",
+   "ret": "void"
+  },
+  "rom_read_hw_noisefloor": {
+   "args": [],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 0,
+   "provenance": "int16_t rom_read_hw_noisefloor(void): reads a PHY register. Body: ROM 0x400019d4 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": "scalar"
+  },
+  "roundup2": {
+   "args": [
+    {},
+    {}
+   ],
+   "basis": "rom-disasm",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "int roundup2(int x, int size): arithmetic only. Body: ROM 0x40001894 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": {
+    "derived": [
+     0,
+     1
+    ],
+    "offset": "unknown"
+   }
+  },
+  "sc_printf": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 1,
+   "provenance": "int sc_printf(const char *format, ...) (esp_wifi/src/lib_printf.c:54) -> lib_printf.c: vsnprintf(temp, 79, format, arg) into an 80-byte stack buffer, then ESP_LOGI(tag, \"%%s\", temp). An app log hook (esp_log_set_vprintf) receives only tag and the text in temp, never the caller's arguments. vsnprintf reads the format and the conversions' arguments (%%s reads through its pointer) and writes only temp: no conversion stores through an argument, since no format string in the 8 archives contains a %%n conversion (EXT-TABLE.md, \"%%n search\": 0 of 3,444 strings with a %%). Keeps nothing. Body: not linked in the station app; defined in libesp_wifi.a(lib_printf.c.obj).",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true
+   },
+   "variadic": true
+  },
+  "set_rx_sense": {
+   "args": [
+    {}
+   ],
+   "basis": "archive-disasm",
+   "check": {
+    "where": "obj"
+   },
+   "mmio_note": "writes the argument's bits into PHY/RF configuration registers (0x6001c000.., 0x60006000..), no DMA address register",
+   "nargs": 1,
+   "provenance": "void set_rx_sense(int8_t) (libphy.a phy_feature.o). Body: 0x420344d8, libphy.a(phy_feature.o).",
+   "ret": "void"
+  },
+  "snprintf": {
+   "args": [
+    {
+     "ptr": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {},
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 3,
+   "provenance": "int snprintf(char *s, size_t n, const char *format, ...) (ISO C11 7.21.6.5); picolibc tinystdio. Writes formatted text into s; reads format and the conversions' arguments. %s copies the bytes of a string argument into s, so the variadic arguments' contents may reach s and nowhere else: varargs xfer to a0, and wval ptr on s (sound for byte copies). No %n in any format string of the 8 archives (EXT-TABLE.md). Body: 0x4209071c, libc.a(libc_tinystdio_snprintf.c.o).",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true,
+    "xfer": 0
+   },
+   "variadic": true
+  },
+  "sprintf": {
+   "args": [
+    {
+     "ptr": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "source",
+   "nargs": 2,
+   "provenance": "int sprintf(char *s, const char *format, ...) (ISO C11 7.21.6.6); picolibc tinystdio. Writes formatted text into s; reads format and the conversions' arguments. %s copies the bytes of a string argument into s, so the variadic arguments' contents may reach s and nowhere else: varargs xfer to a0, and wval ptr on s (sound for byte copies). No %n in any format string of the 8 archives (EXT-TABLE.md). Body: 0x4209078c, libc.a(libc_tinystdio_sprintf.c.o).",
+   "ret": "scalar",
+   "varargs": {
+    "ptr": true,
+    "xfer": 0
+   },
+   "variadic": true
+  },
+  "strcmp": {
+   "args": [
+    {
+     "ptr": true
+    },
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 2,
+   "provenance": "int strcmp(const char *, const char *) (ISO C11 7.24.4.2): reads both arguments, keeps and writes nothing. Its result is a difference of loaded bytes: in the model a value loaded through an argument, so \"unknown\". Body: 0x40386cd0, libesp_libc.a(strcmp.S.obj).",
+   "ret": "unknown"
+  },
+  "strcpy": {
+   "args": [
+    {
+     "ptr": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "kind": "copy",
+   "nargs": 2,
+   "provenance": "char *strcpy(char *dst, const char *src) (ISO C11 7.24.2.3): copies bytes of src into dst, returns dst. Modelled as a block copy (kind copy), not as characters: the bytes copied are whatever src holds. Body: 0x40386de6, libesp_libc.a(strcpy.c.obj).",
+   "ret": {
+    "derived": [
+     0
+    ],
+    "offset": "same"
+   }
+  },
+  "strlen": {
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "nargs": 1,
+   "provenance": "size_t strlen(const char *) (ISO C11 7.24.6.3): reads only. The result is end - start, arithmetic on the argument, so derived. Body: ROM 0x40000374 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": {
+    "derived": [
+     0
+    ],
+    "offset": "unknown"
+   }
+  },
+  "strncmp": {
+   "args": [
+    {
+     "ptr": true
+    },
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "int strncmp(const char *, const char *, size_t) (ISO C11 7.24.4.4): reads both arguments, keeps and writes nothing. Its result is a difference of loaded bytes: in the model a value loaded through an argument, so \"unknown\". Body: 0x40386e42, libesp_libc.a(strncmp.c.obj).",
+   "ret": "unknown"
+  },
+  "strncpy": {
+   "args": [
+    {
+     "ptr": true,
+     "write": "any",
+     "wval": "ptr"
+    },
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "kind": "copy",
+   "len_args": [
+    2
+   ],
+   "nargs": 3,
+   "provenance": "char *strncpy(char *dst, const char *src, size_t n) (ISO C11 7.24.2.4): copies bytes of src into dst, returns dst. Modelled as a block copy (kind copy), not as characters: the bytes copied are whatever src holds. Body: 0x40386eb8, libesp_libc.a(strncpy.c.obj).",
+   "ret": {
+    "derived": [
+     0
+    ],
+    "offset": "same"
+   }
+  },
+  "strnlen": {
+   "args": [
+    {
+     "ptr": true
+    },
+    {}
+   ],
+   "basis": "libc",
+   "check": {
+    "where": "app"
+   },
+   "len_args": [
+    1
+   ],
+   "nargs": 2,
+   "provenance": "size_t strnlen(const char *, size_t) (POSIX.1-2008): reads only; the result is arithmetic on both arguments. Body: ROM 0x40000404 (C3 rev3 ROM, bound by esp32c3.rom*.ld).",
+   "ret": {
+    "derived": [
+     0,
+     1
+    ],
+    "offset": "unknown"
+   }
+  }
+ },
+ "schema": "ext-table/1"
+}
