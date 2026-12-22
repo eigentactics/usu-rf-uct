@@ -14,7 +14,7 @@ register at a call outside libnet80211, or at a function-pointer call or jump.
 
 For a row to be harmless to a window, the callee must not write `g_ic`+116..119 (or +509)
 through that address from another task, either during the call or later through a retained
-copy. The classes below settle 77 of the 81 rows; 4 stay open.
+copy. The classes below settle 78 of the 81 rows; 3 stay open.
 
 ## Classes
 
@@ -91,7 +91,7 @@ copy. The classes below settle 77 of the 81 rows; 4 stay open.
 | `hostap_recv_mgmt` | 0xaec | ESC_IND | via a4 | a5 | [320, 1340] | NS | slot 176 `_free` takes a0 only |
 | `ieee80211_ampdu_start_age_timer` | 0x5a | ESC_IND | via a5 | a0 | [588, 588] | T | slot 240 `_timer_arm_us(g_ic+588)` |
 | `ieee80211_ampdu_stop_age_timer.isra.0` | 0x26 | ESC_IND | jr a5 | a0 | [588, 588] | T | tail slot 228 `_timer_disarm(g_ic+588)` |
-| `ieee80211_crypto_decap` | 0x9e | ESC_IND | via a5 | a0 | [304, 304] [420, 420] | O | `key->cipher->decap(key,…)` with key loaded from the key table at a node-derived index (provenance: heap points-to) |
+| `ieee80211_crypto_decap` | 0x9e | ESC_IND | via a5 | a0 | [304, 304] [420, 420] | P | `key->cipher->decap(key,…)` (key loaded at a node-derived index). The function runs only on ppTask: its direct-call roots are receive dispatch (`sta_rx_cb`, receive slots) and the `ieee80211_ampdu_age_handle` timer. The `net80211_funcs`+96 slot it is stored in has no reader in flash (relocation grep) or ROM (`romslotscan.py`, [rom-n80slots.txt](rom-n80slots.txt); a cross-check, not a census). Cipher decap functions keep no copy of the key pointer |
 | `ieee80211_crypto_decap` | 0x9e | ESC_IND | via a5 | a4 | [0, 0] | NL | every filler of cipher slot +20 (`ccmp/tkip/wep/gcmp/sms4_decap`, `.data.*` R_RISCV_32): a4 dead |
 | `ieee80211_crypto_encap` | 0x72 | ESC_IND | via a5 | a0 | [420, 420] | O | `key->cipher->encap(key,…)`, key loaded at a node-derived index; transmit path, context not settled |
 | `ieee80211_ht_attach` | 0x120 | ESC_IND | via a5 | a0 | [588, 588] | T | slot 236 `_timer_setfn(g_ic+588, ieee80211_ampdu_timeout, 0)` |
@@ -119,14 +119,13 @@ copy. The classes below settle 77 of the 81 rows; 4 stay open.
 | `wifi_set_wps_cb_process` | 0x28 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 |
 
 
-## The four open rows
+## The three open rows
 
 | Row | Why open |
 |---|---|
 | `esp_wifi_set_ap_key_internal` 0x64 a0 | `_free` of a key-table entry read at a node-derived index. Its caller is ESP-IDF hostapd. Some of hostapd's entry points run on ppTask (`wpa_funcs` calls, eloop timers via `esp_wifi_ipc_internal`), but ESP-IDF also runs `esp_wpa3_hostap_task`. Settling it needs either a context census of ESP-IDF's hostapd or the index bound, which is in the area of a private lead |
 | `free_bss_info` 0x54 a0 | `_free(bss)`. The record's provenance needs a heap points-to lemma, and callers include the mesh task and public mesh APIs |
 | `ieee80211_crypto_encap` 0x72 a0 | `key->cipher->encap(key, …)`, with key loaded at a node-derived index; transmit path, whose task context is not settled here |
-| `ieee80211_crypto_decap` 0x9e a0 | as encap, on the receive side. Its roots are receive dispatch, the ampdu age timer and its own `net80211_funcs` slot; the slot's readers are not censused here |
 
 ## Reproduce
 

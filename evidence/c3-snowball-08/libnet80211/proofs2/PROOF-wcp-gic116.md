@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # wifi_connect_process 0xfc: g_ic+116 does not change inside the entry window (CONDITIONAL)
 
 Author: n80-proofs2 (claude/n80-proofs2), 2026-12-21. **Status: conditional, for review of its
-closed parts. Premise E (the escape residue, §4) is reduced to 4 open rows, so the site is not
+closed parts. Premise E (the escape residue, §4) is reduced to 3 open rows, so the site is not
 proposed for `tools/infeasible_sites.json` yet.** It shares the window, **[P-abort]** (accepted,
 2026-12-21 rulings) and Corollary P1 with [PROOF-wcp-menuconfig97.md](PROOF-wcp-menuconfig97.md)
 (cited below as M§n).
@@ -77,7 +77,7 @@ functions load `g_ic_ptr` (`lui r,0x3fce0` with `-1952(r)`). None of them contai
 immediate offset of 113..119. That is an intra-procedural check only: a ROM callee that receives
 `g_ic` as an argument is not covered. It belongs to premise E.
 
-## 4. Premise E: the escape residue (77 of 81 rows settled, 4 open)
+## 4. Premise E: the escape residue (78 of 81 rows settled, 3 open)
 
 The census's 30 escape groups are 81 distinct (site, register) rows. In each, a `g_ic`-derived
 address is in a register at a call outside libnet80211 or at a function-pointer call. Premise E is
@@ -93,23 +93,22 @@ later through a retained copy.
 | T | 14 | `ETSTimer` at +588/+700 in timer slots |
 | R | 10 | read-only, non-retaining libpp callees |
 | NR | 6 | ROM-bound callees |
-| P | 5 | ppTask-only functions with synchronous callees |
+| P | 6 | ppTask-only functions with synchronous callees |
 | K | 4 | FTM, not linked |
 | V | 2 | variadic, formatted only |
 | M | 2 | `read_mac` |
 | NJ | 1 | jump table |
 
-Four rows stay open, all in the provenance of a loaded pointer:
+Three rows stay open, all in the provenance of a loaded pointer:
 
 - `esp_wifi_set_ap_key_internal` 0x64;
 - `free_bss_info` 0x54;
-- `ieee80211_crypto_encap` 0x72;
-- `ieee80211_crypto_decap` 0x9e.
+- `ieee80211_crypto_encap` 0x72.
 
-Each needs either a context census (ESP-IDF hostapd, the transmit path, the decap slot's readers)
+Each needs either a context census (ESP-IDF hostapd, the transmit path)
 or a heap points-to lemma. One index bound involved is in the area of a private lead.
 
-Until those four close, 0xfc stays one-way and `wifi_connect_process` stays partial.
+Until those three close, 0xfc stays one-way and `wifi_connect_process` stays partial.
 
 ## Reproduce
 

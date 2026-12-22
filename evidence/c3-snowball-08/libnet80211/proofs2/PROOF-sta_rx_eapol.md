@@ -37,15 +37,16 @@ Every reference to `sta_rx_eapol` in the 17 archives (`cg.py refs`):
 - `sta_input` +0x124, `R_RISCV_CALL`;
 - `net80211_funcs_init` +0x15e/+0x162, which stores it in `net80211_funcs`+104.
 
-No flash function loads `net80211_funcs`+104. Two flash functions load +104, from other bases:
-`wifi_set_config_process` from `g_ic`+436 (`wpa_funcs`) and `wifi_softap_set_config`. In rev0,
-rev3 and rev101 ROM, the functions that load `net80211_funcs` (0x3fcdf86c) are `pm_dream`,
-`pm_sleep`, `pm_parse_beacon`, `pp_post`, `ppTask`, `wDevCheckBlockError`,
-`ieee80211_recycle_cache_eb`, `sta_input`, `ampdu_dispatch*`, `ieee80211_ampdu_reorder`,
-`wifi_rf_phy_enable` and `ieee80211_decap`. Of these, only `sta_input` (and `pp_post`, from another
-base) has a `,104(` access.
+No function reads the `net80211_funcs`+104 slot:
 
-So `sta_rx_eapol` runs inside `sta_input`, flash or ROM. That is the receive dispatch, which runs on
+- **Flash.** The two flash functions that load +104 do so from other bases:
+  `wifi_set_config_process` from `g_ic`+436 (`wpa_funcs`), and `wifi_softap_set_config`.
+- **ROM (rev0, rev3, rev101).** `romslotscan.py` lists every slot read through the
+  `net80211_funcs` cell ([rom-n80slots.txt](rom-n80slots.txt)) and finds none at +104. Its
+  control: `sta_input`, `ieee80211_decap` and `ieee80211_ampdu_reorder` read slot +112 through
+  the cell. The scan is a cross-check, not a census.
+
+So `sta_rx_eapol` runs only inside flash `sta_input`. That is the receive dispatch, which runs on
 ppTask (PROOF-started §C, the receive-dispatch row).
 
 ## 3. Every writer of g_ic+509 and how it is settled
@@ -79,14 +80,14 @@ lists none in those functions).
 
 These are the same 81 rows as for `g_ic`+116 ([ESCAPES-gic.md](ESCAPES-gic.md)), and every settled
 class carries over to +509: T writes +588..+607/+700..+719, M writes +520..+531, and the other
-classes do not write through the address. The same 4 rows stay open.
+classes do not write through the address. The same 3 rows stay open.
 
 ## 5. What would close it
 
 - A ruling or proof for `ieee80211_set_tim`'s off-ppTask callers and its offset bound. This is held
   (private), because the bound is in a private lead's area.
 - A context census of ESP-IDF hostapd for `esp_wifi_set_ap_key_internal`.
-- The four open escape rows.
+- The three open escape rows.
 
 With these closed, 0x1e2 fall-through is infeasible, and 0x1e8 is unreachable with it.
 
