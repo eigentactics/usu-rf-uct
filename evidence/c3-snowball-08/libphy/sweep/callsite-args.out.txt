@@ -42,4 +42,5 @@ control ram2_rfpll_cap_track +0x70 -> ram2_rfpll_cap_correct a0: open (expected)
 control tx_cap_init +0xf4 -> rfcal_txcap a3: open (expected)
 control freq_i2c_data_write +0x1e -> freq_get_i2c_data a0: open (expected)
 control set_rx_gain_param join a2 paths: [1, 3] (expected [1, 3])
+control freq_get_i2c_data 0xfa a5 (switch target): open (expected)
 open: 0; controls failed: 0

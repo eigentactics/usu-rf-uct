@@ -31,6 +31,11 @@ STATUS_SEQ_MAX = 16
 # recover them (local/regress/cs3-abs), so switching them would widen the exemption table.
 ABS_MODEL_TARGETS = {"rx_chan_dc_sort", "pbus_rx_dco_cal", "phy_rx_gain_check"}
 STATUS_SEQ_TARGETS = {"ram2_rfpll_cap_correct"}
+# phyfun_slot_40 is ROM rom_get_data_sat(v, hi, lo) in the default image (rev3 g_phyFuns_instance
+# word 10; phy_get_romfunc_addr does not override it): hi when v > hi, else lo when v < lo, else v
+# (signed). ram2_rfpll_cap_correct clamps its trial cap with it, and a constant return gave values the
+# real callee cannot (review 84); opt-in so every other target keeps its RET_MAP return.
+CLAMP_MODEL_TARGETS = {"ram2_rfpll_cap_correct"}
 # phy_ftm_delay_cal: per-call sequences at FTM_SEQ.  u32 power index, u32
 # power count, then up to FTM_SEQ_MAX u32 values that phyfun_slot_268 (the
 # tone measurement) stores as the third output word (the power retail
@@ -495,6 +500,11 @@ def handle(machine, callback, cpu, arena):
         cpu.reg_write(rv.UC_RISCV_REG_A0, v); return
 
     target = getattr(machine, "name", None)
+    if callback == "phyfun_slot_40" and target in CLAMP_MODEL_TARGETS:
+        machine.band_calls.append((callback, a0, a1, a2))
+        v, hi, lo = _s32(a0), _s32(a1), _s32(a2)
+        cpu.reg_write(rv.UC_RISCV_REG_A0, (hi if v > hi else (lo if v < lo else v)) & 0xFFFFFFFF); return
+
     if callback == "phyfun_slot_256" and target in ABS_MODEL_TARGETS:
         machine.band_calls.append((callback, a0))
         cpu.reg_write(rv.UC_RISCV_REG_A0, abs(_s32(a0)) & 0xFFFFFFFF); return

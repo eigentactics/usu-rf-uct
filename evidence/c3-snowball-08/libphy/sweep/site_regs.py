@@ -10,7 +10,9 @@ target; an indirect jump other than a return or a relocated tail call goes to ev
 fails closed) and checks:
   D  the entry copy (the one instruction that copies the argument into the register; none when
      the register is the argument itself) lies on every path from entry to the site: with the copy
-     removed, the site is unreachable from entry;
+     removed, the site is unreachable from entry; and (I, added after review 84) the argument is
+     intact at the copy: no write of the argument register (a call counts) lies on a path from entry
+     to the copy, and the copy lies on no cycle;
   K  no other write of the register reaches the site: from each other write (an instruction with
      the register as destination, and, for an a/t register, every call) the site is unreachable.
      Callee-saved s registers survive calls (RISC-V psABI; every callee is compiled code).
@@ -52,10 +54,14 @@ SITES = [
     ("phy_tx_cal.o", "txdc_cal_init", 0x76, "s3", "a3", 0, 0x9a),
 ]
 # Controls, each of which must FAIL: a register the body rewrites in a loop before the site (s0, the
-# outer loop index, starts at a1 and is incremented), and a wrong constant for a real site (the
-# outcome check must catch it).
-CONTROLS = [("phy_rx_cal.o", "set_rx_gain_cal_dc", 0x10a, "s0", "a1", 0, 0x318),
-            ("phy_rx_gain.o", "gen_rx_gain_table", 0xd8, "s7", "a6", 1, 0x108)]
+# outer loop index, starts at a1 and is incremented); a wrong constant for a real site (the outcome
+# check must catch it); and review 84's mutants of gen_rx_gain_table, applied to the parsed listing:
+# M1 clobbers the argument before its copy (0x3c, which copies a4, rewritten to write a6), M2
+# writes the tested register inside the loop (0x9a rewritten to load a constant into s7).
+CONTROLS = [("phy_rx_cal.o", "set_rx_gain_cal_dc", 0x10a, "s0", "a1", 0, 0x318, None),
+            ("phy_rx_gain.o", "gen_rx_gain_table", 0xd8, "s7", "a6", 1, 0x108, None),
+            ("phy_rx_gain.o", "gen_rx_gain_table", 0xd8, "s7", "a6", 0, 0x108, (0x3c, "mv", "a6,a4")),
+            ("phy_rx_gain.o", "gen_rx_gain_table", 0xd8, "s7", "a6", 0, 0x108, (0x9a, "li", "s7,1"))]
 
 BRANCHES = ("beq", "bne", "blt", "bge", "bltu", "bgeu", "beqz", "bnez", "blez", "bgez", "bltz", "bgtz")
 NODEST = BRANCHES + ("sw", "sh", "sb", "j", "jr", "ret", "jalr", "jal", "fence", "ecall", "ebreak")
@@ -149,8 +155,10 @@ def outcome(insns, site, const):
     return None
 
 
-def check(lib, member, body, site, reg, arg, const, reached):
+def check(lib, member, body, site, reg, arg, const, reached, mutate=None):
     insns, labels, relocs = listing(lib, member, body)
+    if mutate:   # controls: replace one instruction (offset, mnemonic, operands) in the parsed listing
+        insns = [(o, mutate[1], mutate[2]) if o == mutate[0] else (o, mn, ops) for o, mn, ops in insns]
     succ = cfg(insns, labels, relocs)
     # Induction: if the site always sees the constant, its other arm is never taken; so the check runs
     # on the graph without that edge (writes reachable only through it do not count).
@@ -179,6 +187,16 @@ def check(lib, member, body, site, reg, arg, const, reached):
     d_ok = True
     if reg != arg:
         d_ok = len(copies) == 1 and not reaches(succ, [0], site, removed=copies[0])
+        if d_ok:
+            c = copies[0]
+            # I: the argument register is intact at the copy: no write of it (calls clobber every a
+            # register) lies on a path from entry to the copy, and the copy is on no cycle (it runs once).
+            arg_writes = [o for o, mn, ops in insns
+                          if o != c and ((mn not in NODEST and ops and ops.split(",")[0].strip() == arg)
+                                         or mn in ("jal", "jalr"))]
+            d_ok = not reaches(succ, succ.get(c, []), c) and not any(
+                (w == 0 or reaches(succ, [0], w, removed=c)) and reaches(succ, succ.get(w, []), c)
+                for w in arg_writes)
     k_bad = [w for w in writes if w in live and reaches(succ, succ.get(w, []), site)]
     if taken != reached:
         k_bad.append(f"outcome {taken if taken is None else hex(taken)} != reached")
@@ -194,9 +212,11 @@ def main():
         fails += not ok
         print(f"{body} 0x{site:x} {reg}<-{arg}={const} -> 0x{reached:x}: copy {[hex(c) for c in copies]} other writes "
               f"{[hex(w) for w in writes]} D={'ok' if d_ok else 'FAIL'} K={'ok' if not k_bad else 'FAIL ' + str([hex(w) if isinstance(w, int) else w for w in k_bad])}")
-    for member, body, site, reg, arg, const, reached in CONTROLS:
-        copies, writes, d_ok, k_bad = check(lib, member, body, site, reg, arg, const, reached)
-        hit = bool(k_bad)
+    for member, body, site, reg, arg, const, reached, mutate in CONTROLS:
+        copies, writes, d_ok, k_bad = check(lib, member, body, site, reg, arg, const, reached, mutate)
+        hit = bool(k_bad) or not d_ok
+        if not d_ok:
+            k_bad = k_bad + ["D/I"]
         fails += not hit
         print(f"control {body} 0x{site:x} {reg}<-{arg}={const}: {'fails as expected ' + str([hex(w) if isinstance(w, int) else w for w in k_bad]) if hit else 'PASSED (control failed)'}")
     print(f"failures: {fails}")

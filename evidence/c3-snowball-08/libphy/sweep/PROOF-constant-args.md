@@ -4,9 +4,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF: 29 libphy branch sites on constant arguments are one-way in the default domain
 
-**Status.** For independent review (phy-sweep, 2026-12-22). Not in `tools/infeasible_sites.json`.
+**Status.** Approved by review 84 (independent Claude reviewer, coordinator-run, 2026-12-22;
+[`REVIEW-84.md`](REVIEW-84.md)): all 29 sites, classes F and B. The checker fixes the review asked for
+are applied (below). The sites are in `tools/infeasible_sites.json`.
 
-**Scope.** The one-way sites that the libphy argument screen (ii) left in 13 `partial` bodies
+**Scope.** The one-way sites that the libphy argument screen (ii) left in 14 `partial` bodies
 (`../../phy-argscreen/README.md`, "Regrade") and that no in-domain case can reach: each one tests a
 value that is fixed by an argument every default-build caller passes as a constant. This extends the
 approved rule of `../../phy-argscreen/PROOF-entry-branches.md` (review 73), which covered branches
@@ -67,7 +69,7 @@ calls (debug output), and the others select a calibration mode no default-build 
 **P1: no other entry.** As P1 and P2 of the approved entry-branch proof, from the same census
 (`oracle/rv32/phy_caller_args.json`, `tools/phy_caller_args.py`, anchor- and addend-aware over the
 default-build archives; review 73 re-derived it):
-- none of the 13 bodies is `unconstrained` (not public, not named in ESP-IDF source, no address taken
+- none of the 14 bodies is `unconstrained` (not public, not named in ESP-IDF source, no address taken
   through any relocation form; `anchor_resolution` is all 0);
 - none has a `rom_ld` row, so no C3 ROM linker script binds its name, and ROM reaches flash/IRAM code
   only through stored addresses, of which there are none for these bodies;
@@ -94,7 +96,8 @@ independently of the census ([`callsite-args.out.txt`](callsite-args.out.txt)). 
 walks back over every path (all predecessors at a join) to the instructions that set the register,
 accepts only a load-immediate or a copy it can resolve the same way, lets callee-saved registers
 cross calls, and follows a register the caller received unchanged to all of that caller's own call
-sites. Every row above is a constant, equal to the census:
+sites. A labelled instruction in a function with a jump table gets an open predecessor (fails closed;
+added after review 84, with a switch-target control). Every row above is a constant, equal to the census:
 - `get_rfcal_rxiq_data`'s a2 is `set_rx_gain_cal_iq`'s incoming a3 held in a callee-saved register
   (0 at its only caller); `rxiq_get_mis`'s a2 is passed through `rxiq_cover_mg_mp` from its callers
   (0). The census's caller sets of these pass-through callers are complete by P1 applied to them
@@ -120,7 +123,9 @@ sp+100); callees' own frames lie below the body's.
 [`site_regs.py`](site_regs.py) checks each site on the body's control-flow graph
 ([`site-regs.out.txt`](site-regs.out.txt)):
 - **D:** the one copy of the argument into the tested register (none when the register is the
-  argument register itself) lies on every path from entry to the site;
+  argument register itself) lies on every path from entry to the site, and (I, added after review 84)
+  the argument is intact at the copy: no write of the argument register, a call included, lies on a
+  path from entry to the copy, and the copy is on no cycle;
 - **K:** no other write of the register reaches the site. Writes are instructions with the register
   as destination and, for an a/t register, every call. The check runs on the graph without the
   site's excluded arm. This is an induction over visits: before the first visit the excluded arm has
@@ -133,9 +138,10 @@ All 22 pass. The other writes the tool lists are epilogue restores before a retu
 reuse of the register after the loop (`txdc_cal_init`), and, for argument registers tested directly,
 calls and the excluded arm's own spill and reload (`phy_rfcal_data_sub`). An indirect jump other
 than a return or a tail call would go to every label (fails closed); a jump through a register after
-the frame is released is a tail call. Controls in the same run (both must fail, and do): the outer
-loop index of `set_rx_gain_cal_dc` (rewritten in the loop before the site it is tested at), and a
-real site given the wrong constant.
+the frame is released is a tail call. Controls in the same run (each must fail, and does): the outer
+loop index of `set_rx_gain_cal_dc` (rewritten in the loop before the site it is tested at), a
+real site given the wrong constant, and review 84's mutants M1 (the argument clobbered before its
+copy, caught by I) and M2 (the tested register written inside the loop, caught by K).
 
 `set_rx_gain_cal_dc` 0x15e is checked with a0 = 0. That is the value on the only tuple under which
 the site runs: it is reached only when the outer index equals 2 (the test just before it), which

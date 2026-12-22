@@ -11,6 +11,46 @@
         "reviewer": "independent Claude reviewer, review 65, 2026-12-21",
         "reviewed": "2026-12-21",
         "review_notes": "Review 65 re-derived the bound from the retail disassembly (callee-saved loop state; s11 written only at 0x134, 0x25c, 0x31a; only caller set_rx_gain_param+0x178) and machine-checked it with tools/iqexplore.py: 3,715 states, 0x242 unreachable, s11 at 0x23e in {-16, 4, 24, 44}; two byte-patch mutants (step 100, 8 attempts) both reach 0x242. Supersedes the 2026-12-03 integrator review of the reconstructed C. Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x50",
+        "argument": "class F: the site tests the incoming a0 before any write of it; the only default-build caller set_rx_gain_param passes a0 = 0; successor 0x82",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x1b6",
+        "argument": "class F: the tested register holds its copy of a3 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a3 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x206",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x264",
+        "argument": "class F: the tested register holds its copy of a3 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a3 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x286",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x2a4",
+        "argument": "class F: the tested register holds its copy of a0 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a0 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x2c0",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
       }
     ],
     "rfrx_sat_check": [
@@ -23392,6 +23432,282 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-78, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "APPROVE: reviewer re-derived the reference census (own readelf scan), the slot-52 readers with an independent CFG may-analysis (flash and three ROM revisions, positive control on the known flash slot set) and the ROM copy's unreachability with an own reference tool."
+      }
+    ],
+    "freq_get_i2c_data": [
+      {
+        "archive": "libphy.a",
+        "site": "0xec",
+        "argument": "class B: the loop index (a byte, counted up from 0 by one) is below the entry count a7 = 10 inside the loop (count spilled once at entry, slot not rewritten), so it is at most 9 and the above-9 test never holds; successor 0xf0",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "freq_i2c_write_set": [
+      {
+        "archive": "libphy.a",
+        "site": "0xd4",
+        "argument": "class B: the second loop's index is at most 9 (a7 = 10, never written), so index/8 is 0 or 1; the site is reached only when it is non-zero and compares it with 1 (set before the loop, not written in it): always equal; successor 0x116",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x152",
+        "argument": "class B: the third loop's index is at most 9, so index/2 is at most 4, never above the 8 the site compares with (set before the loop, not written in it); successor 0x156",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x300",
+        "argument": "class B: as 0xd4 for the fourth loop (comparand 1 set before the loop, not written in it); successor 0x376",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "gen_rx_gain_table": [
+      {
+        "archive": "libphy.a",
+        "site": "0xd8",
+        "argument": "class F: the tested register holds its copy of a6 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a6 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x108",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x10c",
+        "argument": "class F: the tested register holds its copy of a6 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a6 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x122",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "get_power_atten": [
+      {
+        "archive": "libphy.a",
+        "site": "0x98",
+        "argument": "class F: the tested register holds its copy of a4 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a4 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0xb6",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "get_rfcal_rxiq_data": [
+      {
+        "archive": "libphy.a",
+        "site": "0x4a",
+        "argument": "class F: the tested register holds its copy of a2 (passed through set_rx_gain_cal_iq's a3) (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a2 (passed through set_rx_gain_cal_iq's a3) = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x64",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "pbus_rx_dco_cal": [
+      {
+        "archive": "libphy.a",
+        "site": "0x140",
+        "argument": "class F: the tested register holds its copy of a4 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a4 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x170",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x2f2",
+        "argument": "class F: the tested register holds its copy of a3 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a3 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x314",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x314",
+        "argument": "class F: the tested register holds its copy of a4 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a4 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x328",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x330",
+        "argument": "class F: the tested register holds its copy of a3 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a3 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x344",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "phy_rfcal_data_sub": [
+      {
+        "archive": "libphy.a",
+        "site": "0x2c",
+        "argument": "class F: the site tests the incoming a1 itself, which the in-domain arm never writes (calls and the reload are only on the excluded arm); the only default-build caller rf_cal_data_backup passes a1 = 1; successor 0x2e",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "ram2_rfpll_cap_correct": [
+      {
+        "archive": "libphy.a",
+        "site": "0x8e",
+        "argument": "class F: the tested register holds its copy of a1 (use_saved) (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a1 (use_saved) = 1 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x162",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x108",
+        "argument": "class F: the tested register holds its copy of a1 (use_saved) (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a1 (use_saved) = 1 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x10c",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "rfcal_pwrctrl": [
+      {
+        "archive": "libphy.a",
+        "site": "0x82",
+        "argument": "class B: the channel index runs from a2 - 1 down to 0 and a2 = 1 at both default-build callers, so on the only iteration the index equals a2 - 1 and the below-last-index test never holds; successor 0x8e",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x9e",
+        "argument": "class B: the step register is 0, +-1, or e - (e >> 2) with the measured error e clamped to [-24, 24] (the write on 0x82's other arm is excluded), so the negated step is within [-18, 18] and never above 20; successor 0xa4",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x12c",
+        "argument": "class F: the tested register holds its copy of a7 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a7 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x15a",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x1ee",
+        "argument": "class F: the tested register holds its copy of a7 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a7 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x1f2",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "rfcal_txcap": [
+      {
+        "archive": "libphy.a",
+        "site": "0xa2",
+        "argument": "class F: the tested register holds its copy of a2 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a2 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0xba",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0xf0",
+        "argument": "class F: the tested register holds its copy of a2 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a2 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x106",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "rxiq_get_mis": [
+      {
+        "archive": "libphy.a",
+        "site": "0xfe",
+        "argument": "class F: the tested register holds its copy of a2 (passed through rxiq_cover_mg_mp) (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a2 (passed through rxiq_cover_mg_mp) = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x136",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "set_rx_gain_cal_dc": [
+      {
+        "archive": "libphy.a",
+        "site": "0x110",
+        "argument": "class B: the outer index starts at a1 = 0 and rises by one while below a2 (spilled once, not rewritten), with a2 = 1 or 3 at the only caller, so it is at most 2; the site is reached only when it is neither 0 nor 1, so it equals 2 there; successor 0x114",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x15e",
+        "argument": "class F: reached only when the outer index is 2, which needs a2 = 3; the caller's relational tuples are (a0, a2) = (0, 3) or (1, 1), so a0 = 0 there, and the tested register holds its copy of a0 (site_regs.py); successor 0x17a",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
+      }
+    ],
+    "txdc_cal_init": [
+      {
+        "archive": "libphy.a",
+        "site": "0x76",
+        "argument": "class F: the tested register holds its copy of a3 (made once at entry, argument intact there, no reaching rewrite; site_regs.py), and every default-build caller passes a3 = 0 (callsite_args.py; oracle/rv32/phy_caller_args.json); the test then always selects 0x9a",
+        "evidence": "evidence/c3-snowball-08/libphy/sweep/PROOF-constant-args.md",
+        "author": "agent/phy-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-84, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 84 (evidence/c3-snowball-08/libphy/sweep/REVIEW-84.md) re-derived the caller sets from every relocation of the 17 pinned archives (all references are calls; only librftest callers outside the default build; no C3 ROM script binds the names), the argument values with its own forward abstract interpretation over each caller, class F with its own symbolic check of the tested register at each site, and class B by hand from the retail listing; mutants M1-M3 against the lane's checkers (M1 caught only after the argument-intact check was added). Sound."
       }
     ]
   }

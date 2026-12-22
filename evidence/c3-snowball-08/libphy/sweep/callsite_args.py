@@ -6,9 +6,14 @@
 the callee in the caller (by relocation, so through any symbol form the member uses) and walks
 back from the call instruction to the last instruction that writes the register. Two shapes are
 accepted, and anything else is reported "open": a load-immediate of a constant, or a register copy
-whose source is itself resolved by the same walk. The walk stops with "open" at a branch target
-(a label line), at another call, or at the function's first instruction, so a value that only
-some paths set is never reported as a constant. Output: one row per call site with the offset of
+whose source is itself resolved by the same walk. At a join the walk follows every predecessor
+(fall-through, branch and jump), and reports each path's value; a call on the way makes an a/t
+register "open" (s registers survive calls); a cycle adds nothing the other paths do not; reaching
+the function's first instruction gives the caller's own incoming register, which is chased to the
+caller's call sites. A labelled instruction in a function with an indirect jump (a jump table: any
+jump through a register that is not a return or a tail call) also gets an "open"
+predecessor, since the table's targets are not followed (fails closed). So a value that only some
+paths set is never reported as a constant. Output: one row per call site with the offset of
 the call (function-relative), the register and the constant; no instruction text.
 
     python3 -B callsite_args.py LIBPHY_A > callsite-args.out.txt
@@ -91,10 +96,32 @@ def target(ops):
     return int(m.group(1), 16) if m else None
 
 
+def is_tail(insns, k):
+    """A jump through a register is a tail call when it follows a relocated auipc, or when the frame
+    is released (sp raised) earlier in its own block."""
+    if k and insns[k - 1][1] == "auipc":
+        return True
+    j = k - 1
+    while j >= 0 and not insns[j + 1][3] and insns[j][1] not in BRANCHES + ("j", "jr", "ret"):
+        o, mn, ops, _ = insns[j]
+        r = [x.strip() for x in ops.split(",")]
+        if mn == "addi" and r[:2] == ["sp", "sp"] and int(r[2], 0) > 0:
+            return True
+        j -= 1
+    return False
+
+
+def has_jump_table(insns):
+    return any(mn == "jr" and ops.strip() != "ra" and not is_tail(insns, k)
+               for k, (_, mn, ops, _) in enumerate(insns))
+
+
 def preds(insns, i, start):
-    """Indices of the instructions that can transfer to insns[i]."""
+    """Indices of the instructions that can transfer to insns[i]; "jt" when a jump-table jump may."""
     off = insns[i][0]
     out = []
+    if insns[i][3] and off != 0 and has_jump_table(insns):
+        out.append("jt")
     if i > 0 and insns[i - 1][1] not in ("j", "jr", "ret"):
         out.append(i - 1)
     for k, (o, mn, ops, _) in enumerate(insns):
@@ -106,14 +133,22 @@ def preds(insns, i, start):
 def resolve(insns, start, idx, reg, seen=frozenset()):
     """Values reg can hold just before insns[idx], one per path: an int (a constant), ("entry", reg)
     (the caller's own incoming register, unchanged), or "open: why". Calls clobber a/t registers;
-    s registers survive them (callee-saved). Joins follow every predecessor; a loop is open."""
+    s registers survive them (callee-saved). Joins follow every predecessor; a cycle adds nothing."""
     if idx in seen:
         return []   # a cycle adds no definition the other paths do not already contribute
     seen = seen | {idx}
     out = []
-    for i in preds(insns, idx, start) or [None]:
+    ps = preds(insns, idx, start)
+    if insns[idx][0] == 0:
+        ps = ps + [None]
+    elif not ps:
+        return ["open: no predecessor"]
+    for i in ps:
         if i is None:
             out.append(("entry", reg))
+            continue
+        if i == "jt":
+            out.append("open: jump-table predecessor")
             continue
         off, mn, ops, _ = insns[i]
         regs = [o.strip() for o in ops.split(",")]
@@ -195,6 +230,14 @@ def main():
     join = sorted(v for v in resolve(fn["insns"], 0, idx, "a2") if isinstance(v, int))
     ctl_bad += join != [1, 3]
     print(f"control set_rx_gain_param join a2 paths: {join} ({'expected [1, 3]' if join == [1, 3] else 'control failed'})")
+    # Jump tables fail closed: at a switch target in freq_get_i2c_data (0xfa, reached only through its
+    # table) a register the arms use must come out open, not as the fall-through's value.
+    fn = fns["freq_get_i2c_data"]
+    idx = next(i for i, x in enumerate(fn["insns"]) if x[0] == 0xfa)
+    jt = resolve(fn["insns"], 0, idx, "a5")
+    ok = any(isinstance(v, str) and "jump-table" in v for v in jt)
+    ctl_bad += not ok
+    print(f"control freq_get_i2c_data 0xfa a5 (switch target): {'open (expected)' if ok else 'control failed'}")
     print(f"open: {bad}; controls failed: {ctl_bad}")
     bad += ctl_bad
     sys.exit(1 if bad else 0)

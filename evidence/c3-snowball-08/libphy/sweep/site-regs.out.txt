@@ -24,5 +24,7 @@ set_rx_gain_cal_iq 0x264 s5<-a3=0 -> 0x286: copy ['0x4a'] other writes ['0x2ec']
 set_rx_gain_cal_iq 0x2a4 s8<-a0=0 -> 0x2c0: copy ['0x46'] other writes ['0x2f2'] D=ok K=ok
 txdc_cal_init 0x76 s3<-a3=0 -> 0x9a: copy ['0x24'] other writes ['0x9c', '0xf0'] D=ok K=ok
 control set_rx_gain_cal_dc 0x10a s0<-a1=0: fails as expected ['0x1a8', '0x1aa']
-control gen_rx_gain_table 0xd8 s7<-a6=1: fails as expected ['outcome 220 != reached']
+control gen_rx_gain_table 0xd8 s7<-a6=1: fails as expected ['outcome 0xdc != reached']
+control gen_rx_gain_table 0xd8 s7<-a6=0: fails as expected ['D/I']
+control gen_rx_gain_table 0xd8 s7<-a6=0: fails as expected ['0x9a']
 failures: 0

@@ -13,12 +13,13 @@ The family cases (targets.py) put every sequence whose first two PLL status valu
 not-taken arm (initial status 0, status 2 after the first trial) on byte 801 = 1, and pass
 use_saved = 1 only with one cap pair, so after screen (ii) both arms were reached only by
 labelled cases (use_saved = 0). These cases run those sequences with use_saved = 1 and
-byte 801 clear, as the saved-cap flag is before any cap has been stored (phy_param is
-loaded from PHY init and calibration data: PHY-namespace ruling, 2026-12-18).
+byte 801 clear. Clear is the normal entry state: the caller clears byte 801 itself (its store
+at ram2_rfpll_cap_track +0x54, a few calls before the call at +0x70; review 84).
 
-The values are the family's: the PLL status is bits 3:2 of the g_phyFuns slot-428 read
-(the STATUS_SEQ model of wave43_callbacks, any 2-bit value), cap reads within 9 bits and
-slot-40 clamp results as in the family cases."""
+The PLL status is bits 3:2 of the g_phyFuns slot-428 read (the STATUS_SEQ model of
+wave43_callbacks, any 2-bit value) and the cap reads lie within 9 bits. g_phyFuns slot 40 is
+modelled as the ROM clamp it is (wave43_callbacks.CLAMP_MODEL_TARGETS; review 84 found the
+constant returns of an earlier version of these cases outside what the clamp can return)."""
 from struct import pack
 
 
@@ -32,15 +33,14 @@ def cases(ctx):
         (0, 2, 3),           # 0xd4 not taken, post-correction status non-zero
         (0, 1, 2, 0),        # 0xd4 taken first, then not taken
     )
-    caps = ((0x100, 0x105), (0x10, 0xfff0), (0x1ff, 0x1ff))
+    caps = (0x100, 0x10, 0x1ff)
     for si, seq in enumerate(seqs):
-        for ci, (cap_raw, limit_ret) in enumerate(caps):
+        for ci, cap_raw in enumerate(caps):
             pp_bytes = bytearray(844)
             pp_bytes[801] = 0
             pp_bytes[802:804] = pack("<H", 0x1234 + si)
             rets = {cb: 0 for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))}
             rets["rom2_read_pll_cap"] = cap_raw
-            rets["phyfun_slot_40"] = limit_ret + (0 if ci == 2 else si)
             rets["phyfun_slot_428"] = (seq[0] << 2) | 0x3
             yield case(((si + ci) & 1, 1), [
                 *ctx["phy_base"],
