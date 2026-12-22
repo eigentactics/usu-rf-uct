@@ -645,6 +645,73 @@ def cmd_verdict(returns_p, callers_p, run_dir, out_p):
     print(json.dumps(out["summary"], indent=1))
 
 
+def load_slotmap(run_dir):
+    fs = json.load(open(os.path.join(run_dir, "flash.json")))
+    slotmap = collections.defaultdict(set)
+    for key, tab in fs["ro_tables"].items():
+        an, t = key.split(":")
+        if an == "libbtdm_app.a":
+            for off, d in tab.items():
+                slotmap[f"{t}+{int(off) + d['addend']}"].add(d["sym"])
+    for e in fs["events"]:
+        if e["archive"] == "libbtdm_app.a" and e["kind"] == "SLOT-WRITE":
+            for v in e["value"]:
+                if v.startswith("F:"):
+                    slotmap[f"{e['table']}+{e['slot']}"].add(v[2:])
+    return slotmap, fs
+
+
+def cmd_escapes(run_dir, out_p, table="modules"):
+    """Each reachable escape of the table pointer into a callee argument register: is the register
+    ever dereferenced (read, written or called) by the callee's transitive summary?
+      harmless       the callee never dereferences the register and makes no opaque, unresolved or
+                     stateful OS-adapter call (it cannot hand the pointer on unseen);
+      derefs         the callee reads, writes or calls through the register;
+      opaque-callee  no dereference seen, but the closure holds an opaque or unresolved call;
+      unresolved     the callee itself is not known."""
+    import btslots_apply as BA
+    idf = os.environ["IDF_PATH"]
+    slotmap, fs = load_slotmap(run_dir)
+    binds, _ = B.ld_bindings(idf)
+    flash = json.load(open(os.path.join(run_dir, "flash-rw.json")))
+    out = dict(schema="bt-slots-escapes/1", table=table, about=cmd_escapes.__doc__.strip().splitlines()[0], revisions={})
+    for rev in ("rev0", "rev3", "rev101", "flash"):
+        w = World(json.load(open(os.path.join(run_dir, f"rom-rw-{'rev3' if rev == 'flash' else rev}.json"))), flash, slotmap, binds)
+        ev = json.load(open(os.path.join(run_dir, "flash.json" if rev == "flash" else f"rom-{rev}.json")))["events"]
+        rows = []
+        for e in ev:
+            if e["kind"] != "ESC-ARG" or not e.get("reachable", True) or e.get("archive", "libbtdm_app.a") != "libbtdm_app.a":
+                continue
+            if not any(f":{table}" in t for t in e["tags"]):
+                continue
+            verdict = "harmless"
+            for c in e["callee"]:
+                if c.startswith("S:"):
+                    _, t, k = c.split(":")
+                    nodes = [w.node_for_name(n) for n in sorted(slotmap.get(f"{t}+{k}", ()))] or [None]
+                elif c.startswith("jal:"):
+                    a = int(c[4:], 16)
+                    nodes = [("rom", w.addr2rom[a])] if a in w.addr2rom else [None]
+                elif c.startswith("F:"):
+                    nodes = [w.node_for_name(c[2:])]
+                else:
+                    nodes = [None]
+                for n in nodes:
+                    if n is None or n[0] not in ("rom", "flash"):
+                        verdict = "unresolved"
+                        continue
+                    tt = closure(w, [n])[n]
+                    if e["reg"] in tt["argR"] | tt["argW"] | tt["cb"]:
+                        verdict = "derefs" if verdict != "unresolved" else verdict
+                    elif (tt["opaque"] or tt["unresolved"] or tt["osi"]) and verdict == "harmless":
+                        verdict = "opaque-callee"
+            rows.append(dict(func=e["func"], pc=e["pc"], reg=e["reg"], callee=e["callee"], verdict=verdict))
+        out["revisions"][rev] = dict(counts=dict(collections.Counter(r["verdict"] for r in rows)),
+                                     not_harmless=[r for r in rows if r["verdict"] != "harmless"])
+    json.dump(BA.scrub(out, idf), open(out_p, "w"), indent=1, sort_keys=True)
+    print(json.dumps({r: v["counts"] for r, v in out["revisions"].items()}))
+
+
 # ------------------------------------------------------------------ controls
 
 def selftest():
@@ -755,6 +822,8 @@ if __name__ == "__main__":
         scan_flash(sys.argv[2], sys.argv[3])
     elif c == "verdict":
         cmd_verdict(*sys.argv[2:6])
+    elif c == "escapes":
+        cmd_escapes(sys.argv[2], sys.argv[3])
     elif c == "selftest":
         selftest()
     else:

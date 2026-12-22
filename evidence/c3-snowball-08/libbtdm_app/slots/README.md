@@ -49,6 +49,33 @@ exclude a slot value read through an escaped pointer, stored, and called later. 
 interprocedural pass-through closure of the live-in sets, plus a decision on the H4 transport's
 reachability under VHCI (the default HCI mode). Both are recorded here as analysis debt.
 
+### Pass-through closure of the escapes (2026-12-22, `btrw.py escapes`, `escapes.json`)
+
+The read-set engine (`btrw.py`, below) gives each function a transitive set of argument registers
+it dereferences: reads, writes, or calls through. An escape of the `r_modules_funcs_p` pointer into
+callee register r is harmless only if both hold:
+- the callee's transitive summary never dereferences r;
+- its closure has no opaque, unresolved or stateful OS-adapter call that could pass r on unseen.
+
+| | harmless | opaque callee | unresolved | dereferences |
+|---|---:|---:|---:|---:|
+| rev0 | 90 | 34 | 5 | 0 |
+| rev3 | 91 | 34 | 5 | 0 |
+| rev101 | 90 | 34 | 5 | 0 |
+| flash | 28 | 15 | 6 | 1 |
+
+What is left:
+- **Opaque callee.** Mostly the AES callees behind `modules+796`/`+936` and the H4 transport's
+  receive handlers, whose closures hold callbacks.
+- **Unresolved.** The same 5 H4 transport callbacks in every revision. In flash there is also
+  `btdm_funcs_table_destroy` freeing the table through the OS adapter.
+- **Dereferences.** One: `btdm_controller_init`'s `memcpy`, which is the copy that fills the
+  table.
+
+So the closure removes about 70% of the escapes, but the four near misses stay debt until two
+things are settled: whether the H4 transport can be reached under VHCI, and the callbacks inside
+the AES and H4 callees.
+
 ## Tool (`btslots.py`, `btslots_apply.py`, `btslots_selftest.py`)
 
 **One engine for ROM and flash.** For each function it runs a forward dataflow over the CFG.
