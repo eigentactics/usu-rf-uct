@@ -211,7 +211,7 @@ option above: the chain search now generates frames at the thresholds the bodies
    domain, so none of them bounds the domain.
 3. **`--no-alloc-fail`**: every allocation in a chain succeeds (the random stream is unchanged).
    Every chain stored here was searched with it.
-4. **Runs** (maldoror, nice 15): seeds 521-526 at 3000 iterations and max length 80, 531-534 at
+4. **Runs** (a build host, nice 15): seeds 521-526 at 3000 iterations and max length 80, 531-534 at
    500 iterations and max length 500 (the TOUCH_Find_sync_ht20 0x89a arm needs the decoder to
    have reached its final state first), and, against TOUCH_Find_sync_ht40 0x1c6 alone, seeds 541-548 at 4000 iterations and
    max length 120 (seed 543 found it). Converted: seeds 533, 534 and 543. After prune:
