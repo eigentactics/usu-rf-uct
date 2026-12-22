@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`), 33 checks and 10 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`), 44 checks and 14 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -83,6 +83,20 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     `pp_wdev_funcs` resolved.
   - The `pp_wdev_funcs` table's escape at `lmacDiscardAgedMSDU` was the addend bug, not pass-1 ordering. The
     controls cover the ordering case (CASE 16/17).
+- Step 4 (all opt-in except the `zext.b` line, which is under pt-index's `--index`):
+  - `--cb-tables FILE` (cb-tables/1; needs `--fnptr` and `--ext-table`): callback tables registered from outside.
+    - A holder word (`SYM:OFF`) loads as `NULL | ('G', '@cb:NAME', 0)`.
+    - The pseudo-global's census-listed slots hold `('G', FN, 0)` for an undefined ESP-IDF function `FN`, so a
+      call through one is a call to that external. Other slots read X.
+    - The file's `ext` entries join the ext table, and must not duplicate it.
+    - `setGM` voids a table when a holder word is stored by a function not in its `writers` list with a value
+      other than NULL. SMEAR and an escaped holder global still apply.
+    - New output line: `CBTABLE name holder applied|void:written by SITE`.
+    - C3 file: `stack/cb_tables.json` (`g_ic+436` -> `struct wpa_funcs`, slot 48 `wpa_ap_rx_eapol`, with its
+      provenance).
+  - `--osi-tail`: a `jr` whose target holds only OS-adapter slot atoms is that adapter call followed by the
+    return. Before, it was an unresolved indirect tail call.
+  - `--index`: `zext.b rd, rs` is `andi rd, rs, 255` (0..255). Before, it fell to the generic transfer (X).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

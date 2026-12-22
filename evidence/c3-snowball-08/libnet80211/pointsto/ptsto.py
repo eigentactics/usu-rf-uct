@@ -347,7 +347,7 @@ def load_ext_table(path):
     retain, cesc, write (null | "any" | [[off, size], ...]), wval (data|ptr), wdeep; ret (void|scalar|
     untracked|unknown|{"derived": [i, ...], "offset": same|unknown}; "same" needs one i). Malformed entries
     are an error."""
-    T = json.load(open(path))['functions']
+    T = (json.load(open(path)) if isinstance(path, str) else path)['functions']   # pt-stack: or a dict (--cb-tables 'ext')
     for n, e in T.items():
         assert isinstance(e.get('nargs'), int) and 0 <= e['nargs'] <= 8, (n, 'nargs')
         assert e.get('kind', 'call') in ('call', 'copy', 'zero', 'charw'), (n, 'kind')
@@ -431,6 +431,11 @@ def main():
                     '(the ROM body, read by hand; see CHANGES.md)')
     ap.add_argument('--count-loops', action='store_true', help='pt-ppbases, with --index: a unit-step counting loop that ends at '
                     '`bne r, K` keeps r below K on its back edge (structural check; see CHANGES.md)')
+    ap.add_argument('--cb-tables', default=None, help='pt-stack, with --fnptr and --ext-table: callback tables registered from outside '
+                    '(cb-tables/1 JSON: a holder field, its permitted writers, the outside slot contents from a source census, and '
+                    'ext-table entries for the slot functions); checked during the run, a CBTABLE line per table')
+    ap.add_argument('--osi-tail', action='store_true', help='pt-stack: a tail jump whose target holds only OS-adapter slot atoms is '
+                    'that adapter call followed by a return (the jalr form already is)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -446,6 +451,14 @@ def main():
         # pt-channels and pt-types both model function pointers (channels.py / --fnptr); one at a time
         ap.error('--channels and --fnptr are alternative function-pointer models: use one')
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
+    CBT = json.load(open(A.cb_tables)) if A.cb_tables else None
+    if CBT is not None:
+        # pt-stack --cb-tables: the slot functions' ext-table entries join the table
+        if not (A.fnptr and EXT is not None): ap.error('--cb-tables needs --fnptr and --ext-table')
+        assert CBT.get('schema') == 'cb-tables/1', 'cb-tables schema'
+        CBEXT = load_ext_table({'functions': CBT.get('ext', {})})
+        for n_ in CBEXT: assert n_ not in EXT, ('--cb-tables ext entry already in the ext table', n_)
+        EXT.update(CBEXT)
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     allocs = {}
     for s in A.alloc:
@@ -599,6 +612,7 @@ def main():
     RET = collections.defaultdict(frozenset)
     FM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
     GM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
+    CBHOLD, CBBAD = {}, {}   # pt-stack --cb-tables: holder (section, offset) -> (table, permitted writers, pseudo-global); voided holders
     ESCSITES = collections.defaultdict(set); CURLOC = [None]
     ESC = set(); ESCAPES = collections.defaultdict(set); WILD = set(); WRITES = []
     ESCTYPESITES = collections.defaultdict(set)   # pt-types, PTSTO_DEBUG=escsites: (type, why) -> sites
@@ -1071,6 +1085,13 @@ def main():
             if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC): esc_add(v, 'field-of-escaped')
     def setGM(s, off, v):
         if CHN is not None: CHN.gstore(s, v)   # pt-channels: stores to globals outside code reads
+        if (s, off) in CBHOLD and (s, off) not in CBBAD:
+            # pt-stack --cb-tables: a store into a holder word voids the table unless it stores only NULL (the holder then
+            # still holds NULL or the outside table) or comes from a function the table permits
+            fn_ = CURLOC[0][0] if CURLOC[0] else '?'
+            if fn_ not in CBHOLD[(s, off)][1] and not (v and v <= {('C', 0), NUL}):
+                CBBAD[(s, off)] = '%s+%s' % CURLOC[0] if CURLOC[0] else '?'; bump(('GM', s))
+                print('# cb-tables: %s written by %s: table not applied' % (CBHOLD[(s, off)][0], CBBAD[(s, off)]), file=sys.stderr)
         old = GM[s][off]; new = join(old, v)
         if new != old:
             GM[s][off] = new; bump(('GM', s))
@@ -1107,6 +1128,10 @@ def main():
                 elif isE(x[2]):
                     # pt-index: an element set reads each element's word
                     for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], o_ + off)) or romzero(x[1], o_ + off) or datazero(x[1], o_ + off)) else {X})
+                elif (x[1], x[2] + off) in CBHOLD and (x[1], x[2] + off) not in CBBAD:
+                    # pt-stack --cb-tables: the holder holds NULL or the outside table (its permitted writers store only those;
+                    # stores at unknown offsets still arrive through SMEAR, and an escaped holder object adds X | ESC below)
+                    dep(('GM', x[1])); out |= C0S | {('G', CBHOLD[(x[1], x[2] + off)][2], 0)}
                 else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], x[2] + off)) or romzero(x[1], x[2] + off) or datazero(x[1], x[2] + off)) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
@@ -1565,6 +1590,10 @@ def main():
                 prev = f.ins.get(prv[a]) if prv[a] is not None else None
                 prevcall = [s for t, s in prev['rel'] if t in ('R_RISCV_CALL', 'R_RISCV_CALL_PLT')] if prev else []
                 fslots = [x[1] for x in v(o[0]) if isinstance(x, tuple) and x[0] == 'F'] if mn == 'jalr' and o else []
+                # pt-stack --osi-tail: a tail jump (jr) whose target holds only OS-adapter slot atoms is that adapter call,
+                # then this function's return (before, it was an unresolved indirect tail call)
+                if A.osi_tail and mn == 'jr' and o and o != ['ra'] and not prevcall and v(o[0]) and all(isinstance(x, tuple) and x[0] == 'F' for x in v(o[0])):
+                    fslots = [x[1] for x in v(o[0])]
                 sizes = [x[1] for x in v('a0') if isinstance(x, tuple) and x[0] == 'C']
                 if mn == 'ret' or (mn == 'jr' and o == ['ra']):
                     nost = lambda val: frozenset((X if isinstance(x, tuple) and x[0] == 'S' else x) for x in val)
@@ -1610,6 +1639,7 @@ def main():
                     R['a0'] = frozenset({('T', t, 0) for t in born} | ({NUL} if born else {X}) | realloc_old); R['a1'] = frozenset({X})
                     if chan is not None and chan[1] is not None: R['a0'] = chan[1]
                     succ = [nxt[a]]
+                    if mn == 'jr': setRET(f, R['a0'], R['a1'] if A.exact_ret else None); succ = []   # pt-stack --osi-tail
                 elif mn in ('jalr', 'jr') and prevcall:
                     name = symadd(prevcall[0])[0]; g = resolve(f.mem, name)
                     do_call([g] if g else [], None if g else name)
@@ -1733,6 +1763,8 @@ def main():
                     setr(o[0], shift(v(o[1]), int(o[2]))); succ = [nxt[a]]
                 elif A.index and mn == 'add' and len(EDG.get(a, ())) > 1 and (ixv := idx_split(o)) is not None:
                     setr(o[0], ixv); succ = [nxt[a]]   # pt-index: an add at a join point, once per incoming edge
+                elif A.index and mn == 'zext.b' and len(o) == 2 and (ixv := idx_op('andi', [o[0], o[1], '255'], v)) is not None:
+                    setr(o[0], ixv); succ = [nxt[a]]   # pt-stack: zext.b is andi 255 (0..255, as for andi)
                 elif A.index and mn in ('andi', 'slli', 'srli', 'mul', 'add') and (ixv := idx_op(mn, o, v)) is not None:
                     setr(o[0], ixv); succ = [nxt[a]]   # pt-index: ranges and element offsets
                 elif mn in ('add', 'sub', 'or', 'xor', 'and'):
@@ -1823,6 +1855,15 @@ def main():
                     add_ = int(q[6], 16) * (1 if q[5] == '+' else -1) if len(q) > 6 else 0
                     sec_, base_ = canon(p, cur_, int(q[0], 16))
                     GM[sec_][base_] = join(GM[sec_][base_], frozenset({gatom(p, q[4], add_)}))
+        if CBT is not None:
+            # pt-stack --cb-tables: each outside table is the pseudo-global '@cb:NAME'; a census-listed slot holds the address
+            # of its ESP-IDF function (an undefined symbol, so a call through it is a call to that external), others read X
+            for t_ in CBT['tables']:
+                hs_, ho_ = t_['holder'].rsplit(':', 1); hk_ = canon(None, hs_, int(ho_))
+                CBHOLD[hk_] = (t_['name'], set(t_['writers']), '@cb:' + t_['name'])
+                for so_, fn_ in t_['slots'].items():
+                    assert fn_ is None or (fn_ in EXT and fn_ not in GDEF), ('--cb-tables slot function', fn_)
+                    GM['@cb:' + t_['name']][int(so_)] = frozenset({('C', 0)} if fn_ is None else {('G', fn_, 0)})
         # globals that code outside the analysed set names (entry refs, ROM linker scripts) are escaped:
         # outside code may read the pointers they hold and call the functions they point to
         # ROM-script data names escape only in a flash-only run: with --rom-elf the ROM code retail runs is the
@@ -1919,6 +1960,8 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    for hk_, (tn_, wr_, _) in sorted(CBHOLD.items(), key=str):
+        print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
     if SU is not None and A.stack_ires:

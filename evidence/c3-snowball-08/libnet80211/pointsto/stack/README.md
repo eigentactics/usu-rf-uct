@@ -220,9 +220,91 @@ the figures were 430 refined and 394 fallbacks.
 vap and node still first escape at `wifi_create_softap` through `g_ic`, so no lemma closes and no PROOF file is
 written.
 
+## Step 4: the callback table behind `hostap_input+0x682`
+
+**The site.** At `hostap_input+0x682` the target is `*(*(g_ic+436) + 48)`. `g_ic` is reloaded from the frame
+slot spilled at `+0x64`. Before it, a check selects ethertype 0x888e. The arguments are a0-a3. `&g_ic` is
+still in a5, and an unresolved call escapes all eight argument registers, so `g_ic` escaped there.
+
+- **The holder.** `g_ic+436` holds the `struct wpa_funcs *` that ESP-IDF registers.
+  `esp_wifi_register_wpa_cb_internal` (libnet80211 `ieee80211_supplicant.o`) stores its argument there.
+  `esp_wifi_unregister_wpa_cb_internal` frees it and stores 0.
+- **The caller.** The only caller of register is `esp_supplicant_init`
+  (`components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582`, ESP-IDF v6.1.1), which passes `wpa_cb`,
+  os_zalloc'd at `:532`. Register and unregister are declared only in
+  `esp_supplicant/src/esp_wifi_driver.h`, which is not public API.
+- **The table type.** `struct wpa_funcs` (`esp_wifi_driver.h:138`) is 28 function pointers. Offset 48 is
+  field 12, `wpa_ap_rx_eapol`.
+- **The slot.** Its only assignment in `components/` is `esp_wpa_main.c:549`
+  (`wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol`, under `CONFIG_ESP_WIFI_SOFTAP_SUPPORT`, default y). It runs
+  before registration. Nothing else writes `wpa_cb` as a whole, apart from the zeroing allocation.
+- **So the call is** to ESP-IDF's `bool wpa_ap_rx_eapol(void *hapd_data, void *sm_data, u8 *data, size_t
+  data_len)`, which takes four arguments.
+
+**Writers of `g_ic+436..439`.**
+
+- ROM: `romflow.py` (review 68, claude/pt-apply 446c1313) on the rev0, rev3 and rev101 listings finds no store
+  to `g_ic+436..439` and no store through `g_ic` at an unknown offset (18, 18 and 17 functions derive
+  `g_ic`).
+- Flash and ROM-bound bodies: the run's own anchor-aware census (`--gfield g_ic:436:4`, GWRITE) and the
+  in-run writer check below. The check found two more writers, which led to two fixes:
+  - `ieee80211_set_appie+0x64`: an indexed store whose index went through `zext.b`. `--index` did not model
+    `zext.b`, so the index was "any" and covered the whole of `g_ic`. Now `zext.b` is `andi 255`, giving
+    `g_ic+636..`, which never reaches the holder.
+  - `esp_wifi_set_ap_key_internal+0x66`: stores NULL into a key-table word indexed by a node byte (+308, via
+    `ieee80211_get_ptk`). That index is unbounded without the node+308 lemma, but a NULL store keeps the
+    claim "the holder holds NULL or the table". The check therefore permits stores whose only value is 0.
+
+**The model** (`--cb-tables stack/cb_tables.json`, with `--fnptr` and `--ext-table`):
+
+- A load of the holder word gives `NULL | &@cb:wpa_funcs`. `@cb:wpa_funcs` is a pseudo-global whose word 48
+  holds the address of the undefined symbol `wpa_ap_rx_eapol`. Its other words read X.
+- The call then resolves to that external. Its table entry (in the same file) passes four arguments and
+  retains the three pointers (conservative), so a4-a7 are not passed.
+- Stores at unknown offsets still arrive through SMEAR. If the holder's global has escaped, its loads add
+  X | ESC, as before.
+- Every store into a holder word is checked during the run. One that is neither from a listed writer nor
+  NULL-only voids the table for the rest of the run (`CBTABLE ... void:written by SITE`). Otherwise the line
+  says `applied`.
+
+**One more enabling fix, `--osi-tail`.** With the table in place, the next first escape of `g_ic` was
+`ieee80211_ampdu_stop_age_timer.isra.0+0x26`. That is an OS-adapter call made as a tail jump
+(`_timer_disarm(&g_ic+588)` through `jr`), which the main loop handled as an unresolved indirect tail call. With
+`--osi-tail`, a `jr` whose target holds only adapter-slot atoms is that adapter call followed by the return,
+exactly as the `jalr` form is handled.
+
+**Results** (pass 1; pt-ppbases options `--rom-init --data-zero --count-loops --ctz-range`; stack runs seeded,
+resolutions stable). "osi" is `--osi-tail`, "cb" is `--cb-tables`, and "stack" is `--stack-summaries`. The
+`zext.b` change applies to every `--index` run.
+
+| | ppbases (step 3) | ppbases + zext.b | + osi | + osi + cb | + stack + osi + cb |
+|---|---|---|---|---|---|
+| vap+312 | 680 | 675 | 681 | 681 | 653 |
+| vap+324 | 678 | 673 | 679 | 679 | 651 |
+| node+0 | 616 | 612 | 616 | 616 | 588 |
+| g_ic+16 | 496 | 456 | 464 | 464 | 463 |
+| eb+4 / +64 / +76 | 24 / 23 / 20 | 24 / 23 / 20 | 24 / 23 / 20 | 24 / 23 / 20 | 24 / 23 / 20 |
+| `G-ESC g_ic` | `hostap_input+0x64` | `hostap_input+0x64` | `hostap_input+0x64` | `hostap_input+0x64` | `ieee80211_ht_attach+0x120` osi-slot:_timer_setfn |
+| vap / node | `wifi_create_softap+0x4c` / `+0x6c` | the same | the same | the same | the same |
+
+The step-3 "ppbases + stack" run had `g_ic` at `hostap_input+0x682`. With `zext.b` but without the table, it
+moved to `ieee80211_ampdu_stop_age_timer.isra.0+0x26`; with `--osi-tail` and the table, to
+`ieee80211_ht_attach+0x120`.
+
+**The next root:** `_timer_setfn(&g_ic+588, ieee80211_ampdu_timeout, NULL)`. The OS adapter keeps a pointer to
+the 20-byte `ETSTimer` embedded in `g_ic`. Because escapes are per global, all of `g_ic` escapes there, and the
+holder's loads then add X | ESC. So `hostap_input+0x682` is still unresolved at this snapshot, although the table
+is applied. A per-slot extent for the timer slots would fix that root: the adapter reads and writes only the
+timer struct's words and calls `func(arg)`. Under `--channels`, pt-channels' timer model binds `arg` to the
+callback, but `--cb-tables` needs `--fnptr`, and the two function-pointer models are exclusive.
+
+vap and node still first escape at `wifi_create_softap` (through `g_ic`). No lemma closes and no PROOF file is
+written.
+
 ## Controls
 
-`controls-stack.sh` (`c_stack.S`, one scenario per `--defsym CASE=n`) has 33 checks and 10 mutants. Each check runs
+`controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`; one scenario per `--defsym CASE=n`) has 44 checks and 14
+mutants. Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -251,6 +333,17 @@ without and with the option where both matter.
   --auto-alloc --zero-init`, an entry that only writes is refined; an entry that keeps the pointer escapes.
 - OS-adapter arity (step 3): a stale address in a1 at an arity-1 slot does not escape under `--fnptr`. The
   address in a0 at a slot outside `OSI_QUIET` does escape.
+- Callback tables (step 4, `c_cb.S`, `cb_ctl.json`). The holder is filled by a listed writer and `&g_obj` sits
+  in a5 at the slot call:
+  - unresolved without the table, so `g_obj` escapes;
+  - with it: applied, no escape;
+  - the slot function's entry retains a0, and `&g_obj` is passed in a0: escape;
+  - an unlisted writer voids the table: escape again;
+  - an unlisted NULL-only store keeps the table;
+  - with `--index`, an indexed store whose index goes through `zext.b` never reaches the holder.
+- OS-adapter tail calls (step 4, `c_osi.S`): a `_timer_disarm` tail jump with `&g_obj+40`.
+  - Without `--osi-tail` it is unresolved and `g_obj` escapes; with it, `g_obj` does not escape.
+  - A retaining slot (`_queue_send`) still escapes it.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -263,6 +356,7 @@ without and with the option where both matter.
   - ptsto not reporting resolutions (every site unreached);
   - callees reading no registers;
   - OS-adapter slots never retaining;
+  - no writer check, an unseeded table slot, no `zext.b` range, `--osi-tail` off;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,
