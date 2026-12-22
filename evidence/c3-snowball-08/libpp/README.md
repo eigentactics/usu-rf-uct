@@ -563,3 +563,38 @@ All 61 hal_tsf.o entries with a coverage other than whole were checked. The deta
 If coexistence images are ruled in domain, the alternative is board scenario "coex-tbtt".
 
 No board proposals in the default domain, and nothing held.
+
+## libpp strength census: 15 partial bodies, one proof for review (2026-12-21)
+
+Lane `claude/pp-strength`. `tools/regress.py --archive libpp.a --case-edges` at origin/main
+`5a37421b` grades all 15 partial bodies (15/15 pass). They have 31 one-way sites and no
+never-executed sites. `strength/census.json` classifies every site:
+
+| Class | Sites |
+|---|---|
+| infeasible (approved, `tools/infeasible_sites.json`) | 9 |
+| held (private); see coordinator | 17 |
+| terminal (`no-c3-caller`: ppAddTimCount ×3, wDev_IndicateAmpdu ×1) | 4 |
+| proof for review | 1 |
+
+- **For review:** `strength/PROOF-hal_crypto_set_key_entry-0x160.md`. 0x160 (`beq s0,s1`) is an
+  intraprocedural corollary of the approved 0x24 entry: on the aligned-key path, s0 and s1 both hold
+  the caller's key pointer and nothing in the shared tail writes either. The proof stands or falls
+  with 0x24.
+- **No body can become strong in this pass.** Every body with a caller keeps at least one held site.
+  hal_crypto_set_key_entry stays partial while 0x3a is held.
+- No in-domain case is possible for any non-held site: 0x160's fall-through exists only on the
+  beyond-domain unaligned-key path.
+- **Ledger:** unchanged.
+
+## libpp strength: review 60 recorded; hal_crypto_set_key_entry partial -> strong (2026-12-21)
+
+Infeasible review 60 (`strength/infeasible-review-60/REVIEW.md`) ruled:
+- **0x160: approved** with text changes, which the proof now applies (the `wifi_log` reach on the
+  aligned path, 0x160's sole predecessor 0x15c, and the retail `memcpy` leaf).
+- **0x3a: unreached** under the approved 0x24 entry, by dominance alone. This is a control-flow
+  fact only, and it is withdrawn with 0x24.
+
+Both sites are in `tools/infeasible_sites.json` (reviewer `infeasible-review-60`). After
+`tools/ledger_sync.py` (regress 1/1 pass; `--without-evidence`), hal_crypto_set_key_entry is strong
+at 5/9, with infeasible sites 0x24, 0x3a, 0x5a and 0x160. README libpp row: strong 906, partial 14.

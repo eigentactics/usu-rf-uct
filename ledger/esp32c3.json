@@ -18440,11 +18440,17 @@
       "contract": "RV32-verified replacement for hal_crypto_set_key_entry in libpp.a(hal_crypto.o) (Wave 32); the paired ESP32-C3 board run of wave32 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "5/9",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/hal_crypto_set_key_entry.json",
       "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller wDev_Insert_KeyEntry",
-      "notes": "2026-12-18 reproduction: branch_coverage 8/9 -> 5/9 (today's oracle, raw receipt)."
+      "notes": "2026-12-18 reproduction: branch_coverage 8/9 -> 5/9 (today's oracle, raw receipt). 2026-12-21 infeasible review 60 audit: 0x160 infeasible and 0x3a unreached under the 0x24 entry, evidence_strength partial -> strong (see tools/infeasible_sites.json and evidence/c3-snowball-08/libpp/strength/PROOF-hal_crypto_set_key_entry-0x160.md).",
+      "infeasible_sites": [
+        "0x160",
+        "0x24",
+        "0x3a",
+        "0x5a"
+      ]
     },
     "hal_crypto_is_key_valid": {
       "archive": "libpp.a",
