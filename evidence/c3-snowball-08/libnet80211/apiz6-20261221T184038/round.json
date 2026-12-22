@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz6",
+ "image": {
+  "bin_sha256": "f6d6162334c16592b410709d9c1e8b1557a62fd5f68f3247bee44377315dc53b",
+  "elf_sha256": "e050d054c796c13621f236eec8991971fe257f74cc5ff34f98624b761e01d7c3"
+ },
+ "conditions": "one C3 board and the rig's own hostapd AP (security_ap profile wpa2-plain, channel 1, BSSID 02:43:33:50:52:01, per-round random SSID and passphrase, AP card at 10 dBm requested, reported 3 dBm); board TX capped at 10 dBm and read back; Wi-Fi re-initialised with csi_enable=1; CSI config, receive callback (counts only, no CSI data kept or printed) and CSI on, a join, 50 uplink frames and 4 s of AP-to-board frames, CSI off, a second config with manual scaling, CSI on and off again, leave; the join completed on both images; nothing foreign logged; the passphrase, hostapd config and log deleted with the builds and build logs; the board's full 4 MB factory image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

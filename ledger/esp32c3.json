@@ -150,18 +150,17 @@
       "section": ".text.ieee80211_setup_lr_rates",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_setup_lr_rates.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Populate the private LR rate fields from the intersection of local and peer rates.",
       "evidence": "evidence/candidates-04/classification.json",
       "strict_logs": true,
       "branch_coverage": "4/4",
       "evidence_strength": "strong",
       "oracle_evidence": "evidence/rate-firmware/link-audit.json",
-      "notes": "candidates-04: RV32 oracle accepted in normal and strict mode, and the cumulative removed image links this ledger source (graded_built_audit 'linked'); board reach not shown.",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "notes": "candidates-04: RV32 oracle accepted in normal and strict mode, and the cumulative removed image links this ledger source (graded_built_audit 'linked'); board reach was not yet shown before 2026-12-21. 2026-12-21 c3-reach: reached on a board; see reach_receipt.",
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ieee80211_setup_lr_rates.json",
+      "promoted": "2026-12-21 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiz5-20261221T182742 (2026-12-21), caller recv_assoc"
     },
     "ieee80211_is_lr_only": {
       "member": "ieee80211_input.o",
@@ -6324,7 +6323,7 @@
       "member": "ieee80211_hostap.o",
       "section": ".text.hostap_recv_ctl",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
       "evidence": "evidence/candidates-04/classification.json",
       "strict_logs": true,
@@ -6332,11 +6331,10 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/hostap_recv_ctl.c",
       "oracle_evidence": "evidence/gemini-trial-01/hostap_recv_ctl.json",
-      "notes": "candidates-04: RV32 oracle accepted in normal and strict mode, and the cumulative removed image links this ledger source (graded_built_audit 'linked'); board reach not shown.",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "notes": "candidates-04: RV32 oracle accepted in normal and strict mode, and the cumulative removed image links this ledger source (graded_built_audit 'linked'); board reach was not yet shown before 2026-12-21. 2026-12-21 c3-reach: reached on a board; see reach_receipt.",
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/hostap_recv_ctl.json",
+      "promoted": "2026-12-21 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiz5-20261221T182742 (2026-12-21), caller hostap_input"
     },
     "wifi_softap_stop": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
@@ -15859,14 +15857,13 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_csi_set_config.c",
       "evidence": "evidence/gemini-trial-01-wave30-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_csi_set_config in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 ran an image that does not link this body.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "not-linked-reach-unshown",
-      "candidate_reason": "the cited board run ran an image that does not link this body, and no committed board observation shows it reached",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wifi_csi_set_config.json",
+      "promoted": "2026-12-21 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiz6-20261221T184038 (2026-12-21), caller ieee80211_ioctl_process"
     },
     "wifi_deauth_sta_process": {
       "member": "ieee80211_ioctl.o",
@@ -17104,14 +17101,13 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_set_csi.c",
       "evidence": "evidence/gemini-trial-01-wave30-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for wifi_set_csi in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 ran an image that does not link this body.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "not-linked-reach-unshown",
-      "candidate_reason": "the cited board run ran an image that does not link this body, and no committed board observation shows it reached",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wifi_set_csi.json",
+      "promoted": "2026-12-21 c3-reach: candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiz6-20261221T184038 (2026-12-21), caller ieee80211_ioctl_process"
     },
     "wifi_set_dynamic_cs_process": {
       "member": "ieee80211_ioctl.o",

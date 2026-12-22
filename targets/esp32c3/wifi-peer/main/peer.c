@@ -252,6 +252,68 @@ static void mesh_main(void)
 }
 #endif
 
+#ifdef C3_PEER_STA_RELAY
+#include "esp_private/wifi.h"
+// Scenario z5 (board queue item 5): a station of the board's SoftAP. LR protocol bit on; WPA2 or SAE as the SoftAP
+// offers (PMF capable, SAE PWE both). Rejoins 1 s after any disconnect; while connected, sends one frame every
+// 200 ms to C3_PEER_RELAY_MAC (local experimental EtherType 0x88b5), which the board's SoftAP relays.
+static volatile bool relay_up;
+static volatile unsigned relay_joins, relay_drops;
+static void relay_on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+    if (id == WIFI_EVENT_STA_CONNECTED) {
+        relay_up = true;
+        relay_joins++;
+        printf("PEER relay joined %u\n", relay_joins);
+    } else if (id == WIFI_EVENT_STA_DISCONNECTED) {
+        relay_up = false;
+        relay_drops++;
+    }
+}
+
+static void relay_main(void)
+{
+    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, relay_on_wifi, NULL));
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+    const uint8_t sta_mac[6] = {C3_PEER_STA_MAC_BYTES};
+    ESP_ERROR_CHECK(esp_wifi_set_mac(WIFI_IF_STA, sta_mac));
+    ESP_ERROR_CHECK(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N |
+                                                       WIFI_PROTOCOL_LR));
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_PEER_ROUTER_SSID, sizeof C3_PEER_ROUTER_SSID - 1);
+    memcpy(cfg.sta.password, C3_PEER_ROUTER_PSK, sizeof C3_PEER_ROUTER_PSK - 1);
+    cfg.sta.channel = C3_PEER_CHANNEL;
+    cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
+    cfg.sta.pmf_cfg.capable = true;
+    cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
+    ESP_ERROR_CHECK(esp_wifi_start());
+    ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("PEER relay started power_qdbm=%d\n", power);
+    static const uint8_t relay[6] = {C3_PEER_RELAY_MAC_BYTES};
+    static uint8_t frame[14 + 64];
+    memcpy(frame, relay, 6);
+    memcpy(frame + 6, sta_mac, 6);
+    frame[12] = 0x88;
+    frame[13] = 0xb5;
+    unsigned sent = 0, ticks = 0;
+    for (;;) {
+        if (!relay_up) {
+            esp_wifi_connect();
+            vTaskDelay(pdMS_TO_TICKS(3000));
+            continue;
+        }
+        sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS(200));
+        if (++ticks % 50 == 0)
+            printf("PEER relay sent=%u joins=%u drops=%u\n", sent, relay_joins, relay_drops);
+    }
+}
+#endif
+
 void app_main(void)
 {
     ESP_ERROR_CHECK(nvs_flash_init());
@@ -263,6 +325,9 @@ void app_main(void)
 #ifdef C3_PEER_MESH
     ESP_ERROR_CHECK(esp_wifi_start());
     mesh_main();
+#endif
+#ifdef C3_PEER_STA_RELAY
+    relay_main();
 #endif
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
     const uint8_t ap_mac[6] = {C3_PEER_AP_MAC_BYTES}, sta_mac[6] = {C3_PEER_STA_MAC_BYTES};

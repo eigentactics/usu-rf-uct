@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "f6d6162334c16592b410709d9c1e8b1557a62fd5f68f3247bee44377315dc53b",
+  "retail": "3963f3f19b8d3fecb2d40e7ee3efd5b672b7358cc42b7e74d65d58fcca3cb179"
+ },
+ "elf_sha256": "e050d054c796c13621f236eec8991971fe257f74cc5ff34f98624b761e01d7c3",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z6 (queue item 6: CSI from a hand-written csi_enable=1, counts only)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

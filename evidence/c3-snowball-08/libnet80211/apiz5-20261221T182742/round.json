@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiz5",
+ "image": {
+  "bin_sha256": "cf09ebdf8058b00fdb6af6798651bc7c7fa2bd7a13ac17e4aeeec90d649a89fa",
+  "elf_sha256": "a827b1ab7d704dbc066ee948f9118091bffd52b1d62df6cbd50af0507520e57c"
+ },
+ "conditions": "two of our own C3 boards and the rig card, no rig AP: the measured board runs its own SoftAP on channel 1 (per-round random SSID and passphrase, max 2 stations); the peer C3 is a station of it (wifi-peer C3_PEER_STA_RELAY: LR protocol bit on, rejoins when dropped, sends a frame every 200 ms to the rig card, which the SoftAP relays); the rig card joins as a station with nmcli (permanent MAC, saved-nowhere profile deleted after each step), once more with NetworkManager power save on while the SoftAP sends it a 200-frame downlink burst, and once with SAE after the SoftAP turns WPA3-SAE (PMF required); last, the LR bit on the SoftAP and a downlink to the peer; every join completed on both images; TX capped at 10 dBm and read back on both boards, the rig card's radio fixed at 10 dBm requested (reported 3 dBm) and restored to auto; counts only, nothing foreign logged; the passphrase deleted with the builds and build logs; the measured board's full 4 MB factory image and the peer's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
