@@ -88,6 +88,53 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     only);
   - a callee's loads from its caller's outgoing-argument area read the default X.
   No C3 function was checked for either.
+## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
+
+Branched from claude/pt-index (8cc7400c). Sibling claude/pt-stack (stack rule) changes the stack/escape path; nothing
+here touches it (`stack-escape`, `spill-to-escaped-stack` and the frame model are unchanged). Every change is marked
+`pt-ppbases` in the source. Controls: `ppbases/controls-ppbases.sh` (`c_pp.S`, `rom_mini.S`, `rom_mini.ld`; 37 checks,
+`MUTANTS=1` adds three mutants that must fail). `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`,
+`types/controls-types.sh`, `ext/run.sh`, `index/controls-index.sh` and `controls-chan/run.sh` pass unchanged.
+
+- **Fix (shared path, not opt-in): `load_rom`'s synthesised relocation addend.** For a ROM load or store
+  `lw/sw rX, imm(rB)` with `rB` from `lui`, the relocation named `NAME + (k - imm)` (k: the address's offset in the
+  named object). Since stage 0e the main loop takes symbol+addend as the address and drops the displayed
+  immediate, so every such ROM access went to `NAME + k - imm`: `lw a4,-1688(a5)` in a ROM body read `pTxRx+0x698`,
+  a word nothing stores, i.e. X; and ROM stores to named DRAM globals were recorded at the wrong offset (a writer
+  census of the real field missed them). The addend is now k. It changes every `--rom-elf` run. Control: `rom_set`
+  in `rom_mini.S` writes `p_set+0` (not `+0x698`); mutant 1 restores the old addend and fails.
+- `--rom-init` (needs `--rom-elf` and `--zero-init`): what the mask ROM leaves in ROM data at application start.
+  - A never-stored word of a ROM data name (linker scripts, ROM symbol table) that lies in a range the ROM reset
+    code zeroes reads 0 (ZBLOCK applies as for `.bss`). The ranges are read from the ROM ELF: the reset code's clear
+    loop (`_init` → `clearloop`) walks the table between `_bss_start` and `_bss_end` (entries start, end, 0); rev3
+    has 20 non-empty ranges, including the libpp interface cells 0x3fcdf870..0x3fcdf96c (`pTxRx`, `wDevCtrl_ptr`,
+    `lmacConfMib_ptr`, `g_eb_list_desc_ptr`, `our_tx_eb`, `pp_wdev_funcs`, ...).
+  - A linker-script name in the ROM's read-only data (0x3ff00000..0x3ff40000) holds the word the mask ROM holds:
+    NULL, the ROM data object it points to (by the ROM's own names, e.g. `our_instances_ptr` → `our_instances`), or
+    else X. ROM bodies' absolute loads of those addresses map to the same names.
+  - Assumption **A-ROMBSS** (needs a ruling): nothing writes the cleared ranges between the ROM reset code and the
+    first application store. Evidence: ESP-IDF v6.1.1's 2nd-stage bootloader segments end below 0x3fcdc710
+    (`bootloader.memory.ld.in`), the application's static DRAM ends at 0x3fcce710 (`memory.ld.in`), and the heap
+    excludes `[ets_rom_layout_p->dram0_rtos_reserved_start, 0x3fce0000)` (`memory_layout_utils.c`; rev3 value
+    0x3fcdf060); every chip reset, including `esp_restart` and deep-sleep wake, runs the ROM reset code again.
+- `--data-zero` (needs `--zero-init`): pt-channels' `zero_word` without `--channels`: a never-stored, unrelocated
+  word of an analysed member's initialised data whose bytes are 0 reads NULL (e.g. the RX/TX queue words of
+  `TxRxCxt` before `pp_attach` links them). With `--channels` nothing changes (channels.py already does this).
+- `--count-loops` (needs `--index`): `for (r = c; r != K; r++)` compiled as a do-while ending in `bne r, K, H`.
+  When the structural check passes (r callee-saved; the only write of r in [H, B] is one `addi r, r, 1`; no other
+  backward branch or jump and no indirect `jr` in [H, B]; every branch into (H, B] comes from inside) and r is in
+  [0, K-1] on every edge into H from outside the loop, r is clamped to [0, K-1] in the joined state at H. Before,
+  the back-edge widening took r to 0..15/255/4095 and the `bne` could not trim it (e.g. `pp_attach`'s loop over the
+  four-iteration initialisation loop, whose store then addressed NULL + 0x320 + 4i past the no-access page). New output line:
+  `CLOOP fn+0xaddr reg K`. Mutant 2 (every loop accepted) fails four checks.
+- `--ctz-range` (needs `--index`): a direct call to `__ctzsi2` returns {0..31, 0xffffffff}: the archives' calls
+  bind to the ROM body (`esp32c3.rom.libgcc.ld` sets `__ctzsi2 = 0x400007a8`, the ROM jump-table stub, a single `j`
+  to the body; 0x40053020 is the rev3 body behind it: `neg`/`and` isolate the lowest set bit, `__clz_tab` lookup plus
+  the shift count minus 1, so 0 gives -1), read by hand. The body makes no stores; its one memory access is a read of
+  ROM `__clz_tab` (read-only data, no pointers). Used by `ppProcTxCallback`'s callback-table index. Before, X.
+  Review 67 approved the reading; its negative control `f_ctzlo` (`ppbases/README.md`, "Controls") catches a model that drops -1.
+- `PTSTO_DEBUG` and the output format are otherwise unchanged; `--rom-init` prints `# rom-init: N zeroed ranges,
+  M read-only names` and one `# rom-init RO` line per name on stderr.
 
 ## claude/pt-index (indexed global tables): additions, all opt-in
 
