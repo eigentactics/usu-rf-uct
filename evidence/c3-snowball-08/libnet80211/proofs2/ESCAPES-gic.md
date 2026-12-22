@@ -75,7 +75,7 @@ copy. The classes below settle 79 of the 81 rows; 2 stay open.
 | `cnx_node_alloc` | 0xe0 | ESC_IND | via a4 | a5 | [320, 1340] | NS | slot 176 `_free` takes a0 only |
 | `cnx_node_remove` | 0x88 | ESC_IND | via a4 | a0 | [420, 420] | P | slot 176 `_free(a0)`, loaded pointer; ppTask only |
 | `cnx_node_remove` | 0x88 | ESC_IND | via a4 | a5 | [320, 1340] | NS | slot 176 `_free` takes a0 only |
-| `esp_wifi_set_ap_key_internal` | 0x64 | ESC_IND | via a5 | a0 | [304, 304] [420, 420] | P | `_free(a0)` with a0 loaded from the key table. [CONTEXT-census.md](CONTEXT-census.md) §1 shows the function runs only on ppTask (subject to its slot scans and the mesh-slot residual), so no index bound is needed |
+| `esp_wifi_set_ap_key_internal` | 0x64 | ESC_IND | via a5 | a0 | [304, 304] [420, 420] | P | `_free(a0)` with a0 loaded from the key table. [CONTEXT-census.md](CONTEXT-census.md) §1 shows the function runs only on ppTask (subject to its slot scans and, after the §4 census, one residual: the libpp wdev/pp-timer callbacks reaching `pm_mesh_set_next_tbtt`), so no index bound is needed |
 | `esp_wifi_unregister_wpa2_cb_internal` | 0x24 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 `_free` takes a0 only |
 | `esp_wifi_unregister_wpa_cb_internal` | 0x24 | ESC_IND | via a5 | a4 | [0, 0] | NS | slot 176 `_free` takes a0 only |
 | `free_bss_info` | 0x32 | ESC_IND | via a5 | a4 | [304, 304] | NS | slot 176 `_free` takes a0 only |

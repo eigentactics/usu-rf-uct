@@ -60,7 +60,7 @@ roots from `cg.py ctx`:
 | `ampdu_alloc_rx_ba_index`, `cnx_node_alloc`, `cnx_node_remove`, `hostap_recv_mgmt`, `ieee80211_ccmp_decrypt`, `ieee80211_set_appie`, `wifi_station_set_config_local_2.constprop.0` 0x456 (indexed) | index-dependent | Each runs only on ppTask (same root classes; for `ampdu_alloc_rx_ba_index`, a registered receive-action handler on the receive path). No index bound is used |
 | BULK `scan_profile_check` 0x640, `wifi_connect_process` 0x2b6, `wifi_init_process` 0x4c | | ppTask |
 | `ieee80211_mt_key_set_mask` 0x1a, `ieee80211_mt_key_clear_mask` 0x1e (libespnow, application task) | per-interface field from +456 | Not +509 for any interface index `esp_now_add_peer` accepts. Other indices reach these writers only inside the named window **W-ESPNOW** below |
-| `esp_wifi_set_ap_key_internal` 0x66 | `g_ic` + 320 + 4·s0 | Runs only on ppTask ([CONTEXT-census.md](CONTEXT-census.md) §1, subject to its slot scans and the mesh-slot residual). No index bound is used |
+| `esp_wifi_set_ap_key_internal` 0x66 | `g_ic` + 320 + 4·s0 | Runs only on ppTask ([CONTEXT-census.md](CONTEXT-census.md) §1, subject to its slot scans and, after the §4 mesh-slot census, one residual: the libpp wdev/pp-timer callbacks reaching `pm_mesh_set_next_tbtt`). No index bound is used |
 | `ieee80211_set_tim` 0x4a/0x66 | `g_ic` + 431 + (aid >> 3) | **Held (private).** It is reachable through `ieee80211_pwrsave` from management/data output paths whose task context is not settled here. Its offset depends on a per-station heap field whose bound is in the area of a private lead |
 
 **W-ESPNOW (named UB window; 2026-12-21 rulings: n80-proofs2 questions).** "Executions after the
