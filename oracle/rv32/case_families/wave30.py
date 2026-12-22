@@ -539,7 +539,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
     if name == "wifi_get_tsf_time_process":
         for w20, ifx, mret, mode, ic16, ic20, b228, b758 in (
             (0, 0, 0, 1, 0, 0, 0, 0),
-            (buf, 0, 0x101, 1, 0, 0, 0, 0),
+            (buf, 0, 0x3001, 1, 0, 0, 0, 0),  # esp_wifi_get_mode's not-initialised error (value audit)
             (buf, 0, 0, 0, 0, 0, 0, 0),
             (buf, 0, 0, 1, 0, 0, 0, 0),
             (buf, 0, 0, 1, vap, 0, 0, 0),
@@ -1384,7 +1384,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
     if name == "wifi_set_country":
         for w12, rret, cc, schan, nchan, pol, cur_same, nret, cret, ic489 in (
             (0, 0, b"US ", 1, 11, 0, 0, 0, 0, 1),
-            (buf, 0xffffffff, b"US ", 1, 11, 0, 0, 0, 0, 1),
+            (buf, 0xffffffff, b"ZZ ", 1, 11, 0, 0, 0, 0, 1),  # not in the table: retail returns -1 (value audit)
             (buf, 0, b"US ", 0, 11, 0, 0, 0, 0, 1),
             (buf, 0, b"US ", 14, 1, 0, 0, 0, 0, 1),
             (buf, 0, b"US ", 1, 0, 0, 0, 0, 0, 1),

@@ -251,7 +251,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield case((se,), [(se + 56, pack("<I", ie)), (ie, bytes([0x44, 19]) + b"\x00" * 20)])
         # NULL wapi_ops, NULL parse cb
         yield case((se,), [(se + 56, pack("<I", ie)), (ie, bytes([0x44, 20]) + b"\x00" * 22), (ic + 628, pack("<I", 0))])
-        yield case((se,), [(se + 56, pack("<I", ie)), (ie, bytes([0x44, 20]) + b"\x00" * 22), (ic + 628, pack("<I", wops)), (wops + 4, pack("<I", 0))])
+        import domain_label
+        wapi_k = "g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n) in esp_wpa_main.c; disabled-by-esp-idf (hook-audit2)"
+        item = case((se,), [(se + 56, pack("<I", ie)), (ie, bytes([0x44, 20]) + b"\x00" * 22), (ic + 628, pack("<I", wops)), (wops + 4, pack("<I", 0))])
+        yield (item[0], domain_label.label(item[1], wapi_k))
         # parse_cb fails, succeeds with post_cb NULL/non-NULL, out_word == 0x1000 / != 0x1000
         for pret, post_cb, out_w in [
             (1, w19.cb_addr("wapi_post_cb"), 0x1000),
@@ -269,15 +272,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w19.WAPI_PARSE_RET, pack("<I", pret)),
                 (w19.WAPI_OUT_WORD, pack("<I", out_w)),
             ])
-            if out_w == 0x3000:
-                # Hook audit (evidence/c3-snowball-08/libnet80211/hook-audit/README.md): the parse
-                # callback stub clears g_ic+628 (the WAPI ops table) between the read at +0x30 and the
-                # re-read at +0x4a. Its retail writers (ieee80211_register/unregister_wapi_cb) are not
-                # shown to run inside the WAPI parse callback window. Beyond domain until one is.
-                import domain_label
-                item = (item[0], domain_label.label(item[1], "parse-callback stub clears g_ic+628 between "
-                        "the read at +0x30 and the re-read at +0x4a; no retail writer in that window is shown "
-                        "(hook-audit README)"))
+            # Every case here has g_ic+628 non-NULL (see wapi_k above). The out_w 0x3000 case was first
+            # labelled by the hook audit (its parse-callback stub clears g_ic+628 inside the window).
+            item = (item[0], domain_label.label(item[1], wapi_k))
             yield item
         return
     if name == "ieee80211_parse_action":

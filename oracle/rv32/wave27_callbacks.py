@@ -453,7 +453,11 @@ def observe(machine, name, arena, cpu, rv):
         machine.band_calls.append((name, a0, a1, a2, a3))
     elif name == "wpa_cb_1":
         if machine.name in ("ieee80211_beacon_alloc", "ieee80211_alloc_proberesp", "ieee80211_beacon_construct") and a0 >= 0x1000:
-            cpu.mem_write(a0, (16).to_bytes(4, "little"))
+            # ESP-IDF wpa_ap_get_wpa_ie(size_t *len) (value audit, hook-audit2): returns NULL without
+            # writing *len, or the AP's WPA/RSN element with *len = its length (2 + element length).
+            ie = int.from_bytes(cpu.mem_read(RET_MAP["wpa_cb_1"], 4), "little")
+            if ie >= 0x1000:
+                cpu.mem_write(a0, (2 + cpu.mem_read(ie + 1, 1)[0]).to_bytes(4, "little"))
             machine.band_calls.append((name,))
         else:
             machine.band_calls.append((name, a0, a1))

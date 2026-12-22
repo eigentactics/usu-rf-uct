@@ -1,0 +1,912 @@
+{
+ "addba_response_txcb": {
+  "5": {
+   "sha256": "02435a06d5f457ab919225c2c98f2fb0eb22ec029395d1d579241b1205f24ef3",
+   "reason": "addba_get_rap_from_private stub returns -1 after writing a non-NULL rap; retail writes *rap only when it returns a slot 0..7 (hook-audit2)"
+  }
+ },
+ "cnx_connect_op": {
+  "6": {
+   "sha256": "91c9da206258f085da176264a248c6097ad5d22e8448108f0786dd751baa1bb9",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "7": {
+   "sha256": "cd2af22d18455b5c27bce29b760eec67b790c38fcd94e3c128e2621932ff4099",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
+ "cnx_sta_leave": {
+  "1": {
+   "sha256": "ea860d9e098900d51023ffd6418c86749075678798324237d70442201c8276bf",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "2": {
+   "sha256": "844b03d7571657687fb3c26cacb9211aff0c7c78ba48906dc48c77c62afe9867",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
+ "esp_wifi_op_class_supported_internal": {
+  "2": {
+   "sha256": "acdf3bd47a8e56acca24b34ef5e46a2fe16b19db6343d48d4f768216d9e249e9",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "23": {
+   "sha256": "e7d580388b8bcadabd95cfe48c2bb0579ef21dcee49188035043fb30ab9e9471",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "24": {
+   "sha256": "df4e38de532ed12af7c760fafbfe7c265bdc52ace64f810201175b27b088ec83",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "25": {
+   "sha256": "52d76cca6aa452910d081268f7b70444d7f08ccfbbb4be660c058347cbcbd249",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  },
+  "26": {
+   "sha256": "929d94e90ddb48854d4eb03fe9715e2e9ed013adbbf80ddd99f9b6fc665c7f7a",
+   "reason": "esp_wifi_get_band_mode stub returns band mode 2 or 3; on the C3 the stored band mode is 0 or 1 (esp_wifi_set_band_mode admits only mode 1; NVS key 62 min = max = 1; evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md, review 29) (hook-audit2)"
+  }
+ },
+ "ftm_initiator_start_session": {
+  "5": {
+   "sha256": "14148143af94768e364a5e91cbcdb3a022f7f81ca06803600868e58b06810964",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under the auto policy (1..14) or any stored country (schan, nchan in 1..14; esp_wifi_set_country and wifi_nvs_validate_country allow no other) (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "10": {
+   "sha256": "e82372663dc01aecc3f54ab69cab0a328c9ac5e5e589f6b1fbab5e0018ed5b85",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under the auto policy (1..14) or any stored country (schan, nchan in 1..14; esp_wifi_set_country and wifi_nvs_validate_country allow no other) (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "11": {
+   "sha256": "a10a768d83de10be13b733d26e97b7e6a9440e2210ec8397ae5a150473261ae8",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under the auto policy (1..14) or any stored country (schan, nchan in 1..14; esp_wifi_set_country and wifi_nvs_validate_country allow no other) (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "14": {
+   "sha256": "281d54bd5a1472016fc850ee67378101de4296855a4970a317bf6b6b869b949b",
+   "reason": "chm_set_snd_chan stub writes a secondary-channel mode retail cannot produce for this primary channel under the auto policy (1..14) or any stored country (schan, nchan in 1..14; esp_wifi_set_country and wifi_nvs_validate_country allow no other) (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "ieee80211_assoc_req_construct": {
+  "1": {
+   "sha256": "d392bd5915975e99a4306b3d09f4e767b743ba49cf129800f6a88b37872df5be",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "2": {
+   "sha256": "1292779896b2234246d9f9d0d16c16c82dc565a981201d804dc3161c3ff62b0c",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "5": {
+   "sha256": "4b2070849ceca663c7b52666dcaa1a411278f52a8910de0d30c2254d25d4de57",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "28": {
+   "sha256": "513ac3c9d9c7d6a63e23833e9189b15e2a113b42c7e0f4f8dc38307d4a6ec4f9",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "29": {
+   "sha256": "55c632ea4f8262db1d2fb50310c3478df38706e5316cae95c9cd15dd4b24519e",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "30": {
+   "sha256": "5a78145e9751bd84308b3cf4a8c936c4e5e49f8ceb92d7f0df4f55958f2f437f",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "31": {
+   "sha256": "2fd28b0654887161503bdaea3df5c9cbaf720d64577e45ed0e5babd10bc48040",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "32": {
+   "sha256": "614bd8c0a5c88e6dd2254ceac0dc62b48f0d7891e4a564e659558472ecd263f9",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "33": {
+   "sha256": "6cb87d86a8566fa859da15b97e2fce8e4fb1a08d42f269b82136b60b6a54c4ac",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "34": {
+   "sha256": "438450b2b84f53bd346450a49c9583c1eb18f379bb67f5367726d0cdba368a6e",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "50": {
+   "sha256": "ccacf26b049b3e61316a0bed85d09089494c850903582fba9fcc38feda8e6e24",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
+ "ieee80211_encap_esfbuf": {
+  "65": {
+   "sha256": "dbebf4be0fed8f65bd2a067e67d3ab7c45af9dac8b5d63c5cac7c82a91d684f9",
+   "reason": "crypto_encap stub prepends an 18-byte SMS4 header: the SMS4 (WAPI) cipher is installed only under CONFIG_ESP_WIFI_WAPI_PSK (default n) (hook-audit2)"
+  }
+ },
+ "ieee80211_sta_new_state": {
+  "3": {
+   "sha256": "2f5329c40445adb8478340c5ec2b80aa5107992f8fe0f83c161c610cddd08ae0",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "60": {
+   "sha256": "be1f66b623449c74ba3dc366cf7a2d100f2a4c4485da64cd976fe26f5583a336",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "77": {
+   "sha256": "b18b0b15ea31afa11119918b6f444ab3bc17366ab01066916b110ec87236bb3b",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
+ "scan_add_ssid": {
+  "76": {
+   "sha256": "d5a604f16501c2e032ae82e47e2e54d61adfb05b64aa95fb41def56d01f9e2b2",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "77": {
+   "sha256": "dc4da81de868f89d810afb430eb618974788040e27495a00f07cb729a2e63f3a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "79": {
+   "sha256": "c63f349eda249ce9bc22d0c48d52cac18e511245b9c3ae59076d6953aa81ed50",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "80": {
+   "sha256": "b8d07353332b2230ed9e1ac406766f76d8fac3dbc53913d5df8add3a9ba1470f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "scan_add_ssid_do": {
+  "16": {
+   "sha256": "887e055b1655da0e1cd0fd6a097b8c830ebe929416f436e776bff00b9b07ffde",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "17": {
+   "sha256": "172424ff80fab9822abc7d127d95e9ad07c24f9adb1ec14e33833e4572d59f19",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "18": {
+   "sha256": "e004a070eb8d77eb6ef66a6e53bd97f0008a8323dbc42c60954ef101dd78b7ed",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "19": {
+   "sha256": "3af47038da22bc54624fdb6ef3d1e6cd60fd1a1f4b8c77a79c72c07ff6025907",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "20": {
+   "sha256": "a2173573af1c54bdc8b22eced95682f17991545037956cc5a450141309e18818",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "22": {
+   "sha256": "048cf1c5bd71ada2587468ece7d37400a44529911fca024a84558377e8ff55b0",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "23": {
+   "sha256": "6fc36313c2a81477b3ce1b79dd194d3185eed9a08a4056f0d88c7db9230c6d17",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "40": {
+   "sha256": "bffded2c64d21ad4d525fad7bc5cdbcf2a0b1bcc815c760fae8f7e1ff67f5ca5",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "41": {
+   "sha256": "d08d1e9a028981d7d43c6307afab20414178325d5a20c16f655f0fb870c54cc9",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "42": {
+   "sha256": "5b3c945e686985cb4b04d5535918c4f85e3bcb0f5c1dc021c24b0fe002d67a57",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "43": {
+   "sha256": "63e59cb72916bfd3c9bd2f6ca970c7af02ef515965692f196126d8807b8c7663",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "44": {
+   "sha256": "bd6921741b7aa33ca9f5e3b0b5826e057993a489111510fe17ad415e57fc462d",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "46": {
+   "sha256": "b43f2e84fca68cbd7014f7824eea6e5c092b19cd25395abf5a511a925236c504",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "47": {
+   "sha256": "e677c4f831ae9b7da3498c083fe83d0cef486ebcd8ba4362552f16839c33c7b6",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ },
+ "scan_parse_beacon": {
+  "1081": {
+   "sha256": "b22f3b1e4cad525ee014c917fa0f8951eb827a7f2027ce811a4130460dea84a1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1085": {
+   "sha256": "b4bbf2aa1be210fe0e4b1c76984ccf794f7c30864c327f981615fcad20f68dda",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1089": {
+   "sha256": "be53f89996daee3047b6b68ce74f0dd14d34bfec4336107b7b839849d6b9b4eb",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1093": {
+   "sha256": "b83bcf385194af63f968e2b8f1e650bd44c946f7de129ccf97db2e4ab66b8c08",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1097": {
+   "sha256": "277abadcddd1f4eafa6ef5103e35f2966d016112cad2b0d7bc58b77909fd3f8a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1101": {
+   "sha256": "7b3548a2331a6ec7ed030d6b1eabab02741bbf8d0021d941d65bab2becfe34bc",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1105": {
+   "sha256": "032f990988e1b899caa73128ac737a7c54ba4bc83693ceae54cafd97823d617e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1109": {
+   "sha256": "5ea32f98330ce3998bfd4e3ce4d08bb62424baca378e68ebb6e5c51b33b816ec",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1113": {
+   "sha256": "49a06e7be9bd7aa48d347406ad08fac3ca10cbac3bfb34dccad6776a87598163",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1146": {
+   "sha256": "c251078ce0e493e98416783e5b6816bbda6592120fce485939cbfefae15b0074",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1154": {
+   "sha256": "b22f3b1e4cad525ee014c917fa0f8951eb827a7f2027ce811a4130460dea84a1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1158": {
+   "sha256": "5b1ba64d73e6562294c61f72f00f1c10dc9cefd677fc2f199d8fe76265a526a0",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1166": {
+   "sha256": "840ad540ff34bf87282d5adecd595a7b15a543c2d788710d8aea1ed99eda6387",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1170": {
+   "sha256": "16e9472c2370ff437eb5f1800d8f35855b688e59c07e8fdbddda90c51003d61e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1180": {
+   "sha256": "b22f3b1e4cad525ee014c917fa0f8951eb827a7f2027ce811a4130460dea84a1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1193": {
+   "sha256": "a30a0ed748fa407b903ba9c8581f83dfb52447f8ca5bd1d50f8bb8cdb0320762",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1194": {
+   "sha256": "11c0dbf530cbe35ebfead2dcfbfcec72302e4ce0b9241b1d49f38b2e3e52e339",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1195": {
+   "sha256": "297c492aefffc0f148003df65e0d822c0b091dbb33dd0606194ebd401241a29a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1196": {
+   "sha256": "7acb74c35587ce38b7a474368aa594c249a3e377424e1aef994c9c8ba8eeb9e3",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1197": {
+   "sha256": "edd9389e4b61ff5ee881d198fe94e223d5e0252a6a7a127fc33a8e1e39126df9",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1198": {
+   "sha256": "fae558989fb9ca6bd43f4e46ae95e02ba36add537e21d241a62a2a34f520a8f9",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1199": {
+   "sha256": "f2622e1cea5f8d6bace433d16fc4d7447ce31c43573ee3fcd3b3315f7602199d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1200": {
+   "sha256": "b23061a13125f157abf849b6f7cf71bbbb578815c6fca64fec56b7f867f99c7a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1201": {
+   "sha256": "53b52e73489e9094d331612925a9a97c4178524d2a95f2ba18d13ed8d8570f51",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1202": {
+   "sha256": "2d39c4dbd898a10f1d3fec5fb626e44fca6178b93de928da4ddf0e92a22f8bd4",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1203": {
+   "sha256": "8b767eb910803c99500d16b3f8aac1e7b3e8b2aaad7281fb695bb36ff6870f4f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1204": {
+   "sha256": "717644b92c41cc00f646c388914b702b42e3d21ba8de6f6dca4b2ee4744e5fd6",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1205": {
+   "sha256": "07d31041875a79bc501786313c164b84d457123c123e0439bd5d9df86a90a871",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1206": {
+   "sha256": "a4c25901258d48cfa8b5f31f83b837315b46b0b8598d6af4296c5cdce2630106",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1207": {
+   "sha256": "59014fe8b455a57464c2b5904f70d34a3d8e0a655952a7c6333e67a78a249bfd",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1208": {
+   "sha256": "07d64cd0927a369b30e023c5751ece76de07d5ba11d47613943fb7ad329c3580",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1209": {
+   "sha256": "dff35a34ffde8e7f8966950e39bb00319dc2575ad3f78def51bd94a9e8eb0735",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1210": {
+   "sha256": "59168fd21d103e5a1db49ca445bb59570858e1e1430a7f63652ea6f305a6e860",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1211": {
+   "sha256": "5d346bf60a03b81ac4ff9f3bcd7ee65cd5e9a031e7a911717cb1ae9d568d8663",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1212": {
+   "sha256": "87a9f00fb7d9ba0b555fabf6566ebb026da811914f8657869e7c3155008ac9d8",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1213": {
+   "sha256": "3f17a3fc5033d43e1c2aa15bf4afa21450f923a43b80c400a7da179ad6cc583c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1214": {
+   "sha256": "15b22f3a78782fc658b5812e2cdcaf170ff0200d9029674b9d9858b4e54b0871",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1215": {
+   "sha256": "3bae9b23048f352ed5804a7f471a511e4f0e6fc1760d07398ad9e5794fbaf4fe",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1216": {
+   "sha256": "577c3923c2e6637ac32fa3c69cdcb44a0cb02d7c9c2db759e9ae2bca22ff65f9",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1217": {
+   "sha256": "33ac49c38331a040fd27617fd2e0ce0d31ae4dd05c53511610de6ac194f62860",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1218": {
+   "sha256": "17341e68555bdd40ce6eabfcaeb9cffa29aba167a2b8769109d474fa1d238e13",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1219": {
+   "sha256": "6a2c253d5060d2441dcc4a94480e35f6487adfa97969ba47aa23a6ba4eb1f3f0",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1220": {
+   "sha256": "3d368557c2cf194a2257d941a57db773c3f3e194f3a10123d1365953af6227cd",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1221": {
+   "sha256": "0de60c895618e28fbbf6f41b392d0d3b14ce8971b79fe4dc85d618fc1642a0ea",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1222": {
+   "sha256": "ee03be94c46e6c1674df7d9fa959144aee4245955b74b76f67701d019aeea7d7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1223": {
+   "sha256": "d790a66d1b082a78151a50bc768fc7bb5e770e888fb43722792b85db90f19bc7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1229": {
+   "sha256": "e94ef000eb6ca61b651168d77d3882cce95a5db6cdfb33700fef812e9333472c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1235": {
+   "sha256": "7db26c85485904a6b27c3f4ac2e156482c4a77fb61ed3994d874639ebf475019",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1242": {
+   "sha256": "77264d2b67d1a2c0991854498f7b36eae2194880f666df223933369d0a9c6465",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1243": {
+   "sha256": "52f850f62f88ae2da46dee4cd2b3d0c794423638d54de939a2b21d005856151c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1244": {
+   "sha256": "4126e1afb72a4b3a1f8f21851c2969b8530d278735fd688058b0aae8a273a430",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1245": {
+   "sha256": "fc3aa6c0769849ab9e8852544480514df1f6838965074fea13cb2a99e810ca3a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1246": {
+   "sha256": "997845c4338ee7d77ba702659c226583ce7ce3acbc86983e904c412bfd8ba3c1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1247": {
+   "sha256": "ecfcafc029c1e4a46e7b4dbd70e264b2698e56705ee1d7d06f3e496cc866ff02",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1248": {
+   "sha256": "eb18baf47441e3bb90e93fa23a4d77510f830353c7ec5ff4b4f619685854eb43",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1249": {
+   "sha256": "e5ce16f2004a334ce1d5cbba0234b3691764f86159796400a35dc25b87b884d4",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1250": {
+   "sha256": "189fbb717900d994c000326b84b87283cebf5dc8bb5896d888adfa7036b6efb6",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1371": {
+   "sha256": "780c2b737ba1b44edd92c413c3df1af158f6c570648ca641eda3a54067cbd612",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1375": {
+   "sha256": "a927ae0f7904d44e41b3137449fd13fa30561142e2ee2b0bcd9b4e9cc7734a9c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1377": {
+   "sha256": "13fcd63b18e6d72f9629234e3f9caff207c8139c04fb1c04d41f9b218fdbff5c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1379": {
+   "sha256": "b4cc7189a06579c147942e26e5819527e63ea1c2d96cde75b29573a6be53d59a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1383": {
+   "sha256": "202d9abe1d1654fe6d92f4a44114ed93dc72d3c096ef42ccfb2449ef307ba086",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1385": {
+   "sha256": "b114f89e2d1aa92f2984dadacb3eb689053f193ad68853268bdf33fda22e3aee",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1435": {
+   "sha256": "163a524e752fd71a10c4eeb374b637575bd7b1df7a092e6a42deaf0791d40ec4",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1436": {
+   "sha256": "37a27309bea7b8256403d27dccd0b97589282c8b3ce42c437923720fa53e32e1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1437": {
+   "sha256": "1310a5ba9ae1c0ccfb03ee96025c951e9f7a8724d187bf772f4b6159083edf94",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1438": {
+   "sha256": "1998330c6885a3cf159a57d4bc94efd869ddd619fde25eaf80afef8a89cda313",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1439": {
+   "sha256": "d0e399957fcc90e1a18751f621f23099ccce448036206ab1b1d1058b768866f3",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1440": {
+   "sha256": "6c1d81684fec222a42c1763afa8ace565788e1c4b928b79f5588dab87f2e5f24",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1441": {
+   "sha256": "cfc72a2e5a183aaeeded1e40203dfcf12866d1e50d61cdff2f42825dee960b25",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1442": {
+   "sha256": "b923e439805f9ac9b83dbcc0a9fea272a87bf5e31375c6584d1938b408bac928",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1443": {
+   "sha256": "3e181cb705dc06553ea9677d136e9bade094badb300928a78dc3767f7a6afaad",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1444": {
+   "sha256": "eccbc73dc5fe87f97502db5df96b6fd5d02842f6c10aa4abb8e097237f5891ea",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1445": {
+   "sha256": "ac96b7670db2dc96d64bdafd1297875a3eb5af612193a2d8f8b61e45ecf78fa1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1446": {
+   "sha256": "7889da47d8f3333e9883386cb5e9c2fc10d57023f96427fb47e0076f4771d9b7",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1447": {
+   "sha256": "f00d91c43e142d3c4be82f6bf5d19062bf5253e92047ea2d7644e891eaa8b7aa",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1448": {
+   "sha256": "c405620eac41a096fcb108775d8a51491e123a353c23c88d555b17cffcf836c4",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1449": {
+   "sha256": "303b9d90e73835584c61d30ef39fd44966d01f713c4572b68208155e89388f7e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1450": {
+   "sha256": "cd439404522989bd6fdc303f81e7145eb2220ee43677d2ccc80a1b7c812e57b6",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1451": {
+   "sha256": "0faba984f941244c08c6252c7b26d144cccd0a3f78e457113efacf9ca1206ee6",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1452": {
+   "sha256": "117edb356ff94262ba85bdd4004981654158b5e380df2fc773b1fe84cb5d0d8d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1453": {
+   "sha256": "0f9e2bbe30968348d2c9ccb4175eb81b03e26a2818eee8ddfbabcd9949c97a67",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1454": {
+   "sha256": "c3dc6ea88b73193c884d6b751f35c27a0d8862bf7c095a42aad0312bf396cc87",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1455": {
+   "sha256": "92e38d7402a28a5ad705fe7cbacaa93aaeef4c9a5471a8deb784c0f0178926e1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1456": {
+   "sha256": "4605fd9ce3c4a6755634600f73e51821a23008c46a9791b8e772b3dc70ffd58c",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1457": {
+   "sha256": "ef139646e81ac2205382f789c36e4d7aff468d2cad4697c216d498e4763e8158",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1458": {
+   "sha256": "c018611c45f3387a0720bb1a56518d531ea6431570b6093c7de3d4568acee280",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1459": {
+   "sha256": "c1d0015f816736b65cfbdab7020c1b26e4ec873ef423a24234c18666306e7d03",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1460": {
+   "sha256": "aaada7d8b6105a19046fd50a2b0e5c4e4dac8e4bb50938f1ee7756291bbca9bd",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1461": {
+   "sha256": "bcdd35000a99a99d5dce83b68b2ec1ca7049ea2ab5ea23d38007a01f44953d21",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1462": {
+   "sha256": "18680f38eae527654efbc6d8db824f0bcb35581f10eed8932d552a4decaf4caa",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1463": {
+   "sha256": "1e303b6be222cd27d6934420db27b7c1d58b56373441d4df4c1655cc1caf529d",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1464": {
+   "sha256": "b89fa4c569970982de4298391b1a91ae8d689a4dfa5b6b41d98f9dcbe4a3838a",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1465": {
+   "sha256": "85ac71aa01e8a81de31cb8e348fd8a729acbd5a41cbdf0b7bc1d8821cd8a7eff",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1466": {
+   "sha256": "bc4207e77cbdcdbaf0fae4d333efecac2c1f27b6b334109c617c6f1089f5d4c8",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1467": {
+   "sha256": "b48b7431903e090b3131423e38cba155265ba9d8c851e1ad2ae12181a402a2f3",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1468": {
+   "sha256": "5850936cdc8a3373a0be9d75cea203cc9cb9371c4efca233bbe225bb4ddd1085",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1469": {
+   "sha256": "183a91d2ef40d5fb606a15dff4db2f50b49b3e1e1e3a586f938d48615090db41",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1470": {
+   "sha256": "524b5770381921320f86744a19ee4c12955ff7ae321e564bb4a1717f01485b78",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1471": {
+   "sha256": "8c43aef249ba51ef33e380dfce3ad3c41c51abd11b66c48f0d9a22dc36ee61c1",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1472": {
+   "sha256": "feed9a34b5432cc401418e0c55b033d10221d4e97d9a049f59b044cb8681c5a3",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1473": {
+   "sha256": "33f9e2132a17ff6fd769a8fe3ec9c276a2083a8c89d9a48bc2861bfc62b6a64f",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1474": {
+   "sha256": "289ed01913770c27e55e2aa416c8f4b96ee2770f259e98abbaa0b5dd1dd73d28",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1475": {
+   "sha256": "eec83e0305ba1913496b0ab423dc37e7f8c792aa45c3869d1a6502e1b2933cbe",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1476": {
+   "sha256": "b8d17be0b12c20f5c8547e2c1236ee6cb5c66d19052b25360c1cd10d44f1c282",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1477": {
+   "sha256": "78a6018d3fcc747c317947254b890d81b361da05d02a2a97e0f66181121e5f6e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1478": {
+   "sha256": "8ca2ce695c0fea142e55eae23968ff8ab833e70d6baecc9c3ee26afedc04a218",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1479": {
+   "sha256": "1b26e18989d198eb91b84f49d9d56f3b673efb86bcfbd1e4105f41ca47cb0f17",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1480": {
+   "sha256": "92eb6cae67145c480b7b4123102b04065118e65d044099b9e7e99b9eb63771ec",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1481": {
+   "sha256": "98e797db4eb09db1f92d8950bc4cef8612d460997ae827da33cc7501a6ca2a8e",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1482": {
+   "sha256": "b1b35e1029626f253579c7bb0c673fb123fce721b741aa19050565507540ba18",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1492": {
+   "sha256": "d868c40872fc016f39c71a926cf252e0c1f61d940e4d5685d39b996a656cab50",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1493": {
+   "sha256": "bebc8486ba1e951810fb1b2b44117d1aa4bd21540a4b06297df3ee4553de3ceb",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1494": {
+   "sha256": "4ba98b8cce99cc591e29795b73c9fa1a1d7ff2fca3ad270b4603d7e39295af23",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  },
+  "1495": {
+   "sha256": "fcb4e143c1df1025a1ff7daef9090b6813ad2f0e8af36e577aef9fa27a9ccb84",
+   "reason": "scan_parse_owe_opclass_chan stub result disagrees with the retail function on this case's element bytes and g_wifi_nvs+1045 (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "scan_profile_check": {
+  "3": {
+   "sha256": "11d2a7b1a97ea7291b6b1607b723f62b0c975d0013a2a88d00c4be0965120004",
+   "reason": "wave22's scan_parse_owe_opclass_chan stub (returns its word, stores *a2 = 6) disagrees with the retail function on this case's element bytes (tools/hook_value_check.py) (hook-audit2)"
+  }
+ },
+ "sta_rx_eapol": {
+  "18": {
+   "sha256": "f488c39204890ad6c10c710eeeee24d0a70a5e71a42a36ceeb92f7032bc833de",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "19": {
+   "sha256": "b16d6ac0a59aee554c5f0aa51c6021d162de673e047cee4263fa60ad62bd2888",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "42": {
+   "sha256": "8e63a71247db6b2660504f6cbcd515ebd0840f68f97aa84b1e8858c859d0df58",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  },
+  "43": {
+   "sha256": "8720bfa28a27476d5b142d2922495fc02a6f7fc6966007487333493bbb931765",
+   "reason": "the body reads g_ic+628 (WAPI ops table) non-NULL: its only writers, ieee80211_register/unregister_wapi_cb, run from libwapi wapi_sm_init/deinit <- esp_wifi_internal_wapi_init/deinit (esp_private), called only under CONFIG_ESP_WIFI_WAPI_PSK (default n); disabled-by-esp-idf (hook-audit2)",
+   "twin_zero": [
+    [
+     4194964,
+     4
+    ]
+   ]
+  }
+ }
+}

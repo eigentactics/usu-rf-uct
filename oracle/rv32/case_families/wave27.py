@@ -1269,6 +1269,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             yield case((ni, arena + 0x2000), [
                 (ni, pack("<I", vap)), (vap + 316, pack("<I", v316)), (vap + 341, bytes([v341])),
                 (ic + 436, pack("<I", wpa)), (wpa + 44, pack("<I", w27.CALLBACK_ADDRS["wpa_cb_1"])),
+                # Value audit (hook-audit2): wpa_ap_get_wpa_ie returns the AP's RSN element (it was
+                # arena fill); the hook writes *len = 2 + its length byte.
+                (arena + 0x1f00, b"\x30\x14\x01\x00\x00\x0f\xac\x04\x01\x00\x00\x0f\xac\x04\x01\x00\x00\x0f\xac\x02\x0c\x00"),
+                (w27.RET_MAP["wpa_cb_1"], pack("<I", arena + 0x1f00)),
                 (ic + 487, bytes([ic487, ic488])),
                 (ic + 636, pack("<I", appie if has_app else 0)), (appie, pack("<H", 12)),
                 (ic + 116, pack("<I", mesh)), (arena + 0x3be8, pack("<I", mps)),
@@ -1428,7 +1432,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (mesh_f + 56, pack("<IIIII", w27.CALLBACK_ADDRS["mesh_cb_2"], w27.CALLBACK_ADDRS["mesh_cb_3"],
                                    w27.CALLBACK_ADDRS["mesh_cb_4"], w27.CALLBACK_ADDRS["mesh_cb_5"], w27.CALLBACK_ADDRS["mesh_cb_6"])),
                 (ch_p, b"\x06"), (eb + 4, pack("<I", desc)), (eb + 20, pack("<H", 24)), (desc + 4, pack("<I", frm - 24)),
-                (wpa_ie, b"\x30\x0e" + b"\xaa" * 14),
+                (wpa_ie, b"\x30\x14\x01\x00\x00\x0f\xac\x04\x01\x00\x00\x0f\xac\x04\x01\x00\x00\x0f\xac\x02\x0c\x00"),  # a WPA2-PSK CCMP RSN element as hostapd builds it (value audit)
                 (w27.RET_MAP["chm_get_home_channel"], pack("<I", ch_p)),
                 (w27.RET_MAP["chm_get_chan_info"], pack("<I", ch_i)),
                 (w27.RET_MAP["ieee80211_getcapinfo"], pack("<I", 0x0411)),
@@ -1448,9 +1452,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0, 1, 6, 0, 0x00010001, 0, 0, 0, 1, 1, eb, 1, 1, 0, 0),
             (0, 1, 6, 0, 0x00000001, 0, 0xffffffff, 0, 0, 0, eb, 0, 0, 0, 0),
             (0, 1, 6, 0, 0x00000001, 0, 0, 0, 0, 0, eb, 0, 0, 0, 0),
-            (0, 1, 6, 0, 0x00000001, sae_b, 12, 0, 0, 0, eb, 1, 0, 0, 0),
-            (0, 1, 6, 0, 0x00000001, sae_b, 12, 0, 0, 0, eb, 0, 0, 0, 0),
-            (0, 1, 6, 0, 0x00000002, sae_b, 12, 0, 0, 0, eb, 1, 0, 0, 0),
+            # Value audit (hook-audit2): ESP-IDF's SAE builder (default group 19) returns a 98-byte
+            # commit (group 2 + scalar 32 + element 64) and a 34-byte confirm (send-confirm 2 + 32).
+            (0, 1, 6, 0, 0x00000001, sae_b, 98, 0, 0, 0, eb, 1, 0, 0, 0),
+            (0, 1, 6, 0, 0x00000001, sae_b, 98, 0, 0, 0, eb, 0, 0, 0, 0),
+            (0, 1, 6, 0, 0x00000002, sae_b, 34, 0, 0, 0, eb, 1, 0, 0, 0),
             (0, 1, 0, 0, 0x00000000, 0, 0, 0, 0, 0, eb, 0, 0, 0, 0),
             (0, 0, 8, 1, 0x00000001, 0, 0, 0, 0, 0, eb, 0, 0, 0, 0),
             (0, 0, 8, 0, 0x00000001, 0, 0, 0, 0, 0, eb, 0, 0, 0, 0),
@@ -1486,7 +1492,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (ic + 436, pack("<I", wpa)), (wpa + 72, pack("<I", w27.CALLBACK_ADDRS["wpa_cb_2"])),
                 (ic + 508, bytes([ic508])), (ic + 644, pack("<I", ft_b if h644 else 0)),
                 (ic + 656, bytes([ic656, ic657])),
-                (ft_b, pack("<H", 8) + b"\x77" * 8), (sae_b, b"\x88" * 16),
+                (ft_b, pack("<H", 8) + b"\x77" * 8), (sae_b, b"\x88" * 98),
                 (mesh_f + 60, pack("<I", w27.CALLBACK_ADDRS["mesh_cb_3"])),
                 (eb + 4, pack("<I", desc)), (eb + 44, pack("<I", txdesc)),
                 (desc + 4, pack("<I", arena + 0x2a00)), (txdesc, pack("<I", 0)), (txdesc + 16, pack("<I", ctl)),
@@ -1534,7 +1540,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (nvs + 872, pack("<I", slen)), (nvs + 876, b"HELLO"), (nvs + 1016, pack("<H", 100)),
                 (ch_p, b"\x06"), (ch_i + 8, pack("<I", ci8)),
                 (eb + 4, pack("<I", desc)), (desc + 4, pack("<I", arena + 0x2a00 - (BUF_FIT if rest else 0))),
-                (wpa_ie, b"\x30\x0e" + b"\xbb" * 14),
+                (wpa_ie, b"\x30\x14\x01\x00\x00\x0f\xac\x04\x01\x00\x00\x0f\xac\x04\x01\x00\x00\x0f\xac\x02\x0c\x00"),  # a WPA2-PSK CCMP RSN element as hostapd builds it (value audit)
                 (w27.RET_MAP["chm_get_home_channel"], pack("<I", ch_p)),
                 (w27.RET_MAP["chm_get_chan_info"], pack("<I", ci_p)),
                 (w27.RET_MAP["wpa_cb_1"], pack("<I", wpa_ret)),
@@ -1610,6 +1616,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                   v324=0x100000, n142=0, mtop=0, m_w4=0, m_b0=0, m_b1=0, m_b8=0, m_bcast=0, m_pay=4,
                   pat=None, eth=b"\x08\x00", seqv=0, d0=0, t16=0, t20=0, n142v=None, mlen=0,
                   k0=3, cipv=4, m_dst=None, ic120=None, ic112=None, sec_hdr=None):
+            if sec_hdr is not None:
+                # Value audit (hook-audit2): the crypto_encap hook prepends sec_hdr bytes, which is what
+                # the key's cipher encap does only for that cipher's header length (WEP 4, CCMP 8,
+                # SMS4 18), so the key's cipher type follows the header length.
+                cipv = {4: 1, 8: 3, 18: 4}[sec_hdr]
             # pat: fill the frame with distinct bytes (seeded) so copies, LLC/SNAP bytes and header
             # offsets are visible; eth: EtherType bytes; seqv: per-TID sequence counters (node+174);
             # d0: descriptor control word; t16/t20: tx descriptor words; n142v: per-AC bytes at

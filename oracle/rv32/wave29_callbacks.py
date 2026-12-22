@@ -529,15 +529,20 @@ def observe(machine, callback, arena, cpu, rv):
         return
 
     if callback == "ieee80211_regdomain_get_country_info":
+        # Value audit (hook-audit2): the retail function, from ESP-IDF's regulatory table
+        # (regdomain_model.py). Previously a fixed ch 1..11 with the case's return word.
+        import regdomain_model
         cc = bytes(cpu.mem_read(a0, 3)) if a0 else b""
         preimage = bytes(cpu.mem_read(a1, 12))
-        cpu.mem_write(a1 + 3, b"\x01")
-        cpu.mem_write(a2, b"\x0b")
+        ret, info, end = regdomain_model.country_info(cc, preimage)
+        if ret == 0:
+            cpu.mem_write(a1, info)
+            cpu.mem_write(a2, bytes([end]))
         call = ("ieee80211_regdomain_get_country_info", cc)
         if machine.name == "esp_wifi_set_country_code" and _u8(cpu, TRACE_CONTROL) == 0x53:
             call += ("country_preimage", preimage)
         machine.band_calls.append(call)
-        cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP[callback]))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, ret)
         return
 
     if callback == "osi_zalloc":

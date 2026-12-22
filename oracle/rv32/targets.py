@@ -795,7 +795,79 @@ def _family_cases(fam, *args):
 FUZZ_CASES = "fuzz_cases"  # standing fuzzer-found cases (oracle/rv32/fuzz_cases.py)
 
 
+DOMAIN_OVERRIDES = "domain_overrides.json"  # per-case beyond-domain labels (hook value audit)
+
+
+def case_digest(args, memory):
+    """The key a domain_overrides.json label checks: the SHA-256 of the case's arguments, its memory
+    and any extra case attributes (overlays, ret_by_cb, ...), so a label cannot follow its memory to
+    a sibling case with other arguments."""
+    import hashlib
+    h = hashlib.sha256()
+    h.update(repr(tuple(args)).encode())
+    h.update(b"\0")
+    h.update(bytes(memory))
+    extra = getattr(memory, "__dict__", None)
+    if extra:
+        h.update(b"\0")
+        h.update(repr(sorted(extra.items())).encode())
+    return h.hexdigest()
+
+
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
+    oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
+    index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
+    never moves to another case. A missing table raises for every caller."""
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
+    if not path.is_file():
+        raise FileNotFoundError(f"{path}: the domain-override table is missing")
+    stream = _cases_unlabelled(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    if base_only or mesh_base_only:
+        yield from stream
+        return
+    table = json.loads(path.read_text()).get(name, {})
+    if not table:
+        yield from stream
+        return
+    import domain_label
+    seen = set()
+    twins = []
+    for index, (args, memory) in enumerate(stream):
+        entry = table.get(str(index))
+        if entry is not None:
+            digest = case_digest(args, memory)
+            if digest != entry["sha256"]:
+                raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} changed ({digest[:12]})")
+            if entry.get("twin_zero"):
+                # An in-domain twin: the same case with the out-of-domain word(s) cleared (for example
+                # g_ic+628 NULL, as in the default sdkconfig). Twins run after every other case, so
+                # the indices the table names never move.
+                raw = bytearray(memory)
+                for address, length in entry["twin_zero"]:
+                    off = address - arena
+                    if not (0 <= off and length > 0 and off + length <= len(raw)):
+                        raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} twin_zero "
+                                         f"[{address:#x}, {length}] is outside the case memory")
+                    raw[off:off + length] = bytes(length)
+                if type(memory) in (bytes, bytearray):
+                    twin = bytes(raw)
+                else:
+                    twin = type(memory)(bytes(raw))
+                    twin.__dict__.update(memory.__dict__)  # overlays, ret_by_cb, ...
+                twins.append((args, twin))
+            memory = domain_label.label(memory, entry["reason"])
+            seen.add(str(index))
+        yield args, memory
+    missing = sorted(set(table) - seen, key=int)
+    if missing:
+        raise ValueError(f"{DOMAIN_OVERRIDES}: {name} has no case {missing[0]}")
+    yield from twins
+
+
+def _cases_unlabelled(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name: its family's cases, then any standing fuzzer-found cases
     (oracle/rv32/fuzz_cases/<name>.json), each a sparse byte diff on one of those cases."""
     if TARGETS[name][3] in ("wave43", "wave44", "wave45", "wave47", "wave48") and not (base_only or mesh_base_only):

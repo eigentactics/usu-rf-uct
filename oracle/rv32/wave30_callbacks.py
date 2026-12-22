@@ -660,16 +660,16 @@ def observe(machine, callback, arena, cpu, rv):
         return
 
     if callback == "ieee80211_regdomain_get_country_info":
-        machine.band_calls.append(("ieee80211_regdomain_get_country_info", bytes(cpu.mem_read(a0, 3)) if a0 else b""))
-        if a1:
-            cmin = _u32(cpu, RET_MAP["reg_country_ch_min"]) & 0xff
-            pwr = _u32(cpu, RET_MAP["reg_country_pwr"]) & 0xff
-            cpu.mem_write(a1 + 3, bytes([cmin]))
-            cpu.mem_write(a1 + 5, bytes([pwr]))
-        if a2:
-            cmax = _u32(cpu, RET_MAP["reg_country_ch_max"]) & 0xff
-            cpu.mem_write(a2, bytes([cmax]))
-        cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP[callback]))
+        # Value audit (hook-audit2): the retail function, from ESP-IDF's regulatory table
+        # (regdomain_model.py). Previously the case's ch_min/pwr/ch_max words and return word.
+        import regdomain_model
+        cc = bytes(cpu.mem_read(a0, 3)) if a0 else b""
+        machine.band_calls.append(("ieee80211_regdomain_get_country_info", cc))
+        ret, info, end = regdomain_model.country_info(cc, bytes(cpu.mem_read(a1, 6)))
+        if ret == 0:
+            cpu.mem_write(a1, info)
+            cpu.mem_write(a2, bytes([end]))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, ret)
         return
 
     if callback in ("ieee80211_get_robustmgtframe", "ieee80211_getmgtframe"):

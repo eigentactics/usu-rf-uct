@@ -649,7 +649,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0, 0, 0, 1, 0, 0, 0, 0),            # STA vap NULL
             (0, sta, 0, 1, 0, 0, 0, 0),          # STA ni NULL
             (0, sta, ni, 0, 0, 0, 0, 0),         # STA mac mismatch
-            (0, sta, ni, 1, 0, 0, 0, 0),         # rap NULL
+            (0, sta, ni, 1, 0, -1, 0, 0),        # rap NULL (no slot: retail returns -1 and leaves *rap NULL)
             (0, sta, ni, 1, rap, -1, 2, 0),      # tid == -1
             (0, sta, ni, 1, rap, 3, 0, 0),       # !(rflags & 2)
             (0, sta, ni, 1, rap, 3, 2, 1),       # r37 != 0
@@ -678,6 +678,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w25.RET_MAP["cnx_node_search"], pack("<I", ni_p)),
                 (w25.RET_MAP["addba_get_rap_from_private"], pack("<i", tid_ret)),
                 (w25.RET_MAP["addba_get_rap_out"], pack("<I", rap_out)),
+                # Value audit (hook-audit2): retail addba_get_rap_from_private(ni, eb, &rap) returns slot
+                # i with *rap = ni->rx_ba[i] (ni+616+4i) whose +28 is eb; make the state agree.
+                *([(rap + 28, pack("<I", eb)), (ni + 616 + 4 * tid_ret, pack("<I", rap))]
+                  if rap_out and 0 <= tid_ret < 8 and ni_p else []),
             ])
         return
     if name == "ht_recv_action_ba_addba_response":
