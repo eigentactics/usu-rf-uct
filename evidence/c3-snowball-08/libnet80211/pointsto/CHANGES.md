@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 86 checks and 29 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 91 checks and 30 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -150,6 +150,11 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   reachable only under a non-default Kconfig option (by a ruling) loads NULL. `stack/cb_tables.json` adds
   `wapi_funcs` (`g_ic+628`). `stack/scalar_objects.json` is back to `[0, 1484)` (the held rows were verified
   privately; coordinator, 2026-12-22).
+- Step 11:
+  - `--range-copies`: a block copy of a constant (or `--index`-bounded) length into a global at a known offset or
+    element set writes the overlapping words (`setGM` on each key `o-3 .. o+n-1`) instead of smearing the object.
+  - Diagnostics `PTSTO_DEBUG=smear:SUBSTR` and `gunk:SUBSTR` print the sites that smear a global, or that turn a
+    global address into an unknown-offset one.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

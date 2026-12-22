@@ -450,6 +450,8 @@ def main():
                     'pointer-free objects (as --scalar-objects, no writers)')
     ap.add_argument('--ret-uses', default=None, help='pt-stack, with --fnptr: ret-uses/1 JSON: entry points whose outside callers '
                     '(by a source census) only test the returned value against NULL; their returns do not escape while their address has not')
+    ap.add_argument('--range-copies', action='store_true', help='pt-stack: a block copy of a known (or --index-bounded) length into a '
+                    'global at a known offset or element set writes only the overlapping words instead of smearing the whole object')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -640,6 +642,7 @@ def main():
         if sec not in SCALOBJ or sec in SCALBAD: return False
         dep(('GM', sec))
         return any(l <= lo_ and hi_ <= h for l, h, _, _ in SCALOBJ[sec])
+    GUNKSEEN = set()
     LOADC = {}   # pt-stack byte-copy guard: (function id, sub-word load site) -> pointer atoms the loaded object may hold
     SHIFTPTR, SUBWSITES = {}, set()   # pt-stack --subword-store-scalar: guarded functions; scalarised sites with a pointer value
     CBHOLD, CBBAD = {}, {}   # pt-stack --cb-tables: holder (section, offset) -> (table, permitted writers, pseudo-global); voided holders
@@ -814,6 +817,9 @@ def main():
             return ('T', sub, None) if asub_ok(sub) else ('T', x[1], None)
         if x[0] == 'T' and x[1] in SUBRANGE and A.asub_sites is not None and x[2] is None:
             return x if asub_ok(x[1]) else ('T', SUBRANGE[x[1]][0], None)
+        if DEBUG and DEBUG.startswith('gunk:') and x[0] == 'G' and x[2] is not None and DEBUG[5:] in str(x[1]):
+            k_ = (CURLOC[0], x)
+            if k_ not in GUNKSEEN: GUNKSEEN.add(k_); print('GUNK-SITE', x, CURLOC[0], file=sys.stderr)   # pt-stack diagnostic
         return (x[0], x[1], None)
     # ---- pt-index (--index): scalar ranges and element offsets
     # ('R', lo, hi, step) is an unsigned 32-bit scalar. Bounded (hi an int): lo <= v <= hi, v = lo (mod step), no
@@ -1100,6 +1106,8 @@ def main():
     def smear(kind, obj, v):
         if kind == 'G' and SCALOBJ and obj in SCALOBJ and scal_range(obj, 0, GSIZE.get(obj, 1 << 30)): v = frozenset({X})   # pt-stack
         old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
+        if DEBUG and DEBUG.startswith('smear:') and DEBUG[6:] in str(obj) and not frozenset(v) <= old:
+            print('SMEAR-SITE', obj, CURLOC[0], sorted(map(str, frozenset(v) - old))[:8], file=sys.stderr)   # pt-stack diagnostic
         if new != old:
             SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
             # pt-arity: as setFM, what is smeared into an escaped object escapes with it
@@ -1606,6 +1614,10 @@ def main():
                         # that overlap [k, k+n), plus the object's smear
                         n_ = {x[1] for x in v('a2') if isinstance(x, tuple) and x[0] == 'C'}
                         n_ = next(iter(n_)) if len(n_) == 1 and all(isinstance(x, tuple) and x[0] == 'C' for x in v('a2')) else None
+                        # pt-stack --range-copies: the copy length, or its bound under --index
+                        rc_a2_ = nobl(v)('a2')
+                        rc_len_ = n_ if n_ is not None else (max(sc(y)[2] for y in rc_a2_) if (A.index and rc_a2_ and all(sc(y) is not None and sc(y)[2] is not None for y in rc_a2_)) else None)
+                        if rc_len_ is not None and not (0 <= rc_len_ <= 4096): rc_len_ = None
                         def words(m, k):
                             if k is None or n_ is None: return set().union(*m.values()) if m else set()
                             return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
@@ -1644,6 +1656,12 @@ def main():
                                 for off in fm_keys(tt): setFM(base_of(tt), off, frozenset(content))
                                 if tt not in SUBRANGE: setFM(x[1], 0, frozenset(content))
                                 smear('T', base_of(tt), content)
+                            elif isinstance(x, tuple) and x[0] == 'G' and A.range_copies and rc_len_ is not None and (isinstance(x[2], int) or isE(x[2])) \
+                                    and len(list(eoffs(x[2]))) * (rc_len_ + 3) <= 4096:
+                                # pt-stack --range-copies: a copy of a known (or, under --index, bounded) length into a global at a
+                                # known offset or an element set writes only the words that overlap each [o, o + n): no smear
+                                for o_ in eoffs(x[2]):
+                                    for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))
                             elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if isinstance(x[2], int) else 0, frozenset(content)); smear('G', x[1], content)
                             elif x == NUL or isnull(x): pass
                             elif isinstance(x, tuple) and x[0] == 'S':

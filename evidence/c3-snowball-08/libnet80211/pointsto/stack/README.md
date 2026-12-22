@@ -658,10 +658,89 @@ back to the full `[0, 1484)`, and the step-9 shrink is undone.
   qualify yet for `wpa_funcs`, and very likely not for `wapi_funcs` (its holder load also reads `g_ic`'s smear).
 - Both tables therefore stay without `smear_census` in the committed file.
 
+## Step 11: g_ic's indexed-store smear, and range-limited copies
+
+**What feeds `g_ic`'s smear in ptsto.** Both callback holders read it. `PTSTO_DEBUG=smear:.bss.g_ic` prints each
+site that adds to it, and `PTSTO_DEBUG=gunk:.bss.g_ic` prints each site where a `g_ic` address loses its
+offset. Both are diagnostics, not evidence.
+
+In the evidence configuration, the smear sites are not the census INDEXED rows. The writers that use bounded
+`--index` element sets (the `+320` key table from `cnx_node_alloc`/`cnx_node_remove`/`esp_wifi_set_ap_key_internal`,
+and `ieee80211_set_tim`) already write element by element, not into the smear. Into the holder word they store
+only NULL, or bytes that `--subword-store-scalar` makes scalar. The smear comes from four kinds of site:
+
+1. **Block copies into `g_ic` at a known offset or element set.**
+   - `wifi_connect_process+0x2ba` (`g_ic+720+6*i`, 6 bytes);
+   - `wifi_sta_change_mac_internal+0x86` (`g_ic+526`, 6 bytes);
+   - `scan_profile_check+0x644` (`g_ic+492`, 5 or 13 bytes).
+
+   The copy model smeared every block copy into a global over the whole object.
+2. **Queue-head addresses used as element pointers.** `g_ic+420` (the pending-eb STAILQ head, whose `stqh_last`
+   points back at it when the queue is empty) and `g_ic+304` reach registers that also hold eb or element
+   pointers. That happens in libmesh (`esp_mesh_push_to_tx_queue`, `esp_mesh_txupQ_pending`, `mesh_tx_task_main`,
+   `mesh_xon_task_main`), libespnow (`mt_*_peer`) and the pp ROM bodies (`ppAMPDU2Normal`, `ppSubFromAMPDU`). Field
+   stores through them land at unknown or wrong offsets of `g_ic`.
+
+   This is the census's "stores through `g_ic+420` at offset 16" (`ieee80211_encap_esfbuf`,
+   `ieee80211_output_raw_process`, `ieee80211_set_tx_desc`). The pointer is `STAILQ_LAST`/container_of of an
+   empty-queue tail. It is ruled out only by the emptiness test on the path, which the path-insensitive
+   analyses do not see.
+3. **Coexistence ROM bodies** (`coex_rom_osi_funcs_init`, `coex_hw_timer_*`, `coex_wifi_channel_get`). Their
+   bases carry `g_ic` through the same polluted cells.
+4. **ROM eb helpers** (`ieee80211_align_eb`, `ieee80211_recycle_cache_eb`, `ppEnqueueRxq`).
+
+**`--range-copies`** (opt-in). A block copy into a global at a known offset or element set, whose length is a
+constant or (under `--index`) a bounded range, writes only the words that overlap each `[o, o + n)`. It no longer
+smears the object.
+
+- Control: `c_rcopy.S`.
+  - A constant-length copy no longer reaches a far word.
+  - A byte length bounded under `--index` likewise.
+  - Without `--index` the length is unbounded and the copy still reaches it.
+  - A copy onto the word itself still reaches it.
+  - A mutant that drops the writes is caught.
+- On C3 this removes kind 1. The `wpa_funcs` slot-60 site at `scan_profile_check+0x1f8` then resolves.
+- vap and node now first escape at a site in a held function (held, private; see coordinator), and `g_ic` still at
+  `cnx_sta_leave+0x156`: the `wapi_funcs` holder load still reads the kind 2–4 smear.
+
+**The census rows the coordinator listed** (`CENSUS-a1222-gic436.md` rows 7–13 and this lane's
+`census-gic436.txt`). For each row, the bound and what it rests on:
+
+| Rows | Index source | Bound from the code | What still blocks a closed census |
+|---|---|---|---|
+| 7–9: `cnx_node_alloc +0xee`, `cnx_node_remove +0x98`, `hostap_recv_mgmt +0xafc` | node byte +308 | The only exact-offset writer of node+308 in ptsto's view is `cnx_node_alloc+0xb8`, plus two MAC memcpys into node+4 (6 bytes, ending before +308). At +0xb8 the value is `zext(s0+7)`, where `s0` is the free slot found by the loop at +0x32, which runs 1..nvs[+1014]. If nvs[+1014] ≤ 15 (lemma N below), the slot is 8..22 (+352..+408). | node is in ESC: 401 unknown-offset writes to node come from escaped-node aliasing. It needs node not to escape; its first escape is now at the held-function site (vap's field). Plus lemma N. |
+| 10–11: `ieee80211_set_tim +0x4a/+0x66` | node halfword +38 (AID) | The byte written is `g_ic + 431 + ((AID >> 3) & 2047)`. The globflow census gives the AID writers: `cnx_node_join+0x2fa` stores `0xc000 \| i`, with `i` from the same 1..nvs[+1014] slot loop (+0x96), and `cnx_node_leave+0x1f4` stores 0. So the byte offset is 431 + (i >> 3). Under lemma N that is at most +432. Reaching +436 needs i ≥ 40. ptsto sees both writers only as unknown-offset node writes, because node escapes. | The node lemma (as rows 7–9), so that no other offset-38 store reaches node. Plus lemma N. |
+| 12–13: `ieee80211_ccmp_decrypt +0x194/+0x196` | key pointer from a +320 cell | Cell contents: ptsto's element-set writes into the +320 table store key or node heap objects, or NULL. | The cell-content lemma needs the same element-set bound (rows 7–9) and no other writer into the table. |
+| census STOREs: `16(a4)` with `a4 = g_ic+420` | STAILQ empty-queue head | Real stores go through eb pointers. | Path sensitivity at the emptiness test, or a per-site proof (kind 2). |
+| held BULK row | (held) | | Counted open row; held (private). |
+
+**Lemma N: s_wifi_nvs+1014 (max connections) ≤ 15.**
+
+- The exact writers in `census-s_wifi_nvs.txt` are `wifi_softap_set_config +0x6ba` and `+0xabe`. On the
+  +0x6b2 branch they store min(`config.ap.max_connection`, `wifi_softap_max_support_num()`).
+- `wifi_softap_max_support_num` returns 0 when its word is > 16, else min(17 − word, 15). So it returns 0..15
+  for every input.
+- `wifi_nvs_cfg_init` memsets the object to 0.
+- `wifi_nvs_load` (+0x1a2) writes +1012, not +1014.
+
+Not yet closed: 5 BULK rows with unknown destinations and 3 INDEXED rows with unknown ranges, all in the
+station set/connect path. Each needs a destination bound like row 4 of CENSUS-a1222-gic436.md. The census's
+held rows are bounded only by private review; see coordinator. The public ESP-IDF limit is
+`ESP_WIFI_MAX_CONN_NUM` = 15.
+
+So `smear_census` stays off for both tables. The census rows reduce to three lemmas: node not escaping, lemma N, and the
+empty-queue head never used as an element. In ptsto, the smear's kinds 2–4 are the same queue-head pollution.
+
+**Results** (pass 1, seeded; evidence configuration plus `--range-copies`):
+
+- vap+312 404, vap+324 402, node+0 406, g_ic+16 127, eb+4/+64/+76 24/23/20.
+- First escapes: vap/node held (private), `g_ic` `cnx_sta_leave+0x156`.
+- Without `--range-copies`: 410 / 408 / 412 / 127, with vap/node at `scan_profile_check+0x1f8`.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 86 checks and 29 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 91 checks and 30 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -743,6 +822,7 @@ without and with the option where both matter.
   - with it (`cb_ctl_sc.json`) the table applies.
 - A holder that is NULL in the default configuration (step 10, `cb_ctl_nd.json`): the call through it calls
   nothing.
+- Range-limited copies (step 11, `c_rcopy.S`): see step 11.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:

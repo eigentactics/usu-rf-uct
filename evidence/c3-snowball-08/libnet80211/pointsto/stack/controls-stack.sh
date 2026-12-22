@@ -14,6 +14,7 @@ for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/so$c.o" c_sobj.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sa$c.o" c_sobj2.S || exit 1; done
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rt$c.o" c_ret.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
@@ -160,6 +161,13 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'ret base'     "$(rg "$D/rt1.o")" return-to-external
     e=$(rg --ret-uses ret_ctl.json "$D/rt1.o"); [[ -z $e ]] && echo "ok   ret-uses: g_obj does not escape" || echo "FAIL ret-uses: escapes [$e]"
     has  'ret-fnesc'    "$(rg --ret-uses ret_ctl.json "$D/rt2.o")" return-to-external
+    # --range-copies (c_rcopy.S): a bounded copy into a global writes only the words it covers
+    rcw() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:40:4 "$@" 2>/dev/null | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs; }
+    has  'rcopy base'    "$(rcw --index "$D/rc1.o")" rc_copy
+    lacks 'rcopy'        "$(rcw --index --range-copies "$D/rc1.o")" rc_copy
+    lacks 'rcopy-bound'  "$(rcw --index --range-copies "$D/rc2.o")" rc_copy
+    has  'rcopy-unbound' "$(rcw --range-copies "$D/rc2.o")" rc_copy
+    has  'rcopy-hit'     "$(rcw --index --range-copies "$D/rc3.o")" rc_copy
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -204,5 +212,6 @@ mutant sobj-store-kept ptsto.py    "s.replace('            v = frozenset({X})\n 
 mutant ret-uses-ignore-addr ptsto.py "s.replace('(f.name in RETNULL and f.name not in FNADDR)): esc_add(val,', '(f.name in RETNULL)): esc_add(val,')" || fail=1
 mutant cb-smear-always  ptsto.py   "s.replace('if CBHOLD[(x[1], x[2] + off)][3]:', 'if True:')" || fail=1
 mutant cb-nd-table     ptsto.py    "s.replace(\"None if nd_ else '@cb:' + t_['name']\", \"'@cb:' + t_['name']\")" || fail=1
+mutant rcopy-no-write  ptsto.py    "s.replace('for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))', 'pass')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail
