@@ -196,8 +196,11 @@ only.
 - **Argument memory.** Fields reached through pointer arguments are not checked (A-1222-full asks for
   this). HCI parameter memory is in domain, but the ke message and LLCP PDU parameters built by ROM are
   not censused.
+  **Followed up in `../ptrscreen/` (bt-ptrscreen, 2026-12-22):** the address-argument census and pointer-field
+  screen (two rows screened; the escape refinement refines none of its 10 candidate objects).
 - **Escapes.** An escaping object is not refined through the callee's transitive write summary (bt-slots
-  `btrw.py` has one); that would constrain some `*_env` fields.
+  `btrw.py` has one); that would constrain some `*_env` fields. (`../ptrscreen/` tries a one-level refinement:
+  each of the 10 candidate objects has a direct writer through its escaped pointer, so none is refined.)
 - **Liveness.** The use test for argument registers is conservative: any fixture callee is taken to read
   a0..a7. Some labels are therefore on registers the body only passes on. An over-approximate live-in
   table for the BT fixture callees would remove them.
