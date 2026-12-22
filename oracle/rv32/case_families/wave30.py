@@ -2417,7 +2417,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # BSS max idle period and protected keep-alive.
         for period, keep in ((9, 0), (10, 0), (11, 0), (1, 1), (0, 1), (20, 1)):
             yield _ap_case(auth=3, cfg_extra=((126, pack("<H", period)), (128, bytes([keep]))))
-        # Re-entrant app log hook (log_reentry.py, 12-20 ruling): the stored config matches the
+        # Re-entrant app log hook (log_reentry.py; COORDINATOR-NOTES "2026-12-21 rulings: log-hook
+        # re-entry cases"): the stored config matches the
         # request and its PMK is invalid (s5 == 0), WPA3-compatible flag set, so the INFO log at
         # 0x26a runs the app's hook, which calls esp_wifi_set_config(WIFI_IF_AP) inline: this
         # body runs nested with another SSID or password. A nested call that completes also

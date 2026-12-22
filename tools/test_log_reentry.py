@@ -100,6 +100,20 @@ class Tests(unittest.TestCase):
         # only registered bodies map the request page
         self.assertEqual(len(Machine("x").cpu.regions), 1)
 
+    def test_errors_are_distinct_from_behaviour(self):
+        # verify.py's negative-control run reports these as infrastructure failures, not catches
+        # (review 61 C2), and hashes log_reentry.py and wave30_callbacks.py for every body (C1).
+        self.assertTrue(issubclass(lr.LogReentryError, ValueError))
+        m = Machine("wifi_softap_set_config")
+        mem = Mem(bytes(16))
+        mem.log_reentry = spec()
+        lr.arm(m, mem, ARENA)
+        with self.assertRaises(lr.LogReentryError):
+            lr.finish(m)
+        text = (ROOT / "oracle/rv32/verify.py").read_text()
+        self.assertIn("except log_reentry.LogReentryError as exc:", text)
+        self.assertIn('    tools.append(HERE / "log_reentry.py")\n    tools.append(HERE / "wave30_callbacks.py")', text)
+
     def test_leaves_other_machine_state_alone(self):
         # verify.Machine keeps label_realize in self._lr (libmesh realize pass): the full regrade of
         # 2026-12-21 caught an earlier version that reused that name.

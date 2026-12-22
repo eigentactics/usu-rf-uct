@@ -6187,6 +6187,11 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
             try:
                 if mutant.run(args, memory, index) != expected:
                     caught = index
+            except log_reentry.LogReentryError as exc:
+                # A re-entry the mutant run could not perform (ordinal not reached, no return)
+                # is not a behavioural catch of the negative control (review 61 C2).
+                receipt.update(case=index, diagnostic=f"negative-control run: {exc}")
+                return 1
             except (ValueError, shared.uc.UcError):
                 caught = index
         def compare_case():
@@ -7489,8 +7494,10 @@ def main():
     tools.append(HERE / "altfill.py")
     tools.append(HERE / "hiword.py")
     tools.append(HERE / "gret.py")
-    if args.name in log_reentry.TARGETS:
-        tools.append(HERE / "log_reentry.py")  # opt-in re-entrant app log hook cases
+    # Run for every body: log_reentry.arm/finish in Machine.run, and wave30_callbacks is imported
+    # unconditionally (review 61 C1).
+    tools.append(HERE / "log_reentry.py")
+    tools.append(HERE / "wave30_callbacks.py")
     family_file = HERE / "case_families" / f"{TARGETS[args.name][3]}.py"
     if family_file.is_file():
         tools.append(family_file)  # this target's fixture cases (moved out of targets.py)

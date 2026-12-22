@@ -14,8 +14,9 @@ can run the hook; DEBUG (4) and VERBOSE (5) calls never do.
 The hook runs inline on the calling task. A Wi-Fi API that the hook calls on
 the Wi-Fi task runs synchronously: ieee80211_ioctl sees
 current_task_is_wifi_task() and calls ieee80211_ioctl_process, which calls
-the request's handler, before returning to the hook (12-20 ruling: app
-log-hook re-entry into Wi-Fi APIs is in domain).
+the request's handler, before returning to the hook (COORDINATOR-NOTES,
+"2026-12-21 rulings: log-hook re-entry cases": app log-hook re-entry into
+Wi-Fi APIs is in domain).
 
 A case opts in with `memory.log_reentry` (targets.CaseMemory):
 
@@ -42,7 +43,8 @@ value it writes is what retail writes:
   IEs) act outside the body's fixture state. The nested call's own callees go
   to the family's stubs and are recorded and compared like any other call.
 
-Fail-closed: a case naming a body or API not in TARGETS, an ordinal that the
+Fail-closed (LogReentryError, a ValueError the negative-control run reports
+as an infrastructure failure rather than a catch): a case naming a body or API not in TARGETS, an ordinal that the
 run does not reach, or a nested call that does not return to its wifi_log call
 raises ValueError (the case errors,
 it is never graded as a normal outcome). Branch edges the nested call executes
@@ -60,10 +62,10 @@ UC_PROT_RW = 3              # unicorn.UC_PROT_READ | unicorn.UC_PROT_WRITE
 
 def _softap_set_config(machine, cpu, rv, arena, spec):
     if spec.get("ifx") != 1:
-        raise ValueError("log re-entry: esp_wifi_set_config here models only WIFI_IF_AP (ifx 1)")
+        raise LogReentryError("log re-entry: esp_wifi_set_config here models only WIFI_IF_AP (ifx 1)")
     conf = bytes.fromhex(spec["conf"])
     if len(conf) != WIFI_CONFIG_BYTES:
-        raise ValueError(f"log re-entry: config must be {WIFI_CONFIG_BYTES} bytes")
+        raise LogReentryError(f"log re-entry: config must be {WIFI_CONFIG_BYTES} bytes")
     msg = LOG_REENTRY_PAGE
     # esp_wifi_set_config's request: type 11, handler, ifx, two zero bytes, zero word, config.
     # The handler word stays 0: wifi_set_config_process is not linked in this image, and the
@@ -72,6 +74,10 @@ def _softap_set_config(machine, cpu, rv, arena, spec):
     cpu.mem_write(msg, header + conf)
     flag = 1 if cpu.mem_read(arena + IC_OFFSET + 533, 1)[0] == 0 else 0
     return machine.entry, (msg + 20, flag)
+
+
+class LogReentryError(ValueError):
+    """A requested re-entry could not run as specified: an infrastructure failure, never a catch."""
 
 
 # body -> {api: effect(machine, cpu, rv, arena, spec) -> (entry pc, argument registers)}
@@ -98,7 +104,7 @@ def arm(machine, memory, arena):
     if spec is None:
         return
     if effects is None or spec.get("api") not in effects:
-        raise ValueError(f"log re-entry {spec.get('api')!r} is not modelled for {machine.name}")
+        raise LogReentryError(f"log re-entry {spec.get('api')!r} is not modelled for {machine.name}")
     machine._log_reentry_state = {"spec": dict(spec), "n": 0, "state": "armed", "arena": arena}
 
 
@@ -141,7 +147,7 @@ def finish(machine):
         return
     if st["state"] == "nested":
         machine.edges = st.pop("edges")
-        raise ValueError("log re-entry: the nested API call did not return to its wifi_log call")
+        raise LogReentryError("log re-entry: the nested API call did not return to its wifi_log call")
     if st["state"] != "done":
-        raise ValueError(f"log re-entry: hook-reaching wifi_log #{st['spec']['ordinal']} not reached "
+        raise LogReentryError(f"log re-entry: hook-reaching wifi_log #{st['spec']['ordinal']} not reached "
                          f"({st['n']} reached)")
