@@ -71,6 +71,10 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   every other site the pointer becomes "anywhere in the object". `all` applies it everywhere (the old
   behaviour) but still reports. Each site that needed A-SUB gets an `ASUB site sub applied|refused` line,
   so the ruling's per-site proofs have an exact list. Without the option, A-SUB is applied silently as before.
+- `--copy-exact`: a copy of constant length n from a known offset k of a tracked heap object copies only the
+  words overlapping [k, k+n) plus the object's smear (as the merged tool already did for globals), and
+  X | ESC when the source object has escaped. Before, any copy from a node (a 6-byte MAC copy) carried every
+  pointer the node type holds. `--layout` sub-object and `--static-obj` sources keep the old rule.
 - `--merge-writes`: one WRITE/GWRITE record per write site, its value atoms joined. By default every distinct
   value set a site stores during the fixpoint is its own record and output line (stringified when recorded,
   for every global store too), so default WRITE counts are (site, value) pairs; with this option, sites.

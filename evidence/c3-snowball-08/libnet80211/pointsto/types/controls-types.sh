@@ -53,4 +53,9 @@ a=$(ebrun --asub-sites /dev/null | awk -F'\t' '/^ASUB/{print $2 ":" $4}' | xargs
 w=$(ebrun --asub-sites "$D/asub.txt" | awk -F'\t' '/^WRITE/{print $3}' | xargs); lacks asub-listed "$w" c_interior+0x4c
 a=$(ebrun --asub-sites "$D/asub.txt" | awk -F'\t' '/^ASUB/{print $2 ":" $4}' | xargs); has asub-listed-line "$a" c_interior+0x4a:applied
 w=$(ebrun --asub-sites all | awk -F'\t' '/^WRITE/{print $3}' | xargs); lacks asub-all "$w" c_interior+0x4c
+# --copy-exact (c_copy.S): a 4-byte copy of node+0 into untracked memory carries node+8's node only without it
+riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/c_copy.o" c_copy.S || exit 1
+cesc() { python3 ../ptsto.py --osi-arity "$D/osi.json" --alloc node=372:1008 --exact-ret "$@" "$D/c_copy.o" 2>/dev/null | awk -F'\t' '/^ESCAPE/{print $2}' | xargs; }
+e=$(cesc);              has copy-base "$e" copy-to-untracked
+e=$(cesc --copy-exact); lacks copy-exact "$e" copy-to-untracked
 exit $fail

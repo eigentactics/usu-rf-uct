@@ -366,6 +366,7 @@ def main():
                     'print an ASUB line for every site that needed it')
     ap.add_argument('--zero-init', action='store_true', help='pt-types: never-stored words of zeroed heap objects and .bss globals read 0')
     ap.add_argument('--merge-writes', action='store_true', help='pt-types: one WRITE/GWRITE record per site with the values joined (memory)')
+    ap.add_argument('--copy-exact', action='store_true', help='pt-types: memcpy of a constant length from a known offset of a tracked object copies only the overlapping words')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     EXT = load_ext_table(A.ext_table) if A.ext_table else None
@@ -995,7 +996,12 @@ def main():
                             return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
                         for x in src:
                             dep(('FM', x[1]) if isinstance(x, tuple) and x[0] == 'T' else ('GM', x[1]) if isinstance(x, tuple) and x[0] == 'G' else ('ESC',)); dep(('ESC',))
-                            if isinstance(x, tuple) and x[0] == 'T': content |= (fm_union(x[1]) if (x[1] in SUBRANGE or x[2] is None or x[1] not in LAYOUT) else fm_union(subof(x[1], x[2]))) | SMEAR[('T', base_of(x[1]))]
+                            if isinstance(x, tuple) and x[0] == 'T' and A.copy_exact and x[2] is not None and n_ is not None and x[1] not in STRIDE and x[1] not in SUBRANGE:
+                                # pt-types --copy-exact: a constant-length copy from a known offset copies only the
+                                # words overlapping it (as for globals); an escaped source may hold anything
+                                dep(('FM', x[1])); content |= words(FM[x[1]], x[2]) | SMEAR[('T', x[1])]
+                                if any(y[1] == x[1] or base_of(y[1]) == x[1] for y in ESC): content |= {X} | EV()
+                            elif isinstance(x, tuple) and x[0] == 'T': content |= (fm_union(x[1]) if (x[1] in SUBRANGE or x[2] is None or x[1] not in LAYOUT) else fm_union(subof(x[1], x[2]))) | SMEAR[('T', base_of(x[1]))]
                             elif isinstance(x, tuple) and x[0] == 'G': content |= words(GM[x[1]], x[2]); content |= SMEAR[('G', x[1])]
                             elif isinstance(x, tuple) and x[0] == 'S': content |= set().union(*M.values()) if M else set(); content |= EV()
                             else: content |= EV()
