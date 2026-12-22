@@ -58,12 +58,6 @@
    "member": "ieee80211.o",
    "coverage": "candidate",
    "caller": "wifi_softap_set_config"
-  },
-  {
-   "key": "wifi_nvs_reset_current_ap_info",
-   "member": "ieee80211_nvs.o",
-   "coverage": "candidate",
-   "caller": "ieee80211_sta_new_state"
   }
  ],
  "reached_bodies": [
@@ -1230,12 +1224,6 @@
    "member": "ieee80211_nvs.o",
    "coverage": "whole",
    "caller": "wifi_nvs_load"
-  },
-  {
-   "key": "wifi_nvs_reset_current_ap_info",
-   "member": "ieee80211_nvs.o",
-   "coverage": "candidate",
-   "caller": "ieee80211_sta_new_state"
   },
   {
    "key": "wifi_nvs_load",
@@ -2916,5 +2904,7 @@
   "whole": 2396,
   "candidate": 5451,
   "unverified": 2
- }
+ },
+ "held_entries_scrubbed": 2,
+ "held_note": "held bodies are recorded as counts only (coordinator 2026-12-21 claims-audit rule)"
 }

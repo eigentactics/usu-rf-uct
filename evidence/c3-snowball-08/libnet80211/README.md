@@ -1367,8 +1367,7 @@ back before the first flash, then restored and read back afterwards.
 - `ieee80211_regdomain_get_country_info`, from `wifi_set_country`. This body and the previous one were
   linked but uninstrumented before ddfd0dd1.
 - `band2str`, from `wifi_softap_set_config`;
-- `wifi_nvs_reset_current_ap_info`, from `ieee80211_sta_new_state`. This is reach only, by ordinary traffic
-  from our own AP; it stays held (private) for cases and proofs.
+- 1 held body reached (reach-only), by ordinary traffic from our own AP. It stays held for cases and proofs.
 
 Not entered: `ieee80211_scan_inter_chan`, `scan_inter_channel_timeout`, `ieee80211_add_supportedchannels`,
 `ieee80211_auth`, `cnx_auth_timeout` and `cnx_auth_timeout_process`.

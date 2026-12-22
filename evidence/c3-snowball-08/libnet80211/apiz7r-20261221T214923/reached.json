@@ -28,10 +28,6 @@
   "TRC_AMPDU_PER_UP_THRESHOLD",
   "TRC_PER_IS_GOOD",
   "ampdu_dispatch",
-  "ampdu_dispatch_all",
-  "ampdu_dispatch_as_many_as_possible",
-  "ampdu_dispatch_movement",
-  "ampdu_dispatch_upto",
   "chip726_phyrom_version_num",
   "chm_is_at_home_channel",
   "coex_bt_release",
@@ -60,7 +56,6 @@
   "ic_interface_enabled",
   "ic_reset_rx_ba",
   "ieee80211_align_eb",
-  "ieee80211_ampdu_start_age_timer",
   "ieee80211_copy_eb_header",
   "ieee80211_crypto_encap",
   "ieee80211_gettid",
@@ -192,5 +187,7 @@
   "wifi_get_macaddr",
   "wifi_rf_phy_disable",
   "wifi_rf_phy_enable"
- ]
+ ],
+ "held_entries_scrubbed": 5,
+ "held_note": "held bodies are recorded as counts only (coordinator 2026-12-21 claims-audit rule)"
 }
