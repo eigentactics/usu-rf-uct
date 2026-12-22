@@ -64,6 +64,7 @@ NEEDS = {
     "test_mesh_streams": [("MeshStreams", "private", ["evidence/search-btapp/mesh_streams.py"])],
     "test_btdm_world": [("*", "sdk", []), ("*", "romelf", [])],
     "test_amsdu_helper_model": [("*", "sdk", []), ("*", "uv", [])],
+    "test_caller_domain": [("*", "uv", [])],
     "test_regdomain_model": [("AgainstEspIdf", "sdk", [])],
     "test_phy_arg_domain": [("Regenerate", "sdk", [])],
     "test_rom_real": [("*", "pools", ROM_EXEC)],

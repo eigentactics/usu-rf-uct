@@ -61,14 +61,14 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Not in the default domain | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | libnet80211 | 1,222 | 965 | 257 | 925 | 79 | 0 | 0 | 0 | 216 | 6,712 / 6,969 |
-| libpp | 920 | 613 | 307 | 645 | 13 | 0 | 0 | 0 | 262 | 2,188 / 2,242 |
+| libpp | 920 | 613 | 307 | 646 | 12 | 0 | 0 | 0 | 262 | 2,186 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 193 | 100 | 228 | 15 | 0 | 0 | 0 | 50 | 665 / 716 |
 | libcoexist | 96 | 67 | 29 | 73 | 0 | 0 | 0 | 0 | 23 | 259 / 259 |
 | libmesh | 560 | 272 | 286 | 102 | 389 | 0 | 40 | 0 | 29 | 3,324 / 6,256 |
-| libespnow | 51 | 51 | 0 | 44 | 7 | 0 | 0 | 0 | 0 | 223 / 423 |
+| libespnow | 51 | 51 | 0 | 48 | 3 | 0 | 0 | 0 | 0 | 219 / 423 |
 | libsmartconfig | 102 | 80 | 22 | 74 | 12 | 0 | 0 | 0 | 16 | 945 / 1,357 |
-| libwapi | 42 | 37 | 5 | 36 | 1 | 0 | 0 | 0 | 5 | 140 / 158 |
+| libwapi | 42 | 37 | 5 | 37 | 0 | 0 | 0 | 0 | 5 | 140 / 158 |
 | libbtbb | 35 | 19 | 16 | 22 | 0 | 0 | 0 | 0 | 13 | 11 / 11 |
 | librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 0 | 768 / 792 |
 | libbttestmode | 217 | 0 | 217 | 196 | 16 | 0 | 5 | 0 | 0 | 394 / 451 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 91 | 79 | 53 | 1 | 0 | 1,315 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 39 | 3 | 42 | 0 | 0 | 1,218 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 0 | 655 / 668 |
-| **Total** | **8,321** | **3,033** | **5,286** | **3,704** | **886** | **95** | **297** | **5** | **3,332** | |
+| **Total** | **8,321** | **3,033** | **5,286** | **3,710** | **880** | **95** | **297** | **5** | **3,332** | |
 
 `strong` and `partial` count only bodies that have an in-domain caller. A body whose terminal
 disposition (the evidence `dispositions*.json` files, `tools/c3_dispositions.py`) is
