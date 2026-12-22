@@ -130,7 +130,8 @@ The other step-2 suspects, checked:
 
 **Setup.**
 - Host: the large-memory build host, nice 15, `ulimit -v`, oom_score_adj 1000.
-- Tool: this branch's `ptsto.py`, which is main's ptsto plus this option.
+- Tool: this branch's `ptsto.py` as first committed (207796ed, main b0c7efa0 plus this option). The rebase onto
+  b17b5b5e brought in only opt-in options (review 82: `--null-index`, `--const-add`), which these runs do not use.
 - Options: step 2's (`../../proofs2/pt/run-s2m.sh`): `--dispatch`, `--ctx-guard`, `--channels`, the
   C3 entry list, and the old OS-adapter table.
 - Scope: libnet80211 + libpp. libmesh is left out to fit memory and time; the full step-2 run took
