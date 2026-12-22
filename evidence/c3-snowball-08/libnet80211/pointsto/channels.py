@@ -101,6 +101,7 @@ class Channels:
         # n80-proofs2 (ruling "n80-proofs2 contexts" (1)): dispatcher sites resolved to a census-complete
         # handler set (dispatch/1 JSON), and (ruling "contexts 2" (d)) call sites that run only in one context
         s.DISPATCH, s.DSTAT, s.GUARD, s.GSITE, s.GHIT = {}, {}, {}, collections.defaultdict(set), collections.defaultdict(set)
+        s.REGW, s.REGC, s.REGVOID = {}, collections.defaultdict(set), set()   # writer site -> tables; table -> {id(fn)}; voided tables
         dp = getattr(k, 'dispatch', None)
         if dp:
             D = json.load(open(dp))
@@ -108,6 +109,11 @@ class Channels:
             byname = {f.name: f for f in k.funcs}
             for e in D['sites']:
                 if 'table' in e: s.DISPATCH[e['site']] = ('table', e['table'], None)
+                elif 'registered' in e:
+                    # ruling "n80-proofs2 contexts" (3): a registration table. Its contents are the function atoms its
+                    # census writers store (in-run); those stores do not make the functions leaky
+                    s.DISPATCH[e['site']] = ('reg', e['registered'], None)
+                    for w in e['writers']: s.REGW.setdefault(w, set()).add(e['registered'])
                 else:
                     miss = [n for n in e['handlers'] if n not in byname]
                     assert not miss, ('--dispatch handlers not analysed', e['site'], miss)
@@ -128,8 +134,27 @@ class Channels:
     def fn_of(s, x):
         if isinstance(x, tuple) and x[0] == 'G' and x[2] is not None: return s.FKEY.get((x[1], x[2]))
         return None
+    def reg_store(s, v):
+        """n80-proofs2: a store at a registration table's census writer site registers its function atoms there"""
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        for t in s.REGW.get(site, ()):
+            for x in v:
+                g = s.fn_of(x)
+                if g is not None and id(g) not in s.REGC[t]: s.REGC[t].add(id(g)); s.k.bump(('REG', t))
     def note_escape(s, v, why=None):
         """atoms that reached outside code: function atoms make their function leaky"""
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        live = [t for t in s.REGW.get(site, ()) if t not in s.REGVOID]
+        if live and why in ('field-of-escaped', 'store-through-untracked', 'global-content-escaped', 'store-to-outside-global'):
+            # n80-proofs2 registration table: a census writer's store of a function into the table registers it there
+            # (its dispatchers run it); it does not leak it. Other atoms of the stored value still go the usual way.
+            rest = []
+            for x in v:
+                g = s.fn_of(x)
+                if g is None: rest.append(x); continue
+                for t in live:
+                    if id(g) not in s.REGC[t]: s.REGC[t].add(id(g)); s.k.bump(('REG', t))
+            v = rest
         for x in v:
             g = s.fn_of(x)
             if g is not None and id(g) not in s.FESC:
@@ -160,6 +185,19 @@ class Channels:
         of the run (it then falls back to an unresolved call): every observed function is in the census; in table
         mode the table global holds only function atoms and NULL (no X, nothing smeared into it)."""
         mode, tab, cen = s.DISPATCH[site]
+        if mode == 'reg':
+            s.k.dep(('REG', tab))
+            byid = {id(g): g for g in s.k.funcs}
+            cen = sorted((byid[i] for i in s.REGC[tab]), key=lambda g: g.name)
+            extra = [g.name for g in out if g not in cen]
+            if extra or tab in s.REGVOID:
+                # void: the table holds something its census writers did not register; what they did register leaks again
+                s.DSTAT[site] = ('void', 'observed outside the registered set: %s' % sorted(extra)[:5]); s.REGVOID.add(tab)
+                for g in cen: s.note_escape(frozenset({('G',) + next(k for k, f in s.FKEY.items() if f is g)}), 'registration-void')
+                return None
+            res = list(cen) if other else out
+            s.DSTAT[site] = ('applied', '%d registered%s' % (len(res), ', X replaced by the registered set' if other else ''))
+            return res
         if mode == 'table':
             key, base = s.k.canon(None, tab, 0)
             if ':' not in key:

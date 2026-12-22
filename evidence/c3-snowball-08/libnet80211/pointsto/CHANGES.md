@@ -582,3 +582,18 @@ The command line and output format are unchanged. Model changes:
     - a mutant whose guard passes every context is caught.
   - `controls-entries` gains the ROM-overridden cases (one name with `table_init`, one without).
   - All earlier controls pass: chan, conv, entries, stack.
+- **Registration tables (ruling (3)), `"registered"` sites in the same dispatch/1 file.** A site entry
+  `{"site": DISPATCHER, "registered": NAME, "writers": [FN+0xADDR, ...]}` names a table by its census
+  writer store sites. Function atoms stored at a writer site are registered in NAME, whether or not
+  the table object has escaped (`reg_store`, called from `setFM`/`setGM`). In `note_escape`, a
+  writer's store of a function does not make it leaky. The dispatcher sites resolve to the
+  registered set when the loaded value holds X, else to the observed functions. In-run check: a
+  function observed at a dispatcher but not registered voids the table. Its registered functions
+  then become leaky (`registration-void`), and the site is unresolved from then on. Writer sites are
+  reviewed store instructions into the table. That outside code does not write or call the table
+  is the census assumption the ruling accepts.
+  Controls (`controls-dispatch`, dreg.S/dregbad.S/reg.json):
+  - r1, stored into an escaped table at its census writer, is `ext` without the census and
+    task-only with it;
+  - a store of r2 at a non-writer site voids the table, and both are `ext`;
+  - a mutant that never registers writer stores is caught.

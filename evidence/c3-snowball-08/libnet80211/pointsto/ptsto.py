@@ -1094,12 +1094,14 @@ def main():
         b = base_of(t); dep(('FM', b))
         return frozenset().union(*[FM[b].get(k, frozenset()) for k in fm_keys(t)])
     def setFM(t, off, v):
+        if CHN is not None and CHN.REGW: CHN.reg_store(v)   # n80-proofs2: registration-table census writers
         old = FM[t][off]; new = join(old, v)
         if new != old:
             FM[t][off] = new; bump(('FM', t))
             if any(y[0] == 'T' and base_of(y[1]) == t or y[1] == t for y in ESC): esc_add(v, 'field-of-escaped')
     def setGM(s, off, v):
         if CHN is not None: CHN.gstore(s, v)   # pt-channels: stores to globals outside code reads
+        if CHN is not None and CHN.REGW: CHN.reg_store(v)   # n80-proofs2: registration-table census writers
         if (s, off) in CBHOLD and (s, off) not in CBBAD:
             # pt-stack --cb-tables: a store into a holder word voids the table unless it stores only NULL (the holder then
             # still holds NULL or the outside table) or comes from a function the table permits

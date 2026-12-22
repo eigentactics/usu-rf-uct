@@ -8,11 +8,13 @@
 #  with dbad.S (an entry stores X into g_tab+4): the table site is void and t1/t2 are ext again.
 #  dispatch-short.json (census lacks h1, which the run observes): the site is void.
 #  --ctx-guard c_g+0x12=task:task_main: g_callee only task:task_main; ng_callee (unguarded) stays ext.
+#  registration table (dreg.S, reg.json): r1, stored into an escaped table at its census writer, is ext without the
+#    census and task:task_reg with it; dregbad.S (a non-writer store of r2) voids the table and r1 leaks again.
 # Needs riscv32-esp-elf binutils on PATH.
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
-for s in d dbad; do riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/$s.o" $s.S || exit 1; done
+for s in d dbad dreg dregbad; do riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/$s.o" $s.S || exit 1; done
 PT=${PT:-..}
 run() { python3 "$PT/ptsto.py" --osi-arity osi.json --entry-list entries.txt --alloc msg=372:24 --channels --contexts-out "$D/c.json" "$@" 2>/dev/null; }
 ctx() { python3 -c "import json; c=json.load(open('$D/c.json'))['contexts']; print(' '.join('%s=%s' % (n, ','.join(c.get(n, []))) for n in '$1'.split()))"; }
@@ -32,10 +34,23 @@ check 'census void' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs
 out=$(run --ctx-guard c_g+0x12=task:task_main "$D/d.o")
 check 'guard' "$(awk -F'\t' '/^GUARD/{print $2"="$4}' <<<"$out" | xargs)" 'c_g+0x12=g_callee'
 check 'guard contexts' "$(ctx 'g_callee ng_callee')" 'g_callee=task:task_main ng_callee=ext'
+out=$(run --alloc reg=372:32 "$D/dreg.o"); check 'reg plain' "$(ctx 'r1')" 'r1=ext'
+out=$(run --alloc reg=372:32 --dispatch reg.json "$D/dreg.o")
+check 'reg applied' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_reg+0xa=applied'
+check 'reg contexts' "$(ctx 'r1')" 'r1=task:task_reg'
+out=$(run --alloc reg=372:32 --dispatch reg.json "$D/dreg.o" "$D/dregbad.o")
+check 'reg void' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_reg+0xa=void'
+check 'reg void contexts' "$(ctx 'r1 r2')" 'r1=ext r2=ext'
 # mutant: a guard model that lets every context through must fail the guard check
 mkdir -p "$D/m"; cp ../ptsto.py ../channels.py "$D/m/"
 sed -i 's/                        if c == gc or c == .ext.: add(j, gc, byid\[i\].name)/                        add(j, c, byid[i].name)/' "$D/m/channels.py"
 if cmp -s ../channels.py "$D/m/channels.py"; then echo "FAIL mutant: sed did not apply"; fail=1
 else PT="$D/m" run --ctx-guard c_g+0x12=task:task_main "$D/d.o" >/dev/null
      got=$(ctx 'g_callee'); [[ $got == 'g_callee=task:task_main' ]] && { echo "FAIL mutant not caught: [$got]"; fail=1; } || echo "ok   mutant (guard passes every context) caught: [$got]"; fi
+# mutant: writer stores not registered (the census sees nothing) must fail the reg checks
+mkdir -p "$D/m2"; cp ../ptsto.py ../channels.py "$D/m2/"
+sed -i "s/s.REGC\[t\].add(id(g)); s.k.bump(('REG', t))/pass/g" "$D/m2/channels.py"
+if cmp -s ../channels.py "$D/m2/channels.py"; then echo "FAIL mutant 2: sed did not apply"; fail=1
+else PT="$D/m2" run --alloc reg=372:32 --dispatch reg.json "$D/dreg.o" >/dev/null
+     got=$(ctx 'r1'); [[ $got == 'r1=task:task_reg' ]] && { echo "FAIL mutant 2 not caught: [$got]"; fail=1; } || echo "ok   mutant 2 (writers not registered) caught: [$got]"; fi
 exit $fail
