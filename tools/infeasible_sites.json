@@ -18788,6 +18788,46 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x9e4",
+        "argument": "Dead-writer site: the tested register a5 (beqz a5 to 0xc5a) has one reaching definition, +0x9e0, a byte load of %lo(g_encrypt_enable) through s1, whose only reaching definition is +0x7dc (%hi(g_encrypt_enable)). g_encrypt_enable is 0 in every in-domain execution: its only writer, esp_smartconfig_internal_set_encrypt, is dead (no relocation outside its own section in the 17 pinned archives; no ESP-IDF file names it; coordinator ruling 2026-12-22, a1222-fix), and the object is .bss with no other writer or escape (w49_global_writers.json, --dead-writers). So the branch is always taken and the fall-through 0x9e8 is infeasible.",
+        "evidence": "evidence/c3-snowball-08/libsmartconfig/sweep/PROOF-dead-writer-set_encrypt.md; evidence/c3-snowball-08/libsmartconfig/sweep/tools/reachdef.py",
+        "author": "claude/sc-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-77, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 77 1a-1c: reference scan re-derived independently (own pyelftools scan, unfiltered ESP-IDF grep, data-word mutation refused); the four narrowed globals approved; reaching definitions re-derived with an independent tool that agrees, and a planted write is detected."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xbfa",
+        "argument": "Dead-writer site: the tested register a6 (beqz a6 to 0xc0c) has one reaching definition, +0x7e0, a byte load of g_encrypt_enable (%hi at +0x7dc); the copy loop 0x7f0..0xc1a has no call and no other write of a6. g_encrypt_enable is 0 in every in-domain execution: its only writer, esp_smartconfig_internal_set_encrypt, is dead (no relocation outside its own section in the 17 pinned archives; no ESP-IDF file names it; coordinator ruling 2026-12-22, a1222-fix), and the object is .bss with no other writer or escape (w49_global_writers.json, --dead-writers). So the branch is always taken and the fall-through 0xbfe is infeasible.",
+        "evidence": "evidence/c3-snowball-08/libsmartconfig/sweep/PROOF-dead-writer-set_encrypt.md; evidence/c3-snowball-08/libsmartconfig/sweep/tools/reachdef.py",
+        "author": "claude/sc-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-77, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 77 1a-1c: reference scan re-derived independently (own pyelftools scan, unfiltered ESP-IDF grep, data-word mutation refused); the four narrowed globals approved; reaching definitions re-derived with an independent tool that agrees, and a planted write is detected."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1714",
+        "argument": "Dead-writer site: the tested register a5 (beqz a5 to 0x1986) has one reaching definition, +0x1710, a byte load of %lo(g_encrypt_enable) through s4, whose only reaching definition is +0x1518 (%hi(g_encrypt_enable)). g_encrypt_enable is 0 in every in-domain execution: its only writer, esp_smartconfig_internal_set_encrypt, is dead (no relocation outside its own section in the 17 pinned archives; no ESP-IDF file names it; coordinator ruling 2026-12-22, a1222-fix), and the object is .bss with no other writer or escape (w49_global_writers.json, --dead-writers). So the branch is always taken and the fall-through 0x1718 is infeasible.",
+        "evidence": "evidence/c3-snowball-08/libsmartconfig/sweep/PROOF-dead-writer-set_encrypt.md; evidence/c3-snowball-08/libsmartconfig/sweep/tools/reachdef.py",
+        "author": "claude/sc-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-77, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 77 1a-1c: reference scan re-derived independently (own pyelftools scan, unfiltered ESP-IDF grep, data-word mutation refused); the four narrowed globals approved; reaching definitions re-derived with an independent tool that agrees, and a planted write is detected."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1926",
+        "argument": "Dead-writer site: the tested register a6 (beqz a6 to 0x1938) has one reaching definition, +0x151c, a byte load of g_encrypt_enable (%hi at +0x1518); the copy loop 0x152c..0x1946 has no call and no other write of a6. g_encrypt_enable is 0 in every in-domain execution: its only writer, esp_smartconfig_internal_set_encrypt, is dead (no relocation outside its own section in the 17 pinned archives; no ESP-IDF file names it; coordinator ruling 2026-12-22, a1222-fix), and the object is .bss with no other writer or escape (w49_global_writers.json, --dead-writers). So the branch is always taken and the fall-through 0x192a is infeasible.",
+        "evidence": "evidence/c3-snowball-08/libsmartconfig/sweep/PROOF-dead-writer-set_encrypt.md; evidence/c3-snowball-08/libsmartconfig/sweep/tools/reachdef.py",
+        "author": "claude/sc-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-77, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "Review 77 1a-1c: reference scan re-derived independently (own pyelftools scan, unfiltered ESP-IDF grep, data-word mutation refused); the four narrowed globals approved; reaching definitions re-derived with an independent tool that agrees, and a planted write is detected."
       }
     ],
     "TOUCH_Find_sync_ht20": [

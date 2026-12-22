@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF: mask_data holds a value in {0, 2, 8, 10, 16, 18, 24, 26} (sc-sweep, 2026-12-22)
 
-Status: for independent review. It backs the screen fact `mask_data+0:1` in
+Status: approved by review 77 (2026-12-22). It backs the screen fact `mask_data+0:1` in
 `oracle/rv32/w49_global_facts.json`. A wrong fact can only label more cases (the screen admits
 fewer values), never admit a value, so the screen uses it before review; no one-way site rests on it.
 

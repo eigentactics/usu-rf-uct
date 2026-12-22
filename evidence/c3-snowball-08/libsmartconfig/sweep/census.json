@@ -3,32 +3,8 @@
  "bodies": {
   "TOUCH_Deal_with": {
    "branch_coverage": "171/245",
-   "unproven_sites": {
-    "0x9e4": {
-     "reached": [
-      "0xc5a"
-     ],
-     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
-    },
-    "0xbfa": {
-     "reached": [
-      "0xc0c"
-     ],
-     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
-    },
-    "0x1714": {
-     "reached": [
-      "0x1986"
-     ],
-     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
-    },
-    "0x1926": {
-     "reached": [
-      "0x1938"
-     ],
-     "status": "proof for review: PROOF-dead-writer-set_encrypt.md"
-    }
-   }
+   "unproven_sites": {},
+   "note": "0x9e4, 0xbfa, 0x1714 and 0x1926 approved by review 77 and listed in tools/infeasible_sites.json; the body's remaining open site is held"
   },
   "TOUCH_Find_sync_ht20": {
    "branch_coverage": "27/77",
@@ -210,7 +186,7 @@
      "reached": [
       "0x252"
      ],
-     "status": "proof for review: PROOF-dead-writer-set_encrypt.md (premise for the reviewer)"
+     "status": "analysis debt: review 77 CHANGES (needs a points-to/ownership lemma; PROOF-dead-writer-set_encrypt.md \u00a75)"
     },
     "0x292": {
      "reached": [
@@ -235,7 +211,7 @@
   "sc_get_ssid_passwd": {
    "branch_coverage": "67/110",
    "unproven_sites": {},
-   "strength_hold": "audit A-1222 DOUBT: 0x256, 0x398 and 0x3ee now have screened in-domain witnesses (mask_data fact pending review); 0x6d6 -> 0x6d8 is still unchecked"
+   "strength_hold": "audit A-1222 DOUBT: 0x256, 0x398 and 0x3ee now have screened in-domain witnesses (mask_data fact approved, review 77); 0x6d6 -> 0x6d8 is still unchecked"
   }
  },
  "held_sites": 6

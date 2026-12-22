@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF: esp_smartconfig_internal_set_encrypt is a dead writer; consequences (sc-sweep, 2026-12-22)
 
-Status: for independent review. Author: sc-sweep (Claude). Basis: coordinator ruling 2026-12-22
+Status: review 77 (2026-12-22) approved §2-§4; §5 needs changes and stays analysis debt (below). Author: sc-sweep (Claude). Basis: coordinator ruling 2026-12-22
 (a1222-fix): "a function with no caller anywhere is not an in-domain writer (dead writer); censuses
 may exclude it with the reference scan cited".
 
@@ -27,9 +27,10 @@ of the object's own section (`.bss.g_encrypt_enable`, `.data.g_pwd_max_len`, `.d
   undefined) or any symbol defined in the function's section (section symbol, local labels,
   aliases). The only such relocations are in the function's own relocation section (its internal
   branch). No CALL, JAL, HI20/LO12, PCREL or data (R_RISCV_32) relocation elsewhere.
-- **ESP-IDF.** No source, header, linker script or linker fragment under `components/` (prebuilt
-  `lib/` directories excluded) names it, so there is no IDF caller, no address taken, and no public
-  declaration. A headerless export is not public API (N80 brief, domain), so an app call is out of
+- **ESP-IDF.** No file of the ESP-IDF tree names it, apart from the prebuilt archives that define it
+  (the scan reads every file except `.git` and ar/ELF binaries, with no suffix or directory filter;
+  review 77 also ran an unfiltered `grep -rl` over the whole tree: only the prebuilt `libsmartconfig.a`
+  of each target). So there is no IDF caller, no address taken, and no public declaration. A headerless export is not public API (N80 brief, domain), so an app call is out of
   domain.
 - **ROM.** No C3 ROM linker script (`components/esp_rom/esp32c3/ld`, any revision) names it.
 - **Controls** (`tools/test_dead_writers.py`, tier 2): a call by name and a reference to a local label
@@ -80,7 +81,7 @@ These are the values in every in-domain execution, including before `esp_wifi_in
   that reached the other arm had g_encrypt_enable = 1 (fixture state from the dead writer) and are now
   labelled beyond domain.
 
-## 5. Consequence: TOUCH_Find_sync_ht40 0x21c (proposed; one premise for the reviewer)
+## 5. TOUCH_Find_sync_ht40 0x21c (review 77: CHANGES; analysis debt)
 
 `TOUCH_Find_sync_ht40` (`sc_esptouch.o`) computes L = the low 12 bits of the word at +44 of its frame
 argument (a0, kept in s4) at +0x54, returns at +0x60 if L > 640, and at +0x6c returns if
@@ -89,10 +90,12 @@ L < g_sync_len_min = 574. On the path that later reaches +0x210 it reloads the s
 and at 0x21c branches to +0x252 when that L' > 573. With L' = L this branch is always taken
 (574 <= L <= 640), so the fall-through 0x220 (a log line) is infeasible.
 
-Premise for review: the word at a0+44 (the received frame's length field) is not written between +0x54
-and +0x210. The code in that window is the body itself (no store through s4), the OS-adapter timer
-disarm/done calls on `channel_timer` (ROM ets_timer), `TOUCH_Init_glob` (frees/allocates and clears
-the touch glob), and two log calls (`osi+340` timestamp, `osi+332` log write, which runs an app
+Premise: the word at a0+44 (the received frame's length field) is not written between +0x54 and +0x210.
+It does have a library writer: `TOUCH_Deal_with` rewrites its low 12 bits (+0x3e..+0x56) before it
+tail-calls this body, so the claim is that no writer runs inside the window. The code in that window is the body itself (no store through s4), the OS-adapter timer
+disarm/done calls on `channel_timer` (ROM ets_timer), `TOUCH_Init_glob` (allocates the touch glob
+only when its pointer is NULL, setting +118 to 0xff; on allocation failure it calls
+`sc_smartconfig_restart`, which posts `sc_smartconfig_restart_local`: the internal stop and start), and two log calls (`osi+340` timestamp, `osi+332` log write, which runs an app
 `vprintf` hook). The rx frame is a driver buffer the app has no pointer to; the hook writing to it
 would be W-LOG-HOOK-WRITE or memory corruption, and the frame is not freed by any Wi-Fi API the hook
 could call inline (the buffer belongs to the receive path that called the body). The 12-20 brief note
@@ -105,3 +108,10 @@ The two sync bodies' witnesses were largely twins at the dead writer's values (4
 out of domain (ledger: `TOUCH_Find_sync_ht40` strong 27/37 -> partial 9/37; `TOUCH_Find_sync_ht20`
 52/77 -> 27/77 after two stored real-transition chains). That is case debt, not infeasibility: frames
 with lengths shifted to the linked thresholds reach the same arms.
+
+**Review 77 outcome.** Not established. To close 0x21c, a points-to/ownership lemma needs:
+(a) frame provenance from sc_PackCallback and the TOUCH_Deal_with tail call back to the pp promiscuous
+receive buffer; (b) a writer census bounding glob+84, so the indexed stores at +0x180, +0x1a4 and +0x1a8
+stay inside the 420-byte glob; (c) write-set summaries for the ets_timer disarm/done, osi calloc,
+sc_smartconfig_restart_local closure, log timestamp and log write callees; (d) the named UB windows
+for the hook (W-LOG-HOOK-WRITE, A-LIVE). Until then 0x21c is analysis debt.

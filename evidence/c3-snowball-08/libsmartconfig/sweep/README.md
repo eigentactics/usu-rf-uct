@@ -18,10 +18,21 @@ default domain, with 7 open one-way sites; `sc_get_ssid_passwd` also carries the
 
 | Body | Before | After | Open sites now (not held) |
 |---|---|---|---|
-| TOUCH_Deal_with | 174/245 partial | 171/245 partial | 4, proof for review |
+| TOUCH_Deal_with | 174/245 partial | 171/245 partial | none (4 approved infeasible, review 77) |
 | TOUCH_Find_sync_ht20 | 52/77 partial | 27/77 partial | 17, case debt |
-| TOUCH_Find_sync_ht40 | 27/37 strong | 9/37 partial | 15: 1 proof for review, 14 case debt |
+| TOUCH_Find_sync_ht40 | 27/37 strong | 9/37 partial | 15: 1 analysis debt, 14 case debt |
 | sc_get_ssid_passwd | 67/110 partial (held) | 67/110 partial (held) | none; hold now rests on 0x6d6 only |
+
+## Review 77 (2026-12-22)
+
+- **Approved:** the dead-writer premise and the four narrowed globals (§2-§3); TOUCH_Deal_with 0x9e4,
+  0xbfa, 0x1714 and 0x1926 (§4), now in `tools/infeasible_sites.json` with reviewer "independent Claude
+  reviewer (coordinator-run), infeasible-review-77, 2026-12-22"; the mask_data fact; the 0x2ae twins.
+- **Changes:** TOUCH_Find_sync_ht40 0x21c stays analysis debt (§5 lists what closing it needs).
+- **Text fixes applied:** §5's TOUCH_Init_glob description and the TOUCH_Deal_with frame-word writer;
+  `tools/dead_writers.py` now reads every ESP-IDF file (no suffix or `lib/` filter; only `.git` and the
+  prebuilt ar/ELF binaries are skipped).
+- TOUCH_Deal_with stays partial: its one remaining open site is held.
 
 ## Changes
 
@@ -62,11 +73,10 @@ default domain, with 7 open one-way sites; `sc_get_ssid_passwd` also carries the
 ## What the dead-writer ruling did
 
 - It closes nothing by itself.
-- It makes four TOUCH_Deal_with sites (0x9e4, 0xbfa, 0x1714, 0x1926) provably one-way, pending
-  review.
-- It makes TOUCH_Find_sync_ht40 0x21c one-way. The proof is written, with one premise left for the
-  reviewer: the frame's length word is not written across the timer, glob and log calls in the
-  window.
+- It makes four TOUCH_Deal_with sites (0x9e4, 0xbfa, 0x1714, 0x1926) provably one-way; review 77
+  approved them.
+- It makes TOUCH_Find_sync_ht40 0x21c one-way. Review 77 asked for changes to that proof, so the site
+  is analysis debt.
 - It removes the witnesses the two sync bodies had through twins at the dead writer's values
   (412/474). Those arms are still in domain; they need frames sized for 512/574. This is case debt,
   and the chain search above recovered part of it.
@@ -87,7 +97,7 @@ default domain, with 7 open one-way sites; `sc_get_ssid_passwd` also carries the
   is called. None of the received-table or received-header cases reaches 0x6d8.
   - **Blocker:** either a check that the witnesses' tables are ones sc_recv_completed writes, or a
     stored chain that reaches 0x6d8.
-- The hold stays until that is done and the mask_data fact is reviewed.
+- The hold stays until that is done (the mask_data fact is approved, review 77).
 
 ## Remaining blockers
 
@@ -97,10 +107,9 @@ default domain, with 7 open one-way sites; `sc_get_ssid_passwd` also carries the
     (`sc_pipeline.sender_lengths`);
   - a twin rule that shifts the frame length and the stored length history together with the
     thresholds, which would need an equivalence argument for review.
-- **TOUCH_Deal_with 0x9e4, 0xbfa, 0x1714 and 0x1926:** waiting for review of
-  PROOF-dead-writer-set_encrypt §4.
-- **TOUCH_Find_sync_ht40 0x21c:** waiting for review of §5. Without approval it is analysis debt (a
-  frame-field "no other writer" premise).
+- **TOUCH_Find_sync_ht40 0x21c:** review 77 asked for changes, so it is analysis debt. Closing it
+  needs frame provenance, a writer census bounding glob+84, write-set summaries for the timer, calloc,
+  restart and log callees, and the named hook windows (PROOF-dead-writer-set_encrypt §5).
 - **sc_get_ssid_passwd:** 0x6d6 (above).
 - **6 held sites:** held (private); see coordinator.
 

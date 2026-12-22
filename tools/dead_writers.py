@@ -7,8 +7,8 @@ no caller anywhere is not an in-domain writer; censuses may exclude it with the 
 A function is dead when nothing can reach it in the default C3 image:
   1. no relocation in any member of the 17 pinned C3 radio archives names it, or any symbol defined in
      its own section, except relocations applied to that section itself (its own branches);
-  2. no ESP-IDF source or header under components/ (outside the prebuilt lib/ directories) names it,
-     so no IDF caller, no address taken, and no public declaration (a headerless export is not public
+  2. no file of the ESP-IDF tree names it (every file except .git and the prebuilt ar archives and
+     ELF objects, which pass 1 reads), so no IDF caller, no address taken, and no public declaration (a headerless export is not public
      API: N80-FANOUT-BRIEF, domain);
   3. no C3 ROM linker script (components/esp_rom/esp32c3/ld, any revision) names it.
 check() raises DeadWriterRefused naming the first reference found, so a census given a live function
@@ -91,16 +91,26 @@ def check(names, idf, archives=None):
     if missing:
         raise DeadWriterRefused(f"not defined in any pinned archive: {sorted(missing)}")
     pat = re.compile(r"\b(" + "|".join(map(re.escape, sorted(names))) + r")\b")
-    for p in Path(idf, "components").rglob("*"):
-        if p.suffix in (".c", ".cc", ".cpp", ".h", ".hpp", ".S", ".s", ".ld", ".lf", ".txt", ".cmake") \
-                and "/lib/" not in p.as_posix() and p.is_file():
-            hit = pat.search(p.read_text(errors="replace"))
+    # Every file of the ESP-IDF tree (review 77: no suffix or directory filter), except .git and the
+    # prebuilt binaries themselves (ar archives and ELF objects, recognised by their magic bytes), whose
+    # definitions and relocations the archive pass above already read.
+    rx = re.compile(pat.pattern.encode())
+    for root, dirs, files in os.walk(idf):
+        dirs[:] = [d for d in dirs if d != ".git"]
+        for f in files:
+            p = Path(root, f)
+            if p.is_symlink() or not p.is_file():
+                continue
+            data = p.read_bytes()
+            if data[:8] == b"!<arch>\n" or data[:4] == b"\x7fELF":
+                continue
+            hit = rx.search(data)
             if hit:
-                raise DeadWriterRefused(f"{hit[1]} is named in ESP-IDF {p.relative_to(idf)}")
+                raise DeadWriterRefused(f"{hit[1].decode()} is named in ESP-IDF {p.relative_to(idf)}")
     return {"names": sorted(names), "defined_in": defined, "archives": len(archives), "members": members,
             "rule": "no relocation outside the function's own section reaches it in the 17 pinned C3 radio "
-                    "archives; no ESP-IDF components/ source, header, linker script or fragment names it "
-                    "(prebuilt lib/ excluded; ROM scripts included)"}
+                    "archives; no file of the ESP-IDF tree names it (.git and prebuilt ar/ELF binaries "
+                    "excepted; ROM scripts included)"}
 
 
 def main():

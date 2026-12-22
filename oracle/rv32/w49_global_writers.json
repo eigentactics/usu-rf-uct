@@ -24,7 +24,7 @@
 "names": [
 "esp_smartconfig_internal_set_encrypt"
 ],
-"rule": "no relocation outside the function's own section reaches it in the 17 pinned C3 radio archives; no ESP-IDF components/ source, header, linker script or fragment names it (prebuilt lib/ excluded; ROM scripts included)"
+"rule": "no relocation outside the function's own section reaches it in the 17 pinned C3 radio archives; no file of the ESP-IDF tree names it (.git and prebuilt ar/ELF binaries excepted; ROM scripts included)"
 },
 "loads": {
 "KISS_Deal_with": [
