@@ -8,6 +8,71 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-stack (stack-address escape refinement): one opt-in option, one shared-path fix
+
+Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
+below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`), 20 checks and 6 mutants;
+`controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
+`index/controls-index.sh` and `controls-chan/run.sh` pass as before.
+
+- `--stack-summaries` (`stackuse.py`). Before this, a caller's stack address in a0-a7 handed to any analysed callee
+  escaped the frame's contents (`stack-escape`). It also marked the frame escaped for the rest of the path, so every
+  later spill escaped too (`spill-to-escaped-stack`; e.g. `hostap_input+0x64`, `&g_ic`). Now, before the fixpoint,
+  `stackuse.summarize` computes for every analysed function and argument register what the function, and
+  everything it calls, does with the pointer that register holds at entry:
+  - the byte ranges it may load (`reads`) and store (`writes`), relative to the pointer;
+  - `retain`: the pointer may outlive the call or reach code the summary does not see. That covers a store
+    anywhere but the function's own frame, an indirect call or tail jump, an external that the ext table does
+    not list or lists as retain, wdeep or xfer, an unknown external without a table, a callee without a body,
+    and a spill into a frame whose address leaves the function;
+  - `ret`: the registers (a0, a1) it may come back in.
+  Externals use pt-arity's table (`--ext-table`): `nargs`, the write ranges, `cesc` (read extent unknown),
+  `kind` copy/zero with a constant length from `len_args`, and `ret` derived. Without a table they use the
+  built-in COPY/ZERO/CHARW/NOESC sets, and every other name retains. The analysis is flow-sensitive within a
+  function, tracking registers and its own sp-relative slots. Across the call graph it is a fixpoint from the
+  empty summary. Any instruction it does not model keeps a pointer at an unknown offset, and any use it does not
+  understand is a retain.
+  A returned pointer flows on only where the caller may read the register: a backward a0/a1 liveness pass, in
+  which every call, tail call and indirect jump reads a0-a7 and only plain register writes and calls kill.
+  At a direct call (or one `--fnptr`/`--channels` resolved exactly) to analysed callees, the caller uses the
+  summaries only if all of these hold: every callee has a body; no summary for a register holding a stack
+  address retains; every range is known; every stack address that a callee dereferences or returns has a
+  known offset; and every range lies below the caller's entry sp. A register whose summary is empty (no reads,
+  writes or returns: e.g. a stale a1) is ignored whatever its offset. Then:
+  - each frame slot that a read range overlaps escapes (`stack-read:CALLEE`). If such a slot holds a stack
+    address, the old rule applies;
+  - each word a write range overlaps joins X | ESC. It is added if absent, because a never-stored slot reads X.
+    The callee's own analysis sees the pointer as X (unchanged), so what it stores there is X or has already
+    escaped;
+  - for `ret`, each returned register that is live after the call also gets `('S', None)`, so the existing
+    stack rules see whatever the caller does with the result. A tail call adds nothing: its return leaves the
+    function, as `nost` does for `ret`;
+  - the frame is not marked escaped.
+  In every other case the old rule applies: the indirect or unresolved targets, `--indirect-ext`, unknown
+  offsets, retain, unknown ranges, ranges at or above the entry sp, and callees without bodies.
+  Each such call site prints `STACK site callees refined:reads=..:writes=..[:ret]` or `fallback:REASON`.
+  With the option, two external paths are refined the same way:
+  - a table `write` range at a known frame offset joins only the words it covers (before: every slot, and the
+    frame escaped for `wval: ptr`). These sites print `refined-ext`;
+  - a constant-length memcpy into the frame puts the copied content into the words it covers instead of
+    escaping it (`refined-copy`).
+- `--diag-stack-a1-noret`: DIAGNOSTIC ONLY, marked in the output. Summaries record returns in a0 only. This is
+  assumption A-RET32: C-compiled callers never read a1 after a call to a function returning 32 bits or less.
+  It needs a ruling and is not evidence.
+- `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
+- Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
+  frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
+  read X without the copied pointers (unsound; `stack/c_stack.S` CASE=7 shows the missing writer). Now the copied
+  words hold the content, at a known offset and length. Otherwise every slot gets it and the frame counts as
+  escaped. Likewise, an `xfer` into the frame of content that holds pointers now escapes that content and marks
+  the frame escaped (before, only existing slots got it). Both fixes only add values.
+- Gaps found and not changed, as they predate this lane and apply with or without the option:
+  - a stack address passed in a stack argument slot (a 9th or later argument) is not seen by `stk` (`ARGS`
+    only);
+  - a callee's loads from its caller's outgoing-argument area read the default X.
+  No C3 function was checked for either.
+
 ## claude/pt-index (indexed global tables): additions, all opt-in
 
 Branched from claude/pt-types (4773341c). Every change is behind `--index` and marked `pt-index` in the source;
