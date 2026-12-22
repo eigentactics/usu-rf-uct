@@ -2530,9 +2530,11 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             # 464 (pbus read) supplies both the channel mask (low six bits,
             # whose popcount sets the single-path threshold and shift) and
             # the saved register compared with 436.  Slot 256 (the magnitude
-            # helper) returns the constant `mag` in every call, so each case
-            # puts that magnitude on one side of the threshold, the 49 and 9
-            # cut-offs.  rxdc_est_min_new is a recording stub: on the single
+            # helper) was given the constant `mag` for every call, to put that
+            # magnitude on one side of the threshold, the 49 and 9 cut-offs;
+            # since phy-clamp slot 256 is the ROM abs of its argument (and slot
+            # 464 a 9-bit field) for every target, so `mag` no longer reaches
+            # the body.  rxdc_est_min_new is a recording stub: on the single
             # path (path == 1) the samples buffer (I, Q, quality) is constant
             # over the iterations, and on the dual path the stack estimates
             # stay zero.  Cases put I/Q signs and sizes against the shift,
