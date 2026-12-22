@@ -1,27 +1,24 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# globals/controls re-run with the fixed globflow.py (libnet80211.a; targets g_mesh_is_started:0-0, s_wifi_nvs:4-7; default, --no-anchors, --no-interproc)
+# globals/controls re-run with globflow.py as fixed on 2026-12-22 (termination, determinism, U/SP; libnet80211.a; targets g_mesh_is_started:0-0, s_wifi_nvs:4-7; default, --no-anchors, --no-interproc)
 # Only the header, summary and STORE rows are kept (the escape rows name held material; counts are in the '==' lines).
 ## 
-interesting objects: 4 limits: 0 rom jr: 0
 == g_mesh_is_started:0-0  STORE 2  INDEXED 0  BULK 0  escape groups 0 (sites 0)
   STORE   libnet80211.a ieee80211_mesh_quick_deinit 0x80 sb w1 0(a5) off=(0, 0)
   STORE   libnet80211.a ieee80211_mesh_quick_init 0x164 sb w1 0(a5) off=(0, 0)
-== s_wifi_nvs:4-7  STORE 1  INDEXED 3  BULK 10  escape groups 14 (sites 74)
+== s_wifi_nvs:4-7  STORE 1  INDEXED 3  BULK 10  escape groups 24 (sites 90)
   STORE   libnet80211.a wifi_station_set_config_local_2.constprop.0 0x40 sw w4 4(s0) off=(4, 4)
 == limits/coarse: []
 == interesting objects: 4
 ## --no-anchors
-interesting objects: 4 limits: 0 rom jr: 0
 == g_mesh_is_started:0-0  STORE 0  INDEXED 0  BULK 0  escape groups 0 (sites 0)
-== s_wifi_nvs:4-7  STORE 0  INDEXED 0  BULK 2  escape groups 9 (sites 18)
+== s_wifi_nvs:4-7  STORE 0  INDEXED 0  BULK 2  escape groups 18 (sites 48)
 == limits/coarse: []
 == interesting objects: 4
 ## --no-interproc
-interesting objects: 4 limits: 0 rom jr: 0
 == g_mesh_is_started:0-0  STORE 2  INDEXED 0  BULK 0  escape groups 0 (sites 0)
   STORE   libnet80211.a ieee80211_mesh_quick_deinit 0x80 sb w1 0(a5) off=(0, 0)
   STORE   libnet80211.a ieee80211_mesh_quick_init 0x164 sb w1 0(a5) off=(0, 0)
-== s_wifi_nvs:4-7  STORE 0  INDEXED 0  BULK 1  escape groups 7 (sites 21)
+== s_wifi_nvs:4-7  STORE 0  INDEXED 0  BULK 1  escape groups 9 (sites 39)
 == limits/coarse: []
 == interesting objects: 4

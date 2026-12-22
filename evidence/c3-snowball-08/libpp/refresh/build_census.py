@@ -58,12 +58,12 @@ RECHECK = {
                                       "pm_tbtt_process only; the coex gate is unaffected by callers",
     ("pm_coex_tbtt_process", "0x11e"): "slot +628 as 0x7c; g_pm+15 direct writers and their "
                                        "contexts re-checked (refresh/gpm-stores.txt, cg.py ctx); g_pm escape "
-                                       "census: 158 of 239 rows not settled without a bare A-EXT "
-                                       "(refresh/escapes-gpm.tsv): needs a re-review",
+                                       "census: 48 of 155 escape sites open, 7 candidates "
+                                       "(refresh/escapes-gpm.tsv): needs a re-review (strength_hold)",
     ("pm_handle_tbtt_interval", "0x24"): "g_pm+11 direct writers re-checked: the six review 43 "
                                          "lists (refresh/gpm-stores.txt, census-gpm.txt); g_pm escape "
-                                         "census: 158 of 239 rows not settled without a bare A-EXT "
-                                         "(refresh/escapes-gpm.tsv): needs a re-review",
+                                         "census: 48 of 155 escape sites open, 7 candidates "
+                                         "(refresh/escapes-gpm.tsv): needs a re-review (strength_hold)",
 }
 
 

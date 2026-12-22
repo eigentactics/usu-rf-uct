@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# order_sweep.py results (GROUP-SCOPE: N = the census's own scope, A = 17 archives + ROM ELFs)
+gic-N {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": false, "writer_sites": 87, "escape_sites": 267, "raw_rows": 417, "limits": 0}
+nvs-N {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": false, "writer_sites": 168, "escape_sites": 153, "raw_rows": 438, "limits": 0}
+gic16pt-N {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": false, "writer_sites": 42, "escape_sites": 178, "raw_rows": 262, "limits": 0}
+gic628-N {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": false, "writer_sites": 27, "escape_sites": 89, "raw_rows": 137, "limits": 0}
+p2-N {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": false, "writer_sites": 123, "escape_sites": 230, "raw_rows": 434, "limits": 0}
+gpm-N {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": true, "writer_sites": 17, "escape_sites": 232, "raw_rows": 357, "limits": 0}
+gpm-A {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": false, "writer_sites": 23, "escape_sites": 310, "raw_rows": 495, "limits": 0}
+nvs-A {"raw_rows_equal_across_hash_seeds": true, "writer_rows_equal_across_orders": true, "escape_sites_equal_across_orders": true, "escape_offsets_equal_across_orders": false, "writer_sites": 168, "escape_sites": 144, "raw_rows": 429, "limits": 0}

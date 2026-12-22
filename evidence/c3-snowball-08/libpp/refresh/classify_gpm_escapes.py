@@ -3,19 +3,25 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """Classify every escape row of the g_pm globflow census (pp-refresh, 2026-12-22).
 
-    python3 -I classify_gpm_escapes.py GPM.json LIBPP.dis OSI_ARITY.json > escapes-gpm.tsv
+    python3 -I classify_gpm_escapes.py GPM-union.json LIBPP.dis OSI_ARITY.json > escapes-gpm.tsv
 
-GPM.json is globflow.py --json for --target g_pm:11-11 --target g_pm:15-15 over the 17 pinned
-archives and the ROM ELFs. LIBPP.dis is `riscv32-esp-elf-objdump -dr` of libpp.a, used to find what
+GPM-union.json is order_sweep.py's union census (globflow.py, --target g_pm:11-11 --target g_pm:15-15,
+over the 17 pinned archives and the ROM ELFs); one output row per escape site (its "coverage" rows),
+with the union of the g_pm offsets over every worklist order tried. LIBPP.dis is `riscv32-esp-elf-objdump -dr` of libpp.a, used to find what
 each function-pointer call loads its target from (the instruction that defines the jalr/jr register
 and the base of that load). OSI_ARITY.json is libnet80211/pointsto/osi_arity.py's output.
 
 Classes (the question: is the row settled without a bare A-EXT?):
   not-passed         the register is at or above the OS-adapter slot's declared arity, so the callee
                      never receives it (osi_arity; A-PROTO, ruling 2026-12-21)
-  MISSING:timer-obj  the pointer is the timer object of an OS-adapter timer slot (_timer_setfn,
-                     _timer_arm_us, _timer_disarm, _timer_done): needs a retain/write summary of the
-                     default adapter's timer functions (not in ext_table.json)
+  settled:timer-extent  the pointer is the timer object of an OS-adapter timer slot (_timer_setfn,
+                     _timer_arm_us, _timer_disarm, _timer_done) and every offset is at least 16 bytes
+                     past +15: the default adapter's wrappers call ESP-IDF's ets_timer_* (esp_timer/src/
+                     ets_timer_legacy.c), which write only the 20-byte ETSTimer at the pointer and keep no
+                     pointer to it (README; pt-stack step 5's --osi-timer-extent basis)
+  settled:libgcc     ESC_EXT to a libgcc arithmetic routine (ext_table.json: no stores)
+  settled:console    wifi_log's arguments (ESC_EXT to wifi_log, or the ESC_STK of its va_list handed to the
+                     log hook): console text (ruling 2026-12-21: no %n in any format string)
   MISSING:timer-arg  _timer_setfn's parg: the timer callback later receives the pointer; needs the
                      callbacks analysed with that argument, or a summary
   candidate:empty-stub  a ptr_beacon_offset_funcs slot; with CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=n
@@ -26,6 +32,7 @@ Classes (the question: is the row settled without a bare A-EXT?):
   candidate:gpio-debug  wifi_gpio_debug's registered debug callback (set only by coexist_debug.c under
                      the non-default CONFIG_ESP_COEX_GPIO_DEBUG): needs a writer census of the pointer
   MISSING:rom        a row in a ROM copy: slot and liveness not classified here
+  MISSING:mem        ESC_MEM / ESC_STK: a g_pm address stored where the model does not follow it
   MISSING:other      anything else"""
 import collections
 import json
@@ -95,17 +102,28 @@ def main():
     g = json.load(open(sys.argv[1]))
     funcs = parse(sys.argv[2])
     osi = {int(k): v for k, v in json.load(open(sys.argv[3])).items()}
-    rows = set()
-    for tgt, rs in g["targets"].items():
+    rows = {}
+    for tgt, rs in g["coverage"].items():
         for r in rs:
             if r[0].startswith("ESC"):
-                rows.add((r[0], r[1], r[2], r[3], r[4], tuple(r[5])))
+                rows.setdefault(tuple(r[:5]), set()).update(tuple(iv) for iv in r[5])
     print("kind\tarch\tfunction\tsite\ttext\tg_pm_offsets\tcallee\tclass")
     counts = collections.Counter()
-    for kind, arch, fn, site, text, rng in sorted(rows, key=str):
+    for (kind, arch, fn, site, text), ivs in sorted(rows.items(), key=str):
+        rng = sorted(ivs, key=str)
+        lowest = min((-1 if a is None else a) for a, b in rng)
         callee, cls = "-", "MISSING:other"
-        if arch != "libpp.a":
+        if arch.startswith("rom_"):
             cls = "MISSING:rom"
+        elif arch != "libpp.a":
+            # the only one is wifi_log's va_list handed to the log vprintf hook: console text
+            cls = "settled:console" if fn == "wifi_log" else "MISSING:other"
+        elif kind in ("ESC_MEM", "ESC_STK"):
+            cls = "MISSING:mem"
+        elif kind == "ESC_EXT":
+            callee = text.split()[0]
+            cls = "settled:console" if callee == "wifi_log" else \
+                ("settled:libgcc" if callee.startswith("__") else "MISSING:other")
         elif kind == "ESC_IND" and fn in funcs:
             ins = funcs[fn]
             idx = [i for i, x in enumerate(ins) if x[0] == int(site, 16)]
@@ -121,7 +139,7 @@ def main():
                     if argn is not None and argn >= nargs:
                         cls = "not-passed"
                     elif disp in TIMER and argn == 0:
-                        cls = "MISSING:timer-obj"
+                        cls = "settled:timer-extent" if lowest >= 16 else "MISSING:timer-obj"
                     elif disp == 236 and argn == 2:
                         cls = "MISSING:timer-arg"
                 elif "ptr_beacon_offset_funcs" in base:
@@ -133,7 +151,7 @@ def main():
                 elif fn == "wifi_gpio_debug":
                     callee, cls = "registered debug callback", "candidate:gpio-debug"
         counts[cls] += 1
-        print(f"{kind}\t{arch}\t{fn}\t{site}\t{text}\t{list(rng)}\t{callee}\t{cls}")
+        print(f"{kind}\t{arch}\t{fn}\t{site}\t{text}\t{[list(x) for x in rng]}\t{callee}\t{cls}")
     for k, v in sorted(counts.items()):
         print(f"# {k}\t{v}")
 

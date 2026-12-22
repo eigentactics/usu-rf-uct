@@ -728,12 +728,14 @@ premises were re-checked with the 2026-12-21 tools: a flow-insensitive slot-read
 flash), an anchor-aware direct-store scan of `g_pm`, and the writers' call contexts. Every check
 agrees with the reviewed arguments.
 
-**g_pm escape census (2026-12-22).** With a termination fix to `globals/globflow.py`, the census of
-`g_pm`+11 and +15 finishes (all archives and ROMs, 61 s). Its 239 escape rows are all
-function-pointer calls: 81 are settled by the OS-adapter slots' declared arity, and 158 are not
-settled without a bare A-EXT (timer objects and argument, mesh-quick slots, ROM copies, and two
-candidate groups). So `pm_handle_tbtt_interval` 0x24 and `pm_coex_tbtt_process` 0x11e need a
-re-review. The table and what would close each group are in the refresh README.
+**g_pm escape census (2026-12-22).** With globflow.py fixed (termination, worklist-order
+independence, untracked values and frame escapes; `libnet80211/globals/rerun-20261222/`), the census
+of `g_pm`+11 and +15 over all archives and ROMs has 155 escape sites, the same in every order tried.
+52 timer-object sites are now settled by the ets_timer extent (the ETSTimer at +180 or higher), 47
+by the OS-adapter slots' declared arity and 1 as console text; 48 stay open (1 timer argument, 5
+mesh-quick, 42 ROM) and 7 are candidates. So `pm_handle_tbtt_interval` 0x24 and
+`pm_coex_tbtt_process` 0x11e still need a re-review. The table and what would close each group are in
+the refresh README.
 
 **Hold (coordinator ruling, 2026-12-22).** `pm_handle_tbtt_interval` and `pm_coex_tbtt_process`
 carry `strength_hold` "re-review pending: g_pm escape rows (2026-12-22)" in the ledger, with a

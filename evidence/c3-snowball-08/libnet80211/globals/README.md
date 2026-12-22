@@ -116,3 +116,12 @@ python3 -B $G/report.py gic.json > census-gic.txt
 python3 -B $G/globflow.py --lst lst --archives $IDF_PATH/components/esp_wifi/lib/esp32c3/libnet80211.a \
   [--no-anchors | --no-interproc] --target g_mesh_is_started:0-0 --target s_wifi_nvs:4-7
 ```
+
+## 2026-12-22: globflow.py fixed; the committed censuses re-run (pp-refresh)
+
+globflow.py did not terminate on libpp, and its escape rows depended on the worklist (hash) order:
+an untracked value was dropped when joined with a tracked one, so some `ESC_MEM` rows appeared only
+in some orders. Target addresses handed out through the caller's frame were not seen at all. The
+fixes, an order-independence check (`order_sweep.py`), and the rows each committed census lacked
+(`missed_rows.py`) are in [rerun-20261222/README.md](rerun-20261222/README.md). Cite that re-run
+instead of census-gic.txt and census-nvs.txt; their missed rows are listed there.
