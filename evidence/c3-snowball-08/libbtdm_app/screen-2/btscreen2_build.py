@@ -76,6 +76,23 @@ def ro_words(ar):
     return out
 
 
+def other_archive_refs(idf, names):
+    """name -> {archive:relocation type} for every relocation naming a libbtdm_app.a body in the other pinned
+    archives (libbtdm_app_flash.a, the RUN_IN_FLASH_ONLY alternative, excluded)."""
+    pins = os.path.join(HERE, "..", "..", "..", "..", "tools", "c3-radio-archives.sha256")
+    out = collections.defaultdict(set)
+    for line in open(pins):
+        if not line.strip() or "libbtdm_app" in line:
+            continue
+        ar = os.path.join(idf, line.split()[1])
+        txt = subprocess.run([B.tool("readelf"), "-rW", ar], capture_output=True, text=True, check=True).stdout
+        for l in txt.splitlines():
+            f = l.split()
+            if len(f) >= 5 and re.fullmatch(r"[0-9a-f]{8}", f[0]) and _strip(f[4]) in names:
+                out[_strip(f[4])].add(f"{os.path.basename(ar)}:{f[2]}")
+    return out
+
+
 def _strip(sym):
     for p in (".text.", ".iram1."):
         if sym.startswith(p) and len(sym) > len(p):
@@ -165,6 +182,7 @@ def caller_args(roms, flash, binds, idf):
         if n in bodies:
             refs[n].append((member, sec, typ, add))
     idwords = idf_identifiers(idf)
+    others = other_archive_refs(idf, set(bodies))
     # call index: ROM (per revision, by target address), flash (by callee name), slots (by table, slot)
     rom_jal = {r: collections.defaultdict(list) for r in ROM_REVS}
     rom_slot = {r: collections.defaultdict(list) for r in ROM_REVS}
@@ -204,6 +222,8 @@ def caller_args(roms, flash, binds, idf):
         un = []
         if name in idwords:
             un.append("named in ESP-IDF sources (.c/.h/.S)")
+        for where in sorted(others.get(name, ())):
+            un.append(f"referenced by another default archive ({where})")
         for m, sec, typ, add in refs.get(name, []):
             if typ in ("R_RISCV_CALL", "R_RISCV_CALL_PLT"):
                 if add:
