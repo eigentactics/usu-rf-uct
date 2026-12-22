@@ -85,7 +85,9 @@ needs node+50 writers, which is the node points-to lemma.
   lemma, table-cell lemma, one held BULK row), so they are points-to debt.
 - **g_ic+20** ([census-gic20.txt](census-gic20.txt), order-independent). The direct writers are
   wifi_create_softap 0x4c/0x10e and wifi_destroy_softap 0x54. The INDEXED rows are bounded away from
-  +20..23 except `ieee80211_ccmp_decrypt` (table cell), and 5 rows naming held bodies are withheld.
+  +20..23 except `ieee80211_ccmp_decrypt` (table cell). The escape rows (the same ESC_EXT, ESC_IND,
+  ESC_MEM and ESC_STK groups as the other g_ic censuses) are not triaged here, and 5 ESC_IND rows naming
+  held bodies are withheld.
   NULL is a real value (STA-only mode), so these sites also need every caller gated on AP mode. That
   is not shown, and this lane did not pursue whether an ungated caller exists.
 - **g_ic+572** ([census-gic572.txt](census-gic572.txt)) is the residue for PROOF-a1222-extcap. Its only
