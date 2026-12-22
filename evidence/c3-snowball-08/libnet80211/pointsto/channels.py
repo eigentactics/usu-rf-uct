@@ -101,7 +101,7 @@ class Channels:
         # n80-proofs2 (ruling "n80-proofs2 contexts" (1)): dispatcher sites resolved to a census-complete
         # handler set (dispatch/1 JSON), and (ruling "contexts 2" (d)) call sites that run only in one context
         s.DISPATCH, s.DSTAT, s.GUARD, s.GSITE, s.GHIT = {}, {}, {}, collections.defaultdict(set), collections.defaultdict(set)
-        s.REGW, s.REGC, s.REGVOID = {}, collections.defaultdict(set), set()   # writer site -> tables; table -> {id(fn)}; voided tables
+        s.REGW, s.REGC, s.REGVOID, s.REGX = {}, collections.defaultdict(set), set(), set()   # writer site -> tables; table -> {id(fn)}; voided tables
         dp = getattr(k, 'dispatch', None)
         if dp:
             D = json.load(open(dp))
@@ -141,6 +141,10 @@ class Channels:
             for x in v:
                 g = s.fn_of(x)
                 if g is not None and id(g) not in s.REGC[t]: s.REGC[t].add(id(g)); s.k.bump(('REG', t))
+                elif g is None and not isnull(x) and t not in s.REGX:
+                    # a writer stored something other than an analysed function (outside code's handler): the
+                    # dispatchers then also call outside code
+                    s.REGX.add(t); s.k.bump(('REG', t))
     def note_escape(s, v, why=None):
         """atoms that reached outside code: function atoms make their function leaky"""
         site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
@@ -195,6 +199,10 @@ class Channels:
                 s.DSTAT[site] = ('void', 'observed outside the registered set: %s' % sorted(extra)[:5]); s.REGVOID.add(tab)
                 for g in cen: s.note_escape(frozenset({('G',) + next(k for k, f in s.FKEY.items() if f is g)}), 'registration-void')
                 return None
+            if other and tab in s.REGX:
+                # outside handlers are registered too: an outside call (arguments escape) plus every registered function
+                s.DSTAT[site] = ('applied', '%d registered, plus outside handlers' % len(cen))
+                return (s.k.INDIRECT, list(cen))
             res = list(cen) if other else out
             s.DSTAT[site] = ('applied', '%d registered%s' % (len(res), ', X replaced by the registered set' if other else ''))
             return res

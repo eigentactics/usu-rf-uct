@@ -1411,7 +1411,7 @@ def main():
                 return not all(isinstance(x, tuple) and x[0] == 'G' and (x[1], x[2]) in FNKEYS for x in v(treg))
             def ind_ext_of(tg, o):
                 # pt-channels: with --channels the target may be outside exactly when it did not resolve
-                if CHN is not None: return A.indirect_ext == 'escape' and tg is INDIRECT
+                if CHN is not None: return A.indirect_ext == 'escape' and (tg is INDIRECT or (isinstance(tg, tuple) and len(tg) == 2 and tg[0] is INDIRECT))   # n80-proofs2: (INDIRECT, known) too
                 return ind_may_ext(o[-1])
             def ires_note(tg):
                 # pt-stack: report what this indirect call site resolved to (stackuse.Summaries.note_indirect); a
@@ -1475,7 +1475,9 @@ def main():
                 if isinstance(target_fns, tuple) and target_fns[0] is INDIRECT: extra = list(target_fns[1]); target_fns = INDIRECT
                 was_indirect = target_fns is INDIRECT
                 if CHN is not None:   # pt-channels: call edges; an unresolved target may be outside code
-                    if was_indirect: CHN.unresolved_call(fargs)
+                    if was_indirect:
+                        CHN.unresolved_call(fargs)
+                        if extra: CHN.edge(f, extra)   # n80-proofs2: a registration table with outside entries: also its known handlers
                     elif ext_name is None: CHN.edge(f, target_fns)
                 if was_indirect:
                     # every address-taken function reads PARAM_IND as well as its own parameters

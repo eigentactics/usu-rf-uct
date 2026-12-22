@@ -9,12 +9,14 @@
 #  dispatch-short.json (census lacks h1, which the run observes): the site is void.
 #  --ctx-guard c_g+0x12=task:task_main: g_callee only task:task_main; ng_callee (unguarded) stays ext.
 #  registration table (dreg.S, reg.json): r1, stored into an escaped table at its census writer, is ext without the
-#    census and task:task_reg with it; dregbad.S (a non-writer store of r2) voids the table and r1 leaks again.
+#    census and task:task_reg with it; dregbad.S (a non-writer store of r2) voids the table and r1 leaks again;
+#    dregx.S registers an outside handler (X) at a writer site: the dispatcher is applied as an outside call plus r1,
+#    so r1 gets task:task_reg and, through the outside call's argument registers (a5 holds the target), ext.
 # Needs riscv32-esp-elf binutils on PATH.
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
-for s in d dbad dreg dregbad; do riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/$s.o" $s.S || exit 1; done
+for s in d dbad dreg dregbad dregx; do riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/$s.o" $s.S || exit 1; done
 PT=${PT:-..}
 run() { python3 "$PT/ptsto.py" --osi-arity osi.json --entry-list entries.txt --alloc msg=372:24 --channels --contexts-out "$D/c.json" "$@" 2>/dev/null; }
 ctx() { python3 -c "import json; c=json.load(open('$D/c.json'))['contexts']; print(' '.join('%s=%s' % (n, ','.join(c.get(n, []))) for n in '$1'.split()))"; }
@@ -41,6 +43,9 @@ check 'reg contexts' "$(ctx 'r1')" 'r1=task:task_reg'
 out=$(run --alloc reg=372:32 --dispatch reg.json "$D/dreg.o" "$D/dregbad.o")
 check 'reg void' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_reg+0xa=void'
 check 'reg void contexts' "$(ctx 'r1 r2')" 'r1=ext r2=ext'
+out=$(run --alloc reg=372:32 --dispatch reg-x.json "$D/dreg.o" "$D/dregx.o")
+check 'reg outside' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3"="$4}' <<<"$out" | xargs)" 'task_reg+0xa=applied=1 registered, plus outside handlers'
+check 'reg outside contexts' "$(ctx 'r1')" 'r1=ext,task:task_reg'
 # mutant: a guard model that lets every context through must fail the guard check
 mkdir -p "$D/m"; cp ../ptsto.py ../channels.py "$D/m/"
 sed -i 's/                        if c == gc or c == .ext.: add(j, gc, byid\[i\].name)/                        add(j, c, byid[i].name)/' "$D/m/channels.py"

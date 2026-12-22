@@ -597,3 +597,9 @@ The command line and output format are unchanged. Model changes:
     task-only with it;
   - a store of r2 at a non-writer site voids the table, and both are `ext`;
   - a mutant that never registers writer stores is caught.
+- **Outside registrations.** A writer site that stores something other than an analysed function
+  (outside code's handler, X) marks the table. Its dispatchers then return `(INDIRECT, registered)`:
+  an outside call (the arguments escape; `ind_ext_of` now accepts that form) plus a resolved edge to
+  every registered function (`do_call` now adds `CHN.edge` for the known part). Control `dregx.S`: r1
+  keeps `task:task_reg` and also gets `ext`, because the outside call receives a5, which holds the
+  target.
