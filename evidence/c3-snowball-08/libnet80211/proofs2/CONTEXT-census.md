@@ -268,9 +268,13 @@ tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in
     - With ROM bodies analysed in place of the 143 ROM-bound flash copies, `ppTask` itself
       (ROM-bound) comes out leaky. So does every function it reaches: `ieee80211_ioctl_process`,
       `pm_tbtt_process`, `pm_mesh_set_next_tbtt`.
-    - A new group of 193 functions leaks first at ROM `ppRecycleRxPkt` (`field-of-escaped`, the
-      pp_wdev_funcs callbacks).
-    - The cause of `ppTask`'s leakiness in this mode, which is not an FESC atom, is not yet found.
+    - A new group of 193 functions leaks first at ROM `ppRecycleRxPkt` (`field-of-escaped`). They are
+      exactly the functions `wdev_funcs_init` stores into the pp_wdev_funcs table, and `ppTask` is one of
+      them (`FESC ppTask field-of-escaped` at ROM `ppRecycleRxPkt`, out.npS2m). (Corrected 2026-12-22,
+      ctx-fix, from pt-rompp: this section said ppTask's leakiness was not an FESC atom; it is.)
+    - pt-rompp traced the regression to a `--rom-elf` modelling gap (ROM lui bases lost at branch
+      targets and calls), fixed by its opt-in `--rom-lui-flow` (claude/pt-rompp, under review 90). No
+      ROM-mode context run here uses it until that review approves it.
   - Step 2 is therefore not stacked under step 3. Step 3 is run on step 1's configuration (step 3b
     below); the `--rom-elf` interaction is open, for the pt-ppbases/eb owners.
   - This run used the old OS-adapter table, as did steps 0 and 1.
