@@ -1,0 +1,9 @@
+{
+ "schema": "ind-arity/1",
+ "sites": {
+  "coex_schm_change_phase+0x126": {
+   "nargs": 1,
+   "provenance": "libcoexist coexist_scheme.o: the call target is loaded from coex_schm_env+52 (the Wi-Fi scheme callback; coex_schm_env is the 64-byte global at .LANCHOR0). The only flash store to coex_schm_env+52 is coex_schm_register_callback+0x24 (type 0), which stores its second argument; type 1 goes to +20. Other references: coex_rom_data_init stores &coex_schm_env into the ROM pointer coex_schm_env_ptr; the ROM bodies that load it (coex_schm_lock, coex_schm_unlock, coex_schm_interval_set in rev0, rev3 and rev101) store only to +12. ESP-IDF v6.1.1 registers through components/esp_wifi/esp32c3/esp_adapter.c:528 coex_schm_register_cb_wrapper(int type, int(*cb)(int)) (and the BT controller, components/bt/controller/esp32c3/bt.c:2396, type BT, +20): the callback takes one int argument, so only a0 is passed."
+  }
+ }
+}

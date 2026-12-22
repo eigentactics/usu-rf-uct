@@ -40,6 +40,28 @@
     "12": "wps_start_pending"
    },
    "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 wifi_set_wps_cb_process (the ieee80211_ioctl handler that esp_wifi_set_wps_cb_internal queues with its argument) frees the old table and stores the argument to g_ic+444. Its only callers are in components/wpa_supplicant/esp_supplicant/src/esp_wps.c: :1330 with wps_cb, os_zalloc'd at :1316, and :749 and :1401 with NULL. It is declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Census of other writers: globflow.py target g_ic:444-447 over libnet80211, libpp and libespnow (README step 12); romflow.py on the rev0/rev3/rev101 ROM listings finds no ROM store to g_ic+444..447; the in-run writer check. Table: struct wps_funcs (esp_wifi_driver.h:177), 4 pointers, each assigned once at esp_wps.c:1320-1323 before registration: slot 0 wps_parse_scan_result, slot 4 NULL (wifi_station_wps_start), slot 8 wps_sm_rx_eapol, slot 12 wps_start_pending. No whole-struct writes to wps_cb besides the zeroing allocation."
+  },
+  {
+   "name": "coex_schm_wifi_cb",
+   "holder": "coex_schm_env:52",
+   "writers": [],
+   "disabled_writers": [
+    "coex_schm_register_callback"
+   ],
+   "null_in_default_config": true,
+   "slots": {},
+   "provenance": "libcoexist coexist_scheme.o: coex_schm_env+52 (Wi-Fi scheme callback) and +20 (BT scheme callback) are written in flash only by coex_schm_register_callback (+0x24 type 0, +0x48 type 1; the ROM bodies that load coex_schm_env_ptr store only to +12, rev0/rev3/rev101). No code in the pinned archives calls coex_schm_register_callback; ESP-IDF v6.1.1 calls it only from components/esp_wifi/esp32c3/esp_adapter.c:528-534 (coex_schm_register_cb_wrapper) and components/bt/controller/esp32c3/bt.c:2393-2399, both under #if CONFIG_SW_COEXIST_ENABLE (|| CONFIG_EXTERNAL_COEX_ENABLE for the Wi-Fi wrapper), and they return 0 otherwise. components/esp_coex/Kconfig: ESP_COEX_SW_COEXIST_ENABLE depends on Wi-Fi with BT or 802.15.4 (BT_ENABLED default n; the C3 has no 802.15.4), ESP_COEX_EXTERNAL_COEXIST_ENABLE default n. So in the default configuration both holders stay NULL and coex_schm_change_phase+0x126/+0x12c call nothing (the same basis as the libnet80211 dispositions of esp_wifi_internal_on_coex_*: disabled-by-esp-idf)."
+  },
+  {
+   "name": "coex_schm_bt_cb",
+   "holder": "coex_schm_env:20",
+   "writers": [],
+   "disabled_writers": [
+    "coex_schm_register_callback"
+   ],
+   "null_in_default_config": true,
+   "slots": {},
+   "provenance": "libcoexist coexist_scheme.o: coex_schm_env+52 (Wi-Fi scheme callback) and +20 (BT scheme callback) are written in flash only by coex_schm_register_callback (+0x24 type 0, +0x48 type 1; the ROM bodies that load coex_schm_env_ptr store only to +12, rev0/rev3/rev101). No code in the pinned archives calls coex_schm_register_callback; ESP-IDF v6.1.1 calls it only from components/esp_wifi/esp32c3/esp_adapter.c:528-534 (coex_schm_register_cb_wrapper) and components/bt/controller/esp32c3/bt.c:2393-2399, both under #if CONFIG_SW_COEXIST_ENABLE (|| CONFIG_EXTERNAL_COEX_ENABLE for the Wi-Fi wrapper), and they return 0 otherwise. components/esp_coex/Kconfig: ESP_COEX_SW_COEXIST_ENABLE depends on Wi-Fi with BT or 802.15.4 (BT_ENABLED default n; the C3 has no 802.15.4), ESP_COEX_EXTERNAL_COEXIST_ENABLE default n. So in the default configuration both holders stay NULL and coex_schm_change_phase+0x126/+0x12c call nothing (the same basis as the libnet80211 dispositions of esp_wifi_internal_on_coex_*: disabled-by-esp-idf)."
   }
  ],
  "ext": {

@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 112 checks and 36 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`), 118 checks and 38 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -174,6 +174,10 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   (`scan_profile_check+0x644`, at most 13).
 - Fix (shared): `osi_arity.py` parses slots with callback parameters (slots 456 `_coex_schm_register_cb`,
   2 arguments, and 460 `_coex_register_start_cb`); both are in `OSI_RETAIN`. Control `stack/controls-osiarity.sh`.
+- Step 16: `--ind-arity FILE` (ind-arity/1): a reviewed callee type at an indirect call passes only its first n
+  argument registers (ptsto and stackuse.py); each run reports every entry as used or unused. C3 files:
+  `stack/ind_arity.json` (`coex_schm_change_phase+0x126`, 1) and `cb_tables.json`'s two coex-scheme holders
+  (NULL in the default configuration).
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then
