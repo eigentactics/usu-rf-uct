@@ -252,6 +252,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--alloc', action='append', default=[])
     ap.add_argument('--field', action='append', default=[])
+    ap.add_argument('--max-passes', type=int, default=None, help='stop after N passes and print a NOT CONVERGED snapshot (lower bounds only)')
     ap.add_argument('--gfield', action='append', default=[], help='SYMBOL:OFF:SIZE, a field of a global (anchor-aware)')
     ap.add_argument('--extern-entry', action='append', default=[])
     ap.add_argument('--rom-ld', action='append', default=[])
@@ -805,6 +806,9 @@ def main():
             dt = time.time() - t0
             if DEBUG == 'progress' and dt > 2: print('PROGRESS slow function', f.name, '%.1fs' % dt, len(f.ins), file=sys.stderr)
         print('# pass %d: ESC %d, writes %d' % (it, len(ESC), len(WRITES)), file=sys.stderr)
+        if A.max_passes and it >= A.max_passes and DIRTY:
+            print('## NOT CONVERGED: stopped after %d passes with %d functions still dirty; every count below is a lower bound' % (it, len(DIRTY)))
+            break
         if it > 400: raise SystemExit('no global convergence')
     for spec in A.field:
         t, off, size = spec.split(':'); off, size = int(off), int(size)

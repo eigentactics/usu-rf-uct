@@ -37,7 +37,37 @@ The full set is the 8 Wi-Fi/coex archives (libnet80211, libpp, libmesh, libespno
 libsmartconfig, libwapi, libcore, libcoexist), with `--osi-arity`, allocation sites
 node=372:1008 and vap=372:580. The merged tool ran under PyPy on vathek.
 
-(The final merged-tool run is in progress; its counts are added in the next commit.)
+- **Snapshot.** `--max-passes 1` gives a lower bound. The fixpoint needs many passes: a run
+  stopped in pass 2 after more than 20 minutes. By then, after one pass, 2,773 functions were still
+  dirty, and every count below can only grow.
+  - ESC = {node, vap}.
+  - 56 escape reasons:
+    - store-through-untracked, copy-to-untracked and field-of-escaped;
+    - stack escapes;
+    - the retaining OS-adapter slots `_queue_send`, `_queue_send_from_isr`, `_timer_setfn`,
+      `_event_post` and `_coex_wifi_request`;
+    - 39 named externals with no arity entry: libgcc soft-float, `free`, `roundup2`, `hexstr2bin`,
+      `esp_crc8`, `ets_*`, the `phy_*`/`rom_*` helpers, and the `printf` family.
+  - 3,076 WILD entries.
+- **vap+312..315:** at least 2,062 candidate writers, 1,966 of them at an unknown offset.
+  - Known-offset direct stores: `wifi_create_softap`+0x44 (`sw s4,312(s0)`) and
+    `wifi_create_sta`+0x40 (`sw zero,312(s0)`).
+  - Block writes of unknown length from a known vap offset could also cover +312:
+    - `memcpy`/`memmove` in `ieee80211_copy_eb_header`, `ieee80211_encap_amsdu`,
+      `ieee80211_encap_esfbuf`, `ieee80211_send_setup` and `ieee80211_mlme_connect_bss`;
+    - OS-adapter timer calls on embedded timers in `scan_start` and `ieee80211_sta_new_state`.
+  - These are possible vap atoms only because the base registers also hold ESC.
+- **vap+324..327:** at least 2,060 candidate writers, 1,966 at an unknown offset.
+- **node+0..3:** at least 1,971 candidate writers, 1,966 at an unknown offset. Compare the node
+  lane's 6,415 at the fixpoint.
+- **g_ic+16..19** (anchor-aware, `--gfield`): at least 1,453 candidate writers, 1,383 at an unknown
+  offset.
+  - Direct stores: `wifi_create_sta`+0x4c (`sw s0,16(s1)`) and +0x120 (`sw zero,16(s1)`), and
+    `wifi_destroy_sta`+0x4c (`sw zero,16(s0)`).
+  - Known-offset block and OS-adapter writes that could reach +16 because their length is unknown:
+    - `memset` at +0 in `wifi_init_process`;
+    - `memcpy`/`memset` through `esf_buf` and `cnx_owe_resync_data` interiors;
+    - timer calls on `g_ic`'s embedded timers (+588, +700).
 
 - **First escapes.**
   - vap first enters ESC at `ieee80211_recycle_cache_eb`+0x14, a store through an untracked base:

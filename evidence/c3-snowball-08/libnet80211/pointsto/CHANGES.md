@@ -82,3 +82,13 @@ The command line and output format are unchanged. Model changes:
 - New `--gfield SYMBOL:OFF:SIZE` prints `GWRITE` lines, in the same format as `WRITE`, for stores
   and block writes that can overlap that global field.
 - `PTSTO_DEBUG=esctype` prints where each tracked type first enters ESC.
+
+## after the node and eb merges (vap lane)
+
+- `--max-passes N` stops after N global passes. It prints a `## NOT CONVERGED` line, and every
+  count in that output is a lower bound.
+- The merges into the vap lane kept every lane's options. ROM front ends: `--rom`/`--rom-live-ld`
+  (node) and `--rom-elf`/`--rom-bound` (eb). Also `--layout`, `--static-obj`,
+  `--esc-keep-offsets` (A-EXT: not evidence, by ruling), `--writes-out` and `--trace-args`.
+  `gatom` composes the static-object mapping with the anchor-aware `gkey`. Only A-NULL constants
+  (0 <= c < 0x1000) fault.
