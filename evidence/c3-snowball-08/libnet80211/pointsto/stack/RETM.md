@@ -530,8 +530,8 @@ candidate writers (`GWRITE`) but never reach a loaded word. The holder load adds
 
 **The set_tim index.** The lemma is [../settim/LEMMA-settim-aid.md](../settim/LEMMA-settim-aid.md), with the
 mechanical check [../settim/settim_check.py](../settim/settim_check.py) (`--controls`). It bounds the TIM-bitmap
-index to 0..1 (`g_ic+431..432`), which closes review 71's "TIM bitmap from +431" row. It does not change the
-points-to figures.
+index to 0..1 (`g_ic+431..432`). After review 89 it is a recorded argument: it closes review 71's "TIM bitmap from
++431" row only once the node points-to lemma is established. It does not change the points-to figures.
 
 ### Follow-up 5: typed event payloads (`--event-types`, cnx_auth_done+0x520)
 
