@@ -66,6 +66,13 @@ ZERO = {'memset', 'bzero'}
 INS = re.compile(r'^\s*([0-9a-f]+):\t[0-9a-f ]+?\s*\t(\S+)\s*(.*)$')
 REL = re.compile(r'^\s+([0-9a-f]+): (R_RISCV_\S+)\s+(\S+)')
 X = 'X'
+NUL = ('N',)   # the NULL an allocation site returns on failure (removed on the non-NULL edge of beqz/bnez)
+# externals that neither keep nor store their arguments (libc compare/length, libgcc arithmetic)
+NOESC = {'memcmp', 'strcmp', 'strncmp', 'strlen', 'strnlen', '__bswapsi2', '__bswapdi2', '__divdi3', '__moddi3',
+         '__udivdi3', '__umoddi3', '__muldi3', '__ashldi3', '__lshrdi3', '__ashrdi3', '__clzsi2', '__ctzsi2',
+         '__popcountsi2', '__divsi3', '__udivsi3', '__modsi3', '__umodsi3', '__mulsi3'}
+# externals that write characters (no pointers) through a0: recorded as block writes, nothing escapes
+CHARW = {'strcpy', 'strncpy', 'strlcpy', 'strcat', 'strncat'}
 import os
 DEBUG = os.environ.get('PTSTO_DEBUG')
 
@@ -151,7 +158,10 @@ def main():
     ap.add_argument('--extern-entry', action='append', default=[])
     ap.add_argument('--rom-ld', action='append', default=[])
     ap.add_argument('--dump', default=None)
+    ap.add_argument('--trace-args', action='append', default=[], help='FN: print the a0-a7 atoms every analysed call site passes to FN (TRACE lines)')
     ap.add_argument('--osi-arity', default=None, help='osi_arity.py output: argument counts of the OS adapter slots')
+    ap.add_argument('--rom', default=None, help='C3 ROM ELF: analyse its pp/net80211 code (node/romview.py)')
+    ap.add_argument('--rom-live-ld', action='append', default=[], help='linker scripts whose live names bind flash references to ROM bodies')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
@@ -165,6 +175,25 @@ def main():
             if g in LOCS[p]: GDEF.setdefault(g, (p, LOCS[p][g][0], LOCS[p][g][1]))
         funcs += fl; glob_defs |= gd
         for f in fl: byname[(p, f.name)].append(f); byname[(None, f.name)].append(f) if f.bind in ('GLOBAL', 'WEAK') else None
+    ABS = {}; ROMODD = []
+    if A.rom:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'node'))
+        import romview
+        rfns, rtaken, rlive, ABS, ROMODD = romview.load(A.rom, A.rom_live_ld, Fn)
+        # a ROM-bound name's flash copy is never linked in: drop it, and bind the name to the ROM body
+        funcs = [f for f in funcs if f.name not in rlive]
+        for k in [k for k in byname if k[1] in rlive]: del byname[k]
+        for f in rfns: byname[('ROM', f.name)].append(f)
+        for n, f in rlive.items(): byname[(None, n)] = [f]
+        funcs += rfns
+        print('# rom: %d bodies, %d address-taken, %d live names, %d out-of-function branches' % (len(rfns), len(rtaken), len(rlive), len(ROMODD)), file=sys.stderr)
+        for x in ROMODD: print('# rom odd branch', x, file=sys.stderr)
+    OSI_ABS = ABS.get('g_osi_funcs_p')
+    def gkey(mem, s_, k):
+        # flash relocations of ROM-script data names and ROM absolute addresses share the @abs object;
+        # every other address is anchor-aware (canon)
+        if s_ in ABS and s_ != 'g_osi_funcs_p': return ('@abs', ABS[s_] + k)
+        return canon(mem, s_, k)
     def resolve(mem, sym):
         r = byname.get((mem, sym)) or byname.get((None, sym))
         return r[0] if r and len(r) == 1 else (r[0] if r else None)
@@ -189,6 +218,9 @@ def main():
             if len(q) >= 5 and q[2] == 'R_RISCV_32':
                 g = resolve(p, q[4])
                 if g is not None: taken.add(id(g))
+    if A.rom:
+        for f in funcs:
+            if f.mem == 'ROM' and f.name in rtaken: taken.add(id(f))
     # Anything outside the analysed set (ESP-IDF sources, the application, the mask ROM) can call a
     # global function or an address-taken one: their parameters also get X | ESC.
     entry_ext = {id(f) for f in funcs if id(f) in taken or f.bind in ('GLOBAL', 'WEAK') or f.name in rom_names or f.name in A.extern_entry}
@@ -209,22 +241,33 @@ def main():
         changed[0] = True; BUMPS[key[0]] += 1
         if DEBUG == 'bumps' and len(BUMPS) < 10**9 and BUMPS[key[0]] % 500 == 0: print('BUMP', key, file=sys.stderr)
         DIRTY.update(RDEPS.get(key, ()))
+    JCACHE = {}
     def join(a, b):
         # widening: more than WIDEN distinct offsets of one (kind, object) collapse to an unknown offset,
         # so loops that step a pointer terminate
         if b <= a: return a
+        key = (a, b); r = JCACHE.get(key)
+        if r is not None: return r
         u = a | b
         if len(u) <= WIDEN and not any(isinstance(x, tuple) and ((x[0] in 'TG' and x[2] is None) or (x[0] == 'S' and x[1] is None)) for x in u):
-            return u
-        u = set(u)
-        groups = collections.Counter((x[0], x[1]) if x[0] in 'TG' else ('S',) for x in u if isinstance(x, tuple) and x[0] in 'TGS')
-        for g, n in groups.items():
-            if (g[0] == 'S' and ('S', None) in u) or (g[0] != 'S' and (g[0], g[1], None) in u):
-                n = WIDEN + 1   # an unknown offset already covers every offset of that object
-            if n > WIDEN:
-                if g[0] == 'S': u = {x for x in u if not (isinstance(x, tuple) and x[0] == 'S')} | {('S', None)}
-                else: u = {x for x in u if not (isinstance(x, tuple) and x[0] == g[0] and x[1] == g[1])} | {(g[0], g[1], None)}
-        return frozenset(u)
+            r = u
+        else:
+            # one pass (same result as collapsing group by group): a group collapses when it has more
+            # than WIDEN members or already holds its unknown-offset atom
+            def grp(x): return ((x[0], x[1]) if x[0] in 'TG' else ('S',)) if isinstance(x, tuple) and x[0] in 'TGS' else None
+            groups = collections.Counter(); unk = set()
+            for x in u:
+                g = grp(x)
+                if g is None: continue
+                groups[g] += 1
+                if (g[0] == 'S' and x == ('S', None)) or (g[0] != 'S' and x[2] is None): unk.add(g)
+            coll = {g for g, n in groups.items() if n > WIDEN or g in unk}
+            if coll:
+                r = frozenset([x for x in u if grp(x) not in coll] + [(('S', None) if g[0] == 'S' else (g[0], g[1], None)) for g in coll])
+            else: r = u
+        if len(JCACHE) > 400000: JCACHE.clear()
+        JCACHE[key] = r
+        return r
     def tracked(v): return {x for x in v if isinstance(x, tuple) and x[0] == 'T'}
     def isptr(x): return isinstance(x, tuple) and x[0] in 'TGS'
     def content_escape(v, why):
@@ -257,6 +300,12 @@ def main():
             else: out.add(x)
         return frozenset(out)
     def unknown_off(v): return frozenset(((x[0], x[1], None) if isinstance(x, tuple) and x[0] in 'TG' else (('S', None) if isinstance(x, tuple) and x[0] == 'S' else X)) for x in v)
+    # SMEAR[(kind, obj)]: atoms stored at an unknown offset of the object, or block-copied into it.
+    # Every load from the object sees them (a later known-offset load may read the smeared word).
+    SMEAR = collections.defaultdict(frozenset)
+    def smear(kind, obj, v):
+        old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
+        if new != old: SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
     def setFM(t, off, v):
         old = FM[t][off]; new = join(old, v)
         if new != old: FM[t][off] = new; bump(('FM', t))
@@ -274,14 +323,18 @@ def main():
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*FM[x[1]].values()) if FM[x[1]] else set(); out.add(X); out |= ESC
                 else: out |= FM[x[1]].get(x[2] + off, frozenset()) or {X}
-            elif isinstance(x, tuple) and x[0] == 'G' and (x[1], x[2]) == OSIKEY[0] and width == 4:
+                out |= SMEAR[('T', x[1])]
+            elif isinstance(x, tuple) and x[0] == 'G' and ((x[1], x[2]) == OSIKEY[0] or (x[1] == '@abs' and OSI_ABS is not None and x[2] is not None and x[2] + off == OSI_ABS)) and width == 4:
                 out.add(('O',))
             elif x == ('O',) and width == 4:
                 out.add(('F', off))
+            elif x == NUL:
+                out.add(X)
             elif isinstance(x, tuple) and x[0] == 'G':
                 if width != 4: out.add(X); continue
                 if x[2] is None: out |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); out.add(X)
                 else: out |= GM[x[1]].get(x[2] + off, frozenset()) or {X}
+                out |= SMEAR[('G', x[1])]
             else:
                 out.add(X); out |= ESC
         return frozenset(out)
@@ -295,6 +348,7 @@ def main():
                 key = (f.mem, f.name, a, kind, x[1], x[2] if x[2] is None else x[2] + off, width, tuple(sorted(map(str, val))), txt)
                 if key not in seen_writes: seen_writes.add(key); WRITES.append(key)
     TAKEN_FNS = [f for f in funcs if id(f) in taken]
+    TRACE = collections.defaultdict(set); TRACED = set(A.trace_args)
     def callees_indirect(): return INDIRECT
     INDIRECT = object()   # sentinel: an indirect call binds the shared PARAM_IND / RET_IND summaries
     PARAM_IND = {r: frozenset() for r in ARGS}; RET_IND = [frozenset()]
@@ -347,45 +401,61 @@ def main():
             succ = []; v = lambda r: (frozenset({('C', 0)}) if r == 'zero' else R.get(r, frozenset({X})))
             def setr(r, val):
                 if r != 'zero': R[r] = frozenset(val)
-            def do_call(target_fns, ext_name):
+            def do_call(target_fns, ext_name, indirect=False):
                 def foreign(val):
                     # the caller's stack is not the callee's: a stack address becomes X in the callee
                     # (stores of tracked atoms through it go to ESC, and the caller's escst re-reads ESC)
                     return frozenset((X if isinstance(x, tuple) and x[0] == 'S' else x) for x in val)
-                if target_fns is INDIRECT:
+                fargs = {r: foreign(v(r)) for r in ARGS}
+                stk = any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r))
+                was_indirect = target_fns is INDIRECT
+                if was_indirect:
                     # every address-taken function reads PARAM_IND as well as its own parameters
                     for r in ARGS:
-                        nv = join(PARAM_IND[r], foreign(v(r)))
+                        nv = join(PARAM_IND[r], fargs[r])
                         if nv != PARAM_IND[r]: PARAM_IND[r] = nv; bump(('PIND',))
                     target_fns = []
                     dep(('RIND',)); ind_ret = RET_IND[0]
                 else: ind_ret = frozenset()
                 for g in target_fns:
+                    if g.name in TRACED:
+                        for r in ARGS: TRACE[(g.name, f.name, a, 'indirect' if indirect else 'direct', r)] |= set(fargs[r])
                     P = PARAM[id(g)]
                     for r in ARGS:
-                        nv = join(P[r], foreign(v(r)))
+                        nv = join(P[r], fargs[r])
                         if nv != P[r]:
                             if DEBUG == 'bumps': print('PARAM', g.name, r, sorted(map(str, nv - P[r]))[:6], file=sys.stderr)
                             P[r] = nv; changed[0] = True; DIRTY.add(id(g))
-                if any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r)):
+                if stk and (target_fns or was_indirect):
                     nonlocal escst; escst = True
                     esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                 if ext_name is not None:
                     if ext_name in COPY:
                         dst, src = v('a0'), v('a1'); content = set()
+                        # a constant length n from a known source offset k copies only the words
+                        # that overlap [k, k+n), plus the object's smear
+                        n_ = {x[1] for x in v('a2') if isinstance(x, tuple) and x[0] == 'C'}
+                        n_ = next(iter(n_)) if len(n_) == 1 and all(isinstance(x, tuple) and x[0] == 'C' for x in v('a2')) else None
+                        def words(m, k):
+                            if k is None or n_ is None: return set().union(*m.values()) if m else set()
+                            return set().union(*[vv for o, vv in m.items() if o is None or k - 3 <= o < k + n_]) if m else set()
                         for x in src:
                             dep(('FM', x[1]) if isinstance(x, tuple) and x[0] == 'T' else ('GM', x[1]) if isinstance(x, tuple) and x[0] == 'G' else ('ESC',)); dep(('ESC',))
-                            if isinstance(x, tuple) and x[0] == 'T': content |= set().union(*FM[x[1]].values()) if FM[x[1]] else set()
-                            elif isinstance(x, tuple) and x[0] == 'G': content |= set().union(*GM[x[1]].values()) if GM[x[1]] else set()
+                            if isinstance(x, tuple) and x[0] == 'T': content |= words(FM[x[1]], x[2]); content |= SMEAR[('T', x[1])]
+                            elif isinstance(x, tuple) and x[0] == 'G': content |= words(GM[x[1]], x[2]); content |= SMEAR[('G', x[1])]
                             elif isinstance(x, tuple) and x[0] == 'S': content |= set().union(*M.values()) if M else set(); content |= ESC
                             else: content |= ESC
                         record_write(f, a, 'COPY:' + ext_name, dst, 0, None, frozenset(content), ext_name)
                         for x in dst:
                             if isinstance(x, tuple) and x[0] == 'T':
                                 for off in list(FM[x[1]].keys()) or [0]: setFM(x[1], off, frozenset(content))
-                                setFM(x[1], 0, frozenset(content))
-                            elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if x[2] is not None else 0, frozenset(content))
+                                setFM(x[1], 0, frozenset(content)); smear('T', x[1], content)
+                            elif isinstance(x, tuple) and x[0] == 'G': setGM(x[1], x[2] if x[2] is not None else 0, frozenset(content)); smear('G', x[1], content)
+                            elif x == NUL: pass
                             else: esc_add(frozenset(content), 'copy-to-untracked')
+                    elif ext_name in NOESC: pass
+                    elif ext_name in CHARW:
+                        record_write(f, a, 'CHARW:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     elif ext_name in ZERO:
                         record_write(f, a, 'ZERO:' + ext_name, v('a0'), 0, None, frozenset({X}), ext_name)
                     else:
@@ -425,8 +495,8 @@ def main():
                             escst = True
                             if retain: esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     for r in CALLER: R[r] = frozenset({X})
-                    # an allocation returns the new object or NULL (('C', 0): stores through it fault, writing nothing)
-                    R['a0'] = frozenset({('T', t, 0) for t in born} | ({('C', 0)} if born else {X})); R['a1'] = frozenset({X})
+                    # an allocation returns the new object or NULL (NUL: removed on the non-NULL edge of beqz/bnez)
+                    R['a0'] = frozenset({('T', t, 0) for t in born} | ({NUL} if born else {X})); R['a1'] = frozenset({X})
                     succ = [nxt[a]]
                 elif mn in ('jalr', 'jr') and prevcall:
                     name = symadd(prevcall[0])[0]; g = resolve(f.mem, name)
@@ -435,12 +505,12 @@ def main():
                         setRET(f, v('a0')); succ = []
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
-                    do_call(callees_indirect(), None); succ = [nxt[a]]
+                    do_call(callees_indirect(), None, True); succ = [nxt[a]]
                 elif mn == 'jr':
                     # indirect jump: a jump table of this function (R_RISCV_32 to its labels), else an
                     # indirect tail call
                     if f.jt: succ = sorted(t for t in f.jt if t in f.ins)
-                    else: do_call(callees_indirect(), None); setRET(f, v('a0')); succ = []
+                    else: do_call(callees_indirect(), None, True); setRET(f, v('a0')); succ = []
                 elif mn in ('j', 'jal') and (mn == 'j' or o[0] == 'zero' or len(o) == 1 and mn == 'j'):
                     tgt = int(o[-1], 16); jrel = [s for t, s in relnames if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
                     g = resolve(f.mem, symadd(jrel[0])[0]) if jrel and not jrel[0].startswith('.L') else None
@@ -458,35 +528,39 @@ def main():
                 hi = [s for t, s in relnames if t == 'R_RISCV_HI20']
                 succ = [nxt[a]]
                 if mn == 'lui' and hi:
-                    s_, k = symadd(hi[0]); setr(o[0], {('H',) + canon(f.mem, s_, k)})
+                    s_, k = symadd(hi[0]); setr(o[0], {('H',) + gkey(f.mem, s_, k)})
                 elif mn in STORES:
                     val = v(o[0]); m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); off, b = int(m[1]), m[2]
                     base = v(b)
                     if lo:
                         # the address is symbol+addend; objdump also prints the addend as the displayed
                         # immediate, so the displayed offset is not added again
-                        s_, k = symadd(lo[0]); base = frozenset({('G',) + canon(f.mem, s_, k)}); off = 0
+                        s_, k = symadd(lo[0]); base = frozenset({('G',) + gkey(f.mem, s_, k)}); off = 0
                     if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
-                    # stored values keep pointers and small constants (li immediates, NULL); anything else is X
-                    val = frozenset(x for x in val if isptr(x) or (isinstance(x, tuple) and x[0] == 'C')) | ({X} if any(not (isptr(x) or (isinstance(x, tuple) and x[0] == 'C')) for x in val) else set())
+                    # stored values keep pointers, NULL and small constants (li immediates); anything else is X
+                    keep = lambda x: isptr(x) or x == NUL or (isinstance(x, tuple) and x[0] == 'C')
+                    val = frozenset(x for x in val if keep(x)) | ({X} if any(not keep(x) for x in val) else set())
                     record_write(f, a, mn, base, off, STORES[mn], val, mn + ' ' + ','.join(o))
                     for x in base:
                         if isinstance(x, tuple) and x[0] == 'T':
                             if mn == 'sw':
                                 if x[2] is None:
                                     for kk in list(FM[x[1]].keys()) or [0]: setFM(x[1], kk, val)
+                                    smear('T', x[1], val)
                                     WILD.add((f.mem, f.name, a, 'unknown-offset', x[1]))
                                 else: setFM(x[1], x[2] + off, val)
                         elif isinstance(x, tuple) and x[0] == 'G':
                             if mn == 'sw': setGM(x[1], None if x[2] is None else x[2] + off, val)
+                            if mn == 'sw' and x[2] is None: smear('G', x[1], val)
                         elif isinstance(x, tuple) and x[0] == 'S':
                             if mn == 'sw' and x[1] is not None:
                                 M[x[1] + off] = val
                                 if escst: esc_add(val, 'spill-to-escaped-stack')
                             elif mn == 'sw': esc_add(val, 'stack-unknown-slot')
                         elif isinstance(x, tuple) and x[0] == 'C':
-                            pass   # a store through a small constant (NULL) faults and writes nothing
+                            pass   # a store through a small constant faults and writes nothing
+                        elif x == NUL: pass   # NULL + off: no tracked object and no RAM there
                         else:
                             if tracked(val): WILD.add((f.mem, f.name, a, 'tracked-through-X', mn)); esc_add(val, 'store-through-untracked')
                     succ = [nxt[a]]
@@ -495,7 +569,7 @@ def main():
                     if lo:
                         # the address is symbol+addend; objdump also prints the addend as the displayed
                         # immediate, so the displayed offset is not added again
-                        s_, k = symadd(lo[0]); base = frozenset({('G',) + canon(f.mem, s_, k)}); off = 0
+                        s_, k = symadd(lo[0]); base = frozenset({('G',) + gkey(f.mem, s_, k)}); off = 0
                     out = set()
                     for x in base:
                         if isinstance(x, tuple) and x[0] == 'S':
@@ -507,7 +581,7 @@ def main():
                         else: out |= loadfield(frozenset({x}), off, LOADS[mn])
                     setr(o[0], out); succ = [nxt[a]]
                 elif mn in ('addi', 'mv') and lo:
-                    s_, k = symadd(lo[0]); setr(o[0], {('G',) + canon(f.mem, s_, k)}); succ = [nxt[a]]
+                    s_, k = symadd(lo[0]); setr(o[0], {('G',) + gkey(f.mem, s_, k)}); succ = [nxt[a]]
                 elif mn == 'li' and len(o) == 2 and re.fullmatch(r'-?\d+', o[1]):
                     setr(o[0], {('C', int(o[1]))}); succ = [nxt[a]]
                 elif mn == 'mv':
@@ -526,10 +600,14 @@ def main():
                         ptr = {x for x in srcs if isptr(x)}
                         setr(o[0], (unknown_off(frozenset(ptr)) | {X}) if ptr else {X})
                     succ = [nxt[a]]
-            ns = (R, M, escst)
+            ns = (R, M, escst); nsnn = None
+            if mn in ('beqz', 'bnez') and NUL in R.get(o[0], ()):
+                R2 = dict(R); R2[o[0]] = R[o[0]] - {NUL}; nsnn = (R2, M, escst)
             for t in succ:
                 if t is None or t not in f.ins: continue
-                old = IN.get(t); new = ns if old is None else jn(old, ns)
+                st_ = ns
+                if nsnn is not None and ((mn == 'beqz' and t == nxt[a] and t != int(o[-1], 16)) or (mn == 'bnez' and t == int(o[-1], 16) and t != nxt[a])): st_ = nsnn
+                old = IN.get(t); new = st_ if old is None else jn(old, st_)
                 if old is None or new is not old:
                     IN[t] = new
                     if t not in inq: heapq.heappush(work, t); inq.add(t)
@@ -567,6 +645,8 @@ def main():
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
     for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:20]))
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
+    for k in sorted(TRACE, key=str):
+        print('TRACE\t%s\t%s+0x%x\t%s\t%s\t%s' % (k[0], k[1], k[2], k[3], k[4], '|'.join(sorted(map(str, TRACE[k])))))
     if A.dump:
         json.dump({t: {str(k): sorted(map(str, v)) for k, v in m.items()} for t, m in FM.items()}, open(A.dump, 'w'), indent=1)
 
