@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# run.sh log (pct_n, controls, mutations), 2026-12-22
+# run.sh log (census determinism, pct_n, controls, mutations), 2026-12-22
 components/esp_wifi/lib/esp32c3/libcore.a: OK
 components/esp_wifi/lib/esp32c3/libespnow.a: OK
 components/esp_wifi/lib/esp32c3/libmesh.a: OK
@@ -8,10 +8,15 @@ components/esp_wifi/lib/esp32c3/libnet80211.a: OK
 components/esp_wifi/lib/esp32c3/libpp.a: OK
 components/esp_wifi/lib/esp32c3/libsmartconfig.a: OK
 components/esp_wifi/lib/esp32c3/libwapi.a: OK
-# 2901 functions, 380 in the root call closure
+# root call closure: 357 functions (380 with the --summary functions added)
 # 200 analyses, 181 queued
-# slow: mesh_nwk_task_main 14.5s
+# slow: mesh_nwk_task_main 13.6s
 # converged after 385 analyses
+# root call closure: 357 functions (380 with the --summary functions added)
+# 200 analyses, 181 queued
+# slow: mesh_nwk_task_main 14.1s
+# converged after 385 analyses
+census deterministic (PYTHONHASHSEED 0 and 12345: identical)
 libmesh.a	0
 libnet80211.a	0
 libpp.a	0
