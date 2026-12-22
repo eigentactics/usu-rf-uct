@@ -46,59 +46,64 @@ Other screen and model changes:
 
   Whether to raise them is the coordinator's call.
 
-## Lowering table
+## Lowering table (net, after review 70)
 
-All ledger changes are listed in `lowering.json` (111 entries). No coverage (`whole`/`candidate`) changed.
+`lowering.json` lists every ledger change against origin/main `d1a592b2`: 112 entries; the per-archive
+`lib*/lowering.json` files are the first pass. No `whole`/`candidate` coverage changed.
 
 | Change | Count |
 |---|---:|
-| strong → partial | 11 |
-| strong, fewer both-ways, still strong (each new one-way site already has an approved proof) | 10 |
+| strong → partial | 9 |
+| strong, fewer both-ways, still strong (each new one-way site has an approved proof) | 12 |
 | partial, fewer both-ways | 91 |
 
 Strong → partial:
 
 | Key | Archive | Before | After | Back to strong when |
 |---|---|---|---|---|
-| `set_rx_sense` | libphy | 18/20 | 10/20 | `PROOF-set_rx_sense-domain.md` approved |
-| `esp_smartconfig_start_local` | libsmartconfig | 12/24 | 10/24 | the 0x222 and 0xee proofs approved |
-| `sc_PackCallback` | libsmartconfig | 12/12 | 11/12 | `PROOF-sc_PackCallback-0x82.md` approved |
-| `mt_set_peer_rate_config` | libespnow | 36/52 | 34/52 | `PROOF-mt_set_peer_rate_config-null-args.md` approved (0xe, 0x2a) |
-| `mesh_get_subnet_nodes_num` | libmesh | 8/10 | 4/10 | the non-NULL proof approved and its premise P-39 closed; the remaining arms need twins |
-| `mesh_nwk_process_scan_done` | libmesh | 18/22 | 6/22 | twins from a census of the ids real senders post, plus an out-parameter model of `esp_mesh_scan_done_get_channel` (debt) |
-| `mesh_nwk_process_nvs_settings` | libmesh | 20/22 | 14/22 | in-domain twins (debt) |
-| `mesh_get_subnet_nodes_list` | libmesh | 12/14 | 9/14 | in-domain twins (debt) |
-| `print_txupQ_pending` | libmesh | 12/16 | 6/16 | in-domain twins (debt) |
-| `mesh_nwk_process_ie_change` | libmesh | 36/37 | 34/37 | in-domain twins (debt) |
-| `esp_mesh_ps_duty_cycle_get_process` | libmesh | 12/13 | 10/13 | in-domain twins (debt) |
+| `esp_smartconfig_start_local` | libsmartconfig | 12/24 | 10/24 | the revised 0xee proof is re-reviewed (0x222 approved) |
+| `mt_get_key_idx.constprop.0` | libespnow | 3/5 | 2/5 | an in-domain construction for 0x3a is approved (review 70 names three) |
+| `mesh_get_subnet_nodes_num` | libmesh | 8/10 | 4/10 | P-39 closed (three items in the proof) and in-domain twins |
+| `mesh_nwk_process_scan_done` | libmesh | 18/22 | 6/22 | sender-id census, out-parameter model, twins |
+| `mesh_nwk_process_nvs_settings` | libmesh | 20/22 | 14/22 | in-domain twins |
+| `mesh_get_subnet_nodes_list` | libmesh | 12/14 | 9/14 | in-domain twins |
+| `print_txupQ_pending` | libmesh | 12/16 | 6/16 | in-domain twins |
+| `mesh_nwk_process_ie_change` | libmesh | 36/37 | 34/37 | in-domain twins |
+| `esp_mesh_ps_duty_cycle_get_process` | libmesh | 12/13 | 10/13 | in-domain twins |
 
-Still strong with corrected both-ways counts. These are the counts the audit's DOUBT B found overstated; `mesh_wifi_event_init` is its 3/6 → 2/6.
+Still strong with fewer both-ways sites: `set_rx_sense` 18/20 → 10/20, `mt_set_peer_rate_config`
+36/52 → 34/52 and `sc_PackCallback` 12/12 → 11/12 (new one-way sites approved by review 70), and nine
+libmesh entries whose new one-way sites are approved class A/B sites (`mesh_wifi_event_init` 3/6 → 2/6
+among them; see `libmesh/lowering.json`).
 
-| Key | Before | After |
-|---|---|---|
-| `mesh_wifi_event_init` | 3/6 | 2/6 |
-| `esp_mesh_lookup_route` | 12/16 | 11/16 |
-| `esp_mesh_nvs_operate` | 16/29 | 15/29 |
-| `mesh_get_tx_pending` | 18/24 | 12/24 |
-| `mesh_nwk_process_no_parent` | 8/9 | 7/9 |
-| `mesh_parse_conflict_roots_ie` | 20/26 | 16/26 |
-| `mesh_print_txQ_waiting` | 9/10 | 8/10 |
-| `mesh_ps_control_get_min_duty` | 18/19 | 17/19 |
-| `mesh_send_process_flag` | 14/16 | 12/16 |
+The g_log_level value set of the review-70 ruling ({3} for non-public libmesh bodies) is applied in a
+separate branch (a1222-scmesh), not here; the libmesh figures above still use the 0..7 set.
 
-The tenth is `TOUCH_Deal_with`, which was partial: it goes from 175/245 to 174/245 (its 0x2ae arm needed a `g_pwd_max_len` that no writer stores).
+## Review 70 (2026-12-22, `REVIEW-70.md`)
+
+- Approved and in `tools/infeasible_sites.json`: items 3 (`mt_set_peer_rate_config` 0xe, 0x2a), 5 after the
+  single-task premise S was added (`set_rx_sense`, 8 sites), 7 (`esp_smartconfig_start_local` 0x222) and 9
+  (`sc_PackCallback` 0x82), resting on item 6 (the `g_SC_Select`/`g_ET_TimeOut` facts). Items 1 (the
+  [P-abort-PMP] note, with its two scope sentences folded in) and 2 (the pre-init lemma) are approved; the
+  16 class A/B sites of the six DOUBT A bodies carry a pre-init note.
+- Item 4 rejected: the construction reaches at most 23 adds. The six witnesses are labelled
+  (`libespnow/label_key_idx.py`), and `mt_get_key_idx.constprop.0` is partial.
+- Item 8: re-based on the coordinator's reading ("active" until `esp_smartconfig_stop_local` runs, so a
+  start after a failed stop is out of domain); pending re-review.
+- Item 10: debt; the three P-39 closure items are recorded in the proof.
+- Regrade: all 446 libespnow, libphy and libsmartconfig bodies pass; only the four entries above changed.
 
 ## The audit's findings, one by one
 
 | # | Finding | Now |
 |---|---|---|
-| WRONG 1 | `esp_smartconfig_start_local` 0x222, plus the 0xee DOUBT | Fill-pattern cases are labelled. The start-while-active case is labelled under the precondition ruling. Two proofs are written for review. Partial. |
-| WRONG 2 | `set_rx_sense` | The screen now covers it. All 43 old cases are labelled, and 43 twins and 12 in-domain cases are added. A domain proof is written for review (`srx_domain.py` is an exhaustive machine check). Partial. |
-| WRONG 3 | `mt_set_peer_rate_config` | 20 cases are labelled and 11 cases a real caller could pass are added. The 5 "legal input" arms are witnessed again. The NULL-argument proof is for review. Partial. |
-| WRONG 4 | `mt_get_key_idx.constprop.0` 0x3a | The ≤20-bit invariant fails in domain. `CONSTRUCTION-mt_get_key_idx-0x3a.md` reaches 25 masked indices through aborted lock waits and lost increments. The body stays strong if the reviewer accepts the construction; otherwise the six cases are labelled and the body goes partial. |
+| WRONG 1 | `esp_smartconfig_start_local` 0x222, plus the 0xee DOUBT | Fill-pattern cases are labelled. The start-while-active case is labelled under the precondition ruling. Two proofs are written for review. Partial. After review 70: 0x222 approved, 0xee revised and pending; partial. |
+| WRONG 2 | `set_rx_sense` | The screen now covers it. All 43 old cases are labelled, and 43 twins and 12 in-domain cases are added. A domain proof is written for review (`srx_domain.py` is an exhaustive machine check). Partial. After review 70: approved; strong at 10/20. |
+| WRONG 3 | `mt_set_peer_rate_config` | 20 cases are labelled and 11 cases a real caller could pass are added. The 5 "legal input" arms are witnessed again. The NULL-argument proof is for review. Partial. After review 70: approved; strong at 34/52. |
+| WRONG 4 | `mt_get_key_idx.constprop.0` 0x3a | The ≤20-bit invariant fails in domain, but review 70 rejected the construction (at most 23 adds). Cases 1, 5, 9, 15, 16, 17 are labelled; partial at 2/5. |
 | WRONG 5 | `mesh_get_subnet_nodes_num` | NULL `child_mac` is labelled, with a non-NULL proof (open premise P-39). There are twins for `g_log_level` and max_connection. Partial. |
 | WRONG 6 | `mesh_nwk_process_scan_done` | The NULL adapter and the message fields are screened. Twins for the event-id arms and the out-parameter arm are debt. Partial. |
-| DOUBT A | libespnow class A sites and pre-init entry | `PROOF-P-abort-pmp-null.md` gives the hardware citation (see below). `PROOF-pre-init-espnow.md` shows that every pre-init public entry loads through the NULL adapter (0x4c or 0x54) before any guard. `esp_now_add_peer` and `esp_now_unregister_send_cb` get graded pre-init fault cases (`verify.FAULT_TARGETS`). No ledger change. |
+| DOUBT A | libespnow class A sites and pre-init entry | `PROOF-P-abort-pmp-null.md` gives the hardware citation (see below). `PROOF-pre-init-espnow.md` shows that every pre-init public entry loads through the NULL adapter (0x4c or 0x54) before any guard. `esp_now_add_peer` and `esp_now_unregister_send_cb` get graded pre-init fault cases (`verify.FAULT_TARGETS`). No ledger change. Both notes approved by review 70. |
 | DOUBT B | libmesh NULL-adapter cases inflate counts | Labelled for non-public bodies. 106 libmesh entries are recounted. |
 
 ### Pre-init libespnow (item 3): does a C3 load from 0x4c trap?
@@ -110,20 +115,14 @@ Yes, deterministically, per `libespnow/PROOF-P-abort-pmp-null.md`:
 
 **Board test.** The author judges the citations sufficient. If the reviewer wants silicon evidence, the note gives a one-line board test; this lane ran none.
 
-## Proofs and notes for independent review
+## Proofs and notes: status
 
-1. `libespnow/PROOF-P-abort-pmp-null.md`: the [P-abort] hardware citation.
-2. `libespnow/PROOF-pre-init-espnow.md`: the pre-init lemma for the six DOUBT A bodies.
-3. `libespnow/PROOF-mt_set_peer_rate_config-null-args.md`: covers 0xe and 0x2a.
-4. `libespnow/CONSTRUCTION-mt_get_key_idx-0x3a.md`: an in-domain construction, not an infeasibility proof.
-5. `libphy/PROOF-set_rx_sense-domain.md`: 0x3a, 0x5a, 0x78, 0xb4, 0x19e, 0x1c8, 0x202 and 0x22a are one-way in the default domain; 0x1cc and 0x206 are unreached.
-6. `libsmartconfig/PROOF-w49-global-facts.md`: the `g_SC_Select` and `g_ET_TimeOut` facts the screen relies on.
-7. `libsmartconfig/PROOF-esp_smartconfig_start_local-0x222.md`
-8. `libsmartconfig/PROOF-esp_smartconfig_start_local-0xee.md`: the documented-precondition ruling, with one question for the reviewer inside.
-9. `libsmartconfig/PROOF-sc_PackCallback-0x82.md`
-10. `libmesh/PROOF-mesh_get_subnet_nodes_num-nonnull.md`: premise P-39 is still open.
-
-None of these is in `tools/infeasible_sites.json`. Each is added only after its review.
+Approved by review 70: `libespnow/PROOF-P-abort-pmp-null.md`, `libespnow/PROOF-pre-init-espnow.md`,
+`libespnow/PROOF-mt_set_peer_rate_config-null-args.md`, `libphy/PROOF-set_rx_sense-domain.md`,
+`libsmartconfig/PROOF-w49-global-facts.md`, `libsmartconfig/PROOF-esp_smartconfig_start_local-0x222.md`,
+`libsmartconfig/PROOF-sc_PackCallback-0x82.md`.
+Pending re-review: `libsmartconfig/PROOF-esp_smartconfig_start_local-0xee.md` (revised).
+Rejected: `libespnow/CONSTRUCTION-mt_get_key_idx-0x3a.md`. Debt: `libmesh/PROOF-mesh_get_subnet_nodes_num-nonnull.md`.
 
 ## Not done here
 

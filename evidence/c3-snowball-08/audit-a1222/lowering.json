@@ -1,5 +1,5 @@
 {
- "about": "Ledger changes origin/main d1a592b2 -> claude/a1222-fix (audit A-1222). No coverage changed.",
+ "about": "Ledger changes origin/main d1a592b2 -> claude/a1222-fix (audit A-1222 and review 70), net.",
  "rows": [
   {
    "key": "TOUCH_Deal_with",
@@ -1486,6 +1486,20 @@
    }
   },
   {
+   "key": "mt_get_key_idx.constprop.0",
+   "archive": "libespnow.a",
+   "before": {
+    "coverage": "whole",
+    "branch_coverage": "3/5",
+    "evidence_strength": "strong"
+   },
+   "after": {
+    "coverage": "whole",
+    "branch_coverage": "2/5",
+    "evidence_strength": "partial"
+   }
+  },
+  {
    "key": "mt_set_peer_rate_config",
    "archive": "libespnow.a",
    "before": {
@@ -1496,7 +1510,7 @@
    "after": {
     "coverage": "whole",
     "branch_coverage": "34/52",
-    "evidence_strength": "partial"
+    "evidence_strength": "strong"
    }
   },
   {
@@ -1524,7 +1538,7 @@
    "after": {
     "coverage": "whole",
     "branch_coverage": "11/12",
-    "evidence_strength": "partial"
+    "evidence_strength": "strong"
    }
   },
   {
@@ -1552,7 +1566,7 @@
    "after": {
     "coverage": "whole",
     "branch_coverage": "10/20",
-    "evidence_strength": "partial"
+    "evidence_strength": "strong"
    }
   }
  ]
