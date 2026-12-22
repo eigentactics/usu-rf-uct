@@ -93,8 +93,9 @@ Each of these has no route from anything a C3 image runs.
   unless `CONFIG_ESP_WIFI_FTM_ENABLE` is set. See the FTM note below.
 - **`lmac_update_tx_statistic`.** Its only reader in any revision is rev101 ROM `lmacTxDone` (slot
   +744). That copy runs only when `esp32c3.rom.eco7.ld` binds `lmacTxDone`, which happens only for
-  `CONFIG_ESP32C3_REV_MIN_FULL >= 101` (the default is 3). **Needs a ruling:** a Kconfig choice that
-  selects a ROM-binding linker script is not an `#if` in source.
+  `CONFIG_ESP32C3_REV_MIN_FULL >= 101` (the default is 3). A Kconfig choice that selects a
+  ROM-binding linker script is not an `#if` in source; the coordinator ruled on 2026-12-21 that it is
+  disabled-by-esp-idf (desk 4b below).
 
 ## Board proposals (46)
 
@@ -105,7 +106,7 @@ Each body carries its call site and guard in `desk-4.json`; the routes are summa
 - **P-11B (4).** `esp_wifi_config_11b_rate`, called between init and start, reaches
   `ic_set_bar_rate`, `rcSetBarRate` (through pp.o's `ppSetBarRate`), `ic_trc_update_def_rate` and
   `trc_update_def_rate`. `rcSetBarRate` only writes the configured BAR rate. It is not BAR frame
-  handling, but **the coordinator should confirm** that it falls outside the F-08 hold.
+  handling; the coordinator confirmed on 2026-12-21 that it falls outside the hold (desk 4b below).
 - **P-MACSLEEP (6).** `hal_beacon_ie_crc_get`/`_set`, `hal_disable_mac`/`hal_enable_mac` and
   `hal_ba_session_store`/`_restore`.
   - Their callers are the ROM-bound `wdev_mac_*` bodies, entered in ps-a2. Each calls these
@@ -236,7 +237,8 @@ open.
   - **18 of the 21 withdrawals return to `bodies` as disabled-by-esp-idf, each with a `history`
     line.** These are the responder session, allocation and burst helpers, the measurement send,
     the FTM timers and their processes, and `public_send_action_ftm_resp`.
-  - **3 stay withdrawn as board candidates:** `cnx_is_any_node_connected`,
+  - **3 stay withdrawn as board candidates** (moved to disabled-by-esp-idf by the second commit below):
+    `cnx_is_any_node_connected`,
     `ftm_initiator_offchan_negotiate_sess` and `ftm_request_timeout`. All three run under
     `esp_wifi_ftm_initiate_session`, via `ftm_initiator_start_session` or `roc_op_start`.
   - **4 candidates are added as disabled-by-esp-idf:** `ftm_record_t1t4_cb`, `ftm_set_t1t4_cb`,
@@ -248,9 +250,11 @@ open.
   - `ieee80211_ftm_request_txcb`, `ftm_record_t2t3_cb`;
   - `ftm_send_request`, `ftm_initiator_process_resp`, `ftm_initiator_cleanup`.
 
-  They were reached only in the opt-in images. The ledger is unchanged. **The coordinator decides**
-  how their notes record that a default build does not reach them.
-- **The initiator API set stays in domain.** These are `esp_wifi_ftm_*`, `ftm_start_initiator_local`,
+  They were reached only in the opt-in images. The ledger is unchanged: the coordinator's 2026-12-21
+  FTM attach ruling keeps them whole with their "reached under the opt-in `ESP_WIFI_FTM_ENABLE`"
+  notes, which the ledger already carries.
+- **The initiator API set stays in domain** (superseded the same day: see "the FTM initiator API does
+  not link" below). These are `esp_wifi_ftm_*`, `ftm_start_initiator_local`,
   session start, negotiate, abort and end, `ftm_parse_data` and post-event. Whole entries in it stay
   whole.
   - **Caution for the board agent.** Without the attach, the initiator's request send has no
@@ -288,7 +292,17 @@ initiator API:
 - So I did not move them. If the coordinator still wants them disabled, they move with one edit each.
 
 **Counts now.**
-- FTM audit: 33 in domain (28 whole plus these 5), 43 disabled-by-esp-idf, 3 no-c3-caller, 1 open.
+- FTM audit: 25 in domain (20 whole plus these 5), 51 disabled-by-esp-idf, 3 no-c3-caller, 1 open.
+  The claims audit (2026-12-21) applied the link ruling to the whole entries too: rerunning
+  `desk-4/ftm_reach.py` with `esp_wifi_ftm_initiate_session` cut leaves 8 of the 28 whole in-domain
+  entries reachable only under the initiator API (`whole_initiator_api_only` in
+  `desk-4-ftm-audit.json`: the API itself, `wifi_ftm_start_initiator_process`,
+  `ftm_start_initiator_local`, `ftm_initiator_start_session`, `ftm_initiator_negotiate_session`,
+  `ftm_get_phy_comp`, `ftm_burst_dur_to_usec`, `ftm_validate_initiator_config`). They are
+  disabled-by-esp-idf and stay whole on their opt-in reach. The other 20 have a non-FTM caller
+  (`cnx_sta_leave`, `cnx_node_leave`, `ieee80211_add_extcap`, `ieee80211_ifdetach`,
+  `wifi_destroy_softap`) or a public FTM API other than `esp_wifi_ftm_initiate_session` (end
+  session, report, responder offset), which the link ruling does not name.
 - libpp desk 4:
 
 | Outcome | Bodies |
