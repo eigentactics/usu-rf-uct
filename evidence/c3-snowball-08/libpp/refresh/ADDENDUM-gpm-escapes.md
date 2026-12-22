@@ -11,11 +11,12 @@ strength_hold "re-review pending: g_pm escape rows (2026-12-22)" until a reviewe
 Both approvals rest on a complete writer set for one byte of `g_pm` (a 584-byte `.bss` object in
 libpp `pm.o`). The order-independent census ([README](README.md), "g_pm escape census") found the
 writer rows reviews 43 and 46 list, and 155 escape sites. Of those, 48 were open (1 timer argument,
-5 mesh-quick, 42 ROM) and 7 were candidates (4 empty-stub, 3 gpio-debug). This addendum closes all
-of them. It also adds 15 ROM tail-call sites the census tool did not report (item 4b). Each item below
+5 mesh-quick, 42 ROM) and 7 were candidates (4 empty-stub, 3 gpio-debug). That count missed one more
+open row, a second timer argument (review 81: the classifier misread flash `jr` rows; see "Revision
+after review 81" below). This addendum closes all of them. It also adds 15 ROM tail-call sites the census tool did not report (item 4b). Each item below
 says what it rests on.
 
-**Result.** Over the census with the three mesh-quick sites resolved and the timer argument seeded
+**Result.** Over the census with the three mesh-quick sites resolved and both timer arguments seeded
 ([census-gpm-close.txt](census-gpm-close.txt), 12 worklist orders, union), the writers of +11 and +15
 are unchanged: the six flash writers of +11 that review 43 lists, the seven +15 stores of
 [gpm-stores.txt](gpm-stores.txt), the ROM `pm_parse_beacon` copies (dead, item 4) and the
@@ -23,16 +24,16 @@ are unchanged: the six flash writers of +11 that review 43 lists, the seven +15 
 
 | Class | Rows | Basis |
 |---|---:|---|
-| not-passed | 47 | declared OS-adapter prototypes (A-PROTO), unchanged from the census. The slots are 176, 228, 236, 240, 252, 264, 400, 424 and 444, so none is 456/460 or another prototype with a function-pointer parameter (the osi_arity.py parsing bug, coordinator 2026-12-22), checked by hand against `esp_private/wifi_os_adapter.h` |
-| settled:timer-extent | 52 | item 1 |
+| not-passed | 36 | declared OS-adapter prototypes (A-PROTO): the row's **argument register** is at or above the slot's arity. Both were checked: the register is parsed from the row text (`argreg()`; a flash tail call's text is `jr rX (tail or switch) aN`, and aN is the argument; controls in `controls-gpm-close/run-classify-control.sh`), and the slots are 176, 228, 236, 240, 252, 264, 400, 424 and 444. None is 456/460 or another prototype with a function-pointer parameter (the osi_arity.py parsing bug, coordinator 2026-12-22); checked by hand against `esp_private/wifi_os_adapter.h` |
+| settled:timer-extent | 62 | item 1 (10 of these were labelled not-passed before review 81) |
 | settled:console | 1 | unchanged (wifi_log, ruling 2026-12-21) |
-| settled:timer-arg-chain | 1 | item 2 |
+| settled:timer-arg-chain | 2 | item 2 (two sites) |
 | settled:resolved | 3 sites (were 5 rows) | item 3 |
 | settled:rom-dead / rom-nondefault / rom-timer-extent | 38 / 7 / 12 | item 4 |
 | settled:empty-stub | 5 (4 + 1 new, item 2) | item 5a |
 | settled:gpio-debug-excluded | 2 (was 3, item 3) | item 5b |
 
-## 1. Timer objects (52 rows): the source summary
+## 1. Timer objects (62 rows): the source summary
 
 This is now in the classifier as `ETS_TIMER` / `TIMER_EXTENT`, with file and line citations. The C3
 OS adapter fills slots 228/232/236/240 with `esp_coex_common_timer_{disarm,done,setfn,arm_us}_wrapper`
@@ -48,7 +49,7 @@ ROM ld script). Through the pointer:
 None of them keeps the pointer (the esp_timer keeps only the callback and `parg`). Every timer object
 in these rows is at `g_pm`+180 or higher, so the writes stay in [+180, +200) or higher.
 
-## 2. The timer argument (pm_attach 0x178)
+## 2. The timer arguments (pm_attach 0x178; pm_beacon_monitor_init 0x66)
 
 `pm_attach` passes `&g_pm` as `parg` to `_timer_setfn`, with the callback `pm_beacon_monitor_timeout`.
 The pointer reaches code in this order:
@@ -99,6 +100,23 @@ the address:
 - no other row.
 
 The classifier marks the setfn row settled only when the census JSON carries this seed.
+
+**The second site (review 81).** `pm_beacon_monitor_init` 0x66 tail-calls slot 236 `_timer_setfn` with
+a0 = `beacon_monitor_data` (pm.o `.bss.beacon_monitor_data.0`), a1 = `pm_beacon_monitor_tbtt_timeout`
+and a2 = `&g_pm` (`.LANCHOR0`). The path is the same as above with id 10:
+
+1. `pm_beacon_monitor_tbtt_timeout(arg)` is `mv a1,a0; li a0,10; tail pp_timer_process`.
+2. The message goes `s_timer_post` → `ieee80211_timer_process(8, 10, arg)` → ppTask signal 8 →
+   `pp_timer_do_process`.
+3. `g_pp_timer_info` entry 10 is {10, `pp_timer_beacon_monitor_tbtt`}: the data word at +0x50 and the
+   relocation at +0x54.
+4. `pp_timer_beacon_monitor_tbtt(msg)` calls `pm_beacon_monitor_tbtt_timeout_process(*(msg+4))`.
+
+That function reads +392 (`lw a0,392(a0)`), passes the loaded `beacon_monitor_data` pointer to slot
+228 `_timer_disarm`, and tail-calls `pm_tbtt_process` with a0 = 0. It stores nothing through the
+argument and passes nothing derived from it. The census carries the second seed
+(`--seed libpp.a:pm_beacon_monitor_tbtt_timeout_process:a0=g_pm+0`, in `TIMER_ARG_CHAINS`), and no row
+for +11 or +15 comes from it. Review 81 confirmed this with its own full-scope run.
 
 ## 3. esp_mesh_quick_funcs slots +120, +136, +140
 
@@ -206,6 +224,23 @@ or the three ROM listings calls that function or takes its address. ESP-IDF call
 ruling (b), that is excluded, and its declaration is in a `private/` header, so it is not public API.
 In the default image the word stays NULL and the call never happens.
 
+## Revision after review 81 (2026-12-22)
+
+Review 81 (CHANGES) found that the classifier took the call register as the argument register on
+flash tail-call rows (`jr a5 (tail or switch) aN` gave a5). Every such row then looked not-passed:
+- 10 timer-object rows were mislabelled (they are timer-extent);
+- one open row was hidden, the second timer argument (item 2).
+
+The census rows themselves were right. This revision:
+- parses aN (`argreg()`);
+- adds classifier controls (a `jr` row with a0 to `_timer_disarm`; a `jr` row with a2 to `_timer_setfn`
+  outside the known sites, which must stay open; the first version labels both not-passed);
+- adds the second chain and its seed;
+- re-runs the union census.
+
+Counts: not-passed 36 (was 47), timer-extent 62 (was 52), timer-arg-chain 2 (was 1); the rest as
+before.
+
 ## What a reviewer should check
 
 - **The two tools:**
@@ -224,7 +259,8 @@ In the default image the word stays NULL and the call never happens.
     R="--resolve libpp.a:pm_mesh_set_next_tbtt@0x40=esp_mesh_pm_tbtt_timeout_process \
        --resolve libpp.a:pm_go_to_sleep@0x6a=esp_mesh_pm_go_to_sleep \
        --resolve libpp.a:pm_go_to_wake@0x9c=esp_mesh_pm_go_to_wake \
-       --seed libpp.a:pm_beacon_monitor_timeout_process:a0=g_pm+0"
+       --seed libpp.a:pm_beacon_monitor_timeout_process:a0=g_pm+0 \
+       --seed libpp.a:pm_beacon_monitor_tbtt_timeout_process:a0=g_pm+0"
     python3 -B $G/order_sweep.py $P/gpm_close_flow.py out/gpm-close $R --lst LST --idf $IDF_PATH \
       --archives <17 archives> --rom-elf esp32c3_rev{0,3,101}_rom.elf --rom-ld $IDF_PATH/components/esp_rom/esp32c3/ld/*.ld \
       --target g_pm:11-11 --target g_pm:15-15
@@ -234,3 +270,4 @@ In the default image the word stays NULL and the call never happens.
     python3 -I $P/classify_gpm_escapes.py out/gpm-close-union.json libpp.dis osi.json romlive.txt > escapes-gpm-close.tsv
     python3 -I $P/table_uses.py libpp.dis ptr_beacon_offset_funcs > table-uses-pbo.txt
     python3 -I $P/table_uses.py $P/controls-gpm-close/table-uses-control.s ctl_tbl
+    $P/controls-gpm-close/run-classify-control.sh osi.json

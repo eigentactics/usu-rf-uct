@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# classify_gpm_escapes.py gpm-close-union.json libpp.dis osi.json romlive.txt (gpm-close, 2026-12-22): one row per escape site of the resolved+seeded census, offsets = union over 12 runs
+# classify_gpm_escapes.py gpm-close-union.json libpp.dis osi.json romlive.txt (gpm-close, 2026-12-22; register parse fixed and second timer-argument seed after review 81): one row per escape site of the resolved+seeded census, offsets = union over 12 runs
 kind	arch	function	site	text	g_pm_offsets	callee	class
 ESC_IND	libpp.a	pm_attach	0x116	a0 via a5	[[240, 240]]	osi+236 _timer_setfn	settled:timer-extent
 ESC_IND	libpp.a	pm_attach	0x12e	a0 via a5	[[296, 296]]	osi+236 _timer_setfn	settled:timer-extent
@@ -15,7 +15,7 @@ ESC_IND	libpp.a	pm_attach	0xce	a0 via a5	[[180, 180]]	osi+236 _timer_setfn	settl
 ESC_IND	libpp.a	pm_attach	0xe6	a0 via a5	[[200, 200]]	osi+236 _timer_setfn	settled:timer-extent
 ESC_IND	libpp.a	pm_attach	0xfe	a0 via a5	[[260, 260]]	osi+236 _timer_setfn	settled:timer-extent
 ESC_IND	libpp.a	pm_beacon_add_loss_counter	0x1e	jr a5 (tail or switch) a0	[[0, 0]]	ptr_beacon_offset_funcs+40 empty_func_p_void_r_void	settled:empty-stub
-ESC_IND	libpp.a	pm_beacon_monitor_init	0x66	jr a5 (tail or switch) a2	[[0, 0]]	osi+236 _timer_setfn	not-passed
+ESC_IND	libpp.a	pm_beacon_monitor_init	0x66	jr a5 (tail or switch) a2	[[0, 0]]	osi+236 _timer_setfn	settled:timer-arg-chain
 ESC_IND	libpp.a	pm_beacon_monitor_init	0x66	jr a5 (tail or switch) a4	[[0, 0]]	osi+236 _timer_setfn	not-passed
 ESC_IND	libpp.a	pm_beacon_monitor_tbtt_start	0xc8	a0 via a5	[[0, 0]]	ptr_beacon_offset_funcs+16 empty_func_p_void_r_bool	settled:empty-stub
 ESC_IND	libpp.a	pm_beacon_offset_reset	0x44	a3 via a5	[[0, 0]]	osi+176 _free	not-passed
@@ -26,7 +26,7 @@ ESC_IND	libpp.a	pm_coex_go_to_sleep	0x122	a0 via a5	[[512, 512]]	osi+240 _timer_
 ESC_IND	libpp.a	pm_coex_go_to_sleep	0x122	a4 via a5	[[512, 512]]	osi+240 _timer_arm_us	not-passed
 ESC_IND	libpp.a	pm_coex_recalculate_wifi_time_slice	0x174	a0 via a5	[[240, 240]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_coex_recalculate_wifi_time_slice	0x174	a4 via a5	[[384, 384]]	osi+228 _timer_disarm	not-passed
-ESC_IND	libpp.a	pm_coex_recalculate_wifi_time_slice	0x1b2	jr a5 (tail or switch) a0	[[240, 240]]	osi+240 _timer_arm_us	not-passed
+ESC_IND	libpp.a	pm_coex_recalculate_wifi_time_slice	0x1b2	jr a5 (tail or switch) a0	[[240, 240]]	osi+240 _timer_arm_us	settled:timer-extent
 ESC_IND	libpp.a	pm_coex_recalculate_wifi_time_slice	0xe0	a0 via a5	[[240, 240]]	osi+444 _coex_schm_curr_period_get	not-passed
 ESC_IND	libpp.a	pm_coex_schm_overall_period_get	0x14	a0 via a5	[[200, 200], [240, 240], [260, 260], [296, 296], [336, None]]	osi+444 _coex_schm_curr_period_get	not-passed
 ESC_IND	libpp.a	pm_coex_schm_process	0x160	a0 via a5	[[240, 240]]	osi+228 _timer_disarm	settled:timer-extent
@@ -49,12 +49,12 @@ ESC_IND	libpp.a	pm_deattach	0x7e	a0 via a5	[[336, 336]]	osi+232 _timer_done	sett
 ESC_IND	libpp.a	pm_deattach	0x8c	a0 via a5	[[364, 364]]	osi+232 _timer_done	settled:timer-extent
 ESC_IND	libpp.a	pm_deattach	0x9a	a0 via a5	[[492, 492]]	osi+232 _timer_done	settled:timer-extent
 ESC_IND	libpp.a	pm_deattach	0xa8	a0 via a5	[[512, 512]]	osi+232 _timer_done	settled:timer-extent
-ESC_IND	libpp.a	pm_disable_active_timer	0x14	jr a5 (tail or switch) a0	[[200, 200]]	osi+228 _timer_disarm	not-passed
+ESC_IND	libpp.a	pm_disable_active_timer	0x14	jr a5 (tail or switch) a0	[[200, 200]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_disable_beacon_monitor_timer	0x2a	a0 via a5	[[364, 364]]	osi+228 _timer_disarm	settled:timer-extent
-ESC_IND	libpp.a	pm_disable_disconnected_sleep_delay_timer	0x1c	jr a5 (tail or switch) a0	[[296, 296]]	osi+228 _timer_disarm	not-passed
-ESC_IND	libpp.a	pm_disable_dream_timer	0x14	jr a5 (tail or switch) a0	[[180, 180]]	osi+228 _timer_disarm	not-passed
-ESC_IND	libpp.a	pm_disable_keep_alive_timer	0x14	jr a5 (tail or switch) a0	[[492, 492]]	osi+228 _timer_disarm	not-passed
-ESC_IND	libpp.a	pm_disable_sleep_delay_timer	0x1c	jr a5 (tail or switch) a0	[[260, 260]]	osi+228 _timer_disarm	not-passed
+ESC_IND	libpp.a	pm_disable_disconnected_sleep_delay_timer	0x1c	jr a5 (tail or switch) a0	[[296, 296]]	osi+228 _timer_disarm	settled:timer-extent
+ESC_IND	libpp.a	pm_disable_dream_timer	0x14	jr a5 (tail or switch) a0	[[180, 180]]	osi+228 _timer_disarm	settled:timer-extent
+ESC_IND	libpp.a	pm_disable_keep_alive_timer	0x14	jr a5 (tail or switch) a0	[[492, 492]]	osi+228 _timer_disarm	settled:timer-extent
+ESC_IND	libpp.a	pm_disable_sleep_delay_timer	0x1c	jr a5 (tail or switch) a0	[[260, 260]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_disconnected_stop	0x22	a0 via a5	[[240, 240]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_dream	0x118	a0 via a5	[[240, 240]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_dream	0x130	a0 via a5	[[240, 240]]	osi+240 _timer_arm_us	settled:timer-extent
@@ -62,18 +62,18 @@ ESC_IND	libpp.a	pm_dream	0x130	a4 via a5	[[240, 240]]	osi+240 _timer_arm_us	not-
 ESC_IND	libpp.a	pm_dream	0xec	a0 via a5	[[200, 200], [260, 260]]	osi+400 _coex_status_get	not-passed
 ESC_IND	libpp.a	pm_dream	0xec	a3 via a5	[[128, 128]]	osi+400 _coex_status_get	not-passed
 ESC_IND	libpp.a	pm_enable_active_timer	0x22	a0 via a5	[[200, 200]]	osi+228 _timer_disarm	settled:timer-extent
-ESC_IND	libpp.a	pm_enable_active_timer	0x6a	jr a5 (tail or switch) a0	[[200, 200]]	osi+240 _timer_arm_us	not-passed
+ESC_IND	libpp.a	pm_enable_active_timer	0x6a	jr a5 (tail or switch) a0	[[200, 200]]	osi+240 _timer_arm_us	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_beacon_monitor_timer	0x10e	a0 via a5	[[364, 364]]	osi+240 _timer_arm_us	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_beacon_monitor_timer	0x64	a0 via a5	[[0, 0]]	ptr_beacon_offset_funcs+16 empty_func_p_void_r_bool	settled:empty-stub
 ESC_IND	libpp.a	pm_enable_disconnected_sleep_delay_timer	0x34	a0 via a5	[[296, 296]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_disconnected_sleep_delay_timer	0x4c	a0 via a5	[[296, 296]]	osi+240 _timer_arm_us	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_disconnected_sleep_delay_timer	0x4c	a4 via a5	[[296, 296]]	osi+240 _timer_arm_us	not-passed
 ESC_IND	libpp.a	pm_enable_dream_timer	0x20	a0 via a5	[[180, 180]]	osi+228 _timer_disarm	settled:timer-extent
-ESC_IND	libpp.a	pm_enable_dream_timer	0x40	jr a5 (tail or switch) a0	[[180, 180]]	osi+240 _timer_arm_us	not-passed
+ESC_IND	libpp.a	pm_enable_dream_timer	0x40	jr a5 (tail or switch) a0	[[180, 180]]	osi+240 _timer_arm_us	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_dream_timer	0x40	jr a5 (tail or switch) a4	[[180, 180]]	osi+240 _timer_arm_us	not-passed
 ESC_IND	libpp.a	pm_enable_keep_alive_timer	0x3c	a0 via a5	[[492, 492]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_keep_alive_timer	0x3c	a4 via a5	[[492, 492]]	osi+228 _timer_disarm	not-passed
-ESC_IND	libpp.a	pm_enable_keep_alive_timer	0x58	jr a5 (tail or switch) a0	[[492, 492]]	osi+240 _timer_arm_us	not-passed
+ESC_IND	libpp.a	pm_enable_keep_alive_timer	0x58	jr a5 (tail or switch) a0	[[492, 492]]	osi+240 _timer_arm_us	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_keep_alive_timer	0x58	jr a5 (tail or switch) a4	[[492, 492]]	osi+240 _timer_arm_us	not-passed
 ESC_IND	libpp.a	pm_enable_sleep_delay_timer	0x20	a0 via a5	[[260, 260]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_enable_sleep_delay_timer	0x36	a0 via a5	[[260, 260]]	osi+240 _timer_arm_us	settled:timer-extent
@@ -101,7 +101,7 @@ ESC_IND	libpp.a	pm_tx_data_process	0x11a	a0 via a5	[[512, 512]]	osi+240 _timer_a
 ESC_IND	libpp.a	pm_tx_data_process	0x11a	a4 via a5	[[512, 512]]	osi+240 _timer_arm_us	not-passed
 ESC_IND	libpp.a	pm_tx_null_data_done_process	0x132	a0 via a5	[[492, 492]]	osi+264 _esp_timer_get_time	not-passed
 ESC_IND	libpp.a	pm_update_by_connectionless_status	0x100	a0 via a5	[[336, 336]]	osi+400 _coex_status_get	not-passed
-ESC_IND	libpp.a	pm_update_by_connectionless_status	0x172	jr a5 (tail or switch) a0	[[336, 336]]	osi+240 _timer_arm_us	not-passed
+ESC_IND	libpp.a	pm_update_by_connectionless_status	0x172	jr a5 (tail or switch) a0	[[336, 336]]	osi+240 _timer_arm_us	settled:timer-extent
 ESC_IND	libpp.a	pm_update_by_connectionless_status	0x26	a0 via a5	[[316, 316]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_update_by_connectionless_status	0x40	a0 via a5	[[336, 336]]	osi+228 _timer_disarm	settled:timer-extent
 ESC_IND	libpp.a	pm_update_by_connectionless_status	0xae	a0 via a5	[[316, 316]]	osi+240 _timer_arm_us	settled:timer-extent
@@ -170,7 +170,7 @@ ESC_STK	libnet80211.a	wifi_log	0x98	indirect via a5 (frame slot 68)	[[457, 457]]
 RESOLVED	libpp.a	pm_mesh_set_next_tbtt	0x40	jalr a4	-	esp_mesh_pm_tbtt_timeout_process (call)	settled:resolved
 RESOLVED	libpp.a	pm_go_to_sleep	0x6a	jr a5	-	esp_mesh_pm_go_to_sleep (tail)	settled:resolved
 RESOLVED	libpp.a	pm_go_to_wake	0x9c	jalr a5	-	esp_mesh_pm_go_to_wake (call)	settled:resolved
-# not-passed	47
+# not-passed	36
 # settled:console	1
 # settled:empty-stub	5
 # settled:gpio-debug-excluded	2
@@ -178,5 +178,5 @@ RESOLVED	libpp.a	pm_go_to_wake	0x9c	jalr a5	-	esp_mesh_pm_go_to_wake (call)	sett
 # settled:rom-dead	38
 # settled:rom-nondefault	7
 # settled:rom-timer-extent	12
-# settled:timer-arg-chain	1
-# settled:timer-extent	52
+# settled:timer-arg-chain	2
+# settled:timer-extent	62

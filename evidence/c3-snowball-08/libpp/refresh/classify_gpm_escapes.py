@@ -32,10 +32,11 @@ Classes (the question: is the row settled without a bare A-EXT?):
   candidate:gpio-debug  wifi_gpio_debug's registered debug callback (set only by coexist_debug.c under
                      the non-default CONFIG_ESP_COEX_GPIO_DEBUG): needs a writer census of the pointer
   MISSING:rom        a row in a ROM copy: slot and liveness not classified here
-  settled:timer-arg-chain  _timer_setfn's parg = &g_pm (pm_attach 0x178, callback
-                     pm_beacon_monitor_timeout): the callback chain ends in
-                     pm_beacon_monitor_timeout_process(&g_pm) (TIMER_ARG_CHAIN); the census JSON must carry
-                     that seed (gpm_close_flow.py --seed), so every row reached from it is in the census
+  settled:timer-arg-chain  _timer_setfn's parg = &g_pm at one of the TIMER_ARG_CHAINS sites (pm_attach
+                     0x178, callback pm_beacon_monitor_timeout; pm_beacon_monitor_init 0x66, callback
+                     pm_beacon_monitor_tbtt_timeout): each callback chain ends in one libpp function called
+                     with &g_pm; the census JSON must carry that seed (gpm_close_flow.py --seed), so every
+                     row reached from it is in the census
   settled:resolved   an esp_mesh_quick_funcs site that gpm_close_flow.py --resolve turned into a direct
                      call of the slot's only non-NULL contents (proofs2/mq-slots.txt); the callee's
                      stores and escapes are rows of the same census
@@ -105,7 +106,23 @@ EMPTY_STUB_SLOTS = {0: "empty_func_p_void_r_void", 4: "empty_func_p_u32_r_void",
 # msg+4 = &g_pm, pp_post(8, msg) (on failure free(msg)) -> ppTask sig 8 -> pp_wdev_funcs+356 =
 # pp_timer_do_process(msg) -> g_pp_timer_info entry 9 = pp_timer_beacon_monitor(msg) ->
 # pm_beacon_monitor_timeout_process(msg+4 = &g_pm); then free(msg).
-TIMER_ARG_CHAIN = (("pm_attach", "0x178"), ("libpp.a", "pm_beacon_monitor_timeout_process", "a0", "g_pm", 0))
+# The second site (review 81): pm_beacon_monitor_init 0x66 tail-calls _timer_setfn(beacon_monitor_data,
+# pm_beacon_monitor_tbtt_timeout, &g_pm). pm_beacon_monitor_tbtt_timeout(arg) = pp_timer_process(10, arg),
+# then the same path with id 10: g_pp_timer_info entry 10 = pp_timer_beacon_monitor_tbtt(msg) ->
+# pm_beacon_monitor_tbtt_timeout_process(msg+4 = &g_pm).
+TIMER_ARG_CHAINS = {("pm_attach", "0x178"): ("libpp.a", "pm_beacon_monitor_timeout_process", "a0", "g_pm", 0),
+                    ("pm_beacon_monitor_init", "0x66"): ("libpp.a", "pm_beacon_monitor_tbtt_timeout_process", "a0", "g_pm", 0)}
+
+
+def argreg(text):
+    """The argument register of an escape row's text. globflow writes "aN via rX" for a call and
+    "jr rX (tail or switch) aN" for a flash tail call (review 81: the first version of this classifier
+    took rX there); gpm_close_flow.py's first version wrote "jr rX aN" for a ROM tail call."""
+    if text.startswith("jr"):
+        m = re.fullmatch(r"a([0-7])", text.split()[-1])
+    else:
+        m = re.match(r"a([0-7])\b", text)
+    return int(m.group(1)) if m else None
 
 # Enterable ROM bodies with g_pm rows (romlive.py ENTERABLE): row kind -> (OS-adapter slot, argument
 # register), read from the rev0/rev3/rev101 listings (README "gpm-close", item 4; the same in all three:
@@ -202,9 +219,7 @@ def main():
             elif live == "ENTERABLE" and kind in ROM_SLOTS.get(fn, {}):
                 disp, argn = ROM_SLOTS[fn][kind]
                 callee = f"osi+{disp} {TIMER.get(disp, '?')}"
-                # ESC_IND text is "aN via rX", ESC_ROMJR text is "jr rX aN"
-                m = re.fullmatch(r"a([0-7])", text.split()[0 if kind == "ESC_IND" else -1])
-                if m and int(m.group(1)) == argn and disp in TIMER and lowest >= 16:
+                if argreg(text) == argn and disp in TIMER and lowest >= 16:
                     cls = "settled:rom-timer-extent"
         elif arch != "libpp.a":
             # the only one is wifi_log's va_list handed to the log vprintf hook: console text
@@ -218,8 +233,7 @@ def main():
         elif kind == "ESC_IND" and fn in funcs:
             ins = funcs[fn]
             idx = [i for i, x in enumerate(ins) if x[0] == int(site, 16)]
-            m = re.search(r"\ba([0-7])\b", text)
-            argn = int(m.group(1)) if m else None
+            argn = argreg(text)
             if idx:
                 disp, base = target_load(ins, idx[0], LABELS[fn])
                 if base == "path":
@@ -232,8 +246,8 @@ def main():
                     elif disp in TIMER and argn == 0:
                         cls = "settled:timer-extent" if lowest >= 16 else "MISSING:timer-obj"
                     elif disp == 236 and argn == 2:
-                        cls = "settled:timer-arg-chain" if (fn, site) == TIMER_ARG_CHAIN[0] and \
-                            TIMER_ARG_CHAIN[1] in seeded else "MISSING:timer-arg"
+                        cls = "settled:timer-arg-chain" if (fn, site) in TIMER_ARG_CHAINS and \
+                            TIMER_ARG_CHAINS[(fn, site)] in seeded else "MISSING:timer-arg"
                 elif "ptr_beacon_offset_funcs" in base:
                     callee, cls = f"ptr_beacon_offset_funcs+{disp}", "candidate:empty-stub"
                     if disp in EMPTY_STUB_SLOTS:

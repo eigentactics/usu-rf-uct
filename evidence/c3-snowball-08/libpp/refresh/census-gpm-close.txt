@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# gpm_close_flow.py (globflow.py of main edf8974f + gpm-close --resolve x3 / --seed x1 / ESC_ROMJR) over the 17 pinned archives + C3 ROM rev0/rev3/rev101 + ROM ld names; targets g_pm:11-11, g_pm:15-15; report.py of the default run; order_sweep.py (12 runs): reproducible, writers and escape sites equal in every order; escapes-gpm-close.tsv carries the union offsets.
+# gpm_close_flow.py (globflow.py of main edf8974f + gpm-close --resolve x3 / --seed x2 / ESC_ROMJR) over the 17 pinned archives + C3 ROM rev0/rev3/rev101 + ROM ld names; targets g_pm:11-11, g_pm:15-15; report.py of the default run; order_sweep.py (12 runs): reproducible, writers and escape sites equal in every order; escapes-gpm-close.tsv carries the union offsets. Second seed added after review 81.
 == g_pm:11-11  STORE 12  INDEXED 0  BULK 1  escape groups 11 (sites 297)
   STORE   libpp.a pm_attach 0x56 sb w1 11(s0) off=(11, 11)
   STORE   libpp.a pm_parse_beacon 0x12a sb w1 11(s0) off=(11, 11)
