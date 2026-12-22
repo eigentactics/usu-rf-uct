@@ -6990,7 +6990,7 @@
       "evidence": "evidence/gemini-trial-01-wave22-board/link-audit.json",
       "offset": 0,
       "strict_logs": true,
-      "branch_coverage": "119/125",
+      "branch_coverage": "120/125",
       "evidence_strength": "partial",
       "reach_receipt": "tools/reach-receipts/scan_profile_check.json"
     },
@@ -7649,8 +7649,8 @@
       "evidence": "evidence/ftm-fix-01/board-reach.json",
       "offset": 0,
       "strict_logs": true,
-      "branch_coverage": "4/5",
-      "evidence_strength": "partial",
+      "branch_coverage": "5/5",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/ftm_initiator_start_session-v2.json",
       "reach_receipt": "tools/reach-receipts/ftm_initiator_start_session.json",
       "notes": "Board reach shown only under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE (ftm-fix-01 images, C3_FTM=ON; the default sdkconfig leaves FTM off) (coordinator 2026-12-20)."
@@ -7888,8 +7888,8 @@
       "evidence": "evidence/ftm-fix-01/board-reach.json",
       "offset": 0,
       "strict_logs": true,
-      "branch_coverage": "30/32",
-      "evidence_strength": "partial",
+      "branch_coverage": "32/32",
+      "evidence_strength": "strong",
       "oracle_evidence": "evidence/gemini-trial-01/ftm_start_initiator_local.json",
       "reach_receipt": "tools/reach-receipts/ftm_start_initiator_local.json",
       "notes": "Board reach shown only under the opt-in CONFIG_ESP_WIFI_FTM_ENABLE (ftm-fix-01 images, C3_FTM=ON; the default sdkconfig leaves FTM off) (coordinator 2026-12-20)."

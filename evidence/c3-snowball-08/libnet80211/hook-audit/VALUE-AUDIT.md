@@ -141,7 +141,7 @@ Notes on the table:
 - `scan_profile_check`: the two reviewed infeasible sites stay in `tools/infeasible_sites.json`.
 - `ledger_sync` also set `strict_logs: true` on 7 entries that the strict run graded for the first
   time.
-- README C3 table: libnet80211 strong 1,129, partial 91, both ways 6,729 / 6,969.
+- README C3 table: libnet80211 strong 1,131, partial 89, both ways 6,733 / 6,969 (after review 59).
 
 **In-domain twins.** For the WAPI-table labels, the override entry's `twin_zero` field makes
 `targets.cases()` emit the same case with g_ic+628 cleared, which is the default-sdkconfig state.
