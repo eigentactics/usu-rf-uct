@@ -37,6 +37,11 @@ marked `pt-types` in the source; with none of them given the output is unchanged
     not every address-taken function. A function address is never hidden in X except by escaping, the same
     invariant ESC gives tracked objects (`xcallable`; PARAM_IND/RET_IND follow it). Function atoms that the
     target also held are bound directly;
+  - a `lui` without a relocation is an absolute-address atom `('A', v)` (moved by `addi`); a load or store
+    through it inside ROM-visible DRAM is the global `load_rom` names there. ROM bodies keep callee-saved
+    bases (e.g. `lui s6,0x3fce0` for `pp_wdev_funcs`) across labels, where load_rom's synthesised
+    relocations stop (it resets its lui tracking at every branch target). Elsewhere an `A` base behaves as X,
+    as before. Exercised only with `--rom-elf` (no assembled control);
   - an unresolved indirect target may be code outside the model (an application or ESP-IDF callback):
     its arguments and their contents escape (`indirect-unresolved`; before, nothing escaped there), and
     its result includes ESC;

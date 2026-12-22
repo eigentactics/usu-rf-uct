@@ -156,6 +156,7 @@ def load_member(path, tag):
     return list(fns.values()), gdefs, und
 
 ROM_SKIP = COPY | ZERO
+ROMDNAME = [None]   # pt-types: load_rom's DRAM address -> (name, offset) map, for ('A', address) bases
 
 def load_rom(elf, bound, ld_files):
     """eb lane (n80-pt-eb): the mask-ROM bodies retail runs. `bound`: the names the retail link binds to ROM
@@ -183,6 +184,7 @@ def load_rom(elf, bound, ld_files):
         for a, sz, n in dnames:
             if a <= A < a + max(sz, 4) and (best is None or a > best[0]): best = (a, n)
         return (best[1], A - best[0]) if best else ('rom_abs_%08x' % A, 0)
+    ROMDNAME[0] = dname
     byaddr = {a: n for a, (n, sz) in fstart.items()}
     def fname(a):
         n = byaddr[a]
@@ -605,6 +607,8 @@ def main():
                 out.add(unk(x))   # pt-types: "somewhere in SUB" moved by a known amount stays in SUB only under A-SUB
             elif isinstance(x, tuple) and x[0] in 'TG': out.add(x if x[2] is None else (unk(x) if d is None else (x[0], x[1], x[2] + d)))
             elif isinstance(x, tuple) and x[0] == 'S': out.add(('S', None if x[1] is None or d is None else x[1] + d))
+            elif isinstance(x, tuple) and x[0] == 'A':
+                out.add(('A', (x[1] + d) & 0xffffffff) if d is not None else X)
             elif isinstance(x, tuple) and x[0] == 'C':
                 # NULL plus a small offset stays in the no-access page (A-NULL); any other constant
                 # after arithmetic is a plain scalar
@@ -620,6 +624,15 @@ def main():
     def smear(kind, obj, v):
         old = SMEAR[(kind, obj)]; new = join(old, frozenset(v))
         if new != old: SMEAR[(kind, obj)] = new; bump(('FM', obj) if kind == 'T' else ('GM', obj))
+    def absmap(base, off):
+        # pt-types --fnptr: ('A', v) + off inside ROM-visible DRAM names the global load_rom would have named
+        if not any(isinstance(x, tuple) and x[0] == 'A' for x in base): return base
+        out = set()
+        for x in base:
+            if isinstance(x, tuple) and x[0] == 'A' and ROMDNAME[0] and 0x3fc80000 <= (x[1] + off) & 0xffffffff < 0x3fce0000:
+                nm, k = ROMDNAME[0]((x[1] + off) & 0xffffffff); out.add(gatom('ROM', nm, k - off))
+            else: out.add(x)
+        return frozenset(out)
     def unknown_off(v): return frozenset((unk(x) if isinstance(x, tuple) and x[0] in 'TG' else (('S', None) if isinstance(x, tuple) and x[0] == 'S' else X)) for x in v)
     def fm_keys(t):
         if t in SUBRANGE:
@@ -952,6 +965,7 @@ def main():
                         # the address is symbol+addend; objdump also prints the addend as the displayed
                         # immediate, so the displayed offset is not added again
                         s_, k = symadd(lo[0]); base = frozenset({gatom(f.mem, s_, k)}); off = 0
+                    base = absmap(base, off)
                     if any(isinstance(x, tuple) and x[0] == 'S' for x in val) and not all(isinstance(x, tuple) and x[0] == 'S' for x in base):
                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     # stored values keep pointers, NULL and small constants (li immediates); anything else is X
@@ -985,6 +999,7 @@ def main():
                         # the address is symbol+addend; objdump also prints the addend as the displayed
                         # immediate, so the displayed offset is not added again
                         s_, k = symadd(lo[0]); base = frozenset({gatom(f.mem, s_, k)}); off = 0
+                    base = absmap(base, off)
                     out = set()
                     for x in base:
                         if isinstance(x, tuple) and x[0] == 'S':
@@ -1007,6 +1022,10 @@ def main():
                 elif mn in ('add', 'sub', 'or', 'xor', 'and'):
                     l1, l2 = v(o[1]), v(o[2]); ptr = {x for x in l1 | l2 if isptr(x)}
                     setr(o[0], (unknown_off(frozenset(ptr)) | {X}) if ptr else {X}); succ = [nxt[a]]
+                elif A.fnptr and mn == 'lui' and len(o) == 2 and re.fullmatch(r'0x[0-9a-f]+|\d+', o[1]):
+                    # pt-types --fnptr: an absolute address (no relocation; ROM bodies keep callee-saved bases
+                    # across labels, which load_rom's per-label lui tracking drops)
+                    setr(o[0], {('A', (int(o[1], 0) << 12) & 0xffffffff)}); succ = [nxt[a]]
                 elif mn in CMP or mn in ('li', 'lui', 'auipc'):
                     if o and o[0]: setr(o[0], {X})
                     succ = [nxt[a]]
