@@ -556,7 +556,8 @@ The new rows:
 | `wifi_log` | 64, 68, 76 | va_list slots | log output | Console text (ruling 2026-12-21, no `%n`). |
 | held function | 32 | `s_wifi_nvs+1052` | 6 calls | Not argued here (held). |
 
-The held function's rows are why the declaration shrinks: `scalar_objects.json` now covers [0, 1052) and
+(Step 10: these rows were since verified privately, and the full range is restored.) The held function's rows
+were why the declaration shrank: `scalar_objects.json` now covers [0, 1052) and
 [1140, 1484). It excludes [1052, 1140), the 88-byte block `owe_trans_data_del` clears. With the shrink, the
 `+0x24a` copy's OWE path (from `s_wifi_nvs+1056`) is no longer covered, and `+0x24a` is the first escape of
 `g_ic`, vap and node again. Everything below that is measured with the full [0, 1484) range is diagnostic until
@@ -607,10 +608,60 @@ the held rows are settled.
 - `cnx_sta_leave+0x156`, an indirect call.
 
 
+## Step 10: the WAPI callback table (`cnx_sta_leave+0x156`)
+
+**The site.** `cnx_sta_leave+0x156` is `jalr` through `*(*(g_ic+628)+16)`, guarded by NULL tests of both the
+holder and the slot.
+
+- `g_ic+628` holds the WAPI callback table. `ieee80211_register_wapi_cb` stores its argument there;
+  `ieee80211_unregister_wapi_cb` stores 0.
+- An objdump scan of the C3 archives finds no other flash store to `g_ic+628..631`. `romflow.py` finds no ROM
+  store to them (rev0, rev3, rev101).
+- The register function's only caller is `wapi_sm_init` in libwapi.a. That is reached only through
+  `esp_wifi_internal_wapi_init`, which ESP-IDF v6.1.1 calls only under `#if CONFIG_ESP_WIFI_WAPI_PSK`
+  (`esp_wpa_main.c:584-586`, default n).
+- Ruling 2026-12-21 (claims audit): libwapi is archive-level disabled-by-esp-idf.
+- So in the default configuration the holder stays NULL, and the call is never made.
+
+**Model.** New cb-tables/1 fields:
+
+- `null_in_default_config` (a table with no slots) and `disabled_writers` (the writers reachable only under the
+  non-default option);
+- the holder then loads NULL only, and the disabled writers do not void it;
+- `cb_tables.json` adds `wapi_funcs`.
+
+Control: the existing CASE 1 binary with `cb_ctl_nd.json`, plus a mutant that gives the table a pseudo-object.
+
+**The held `[1052, 1140)` rows are settled.** 6 frame-slot rows in one held function were verified by a private
+review (coordinator, 2026-12-22): no callee can reach the slot or retain the address. `scalar_objects.json` is
+back to the full `[0, 1484)`, and the step-9 shrink is undone.
+
+**Results** (pass 1, seeded and stable; evidence configuration: full claim, `--ret-uses`, both tables, no
+`smear_census`):
+
+- The `+0x24a` root is gone.
+- vap+312 410, vap+324 408, node+0 412, g_ic+16 127, eb+4/+64/+76 24/23/20.
+- `g_ic` first escapes at `cnx_sta_leave+0x156`, and vap/node at `scan_profile_check+0x1f8`. Both
+  `wapi_funcs` and `wpa_funcs` apply. Both sites still resolve to `TOP`, because the holder loads also read
+  `g_ic`'s smear (unknown-offset stores into `g_ic`).
+- Diagnostic, not evidence: adding `smear_census` to both tables moves `g_ic` to `coex_core_lock+0x3e`
+  (spill-to-escaped-stack), and vap/node to a site in a held function (held, private; see coordinator).
+  - vap+312 404, node+0 406, g_ic+16 67.
+  - In that run `wpa_funcs` is void, from an exact store at `coex_rom_osi_funcs_init+0xaa` through a base that
+    the points-to result also lets be `g_ic`.
+
+**Open:**
+
+- The `g_ic:436-439` census (order-independent globflow, libnet80211, libpp and libespnow) was still running at
+  handover, on the largest build host. It has run for over an hour.
+- The a1222-n80 lane reports open INDEXED rows and a held BULK row reaching `+436`, so `smear_census` does not
+  qualify yet for `wpa_funcs`, and very likely not for `wapi_funcs` (its holder load also reads `g_ic`'s smear).
+- Both tables therefore stay without `smear_census` in the committed file.
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 85 checks and 28 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 86 checks and 29 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -690,6 +741,8 @@ without and with the option where both matter.
 - Holder smear (step 9, `c_cb.S` CASE 6). An unknown-index store smears the holder object:
   - without `smear_census` the call is unresolved;
   - with it (`cb_ctl_sc.json`) the table applies.
+- A holder that is NULL in the default configuration (step 10, `cb_ctl_nd.json`): the call through it calls
+  nothing.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:

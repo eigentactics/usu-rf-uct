@@ -1182,7 +1182,7 @@ def main():
                 elif (x[1], x[2] + off) in CBHOLD and (x[1], x[2] + off) not in CBBAD:
                     # pt-stack --cb-tables: the holder holds NULL or the outside table (its permitted writers store only those;
                     # stores at unknown offsets still arrive through SMEAR, and an escaped holder object adds X | ESC below)
-                    dep(('GM', x[1])); out |= C0S | {('G', CBHOLD[(x[1], x[2] + off)][2], 0)}
+                    dep(('GM', x[1])); out |= C0S | ({('G', CBHOLD[(x[1], x[2] + off)][2], 0)} if CBHOLD[(x[1], x[2] + off)][2] else set())
                     if CBHOLD[(x[1], x[2] + off)][3]:
                         # pt-stack: the table's census (smear_census) covers unknown-offset writes into the holder's object:
                         # its smear is not read here (an escaped holder object still adds X | ESC)
@@ -2058,7 +2058,12 @@ def main():
             # of its ESP-IDF function (an undefined symbol, so a call through it is a call to that external), others read X
             for t_ in CBT['tables']:
                 hs_, ho_ = t_['holder'].rsplit(':', 1); hk_ = canon(None, hs_, int(ho_))
-                CBHOLD[hk_] = (t_['name'], set(t_['writers']), '@cb:' + t_['name'], bool(t_.get('smear_census')))
+                # null_in_default_config: the only non-NULL writers (disabled_writers) are reachable only under a non-default
+                # Kconfig option (a ruling names it): in the default configuration the holder stays NULL
+                nd_ = bool(t_.get('null_in_default_config'))
+                assert not nd_ or not t_['slots'], ('null_in_default_config tables have no slots', t_['name'])
+                CBHOLD[hk_] = (t_['name'], set(t_['writers']) | set(t_.get('disabled_writers', [])), None if nd_ else '@cb:' + t_['name'],
+                               bool(t_.get('smear_census')))
                 for so_, fn_ in t_['slots'].items():
                     assert fn_ is None or (fn_ in EXT and fn_ not in GDEF), ('--cb-tables slot function', fn_)
                     GM['@cb:' + t_['name']][int(so_)] = frozenset({('C', 0)} if fn_ is None else {('G', fn_, 0)})

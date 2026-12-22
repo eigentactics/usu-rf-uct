@@ -90,6 +90,7 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     [[ $(cbl "$D/cb3.o") == void ]] && echo "ok   cb-void: CBTABLE void" || echo "FAIL cb-void: CBTABLE not void"
     has  'cb-smear'      "$(cbg --cb-tables cb_ctl.json "$D/cb6.o")" indirect-unresolved
     e=$(cbg --cb-tables cb_ctl_sc.json "$D/cb6.o"); [[ -z $e ]] && echo "ok   cb-smear-census: g_obj does not escape" || echo "FAIL cb-smear-census: escapes [$e]"
+    e=$(cbg --cb-tables cb_ctl_nd.json "$D/cb1.o"); [[ -z $e ]] && echo "ok   cb-null-default: g_obj does not escape" || echo "FAIL cb-null-default: escapes [$e]"
     [[ $(cbl "$D/cb5.o") == applied ]] && echo "ok   cb-null: an unlisted NULL store keeps the table" || echo "FAIL cb-null: CBTABLE not applied"
     [[ $(cbl --index "$D/cb4.o") == applied ]] && echo "ok   cb-zext: indexed store (zext.b) leaves the holder" || echo "FAIL cb-zext: CBTABLE not applied"
     # --osi-tail: an adapter call made as a tail jump
@@ -202,5 +203,6 @@ mutant sobj-no-check   ptsto.py    "s.replace('if wo_ < h and l < we_ and f.name
 mutant sobj-store-kept ptsto.py    "s.replace('            v = frozenset({X})\n        old = GM[s][off]', '            pass\n        old = GM[s][off]')" || fail=1
 mutant ret-uses-ignore-addr ptsto.py "s.replace('(f.name in RETNULL and f.name not in FNADDR)): esc_add(val,', '(f.name in RETNULL)): esc_add(val,')" || fail=1
 mutant cb-smear-always  ptsto.py   "s.replace('if CBHOLD[(x[1], x[2] + off)][3]:', 'if True:')" || fail=1
+mutant cb-nd-table     ptsto.py    "s.replace(\"None if nd_ else '@cb:' + t_['name']\", \"'@cb:' + t_['name']\")" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

@@ -13,6 +13,19 @@
     "60": "wpa_parse_wpa_ie_wrapper"
    },
    "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 ieee80211_supplicant.o esp_wifi_register_wpa_cb_internal stores its argument to g_ic+436 (after calling unregister); esp_wifi_unregister_wpa_cb_internal frees it and stores 0. Census of other writers: see README (ptsto GWRITE --gfield g_ic:436:4 in the C3 run, the in-run writer check, romflow.py on the rev0/rev3/rev101 ROM listings: no ROM store to g_ic+436..439). The only caller of register is esp_supplicant_init (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582) with wpa_cb, os_zalloc'd at :532; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Table: struct wpa_funcs (esp_wifi_driver.h:138), 28 pointers; offset 48 is field 12, wpa_ap_rx_eapol. Its only assignment in components/ is esp_wpa_main.c:549 (wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol, under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y), before registration; no whole-struct writes to wpa_cb besides the zeroing allocation. Slot 60 is field 15, wpa_parse_wpa_ie, assigned only at esp_wpa_main.c:556 (wpa_cb->wpa_parse_wpa_ie = wpa_parse_wpa_ie_wrapper, unconditional), before registration."
+  },
+  {
+   "name": "wapi_funcs",
+   "holder": "g_ic:628",
+   "writers": [
+    "ieee80211_unregister_wapi_cb"
+   ],
+   "disabled_writers": [
+    "ieee80211_register_wapi_cb"
+   ],
+   "null_in_default_config": true,
+   "slots": {},
+   "provenance": "g_ic+628 holds the WAPI callback table: ieee80211_register_wapi_cb (libnet80211) stores its argument there and ieee80211_unregister_wapi_cb stores 0 (census: no other flash store to g_ic+628..631 in the objdump scan of the C3 archives; romflow.py finds no ROM store to +628..631 in rev0/rev3/rev101). The register function's only caller is wapi_sm_init in libwapi.a, reached only through esp_wifi_internal_wapi_init, which ESP-IDF v6.1.1 calls only under #if CONFIG_ESP_WIFI_WAPI_PSK (esp_wpa_main.c:584-586; default n). Ruling 2026-12-21 (claims audit): libwapi is archive-level disabled-by-esp-idf. So in the default configuration the holder stays NULL and cnx_sta_leave+0x156 calls nothing."
   }
  ],
  "ext": {
