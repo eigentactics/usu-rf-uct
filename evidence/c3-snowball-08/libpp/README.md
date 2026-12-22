@@ -844,8 +844,8 @@ on all three boards. Every board was restored and read back (factory-ok / as-fou
 so it did not open this gate.
 
 **Not entered:**
-- `ic_update_trc_params` (P-SOFTAP-CHAN): `ieee80211_update_channel` ran, but only from
-  `ieee80211_ht_updatehtcap`, so the node walk did not reach it. The triage's open question (the writer of
-  node+172) decides whether this is rig-gap.
-- `rcLoRaRate2SchedIdx`: the stations' LR bit did not put any rate-control entry in LR phymode, so the
-  rc+14 arm is left to the PP-D1 census.
+- `ic_update_trc_params` (P-SOFTAP-CHAN): `ieee80211_update_channel` ran (its first recorded caller was
+  `ieee80211_ht_updatehtcap`; coverage records only the first caller). The triage's open question (the
+  writer of node+172) decides whether this is rig-gap.
+- `rcLoRaRate2SchedIdx`: not entered, although `rcUpdateRate` ran. The rc+14 arm is left to the PP-D1
+  census.
