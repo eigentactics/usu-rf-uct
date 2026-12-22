@@ -12,7 +12,7 @@ format or the soundness assumptions is listed here, newest first, so they can re
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix
 below is behind `--stack-summaries` and marked `pt-stack` in the source. Without the option the output is unchanged
-except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`), 20 checks and 6 mutants;
+except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_stack.S`), 27 checks and 9 mutants;
 `controls/run.sh`, `node/controls/run.sh`, `eb/controls-eb.sh`, `types/controls-types.sh`, `ext/run.sh`,
 `index/controls-index.sh` and `controls-chan/run.sh` pass as before.
 
@@ -57,9 +57,25 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
     frame escaped for `wval: ptr`). These sites print `refined-ext`;
   - a constant-length memcpy into the frame puts the copied content into the words it covers instead of
     escaping it (`refined-copy`).
-- `--diag-stack-a1-noret`: DIAGNOSTIC ONLY, marked in the output. Summaries record returns in a0 only. This is
-  assumption A-RET32: C-compiled callers never read a1 after a call to a function returning 32 bits or less.
-  It needs a ruling and is not evidence.
+- Step 2 (second commit on this lane; ruling 2026-12-21: A-RET32 is not an assumption, only a fact checked per
+  call site). `--diag-stack-a1-noret` (step 1's diagnostic) is removed.
+  - Liveness per call site. A returned stack address reaches a0/a1 only where that register may be read before
+    it is written. A call now reads only what its callee may read: `USE` (entry liveness for the callee's own
+    use) plus `PASS & live-out` (registers that may reach one of its returns unwritten). Both are computed per
+    function, transitively, in the summary fixpoint (`stackuse.Summaries`). For externals they come from the ext
+    table's `nargs`, with every register passing through; untabled externals, bodiless functions and unresolved
+    indirect calls read a0-a7.
+  - Indirect calls inside summaries. With `--fnptr` or `--channels`, ptsto reports what each indirect call site
+    resolved to (`ires_note` -> `Summaries.note_indirect`):
+    - function atoms: those functions' summaries and liveness;
+    - one external: its table entry;
+    - an OS-adapter slot: its arity; kept unless every slot is in `OSI_QUIET`;
+    - anything else: `TOP`, the old rule.
+    A site not reached yet calls nothing. A summary change bumps the `('SU',)` dependency, which reruns every
+    function that read a summary or a liveness result. Without either option, every indirect call is `TOP`.
+  - `--stack-ires FILE`: reads seeds (if the file exists) and writes the resolutions at the end, keyed by member,
+    function, function address and site. A seed is a value the site already reached, so seeding is sound. It
+    removes the pass-1 optimism for sites in functions analysed later in the same pass.
 - `PTSTO_DEBUG=stackuse` prints the summary fixpoint's progress.
 - Fix (shared path, not opt-in): before, a block copy (`kind: copy`, memcpy/memmove/strcpy) into the caller's own
   frame escaped the content and left the slots unchanged. A later load of a slot that was never stored then

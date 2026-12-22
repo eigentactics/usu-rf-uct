@@ -104,116 +104,227 @@ def blur(vals):
     return frozenset(out)
 
 
-RETREGS = ('a0', 'a1')   # the registers a return may carry the pointer in (diag_a1_noret: a0 only; DIAGNOSTIC)
+RETREGS = ('a0', 'a1')   # the registers a return may carry the pointer in
+TOP = 'TOP'
+# OS-adapter slots (osi_arity.py names) that neither keep, write through nor free a pointer argument: a frame address
+# handed to one is not used beyond the call (console text is outside the model: pt-arity ruling 2026-12-21)
+OSI_QUIET = {'_mutex_lock', '_mutex_unlock', '_semphr_give', '_semphr_take', '_log_write', '_log_writev',
+             '_task_delay', '_task_ms_to_tick', '_queue_msg_waiting', '_ints_on', '_ints_off', '_wifi_int_restore',
+             '_wifi_int_disable', '_esp_timer_get_time', '_log_timestamp', '_random', '_rand', '_get_free_heap_size'}
 
 
-def summarize(funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None, diag_a1_noret=False):
-    """funcs: ptsto Fn objects (mem, name, ins{addr: {mn, ops, rel}}, optional jt / jr_switch).
-    resolve(mem, name) -> Fn or None. ext: pt-arity's ext table (dict) or None. Returns {id(f): [Use]*8}."""
-    global RETREGS
-    RETREGS = ('a0',) if diag_a1_noret else ('a0', 'a1')
-    SUM = {id(f): [Use() for _ in ARGS] for f in funcs}
-    callers, callees = {}, {}
-    for f in funcs:
-        callees[id(f)] = _direct_callees(f, resolve, symadd)
-        for g in callees[id(f)]:
-            callers.setdefault(id(g), set()).add(f)
-    # callees before callers: a worklist ordered by DFS postorder over the call graph
-    order = {}; post = itertools.count()
-    for root in funcs:
-        if id(root) in order: continue
-        stack = [(root, iter(sorted(callees[id(root)], key=lambda g: (g.mem, g.name))))]; order[id(root)] = None
-        while stack:
-            g, it = stack[-1]
-            nx = next((h for h in it if id(h) not in order and id(h) in callees), None)
-            if nx is None: stack.pop(); order[id(g)] = next(post); continue
-            order[id(nx)] = None; stack.append((nx, iter(sorted(callees[id(nx)], key=lambda h: (h.mem, h.name)))))
-    byid = {id(f): f for f in funcs}
-    work = [(order[id(f)], id(f)) for f in funcs]; heapq.heapify(work); queued = {id(f) for f in funcs}; runs = 0
-    while work:
-        f = byid[heapq.heappop(work)[1]]; queued.discard(id(f)); runs += 1
-        t0 = time.time()
-        new = _analyse(f, SUM, resolve, symadd, ext, set(copy), set(zero), set(charw), set(noesc))
-        if DEBUG and (time.time() - t0 > 1 or runs % 2000 == 0):
-            print('STACKUSE run %d queue %d %s %d insns %.1fs' % (runs, len(work), f.name, len(f.ins), time.time() - t0), file=sys.stderr, flush=True)
-        old = SUM[id(f)]
-        for a, b in zip(old, new): _join_use(b, a)   # monotone: join with the old summary, then compare
-        if any(a.key() != b.key() for a, b in zip(old, new)):
-            SUM[id(f)] = new
-            for c in callers.get(id(f), ()):
-                if id(c) not in queued: queued.add(id(c)); heapq.heappush(work, (order[id(c)], id(c)))
-        if runs > 50 * len(funcs) + 1000: raise SystemExit('stackuse: no convergence')
-    if log: log('# stackuse: %d functions, %d runs' % (len(funcs), runs))
-    return SUM
+def ires_join(a, b):
+    """join of two indirect-site resolutions: None (not reached), ('fns', frozenset of Fn), ('ext', name),
+    ('osi', n, frozenset of slot names), TOP (anything)"""
+    if a is None: return b
+    if b is None or a == b: return a
+    if a == TOP or b == TOP or a[0] != b[0] or a[0] == 'ext': return TOP
+    if a[0] == 'fns': return ('fns', a[1] | b[1])
+    return ('osi', max(a[1], b[1]), a[2] | b[2])
 
 
-LIVE = {}
-def live_after(f, a):
-    """(a0 live, a1 live) after the call instruction at f+a: may a path read the register before writing it?
-    Conservative: every call, tail call and indirect jump reads a0-a7, a return reads a0 and a1, an unmodelled
-    instruction reads every register operand, and nothing but a plain register write (or a call) kills."""
-    if id(f) not in LIVE: LIVE[id(f)] = _live01(f)
-    return LIVE[id(f)].get(a, (True, True))
+class Summaries:
+    """The stack-use summaries, the a0-a7 entry liveness (USE: read for the function's own use; PASS: may reach a
+    return unwritten) and the a0/a1 liveness after every call site, as one fixpoint over the call graph.
+
+    track: the caller (ptsto.py with --fnptr or --channels) reports every indirect call site it reaches with what it
+    resolved to (note_indirect). A site not reported yet calls nothing (it has not been reached; the caller reruns
+    whatever read a summary when one changes, so at its fixpoint every reached site is accounted for). Without
+    track, every indirect call may reach anything (TOP), as before."""
+
+    def __init__(s, funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None,
+                 track=False, seeds=None):
+        s.funcs, s.resolve, s.symadd, s.ext, s.log, s.track = funcs, resolve, symadd, ext, log, track
+        s.sets = (set(copy), set(zero), set(charw), set(noesc))
+        s.SUM = {id(f): [Use() for _ in ARGS] for f in funcs}
+        s.USE = {id(f): frozenset() for f in funcs}; s.PASS = {id(f): frozenset() for f in funcs}
+        s.LA = {}; s.IRES = dict(seeds or {}); s.version = 0; s.runs = 0
+        s.byid = {id(f): f for f in funcs}
+        s.callers, s.callees = {}, {}
+        for f in funcs:
+            s.callees[id(f)] = set(_direct_callees(f, resolve, symadd))
+            for g in s.callees[id(f)]: s.callers.setdefault(id(g), set()).add(f)
+        for (fid, a), r in s.IRES.items():
+            if isinstance(r, tuple) and r[0] == 'fns':
+                for g in r[1]: s.callers.setdefault(id(g), set()).add(s.byid[fid]); s.callees[fid].add(g)
+        # callees before callers: a worklist ordered by DFS postorder over the call graph
+        s.order = {}; post = itertools.count()
+        for root in funcs:
+            if id(root) in s.order: continue
+            stack = [(root, iter(sorted(s.callees[id(root)], key=lambda g: (g.mem, g.name))))]; s.order[id(root)] = None
+            while stack:
+                g, it = stack[-1]
+                nx = next((h for h in it if id(h) not in s.order and id(h) in s.callees), None)
+                if nx is None: stack.pop(); s.order[id(g)] = next(post); continue
+                s.order[id(nx)] = None; stack.append((nx, iter(sorted(s.callees[id(nx)], key=lambda h: (h.mem, h.name)))))
+        s._run(list(funcs))
+        if log: log('# stackuse: %d functions, %d runs' % (len(funcs), s.runs))
+
+    def __getitem__(s, k): return s.SUM[k]
+
+    def ires(s, f, a):
+        if not s.track: return TOP
+        return s.IRES.get((id(f), a))
+
+    def note_indirect(s, f, a, r):
+        """the caller reached the indirect call at f+a and resolved it to r; True when a summary changed"""
+        k = (id(f), a); old = s.IRES.get(k); new = ires_join(old, r)
+        if new == old: return False
+        s.IRES[k] = new
+        if isinstance(new, tuple) and new[0] == 'fns':
+            for g in new[1]:
+                if id(g) in s.order: s.callers.setdefault(id(g), set()).add(f); s.callees[id(f)].add(g)
+        v0 = s.version; s._run([f])
+        return s.version != v0
+
+    def _run(s, todo):
+        work = [(s.order[id(f)], id(f)) for f in todo]; heapq.heapify(work); queued = {id(f) for f in todo}
+        n0 = s.runs
+        while work:
+            f = s.byid[heapq.heappop(work)[1]]; queued.discard(id(f)); s.runs += 1
+            t0 = time.time()
+            use_, pass_, la = _liveness(f, s)
+            if s.LA.get(id(f)) is not None:
+                la = {a: (x[0] or y[0], x[1] or y[1]) for a in la for x, y in [(la[a], s.LA[id(f)].get(a, (False, False)))]}
+            ch_la = la != s.LA.get(id(f)); s.LA[id(f)] = la
+            if ch_la: s.version += 1
+            new = _analyse(f, s)
+            if DEBUG and (time.time() - t0 > 1 or s.runs % 2000 == 0):
+                print('STACKUSE run %d queue %d %s %d insns %.1fs' % (s.runs, len(work), f.name, len(f.ins), time.time() - t0), file=sys.stderr, flush=True)
+            old = s.SUM[id(f)]
+            for a, b in zip(old, new): _join_use(b, a)   # monotone: join with the old summary, then compare
+            use_ = use_ | s.USE[id(f)]; pass_ = pass_ | s.PASS[id(f)]
+            if any(a.key() != b.key() for a, b in zip(old, new)) or use_ != s.USE[id(f)] or pass_ != s.PASS[id(f)]:
+                s.SUM[id(f)] = new; s.USE[id(f)] = use_; s.PASS[id(f)] = pass_; s.version += 1
+                for c in s.callers.get(id(f), ()):
+                    if id(c) not in queued: queued.add(id(c)); heapq.heappush(work, (s.order[id(c)], id(c)))
+            if s.runs - n0 > 50 * len(s.funcs) + 1000: raise SystemExit('stackuse: no convergence')
+
+    def live_after(s, f, a):
+        """(a0 live, a1 live) after the call instruction at f+a: may a path read the register (as the call left
+        it) before writing it? A call reads only what its callee's entry liveness says (USE, plus what it may pass
+        through to a later read); a return reads a0 and a1; an unmodelled instruction reads every register it
+        names; only plain register writes and calls kill."""
+        return s.LA.get(id(f), {}).get(a, (True, True))
 
 
-def _live01(f):
+def summarize(funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None):
+    """summaries without indirect-call tracking"""
+    return Summaries(funcs, resolve, symadd, ext, copy, zero, charw, noesc, log)
+
+
+def _callee_regs(f, a, ins, prev, S):
+    """what the call or jump at f+a reads and may pass through, as (USE, PASS) over a0-a7, or None if it is not a
+    call. Tail calls are reported the same way (the caller of _liveness decides)."""
+    mn, o = ins['mn'], ins['ops']
+    ext = S.ext; COPY, ZERO, CHARW, NOESC = S.sets
+    def extern(name):
+        e = ext.get(name) if ext is not None else None
+        if e is not None:
+            n = 8 if e.get('variadic') else e['nargs']
+            return frozenset(ARGS[:n]), frozenset(ARGS)
+        if ext is None and (name in COPY or name in ZERO or name in CHARW or name in NOESC): return frozenset(ARGS[:3]), frozenset(ARGS)
+        return frozenset(ARGS), frozenset(ARGS)
+    def named(name):
+        g = S.resolve(f.mem, name)
+        if g is None: return extern(name)
+        if not g.ins: return frozenset(ARGS), frozenset(ARGS)
+        return S.USE[id(g)], S.PASS[id(g)]
+    pc = _callrel(prev) if prev else []
+    if mn in ('jalr', 'jr') and pc: return named(S.symadd(pc[0])[0])
+    rels = [x for t, x in ins['rel'] if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
+    if mn == 'jal' and not (o and o[0] == 'zero'):
+        return named(S.symadd(rels[0])[0]) if rels else (frozenset(ARGS), frozenset(ARGS))
+    if mn in ('j', 'c.j') or (mn == 'jal' and o and o[0] == 'zero'):
+        if rels and not rels[0].startswith('.L') and S.resolve(f.mem, S.symadd(rels[0])[0]) is not f: return named(S.symadd(rels[0])[0])
+        return None
+    if mn in ('jalr', 'jr'):
+        r = S.ires(f, a)
+        if r is None: return frozenset(), frozenset()
+        if r == TOP: return frozenset(ARGS), frozenset(ARGS)
+        if r[0] == 'fns':
+            u, p = frozenset(), frozenset()
+            for g in r[1]:
+                if not g.ins: return frozenset(ARGS), frozenset(ARGS)
+                u |= S.USE[id(g)]; p |= S.PASS[id(g)]
+            return u, p
+        if r[0] == 'ext': return extern(r[1])
+        return frozenset(ARGS[:r[1]]), frozenset(ARGS)
+    return None
+
+
+def _liveness(f, S):
+    """(USE, PASS, {call site: (a0 live after, a1 live after)}) of f, over a0-a7"""
     addrs = sorted(f.ins)
+    if not addrs: return frozenset(ARGS), frozenset(ARGS), {}
     nxt = {addrs[i]: (addrs[i + 1] if i + 1 < len(addrs) else None) for i in range(len(addrs))}
     prv = {addrs[i]: (addrs[i - 1] if i > 0 else None) for i in range(len(addrs))}
     jt_ = getattr(f, 'jt', None); sw_ = getattr(f, 'jr_switch', None)
     reg = lambda x: bool(re.fullmatch(r'[a-z][a-z0-9]*', x or ''))
-    gen, kill, succ = {}, {}, {}
+    AS = frozenset(ARGS)
+    # per instruction: ('gk', gen, kill, succ) or ('call', USE, PASS, succ, tail)
+    node = {}
     for a in addrs:
         ins = f.ins[a]; mn, o = ins['mn'], ins['ops']
         prev = f.ins.get(prv[a]) if prv[a] is not None else None
-        call = mn in ('jalr', 'jr') and prev is not None and _callrel(prev)
-        rels = [s for t, s in ins['rel'] if t in ('R_RISCV_JAL', 'R_RISCV_RVC_JUMP')]
         regs = set()
         for x in o:
             m = re.fullmatch(r'-?\d+\((\w+)\)', x)
             if m: regs.add(m[1])
             elif reg(x): regs.add(x)
         sc = [nxt[a]]
-        if mn == 'ret' or (mn == 'jr' and o == ['ra']): g, k, sc = {'a0', 'a1'}, set(), []
-        elif call and mn == 'jalr': g, k = set(ARGS), set(CALLER)
-        elif call: g, k, sc = set(ARGS), set(), []
-        elif mn == 'jr' and ((sw_ is not None and a in sw_) or (jt_ and sw_ is None)):
-            g, k = regs, set()
+        if mn == 'ret' or (mn == 'jr' and o == ['ra']): node[a] = ('ret',); continue
+        if mn == 'jr' and not (_callrel(prev) if prev else []) and ((sw_ is not None and a in sw_) or (jt_ and sw_ is None)):
             sc = sorted(t for t in jt_ if t in f.ins) if jt_ else list(addrs)
-        elif mn in ('jalr', 'jr'):
-            g, k = set(ARGS) | regs, (set(CALLER) if mn == 'jalr' else set())
-            if mn == 'jr': sc = list(addrs) if (jt_ is None and sw_ is None) else []
-        elif mn in ('j', 'c.j') or (mn == 'jal' and o and o[0] == 'zero'):
-            tgt = int(o[-1], 16)
-            if rels and not rels[0].startswith('.L'): g, k, sc = set(ARGS), set(), []
-            else: g, k, sc = set(), set(), ([tgt] if tgt in f.ins else [])
-        elif mn == 'jal': g, k = set(ARGS), set(CALLER)
-        elif mn in CBR:
-            tgt = int(o[-1], 16); g, k = regs, set(); sc = [nxt[a]] + ([tgt] if tgt in f.ins else [])
-        elif mn in STORES: g, k = regs, set()
-        elif mn in LOADS or mn in ('mv', 'addi', 'li', 'lui', 'auipc') or mn in CMP:
+            node[a] = ('gk', frozenset(regs) & AS, frozenset(), sc); continue
+        cr = _callee_regs(f, a, ins, prev, S) if mn in ('jalr', 'jr', 'jal', 'j', 'c.j') else None
+        if cr is not None:
+            tail = mn in ('jr', 'j', 'c.j') or (mn == 'jal' and o and o[0] == 'zero')
+            u = cr[0] | (frozenset(regs) & AS if mn in ('jalr', 'jr') and not (_callrel(prev) if prev else []) else frozenset())
+            sc_ = [] if tail else [nxt[a]]
+            if tail and mn == 'jr' and jt_ is None and sw_ is None and not (_callrel(prev) if prev else []): sc_ = list(addrs)
+            node[a] = ('call', u, cr[1], sc_, tail); continue
+        if mn in ('j', 'c.j') or (mn == 'jal' and o and o[0] == 'zero'):
+            tgt = int(o[-1], 16); node[a] = ('gk', frozenset(), frozenset(), [tgt] if tgt in f.ins else []); continue
+        if mn in CBR:
+            tgt = int(o[-1], 16); node[a] = ('gk', frozenset(regs) & AS, frozenset(), [nxt[a]] + ([tgt] if tgt in f.ins else [])); continue
+        if mn in STORES: node[a] = ('gk', frozenset(regs) & AS, frozenset(), sc); continue
+        if mn in LOADS or mn in ('mv', 'addi', 'li', 'lui', 'auipc') or mn in CMP:
             src = set()
             for x in o[1:]:
                 m = re.fullmatch(r'-?\d+\((\w+)\)', x)
                 if m: src.add(m[1])
                 elif reg(x): src.add(x)
-            g, k = src, ({o[0]} if o and reg(o[0]) else set())
-        elif mn == 'ecall': g, k = set(ARGS) | regs, set()
-        else: g, k = regs, set()   # unmodelled: reads everything it names, kills nothing
-        gen[a] = g & {'a0', 'a1'}; kill[a] = k & {'a0', 'a1'}; succ[a] = [t for t in sc if t is not None and t in f.ins]
-    live_in = {a: set() for a in addrs}
-    changed = True
-    while changed:
-        changed = False
-        for a in reversed(addrs):
-            out = set().union(*[live_in[t] for t in succ[a]]) if succ[a] else set()
-            new = gen[a] | (out - kill[a])
-            if new != live_in[a]: live_in[a] = new; changed = True
-    res = {}
+            node[a] = ('gk', frozenset(src) & AS, frozenset({o[0]}) & AS if o else frozenset(), sc); continue
+        if mn == 'ecall': node[a] = ('gk', AS, frozenset(), sc); continue
+        node[a] = ('gk', frozenset(regs) & AS, frozenset(), sc)   # unmodelled: reads everything it names, kills nothing
+    def solve(retgen):
+        live = {a: frozenset() for a in addrs}
+        def out_of(a, nd):
+            sc = nd[3] if nd[0] in ('gk', 'call') else []
+            return frozenset().union(*[live[t] for t in sc if t is not None and t in f.ins]) if sc else frozenset()
+        changed = True
+        while changed:
+            changed = False
+            for a in reversed(addrs):
+                nd = node[a]
+                if nd[0] == 'ret': new = retgen
+                elif nd[0] == 'gk': new = nd[1] | (out_of(a, nd) - nd[2])
+                else:
+                    lo = retgen if nd[4] else out_of(a, nd)
+                    if nd[4] and nd[3]: lo = lo | out_of(a, nd)   # ROM indirect tail without a table: any instruction too
+                    new = nd[1] | (lo & nd[2])
+                if new != live[a]: live[a] = new; changed = True
+        return live, out_of
+    live_u, _ = solve(frozenset())
+    live_p, _ = solve(AS)
+    live_r, out_r = solve(frozenset(RETREGS))
+    la = {}
     for a in addrs:
-        out = set().union(*[live_in[t] for t in succ[a]]) if succ[a] else set()
-        res[a] = ('a0' in out, 'a1' in out)
-    return res
+        nd = node[a]
+        if nd[0] == 'call' and not nd[4]:
+            lo = out_r(a, nd); la[a] = ('a0' in lo, 'a1' in lo)
+    return live_u[addrs[0]], live_p[addrs[0]], la
 
 
 def _join_use(u, old):
@@ -240,7 +351,10 @@ def _direct_callees(f, resolve, symadd):
     return out
 
 
-def _analyse(f, SUM, resolve, symadd, ext, COPY, ZERO, CHARW, NOESC):
+def _analyse(f, ctx):
+    SUM, resolve, symadd, ext = ctx.SUM, ctx.resolve, ctx.symadd, ctx.ext
+    COPY, ZERO, CHARW, NOESC = ctx.sets
+    live_after = ctx.live_after
     use = [Use() for _ in ARGS]
     addrs = sorted(f.ins)
     if not addrs:
@@ -395,12 +509,33 @@ def _analyse(f, SUM, resolve, symadd, ext, COPY, ZERO, CHARW, NOESC):
                 if sw_ is not None and a in sw_: succ = sorted(t for t in jt_ if t in f.ins) if jt_ else sorted(f.ins)
                 else: succ = sorted(t for t in jt_ if t in f.ins)
             elif mn in ('jalr', 'jr'):
-                # an indirect call or indirect tail call: anything it receives may be kept
-                for r in ARGS + [o[-1] if o else 'ra']:
-                    rr = re.search(r'\((\w+)\)', r); rr = rr[1] if rr else r
-                    for i in params(v(rr)): retain(i, 'indirect at ' + site)
-                    if hassp(v(rr)): leak[0] = leak[0] or ('own-frame-indirect at ' + site)
-                clobber((E, E))
+                # an indirect call or indirect tail call. Untracked, or resolved to anything (TOP): whatever it
+                # receives may be kept. Tracked (ptsto.py reports what the site resolved to): not reached yet calls
+                # nothing; function atoms call exactly those functions; one external is that external; an
+                # OS-adapter slot passes its declared arguments (kept unless the slot is in OSI_QUIET)
+                tr = o[-1] if o else 'ra'; tr = (re.search(r'\((\w+)\)', tr) or [None, tr])[1]
+                for i in params(v(tr)): retain(i, 'called-through at ' + site)
+                r_ = ctx.ires(f, a)
+                if r_ is None: rets = (E, E)
+                elif r_ != TOP and r_[0] == 'fns':
+                    rets = (E, E)
+                    for g in sorted(r_[1], key=lambda g: (g.mem, g.name, g.lo)):
+                        if not g.ins:
+                            for r in ARGS:
+                                for i in params(v(r)): retain(i, 'no-body:' + g.name)
+                            continue
+                        r2 = apply_callee(g, R, site); rets = (rets[0] | r2[0], rets[1] | r2[1])
+                elif r_ != TOP and r_[0] == 'ext': rets = apply_ext(r_[1], R)
+                elif r_ != TOP and r_[0] == 'osi' and r_[2] <= OSI_QUIET:
+                    rets = (E, E)
+                    for r in ARGS[:r_[1]]:
+                        if hassp(v(r)): leak[0] = leak[0] or ('own-frame-osi at ' + site)
+                else:
+                    for r in ARGS:
+                        for i in params(v(r)): retain(i, 'indirect at ' + site)
+                        if hassp(v(r)): leak[0] = leak[0] or ('own-frame-indirect at ' + site)
+                    rets = (E, E)
+                clobber(rets)
                 if mn == 'jr':
                     tail = True; succ = []
                     # a body without relocations (ROM) and without a switch analysis: any instruction may follow

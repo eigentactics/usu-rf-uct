@@ -13,6 +13,12 @@
 #   CASE=7 (shared-path soundness fix, with or without the option): memcpy of a node pointer into a never-stored
 #          frame slot; the reload through it must be a node+40 writer.
 #   CASE=9 ret1() returns the address in a1 only and the caller keeps a0: no escape (returns are per register).
+#   CASE=10..13 a1 liveness (ruling 2026-12-21: a1 is caller-saved; a returned address is ignored only where a1 is
+#          written before any read): 10 the caller keeps a1 (escape); 11 a1 reaches ign, which never reads it (no
+#          escape); 12 a1 reaches keepa1, which stores it (escape); 13 ign passes a1 through untouched and the caller
+#          keeps it (escape).
+#   CASE=14,15 an indirect tail call through a function table (--fnptr resolves it): 14 to wr4, which only writes
+#          4 bytes (no escape with --fnptr; the old frame escape without it); 15 to keep (escape).
 #   CASE=8 an unknown-offset stack address in a register the callee never uses: refined, no escape.
 #   CASE=6 write join: wr() stores a word loaded through an untracked pointer (X | ESC, and ESC holds the node
 #          because leak() hands one to an external) into p; the caller reloads it and writes node+40 through it.
@@ -67,6 +73,40 @@ FN caller                       # spill a node at SPILL(sp), pass sp+24 to the c
         call ret1               # the address comes back only in a1, which is dead here
         lui a5,%hi(g_keep)
         sw a0,%lo(g_keep)(a5)   # a0 (a scalar) is kept: no escape
+        .elseif CASE == 10
+        mv a0,a1
+        li a1,0
+        call ret1               # the address comes back in a1 ...
+        lui a5,%hi(g_keep)
+        sw a1,%lo(g_keep)(a5)   # ... and the caller reads a1 and keeps it: the frame escapes
+        .elseif CASE == 11
+        mv a0,a1
+        li a1,0
+        call ret1               # the address comes back in a1 ...
+        li a0,0
+        call ign                # ... which ign never reads (a1 dead): no escape
+        .elseif CASE == 12
+        mv a0,a1
+        li a1,0
+        call ret1               # the address comes back in a1 ...
+        li a0,0
+        call keepa1             # ... and keepa1 stores its a1: the frame escapes
+        .elseif CASE == 13
+        mv a0,a1
+        li a1,0
+        call ret1               # the address comes back in a1 ...
+        li a0,0
+        call ign                # ... ign returns with a1 untouched ...
+        lui a5,%hi(g_keep)
+        sw a1,%lo(g_keep)(a5)   # ... and the caller keeps a1: the frame escapes
+        .elseif CASE == 14
+        mv a0,a1
+        li a1,0
+        call via_tbl            # calls g_tbl[0] = wr4 (writes 4 bytes): with --fnptr resolved, no escape
+        .elseif CASE == 15
+        mv a0,a1
+        li a1,0
+        call via_tbl            # calls g_tbl[0] = keep: the frame escapes
         .elseif CASE == 8
         li a2,4
         add a1,a1,a2            # a stack address at an unknown offset (as a stale a1 after a call that may return it)
@@ -142,6 +182,32 @@ FN ret1                         # a1 = p, a0 = 0
         li a0,0
         ret
         .size ret1, .-ret1
+
+.if CASE == 14 || CASE == 15
+FN via_tbl                      # (*g_tbl[0])(p), an indirect tail call
+        lui a5,%hi(g_tbl)
+        lw a5,%lo(g_tbl)(a5)
+        jr a5
+        .size via_tbl, .-via_tbl
+        .section .data.g_tbl,"aw",@progbits
+g_tbl:
+        .if CASE == 14
+        .word wr4
+        .else
+        .word keep
+        .endif
+.endif
+
+FN wr4                          # *(int *)p = 0
+        sw zero,0(a0)
+        ret
+        .size wr4, .-wr4
+
+FN keepa1                       # g_keep = a1
+        lui a5,%hi(g_keep)
+        sw a1,%lo(g_keep)(a5)
+        ret
+        .size keepa1, .-keepa1
 
 FN ign                          # ignores a1
         li a0,0

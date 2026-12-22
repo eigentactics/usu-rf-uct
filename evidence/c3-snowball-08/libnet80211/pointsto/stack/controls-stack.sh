@@ -7,7 +7,7 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
-for c in 1 2 3 4 5 6 7 8 9; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
+for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -o "$D/c3b.o" c_stack.S || exit 1
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
 checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL lines
@@ -47,6 +47,15 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     lacks 'unused'     "$(cesc $S "$D/c8.o")" stack-escape
     # returned in a1 only, a0 kept
     lacks 'ret-a1'     "$(cesc $S "$D/c9.o")" stack-escape
+    # a1 liveness after a call that returns the address in a1
+    has  'a1-read'      "$(cesc $S "$D/c10.o")" stack-escape
+    lacks 'a1-dead'     "$(cesc $S "$D/c11.o")" stack-escape
+    has  'a1-callee'    "$(cesc $S "$D/c12.o")" stack-escape
+    has  'a1-pass'      "$(cesc $S "$D/c13.o")" stack-escape
+    # indirect calls resolved through --fnptr's function atoms
+    has  'ind base'     "$(cesc $S "$D/c14.o")" stack-escape
+    lacks 'ind-fnptr'   "$(cesc $S --fnptr "$D/c14.o")" stack-escape
+    has  'ind-keep'     "$(cesc $S --fnptr "$D/c15.o")" stack-escape
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -67,6 +76,9 @@ mutant no-store-retain stackuse.py "s.replace(\"retain(i, 'stored at ' + site)\"
 mutant no-read-escape  ptsto.py    "s.replace(\"for k, gn in rk: esc_add(M[k], 'stack-read:' + gn)\", 'pass')" || fail=1
 mutant no-write-join   ptsto.py    "s.replace('for k in range(lo_ - 3, hi_): M[k] = join(M.get(k, frozenset({X})), wv)', 'pass')" || fail=1
 mutant no-copy-slots   ptsto.py    "s.replace('for k in range(x[1] - 3, x[1] + n_): M[k] = join(M.get(k, frozenset({X})), cv)', 'pass')" || fail=1
-mutant dead-ret        stackuse.py "s.replace('return LIVE[id(f)].get(a, (True, True))', 'return (False, False)')" || fail=1
+mutant dead-ret        stackuse.py "s.replace('return s.LA.get(id(f), {}).get(a, (True, True))', 'return (False, False)')" || fail=1
+mutant ind-calls-nothing stackuse.py "s.replace('r2 = apply_callee(g, R, site); rets = (rets[0] | r2[0], rets[1] | r2[1])', 'pass')" || fail=1
+mutant no-ind-report   ptsto.py    "s.replace('if SU.note_indirect(f, a, r_): bump((\\'SU\\',))', 'pass')" || fail=1
+mutant callees-read-nothing stackuse.py "s.replace('return S.USE[id(g)], S.PASS[id(g)]', 'return frozenset(), frozenset()')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail

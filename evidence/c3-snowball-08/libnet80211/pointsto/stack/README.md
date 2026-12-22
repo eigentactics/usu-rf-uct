@@ -37,7 +37,7 @@ At a call to analysed callees whose summaries do not retain and know every range
 - escapes only the frame slots the callee may read (`stack-read:CALLEE`);
 - joins X | ESC into the words it may write. The callee's own analysis sees the foreign pointer as X, so what it
   stores there has already escaped or is X;
-- adds an unknown-offset stack address to each returned register that is live after the call;
+- adds an unknown-offset stack address to each returned register that is live after the call (see "Step 2");
 - does not mark the frame escaped.
 
 Any other case keeps the old rule. That covers indirect or unresolved targets, retain, unknown ranges, an unknown
@@ -47,87 +47,134 @@ such call site prints a `STACK` line saying which way it went and why.
 The C3 summary for `wifi_get_macaddr`'s second register: it writes 6 bytes at +0 and reads nothing. It may also
 return the pointer in a1, on the early return for an out-of-range interface, where a1 is left untouched.
 
+## Step 2: a1 liveness and resolved indirect calls
+
+Ruling 2026-12-21: A-RET32 is not an assumption. It may be a fact checked per call site. Two changes:
+
+**Liveness per call site.** A register that may hold a returned stack address (a0 or a1) counts as dead after the
+call only where liveness shows it is written before any read. Otherwise the address is kept, and the existing
+stack rules apply to whatever reads it. The liveness pass is backward over a0-a7. Before step 2, every call
+counted as reading a0-a7. Now a call reads only what the callee may read:
+
+- `USE`: what it reads for its own use;
+- plus `PASS & live-out`: what may reach one of its returns unwritten and is read after the call.
+
+Both sets are computed for every analysed function, transitively, in the same fixpoint as the summaries. For
+externals they come from the ext table's `nargs`, with every register passing through; untabled externals and
+bodiless functions read all eight. A return reads a0 and a1 (a tail call reads what the function's own return
+does); an unmodelled instruction reads every register it names; only plain register writes and calls kill.
+
+**Indirect calls inside summaries.** With `--fnptr` (or `--channels`), ptsto reports every indirect call site it
+reaches with what it resolved to (`Summaries.note_indirect`), and a change reruns every function that read a
+summary (`SU` dependency):
+
+| Site resolves to | The summary and liveness then use |
+|---|---|
+| function atoms | those functions' summaries, `USE` and `PASS` |
+| one undefined symbol | that external's table entry |
+| an OS-adapter slot | its declared arity; the arguments count as kept unless every slot is in `OSI_QUIET` (no keep, write or free) |
+| anything else (`TOP`) | the old rule: everything kept, a0-a7 read |
+
+A site not reached yet calls nothing. That is exact at the fixpoint, because reaching it reruns the readers.
+Without `--fnptr`/`--channels`, every indirect call stays `TOP`.
+
+A pass-1 snapshot can be optimistic for sites in functions analysed later in the same pass (the ROM bodies are
+analysed last). `--stack-ires FILE` therefore writes the resolutions a run found and seeds them into the next
+run. Seeding is sound: a seed is a value the site already reached, so it is below the fixpoint value. The
+evidence-grade pass-1 numbers below are from a seeded run, and the resolutions were stable: a second seeded run
+wrote back the same 4,078 sites (3,464 OS-adapter, 227 function atoms, 387 `TOP`).
+
 ## Results
 
-Same inputs and options as `../index/README.md` (the pt-types set, rev3 ROM bodies, `--ext-table`,
-`--merge-writes`, `--index --gtable g_ic:320:4:25`, A-TIDX none). "stack" adds `--stack-summaries`.
-The summaries take 3.5 s; 15,614 of 24,080 (function, register) summaries are plain (no retain, every range known).
+Same inputs and options as `../index/README.md`: the pt-types set, rev3 ROM bodies, `--ext-table`,
+`--merge-writes`, `--index --gtable g_ic:320:4:25`, A-TIDX none. The columns are:
 
-**Candidate writers after one global pass** (lower bounds, as in `../index/README.md`). "index" is this tool
-without the option. It reproduces the index column of `../index/README.md` exactly, so the shared-path copy fix
-changes none of these counts. "stack, diag" adds `--diag-stack-a1-noret`, which is not evidence.
+- "index": this tool without the option. It reproduces the index column of `../index/README.md` exactly, so the
+  shared-path copy fix changes none of these counts;
+- "stack 1": `--stack-summaries` at cf628f89 (step 1);
+- "stack 2": step 2, seeded with the resolutions of an earlier pass-1 run;
+- "stack 2, unseeded": step 2 without seeds, optimistic for sites not reached yet. Not evidence.
 
-| Field | index | stack | stack, diag |
-|---|---|---|---|
-| vap+312 | 711 | 690 | 690 |
-| vap+324 | 709 | 688 | 688 |
-| node+0 | 647 | 626 | 626 |
-| g_ic+16 | 523 | 511 | 511 |
-| ebd+4 (eb+4) | 898 | 863 | 862 |
-| ebd+64 | 897 | 862 | 861 |
-| ebd+76 | 895 | 860 | 859 |
+The summaries take about 5 s. After the seeded run, 17,425 of 24,080 (function, register) summaries are plain (no
+retain, every range known).
 
-**First escapes** (`PTSTO_DEBUG=esctype`):
+**Candidate writers after one global pass** (lower bounds, as in `../index/README.md`):
 
-| | index (`../index/README.md`, two passes; this tool, one pass) | stack, one pass | stack, diag, one pass |
-|---|---|---|---|
-| `G-ESC g_ic` | `hostap_input+0x64` spill-to-escaped-stack | `hostap_input+0x532` stack-escape | `hostap_input+0x682` indirect-unresolved |
-| vap | `wifi_create_softap+0x4c` global-content-escaped | the same | the same |
-| node | `wifi_create_softap+0x6c` field-of-escaped | the same | the same |
-| ebd.eb | `pp_attach+0xe6` store-through-untracked | the same | the same |
+| Field | index | stack 1 | stack 2 | stack 2, unseeded |
+|---|---|---|---|---|
+| vap+312 | 711 | 690 | 683 | 679 |
+| vap+324 | 709 | 688 | 681 | 677 |
+| node+0 | 647 | 626 | 619 | 615 |
+| g_ic+16 | 523 | 511 | 511 | 511 |
+| ebd+4 (eb+4) | 898 | 863 | 855 | 851 |
+| ebd+64 | 897 | 862 | 854 | 850 |
+| ebd+76 | 895 | 860 | 852 | 848 |
 
-A first escape is printed when it happens. All four of these happen in pass 1, so later passes cannot move them.
-A two-pass run with the option, stopped in pass 2 to free the build host, printed the same four lines in pass 1.
+**First escapes** (`PTSTO_DEBUG=esctype`; every one of them happens in pass 1):
 
-`STACK` lines after one pass (one per site and verdict): 990. Of those, 325 are refined at analysed callees, 173 are
-constant-length copies into the frame (`refined-copy`) and 492 fall back. The most common fallbacks are callees that retain the pointer
-through OS-adapter or queue/event calls: `esp_mesh_push_to_nwk_queue`, `esp_wifi_ipc_internal`,
-`wifi_mesh_event_post` and `wifi_event_post`. Unresolved indirect calls are next.
+| | index | stack 1 | stack 2 | stack 2, unseeded |
+|---|---|---|---|---|
+| `G-ESC g_ic` | `hostap_input+0x64` spill-to-escaped-stack | `hostap_input+0x532` stack-escape | `hostap_input+0x532` stack-escape | `hostap_input+0x682` indirect-unresolved |
+| vap | `wifi_create_softap+0x4c` global-content-escaped | the same | the same | the same |
+| node | `wifi_create_softap+0x6c` field-of-escaped | the same | the same | the same |
+| ebd.eb | `pp_attach+0xe6` store-through-untracked | the same | the same | the same |
 
-In `hostap_input`:
+`STACK` lines in the seeded run (one per site and verdict): 997. Of those, 430 are refined at analysed callees, 173
+are constant-length copies into the frame and 394 fall back. At step 1 the figures were 325 refined and 492
+fallbacks.
 
-- refined: `wifi_get_macaddr` (`+0x56`), the two `cnx_node_search` calls and `ieee80211_gettid`;
-- falls back first: `ic_ebuf_recycle_rx` (`+0x532`), on a1.
+In `hostap_input` the calls at `+0x56` (`wifi_get_macaddr`), `cnx_node_search` (twice) and `ieee80211_gettid` are
+refined. The first fallback is at `+0x532`, `ic_ebuf_recycle_rx`, on a1. A1 holds the buffer address that
+`wifi_get_macaddr` leaves there on its early return. `cnx_node_search` and `ieee80211_gettid` hand it back
+untouched. The liveness check keeps it, correctly: `ic_ebuf_recycle_rx` (ROM) tail-calls through `pp_wdev_funcs`
+slot +436, and that site is still `TOP` under `--fnptr`, so it may read a1.
 
-That a1 is stale. `wifi_get_macaddr` leaves its buffer pointer in a1 on its early return, and `cnx_node_search`
-and `ieee80211_gettid` hand a1 back untouched.
+The slot does not resolve because of how the table is built. `pp_wdev_funcs` points to a heap table allocated in
+`wdev_funcs_init` (auto-alloc type `@wdev_funcs_init+0x3c`), and that type escapes at `lmacDiscardAgedMSDU`
+(indirect-unresolved, in ROM). Once it has escaped, every slot load returns X | ESC. This is a points-to limit
+of the `--fnptr` model, not of the summaries. The unseeded run shows what resolving it would buy: `g_ic` then
+first escapes at `hostap_input+0x682` (indirect-unresolved), which is not a stack root.
 
 ## Verdict
 
-The negative control and the `hostap_input` call at `+0x56` are now refined. The first escape of `g_ic` moves
-off the `+0x64` spill. It still escapes from a stack root, though, later in the same function: at `+0x532`, a stale
-stack address left in a1 reaches `ic_ebuf_recycle_rx`. The summary of that ROM body retains a1, because it passes
-every argument register to an indirect tail call through `pp_wdev_funcs`. The stale a1 comes from
-`wifi_get_macaddr`'s early return. Two possible next steps:
-
-- resolve indirect calls inside the summaries through `--fnptr`'s function atoms (the table slot names the
-  callee, whose arity and summary then apply); or
-- a ruling on A-RET32 ("C-compiled callers never read a1 after a call to a function returning 32 bits or
-  less"). Under it, `--diag-stack-a1-noret` moves `g_ic`'s first escape to `hostap_input+0x682`
-  (indirect-unresolved), which is not a stack root. That run is diagnostic only.
-
-vap, node and eb still enter ESC at the same sites as before: `wifi_create_softap+0x4c` and `+0x6c` (through
-`g_ic`), and `pp_attach+0xe6`. So no heap lemma closes, and no PROOF file is written.
+- The negative control and the `hostap_input` call at `+0x56` are refined. The a1 liveness check and the
+  resolved indirect calls work in the controls. On C3 they add 105 refined sites and lower every writer count
+  except `g_ic+16`.
+- `g_ic` still first escapes from a stack root at `hostap_input+0x532`, so no lemma closes.
+  - The remaining cause is the unresolved `pp_wdev_funcs` slot.
+  - The next step belongs to the points-to model, not this lane: keep the wdev function table
+    (`@wdev_funcs_init+0x3c`) from escaping at `lmacDiscardAgedMSDU`, or resolve that ROM call.
+- vap, node and eb still enter ESC at the same sites as before:
+  - `wifi_create_softap+0x4c` and `+0x6c`, through `g_ic`;
+  - `pp_attach+0xe6`.
+- No PROOF file is written.
 
 ## Controls
 
-`controls-stack.sh` (`c_stack.S`, one scenario per `--defsym CASE=n`): 20 checks and 6 mutants. Each check runs
+`controls-stack.sh` (`c_stack.S`, one scenario per `--defsym CASE=n`) has 27 checks and 9 mutants. Each check runs
 without and with the option where both matter.
 
-- Negative, the `hostap_input` pattern:
-  - a node is spilled;
-  - a 6-byte memcpy goes into a frame buffer through a callee;
-  - `&g_obj` is spilled after the call.
-  The frame escapes without the option. With it, ESC is empty, the `STACK` line shows the write range, and under
-  `--fnptr` `g_obj` no longer escapes.
-- Positives, where the frame must still escape:
-  - the callee stores the pointer into a global (retain);
-  - the callee passes it to an indirect call;
-  - the callee returns it and the caller keeps the result.
+- Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
+  `&g_obj` is spilled after the call. The frame escapes without the option. With it:
+  - ESC is empty;
+  - the `STACK` line shows the write range;
+  - under `--fnptr`, `g_obj` no longer escapes.
+- Positives, where the frame must still escape. The callee:
+  - stores the pointer into a global (retain);
+  - passes it to an indirect call;
+  - returns it, and the caller keeps the result.
 - Read: a callee that loads the node's slot makes the node escape (`stack-read`). Reading another slot does not.
 - Write join: a callee stores X | ESC into the frame, and the caller's reload through it is a writer.
 - Unused register: an unknown-offset stack address in a register the callee never uses does not escape.
-- Per-register return: the address comes back only in a1, which is dead, and the caller keeps a0: no escape.
+- Per-register return: the address comes back only in a1, a1 is dead, and the caller keeps a0: no escape.
+- a1 liveness (step 2). The address comes back in a1, and then:
+  - the caller reads a1 and keeps it: escape;
+  - a1 reaches a callee that never reads it: no escape;
+  - a1 reaches a callee that stores it: escape;
+  - a callee passes a1 through untouched and the caller then keeps it: escape.
+- Indirect calls (step 2): a tail call through an initialised function table.
+  - Without `--fnptr` the frame escapes.
+  - With `--fnptr`, a table entry that only writes 4 bytes is refined; an entry that keeps the pointer escapes.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -136,6 +183,9 @@ without and with the option where both matter.
   - written slots not joined;
   - copied words not placed;
   - every returned register treated as dead;
+  - resolved indirect calls calling nothing;
+  - ptsto not reporting resolutions (every site unreached);
+  - callees reading no registers;
   - returns ignored.
 
 `../controls/run.sh`, `../node/controls/run.sh`, `../eb/controls-eb.sh`, `../types/controls-types.sh`,
@@ -143,5 +193,7 @@ without and with the option where both matter.
 
 ## Reproduction
 
-As in `../index/README.md`, plus `--stack-summaries` (and `PTSTO_DEBUG=esctype` for the first escapes). Run on the
-largest build host. Pass 1 takes under a minute (CPython). Every figure here is from pass 1.
+As in `../index/README.md`, plus `--stack-summaries --stack-ires ires.json` (and `PTSTO_DEBUG=esctype` for the
+first escapes), run twice: the first run writes the seeds and the second uses them. Run on the largest build host
+under an address-space limit. Pass 1 takes under a minute seeded and about 4 minutes unseeded (CPython). Every
+figure here is from pass 1.
