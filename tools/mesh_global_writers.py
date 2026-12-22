@@ -352,6 +352,11 @@ def main():
     ap.add_argument("--all-archives", action="store_true",
                     help="census over the 17 pinned C3 radio archives (tools/c3-radio-archives.sha256), "
                          "not only the Wi-Fi and PHY directories")
+    ap.add_argument("--dead-writers", type=Path, metavar="JSON",
+                    help="functions excluded as writers (coordinator ruling 2026-12-22: a function with no caller "
+                         "anywhere is not an in-domain writer): {\"functions\": [{\"name\", \"why\"}]}; each must "
+                         "pass tools/dead_writers.py's reference scan, or the census fails; their stores and escapes "
+                         "are recorded under \"dead_writers\", not counted")
     ap.add_argument("--data", action="store_true",
                     help="screen initialized data too (A-1222): its field values are the linked initial "
                          "value plus the store constants; an initial value with a data relocation in "
@@ -386,8 +391,19 @@ def main():
                                     "size": size, "init": objs.init[gid]}
     defined = {f.name for f, _, _ in loaded}
     coupled = set(json.loads(Path(args.coupled).read_text())["coupled"])
+    dead, dead_scan = set(), None
+    if args.dead_writers:
+        import dead_writers
+        dead = {e["name"] for e in json.loads(args.dead_writers.read_text())["functions"]}
+        try:
+            dead_scan = dead_writers.check(dead, idf)
+        except dead_writers.DeadWriterRefused as e:
+            sys.exit(f"mesh_global_writers: --dead-writers refused: {e}")
+    out_dead = {"stores": {}, "escapes": {}, "loads": {}, "writer_archives": {}}
     for f, objs, mesh in loaded:
-        analyse(f, objs, out, mesh, defined, coupled)
+        analyse(f, objs, out_dead if f.name in dead else out, mesh, defined, coupled)
+    for body, ls in out_dead["loads"].items():   # a dead body's own loads are still its loads
+        out["loads"].setdefault(body, []).extend(ls)
     names = {o["name"] for o in objects.values()}
     src = idf_source_names(idf, names)
     # ROM: the census reads no ROM code, so an object a ROM linker script names (any C3 ROM
@@ -397,6 +413,9 @@ def main():
         rom.update(re.findall(r"\b([A-Za-z_]\w*)\b", ld.read_text(errors="replace")))
     rom &= names
     result = {"objects": {}, "loads": {}}
+    if dead_scan is not None:
+        result["dead_writers"] = dict(dead_scan, excluded={
+            gid: sorted({st[3] for st in sts}) for gid, sts in sorted(out_dead["stores"].items())})
     for body, ls in sorted(out["loads"].items()):
         uniq = sorted({tuple(x) for x in ls if x[0] in objects})
         if uniq:

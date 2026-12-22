@@ -1,0 +1,536 @@
+[
+ {
+  "key": "esp_mesh_available_txupQ_num",
+  "site": "0xc6",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_available_txupQ_num",
+  "site": "0x17a",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_connect",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_disconnect",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_flush_upstream_packets",
+  "site": "0xd8",
+  "graded": "oneway",
+  "strength": "strong"
+ },
+ {
+  "key": "esp_mesh_flush_upstream_packets",
+  "site": "0x15e",
+  "graded": "oneway",
+  "strength": "strong"
+ },
+ {
+  "key": "esp_mesh_flush_upstream_packets",
+  "site": "0x3c",
+  "graded": "twoway",
+  "strength": "strong"
+ },
+ {
+  "key": "esp_mesh_flush_upstream_packets",
+  "site": "0xaa",
+  "graded": "twoway",
+  "strength": "strong"
+ },
+ {
+  "key": "esp_mesh_get_ie_crypto_key",
+  "site": "0x30",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_ie_crypto_key",
+  "site": "0x86",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_routing_table",
+  "site": "0x42",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_routing_table",
+  "site": "0xaa",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_rx_pending",
+  "site": "0x30",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_rx_pending",
+  "site": "0x86",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_rx_pending",
+  "site": "0xe2",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_rx_pending",
+  "site": "0x120",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_subnet_nodes_list",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_subnet_nodes_list",
+  "site": "0x82",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_subnet_nodes_list",
+  "site": "0xd8",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_subnet_nodes_num",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_subnet_nodes_num",
+  "site": "0x82",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_get_tx_pending",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_print_rxQ_waiting",
+  "site": "0x40",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_print_rxQ_waiting",
+  "site": "0xaa",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_print_rxQ_waiting",
+  "site": "0x100",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_print_rxQ_waiting",
+  "site": "0x130",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_print_rxQ_waiting",
+  "site": "0x1ca",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_print_txQ_waiting",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_ps_get_duties",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_ps_get_duties",
+  "site": "0x82",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv",
+  "site": "0x30",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv",
+  "site": "0x8a",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv",
+  "site": "0xd2",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv",
+  "site": "0x126",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv",
+  "site": "0x15a",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv_toDS",
+  "site": "0x30",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv_toDS",
+  "site": "0x8c",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv_toDS",
+  "site": "0xd6",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv_toDS",
+  "site": "0x12a",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv_toDS",
+  "site": "0x15e",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_recv_toDS",
+  "site": "0x196",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_send",
+  "site": "0x62e",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_send",
+  "site": "0x42",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_send",
+  "site": "0x4d0",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_send",
+  "site": "0x540",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_send",
+  "site": "0x582",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_send",
+  "site": "0x5bc",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_send",
+  "site": "0x5f6",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_ap_connections",
+  "site": "0x40",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_ap_password",
+  "site": "0xc4",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_capacity_num",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_config",
+  "site": "0x3c",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_config",
+  "site": "0xac",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_config",
+  "site": "0x13c",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_config",
+  "site": "0x184",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_config",
+  "site": "0x1e6",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_config",
+  "site": "0x234",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_id",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_id",
+  "site": "0x82",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_ie_crypto_funcs",
+  "site": "0xb8",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_ie_crypto_funcs",
+  "site": "0x30",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_ie_crypto_key",
+  "site": "0x160",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_ie_crypto_key",
+  "site": "0x32",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_ie_crypto_key",
+  "site": "0x8c",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_parent",
+  "site": "0x32",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_parent",
+  "site": "0x90",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_parent",
+  "site": "0xd2",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_set_type",
+  "site": "0x2e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_start",
+  "site": "0x30",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_start",
+  "site": "0x8e",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0xae",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x138",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x140",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x158",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x19a",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x1dc",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x21e",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x260",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x2aa",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x320",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x396",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x3f2",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x466",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x4b8",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x548",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x6bc",
+  "graded": "oneway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_stop",
+  "site": "0x3e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_switch_channel",
+  "site": "0x3e",
+  "graded": "twoway",
+  "strength": "partial"
+ },
+ {
+  "key": "esp_mesh_switch_channel",
+  "site": "0x98",
+  "graded": "twoway",
+  "strength": "partial"
+ }
+]

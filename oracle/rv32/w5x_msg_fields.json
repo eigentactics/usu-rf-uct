@@ -73,6 +73,103 @@
     "nonnull": true,
     "why": "child_mac NULL: esp_mesh_get_subnet_nodes_num returns ESP_ERR_MESH_ARGUMENT first, and the only other caller (mesh_nwk_io_process, io type 2) gets it from that wrapper's message (PROOF-mesh_get_subnet_nodes_num-nonnull.md, for review)"
    }
+  ],
+  "esp_mesh_nvs_operate": [
+   {
+    "arg": 0,
+    "off": 0,
+    "width": 4,
+    "values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "why": "nvs op word outside 0..3: the four call sites (esp_mesh_nvs_init 1 and 3, esp_mesh_nvs_set_assoc 2, esp_mesh_nvs_set_layer 0) store a constant into the stack record they pass; no other reference (PROOF-esp_mesh_nvs_operate-op.md, for review)"
+   }
+  ],
+  "mesh_get_subnet_nodes_list": [
+   {
+    "arg": 0,
+    "nonnull": true,
+    "why": "child_mac NULL: esp_mesh_get_subnet_nodes_list returns ESP_ERR_MESH_ARGUMENT for child_mac NULL (+0x64), nodes NULL (+0xba) and nodes_num 0 (+0xf4) before its tail call or its io type 3 record, the only other route (mesh_nwk_io_process) (PROOF-mesh_get_subnet_nodes_list-args.md, for review)"
+   },
+   {
+    "arg": 1,
+    "nonnull": true,
+    "why": "nodes NULL: rejected by esp_mesh_get_subnet_nodes_list (+0xba) before both routes to the body (PROOF-mesh_get_subnet_nodes_list-args.md, for review)"
+   },
+   {
+    "arg": 2,
+    "nonnull": true,
+    "why": "nodes_num 0: rejected by esp_mesh_get_subnet_nodes_list (+0xf4) before both routes to the body (PROOF-mesh_get_subnet_nodes_list-args.md, for review)"
+   }
+  ],
+  "mesh_parse_conflict_roots_ie": [
+   {
+    "arg": 0,
+    "nonnull": true,
+    "why": "a0 NULL: the only caller, esp_mesh_parse_conflict_roots_ie, returns at +0x0 when its a0 is NULL and passes it unchanged in s2 (PROOF-mesh_parse_conflict_roots_ie-nonnull.md, for review)"
+   },
+   {
+    "arg": 2,
+    "nonnull": true,
+    "why": "a2 NULL: the only caller, esp_mesh_parse_conflict_roots_ie, returns at +0x10 when its a1 is NULL and passes it as the body's a2 in s1 (PROOF-mesh_parse_conflict_roots_ie-nonnull.md, for review)"
+   }
+  ],
+  "mesh_send_process_flag": [
+   {
+    "arg": 0,
+    "nonnull": true,
+    "why": "ctx NULL: both callers (esp_mesh_send +0x1dc, esp_mesh_send_mgmt +0x1a0) pass the esp_mesh_create_context result after beqz a0 (+0x1a0 / +0x166) (PROOF-mesh_send_process_flag-args.md, for review)"
+   },
+   {
+    "arg": 0,
+    "off": 0,
+    "width": 4,
+    "nonzero": true,
+    "why": "ctx->data NULL: esp_mesh_create_context stores the mesh_malloc result at +0 and returns NULL (after freeing the context) when it is NULL (+0x5a/+0x5c); neither caller writes word 0 before the call (PROOF-mesh_send_process_flag-args.md, for review)"
+   },
+   {
+    "arg": 1,
+    "mask": 14,
+    "why": "flag & 0xe == 0: esp_mesh_send rejects it (andi 14, beqz at +0x118) on every path to its call, and esp_mesh_send_mgmt ORs in 0x101a or 0x1012 (PROOF-mesh_send_process_flag-args.md, for review)"
+   }
+  ],
+  "mesh_nwk_process_ie_change": [
+   {
+    "arg": 0,
+    "off": 0,
+    "width": 4,
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     11,
+     16,
+     20,
+     32,
+     36,
+     48,
+     52,
+     64
+    ],
+    "why": "MIE_CHANGE change mask no sender posts: the payload (nwk event 20) comes only from mesh_wifi_event_cb's wifi mesh event 54, whose senders post a mask from {4,16,32}, from {1,2,8} (esp_mesh_monitor_parent_ie) or 64 (_mesh_set_flag_roots_found), never 0 (PROOF-mesh_nwk_process_ie_change-senders.md)"
+   },
+   {
+    "arg": 0,
+    "off": 19,
+    "width": 1,
+    "values": [
+     0,
+     1
+    ],
+    "why": "MIE_CHANGE payload byte 19 is a seqz flag (esp_mesh_monitor_parent_ie) or 0 (_mesh_set_flag_roots_found) (PROOF-mesh_nwk_process_ie_change-senders.md)"
+   }
   ]
  }
 }

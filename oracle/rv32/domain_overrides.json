@@ -2007,5 +2007,3921 @@
    "sha256": "2bd55b76a3076442aee4a07a63d7181a632d353835b43fd9fa59b1a42a630fdd",
    "reason": "wpa_crypto_funcs.pbkdf2_sha1 NULL: the domain pins ESP-IDF's g_wifi_default_wpa_crypto_funcs, which sets it (12-18); PROOF-a1222-softap-config (for review)"
   }
+ },
+ "KISS_Deal_with_ht20": {
+  "18": {
+   "sha256": "2c26afefa273ff3fd997b436c1ad4bd1d994d59afae34ee2aa4b691049a7a444",
+   "label": false,
+   "reason": "state 5 with state[68] = 1 keeps strlen(state+35) = state[26] - 1 - state[78] in retail (the SSID copied at +0x65a and the lengths checked at +0x55c..+0x57e); this case has 6 vs 7. Not a branch input on its path, so the case stays; the twin is the consistent state (audit A-1222-full)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207386,
+       2,
+       13
+      ]
+     ],
+     "why": "state[26] = 13 = state[78] (6) + 1 + strlen(\"MySSID\"): the length the state-2 path leaves with this password and SSID"
+    }
+   ]
+  },
+  "20": {
+   "sha256": "9b10afa6179c863434071a051e8356ca40a66e2d330c89e5ca6a67466a4e887b",
+   "reason": "state 5 with state[26] (5) < state[78] + 1 (9): state 3/4 (hence 5) is entered only through +0x568/+0x57e, which need state[78] + 2 <= state[26], and neither field is written afterwards (evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-KISS-state-invariants.md)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207386,
+       2,
+       10
+      ],
+      [
+       4207459,
+       1,
+       0
+      ]
+     ],
+     "why": "state[26] = 10 = state[78] (8) + 2, the smallest total +0x57e admits; the one SSID byte (state+90+9) is a received data byte, 0 here (frame bytes take any value)"
+    }
+   ]
+  },
+  "51": {
+   "sha256": "9e2911371129a5507228e421b91779307c67aea517d65eb421da24071039eea3",
+   "reason": "state[72] = 0x3cde: the window words state[70..76] hold (frame length & 0xfff) - state[4] (u16) as stored at +0x2c8, or 0 (+0x324, calloc); 0x3cde is neither a 12-bit length difference nor a borrowed one (>= 0xff01) (audit A-1222-full)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207432,
+       2,
+       48
+      ]
+     ],
+     "why": "state[72] = 0x30, a frame-length difference +0x2c8 stores; its 0xf0 bits are non-zero as in the searched case"
+    }
+   ]
+  },
+  "53": {
+   "sha256": "2ac282b0ad38d5c8bdb463e2c4dfab2ce8bca507d1df05760d930ad2a32ba54a",
+   "reason": "state word 0 with a non-NULL state: every allocation of the state is followed on the same RX-callback path by a store of 1 before the body can run, and every other store writes 1..6 (evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-KISS-state-invariants.md; 0x6c)"
+  }
+ },
+ "KISS_Get_sequ_data": {
+  "22": {
+   "sha256": "6363144e715d1754482ce520821672f93ba09ab1738f0dbff7f7afcdaead914b",
+   "reason": "tail block with state[88] = 1 and mode state[28] = 0: every store of state[88] = 1 (KISS_Deal_with_ht20 +0x43a, +0x830) writes a mode 1..3 beside it, and the only store of mode 0 (+0x808) writes state[88] = 0 (+0x804) (evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-KISS-state-invariants.md; 0x21c)"
+  },
+  "53": {
+   "sha256": "37ffcb5d37d20a647e7fb3d4a9ae2c279f3b1768c998e2a2f52c18b76fc4e4a5",
+   "reason": "padded mode 1 with state[26] = 8 < P + 1 = 10 (P = 4 * state[18] + state[28] = state[78] + 1, +0x7f6): states 3/4 need state[78] + 2 <= state[26] (+0x57e) (evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-KISS-state-invariants.md; audit A-1222-full [26] item)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207386,
+       2,
+       10
+      ]
+     ],
+     "why": "state[26] = 10 = P + 1, the smallest total +0x57e admits; still full (2) >= 10 >> 2, so the CRC is skipped as in the case"
+    }
+   ]
+  },
+  "65": {
+   "sha256": "7f5444f89a85208c8e72d6ad0622ed0d626403ee7e2ac67f61adb443a41ea158",
+   "reason": "padded mode 2 with state[26] = 9 < P + 1 = 11 (evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-KISS-state-invariants.md; audit A-1222-full [26] item)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207386,
+       2,
+       11
+      ]
+     ],
+     "why": "state[26] = 11 = P + 1; full (2) >= 11 >> 2 as in the case"
+    }
+   ]
+  },
+  "78": {
+   "sha256": "2e9f6fc428d2acc7b816433a682074f6a11cba401d1d41bb29ef62e6c7233c65",
+   "reason": "padded mode 3 with state[26] = 8: P = 4 * state[18] + 3 and state[26] >= P + 1 make state[26] >> 2 > state[18], so 0x3f8 never skips the CRC (evidence/c3-snowball-08/audit-a1222-full/libsmartconfig/PROOF-KISS-state-invariants.md; 0x3f8)"
+  },
+  "90": {
+   "sha256": "2dcec97ea138eafbf44e618818943eaf0ff1a8bf3fbcdfcd415699b1c1d584d5",
+   "reason": "state[88] = 0x3cdc: its writers store 0 or 1 (KISS_Deal_with_ht20 +0x354, +0x43a, +0x804, +0x830) (audit A-1222-full)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207448,
+       2,
+       1
+      ]
+     ],
+     "why": "state[88] = 1, the tail flag mode 3 comes with"
+    }
+   ]
+  },
+  "92": {
+   "sha256": "cb8f1cb06343ade4ce1bf7b33161ccc623e4512f567b1c26b187f7758e0ee553",
+   "reason": "state[18] = 0xdb02 and a sequence word with high byte 0xdb: the group count is at most 24 (state[26] <= 97, +0x318) and sequence words are 12-bit frame sequence numbers (+0x7c, stored at +0xfe/+0xbc) (audit A-1222-full)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207378,
+       2,
+       3
+      ],
+      [
+       4207386,
+       2,
+       15
+      ],
+      [
+       4207563,
+       1,
+       0
+      ]
+     ],
+     "why": "three full groups with a mode-2 tail (P = 14, so state[78] = 13 and state[26] >= 15, +0x7f6/+0x57e); index 2 is then a full group, as the searched case reached"
+    }
+   ]
+  },
+  "93": {
+   "sha256": "f45de37078e49da60c11c07f3e8c361c8b48f87b8a0149b71be211add565be2a",
+   "reason": "state[18] = 0xdb02, a sequence word with high byte 0xdb, and SnifGlob+24 (enable_log, a bool from esp_smartconfig_start_local) = 0xde (audit A-1222-full)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207378,
+       2,
+       3
+      ],
+      [
+       4207386,
+       2,
+       15
+      ],
+      [
+       4207563,
+       1,
+       0
+      ],
+      [
+       4202592,
+       1,
+       0
+      ]
+     ],
+     "why": "as case 92's twin, with logging off (enable_log 0 takes the arm 0xde took)"
+    }
+   ]
+  },
+  "94": {
+   "sha256": "6b9a921c4d55b7886c800caa3a407425b484ac4268caf7fd38452337d55b5488",
+   "reason": "state[18] = 0xdb02, a sequence word with high byte 0xdb, and pending mask 0x2504 with bits above the four groups (audit A-1222-full)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207378,
+       2,
+       3
+      ],
+      [
+       4207386,
+       2,
+       15
+      ],
+      [
+       4207563,
+       1,
+       0
+      ],
+      [
+       4207390,
+       2,
+       5
+      ]
+     ],
+     "why": "as case 92's twin, with groups 0 and 2 pending (mask 5), so one stays pending after group 2"
+    }
+   ]
+  }
+ },
+ "sc_recv_callback_broadcast": {
+  "20": {
+   "sha256": "05c3dbc1d1b0ca1638dd11830febeb1bfa27d090c9561408fbaac5a9edf029e4",
+   "reason": "packet length 5 <= row offset 10: the record's length is the frame length (123..1196, sc_pack_handle) less a header of at most 36 bytes, so at least 87, and a state-3 row's offset is 0 or a sc_fixed_offset value (36..56) (PROOF-sc_recv_callback_broadcast-pure-callees.md; 0x27c)"
+  }
+ },
+ "esp_mesh_flush_upstream_packets": {
+  "12": {
+   "sha256": "30619b7afbec64d2533d97327cda659b71486d730c8c84f78b79fcdac539d2ce",
+   "reason": "g_log_level out of 0..7; twinned with heap-like handles and level 3",
+   "twins": [
+    {
+     "set": [
+      [
+       4203100,
+       4,
+       1070178752
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL; g_log_level 3 (in 0..7; the default build's level)"
+    }
+   ]
+  },
+  "14": {
+   "sha256": "6c4c6d4b543fde057aa7a32ef3260a98931e8327c9d1d9d7a298f6ad41487e9d",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4203100,
+       4,
+       1070178752
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "15": {
+   "sha256": "86627fd7025b21945afceb5ff7a2293226392573380207783f9a8d4bf8dbdc42",
+   "reason": "g_log_level out of 0..7; twinned with heap-like handles and level 3",
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4203100,
+       4,
+       1070178752
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL; g_log_level 3 (in 0..7; the default build's level)"
+    }
+   ]
+  },
+  "16": {
+   "sha256": "469a9c2a648e40f686adbd9ce7771870db385fcef277c7ba0c9495b8a1759ba3",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4203100,
+       4,
+       1070178752
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "17": {
+   "sha256": "723d075710f80c99754726d10f414a7332d582944f3a37f059db9aab031c86b2",
+   "reason": "g_log_level out of 0..7; twinned at level 3 (the esp_wifi_init window: level set, adapter not yet registered, handles still zero)",
+   "twins": [
+    {
+     "set": [
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "the esp_wifi_init window (12-22 ruling): g_log_level = 3 (default CONFIG_LOG_MAXIMUM_LEVEL) before esp_wifi_init_internal registers the adapter; mesh handles are still zero (.bss) then"
+    }
+   ]
+  },
+  "18": {
+   "sha256": "50691a85630163455b9d224890eb6a27538b7f82e9e60af1bd3e19fef638c5be",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4203100,
+       4,
+       1070178752
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  }
+ },
+ "esp_mesh_ps_duty_cycle_get_process": {
+  "19": {
+   "sha256": "eda719bd6b13f63b4240f4e3dcad79a412181bf047d8716eeb5f26f9a1a054d4",
+   "reason": "a0 = a1 = NULL: the body's only callers (wifi_mesh_ps_duty_cycle_get_process via esp_mesh_get_active_duty_cycle, esp_mesh_get_network_duty_cycle, esp_mesh_get_running_active_duty_cycle) pass exactly one non-NULL pointer (PROOF-esp_mesh_ps_duty_cycle_get_process-args.md)"
+  },
+  "20": {
+   "sha256": "f99a01c44d4ee4e5dda7ef832c31d135dc201462c25eb0b83be7fe10106f5f24",
+   "reason": "a0 = a1 = NULL: the body's only callers (wifi_mesh_ps_duty_cycle_get_process via esp_mesh_get_active_duty_cycle, esp_mesh_get_network_duty_cycle, esp_mesh_get_running_active_duty_cycle) pass exactly one non-NULL pointer (PROOF-esp_mesh_ps_duty_cycle_get_process-args.md)"
+  },
+  "22": {
+   "sha256": "b0fc940a0be26535602b0f4079a070dd1ecc4e8212a7824430fb5d8520793f43",
+   "reason": "a0 = a1 = NULL: the body's only callers (wifi_mesh_ps_duty_cycle_get_process via esp_mesh_get_active_duty_cycle, esp_mesh_get_network_duty_cycle, esp_mesh_get_running_active_duty_cycle) pass exactly one non-NULL pointer (PROOF-esp_mesh_ps_duty_cycle_get_process-args.md)"
+  },
+  "12": {
+   "sha256": "62f5ae5110302e3e58deaeb2ad38cc8db5a92d7234cc122ce7bc64726134bde1",
+   "reason": "a1 = NULL with a0 non-NULL is in domain, but g_mesh_is_root = 0x38: its stores are C bools (mesh_set_type)",
+   "twins": [
+    {
+     "set": [
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "g_mesh_is_root 1 (a root node)"
+    }
+   ]
+  }
+ },
+ "mesh_get_tx_pending": {
+  "13": {
+   "sha256": "95757c65fc03c629aedb35ad7d20e22ceece488332d449e0500cfa959bee4525",
+   "reason": "g_log_level out of 0..7; twinned with heap-like handles and level 3",
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL; g_log_level 3 (in 0..7; the default build's level)"
+    }
+   ]
+  },
+  "14": {
+   "sha256": "1ed065960f51c461f5f709d2425d8c7afdc4a879c9abd7cba6b432db7bee7308",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "16": {
+   "sha256": "78a433a1658d4f16c9d4949e0f32aabd8403499a9c7324b932f661373e546cf2",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202920,
+       4,
+       1070178752
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "17": {
+   "sha256": "d018a5f0fd767d3308667a61007b0ff9bc9e36f43431753981e564d47fd46f3e",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202920,
+       4,
+       1070178752
+      ],
+      [
+       4202932,
+       4,
+       1070179008
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "18": {
+   "sha256": "cc4b12439a1d0bd07bc36814b233575f8c412a9576b684a1d32fc9cfb19e720d",
+   "reason": "g_log_level out of 0..7; twinned with heap-like handles and level 3",
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202920,
+       4,
+       1070178752
+      ],
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL; g_log_level 3 (in 0..7; the default build's level)"
+    }
+   ]
+  },
+  "20": {
+   "sha256": "aa3aad85cae9d689f6ce24cb983f0a181643177dd19d9d6a8be6884f6e809b7f",
+   "reason": "g_log_level out of 0..7; twinned with heap-like handles and level 3",
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202920,
+       4,
+       1070178752
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL; g_log_level 3 (in 0..7; the default build's level)"
+    }
+   ]
+  },
+  "21": {
+   "sha256": "799604b4576e921870a8e038c083b416c5fa18cf2ce3357b4d917a0ed209cc98",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202920,
+       4,
+       1070178752
+      ],
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4202968,
+       4,
+       1070179264
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "23": {
+   "sha256": "367f5929fd392af4261bacb66cadf031089c09971022257ada0b0dd78b5ccd34",
+   "reason": "g_log_level out of 0..7; twinned with heap-like handles and level 3",
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202920,
+       4,
+       1070178752
+      ],
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4202968,
+       4,
+       1070179264
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL; g_log_level 3 (in 0..7; the default build's level)"
+    }
+   ]
+  }
+ },
+ "mesh_nwk_process_no_parent": {
+  "12": {
+   "sha256": "ba75dee98ca71b7c43d025b093eeb893268f98c61fdfdcfbe8694cabead2ebfe",
+   "reason": "g_mesh_ie+17 (mesh_assoc_t.assoc, connected-children count) = 0x28 > 10 (max_connection) and g_mesh_ext_cfg+5 (allow_channel_switch, a C bool) = 6: no writer stores them",
+   "twins": [
+    {
+     "set": [
+      [
+       4201077,
+       1,
+       1
+      ],
+      [
+       4200829,
+       1,
+       1
+      ],
+      [
+       4196416,
+       4,
+       4204032
+      ]
+     ],
+     "why": "assoc 1 (mesh_nwk_process_child_event stores the count of mesh stations in the AP list); allow_channel_switch true (bool from esp_mesh_set_config); adapter installed (log 2 does not read it)"
+    }
+   ]
+  },
+  "15": {
+   "sha256": "641198ac1e7240d7bcdc3934f38a0b85fa3a29dfbb8ed71dbae40341474ac7d2",
+   "reason": "g_mesh_ie+17 (mesh_assoc_t.assoc) = 0xba > 10 (max_connection): no writer stores it",
+   "twins": [
+    {
+     "set": [
+      [
+       4201077,
+       1,
+       1
+      ]
+     ],
+     "why": "assoc 1 (one connected mesh child)"
+    }
+   ]
+  },
+  "16": {
+   "sha256": "8eb478724548a427dc0be5de50865ac55f7478c3ce6ccc213170f5092ed67ecd",
+   "reason": "g_mesh_ext_cfg+115 (router allow_router_switch, a C bool) = 0xff: no writer stores it",
+   "twins": [
+    {
+     "set": [
+      [
+       4200939,
+       1,
+       1
+      ],
+      [
+       4196416,
+       4,
+       4204032
+      ]
+     ],
+     "why": "allow_router_switch true (bool from esp_mesh_set_router); channel 6; adapter installed"
+    }
+   ]
+  },
+  "17": {
+   "sha256": "cf5a80c5d01437851cd35024bd4bb52d4334c8834faaaa06db827bac411ed171",
+   "reason": "g_mesh_ext_cfg+4 (mesh channel) = 0x80: not a 2.4 GHz channel (0..14)",
+   "twins": [
+    {
+     "set": [
+      [
+       4200828,
+       1,
+       6
+      ],
+      [
+       4201020,
+       1,
+       2
+      ]
+     ],
+     "why": "channel 6; +196 bit 1 alone (mesh_set_router sets it with ori 2 on a zeroed config)"
+    }
+   ]
+  }
+ },
+ "mesh_print_txQ_waiting": {
+  "12": {
+   "sha256": "8c7c9f633e789b1103ef065720614f3676942bc4b174c046ac7a63f011b2cd58",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4202968,
+       4,
+       1070179264
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "14": {
+   "sha256": "fff561dfb90831e5edc6499dca76f41c9cd56f0101e8fa07098c040077afe8fc",
+   "reason": "g_log_level out of 0..7; twinned with heap-like handles and level 3",
+   "twins": [
+    {
+     "set": [
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4203004,
+       4,
+       1070180032
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL; g_log_level 3 (in 0..7; the default build's level)"
+    }
+   ]
+  },
+  "15": {
+   "sha256": "902c43df3074bd57739ef0cdbc563bd5410f87b647815b1fe644b07c32b2d688",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4202968,
+       4,
+       1070179264
+      ],
+      [
+       4202992,
+       4,
+       1070179776
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "16": {
+   "sha256": "b7f939e7dd680af6029ccc8f47af5b8716c66690784181af96ceee72436e4c54",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4202968,
+       4,
+       1070179264
+      ],
+      [
+       4202980,
+       4,
+       1070179520
+      ],
+      [
+       4202992,
+       4,
+       1070179776
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  },
+  "17": {
+   "sha256": "842d346a1b10e97756d76815d25afc05cc20cf97f8a03f64e67567abdf4a2ca0",
+   "reason": "handles synthetic (DOUBT A-1222-full); kept, twinned with heap-like handles",
+   "label": false,
+   "twins": [
+    {
+     "set": [
+      [
+       4202908,
+       4,
+       1070178496
+      ],
+      [
+       4202920,
+       4,
+       1070178752
+      ],
+      [
+       4202932,
+       4,
+       1070179008
+      ],
+      [
+       4202968,
+       4,
+       1070179264
+      ],
+      [
+       4202980,
+       4,
+       1070179520
+      ],
+      [
+       4202992,
+       4,
+       1070179776
+      ]
+     ],
+     "why": "queue handles: retail stores only queue-create results (DRAM heap pointers) or 0 in these words; each synthetic non-NULL handle is replaced by a heap-like pointer (the body only NULL-tests handles and passes them to the OS adapter), NULL handles stay NULL"
+    }
+   ]
+  }
+ },
+ "print_txupQ_pending": {
+  "17": {
+   "sha256": "e08b1635571fd59d567fa9bf3ace1978c42bf73ea1db086548a0ea6ae7972dfb",
+   "reason": "NULL OS adapter in a body an app cannot call directly (twinned with the adapter installed)",
+   "twins": [
+    {
+     "set": [
+      [
+       4196416,
+       4,
+       4204032
+      ]
+     ],
+     "why": "adapter installed (post-init body); a2 = 1833, the constant its esp_mesh_txupQ_pending call site passes; mesh_conn_leave sequence counters are free-running 32-bit counters",
+     "args": [
+      4204542,
+      4204928,
+      1833
+     ]
+    }
+   ]
+  },
+  "19": {
+   "sha256": "00a943bd614d8914d7fde3ea7529b6a19a019eb82b2a2b42a8f2a050c7fcaa96",
+   "reason": "NULL OS adapter in a body an app cannot call directly (twinned with the adapter installed)",
+   "twins": [
+    {
+     "set": [
+      [
+       4196416,
+       4,
+       4204032
+      ]
+     ],
+     "why": "adapter installed; a0 = 0 and a2 = 2024 as passed by esp_mesh_push_to_tcpip_queue (li a0,0); a1 an address",
+     "args": [
+      0,
+      4204928,
+      2024
+     ]
+    },
+    {
+     "set": [
+      [
+       4196416,
+       4,
+       4204032
+      ]
+     ],
+     "why": "adapter installed; a0 = 0 and a2 = 567 as passed by mesh_check_tid_mbox_full (li a0,0)",
+     "args": [
+      0,
+      4204928,
+      567
+     ]
+    }
+   ]
+  }
+ },
+ "esp_mesh_nvs_operate": {
+  "12": {
+   "sha256": "55421fbc96360b078ef861df7736a722c00e1a3564ad14e94a64f96f0a78b2c8",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4204548,
+       2,
+       1
+      ]
+     ],
+     "why": "layer (record +4) 1: esp_mesh_nvs_set_layer's callers pass 0, a byte (lbu) or the task's layer; its record keeps the low halfword"
+    }
+   ],
+   "label": false
+  },
+  "14": {
+   "sha256": "a868d68275abd06b627c58385fb5cb41b027801f3aaf0a0ec9e983fa3ea6edae",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4204548,
+       2,
+       1
+      ],
+      [
+       4199612,
+       4,
+       0
+      ],
+      [
+       4199616,
+       4,
+       4357
+      ]
+     ],
+     "why": "layer (record +4) 1: esp_mesh_nvs_set_layer's callers pass 0, a byte (lbu) or the task's layer; its record keeps the low halfword; nvs_set_blob ESP_ERR_NVS_NOT_ENOUGH_SPACE (0x1105), nvs_commit ESP_OK: both real nvs_flash results"
+    }
+   ],
+   "label": false
+  },
+  "18": {
+   "sha256": "17aa70af989ff8385e69ce663084bebf63cfc2a105606d07eb868f3f18a1ded5",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4204548,
+       2,
+       1
+      ],
+      [
+       4203360,
+       4,
+       3
+      ],
+      [
+       4199612,
+       4,
+       0
+      ],
+      [
+       4199616,
+       4,
+       4357
+      ]
+     ],
+     "why": "assoc byte (record +4) 1: esp_mesh_nvs_set_assoc stores its argument's halfword (0 unless root); g_log_level 7: in the writer's range 3 after esp_wifi_init (a1222-fix ruling); nvs_set_blob ESP_ERR_NVS_NOT_ENOUGH_SPACE (0x1105), nvs_commit ESP_OK: both real nvs_flash results"
+    }
+   ],
+   "label": false
+  },
+  "23": {
+   "sha256": "236a9843a7c14b437bf85ebdd55a06775332201fb3ecae93e23f3cf65b1d31ce",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4199620,
+       4,
+       4354
+      ]
+     ],
+     "why": "nvs_get_blob ESP_ERR_NVS_NOT_FOUND (0x1102): no stored record yet (first boot), a real nvs_flash result"
+    }
+   ],
+   "label": false
+  },
+  "24": {
+   "sha256": "503a417f1d212add9f579f05860e52761814cdf90caf4c38ebaed8211c671e9b",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4203360,
+       4,
+       3
+      ],
+      [
+       4199620,
+       4,
+       4354
+      ]
+     ],
+     "why": "g_log_level 7: in the writer's range 3 after esp_wifi_init (a1222-fix ruling); nvs_get_blob ESP_ERR_NVS_NOT_FOUND (0x1102): no stored record yet (first boot), a real nvs_flash result"
+    }
+   ],
+   "label": false
+  },
+  "25": {
+   "sha256": "8abb139c7f6a095d1111dec30171b1b12be3781831324a98577ea88bb64904e5",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4199612,
+       4,
+       0
+      ],
+      [
+       4199620,
+       4,
+       4354
+      ]
+     ],
+     "why": "nvs_get_blob ESP_ERR_NVS_NOT_FOUND (0x1102): no stored record yet (first boot), a real nvs_flash result"
+    }
+   ],
+   "label": false
+  },
+  "26": {
+   "sha256": "c3df0fd95367e8d10b0a1ee734fdf2f28c9eb4f78f3f0073dc1c9df157b11220",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4203360,
+       4,
+       3
+      ],
+      [
+       4199612,
+       4,
+       0
+      ],
+      [
+       4199620,
+       4,
+       4354
+      ]
+     ],
+     "why": "g_log_level 7: in the writer's range 3 after esp_wifi_init (a1222-fix ruling); nvs_get_blob ESP_ERR_NVS_NOT_FOUND (0x1102): no stored record yet (first boot), a real nvs_flash result"
+    }
+   ],
+   "label": false
+  },
+  "28": {
+   "sha256": "33d6c4c30c827b4b678a254f7affad2e2cc9741cd9a3ff0a24cd4e87db912fa1",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4204548,
+       2,
+       1
+      ],
+      [
+       4199612,
+       4,
+       0
+      ],
+      [
+       4199616,
+       4,
+       4357
+      ]
+     ],
+     "why": "assoc byte (record +4) 1: esp_mesh_nvs_set_assoc stores its argument's halfword (0 unless root); nvs_set_blob ESP_ERR_NVS_NOT_ENOUGH_SPACE (0x1105), nvs_commit ESP_OK: both real nvs_flash results"
+    }
+   ],
+   "label": false
+  }
+ },
+ "mesh_send_process_flag": {
+  "13": {
+   "sha256": "7f35c31303b9e200418c0a8db6d0cc696e2f1c4da8b4cbbf42c0702524422b23",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "args": [
+      4204544,
+      2
+     ],
+     "why": "flag 0x2: esp_mesh_send passes the app's flag when flag & 0xe != 0 (MESH_DATA_* bits; esp_mesh.h)"
+    },
+    {
+     "args": [
+      4204544,
+      4
+     ],
+     "why": "flag 0x4: esp_mesh_send passes the app's flag when flag & 0xe != 0 (MESH_DATA_* bits; esp_mesh.h)"
+    },
+    {
+     "args": [
+      4204544,
+      8
+     ],
+     "why": "flag 0x8: esp_mesh_send passes the app's flag when flag & 0xe != 0 (MESH_DATA_* bits; esp_mesh.h)"
+    }
+   ],
+   "label": false
+  },
+  "14": {
+   "sha256": "1a12939d28f7a1a0a7e5cfe1d816b3904caaa2779d872f92efeeae72c0a3165d",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "args": [
+      4204544,
+      4
+     ],
+     "set": [
+      [
+       4204544,
+       4,
+       4206080
+      ],
+      [
+       4203360,
+       4,
+       3
+      ]
+     ],
+     "why": "flag 0x4: esp_mesh_send passes the app's flag when flag & 0xe != 0 (MESH_DATA_* bits; esp_mesh.h); ctx->data a word-aligned mesh_malloc result; g_log_level 7: in the writer's range 3 after esp_wifi_init (a1222-fix ruling)"
+    }
+   ],
+   "label": false
+  }
+ },
+ "mesh_parse_conflict_roots_ie": {
+  "14": {
+   "sha256": "f00238ac6e1261d398581eabc7bea3d9d2f508fc563ef3a5f557d9cfabc4e2a7",
+   "reason": "is_zero_addr stub returns 1 while the root address it is given (IE entry +4, 6 bytes) is nonzero: is_zero_addr is deterministic (12-19 consistency rule; audit A-1222-full)",
+   "twins": [
+    {
+     "set": [
+      [
+       4204941,
+       6,
+       0
+      ],
+      [
+       4204953,
+       6,
+       0
+      ],
+      [
+       4204965,
+       6,
+       0
+      ],
+      [
+       4204977,
+       6,
+       0
+      ]
+     ],
+     "why": "the four root entries' addresses zeroed (a received IE may carry them), so is_zero_addr's 1 is what the callee returns for them"
+    }
+   ]
+  },
+  "20": {
+   "sha256": "8bc8cccb4cf7e5fc27c9e2f91c4daa965b9afa14a4e87e3b742ee33cd0094600",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4198236,
+       4,
+       1
+      ],
+      [
+       4209632,
+       4,
+       1
+      ]
+     ],
+     "why": "mesh_is_new_root_invalid 1 (its set is {0,1}); g_mesh_topology 1 (writers store 0..1)"
+    }
+   ],
+   "label": false
+  }
+ },
+ "mesh_get_subnet_nodes_list": {
+  "12": {
+   "sha256": "9e02c2bdf1b1db3d9bbde728bd83e6f5c4e14deb47981927d6961f7635d074c8",
+   "reason": "in-domain twins for arms the audit (A-1222-full) found witnessed only out of domain; the screens label this case where it is out of domain",
+   "twins": [
+    {
+     "set": [
+      [
+       4201141,
+       1,
+       1
+      ]
+     ],
+     "why": "max_connection 1 (esp_mesh_set_ap_connections stores 1..10); child index 1 from esp_mesh_get_child_idx (0..9)"
+    },
+    {
+     "set": [
+      [
+       4201141,
+       1,
+       2
+      ]
+     ],
+     "why": "max_connection 2 (esp_mesh_set_ap_connections stores 1..10); child index 1 from esp_mesh_get_child_idx (0..9)"
+    },
+    {
+     "set": [
+      [
+       4201141,
+       1,
+       2
+      ],
+      [
+       4202808,
+       4,
+       0
+      ]
+     ],
+     "why": "max_connection 2, child index 1, and mesh_route_table's sub-table pointer for child 1 NULL (+44: no descendants yet; .bss, so NULL until one is allocated)"
+    }
+   ],
+   "label": false
+  }
+ },
+ "mesh_nwk_process_nvs_settings": {
+  "12": {
+   "sha256": "221a28de94fed1e959e2e62fd73931cab136cfa471bc23345457bf2d3b58f031",
+   "label": false,
+   "reason": "in-domain twin: the caller's flag bytes at 1",
+   "twins": [
+    {
+     "set": [
+      [
+       4204546,
+       1,
+       1
+      ]
+     ],
+     "why": "caller flag bytes at 1: a0+2 is snez of the nwk message word (mesh_nwk_task_main +0xcd8), a0+3 g_is_root_fixed or a mask bit (+0x80, +0x13ae; +0x334e/+0x338a store s6, not traced), a1+1 esp_mesh_scan_done's flag byte (+0x5c0, tested with beqz; set not traced)"
+    }
+   ]
+  },
+  "13": {
+   "sha256": "19cdeb9cce4c725fa979a4bf8cda8fb9f53772bb1f36a2632962eb34a4e9d6a4",
+   "label": false,
+   "reason": "in-domain twin: the caller's flag bytes at 1",
+   "twins": [
+    {
+     "set": [
+      [
+       4204547,
+       1,
+       1
+      ]
+     ],
+     "why": "caller flag bytes at 1: a0+2 is snez of the nwk message word (mesh_nwk_task_main +0xcd8), a0+3 g_is_root_fixed or a mask bit (+0x80, +0x13ae; +0x334e/+0x338a store s6, not traced), a1+1 esp_mesh_scan_done's flag byte (+0x5c0, tested with beqz; set not traced)"
+    }
+   ]
+  },
+  "16": {
+   "sha256": "81aa164aefd28790d7e5bc4e1b6f2280155bb463e947549eebda3ea2148ca68c",
+   "reason": "a0 NULL: approved infeasible site 0x14 (review 08): the only caller, esp_mesh_parent_select, tests a0 non-NULL (bnez) before the call"
+  },
+  "18": {
+   "sha256": "8fec9e948846e6943993f6101d4dba0de8f7f0757b309f87cfca2aa14d1b916c",
+   "label": false,
+   "reason": "in-domain twin: s_history_root_backoff at a value shown reachable",
+   "twins": [
+    {
+     "set": [
+      [
+       4203392,
+       1,
+       1
+      ]
+     ],
+     "why": "s_history_root_backoff 1: one pass of +0x4a..+0x66 increments the .bss 0 (review 74 C5: 10 needs a ten-increment path avoiding esp_mesh_parent_select's reset, not shown)"
+    }
+   ]
+  },
+  "19": {
+   "sha256": "b682868d0bcf977c936e41c45c5c4ac5d3938396c6bf8d0bc2071de70191d34f",
+   "reason": "max_connection 0 at the vote-ratio division (+0x146): the fixture's __divsf3 model returns 0.0 for x/0 where libgcc returns +inf, so the +0x160 outcome is not retail's",
+   "twins": [
+    {
+     "set": [
+      [
+       4201013,
+       1,
+       10
+      ],
+      [
+       4200004,
+       4,
+       1063675494
+      ]
+     ],
+     "why": "max_connection 1..10 (esp_mesh_set_ap_connections); nonzero, so the vote ratio is a real division; vote percentage 0.9, g_mesh_cfg_vote_percent's linked initial value (esp_mesh_set_vote_percentage admits (0, 1]): ratio 1/10 < 0.9"
+    }
+   ]
+  },
+  "21": {
+   "sha256": "972a728d5ded23205057de2e6b69a34d816c5a765372a0021719067b63759de3",
+   "label": false,
+   "reason": "in-domain twins of a case the g_log_level screen labels",
+   "twins": [
+    {
+     "set": [
+      [
+       4203720,
+       4,
+       3
+      ],
+      [
+       4201013,
+       1,
+       1
+      ],
+      [
+       4200004,
+       4,
+       1063675494
+      ],
+      [
+       4198656,
+       4,
+       4206080
+      ]
+     ],
+     "why": "g_log_level in 0..7 (esp_wifi_internal_set_log_level's bltu 7); max_connection 1..10 (esp_mesh_set_ap_connections); nonzero, so the vote ratio is a real division; vote percentage 0.9, g_mesh_cfg_vote_percent's linked initial value (esp_mesh_set_vote_percentage admits (0, 1]); mesh_select_router returns a record pointer (or NULL); the twin points it into case memory: ratio 1/1 >= 0.9, log 3"
+    },
+    {
+     "set": [
+      [
+       4203720,
+       4,
+       3
+      ],
+      [
+       4201013,
+       1,
+       1
+      ],
+      [
+       4200004,
+       4,
+       1063675494
+      ],
+      [
+       4198656,
+       4,
+       4206080
+      ]
+     ],
+     "why": "g_log_level in 3 after esp_wifi_init (a1222-fix ruling) (esp_wifi_internal_set_log_level's bltu 7); max_connection 1..10 (esp_mesh_set_ap_connections); nonzero, so the vote ratio is a real division; vote percentage 0.9, g_mesh_cfg_vote_percent's linked initial value (esp_mesh_set_vote_percentage admits (0, 1]); mesh_select_router returns a record pointer (or NULL); the twin points it into case memory: ratio 1/1 >= 0.9, log 1"
+    },
+    {
+     "set": [
+      [
+       4203720,
+       4,
+       3
+      ],
+      [
+       4201013,
+       1,
+       10
+      ],
+      [
+       4200004,
+       4,
+       1063675494
+      ],
+      [
+       4198656,
+       4,
+       4206080
+      ]
+     ],
+     "why": "g_log_level in 0..7 (esp_wifi_internal_set_log_level's bltu 7); max_connection 1..10 (esp_mesh_set_ap_connections); nonzero, so the vote ratio is a real division; vote percentage 0.9, g_mesh_cfg_vote_percent's linked initial value (esp_mesh_set_vote_percentage admits (0, 1]); mesh_select_router returns a record pointer (or NULL); the twin points it into case memory: ratio 1/10 < 0.9, log 3"
+    }
+   ]
+  },
+  "23": {
+   "sha256": "088f2c6f7c8d1a2138fc3caca007a8060b3b7c55cb0def46bca6894d0554c3bc",
+   "reason": "a1 NULL: approved infeasible site 0x1a (review 08)"
+  },
+  "24": {
+   "sha256": "9d28932bbd6f0102b8de4bf47a878bd7477375ca14995dffaaff4ba7604c0144",
+   "label": false,
+   "reason": "in-domain twin of a case the g_log_level screen labels (no votes)",
+   "twins": [
+    {
+     "set": [
+      [
+       4203720,
+       4,
+       3
+      ],
+      [
+       4201013,
+       1,
+       1
+      ],
+      [
+       4200004,
+       4,
+       1063675494
+      ],
+      [
+       4198656,
+       4,
+       4206080
+      ]
+     ],
+     "why": "g_log_level in 0..7 (esp_wifi_internal_set_log_level's bltu 7); max_connection 1..10 (esp_mesh_set_ap_connections); nonzero, so the vote ratio is a real division; vote percentage 0.9, g_mesh_cfg_vote_percent's linked initial value (esp_mesh_set_vote_percentage admits (0, 1]); mesh_select_router returns a record pointer (or NULL); the twin points it into case memory"
+    }
+   ]
+  },
+  "28": {
+   "sha256": "e762f2497cb8b9e6873b205a760df429ce07e1ed1c14b3da36c364a6ef635b21",
+   "reason": "max_connection 0 at the vote-ratio division (+0x146): the fixture's __divsf3 model returns 0.0 for x/0 where libgcc returns +inf, so the +0x160 outcome is not retail's",
+   "twins": [
+    {
+     "set": [
+      [
+       4201013,
+       1,
+       10
+      ],
+      [
+       4200004,
+       4,
+       1063675494
+      ],
+      [
+       4204929,
+       1,
+       1
+      ]
+     ],
+     "why": "max_connection 1..10 (esp_mesh_set_ap_connections); nonzero, so the vote ratio is a real division; vote percentage 0.9, g_mesh_cfg_vote_percent's linked initial value (esp_mesh_set_vote_percentage admits (0, 1]): ratio 1/10 < 0.9"
+    }
+   ]
+  }
+ },
+ "mesh_nwk_process_ie_change": {
+  "0": {
+   "sha256": "ca512e22146d5f56360eabede9a6d10b08b6a3ceeb6f7ad2e8e8e125880af8d9",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "1": {
+   "sha256": "438ddd0ce76c53d7627354c25e8ea9c4f87ac8cf371a8590cd02fc135a23538b",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "2": {
+   "sha256": "be422aec2b92abe3e99112100d812eb9bfb4b15808970ddad6642ef74f58697b",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "3": {
+   "sha256": "8a2968ba911ed7995cce310ff44e421f8cf34c0720ac42b81048751756823c28",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "4": {
+   "sha256": "ca512e22146d5f56360eabede9a6d10b08b6a3ceeb6f7ad2e8e8e125880af8d9",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "5": {
+   "sha256": "438ddd0ce76c53d7627354c25e8ea9c4f87ac8cf371a8590cd02fc135a23538b",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "6": {
+   "sha256": "be422aec2b92abe3e99112100d812eb9bfb4b15808970ddad6642ef74f58697b",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "7": {
+   "sha256": "37d655381b214c0c52cb08ad42979fd9c0ee9fa3d8a387d1cb52e3ac3f316915",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "8": {
+   "sha256": "ca512e22146d5f56360eabede9a6d10b08b6a3ceeb6f7ad2e8e8e125880af8d9",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "9": {
+   "sha256": "438ddd0ce76c53d7627354c25e8ea9c4f87ac8cf371a8590cd02fc135a23538b",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "10": {
+   "sha256": "be422aec2b92abe3e99112100d812eb9bfb4b15808970ddad6642ef74f58697b",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "11": {
+   "sha256": "7f955fdf7c1360cc46b4d07ce12a224e1fd253a3c114720a4a8289f81820eb73",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "12": {
+   "sha256": "9b3f54d895337f8d25ff58a300c70e1e633d0fb7f18eda5545deb25c6758c708",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       4
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x4 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4204562,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb, byte 19 = 0, byte 18 (the parent IE's byte, any value) differing from g_mesh_ie+57 (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "15": {
+   "sha256": "ce25e5028318365d871d7031f0befaf9b5498655506e1a1e8b11c2a6311a3eb2",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       32
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x20 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "19": {
+   "sha256": "fd53adcf7eca30c87b515ac2eda65be4ca810f6257b452b39ded38abdc51eb4c",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "20": {
+   "sha256": "f0d1006621f1b694cfefe1cb664263f4d98abbb5ea984681a191f845b419edd6",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       52
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x34 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4204562,
+       1,
+       1
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb, byte 19 = 0, byte 18 (the parent IE's byte, any value) differing from g_mesh_ie+57 (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "21": {
+   "sha256": "4ff5395bdc97d8145332327d3dbee5279c9d3d746dc080d445c26519398ac4e0",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       4
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x4 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4204562,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb, byte 19 = 0, byte 18 (the parent IE's byte, any value) differing from g_mesh_ie+57 (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "22": {
+   "sha256": "805495602fe4e2c981e6d14a1f537474e3ea737de4a461f84696c4642406ab08",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       52
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x34 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4204562,
+       1,
+       1
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb, byte 19 = 0, byte 18 (the parent IE's byte, any value) differing from g_mesh_ie+57 (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "23": {
+   "sha256": "b06ee7622e15b8dcb1ee4888113edcccd03e0f3e16e53deb31c04100ae456457",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       8
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x8 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "24": {
+   "sha256": "eb18022ce0c4347ef6c7f84150ff2a776af191463ed30bec4ff16c92cefc084b",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "25": {
+   "sha256": "2b33dad1f149c4f91aa090f3e15810da51472cd3a714f290c2629014b8bbd9c4",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       52
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x34 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4204562,
+       1,
+       1
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb, byte 19 = 0, byte 18 (the parent IE's byte, any value) differing from g_mesh_ie+57 (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "26": {
+   "sha256": "59ccac429dcfb27a19558fde0a8f7bfe743849ed035ddb9ee5095d7f982f9748",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "27": {
+   "sha256": "68f2036d801433307ab375edf3b27f67e60fbabd76d4149acf0425100d6b2964",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       52
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4209632,
+       4,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x34 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4209632,
+       4,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4204562,
+       1,
+       1
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4209632,
+       4,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb, byte 19 = 0, byte 18 (the parent IE's byte, any value) differing from g_mesh_ie+57 (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4209632,
+       4,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "28": {
+   "sha256": "12af1d1d0af72a29299a29d71526bfb538e7518d3d0220bac185a5a195fb0192",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "29": {
+   "sha256": "388b2d09f4c5534530b58f75bf45c57af9f7a23a941692e84c0d63e1f99dd6f0",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       52
+      ],
+      [
+       4204563,
+       1,
+       1
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x34 and byte 19 = 1, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       1
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb and byte 19 = 1, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       11
+      ],
+      [
+       4204563,
+       1,
+       1
+      ],
+      [
+       4204562,
+       1,
+       1
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0xb, byte 19 = 1, byte 18 (the parent IE's byte, any value) differing from g_mesh_ie+57 (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "30": {
+   "sha256": "99fd6194eaf14dff848c7be0273fabcc347f682617e269037419c3f3787f7f17",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "31": {
+   "sha256": "2c8f9d720b1fd43b0202a4d15655ed481c3c09d23e64b65354ba65836522a1d8",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "32": {
+   "sha256": "d17b9a77cae77f2fde5299008ac757f3155e3ba84a62d4a19688e701932569a3",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       8
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x8 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "33": {
+   "sha256": "abf89b4d5889efbcfb18bdb13cd50db4cf8d0fb9857a43e35a89af60454e4dbb",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "34": {
+   "sha256": "2dc5610ebb565dfe00b28f63425921220990b599be117defcebdc8b6a1f39efd",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "36": {
+   "sha256": "e847941e8d8bf090d2813e26d0d6ff1a0a2a48a273cfb1f17f55130adc502685",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       36
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x24 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    },
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ],
+      [
+       4208252,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "37": {
+   "sha256": "dfd5fbb630820001da96d13397ce8ee1cb86045aff142d00138b2d343ec95164",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "38": {
+   "sha256": "c171ee7677c45c73513521ec983809f466eda4a2bcfc79e843db64887790415a",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "39": {
+   "sha256": "e372a6769094a4d1c048c09a9730cb12bfb8292f9f30d9b332726c0483379019",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "40": {
+   "sha256": "1cc6040254b893b3dc28c478bc2b23c00ecd211b74fd42865711ece372ceca52",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "41": {
+   "sha256": "fc2b11b53adbca27755491b2268cc1a9ba249779c1822bdae1b67c93c27b38f7",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "42": {
+   "sha256": "8221611b3f3cc5203db781317fd1823fa1922a2e033d2ce73c287fbd4b208c1c",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "43": {
+   "sha256": "0c1ac6b42dacd21f4d635e2dc9e97ca6e9831d815e9bee6fae49853c885009c7",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "44": {
+   "sha256": "a66a845fc29fd1bc31184f127ef9b8ecf2de6cf561083b89c0f9720d40038d99",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "45": {
+   "sha256": "4a5c58ae97513b3a8faf4a9bc466347dd4b40b78932d4002f5784aa667cbfb92",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "46": {
+   "sha256": "9d65c040be17f64443213a7f540cb369c3c6d8330cd25ce1c5ddca34701fd2e8",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "47": {
+   "sha256": "53d5dc3c0b6e3959c39d3667324e1771353d4282a2ff84430aac18a7884b89f4",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "48": {
+   "sha256": "7a4edc0cefd7f6644c5291b89dcead5f1c05f6fb2bc06aa9346743393cc97ef1",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "49": {
+   "sha256": "eef41c356000d0cf85ea4f5831f07cea0793917a2319f3f21fb2b5ac05c7e84e",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "50": {
+   "sha256": "bec9fe86dbb4a782253800b2be58f1843e9d920145c4535527bb03e705dd5192",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "51": {
+   "sha256": "c97b6cd30ffedb0568d828ad3e6da92d2f2693eb75cdadc50a1ae2da2df878c9",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "52": {
+   "sha256": "f2ac704cc840d4a1f3aaf93984dcfa22081975d523e90c5c02319c3f99969a0c",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "53": {
+   "sha256": "a5813ebb6cd2e20972d55d1e5af6537b8d0f2734c8a0d72d1c58d4b5fa89e9d6",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "54": {
+   "sha256": "de2514dc2b3ff62541ea2028c7bf20575c1714e57e5a9bd72bd314dab4f08470",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "55": {
+   "sha256": "1736bd4efd4105e03bbced96ebeab395dace46d3646925766b65a8c8156d74d3",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "56": {
+   "sha256": "61048cfa860d79f17713f7ab1d13b11b4322c586b88af2e2d09157069b2d481a",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "57": {
+   "sha256": "9748799eecb055f9d53ab74b154c8fa2b96a2802ca70c36e5097ba45c361cf2a",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "58": {
+   "sha256": "a43e533611956a3db1cf838d410fff707a3efe49ce1a7ed6da66c957c10a16b1",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "59": {
+   "sha256": "4912c7ae046fafe0ea3122b2a200f075b8ccba9a26bac9b10368c53846bd01f1",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  },
+  "60": {
+   "sha256": "1366cf242bc6ce4c388315f0758da0fd26b6e5c9ed9251449688eee617ce5620",
+   "label": false,
+   "reason": "in-domain twins of a case whose MIE_CHANGE payload no sender produces",
+   "twins": [
+    {
+     "set": [
+      [
+       4204544,
+       4,
+       64
+      ],
+      [
+       4204563,
+       1,
+       0
+      ],
+      [
+       4203736,
+       1,
+       1
+      ]
+     ],
+     "why": "MIE_CHANGE mask 0x40 and byte 19 = 0, as a sender posts them (PROOF-mesh_nwk_process_ie_change-senders.md); globals in their screened sets (g_mesh_self_organized and g_mesh_is_root are C bools, g_mesh_topology 0/1, log 0..7)"
+    }
+   ]
+  }
+ },
+ "mesh_set_self_organized": {
+  "0": {
+   "sha256": "52d983d165df160c42e7e0281541785f513d9df880953190b30122f49ff8468f",
+   "label": false,
+   "reason": "an in-domain pre-init twin is wanted (review 74: the level-0 arm is reachable before init)",
+   "twins": [
+    {
+     "set": [
+      [
+       4196416,
+       4,
+       0
+      ],
+      [
+       4203360,
+       4,
+       0
+      ]
+     ],
+     "why": "pre-init case (review 74 A2): before the first esp_wifi_init g_log_level is 0 (.bss) and g_osi_funcs_p NULL; the public wrapper calls this body ungated while esp_mesh_is_nwk_inited() is 0"
+    }
+   ]
+  }
+ },
+ "mesh_set_router": {
+  "14": {
+   "sha256": "6f2edbe6ba3513dfa8969689724d87f6ff4821eadff11bf77c2fdfb2cacff7a5",
+   "label": false,
+   "reason": "an in-domain pre-init twin is wanted (review 74: the level-0 arm is reachable before init)",
+   "twins": [
+    {
+     "set": [
+      [
+       4196416,
+       4,
+       0
+      ],
+      [
+       4203360,
+       4,
+       0
+      ]
+     ],
+     "why": "pre-init case (review 74 A2): before the first esp_wifi_init g_log_level is 0 (.bss) and g_osi_funcs_p NULL; the public wrapper calls this body ungated while esp_mesh_is_nwk_inited() is 0"
+    }
+   ]
+  },
+  "12": {
+   "sha256": "7a3eede64e3c2a73ca45874c27b4196f7bb26a0f568a9ce4540128639470c88d",
+   "label": false,
+   "reason": "an in-domain pre-init twin is wanted (review 74: the level-0 arm is reachable before init)",
+   "twins": [
+    {
+     "set": [
+      [
+       4196416,
+       4,
+       0
+      ],
+      [
+       4203360,
+       4,
+       0
+      ]
+     ],
+     "why": "pre-init case (review 74 A2): before the first esp_wifi_init g_log_level is 0 (.bss) and g_osi_funcs_p NULL; the public wrapper calls this body ungated while esp_mesh_is_nwk_inited() is 0"
+    }
+   ]
+  }
+ },
+ "TOUCH_Deal_with": {
+  "332": {
+   "sha256": "18640a43338e31d2cf50b9a624df6aaf0d0081b27463faceae4eab8a9ef66cbf",
+   "label": false,
+   "reason": "in domain; adds twins with a received password length above 64 for 0x2ae's taken arm (sc-sweep, evidence/c3-snowball-08/libsmartconfig/sweep/README.md)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       65
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 65: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    },
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       255
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 255: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    }
+   ]
+  },
+  "342": {
+   "sha256": "f0e3fc7224e56a8004dd50a91f0837d739d726ecbbf268d45331e9859200019f",
+   "label": false,
+   "reason": "in domain; adds twins with a received password length above 64 for 0x2ae's taken arm (sc-sweep, evidence/c3-snowball-08/libsmartconfig/sweep/README.md)",
+   "twins": [
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       65
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 65: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    },
+    {
+     "set": [
+      [
+       4207735,
+       1,
+       255
+      ]
+     ],
+     "why": "pTouchGlob+119 (the password length: the decoded byte of datum index 1, stored only at +0x30c and +0xf78, beside the index-1 received flag +123) = 255: a peer's ESP-Touch frames carry any byte value and no other state field records it, so a length above g_pwd_max_len (64; its only other writer, esp_smartconfig_internal_set_encrypt, is dead) is producible (0x2ae)"
+    }
+   ]
+  }
  }
 }
