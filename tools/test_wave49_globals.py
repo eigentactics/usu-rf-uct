@@ -83,8 +83,18 @@ for key, fact in facts.items():
     row = next(r for r in gw["objects"].values() if r["name"] == name)
     f = row["fields"][field]
     adm = fact["values"] if "values" in fact else list(range(fact["range"][0], fact["range"][1] + 1))
-    rows[key] = [row["escapes"], f.get("unconstrained"), f.get("initial") in adm, Path(here.parents[1] / fact["proof"]).is_file()]
+    rows[key] = [row["escapes"], f.get("unconstrained"), f.get("initial", 0) in adm, Path(here.parents[1] / fact["proof"]).is_file(),
+                 bool(fact.get("reviewed"))]
 out["facts"] = rows
+# A-1222-full: the reviewed SnifGlob+20 fact screens esp_smartconfig_stop_local (escaping census row); without
+# "reviewed" the escaping row stays unconstrained
+snif = W.LAYOUT["SnifGlob"][1] + 20
+def snif_bad(facts2, v):
+    mem = bytearray(0x4000)
+    mem[snif:snif + 4] = v.to_bytes(4, "little")
+    return [b[0] for b in T._w49_global_bad(T._w49_global_fields("esp_smartconfig_stop_local", gw, facts2), mem)]
+unrev = copy.deepcopy(facts); unrev["SnifGlob+20:4"].pop("reviewed")
+out["snif"] = [snif_bad(facts, 0x17161514), [snif_bad(facts, v) for v in (0, 1, 2, 3)], snif_bad(unrev, 0x17161514)]
 print(json.dumps(out))
 """
 
@@ -135,13 +145,22 @@ class Wave49Globals(unittest.TestCase):
         self.assertEqual(self.r["mut_nofact"], [])
 
     def test_facts_override_only_non_constant_rows(self):
-        self.assertEqual(set(self.r["facts"]), {"g_SC_Select+0:4", "g_ET_TimeOut+0:4"})
-        for key, (escapes, unconstrained, initial_admitted, proof) in self.r["facts"].items():
+        self.assertEqual(set(self.r["facts"]), {"g_SC_Select+0:4", "g_ET_TimeOut+0:4", "SnifGlob+20:4"})
+        for key, (escapes, unconstrained, initial_admitted, proof, reviewed) in self.r["facts"].items():
             with self.subTest(key=key):
-                self.assertEqual(escapes, [])
-                self.assertEqual(unconstrained, "non_constant")
+                if reviewed:   # an escaping row only under an independently reviewed fact
+                    self.assertEqual(unconstrained, "escape")
+                else:
+                    self.assertEqual(escapes, [])
+                    self.assertEqual(unconstrained, "non_constant")
                 self.assertTrue(initial_admitted)
                 self.assertTrue(proof)
+
+    def test_reviewed_fact_on_an_escaping_field(self):
+        fill, admitted, unreviewed = self.r["snif"]
+        self.assertEqual(fill, ["SnifGlob+20"])
+        self.assertEqual(admitted, [[], [], ["SnifGlob+20"], []])
+        self.assertEqual(unreviewed, [])
 
 
 if __name__ == "__main__":

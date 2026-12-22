@@ -198,13 +198,25 @@ TARGET_CALL_BYTES = {
 #    CRC argument; real, the node it returns is the one retail returns for that state (coordinator
 #    2026-12-19). Its own stub callees (esp_wifi_set_channel, chm_get_band_from_chan, esp_crc8) are
 #    checked against STUB_RETURNS as the target's (targets._w49_stub_domain).
+#  sc_recv_callback_broadcast -> sc_data_frame, sc_get_data_index, sc_group_frame, sc_start_frame and
+#    sc_get_group_index (sc_esptouch_v2.o, KEEP_REAL_MEMBERS; audit A-1222-full): each takes the body's
+#    s1 = packet length - row offset (u16; +0x280, passed in a0 at +0x28a, +0x298, +0x58e, +0x59a,
+#    +0x63c). The first three are pure functions of it; sc_start_frame also reads and writes the group
+#    count g_config_data+0xa37 (and reads +0xa39), and sc_get_group_index calls it. Stubbed, a case could
+#    pair a data index or frame kind with an s1 that never yields it (data index 0 or 9, which no s1
+#    gives); real, every result is the one retail computes from the case's own packet and row.
 KEEP_REAL = {
     "sc_get_ssid_passwd": frozenset({"sc_decode_data", "sc_decode_data.part.0"}),
     "sc_recv_completed": frozenset({"sc_decode_data.part.0", "sc_cmp_bssid_crc"}),
+    "sc_recv_callback_broadcast": frozenset({"sc_data_frame", "sc_get_data_index", "sc_group_frame",
+                                             "sc_start_frame", "sc_get_group_index"}),
 }
+# Sections of the target's own member that both images keep (w49real.o); () when every real callee
+# comes from another member (KEEP_REAL_MEMBERS).
 KEEP_REAL_SECTIONS = {
     "sc_get_ssid_passwd": (".text.sc_decode_data", ".text.sc_decode_data.part.0", ".bss.g_config_data"),
     "sc_recv_completed": (".text.sc_decode_data.part.0", ".bss.g_config_data"),
+    "sc_recv_callback_broadcast": (),
 }
 # Real callees local to the member (a compiler clone) that the candidate names: global in w49real.o.
 KEEP_REAL_GLOBALIZE = {
@@ -213,6 +225,11 @@ KEEP_REAL_GLOBALIZE = {
 # Real callees from another member (target -> {member: sections}); linked into both images.
 KEEP_REAL_MEMBERS = {
     "sc_recv_completed": {"sc_ieee80211.o": (".text.sc_cmp_bssid_crc", ".rodata.sc_cmp_bssid_crc.str1.4")},
+    # g_config_data's own section comes along: sc_start_frame addresses it through its member's anchor,
+    # and the LAYOUT rule places it at the arena slot the body's g_config_data resolves to.
+    "sc_recv_callback_broadcast": {"sc_esptouch_v2.o": (
+        ".text.sc_data_frame", ".text.sc_get_data_index", ".text.sc_group_frame", ".text.sc_start_frame",
+        ".text.sc_get_group_index", ".rodata.sc_start_frame.str1.4", ".bss.g_config_data")},
 }
 
 

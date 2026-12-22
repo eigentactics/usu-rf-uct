@@ -13,7 +13,8 @@ Conditions (dicts, `domain_label.conditions_of(memory)`):
   realizes nothing). The delivered a0 (and a1, for a 64-bit result) is tagged and tracked like an argument.
   A stub called from outside the body (by another function the body called) cannot be tracked: it
   realizes on delivery, as before;
-- {"kind": "global", "name", "off", "at", "width", "values"}: a body load from the field (arena offset
+- {"kind": "global", "name", "off", "at", "width", "values"} (or "exclude": the listed values are the out-of-domain
+  ones, audit A-1222-full): a body load from the field (arena offset
   `at`, `width` bytes, any overlap) while its value is not in `values`, and the body uses the loaded
   register (R-A; a log-only use is not a use). A load outside the body realizes on the load, as before;
 - {"kind": "arg", "wrong": [[reg, ...], ...]}: one list per real call site of the registers in which the
@@ -302,6 +303,10 @@ def tag_of(index):
 
 
 def global_realized(condition, value):
+    """The field holds a value outside the condition's set, or (an "exclude" condition, audit A-1222-full) one of
+    its excluded values."""
+    if "exclude" in condition:
+        return value in set(condition["exclude"])
     return value not in set(condition["values"])
 
 

@@ -115,3 +115,9 @@ No coverage (whole/candidate) changed.
 
 Retail listings stay outside the repository. To regenerate them, run
 `riscv32-esp-elf-objdump -dr --disassemble=SYM` on the pinned archives.
+
+## libsmartconfig and libmesh
+
+The libsmartconfig and libmesh fixes are in [README-scmesh.md](README-scmesh.md) (lane a1222-scmesh).
+That file covers the screens, the proofs (class L included), reviews 74 and 76, and the lowering
+tables (`lowering.json`).

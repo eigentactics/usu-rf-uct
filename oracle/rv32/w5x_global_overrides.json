@@ -1,20 +1,19 @@
 {
- "about": "Audit A-1222 (coordinator rulings 2026-12-22): value sets for libmesh screen (iii) fields that tools/mesh_global_writers.py leaves unconstrained, from a hand census of the pinned archives (evidence/c3-snowball-08/audit-a1222/libmesh/README.md). targets._w5x_stub_domain checks them like census fields (a path-sensitive condition per field) and makes twins: an out-of-set value becomes the set's largest member when above it, else its smallest. An over-tight set only removes credit.",
+ "about": "Audit A-1222 (coordinator rulings 2026-12-22): value sets for libmesh screen (iii) fields that tools/mesh_global_writers.py leaves unconstrained, from a hand census of the pinned archives (evidence/c3-snowball-08/audit-a1222/libmesh/README.md). targets._w5x_stub_domain checks them like census fields (a path-sensitive condition per field) and makes twins: an out-of-set value becomes the set's largest member when above it, else its smallest. An over-tight set only removes credit. A rule may give \"installed_values\" (the set when the case's g_osi_funcs_p is non-NULL) and \"twin\" (the value a twin takes when it is admitted).",
  "osi_why": "NULL OS adapter in a body an app cannot call directly: esp_mesh_init needs esp_wifi_init, which installs g_osi_funcs_p for good (review 40, item 5)",
  "fields": {
   "g_log_level": {
    "0:4": {
     "values": [
      0,
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7
+     3
     ],
-    "why": "only writer esp_wifi_internal_set_log_level stores a0 after bltu 7,a0 (0..7); .bss, so 0 before"
+    "installed_values": [
+     3
+    ],
+    "twin": 3,
+    "why": "default sdkconfig: the only store, esp_wifi_internal_set_log_level (esp_private/wifi.h, not public), is called only by wifi_init.c's static esp_wifi_set_log_level inside esp_wifi_init with the Kconfig level, 3 (CONFIG_LOG_MAXIMUM_LEVEL = CONFIG_LOG_DEFAULT_LEVEL = INFO); .bss, so 0 before the first esp_wifi_init (a1222-fix ruling 2026-12-22; audit-a1222-full/libmesh/G_LOG_LEVEL.md)",
+    "installed_why": "g_log_level is 3 once the OS adapter is installed: esp_wifi_init stores the Kconfig level (3) before esp_wifi_init_internal installs g_osi_funcs_p, and no public API stores it again (a1222-fix ruling 2026-12-22; audit-a1222-full/libmesh/G_LOG_LEVEL.md)"
    }
   },
   "g_mesh_self_organized": {
@@ -43,6 +42,40 @@
     ],
     "why": "max_connection: esp_mesh_set_ap_connections stores 1..10 (blez, bge 10-nonmesh); esp_mesh_set_config compares with 10 (not fully traced); esp_mesh_init/stop memset 0"
    }
+  },
+  "g_mesh_topology": {
+   "0:4": {
+    "values": [
+     0,
+     1
+    ],
+    "why": "g_mesh_topology (libnet80211 .bss, so 0 first): stores only esp_mesh_init (sw zero) and esp_mesh_set_topology (sw a0 after bltu 1,a0); its one address escape, net80211_data_ptr_init into the ROM's g_mesh_topology_ptr, is only read by ROM (ieee80211_encap_esfbuf, all three C3 ROM revisions) (audit-a1222-full/libmesh/NOTES-mesh-a.md)"
+   }
+  },
+  "s_history_root_backoff": {
+   "0:1": {
+    "values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "why": "retry counter: its three stores (anchor .LANCHOR55, mesh_parent.o only) are mesh_nwk_process_nvs_settings +0x78 (old+1, reset to 0 at +0x26c when above 10, no call between) and +0x26c, and esp_mesh_parent_select +0x744 (0); all on the nwk task, so 0..10 at entry (PROOF-mesh_nwk_process_nvs_settings-backoff.md); twins take 1, a value one increment reaches (review 74 C5: 10 needs a path not shown)",
+    "twin": 1
+   }
   }
+ },
+ "pre_init_bodies": {
+  "mesh_set_self_organized": "esp_mesh_set_self_organized calls it directly while esp_mesh_is_nwk_inited() is 0, the boot state (review 74 A2)",
+  "mesh_set_router": "esp_mesh_set_router calls it directly while esp_mesh_is_nwk_inited() is 0 (review 74 A2; its @attention is not a precondition, coordinator ruling 2026-12-22)",
+  "esp_mesh_insert_group_addr": "esp_mesh_set_group_id calls it with no init gate (review 74 A2)",
+  "esp_mesh_delete_group_addr": "esp_mesh_delete_group_id calls it with no init gate (review 74 A2)"
  }
 }
