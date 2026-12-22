@@ -11,17 +11,17 @@
   "2026-12-18 naked ROM-bound bodies measured by JTAG",
   "2026-12-20 Kconfig gates vs runtime gates",
   "2026-12-21 points-to lemma assumptions",
-  "2026-12-21 non-default chip-revision ROM binding"
+  "2026-12-21 non-default chip-revision ROM binding",
+  "2026-12-21 coordinator rulings on this desk (relabel 2, analysis debt 2, P-SAR2-COLD)"
  ],
  "method": "README-desk.md",
  "summary": {
+  "analysis debt (coordinator 2026-12-21) / analysis-debt": 2,
   "board proposal / P-SAR2-COLD": 1,
-  "open: analysis debt (prior terminal disposition stands pending review) / cert-test-only": 1,
-  "open: analysis debt (prior terminal disposition stands pending review) / no-c3-caller": 1,
   "reconfirmed / cert-test-only": 31,
   "reconfirmed / no-c3-caller": 41,
   "reconfirmed / superseded-by-esp-idf": 8,
-  "reconfirmed terminal; relabel proposed / disabled-by-esp-idf": 2
+  "relabelled (coordinator 2026-12-21) / disabled-by-esp-idf": 2
  },
  "bodies": {
   "phy_delay_cal_phase": {
@@ -334,7 +334,7 @@
     "components/esp_phy/src/phy_init_esp32hxx.c (built only for H-series targets: esp_phy/CMakeLists.txt:31)",
     "components/esp_phy/include/esp_private/phy.h (declaration)"
    ],
-   "desk": "reconfirmed terminal; relabel proposed",
+   "desk": "relabelled (coordinator 2026-12-21)",
    "now": "disabled-by-esp-idf",
    "basis": "snowball-05 recorded cert-test-only from the archive census alone and missed an ESP-IDF source caller (idf_refs). Both routes need a non-default Kconfig: librftest.a (CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n) and the idf_refs call site. Under the 2026-12-20 ruling this is disabled-by-esp-idf (cert-test-only is its librftest special case); terminal either way. Archive references: librftest only."
   },
@@ -368,9 +368,9 @@
     "libphy.a(phy_rfpll.o) .text.chip_v7_set_chan"
    ],
    "idf_refs": [],
-   "desk": "open: analysis debt (prior terminal disposition stands pending review)",
-   "now": "no-c3-caller",
-   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+230 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 230, the setter chan14_mic_enable +0x8; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 230 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer."
+   "desk": "analysis debt (coordinator 2026-12-21)",
+   "now": "analysis-debt",
+   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+230 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 230, the setter chan14_mic_enable +0x8; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 230 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt."
   },
   "chan14_mic_enable": {
    "member": "phy_basic.o",
@@ -593,9 +593,9 @@
     "librftest.a(wifi.o) .text.run_rftest_case"
    ],
    "idf_refs": [],
-   "desk": "open: analysis debt (prior terminal disposition stands pending review)",
-   "now": "cert-test-only",
-   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+239 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 239, the setter phy_11p_set +0x1a; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 239 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer."
+   "desk": "analysis debt (coordinator 2026-12-21)",
+   "now": "analysis-debt",
+   "basis": "Its in-image call site is chip_v7_set_chan (whole), gated on phy_param+239 != 0. The snowball-05 writer census (phy-param-flags/romscan.py) looked for constant-address ROM stores into phy_param, but ROM reaches phy_param only through a pointer: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in the ROM .bss word phy_param_rom (0x3fcdf830 in rev3 and rev101). This desk's censuses (README-desk.md): phyparam_writers.py (anchor/addend-aware CFG dataflow over libphy, libbtbb, libcoexist, libbtdm_app(+flash), libpp, libnet80211) finds exactly one store that can write byte 239, the setter phy_11p_set +0x1a; the bounded-loop and index stores (txcal_gain_check: bytes 14..145; phy_rfcal_data_sub restore arm: unreachable, its only caller rf_cal_data_backup passes 1; phy_set_rate/_xiaomi: themselves cert-test/no-c3-caller) do not reach it. romparam.py (comment-free, phy_param_rom-tracking) finds no ROM store through phy_param_rom at 239 in rev3 (12 slot readers) or rev101 (17). Open: phy_param-derived pointers live in argument registers at 107 RAM and 29/36 ROM call sites (mostly g_phyFuns/rom_phyFuns indirect calls). Under the 12-21 points-to ruling (A-EXT not a bare premise) each needs a callee arity/summary before the writer claim is complete. Not a board candidate: no known writer. Coordinator 2026-12-21: moved from the snowball-05 terminal disposition to analysis debt."
   },
   "phy_chan_pwr_backoff": {
    "member": "phy_feature.o",
@@ -642,7 +642,7 @@
     "components/esp_phy/src/phy_init.c:580,595 esp_mac_bb_power_up/down (inside #if CONFIG_MAC_BB_PD, the renamed ESP_PHY_MAC_BB_PD: Kconfig default n, depends on FREERTOS_USE_TICKLESS_IDLE)",
     "components/esp_phy/include/esp_private/phy.h (declaration)"
    ],
-   "desk": "reconfirmed terminal; relabel proposed",
+   "desk": "relabelled (coordinator 2026-12-21)",
    "now": "disabled-by-esp-idf",
    "basis": "snowball-05 recorded cert-test-only from the archive census alone and missed an ESP-IDF source caller (idf_refs). Both routes need a non-default Kconfig: librftest.a (CONFIG_ESP_PHY_ENABLE_CERT_TEST, default n) and the idf_refs call site. Under the 2026-12-20 ruling this is disabled-by-esp-idf (cert-test-only is its librftest special case); terminal either way. Archive references: librftest only."
   },
@@ -878,7 +878,7 @@
    ],
    "desk": "board proposal",
    "proposal": "P-SAR2-COLD",
-   "basis": "ROM-bound by esp32c3.rom.eco3.ld, so only a C3_ROM_OVERRIDE image runs this C; it is a naked trampoline, measured by JTAG (12-18 ruling). Its only reference is rom1_phy_i2c_init1 (libphy phy_i2c.o .iram1 +0x3f4, whole), which calls it with 1400 only when the g_phyFuns +440 I2C read (block 105, SAR2 initial-code field) returns 0. The A3 JTAG round (libphy/a3-jtag-20261219T054435) found the field non-zero on warm boots; README records 0x000 after power-on. The gate is a power-on hardware state of the C3 itself, reached by ordinary operation (first PHY enable after power-up), so this is a board item, not a disposition."
+   "basis": "ROM-bound by esp32c3.rom.eco3.ld, so only a C3_ROM_OVERRIDE image runs this C; it is a naked trampoline, measured by JTAG (12-18 ruling). Its only reference is rom1_phy_i2c_init1 (libphy phy_i2c.o .iram1 +0x3f4, whole), which calls it with 1400 only when the g_phyFuns +440 I2C read (block 105, SAR2 initial-code field) returns 0. The A3 JTAG round (libphy/a3-jtag-20261219T054435) found the field non-zero on warm boots; README records 0x000 after power-on. The gate is a power-on hardware state of the C3 itself, reached by ordinary operation (first PHY enable after power-up), so this is a board item, not a disposition. Coordinator 2026-12-21: board proposal; the board agent checks whether the bench host can power-cycle the USB port, otherwise rig-gap pending an owner replug."
   },
   "get_chip_version": {
    "member": "phy_init.o",

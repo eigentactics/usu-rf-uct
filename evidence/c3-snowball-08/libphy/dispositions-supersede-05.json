@@ -2,13 +2,44 @@
  "schema": "c3-snowball-dispositions/1 (superseding record)",
  "archive": "libphy.a",
  "date": "2026-12-18",
- "supersedes": "evidence/c3-snowball-05/dispositions.json (rom1_txpwr_cal_track, blocked-rom-equiv)",
+ "supersedes": "evidence/c3-snowball-05/dispositions.json (rom1_txpwr_cal_track, blocked-rom-equiv; 2026-12-21 phy-desk: phy_track_temp_debug, phy_freq_mem_backup, chan14_mic_cfg, phy_11p_set)",
  "bodies": {
   "rom1_txpwr_cal_track": {
    "was": "blocked-rom-equiv",
    "now": "reached (C caller)",
    "why_the_old_disposition_was_wrong": "The snowball-05 record treated the body as entered only by a tail jump from mask-ROM rom_wifi_track_tx_power / rom_bt_track_tx_power. On this rig's chips the image links esp32c3.rom.eco3.ld, which binds those two callers to ROM (0x40001c2c, 0x40001c28) but does not bind rom1_txpwr_cal_track: it appears only in esp32c3.rom.eco7.ld (0x40001c08). So rom1_txpwr_cal_track is ordinary libphy C in our images, and its callers are ROM-override bodies (tools/rom-override/bodies.json, phy_track.o) whose C replaces the mask-ROM copy in a C3_ROM_OVERRIDE image, so the caller is attributable C.",
    "reach": "the libphy A3 C3_ROM_OVERRIDE + libphy coverage round (C3-only, channel 1, 10 dBm cap, no AP): COVER fn=rom1_txpwr_cal_track caller=rom_wifi_track_tx_power, whose own first caller is phy_param_track_tot. Receipt and log: see the libphy README section."
+  },
+  "phy_track_temp_debug": {
+   "was": "cert-test-only",
+   "now": "disabled-by-esp-idf",
+   "why_the_old_disposition_was_wrong": "snowball-05 found only the librftest.a caller and missed an ESP-IDF source caller; that caller is also compiled out by default (phy_init.c:298 under CONFIG_ESP_PHY_PLL_TRACK_TEMP_DEBUG, default n). Both routes need a non-default Kconfig, so the body is disabled-by-esp-idf (2026-12-20 Kconfig ruling); still terminal.",
+   "ruling": "coordinator 2026-12-21: relabel approved"
+  },
+  "phy_freq_mem_backup": {
+   "was": "cert-test-only",
+   "now": "disabled-by-esp-idf",
+   "why_the_old_disposition_was_wrong": "snowball-05 found only the librftest.a caller and missed an ESP-IDF source caller; that caller is also compiled out by default (phy_init.c:580/595 esp_mac_bb_power_up/down under CONFIG_MAC_BB_PD = ESP_PHY_MAC_BB_PD, default n). Both routes need a non-default Kconfig, so the body is disabled-by-esp-idf (2026-12-20 Kconfig ruling); still terminal.",
+   "ruling": "coordinator 2026-12-21: relabel approved"
+  },
+  "chan14_mic_cfg": {
+   "was": "no-c3-caller",
+   "now": "analysis-debt (not terminal)",
+   "why_the_old_disposition_was_wrong": "The approved basis (only the setter writes phy_param+230; ROM checked for constant-address stores) misses the ROM pointer channel: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in phy_param_rom (0x3fcdf830), read by 12 rev3 / 17 rev101 ROM functions.",
+   "narrowing": "desk/phyparam_writers.py: the only RAM store reaching byte 230 is the setter; desk/romparam.py: no ROM store through phy_param_rom reaches it. Open: phy_param-derived pointers are live in argument registers at 107 RAM and 29 (rev3) / 36 (rev101) ROM call sites, mostly g_phyFuns/rom_phyFuns indirect calls.",
+   "closes_when": "callee summaries (arity or stores through the argument) or resolved slot targets for those call sites, per the 2026-12-21 points-to ruling (A-EXT not a bare premise)",
+   "ruling": "coordinator 2026-12-21: move to analysis debt"
+  },
+  "phy_11p_set": {
+   "was": "cert-test-only",
+   "now": "analysis-debt (not terminal)",
+   "why_the_old_disposition_was_wrong": "The approved basis (only the setter writes phy_param+239; ROM checked for constant-address stores) misses the ROM pointer channel: phy_get_romfunc_addr calls ROM rom_phy_param_addr(&phy_param), which stores it in phy_param_rom (0x3fcdf830), read by 12 rev3 / 17 rev101 ROM functions.",
+   "narrowing": "desk/phyparam_writers.py: the only RAM store reaching byte 239 is the setter; desk/romparam.py: no ROM store through phy_param_rom reaches it. Open: phy_param-derived pointers are live in argument registers at 107 RAM and 29 (rev3) / 36 (rev101) ROM call sites, mostly g_phyFuns/rom_phyFuns indirect calls.",
+   "closes_when": "callee summaries (arity or stores through the argument) or resolved slot targets for those call sites, per the 2026-12-21 points-to ruling (A-EXT not a bare premise)",
+   "ruling": "coordinator 2026-12-21: move to analysis debt"
   }
- }
+ },
+ "history": [
+  "2026-12-21 phy-desk (coordinator rulings of 2026-12-21): four bodies added; evidence libphy/README-desk.md and libphy/desk.json"
+ ]
 }

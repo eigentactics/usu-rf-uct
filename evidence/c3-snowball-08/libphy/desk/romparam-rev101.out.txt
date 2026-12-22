@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Output of: romparam.py 3fcdf830 230,239 over objdump -d esp32c3_rev101_rom.elf
 # functions accessing the slot word 0x3fcdf830: 17
 rom_set_chan_reg: slot accesses [('0x4003b8cc', 'lw'), ('0x4003b8e8', 'lw'), ('0x4003b910', 'lw'), ('0x4003b92c', 'lw'), ('0x4003b942', 'lw')]
     ('escape', '0x4003b8e6', 'call indirect with a5=0', '-')

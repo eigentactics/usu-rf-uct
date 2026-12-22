@@ -12,17 +12,17 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
   re-checked here against the current rulings with independent tools. `rom_i2c_sar2_init_code`
   had no disposition.
 
-This is a desk pass only: no board round, no ledger change, and `dispositions.json` and the
-snowball-05 record are unchanged. `desk.json` is a proposal, and the coordinator decides how to
-record it.
+This is a desk pass only: no board round and no ledger change. `dispositions.json` and the
+snowball-05 record are unchanged; the coordinator's 2026-12-21 rulings on four bodies are recorded
+in `dispositions-supersede-05.json` (with a history line) and in `desk.json`.
 
 | Outcome | Bodies |
 |---|---:|
 | reconfirmed no-c3-caller | 41 |
 | reconfirmed cert-test-only | 31 |
 | reconfirmed superseded-by-esp-idf | 8 |
-| terminal, relabel to disabled-by-esp-idf proposed | 2 |
-| open: analysis debt (the prior disposition stands pending review) | 2 |
+| relabelled disabled-by-esp-idf (coordinator 2026-12-21) | 2 |
+| analysis debt (coordinator 2026-12-21; was terminal) | 2 |
 | board proposal | 1 |
 
 ## Method
@@ -65,7 +65,9 @@ record it.
   - `tsens_temp_read1`, `tsens_dac_cal1` and `tsens_dac_to_index` are reached only through the
     superseded `phy_get_tsens_value`.
 
-## Relabel proposed (2): cert-test-only → disabled-by-esp-idf
+## Relabelled (2): cert-test-only → disabled-by-esp-idf
+
+Approved by the coordinator on 2026-12-21 and recorded in `dispositions-supersede-05.json`.
 
 snowball-05 missed an ESP-IDF source caller for each of these two bodies. Each newly found call
 site is also compiled out by default, so both bodies stay terminal:
@@ -74,7 +76,11 @@ site is also compiled out by default, so both bodies stay terminal:
 - **`phy_freq_mem_backup`:** `phy_init.c:580/595` (`esp_mac_bb_power_up`/`_down`), under
   `CONFIG_MAC_BB_PD`, which is `ESP_PHY_MAC_BB_PD` (default n).
 
-## Open (2): the phy_param flag writers behind chan14_mic_cfg and phy_11p_set
+## Analysis debt (2): the phy_param flag writers behind chan14_mic_cfg and phy_11p_set
+
+The coordinator ruled on 2026-12-21 that both bodies move from their snowball-05 terminal
+dispositions to analysis debt until the call sites below have callee summaries. The census
+narrowing below is the evidence; the change is recorded in `dispositions-supersede-05.json`.
 
 `chip_v7_set_chan` (whole) calls these two bodies only when a phy_param flag byte is non-zero:
 - `chan14_mic_cfg` when byte +230 is set;
@@ -135,8 +141,9 @@ stored-calibration or PHY-namespace path, the 12-18 PHY-namespace ruling would p
 
 **Expected caller:** `rom1_phy_i2c_init1`.
 
-If the rig cannot power-cycle the port, this body is a rig-gap until the owner can unplug the
-board.
+Coordinator 2026-12-21: this is a board proposal. The board agent checks whether the bench host can
+power-cycle the USB port (uhubctl or similar); if it cannot, the body is a rig-gap until the owner
+replugs the board.
 
 ## Regenerate
 
