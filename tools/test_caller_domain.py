@@ -112,5 +112,8 @@ class CallerDomainScreens(unittest.TestCase):
         self.assertTrue(self.out["mut_call_returns"], "without CALL_RETURNS the twin picks 0x3066")
 
 
+_needs.apply(globals())
+
+
 if __name__ == "__main__":
     unittest.main()
