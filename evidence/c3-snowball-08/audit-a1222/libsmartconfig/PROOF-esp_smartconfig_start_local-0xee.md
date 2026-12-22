@@ -24,7 +24,7 @@ is active … is out of domain."
 
 | Site | Outcome claimed unreachable in domain |
 |---|---|
-| `esp_smartconfig_start_local` 0xee `beqz a0,.L308` | the fall-through to 0xf0 (smartconfig_get_status() != 0) |
+| `esp_smartconfig_start_local` 0xee (branch on a0 zero) | the fall-through to 0xf0 (smartconfig_get_status() != 0) |
 
 The fall-through leads into the "already started" log path and returns -1. Its own class A and B
 logging guards, 0xf6 and 0xfc, are already approved one-way sites.
@@ -76,12 +76,12 @@ reports no bulk write, no unknown-offset store and no seeded hit. Every store ov
 
 | Writer | Store | Bytes +16, +17 after |
 |---|---|---|
-| `esp_smartconfig_start_local` 0x1ac | `sh zero,16(s1)` | 0, 0 |
-| `esp_smartconfig_start_local` 0x230 | `sb a5,17(s1)` (`li a5,1`, 0x22e) | -, 1 |
-| `esp_smartconfig_stop_local` 0xf2 | `sh a5,16(s0)` (`li a5,1`, 0xf0) | 1, 0 |
-| `esp_smartconfig_stop_local` 0x1ca | `sh a5,16(s0)` (a5 = word +20 = 1, from 0x1c6) | 1, 0 |
-| `esp_smartconfig_stop_local` 0x292 | `sh a4,16(s0)` (a4 = 1, from 0x1c4) | 1, 0 |
-| `esp_smartconfig_stop_local` 0x368 | `sh a4,16(s0)` (a4 = 1, from 0x1c4) | 1, 0 |
+| `esp_smartconfig_start_local` 0x1ac | halfword store of 0 at +16 | 0, 0 |
+| `esp_smartconfig_start_local` 0x230 | byte store at +17 of 1 (set at 0x22e) | -, 1 |
+| `esp_smartconfig_stop_local` 0xf2 | halfword store at +16 of 1 (set at 0xf0) | 1, 0 |
+| `esp_smartconfig_stop_local` 0x1ca | halfword store at +16 of the word at +20 = 1 (loaded at 0x1c6) | 1, 0 |
+| `esp_smartconfig_stop_local` 0x292 | halfword store at +16 of 1 (set at 0x1c4) | 1, 0 |
+| `esp_smartconfig_stop_local` 0x368 | halfword store at +16 of 1 (set at 0x1c4) | 1, 0 |
 
 The byte at +17 is 0 at boot (`.bss`). The only store that makes it non-zero is
 `esp_smartconfig_start_local` 0x230.
@@ -92,7 +92,7 @@ Consider a start that reached 0x230. 0x1ac stored halfword 0 there earlier, so a
 +17 = 1. In the next `esp_smartconfig_stop_local` execution (its only entry is `esp_smartconfig_stop`, through
 `esp_smartconfig_internal_stop` and IPC; a stop call whose IPC fails does not run it and so, by premise R,
 does not end the run):
-- 0xc `lhu a4,16(a5)` is non-zero, so 0x18 goes to `.L43` (0x5e).
+- The halfword loaded at 0xc (offset +16) is non-zero, so 0x18 goes to `.L43` (0x5e).
 - 0x5e/0x64: the byte at +16 is 0, not 1, so the function goes to `.L47` (0x98).
 - `.L47` runs straight through to 0xec. Its calls (`esp_wifi_scan_stop`, `esp_wifi_clear_ap_list`,
   `sc_printf` on failure) return to it.

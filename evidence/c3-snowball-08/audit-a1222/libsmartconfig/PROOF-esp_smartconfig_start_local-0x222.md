@@ -12,19 +12,19 @@ Audit A-1222 WRONG finding 1.
 
 | Site | Outcome claimed unreachable |
 |---|---|
-| 0x222 `beq a5,a4,.L316` (a4 = 3) | the fall-through to 0x226 (taken when g_SC_Select is 4 or more) |
+| 0x222, branch to `.L316` when a5 = a4 (a4 = 3) | the fall-through to 0x226 (taken when g_SC_Select is 4 or more) |
 
 ## Argument
 
-- 0x202/0x206 `lui a5,%hi(.LANCHOR2)`; `lw a5,%lo(.LANCHOR2)(a5)` loads g_SC_Select. `.LANCHOR2` is
+- 0x202/0x206 load g_SC_Select (through `.LANCHOR2`) into a5. `.LANCHOR2` is
   `.data.g_SC_Select`, at offset 0.
-- 0x20a `li a4,2`; 0x20c `beq a5,a4,.L312`; 0x210 `bltu a4,a5,.L313`.
+- 0x20a sets a4 = 2; 0x20c branches to `.L312` when a5 = 2; 0x210 branches to `.L313` when 2 < a5 (unsigned).
 - `.L313` (0x220) is reached only from 0x210's taken arm, so there a5 > 2 (unsigned). No instruction
   between 0x206 and 0x222 writes a5.
-- 0x220 `li a4,3`; 0x222 `beq a5,a4,.L316`. The fall-through needs a5 > 2 and a5 != 3, that is a5 >= 4.
+- 0x220 sets a4 = 3; 0x222 branches to `.L316` when a5 = 3. The fall-through needs a5 > 2 and a5 != 3, that is a5 >= 4.
 - `PROOF-w49-global-facts.md` §1 shows g_SC_Select is in {0, 1, 2, 3} at every point: the linked
   value is 2, and the only store, `esp_smartconfig_set_type_local` 0x1c, is guarded by
-  `bltu 3,s0`. Every reference was found anchor-aware.
+  an unsigned 3 < s0 branch. Every reference was found anchor-aware.
 - So at 0x222, a5 = 3. The branch is always taken, and 0x226 is reached only through 0x21e and 0x246.
 
 The other arms of the dispatch stay reachable with the values 0, 1, 2 and 3: 0x20c taken and not
