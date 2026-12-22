@@ -443,6 +443,13 @@ def main():
             # ROM-closure assumption, ROM code outside the analysed closure does not run)
             entry_ext = {id(f) for f in funcs if f.name in ENTRY_REFS or f.name in A.extern_entry}
     FNESC = set(); GESC = set()
+    # which functions an indirect call through an unknown pointer (X) can reach. Without --fnptr: every
+    # address-taken function. With --fnptr a function address is never hidden in X except by escaping (the same
+    # invariant ESC gives tracked objects), so: external entry points (named outside, or escaped: FNESC) and the
+    # ROM bodies (ROM code may hold their addresses in ROM tables the model does not read)
+    def xcallable(f):
+        if not A.fnptr: return id(f) in taken
+        return id(f) in entry_ext or f.mem == 'ROM'
     def fnatom(x): return isinstance(x, tuple) and x[0] == 'G' and x[2] is not None and (x[1], x[2]) in FNKEY
     PARAM = collections.defaultdict(lambda: {r: frozenset() for r in ARGS})
     RET = collections.defaultdict(frozenset)
@@ -518,7 +525,7 @@ def main():
                 nv1 = join(RET1[id(f)], val1)
                 if nv1 != RET1[id(f)]: RET1[id(f)] = nv1; bump(('RET', id(f)))
                 if A.fnptr and id(f) in entry_ext and not (f.name in ENTRY_VOID and f.name not in FNESC): esc_add(val1, 'return-to-external')
-                if id(f) in taken:
+                if xcallable(f):
                     ni = join(RET_IND[0], val1)
                     if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
             else: val = join(val, val1)
@@ -527,7 +534,7 @@ def main():
         nv = join(RET[id(f)], val)
         if nv != RET[id(f)]:
             RET[id(f)] = nv; bump(('RET', id(f)))
-            if id(f) in taken:
+            if xcallable(f):
                 ni = join(RET_IND[0], val)
                 if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
     def esc_add(v, why):
@@ -561,6 +568,9 @@ def main():
                 g = FNKEY[(x[1], x[2])]
                 if id(g) not in entry_ext:
                     entry_ext.add(id(g)); FNESC.add(g.name); DIRTY.add(id(g)); changed[0] = True
+                    # it now reads PARAM_IND and returns into RET_IND (xcallable)
+                    ni = join(join(RET_IND[0], RET[id(g)]), RET1[id(g)])
+                    if ni != RET_IND[0]: RET_IND[0] = ni; bump(('RIND',))
                     if DEBUG in ('esc', 'esctype', 'fnesc'): print('FN-ESC', g.name, 'at', CURLOC[0], why, file=sys.stderr)
             elif x[1] not in GESC:
                 GESC.add(x[1]); bump(('GESC',))
@@ -703,7 +713,7 @@ def main():
         nxt = {addrs[i]: (addrs[i + 1] if i + 1 < len(addrs) else None) for i in range(len(addrs))}
         prv = {addrs[i]: (addrs[i - 1] if i > 0 else None) for i in range(len(addrs))}
         start = dict(PARAM[id(f)])
-        if id(f) in taken:
+        if xcallable(f):
             dep(('PIND',))
             for r in ARGS: start[r] = join(start[r], PARAM_IND[r])
         if id(f) in entry_ext:
@@ -750,14 +760,16 @@ def main():
                 # pt-types --fnptr: an indirect call whose target register holds only function atoms (and
                 # NULL, which faults) calls exactly those functions
                 if not A.fnptr: return None
-                out = []; ext = set()
+                out = []; ext = set(); unknown = False
                 for x in val:
                     if fnatom(x): out.append(FNKEY[(x[1], x[2])])
                     elif isnull(x) or x == NUL: continue
                     elif isinstance(x, tuple) and x[0] == 'G' and x[2] == 0 and ':' not in x[1] and x[1] not in GDEF and x[1] != '@abs':
                         ext.add(x[1])   # the address of an undefined symbol: a call to that external
-                    else: return None
-                if ext and (out or len(ext) > 1): return None
+                    else: unknown = True
+                if unknown or (ext and (out or len(ext) > 1)):
+                    # partly unknown: the function atoms found, plus whatever an unknown pointer can name (XCALL)
+                    return ('ind', out)
                 return ('ext', next(iter(ext))) if ext else out   # [] when every atom is NULL: nothing is called
             def ind_unresolved():
                 # pt-types --fnptr: an unresolved target may be code outside the model (an application or
@@ -772,13 +784,15 @@ def main():
                     return frozenset((X if isinstance(x, tuple) and x[0] == 'S' else x) for x in val)
                 fargs = {r: foreign(v(r)) for r in ARGS}
                 stk = any(isinstance(x, tuple) and x[0] == 'S' for r in ARGS for x in v(r))
+                extra = []
+                if isinstance(target_fns, tuple) and target_fns[0] is INDIRECT: extra = list(target_fns[1]); target_fns = INDIRECT
                 was_indirect = target_fns is INDIRECT
                 if was_indirect:
                     # every address-taken function reads PARAM_IND as well as its own parameters
                     for r in ARGS:
                         nv = join(PARAM_IND[r], fargs[r])
                         if nv != PARAM_IND[r]: PARAM_IND[r] = nv; bump(('PIND',))
-                    target_fns = []
+                    target_fns = extra   # pt-types --fnptr: the function atoms the target also held
                     dep(('RIND',)); ind_ret = RET_IND[0]
                 else: ind_ret = frozenset()
                 for g in target_fns:
@@ -892,7 +906,8 @@ def main():
                     else: succ = [nxt[a]]
                 elif mn == 'jalr' and (len(o) == 1 or o[0] == 'ra'):
                     tg = resolve_ind(v(o[-1]))
-                    if isinstance(tg, tuple): do_call([], tg[1])
+                    if isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
+                    elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
                     elif tg is not None: do_call(tg, None)
                     else: ind_unresolved(); do_call(callees_indirect(), None, True)
                     succ = [nxt[a]]
@@ -904,7 +919,8 @@ def main():
                     elif jt_ and sw_ is None: succ = sorted(t for t in jt_ if t in f.ins)
                     else:
                         tg = resolve_ind(v(o[0]))
-                        if isinstance(tg, tuple): do_call([], tg[1])
+                        if isinstance(tg, tuple) and tg[0] == 'ext': do_call([], tg[1])
+                        elif isinstance(tg, tuple): ind_unresolved(); do_call((INDIRECT, tg[1]), None, True)
                         elif tg is not None: do_call(tg, None)
                         else: ind_unresolved(); do_call(callees_indirect(), None, True)
                         setRET(f, v('a0'), v('a1') if A.exact_ret else None); succ = []

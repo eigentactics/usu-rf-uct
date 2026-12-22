@@ -181,6 +181,19 @@ FN f_extcall                    # --fnptr: the table holds an external's address
 f_table2:
         .word ext_sink2
         .size f_table2, 4
+        .section .text.f_cb3,"ax",@progbits
+        .type f_cb3,@function
+f_cb3:                          # address taken (f_table3) but never escaped: with --fnptr no unknown call reaches it
+        sw zero,0(a0)
+        ret
+        .size f_cb3, .-f_cb3
+
+        .section .data.f_table3,"aw"
+        .p2align 2
+        .type f_table3,@object
+f_table3:
+        .word f_cb3
+        .size f_table3, 4
         .section .data.f_table,"aw"
         .p2align 2
         .type f_table,@object

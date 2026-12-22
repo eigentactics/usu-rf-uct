@@ -41,6 +41,8 @@ e=$(esc $F --entry-refs "$D/refs_global.txt"); has fnptr-named-global "$e" globa
 w=$(writes $F --entry-refs "$D/refs.txt");  has fnptr-resolved "$w" f_cb      # the table call binds f_cb's a0 to the node
 # without --fnptr the table call is unresolved and binds every address-taken function: still a writer
 w=$(writes);                                has base-indirect "$w" f_cb
+has base-indirect "$w" f_cb3                                          # without --fnptr f_unresolved's call binds every address-taken function
+w=$(writes $F --entry-refs "$D/refs.txt"); lacks fnptr-xcall "$w" f_cb3   # with it, only escaped or outside-named ones
 # --asub-sites (eb/c_eb.S): c_interior+0x4a adds an unknown amount to a buffer pointer, +0x4c stores through it. With A-SUB refused there it is a
 # candidate writer of eb+4; with the site listed (or 'all') it is not, and the ASUB line names the site.
 mkdir -p "$D/eb"; riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/eb/esf_buf.o" ../eb/c_eb.S || exit 1
