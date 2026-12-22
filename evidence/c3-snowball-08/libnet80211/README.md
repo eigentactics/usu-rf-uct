@@ -919,3 +919,72 @@ image ran the ESP-NOW unicast step; the retail image did not.
 - `dbg_hmac_rxtx_statis_dump`.
 
 README counts: libnet80211 whole 909 / candidate 313; total whole 2,823 / candidate 5,496.
+
+
+## Round apiz1 (2026-12-21): A-MSDU TX and BSS max idle from a hand-written config, scenario z1 (board queue item 1)
+
+**Setup.** One C3 board and the rig's own hostapd AP (`security_ap` profile `wpa2-plain`: WPA2-PSK/CCMP,
+HT, WMM, channel 1, per-round random SSID and passphrase). Board TX is capped at 10 dBm and read back
+after every Wi-Fi start. Wi-Fi is re-initialised between phases from hand-written public
+`wifi_init_config_t` fields (the 2026-12-18 and 2026-12-20 rulings):
+1. **Default config** (as booted): join, an uplink burst of 200 frames to the AP, 2 s of AP-to-board
+   frames, leave.
+2. **A-MSDU TX:** `amsdu_tx_enable = 1`, `ampdu_tx_enable = 0` (review 54's node premise),
+   `cache_tx_buf_num = 16` and `feature_caps |= 1<<1`. Join, 384 uplink frames in back-to-back bursts
+   (50-byte and 414-byte frames), AP traffic, a statistics dump, leave.
+3. **BSS max idle:** `feature_caps |= 1<<8`. The driver restarts hostapd with `bss_max_idle=1`
+   (`ap_max_inactivity=15`); the board joins and stays idle for 45 s. Then the same again with
+   `bss_max_idle=2` (protected keep-alive).
+
+Uplink frames go through `esp_wifi_internal_tx` with the local experimental EtherType 0x88b5, as in
+rounds n and o. The passphrase, hostapd config and log were deleted after the round. The board's image
+was read back before the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed. All four joins completed on both images, and neither
+image was disconnected while idle.
+
+**Promotions.** `promote` moved 5 bodies from candidate to whole:
+- `ieee80211_encap_amsdu` (from `ieee80211_output_process`) and `ieee80211_amsdu_send_check` (from
+  `ieee80211_encap_amsdu`);
+- `ieee80211_add_bss_max_idle` (from `ieee80211_assoc_req_construct`),
+  `ieee80211_set_bss_max_idle_period` (from `sta_recv_assoc`) and `ieee80211_encap_keep_alive_data`
+  (from `ieee80211_pm_tx_null_process`).
+
+The other A-MSDU helpers (`ieee80211_amsdu_length_check`, `_encap_check`, `_adjust_head`,
+`_adjust_last_length`) were not entered: no frame passed `send_check` on this rig, so nothing was
+aggregated.
+
+**FTM (item 1 F1–F3): not run.** With ESP-IDF's default sdkconfig, `wifi_init.c` defines a strong
+`ieee80211_ftm_attach` stub (`#ifndef CONFIG_ESP_WIFI_FTM_ENABLE`) that overrides the archive's weak
+definition, so the FTM action handlers are never registered. The default image links none of
+`public_recv_action_ftm_req`, `ftm_create_responder_session` or `ftm_send_initial_resp`.
+`esp_wifi_ftm_initiate_session` does not link either: its chain reaches `ftm_get_phy_comp`, which needs the
+`est_PHY_*` calibration globals that `ftm_load_calibration.c` defines only under the same option.
+Setting the `feature_caps` bits cannot change either fact. The coordinator has a desk re-audit of the
+FTM bodies under way.
+
+
+## Round apiz1r (2026-12-21): the ROM override list on ordinary STA traffic, scenario z1 (board queue item 2)
+
+**Setup.** Scenario z1 and the conditions of round apiz1, with the source image built with
+`C3_ROM_OVERRIDE`, `C3_ROM_OVERRIDE_TABLES=rom` and `C3_ROM_OVERRIDE_ONLY` set to the 11 queue-item-2 bodies.
+Under the 2026-12-18 caller-set ruling, this image is the caller set for ROM-bound bodies.
+`ieee80211_search_node` is the twelfth body on the list. `rom_override.py` refuses to override it because
+its ROM-equivalence pair is still pending (rom-equiv-triage-04), so it stays on mask ROM and was not
+measured. `romov_reach.py` pooled the source run's coverage into `reached.json`. The override image's
+linked-C coverage is not shipped and gives no receipt.
+
+**Result.** Retail and source both passed, and all four joins completed on both images.
+
+**Promotions.** `promote` moved 8 bodies from candidate to whole (method `override`; the run is
+registered in `rom_override.REACHED` and `reach_receipts.OVERRIDE_RUNS`):
+- `chm_is_at_home_channel`, from `ieee80211_mgmt_output`;
+- `ieee80211_align_eb` and `ieee80211_crypto_encap`, from `ieee80211_encap_esfbuf`;
+- `ieee80211_copy_eb_header` and `ieee80211_recycle_cache_eb`, from `ieee80211_output_process`;
+- `ieee80211_gettid`, from `sta_input`;
+- `ieee80211_set_tx_desc` and `ieee80211_set_tx_pti`, from `ieee80211_send_probereq`.
+
+These were not entered and stay candidates: `ieee80211_is_tx_allowed`, `ieee80211_output_pending_eb` and
+`wifi_is_started`.
+
+README counts: libnet80211 whole 922 / candidate 300; total whole 2,836 / candidate 5,483.
