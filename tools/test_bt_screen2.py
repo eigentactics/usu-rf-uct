@@ -90,6 +90,28 @@ class GlobalCensus(unittest.TestCase):
         self.assertFalse(label_realize.global_realized(cond, 3))
 
 
+def _btifinit_ready():
+    import os
+    import shutil
+    rom = os.environ.get("ROMDIR") or os.path.expanduser("~/.espressif/tools/esp-rom-elfs/20260528")
+    return bool(os.environ.get("IDF_PATH")) and shutil.which("riscv32-esp-elf-objdump") is not None \
+        and os.path.isfile(os.path.join(rom, "esp32c3_rev3_rom.elf"))
+
+
+@unittest.skipUnless(_btifinit_ready(), "needs ESP-IDF sourced and the esp-rom-elfs ROM ELFs (tier 2)")
+class BtIfInit(unittest.TestCase):
+    """Premise A-BTIFINIT (coordinator ruling 2026-12-22): the mechanical check passes and each negative
+    control fails it (screen-2/btifinit.py)."""
+
+    def test_check_and_controls(self):
+        import os
+        with syspath_guard.rv32_capacity(str(SCREEN2)):
+            import btifinit
+        idf = os.environ["IDF_PATH"]
+        self.assertEqual(btifinit.run(idf), [])
+        self.assertTrue(btifinit.controls(idf))
+
+
 class ArgValues(unittest.TestCase):
     def test_tags(self):
         self.assertEqual(BB.arg_value(["C:0x5", "C:0x3fcdff98"]), [5, "addr"])

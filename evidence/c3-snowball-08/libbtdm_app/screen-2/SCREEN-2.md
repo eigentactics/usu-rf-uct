@@ -82,10 +82,37 @@ The field is **unconstrained** if any of these holds:
 Pointee objects (`*p_llm_env`, `*btdm_env_p`, ...) are heap blocks; they are not screened (points-to
 debt), and neither are flash-local `.bss` objects.
 
-**Premise A-BTIFINIT** (for review): at reset the C3 ROM initializes `.data.interface.bluetooth` and
-`.bss.interface.bluetooth` from its image, and `btdm_controller_rom_data_init` initializes
-`.data_btdm`/`.bss_btdm`. So the initial value of a field is its ROM ELF section bytes. ESP-IDF's
-`bt.c` treats these as the `ets_rom_layout_p` `*_interface_btdm` regions.
+**Premise A-BTIFINIT.** The initial value of a field is its ROM ELF section bytes. The coordinator
+accepted this on 2026-12-22 only with a mechanical check. `btifinit.py check --controls` is that check;
+it passes for rev3 and rev101, and rev0 is reported. It covers two copies.
+
+- **The interface regions.** `.data.interface.bluetooth` and `.bss.interface.bluetooth` hold every object
+  screen (iii) constrains. Correcting the earlier wording: `btdm_controller_rom_data_init` does not touch
+  them. The mask ROM's reset code `_init` sets them on every chip reset, before the 2nd-stage bootloader
+  and so before any BT task, ISR or table reader.
+  - R1: the reset vector is `j _init`.
+  - R2: `_init` copies `_rom_store_table` in 16-byte (dst, end, src) entries, then zeroes
+    `_bss_table_start`..`_bss_table_end` in 12-byte entries, then jumps to `main`.
+  - R3: the store table has exactly one entry for `.data.interface.bluetooth`, its source slice of the
+    load image is disjoint from the others, and the clear table covers `.bss.interface.bluetooth`.
+  - R4: nothing writes the regions before the controller. The bootloader's usable DRAM, the
+    application's static DRAM and the reset stack all end below them, and the heap reserves from
+    `_dram0_rtos_reserved_start`, which also lies below them.
+- **The controller regions.** `.data_btdm` and `.bss_btdm` are set by `btdm_controller_rom_data_init`.
+  - C1: its ROM body memsets `.bss_btdm` exactly and memcpys `.data_btdm` from its own load-image slice.
+  - C2: `esp_bt_controller_init` (bt.c) checks status IDLE, then calls `btdm_controller_mem_init()`,
+    whose whole body is that call. That comes before `btdm_osi_funcs_register()`, the only route by
+    which the controller gets its task-create and interrupt-allocation functions, and before
+    `btdm_controller_init()`, which installs the funcs tables. No other ESP-IDF source names the
+    function. `esp_bt_controller_mem_release` is documented as irreversible.
+- **What remains a premise.** The ROM ELF stores the load image only as the sections' contents, so the
+  copied bytes are taken to be those contents. This is the same premise every use of the ROM ELF
+  rests on.
+- **Controls.** Each of these mutations makes the check fail, each for its own reason: a shifted
+  store-table entry, an overlapping `.data_btdm` source, a missing clear-table entry, `mem_init` moved
+  after `btdm_controller_init`, a bootloader DRAM end raised over the regions, a retargeted reset
+  vector, and a wrong memset range. `tools/test_bt_screen2.py` runs the check and its controls in
+  tier 2, and skips them without ESP-IDF.
 
 Result: 61 objects and 217 loaded fields. 5 fields are constrained:
 - `btdm_pwr_state+0` {0..4};
@@ -184,6 +211,7 @@ only.
 . $IDF_PATH/export.sh
 cd evidence/c3-snowball-08/libbtdm_app/screen-2
 python3 -B btscreen2.py selftest
+python3 -B btifinit.py check --controls      # premise A-BTIFINIT and its negative controls
 for r in 0 3 101; do nice python3 -I btscreen2.py scan-rom $ROMDIR/esp32c3_rev${r}_rom.elf RUN/rom-rev$r.json; done
 nice python3 -I btscreen2.py scan-flash RUN/flash.json $IDF_PATH/components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a
 python3 -B btscreen2.py build RUN FULL          # FULL names held bodies: keep it in local/embargo
