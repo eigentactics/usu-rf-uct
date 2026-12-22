@@ -1,0 +1,4 @@
+{"schema": "cb-tables/1",
+ "tables": [{"name": "ctl_nd", "holder": "g_holder:4", "writers": ["unreg_cb"], "disabled_writers": ["reg_cb"],
+             "null_in_default_config": true, "slots": {}, "provenance": "control (c_cb.S): reg_cb taken as reachable only under a non-default option"}],
+ "ext": {}}

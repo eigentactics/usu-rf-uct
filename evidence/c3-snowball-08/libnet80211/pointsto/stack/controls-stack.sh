@@ -10,6 +10,12 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 for c in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/c$c.o" c_stack.S || exit 1; done
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=3 --defsym SPILL=28 -o "$D/c3b.o" c_stack.S || exit 1
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sw$c.o" c_subw.S || exit 1; done
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/bc$c.o" c_bcopy.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/so$c.o" c_sobj.S || exit 1; done
+for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/sa$c.o" c_sobj2.S || exit 1; done
+for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rt$c.o" c_ret.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/rc$c.o" c_rcopy.S || exit 1; done
+printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
 echo '{"360": ["_wifi_malloc", 1, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi.json"
@@ -18,7 +24,7 @@ echo '{"228": ["_timer_disarm", 1, false], "400": ["_queue_send", 3, false]}' > 
 riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/tmr.o" c_tmr.S || exit 1
 for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ec$c.o" c_ecopy.S || exit 1; done
 echo '{"224": ["_timer_arm", 3, false], "228": ["_timer_disarm", 1, false], "236": ["_timer_setfn", 3, false], "372": ["_wifi_zalloc", 1, false]}' > "$D/osi_tmr.json"
-for c in 1 2 3 4 5; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/cb$c.o" c_cb.S || exit 1; done
+for c in 1 2 3 4 5 6; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/cb$c.o" c_cb.S || exit 1; done
 checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL lines
     local PT=$1
     run() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 "$@" 2>/dev/null; }
@@ -83,6 +89,9 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     has  'cb-retain'    "$(cbg --cb-tables cb_ctl.json "$D/cb2.o")" ext-retain:ctl_slot_fn
     has  'cb-void'      "$(cbg --cb-tables cb_ctl.json "$D/cb3.o")" indirect-unresolved
     [[ $(cbl "$D/cb3.o") == void ]] && echo "ok   cb-void: CBTABLE void" || echo "FAIL cb-void: CBTABLE not void"
+    has  'cb-smear'      "$(cbg --cb-tables cb_ctl.json "$D/cb6.o")" indirect-unresolved
+    e=$(cbg --cb-tables cb_ctl_sc.json "$D/cb6.o"); [[ -z $e ]] && echo "ok   cb-smear-census: g_obj does not escape" || echo "FAIL cb-smear-census: escapes [$e]"
+    e=$(cbg --cb-tables cb_ctl_nd.json "$D/cb1.o"); [[ -z $e ]] && echo "ok   cb-null-default: g_obj does not escape" || echo "FAIL cb-null-default: escapes [$e]"
     [[ $(cbl "$D/cb5.o") == applied ]] && echo "ok   cb-null: an unlisted NULL store keeps the table" || echo "FAIL cb-null: CBTABLE not applied"
     [[ $(cbl --index "$D/cb4.o") == applied ]] && echo "ok   cb-zext: indexed store (zext.b) leaves the holder" || echo "FAIL cb-zext: CBTABLE not applied"
     # --osi-tail: an adapter call made as a tail jump
@@ -122,6 +131,43 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     e=$(sg --subword-store-scalar "$D/sw1.o"); [[ -z $e ]] && echo "ok   sws: a byte store of a loaded word does not escape" || echo "FAIL sws: escapes [$e]"
     has  'sws-packed'    "$(sg --subword-store-scalar "$D/sw2.o")" store-through-untracked
     e=$(sg --subword-store-scalar "$D/sw3.o"); [[ -z $e ]] && echo "ok   sws-zexth: a zero-extended low half does not trip the guard" || echo "FAIL sws-zexth: escapes [$e]"
+    # the byte-copy guard (c_bcopy.S), with and without --index and --subword-store-scalar
+    bce() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:40:4 "$@" 2>/dev/null | awk -F'\t' '/^ESCAPE/{print $2}' | xargs; }
+    has  'bytecopy'          "$(bce "$D/bc1.o")" bytecopy-to-untracked
+    has  'bytecopy-idx-sws'  "$(bce --index --subword-store-scalar "$D/bc1.o")" bytecopy-to-untracked
+    has  'bytecopy-strcpy'   "$(bce --index "$D/bc3.o")" bytecopy-to-untracked
+    has  'bytecopy-tracked'  "$(ew "$D/bc2.o")" bcopy
+    lacks 'bytecopy-word'    "$(bce "$D/bc4.o")" bytecopy-to-untracked
+    # --scalar-objects (c_sobj.S, sobj_ctl.json)
+    soe() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:0:4 "$@" 2>/dev/null | awk -F'\t' '/^ESCAPE/{match($4,/[a-z_0-9]+/); print $2 ":" substr($4,RSTART,RLENGTH)} /^SCALAROBJ/{split($4,q," "); print $2 ":" q[1]}' | xargs; }
+    has  'sobj base'     "$(soe --index "$D/so1.o")" copy-to-untracked:cfgcopy
+    e=$(soe --index --scalar-objects sobj_ctl.json "$D/so1.o")
+    lacks 'sobj'         "$e" copy-to-untracked:cfgcopy
+    has  'sobj-applied'  "$e" g_cfg:applied
+    has  'sobj-noindex'  "$(soe --scalar-objects sobj_ctl.json "$D/so1.o")" copy-to-untracked:cfgcopy
+    e=$(soe --index --scalar-objects sobj_ctl.json "$D/so2.o")
+    has  'sobj-void'     "$e" copy-to-untracked:cfgcopy
+    has  'sobj-void-line' "$e" g_cfg:void:written
+    has  'sobj-aliased'  "$(soe --index --scalar-objects sobj_ctl.json "$D/so3.o")" g_cfg:applied
+    # aliased stores into pointer-free objects (c_sobj2.S): --scalar-objects and --scalar-rodata-strings
+    sae() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --fnptr "$@" 2>/dev/null | awk -F'\t' '/^ESCAPE/{print $2} /^SCALAROBJ/{split($4,q," "); print $2 ":" q[1] ":" q[2]}' | xargs; }
+    has  'alias base'    "$(sae "$D/sa1.o")" global-content-escaped
+    e=$(sae --scalar-objects sobj_ctl.json --scalar-rodata-strings "$D/sa1.o")
+    lacks 'alias'        "$e" global-content-escaped
+    lacks 'alias-ext'    "$e" extern-content:ext_sink
+    has  'alias-str-void' "$(sae --scalar-objects sobj_ctl.json --scalar-rodata-strings "$D/sa2.o")" @rodata-str:1:void
+    # --ret-uses (c_ret.S): an entry whose outside callers only test its result against NULL
+    rg() { PTSTO_DEBUG=fnesc python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --entry-refs "$D/refs_ret.txt" "$@" 2>&1 >/dev/null | grep -o 'G-ESC [^ ]*g_obj at [^)]*) [a-z:_|-]*' | awk '{print $NF}' | xargs; }
+    has  'ret base'     "$(rg "$D/rt1.o")" return-to-external
+    e=$(rg --ret-uses ret_ctl.json "$D/rt1.o"); [[ -z $e ]] && echo "ok   ret-uses: g_obj does not escape" || echo "FAIL ret-uses: escapes [$e]"
+    has  'ret-fnesc'    "$(rg --ret-uses ret_ctl.json "$D/rt2.o")" return-to-external
+    # --range-copies (c_rcopy.S): a bounded copy into a global writes only the words it covers
+    rcw() { python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --alloc node=372:1008 --field node:40:4 "$@" 2>/dev/null | awk -F'\t' '/^WRITE/{split($3,x,"+"); print x[1]}' | sort -u | xargs; }
+    has  'rcopy base'    "$(rcw --index "$D/rc1.o")" rc_copy
+    lacks 'rcopy'        "$(rcw --index --range-copies "$D/rc1.o")" rc_copy
+    lacks 'rcopy-bound'  "$(rcw --index --range-copies "$D/rc2.o")" rc_copy
+    has  'rcopy-unbound' "$(rcw --range-copies "$D/rc2.o")" rc_copy
+    has  'rcopy-hit'     "$(rcw --index --range-copies "$D/rc3.o")" rc_copy
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -159,5 +205,13 @@ mutant ecopy-all-words ptsto.py    "s.replace('if A.index and isE(x[2]):', 'if F
 mutant gesc-copy-off   ptsto.py    "s.replace('if A.fnptr and x[1] in GESC: dep((\\'GESC\\',)); content |=', 'if False: content |=')" || fail=1
 mutant sws-no-guard    ptsto.py    "s.replace(\"mn in ('sb', 'sh') and id(f) not in SHIFTPTR:\", \"mn in ('sb', 'sh'):\")" || fail=1
 mutant subword-no-reasm stackuse.py "s.replace('    if reasm[0] is not None:', '    if False:')" || fail=1
+mutant no-bytecopy     ptsto.py    "s.replace(\"[x for x in val if isinstance(x, tuple) and x[0] == 'BL'] if mn in ('sb', 'sh') else []\", '[]')" || fail=1
+mutant bytecopy-cbr-drop ptsto.py  "s.replace(\"R3[r_] = nv_ | frozenset(x for x in st_[0].get(r_, ()) if isinstance(x, tuple) and x[0] == 'BL')\", 'R3[r_] = nv_')" || fail=1
+mutant sobj-no-check   ptsto.py    "s.replace('if wo_ < h and l < we_ and f.name not in wr:', 'if False:')" || fail=1
+mutant sobj-store-kept ptsto.py    "s.replace('            v = frozenset({X})\n        old = GM[s][off]', '            pass\n        old = GM[s][off]')" || fail=1
+mutant ret-uses-ignore-addr ptsto.py "s.replace('(f.name in RETNULL and f.name not in FNADDR)): esc_add(val,', '(f.name in RETNULL)): esc_add(val,')" || fail=1
+mutant cb-smear-always  ptsto.py   "s.replace('if CBHOLD[(x[1], x[2] + off)][3]:', 'if True:')" || fail=1
+mutant cb-nd-table     ptsto.py    "s.replace(\"None if nd_ else '@cb:' + t_['name']\", \"'@cb:' + t_['name']\")" || fail=1
+mutant rcopy-no-write  ptsto.py    "s.replace('for k in range(o_ - 3, o_ + rc_len_): setGM(x[1], k, frozenset(content))', 'pass')" || fail=1
 mutant no-ret-stack    ptsto.py    "s.replace('if sref is not True and sref:', 'if False:')" || fail=1
 exit $fail
