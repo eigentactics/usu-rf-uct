@@ -872,3 +872,27 @@ target is running"), so gdb exited and removed the breakpoint.
 
 The same failure appears in earlier JTAG runs on this bench. The body stays open until the JTAG
 procedure is fixed. The rerun's files are kept locally only; it adds nothing to the receipts.
+
+## JTAG without gdb, and pm_enable_send_wake_null_on_channel re-measured (2026-12-22)
+
+The gdb flow (`jtag_breakpoints.py` plus `riscv32-esp-elf-gdb -batch`) loses its breakpoints. openocd
+resets the C3 when it examines a running app with memory protection on. gdb's final `continue` then finds
+the target running and the batch script ends, so gdb detaches and removes every breakpoint. The log still
+says "C3JTAG armed".
+
+`tools/rom-override/jtag_ocd.py` (with `tools/test_jtag_ocd.py`) replaces gdb with openocd's Tcl port:
+1. `reset halt`;
+2. one hardware `bp` per target;
+3. `resume`.
+
+It prints "C3JTAG armed" only after every breakpoint was accepted and the target resumed. It then polls,
+records each first hit as a `C3HIT` line, removes that breakpoint and resumes. The log format is
+unchanged, so `jtag_reach.py` reads it as before.
+
+**Round q3m4j** (`q3m4j-20261222T045906/`) is mesh M4 as in q3m4, with JTAG on
+`pm_enable_send_wake_null_on_channel` and, as a positive control, `ic_set_bssid`.
+- The control hit after "armed", so the breakpoints were live.
+- The target was not hit, although coverage shows its caller `send_wake_null_timeout_process` and
+  `is_off_channel` entered in the same pass.
+- So the body stays a candidate: its own gate in `send_wake_null_timeout_process` did not open in M4.
+- Retail and source passed, and both boards were restored and read back.
