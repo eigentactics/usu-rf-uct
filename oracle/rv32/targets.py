@@ -1177,7 +1177,12 @@ def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_onl
     """Every fixture case of name (see _cases_unlabelled), with the per-case beyond-domain labels of
     oracle/rv32/domain_overrides.json applied to the full case list. Each label names the case by
     index and by case_digest (arguments, memory and extras), and a mismatch fails closed: a label
-    never moves to another case. A missing table raises for every caller."""
+    never moves to another case. A missing table raises for every caller.
+
+    An entry with "match": "digest" (its key is then only a name, e.g. "hand:0") labels the case(s) whose
+    case_digest equals its sha256, wherever they sit in the stream. Use it for cases after an untracked
+    searched pool (libbtdm_app hand fixtures follow btdm_cases/), whose index moves when the pool is absent.
+    It fails closed too: an entry that matches no case raises."""
     import json
     from pathlib import Path
     path = Path(__file__).resolve().parent / DOMAIN_OVERRIDES
@@ -1194,8 +1199,19 @@ def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_onl
     import domain_label
     seen = set()
     twins = []
+    by_digest = {e["sha256"]: k for k, e in table.items() if e.get("match") == "digest"}
     for index, (args, memory) in enumerate(stream):
-        entry = table.get(str(index))
+        key = str(index)
+        entry = table.get(key)
+        if entry is not None and entry.get("match") == "digest":
+            entry = None   # a digest entry's key is a name, not an index
+        if by_digest:
+            digest = case_digest(args, memory)
+            if digest in by_digest:
+                if entry is not None:
+                    raise ValueError(f"{DOMAIN_OVERRIDES}: {name} case {index} has an index and a digest label")
+                key = by_digest[digest]
+                entry = table[key]
         if entry is not None:
             digest = case_digest(args, memory)
             if digest != entry["sha256"]:
@@ -1218,9 +1234,9 @@ def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_onl
                     twin.__dict__.update(memory.__dict__)  # overlays, ret_by_cb, ...
                 twins.append((args, twin))
             memory = domain_label.label(memory, entry["reason"])
-            seen.add(str(index))
+            seen.add(key)
         yield args, memory
-    missing = sorted(set(table) - seen, key=int)
+    missing = sorted(set(table) - seen, key=lambda k: (not k.isdigit(), int(k) if k.isdigit() else 0, k))
     if missing:
         raise ValueError(f"{DOMAIN_OVERRIDES}: {name} has no case {missing[0]}")
     yield from twins

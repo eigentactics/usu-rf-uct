@@ -530,13 +530,15 @@
   }
  },
  "r_lld_per_adv_dynamic_pti_process": {
-  "16": {
+  "hand:0": {
    "sha256": "e1a407fa7e96b3eeb488d17f8a3aa32c2a9e25328919e1bf6154693435e52d9d",
-   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)"
+   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)",
+   "match": "digest"
   },
-  "17": {
+  "hand:1": {
    "sha256": "932261fc9d9573c574d7a7f8faa4903fa5b9790ec0bc302a8d4e95380aa6dec0",
-   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)"
+   "reason": "r_lld_per_adv_dynamic_pti_get output writes out[10]; retail writes only out[0..8], copied from the coexistence PTI configuration (bt_rf_coex_cfg_p; its writers are not censused) (bt-audit)",
+   "match": "digest"
   }
  },
  "scan_add_ssid": {
