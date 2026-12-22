@@ -363,6 +363,64 @@
    "reason": "searched case with a0 NULL: mt_get_lmk has no direct caller; its only caller is libnet80211 get_iav_key, reached through the get_key_cb slot that mt_init registers, and get_iav_key tail-calls it only after its own a0 != NULL test (espnow-refresh, PROOF-mt_get_lmk-a0.md)"
   }
  },
+ "mt_set_lmk": {
+  "0": {
+   "sha256": "182ebcf3357b737e1403257023f520f4de18d6c633e101e7c85344933659c0e0",
+   "reason": "UB window (coordinator ruling 2026-12-22, espnow-refresh line); held (private); see coordinator"
+  },
+  "1": {
+   "sha256": "b5154f32272246936139c55a66edb8d4f3660123801e9209c01bdbaea779edcb",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "2": {
+   "sha256": "ed4e706467d1b5158e7028c9e539d9f802bf3dfe4b8ed2a093baf4f937e26703",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "3": {
+   "sha256": "594101929a0a7f5eced073dcab0d183d7fc9a36b38ea57de6b6aaf2d1d7f74c4",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "4": {
+   "sha256": "ccadac22728d3904a8b88ed595053504b1101428fc7c67f80789c1b4f997352a",
+   "reason": "UB window (coordinator ruling 2026-12-22, espnow-refresh line); held (private); see coordinator"
+  },
+  "5": {
+   "sha256": "acc87dfd7c4e4e4d08a9164c26805691f0b49860811d4cdcbbbf7bcb0f0a2dca",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "6": {
+   "sha256": "a1865f84f5e2ed3247c1a968d05dcfc2a8c96cd8246f395273fc08be7e6797e8",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "7": {
+   "sha256": "788e969470f89715eade83253e692c72b824972e5c15c026e285a94c4d2a7aac",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "8": {
+   "sha256": "0225a2b6d01c5ba8c726725dc8e9171df38e8e94bc7f55ed78c5b0d85aa1928e",
+   "reason": "UB window (coordinator ruling 2026-12-22, espnow-refresh line); held (private); see coordinator"
+  },
+  "9": {
+   "sha256": "9c559124e15f4eb111d7619ea7f7d95b3a8d7611390ed397351ae6ace02b8500",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "10": {
+   "sha256": "6525c601cdcc859cb834eb4610813cd575937321dad7a3015d57b44f8eb0e7f0",
+   "reason": "starting state not reachable in domain without a UB window (coordinator rulings 2026-12-22, espnow-refresh); held (private); see coordinator"
+  },
+  "11": {
+   "sha256": "5012faadfed2cc1215f5fa08e6bcfbab608c10bdb17805b4767eabaf0598f24e",
+   "reason": "UB window (coordinator ruling 2026-12-22, espnow-refresh line); held (private); see coordinator"
+  },
+  "16": {
+   "sha256": "dab55ebc8b1511738fd33d582cb4d29bd7c3783b1a99691784f1103564d4bfd0",
+   "reason": "UB window (coordinator ruling 2026-12-22, espnow-refresh line); held (private); see coordinator"
+  },
+  "17": {
+   "sha256": "6f11b22d745b62d43ae32f2684705b56619427a2594ead4c9e1f5046ea593f39",
+   "reason": "UB window (coordinator ruling 2026-12-22, espnow-refresh line); held (private); see coordinator"
+  }
+ },
  "r_lld_per_adv_dynamic_pti_process": {
   "16": {
    "sha256": "e1a407fa7e96b3eeb488d17f8a3aa32c2a9e25328919e1bf6154693435e52d9d",

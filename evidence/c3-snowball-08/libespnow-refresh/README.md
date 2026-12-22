@@ -150,3 +150,17 @@ The coordinator approved the return to strong. README C3 table, libespnow row: s
 `build_census.py` needs the untracked held list `local/embargo/espnow-refresh-held.json` (from the
 coordinator) and fails on any unclassified site or arm. CE and CE0 come from the base oracle files
 (before the `mt_get_lmk` label), so part 2 lists the labelled arm. RC is graded on this branch.
+
+## Addendum (2026-12-22): coordinator rulings on held material
+
+Under the coordinator rulings of 2026-12-22 (COORDINATOR-NOTES, espnow-refresh lines), 14
+`mt_set_lmk` cases are labelled beyond domain in `oracle/rv32/domain_overrides.json` (index plus
+digest, fail closed): 6 pass through a UB window, and the starting state of the other 8 is not
+reachable in domain without one. The arm they alone reached is now one-way, and the `verify.py`
+exemption entry lists it as not reached. Held (private); see coordinator.
+
+| Key | Before | After |
+|---|---|---|
+| `mt_set_lmk` | 6/8, strong | 5/8, **partial** (exception granted by the coordinator) |
+
+README C3 table, libespnow row: strong 50, partial 1, both ways 225 / 423.
