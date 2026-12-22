@@ -2,227 +2,122 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# Audit A-1222-full fixes: libsmartconfig and libmesh (a1222-scmesh, 2026-12-22)
+# Audit A-1222-full fixes: libespnow, libwapi, libpp (2026-12-22)
 
-This lane fixes the libsmartconfig findings (8 WRONG, 4 DOUBT) and the libmesh findings (12 WRONG,
-3 DOUBT) of audit A-1222-full. It builds on claude/a1222-fix, which already fixed the shared screens,
-and on claude/a1222-hold, which put the WRONG holds in place. It follows the coordinator's rulings of
-2026-12-22 ("audit A-1222", "audit A-1222-full" and "a1222-fix").
+The full audit A-1222-full (`../audit-1222/AUDIT-FULL.md`) covered these archives:
+- libespnow: 8 WRONG, 27 DOUBT;
+- libwapi: 1 WRONG, 4 DOUBT;
+- libpp: 1 WRONG, 1 DOUBT.
 
-## What changed
+This change fixes each finding at its root. It adds the missing result sets and stub-caller
+entries, screens fields reached through pointer arguments, and adds in-domain twins with values
+retail can produce. It also writes proofs and constructions for review where the audit's verdict
+needs one. It is built on `claude/a1222-fix` (the sample-audit integration) and `claude/a1222-hold`
+(the holds). The rulings followed are the coordinator's of 2026-12-22, "audit A-1222" and
+"audit A-1222-full", plus the espnow-refresh lines.
 
-### Screens and case machinery
-Each change has a control in tier 1.
+## Screen changes (tier-1 controls: `tools/test_caller_domain.py`)
 
-- **`domain_overrides.json` twins.**
-  - `targets._override_twins` adds per-entry in-domain twins: words are set, arguments optionally
-    replaced, and each twin must carry a "why".
-  - `"label": false` adds twins without labelling the original case.
-  - A twin that replaces arguments drops the original case's argument conditions.
-  - `tools/override_digest.py` prints the digests the table needs.
-  - Controls: `tools/test_domain_override_twins.py`.
-- **wave49 (libsmartconfig).**
-  - A reviewed fact may now constrain an escaping census field. `SnifGlob+20` is limited to
-    {0, 1, 3} (review 32).
-  - Argument and argument-memory rules (`_W49_ARG_RULES`):
-    - sc_set_key and sc_add_bss: a0 non-NULL;
-    - sc_ieee80211_data_extract: length 123..1196, frame non-NULL, AP-node cipher byte in
-      {0..4, 255};
-    - sc_get_ssid_passwd: slot in {0, 1} and enable_log in {0, 1};
-    - sc_wifi_scan_done: status in {0, 1}.
-  - sc_recv_callback_broadcast runs the retail sc_esptouch_v2 frame-kind callees instead of
-    unchecked stubs.
-  - Controls: `test_wave49_globals.py`, `test_wave49_arg_rules.py`, `test_wave49_domain.py` and
-    `test_wave49_keep_real.py`.
-- **libmesh `_w5x_stub_domain`.**
-  - Result sets (`w5x_result_sets.json`):
-    - `esp_mesh_get_child_idx` is {-1, 0..9};
-    - `mesh_is_new_root_invalid` is {0, 1};
-    - the OS-adapter NVS slots return esp_err_t codes.
-  - Global value sets: `g_mesh_topology` is {0, 1} and `s_history_root_backoff` is 0..10.
-  - Argument-memory rules (`w5x_msg_fields.json`) for nodes_list, parse_conflict,
-    send_process_flag, nvs_operate and ie_change. The new rule kinds are "nonzero" and "mask".
-  - **g_log_level (a1222-fix ruling).** No public API stores it after `esp_wifi_init`, which stores
-    the default Kconfig level 3. So the value is 3 once the adapter is installed, and 0 or 3 before
-    ([libmesh/G_LOG_LEVEL.md](libmesh/G_LOG_LEVEL.md)). Twins take 3. All libmesh override digests
-    were regenerated (`libmesh/redigest.py`, which checks that the case bytes are unchanged).
-  - Controls: `test_w5x_stub_domain.py` (`A1222FullScreens`, and the two log-level tests) and
-    `test_w5x_a1222full_mc.py`.
-- **Per-case labels and twins** for the audited bodies are in `oracle/rv32/domain_overrides.json`.
-  Each twin's "why" names the writer, caller or callee that produces its values.
+| Gap the audit found | Fix |
+|---|---|
+| `esp_wifi_ipc_internal` unscreened for `esp_now_init` | wave48 `STUB_RETURNS`: {0, 0x101, 0x3001, 0x3005, 0x3012, 0x3014}, derived from retail `esp_wifi_ipc_internal` → `ieee80211_ioctl` → `wifi_ipc_process` → the wrapped function (its existing result set {0, 0x3005}). It is listed for `esp_now_init` in `w48_stub_callers.json`. |
+| `esp_now_set_peer_rate_config` missing from `w48_stub_callers.json`; `mt_get_peer` had no result set; the automatic twin picked 0x3066, which the call's arguments exclude | `mt_get_peer` {0, 0x3066, 0x3069}. New `CALL_RETURNS` narrows the set for one (caller, callee) pair (2026-12-18 rule 1): this call admits {0, 0x3069}. The twin therefore takes 0x3069. |
+| `pp_register_tx_cb` unscreened (mt_init) | {0, 1} (`ppRegisterTxCallback`). The -1 base case is labelled; its twin carries 1 (`libespnow/CONSTRUCTION-mt_init-0x50.md`). |
+| Crypto-table results 1 (mt_copy_peer, mt_set_lmk) | `mt_fp_16`/`mt_fp_20` (the table's AES encrypt/decrypt): {0, -1} (`aes_128_cbc_*`). Twins carry -1. |
+| Screens checked register arguments only | `oracle/rv32/caller_domain.py`: per-body rules over arguments and the fields they point to, applied in `targets.cases()` to every graded stream, plus appended in-domain cases. Base-only streams, which searched pools diff against, are untouched. It is hashed as verifier input (`verify.py`). |
 
-### tools/infeasible_sites.json and verify.py
-- **Added: `esp_smartconfig_stop_local` 0x35c**, derived from review 32's approved SnifGlob+20 fact
-  on the coordinator's instruction
-  ([PROOF-esp_smartconfig_stop_local-0x35c.md](libsmartconfig/PROOF-esp_smartconfig_stop_local-0x35c.md)).
-- **Withdrawn: 13 class A entries** that the esp_wifi_init window contradicts:
-  - the two the ruling names, plus 11 more in public mesh getters and setters with the same
-    entry-block shape ([libmesh/WITHDRAWN-init-window.md](libmesh/WITHDRAWN-init-window.md));
-  - 89 other public class A entries are listed as not examined.
-  - verify.py's exemption table drops the 11 withdrawn sites that are now reached both ways.
-- **broadcast exemptions:** 0x2b8 and 0x464 are added to sc_recv_callback_broadcast's exemption set
-  as unproven (the body is held).
+Per-body rules in `caller_domain.py`:
+- **NULL arguments:** mt_get_peer_info a0, mt_send a0, mt_send_cb eb and eb+44.
+- **mt_set_lmk:** an `aes_128_encrypt` result other than 0/-1 (with a -1 twin). Its peer-interface
+  cases are labelled in `domain_overrides.json` (held (private); see coordinator).
+- **hal_crypto_set_key_entry:** algorithm 9 (GCMP, non-default Kconfig).
+- **wapi_supplicant_key_neg_complete:** sm+372/+376 values that `wapi_sm_set_param` cannot store.
+- **wapi_parse_wapi_ie:** a parser result inconsistent with the IE. The in-domain IE is the
+  minimal one, `44 02 01 00`, which the parser accepts with its defaults.
+- **wapi_set_assoc_wapi_ie:** result 0 with a gWapiSm state the callee rejects.
+- **lmacSetTxFrame:** a descriptor word1 byte whose TID/AC pair no writer stores (the fixture's 0x80 = AC 8,
+  0x35, 0xf5, 0x00). Each such case gets a twin with the AC its TID maps to (ruling 2026-12-22).
+
+In-domain cases:
+- the three WAPI (pairwise, group) pairs;
+- the minimal IE, with gWapiSm set and cleared;
+- a valid sm, with AKM 0x2000 and with 0x1000;
+- CCMP at hardware entry 5 and TKIP at entry 4;
+- WEP-104 with a 13-byte key;
+- lmacSetTxFrame: three cases with descriptor word1 0x20/0x31 (wave39), plus a valid-word1 twin of every
+  case labelled for word1 (caller_domain.py).
 
 ## Regrade
 
-Run on a build host (nice 15, `ulimit -v` 12 GB) over all 662 libmesh and libsmartconfig keys of
-this branch's tree, with the pools and generated tables of the a1222-fix regrade.
-- **Result:** 618 accepted.
-- **libmesh failures:** 43 are the known infrastructure set, the same as in a1222-fix.
-- **New failure: `esp_mesh_process_options`.** With g_log_level and g_is_mesh_started screened,
-  every case is labelled and nothing in domain is left, so it is now `unreproduced`.
+**Method.** `tools/regress.py --keys` ran on a build host (nice 15, `ulimit -v` 12 GB,
+oom_score_adj 1000). The tree was main plus a1222-fix plus this branch, with the audit's espnow
+pools and generated tables. It graded all 51 libespnow bodies, all 42 libwapi bodies,
+`hal_crypto_set_key_entry` and `lmacSetTxFrame`.
 
-`ledger_sync` was applied only to entries whose grade differs from the a1222-fix regrade, plus the
-27 audited bodies. No incidental raise was applied.
+**Result.** 95/95 accepted. After the approvals below, `ledger_sync --without-evidence` agrees
+with the ledger: it reports "nothing".
 
-[lowering.json](lowering.json) has 152 entries:
+**Approvals applied** to `tools/infeasible_sites.json`:
 
-| Change | Count |
-|---|---:|
-| partial, fewer both-ways | 148 |
-| partial → strong (hold lifted) | 2 |
-| strong → partial | 1 (`esp_mesh_lookup_route`) |
-| partial → unreproduced | 1 (`esp_mesh_process_options`) |
+| Review | Item | Applied as |
+|---|---|---|
+| 72 | 1 | a `note` on the 150 class A/B entries of the 31 bodies (pre-init entry) |
+| 72 | 3 | the mt_init 0x50 witness |
+| 72 | 6 | mt_send 0xe |
+| 72 | 9 | hal_crypto_set_key_entry 0x18a (one-way) and 0x19a (never executed) |
+| 75 | aborted-init construction (re-review) | the `crypto=0` witnesses of mt_copy_peer 0x50 and mt_set_lmk 0x78 |
 
-### The 27 audited bodies
+The table below is before and after: "audit" is the ledger the audit graded, "now" is this branch,
+and H marks a strength_hold.
 
-The "before" column is the merged a1222-fix and a1222-hold ledger.
+| Key | Archive | Verdict | audit | now | Basis / waits on |
+|---|---|---|---|---|---|
+| esp_now_init | libespnow | WRONG | 6/14 strong | **6/14 strong**, hold lifted | result screen and twin |
+| esp_now_set_peer_rate_config | libespnow | WRONG | 17/31 strong | **17/31 strong**, hold lifted | result screen, CALL_RETURNS twin |
+| wapi_supplicant_key_neg_complete | libwapi | WRONG | 4/4 strong | **4/4 strong**, hold lifted | value screen and twins |
+| mt_copy_peer | libespnow | WRONG | 3/5 strong | **3/5 strong**, hold lifted | `CONSTRUCTION-espnow-crypto-aborted-init.md` (approved) |
+| mt_send | libespnow | WRONG | 10/15 strong | **9/15 strong**, hold lifted | 0xe approved (review 72) |
+| hal_crypto_set_key_entry | libpp | WRONG | 5/9 strong | **3/9 strong**, hold lifted | 0x18a, 0x19a approved (review 72) |
+| mt_get_peer_info | libespnow | WRONG | 3/5 strong | 2/5 partial, H | `PROOF-mt_get_peer_info-0x8.md`, conditional (points-to run) |
+| mt_send_cb | libespnow | WRONG | 3/7 strong | 1/7 partial, H | `PROOF-mt_send_cb-0x24.md` (escape rows to class); 0x62 debt |
+| mt_set_lmk | libespnow | WRONG | 6/8 strong | 5/8 partial, H (main's entry) | held (private); see coordinator. 0x78 is witnessed by the construction |
+| mt_get_lmk | libespnow | WRONG | 3/5 strong | main's entry (review 69) | this lane's proof was withdrawn |
+| wapi_parse_wapi_ie | libwapi | DOUBT | 2/3 strong | 2/3 strong | inconsistent cases labelled; valid-IE twins |
+| wapi_set_assoc_wapi_ie | libwapi | DOUBT | 1/2 strong | 1/2 strong | inconsistent cases labelled; valid-sm twins |
+| lmacSetTxFrame | libpp | DOUBT | 21/27 strong | 21/27 strong | invalid-word1 cases labelled; valid-word1 twins |
+| mt_init | libespnow | DOUBT | 2/6 strong | 2/6 strong | `CONSTRUCTION-mt_init-0x50.md` (approved) |
+| 24 DOUBT-A bodies | libespnow | DOUBT | strong | strong | `PROOF-pre-init-espnow-full.md` (approved) |
 
-| Key | Before | After | Back to strong when |
-|---|---|---|---|
-| sc_set_key | 2/4 partial (held) | 1/4 partial (held) | PROOF-sc_set_key-nonnull approved |
-| sc_add_bss | 4/6 partial (held) | 3/6 partial (held) | PROOF-sc_add_bss-nonnull approved |
-| esp_smartconfig_stop_local | 10/16 partial (held) | **9/16 strong** | (done) |
-| KISS_Deal_with_ht20 | 61/84 partial (held) | 59/84 partial (held) | PROOF-KISS-state-invariants approved (0x6c, 0x13c) |
-| KISS_Get_sequ_data | 47/53 partial (held) | 45/53 partial (held) | PROOF-KISS-state-invariants approved (0x21c, 0x3f8) |
-| sc_get_ssid_passwd | 67/110 partial (held) | 67/110 partial (held) | every one-way site is approved; hold kept: audit DOUBT arms 0x256, 0x398, 0x3ee and 0x6d6 are unchecked |
-| sc_ieee80211_data_extract | 26/28 partial (held) | 16/28 partial (held) | PROOF-sc_ieee80211_data_extract-domain approved (10 sites) |
-| sc_recv_callback_broadcast | 46/55 partial (held) | 43/55 partial (held) | PROOF-sc_recv_callback_broadcast-pure-callees approved (0x27c, 0x2b8, 0x464) |
-| ht40_scanning_sync_frame, sc_ht40_get_qos_auth_group_info, sc_recv_callback_ht40_ctrl | unchanged | held: no in-domain caller | no claim |
-| sc_wifi_scan_done | 25/37 strong | 25/37 strong | the 0x50→0x54 DOUBT is now witnessed by status-1 twins |
-| esp_mesh_flush_upstream_packets | 9/15 partial (held) | 4/15 partial (held) | public body: level-0 arms need pre-init cases; 0x144/0x156 lost their witnesses |
-| esp_mesh_nvs_operate | 15/29 partial (held) | 7/29 partial (held) | PROOF-esp_mesh_nvs_operate-op plus log/result twins |
-| esp_mesh_ps_duty_cycle_get_process | 10/13 partial (held) | 9/13 partial (held) | PROOF-esp_mesh_ps_duty_cycle_get_process-args approved |
-| mesh_get_subnet_nodes_list | 9/14 partial (held) | 5/14 partial (held) | PROOF-mesh_get_subnet_nodes_list-args approved and P-39 closed |
-| mesh_get_tx_pending | 12/24 partial (held) | 6/24 partial (held) | class-L log proof (see below) |
-| mesh_nwk_process_no_parent | 7/9 partial (held) | 5/9 partial (held) | class-L log proof |
-| mesh_nwk_process_nvs_settings | 14/22 partial (held) | 14/22 partial (held) | class-L log proof plus PROOF-…-backoff |
-| mesh_parse_conflict_roots_ie | 16/26 partial (held) | 14/26 partial (held) | PROOF-mesh_parse_conflict_roots_ie-nonnull approved |
-| mesh_print_txQ_waiting | 8/10 partial (held) | 7/10 partial (held) | class-L log proof |
-| mesh_ps_control_get_min_duty | 17/19 partial (held) | 16/19 partial (held) | duty-field writer census (debt) and class-L proof |
-| mesh_send_process_flag | 12/16 partial (held) | 8/16 partial (held) | PROOF-mesh_send_process_flag-args approved |
-| print_txupQ_pending | 6/16 partial (held) | **8/16 strong** | (done) |
-| esp_mesh_lookup_route | 11/16 strong | **10/16 partial** | a0 non-NULL chain over its 10 call sites (debt) |
-| esp_mesh_set_attempts | 11/12 partial (held) | 10/12 partial (held) | public body: level-0 arm 0xc needs a pre-init case (debt); 0x26 is now counted |
-| mesh_nwk_process_ie_change | 34/37 partial | 34/37 partial | class-L log proof (0x33c) |
+The other DOUBT items, mt_add_peer/mt_mod_peer and wapi_sm_get_param/wapi_sm_wpi_calc_mic, are
+outside this lane: the a1222-fix lane and the revised hold ruling cover them.
 
-The g_log_level ruling took more from libmesh than the per-body fixes added. Before that change the
-M-forks' regrades had nvs_settings at 16/22, ie_change at 35/37, and flush_upstream, tx_pending,
-no_parent and print_txQ_waiting all strong-eligible.
-- **The fix.** [libmesh/PROOF-class-L-log-level.md](libmesh/PROOF-class-L-log-level.md), for review,
-  covers 306 machine-checked log-guard sites in 124 non-public bodies ([libmesh/classl-sites.json](libmesh/classl-sites.json)).
-  If approved, 38 bodies have every one-way site proven. The coarser list
-  [libmesh/log-level-sites.json](libmesh/log-level-sites.json) has 159 candidates.
-- **Public bodies** (40 sites) stay debt: level 0 occurs before init with a NULL adapter, and
-  pre-init cases would witness them.
+No coverage (whole/candidate) changed.
 
-## Proofs and notes for independent review
+## Proofs and constructions
 
-libsmartconfig/:
-- PROOF-esp_smartconfig_stop_local-0x35c.md (cites review 32; already listed)
-- PROOF-sc_set_key-nonnull.md
-- PROOF-sc_add_bss-nonnull.md
-- PROOF-sc_ieee80211_data_extract-domain.md
-- PROOF-KISS-state-invariants.md
-- PROOF-sc_recv_callback_broadcast-pure-callees.md
+| File | Status |
+|---|---|
+| `libespnow/PROOF-pre-init-espnow-full.md`, `preinit_check.py` | approved (review 72) |
+| `libespnow/CONSTRUCTION-mt_init-0x50.md` | approved (review 72) |
+| `libespnow/PROOF-mt_send-0xe.md` | approved (review 72) |
+| `libpp/PROOF-hal_crypto_set_key_entry-gcmp.md` | approved (review 72) |
+| `libespnow/CONSTRUCTION-espnow-crypto-aborted-init.md` | approved (review 75 re-review) |
+| `libespnow/PROOF-mt_get_peer_info-0x8.md` | conditional (review 72). Needs the points-to run review 72 specifies: the `g_chm` writers, and the ctx value at all five `chm_start_op` sites, including the `pm_offchan_ready_or_defer` path. |
+| `libespnow/PROOF-mt_send_cb-0x24.md`, `txcbflow.py`, `txcbflow-results.txt` | changes requested (review 72); census done, escape rows to class |
 
-libmesh/:
-- PROOF-esp_mesh_nvs_operate-op.md
-- PROOF-mesh_get_subnet_nodes_list-args.md
-- PROOF-mesh_parse_conflict_roots_ie-nonnull.md
-- PROOF-mesh_send_process_flag-args.md
-- PROOF-esp_mesh_ps_duty_cycle_get_process-args.md
-- PROOF-mesh_nwk_process_nvs_settings-backoff.md
-- PROOF-mesh_nwk_process_ie_change-senders.md
-- G_LOG_LEVEL.md
-- PROOF-class-L-log-level.md (306 sites, classl-sites.json, classl.py)
-- WITHDRAWN-init-window.md
+## Debt
 
-Per-fork notes: libmesh/NOTES-mesh-a.md, README-mb.md and README-mc.md.
+- **mt_send_cb.**
+  - The census's escape rows (libpp 157, ROM rev3 33, ROM rev101 28) are not yet classed.
+  - 0x62 (eb+44 NULL) needs a heap invariant.
+- **mt_get_peer_info:** the points-to run above.
+- **libwapi:** the `wapi_sm_parse_wapi_ie` model is by hand and covers only the minimal IE.
 
-## Review 74 (2026-12-22): approvals applied
+Retail listings stay outside the repository. To regenerate them, run
+`riscv32-esp-elf-objdump -dr --disassemble=SYM` on the pinned archives.
 
-[REVIEW-74.md](REVIEW-74.md) approved G_LOG_LEVEL.md, all six libsmartconfig proofs, and the libmesh
-proofs for nvs_operate, parse_conflict_roots_ie, send_process_flag and ps_duty_cycle_get_process. It
-rejected class L as first written: premise 2 was false, because ungated public wrappers reach
-mesh_set_self_organized and mesh_set_router before init. It found the other 298 sites approvable with
-changes. Applied here:
+## libsmartconfig and libmesh
 
-- **Class L restated.** Premise 2 is now the checked frontier (`libmesh/frontier-74.json`, with the gate
-  on every public→internal edge).
-  - The four ungated bodies are `pre_init_bodies` in `w5x_global_overrides.json`. The screen keeps
-    level 0 and the NULL adapter in domain for them.
-  - classl.py now excludes them and checks the HI20/LO12 base pairing: 267 sites checked, 31 assumed and
-    stated as such.
-- **Sites removed from class L.**
-  - mesh_set_self_organized 0x80 and mesh_set_router 0xb4/0x13a are dropped. Pre-init twins (level 0,
-    NULL adapter) now witness them.
-  - mesh_set_router 0x16 and the four group sites rest on argument facts (`argument-fact-sites.json`),
-    pending review, and are not listed infeasible.
-- **No-caller bodies.** The five that review 74 named are already counted in the README's no-c3-caller
-  column.
-- **nvs_settings backoff.** The bound is approved. The twin at 10 was conditional, so twins now take
-  1; 0x7e loses its only witness (14/22 → 13/22, debt).
-- **ie_change senders.** Used only as a fail-closed screen. No site rests on it.
-- **Smartconfig and ps_duty text fixes** are folded into the proofs.
-- **`tools/infeasible_sites.json`.** 323 entries added, with reviewer "independent Claude reviewer
-  (coordinator-run), infeasible-review-74, 2026-12-22": libsmartconfig 21, libmesh 9, class L 298;
-  3 sites were already listed.
-
-Ledger changes after `ledger_sync` on the regrade (617 of 662 accepted; the libmesh failures are the
-known 43 plus esp_mesh_process_options, which is unreproduced):
-
-| Key | Before | After | Hold lifted |
-|---|---|---|---|
-| `KISS_Get_sequ_data` | 45/53 partial | 45/53 strong | yes |
-| `KISS_Deal_with_ht20` | 59/84 partial | 59/84 strong | yes |
-| `sc_recv_callback_broadcast` | 43/55 partial | 43/55 strong | yes |
-| `sc_set_key` | 1/4 partial | 1/4 strong | yes |
-| `sc_ieee80211_data_extract` | 16/28 partial | 16/28 strong | yes |
-| `sc_add_bss` | 3/6 partial | 3/6 strong | yes |
-| `mesh_send_process_flag` | 8/16 partial | 8/16 strong | yes |
-| `esp_mesh_insert_group_addr` | 6/13 partial | 7/13 partial |  |
-| `esp_mesh_delete_group_addr` | 7/17 partial | 9/17 partial |  |
-| `mesh_set_router` | 7/16 partial | 10/16 partial |  |
-| `esp_mesh_lookup_route` | 10/16 partial | 10/16 strong, then held (coordinator) |  |
-| `esp_mesh_nwk_redundant_route` | 4/14 partial | 4/14 strong |  |
-| `mesh_print_txQ_waiting` | 7/10 partial | 7/10 strong | yes |
-| `mesh_get_tx_pending` | 6/24 partial | 6/24 strong | yes |
-| `mesh_xon_process_expired` | 8/15 partial | 8/15 strong |  |
-| `mesh_nwk_process_nvs_settings` | 14/22 partial | 13/22 partial |  |
-| `mesh_connect_to_candidate` | 5/17 partial | 5/17 strong |  |
-| `mesh_nwk_process_ie_change` | 34/37 partial | 34/37 strong |  |
-
-Eight more bodies have every one-way site proven but still hit unproven verify.py exemption sites (never executed or out-of-body), so `strength_audit` keeps them partial: esp_mesh_ap_list_clear_invalid, esp_mesh_check_multi_redundant_ack, esp_mesh_combine_multi_redundant_ack, esp_mesh_copy_mgmt_announce, esp_mesh_free_context, esp_mesh_get_root_addr, mesh_add_invalid_rc, mesh_add_option.
-
-**Holds kept** (strong-eligible, but an audit "not checked" item is still open):
-- sc_get_ssid_passwd: DOUBT arms 0x256, 0x398, 0x3ee and 0x6d6;
-- esp_mesh_ps_duty_cycle_get_process: the duty-field writers;
-- mesh_parse_conflict_roots_ie: s_mesh_roots_ie_life, 0xd0/0xdc;
-- mesh_ps_control_get_min_duty: the duty-field writer census.
-
-Holds also stay on bodies with unproven one-way sites: esp_mesh_flush_upstream_packets,
-esp_mesh_nvs_operate, mesh_get_subnet_nodes_list (P-39), mesh_nwk_process_no_parent,
-mesh_nwk_process_nvs_settings and esp_mesh_set_attempts.
-
-## Review 76 (2026-12-22)
-
-- **Approved.** Review 76 approved esp_mesh_insert_group_addr 0x1c and esp_mesh_delete_group_addr 0x24.
-- **Approved on the coordinator's ruling.** 0xfe and 0xaa rest on the @param pointer-contract ruling:
-  a pointer to N objects must point to N valid objects.
-- **Recorded.** All four are in `tools/infeasible_sites.json` with reviewer "independent Claude reviewer
-  (coordinator-run), infeasible-review-76, 2026-12-22".
-- **Ledger effect.** esp_mesh_insert_group_addr goes from partial to strong at 7/13.
-  esp_mesh_delete_group_addr stays partial: 0x108 is unproven.
-- **Left to the P-39 lane.** mesh_set_router 0x16 (conditional on P-39; it is dominated by review 22's
-  0xa) and mesh_get_subnet_nodes_list.
+The libsmartconfig and libmesh fixes are in [README-scmesh.md](README-scmesh.md) (lane a1222-scmesh).
+That file covers the screens, the proofs (class L included), reviews 74 and 76, and the lowering
+tables (`lowering.json`).

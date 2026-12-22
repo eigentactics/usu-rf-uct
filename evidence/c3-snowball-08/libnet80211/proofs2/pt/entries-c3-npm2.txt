@@ -1,0 +1,941 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# entries.py IDF_PATH --target esp32c3 --rom-overridden tools/rom-override/bodies.json --map c3_diagnostic.map --map-skip esp-idf/main/ --outside libcore/libespnow/libsmartconfig/libwapi/libcoexist/libphy --exclude ppTask=... --exclude <18 coex-GPIO-debug names>=... libnet80211.a libpp.a libmesh.a
+GetAccess	ret=unknown
+RC_GetBlockAckTime	ret=unknown
+TRC_AMPDU_PER_DOWN_THRESHOLD	ret=unknown
+TRC_AMPDU_PER_UP_THRESHOLD	ret=unknown
+TRC_PER_IS_GOOD	ret=unknown
+adc2_wifi_acquire	ret=scalar
+adc2_wifi_release	ret=scalar
+add_mic_ie_bip	ret=unknown
+ampdu_dispatch	ret=unknown
+ampdu_dispatch_all	ret=unknown
+ampdu_dispatch_as_many_as_possible	ret=unknown
+ampdu_dispatch_movement	ret=unknown
+ampdu_dispatch_upto	ret=unknown
+chm_get_band_from_chan	ret=unknown
+chm_get_current_channel	ret=unknown
+chm_is_at_home_channel	ret=unknown
+cnx_node_leave	ret=unknown
+cnx_node_remove	ret=unknown
+config_is_cache_tx_buf_enabled	ret=unknown
+create_new_bss_for_sa_query_failed_sta	ret=unknown
+current_task_is_wifi_task	ret=unknown
+esp_mesh_allow_root_conflicts	ret=scalar
+esp_mesh_available_txupQ_num	ret=scalar
+esp_mesh_connect	ret=scalar
+esp_mesh_deinit	ret=scalar
+esp_mesh_delete_group_id	ret=scalar
+esp_mesh_disable_ps	ret=scalar
+esp_mesh_disconnect	ret=scalar
+esp_mesh_enable_ps	ret=scalar
+esp_mesh_fix_root	ret=scalar
+esp_mesh_flush_scan_result	ret=scalar
+esp_mesh_flush_upstream_packets	ret=scalar
+esp_mesh_get_active_duty_cycle	ret=scalar
+esp_mesh_get_announce_interval	ret=scalar
+esp_mesh_get_ap_assoc_expire	ret=scalar
+esp_mesh_get_ap_authmode	ret=scalar
+esp_mesh_get_ap_connections	ret=scalar
+esp_mesh_get_attempts	ret=scalar
+esp_mesh_get_beacon_interval	ret=scalar
+esp_mesh_get_capacity_num	ret=scalar
+esp_mesh_get_config	ret=scalar
+esp_mesh_get_group_list	ret=scalar
+esp_mesh_get_group_num	ret=scalar
+esp_mesh_get_id	ret=scalar
+esp_mesh_get_ie_crypto_key	ret=scalar
+esp_mesh_get_layer	ret=scalar
+esp_mesh_get_max_layer	ret=scalar
+esp_mesh_get_network_duty_cycle	ret=scalar
+esp_mesh_get_non_mesh_connections	ret=scalar
+esp_mesh_get_parent_bssid	ret=scalar
+esp_mesh_get_passive_scan_time	ret=scalar
+esp_mesh_get_root_healing_delay	ret=scalar
+esp_mesh_get_router	ret=scalar
+esp_mesh_get_router_bssid	ret=scalar
+esp_mesh_get_routing_table	ret=scalar
+esp_mesh_get_routing_table_size	ret=scalar
+esp_mesh_get_rssi_threshold	ret=scalar
+esp_mesh_get_running_active_duty_cycle	ret=scalar
+esp_mesh_get_rx_pending	ret=scalar
+esp_mesh_get_self_organized	ret=scalar
+esp_mesh_get_subnet_nodes_list	ret=scalar
+esp_mesh_get_subnet_nodes_num	ret=scalar
+esp_mesh_get_switch_parent_paras	ret=scalar
+esp_mesh_get_topology	ret=scalar
+esp_mesh_get_total_node_num	ret=scalar
+esp_mesh_get_tsf_time	ret=scalar
+esp_mesh_get_tx_pending	ret=scalar
+esp_mesh_get_type	ret=scalar
+esp_mesh_get_vote_percentage	ret=scalar
+esp_mesh_get_xon_qsize	ret=scalar
+esp_mesh_init	ret=scalar
+esp_mesh_is_device_active	ret=scalar
+esp_mesh_is_my_group	ret=scalar
+esp_mesh_is_ps_enabled	ret=scalar
+esp_mesh_is_root	ret=scalar
+esp_mesh_is_root_conflicts_allowed	ret=scalar
+esp_mesh_is_root_fixed	ret=scalar
+esp_mesh_post_toDS_state	ret=scalar
+esp_mesh_print_rxQ_waiting	ret=scalar
+esp_mesh_print_scan_result	ret=scalar
+esp_mesh_print_txQ_waiting	ret=scalar
+esp_mesh_ps_duty_signaling	ret=scalar
+esp_mesh_ps_get_duties	ret=scalar
+esp_mesh_recv	ret=scalar
+esp_mesh_recv_toDS	ret=scalar
+esp_mesh_scan_get_ap_ie_len	ret=scalar
+esp_mesh_scan_get_ap_record	ret=scalar
+esp_mesh_send	ret=scalar
+esp_mesh_send_block_time	ret=scalar
+esp_mesh_set_6m_rate	ret=scalar
+esp_mesh_set_active_duty_cycle	ret=scalar
+esp_mesh_set_announce_interval	ret=scalar
+esp_mesh_set_ap_assoc_expire	ret=scalar
+esp_mesh_set_ap_authmode	ret=scalar
+esp_mesh_set_ap_connections	ret=scalar
+esp_mesh_set_ap_password	ret=scalar
+esp_mesh_set_attempts	ret=scalar
+esp_mesh_set_beacon_interval	ret=scalar
+esp_mesh_set_capacity_num	ret=scalar
+esp_mesh_set_config	ret=scalar
+esp_mesh_set_group_id	ret=scalar
+esp_mesh_set_id	ret=scalar
+esp_mesh_set_ie_crypto_funcs	ret=scalar
+esp_mesh_set_ie_crypto_key	ret=scalar
+esp_mesh_set_max_layer	ret=scalar
+esp_mesh_set_network_duty_cycle	ret=scalar
+esp_mesh_set_parent	ret=scalar
+esp_mesh_set_passive_scan_time	ret=scalar
+esp_mesh_set_root_healing_delay	ret=scalar
+esp_mesh_set_router	ret=scalar
+esp_mesh_set_rssi_threshold	ret=scalar
+esp_mesh_set_self_organized	ret=scalar
+esp_mesh_set_switch_parent_paras	ret=scalar
+esp_mesh_set_topology	ret=scalar
+esp_mesh_set_type	ret=scalar
+esp_mesh_set_vote_percentage	ret=scalar
+esp_mesh_set_xon_qsize	ret=scalar
+esp_mesh_start	ret=scalar
+esp_mesh_stop	ret=scalar
+esp_mesh_switch_channel	ret=scalar
+esp_mesh_waive_root	ret=scalar
+esp_phy_apply_phy_init_data	ret=scalar
+esp_wifi_80211_tx	ret=scalar
+esp_wifi_action_tx_req	ret=scalar
+esp_wifi_ap_deauth_internal	ret=scalar
+esp_wifi_ap_get_gtk_rekeying_config_internal	ret=scalar
+esp_wifi_ap_get_max_sta_conn	ret=scalar
+esp_wifi_ap_get_owe_config_internal	ret=scalar
+esp_wifi_ap_get_prof_ap_ssid_internal	ret=ptr
+esp_wifi_ap_get_prof_authmode_internal	ret=scalar
+esp_wifi_ap_get_prof_pairwise_cipher_internal	ret=scalar
+esp_wifi_ap_get_prof_password_internal	ret=ptr
+esp_wifi_ap_get_prof_pmk_internal	ret=ptr
+esp_wifi_ap_get_sae_ext_config_internal	ret=scalar
+esp_wifi_ap_get_sta_aid	ret=scalar
+esp_wifi_ap_get_sta_list	ret=scalar
+esp_wifi_ap_get_transition_disable_internal	ret=scalar
+esp_wifi_ap_is_sta_sae_reauth_node	ret=scalar
+esp_wifi_ap_notify_node_sae_auth_done	ret=scalar
+esp_wifi_ap_set_group_mgmt_cipher_internal	ret=scalar
+esp_wifi_auth_done_internal	ret=scalar
+esp_wifi_beacon_monitor_configure	ret=scalar
+esp_wifi_beacon_offset_configure	ret=scalar
+esp_wifi_beacon_offset_sample_beacon	ret=scalar
+esp_wifi_clear_ap_list	ret=scalar
+esp_wifi_clear_fast_connect	ret=scalar
+esp_wifi_coex_pwr_configure	ret=scalar
+esp_wifi_config_11b_rate	ret=scalar
+esp_wifi_config_80211_tx	ret=scalar
+esp_wifi_config_80211_tx_rate	ret=scalar
+esp_wifi_connect_internal	ret=scalar
+esp_wifi_connectionless_module_set_wake_interval	ret=scalar
+esp_wifi_deauth_sta	ret=scalar
+esp_wifi_deauthenticate_internal	ret=scalar
+esp_wifi_deinit_internal	ret=scalar
+esp_wifi_disable_pmf_config	ret=scalar
+esp_wifi_disarm_sta_connection_timer_internal	ret=scalar
+esp_wifi_disconnect_internal	ret=scalar
+esp_wifi_eb_tx_status_success_internal	ret=scalar
+esp_wifi_enable_easy_fragment	ret=scalar
+esp_wifi_enable_sae_pk_only_mode_internal	ret=scalar
+esp_wifi_enable_sta_privacy_internal	ret=scalar
+esp_wifi_force_wakeup_acquire	ret=scalar
+esp_wifi_force_wakeup_release	ret=scalar
+esp_wifi_ftm_end_session	ret=scalar
+esp_wifi_ftm_get_report	ret=scalar
+esp_wifi_ftm_initiate_session	ret=scalar
+esp_wifi_ftm_resp_set_offset	ret=scalar
+esp_wifi_get_appie_internal	ret=ptr
+esp_wifi_get_assoc_bssid_internal	ret=scalar
+esp_wifi_get_band	ret=scalar
+esp_wifi_get_band_mode	ret=scalar
+esp_wifi_get_bandwidth	ret=scalar
+esp_wifi_get_bandwidths	ret=scalar
+esp_wifi_get_channel	ret=scalar
+esp_wifi_get_config	ret=scalar
+esp_wifi_get_config_sae_pwe_h2e_internal	ret=scalar
+esp_wifi_get_country	ret=scalar
+esp_wifi_get_country_code	ret=scalar
+esp_wifi_get_event_mask	ret=scalar
+esp_wifi_get_home_channel	ret=scalar
+esp_wifi_get_hostap_private_internal	ret=ptr
+esp_wifi_get_inactive_time	ret=scalar
+esp_wifi_get_mac	ret=scalar
+esp_wifi_get_macaddr_internal	ret=scalar
+esp_wifi_get_max_tx_power	ret=scalar
+esp_wifi_get_mode	ret=scalar
+esp_wifi_get_pmf_config_internal	ret=scalar
+esp_wifi_get_promiscuous	ret=scalar
+esp_wifi_get_promiscuous_ctrl_filter	ret=scalar
+esp_wifi_get_promiscuous_filter	ret=scalar
+esp_wifi_get_protocol	ret=scalar
+esp_wifi_get_protocols	ret=scalar
+esp_wifi_get_ps	ret=scalar
+esp_wifi_get_scan_parameters	ret=scalar
+esp_wifi_get_spp_attrubute_internal	ret=scalar
+esp_wifi_get_sta_key_internal	ret=scalar
+esp_wifi_get_tsf_time	ret=scalar
+esp_wifi_get_user_init_flag_internal	ret=scalar
+esp_wifi_get_wps_status_internal	ret=scalar
+esp_wifi_get_wps_type_internal	ret=scalar
+esp_wifi_init_internal	ret=scalar
+esp_wifi_internal_configure_wake_window	ret=unknown
+esp_wifi_internal_crypto_funcs_md5_check	ret=scalar
+esp_wifi_internal_esp_wifi_he_md5_check	ret=scalar
+esp_wifi_internal_esp_wifi_md5_check	ret=scalar
+esp_wifi_internal_free_rx_buffer	ret=scalar
+esp_wifi_internal_get_config_channel	ret=scalar
+esp_wifi_internal_get_log	ret=scalar
+esp_wifi_internal_get_mac_clock_time	ret=scalar
+esp_wifi_internal_get_negotiated_bandwidth	ret=scalar
+esp_wifi_internal_get_negotiated_channel	ret=scalar
+esp_wifi_internal_ioctl	ret=scalar
+esp_wifi_internal_is_tsf_active	ret=scalar
+esp_wifi_internal_issue_disconnect	ret=scalar
+esp_wifi_internal_offchan_cancel	ret=unknown
+esp_wifi_internal_osi_funcs_md5_check	ret=scalar
+esp_wifi_internal_reg_netstack_buf_cb	ret=scalar
+esp_wifi_internal_reg_rxcb	ret=scalar
+esp_wifi_internal_set_fix_rate	ret=scalar
+esp_wifi_internal_set_log_level	ret=scalar
+esp_wifi_internal_set_log_mod	ret=scalar
+esp_wifi_internal_set_mac_sleep	ret=scalar
+esp_wifi_internal_set_spp_amsdu	ret=scalar
+esp_wifi_internal_set_sta_ip	ret=scalar
+esp_wifi_internal_supplicant_header_md5_check	ret=scalar
+esp_wifi_internal_tx	ret=scalar
+esp_wifi_internal_tx_by_ref	ret=scalar
+esp_wifi_internal_update_light_sleep_default_params	ret=scalar
+esp_wifi_internal_update_light_sleep_wake_ahead_time	ret=scalar
+esp_wifi_internal_update_modem_sleep_default_params	ret=scalar
+esp_wifi_internal_wifi_he_type_md5_check	ret=scalar
+esp_wifi_internal_wifi_type_md5_check	ret=scalar
+esp_wifi_ipc_internal	ret=scalar
+esp_wifi_is_btm_enabled_internal	ret=scalar
+esp_wifi_is_ft_enabled_internal	ret=scalar
+esp_wifi_is_mbo_enabled_internal	ret=scalar
+esp_wifi_is_rm_enabled_internal	ret=scalar
+esp_wifi_is_wpa3_compatible_mode_enabled	ret=scalar
+esp_wifi_op_class_supported_internal	ret=scalar
+esp_wifi_promiscuous_scan_start	ret=unknown
+esp_wifi_register_80211_tx_cb	ret=scalar
+esp_wifi_register_eapol_txdonecb_internal	ret=scalar
+esp_wifi_register_mgmt_frame_internal	ret=scalar
+esp_wifi_register_tx_cb_internal	ret=scalar
+esp_wifi_register_wpa2_cb_internal	ret=scalar
+esp_wifi_register_wpa_cb_internal	ret=scalar
+esp_wifi_remain_on_channel	ret=scalar
+esp_wifi_restore	ret=scalar
+esp_wifi_scan_get_ap_num	ret=scalar
+esp_wifi_scan_get_ap_record	ret=scalar
+esp_wifi_scan_get_ap_records	ret=scalar
+esp_wifi_scan_start	ret=scalar
+esp_wifi_scan_stop	ret=scalar
+esp_wifi_send_mgmt_frm_internal	ret=scalar
+esp_wifi_set_ap_key_internal	ret=scalar
+esp_wifi_set_appie_internal	ret=scalar
+esp_wifi_set_band	ret=scalar
+esp_wifi_set_band_mode	ret=scalar
+esp_wifi_set_bandwidth	ret=scalar
+esp_wifi_set_bandwidths	ret=scalar
+esp_wifi_set_channel	ret=scalar
+esp_wifi_set_config	ret=scalar
+esp_wifi_set_country	ret=scalar
+esp_wifi_set_country_code	ret=scalar
+esp_wifi_set_csi	ret=scalar
+esp_wifi_set_csi_config	ret=scalar
+esp_wifi_set_csi_rx_cb	ret=scalar
+esp_wifi_set_dynamic_cs	ret=scalar
+esp_wifi_set_event_mask	ret=scalar
+esp_wifi_set_igtk_internal	ret=scalar
+esp_wifi_set_inactive_time	ret=scalar
+esp_wifi_set_keep_alive_time	ret=scalar
+esp_wifi_set_mac	ret=scalar
+esp_wifi_set_max_tx_power	ret=scalar
+esp_wifi_set_mode	ret=scalar
+esp_wifi_set_promiscuous	ret=scalar
+esp_wifi_set_promiscuous_ctrl_filter	ret=scalar
+esp_wifi_set_promiscuous_filter	ret=scalar
+esp_wifi_set_promiscuous_rx_cb	ret=scalar
+esp_wifi_set_protocol	ret=scalar
+esp_wifi_set_protocols	ret=scalar
+esp_wifi_set_ps	ret=scalar
+esp_wifi_set_rssi_threshold	ret=scalar
+esp_wifi_set_scan_parameters	ret=scalar
+esp_wifi_set_sigma_internal	ret=scalar
+esp_wifi_set_sleep_min_active_time	ret=scalar
+esp_wifi_set_sleep_wait_broadcast_data_time	ret=scalar
+esp_wifi_set_sta_key_internal	ret=scalar
+esp_wifi_set_storage	ret=scalar
+esp_wifi_set_tx_done_cb	ret=scalar
+esp_wifi_set_vendor_ie	ret=scalar
+esp_wifi_set_vendor_ie_cb	ret=scalar
+esp_wifi_set_vendor_ie_with_ret_cb	ret=scalar
+esp_wifi_set_wpa2_ent_state_internal	ret=scalar
+esp_wifi_set_wps_cb_internal	ret=scalar
+esp_wifi_set_wps_start_flag_internal	ret=scalar
+esp_wifi_set_wps_status_internal	ret=scalar
+esp_wifi_set_wps_type_internal	ret=scalar
+esp_wifi_softap_set_obss_overlap	ret=scalar
+esp_wifi_sta_connect_internal	ret=scalar
+esp_wifi_sta_disable_owe_trans_internal	ret=scalar
+esp_wifi_sta_disable_sae_pk_internal	ret=scalar
+esp_wifi_sta_disable_wpa2_authmode_internal	ret=scalar
+esp_wifi_sta_get_aid	ret=scalar
+esp_wifi_sta_get_ap_info	ret=scalar
+esp_wifi_sta_get_ap_info_prof_pmk_internal	ret=ptr
+esp_wifi_sta_get_bss_channel_internal	ret=scalar
+esp_wifi_sta_get_config_sae_pk_internal	ret=scalar
+esp_wifi_sta_get_group_cipher_internal	ret=scalar
+esp_wifi_sta_get_ie	ret=ptr
+esp_wifi_sta_get_mgmt_group_cipher	ret=scalar
+esp_wifi_sta_get_negotiated_phymode	ret=scalar
+esp_wifi_sta_get_pairwise_cipher_internal	ret=scalar
+esp_wifi_sta_get_prof_authmode_internal	ret=scalar
+esp_wifi_sta_get_prof_password_internal	ret=ptr
+esp_wifi_sta_get_prof_ssid_internal	ret=ptr
+esp_wifi_sta_get_reset_nvs_pmk_internal	ret=scalar
+esp_wifi_sta_get_rssi	ret=scalar
+esp_wifi_sta_get_sae_identifier_internal	ret=ptr
+esp_wifi_sta_is_ap_notify_completed_rsne_internal	ret=scalar
+esp_wifi_sta_is_running_internal	ret=scalar
+esp_wifi_sta_notify_dpp_config_set_internal	ret=scalar
+esp_wifi_sta_pmf_enabled	ret=scalar
+esp_wifi_sta_prof_is_rsn_internal	ret=scalar
+esp_wifi_sta_prof_is_wapi_internal	ret=scalar
+esp_wifi_sta_prof_is_wpa2_internal	ret=scalar
+esp_wifi_sta_prof_is_wpa_internal	ret=scalar
+esp_wifi_sta_set_reset_nvs_pmk_internal	ret=scalar
+esp_wifi_sta_update_ap_info_internal	ret=scalar
+esp_wifi_sta_wpa2_ent_disable_internal	ret=scalar
+esp_wifi_sta_wpa2_ent_enable_internal	ret=scalar
+esp_wifi_start	ret=scalar
+esp_wifi_statis_dump	ret=scalar
+esp_wifi_stop	ret=scalar
+esp_wifi_unregister_wpa2_cb_internal	ret=scalar
+esp_wifi_unregister_wpa_cb_internal	ret=scalar
+esp_wifi_unset_appie_internal	ret=scalar
+esp_wifi_update_tsf_tick_interval	ret=scalar
+esp_wifi_use_supp_pmk_cache	ret=scalar
+esp_wifi_wpa_ptk_init_done_internal	ret=scalar
+ftm_initiator_cleanup	ret=unknown
+hal_init	ret=unknown
+hal_mac_is_dma_enable	ret=unknown
+hal_mac_is_low_rate_enabled	ret=unknown
+hal_mac_tx_get_blockack	ret=unknown
+hostap_add_in_mac_list	ret=unknown
+hostap_del_mac_info_from_list	ret=unknown
+hostap_query_mac_in_list	ret=unknown
+ic_del_key	ret=unknown
+ic_ebuf_alloc	ret=unknown
+ic_ebuf_recycle_rx	ret=unknown
+ic_ebuf_recycle_tx	ret=unknown
+ic_get_trc	ret=unknown
+ic_interface_enabled	ret=unknown
+ic_register_tx_cb	ret=unknown
+ic_reset_rx_ba	ret=unknown
+ic_set_key	ret=unknown
+ieee80211_align_eb	ret=unknown
+ieee80211_alloc_proberesp	ret=unknown
+ieee80211_ampdu_start_age_timer	ret=unknown
+ieee80211_ap_sa_query_timeout	ret=unknown
+ieee80211_ap_try_sa_query	ret=unknown
+ieee80211_assoc_resp_construct	ret=unknown
+ieee80211_beacon_construct	ret=unknown
+ieee80211_copy_eb_header	ret=unknown
+ieee80211_crypto_encap	ret=unknown
+ieee80211_espnow_get_init_flag	ret=unknown
+ieee80211_espnow_set_init_flag	ret=unknown
+ieee80211_free_beacon_eb	ret=unknown
+ieee80211_ftm_attach	ret=unknown
+ieee80211_get_tx_info_from_eb	ret=unknown
+ieee80211_gettid	ret=unknown
+ieee80211_ioctl	ret=unknown
+ieee80211_is_bufferable_mmpdu	ret=unknown
+ieee80211_is_tx_allowed	ret=unknown
+ieee80211_mt_key_clear_mask	ret=unknown
+ieee80211_mt_key_is_mask	ret=unknown
+ieee80211_mt_key_is_mask_zero	ret=unknown
+ieee80211_mt_key_set_mask	ret=unknown
+ieee80211_output	ret=unknown
+ieee80211_output_pending_eb	ret=unknown
+ieee80211_pwrsave	ret=unknown
+ieee80211_recycle_cache_eb	ret=unknown
+ieee80211_regdomain_check_channel	ret=unknown
+ieee80211_register_wapi_cb	ret=unknown
+ieee80211_search_node	ret=unknown
+ieee80211_send_action_vendor_spec	ret=unknown
+ieee80211_set_tim	ret=unknown
+ieee80211_set_tx_desc	ret=unknown
+ieee80211_set_tx_pti	ret=unknown
+ieee80211_unregister_wapi_cb	ret=unknown
+is_lmac_idle	ret=unknown
+is_mesh_child	ret=unknown
+lmacDiscardAgedMSDU	ret=unknown
+lmacIsIdle	ret=unknown
+lmacIsLongFrame	ret=unknown
+lmacReachLongLimit	ret=unknown
+lmacReachShortLimit	ret=unknown
+lmacRecycleMPDU	ret=unknown
+lmacReleaseTxopQueue	ret=unknown
+lmacRequestTxopQueue	ret=unknown
+lmacRxDone	ret=unknown
+map_wifi_config_sae_pwe_to_supp	ret=unknown
+net80211_softap_funcs_init	ret=unknown
+pm_beacon_offset_funcs_empty_init	ret=scalar
+pm_beacon_offset_funcs_init	ret=unknown
+pm_disable_dream_timer	ret=unknown
+pm_disable_sleep_delay_timer	ret=unknown
+pm_enable_sleep_delay_timer	ret=unknown
+pm_is_waked	ret=unknown
+pm_local_tsf_process	ret=unknown
+pm_mac_sleep	ret=scalar
+pm_mac_wakeup	ret=scalar
+pm_on_data_rx	ret=unknown
+pm_on_tbtt	ret=unknown
+pm_sleep_for	ret=unknown
+ppAMPDU2Normal	ret=unknown
+ppCalFrameTimes	ret=unknown
+ppCalSubFrameLength	ret=unknown
+ppCheckTxAMPDUlength	ret=unknown
+ppDequeueRxq_Locked	ret=unknown
+ppDequeueTxDone_Locked	ret=unknown
+ppDequeueTxQ	ret=unknown
+ppDisableQueue	ret=unknown
+ppEmptyDelimiterLength	ret=unknown
+ppEnqueueRxq	ret=unknown
+ppEnqueueTxDone	ret=unknown
+ppGetTxframe	ret=unknown
+ppInstallKey	ret=unknown
+ppProcTxCallback	ret=unknown
+ppProcessRxPktHdr	ret=unknown
+ppProcessWaitingQueue	ret=unknown
+ppRecordBarRRC	ret=unknown
+ppRecycleAmpdu	ret=unknown
+ppRecycleRxPkt	ret=unknown
+ppResortTxAMPDU	ret=unknown
+ppResumeTxAMPDU	ret=unknown
+ppSearchTxQueue	ret=unknown
+ppSearchTxframe	ret=unknown
+ppSelectNextQueue	ret=unknown
+ppSubFromAMPDU	ret=unknown
+ppTxProtoProc	ret=unknown
+ppTxqUpdateBitmap	ret=unknown
+pp_hdrsize	ret=unknown
+pp_process_hmac_waiting_txq	ret=unknown
+pp_register_tx_cb	ret=unknown
+pp_unregister_tx_cb	ret=unknown
+rcAmpduLowerRate	ret=unknown
+rcClearCurAMPDUSched	ret=unknown
+rcClearCurSched	ret=unknown
+rcClearCurStat	ret=unknown
+rcGetAmpduSched	ret=unknown
+rcLowerSched	ret=unknown
+rcSetTxAmpduLimit	ret=unknown
+rcUpSched	ret=unknown
+rcUpdateAckSnr	ret=unknown
+rcUpdateRxDone	ret=unknown
+rc_get_trc	ret=unknown
+rc_get_trc_by_index	ret=unknown
+register_ieee80211_action_vendor_get_key_cb	ret=unknown
+register_ieee80211_action_vendor_spec_cb	ret=unknown
+rotr	ret=scalar
+rssi_margin	ret=unknown
+rx11NRate2AMPDULimit	ret=unknown
+scan_start	ret=unknown
+trcAmpduSetState	ret=unknown
+trc_SetTxAmpduState	ret=unknown
+trc_calc_duration	ret=unknown
+trc_isTxAmpduOperational	ret=unknown
+trc_onAmpduOp	ret=unknown
+trc_tid_isTxAmpduOperational	ret=unknown
+unregister_ieee80211_action_vendor_get_key_cb	ret=unknown
+unregister_ieee80211_action_vendor_spec_cb	ret=unknown
+wDevCheckBlockError	ret=unknown
+wDev_DiscardFrame	ret=unknown
+wdevProcessRxSucDataAll	ret=unknown
+wdev_bank_load	ret=unknown
+wdev_bank_store	ret=unknown
+wdev_csi_len_align	ret=unknown
+wdev_is_data_in_rxlist	ret=unknown
+wdev_mac_reg_load	ret=unknown
+wdev_mac_reg_store	ret=unknown
+wdev_mac_sleep	ret=unknown
+wdev_mac_special_reg_load	ret=unknown
+wdev_mac_special_reg_store	ret=unknown
+wdev_mac_wakeup	ret=unknown
+wifi_action_tx_process	ret=unknown
+wifi_ap_pmf_enabled	ret=unknown
+wifi_assert	ret=scalar
+wifi_get_macaddr	ret=unknown
+wifi_init_completed	ret=unknown
+wifi_is_started	ret=unknown
+wifi_log	ret=unknown
+wifi_pm_sleep_lock_acquire	ret=unknown
+wifi_pm_sleep_lock_release	ret=unknown
+wifi_rf_phy_disable	ret=unknown
+wifi_rf_phy_enable	ret=unknown
+wifi_roc_process	ret=unknown
+wifi_sta_restore_default_mac	ret=unknown
+# 2523 global functions defined in 3 archives; 486 named in ESP-IDF sources, 136 referenced from outside in 1 map(s) or 6 outside archive(s); 500 entries
+# return kinds: {'unknown': 176, 'scalar': 314, 'ptr': 10}
+# dropped clear_bss_queue (referenced in a map only from --map-skip objects)
+# dropped free_bss_info (referenced in a map only from --map-skip objects)
+# dropped wifi_get_ap_record_process (referenced in a map only from --map-skip objects)
+# --target esp32c3 --rev-min 3: 899 names the loose source-text test finds; 486 remain
+# dropped ampdu_process_multicast_address_qos_frame (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped ccmp_decap (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ccmp_encap (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped cnx_assoc_timeout (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped cnx_node_is_existing (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped cnx_node_search (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped config_get_wifi_task_stack_size (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped dbg_hmac_rxtx_statis_dump (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped dbg_hmac_statis_dump (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped dbg_lmac_diag_statis_dump (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped dbg_lmac_hw_statis_dump (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped dbg_lmac_ps_statis_dump (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped dbg_lmac_rxtx_statis_dump (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped dbg_lmac_statis_dump (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped esf_buf_alloc (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped esf_buf_alloc_dynamic (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped esf_buf_recycle (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped esf_buf_setup (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped esp_wifi_internal_get_rts (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped esp_wifi_internal_set_rts (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_agreement_add_rx_ba (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_agreement_del_rx_ba (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_attenna_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_coex_pti_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_crypto_clr_key_entry (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_crypto_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_crypto_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_crypto_get_key_entry (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_crypto_set_key_entry (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_disable_sta_tbtt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_enable_sta_tbtt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_enable_tsf_timer (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped hal_get_sta_tsf (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped hal_get_time_to_sta_next_tbtt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped hal_get_tsf_time (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped hal_mac_clr_txq_state (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_get_txq_pmd (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_get_txq_state (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_is_txq_enabled (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_rx_set_policy (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_set_bssid (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_set_rxq_policy (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_set_txq_invalid (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_tsf_reset (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_tx_set_cca (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_mac_tx_set_ppdu (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped hal_mac_txq_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_random (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped hal_set_rx_beacon_pti (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_set_sta_light_sleep_wake_ahead_time (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped hal_set_sta_tbtt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_set_sta_tsf (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_set_sta_tsf_wakeup (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_sniffer_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_sniffer_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_sniffer_rx_clr_statistics (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_sniffer_rx_set_promis (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_sniffer_set_promis_misc_pkt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_timer_update_by_rtc (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped hal_tsf_clear_soc_wakeup_request (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped hal_tsf_get_tbttstart (named at components/esp_rom/esp32c61/ld/esp32c61.rom.pp.ld (another chip))
+# dropped hal_tsf_timer_set_target (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped ic_mac_deinit (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ic_mac_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ic_set_sta (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ic_tx_pkt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ic_update_sta_tsf (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_assoc_req_ies (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_countryie (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_csa (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_dsparams (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_extcap (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_probe_req_ies (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_rates (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_wme_param (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_add_xrates (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_alloc_challenge (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_alloc_deauth (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_alloc_tx_buf (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_ampdu_reorder (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_amsdu_adjust_head (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_amsdu_adjust_last_length (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_amsdu_encap_check (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_amsdu_length_check (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_amsdu_send_check (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_assoc_req_construct (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_auth_construct (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_ccmp_decrypt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_ccmp_encrypt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_classify (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_crypto_aes_128_cmac_decrypt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_crypto_decap (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ieee80211_deauth_construct (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_decap (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ieee80211_disassoc_construct (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_encap_amsdu (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_encap_esfbuf (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ieee80211_encap_null_data (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_find_elem (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped ieee80211_find_elem_match (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped ieee80211_find_ext_elem (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped ieee80211_find_ext_ie (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped ieee80211_find_ie (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped ieee80211_find_ie_match (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped ieee80211_getcapinfo (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_ht_node_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_is_ht_cipher (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_is_lr_only (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_is_support_rate (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_mgmt_output (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_output_do (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_output_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_output_raw_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_parse_beacon (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_parse_rsn (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_parse_wpa (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_post_hmac_tx (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_raw_frame_sanity_check (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_regdomain_get_country (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_send_action_vendor_spec (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip)); still an entry: map or outside archive
+# dropped ieee80211_send_deauth_no_bss (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_send_mgmt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_send_nulldata (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_send_probereq (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_send_proberesp (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_send_setup (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_set_max_rate (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_setup_lr_rates (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_setup_phy_mode (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_setup_rates (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_setup_robust_mgmtframe (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_sta_is_connected (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_timer_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_tx_mgt_cb (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ieee80211_vnd_ie_set (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_vnd_ie_size (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_vnd_lora_ie_set (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ieee80211_vnd_lora_ie_size (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped is_fragmented_pkt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped lmacAdjustTimestamp (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacDisableTransmit (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacDiscardFrameExchangeSequence (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacDiscardMSDU (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped lmacEndFrameExchangeSequence (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacEndRetryAMPDUFail (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacInit (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacInitAc (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacMSDUAged (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacPostTxComplete (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped lmacProcessAckTimeout (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessAllTxTimeout (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped lmacProcessCollision (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessCollisions (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped lmacProcessCollisions_task (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessCtsTimeout (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessLongFrameSuccess (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped lmacProcessLongRetryFail (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessRxSucData (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped lmacProcessShortFrameSuccess (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped lmacProcessShortRetryFail (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessTBSuccess (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped lmacProcessTxError (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessTxRtsError (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessTxSuccess (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessTxTimeout (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessTxopQComplete (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacProcessTxseckiderr (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacRetryTxFrame (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped lmacSetTxFrame (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped lmacTxDone (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped lmac_stop_hw_txq (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped mac_last_rxbuf_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped mac_rxbuf_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped mac_tx_set_duration (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped mac_tx_set_htsig (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped mac_tx_set_plcp0 (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped mac_tx_set_plcp1 (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped mac_tx_set_plcp2 (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped mac_tx_set_pti (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped mac_tx_set_txop_q (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped mac_txrx_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_allow_tx (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped pm_attach (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_beacon_add_total_counter (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped pm_beacon_monitor_tbtt_start (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_monitor_tbtt_stop (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_monitor_tbtt_timeout_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_add_loss_counter (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_add_total_counter (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_check (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_configure (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_deinit (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_get_average (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_get_expect (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_get_params (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_get_rx_beacon_success_rate (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_is_enabled (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_is_sampling (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_resample_timeout_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_reset (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_sample (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_sample_start (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_beacon_offset_set_rx_beacon_standard (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_clear_wakeup_signal (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped pm_coex_pwr_update (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_coex_recalculate_wifi_time_slice (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped pm_coex_schm_overall_period_get (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_connectionless_wake_interval_timeout_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_disable_beacon_monitor_timer (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_disable_disconnected_sleep_delay_timer (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_enable_active_timer (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_enable_beacon_monitor_timer (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_enable_disconnected_sleep_delay_timer (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_enable_dream_timer (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_get_connectionless_status (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_get_null_max_tx_time (named at components/esp_rom/esp32c61/ld/esp32c61.rom.pp.ld (another chip))
+# dropped pm_get_tbtt_count (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_handle_tbtt_interval (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_is_in_wifi_slice_threshold (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_is_open (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_on_beacon_rx (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped pm_on_coex_schm_process_restart (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_on_data_tx (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped pm_on_probe_resp_rx (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_on_tsf_timer (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_parse_beacon (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped pm_process_tim (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped pm_rx_data_process (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped pm_save_tbtt_info (named at components/esp_rom/esp32c5/ld/esp32c5.rom.pp.ld (another chip))
+# dropped pm_scale_listen_interval (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_send_probe_start (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_send_probe_stop (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_set_beacon_filter (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_set_sleep_type (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_tx_data_done_process (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped pm_tx_data_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_tx_null_data_done_quick_wake_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pm_update_at_next_beacon (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped pm_update_next_tbtt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_wake_done (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pm_wake_up (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppAdd2AMPDUTail (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped ppAssembleAMPDU (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppCalTkipMic (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppCalTxAMPDULength (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppCalTxopDur (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppDirectRecycleAmpdu (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppFillAMPDUBar (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppGetTxQFirstAvail_Locked (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped ppInitTxq (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppMapTxQueue (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ppMapWaitTxq (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ppProcTxDone (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ppProcTxSecFrame (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ppProcessLifeTime (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped ppProcessTxQ (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppReSendBar (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppRegressAmpdu (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped ppRxFragmentProc (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped ppRxPkt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppRxProtoProc (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppTxFragmentProc (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped ppTxPkt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pp_attach (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pp_coex_tx_release (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped pp_coex_tx_request (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pp_create_task (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pp_deattach (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pp_post (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pp_timer_do_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped pwr_hal_clear_intr_status (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_clear_mac_modem_beacon_miss_intr_filter (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_clear_mac_modem_rx_beacon_info (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_clear_mac_modem_rx_beacon_miss_counter (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_clear_mac_modem_rx_beacon_sleep_counter (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_clear_mac_modem_state_wakeup_protect_signal (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped pwr_hal_get_intr_raw_signal (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_get_intr_status (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_get_mac_modem_rx_beacon_location_state (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_get_mac_modem_rx_beacon_valid_state (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_abort_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_abort_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_abort_length (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_broadcast_wakeup_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_broadcast_wakeup_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_force_dump_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_force_dump_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_force_dump_limit (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_force_sync_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_force_sync_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_force_sync_limit (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_frame_crc_state (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_unicast_wakeup_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_beacon_filter_unicast_wakeup_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_lpclk_cycle_time (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_lpclk_sync_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_lpclk_sync_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_beacon_miss_intr_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_beacon_miss_intr_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_beacon_miss_limit (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_beacon_miss_timeout (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_state_sleep_limit (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_state_wakeup_protect_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_state_wakeup_protect_early_time (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_state_wakeup_protect_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_tbtt_auto_period_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_tbtt_auto_period_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_mac_modem_tbtt_auto_period_interval (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped pwr_hal_set_modem_state_interface (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped rcGetHighestRateIdx (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rcGetRate (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rcGetSched (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped rcReachRetryLimit (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rcTxUpdatePer (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped rcUpdateAMPDUParam (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rcUpdatePhyMode (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rcUpdateRate (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rcUpdateTxDone (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped rcUpdateTxDoneAmpdu2 (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rc_enable_trc (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped rc_set_per_conn_fix_rate (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped sta_auth_open (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped sta_auth_sae (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped sta_auth_shared (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped sta_get_beacon_timeout (named at components/esp_rom/esp32s31/ld/esp32s31.rom.net80211.ld (another chip))
+# dropped sta_input (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped sta_recv_mgmt (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped sta_reset_beacon_timeout (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped sta_rx_csa (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped sta_rx_eapol (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped tkip_decap (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tkip_encap (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped trc_onPPTxDone (named at components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld (another chip))
+# dropped tsf_hal_clear_mac_modem_rf_power_state (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_clear_soc_wakeup_request (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_get_counter_value (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_get_mac_modem_rf_power_state (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_get_tbtt_interval (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_get_time (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_get_timer_target (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_is_tsf_enabled (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_map_tbtt_target_to_rx_frame (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_counter_value (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_modem_wakeup_early_time (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tbtt_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_early_time (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_interval (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_intr_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_intr_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_modem_wakeup_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tbtt_modem_wakeup_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tbtt_rf_ctrl_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tbtt_rf_ctrl_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tbtt_rf_ctrl_wait_cycles (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tbtt_soc_wakeup_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_soc_wakeup_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tbtt_start_time (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_time (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_timer_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_timer_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_timer_intr_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_timer_intr_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_timer_modem_wakeup_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_timer_modem_wakeup_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_timer_rf_ctrl_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_timer_rf_ctrl_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_timer_rf_ctrl_wait_cycles (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_timer_soc_wakeup_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_timer_soc_wakeup_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_timer_target (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tsf_disable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tsf_enable (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped tsf_hal_set_tsf_time_deviation (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tsf_time_deviation_sync_disable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_set_tsf_time_deviation_sync_enable (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped tsf_hal_unmap_tbtt_target_to_rx_frame (named at components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld (another chip))
+# dropped wDev_AppendRxBlocks (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wDev_GetNoiseFloor (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped wDev_IndicateAmpdu (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld (ROM script binds the ROM copy; body not ROM-overridden))
+# dropped wDev_IndicateCtrlFrame (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wDev_Insert_KeyEntry (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wDev_ProcessFiq (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped wDev_ProcessRxSucData (named at components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld (ROM script for rev >= 101))
+# dropped wDev_Rxbuf_Deinit (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wDev_Rxbuf_Init (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wDev_SnifferRxAmpdu (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wDev_SnifferRxData (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wDev_remove_KeyEntry (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wdev_csi_rx_process (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wdev_process_beacon_filter (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped wdev_process_tbtt (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped wdev_process_tsf_timer (named at components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld (another chip))
+# dropped wep_decap (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wep_encap (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# dropped wifi_get_init_state (named at components/esp_rom/esp32c2/ld/esp32c2.rom.ld (another chip))
+# excluded lmacProcessTxComplete (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded lmacTxFrame (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_beacon_monitor_timeout_process (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_check_state (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_coex_schm_process (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_connectionless_wake_window_timeout_process (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_disconnected_wake (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_dream (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_rx_beacon_process (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_sleep (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_start (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_stop (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_tbtt_process (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_tx_null_data_done_process (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded pm_update_by_connectionless_status (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded ppTask (named at components/esp_rom/esp32c3/ld/esp32c3.rom.ld): only an address: coexist_debug.c (rom_funcs[], compared with the ROM range by esp_coexist_debug_init, declared only under CONFIG_ESP_COEX_GPIO_DEBUG, default n: components/esp_coex/Kconfig:40-42); no caller outside the archives; ROM reaches it through pp_wdev_funcs, which the model reads through its flash twins
+# excluded wDev_IndicateFrame (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded wifi_gpio_debug_max_event_get (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)
+# excluded wifi_set_gpio_debug_cb (named at components/esp_coex/src/coexist_debug.c): only in coexist_debug.c / esp_coexist_debug.h: rom_funcs[] (an address compared with the ROM range) or calls under esp_coexist_debug_init, which esp_coexist.h declares only under CONFIG_ESP_COEX_GPIO_DEBUG (default n, components/esp_coex/Kconfig:40-42); ruling n80-proofs2 contexts 2 (b)

@@ -62,6 +62,24 @@ mesh quick-funcs table finds `,16(` loads in seven functions: `cnx_update_bss_mo
 That leaves the residual for this row: the mesh quick-funcs slots other than §C's, which this
 census does not enumerate exhaustively. Their readers found here are all in the classes above.
 
+**Re-check (2026-12-22, with §4).** §4 enumerates the mesh quick-funcs table at census grade.
+
+- Slot +16 holds only `esp_mesh_map_stop_beacon`. Its only reader is
+  `ieee80211_hostap_send_beacon_process` +0x78.
+- That reader has two callers, both direct:
+  - `ieee80211_send_beacon`, an ieee80211 timer handler (`g_timer_info`, dispatched by
+    `ieee80211_timer_do_process`, which is ppTask-only in run npN);
+  - `esp_mesh_pm_tbtt_timeout_process`, the only content of slot +120.
+- Slot +120's only reader is `pm_mesh_set_next_tbtt` +0x34. Its callers are `pm_tbtt_process` and
+  the wdev table (`wdev_funcs_init` heap table, +624), i.e. the libpp wdev/pm callbacks (`pm_on_tbtt`,
+  `pm_on_tsf_timer`, `pp_timer_tbtt`, `pp_timer_beacon_monitor_tbtt`, `ppTask`).
+
+So the mesh-slot residual is now one question: do the wdev-table and pp-timer callbacks that reach
+`pm_tbtt_process` / `pm_mesh_set_next_tbtt` run only on ppTask? This is the same class of
+question as §2's open part, the libpp wdev callbacks behind `pp_process_hmac_waiting_txq`. Run
+npN gives these two functions {ext, ppTask}, with no esp_timer and no isr. The `ext` comes from
+the leaky-function escapes in §3, not from a resolved non-ppTask caller.
+
 **ESP-IDF tasks.**
 
 - `esp_wpa3_hostap_task`'s direct-call closure (427 functions) contains no ancestor of
@@ -75,7 +93,8 @@ census does not enumerate exhaustively. Their readers found here are all in the 
 - `wpa2T` is the STA enterprise task, and no public ESP-IDF API is a direct-call ancestor.
 
 **Result.** `esp_wifi_set_ap_key_internal` runs only on ppTask, subject to the slot scans above
-and the mesh-slot residual. Its `_free` (+0x64) and its store (+0x66) then fall under Corollary
+and the mesh-slot residual. After the re-check above, that residual is the libpp wdev/pp-timer
+callbacks that reach `pm_mesh_set_next_tbtt`. Its `_free` (+0x64) and its store (+0x66) then fall under Corollary
 P1, like the other ppTask-only rows, and no index bound is needed. Proposed class: **P (context)**.
 
 ## 2. Transmit path → ieee80211_crypto_encap
@@ -117,9 +136,7 @@ fix, run D's options (libnet80211 + libpp) settle in 15 passes and write both ta
   +104 `sta_rx_eapol`, +132 `hostap_input`, +200 `wifi_softap_start`, +204 `wifi_softap_stop`,
   +208 `wifi_softap_set_config`. This confirms the slot contents the cross-check scans assumed.
   Who reads each slot is still the scans' finding; the slot table lists contents, not readers.
-- **`esp_mesh_quick_funcs` (item 2): pending.** The table is filled in libmesh, so only the
-  libnet80211 + libpp + libmesh run can enumerate it. That run (fixed tool, CPython) was still
-  running at this commit.
+- **`esp_mesh_quick_funcs` (item 2): done, see §4.**
 - **Contexts (item 3): the context table cannot settle these rows.** Every function that matters
   here comes out `ext` (callable from any task): `hostap_input`, `cnx_node_join`,
   `ieee80211_hostap_attach`, `wifi_softap_start`, `ieee80211_hostapd_beacon_txcb`,
@@ -175,6 +192,82 @@ fix, run D's options (libnet80211 + libpp) settle in 15 passes and write both ta
   census of its loads and stores: 2 writers, 73 field loads in 30 functions, and 48 indexed `g_ic`
   loads in 25 functions.
 
+## 4. `esp_mesh_quick_funcs`: every slot, its contents and its readers
+
+`esp_mesh_quick_funcs` is a 176-byte `.bss` struct of libnet80211 `ieee80211_mesh_quick.o`.
+Inside that member it is reached through `.LANCHOR0`. libmesh's `esp_mesh_quick_funcs_init` fills
+it, and `esp_mesh_quick_funcs_deinit` clears it with `memset`.
+
+**Table: [mq-slots.txt](mq-slots.txt)** (`mqslots.py` over an anchor-aware `fieldflow.py --loads
+--follow` of the whole struct, over the 17 pinned archives).
+
+- **Writers.** There are 43 field stores, all in `esp_mesh_quick_funcs_init`, one per slot. Each
+  stores one function address. Slot +160 is never stored, so it stays zero. The only other write is
+  the deinit `memset`.
+- **Readers.** There are 65 field loads; each slot's readers are listed in the table. Slot +16
+  (`esp_mesh_map_stop_beacon`) has one reader, `ieee80211_hostap_send_beacon_process` +0x78. Slot
+  +120 (`esp_mesh_pm_tbtt_timeout_process`) has one reader, `pm_mesh_set_next_tbtt` +0x34.
+- **The table's address escapes once.** `net80211_data_ptr_init` stores it in the ROM data cell
+  `g_esp_mesh_quick_funcs_ptr`.
+  - No flash code loads that cell (`fieldflow.py --pointer` run; [ff-meshq16.txt](ff-meshq16.txt)).
+  - In ROM, the cell is loaded three times per revision (rev0, rev3, rev101): `pm_on_beacon_rx`
+    reads +148, and `sta_input` reads +40 and +28 ([rom-mqslots.txt](rom-mqslots.txt),
+    `romslotscan.py --cell -1808`). None of these is +16 or +120. The ROM scan is linear, so this
+    part is cross-check grade.
+- **Three fieldflow rows in `ieee80211_parse_beacon` are artefacts.** The rows are DERIVED 0x148 and
+  0x546, and ESCAPE_RET 0x80. fieldflow takes every local label as a target of the function's
+  switch `jr`. With the real targets (the relocations of `.rela.rodata.ieee80211_parse_beacon`, 11
+  labels), the register that holds the table is only a load base (+8, +76, +80..+104). It never
+  reaches the arithmetic or the return ([jtcheck.py](jtcheck.py), output in ff-meshq16.txt).
+  - Control: `--all-labels` reproduces the three rows.
+  - Positive control: starting from the flag-word definition finds the return read.
+- **Points-to comparison.** pt run npm3 is the fixed tool, libnet80211 + libpp + libmesh, with the
+  loose entry list ([pt/npm3.slots.json](pt/npm3.slots.json)). It lists 29 of the 43 slots of this
+  object, and each of the 29 matches the census exactly (one function each). Four of them (+52,
+  +56, +84, +172) are also flagged as possibly holding X.
+  - The other 14 slots are missing from npm3's table.
+  - 41 mesh functions also appear in unrelated objects through untracked stores (for example
+    `beacon_timer`+156). This is libmesh imprecision in the tool.
+  - So the census above, not npm3, is the slot table of record. A narrowed npm run was stopped: it
+    would not settle contexts (§3), and the census does not depend on it.
+
+## 5. Context table with the leaky-escape rulings, step by step
+
+These runs implement the rulings "n80-proofs2 contexts" and "contexts 2" (COORDINATOR-NOTES). The
+tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in [pt/](pt/).
+
+- **Step 0 (npS0): libmesh inside the model.** libnet80211 + libpp + libmesh, with the C3 entry
+  list `entries-c3-npm2.txt` (500 entries).
+  - ROM-script names count only for ROM-overridden bodies.
+  - The 18 coex-GPIO-debug mentions are excluded, and ppTask stays excluded.
+  - libmesh's tasks become roots: mesh_nwk_task_main and four others. `ieee80211_hostapd_beacon_txcb`,
+    `pm_stop` and `ieee80211_hostap_send_beacon_process` are no longer entries; they are now `ext`
+    only through leaky chains.
+- **Step 1 (npS1m): `--dispatch pt/dispatch-c3.json` and `--ctx-guard ieee80211_ioctl+0x1d4=task:ppTask`.**
+  - The IPC census site applies: the 106 handlers from [ipc-census.txt](ipc-census.txt), and X is
+    replaced by the census.
+  - `ieee80211_ioctl_process` drops from {ext, three mesh tasks, ppTask} to **{ppTask}**.
+  - Every IPC handler and every function they reach gains `task:ppTask`, including
+    `wifi_connect_process`, `wifi_set_config_process`, `_do_wifi_start`, `wifi_softap_start`,
+    `hostap_input`, `sta_input` and `sta_rx_eapol`. Before, they had no context or only `ext`.
+  - They keep `ext`, because they are still leaky.
+  - The two timer-table sites are void: smeared stores put non-function atoms (`g_ic`, `eb_space`)
+    into the tables. The pp_timer direct-index site was not reached.
+  - Counts, step 0 → step 1: functions with `ext` 2,104 → 2,103; single-task-only 179 → 180;
+    leaky 438 of 621 in both. Per-function table: [pt/delta-s0-s1.txt](pt/delta-s0-s1.txt); run
+    lines: [pt/s01-report.txt](pt/s01-report.txt).
+- **What still leaks.** Of 318 FESC atoms, the largest groups by first site are:
+  - stores of IPC handlers into the escaped message objects (`field-of-escaped`; 101 first seen at
+    `mesh_stop_recv`);
+  - `indirect-ext-content` at a few unresolved sites (`clear_mac_queue` 43,
+    `ieee80211_ampdu_stop_age_timer` 26, `cnx_owe_resync_data` 16, `pp_timer_resample` 14);
+  - the registration tables (`pm_beacon_offset_funcs*` 27, `ppRegisterTxCallback` 12,
+    recv/send action 16);
+  - `net80211_softap_funcs_init` 8, which is step 2.
+  The first group is the IPC posters' own stores. Registering them as census writers (the
+  registration-table mechanism, step 3) removes it; so does the timer tables' census with their
+  writers.
+
 ## Reproduce
 
 ```sh
@@ -186,4 +279,10 @@ python3 -B cg.py idf ctx wpa_remove_ptk sm_WPA_PTK_PTKINITDONE_Enter wpa_group_c
 python3 -B cg.py idf ctx ieee80211_crypto_encap pp_process_hmac_waiting_txq
 python3 -B cg.py idf desc ieee80211_output_do
 python3 -B romslotscan.py rom_rev0.s rom_rev3.s rom_rev101.s
+python3 -B romslotscan.py --cell -1808 rom_rev0.s rom_rev3.s rom_rev101.s
+# §4 (meshq.dis = objdump -dr --no-show-raw-insn of libnet80211 ieee80211_mesh_quick.o)
+python3 -B fieldflow.py --loads --follow meshq.dis=esp_mesh_quick_funcs,.LANCHOR0,.bss.esp_mesh_quick_funcs \
+  all.dis=esp_mesh_quick_funcs,.bss.esp_mesh_quick_funcs 0 176 --json ffmqall.json
+python3 -B mqslots.py ffmqall.json mesh_quick.o            # libmesh member
+python3 -B jtcheck.py ieee80211_input.o ieee80211_parse_beacon 0xfe s0 [--all-labels]
 ```
