@@ -227,6 +227,9 @@ These two rules came after the first handover (c3c1ad9f) and review 82's changes
 - Pointer members, unbounded indices and unknown scalars (X) are unchanged.
 - The 0x1000 guard only keeps the rule to the A-NULL page. An R above it is untracked at its use, as X is, so
   dropping the guard is an equivalent mutant. It is not listed.
+- **Scope: the rule is global**, not specific to this site. Review 83's instrumented C3 pass-1 run counted about 501
+  fires at about 70 sites (e.g. `mesh_tx_task_main+0x2b8`, 36 times). Every fire gives an R below 0x1000 by
+  construction.
 
 **`--const-add` (no assumption beyond the model's own).**
 
@@ -236,8 +239,22 @@ These two rules came after the first handover (c3c1ad9f) and review 82's changes
 - Now, when one operand set is all pointers and the other is all exact constants (an absolute `lui` value, a
   constant, or a one-value R), the result is each pointer moved by each constant, as `addi` does (`shift`). The
   constant is read as signed 32-bit.
-- This is the arithmetic itself. A pointer that leaves its object would break the model's existing in-bounds
-  premise, which `addi` already relies on. That premise is not new.
+- This is the arithmetic itself. A pointer that left its object would break the model's in-bounds premise, which
+  `addi` already relies on. With 32-bit constants that premise reaches much further, so (review 83) the rule now
+  **checks it**. Each shifted offset is exact, and it is kept only when it lies in `[0, size]`:
+  - for a global, `GSIZE`, its section's size;
+  - for an allocated type, its `--alloc` size, when every `--alloc` entry for the type has a fixed size.
+
+  Anything else falls back to the old transfer (unknown offset plus X): an out-of-range offset, an unknown size, a
+  stack, strided or sub-object view, or an unknown offset. Every run prints a `## CONSTADD` line with the number of
+  kept shifts, the number of fallbacks and the fallback sites.
+- **Scope: the rule is global.**
+  - In review 83's instrumented C3 pass-1 run it fired 139 times at about 110 sites.
+  - The reviewer checked every fire's largest offset against its object's size (for example g_cnxMgr 4096 of
+    4104, g_ic 720 of 760, the TOUCH_v2 allocation 2732 of 2824): all were in bounds.
+  - With the check, C3 pass 1 reports `## CONSTADD 128 exact shifts in bounds; 29 fallbacks ... at 16 sites`. The
+    fallbacks are unknown-size allocations (auto-allocated types), stack views and similar. None of them is an
+    out-of-range offset of a sized object, and the figures below are unchanged.
 
 **Controls** (`controls-retm.sh`):
 
@@ -257,7 +274,17 @@ These two rules came after the first handover (c3c1ad9f) and review 82's changes
   - `const-add-unsigned`;
   - `const-add-no-shift` (moved by 0);
   - `const-add-off`.
-- Totals, with the review-82 additions: 56 checks and 20 mutants.
+- Review 83's controls (`c_r83.S`, its `ctl/c_r83.S` CASE 1–7 unchanged) and the bounds check:
+  - CASE=1, a non-zero base (2040) plus an index up to 0xffc, which passes the page: it escapes;
+  - CASE=5, the same base with an index up to 0x7fc, which stays below the page: it does not escape;
+  - CASE=2, an index set whose largest member passes the page: it escapes;
+  - CASE=3, `&g_big` plus a ranged index: the store reaches the element set 0..28 (not g_big+0 only);
+  - CASE=4, 6 and 7, mixed addend sets (`{lui, X}`, `{0, X}`, `{lui, a range}`): each falls back, and g_obj escapes;
+  - CASE=8, `&g_big + 0x1000`, in bounds: a g_big+4096 writer, no escape;
+  - CASE=9, `&g_big + 0x2000`, past the object: the fallback, so g_obj escapes.
+- Review 83's mutants, each caught: `r83-ni-base-ignored`, `r83-ca-ranged`, `r83-ca-partial`, plus
+  `const-add-unchecked` (the bounds check dropped).
+- Totals: 66 checks and 24 mutants.
 
 **Results** (C3, pass 1, seeded; same configuration as above):
 

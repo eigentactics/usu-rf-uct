@@ -204,7 +204,10 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
 
   Review 82 fix: a `--layout` sub-object view escapes its whole base's contents.
 
-  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`), 56 checks and 20 mutants.
+  Review 83: `--const-add` keeps a shifted offset only inside its object (`GSIZE`, or a fixed `--alloc` size), and
+  otherwise falls back; each run prints a `## CONSTADD` summary.
+
+  Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`, `c_r83.S`), 66 checks and 24 mutants.
   `stack/controls-stack.sh` passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 

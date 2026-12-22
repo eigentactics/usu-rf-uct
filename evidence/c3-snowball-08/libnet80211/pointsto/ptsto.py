@@ -536,6 +536,11 @@ def main():
         t, rest = s.split('='); slot, size = rest.split(':', 1)
         if size.startswith('*@'): allocs[(int(slot), '*', size[2:])] = t
         else: allocs[(int(slot), int(size))] = t
+    # pt-getie --const-add bounds check: an allocated type's size, when every --alloc entry for it has a fixed size
+    TSIZE = {}
+    for (k_, t_) in allocs.items():
+        sz_ = k_[1] if len(k_) == 2 else None
+        TSIZE[t_] = None if (sz_ is None or (t_ in TSIZE and TSIZE[t_] is None)) else max(TSIZE.get(t_, 0), sz_)
     # eb lane (n80-pt-eb): sub-objects. An allocation TYPE is split into sub-objects at fixed offsets;
     # pointer arithmetic with an unknown amount keeps a pointer inside the sub-object it pointed into
     # (assumption A-SUB in eb/README.md): ('T', 'TYPE.SUB', None) is "some offset inside SUB".
@@ -987,6 +992,7 @@ def main():
     def pure(sv): return bool(sv) and all(sc(y) is not None for y in sv)
     def scal(sv): return bool(sv) and all(sc(y) is not None or y == X for y in sv)   # scalars or X, no pointer atom
     def nobl(v0): return lambda r: frozenset(x for x in v0(r) if not (isinstance(x, tuple) and x[0] == 'BL'))   # pt-stack: byte tags
+    CADD, CADDOOB = [0, 0], set()   # pt-getie --const-add: exact shifts kept / fallbacks, and the fallback sites
     def idx_op(mn, o, v):
         """pt-index: transfer of andi/slli/srli/mul/add on ranges. None: the instruction keeps the old transfer."""
         v = nobl(v)
@@ -1052,7 +1058,18 @@ def main():
                         else: ds = None; break
                     if not ds: continue
                     out = set()
-                    for d in ds: out |= shift(frozenset(ps), d - (1 << 32) if d >= (1 << 31) else d)
+                    for d in ds:
+                        d = d - (1 << 32) if d >= (1 << 31) else d
+                        for y in ps:
+                            # review 83: the shifted offset is exact, so check it: it must stay in [0, size] of a global
+                            # section (GSIZE) or of a fixed-size allocation (TSIZE); anything else (a stack, strided or
+                            # sub-object view, an unknown size, an unknown offset) falls back to the old transfer
+                            for z in shift(frozenset({y}), d):
+                                ok_ = isinstance(z, tuple) and len(z) == 3 and isinstance(z[2], int) and (
+                                    (z[0] == 'G' and z[1] in GSIZE and 0 <= z[2] <= GSIZE[z[1]]) or
+                                    (z[0] == 'T' and z[1] not in STRIDE and z[1] not in SUBRANGE and TSIZE.get(z[1]) is not None and 0 <= z[2] <= TSIZE[z[1]]))
+                                if ok_: out.add(z); CADD[0] += 1
+                                else: out |= unknown_off(frozenset({y})) | {X}; CADD[1] += 1; CADDOOB.add('%s+%s' % CURLOC[0] if CURLOC[0] else '?')
                     return frozenset(out)
             for ps, ix in ((l1, l2), (l2, l1)):
                 if not (pure(ix) and any(isptr(y) for y in ps)): continue
@@ -2376,6 +2393,9 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    if A.const_add:
+        print('## CONSTADD %d exact shifts in bounds; %d fallbacks (out of bounds, unknown size, stack or unknown offset) at %d sites: %s' % (
+            CADD[0], CADD[1], len(CADDOOB), ' '.join(sorted(CADDOOB)[:40])))
     if A.subword_store_scalar:
         print('## SUBWORD %d scalarised sub-word stores of possible pointers; %d functions guarded' % (len(SUBWSITES), len(SHIFTPTR)))
         for fid_, st_ in sorted(SHIFTPTR.items(), key=lambda t: t[1]): print('SUBWGUARD\t%s' % st_)

@@ -11,6 +11,8 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; fail=0
 for c in 1 2 3 4 5 6 7 8 9 10 11 12; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r$c.o" c_retm.S || exit 1; done
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/n$c.o" c_nidx.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ca$c.o" c_cadd.S || exit 1; done
+for c in 1 2 3 4 5 6 7 8 9; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/q$c.o" c_r83.S || exit 1; done
+printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nixa\tcontrol\tvoid\nixb\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_q.txt"
 printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
 printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_n.txt"
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
@@ -98,6 +100,20 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     e=$(cesc --const-add "$D/ca3.o")
     lacks 'const-add signed'     "$e" g_obj:
     has   'const-add signed'     "$e" w@off=4
+    # review 83 (c_r83.S): a non-zero NULL-page base, an index set, ranged and mixed const-add addends, the bounds check
+    q() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs_q.txt" \
+            --index --gfield g_big:28:4 --gfield g_big:4096:4 "$@" 2>&1 |
+          awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF} /^GWRITE/{print "w@" $6}' | sort -u | xargs; }
+    has   'r83 ni base-value'   "$(q --null-index "$D/q1.o")" g_obj:store-through-untracked
+    lacks 'r83 ni base-small'   "$(q --null-index "$D/q5.o")" g_obj:
+    has   'r83 ni index-set'    "$(q --null-index "$D/q2.o")" g_obj:store-through-untracked
+    has   'r83 ca ranged'       "$(q --const-add "$D/q3.o")" w@off=E0..28/4
+    has   'r83 ca partial'      "$(q --const-add "$D/q4.o")" g_obj:store-through-untracked
+    has   'r83 ca zero-or-X'    "$(q --const-add "$D/q6.o")" g_obj:store-through-untracked
+    has   'r83 ca lui-or-range' "$(q --const-add "$D/q7.o")" g_obj:store-through-untracked
+    has   'r83 ca in-bounds'    "$(q --const-add "$D/q8.o")" w@off=4096
+    lacks 'r83 ca in-bounds'    "$(q --const-add "$D/q8.o")" g_obj:
+    has   'r83 ca out-of-bounds' "$(q --const-add "$D/q9.o")" g_obj:store-through-untracked
     # the schema refuses a read-bytes entry without a bound
     echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
     if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
@@ -138,8 +154,12 @@ mutant null-edge-off        "s.replace('if A.null_edges and mn in', 'if False an
 # (Dropping the < 0x1000 guard is an equivalent mutant: an R base past the page is untracked at its use, like X;
 # the guard only keeps the rule's scope to the A-NULL page. Not listed.)
 mutant null-index-x-as-null "s.replace('y_ = sc(y)\n', 'y_ = sc(y) or (\\'R\\', 0, 0, 1)\n').replace('elif A.null_index and sc(y) is not None and sc(y)[2] is not None', 'elif A.null_index and (sc(y) or (\\'R\\', 0, 0, 1))[2] is not None')" || fail=1
+mutant r83-ni-base-ignored  "s.replace('out.add(mkR(y_[1] + r[1], y_[2] + r[2],', 'out.add(mkR(r[1], r[2],').replace('and sc(y)[2] + max(r[2] for r in rs) < 0x1000', 'and max(r[2] for r in rs) < 0x1000')" || fail=1
+mutant r83-ca-ranged        "s.replace('elif r is not None and r[1] == r[2]: ds.add(r[1])', 'elif r is not None: ds.add(r[1])')" || fail=1
+mutant r83-ca-partial       "s.replace('                        else: ds = None; break\n', '                        else: continue\n')" || fail=1
+mutant const-add-unchecked  "s.replace('if ok_: out.add(z); CADD[0] += 1', 'if True: out.add(z); CADD[0] += 1')" || fail=1
 mutant null-index-off       "s.replace('elif A.null_index and sc(y) is not None', 'elif False and sc(y) is not None')" || fail=1
-mutant const-add-unsigned   "s.replace('d - (1 << 32) if d >= (1 << 31) else d)', 'd)')" || fail=1
-mutant const-add-no-shift   "s.replace('for d in ds: out |= shift(frozenset(ps), d - (1 << 32) if d >= (1 << 31) else d)', 'for d in ds: out |= shift(frozenset(ps), 0)')" || fail=1
+mutant const-add-unsigned   "s.replace('d = d - (1 << 32) if d >= (1 << 31) else d', 'd = d')" || fail=1
+mutant const-add-no-shift   "s.replace('for z in shift(frozenset({y}), d):', 'for z in shift(frozenset({y}), 0):')" || fail=1
 mutant const-add-off        "s.replace('            if A.const_add:\n', '            if False:\n')" || fail=1
 exit $fail
