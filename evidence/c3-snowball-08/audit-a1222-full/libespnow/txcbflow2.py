@@ -38,6 +38,25 @@ value but is entered from code not followed: ROM body, address taken, or no dire
     python3 -B txcbflow2.py --self-test
 
 Addresses, names and offsets only; no instruction text is printed.
+
+Options added by espnow-ranges (2026-12-22; PROOF-mt_send_cb-0x24.md, "Integer ranges ..."). All are opt-in;
+without them the output is the 12-22 espnow-res output (same rows; rows of one address are now sorted).
+- --ranges: P atoms also carry offset bounds [lo, hi]. The bounds come from class Ranges, a per-function
+  interval analysis of the integer registers (masks, shifts, byte loads, compare-and-branch refinement on each
+  edge, loop counters with delayed widening, frame slots) whose a0..a7 at entry are joined over the known call
+  sites up to --range-depth callers up; open functions (rangeopen.py --open-names/--open-rom, address-taken
+  names, no known call site) get "any". A load is a slot reader only if 888 is in both the congruence and the
+  bounds. Rows are emitted from the fixpoint states only. Two liveness fixes apply under --ranges: an indirect
+  call's target register is a use, and an indirect tail call passes the caller's returned a1 on.
+- --wdev-slots: the pp_wdev_funcs table (filled only by flash wdev_funcs_init) is tracked through every
+  function; a jalr/jr whose target is a slot value on every path calls exactly the functions stored in that
+  slot, provided the census finds no other use of the table pointer or of that slot's values (a value in an
+  argument register at a call counts only if the call's targets read the register). The census starts
+  optimistic and alternates with liveness until the set of bad slots is stable.
+- --rom-reach LD...: only ROM bodies reachable from the linker-script names, the ROM-image words and formed
+  addresses (rangeopen.py) and literal ROM addresses in ESP-IDF sources are analysed (rom_reach()).
+- --wifi-log-fixed: wifi_log reads a0..a3 only (livein.py's rule: its variadic registers are only formatted).
+- --global-ranges FILE: ROM data words proved to lie in [lo, hi] (each needs its own writer proof).
 """
 import argparse
 import math
@@ -77,9 +96,29 @@ def target(o):
     return int(m[1], 16) if m else None
 
 
-def P(c, m):
+LIM = 1088          # offset bounds outside [-LIM, LIM] are dropped (TxRxCxt is 960 bytes); also what bounds growth
+RANGES = False      # set by --ranges: bounds are kept when exact atoms merge, and rows come from the fixpoint only
+
+
+def P(c, m, lo=None, hi=None):
+    """('P', c, m, lo, hi): TxRxCxt + x with x = c (mod m) (m = 0: x = c) and, under --ranges, lo <= x <= hi.
+    Bounds are None when unknown; without --ranges they are always None for m > 0 (txcbflow2 as before)."""
     m = abs(m)
-    return ('P', c % m if m else c, m)
+    if not m:
+        return ('P', c, 0, c, c)
+    if lo is not None and hi is not None:
+        lo2, hi2 = lo + ((c - lo) % m), hi - ((hi - c) % m)
+        if lo2 > hi2:                            # no value: keep the congruence only (sound)
+            return ('P', c % m, m, None, None)
+        if lo2 == hi2:
+            return ('P', lo2, 0, lo2, lo2)
+        if lo2 >= -LIM and hi2 <= LIM:
+            return ('P', c % m, m, lo2, hi2)
+    return ('P', c % m, m, None, None)
+
+
+def Pshift(v, d):
+    return P(v[1] + d, v[2], None if v[3] is None else v[3] + d, None if v[4] is None else v[4] + d)
 
 
 def meets(c1, m1, c2, m2):
@@ -87,20 +126,45 @@ def meets(c1, m1, c2, m2):
     return (c1 - c2) % g == 0 if g else c1 == c2
 
 
+def ameets(a, b):
+    """may two P atoms share an offset (congruence compatible and bounds overlapping; an over-approximation)"""
+    if not meets(a[1], a[2], b[1], b[2]):
+        return False
+    if a[3] is not None and b[4] is not None and a[3] > b[4]:
+        return False
+    if b[3] is not None and a[4] is not None and b[3] > a[4]:
+        return False
+    return True
+
+
+def hits(a, off):
+    return ameets(a, P(off, 0))
+
+
+def hull(atoms):
+    if any(v[3] is None for v in atoms):
+        return None, None
+    return min(v[3] for v in atoms), max(v[4] for v in atoms)
+
+
 def canon(vs):
     ps = [v for v in vs if v[0] == 'P']
     rest = {v for v in vs if v[0] != 'P'}
-    cong = [v for v in ps if v[2]]
+    groups = defaultdict(list)
+    for v in ps:
+        if v[2]:
+            groups[(v[1], v[2])].append(v)
+    cong = [P(c, m, *hull(g)) for (c, m), g in groups.items()]
     exact = [v for v in ps if not v[2]]
-    exact = [v for v in exact if not any(meets(v[1], 0, w[1], w[2]) for w in cong)]
+    exact = [v for v in exact if not any(w[2] and ameets(v, w) for w in cong)]
     ps = set(cong) | set(exact)
     if len(ps) > CAP:
-        ps = list(ps)
+        ps = sorted(ps)
         g = 0
         for v in ps:
             g = math.gcd(g, v[2])
             g = math.gcd(g, abs(v[1] - ps[0][1]))
-        ps = {P(ps[0][1], g)}
+        ps = {P(ps[0][1], g, *(hull(ps) if RANGES else (None, None)))}
     ks = [v for v in rest if v[0] == 'K']
     if len(ks) > CAP:
         g = 0
@@ -186,12 +250,550 @@ def fmt(vs):
     out = []
     for v in sorted(vs, key=str):
         if v[0] == 'P':
-            out.append('P+%d' % v[1] if not v[2] else 'P+%d+%dk' % (v[1], v[2]) if v[2] > 1 else 'P+any')
+            b = '' if v[2] == 0 or v[3] is None else '[%d..%d]' % (v[3], v[4])
+            out.append(('P+%d' % v[1] if not v[2] else 'P+%d+%dk' % (v[1], v[2]) if v[2] > 1 else 'P+any') + b)
         elif v[0] == 'C':
             out.append('C@%x' % v[1])
         elif v[0] == 'G':
             out.append('&pTxRx+%s' % ('?' if v[1] is None else v[1]))
     return '{%s}' % ','.join(out)
+
+
+# ---- integer intervals (--ranges) ---------------------------------------------------------------------------
+# A register's interval [lo, hi] stands for the 32-bit values {x mod 2^32 : lo <= x <= hi}; None is "any".
+# Canonical form: the signed window if it fits, else the unsigned window, else None. Add, sub and mul by a
+# constant are exact mod 2^32; shifts right, masks and compares are applied in the unsigned or signed view.
+M32, H31 = 1 << 32, 1 << 31
+
+
+def inorm(lo, hi):
+    if lo is None or hi is None or hi - lo >= M32 - 1:
+        return None
+    if lo > hi:
+        return None
+    k = (lo + H31) // M32
+    l, h = lo - k * M32, hi - k * M32
+    if h < H31:
+        return (l, h)
+    k = lo // M32
+    l, h = lo - k * M32, hi - k * M32
+    return (l, h) if h < M32 else None
+
+
+def uview(v):
+    if v is None:
+        return (0, M32 - 1)
+    k = v[0] // M32
+    l, h = v[0] - k * M32, v[1] - k * M32
+    return (l, h) if h < M32 else (0, M32 - 1)
+
+
+def sview(v):
+    if v is None:
+        return (-H31, H31 - 1)
+    k = (v[0] + H31) // M32
+    l, h = v[0] - k * M32, v[1] - k * M32
+    return (l, h) if h < H31 else (-H31, H31 - 1)
+
+
+def ijoin(a, b):
+    if a is None or b is None:
+        return None
+    return inorm(min(a[0], b[0]), max(a[1], b[1]))
+
+
+def imm_of(x):
+    try:
+        return int(x, 0)
+    except ValueError:
+        return None
+
+
+BR2 = {'beq': 'eq', 'bne': 'ne', 'blt': 'lt', 'bge': 'ge', 'bltu': 'ltu', 'bgeu': 'geu'}
+BRSWAP = {'bgt': 'lt', 'ble': 'ge', 'bgtu': 'ltu', 'bleu': 'geu'}          # bgt a,b = blt b,a
+BRZ = {'beqz': ('eq', 0), 'bnez': ('ne', 0), 'c.beqz': ('eq', 0), 'c.bnez': ('ne', 0),
+       'blez': ('ge', 1), 'bgez': ('ge', 0), 'bltz': ('lt', 0), 'bgtz': ('lt', 1)}  # 1: zero is the left operand
+NEG = {'eq': 'ne', 'ne': 'eq', 'lt': 'ge', 'ge': 'lt', 'ltu': 'geu', 'geu': 'ltu'}
+TYPE = {'lbu': (0, 255), 'lhu': (0, 65535), 'lb': (-128, 127), 'lh': (-32768, 32767)}
+IREGS = set(CALLER) | {'s%d' % k for k in range(12)} | {'gp', 'tp'}
+
+
+class Ranges:
+    """Per-instruction integer intervals of the registers of one function, on demand.
+
+    ctx mode (what the rows use): a0..a7 at entry are the join, over every known call site (direct call, tail
+    call, flash name bound to a ROM body), of the caller's ctx state at that site; the caller is analysed the
+    same way, up to `depth` callers up. A function is open (entry = any) if it may be entered any other way:
+    its name is address-taken in the listings (code relocation) or in --open-names (data relocations, other
+    archives' undefined symbols, ESP-IDF source and build-file tokens), a ROM body whose address is in
+    --open-rom (a word in the ROM image, or formed by lui/addi or auipc/addi in ROM code), or it has no known
+    call site. A cycle or the depth cap also gives any.
+    free mode: entry = any; used only for return summaries (a0 after a direct call), so that a callee's
+    summary never waits on its own callers.
+    Inside a function: registers, plus the frame's word slots (strong update at exact sp offsets; every slot
+    is dropped at a call or a store through another base if the function ever forms an sp-derived address).
+    Branches refine both operands on each edge (signed or unsigned view; beq/bne against a constant).
+    Joins are hulls; after WIDEN growths at one instruction a growing register becomes any."""
+    WIDEN = 48
+
+    def __init__(self, world, open_names, open_rom, depth=10):
+        self.w = world
+        self.depth = depth
+        self.memo = {}
+        self.free = {}
+        self.retm = {}
+        self.stack = set()
+        self.sites = defaultdict(list)
+        self.stats = defaultdict(int)
+        self.open_names, self.open_rom = open_names, open_rom
+        self.globals = {}        # absolute address -> (lo, hi): --global-ranges (each needs its own writer proof)
+        self.open = set()
+        self.slot_closed = set()
+
+    def prepare(self):
+        """call sites and open functions (after the pp_wdev_funcs census, if any)"""
+        world = self.w
+        skipped = defaultdict(list)
+        for f in world.fns:
+            bound = f.unit == 'flash' and f.name in world.rombound
+            for i, (a, mn, o, rel, ct) in enumerate(f.ins):
+                if ct:
+                    for g in world.resolve(f, ct):
+                        # a flash body whose name the linker binds to ROM does not run (the ROM-bound class),
+                        # so its call sites are kept apart
+                        (skipped if bound else self.sites)[g.key].append((f, i))
+        # pp_wdev_funcs: every site that may load a slot (exact or not) is a call site of each function stored
+        # in that slot; a name whose only address references are wdev_funcs_init's slot stores, all into good
+        # slots, is then not open on account of its address being taken
+        stored = defaultdict(set)
+        if world.use_wdev:
+            init = [g for g in world.fns if g.unit == 'flash' and g.name == 'wdev_funcs_init']
+            for k, names in world.wdev_map().items():
+                for n in names - {'0', '?'}:
+                    stored[n].add(k)
+            for f in world.fns:
+                if f.unit == 'flash' and f.name in world.rombound:
+                    continue
+                for i, (ks, exact) in world.wdev_sites(f).items():
+                    for k in ks:
+                        for n in sorted(world.wdev_map().get(k, set()) - {'0', '?'}):
+                            for g in world.resolve(init[0], n):
+                                self.sites[g.key].append((f, i))
+            for n, ks in stored.items():
+                if world.addr_refs.get(n, set()) <= {'wdev_funcs_init'} and \
+                        all(world.wdev_names(k) is not None for k in ks):
+                    self.slot_closed.add(n)
+        self.dead = set()
+        for f in world.fns:
+            taken = f.name in world.addr_taken and f.name not in self.slot_closed
+            outside = taken or f.name in self.open_names or (f.unit != 'flash' and f.addr in self.open_rom)
+            if not outside and not self.sites[f.key] and skipped[f.key]:
+                # only non-running bodies call it: it never runs, so any entry state is sound; take theirs
+                self.dead.add(f.name)
+                self.sites[f.key] = list(skipped[f.key])
+            if outside or not self.sites[f.key]:
+                self.open.add(f.key)
+
+    def get(self, f, i, r):
+        if r in ('zero', 'x0'):
+            return (0, 0)
+        IN = self.ctx(f, 0)
+        if IN is None or IN[i] is None:
+            return None
+        return IN[i].get(r)
+
+    def ctx(self, f, d):
+        if f.key in self.memo:
+            return self.memo[f.key]
+        if f.key in self.stack or d > self.depth:
+            self.stats['cut'] += 1
+            return None
+        self.stack.add(f.key)
+        entry = {}
+        if f.key not in self.open:
+            first = True
+            for g, i in self.sites[f.key]:
+                IN = self.ctx(g, d + 1)
+                st = IN[i] if IN is not None else {}
+                if IN is not None and st is None:
+                    continue                  # call site unreachable in the caller
+                if first:
+                    entry = {r: st[r] for r in ARGS if st.get(r) is not None}
+                    first = False
+                else:
+                    entry = {r: ijoin(v, st.get(r)) for r, v in entry.items()}
+                    entry = {r: v for r, v in entry.items() if v is not None}
+                if not entry:
+                    break
+        self.stack.discard(f.key)
+        IN = self.run(f, entry)
+        if d == 0 or f.key not in self.memo:
+            self.memo[f.key] = IN
+        return IN
+
+    def ret(self, g):
+        if g.key in self.retm:
+            return self.retm[g.key]
+        if ('free', g.key) in self.stack:
+            return None
+        self.stack.add(('free', g.key))
+        IN = self.run(g, {})
+        self.stack.discard(('free', g.key))
+        out, seen = None, False
+        for i, (a, mn, o, rel, ct) in enumerate(g.ins):
+            if IN[i] is None:
+                continue
+            p = ops(o)
+            if mn == 'ret' or (mn in ('jr', 'c.jr') and p[:1] == ['ra']):
+                v = IN[i].get('a0')
+            elif (mn in ('jr', 'c.jr') and p[:1] != ['ra']) or (mn in ('j', 'c.j') and ct) or mn == 'mret':
+                tg = self.w.resolve(g, ct) if ct else []
+                v = None
+                if tg:
+                    v = self.ret(tg[0])
+                    for h in tg[1:]:
+                        v = ijoin(v, self.ret(h))
+            else:
+                continue
+            out = v if not seen else ijoin(out, v)
+            seen = True
+        self.retm[g.key] = out if seen else None
+        return self.retm[g.key]
+
+    def run(self, f, entry):
+        ins = f.ins
+        n = len(ins)
+        if not n:
+            return []
+        self.stats['runs'] += 1
+        succ = self.w._cfg(f)
+        idx = {a: i for i, (a, mn, o, r, c) in enumerate(ins)}
+        esc = any(mn not in W and not (mn in LOADS) and 'sp' in ops(o)[1:] and ops(o)[:1] != ['sp']
+                  for a, mn, o, rel, ct in ins)
+        IN = [None] * n
+        IN[0] = dict(entry)
+        cnt = [0] * n
+        work = [0]
+        while work:
+            i = work.pop()
+            for s_, st in self.transfer(f, i, IN[i], esc, idx, succ):
+                old = IN[s_]
+                if old is None:
+                    IN[s_] = st
+                    work.append(s_)
+                    continue
+                new = {}
+                for r, v in old.items():
+                    if isinstance(r, tuple):
+                        if st.get(r) == v:
+                            new[r] = v          # an idiom tag survives a join only if both sides carry it
+                        continue
+                    j = ijoin(v, st.get(r))
+                    if j is None:
+                        continue
+                    if j != v and cnt[s_] >= self.WIDEN:
+                        continue
+                    new[r] = j
+                if new != old:
+                    IN[s_] = new
+                    cnt[s_] += 1
+                    work.append(s_)
+        return IN
+
+    def transfer(self, f, i, st, esc, idx, succ):
+        a, mn, o, rel, ct = f.ins[i]
+        p = ops(o)
+        st = dict(st)
+
+        def g(r):
+            if r in ('zero', 'x0'):
+                return (0, 0)
+            return st.get(r)
+
+        def put(r, v):
+            if r in ('zero', 'x0'):
+                return
+            # a write to r ends every tag of r and every tag that names r as its source
+            for k in [k for k in st if isinstance(k, tuple) and (k[1] == r or st[k][1] == r)]:
+                del st[k]
+            if v is None:
+                st.pop(r, None)
+            else:
+                st[r] = v
+
+        def kill_slots():
+            for k in [k for k in st if isinstance(k, int)]:
+                del st[k]
+
+        # branches: refine per edge
+        if mn in BR or mn in BRSWAP:
+            t = target(o)
+            ti = idx.get(t)
+            if mn in BRZ:
+                op, zl = BRZ[mn]
+                x, y = ('zero', p[0]) if zl else (p[0], 'zero')
+            elif mn in BRSWAP:
+                op, x, y = BRSWAP[mn], p[1], p[0]
+            else:
+                op, x, y = BR2.get(mn), p[0], p[1]
+            out = []
+            for s_ in succ[i]:
+                if ti is not None and s_ == ti and s_ != i + 1:
+                    r = self.refine(st, op, x, y)
+                elif s_ == i + 1 and s_ != ti:
+                    r = self.refine(st, NEG[op], x, y)
+                else:
+                    r = dict(st)
+                if r is not None:
+                    out.append((s_, r))
+            return out
+        if mn in ('jal', 'jalr', 'c.jal', 'c.jalr') and not (mn == 'jalr' and p[:1] in (['zero'], ['x0'])):
+            tg = self.w.resolve(f, ct) if ct else None
+            rv = None
+            if tg:
+                rv = self.ret(tg[0])
+                for h in tg[1:]:
+                    rv = ijoin(rv, self.ret(h))
+            for r in CALLER:
+                put(r, None)
+            if esc:
+                kill_slots()
+            put('a0', rv)
+            return [(s_, st) for s_ in succ[i]]
+        if mn in W:
+            m = MEM.fullmatch(p[1]) if len(p) == 2 else None
+            if m and m[2] == 'sp':
+                off = int(m[1], 0)
+                if mn in ('sw', 'c.sw', 'c.swsp') and off % 4 == 0:
+                    put(off, g(p[0]))
+                else:
+                    st.pop(off - off % 4, None)
+            elif esc:
+                kill_slots()
+            return [(s_, st) for s_ in succ[i]]
+        if mn in NOWRITE or not p or p[0] not in IREGS and p[0] != 'sp':
+            return [(s_, st) for s_ in succ[i]]
+        rd = p[0]
+        v = None
+        if rd == 'sp':
+            if mn in ('addi', 'c.addi', 'addi16sp', 'c.addi16sp') and len(p) == 3 and p[1] == 'sp':
+                k = int(p[2], 0)
+                sl = {kk - k: vv for kk, vv in st.items() if isinstance(kk, int)}
+                kill_slots()
+                st.update(sl)
+            else:
+                kill_slots()
+            return [(s_, st) for s_ in succ[i]]
+        if mn in ('li', 'c.li') and len(p) == 2:
+            c = imm_of(p[1])
+            v = inorm(c, c) if c is not None else None
+        elif mn in ('lui', 'c.lui') and len(p) == 2:
+            c = imm_of(p[1])
+            v = None if (rel or c is None) else inorm((c << 12) & 0xffffffff, (c << 12) & 0xffffffff)
+        elif mn in ('addi', 'c.addi', 'c.addi4spn') and len(p) == 3:
+            x, c = g(p[1]), imm_of(p[2])
+            v = None if (x is None or c is None or rel or p[1] == 'sp') else inorm(x[0] + c, x[1] + c)
+        elif mn in ('mv', 'c.mv') and len(p) == 2:
+            v = None if p[1] == 'sp' else g(p[1])
+        elif mn in ('add', 'c.add') and len(p) in (2, 3):
+            x, y = (g(p[1]), g(p[2])) if len(p) == 3 else (g(p[0]), g(p[1]))
+            v = None if x is None or y is None else inorm(x[0] + y[0], x[1] + y[1])
+        elif mn == 'sub' and len(p) == 3:
+            x, y = g(p[1]), g(p[2])
+            v = None if x is None or y is None else inorm(x[0] - y[1], x[1] - y[0])
+        elif mn == 'neg' and len(p) == 2:
+            x = g(p[1])
+            v = None if x is None else inorm(-x[1], -x[0])
+        elif mn == 'not' and len(p) == 2:
+            x = g(p[1])
+            v = None if x is None else inorm(-1 - x[1], -1 - x[0])
+        elif mn == 'mul' and len(p) == 3:
+            x, y = g(p[1]), g(p[2])
+            if x is not None and y is not None:
+                pr = [x[0] * y[0], x[0] * y[1], x[1] * y[0], x[1] * y[1]]
+                v = inorm(min(pr), max(pr))
+        elif mn in ('slli', 'c.slli', 'sll') and len(p) == 3:
+            x = g(p[1])
+            if mn == 'sll':
+                sh = uview(g(p[2]))
+                sh = sh if sh[1] < 32 else None
+            else:
+                sh = (int(p[2], 0), int(p[2], 0))
+            if x is not None and sh is not None:
+                if sh[0] == sh[1]:
+                    v = inorm(x[0] << sh[0], x[1] << sh[0])
+                else:
+                    u = uview(x)
+                    v = inorm(u[0] << sh[0], u[1] << sh[1])
+        elif mn in ('srli', 'srl', 'c.srli') and len(p) == 3:
+            u = uview(g(p[1]))
+            sh = (int(p[2], 0),) * 2 if mn != 'srl' else uview(g(p[2]))
+            if sh[1] < 32:
+                v = inorm(u[0] >> sh[1], u[1] >> sh[0])
+            else:
+                v = inorm(0, u[1])
+        elif mn in ('srai', 'sra', 'c.srai') and len(p) == 3:
+            sv = sview(g(p[1]))
+            sh = (int(p[2], 0),) * 2 if mn != 'sra' else uview(g(p[2]))
+            if sh[1] < 32:
+                c = [sv[0] >> sh[0], sv[0] >> sh[1], sv[1] >> sh[0], sv[1] >> sh[1]]
+                v = inorm(min(c), max(c))
+        elif mn in ('andi', 'c.andi') and len(p) == 3:
+            u, c = uview(g(p[1])), imm_of(p[2])
+            if c is not None and c >= 0:
+                v = inorm(0, min(u[1], c))
+            elif c is not None:
+                v = inorm(0, u[1]) if u[1] < M32 - 1 else None
+        elif mn in ('and', 'c.and') and len(p) in (2, 3):
+            x, y = (g(p[1]), g(p[2])) if len(p) == 3 else (g(p[0]), g(p[1]))
+            h = min(uview(x)[1], uview(y)[1])
+            v = inorm(0, h) if h < M32 - 1 else None
+        elif mn in ('or', 'xor', 'ori', 'xori', 'c.or', 'c.xor') and len(p) in (2, 3):
+            if mn in ('ori', 'xori'):
+                c = imm_of(p[2])
+                ys = (c, c) if c is not None and c >= 0 else None
+                x = g(p[1])
+            else:
+                x, ys = (g(p[1]), g(p[2])) if len(p) == 3 else (g(p[0]), g(p[1]))
+            if x is not None and ys is not None:
+                h = max(uview(x)[1], uview(ys)[1])
+                v = inorm(0, (1 << h.bit_length()) - 1) if h < M32 - 1 else None
+        elif mn == 'zext.b' and len(p) == 2:
+            u = uview(g(p[1]))
+            v = inorm(*u) if u[1] <= 255 else inorm(0, 255)
+        elif mn == 'zext.h' and len(p) == 2:
+            v = inorm(0, min(65535, uview(g(p[1]))[1]))
+        elif mn in ('sext.b', 'sext.h') and len(p) == 2:
+            v = (-128, 127) if mn == 'sext.b' else (-32768, 32767)
+        elif mn in ('slt', 'sltu', 'slti', 'sltiu', 'seqz', 'snez', 'sltz', 'sgtz'):
+            v = (0, 1)
+        elif mn == 'divu' and len(p) == 3:
+            u, d = uview(g(p[1])), uview(g(p[2]))
+            v = inorm(0, u[1]) if d[0] == 0 else inorm(u[0] // d[1], u[1] // d[0])
+        elif mn == 'remu' and len(p) == 3:
+            u, d = uview(g(p[1])), uview(g(p[2]))
+            v = inorm(0, u[1] if d[0] == 0 else min(u[1], d[1] - 1))
+        elif mn in LOADS and len(p) == 2:
+            m = MEM.fullmatch(p[1])
+            if mn in TYPE:
+                v = TYPE[mn]
+            elif m and m[2] == 'sp' and int(m[1], 0) % 4 == 0:
+                v = st.get(int(m[1], 0))
+            if m and m[2] != 'sp' and self.globals and f.unit != 'flash':
+                b = g(m[2])
+                if b is not None and b[0] == b[1] and ((b[0] + int(m[1], 0)) & 0xffffffff) in self.globals:
+                    gl = self.globals[(b[0] + int(m[1], 0)) & 0xffffffff]
+                    v = gl if v is None else (inorm(max(v[0], gl[0]), min(v[1], gl[1])) or gl)
+        # conditional-zero idiom tags: t = x - c; t = (t != 0); t = -t; d = x & t  gives d = (x == c ? 0 : x)
+        tag = None
+        if mn in ('addi', 'c.addi') and len(p) == 3 and p[1] not in ('sp', 'zero') and imm_of(p[2]) is not None and \
+                p[0] != p[1]:
+            tag = ('sub', p[1], -imm_of(p[2]))
+        elif mn == 'snez' and len(p) == 2 and st.get(('tag', p[1]), (None,))[0] == 'sub':
+            tag = ('ne',) + st[('tag', p[1])][1:]
+        elif mn == 'neg' and len(p) == 2 and st.get(('tag', p[1]), (None,))[0] == 'ne':
+            tag = ('mask',) + st[('tag', p[1])][1:]
+        elif mn in ('and', 'c.and') and len(p) == 3:
+            for x_, m_ in ((p[1], p[2]), (p[2], p[1])):
+                t_ = st.get(('tag', m_))
+                if t_ and t_[0] == 'mask' and t_[1] == x_ and st.get(x_) is not None:
+                    lo_, hi_ = st[x_]
+                    c_ = t_[2]
+                    if lo_ == c_:
+                        lo_ += 1
+                    if hi_ == c_:
+                        hi_ -= 1
+                    v = inorm(min(lo_, 0), max(hi_, 0)) if lo_ <= hi_ else (0, 0)
+                    break
+        put(rd, v)
+        if tag is not None and rd != tag[1]:
+            st[('tag', rd)] = tag
+        return [(s_, st) for s_ in succ[i]]
+
+    def global_stores(self):
+        """inductive check of --global-ranges: in every ROM function that forms an address in the page of a
+        global (lui of its page or the next one), each store to an exact constant address covering the global,
+        with the stored value's interval under the assumed ranges (free mode: entry any). Stores through
+        other bases are the writer census's (globflow.py) to find. Rows: (addr, fn, at, value, ok)."""
+        out = []
+        pages = {(ad >> 12) for ad in self.globals} | {(ad >> 12) + 1 for ad in self.globals}
+        for f in self.w.fns:
+            if f.unit == 'flash' or not any(mn in ('lui', 'c.lui') and len(ops(o)) == 2 and imm_of(ops(o)[1]) in pages
+                                            for a, mn, o, rel, ct in f.ins):
+                continue
+            IN = self.run(f, {})
+            for i, (a, mn, o, rel, ct) in enumerate(f.ins):
+                p = ops(o)
+                if mn not in W or len(p) != 2 or IN[i] is None:
+                    continue
+                m = MEM.fullmatch(p[1])
+                if not m:
+                    continue
+                b = (0, 0) if m[2] in ('zero', 'x0') else IN[i].get(m[2])
+                wd = 1 if mn == 'sb' else 2 if mn == 'sh' else 4
+                if b is None or b[0] != b[1]:
+                    continue                    # only exact addresses here; the writer census is globflow's
+                for ad, (lo, hi) in sorted(self.globals.items()):
+                    lo_a, hi_a = b[0] + int(m[1], 0), b[1] + int(m[1], 0)
+                    if hi_a + wd - 1 < ad or lo_a > ad:
+                        continue
+                    v = (0, 0) if p[0] in ('zero', 'x0') else IN[i].get(p[0])
+                    ok = b[0] == b[1] and v is not None and lo <= v[0] and v[1] <= hi
+                    out.append((ad, f.name, a, v, ok))
+        return out
+
+    def refine(self, st, op, x, y):
+        st = dict(st)
+        if x == y:
+            return None if op in ('ne', 'lt', 'ltu') else st
+        gx = (0, 0) if x in ('zero', 'x0') else st.get(x)
+        gy = (0, 0) if y in ('zero', 'x0') else st.get(y)
+        if op in ('lt', 'ge'):
+            X, Y = sview(gx), sview(gy)
+        elif op in ('eq', 'ne'):
+            # equality is the same in every view: compare in each operand's own (canonical) window, with the
+            # other side's singleton moved into that window mod 2^32
+            X = gx if gx is not None else uview(None)
+            Y = gy if gy is not None else uview(None)
+            if Y[0] == Y[1]:
+                c = X[0] + ((Y[0] - X[0]) % M32)
+                Y = (c, c)
+            elif X[0] == X[1]:
+                c = Y[0] + ((X[0] - Y[0]) % M32)
+                X = (c, c)
+            elif op == 'eq':
+                X, Y = uview(gx), uview(gy)
+        else:
+            X, Y = uview(gx), uview(gy)
+        (xl, xh), (yl, yh) = X, Y
+        if op in ('lt', 'ltu'):
+            xh, yl = min(xh, yh - 1), max(yl, xl + 1)
+        elif op in ('ge', 'geu'):
+            xl, yh = max(xl, yl), min(yh, xh)
+        elif op == 'eq':
+            xl = yl = max(xl, yl)
+            xh = yh = min(xh, yh)
+        elif op == 'ne':
+            for (al, ah), (bl, bh), side in (((xl, xh), (yl, yh), 0), ((yl, yh), (xl, xh), 1)):
+                if bl == bh:
+                    if al == bl:
+                        al += 1
+                    if ah == bl:
+                        ah -= 1
+                    if side == 0:
+                        xl, xh = al, ah
+                    else:
+                        yl, yh = al, ah
+        if xl > xh or yl > yh:
+            return None                               # edge infeasible
+        for r, l, h in ((x, xl, xh), (y, yl, yh)):
+            if r not in ('zero', 'x0'):
+                v = inorm(l, h)
+                if v is None:
+                    st.pop(r, None)
+                else:
+                    st[r] = v
+        return st
 
 
 class World:
@@ -225,6 +827,19 @@ class World:
         self._osic = {}
         self.osi_arity = {}
         self.use_cells = True
+        self.ranges = None               # --ranges: a Ranges instance (integer intervals of index registers)
+        self.romaddr = {}                # name -> address from --rom-ld
+        self.use_wdev = False            # set once the census has run
+        self.want_wdev = False           # --wdev-slots: resolve pp_wdev_funcs slot calls
+        self.fix_target_use = False      # --ranges: an indirect call's target register is a use (liveness)
+        self.wifi_log_fixed = False      # --wifi-log-fixed
+        self._wmap = None
+        self._wsites = {}
+        self.addr_refs = defaultdict(set)
+        for f in fns:
+            for a, mn, o, rel, ct in f.ins:
+                if rel and rel[0] == 'HI':
+                    self.addr_refs[rel[1]].add(f.name)
 
     def resolve(self, f, ct):
         if ct.startswith('@'):
@@ -235,6 +850,8 @@ class World:
         same = [g for g in flash if g.member == f.member]
         out = same or flash
         rom = [g for g in cands if g.unit != 'flash']
+        if RANGES and ct in self.romaddr and self.romaddr[ct] in self.rom_by_addr:
+            rom = [self.rom_by_addr[self.romaddr[ct]]]   # the linker binds the name to this ROM address (a stub)
         if f.unit == 'flash':
             if ct in self.rombound or not out:
                 out = out + rom
@@ -359,6 +976,290 @@ class World:
         self._osic[f.key] = res
         return res
 
+    # ---- pp_wdev_funcs slot calls (--wdev-slots; espnow-ranges 2026-12-22) ---------------------------------------
+    # The table is heap memory allocated and filled by flash wdev_funcs_init, whose pointer is the ROM-data word
+    # pp_wdev_funcs (0x3fcdf958, `lw` at -1704 from `lui 0x3fce0`). wdev_map() reads the slot stores; wdev_census()
+    # follows the table pointer (WT) and slot values (WS k) through every function and reports each use that is
+    # not a load base (WT), a jalr/jr target (WS) or a copy/compare; wdev_sites() gives the call sites whose
+    # target is exactly one slot on every path.
+    WDEV_ROM = 0x3fcdf958
+
+    def wdev_map(self):
+        if self._wmap is not None:
+            return self._wmap
+        self._wmap = defaultdict(set)
+        self.wdev_rows = []
+        for f in self.fns:
+            if f.unit != 'flash' or f.name != 'wdev_funcs_init':
+                continue
+            succ = self._cfg(f)
+            IN = [None] * len(f.ins)
+            IN[0] = {}
+            work = [0]
+            U = frozenset({('U',)})
+
+            def tr(i, st, record):
+                a, mn, o, rel, ct = f.ins[i]
+                p = ops(o)
+                st = dict(st)
+                if mn in ('jal', 'jalr', 'c.jal', 'c.jalr'):
+                    for r in CALLER:
+                        st.pop(r, None)
+                    return st
+                if mn in W and len(p) == 2:
+                    m = MEM.fullmatch(p[1])
+                    if rel and rel[0] == 'LO' and rel[1] == 'pp_wdev_funcs':
+                        st[p[0]] = frozenset({('T', 0)})          # the word stored to pp_wdev_funcs is the table
+                        return st
+                    if not m or m[2] == 'sp':
+                        return st
+                    base = st.get(m[2], U)
+                    if not all(v[0] == 'T' for v in base):
+                        if record and any(v[0] == 'T' for v in base):
+                            self.wdev_rows.append('wdev_funcs_init %x store through a mixed base' % a)
+                        elif record:
+                            self.wdev_rows.append('wdev_funcs_init %x store through a non-table base' % a)
+                        return st
+                    if record:
+                        for v in base:
+                            k = v[1] + int(m[1], 0)
+                            for x in st.get(p[0], U) if p[0] not in ('zero', 'x0') else {('K', 0)}:
+                                self._wmap[k].add(x[1] if x[0] == 'F' else '0' if x == ('K', 0) else '?')
+                    return st
+                if mn in NOWRITE or not p:
+                    return st
+                new = set()
+                if mn in ('lui', 'c.lui') and rel and rel[0] == 'HI':
+                    new.add(('H', rel[1]))
+                elif mn in ('addi', 'mv', 'c.mv', 'c.addi') and rel and rel[0] == 'LO':
+                    new |= {('F', rel[1]) for v in st.get(p[1], U) if v == ('H', rel[1])}
+                elif mn in ('addi', 'c.addi') and len(p) == 3:
+                    new |= {('T', v[1] + int(p[2], 0)) for v in st.get(p[1], U) if v[0] == 'T'}
+                elif mn in ('mv', 'c.mv') and len(p) == 2:
+                    new |= st.get(p[1], U) if p[1] not in ('zero', 'x0') else {('K', 0)}
+                elif mn in ('li', 'c.li') and len(p) == 2 and p[1] == '0':
+                    new.add(('K', 0))
+                st[p[0]] = frozenset(new or {('U',)})
+                return st
+
+            while work:
+                i = work.pop()
+                out = tr(i, IN[i], False)
+                for s_ in succ[i]:
+                    if IN[s_] is None:
+                        IN[s_] = dict(out)
+                        work.append(s_)
+                        continue
+                    ch = False
+                    for r in set(out) | set(IN[s_]):
+                        nv = out.get(r, U) | IN[s_].get(r, U)
+                        if nv != IN[s_].get(r, U):
+                            IN[s_][r] = nv
+                            ch = True
+                    if ch:
+                        work.append(s_)
+            for i in range(len(f.ins)):
+                if IN[i] is not None:
+                    tr(i, IN[i], True)
+        return self._wmap
+
+    def wdev_census(self):
+        """raw rows: every use of the table pointer or a slot value other than the allowed ones (a value in an
+        argument register at a call, or in a0/a1 at a return, is a row too); wdev_filter() then drops the
+        register rows that liveness shows are not read"""
+        self._wraw = []
+        self.wdev_bad = set()
+        for f in self.fns:
+            sites, rows = self._wdev_fn(f)
+            self._wsites[f.key] = sites
+            for r in rows:
+                self._wraw.append((f, r))
+                self.wdev_bad.add(r[1])
+        self.use_wdev = True
+        return self._wraw
+
+    def wdev_filter(self):
+        """keep a register row only if the register is read: live-in at the call's targets (direct callees,
+        resolved slot targets, OS-adapter arity; every a-register at any other indirect call), or a1 at a return
+        of a function whose a1 some call site reads. Returns True if the set of bad slots changed."""
+        self.wdev_crows = []
+        bad = set()
+        for f, (text, key, filt) in self._wraw:
+            if filt is not None and filt[0] == 'call':
+                fx = self.fix_target_use
+                self.fix_target_use = False          # the callee's reads only, not the jump through the register
+                try:
+                    used = self._usedef(f, filt[1])[0]
+                finally:
+                    self.fix_target_use = fx
+                if filt[2] not in used:
+                    continue
+            elif filt is not None and filt[0] == 'ret':
+                if filt[1] == 'a1' and not self.ret_read.get(f.key):
+                    continue
+            self.wdev_crows.append('%s %s %s' % (f.unit, f.name, text))
+            bad.add(key)
+        ch = bad != self.wdev_bad
+        self.wdev_bad = bad
+        return ch
+
+    def wdev_sites(self, f):
+        return self._wsites.get(f.key, {})
+
+    def wdev_names(self, k):
+        if 'all' in self.wdev_bad or k in self.wdev_bad:
+            return None
+        names = self.wdev_map().get(k)
+        if not names or '?' in names:
+            return None
+        return names - {'0'}
+
+    def wdev_targets(self, f, i):
+        """functions a slot site whose target is a slot value on every path can call, or None"""
+        if not self.use_wdev:
+            return None
+        ks, exact = self.wdev_sites(f).get(i, (None, False))
+        if not exact:
+            return None
+        init = [g for g in self.fns if g.unit == 'flash' and g.name == 'wdev_funcs_init']
+        out = []
+        for k in sorted(ks):
+            names = self.wdev_names(k)
+            if names is None:
+                return None
+            for n in sorted(names):
+                out += [g for g in self.resolve(init[0], n) if g not in out]
+        return out
+
+    def _wdev_fn(self, f):
+        ins = f.ins
+        if not ins:
+            return {}, []
+        own = any((rel and rel[1] == 'pp_wdev_funcs') or
+                  (f.unit != 'flash' and mn in ('lui', 'c.lui') and len(ops(o)) == 2 and
+                   (int(ops(o)[1], 0) << 12) == 0x3fce0000) for a, mn, o, rel, ct in ins)
+        if not own:
+            return {}, []
+        succ = self._cfg(f)
+        U = frozenset({('U',)})
+        IN = [None] * len(ins)
+        IN[0] = {}
+        work = [0]
+        rows = []
+
+        def tr(i, st, record):
+            a, mn, o, rel, ct = ins[i]
+            p = ops(o)
+            st = dict(st)
+            regs = [r for x in p for r in self.REGRE.findall(x)]
+
+            def val(r):
+                return st.get(r, U)
+
+            if record:
+                m = MEM.fullmatch(p[-1]) if p else None
+                # source operands: every operand of a store/branch/indirect jump, else all but the destination
+                srcs = p if (mn in W or mn in BR or mn in ('jalr', 'jr', 'c.jalr', 'c.jr')) else p[1:]
+                for x in {r for op_ in srcs for r in self.REGRE.findall(op_)}:
+                    for v in val(x):
+                        if v[0] == 'WN':
+                            # the lui base is shared by many ROM globals: only a store to, or an address formed
+                            # for, the pointer word itself matters (flash: init stores the table, deinit 0)
+                            hit = (m is not None and m[2] == x and mn in W and (
+                                (f.unit != 'flash' and 0x3fce0000 + int(m[1], 0) == self.WDEV_ROM) or
+                                (f.unit == 'flash' and rel and rel[1] == 'pp_wdev_funcs'))) or \
+                                (mn in ('addi', 'c.addi') and len(p) == 3 and (
+                                    (f.unit != 'flash' and 0x3fce0000 + int(p[2], 0) == self.WDEV_ROM) or
+                                    (f.unit == 'flash' and rel and rel[1] == 'pp_wdev_funcs')))
+                            if hit and not (f.unit == 'flash' and f.name in ('wdev_funcs_init', 'wdev_funcs_deinit')):
+                                rows.append(('%x pointer word written or its address formed (%s)' % (a, mn), 'all', None))
+                            continue
+                        if v[0] not in ('WT', 'WS'):
+                            continue
+                        ok = mn in ('mv', 'c.mv', 'beqz', 'bnez', 'c.beqz', 'c.bnez', 'beq', 'bne')
+                        if v[0] == 'WT':
+                            if mn in W and m is not None and m[2] == x:
+                                if not (f.unit == 'flash' and f.name == 'wdev_funcs_init'):
+                                    rows.append(('%x store into the table at +%s' % (a, m[1]), 'all', None))
+                                continue
+                            ok = ok or (mn in LOADS and m is not None and m[2] == x)
+                        else:
+                            ok = ok or (mn in ('jalr', 'jr', 'c.jalr', 'c.jr') and ct is None)
+                        if not ok:
+                            rows.append(('%x %s use (%s)' % (a, 'table pointer' if v[0] == 'WT' else 'slot %d value' % v[1],
+                                                             mn), 'all' if v[0] == 'WT' else v[1], None))
+            call = mn in ('jal', 'jalr', 'c.jal', 'c.jalr') or (mn in ('jr', 'c.jr', 'j', 'c.j') and ct) or \
+                (mn in ('jr', 'c.jr') and p[:1] != ['ra'])
+            if record and (call or mn == 'ret' or (mn in ('jr', 'c.jr') and p[:1] == ['ra'])):
+                # a call passes a0..a7 (a return passes a0/a1) on: the table pointer or a slot value there escapes
+                for r in (ARGS if call else ('a0', 'a1')):
+                    for v in val(r):
+                        if v[0] in ('WT', 'WS') and not (f.unit == 'flash' and f.name == 'wdev_funcs_deinit'):
+                            rows.append(('%x %s in %s at a %s' % (a, 'table pointer' if v[0] == 'WT' else
+                                                                   'slot %d value' % v[1], r, 'call' if call else 'return'),
+                                         'all' if v[0] == 'WT' else v[1], ('call', i, r) if call else ('ret', r)))
+            if mn in ('jal', 'jalr', 'c.jal', 'c.jalr') or (mn in ('jr', 'c.jr', 'j', 'c.j') and ct):
+                for r in CALLER:
+                    st.pop(r, None)
+                return st
+            if mn in NOWRITE or not p:
+                return st
+            new = set()
+            if mn in ('lui', 'c.lui') and len(p) == 2:
+                if rel and rel[0] == 'HI' and rel[1] == 'pp_wdev_funcs':
+                    new.add(('WN',))
+                elif f.unit != 'flash' and (int(p[1], 0) << 12) == 0x3fce0000:
+                    new.add(('WN',))
+            elif mn in LOADS and len(p) == 2:
+                m = MEM.fullmatch(p[1])
+                if m:
+                    imm, b = int(m[1], 0), m[2]
+                    for v in val(b):
+                        if v == ('WN',) and mn in WORDLOAD and (
+                                (f.unit == 'flash' and rel and rel[0] == 'LO' and rel[1] == 'pp_wdev_funcs') or
+                                (f.unit != 'flash' and 0x3fce0000 + imm == self.WDEV_ROM)):
+                            new.add(('WT',))
+                        elif v == ('WT',) and mn in WORDLOAD:
+                            new.add(('WS', imm))
+            elif mn in ('mv', 'c.mv') and len(p) == 2:
+                new |= val(p[1])
+            st[p[0]] = frozenset(new or {('U',)})
+            return st
+
+        while work:
+            i = work.pop()
+            out = tr(i, IN[i], False)
+            for s_ in succ[i]:
+                if IN[s_] is None:
+                    IN[s_] = dict(out)
+                    work.append(s_)
+                    continue
+                ch = False
+                for r in set(out) | set(IN[s_]):
+                    nv = out.get(r, U) | IN[s_].get(r, U)
+                    if nv != IN[s_].get(r, U):
+                        IN[s_][r] = nv
+                        ch = True
+                if ch:
+                    work.append(s_)
+        sites = {}
+        for i in range(len(ins)):
+            if IN[i] is None:
+                continue
+            tr(i, IN[i], True)
+            a, mn, o, rel, ct = ins[i]
+            p = ops(o)
+            if mn in ('jalr', 'c.jalr', 'jr', 'c.jr') and ct is None and p and p[0] not in ('ra', 'zero', 'x0'):
+                tgt = p[0] if len(p) == 1 or mn in ('jr', 'c.jr') else p[1]
+                mm = MEM.fullmatch(tgt)
+                if mm:
+                    tgt = mm[2]
+                v = IN[i].get(tgt, U)
+                ks = frozenset(x[1] for x in v if x[0] == 'WS')
+                if ks:
+                    sites[i] = (ks, len(ks) == len(v))      # (slots, every path loads one of these slots)
+        return sites, rows
+
     def osi_args(self, f, i):
         k = self.osi_sites(f).get(i)
         if k is None:
@@ -395,29 +1296,45 @@ class World:
         self._cfgc[f.key] = succ
         return succ
 
+    def ext_use(self, name):
+        """registers read by a call to a name with no body here: all a-registers, except wifi_log under
+        --wifi-log-fixed, which reads a0..a3 (livein.py's approved rule: its variadic registers are only
+        formatted; no %n in any pinned archive string)"""
+        if self.wifi_log_fixed and name == 'wifi_log':
+            return {'a0', 'a1', 'a2', 'a3'}
+        return set(ARGS)
+
     def _usedef(self, f, i):
         a, mn, o, rel, ct = f.ins[i]
         p = ops(o)
         regs = [r for x in p for r in self.REGRE.findall(x)]
         A = set(ARGS)
         if mn in ('jal', 'jalr', 'c.jal', 'c.jalr') and not (mn == 'jalr' and p[:1] in (['zero'], ['x0'])):
-            tg = self.resolve(f, ct) if ct else None
+            tg = self.resolve(f, ct) if ct else self.wdev_targets(f, i)
             use = set().union(*(self.livein.get(g.key, set()) for g in tg)) if tg else A
             if ct and not tg:
-                use = A
-            if ct is None and self.osi_args(f, i) is not None:
+                use = self.ext_use(ct)
+            if ct is None and tg == []:
+                use = set()                         # a slot that only ever holds NULL: no callee
+            if ct is None and tg is None and self.osi_args(f, i) is not None:
                 use = self.osi_args(f, i)
+            if ct is None and self.fix_target_use:
+                use = use | (set(regs[-1:]) & A)    # the target register itself is read (espnow-ranges fix)
             return use, set(CALLER)
         if mn in ('jr', 'c.jr') and p and p[0] != 'ra':
             if ct:
                 tg = self.resolve(f, ct)
-                return set().union(*(self.livein.get(g.key, set()) for g in tg)) if tg else A, set()
+                return set().union(*(self.livein.get(g.key, set()) for g in tg)) if tg else self.ext_use(ct), set()
+            tg = self.wdev_targets(f, i)
+            if tg is not None:
+                return set().union(*(self.livein.get(g.key, set()) for g in tg)) | \
+                    ((set(regs[-1:]) & A) if self.fix_target_use else set()), set()
             if self.osi_args(f, i) is not None:
-                return self.osi_args(f, i), set()
+                return self.osi_args(f, i) | ((set(regs[-1:]) & A) if self.fix_target_use else set()), set()
             return A, set()
         if mn in ('j', 'c.j') and ct:
             tg = self.resolve(f, ct)
-            return set().union(*(self.livein.get(g.key, set()) for g in tg)) if tg else A, set()
+            return set().union(*(self.livein.get(g.key, set()) for g in tg)) if tg else self.ext_use(ct), set()
         if mn == 'ret' or (mn in ('jr', 'c.jr') and p[:1] == ['ra']):
             return ({'a0', 'a1'} if self.ret_read.get(f.key) else {'a0'}), set()
         if mn in W or mn in BR or mn in NOWRITE:
@@ -469,6 +1386,8 @@ class World:
                     if not f.ins:
                         continue
                     li = self._liveness(f)[0] & set(ARGS)
+                    if self.wifi_log_fixed and f.name == 'wifi_log':
+                        li = {'a0', 'a1', 'a2', 'a3'}   # livein.py's rule: the variadic registers are only formatted
                     if li != self.livein.get(f.key, set()):
                         self.livein[f.key] = li
                         ch = True
@@ -480,9 +1399,18 @@ class World:
                 for i, (a, mn, o, rel, ct) in enumerate(f.ins):
                     call = mn in ('jal', 'jalr', 'c.jal', 'c.jalr') and not (mn == 'jalr' and ops(o)[:1] in (['zero'], ['x0']))
                     tail = (mn in ('jr', 'c.jr') and ops(o)[:1] != ['ra'] and ct) or (mn in ('j', 'c.j') and ct)
-                    if not (call or tail):
+                    itail = self.fix_target_use and mn in ('jr', 'c.jr') and ops(o)[:1] not in (['ra'], []) and not ct
+                    if not (call or tail or itail):
                         continue
-                    tg = self.resolve(f, ct) if ct else None
+                    tg = self.resolve(f, ct) if ct else self.wdev_targets(f, i)
+                    if itail:
+                        # an indirect tail call passes the caller's returned a1 on (espnow-ranges fix): resolved
+                        # slot targets, OS-adapter slots (outside), else every address-taken function
+                        if self.ret_read.get(f.key) and not (tg is None and self.osi_args(f, i) is not None):
+                            for g in (tg if tg is not None else taken):
+                                if not self.ret_read.get(g.key):
+                                    self.ret_read[g.key] = outer = True
+                        continue
                     if tail:
                         if self.ret_read.get(f.key):
                             for g in tg or []:
@@ -557,7 +1485,7 @@ class World:
             frame = [r for r in ARGS if any(v[0] == 'S' for v in st.get(r, ()))]
             if frame and slots_tracked(st):
                 row('%x frame-esc to %s via %s' % (a, ct or 'indirect', ','.join(frame)))
-            tg = self.resolve(f, ct) if ct else None
+            tg = self.resolve(f, ct) if ct else (self.wdev_targets(f, i) if i is not None else None)
             if tg is None:
                 oa = self.osi_args(f, i) if i is not None else None
                 if oa is not None:
@@ -566,9 +1494,13 @@ class World:
                         row('%x esc-osi +%d %s' % (a, self.osi_sites(f)[i], hit))
                 elif argrow(st):
                     row('%x esc-ind %s' % (a, argrow(st)))
+            elif not tg and ct is None:
+                pass                                # a NULL-only pp_wdev_funcs slot: nothing is called
             elif not tg:
-                if argrow(st):
-                    row('%x esc-ext %s %s' % (a, ct, argrow(st)))
+                eu = self.ext_use(ct)
+                hit = ' '.join('%s=%s' % (r, fmt(trk(st, r))) for r in ARGS if r in eu and trk(st, r))
+                if hit:
+                    row('%x esc-ext %s %s' % (a, ct, hit))
             elif self.interproc:
                 for g in tg:
                     self.callers[g.key].add(f)
@@ -589,8 +1521,8 @@ class World:
                             st[r] = canon(st.get(r, frozenset()) | v)
             return st
 
-        def tailret(ct):
-            for g in self.resolve(f, ct) or []:
+        def tailret(ct, tg=None):
+            for g in (self.resolve(f, ct) if ct else tg) or []:
                 self.callers[g.key].add(f)
                 for r, v in self.ret[g.key].items():
                     if self._join_into(self.ret[f.key], r, v):
@@ -601,7 +1533,7 @@ class World:
             out = set()
             for v in st.get(base, ()):
                 if v[0] == 'P':
-                    out.add(P(v[1] + imm, v[2]))
+                    out.add(Pshift(v, imm))
                 elif v[0] == 'G':
                     out.add(('G', None if v[1] is None else v[1] + imm))
                 elif v[0] == 'S' and base != 'sp':
@@ -661,7 +1593,7 @@ class World:
                     elif v[0] == 'G':
                         new.add(('G', None if v[1] is None else v[1] + imm))
                     elif v[0] == 'P':
-                        new.add(P(v[1] + imm, v[2]))
+                        new.add(Pshift(v, imm))
                     elif v[0] == 'K':
                         new.add(('K', v[1] + imm))
                     elif v[0] == 'I':
@@ -716,15 +1648,21 @@ class World:
                         elif v[0] == 'P':
                             base_c, m0 = v[1], v[2]
                             ints = [w for w in B_ if w[0] in ('K', 'I')]
+                            # --ranges: the integer operand's interval at this instruction bounds the offset
+                            iv = self.ranges.get(f, i, y if not neg else x) if self.ranges else None
+                            if iv is not None and v[3] is not None:
+                                lo, hi = (v[3] - iv[1], v[4] - iv[0]) if mn == 'sub' else (v[3] + iv[0], v[4] + iv[1])
+                            else:
+                                lo = hi = None
                             if not B_ or len(ints) < len(B_):
-                                new.add(P(base_c, 1))
+                                new.add(P(base_c, 1, lo, hi))
                                 if DEBUG and rows is None:
                                     ANY.add((f.name, a))
                             for w in ints:
                                 if w[0] == 'K':
-                                    new.add(P(base_c + (-w[1] if mn == 'sub' else w[1]), m0))
+                                    new.add(Pshift(v, -w[1] if mn == 'sub' else w[1]))
                                 else:
-                                    new.add(P(base_c, math.gcd(m0, w[1])))
+                                    new.add(P(base_c, math.gcd(m0, w[1]), lo, hi))
                         elif v[0] == 'S':
                             new.add(('S', None))
                         elif v[0] == 'C':
@@ -763,11 +1701,11 @@ class World:
                         elif ad[0] == 'P':
                             c, mm = ad[1], ad[2]
                             if mn in WORDLOAD:
-                                if meets(c, mm, SLOT, 0):
+                                if hits(ad, SLOT):
                                     row('%x load888 %s' % (a, fmt({ad})))
                                     new.add(('C', a))
-                                for (cc, cm), vv in self.cells.items():
-                                    if meets(c, mm, cc, cm):
+                                for key, vv in self.cells.items():
+                                    if ameets(ad, ('P',) + key):
                                         new |= vv
                 if mn not in WORDLOAD:
                     new = set()
@@ -799,7 +1737,7 @@ class World:
                         if not self.use_cells:
                             row('%x cell-store %s at %s' % (a, fmt(val), fmt({ad})))
                             continue
-                        key = (ad[1], ad[2])
+                        key = ad[1:]
                         old = self.cells.get(key, frozenset())
                         nv = canon(old | val)
                         if nv != old:
@@ -834,6 +1772,11 @@ class World:
                 cs = sorted('%x' % v[1] for v in st.get(p[0], ()) if v[0] == 'C')
                 if cs:
                     row('%x jr (tail) through load(s) %s' % (a, ','.join(cs)))
+                wt = self.wdev_targets(f, i)
+                if wt is not None:
+                    do_call(a, st, None, i)
+                    tailret(None, wt)
+                    return st
                 oa = self.osi_args(f, i)
                 if oa is not None:
                     hit = ' '.join('%s=%s' % (r, fmt(trk(st, r))) for r in ARGS if r in oa and trk(st, r))
@@ -867,6 +1810,9 @@ class World:
         IN = [None] * len(ins)
         IN[0] = dict(self.entry[f.key])
         work = [0]
+        final = rows
+        if RANGES:
+            rows = None                          # rows from the fixpoint states only (below)
         while work:
             i = work.pop()
             out = transfer(i, IN[i])
@@ -881,10 +1827,32 @@ class World:
                         ch = True
                 if ch:
                     work.append(s)
+        if RANGES and final is not None:
+            rows = final
+            for i in range(len(ins)):
+                if IN[i] is not None:
+                    transfer(i, IN[i])
 
     def run(self):
-        if self.use_live:
+        if self.want_wdev:
+            # optimistic start: only the rows that are not about a register are bad; then liveness and the row
+            # filter alternate until the bad set is stable (it only grows, as fewer sites resolve)
+            self.wdev_census()
+            self.wdev_bad = {key for f, (text, key, filt) in self._wraw if filt is None}
             self.compute_liveness()
+            it = 0
+            while self.wdev_filter():
+                it += 1
+                if self.verbose:
+                    print('# wdev iteration %d: %d rows, bad %s' % (it, len(self.wdev_crows), sorted(self.wdev_bad, key=str)),
+                          file=sys.stderr, flush=True)
+                    for r in self.wdev_crows:
+                        print('#   %s' % r, file=sys.stderr)
+                self.compute_liveness()
+        elif self.use_live:
+            self.compute_liveness()
+        if self.ranges is not None:
+            self.ranges.prepare()
         rounds = 0
         while True:
             rounds += 1
@@ -920,6 +1888,86 @@ class World:
             if rows:
                 out[f] = rows
         return out
+
+
+def rom_clear_ranges(elf):
+    """the ROM reset code's clear table (_bss_start.._bss_end, 12-byte entries lo, hi, 0), read as pt-ppbases'
+    --rom-init reads it: the ranges A-ROMBSS says are zero when the application starts"""
+    import struct
+    raw = open(elf, 'rb').read()
+    shoff = struct.unpack_from('<I', raw, 32)[0]
+    shentsize, shnum = struct.unpack_from('<HH', raw, 46)
+    secs = [struct.unpack_from('<10I', raw, shoff + i * shentsize) for i in range(shnum)]
+    syms = {}
+    for sh in secs:
+        if sh[1] == 2:                                   # SHT_SYMTAB
+            strtab = secs[sh[6]]
+            for k in range(sh[5] // 16):
+                nm, val = struct.unpack_from('<II', raw, sh[4] + 16 * k)
+                e = raw.index(b'\0', strtab[4] + nm)
+                syms[raw[strtab[4] + nm:e].decode()] = val
+
+    def word(a):
+        for sh in secs:
+            if sh[1] == 1 and sh[3] <= a and a + 4 <= sh[3] + sh[5]:
+                return struct.unpack_from('<I', raw, sh[4] + a - sh[3])[0]
+        return None
+    b0, b1 = syms['_bss_start'], syms['_bss_end']
+    assert (b1 - b0) % 12 == 0
+    out = []
+    for e in range(b0, b1, 12):
+        lo, hi, z = word(e), word(e + 4), word(e + 8)
+        assert z == 0 and lo <= hi
+        if lo < hi:
+            out.append((lo, hi))
+    return out
+
+
+def rom_reach(fns, ld_paths, open_rom):
+    """ROM bodies that can run in an application (--rom-reach; espnow-ranges 2026-12-22).
+
+    Roots: every address a ROM linker script of the target assigns (esp32c3.rom*.ld: the names flash code and
+    ESP-IDF can call or take the address of), and every ROM function start whose address is a word of the ROM
+    image or is formed in ROM code (rangeopen.py --rom-out). Closure: direct jal/j targets inside ROM code,
+    including targets inside another function (the containing function is added). A ROM body outside the
+    closure is entered by nothing in the application: no flash code names it, no data word or formed address
+    points at it, and no reachable ROM code calls it."""
+    rom = sorted((f for f in fns if f.unit != 'flash'), key=lambda f: f.addr)
+    starts = [f.addr for f in rom]
+    import bisect
+
+    def containing(t):
+        k = bisect.bisect_right(starts, t) - 1
+        if k < 0:
+            return None
+        f = rom[k]
+        end = f.ins[-1][0] if f.ins else f.addr
+        return f if t <= end + 4 else None
+
+    roots = set(open_rom)
+    for ld in ld_paths:
+        for line in open(ld):
+            m = re.match(r'\s*(?:PROVIDE\s*\(\s*)?([A-Za-z_]\w*)\s*=\s*(0x[0-9a-fA-F]+)', line)
+            if m:
+                roots.add(int(m[2], 16))
+    seen, work = set(), []
+    for t in roots:
+        g = containing(t)
+        if g is not None and g.key not in seen:
+            seen.add(g.key)
+            work.append(g)
+    while work:
+        f = work.pop()
+        for a, mn, o, rel, ct in f.ins:
+            if mn in ('jal', 'c.jal', 'j', 'c.j') or (mn in BR):
+                t = target(o)
+                if t is None:
+                    continue
+                g = containing(t)
+                if g is not None and g.key not in seen:
+                    seen.add(g.key)
+                    work.append(g)
+    return seen
 
 
 SELF_TEST = """
@@ -1072,6 +2120,295 @@ def self_test(interproc=True):
     return out
 
 
+# --ranges controls. Without --ranges every one of these is an invoker row (each index is a multiple of 4 that
+# the congruence alone cannot bound); with --ranges only the positives and mutants stay rows.
+SELF_TEST_RANGES = """
+x.o:     file format elf32-littleriscv
+
+00000000 <r_mask>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	andi	a0,a0,15
+   c:	slli	a0,a0,0x2
+  10:	add	a5,a5,a0
+  14:	lw	a4,4(a5)
+  18:	jalr	a4
+  1c:	ret
+00000000 <r_mask_mut>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	andi	a0,a0,255
+   c:	slli	a0,a0,0x2
+  10:	add	a5,a5,a0
+  14:	lw	a4,4(a5)
+  18:	jalr	a4
+  1c:	ret
+00000000 <r_loop>:
+   0:	lui	s2,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	li	s0,0
+   8:	li	s3,4
+   c:	lw	a5,0(s2)
+			c: R_RISCV_LO12_I	pTxRx
+  10:	addi	s1,s0,200
+  14:	slli	s1,s1,0x2
+  18:	add	a5,a5,s1
+  1c:	lw	a0,0(a5)
+  20:	jalr	a0
+  24:	addi	s0,s0,1
+  28:	bne	s0,s3,c <r_loop+0xc>
+  2c:	ret
+00000000 <r_loop_mut>:
+   0:	lui	s2,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	li	s0,0
+   8:	li	s3,23
+   c:	lw	a5,0(s2)
+			c: R_RISCV_LO12_I	pTxRx
+  10:	addi	s1,s0,200
+  14:	slli	s1,s1,0x2
+  18:	add	a5,a5,s1
+  1c:	lw	a0,0(a5)
+  20:	jalr	a0
+  24:	addi	s0,s0,1
+  28:	bne	s0,s3,c <r_loop_mut+0xc>
+  2c:	ret
+00000000 <r_guard>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	li	a4,16
+   c:	bgeu	a0,a4,20 <r_guard+0x20>
+  10:	slli	a0,a0,0x2
+  14:	add	a5,a5,a0
+  18:	lw	a4,4(a5)
+  1c:	jalr	a4
+  20:	ret
+00000000 <r_guard_mut>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	li	a4,16
+   c:	bltu	a0,a4,20 <r_guard_mut+0x20>
+  10:	slli	a0,a0,0x2
+  14:	add	a5,a5,a0
+  18:	lw	a4,4(a5)
+  1c:	jalr	a4
+  20:	ret
+00000000 <r_caller>:
+   0:	andi	a0,a1,7
+   4:	sw	a0,12(sp)
+   8:	auipc	ra,0x0
+			8: R_RISCV_CALL	unrelated2
+   c:	jalr	ra
+  10:	lw	a0,12(sp)
+  14:	auipc	ra,0x0
+			14: R_RISCV_CALL	r_callee
+  18:	jalr	ra
+  1c:	auipc	ra,0x0
+			1c: R_RISCV_CALL	r_callee_taken
+  20:	jalr	ra
+  24:	ret
+00000000 <r_callee>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	slli	a0,a0,0x2
+   c:	add	a5,a5,a0
+  10:	lw	a4,4(a5)
+  14:	jalr	a4
+  18:	ret
+00000000 <r_callee_taken>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	slli	a0,a0,0x2
+   c:	add	a5,a5,a0
+  10:	lw	a4,4(a5)
+  14:	jalr	a4
+  18:	ret
+00000000 <r_taker>:
+   0:	lui	a0,0x0
+			0: R_RISCV_HI20	r_callee_taken
+   4:	addi	a0,a0,0
+			4: R_RISCV_LO12_I	r_callee_taken
+   8:	ret
+00000000 <r_tail_w>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	addi	a4,a5,820
+   c:	sw	a4,824(a5)
+  10:	ret
+00000000 <r_tail_r>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	lw	s1,824(a5)
+   c:	sw	a0,0(s1)
+  10:	lw	a3,4(s1)
+  14:	jalr	a3
+  18:	lw	a3,68(s1)
+  1c:	jalr	a3
+  20:	ret
+00000000 <unrelated2>:
+   0:	ret
+"""
+RANGE_FNS = ('r_mask', 'r_mask_mut', 'r_loop', 'r_loop_mut', 'r_guard', 'r_guard_mut', 'r_callee', 'r_callee_taken',
+             'r_tail_r')
+RANGE_WANT = {'r_mask': [], 'r_mask_mut': [0x18], 'r_loop': [], 'r_loop_mut': [0x20], 'r_guard': [],
+              'r_guard_mut': [0x1c], 'r_callee': [], 'r_callee_taken': [0x14], 'r_tail_r': [0x1c]}
+
+
+def self_test_ranges(ranges=True):
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.lst', delete=False) as fh:
+        fh.write(SELF_TEST_RANGES)
+    global RANGES
+    w = World(parse(fh.name, 'flash'), set(), True)
+    RANGES = ranges
+    if ranges:
+        w.ranges = Ranges(w, set(), set())
+        w.fix_target_use = True
+    try:
+        res = {f.name: rows for f, rows in w.run().items()}
+    finally:
+        RANGES = False
+    return {n: sorted(int(r.split()[0], 16) for r in res.get(n, ()) if 'jalr through' in r) for n in RANGE_FNS}
+
+
+# --wdev-slots controls: wdev_funcs_init stores cb_idx at slot 4 and cb_mut at slot 8; ROM rcall calls slot 4 with
+# a0 = 3 (P+16: no row, and the slot value left in a5 is not read by cb_idx); rcall2 calls slot 8 with a0 = 3 too,
+# but rleak stores slot 8's value to memory, so slot 8 is bad, cb_mut stays open and keeps its row.
+SELF_TEST_WDEV_FLASH = """
+x.o:     file format elf32-littleriscv
+
+00000000 <wdev_funcs_init>:
+   0:	auipc	ra,0x0
+			0: R_RISCV_CALL	alloc_stub
+   4:	jalr	ra
+   8:	lui	a4,0x0
+			8: R_RISCV_HI20	pp_wdev_funcs
+   c:	sw	a0,0(a4)
+			c: R_RISCV_LO12_S	pp_wdev_funcs
+  10:	lui	a5,0x0
+			10: R_RISCV_HI20	cb_idx
+  14:	mv	a5,a5
+			14: R_RISCV_LO12_I	cb_idx
+  18:	sw	a5,4(a0)
+  1c:	lui	a5,0x0
+			1c: R_RISCV_HI20	cb_mut
+  20:	mv	a5,a5
+			20: R_RISCV_LO12_I	cb_mut
+  24:	sw	a5,8(a0)
+  28:	ret
+00000000 <cb_idx>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	slli	a0,a0,0x2
+   c:	add	a5,a5,a0
+  10:	lw	a4,4(a5)
+  14:	jalr	a4
+  18:	ret
+00000000 <cb_mut>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	pTxRx
+   4:	lw	a5,0(a5)
+			4: R_RISCV_LO12_I	pTxRx
+   8:	slli	a0,a0,0x2
+   c:	add	a5,a5,a0
+  10:	lw	a4,4(a5)
+  14:	jalr	a4
+  18:	ret
+00000000 <alloc_stub>:
+   0:	ret
+"""
+SELF_TEST_WDEV_ROM = """
+40000000 <rcall>:
+40000000:	lui	a5,0x3fce0
+40000004:	lw	a5,-1704(a5)
+40000008:	lw	a5,4(a5)
+4000000c:	li	a0,3
+40000010:	jalr	a5
+40000014:	ret
+40000020 <rcall2>:
+40000020:	lui	a5,0x3fce0
+40000024:	lw	a5,-1704(a5)
+40000028:	lw	a5,8(a5)
+4000002c:	li	a0,3
+40000030:	jalr	a5
+40000034:	ret
+40000040 <rleak>:
+40000040:	lui	a5,0x3fce0
+40000044:	lw	a5,-1704(a5)
+40000048:	lw	a5,8(a5)
+4000004c:	sw	a5,0(a1)
+40000050:	ret
+"""
+
+
+def self_test_wdev():
+    import tempfile
+    global RANGES
+    with tempfile.NamedTemporaryFile('w', suffix='.lst', delete=False) as fh:
+        fh.write(SELF_TEST_WDEV_FLASH)
+    with tempfile.NamedTemporaryFile('w', suffix='.lst', delete=False) as fr:
+        fr.write(SELF_TEST_WDEV_ROM)
+    w = World(parse(fh.name, 'flash') + parse(fr.name, 'rom'), set(), True)
+    RANGES = True
+    w.ranges = Ranges(w, set(), set())
+    w.fix_target_use = True
+    w.want_wdev = True
+    try:
+        res = {f.name: rows for f, rows in w.run().items()}
+    finally:
+        RANGES = False
+    out = {n: sorted(int(r.split()[0], 16) for r in res.get(n, ()) if 'jalr through' in r) for n in ('cb_idx', 'cb_mut')}
+    return out, sorted(w.wdev_bad, key=str), sorted(w.ranges.slot_closed)
+
+
+# --rom-reach controls: rr_root is named by a linker script, calls rr_callee, and jumps into the middle of
+# rr_mid; rr_word's address is a data word; rr_dead is referenced by nothing and must be dropped.
+SELF_TEST_REACH = """
+40000000 <rr_root>:
+40000000:	jal	40000010 <rr_callee>
+40000004:	j	40000024 <rr_mid+0x4>
+40000010 <rr_callee>:
+40000010:	ret
+40000020 <rr_mid>:
+40000020:	nop
+40000024:	ret
+40000030 <rr_word>:
+40000030:	ret
+40000040 <rr_dead>:
+40000040:	jal	40000010 <rr_callee>
+40000044:	ret
+"""
+
+
+def self_test_reach():
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.lst', delete=False) as fr:
+        fr.write(SELF_TEST_REACH)
+    with tempfile.NamedTemporaryFile('w', suffix='.ld', delete=False) as fl:
+        fl.write('rr_root = 0x40000000;\n')
+    rf = parse(fr.name, 'rom')
+    keep = rom_reach(rf, [fl.name], {0x40000030})
+    return sorted(f.name for f in rf if f.key in keep)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--flash', nargs='*', default=[])
@@ -1084,6 +2421,18 @@ def main():
     ap.add_argument('--ret64', default=None, help='names declared in ESP-IDF with a 64-bit return (outside callers read a1)')
     ap.add_argument('--no-liveness', action='store_true', help='control: pass every a-register and every returned register')
     ap.add_argument('--no-cells', action='store_true', help='report stores into the object as cell-store rows instead of following them')
+    ap.add_argument('--ranges', action='store_true', help='integer intervals bound the offsets of P atoms (Ranges)')
+    ap.add_argument('--open-names', default=None, help='names entered from outside the listings (rangeopen.py)')
+    ap.add_argument('--open-rom', default=None, help='ROM function addresses whose address is taken (rangeopen.py)')
+    ap.add_argument('--range-depth', type=int, default=10)
+    ap.add_argument('--global-ranges', default=None, help='lines "ADDR LO HI": ROM data words whose value is proved '
+                    'in [LO, HI] (a byte or word load from that exact address is bounded)')
+    ap.add_argument('--wdev-slots', action='store_true', help='resolve pp_wdev_funcs slot calls (census rows printed)')
+    ap.add_argument('--rom-elf-clear', nargs='*', default=None, help='ROM ELF: report whether each --global-ranges address '
+                    'lies in the reset clear table')
+    ap.add_argument('--wifi-log-fixed', action='store_true', help="wifi_log reads a0..a3 only (livein.py's rule)")
+    ap.add_argument('--rom-reach', nargs='*', default=None, help='every esp32c3.rom*.ld: analyse only reachable ROM bodies '
+                    '(needs --open-rom)')
     a = ap.parse_args()
     if a.self_test:
         on, off = self_test(True), self_test(False)
@@ -1093,12 +2442,30 @@ def main():
                 'killa5': [], 'stride': [], 'stridehit': [0x18], 'anyidx': [0x10], 'jallocal': [0x14]}
         ok = on == want and off['icallee'] == [] and off['useret'] == [] and off['spill'] == [0x1c]
         print('self-test', 'pass' if ok else 'FAIL', 'interproc', on, 'no-interproc', off)
-        return 0 if ok else 1
+        rn, r0 = self_test_ranges(True), self_test_ranges(False)
+        # without --ranges every control is a row (r_tail_r: offsets 4 and 68 from the cell P+820 are exact, so only 68)
+        want0 = {n: v if n == 'r_tail_r' else ([0x18] if n.startswith('r_mask') else [0x20] if n.startswith('r_loop') else
+                                                [0x1c] if n.startswith('r_guard') else [0x14]) for n, v in RANGE_WANT.items()}
+        ok2 = rn == RANGE_WANT and r0 == want0
+        print('self-test ranges', 'pass' if ok2 else 'FAIL', 'ranges', rn, 'no-ranges', r0)
+        wd = self_test_wdev()
+        ok3 = wd == ({'cb_idx': [], 'cb_mut': [0x14]}, [8], ['cb_idx'])
+        print('self-test wdev', 'pass' if ok3 else 'FAIL', wd)
+        rr = self_test_reach()
+        ok4 = rr == ['rr_callee', 'rr_mid', 'rr_root', 'rr_word']
+        print('self-test rom-reach', 'pass' if ok4 else 'FAIL', rr)
+        return 0 if ok and ok2 and ok3 and ok4 else 1
     fns = []
     for p in a.flash:
         fns += parse(p, 'flash')
     if a.rom:
-        fns += parse(a.rom, 'rom')
+        rf = parse(a.rom, 'rom')
+        if a.rom_reach:
+            orom = {int(x.split()[0], 16) for x in open(a.open_rom) if x.strip() and not x.startswith('#')}
+            keep = rom_reach(rf, a.rom_reach, orom)
+            print('# rom-reach: %d of %d ROM functions reachable' % (len(keep), len(rf)))
+            rf = [f for f in rf if f.key in keep]
+        fns += rf
     bound = set()
     for ld in a.rom_ld:
         for line in open(ld):
@@ -1116,13 +2483,54 @@ def main():
                 w.osi_arity[int(k_)] = (int(n_), v_ == 'True')
     if a.ret64:
         w.ret64 = {x.split()[0] for x in open(a.ret64) if x.strip() and not x.startswith('#')}
+    global RANGES
+    RANGES = a.ranges
+    if a.ranges:
+        on_ = {x.split()[0] for x in open(a.open_names) if x.strip() and not x.startswith('#')} if a.open_names else set()
+        orom = {int(x.split()[0], 16) for x in open(a.open_rom) if x.strip() and not x.startswith('#')} if a.open_rom else set()
+        w.ranges = Ranges(w, on_, orom, a.range_depth)
+        w.fix_target_use = True
+        if a.global_ranges:
+            for x in open(a.global_ranges):
+                if x.strip() and not x.startswith('#'):
+                    ad_, lo_, hi_ = x.split()[:3]
+                    w.ranges.globals[int(ad_, 16)] = (int(lo_), int(hi_))
+    w.want_wdev = a.wdev_slots
+    w.wifi_log_fixed = a.wifi_log_fixed
+    for ld in a.rom_ld:
+        for line in open(ld):
+            m = re.match(r'\s*(?:PROVIDE\s*\(\s*)?([A-Za-z_]\w*)\s*=\s*(0x[0-9a-fA-F]+)', line)
+            if m:
+                w.romaddr[m[1]] = int(m[2], 16)
     res = w.run()
+    if a.ranges and w.ranges.globals:
+        for elf in a.rom_elf_clear or []:
+            cl = rom_clear_ranges(elf)
+            for ad in sorted(w.ranges.globals):
+                hit = [(lo, hi) for lo, hi in cl if lo <= ad < hi]
+                print('# global-init %x in %s: %s' % (ad, os.path.basename(elf), 'cleared at reset [%x, %x) (A-ROMBSS)' % hit[0]
+                                                     if hit else 'NOT in a cleared range'))
+        for ad, fn, at, v, ok in w.ranges.global_stores():
+            print('# global-store %x %s +%x value %s %s' % (ad, fn, at, v, 'within' if ok else 'NOT-SHOWN'))
+    if a.wdev_slots:
+        wm = w.wdev_map()
+        print('# wdev: %d slots from wdev_funcs_init (%d init rows); %d census rows after liveness; bad slots %s; '
+              '%d slot sites (%d exact)' % (len(wm), len(w.wdev_rows), len(w.wdev_crows), sorted(w.wdev_bad, key=str),
+                                           sum(len(w.wdev_sites(f)) for f in fns),
+                                           sum(1 for f in fns for v in w.wdev_sites(f).values() if v[1])))
+        for r in w.wdev_crows:
+            print('# wdev-row %s' % r)
+        if w.ranges is not None:
+            print('# wdev: %d names closed by the slot census' % len(w.ranges.slot_closed))
+    if a.ranges:
+        print('# ranges: %d open functions of %d; %s' % (len(w.ranges.open), len(fns), dict(w.ranges.stats)))
+        print('# ranges: called only from ROM-bound flash bodies (never run): %s' % ' '.join(sorted(w.ranges.dead)))
     print('# txcbflow2: %d functions (%d flash, %d rom); %d cell rounds; cells: %s' % (
         len(fns), sum(f.unit == 'flash' for f in fns), sum(f.unit != 'flash' for f in fns), w.rounds,
-        ' '.join('%s=%s' % ('+%d' % c if not m else '+%d+%dk' % (c, m), fmt(v)) for (c, m), v in sorted(w.cells.items()))))
+        ' '.join('%s=%s' % (fmt({('P',) + k}), fmt(v)) for k, v in sorted(w.cells.items(), key=str))))
     kinds = defaultdict(int)
     for f in sorted(res, key=lambda f: (f.unit, f.member or '', f.name, f.addr)):
-        rows = sorted(res[f], key=lambda r: int(r.split()[0], 16))
+        rows = sorted(res[f], key=lambda r: (int(r.split()[0], 16), r))
         for r in rows:
             kinds[r.split()[1]] += 1
         print('%s %s %-34s %s' % (f.unit, f.member or '-', f.name, '; '.join(rows)))
