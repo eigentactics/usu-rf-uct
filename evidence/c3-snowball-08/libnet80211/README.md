@@ -960,8 +960,10 @@ definition, so the FTM action handlers are never registered. The default image l
 `public_recv_action_ftm_req`, `ftm_create_responder_session` or `ftm_send_initial_resp`.
 `esp_wifi_ftm_initiate_session` does not link either: its chain reaches `ftm_get_phy_comp`, which needs the
 `est_PHY_*` calibration globals that `ftm_load_calibration.c` defines only under the same option.
-Setting the `feature_caps` bits cannot change either fact. The coordinator has a desk re-audit of the
-FTM bodies under way.
+Setting the `feature_caps` bits cannot change either fact. A default-image initiator round (scenario z2,
+feature_caps bit 2) failed to link the retail image on the `est_PHY_*` references. The coordinator's
+2026-12-21 ruling ("the FTM initiator API does not link in a default build") makes every FTM body
+`disabled-by-esp-idf`, with no further FTM rounds.
 
 
 ## Round apiz1r (2026-12-21): the ROM override list on ordinary STA traffic, scenario z1 (board queue item 2)
