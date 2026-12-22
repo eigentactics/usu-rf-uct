@@ -963,6 +963,7 @@ def btdm_stub_conditions(name):
 BTDM_CALLER_ARGS = "btdm_caller_args.json"
 BTDM_GLOBAL_WRITERS = "btdm_global_writers.json"
 BTDM_ARG_TWINS_MAX = 32
+BTDM_GLOBAL_TWIN_BASES = 4   # base cases per body that take screen (iii) twins
 # Values that stand for an address a real caller passes ("addr" in btdm_caller_args.json): the case's arena,
 # the image and stub area, and the oracle's stack (the fixture relocates every real address)
 BTDM_ADDR_RANGES = ((0x10000, 0x40000), (0x700000, 0x900000))
@@ -1098,6 +1099,7 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     real = {c["cb"]: set(c["real"]) for c in conds}
     twins = []
     arg_twins, seen_twins = [], set()
+    global_bases = 0
 
     def case_conds(args, memory):
         out = conds + gconds
@@ -1128,6 +1130,30 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
                                       if k not in (domain_label.COND_KEY,)})
                 twin.domain_twin = True
                 arg_twins.append((fixed, domain_label.conditional(twin, case_conds(fixed, twin))))
+        # Screen (iii) twins: a screened field whose case value is out of its writer set (or set by the family
+        # fill outside the case's bytes) gets twins holding the j-th value of the set, j < min(3, set size), for
+        # the first BTDM_GLOBAL_TWIN_BASES cases; a twin carries every condition (one that realizes is labelled)
+        if gconds and global_bases < BTDM_GLOBAL_TWIN_BASES:
+            out = [c for c in gconds if not (c["at"] + c["width"] <= len(memory) and int.from_bytes(
+                bytes(memory[c["at"]:c["at"] + c["width"]]), "little") in c["values"])]
+            if out:
+                global_bases += 1
+                for j in range(min(BTDM_TWINS_MAX, max(len(c["values"]) for c in out))):
+                    raw = bytearray(memory)
+                    overlay = list(getattr(memory, "overlay", ()) or ())
+                    for c in out:
+                        v = c["values"][j % len(c["values"])].to_bytes(c["width"], "little")
+                        if c["at"] + c["width"] <= len(raw):
+                            raw[c["at"]:c["at"] + c["width"]] = v
+                        else:
+                            overlay.append((arena + c["at"], v))
+                    twin = CaseMemory(bytes(raw))
+                    twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                          if k not in (domain_label.COND_KEY,)})
+                    if overlay:
+                        twin.overlay = tuple(overlay)
+                    twin.domain_twin = True
+                    arg_twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
         if not conds:
             continue
         bad = [cb for cb in real if any(v not in real[cb] for v in _btdm_delivered(name, memory, cb))]
