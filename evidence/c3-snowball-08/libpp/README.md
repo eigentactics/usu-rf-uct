@@ -753,7 +753,7 @@ probe scenario `pp1` (`tools/leaf-campaign/probe.c`, `C3_MESH_SCENARIO=pp1`). Ev
 `pp1-20261222T012248/` (`run.json`, `outcome.json`, `coverage.json`, `reached.json`, `round.json`); the JTAG
 run is registered in `tools/reach_receipts.py` `JTAG_PLAIN_RUNS`.
 
-**Conditions.** One board (c3-120c) and our own hostapd AP (`security_ap` wpa2-plain) on channel 6 at the
+**Conditions.** One board (the measured board) and our own hostapd AP (`security_ap` wpa2-plain) on channel 6 at the
 bench card's floor (reported 3.0 dBm). The board's SoftAP ran on channel 1 (phase C) or 6 (phase P) only.
 After every init the board sets a manual country of channels 1-6, and every scan names channels 1 and/or
 6. C3 TX is capped at 10 dBm and read back after every start and mode change (40 quarter-dBm each time).

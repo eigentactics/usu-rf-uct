@@ -5,7 +5,7 @@
   "bin_sha256": "1d86b9e7e3cc6bc5c68cb09d1eb379dd19caa0628ab11f84f44efa14f18efa5a",
   "elf_sha256": "3b2b484b9d35c13e8aee68d4fd796ec79eb7e952de4cf472ee5989eae612be1e"
  },
- "conditions": "one C3 board (c3-120c) and our own hostapd AP (wpa2-plain) on channel 6 at the bench card's floor (reported 3.0 dBm); the board's STA joined on channel 6 and its SoftAP ran on channel 1 or 6 only; manual country channels 1-6 after every init, every scan limited to channels 1 and 6; C3 TX capped at 10 dBm and read back after every start and mode change; AP-to-board frames were ordinary EtherType 0x88b5 frames through the AP's data path (rig_traffic.py, 10 s); nothing crafted or injected; counts only; per-round random SSID and passphrase deleted with the builds and build logs; the board's factory image read back before the round and written back and read back afterwards (factory-ok)",
+ "conditions": "one C3 board (the measured board) and our own hostapd AP (wpa2-plain) on channel 6 at the bench card's floor (reported 3.0 dBm); the board's STA joined on channel 6 and its SoftAP ran on channel 1 or 6 only; manual country channels 1-6 after every init, every scan limited to channels 1 and 6; C3 TX capped at 10 dBm and read back after every start and mode change; AP-to-board frames were ordinary EtherType 0x88b5 frames through the AP's data path (rig_traffic.py, 10 s); nothing crafted or injected; counts only; per-round random SSID and passphrase deleted with the builds and build logs; the board's factory image read back before the round and written back and read back afterwards (factory-ok)",
  "breakpoints": {
   "ic_ebuf_recycle_tx": "ic_ebuf_recycle_tx"
  },
