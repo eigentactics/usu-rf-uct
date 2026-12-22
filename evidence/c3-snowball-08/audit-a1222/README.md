@@ -70,6 +70,9 @@ Strong → partial:
 | `mesh_nwk_process_ie_change` | libmesh | 36/37 | 34/37 | in-domain twins |
 | `esp_mesh_ps_duty_cycle_get_process` | libmesh | 12/13 | 10/13 | in-domain twins |
 
+`lowering.json` records this batch as it merged. Since then `mt_get_key_idx.constprop.0` is strong again at 3/5
+(review 70's re-review of construction v2, 2026-12-22), so the net strong → partial count is 7.
+
 Still strong with fewer both-ways sites: `set_rx_sense` 18/20 → 10/20, `mt_set_peer_rate_config`
 36/52 → 34/52 and `sc_PackCallback` 12/12 → 11/12 (new one-way sites approved by review 70),
 `esp_smartconfig_start_local` 12/24 → 11/24 (0x222 approved by review 70; 0xee witnessed, review 75), and nine
