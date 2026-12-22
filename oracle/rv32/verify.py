@@ -85,7 +85,7 @@ import spmem_extent
 from catalog import archive_for
 from ret_width import pair_return
 from scan_storage import SCAN_STORAGE
-from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES, btdm_stub_conditions
+from targets import TARGETS, cases, BTDM_SEARCH_FAMILIES, btdm_stub_conditions, btdm_screen_active
 # libmesh domain screen (iv) (image_load.py; coordinator ruling 2026-12-20)
 IMAGE_LOAD_FAMILIES = ("wave50", "wave51")
 import btdm_app_fixtures
@@ -942,6 +942,10 @@ class Machine(shared.Machine):
             self.cpu.hook_add(shared.uc.UC_HOOK_CODE, partial(self._cond_stub, cb), begin=address, end=address)
         self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA,
                           end=shared.ARENA + shared.ARENA_BYTES - 1)
+        if TARGETS[name][3] in BTDM_SEARCH_FAMILIES:
+            # BT screen (iii) (bt-screen2): ROM-bound objects also live in the big-BSS block at arena + 0x10000
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self._cond_read, begin=shared.ARENA + 0x10000,
+                              end=shared.ARENA + 0x20000 - 1)
         begin, end = label_realize.step_range(self.entry, self.size)
         self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self._cond_step, begin=begin, end=end)
         self._log_targets = {module.ADDR_MAP[c] for c in label_realize.LOG_CALLEES if c in module.ADDR_MAP}
@@ -6123,7 +6127,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     shared.MUTATIONS = {name: TARGETS[name][-1]}
     retail_elf = directory / "retail.elf"
     retail = Machine(retail_elf, name, track=True, image_loads=TARGETS[name][3] in IMAGE_LOAD_FAMILIES,
-                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES or bool(btdm_stub_conditions(name)))
+                     realize=TARGETS[name][3] in IMAGE_LOAD_FAMILIES or btdm_screen_active(name))
     mutant = Machine(retail_elf, name, mutate=True)
     has_candidate = candidate is not None or candidate_object is not None
     replacement = Machine(directory / "candidate.elf", name) if has_candidate else None
@@ -7642,6 +7646,8 @@ def main():
         # BT screen (i) (bt-audit): the conditions targets.cases() attaches, and their realizer
         tools += [HERE / "btdm_stub_returns.json", HERE / "btdm_stub_callers.json", HERE / "btdm_stub_coupling.json",
                   HERE / "label_realize.py"]
+        # BT screens (ii) and (iii) (bt-screen2): caller-argument sites and global writer sets
+        tools += [HERE / "btdm_caller_args.json", HERE / "btdm_global_writers.json"]
         if btdm_app_fixtures.path(args.name):
             # the body's module and every sibling module it imports, transitively (ruling 2026-12-22)
             tools += [btdm_app_fixtures.HERE / "__init__.py", *btdm_app_fixtures.paths(args.name)]

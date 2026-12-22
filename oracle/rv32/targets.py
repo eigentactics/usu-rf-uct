@@ -960,6 +960,107 @@ def btdm_stub_conditions(name):
     return btdm_stub_screen(name)[0]
 
 
+BTDM_CALLER_ARGS = "btdm_caller_args.json"
+BTDM_GLOBAL_WRITERS = "btdm_global_writers.json"
+BTDM_ARG_TWINS_MAX = 32
+# Values that stand for an address a real caller passes ("addr" in btdm_caller_args.json): the case's arena,
+# the image and stub area, and the oracle's stack (the fixture relocates every real address)
+BTDM_ADDR_RANGES = ((0x10000, 0x40000), (0x700000, 0x900000))
+# A private run (held bodies included) may point these at the full tables in local/embargo
+BTDM_SCREEN_ENV = "BTDM_SCREEN2_DIR"
+
+
+def _btdm_screen2_table(file):
+    import json
+    import os
+    from pathlib import Path
+    d = os.environ.get(BTDM_SCREEN_ENV)
+    path = (Path(d) if d else Path(__file__).resolve().parent) / file
+    return json.loads(path.read_text())
+
+
+def btdm_screen2(name):
+    """BT domain screens (ii) and (iii) (bt-screen2; coordinator ruling 2026-12-21 "BT hook/value audit" (1)),
+    as (sites, gconds).
+
+    sites: the distinct argument vectors of the body's real call sites (btdm_caller_args.json, from
+    evidence/c3-snowball-08/libbtdm_app/screen-2/btscreen2.py: flash calls, ROM rev3/rev101 jal and funcs
+    slot calls), each a0..a7 a list of constants ("addr" = an address) or None (not constant); [] when the
+    census leaves the body unconstrained (public or ESP-IDF-named, address taken outside the funcs tables,
+    slot hazards, no call site) or a site passes no constant at all.
+    gconds: one label_realize "global" condition per field of a ROM-bound object the body loads directly
+    whose writer set is exact (btdm_global_writers.json: every store in ROM rev3/rev101 and libbtdm_app.a
+    covering it writes a constant at the same offset and width, the object's address never escapes, and
+    A-BTIFINIT gives its initial value), placed at the object's arena offset in the family LAYOUT.
+    ([], []) for any other body."""
+    if TARGETS[name][3] not in BTDM_SEARCH_FAMILIES:
+        return [], []
+    import importlib
+    args = _btdm_screen2_table(BTDM_CALLER_ARGS)["bodies"].get(name)
+    sites = []
+    if args and not args["unconstrained"] and args["sites"]:
+        sites = [[None if v is None else set(v) for v in site] for site in args["sites"]]
+        if any(all(v is None for v in site) for site in sites):
+            sites = []
+    gw = _btdm_screen2_table(BTDM_GLOBAL_WRITERS)
+    module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+    gconds = []
+    for obj, off, width in gw["loads"].get(name, ()):
+        row = gw["objects"].get(obj)
+        field = (row or {}).get("fields", {}).get(f"{off}:{width}", {})
+        if "values" not in field:
+            continue
+        for n in row["names"]:
+            lay = module.LAYOUT.get(n)
+            if lay is not None and not lay[0] and off + width <= lay[2]:
+                gconds.append({"kind": "global", "name": n, "off": off, "at": lay[1] + off, "width": width,
+                               "values": sorted(field["values"])})
+                break
+    return sites, gconds
+
+
+def btdm_screen_active(name):
+    """True when any BT screen attaches conditions to this body's cases (verify.py installs the realizer)."""
+    sites, gconds = btdm_screen2(name)
+    return bool(btdm_stub_conditions(name) or sites or gconds)
+
+
+def _btdm_admits(real, v, arena, size):
+    """A real call site's register value set REAL admits the case's value V (screen (ii))."""
+    return v in real or ("addr" in real and (arena <= v < arena + size
+                                             or any(lo <= v < hi for lo, hi in BTDM_ADDR_RANGES)))
+
+
+def _btdm_arg_condition(sites, args, arena, size):
+    """The screen (ii) condition of a case with register arguments ARGS, or None when a site matches."""
+    vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+    wrong = [[10 + k for k in range(8) if site[k] is not None and not _btdm_admits(site[k], vals[k], arena, size)]
+             for site in sites]
+    if not all(wrong):
+        return None
+    return {"kind": "arg", "wrong": wrong, "values": {str(r): vals[r - 10] for w in wrong for r in w}}
+
+
+def _btdm_arg_fix(sites, args, arena, size):
+    """The arguments of the site needing the fewest register changes, each changed register set to that
+    site's smallest constant; None when every closest site needs an address the emulator cannot supply."""
+    vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+    best = None
+    for site in sites:
+        wrong = [k for k in range(8) if site[k] is not None and not _btdm_admits(site[k], vals[k], arena, size)]
+        if not all(any(x != "addr" for x in site[k]) for k in wrong):
+            continue
+        if best is None or len(wrong) < len(best[1]):
+            best = (site, wrong)
+    if best is None:
+        return None
+    site, wrong = best
+    fixed = list(vals)
+    for k in wrong:
+        fixed[k] = min(x for x in site[k] if x != "addr")
+    return type(args)(fixed[:max(len(args), max(wrong) + 1)])
+
+
 def _btdm_delivered(name, memory, cb):
     """The words the family stub of CB delivers in a case whose memory is MEMORY, before any fixture
     effect: the case's ret_by_cb script, else the family's fallback word (wave53: the callee's RET_MAP
@@ -988,18 +1089,46 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     carries the conditions too: one that realizes is recorded (verify.py twins_realized) and labelled."""
     stream = _cases_overridden(name, arena, nvs, ic, case, mesh_base_only, base_only)
     conds, twinnable = ([], {}) if (base_only or mesh_base_only) else btdm_stub_screen(name)
-    if not conds:
+    sites, gconds = ([], []) if (base_only or mesh_base_only) else btdm_screen2(name)
+    if not conds and not sites and not gconds:
         yield from stream
         return
     import domain_label
+    import hashlib
     real = {c["cb"]: set(c["real"]) for c in conds}
     twins = []
+    arg_twins, seen_twins = [], set()
+
+    def case_conds(args, memory):
+        out = conds + gconds
+        if sites:
+            ac = _btdm_arg_condition(sites, args, arena, len(memory))
+            if ac:
+                out = out + [ac]
+        return out
+
     for args, memory in stream:
         if domain_label.reason_of(memory):
             yield args, memory
             continue
-        yield args, domain_label.conditional(memory, domain_label.conditions_of(memory) + conds)
+        yield args, domain_label.conditional(memory, domain_label.conditions_of(memory) + case_conds(args, memory))
         if getattr(memory, "domain_twin", False):
+            continue
+        # Screen (ii) twin (the libmesh rule, targets._w5x_stub_domain): a case no real call site matches gets
+        # one twin with the closest site's arguments (deduplicated; at most BTDM_ARG_TWINS_MAX per body)
+        if sites and len(arg_twins) < BTDM_ARG_TWINS_MAX and _btdm_arg_condition(sites, args, arena, len(memory)):
+            fixed = _btdm_arg_fix(sites, args, arena, len(memory))
+            key = (tuple(fixed), hashlib.sha256(bytes(memory)).hexdigest(),
+                   repr(sorted((k, v) for k, v in getattr(memory, "__dict__", {}).items()
+                               if k != domain_label.COND_KEY))) if fixed is not None else None
+            if key is not None and key not in seen_twins:
+                seen_twins.add(key)
+                twin = CaseMemory(bytes(memory))
+                twin.__dict__.update({k: v for k, v in getattr(memory, "__dict__", {}).items()
+                                      if k not in (domain_label.COND_KEY,)})
+                twin.domain_twin = True
+                arg_twins.append((fixed, domain_label.conditional(twin, case_conds(fixed, twin))))
+        if not conds:
             continue
         bad = [cb for cb in real if any(v not in real[cb] for v in _btdm_delivered(name, memory, cb))]
         if not bad or any(cb not in twinnable for cb in bad):
@@ -1013,8 +1142,9 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
                 script[cb] = twinnable[cb][j % len(twinnable[cb])]
             twin.ret_by_cb = script
             twin.domain_twin = True
-            twins.append((args, domain_label.conditional(twin, conds)))
+            twins.append((args, domain_label.conditional(twin, case_conds(args, twin))))
     yield from twins
+    yield from arg_twins
 
 
 def _cases_overridden(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
