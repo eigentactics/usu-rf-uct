@@ -8704,7 +8704,7 @@
       "member": "ieee80211_sta.o",
       "section": ".text.ieee80211_is_action_category_robust",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
       "evidence": "evidence/candidates-03/board-reach.json",
       "strict_logs": true,
@@ -8713,10 +8713,9 @@
       "oracle_evidence": "evidence/gemini-trial-01/ieee80211_is_action_category_robust-sta.json",
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_is_action_category_robust.c",
       "source_reason": "an @member key names a second retail copy of a function (a local copy in another member); it is graded against, and replaced by, its base function's source",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ieee80211_is_action_category_robust_at_ieee80211_sta.o.json",
+      "promoted": "2026-12-21 n80-triage (static-copy attribution, coordinator ruling 2026-12-21): candidate -> whole: coverage observation in c3-snowball-08/libnet80211/apiq-20261220T105832 (2026-12-20), caller sta_recv_mgmt"
     },
     "ieee80211_parse_obss_scan_param": {
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",

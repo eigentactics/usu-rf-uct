@@ -723,8 +723,8 @@ The 21 FTM entries are all of group D (the 2026-12-20 FTM ruling), including
 
 ## Triage (2026-12-21): one status for every candidate, and the board queue
 
-[`triage-20261221.json`](triage-20261221.json) gives every libnet80211 ledger candidate on main (300)
-exactly one status. [`triage-20261221/build_triage.py`](triage-20261221/build_triage.py) builds it from
+[`triage-20261221.json`](triage-20261221.json) gives every libnet80211 ledger candidate on main exactly
+one status (300 at triage; 299 after the P2 promotion below). [`triage-20261221/build_triage.py`](triage-20261221/build_triage.py) builds it from
 the ledger, `dispositions.json`, `tools/unintegrated-bodies.txt` and the decisions below. Two unmerged
 refs count as pending state, by SHA: the board lane's promotions (`claude/c3-reach` d4e25092, rounds
 apiz3 to apiz4b) and the desk-4b FTM dispositions (`claude/pp-desk-4b` d0e86f9a).
@@ -733,12 +733,13 @@ apiz3 to apiz4b) and the desk-4b FTM dispositions (`claude/pp-desk-4b` d0e86f9a)
 |---|---:|---|
 | disposed | 193 | in `dispositions.json` on main; each row cites the commit and README section that argued it |
 | disposed-pending-merge | 25 | the FTM bodies desk 4b disposes under the two 2026-12-21 FTM rulings |
-| disposed-new | 6 | added here (below) |
+| disposed-new | 4 | added here (below) |
 | reached-pending-merge | 18 | promoted on `claude/c3-reach` (apiz3, apiz4a, apiz4b) |
 | held | 14 | held (private); see coordinator |
-| already-run-not-entered | 20 | a run round targeted it; the row says why it missed and what fixes it |
+| already-run-not-entered | 19 | a run round targeted it; the row says why it missed and what fixes it |
 | board-route | 21 | never targeted; the row names its queue round |
 | blocked | 3 | `ieee80211_search_node` (its ROM-equivalence pair, rom-equiv-triage-04); `ieee80211_add_ie_vendor_esp_manufacturer` and `cnx_sta_connect_led_timer_cb` (the g_ic writer census, P4) |
+| analysis-debt | 2 | the two vendor-HT bodies (coordinator ruling 2026-12-21, below) |
 | untriaged | 0 | |
 
 The two P4 bodies depend on the anchor-aware g_ic writer census (`globals/globflow.py`), which was
@@ -760,11 +761,12 @@ If the census finds no other writer, each becomes disabled-by-esp-idf.
   call is guarded by bit 0 of g_ic+572, the HT20/40 flag of desk B's `cnx_obss_scan` entries. Only the
   private `wifi_ioctl_ht2040_set` sets it, and desk B's writer check covers the word. apiz4a step 7
   (HT40+ with an OBSS interval) entered neither, as predicted.
-- **`ieee80211_add_htcap_vendor` and `ieee80211_add_htinfo_vendor`, disabled-by-esp-idf.** Both need
-  the vendor-form HT path. Only vap+324 bit 28 opens it: the STA tests the bit before the call, and the
-  IE parsers capture a vendor HT element only when it is set. No flash store sets that bit. The vap
-  is a heap object, so this is a heap-field census, like desk B's. **Needs a ruling:** may it stand
-  without a points-to lemma? apiz4a step 6 (vendor HT elements from hostapd) entered neither.
+- **`ieee80211_add_htcap_vendor` and `ieee80211_add_htinfo_vendor`: analysis debt, not disposed.**
+  Both need the vendor-form HT path. Only vap+324 bit 28 opens it: the STA tests the bit before the
+  call, and the IE parsers capture a vendor HT element only when it is set. No flash store sets that
+  bit, but the vap is a heap object. Under the coordinator's 2026-12-21 ruling, a heap-field gate
+  without a points-to lemma is analysis debt. apiz4a step 6 (vendor HT elements from hostapd) entered
+  neither.
 - **`ieee80211_recv_sa_query_resp`, rig-gap.** A response comes only from a peer that is still
   associated with keys when our C3 queries it. Our C3 queries only after a trigger that an ordinary
   peer sends when it has torn down or lost those keys. So only a forged trigger gets a response.
@@ -781,8 +783,13 @@ If the census finds no other writer, each becomes disabled-by-esp-idf.
   app tasks may run at any priority. `ieee80211_amsdu_adjust_last_length` has no caller (disposed).
 - **`ieee80211_is_action_category_robust@ieee80211_sta.o` (six rounds).** It was entered from
   `sta_recv_mgmt` in apiq, apiz1, apiz3, apiz3b, apiz4a and apiz4b. Both copies share one C source,
-  so the coverage row is ambiguous and nothing is credited. The caller's relocation names its own
-  member's static, so the caller tells which copy ran (ruling P2).
+  so the coverage row is ambiguous and nothing was credited. The caller's relocation names its own
+  member's static, so the caller tells which copy ran.
+  - Coordinator ruling 2026-12-21: credit that copy.
+  - `tools/reach_receipts.py` now does so for the (key, caller) pairs in `STATIC_COPY_CALLERS`, each
+    checked against the pinned archive. Every other ambiguous row still fails closed.
+  - `reach_receipts.py promote --fixture c3-snowball-08/libnet80211` then moved this key to whole,
+    from apiq and apiz1.
 - **Unlinked sources.** Five bodies are in `tools/unintegrated-bodies.txt`, so no board image
   instruments them, although apiy and apip ran their callers. These are
   `ieee80211_regdomain_get_country_info`, `scan_set_max_offchan_duration`,
@@ -836,12 +843,12 @@ apiq2.
    - M4: the child sends while its root resets.
    - M5: three boards for a second candidate parent (lowest priority).
 5. **Q4: OWE transition from our hostapd OWE BSS and a peer C3 open SoftAP, 2 bodies.** The peer
-   carries the transition element through `esp_wifi_set_vendor_ie`. **Needs a ruling:** confirm this is
-   peer configuration, not injection.
+   carries the transition element through `esp_wifi_set_vendor_ie`. The coordinator approved this as
+   peer configuration on 2026-12-21.
 
 Prerequisites outside the board:
 - **P1:** integrate the five unlinked sources, then rerun apiy steps 2, 3, 6 and 7 and apip step 3.
-- **P2:** a ruling on caller-member attribution for shared-source copies.
+- **P2 (done):** static-copy attribution (ruling 2026-12-21, applied).
 - **P3:** rom-equiv-triage-04 for `ieee80211_search_node`.
 - **P4:** finish the g_ic writer census for g_ic+136..155 and +536.
 

@@ -20,6 +20,7 @@ Statuses (exactly one per candidate):
                             "why" says why, "route" gives the fix (queue round or prerequisite)
   board-route               never targeted by a run round; "route" names the queue round
   blocked                   needs a non-board prerequisite first (named)
+  analysis-debt             no terminal disposition without a points-to lemma (heap-field gate)
 """
 import json
 import subprocess
@@ -70,8 +71,6 @@ NEW_DISPOSITIONS = {
     "wifi_softap_cur_max_ap_bss_num": "no-c3-caller",
     "scan_parse_ht2040_coex": "disabled-by-esp-idf",
     "ieee80211_parse_obss_scan_param": "disabled-by-esp-idf",
-    "ieee80211_add_htcap_vendor": "disabled-by-esp-idf",
-    "ieee80211_add_htinfo_vendor": "disabled-by-esp-idf",
     "ieee80211_recv_sa_query_resp": "rig-gap",
 }
 
@@ -122,7 +121,7 @@ DECIDED = {
         "SoftAP forwarding of a station's group-addressed or other-station frame; needs an AP RX callback "
         "(esp_netif default AP)"),
     "ieee80211_is_action_category_robust": (R, "Q2", "hostap_recv_mgmt",
-        "the ieee80211_hostap.o copy; credit also needs the P2 attribution ruling"),
+        "the ieee80211_hostap.o copy; credited by the 2026-12-21 static-copy ruling (STATIC_COPY_CALLERS)"),
     "ieee80211_psq_find_max_bss": (R, "Q2", "ieee80211_psq_is_buff_pkt", "SoftAP PS queue at its limit"),
     "ieee80211_psq_drop_one_pkt": (R, "Q2", "ieee80211_psq_is_buff_pkt", ""),
     "ieee80211_psq_send_one_pkt": (R, "Q2", "ieee80211_psq_is_buff_pkt", ""),
@@ -177,6 +176,15 @@ DECIDED = {
     "cnx_sta_connect_led_timer_cb": ("blocked", "P4", "cnx_sta_connect_cmd (timer armed when g_ic+536 == 1)",
         "desk B analysis debt; globflow g_ic:536-536 decides it: no writer of 1 -> disabled-by-esp-idf (or "
         "no-c3-caller if the only writer is unreachable); a public-API writer -> a board route."),
+    # Analysis debt (coordinator ruling 2026-12-21: a heap-field gate needs a points-to lemma)
+    "ieee80211_add_htcap_vendor": ("analysis-debt", "points-to lemma for vap+324", "ieee80211_assoc_req_construct / ieee80211_assoc_resp_construct",
+        "both calls need the vendor-form HT path, which only vap+324 bit 28 opens (assoc_req_construct +0x400; "
+        "the IE parsers capture a vendor HT element only with the bit set, and node flag 0x80 comes only from "
+        "that capture). No flash store sets the bit (ht_attach, ht_deattach, ifattach, "
+        "max_bandwidth_negotiation_process); the vap is heap, so without a points-to lemma this stays debt. "
+        "apiz4a step 6 did not enter it, as the census predicts."),
+    "ieee80211_add_htinfo_vendor": ("analysis-debt", "points-to lemma for vap+324", "ieee80211_assoc_resp_construct",
+        "same node-flags 0xc0 arm as ieee80211_add_htcap_vendor's SoftAP call (vap+324 bit 28); debt as above."),
     # P3: ROM equivalence
     "ieee80211_search_node": ("blocked", "P3", "ieee80211_output_process / ieee80211_output_do / A-MSDU helpers (override image)",
         "rom_override.py refuses it until rom-equiv-triage-04 accepts its ROM-equivalence pair (apiz1r); then "
@@ -276,9 +284,8 @@ QUEUE = [
               "peer C3 runs an open SoftAP on ch1 and adds, through esp_wifi_set_vendor_ie on its beacon and "
               "probe response, a standard OWE Transition Mode element naming the hostapd BSSID and SSID. The "
               "measured STA connects to the open SSID.",
-     "needs_ruling": "The card allows one AP interface (coordinator 2026-12-21, rig gap for the hostapd pair). "
-                     "This route uses our own C3 for the open BSS and a public vendor-IE API, not frame "
-                     "injection; the coordinator should confirm before it runs."},
+     "ruling": "Approved (coordinator 2026-12-21): a peer C3 advertising a standard-format element through the "
+               "public esp_wifi_set_vendor_ie is peer configuration, not frame injection."},
 ]
 
 PREREQS = [
@@ -286,10 +293,10 @@ PREREQS = [
      "(ieee80211_regdomain_get_country_info, scan_set_max_offchan_duration, wifi_nvs_get_sta_listen_interval, "
      "ieee80211_add_ie_vendor_esp_now, esp_wifi_sta_get_negotiated_phymode_local) into the board image, then rerun "
      "scenario y (apiy) steps 2, 3, 6, 7 and apip step 3; no new scenario is needed."},
-    {"id": "P2", "kind": "ruling", "what": "Credit a coverage entry of a shared-source body to the ledger key of "
-     "the caller's member when the caller's relocation names the member-local static (here sta_recv_mgmt -> the "
-     "ieee80211_sta.o copy). With that, ieee80211_is_action_category_robust@ieee80211_sta.o is already reached "
-     "(six rounds), and Q2 step 3 credits the hostap.o copy."},
+    {"id": "P2", "kind": "ruling (done)", "what": "Coordinator 2026-12-21: credit the static copy the caller's "
+     "relocation names. Applied in tools/reach_receipts.py (STATIC_COPY_CALLERS); "
+     "ieee80211_is_action_category_robust@ieee80211_sta.o promoted to whole from the committed rounds (apiq, "
+     "apiz1); Q2 step 3 credits the hostap.o copy."},
     {"id": "P4", "kind": "desk", "what": "Finish the anchor-aware g_ic writer census (globals/globflow.py "
      "--target g_ic:136-155 --target g_ic:536-536, the README 'Commands' of globals/) and apply the outcome stated "
      "in the two P4 rows."},

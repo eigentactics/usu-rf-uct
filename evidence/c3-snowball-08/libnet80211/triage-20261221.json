@@ -7,13 +7,14 @@
   "claude/c3-reach": "d4e250923989e67649fa1104fb4e7365eab8f17e",
   "claude/pp-desk-4b": "d0e86f9ae2fd25f46231ae3ed7d616dfcbcaf638"
  },
- "candidates": 300,
+ "candidates": 299,
  "counts": {
-  "already-run-not-entered": 20,
+  "already-run-not-entered": 19,
+  "analysis-debt": 2,
   "blocked": 3,
   "board-route": 21,
   "disposed": 193,
-  "disposed-new": 6,
+  "disposed-new": 4,
   "disposed-pending-merge": 25,
   "held": 14,
   "reached-pending-merge": 18
@@ -148,7 +149,7 @@
     "cnx_owe_resync_data"
    ],
    "setup": "hostapd OWE BSS on ch1 (security_ap owe profile, owe_transition_ssid = the open SSID). The peer C3 runs an open SoftAP on ch1 and adds, through esp_wifi_set_vendor_ie on its beacon and probe response, a standard OWE Transition Mode element naming the hostapd BSSID and SSID. The measured STA connects to the open SSID.",
-   "needs_ruling": "The card allows one AP interface (coordinator 2026-12-21, rig gap for the hostapd pair). This route uses our own C3 for the open BSS and a public vendor-IE API, not frame injection; the coordinator should confirm before it runs."
+   "ruling": "Approved (coordinator 2026-12-21): a peer C3 advertising a standard-format element through the public esp_wifi_set_vendor_ie is peer configuration, not frame injection."
   }
  ],
  "prerequisites": [
@@ -159,8 +160,8 @@
   },
   {
    "id": "P2",
-   "kind": "ruling",
-   "what": "Credit a coverage entry of a shared-source body to the ledger key of the caller's member when the caller's relocation names the member-local static (here sta_recv_mgmt -> the ieee80211_sta.o copy). With that, ieee80211_is_action_category_robust@ieee80211_sta.o is already reached (six rounds), and Q2 step 3 credits the hostap.o copy."
+   "kind": "ruling (done)",
+   "what": "Coordinator 2026-12-21: credit the static copy the caller's relocation names. Applied in tools/reach_receipts.py (STATIC_COPY_CALLERS); ieee80211_is_action_category_robust@ieee80211_sta.o promoted to whole from the committed rounds (apiq, apiz1); Q2 step 3 credits the hostap.o copy."
   },
   {
    "id": "P4",
@@ -930,15 +931,17 @@
   },
   "ieee80211_add_htcap_vendor": {
    "member": "ieee80211_ht.o",
-   "status": "disposed-new",
-   "disposition": "disabled-by-esp-idf",
-   "cite": "dispositions.json bodies (n80-triage 2026-12-21); README 'Triage (2026-12-21)'"
+   "status": "analysis-debt",
+   "route": "points-to lemma for vap+324",
+   "expected_caller": "ieee80211_assoc_req_construct / ieee80211_assoc_resp_construct",
+   "why": "both calls need the vendor-form HT path, which only vap+324 bit 28 opens (assoc_req_construct +0x400; the IE parsers capture a vendor HT element only with the bit set, and node flag 0x80 comes only from that capture). No flash store sets the bit (ht_attach, ht_deattach, ifattach, max_bandwidth_negotiation_process); the vap is heap, so without a points-to lemma this stays debt. apiz4a step 6 did not enter it, as the census predicts."
   },
   "ieee80211_add_htinfo_vendor": {
    "member": "ieee80211_ht.o",
-   "status": "disposed-new",
-   "disposition": "disabled-by-esp-idf",
-   "cite": "dispositions.json bodies (n80-triage 2026-12-21); README 'Triage (2026-12-21)'"
+   "status": "analysis-debt",
+   "route": "points-to lemma for vap+324",
+   "expected_caller": "ieee80211_assoc_resp_construct",
+   "why": "same node-flags 0xc0 arm as ieee80211_add_htcap_vendor's SoftAP call (vap+324 bit 28); debt as above."
   },
   "ieee80211_add_ie_vendor_esp_freq_annon": {
    "member": "ieee80211_ie_vendor.o",
@@ -1199,14 +1202,7 @@
    "status": "board-route",
    "route": "Q2",
    "expected_caller": "hostap_recv_mgmt",
-   "note": "the ieee80211_hostap.o copy; credit also needs the P2 attribution ruling"
-  },
-  "ieee80211_is_action_category_robust@ieee80211_sta.o": {
-   "member": "ieee80211_sta.o",
-   "status": "already-run-not-entered",
-   "route": "P2",
-   "expected_caller": "sta_recv_mgmt",
-   "why": "Entered in apiq, apiz1, apiz3, apiz3b, apiz4a and apiz4b with caller sta_recv_mgmt, but both ledger keys share one C source and image symbol, so coverage_report.py files the row as ambiguous and reach_receipts.py credits neither. sta_recv_mgmt (ieee80211_sta.o) calls only its own member's static copy (R_RISCV_CALL to the local symbol), so the caller identifies the copy."
+   "note": "the ieee80211_hostap.o copy; credited by the 2026-12-21 static-copy ruling (STATIC_COPY_CALLERS)"
   },
   "ieee80211_is_robust_mgmt_frm": {
    "member": "ieee80211.o",
