@@ -1,0 +1,46 @@
+{
+ "function": "esp_mesh_send_mgmt",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 1,
+   "args": [
+    0,
+    8,
+    4205312,
+    4294967295,
+    0
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     9056,
+     "03000000"
+    ],
+    [
+     11008,
+     "039a00002c4000"
+    ],
+    [
+     15328,
+     "00000000"
+    ],
+    [
+     13948,
+     "00"
+    ],
+    [
+     5772,
+     "00"
+    ]
+   ],
+   "credited": "0x90->0x98",
+   "domain": "esp_mesh_send_add_announcement's call site: a0 NULL, a1 8, a2 its stack option record (type 3, length 154, data pointer to the zeroed announcement buffer), a3 -1, a4 0; g_is_mesh_started 1 (esp_mesh_start); g_log_level 3 with the adapter installed (esp_wifi_init); g_mesh_topology 0 (tree, esp_mesh_init); g_mesh_is_root 0 (esp_mesh_init); the station not connected to a parent (g_is_wifi_connected 0, its zero-initialised value and the disconnect handler's store), so the call returns before the option is parsed",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  }
+ ]
+}

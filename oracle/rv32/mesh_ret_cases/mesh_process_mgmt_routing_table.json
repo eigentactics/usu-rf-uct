@@ -1,0 +1,41 @@
+{
+ "function": "mesh_process_mgmt_routing_table",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 1,
+   "args": [
+    4204544,
+    4204928,
+    4205312,
+    4205696
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     9056,
+     "03000000"
+    ],
+    [
+     10241,
+     "0c00"
+    ]
+   ],
+   "credited": "0x88->0xd4, 0x264->0x268",
+   "domain": "esp_mesh_process_options' call site (a0..a3 non-constant: the option and the packet's header and address fields, all non-NULL); option and header bytes are received data (any bytes; option length 12); g_is_mesh_started 1 (esp_mesh_start); g_log_level 3 with the adapter installed (esp_wifi_init); g_mesh_max_layer 1 (esp_mesh_set_max_layer accepts 1); esp_mesh_copy_mgmt_announce and esp_mesh_push_to_nwk_queue return 0 (success, in their result sets)",
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "ret_by_cb": {
+    "esp_mesh_copy_mgmt_announce": [
+     0
+    ],
+    "esp_mesh_push_to_nwk_queue": [
+     0
+    ]
+   }
+  }
+ ]
+}

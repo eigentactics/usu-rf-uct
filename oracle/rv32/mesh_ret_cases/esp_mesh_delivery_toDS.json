@@ -1,0 +1,34 @@
+{
+ "function": "esp_mesh_delivery_toDS",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 3,
+   "args": [
+    4204544,
+    4204928,
+    3,
+    0
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     10240,
+     "002c4000"
+    ]
+   ],
+   "credited": "0x6a->0xc0",
+   "domain": "a received packet (non-NULL a0 with a non-NULL data pointer, as esp_mesh_process_ucast and mesh_xon_deliver_packet pass; their call sites pass non-constant registers); g_is_mesh_started 1 (esp_mesh_start's store); g_log_level 3 with the OS adapter installed (esp_wifi_init); packet header bytes are received data; esp_mesh_push_to_tcpip_queue returns 0 (success, in its result set); the context's timeout word 0 ms (it goes to _task_ms_to_tick: a non-blocking send)",
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "ret_by_cb": {
+    "esp_mesh_push_to_tcpip_queue": [
+     0
+    ]
+   }
+  }
+ ]
+}

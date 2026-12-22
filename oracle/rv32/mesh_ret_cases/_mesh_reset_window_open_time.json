@@ -1,0 +1,35 @@
+{
+ "function": "_mesh_reset_window_open_time",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 2,
+   "args": [
+    2,
+    1
+   ],
+   "diff": [
+    [
+     8608,
+     "0101000000000000"
+    ],
+    [
+     8496,
+     "01000000000000008096980000000000"
+    ]
+   ],
+   "ret_by_cb": {
+    "osi_slot_264": [
+     {
+      "ret": 20000000,
+      "hi": 0
+     }
+    ]
+   },
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "credited": "0x76->0x82",
+   "domain": "a0 = 2, a1 = 1 as _mesh_timer_process_fixed's call site passes; wifi_vnd_ext_mesh_roots entry 2 valid (bit 0 set, byte 1 = 1, within the body's limit of 4) with its s_mesh_roots_ie_life entry open (flag 1, opened at 10 s); _esp_timer_get_time returns 20 s, after the open time"
+  }
+ ]
+}

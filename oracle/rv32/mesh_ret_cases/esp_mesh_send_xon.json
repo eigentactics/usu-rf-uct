@@ -1,0 +1,145 @@
+{
+ "function": "esp_mesh_send_xon",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 11,
+   "args": [
+    4204556,
+    1,
+    1,
+    7,
+    0,
+    0
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     7068,
+     "18fe34000001"
+    ],
+    [
+     10252,
+     "18fe34a1b2c3"
+    ],
+    [
+     12160,
+     "00304000000000000000000000000000"
+    ],
+    [
+     12176,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12192,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12288,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12304,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12320,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12336,
+     "00000000000000000000000000000000"
+    ],
+    [
+     13948,
+     "00"
+    ],
+    [
+     15328,
+     "00000000"
+    ]
+   ],
+   "ret_by_cb": {
+    "esp_mesh_create_context": [
+     4206464
+    ]
+   },
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "credited": "0x90->0xe6, 0xf0->0xf4, 0x17a->0x286",
+   "domain": "esp_mesh_recv_xon's tail call (a1 1, a2 1, a5 0; a3/a4 the received sequence words); g_is_mesh_started 1 (esp_mesh_start), g_log_level 3 with the adapter installed (esp_wifi_init), g_mesh_topology 0 (tree, esp_mesh_init), g_mesh_is_root 0 (a non-root node; mesh_set_type), own STA MAC in g_mesh_self_sta_addr (set at start); a0 a 6-byte parent MAC; esp_mesh_create_context succeeds with an arena context laid out as its writer leaves it (48 bytes zeroed by memset, +0 the data buffer)"
+  },
+  {
+   "base": 11,
+   "args": [
+    4204556,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     7068,
+     "18fe34000001"
+    ],
+    [
+     10252,
+     "18fe34a1b2c3"
+    ],
+    [
+     12160,
+     "00304000000000000000000000000000"
+    ],
+    [
+     12176,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12192,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12288,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12304,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12320,
+     "00000000000000000000000000000000"
+    ],
+    [
+     12336,
+     "00000000000000000000000000000000"
+    ],
+    [
+     13948,
+     "00"
+    ],
+    [
+     15328,
+     "00000000"
+    ]
+   ],
+   "ret_by_cb": {
+    "esp_mesh_create_context": [
+     4206464
+    ]
+   },
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "credited": "0x90->0xe6, 0xf0->0xf4, 0x17a->0x17e",
+   "domain": "mesh_xon_task_main's call (a2 0, a4 0; a0 the parent MAC, a1/a3/a5 non-constant at that site, here 0); g_is_mesh_started 1 (esp_mesh_start), g_log_level 3 with the adapter installed (esp_wifi_init), g_mesh_topology 0 (tree, esp_mesh_init), g_mesh_is_root 0 (a non-root node; mesh_set_type), own STA MAC in g_mesh_self_sta_addr (set at start); a0 a 6-byte parent MAC; esp_mesh_create_context succeeds with an arena context laid out as its writer leaves it (48 bytes zeroed by memset, +0 the data buffer)"
+  }
+ ]
+}

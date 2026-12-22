@@ -1,0 +1,45 @@
+{
+ "function": "esp_mesh_recv_xon",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 11,
+   "args": [
+    4204544,
+    4204928,
+    0,
+    0
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     10240,
+     "00294000"
+    ],
+    [
+     10252,
+     "18fe34a1b2c3"
+    ],
+    [
+     10258,
+     "01"
+    ],
+    [
+     10500,
+     "4000"
+    ],
+    [
+     10514,
+     "00010000"
+    ]
+   ],
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "credited": "0x68->0xbe",
+   "domain": "mesh_rx_task_main's call: g_is_mesh_started 1 (esp_mesh_start), g_log_level 3 with the adapter installed (esp_wifi_init); a0 the received context the task passes only once its data pointer is non-NULL, its header length is at least 42 and its header flag word has the xon bit (0x100) set, which is the state the caller tests before the call; source MAC at context +12, context byte +18 = 1"
+  }
+ ]
+}
