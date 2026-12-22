@@ -598,3 +598,122 @@ Infeasible review 60 (`strength/infeasible-review-60/REVIEW.md`) ruled:
 Both sites are in `tools/infeasible_sites.json` (reviewer `infeasible-review-60`). After
 `tools/ledger_sync.py` (regress 1/1 pass; `--without-evidence`), hal_crypto_set_key_entry is strong
 at 5/9, with infeasible sites 0x24, 0x3a, 0x5a and 0x160. README libpp row: strong 906, partial 14.
+
+## Triage (2026-12-21): one status for every candidate, and the libpp board queue
+
+[`triage-20261221.json`](triage-20261221.json) gives each of the 328 libpp ledger candidates on main
+exactly one status. [`triage-20261221/build_triage.py`](triage-20261221/build_triage.py) builds it
+from the ledger, `dispositions.json`, `desk-3.json`, and the decisions in the script. It is the libpp
+counterpart of `../libnet80211/triage-20261221.json`. The script also writes this triage's terminal
+entries, and desk 3's, into `dispositions.json`. No unmerged ref carries libpp state:
+`claude/c3-reach`'s rounds apiz5 and apiz6 instrument libnet80211 only, and every pp-desk branch is
+merged.
+
+The coordinator ruled on this triage's questions on 2026-12-21, and the second commit applies the
+rulings:
+- `wdev_process_tsf_timer`: rig-gap, accepted.
+- `wDev_ftm_record_t2t3`: disabled-by-esp-idf.
+- Desk 3's 28 terminal entries are copied into `dispositions.json` with source tags.
+- No opt-in round for the MAC power-down callees. A caller census decides them instead (below).
+- PP4: only our own devices' control frames count.
+- Two held bodies get no reach round (held (private); see coordinator).
+
+| Status | Bodies | Meaning |
+|---|---:|---|
+| disposed | 275 | in `dispositions.json`. 247 cite their commit and README section (2 are the ROM-equivalence R3 rulings, `5588f8a9`). 28 come from `desk-3.json` (15 no-c3-caller, 11 disabled-by-esp-idf, 2 rig-gap), copied with source tags |
+| disposed-new | 8 | `wdev_process_tsf_timer` (rig-gap), `wDev_ftm_record_t2t3` and the six MAC power-down callees (disabled-by-esp-idf); below |
+| reached-pending-merge | 0 | |
+| held | 8 | held (private); see coordinator |
+| already-run-not-entered | 7 | a libpp-instrumented round ran the route; the row says why it missed and what fixes it |
+| board-route | 25 | no libpp-instrumented round has run the route; the row names its queue round |
+| blocked | 5 | PP-D1 desk census (3 `rcGet*HighestRateIdx`), analysis debt (`esf_buf_recycle_default_handler`, `wDev_ftm_set_t1t4`) |
+| untriaged | 0 | |
+
+A round counts as having run a route only if it instrumented the body. Before apiz3, libnet80211
+rounds carried no libpp coverage, so those that called a libpp route's public API (apih for
+`esp_wifi_config_11b_rate`, apiy and apiz1 for `esp_wifi_statis_dump`, apiy and apiz5 for LR) are
+noted in the rows, not counted. apiz3 and apiz3b carried libpp shards 1, 4, 5, 7 and 8.
+
+### New dispositions
+
+- **`wdev_process_tsf_timer`, rig-gap.** `wDev_ProcessFiq` calls it on interrupt-status bits 0x1e0.
+  That is the trigger of `pm_on_tsf_timer`, which this body posts. Desk 3's store census of the
+  enable register found only no-c3-caller writers, and the coordinator ruled `pm_on_tsf_timer`
+  rig-gap on that census.
+- **`wDev_ftm_record_t2t3`, disabled-by-esp-idf** (the 2026-12-21 ruling "the FTM initiator API
+  does not link in a default build"). It needs a received unicast FTM frame addressed to the board.
+  `wDev_ProcessRxSucData` passes only interface-matched frames to `wDev_record_ftm_data`. A peer
+  sends such a frame only in reply to the board's own FTM request, and that code does not link by
+  default. apiz3b instrumented the body and did not enter it.
+- **The six MAC power-down callees, disabled-by-esp-idf:** `hal_beacon_ie_crc_get`/`_set`,
+  `hal_disable_mac`, `hal_enable_mac` and `hal_ba_session_store`/`_restore`.
+  - **Flash callers.** Each is called only from `wdev_mac_special_reg_store`/`_load` or
+    `wdev_mac_sleep`/`_wakeup`. Those are called only from `pm_mac_sleep`/`_wakeup`, or through
+    `pp_wdev_funcs` slots read only by their own ROM copies.
+  - **ROM binding.** All of these callers are ROM-bound.
+  - **How `pm_mac_sleep`/`_wakeup` are entered:**
+    - from ESP-IDF's MAC/BB power-down callbacks, which are registered only under `CONFIG_MAC_BB_PD`
+      (renamed `ESP_PHY_MAC_BB_PD`; default n);
+    - from libnet80211's `wifi_hw_start`/`_stop` and `wifi_rf_phy_enable`/`_disable` (flash, and the
+      ROM copies through slots +592/+588). Each call is gated on `g_mac_sleep_en`. Its only writer is
+      `esp_wifi_internal_set_mac_sleep`, which ESP-IDF calls only under that option, and ROM only
+      reads it;
+    - from rev0 ROM `ppTask`'s +592 read. That read is gated on a flag that only
+      `wdev_mac_sleep`/`_wakeup` write.
+  - **Tools.** The census used `refscan.py`, `desk-3/wdevslots.py`, `romslots.py` and
+    `romcallers.py`, plus anchor scans of `g_mac_sleep_en` and `wDevMacSleep`.
+  - **ps-a2** was an opt-in image, which is why it could run them. P-MACSLEEP is dropped from the
+    queue.
+
+### What the earlier rounds missed
+
+- **tw1 step H** ran APSTA with the SoftAP on 6 and the STA joining our AP on 1, under full libpp
+  coverage.
+  - It entered none of `ic_get_next_bcnoffset`, `wDev_Get_Next_BcnOffset` or `is_off_channel`, and
+    the JTAG breakpoint on `pm_enable_send_wake_null_on_channel` did not hit.
+  - libnet80211 was not instrumented, so which gate failed is not shown.
+  - tw1 set `WIFI_PS_NONE` just before the step, and no station was associated with the SoftAP.
+    PP1-C changes the first, and Q2's ride-along changes the second.
+- **meshg-gnorm** reached `pm_is_dream`'s caller with only `libpp.a@2/8` instrumented.
+  `pm_is_dream` is in shard 6.
+- **The coex-station round** (snowball 07) ran `pm_coex_go_to_sleep` with the retail body linked.
+- **dl1 and dl1s** associated in 11g with saturating uplink. `rcUpdatePhyMode` and `rcUpdateRate`
+  ran, but `rcUpdateRate`'s rc+14 == 2 arm did not, so `rc11GRate2SchedIdx` waits on the PP-D1
+  writer census.
+
+### Board queue (it waits while board work is paused)
+
+Shard numbers are `libpp.a@K/8` under the current ledger (`tools/coverage_sources.py`). They match
+apiz3/apiz3b.
+
+| Order | Round | Bodies | What |
+|---:|---|---:|---|
+| 1 | **PP1** | 24 | One board and our AP, full libpp coverage, JTAG attached. I: `esp_wifi_statis_dump` (P-STATIS), `esp_mesh_set_6m_rate` (P-6M), `esp_wifi_config_11b_rate` (P-11B) before start. J: join (`ic_set_bssid`, JTAG). P: 11b-only, 11bg and LR protocols with uplink (P-LR; the 11b/11g `Rate2SchedIdx` pair if rc+14 allows). B: `esp_wifi_set_band_mode` while connected. C: APSTA with default PS, SoftAP on 1, STA to our AP on 6, scan at CONNECTED (P-CSA and the wake-null pair). K: keep-alive during a long passive scan (P-KEEPALIVE-SCAN). R, last: smallest `static_rx_buf_num` and a downlink burst (P-RXEXHAUST). |
+| 2 | **PP2** | 2 | A normal image with `C3_ROM_OVERRIDE_ONLY=ic_ebuf_recycle_tx,lmacRxDone` and JTAG plain breakpoints on the default chain (P-ROMOV-JTAG). No light sleep, no opt-in Kconfig. |
+| 3 | **Q2+pp** | 2 (+4) | Rides on n80 Q2 (measured SoftAP, two C3 stations, LR) with shards 2, 4, 6 and 8: `rcLoRaRate2SchedIdx` (LR phymode). Extra last step: the measured STA joins our AP on 6 with stations associated, giving CSA (`ic_get_next_bcnoffset`, `wDev_Get_Next_BcnOffset`) and `ic_update_trc_params` (P-SOFTAP-CHAN). Also P-LR on the AP side. |
+| 3 | **Q3+pp** | 1 (+2) | Rides on n80 Q3 (mesh): a scenario-g phase with shard 6 (`pm_is_dream`); M4 with shard 8 gives `is_off_channel` from the wake-null timer that apif-b entered on the child (plus JTAG `pm_enable_send_wake_null_on_channel`). |
+| 4 | **PP3** | 1 | Rerun `apps/coex-station` with `pm_coex_go_to_sleep`'s C linked. |
+| 5 | **Q1+pp** | 1 | Rides on n80 Q1 (our hostapd AP) with shard 4: `pm_on_probe_resp_rx` (beacons stopped, probes answered; precheck, else rig-gap). Q1's phase S could also carry P-KEEPALIVE-SCAN as an idle variant. |
+| 6 | **PP4** | 1 | P-CTRLFRAME. Only our own devices' control frames count. A count-only bench check comes first: do our AP card or C3 peers send subtypes 0-7, 14 or 15? If none do, `wDev_IndicateCtrlFrame` is rig-gap with no round. |
+
+Q4 (OWE) carries no libpp route. The queue covers all 32 board-route and already-run-not-entered
+bodies.
+
+**Prerequisites.**
+- **PP-D1 (desk):** an anchor-aware writer census of rc+14 and of `ic_set_trc` config byte +25.
+- **AD-1, AD-2 (points-to):** analysis debt.
+
+**Not queued.**
+- **P-MACSLEEP:** disposed.
+- **P-FTM-INIT/RESP:** done in apiz3/apiz3b; the rest is disposed.
+- **`pm_illegal_beacon_logger`:** rig-gap.
+
+**Rig constraints.**
+- Nothing in the queue injects or crafts frames, and only our own devices' frames count.
+- No libpp route needs a power-on reset, so none waits on an owner replug (unlike P-SAR2-COLD).
+
+**Regenerate** (this also rewrites `dispositions.json` and is idempotent):
+
+```sh
+python3 -B evidence/c3-snowball-08/libpp/triage-20261221/build_triage.py
+```
