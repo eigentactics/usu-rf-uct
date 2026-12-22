@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# step 2 run: DISPATCH/GUARD lines, leaky counts, FESC first-site groups, diagnostic CTX lines
+DISPATCH	ieee80211_ioctl_process+0xa6	applied	106 handlers, X replaced by the census
+DISPATCH	ieee80211_timer_do_process+0x90	void	table g_timer_info holds ["('G', 'esf_buf.o:.bss.eb_space', None)", "('G', 'esf_buf.o:.dram1.2', None)", "('G', 'esf_buf.o:.text.esf_buf_alloc_default_handler', None)"]
+DISPATCH	pp_timer_do_process+0xa4	void	table g_pp_timer_info holds ["('G', 'esf_buf.o:.bss.eb_space', None)", "('G', 'esf_buf.o:.dram1.2', None)", "('G', 'esf_buf.o:.text.esf_buf_alloc_default_handler', None)"]
+DISPATCH	pp_timer_do_process+0x90	not reached
+GUARD	ieee80211_ioctl+0x1d4	task:ppTask	ieee80211_ioctl_process
+## leaky address-taken functions: 531 of 622
+## ONLY task:mesh_nwk_task_main: 116 functions
+## ONLY task:mesh_rx_task_main: 3 functions
+## ONLY task:mesh_send_block_main: 2 functions
+## ONLY task:mesh_tx_task_main: 2 functions
+## ONLY task:mesh_xon_task_main: 7 functions
+CTXWHY	hostap_input	task:ppTask	root	hostap_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_ampdu_age_bss.isra.0 <- ieee80211_ampdu_age_all <- ieee80211_ampdu_age_handle <- ieee80211_timer_do_process <- ppTask
+CTXWHY	hostap_input	ext	leaky	hostap_input
+CTXNOLEAK	hostap_input	ext,task:ppTask
+CTXWHY	cnx_node_join	task:ppTask	root	cnx_node_join <- hostap_recv_mgmt <- hostap_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_ampdu_age_bss.isra.0 <- ieee80211_ampdu_age_all <- ieee80211_ampdu_age_handle <- ieee80211_timer_do_process <- ppTask
+CTXWHY	cnx_node_join	ext	leaky	cnx_node_join <- hostap_recv_mgmt <- hostap_input
+CTXNOLEAK	cnx_node_join	ext,task:ppTask
+CTXWHY	ieee80211_hostap_attach	task:ppTask	root	ieee80211_hostap_attach <- wifi_softap_start <- ieee80211_hostapd_beacon_txcb <- pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress <- ieee80211_ioctl_process <- ppTask
+CTXWHY	ieee80211_hostap_attach	ext	leaky	ieee80211_hostap_attach <- wifi_softap_start <- ieee80211_hostapd_beacon_txcb
+CTXNOLEAK	ieee80211_hostap_attach	ext,task:ppTask
+CTXWHY	wifi_softap_start	task:ppTask	root	wifi_softap_start <- ieee80211_hostapd_beacon_txcb <- pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress <- ieee80211_ioctl_process <- ppTask
+CTXWHY	wifi_softap_start	ext	leaky	wifi_softap_start <- ieee80211_hostapd_beacon_txcb
+CTXNOLEAK	wifi_softap_start	ext,task:ppTask
+CTXWHY	wifi_softap_set_config	task:ppTask	root	wifi_softap_set_config <- wifi_set_config_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	wifi_softap_set_config	ext	leaky	wifi_softap_set_config <- wifi_set_config_process
+CTXNOLEAK	wifi_softap_set_config	task:ppTask
+CTXWHY	ieee80211_hostapd_beacon_txcb	task:ppTask	root	ieee80211_hostapd_beacon_txcb <- pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress <- ieee80211_ioctl_process <- ppTask
+CTXWHY	ieee80211_hostapd_beacon_txcb	ext	leaky	ieee80211_hostapd_beacon_txcb
+CTXNOLEAK	ieee80211_hostapd_beacon_txcb	ext,task:ppTask
+CTXWHY	pm_stop	task:ppTask	root	pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress <- ieee80211_ioctl_process <- ppTask
+CTXWHY	pm_stop	ext	leaky	pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress
+CTXNOLEAK	pm_stop	ext,task:ppTask
+CTXWHY	sta_rx_eapol	task:ppTask	root	sta_rx_eapol <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_ampdu_age_bss.isra.0 <- ieee80211_ampdu_age_all <- ieee80211_ampdu_age_handle <- ieee80211_timer_do_process <- ppTask
+CTXWHY	sta_rx_eapol	ext	entry	sta_rx_eapol <- sta_input <- ampdu_dispatch
+CTXNOLEAK	sta_rx_eapol	ext,task:ppTask
+CTXWHY	sta_input	task:ppTask	root	sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_ampdu_age_bss.isra.0 <- ieee80211_ampdu_age_all <- ieee80211_ampdu_age_handle <- ieee80211_timer_do_process <- ppTask
+CTXWHY	sta_input	ext	entry	sta_input <- ampdu_dispatch
+CTXNOLEAK	sta_input	ext,task:ppTask
+CTXWHY	wifi_connect_process	task:ppTask	root	wifi_connect_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	wifi_connect_process	ext	leaky	wifi_connect_process
+CTXNOLEAK	wifi_connect_process	task:ppTask
+CTXWHY	ieee80211_crypto_encap	task:ppTask	root	ieee80211_crypto_encap <- ieee80211_encap_esfbuf <- ieee80211_output_process <- pp_process_hmac_waiting_txq <- ppTxPkt <- ic_tx_pkt <- ieee80211_mgmt_output <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress <- ieee80211_ioctl_process <- ppTask
+CTXWHY	ieee80211_crypto_encap	esp_timer	root	ieee80211_crypto_encap <- ieee80211_encap_esfbuf <- ieee80211_encap_keep_alive_data <- ieee80211_pm_tx_null_process <- pm_send_nullfunc <- pm_go_to_wake <- pm_on_channel <- pm_offchan_ready_or_defer <- scan_pm_offchan <- scan_start <- cnx_obss_scan <- cnx_obss_scan_timeout
+CTXWHY	ieee80211_crypto_encap	ext	entry	ieee80211_crypto_encap
+CTXNOLEAK	ieee80211_crypto_encap	esp_timer,ext,task:ppTask
+CTXWHY	pp_process_hmac_waiting_txq	task:ppTask	root	pp_process_hmac_waiting_txq <- ppTxPkt <- ic_tx_pkt <- ieee80211_mgmt_output <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress <- ieee80211_ioctl_process <- ppTask
+CTXWHY	pp_process_hmac_waiting_txq	esp_timer	root	pp_process_hmac_waiting_txq <- ppTxPkt <- ieee80211_pm_tx_null_process <- pm_send_nullfunc <- pm_go_to_wake <- pm_on_channel <- pm_offchan_ready_or_defer <- scan_pm_offchan <- scan_start <- cnx_obss_scan <- cnx_obss_scan_timeout
+CTXWHY	pp_process_hmac_waiting_txq	ext	entry	pp_process_hmac_waiting_txq
+CTXNOLEAK	pp_process_hmac_waiting_txq	esp_timer,ext,task:ppTask
+CTXWHY	ieee80211_send_beacon	task:ppTask	root	ieee80211_send_beacon <- ieee80211_timer_do_process <- ppTask
+CTXWHY	ieee80211_send_beacon	ext	leaky	ieee80211_send_beacon
+CTXNOLEAK	ieee80211_send_beacon	task:ppTask
+CTXWHY	ieee80211_hostap_send_beacon_process	task:ppTask	root	ieee80211_hostap_send_beacon_process <- ieee80211_send_beacon <- ieee80211_timer_do_process <- ppTask
+CTXWHY	ieee80211_hostap_send_beacon_process	ext	leaky	ieee80211_hostap_send_beacon_process <- ieee80211_send_beacon
+CTXNOLEAK	ieee80211_hostap_send_beacon_process	task:ppTask
+CTXWHY	esp_mesh_pm_tbtt_timeout_process	ext	leaky	esp_mesh_pm_tbtt_timeout_process
+CTXNOLEAK	esp_mesh_pm_tbtt_timeout_process	
+CTXWHY	pm_mesh_set_next_tbtt	ext	leaky	pm_mesh_set_next_tbtt
+CTXNOLEAK	pm_mesh_set_next_tbtt	ext
+CTXWHY	pm_tbtt_process	ext	leaky	pm_tbtt_process
+CTXNOLEAK	pm_tbtt_process	ext
+CTXWHY	ieee80211_ioctl_process	task:ppTask	root	ieee80211_ioctl_process <- ppTask
+CTXWHY	ieee80211_ioctl_process	ext	leaky	ieee80211_ioctl_process <- ppTask
+CTXNOLEAK	ieee80211_ioctl_process	task:ppTask
+CTXWHY	wifi_set_config_process	task:ppTask	root	wifi_set_config_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	wifi_set_config_process	ext	leaky	wifi_set_config_process
+CTXNOLEAK	wifi_set_config_process	task:ppTask
+CTXWHY	_do_wifi_start	task:ppTask	root	_do_wifi_start <- wifi_set_band_mode_process <- ieee80211_ioctl_process <- ppTask
+CTXWHY	_do_wifi_start	ext	leaky	_do_wifi_start <- wifi_set_band_mode_process
+CTXNOLEAK	_do_wifi_start	task:ppTask
+CTXWHY	esp_wifi_set_ap_key_internal	ext	entry	esp_wifi_set_ap_key_internal
+CTXNOLEAK	esp_wifi_set_ap_key_internal	ext
+## CTXNOLEAK: 1416 functions ext, 536 single-task-only (diagnostic)
+## slot table: 247 slots hold function addresses, 16 of them may also hold X
+# FESC first-site groups:
+    193 field-of-escaped	('ppRecycleRxPkt'
+    101 field-of-escaped	('mesh_stop_recv'
+     43 indirect-ext-content	('clear_mac_queue'
+     26 indirect-ext-content	('ieee80211_ampdu_stop_age_timer.isra.0'
+     17 field-of-escaped	('pm_beacon_offset_funcs_init'
+     16 indirect-ext-content	('cnx_owe_resync_data'
+     14 indirect-ext-content	('pp_timer_resample'
+     12 field-of-escaped	('ppRegisterTxCallback'
+     10 store-through-untracked	('ieee80211_recv_action_register'
+     10 field-of-escaped	('pm_beacon_offset_funcs_empty_init'
+      7 indirect-ext	('mesh_timer_do_process'
+      6 store-through-untracked	('ieee80211_send_action_register'
+      6 field-of-escaped	('ieee80211_ioctl'
+      4 field-of-escaped	('rcUpdatePhyMode'
+      3 indirect-ext-content	('cnx_update_bss_more'
+      2 store-through-untracked	('ppRegisterRxCallback'
+      2 stack-escape	('wifi_set_wps_start_flag'
+      2 return-to-outside	('ieee80211_ioctl'
+      2 indirect-ext	('wifi_internal_ioctl_process'
+      2 indirect-ext-content	('scan_inter_channel_timeout_process'
