@@ -68,16 +68,32 @@ All counted arms are reached by in-domain cases.
   reach are also reached by first-group cases.
 
 **Out of domain:** case 5 stubs chm_get_band_from_chan to return 2, but the real function returns 1.
-Its only exclusive arm, 0x170 taken, is proved infeasible in PROOF-domain-arms.md §2 (pending review).
+Its only exclusive arm, 0x170 taken, is proved infeasible in PROOF-domain-arms.md §2 (approved, review 57).
 
 ## wifi_set_protocol_process (15 sites; 0xa0 reviewed infeasible, review 51)
 
 **Message:**
 - ifx +8 ∈ {0, 1, 2}: the wrappers reject ifx > 2.
-- Protocol code +9 ∈ {1..4}: PROOF-domain-arms.md §1.
+- Protocol code +9 ∈ {0..4} (PROOF-domain-arms.md §1).
 - LR flag +10 ∈ {0, 1}.
 
 Cases 2..14 use code 1, ifx 0, 1 or 2, and LR 0 or 1.
+
+**Case 0 (code 0) is in domain** (infeasible review 57). Its writer is wifi_nvs_cfg_init's memset
+of s_wifi_nvs (`+0x6a..+0x7c`), which clears the band-mode word +1480 on every esp_wifi_init. The
+word stays 0 until wifi_nvs_load stores item 62. Both wrappers read +1480 on the caller's task with
+no lock held (esp_wifi_set_protocol at +0x4e, esp_wifi_set_protocols at +0x74). So s1 = 0 is posted
+in this scenario:
+1. Task B is calling esp_wifi_set_protocol(s) and has passed wifi_init_completed.
+2. A higher-priority task runs esp_wifi_deinit and then esp_wifi_init.
+3. ppTask's wifi_init_process clears the word, then blocks on the NVS mutex, which another
+   application task holds during a flash erase that yields (SPI_FLASH_YIELD_DURING_ERASE, default
+   y).
+4. B runs and reads the cleared word.
+
+Starvation assumption, as the 2026-12-20 scheduling ruling requires: B is preempted between
+wifi_init_completed and the +1480 load by an application task of higher priority, and runs again
+while ppTask is blocked on the NVS mutex.
 
 **Stored state:**
 - **Mode** 1 or 2 (0x40, 0x5c).
@@ -89,11 +105,8 @@ or when the NVS copy matches, and non-zero when it differs. The NVS copy differs
 made under esp_wifi_set_storage(WIFI_STORAGE_RAM) and the storage was then switched back. Both are
 in domain.
 
-**Out of domain:**
-- Case 0 (code 0): its exclusive arm is 0x14 taken.
-- Case 1 (code 5): its exclusive arm is 0x22 taken.
-
-Both arms are proved infeasible in PROOF-domain-arms.md §1 (pending review).
+**Out of domain:** case 1 (code 5). Its exclusive arm, 0x22 taken, is proved infeasible in
+PROOF-domain-arms.md §1 (approved with changes, review 57).
 
 ## wifi_station_set_config_local_2.constprop.0 (39 sites; 0x34 reviewed infeasible, review 51)
 
@@ -120,8 +133,30 @@ in domain: NVS write errors such as a full partition, with FLASH storage.
 
 **Out of domain:** cases 2 and 3 (threshold authmode 11 and 12, which the only caller rejects).
 - 0x1ca fall-through is exclusive to them. It is proved infeasible in PROOF-domain-arms.md §3
-  (pending review).
+  (approved with changes, review 57).
 - 0x44c→0x44e was exclusive to case 3. It is now also reached by an in-domain case, appended in
   this batch: case 42, authmode 3, same saved SSID.
 - The full-credential cases (31, 32) fill the NVS image with 0x5a or 0xa5 to make copy lengths
   visible. No arm is exclusive to them.
+
+## wifi_get_sta_list_process (14 sites; 0xee reviewed infeasible, review 57)
+
+**In-domain inputs:**
+- **Mode** 1, 2 or 3 (0x46).
+- **ic+20, the AP interface** (0x56): NULL when the AP is not started. The wrapper checks only
+  wifi_init_completed.
+- **max_connection** 1, 2, 4 or 11 (0x70, 0x74, 0xee).
+- **Empty and occupied station slots** (0x82).
+- **Node aid** 0 or non-zero (0x88).
+- **Node phy mode +50** 1..4 (0xcc, 0xd0, 0xd4, 0x11c, 0x13e). These values are stored by
+  ieee80211_setup_phy_mode (4, or min(1..3, the interface mode)) and ieee80211_set_max_rate (1, 2).
+- **LR flag +650**: 0 or 1.
+
+**Not in domain, or not shown in domain.** The body keeps a `strength_hold`:
+- **Case 0** (list pointer NULL) is out of domain: esp_wifi_ap_get_sta_list returns 258 for NULL
+  (`12: beqz s0`) before posting. Its exclusive arm is 0x22 taken. A proof would follow the
+  pattern of PROOF-domain-arms.md §1; it is not written.
+- **Case 10** (node phy mode 5) and **case 4** (phy mode 0 on a node with a non-zero aid). Their
+  exclusive arms are 0x11c→0xdc and 0xd8→0xdc. The node+50 writers found store only 1..4. Calling
+  5 or 0 out of domain is a heap-field "no other writer" claim, which needs a points-to lemma for
+  station nodes. That is recorded as analysis debt.

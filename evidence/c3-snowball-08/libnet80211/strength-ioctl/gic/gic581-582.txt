@@ -1,0 +1,251 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# gicscan.py output over the pinned C3 archives (libnet80211.a ce1d11b7..., all flash Wi-Fi/BT/PHY archives), range g_ic+581..582. Columns: listing member function offset finding
+libespnow.s manatick.o mt_set_peer_rate_config 0x56 ESCAPE arg a5=g_ic+[0] to chm_get_current_channel
+libnet80211.s ieee80211_regdomain.o ieee80211_regdomain_update 0x30 ESCAPE arg a5=g_ic+[0] to chm_get_current_band
+libnet80211.s ieee80211.o ieee80211_user_ie_init 0x34 BULK memset dst g_ic+[160]
+libnet80211.s ieee80211.o ieee80211_ifattach 0x38 ESCAPE arg a0=g_ic+[0] to ieee80211_crypto_attach
+libnet80211.s ieee80211.o ieee80211_ifattach 0xc0 ESCAPE arg a5=g_ic+[0] to ieee80211_phy_init
+libnet80211.s ieee80211.o ieee80211_ifattach 0xe4 ESCAPE arg a5=g_ic+[0] to ieee80211_phy_init
+libnet80211.s ieee80211.o ieee80211_ifattach 0x44 ESCAPE arg a0=g_ic+[0] to ieee80211_proto_attach
+libnet80211.s ieee80211.o ieee80211_ifattach 0x74 ESCAPE arg a0=g_ic+[0] to ieee80211_scan_attach
+libnet80211.s ieee80211.o wifi_destroy_softap 0x8a ESCAPE arg a5=g_ic+[0] to ic_set_interface
+libnet80211.s ieee80211_crypto.o ieee80211_crypto_encap 0x8e COMPUTED g_ic+? (a5,a5,a4)
+libnet80211.s ieee80211_crypto.o ieee80211_crypto_encap 0x58 COMPUTED g_ic+? (a5,a5,a4)
+libnet80211.s ieee80211_crypto.o ieee80211_crypto_decap 0x90 COMPUTED g_ic+? (a5,a5,a4)
+libnet80211.s ieee80211_output.o ieee80211_vnd_ie_size.part.0 0xe COMPUTED g_ic+? (a3,a3,a2)
+libnet80211.s ieee80211_output.o ieee80211_vnd_ie_size.part.0 0x26 COMPUTED g_ic+? (a5,a5,a4)
+libnet80211.s ieee80211_output.o ieee80211_set_hmac_stop 0x3c INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_output.o is_wapi_alloc_tx_buf 0x18 COMPUTED g_ic+? (a5,a5,a4)
+libnet80211.s ieee80211_output.o ieee80211_output_pending_eb 0x3a ESCAPE stored g_ic+[420] to memory
+libnet80211.s ieee80211_output.o ieee80211_vnd_ie_set 0x26 COMPUTED g_ic+? (s3,s3,a5)
+libnet80211.s ieee80211_output.o ieee80211_vnd_ie_set 0x4e COMPUTED g_ic+? (s1,s1,s2)
+libnet80211.s ieee80211_output.o ieee80211_mgmt_output 0x62 ESCAPE arg a5=g_ic+[0] to wifi_get_macaddr
+libnet80211.s ieee80211_output.o ieee80211_assoc_req_construct 0x43e ESCAPE arg a1=g_ic+[0] to ieee80211_add_assoc_req_ies
+libnet80211.s ieee80211_output.o ieee80211_assoc_resp_construct 0x308 ESCAPE arg a1=g_ic+[0] to ieee80211_add_assoc_resp_ies
+libnet80211.s ieee80211_output.o ieee80211_auth_construct 0xa4 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s ieee80211_output.o ieee80211_alloc_proberesp 0x20e ESCAPE arg a1=g_ic+[0] to ieee80211_add_countryie
+libnet80211.s ieee80211_output.o ieee80211_alloc_proberesp 0x2c2 ESCAPE arg a1=g_ic+[0] to ieee80211_add_probe_resp_app_ies
+libnet80211.s ieee80211_output.o ieee80211_output_raw_process 0x34 ESCAPE arg a5=g_ic+[0] to ic_ebuf_recycle_tx
+libnet80211.s ieee80211_output.o ieee80211_beacon_construct 0x15a ESCAPE arg a1=g_ic+[0] to ieee80211_add_countryie
+libnet80211.s ieee80211_output.o ieee80211_beacon_construct 0x280 ESCAPE arg a1=g_ic+[0] to ieee80211_add_beacon_app_ies
+libnet80211.s ieee80211_output.o ieee80211_encap_esfbuf 0x86 ESCAPE arg a5=g_ic+[0] to wifi_get_macaddr
+libnet80211.s ieee80211_output.o ieee80211_encap_keep_alive_data 0x26 ESCAPE arg a5=g_ic+[0] to wifi_get_macaddr
+libnet80211.s ieee80211_output.o ieee80211_send_probereq 0x3c ESCAPE arg a5=g_ic+[0] to reset_cs_thres
+libnet80211.s ieee80211_output.o ieee80211_send_probereq 0x194 ESCAPE arg a1=g_ic+[0] to ieee80211_add_probe_req_ies
+libnet80211.s ieee80211_output.o ieee80211_send_mgmt 0x7a ESCAPE arg a5=g_ic+[0] to ieee80211_assoc_req_construct
+libnet80211.s ieee80211_output.o ieee80211_send_proberesp 0x52 ESCAPE arg a4=g_ic+[0] to wifi_get_macaddr
+libnet80211.s ieee80211_output.o ieee80211_encap_null_data 0x3c ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s ieee80211_hostap.o ieee80211_pm_tx_null_process 0x54 ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s ieee80211_hostap.o ieee80211_hostapd_beacon_txcb 0x3c ESCAPE arg a3=g_ic+[0] to ic_get_next_tbtt
+libnet80211.s ieee80211_hostap.o ieee80211_hostapd_beacon_txcb 0xa8 ESCAPE arg a3=g_ic+[0] to ieee80211_sta_is_connected
+libnet80211.s ieee80211_hostap.o ieee80211_hostap_send_beacon_process 0x1a6 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_hostap.o hostap_deliver_data 0xb0 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_hostap.o hostap_deliver_data 0x84 ESCAPE arg a1=g_ic+[520] to memcmp
+libnet80211.s ieee80211_hostap.o hostap_handle_timer_process 0x48 ESCAPE arg a5=g_ic+[0] to cnx_node_is_existing
+libnet80211.s ieee80211_hostap.o ap_rx_cb 0x1e INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_hostap.o wifi_softap_start 0xba ESCAPE arg a2=g_ic+[520] to ic_set_vif
+libnet80211.s ieee80211_hostap.o wifi_softap_start 0x2d2 ESCAPE arg a0=g_ic+[0] to ieee80211_hostap_attach
+libnet80211.s ieee80211_hostap.o wifi_softap_stop 0x38 ESCAPE arg a5=g_ic+[0] to ftm_responder_cleanup
+libnet80211.s ieee80211_hostap.o create_new_bss_for_sa_query_failed_sta 0x1c ESCAPE arg a5=g_ic+[0] to cnx_node_alloc
+libnet80211.s ieee80211_hostap.o hostap_recv_mgmt 0x80 ESCAPE arg a5=g_ic+[0] to wifi_get_macaddr
+libnet80211.s ieee80211_hostap.o hostap_recv_mgmt 0x1240 COMPUTED g_ic+? (s1,s1,a5)
+libnet80211.s ieee80211_hostap.o hostap_recv_mgmt 0x1146 COMPUTED g_ic+? (a5,a5,s1)
+libnet80211.s ieee80211_hostap.o hostap_recv_mgmt 0xae4 COMPUTED g_ic+? (a5,a5,s1)
+libnet80211.s ieee80211_hostap.o hostap_recv_mgmt 0xafa COMPUTED g_ic+? (a5,a5,s1)
+libnet80211.s ieee80211_hostap.o hostap_input 0x5a ESCAPE arg a4=g_ic+[0] to wifi_get_macaddr
+libnet80211.s ieee80211_hostap.o hostap_input 0x64 ESCAPE stored g_ic+[0] to memory
+libnet80211.s ieee80211_hostap.o hostap_input 0x5fa ESCAPE arg a5=g_ic+[0] to ieee80211_crypto_decap
+libnet80211.s ieee80211_hostap.o hostap_input 0x630 ESCAPE arg a5=g_ic+[0] to ieee80211_decap
+libnet80211.s ieee80211_mesh_quick.o ieee80211_vnd_mesh_update_beacon 0x42 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_phy.o ieee80211_phy_init 0x4e ESCAPE arg a5=g_ic+[0] to ieee80211_setup_ratetable
+libnet80211.s ieee80211_power.o ieee80211_set_tim 0x22 COMPUTED g_ic+? (a4,a4,a3)
+libnet80211.s ieee80211_power.o ieee80211_psq_drop_one_pkt 0x1c ESCAPE arg a5=g_ic+[0] to ieee80211_psq_take_head
+libnet80211.s ieee80211_power.o ieee80211_pwrsave 0x22 ESCAPE arg a5=g_ic+[0] to ieee80211_psq_is_buff_pkt
+libnet80211.s ieee80211_power.o ieee80211_pwrsave_node_cleanup 0x20 ESCAPE arg a5=g_ic+[0] to pwrsave_flushq
+libnet80211.s wl_offchan.o roc_op_start 0x54 ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s wl_offchan.o offchan_txop_start 0x1de COMPUTED g_ic+? (s1,s1,a5)
+libnet80211.s wl_offchan.o offchan_txop_end 0x138 ESCAPE stored g_ic+[420] to memory
+libnet80211.s ieee80211_scan.o scan_flush_all_tx_buf 0x62 ESCAPE stored g_ic+[420] to memory
+libnet80211.s ieee80211_scan.o scan_prefer_chan 0x2c ESCAPE arg a5=g_ic+[0] to chm_get_home_channel
+libnet80211.s ieee80211_scan.o scan_profile_check 0x644 BULK memcpy dst g_ic+[492]
+libnet80211.s ieee80211_scan.o scan_profile_check 0x644 ESCAPE arg a5=g_ic+[492] to memcpy
+libnet80211.s ieee80211_scan.o scan_add_ssid.isra.0 0xb6 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_scan.o scan_add_ssid.isra.0 0x1fa INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_scan.o scan_add_ssid.isra.0 0x1ce ESCAPE stored g_ic+[304] to memory
+libnet80211.s ieee80211_scan.o clear_bss_queue 0x6a INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_scan.o clear_bss_queue 0x74 ESCAPE stored g_ic+[304] to memory
+libnet80211.s ieee80211_scan.o scan_done 0x1ba ESCAPE arg a5=g_ic+[304] to wifi_log
+libnet80211.s ieee80211_scan.o scan_done 0x210 ESCAPE arg a5=g_ic+[304] to wifi_log
+libnet80211.s ieee80211_scan.o scan_next_channel 0xee ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s ieee80211_crypto_wep.o scan_parse_beacon 0xc0e ESCAPE arg a0=g_ic+[208] to scan_add_ssid_do.constprop.0
+libnet80211.s ieee80211_input.o ieee80211_parse_beacon 0x192 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_input.o ieee80211_parse_beacon 0x19a INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_rfid.o ieee80211_rfid_locp_recv 0x12 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ht.o ht_recv_action_ba_addba_response 0x15e ESCAPE arg a5=g_ic+[0] to ic_ampdu_op
+libnet80211.s ieee80211_ht.o ieee80211_ampdu_stop_age_timer.isra.0 0x26 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ht.o ieee80211_ht_attach 0x120 ESCAPE arg a0=g_ic+[588] to indirect
+libnet80211.s ieee80211_ht.o ampdu_free_rx_ba_index 0x28 COMPUTED g_ic+? (a5,a5,a0)
+libnet80211.s ieee80211_ht.o ampdu_alloc_rx_ba_index 0x5c COMPUTED g_ic+? (a3,a5,a0)
+libnet80211.s ieee80211_ht.o ieee80211_ht_deattach 0x82 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ht.o ieee80211_ht_deattach 0x66 ESCAPE arg a4=g_ic+[0] to ieee80211_ampdu_stop_age_timer.isra.0
+libnet80211.s ieee80211_ht.o ampdu_dispatch 0x68 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ht.o ieee80211_ampdu_start_age_timer 0x5a ESCAPE arg a0=g_ic+[588] to indirect
+libnet80211.s ieee80211_ht.o ieee80211_ampdu_age_all 0x2a ESCAPE arg a5=g_ic+[0] to ieee80211_ampdu_age_bss.isra.0
+libnet80211.s ieee80211_ht.o ieee80211_ampdu_age_all 0x80 ESCAPE arg a5=g_ic+[0] to ieee80211_ampdu_stop_age_timer.isra.0
+libnet80211.s ieee80211_ht.o ieee80211_ampdu_age_all 0x46 ESCAPE arg a5=g_ic+[0] to __ctzsi2
+libnet80211.s ieee80211_ht.o ieee80211_decap_amsdu 0x102 ESCAPE arg a1=g_ic+[520] to memcmp
+libnet80211.s ieee80211_nvs.o wifi_nvs_commit 0x32 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_nvs.o wifi_set_default_ssid 0x48 ESCAPE arg a5=g_ic+[0] to sprintf
+libnet80211.s ieee80211_nvs.o wifi_nvs_reset_current_ap_info 0x6c ESCAPE arg a5=g_ic+[0] to wifi_nvs_set
+libnet80211.s ieee80211_supplicant.o esp_wifi_sta_get_ie 0x1a ESCAPE arg a5=g_ic+[0] to cnx_rc_search
+libnet80211.s ieee80211_supplicant.o ieee80211_get_key 0x14 COMPUTED g_ic+? (a5,a5,a0)
+libnet80211.s ieee80211_supplicant.o ieee80211_set_key 0x26 COMPUTED g_ic+? (a4,a4,a3)
+libnet80211.s ieee80211_supplicant.o ieee80211_set_key 0x46 COMPUTED g_ic+? (a5,s1,s0)
+libnet80211.s ieee80211_supplicant.o esp_wifi_unregister_wpa2_cb_internal 0x24 ESCAPE arg a4=g_ic+[0] to indirect
+libnet80211.s ieee80211_supplicant.o ieee80211_unregister_wapi_cb 0x24 ESCAPE arg a4=g_ic+[0] to indirect
+libnet80211.s ieee80211_supplicant.o esp_wifi_unregister_wpa_cb_internal 0x24 ESCAPE arg a4=g_ic+[0] to indirect
+libnet80211.s ieee80211_supplicant.o wifi_set_rx_policy 0x30 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_supplicant.o ieee80211_mt_key_is_mask 0xe COMPUTED g_ic+? (a5,a5,a0)
+libnet80211.s ieee80211_supplicant.o ieee80211_mt_key_is_mask_zero 0xe COMPUTED g_ic+? (a5,a5,a0)
+libnet80211.s ieee80211_supplicant.o ieee80211_mt_key_set_mask 0xe COMPUTED g_ic+? (a5,a5,a0)
+libnet80211.s ieee80211_supplicant.o ieee80211_mt_key_clear_mask 0xe COMPUTED g_ic+? (a4,a4,a0)
+libnet80211.s ieee80211_supplicant.o clear_ic_key 0x18 COMPUTED g_ic+? (s0,s0,a0)
+libnet80211.s ieee80211_supplicant.o esp_wifi_set_ap_key_internal 0x52 COMPUTED g_ic+? (s0,s0,a4)
+libnet80211.s ieee80211_supplicant.o ppInstallKey 0x136 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_supplicant.o esp_wifi_get_appie_internal 0x12 COMPUTED g_ic+? (a5,a5,a0)
+libnet80211.s ieee80211_ioctl.o wifi_set_rmac_timer 0x6e INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ioctl.o wifi_set_rmac_timer 0x8c INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ioctl.o wifi_set_rmac_timer 0x74 ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_set_rmac_timer 0x22 ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_set_rmac_timer 0x30 ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_set_rmac_timer 0x48 ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o _do_wifi_start 0x78 ESCAPE arg a0=g_ic+[526] to wifi_station_start
+libnet80211.s ieee80211_ioctl.o ieee80211_set_phy_bw 0x2a ESCAPE arg a5=g_ic+[0] to chm_get_current_band
+libnet80211.s ieee80211_ioctl.o ieee80211_set_phy_mode 0x3e ESCAPE arg a5=g_ic+[0] to chm_get_current_band
+libnet80211.s ieee80211_ioctl.o wifi_station_set_config_local_2.constprop.0 0x86 ESCAPE arg a5=g_ic+[0] to wifi_nvs_set
+libnet80211.s ieee80211_ioctl.o wifi_station_set_config_local_2.constprop.0 0x44e COMPUTED g_ic+? (a5,s1,s3)
+libnet80211.s ieee80211_ioctl.o wifi_sta_change_mac_internal 0x86 BULK memcpy dst g_ic+[526]
+libnet80211.s ieee80211_ioctl.o wifi_sta_change_mac_internal 0xe0 BULK memcpy dst g_ic+[526]
+libnet80211.s ieee80211_ioctl.o wifi_sta_change_mac_internal 0x94 ESCAPE arg a1=g_ic+[526] to ic_set_mac
+libnet80211.s ieee80211_ioctl.o wifi_scan_restore_random_mac 0x2c ESCAPE arg a4=g_ic+[0] to ieee80211_sta_is_connected
+libnet80211.s ieee80211_ioctl.o wifi_scan_restore_random_mac 0x74 ESCAPE arg a4=g_ic+[0] to wifi_sta_change_mac_internal
+libnet80211.s ieee80211_ioctl.o _do_wifi_stop 0x64 ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o _do_wifi_stop 0x7a ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o _do_wifi_stop - ITERATION LIMIT
+libnet80211.s ieee80211_ioctl.o ieee80211_sta_disconnect 0x86 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s ieee80211_ioctl.o wifi_set_mac_process 0x44 ESCAPE arg a0=g_ic+[526] to memcmp
+libnet80211.s ieee80211_ioctl.o wifi_set_mac_process 0xa6 ESCAPE arg a0=g_ic+[520] to memcmp
+libnet80211.s ieee80211_ioctl.o wifi_set_mac_process 0x5a ESCAPE arg a0=g_ic+[520] to memcmp
+libnet80211.s ieee80211_ioctl.o wifi_set_mac_process 0xbc ESCAPE arg a0=g_ic+[526] to memcmp
+libnet80211.s ieee80211_ioctl.o wifi_set_mac_process 0x76 BULK memcpy dst g_ic+[526]
+libnet80211.s ieee80211_ioctl.o wifi_set_mac_process 0xd8 BULK memcpy dst g_ic+[520]
+libnet80211.s ieee80211_ioctl.o wifi_softap_set_config 0xa88 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ioctl.o wifi_softap_set_config 0x2c0 ESCAPE arg a5=g_ic+[0] to wifi_nvs_set
+libnet80211.s ieee80211_ioctl.o wifi_rf_phy_enable 0xa2 STORE sb g_ic+582
+libnet80211.s ieee80211_ioctl.o wifi_rf_phy_disable 0x9e INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ioctl.o wifi_rf_phy_disable 0x4e STORE sb g_ic+582
+libnet80211.s ieee80211_ioctl.o wifi_rf_phy_disable 0x58 ESCAPE arg a3=g_ic+[0] to ic_mac_deinit
+libnet80211.s ieee80211_ioctl.o wifi_hw_start 0x112 STORE sb g_ic+581
+libnet80211.s ieee80211_ioctl.o wifi_hw_start 0x11c STORE sb g_ic+582
+libnet80211.s ieee80211_ioctl.o wifi_hw_start 0xe6 ESCAPE arg a0=g_ic+[0] to chm_init
+libnet80211.s ieee80211_ioctl.o wifi_hw_stop 0x88 STORE sb g_ic+581
+libnet80211.s ieee80211_ioctl.o wifi_hw_stop 0x8c STORE sb g_ic+582
+libnet80211.s ieee80211_ioctl.o wifi_hw_stop 0x98 ESCAPE arg a4=g_ic+[0] to ieee80211_set_hmac_stop
+libnet80211.s ieee80211_ioctl.o wifi_hw_stop 0x12c ESCAPE arg a4=g_ic+[0] to ic_mac_deinit
+libnet80211.s ieee80211_ioctl.o wifi_deinit 0x48 ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_deinit 0x56 ESCAPE arg a0=g_ic+[700] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_init_process 0x50 BULK memset dst g_ic+[0]
+libnet80211.s ieee80211_ioctl.o wifi_init_process 0x96 ESCAPE arg a0=g_ic+[526] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_init_process 0xaa ESCAPE arg a0=g_ic+[520] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_stop_process 0xf0 STORE sb g_ic+581
+libnet80211.s ieee80211_ioctl.o wifi_stop_process 0x116 ESCAPE arg a5=g_ic+[0] to wifi_hw_stop
+libnet80211.s ieee80211_ioctl.o wifi_stop_process 0xfa STORE sb g_ic+582
+libnet80211.s ieee80211_ioctl.o wifi_connect_process 0x13c COMPUTED g_ic+? (a5,s1,s0)
+libnet80211.s ieee80211_ioctl.o wifi_connect_process 0x152 COMPUTED g_ic+? (a0,a0,s1)
+libnet80211.s ieee80211_ioctl.o wifi_connect_process 0x15e COMPUTED g_ic+? (a1,s1,s2)
+libnet80211.s ieee80211_ioctl.o wifi_connect_process 0x2b0 COMPUTED g_ic+? (a0,a0,s1)
+libnet80211.s ieee80211_ioctl.o wifi_connect_process 0x2be COMPUTED g_ic+? (a5,s1,s0)
+libnet80211.s ieee80211_ioctl.o wifi_disconnect_process 0x3a ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s ieee80211_ioctl.o wifi_get_ap_list_process 0x120 ESCAPE stored g_ic+[304] to memory
+libnet80211.s ieee80211_ioctl.o wifi_get_ap_record_process 0x5e ESCAPE stored g_ic+[304] to memory
+libnet80211.s ieee80211_ioctl.o wifi_get_ap_record_process 0x78 ESCAPE arg a5=g_ic+[0] to free_bss_info
+libnet80211.s ieee80211_ioctl.o wifi_get_ap_record_process 0x6e ESCAPE arg a5=g_ic+[0] to wifi_copy_ap_record
+libnet80211.s ieee80211_ioctl.o wifi_set_band_mode_process 0x10a ESCAPE arg a0=g_ic+[0] to chm_init
+libnet80211.s ieee80211_ioctl.o wifi_set_band_mode_process 0x116 ESCAPE arg a0=g_ic+[0] to ieee80211_scan_attach
+libnet80211.s ieee80211_ioctl.o wifi_set_band_mode_process 0x10a ESCAPE arg a0=g_ic+[0] to chm_init
+libnet80211.s ieee80211_ioctl.o wifi_set_band_mode_process 0x116 ESCAPE arg a0=g_ic+[0] to ieee80211_scan_attach
+libnet80211.s ieee80211_ioctl.o wifi_set_vnd_ie_process 0x112 COMPUTED g_ic+? (a4,a4,a3)
+libnet80211.s ieee80211_ioctl.o wifi_set_vnd_ie_process 0x72 COMPUTED g_ic+? (s0,s0,a5)
+libnet80211.s ieee80211_ioctl.o wifi_set_vnd_ie_process 0x130 ESCAPE arg a3=g_ic+[0] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_set_vnd_ie_process 0x13e COMPUTED g_ic+? (s0,s0,s1)
+libnet80211.s ieee80211_ioctl.o wifi_set_vnd_ie_process 0x13e COMPUTED g_ic+? (s0,s0,s1)
+libnet80211.s ieee80211_ioctl.o wifi_set_vnd_ie_process 0x146 ESCAPE arg a3=g_ic+[0] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_ant_update 0x26 ESCAPE arg a0=g_ic+[552] to wifi_ant_config_check
+libnet80211.s ieee80211_ioctl.o wifi_ant_update 0x26 ESCAPE arg a5=g_ic+[0] to wifi_ant_config_check
+libnet80211.s ieee80211_ioctl.o wifi_ant_update 0x74 ESCAPE arg a5=g_ic+[0] to ant_dft_cfg
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0xf8 COMPUTED g_ic+? (a5,a5,a0)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x3c COMPUTED g_ic+? (a5,s1,s0)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x10c COMPUTED g_ic+? (s6,s6,s1)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x138 COMPUTED g_ic+? (s0,s0,s1)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x130 COMPUTED g_ic+? (s1,s1,s4)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x144 COMPUTED g_ic+? (s1,s1,s4)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x4e COMPUTED g_ic+? (s6,s6,s1)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x7c COMPUTED g_ic+? (s0,s0,s1)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x72 COMPUTED g_ic+? (s1,s1,s4)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x15e COMPUTED g_ic+? (s1,s1,s4)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0x88 COMPUTED g_ic+? (s1,s1,s4)
+libnet80211.s ieee80211_ioctl.o ieee80211_set_appie 0xa6 COMPUTED g_ic+? (s1,s1,s4)
+libnet80211.s ieee80211_ioctl.o wifi_set_wps_cb_process 0x28 ESCAPE arg a4=g_ic+[0] to indirect
+libnet80211.s ieee80211_ioctl.o wifi_disable_pmf_config_process 0x1a8 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ioctl.o wifi_ap_remove_sta_node_process 0x34 ESCAPE arg a4=g_ic+[0] to cnx_node_search
+libnet80211.s ieee80211_ioctl.o wifi_mesh_ps_duty_cycle_set_process 0x34 INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ioctl.o wifi_mesh_ps_duty_cycle_get_process 0x1c INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ioctl.o wifi_mesh_ps_duty_ext_get_process 0x1c INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_ftm.o ftm_start_initiator_local 0x3e ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s ieee80211_api.o wifi_get_user_ie 0x1c INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_api.o net80211_data_ptr_init 0x4a ESCAPE stored g_ic+[0] to memory
+libnet80211.s ieee80211_api.o get_total_scan_time 0x2a ESCAPE arg a5=g_ic+[0] to ieee80211_regdomain_chan_num
+libnet80211.s ieee80211_api.o esp_wifi_config_80211_tx 0x88 ESCAPE arg a5=g_ic+[0] to chm_get_current_band
+libnet80211.s ieee80211_api.o esp_wifi_scan_get_cur_ap_record 0x82 ESCAPE stored g_ic+[304] to memory
+libnet80211.s ieee80211_api.o esp_wifi_scan_sort_ap_records 0xf0 ESCAPE stored g_ic+[304] to memory
+libnet80211.s wl_cnx.o cnx_owe_resync_data 0x1d4 INDIRECT-JUMP (state dropped)
+libnet80211.s wl_cnx.o cnx_connect_op 0x150 ESCAPE arg a6=g_ic+[492] to ppInstallKey
+libnet80211.s wl_cnx.o cnx_connect_op 0x1a0 ESCAPE arg a6=g_ic+[492] to ppInstallKey
+libnet80211.s wl_cnx.o cnx_connect_op 0x16e ESCAPE arg a6=g_ic+[492] to ppInstallKey
+libnet80211.s wl_cnx.o cnx_obss_scan 0x60 ESCAPE arg a3=g_ic+[304] to scan_start
+libnet80211.s wl_cnx.o cnx_csa_fn_process 0x32 ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s wl_cnx.o cnx_csa_fn_process 0xa2 ESCAPE arg a0=g_ic+[484] to ieee80211_update_channel
+libnet80211.s wl_cnx.o cnx_update_bss_more 0x2f6 ESCAPE arg a0=g_ic+[0] to ieee80211_set_shortslottime
+libnet80211.s wl_cnx.o mgd_probe_send_timeout_process 0x76 INDIRECT-JUMP (state dropped)
+libnet80211.s wl_cnx.o mgd_probe_send_timeout_process 0xf6 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s wl_cnx.o cnx_node_alloc 0xbc COMPUTED g_ic+? (a5,a5,s4)
+libnet80211.s wl_cnx.o cnx_node_alloc 0xd8 COMPUTED g_ic+? (a5,a5,s4)
+libnet80211.s wl_cnx.o cnx_node_alloc 0xec COMPUTED g_ic+? (a5,a5,s4)
+libnet80211.s wl_cnx.o cnx_node_remove 0x176 INDIRECT-JUMP (state dropped)
+libnet80211.s wl_cnx.o cnx_node_remove 0x80 COMPUTED g_ic+? (a5,a5,s3)
+libnet80211.s wl_cnx.o cnx_node_remove 0x96 COMPUTED g_ic+? (a5,a5,s3)
+libnet80211.s wl_cnx.o cnx_sta_associated 0xf0 INDIRECT-JUMP (state dropped)
+libnet80211.s wl_cnx.o cnx_sta_associated 0x14c INDIRECT-JUMP (state dropped)
+libnet80211.s wl_cnx.o cnx_node_join 0x31e ESCAPE arg a5=g_ic+[0] to ic_set_sta
+libnet80211.s wl_cnx.o cnx_auth_done 0x342 INDIRECT-JUMP (state dropped)
+libnet80211.s wl_cnx.o cnx_auth_done 0x376 INDIRECT-JUMP (state dropped)
+libnet80211.s wl_cnx.o sta_reset_beacon_timeout 0x5e INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_action_vendor.o ieee80211_construct_action_vendor_spec 0x84 ESCAPE arg a5=g_ic+[0] to memcmp
+libnet80211.s ieee80211_action_vendor.o ieee80211_construct_action_vendor_spec 0x9c ESCAPE arg a5=g_ic+[0] to ieee80211_alloc_action_vendor_spec
+libnet80211.s ieee80211_sta.o sta_eapol_txdone_cb 0xae INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_sta.o sta_michael_mic_failure 0xe INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_sta.o wifi_station_start 0x42 ESCAPE stored g_ic+[304] to memory
+libnet80211.s ieee80211_sta.o ieee80211_sta_new_state 0xaee ESCAPE arg a5=g_ic+[0] to wifi_log
+libnet80211.s ieee80211_sta.o sta_auth_sae 0x15a INDIRECT-JUMP (state dropped)
+libnet80211.s ieee80211_sta.o sta_auth_sae 0x168 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s ieee80211_sta.o sta_recv_assoc 0x218 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s ieee80211_sta.o sta_recv_assoc 0xf6 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s ieee80211_sta.o sta_recv_assoc 0x408 ESCAPE arg a0=g_ic+[0] to ieee80211_set_shortslottime
+libnet80211.s ieee80211_sta.o sta_recv_assoc 0x408 ESCAPE arg a0=g_ic+[0] to ieee80211_set_shortslottime
+libnet80211.s ieee80211_sta.o sta_recv_assoc 0x720 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s ieee80211_sta.o sta_recv_assoc 0x720 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state
+libnet80211.s ieee80211_sta.o sta_recv_mgmt 0x7f2 COMPUTED g_ic+? (a4,a4,a5)
+libnet80211.s ieee80211_sta.o sta_recv_mgmt 0xa80 COMPUTED g_ic+? (a5,a5,s6)
+libnet80211.s ieee80211_sta.o sta_recv_mgmt 0x912 COMPUTED g_ic+? (a4,a4,a5)
+libnet80211.s ieee80211_sta.o sta_recv_mgmt 0x848 ESCAPE arg a0=g_ic+[0] to ieee80211_sta_new_state

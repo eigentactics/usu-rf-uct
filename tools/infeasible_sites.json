@@ -18939,6 +18939,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
         "reviewed": "2026-12-20",
         "review_notes": "APPROVE; edge cut 74->8e makes 0x94 unreachable; s0's other write (0x164) flows only to exits."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x170",
+        "argument": "Counted two-way only through an out-of-domain fixture case (band stub returning 2); the taken arm needs chm_get_current_band() != chm_get_band_from_chan(ch). Both are 'li a0,1; ret' in wl_chm.o, the only definitions in the pinned archives, not ROM-bound and not referenced from ROM.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-domain-arms.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE."
       }
     ],
     "wifi_set_protocol_process": [
@@ -18951,6 +18961,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
         "reviewed": "2026-12-20",
         "review_notes": "APPROVE; edge cuts confirm every path passes 0x6c taken and one of 0x3a/0x56 not taken."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x22",
+        "argument": "Counted two-way only through an out-of-domain fixture case (protocol code 5); its taken arm needs s1 >= 5 after 0x14. Message +9 is written only by esp_wifi_set_protocol (jump table .rodata.esp_wifi_set_protocol: 1..4 or no post; 0 when band mode != 1) and esp_wifi_set_protocols (1..4 after the bitmap checks; 0 when band-mode bit 0 is clear), so s1 is in 0..4 for any band mode; the message is not written between the wrapper and the handler's load. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-domain-arms.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (applied): basis rests on s1 in {0..4} for every band-mode value; the earlier 'band mode is always 1' lemma was false (wifi_nvs_cfg_init memset) and is withdrawn."
       }
     ],
     "sta_input": [
@@ -18975,18 +18995,128 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
         "reviewed": "2026-12-20",
         "review_notes": "APPROVE-WITH-CHANGES (text only), applied: binding citation, object-bounds no-wrap, signal-6 dispatcher census, residual."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x1ca",
+        "argument": "Counted two-way only through out-of-domain fixture cases (threshold authmode 11/12); the fall-through needs authmode 11 or 12 at cfg+120. The only caller, wifi_set_config_process (+0x4f0, +0x54e, a0 = message+20), rejects authmode > 16 and 11/12 at +0x130..+0x140, which dominate both calls; its only later store to that field writes 3; callees get the config only as a read-only source. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-domain-arms.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (applied): window cited by the 12-20 entry."
       }
     ],
     "wifi_scan_start_process": [
       {
         "archive": "libnet80211.a",
         "site": "0x8a",
-        "argument": "beqz s2 at 0x8a with s2 = a0 + 20 (a4 == 0 on the only path). a0 is the ioctl message: the handler's address is stored only at +4 of a fresh, non-NULL 68- or 24-byte allocation by esp_wifi_scan_start / esp_wifi_promiscuous_scan_start, and every signal-6 dispatch carries NULL (handler not called) or an ioctl message (g_config_func and pp_post census). a0 + 20 lies within or at the end of the object, so it is not 0.",
+        "argument": "beqz s2 at 0x8a with s2 = a0 + 20 (a4 == 0 on the only path). a0 is the ioctl message: the handler's address is stored only at +4 of a fresh, non-NULL 68- or 24-byte allocation by esp_wifi_scan_start / esp_wifi_promiscuous_scan_start, and every signal-6 dispatch carries a non-NULL ioctl message (g_config_func, xphyQueue and pp_post census; ROM slot callers re-counted with romslots2.py, PROOF-ioctl-null-msg.md). a0 + 20 lies within or at the end of the object, so it is not 0.",
         "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-scan-msg-arg.md",
         "author": "claude/n80-s-ioctl (libnet80211 fan-out, strength-ioctl)",
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-51, 2026-12-20",
         "reviewed": "2026-12-20",
-        "review_notes": "APPROVE-WITH-CHANGES (text only), applied: object-bounds no-wrap, signal-6 dispatcher census; 'dereferenced' kept as context only."
+        "review_notes": "APPROVE-WITH-CHANGES (text only), applied: object-bounds no-wrap, signal-6 dispatcher census; 'dereferenced' kept as context only. 2026-12-20 (n80-s-ioctl3): census wording corrected after the signal-6 verification; conclusion unchanged."
+      }
+    ],
+    "wifi_send_mgmt_frame": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x128",
+        "argument": "Re-read of message+38 after 0x106 found it 0 (only predecessors 0x106 and 0x2ce); message private to the call (esp_wifi_send_mgmt_frm_internal copy), not written by the handler or by callees (msg+32 used as a memcmp/memcpy source only); a log hook holds no pointer to it. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-msg-reread.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x1a0",
+        "argument": "Re-read of message+20 after 0x96 found it 1 (0x19c reached only from 0xb4 and 0x174); message not written in between. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-msg-reread.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (applied): ieee80211_ioctl writes only +1 and +16; window cited by the 12-20 entry."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x272",
+        "argument": "Re-read of message+20; s3 != 0 at 0x26a only after 0x228 found +20 == 1; message not written in between. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-msg-reread.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (applied): as 0x1a0."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x288",
+        "argument": "Re-read of message+24; s3 != 0 only when +24 was 176 or 192 at 0x22c and 0x280 has already taken 176; message not written in between. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-msg-reread.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE."
+      },
+      {
+        "archive": "libnet80211.a",
+        "site": "0x2ca",
+        "argument": "Re-read of message+38 after 0x106 found it non-zero (0x2c6 reached only via 0x290 from 0x106 taken); message not written in between. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-msg-reread.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE."
+      }
+    ],
+    "wifi_softap_set_config": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x79e",
+        "argument": "Re-read of cfg+100 (authmode) at 0x792 after 0x272/0x278/0x28a (dominating) required <= 9; the body's own stores to +100 (0x5c, 0x24a) are not reachable from 0x278; callees get the config (message+20, wifi_set_config_process slot +208 only) only as a read-only source. Excludes the 2026-12-20 ruling 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-msg-reread.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (applied): window cited by the 12-20 entry."
+      }
+    ],
+    "wifi_get_sta_list_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xee",
+        "argument": "num <= s1 <= max_A in the loop; max_connection (s_wifi_nvs+1014) has no writer outside ppTask (direct stores, item 29, wifi_nvs_load, wifi_nvs_cfg_init clear, saved-AP record writers; all on ppTask) and the loop window's only call is ROM memcpy, so max_B == max_A; own stores stay below +180. Excludes the 2026-12-20 rulings 'app races on caller-owned buffers' and 'API message lifetime UB window'.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-sta-list-max-conn.md",
+        "author": "claude/n80-s-ioctl2 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-57, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "APPROVE-WITH-CHANGES (applied): cfg_init clear and saved-AP record writers added; both 12-20 rulings cited."
+      }
+    ],
+    "ieee80211_ioctl_process": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0xc",
+        "argument": "NULL-message arm. Direct caller ieee80211_ioctl +0x1d0 passes its argument tested non-NULL at +0xa; the only other route is g_config_func (single writer pp_register_config_cb <- ic_register_config_cb <- ieee80211_ioctl_init), called by ROM ppTask for signal 6 with the queued parameter. xphyQueue's only live sender is flash pp_post (ROM pp_post reachable only via the unreferenced __call_pp_post stub). Signal 6 is posted only by ieee80211_ioctl +0x150 with the non-NULL message; constant signals 5, 7 (25 direct callers), 8 (timer post callback), 13-17, 22-27, 29; computed signals are the TX-descriptor AC nibble in 0..4 (writer census; ppTxPkt's assert-hang backstop for descriptors outside it). An app sending directly to the ROM-exported xphyQueue is out of domain.",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-ioctl-null-msg.md",
+        "author": "claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-58, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "CONFIRMED; census additions applied (signal 8, caller count 25, xphyQueue assumption, assert-hang backstop reliance)."
+      }
+    ],
+    "ieee80211_set_gtk": [
+      {
+        "archive": "libnet80211.a",
+        "site": "0x6",
+        "argument": "NULL-address arm. Only caller esp_wifi_set_ap_key_internal +0x2e (a0 = its addr argument); its only caller is wpa_auth.c:225 (static inline wpa_auth_set_key), whose addr is the broadcast_ether_addr literal or sm->addr = sm + 8 with sm tested non-NULL by wpa_auth_sm_event or wpa_sm_step on every path (review-16 guarded value plus constant).",
+        "evidence": "evidence/c3-snowball-08/libnet80211/strength-ioctl/PROOF-set-gtk.md",
+        "author": "claude/n80-s-ioctl3 (libnet80211 fan-out, strength-ioctl)",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-58, 2026-12-20",
+        "reviewed": "2026-12-20",
+        "review_notes": "CONFIRMED; no edits. The earlier *addr read in esp_wifi_set_ap_key_internal is not used as an argument."
       }
     ],
     "esp_wifi_mesh_tx": [

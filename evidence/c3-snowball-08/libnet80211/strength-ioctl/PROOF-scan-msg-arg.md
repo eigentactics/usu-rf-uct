@@ -64,27 +64,25 @@ even if another party were to change the message's bytes.
 
 ieee80211_ioctl_process is also `g_config_func`. ROM ppTask (bound `ppTask = 0x40001720`, absolute
 in the retail ELF) calls it for signal 6 with the queued parameter. So the step "a handler's a0 is
-always an ioctl message" needs every way a signal-6 parameter can be produced. This census was
-done by infeasible review 51 (`slot2.py`, `rd51.py`) and re-run here:
+always an ioctl message" needs every way a signal-6 message can be produced.
 
-- **The callback.** `g_config_func` is written only by pp_register_config_cb, which is called only
-  from ic_register_config_cb, which is called only from ieee80211_ioctl_init with
-  `ieee80211_ioctl_process`. In the rev0, rev3 and rev101 ROMs it is only read, in ppTask.
-- **Flash pp_post callers.** These post constant signals 5, 8, 13–17, 22–27 and 29. pp.o (three
-  sites) and lmacTxFrame post a computed signal `(x>>4)&15`, and always with parameter 0.
-  ieee80211_ioctl posts signal 6 with its non-NULL message (+0x14e). ic_pp_post has no caller.
-- **ROM.** The ROM pp_post and `__call_pp_post` have no ROM referrers. ROM code reaches pp_post only
-  through `pp_wdev_funcs+4`, which wdev_funcs_init sets. In each of the three ROMs, the only `+4`
-  slot calls are:
-  - ppMapWaitTxq, with parameter 0 on every path;
-  - lmacProcessRxSucData, lmacPostTxComplete, lmacProcessAllTxTimeout and lmacProcessCollisions,
-    with signals 22–25 and parameter 0.
+The full census is in [PROOF-ioctl-null-msg.md](PROOF-ioctl-null-msg.md), with tools in `sig6/`.
+It covers:
+- the writers and readers of `g_config_func`;
+- the senders on `xphyQueue`;
+- every flash pp_post caller;
+- the ROM `pp_wdev_funcs+4` slot callers from `sig6/romslots2.py`: 333, 326 and 319 slot loads in
+  rev0, rev3 and rev101;
+- the writers of the TX-descriptor nibble that the computed-signal posters read.
 
-  `slot2.py` finds 5 hits in each ROM.
+Infeasible review 51 counted the ROM slot callers with `slot2.py`. That tool sees only loads that
+carry objdump's symbol comment, about 100 per ROM, so its count is superseded by `romslots2.py`.
+The callers it missed post constant signals or the nibble, so the conclusion is unchanged.
 
-So every signal-6 dispatch carries either NULL or an ieee80211_ioctl message. With NULL,
-ieee80211_ioctl_process takes its +0xc arm and never calls a handler. So whenever a message handler
-runs, its a0 is a message that one of the public wrappers allocated.
+Result: the only signal-6 poster is ieee80211_ioctl (+0x150), with the message it tested non-NULL
+(+0xa), and every computed signal is in 0..4. So whenever ppTask dispatches signal 6,
+ieee80211_ioctl_process receives a message that one of the public wrappers allocated, and it
+passes that message to the handler (`a2..a6`).
 
 ## Conclusion
 
