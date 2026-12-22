@@ -1122,3 +1122,55 @@ step, which timed out by design.
     deauthentication.
 
 README counts: libnet80211 whole 940 / candidate 282; total whole 2,858 / candidate 5,461.
+
+
+## Round apiz5 (2026-12-21): the board's SoftAP with our own stations, scenario z5 (board queue item 5)
+
+**Setup.** Two of our own C3 boards and the rig card; there is no rig AP. The measured board runs its own
+SoftAP on channel 1, with a per-round random SSID and passphrase and at most 2 stations. The peer C3 runs
+`targets/esp32c3/wifi-peer` with the new option `C3_PEER_STA_RELAY` (a retail image). It is a station of the
+SoftAP with the LR protocol bit on, rejoins whenever it is dropped, and sends a frame every 200 ms to the rig
+card through the SoftAP. The rig card joins as a station with nmcli: its permanent MAC, a saved-nowhere
+profile deleted after each step. The steps:
+1. WPA2. Both stations join, and the peer's frames to the rig card are relayed for 10 s.
+2. The rig card rejoins with NetworkManager power save on, and the SoftAP sends it a 200-frame downlink
+   burst.
+3. The SoftAP turns WPA3-SAE (PMF required). The peer and the rig card join with SAE.
+4. WPA2 with the LR bit on the SoftAP. The peer rejoins with LR on both ends and gets a downlink.
+
+TX was capped at 10 dBm and read back on both boards. The rig card's radio was set to 10 dBm (reported
+3 dBm) and restored to auto. The passphrase was deleted after the round. Both boards' images were read back
+before the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed. Every join completed on both images.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole:
+- `ieee80211_setup_lr_rates`, from `recv_assoc`;
+- `hostap_recv_ctl`, from `hostap_input`. This is reach only, by ordinary traffic from our own power-save
+  station; it stays held (private) for cases and proofs.
+
+The SoftAP power-save buffering bodies that ran here (`ieee80211_psq_is_buff_pkt`, `ieee80211_set_tim`,
+`ieee80211_hostapd_ps_txcb`) were already whole. The other `ieee80211_psq_*` candidates were not entered.
+
+
+## Round apiz6 (2026-12-21): CSI from a hand-written config, scenario z6 (board queue item 6)
+
+**Setup.** One C3 board and the rig's own hostapd AP (`wpa2-plain`, channel 1, per-round random SSID and
+passphrase). Board TX is capped at 10 dBm and read back. Wi-Fi is re-initialised with `csi_enable = 1`, then:
+1. The CSI config and receive callback are set and CSI is turned on. The callback only counts; no CSI data
+   is kept or printed.
+2. The board joins, sends 50 uplink frames, and receives 4 s of AP-to-board frames.
+3. CSI is turned off. A second config with manual scaling is set, and CSI is turned on and off again.
+4. The board leaves.
+
+The passphrase, hostapd config and log were deleted after the round. The board's image was read back before
+the first flash, then restored and read back afterwards.
+
+**Result.** Retail and source both passed, and the join completed on both images. Callback counts were
+about 1,100 per image.
+
+**Promotions.** `promote` moved 2 bodies from candidate to whole, both from `ieee80211_ioctl_process`:
+`wifi_set_csi` and `wifi_csi_set_config`. These are two of the 27 entries in `dispositions.json`'s
+`withdrawn` group (CSI).
+
+README counts: libnet80211 whole 944 / candidate 278; total whole 2,862 / candidate 5,457.
