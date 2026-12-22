@@ -207,6 +207,31 @@ class Classification(unittest.TestCase):
                     self.assertEqual(ledger["entries"][key][field], value, (key, field))
 
 
+class StaticCopyAttribution(unittest.TestCase):
+    """Coordinator ruling 2026-12-21 (n80-triage P2): an ambiguous row credits only a listed
+    (key, caller) pair whose caller sits in the key's own member; everything else fails closed."""
+    ENTRIES = {
+        "ieee80211_is_action_category_robust": {"member": "ieee80211_hostap.o"},
+        "ieee80211_is_action_category_robust@ieee80211_sta.o": {"member": "ieee80211_sta.o"},
+        "sta_recv_mgmt": {"member": "ieee80211_sta.o"},
+        "hostap_recv_mgmt": {"member": "ieee80211_hostap.o"},
+    }
+
+    def row(self, key, caller, other):
+        return {"key": key, "member": self.ENTRIES[key]["member"], "caller": caller, "shared_with": [other]}
+
+    def test_listed_pair_in_own_member_is_credited(self):
+        sta, ap = "ieee80211_is_action_category_robust@ieee80211_sta.o", "ieee80211_is_action_category_robust"
+        self.assertEqual(rr.static_copy_key(self.ENTRIES, self.row(sta, "sta_recv_mgmt", ap)), sta)
+        self.assertEqual(rr.static_copy_key(self.ENTRIES, self.row(ap, "hostap_recv_mgmt", sta)), ap)
+
+    def test_other_member_or_unlisted_caller_fails_closed(self):
+        sta, ap = "ieee80211_is_action_category_robust@ieee80211_sta.o", "ieee80211_is_action_category_robust"
+        self.assertIsNone(rr.static_copy_key(self.ENTRIES, self.row(ap, "sta_recv_mgmt", sta)))
+        self.assertIsNone(rr.static_copy_key(self.ENTRIES, self.row(sta, "hostap_recv_mgmt", ap)))
+        self.assertIsNone(rr.static_copy_key(self.ENTRIES, self.row(sta, "unlisted_caller", ap)))
+
+
 class DryRun(Fixture):
     """--dry-run writes nothing: ledger, receipts and the classification file are byte-identical
     afterwards (2026-12-19: apply ignored --dry-run and rewrote a working tree's ledger)."""

@@ -334,6 +334,34 @@ def ambiguous_keys(entries, root=ROOT):
     return out
 
 
+# Coordinator ruling 2026-12-21 (n80-triage P2): when two ledger keys share one C source (a static
+# copy of NAME in two members), a coverage row for that symbol is ambiguous by name, but the caller's
+# relocation names its own member's static copy, so the caller tells which copy ran. Only the
+# (key, caller) pairs below are credited: each was checked against the pinned archive (objdump -r of
+# the caller's member shows an R_RISCV_CALL to the member-local 't' symbol; libnet80211.a ce1d11b7...).
+# Fail closed for every other ambiguous row.
+STATIC_COPY_CALLERS = {
+    ("ieee80211_is_action_category_robust@ieee80211_sta.o", "sta_recv_mgmt"),
+    ("ieee80211_is_action_category_robust@ieee80211_sta.o", "sta_bip_check"),
+    ("ieee80211_is_action_category_robust", "hostap_recv_mgmt"),
+    ("ieee80211_is_action_category_robust", "add_mic_ie_bip"),
+}
+
+
+def static_copy_key(entries, row):
+    """The ledger key an ambiguous coverage row credits under STATIC_COPY_CALLERS, or None."""
+    key, caller = row.get("key"), row.get("caller") or ""
+    if (key, caller) not in STATIC_COPY_CALLERS or key not in entries:
+        return None
+    caller_entry = entries.get(caller)
+    if not caller_entry or caller_entry["member"] != entries[key]["member"] or row.get("member") != entries[key]["member"]:
+        return None
+    sharing = [key] + [k for k in row.get("shared_with", []) if k in entries]
+    if [k for k in sharing if entries[k]["member"] == caller_entry["member"]] != [key]:
+        return None
+    return key
+
+
 def override_runs(report, runs):
     """(method, the OVERRIDE_RUNS runs that count) for one rom_override.REACHED report. A
     jtag_reach.py report gives "jtag" observations, and a run counts only if the report marks it
@@ -352,8 +380,8 @@ def collect(entries, root=ROOT, dates=None):
     seen = set()
     ambiguous = ambiguous_keys(entries, root)
 
-    def add(key, obs):
-        if obs["method"] in ("coverage", "override") and key in ambiguous:
+    def add(key, obs, attributed=False):
+        if obs["method"] in ("coverage", "override") and key in ambiguous and not attributed:
             return
         ident = (key, obs["method"], obs["workload"], obs["caller"])
         if ident not in seen:
@@ -382,6 +410,13 @@ def collect(entries, root=ROOT, dates=None):
                 how = row.get("how") if method == "trace" and str(row.get("how", "")).startswith("tail") else None
                 add(key, observation(method, image, caller, None, workload, "pass",
                                      job_date(directory, dates.get(path)), path, how))
+        if method == "coverage":
+            for row in report.get("ambiguous", []):
+                key = static_copy_key(entries, row)
+                if key:
+                    add(key, observation(method, image, row["caller"], None, workload, "pass",
+                                         job_date(directory, dates.get(path)), path),
+                        attributed=True)
     # trace: link-audit observed callers on the entry's own source object
     for audit in sorted(fixtures.rglob("link-audit.json")):
         data = json.loads(audit.read_text())

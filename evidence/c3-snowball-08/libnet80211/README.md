@@ -721,6 +721,142 @@ The 21 FTM entries are all of group D (the 2026-12-20 FTM ruling), including
   is unmeasured, not unreached.
 
 
+## Triage (2026-12-21): one status for every candidate, and the board queue
+
+[`triage-20261221.json`](triage-20261221.json) gives every libnet80211 ledger candidate on main exactly
+one status (300 at triage; 299 after the P2 promotion below). [`triage-20261221/build_triage.py`](triage-20261221/build_triage.py) builds it from
+the ledger, `dispositions.json`, `tools/unintegrated-bodies.txt` and the decisions below. Two unmerged
+refs count as pending state, by SHA: the board lane's promotions (`claude/c3-reach` d4e25092, rounds
+apiz3 to apiz4b) and the desk-4b FTM dispositions (`claude/pp-desk-4b` d0e86f9a).
+
+| Status | Bodies | Meaning |
+|---|---:|---|
+| disposed | 193 | in `dispositions.json` on main; each row cites the commit and README section that argued it |
+| disposed-pending-merge | 25 | the FTM bodies desk 4b disposes under the two 2026-12-21 FTM rulings |
+| disposed-new | 4 | added here (below) |
+| reached-pending-merge | 18 | promoted on `claude/c3-reach` (apiz3, apiz4a, apiz4b) |
+| held | 14 | held (private); see coordinator |
+| already-run-not-entered | 19 | a run round targeted it; the row says why it missed and what fixes it |
+| board-route | 21 | never targeted; the row names its queue round |
+| blocked | 3 | `ieee80211_search_node` (its ROM-equivalence pair, rom-equiv-triage-04); `ieee80211_add_ie_vendor_esp_manufacturer` and `cnx_sta_connect_led_timer_cb` (the g_ic writer census, P4) |
+| analysis-debt | 2 | the two vendor-HT bodies (coordinator ruling 2026-12-21, below) |
+| untriaged | 0 | |
+
+The two P4 bodies depend on the anchor-aware g_ic writer census (`globals/globflow.py`), which was
+not finished at handover.
+- `ieee80211_add_ie_vendor_esp_manufacturer` runs only for a non-NULL user-IE slot at
+  g_ic+136..+152. The only relocation to those slots is in `wifi_set_user_ie` (no-c3-caller).
+- `cnx_sta_connect_led_timer_cb` is armed only when g_ic+536 == 1 (desk B's debt).
+
+If the census finds no other writer, each becomes disabled-by-esp-idf.
+
+### New dispositions (proposal)
+
+- **`wifi_softap_cur_max_ap_bss_num`, no-c3-caller.** Its address goes only into `net80211_funcs`
+  slot 184. Review 56's CFG tracer finds no flash reader of that slot in any of the 17 archives. In the
+  rev0, rev3 and rev101 ROMs the only readers are the ROM copies of `cnx_node_search` and
+  `cnx_node_is_existing`. ESP-IDF's ROM linker script comments out both bindings, and no ROM code
+  calls them.
+- **`scan_parse_ht2040_coex` and `ieee80211_parse_obss_scan_param`, disabled-by-esp-idf.** Every
+  call is guarded by bit 0 of g_ic+572, the HT20/40 flag of desk B's `cnx_obss_scan` entries. Only the
+  private `wifi_ioctl_ht2040_set` sets it, and desk B's writer check covers the word. apiz4a step 7
+  (HT40+ with an OBSS interval) entered neither, as predicted.
+- **`ieee80211_add_htcap_vendor` and `ieee80211_add_htinfo_vendor`: analysis debt, not disposed.**
+  Both need the vendor-form HT path. Only vap+324 bit 28 opens it: the STA tests the bit before the
+  call, and the IE parsers capture a vendor HT element only when it is set. No flash store sets that
+  bit, but the vap is a heap object. Under the coordinator's 2026-12-21 ruling, a heap-field gate
+  without a points-to lemma is analysis debt. apiz4a step 6 (vendor HT elements from hostapd) entered
+  neither.
+- **`ieee80211_recv_sa_query_resp`, rig-gap.** A response comes only from a peer that is still
+  associated with keys when our C3 queries it. Our C3 queries only after a trigger that an ordinary
+  peer sends when it has torn down or lost those keys. So only a forged trigger gets a response.
+  apif-b reached the query and its timeout, never the response.
+
+### What the earlier rounds missed
+
+- **The A-MSDU TX helpers (apiz1).** `ieee80211_encap_amsdu` aggregates the frames still queued on
+  `s_tx_cacheq` behind the one it is encapsulating. `ieee80211_post_hmac_tx` queues each frame and
+  wakes the pp task, and that task runs `ieee80211_output_process`, one frame per dequeue. The apiz1
+  uplink task ran below the pp task, so it never had a second frame queued. Under review 54's node
+  premise (`ampdu_tx_enable = 0`), `send_check` passes ordinary frames, so the README's "no frame
+  passed send_check" was not shown. The phase needs a sender above the pp task (Q1-A). In domain,
+  app tasks may run at any priority. `ieee80211_amsdu_adjust_last_length` has no caller (disposed).
+- **`ieee80211_is_action_category_robust@ieee80211_sta.o` (six rounds).** It was entered from
+  `sta_recv_mgmt` in apiq, apiz1, apiz3, apiz3b, apiz4a and apiz4b. Both copies share one C source,
+  so the coverage row is ambiguous and nothing was credited. The caller's relocation names its own
+  member's static, so the caller tells which copy ran.
+  - Coordinator ruling 2026-12-21: credit that copy.
+  - `tools/reach_receipts.py` now does so for the (key, caller) pairs in `STATIC_COPY_CALLERS`, each
+    checked against the pinned archive. Every other ambiguous row still fails closed.
+  - `reach_receipts.py promote --fixture c3-snowball-08/libnet80211` then moved this key to whole,
+    from apiq and apiz1.
+- **Unlinked sources.** Five bodies are in `tools/unintegrated-bodies.txt`, so no board image
+  instruments them, although apiy and apip ran their callers. These are
+  `ieee80211_regdomain_get_country_info`, `scan_set_max_offchan_duration`,
+  `wifi_nvs_get_sta_listen_interval`, `ieee80211_add_ie_vendor_esp_now` and
+  `esp_wifi_sta_get_negotiated_phymode_local` (P1).
+- **ROM override (apiz1r).** ROM `ieee80211_search_node` calls `net80211_funcs` slot 24
+  (`wifi_is_started`) on every node lookup, and slot 60 (`ieee80211_is_tx_allowed`) on its success
+  path. Neither was recorded, so first check what the override image stores in those slots (Q1r).
+  `ieee80211_output_pending_eb` needs frames queued off-channel, and z1 never scanned while
+  associated.
+- **Single conditions.**
+  - `band2str` needs the STA in RUN when the SoftAP config fails the channel check (apiz4a step 11).
+  - `ieee80211_add_supportedchannels` needs the AP's Spectrum Management bit, which hostapd sets only
+    with `ieee80211h=1` (apiz4a step 4).
+  - `ieee80211_public_action_recv_mesh_awake` runs on the root, but apif-v measured the child.
+- **Mesh.** In apif-x the root was never fixed and no root conflict arose. Two nodes give no second
+  candidate parent. Why `_cnx_start_connect_without_scan` was not entered is not shown (Q3).
+
+### Board queue (for the board agent)
+
+It excludes the rounds already run (apih through apiz4b). Full scenarios, configurations and expected
+callers are in the JSON's `board_queue`. Radio, image and credential rules are as for apiz1 and
+apiq2.
+
+1. **Q1, scenario z5: one board, our hostapd AP, 12 bodies.**
+   - A: A-MSDU bursts from an app task at `configMAX_PRIORITIES - 1`. Expected: the length check,
+     encap check and adjust-head helpers.
+   - S: a passive scan of channels 1 and 6 with `home_chan_dwell_time` while associated and
+     streaming. Expected: the inter-channel timer bodies. The timer's arming bit (g_scan word 0
+     bit 9) has no writer identified at the desk, so this phase is a test.
+   - H: hostapd with `ieee80211d=1`, `ieee80211h=1` and `spectrum_mgmt_required=1`. Expected:
+     Supported Channels.
+   - W: SAE with a wrong passphrase. Expected: the auth timeout chain.
+   - B: APSTA. Set the manual country 1–5 while associated, then a SoftAP config on channel 6.
+     Expected: `band2str`.
+   - C: `csi_enable = 1` with the CSI APIs. Counts only.
+2. **Q1r: phases A and S on the ROM-override image, 3 bodies.** Check first what the override ELF
+   stores in `net80211_funcs` slots 24 and 60. If they hold the C bodies and Q1r still records
+   nothing, use JTAG plain reach.
+3. **Q2: the measured SoftAP with our two C3 stations, 10 bodies.** WPA2 with PMF required, LR in the
+   protocol, and the default AP netif. Peer 1 has A-MSDU TX and a high-priority sender.
+   1. Peer 1 joins.
+   2. Peer 1 sends unicast to peer 2 and broadcast bursts.
+   3. Peer 1 sends ESP-NOW to the SoftAP.
+   4. Peer 1 enters max-modem PS while the SoftAP floods it.
+   5. Peer 1 resets without deauthentication and rejoins.
+4. **Q3: mesh with libnet80211 coverage, 8 bodies.**
+   - M1: the apif-v roles swapped (the measured board is the root).
+   - M2: a PS root with a non-PS child.
+   - M3: fix and unfix the elected root.
+   - M4: the child sends while its root resets.
+   - M5: three boards for a second candidate parent (lowest priority).
+5. **Q4: OWE transition from our hostapd OWE BSS and a peer C3 open SoftAP, 2 bodies.** The peer
+   carries the transition element through `esp_wifi_set_vendor_ie`. The coordinator approved this as
+   peer configuration on 2026-12-21.
+
+Prerequisites outside the board:
+- **P1:** integrate the five unlinked sources, then rerun apiy steps 2, 3, 6 and 7 and apip step 3.
+- **P2 (done):** static-copy attribution (ruling 2026-12-21, applied).
+- **P3:** rom-equiv-triage-04 for `ieee80211_search_node`.
+- **P4:** finish the g_ic writer census for g_ic+136..155 and +536.
+
+Regenerate: `python3 -B evidence/c3-snowball-08/libnet80211/triage-20261221/build_triage.py`. The
+static evidence (relocations, guard offsets, slot tracer runs, the g_ic census) used the pinned
+archives and `globals/globflow.py`. No retail disassembly is committed.
+
+
 ## Desk B: the other members, dispositions (2026-12-20)
 
 **Scope.** The 122 libnet80211 candidates outside `ieee80211_api.o` and `ieee80211_ioctl.o` that had no
