@@ -1648,3 +1648,17 @@ So the station never selects this hostapd OWE BSS as a candidate. The blocker is
 against this hostapd configuration, not in discovery, `bssid_set` or the transition element. The next step
 needs a look at hostapd's OWE/RSN settings (`security_ap` owe profile) or verbose station logs. No promotion.
 Evidence: `apiqs2d-20261222T094115/`, `apiqs2c-20261222T095200/`, `apiqs2c2-20261222T100051/`.
+
+## Board round apiqs6 (cnx_update_bss_more 0x54 witness): attempt (2026-12-22)
+
+This round tests the witness proposed in `sweep2/README.md` (in domain per review 78), as probe scenario
+`qs6`. The board is the fixed mesh root, joined to our hostapd router on channel 1. It then:
+1. turns self-organised networking off: `esp_mesh_set_self_organized(0, 0)` returned 0;
+2. switches to AP-only mode: `esp_wifi_set_mode(WIFI_MODE_AP)` returned 0;
+3. re-caps TX and reads it back;
+4. runs five passive scans of channel 1.
+
+Every scan returned `ESP_FAIL`, in both retail and source. So no beacon was parsed in AP-only mode with the
+mesh started, and the 0x54 NULL arm was not reached. Had it been reached, retail would fault at the vap
+dereference that follows the test; no fault occurred. The board was restored and read back (factory-ok).
+Evidence: `apiqs6-20261222T101301/`.
