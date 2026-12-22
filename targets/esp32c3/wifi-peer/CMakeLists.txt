@@ -49,6 +49,11 @@ option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b
 option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the router is the rig AP (scenario x)" OFF)
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
 option(C3_PEER_MESH_ROUTER_BSSID "Mesh scenarios: the mesh config carries the rig AP's BSSID as router BSSID (scenario m4)" OFF)
+# Scenario z9 (n80-triage Q4): an open SoftAP (SSID C3_PEER_SSID, MAC C3_PEER_AP_MAC, rig channel) whose beacons and probe
+# responses carry a standard OWE Transition Mode element (esp_wifi_set_vendor_ie, OUI 50:6F:9A type 0x1C) naming
+# the rig's OWE BSS (C3_PEER_OWE_BSSID, C3_PEER_ROUTER_SSID). Peer configuration through a public API, not injection.
+option(C3_PEER_OWE_OPEN "Open SoftAP advertising an OWE Transition Mode element (scenario z9)" OFF)
+set(C3_PEER_OWE_BSSID "$ENV{C3_PEER_OWE_BSSID}" CACHE STRING "The rig OWE BSS's BSSID (scenario z9)")
 # Scenario z5 (board queue item 5): a station on the board's own SoftAP (SSID/PSK C3_PEER_ROUTER_SSID/_PSK, WPA2
 # or SAE as the SoftAP offers, LR protocol bit on) that sends a frame every 200 ms to C3_PEER_RELAY_MAC (the rig
 # card, also a station of that SoftAP) and rejoins whenever it is dropped.

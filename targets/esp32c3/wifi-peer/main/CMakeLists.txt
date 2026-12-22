@@ -40,3 +40,8 @@ if(C3_PEER_Q2_LEAD)
     string(REPLACE ":" ",0x" target "0x${C3_PEER_TARGET_AP_MAC}")
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_Q2_LEAD "C3_PEER_TARGET_AP_MAC_BYTES=${target}")
 endif()
+if(C3_PEER_OWE_OPEN)
+    string(REPLACE ":" ",0x" owe "0x${C3_PEER_OWE_BSSID}")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_OWE_OPEN "C3_PEER_OWE_BSSID_BYTES=${owe}"
+        "C3_PEER_ROUTER_SSID=\"${C3_PEER_ROUTER_SSID}\"")
+endif()

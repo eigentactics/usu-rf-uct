@@ -361,6 +361,43 @@ static void relay_main(void)
 }
 #endif
 
+#ifdef C3_PEER_OWE_OPEN
+// Scenario z9 (n80-triage Q4): an open SoftAP on the rig channel whose beacons and probe responses carry a standard
+// OWE Transition Mode element (Wi-Fi Alliance OUI 50:6F:9A, type 0x1C: BSSID, SSID length, SSID) naming the rig's
+// OWE BSS. Nobody needs to send data; the board only joins.
+static void owe_open_main(void)
+{
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP));
+    const uint8_t ap_mac[6] = {C3_PEER_AP_MAC_BYTES};
+    ESP_ERROR_CHECK(esp_wifi_set_mac(WIFI_IF_AP, ap_mac));
+    wifi_config_t ap = {.ap = {.ssid = C3_PEER_SSID, .ssid_len = sizeof C3_PEER_SSID - 1, .channel = C3_PEER_CHANNEL,
+                               .authmode = WIFI_AUTH_OPEN, .max_connection = 1}};
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap));
+    ESP_ERROR_CHECK(esp_wifi_start());
+    ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
+    static uint8_t buf[sizeof(vendor_ie_data_t) + 6 + 1 + 32];
+    vendor_ie_data_t *ie = (vendor_ie_data_t *)buf;
+    static const uint8_t owe_bssid[6] = {C3_PEER_OWE_BSSID_BYTES};
+    const size_t ssid_len = sizeof C3_PEER_ROUTER_SSID - 1;
+    ie->element_id = WIFI_VENDOR_IE_ELEMENT_ID;
+    ie->vendor_oui[0] = 0x50;
+    ie->vendor_oui[1] = 0x6f;
+    ie->vendor_oui[2] = 0x9a;
+    ie->vendor_oui_type = 0x1c;
+    memcpy(ie->payload, owe_bssid, 6);
+    ie->payload[6] = (uint8_t)ssid_len;
+    memcpy(ie->payload + 7, C3_PEER_ROUTER_SSID, ssid_len);
+    ie->length = (uint8_t)(4 + 6 + 1 + ssid_len);
+    printf("PEER owe beacon ie err=0x%x\n", (unsigned)esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_BEACON, WIFI_VND_IE_ID_0, ie));
+    printf("PEER owe probe resp ie err=0x%x\n", (unsigned)esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_PROBE_RESP, WIFI_VND_IE_ID_0, ie));
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("PEER owe open ap started power_qdbm=%d\n", power);
+    for (;;)
+        vTaskDelay(pdMS_TO_TICKS(30000));
+}
+#endif
+
 void app_main(void)
 {
     ESP_ERROR_CHECK(nvs_flash_init());
@@ -375,6 +412,9 @@ void app_main(void)
 #endif
 #ifdef C3_PEER_STA_RELAY
     relay_main();
+#endif
+#ifdef C3_PEER_OWE_OPEN
+    owe_open_main();
 #endif
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
     const uint8_t ap_mac[6] = {C3_PEER_AP_MAC_BYTES}, sta_mac[6] = {C3_PEER_STA_MAC_BYTES};

@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4) || defined(C3_MESH_SCENARIO_Z5) || defined(C3_MESH_SCENARIO_Z6) || defined(C3_MESH_SCENARIO_Z7)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P) || defined(C3_MESH_SCENARIO_S) || defined(C3_MESH_SCENARIO_Y) || defined(C3_MESH_SCENARIO_Z1) || defined(C3_MESH_SCENARIO_Z3) || defined(C3_MESH_SCENARIO_Z4) || defined(C3_MESH_SCENARIO_Z5) || defined(C3_MESH_SCENARIO_Z6) || defined(C3_MESH_SCENARIO_Z7) || defined(C3_MESH_SCENARIO_Z9)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -3283,6 +3283,66 @@ static esp_err_t softap_two_stations_z8(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_Z9
+// Scenario z9 (n80-triage Q4, coordinator-approved 2026-12-21): OWE transition from two of our own devices. The rig's
+// hostapd runs an OWE BSS on channel 1 (security_ap owe, SSID C3_MESH_SCEN_ROUTER, owe_transition_* naming the
+// peer's open BSS); the peer C3 (wifi-peer C3_PEER_OWE_OPEN) runs the open BSS C3_MESH_SCEN_ROUTER "-o" on channel 1,
+// advertising a standard OWE Transition Mode element that names the hostapd BSS. This board, with OWE enabled,
+// scans channel 1 passively and joins the open SSID twice. TX capped at C3_MESH_SCEN_TX_DBM and read back. Counts only.
+#define Z9_CALL(call, what) printf("CANDINFO scen-z9 %s err=0x%x\n", what, (unsigned)(call))
+static esp_err_t owe_transition_z9(void)
+{
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen-z9 tx power");
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-z9 tx power readback_qdbm=%d cap_qdbm=%d ok=%d\n", power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+    wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 300};
+    Z9_CALL(esp_wifi_scan_start(&scan, true), "scan passive ch1");
+    uint16_t found = 0;
+    esp_wifi_scan_get_ap_num(&found);
+    printf("CANDINFO scen-z9 scan count=%u\n", (unsigned)found);
+    /* Our own two BSSes only (the round's SSID prefix): authmode and channel, nothing else is printed. */
+    static wifi_ap_record_t recs[16];
+    uint16_t nrec = 16;
+    if (esp_wifi_scan_get_ap_records(&nrec, recs) == ESP_OK) {
+        for (unsigned i = 0; i < nrec; i++) {
+            if (strncmp((const char *)recs[i].ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1) == 0)
+                printf("CANDINFO scen-z9 own bss open=%d authmode=%d channel=%u\n",
+                       recs[i].ssid[sizeof C3_MESH_SCEN_ROUTER - 1] == '-', recs[i].authmode, recs[i].primary);
+        }
+    }
+    esp_wifi_clear_ap_list();
+    static const char open_ssid[] = C3_MESH_SCEN_ROUTER "-o";
+    for (int n = 0; n < 3; n++) {  /* 0: plain open join (control); 1, 2: OWE enabled */
+        wifi_config_t cfg = {0};
+        memcpy(cfg.sta.ssid, open_ssid, sizeof open_ssid - 1);
+        cfg.sta.channel = 1;
+        cfg.sta.owe_enabled = n > 0;
+        cfg.sta.threshold.authmode = WIFI_AUTH_OPEN;
+        cfg.sta.failure_retry_cnt = 2;
+        Z9_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config open ssid owe");
+        unsigned conn = scen_i_conn;
+        Z9_CALL(esp_wifi_connect(), "connect");
+        bool joined = scen_i_wait(&scen_i_conn, conn, 40);
+        wifi_ap_record_t ap = {0};
+        esp_err_t info = esp_wifi_sta_get_ap_info(&ap);
+        printf("CAND scen-z9 join %d joined=%d info=0x%x authmode=%d\n", n, joined, (unsigned)info, ap.authmode);
+        vTaskDelay(pdMS_TO_TICKS(5000));
+        unsigned disc = scen_i_disc;
+        Z9_CALL(esp_wifi_disconnect(), "disconnect");
+        scen_i_wait(&scen_i_disc, disc, 10);
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    printf("CANDINFO scen-z9 connects=%u disconnects=%u\n", scen_i_conn, scen_i_disc);
+    puts("CAND scen-z9 sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_Y
 #include "esp_now.h"
 // Scenario y (coordinator-approved 2026-12-20, board queue item 3): more public-API variants with the rig's own
@@ -3976,6 +4036,13 @@ static esp_err_t mesh_scenario_body(void)
     if (scen_qr_only) {
         ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
         return espnow_encrypted_qr();
+    }
+#endif
+#ifdef C3_MESH_SCENARIO_Z9
+    static volatile bool scen_z9_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_z9_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return owe_transition_z9();
     }
 #endif
 #ifdef C3_MESH_SCENARIO_Z8
