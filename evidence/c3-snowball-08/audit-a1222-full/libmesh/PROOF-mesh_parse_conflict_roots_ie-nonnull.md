@@ -15,8 +15,8 @@ At entry of `mesh_parse_conflict_roots_ie`, a0 ≠ 0 and a2 ≠ 0. Hence:
 
 | Site | Instruction | Arm without in-domain execution |
 |---|---|---|
-| 0x1e | `beqz a0,.L1610` | taken, 0x6e |
-| 0x28 | `beqz a2,.L1610` | taken, 0x6e |
+| 0x1e | a branch to .L1610 when a0 is zero | taken, 0x6e |
+| 0x28 | a branch to .L1610 when a2 is zero | taken, 0x6e |
 
 (a1, the IE pointer, may be NULL: 0x24 keeps both arms.)
 
@@ -29,11 +29,11 @@ references, all `R_RISCV_CALL` in `esp_mesh_parse_conflict_roots_ie` (same membe
 ## 2. The caller
 
 `esp_mesh_parse_conflict_roots_ie`:
-- +0x0 `beqz a0,.L1665` returns -1 when its a0 is NULL; +0x1a `mv s2,a0`.
-- +0xc `mv s1,a1`; +0x10 `beqz a1,.L1663` returns when its a1 is NULL.
-- +0x12 `mv s0,a2`; +0x14 `beqz a2,.L1663` returns when its a2 is NULL.
-- Each call passes a0 = s2 (+0x1a before the first call; `mv a0,s2` at +0x28, +0x36, +0x44) and
-  a2 = s1 (`mv a2,a1` at +0x16 with a1 = s1, then `mv a2,s1` at +0x26, +0x34, +0x42); a1 = the words
+- +0x0 a branch to .L1665 when a0 is zero returns -1 when its a0 is NULL; +0x1a s2 copied from a0.
+- +0xc s1 copied from a1; +0x10 a branch to .L1663 when a1 is zero returns when its a1 is NULL.
+- +0x12 s0 copied from a2; +0x14 a branch to .L1663 when a2 is zero returns when its a2 is NULL.
+- Each call passes a0 = s2 (+0x1a before the first call; a0 copied from s2 at +0x28, +0x36, +0x44) and
+  a2 = s1 (a2 copied from a1 at +0x16 with a1 = s1, then a2 copied from s1 at +0x26, +0x34, +0x42); a1 = the words
   at s0+0, +4, +8, +12.
 - s0, s1 and s2 are not written between the checks and the calls, and the callee preserves them (psABI
   callee-saved registers; the same assumption as review 40 item 4 for this archive).

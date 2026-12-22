@@ -41,7 +41,7 @@ and `sample30.txt` the hand sample. The 17 archives were hash-checked against
 - **Relocations.** All 968 relocations naming it are `symbol+0`: HI20, LO12_I and LO12_S only. There is
   no PCREL, no R_RISCV_32 and no addend.
   - All 500 LO12_I instructions are `lw`, so the address is never formed and never escapes.
-  - The single LO12_S is `esp_wifi_internal_set_log_level`+0xa (`sw a0`, after `bltu 7,a0`), in
+  - The single LO12_S is `esp_wifi_internal_set_log_level`+0xa (an instruction of kind sw, after a branch when 7 < (unsigned) a0), in
     libnet80211 `ieee80211_api.o`.
 - **Overlap.** The only way to overlap the word is an out-of-bounds store from a neighbouring object,
   which is retail UB.
@@ -66,7 +66,7 @@ gives 52 frontier edges. Most are gated:
 - `g_is_mesh_started` (mesh.o `.LANCHOR0`): send, get_subnet_nodes_*, ps_get_duties, get_tx_pending,
   print_txQ_waiting;
 - `g_mesh_is_root`: switch_channel, waive_root;
-- esp_mesh_init's pre-init fault at +0x56 (`lw 72(NULL)`, [P-abort-PMP]).
+- esp_mesh_init's pre-init fault at +0x56 (an instruction of kind lw, [P-abort-PMP]).
 
 Four edges have no init gate, and two of them are counterexamples:
 
@@ -75,7 +75,7 @@ Four edges have no init gate, and two of them are counterexamples:
      (`.LANCHOR83` in `.bss`).
    - Construction: before `esp_wifi_init`, call `esp_mesh_set_self_organized(true, false)`.
      1. The body stores `g_mesh_self_organized`=1, sees `a1`=0 and goes to `.L59` (+0x76).
-     2. It loads `g_log_level`=0, and `bgeu 2,0` is taken to 0xe6, the arm the proof calls infeasible.
+     2. It loads `g_log_level`=0, and a branch when 2 >= (unsigned) 0 is taken to 0xe6, the arm the proof calls infeasible.
    - No adapter is touched before the branch.
    - IDF documents no precondition: the `@attention` only says it is "used to dynamically modify whether
      to enable the self organizing". Under the 12-18/12-19 rulings and review 70 ({0,3} for
@@ -84,7 +84,7 @@ Four edges have no init gate, and two of them are counterexamples:
    - Same `!esp_mesh_is_nwk_inited()` shape (+0x72 → +0x7c).
    - 0xb4: before init, call it with `ssid_len` 0 and an all-zero BSSID, which equals `MESH_ZERO_ADDR`,
      a `.bss` object in mesh_io.o. Then +0x8e falls through, the memcmp at +0xa0 matches, +0xae loads
-     level 0, and `bgeu 2,0` is taken to 0x1a.
+     level 0, and a branch when 2 >= (unsigned) 0 is taken to 0x1a.
    - 0x13a: a password of length 1..7 reaches 0x13a the same way.
    - This is a counterexample unless the coordinator rules that `esp_mesh_set_router`'s `@attention`
      ("used to dynamically modify the router configuration after mesh is configured") is a documented
@@ -130,19 +130,19 @@ only through esp_mesh_init/start (review 40 item 5) and on the [P-abort-PMP] fau
   transfer. It finds exactly the 306 sites in the 124 bodies, with identical feasible/infeasible
   directions, and no extra block-local site in those bodies.
 - **Hand sample of 30** (random seed 74, `sample30.txt`).
-  - In all 30, the `lw …g_log_level`, the `li 2` and the branch sit in one block with no label or call
-    between them, and the direction is right: `bgeu 2,lvl` and `bltu 2,lvl` both resolve with lvl = 3.
+  - In all 30, the instruction of kind lw, the instruction of kind li and the branch sit in one block with no label or call
+    between them, and the direction is right: a branch when 2 >= (unsigned) lvl and a branch when 2 < (unsigned) lvl both resolve with lvl = 3.
   - Examples: mesh_connect_to_candidate 0x352 (`bltu`, feasible = taken 0x1fa), mesh_update_route_table
     0x128 (s2/a5 operands), mesh_nwk_task_main 0x17b8.
 - **Mutation.** I assembled eight planted functions into an archive (`mut/m.s`) with a positive control
   and ran classl.py on it. The control (same block) is listed, with the correct direction. All eight
   mutants are rejected:
   1. load in another block behind a branch;
-  2. a `call` between the load and the site;
+  2. a call between the load and the site;
   3. a load that reaches the site past a loop-head label;
   4. the loaded register clobbered before the site;
   5. a load from `g_log_level+4`;
-  6. an indirect `jalr` between;
+  6. an indirect an indirect call between;
   7. a jump-table label (`.rodata` `.word .L`) between;
   8. an `lbu` load.
 
@@ -150,8 +150,8 @@ only through esp_mesh_init/start (review 40 item 5) and on the [P-abort-PMP] fau
 - **Note.** classl.py doesn't check that the `lw`'s base register holds `%hi(g_log_level)`. At 31 sites
   the `lui` is in an earlier block: callee-saved s2/s3/s5/s6/s7/s9, or a5 across a branch.
   - I traced the only suspicious one by hand: mesh_nwk_task_main 0x2f06, where the linear-previous
-    `lui a5` is `g_mesh_ie+0x1f`. But `.L3326` (0x2f00) is reached only from 0x2dec, after
-    `lui a5,%hi(g_log_level)` at 0x2de8.
+    the upper-address load into a5 is `g_mesh_ie+0x1f`. But `.L3326` (0x2f00) is reached only from 0x2dec, after
+    the upper-address load of g_log_level into a5 at 0x2de8.
   - This is the usual HI20/LO12 pairing, but the proof's wording ("defined in the same basic block by an
     `lw` carrying LO12_I g_log_level") should say the base pairing is assumed, or the tool should check it.
 
@@ -166,7 +166,7 @@ only through esp_mesh_init/start (review 40 item 5) and on the [P-abort-PMP] fau
 
 ### B2. sc_add_bss 0x0: APPROVE
 - The two CALLs are at sc_wifi_scan_done+0xb8 and +0xf2.
-- `.L173` is entered only by `bnez s0` (+0x104).
+- `.L173` is entered only by a branch when s0 is non-zero (+0x104).
 - The `.L170`/`.L171` loop (memcmp only) and the path to +0xf2 don't write s0.
 
 ### B3. sc_ieee80211_data_extract: APPROVE
@@ -235,16 +235,16 @@ only through esp_mesh_init/start (review 40 item 5) and on the [P-abort-PMP] fau
 
 ### C3. mesh_send_process_flag: APPROVE
 - **Context.** esp_mesh_create_context returns 0, or s0 with `*(s0)` ≠ 0.
-- **esp_mesh_send.** Every path to +0x1dc passes the `andi s7,14; beqz` at +0x118/+0x11c. The only
+- **esp_mesh_send.** Every path to +0x1dc passes the s7 masked with 14; then a branch when it is zero at +0x118/+0x11c. The only
   entries into (0x11c, 0x1dc] are 0x3e0, 0x148 (→0x3e2) and 0x3f4, all downstream of 0x11e. s7 is not
   rewritten before the call; +0x23a lies only after it.
-- **esp_mesh_send_mgmt.** All paths to +0x1a0 pass `or s4,0x101a` or `or s4,0x1012`.
+- **esp_mesh_send_mgmt.** All paths to +0x1a0 pass s4 OR-ed with 0x101a or s4 OR-ed with 0x1012.
 
 ### C4. esp_mesh_ps_duty_cycle_get_process: APPROVE
 - **The slot.** The one reference is esp_mesh_quick_funcs_init (slot +0x98). Every `esp_mesh_quick_funcs`
   reader in libnet80211 and libpp uses other slots:
   - libpp reads +0x78, +0x80, +0x84, +0x88, +0x8c and +0x94;
-  - its `lw …,152(…)` loads use non-table bases.
+  - its an instruction of kind lw loads use non-table bases.
 
   The proof names only libnet80211; add libpp to the text. I did not re-check the ROM part (ROM ELFs not
   loaded).

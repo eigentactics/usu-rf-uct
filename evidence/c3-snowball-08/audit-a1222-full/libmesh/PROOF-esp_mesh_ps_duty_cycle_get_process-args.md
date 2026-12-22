@@ -19,10 +19,10 @@ a0 and a1 is NULL. Hence:
 
 | Site | Test | Arm without in-domain execution |
 |---|---|---|
-| 0x2a | `bnez a0` (reached only when a1 = 0, from 0xe) | fall-through 0x2c (a0 = a1 = 0) |
-| 0x36 | `bgeu 2, g_log_level` | both arms: only reached from 0x2c |
-| 0x48 | `beqz g_osi_funcs_p` | both arms: only reached through 0x36's fall-through |
-| 0x4e | `beqz _log_write` | both arms: as 0x48 |
+| 0x2a | a branch when a0 is non-zero (reached only when a1 = 0, from 0xe) | fall-through 0x2c (a0 = a1 = 0) |
+| 0x36 | a branch when 2 >= (unsigned) g_log_level | both arms: only reached from 0x2c |
+| 0x48 | a branch when g_osi_funcs_p is zero | both arms: only reached through 0x36's fall-through |
+| 0x4e | a branch when _log_write is zero | both arms: as 0x48 |
 
 (0x48/0x4e are already one-way; 0x2a becomes one-way once the a0 = a1 = NULL cases are labelled.)
 
@@ -36,10 +36,10 @@ a0 and a1 is NULL. Hence:
   ESP-IDF C sources do not name it.
 - **The slot's readers.**
   - `libnet80211.a` `wifi_mesh_ps_duty_cycle_get_process` loads `esp_mesh_quick_funcs`+0x98 by an
-    addend relocation (+0xc/+0x10) and tail-calls it (+0x1c `jr a5`) with **a0 = msg[12], a1 = msg[20]**
-    (+0x18/+0x1a), after `beqz a0` on the message (+0x16).
+    addend relocation (+0xc/+0x10) and tail-calls it (+0x1c an indirect jump through a5) with **a0 = msg[12], a1 = msg[20]**
+    (+0x18/+0x1a), after a branch when a0 is zero on the message (+0x16).
   - No other relocation names `esp_mesh_quick_funcs+0x98`. The other `esp_mesh_quick_funcs` users in
-    libnet80211 load other slots (12, 16, 28, 36, 40, 44, 48, 60, 112, 116; checked at each base load), and those in `libpp.a` load slots +0x78, +0x80, +0x84, +0x88, +0x8c and +0x94 (its `lw …,152(…)` loads use bases that are not the table; review 74).
+    libnet80211 load other slots (12, 16, 28, 36, 40, 44, 48, 60, 112, 116; checked at each base load), and those in `libpp.a` load slots +0x78, +0x80, +0x84, +0x88, +0x8c and +0x94 (its an instruction of kind lw loads use bases that are not the table; review 74).
   - The ROM exposes the table through `g_esp_mesh_quick_funcs_ptr` (`esp32c3.rom.ld`: 0x3fcdf8f0;
     stored by `net80211_data_ptr_init`). In the rev0, rev3 and rev101 ROM ELFs the pointer is loaded
     three times and the slots read are 148, 40 and 28 only; never 152.
@@ -50,16 +50,16 @@ a0 and a1 is NULL. Hence:
 
   | Sender (public API) | msg[12] (a0) | msg[20] (a1) |
   |---|---|---|
-  | `esp_mesh_get_active_duty_cycle` | `sw zero,12(a0)` at +0x56 | `sw sp,20(a0)` at +0x5a: a stack buffer |
-  | `esp_mesh_get_network_duty_cycle` | `sw zero,12(a0)` at +0x66 | `sw sp,20(a0)` at +0x6a |
-  | `esp_mesh_get_running_active_duty_cycle` | `sw a4,12(a0)`, a4 = sp+15 (+0x2c, +0x38) | `sw zero,20(a0)` at +0x3a |
+  | `esp_mesh_get_active_duty_cycle` | the word store of zero to a0+12 at +0x56 | the word store of sp to a0+20 at +0x5a: a stack buffer |
+  | `esp_mesh_get_network_duty_cycle` | the word store of zero to a0+12 at +0x66 | the word store of sp to a0+20 at +0x6a |
+  | `esp_mesh_get_running_active_duty_cycle` | the word store of a4 to a0+12, a4 = sp+15 (+0x2c, +0x38) | the word store of zero to a0+20 at +0x3a |
 
   So a0/a1 is either (0, stack address) or (stack address, 0). A stack address is never 0.
 
 ## 2. Consequence
 
-From 0xe (`beqz a1`) a1 = 0 leads to 0x28; there a0 is the stack address of the third sender, so 0x2a's
-`bnez a0` is always taken. Its fall-through, and 0x36/0x48/0x4e behind it, are never executed in domain.
+From 0xe (a branch when a1 is zero) a1 = 0 leads to 0x28; there a0 is the stack address of the third sender, so 0x2a's
+a branch when a0 is non-zero is always taken. Its fall-through, and 0x36/0x48/0x4e behind it, are never executed in domain.
 
 ## 3. What it does not claim
 

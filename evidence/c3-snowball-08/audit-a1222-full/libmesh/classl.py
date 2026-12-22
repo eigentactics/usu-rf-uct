@@ -5,7 +5,7 @@
 cannot call directly. With g_log_level == 3 after esp_wifi_init (review 70), exactly one outcome is feasible.
 Bodies an ungated public wrapper reaches before init (w5x_global_overrides.json "pre_init_bodies", the checked
 frontier of review 74) are excluded. Each site records whether the lw's base register was traced, in the same
-block, to `lui ... R_RISCV_HI20 g_log_level` ("hi_pairing": "checked") or the usual HI20/LO12 pairing is assumed
+block, to an upper-address load carrying R_RISCV_HI20 g_log_level ("hi_pairing": "checked") or the usual HI20/LO12 pairing is assumed
 ("assumed": the lui sits in an earlier block).
 usage: classl.py LIBMESH.a CALLER_ARGS.json EDGES_DIR REPORT.json OUT.json [W5X_GLOBAL_OVERRIDES.json]"""
 import json, re, subprocess, sys, glob, os

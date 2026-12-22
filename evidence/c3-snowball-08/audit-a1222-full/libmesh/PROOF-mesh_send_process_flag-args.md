@@ -17,10 +17,10 @@ At entry of `mesh_send_process_flag(ctx, flag)`: ctx ≠ 0, the word at ctx+0 �
 
 | Site | Instruction | Arm(s) without in-domain execution |
 |---|---|---|
-| 0x8 | `bnez a0,.L178` | fall-through 0xa (ctx NULL) |
-| 0x14 | `bgeu a5,a4,.L191` | both: only behind 0xa |
-| 0x6a | `bnez a5,.L180` (a5 = `lw 0(a0)`) | fall-through 0x6c (data NULL) |
-| 0x76 | `bgeu a5,a4,.L191` | both: only behind 0x6c |
+| 0x8 | a branch to .L178 when a0 is non-zero | fall-through 0xa (ctx NULL) |
+| 0x14 | a branch to .L191 when a5 >= (unsigned) a4 | both: only behind 0xa |
+| 0x6a | a branch to .L180 when a5 is non-zero (a5 = an instruction of kind lw) | fall-through 0x6c (data NULL) |
+| 0x76 | a branch to .L191 when a5 >= (unsigned) a4 | both: only behind 0x6c |
 
 0x26/0x2c and 0x88/0x8e lie only behind 0x14 and 0x76 (approved class A/B entries). The flag rule
 removes no site: every flag-bit arm keeps an in-domain witness (flags 2, 4, 8, 0xff, 0x101a…).
@@ -33,23 +33,22 @@ All 17 pinned archives: two references, `R_RISCV_CALL` at `esp_mesh_send` +0x1dc
 ## 2. ctx and ctx->data
 
 `esp_mesh_create_context` returns 0 (+0xc) or s0 = a `mesh_malloc(48)` result tested non-NULL (+0x38).
-On the second path it stores a second `mesh_malloc` result at s0+0 (+0x5a `sw a0,0(s0)`), returns s0
-only if that is non-NULL (+0x5c `bnez a0`), and otherwise frees s0 and returns 0 (+0x68/+0x70).
+On the second path it stores a second `mesh_malloc` result at s0+0 (+0x5a the word store of a0 to s0+0), returns s0
+only if that is non-NULL (+0x5c a branch when a0 is non-zero), and otherwise frees s0 and returns 0 (+0x68/+0x70).
 
-- `esp_mesh_send`: +0x196 calls it, +0x19e `mv s0,a0`, +0x1a0 `beqz a0,.L328`; between there and the
-  call (+0x1dc, a0 still the result) the only stores through a0 are `sw 40(a0)` (+0x1c6, +0x1d4) and
-  `sb 18(a0)` (+0x1d8); word 0 is only read (+0x1a4).
-- `esp_mesh_send_mgmt`: +0x15c, +0x164 `mv s1,a0`, +0x166 `beqz a0,.L246`; stores before +0x1a0 are
-  `sw 40(a0)` (+0x18a, +0x198) and `sb 18(a0)` (+0x19c).
+- `esp_mesh_send`: +0x196 calls it, +0x19e s0 copied from a0, +0x1a0 a branch to .L328 when a0 is zero; between there and the
+  call (+0x1dc, a0 still the result) the only stores through a0 are an instruction of kind sw (+0x1c6, +0x1d4) and
+  an instruction of kind sb (+0x1d8); word 0 is only read (+0x1a4).
+- `esp_mesh_send_mgmt`: +0x15c, +0x164 s1 copied from a0, +0x166 a branch to .L246 when a0 is zero; stores before +0x1a0 are
+  an instruction of kind sw (+0x18a, +0x198) and an instruction of kind sb (+0x19c).
 
 So ctx ≠ 0 and ctx+0 ≠ 0 at both calls. (Concurrency: the context is a fresh heap object not yet
 published to any queue or global, so no other task can write it.)
 
 ## 3. flag
 
-- `esp_mesh_send`: a1 = s7. s7 is written at +0x96 (`mv s7,a2`, the app's flag), +0xe8 (`ori 18`) and
-  +0x3d4 (`ori 10`), all before +0x118; every path to +0x1dc passes +0x118/+0x11c `andi a5,s7,14;
-  beqz a5,.L278` (`.L278` returns an error), and s7 is not written after it before the call.
+- `esp_mesh_send`: a1 = s7. s7 is written at +0x96 (s7 copied from a2, the app's flag), +0xe8 (an instruction of kind ori) and
+  +0x3d4 (an instruction of kind ori), all before +0x118; every path to +0x1dc passes +0x118/+0x11c a5 = s7 & 14; a branch to .L278 when a5 is zero (`.L278` returns an error), and s7 is not written after it before the call.
 - `esp_mesh_send_mgmt`: a1 = s4 = a1 | 0x101a (+0xce) or a1 | 0x1012 (+0xf8); every path to +0x1a0
   passes one of them (`.L231`/`.L233`, also reached from +0x2a2/+0x2a6). Both constants have bit 1 set.
 

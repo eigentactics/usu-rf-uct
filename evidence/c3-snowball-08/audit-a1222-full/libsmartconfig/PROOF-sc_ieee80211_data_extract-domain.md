@@ -13,10 +13,10 @@ cipher byte was 12.
 
 | Site | Outcome claimed unreachable | Fact |
 |---|---|---|
-| 0x0 `bgtz a1` | not taken (to 0x4: length <= 0) | F1 |
-| 0x32 `beqz a0` | taken (to 0x8: frame NULL) | F2 |
-| 0xb6 `blt s6,s1` | taken (to 0x8: length < header length) | F1 |
-| 0xea `bne s3,12` | not taken (to 0xee: cipher byte 12) | F3 |
+| 0x0 a branch when a1 > 0 | not taken (to 0x4: length <= 0) | F1 |
+| 0x32 a branch when a0 is zero | taken (to 0x8: frame NULL) | F2 |
+| 0xb6 a branch when s6 < s1 | taken (to 0x8: length < header length) | F1 |
+| 0xea a branch when s3 != 12 | not taken (to 0xee: cipher byte 12) | F3 |
 | 0xf2, 0x100, 0x106, 0x11a, 0x128, 0x12c | never executed (both outcomes) | only reached through 0xea's fall-through |
 
 (0x138 and 0x13e, approved class A/B log guards, lie in the same subtree; their entries are unchanged.)
@@ -27,13 +27,13 @@ cipher byte was 12.
 `R_RISCV_CALL` at `sc_recv_callback`+0x36, which passes a1 = its own a1 (s1, +0xa/+0x2c). The only relocation
 naming `sc_recv_callback` is `sc_sniffer_cb`+0xa, which does not write a0..a2 before the call. The only
 relocation naming `sc_sniffer_cb` is the tail call at `sc_pack_handle`+0x3c with a1 = a5 - 4 (+0x38), reached
-only when +0x2c..+0x34 (`addi a4,a5,-127`; `li a3,1073`; `bltu a3,a4` to return) leave a5 - 127 <= 1073
+only when +0x2c..+0x34 (a4 = a5 + -127; a3 set to 1073; a branch when a3 < (unsigned) a4 to return) leave a5 - 127 <= 1073
 unsigned, i.e. a5 in [127, 1200]. So the length is in [123, 1196] at entry. The header length s1 is at most 36
 (24 or 30 at +0x96/+0x9c, + 2 at +0xb4, + 4 on the order path), so 0xb6's taken arm needs a length < 36: never.
 0x0's not-taken arm needs a length <= 0: never.
 
 **F2, frame.** `sc_recv_callback`+0x2e passes a0 = its a0 + 48. Its a0 is `sc_pack_handle`'s a0 (the promiscuous
-rx buffer; `sc_sniffer_cb` passes it through), which `sc_pack_handle` already dereferences at +0x10 (`lw a5,44(a0)`)
+rx buffer; `sc_sniffer_cb` passes it through), which `sc_pack_handle` already dereferences at +0x10 (the word load of a0+44 into a5)
 before the call. A pointer the caller loads through is not NULL (a NULL load faults first: PMP entry 0 denies
 [0, 0x20000000), `evidence/c3-snowball-08/audit-a1222/libespnow/PROOF-P-abort-pmp-null.md`), and buffer + 48 is
 then not 0 either. So 0x32 is never taken. (The record a3 is `sp+8` of `sc_recv_callback`, +0x26.)

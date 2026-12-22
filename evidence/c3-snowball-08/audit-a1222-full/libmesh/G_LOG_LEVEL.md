@@ -10,7 +10,7 @@ after `esp_wifi_init`. Private-header setters don't count.
 ## Writer set
 
 1. **Stores.** `g_log_level` is a 4-byte `.bss` word, so it is 0 at boot. Its only store is
-   `esp_wifi_internal_set_log_level`+0xa (`sw a0`, after `bltu 7,a0`). The relocation census over the
+   `esp_wifi_internal_set_log_level`+0xa (an instruction of kind sw, after a branch when 7 < (unsigned) a0). The relocation census over the
    17 pinned archives is in [audit-a1222/libmesh/README.md](../../audit-a1222/libmesh/README.md) item 1,
    repeated by audit A-1222-full fork mesh1. The other references are `lw`. The C3 ROM linker
    scripts don't name it.

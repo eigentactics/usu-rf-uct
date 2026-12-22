@@ -17,7 +17,7 @@ At entry of `esp_mesh_nvs_operate`, the word at a0+0 (the operation) is 0, 1, 2 
 
 | Site | Instruction | Arm without in-domain execution |
 |---|---|---|
-| 0x9a | `bltu a4,a5,.L4` (a4 = 5, a5 = `lw 0(s1)`) | taken, 0x82 (op > 5) |
+| 0x9a | a branch to .L4 when a4 < (unsigned) a5 (a4 = 5, a5 = an instruction of kind lw) | taken, 0x82 (op > 5) |
 
 The jump-table entries for ops 4 and 5 (`.L10` at 0x348, `.L8` at 0x378) are likewise never executed.
 
@@ -34,10 +34,10 @@ Each builds a stack record and passes its address in a0; the word at +0 is a con
 
 | Caller | Call | Store of +0 | Value |
 |---|---|---|---|
-| `esp_mesh_nvs_init` | +0x1e | `li a5,1; sw a5,8(sp)` at +0x18/+0x1c, a0 = sp+8 (+0x1a) | 1 |
-| `esp_mesh_nvs_init` | +0x2c | `li a5,3; sw a5,8(sp)` at +0x26/+0x2a, a0 = sp+8 (+0x28) | 3 |
-| `esp_mesh_nvs_set_assoc` | +0x34 | `li a4,2; sw a4,8(sp)` at +0x28/+0x2e, a0 = sp+8 (+0x2a) | 2 |
-| `esp_mesh_nvs_set_layer` | +0x32 | `sw zero,8(sp)` at +0x2c, a0 = sp+8 (+0x28) | 0 |
+| `esp_mesh_nvs_init` | +0x1e | a5 set to 1; the word store of a5 to sp+8 at +0x18/+0x1c, a0 = sp+8 (+0x1a) | 1 |
+| `esp_mesh_nvs_init` | +0x2c | a5 set to 3; the word store of a5 to sp+8 at +0x26/+0x2a, a0 = sp+8 (+0x28) | 3 |
+| `esp_mesh_nvs_set_assoc` | +0x34 | a4 set to 2; the word store of a4 to sp+8 at +0x28/+0x2e, a0 = sp+8 (+0x2a) | 2 |
+| `esp_mesh_nvs_set_layer` | +0x32 | the word store of zero to sp+8 at +0x2c, a0 = sp+8 (+0x28) | 0 |
 
 Between each store and its call there is no other store to sp+8 and no call (straight-line code; the
 only other store is the `sh` of the halfword at sp+12). At the first `esp_mesh_nvs_init` site the
@@ -45,7 +45,7 @@ record is rewritten (+0x2a) after the first call returns, so the callee's view a
 
 ## 3. Inside the body
 
-s1 = a0 (+0xe). The body reads `lw 0(s1)` at +0x50 (log argument, after the handle check) and +0x94
+s1 = a0 (+0xe). The body reads an instruction of kind lw at +0x50 (log argument, after the handle check) and +0x94
 (the switch); nothing in the body stores through s1 before +0x94. Hence op ∈ {0, 1, 2, 3} at 0x9a,
 and the taken arm (op > 5) has no in-domain execution.
 

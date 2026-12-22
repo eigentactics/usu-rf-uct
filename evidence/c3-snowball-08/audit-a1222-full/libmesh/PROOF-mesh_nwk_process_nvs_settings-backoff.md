@@ -24,8 +24,8 @@ At every entry to `mesh_nwk_process_nvs_settings` and `esp_mesh_parent_select`, 
   (five HI20/LO12 pairs). The stores among them:
   1. `mesh_nwk_process_nvs_settings` +0x78: `sb` of `zext.b(old + 1)` where `old` is the `lbu` at +0x6e
      through the same address;
-  2. `mesh_nwk_process_nvs_settings` +0x26c: `sb zero`;
-  3. `esp_mesh_parent_select` +0x744: `sb zero`.
+  2. `mesh_nwk_process_nvs_settings` +0x26c: an instruction of kind sb;
+  3. `esp_mesh_parent_select` +0x744: an instruction of kind sb.
   The other pairs are loads (`nvs_settings` +0x6e, `esp_mesh_parent_select` +0x1bc and +0x1fa).
 - No pointer to the object escapes: every use is a direct HI20/LO12 access (no `addi` of the address into a
   register passed on).
@@ -33,7 +33,7 @@ At every entry to `mesh_nwk_process_nvs_settings` and `esp_mesh_parent_select`, 
 ## Invariant
 
 - Initial value 0 (.bss).
-- Store 1 writes `old + 1`. If that exceeds 10, +0x7e (`bltu 10, a4`) branches to +0x25c, which reaches
+- Store 1 writes `old + 1`. If that exceeds 10, +0x7e (a branch when 10 < (unsigned) a4) branches to +0x25c, which reaches
   store 2 (+0x26c) with no call, `ecall` or loop in between, so the value 11..(old+1) is replaced by 0 before
   the function can return or yield. With `old` in 0..10 the stored value is 1..11, and 11 is reset at once.
 - Store 3 writes 0.

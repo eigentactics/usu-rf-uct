@@ -15,7 +15,7 @@ bodies, g_mesh_ext_cfg+189 0..10, message fields).
    (`w5x_stub_returns.json`) is open, checked for every body `w5x_stub_callers.json` lists as using the result:
    - `esp_mesh_get_child_idx`: {-1, 0..9} (10-entry scan, index sign-extended from a byte). It is called in a
      loop by some bodies and is coupled, so no twin: an out-of-set result only labels.
-   - `mesh_is_new_root_invalid`: {0, 1} (its own `li 0`/`li 1` and `zext.b(ieee80211_is_mesh_roots_valid() ^ 1)`,
+   - `mesh_is_new_root_invalid`: {0, 1} (its own an instruction of kind li/an instruction of kind li and `zext.b(ieee80211_is_mesh_roots_valid() ^ 1)`,
      whose callee returns only 0 or 1).
 2. **OS-adapter NVS results** (same file, "osi_slots"/"osi_bodies"): `_nvs_commit`/`_nvs_set_blob`/`_nvs_get_blob`
    (offsets 300/304/308 = `nvs_commit`/`nvs_set_blob`/`nvs_get_blob` in the C3 adapter) return an esp_err_t:
@@ -23,7 +23,7 @@ bodies, g_mesh_ext_cfg+189 0..10, message fields).
    Census: in all 15 `libmesh.a` members, the only `.text` loads of offset 300/304/308 from a non-sp register
    are `esp_mesh_nvs_operate`'s (from `g_osi_funcs_p`), so only that body is listed.
 3. **`g_mesh_topology` ∈ {0, 1}** (`w5x_global_overrides.json`): defined in libnet80211 `.bss`; the only stores
-   in the 17 archives are `esp_mesh_init` (`sw zero`) and `esp_mesh_set_topology` (`sw a0` after `bltu 1,a0`);
+   in the 17 archives are `esp_mesh_init` (an instruction of kind sw) and `esp_mesh_set_topology` (an instruction of kind sw after a branch when 1 < (unsigned) a0);
    the one address escape (`net80211_data_ptr_init` → the ROM's `g_mesh_topology_ptr`) is only read by ROM
    (`ieee80211_encap_esfbuf`; one reference in each of the rev0/rev3/rev101 C3 ROM ELFs). Census by every
    relocation type with addends (164 `lw`, 2 `sw`, 1 `mv` = the escape). Twins clamp to 1, as for the other

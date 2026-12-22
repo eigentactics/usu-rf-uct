@@ -55,10 +55,10 @@ There are 298 sites in 120 bodies, listed in `classl-sites.json`. At each site, 
    - nothing else writes either register.
 
    The base pairing: for 267 sites the tool traces the `lw`'s base register to a
-   `lui … R_RISCV_HI20 g_log_level` in the same block (`hi_pairing` "checked"). For the other 31 the
+   an upper-address load carrying R_RISCV_HI20 g_log_level in the same block (`hi_pairing` "checked"). For the other 31 the
    `lui` sits in an earlier block (a callee-saved register, or a5 across a branch), and the standard
    HI20/LO12 pairing is assumed. Review 74 traced the only suspicious one, mesh_nwk_task_main 0x2f06,
-   by hand: `.L3326` is reached only after `lui a5,%hi(g_log_level)` at 0x2de8.
+   by hand: `.L3326` is reached only after the upper-address load of g_log_level into a5 at 0x2de8.
 
    With the value 3, the branch outcome is fixed: `feasible` is that outcome and `infeasible` the
    other. Review 74 reproduced the site set independently (`mycheck.py`), checked a hand sample of 30

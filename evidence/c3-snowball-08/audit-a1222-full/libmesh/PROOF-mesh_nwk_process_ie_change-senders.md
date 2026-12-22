@@ -27,10 +27,10 @@ When `mesh_nwk_process_ie_change(a0, a1, a2)` is entered, the word at a0+0 (the 
    writes sp+436..sp+455 (the handler only reads it; +0x13b6 stores to `g_is_root_fixed`).
 3. **Who posts nwk event 20.** `esp_mesh_push_to_nwk_queue` is called at 40 sites in 7 libmesh.a members (no
    other archive references the symbol). Two scans of each site: the item's word 0 store before the call, and
-   every `li reg,20` in the 40 listing lines before it. The only store of 20 is `mesh_wifi_event_cb` +0x30a
-   (`li a5,20`, `sw a5,40(sp)`), on its branch for event id 54 (+0x1ea: id-54 ≤ 14, then +0x1d0: id-55
-   unsigned > 13). That branch copies 20 bytes of the event data into the payload (+0x30e `li a2,20`, memcpy
-   to sp+44), after the whole 180-byte payload was zeroed (+0x8 memset). Every other `li reg,20` near a site
+   every reg set to 20 in the 40 listing lines before it. The only store of 20 is `mesh_wifi_event_cb` +0x30a
+   (a5 set to 20, the word store of a5 to sp+40), on its branch for event id 54 (+0x1ea: id-54 ≤ 14, then +0x1d0: id-55
+   unsigned > 13). That branch copies 20 bytes of the event data into the payload (+0x30e a2 set to 20, memcpy
+   to sp+44), after the whole 180-byte payload was zeroed (+0x8 memset). Every other reg set to 20 near a site
    is a length (`mesh_set_io_process` +0xa2). `mesh_nwk_task_main` also reposts its own out-item (sp+616) at
    +0x2be; the ids it stores there itself are constants other than 20 (48 on each receive, then 6, 8, 17, 32 or 34). Callees that receive
    sp+616 (for example this body's a2) were not traced for a store of 20 at its word 0: see Open.
@@ -44,7 +44,7 @@ When `mesh_nwk_process_ie_change(a0, a1, a2)` is entered, the word at a0+0 (the 
      subset of {4, 16, 32}. Byte 19 = `seqz((a0 & ~32) - 16)` (+0x1a0..+0x1b2): 0 or 1.
    - `esp_mesh_monitor_parent_ie` +0x354: s2 starts at 0 (+0x244/+0x25c) or 8 (+0x414), then `| 1` (+0x2fa),
      `| 2` (+0x326); posted only when s2 ≠ 0 (+0x42c): a non-empty subset of {1, 2, 8}. Byte 19 as above.
-   - `_mesh_set_flag_roots_found` +0x98: mask `li a5,64` (+0x78), byte 19 `sb zero` (+0x94).
+   - `_mesh_set_flag_roots_found` +0x98: mask a5 set to 64 (+0x78), byte 19 an instruction of kind sb (+0x94).
    The 16 copied bytes (payload +4..+18) are the sub-IE record `mesh_get_sub_ie` returns, as updated from the
    received parent IE in the same function; the body's other reads (+4, +6, +9, +10..+15, +17, +18) are taken
    as any value (parent-IE contents).
