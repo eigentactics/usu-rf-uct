@@ -158,6 +158,12 @@ def load_member(path, tag):
 
 ROM_SKIP = COPY | ZERO
 ROMDNAME = [None]
+# pt-ppbases --rom-init: what the ROM's reset code leaves in ROM data before the application runs.
+# ZERO: the (lo, hi) ranges the ROM reset code's clear loop zeroes (its table between the ROM ELF's _bss_start and
+# _bss_end symbols, 12-byte entries start, end, 0); ADDR: ROM data name -> address (linker scripts, ROM symbol
+# table); RO: linker-script names in the ROM's read-only data (0x3ff00000..0x3ff40000) -> the word the mask ROM holds
+ROMINIT = {'on': False, 'ZERO': [], 'ADDR': {}, 'RO': {}}
+CTZ_NAMES = {'__ctzsi2', 'rom:__ctzsi2'}   # pt-ppbases --ctz-range
 ROMWORDS = set()    # pt-types: every word of the ROM's data segments (ROM tables of function addresses)   # pt-types: load_rom's DRAM address -> (name, offset) map, for ('A', address) bases
 
 def load_rom(elf, bound, ld_files):
@@ -180,7 +186,11 @@ def load_rom(elf, bound, ld_files):
         for l in open(ld):
             m = re.match(r'\s*(?:PROVIDE\s*\(\s*)?(\w+)\s*=\s*(0x[0-9a-fA-F]+)', l)
             if m and 0x3fc80000 <= int(m[2], 16) < 0x3fce0000: names.append((int(m[2], 16), 4, m[1]))
+            # pt-ppbases --rom-init: linker-script names in the ROM's read-only data (e.g. our_instances_ptr)
+            if m and ROMINIT['on'] and 0x3ff00000 <= int(m[2], 16) < 0x3ff40000: ROMINIT['RO'][m[1]] = int(m[2], 16)
     dnames = sorted(set(names) | set(objs))
+    if ROMINIT['on']:
+        for a_, sz_, n_ in dnames: ROMINIT['ADDR'].setdefault(n_, a_)
     def dname(A):
         best = None
         for a, sz, n in dnames:
@@ -224,6 +234,23 @@ def load_rom(elf, bound, ld_files):
         for va, off, fsz in segs:
             if va <= A and A + 4 <= va + fsz: return struct.unpack_from('<I', raw, off + A - va)[0]
         return None
+    if ROMINIT['on']:
+        # pt-ppbases --rom-init: any word of a PROGBITS section (the clear table lies in .text)
+        def anyword(A):
+            for i in range(shnum):
+                _n, stype, sflags, saddr, soff, ssz = struct.unpack_from('<6I', raw, shoff + i * shentsize)
+                if stype == 1 and saddr <= A and A + 4 <= saddr + ssz: return struct.unpack_from('<I', raw, soff + A - saddr)[0]
+            return None
+        b0, b1 = syms.get('_bss_start'), syms.get('_bss_end')
+        assert b0 is not None and b1 is not None and (b1 - b0) % 12 == 0, 'rom-init: no _bss_start/_bss_end clear table'
+        for e_ in range(b0, b1, 12):
+            lo_, hi_, z_ = anyword(e_), anyword(e_ + 4), anyword(e_ + 8)
+            assert z_ == 0 and lo_ <= hi_, ('rom-init: unexpected clear-table entry', hex(e_))
+            if lo_ < hi_: ROMINIT['ZERO'].append((lo_, hi_))
+        for n_, a_ in list(ROMINIT['RO'].items()):
+            w_ = anyword(a_)
+            if w_ is None: del ROMINIT['RO'][n_]
+            else: ROMINIT['RO'][n_] = (a_, w_)
     def jtable(A, lo, hi):
         out = set()
         while len(out) < 1024:
@@ -231,6 +258,7 @@ def load_rom(elf, bound, ld_files):
             if w is None or not (lo <= w < hi): break
             out.add(w); A += 4
         return out
+    roaddr = {a_: n_ for n_, (a_, w_) in ROMINIT['RO'].items()} if ROMINIT['on'] else {}
     roots = [a for a, (n, sz) in fstart.items() if n in bound and 0x40001d80 <= a]
     todo, seen = list(roots), set()
     fns = []
@@ -289,7 +317,13 @@ def load_rom(elf, bound, ld_files):
                 if mm and mm[2] in lui:
                     A = (lui[mm[2]] + int(mm[1])) & 0xffffffff
                     if 0x3fc80000 <= A < 0x3fce0000:
-                        nm, k = dname(A); rel.append(('R_RISCV_LO12_S' if mn in STORES else 'R_RISCV_LO12_I', '%s%+#x' % (nm, k - int(mm[1])) if k - int(mm[1]) else nm))
+                        # pt-ppbases fix (shared path): the synthesised relocation names the accessed address, NAME+k.
+                        # The main loop uses symbol+addend as the address and drops the displayed immediate (stage 0e),
+                        # so the addend is k; before, it was k - imm, and every ROM load or store of a named DRAM global
+                        # through lui+imm went to NAME + k - imm (e.g. pTxRx+0x698 for `lw a4,-1688(a5)`)
+                        nm, k = dname(A); rel.append(('R_RISCV_LO12_S' if mn in STORES else 'R_RISCV_LO12_I', '%s%+#x' % (nm, k) if k else nm))
+                    elif A in roaddr:   # pt-ppbases --rom-init: a linker-script name in the ROM's read-only data
+                        rel.append(('R_RISCV_LO12_S' if mn in STORES else 'R_RISCV_LO12_I', roaddr[A]))
             elif mn == 'addi' and len(o) == 3 and o[1] in lui:
                 A = (lui[o[1]] + int(o[2])) & 0xffffffff
                 if 0x3fc80000 <= A < 0x3fce0000:
@@ -381,8 +415,27 @@ def main():
     ap.add_argument('--tidx-sites', default=None, help="pt-index: apply A-TIDX (an unbounded index into a --gtable stays in the table) "
                     "only at the sites listed in this file (FN+0xADDR); 'none' (the default) nowhere; 'all' everywhere, a DIAGNOSTIC "
                     "mode (ruling 2026-12-21: A-TIDX is not a bare premise); every site is printed (TIDX)")
+    # pt-ppbases: what the ROM leaves in ROM data at application start (opt-in; see CHANGES.md)
+    ap.add_argument('--rom-init', action='store_true', help='pt-ppbases, with --rom-elf and --zero-init: a never-stored word of ROM data '
+                    'that the ROM reset code zeroes (its clear table) reads 0; a linker-script name in the ROM read-only data holds '
+                    'the word the mask ROM holds there (assumption A-ROMBSS, see CHANGES.md)')
+    ap.add_argument('--data-zero', action='store_true', help='pt-ppbases, with --zero-init: a never-stored, unrelocated word of an analysed '
+                    "member's initialised data whose bytes are 0 reads NULL (pt-channels' zero_word, without --channels)")
+    ap.add_argument('--ctz-range', action='store_true', help='pt-ppbases, with --index: a direct call to __ctzsi2 returns 0..31 or -1 '
+                    '(the ROM body, read by hand; see CHANGES.md)')
+    ap.add_argument('--count-loops', action='store_true', help='pt-ppbases, with --index: a unit-step counting loop that ends at '
+                    '`bne r, K` keeps r below K on its back edge (structural check; see CHANGES.md)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
+    if A.data_zero and not A.zero_init:
+        ap.error('--data-zero needs --zero-init')
+    if A.ctz_range and not A.index:
+        ap.error('--ctz-range needs --index')
+    if A.count_loops and not A.index:
+        ap.error('--count-loops needs --index')
+    if A.rom_init and not (A.rom_elf and A.zero_init):
+        ap.error('--rom-init needs --rom-elf and --zero-init')
+    ROMINIT['on'] = bool(A.rom_init)
     if A.channels and A.fnptr:
         # pt-channels and pt-types both model function pointers (channels.py / --fnptr); one at a time
         ap.error('--channels and --fnptr are alternative function-pointer models: use one')
@@ -429,6 +482,7 @@ def main():
         funcs += fl
         for f in fl: byname[('ROM', f.name)].append(f); byname[(None, f.name)].append(f)
         print('# ROM: %d functions (%d bound roots)' % (len(fl), len([f for f in fl if f.name in BOUND])), file=sys.stderr)
+    ROMRO_BY_ADDR = {a_: n_ for n_, (a_, w_) in ROMINIT['RO'].items()} if A.rom_init else {}   # pt-ppbases
     ABS = {}; ROMODD = []
     if A.rom:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'node'))
@@ -885,6 +939,35 @@ def main():
         if mn in CBRN: return (CBRN[mn], o[0], o[1])
         sw_ = {'bgt': 'lt', 'ble': 'ge', 'bgtu': 'ltu', 'bleu': 'geu'}
         return (sw_[mn], o[1], o[0]) if mn in sw_ else None
+    # pt-ppbases --count-loops: `for (r = c; r != K; r++)` compiled as a do-while whose back edge is `bne r, K, H`.
+    # The loop [H, B] (B: the bne) qualifies when (1) r is a callee-saved register (calls keep it), (2) the only
+    # instruction in [H, B] that writes r is one `addi r, r, 1`, (3) no other backward branch or jump in [H, B] (no
+    # inner cycle, so each iteration adds at most 1), (4) every branch or jump into (H, B] comes from inside
+    # [H, B] (one entry, H), and (5) no indirect jump in [H, B]. Then if r is in [0, K-1] on every edge into H from
+    # outside the loop, r stays in [0, K-1] at H: each iteration reaches the bne with r <= K and leaves when r == K.
+    CLOOP = {}; CLOOPHIT = set(); CLAMPH = {}
+    CALLEE = {'s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11'}
+    def count_loop(f, H, B, r):
+        key = (id(f), H, B, r)
+        if key in CLOOP: return CLOOP[key]
+        ok = r in CALLEE and H <= B
+        incs = 0
+        for a_, ins in (sorted(f.ins.items()) if ok else ()):
+            mn_, o_ = ins['mn'], ins['ops']
+            inside = H <= a_ <= B
+            # branch and jump targets inside the function (a jal with a link register is a call)
+            jmp = mn_ in CBR or (mn_ in ('j', 'jal') and (mn_ == 'j' or (o_ and o_[0] == 'zero')))
+            tg = int(o_[-1], 16) if jmp and o_ and re.fullmatch(r'[0-9a-f]+', o_[-1]) else None
+            if tg is not None and H < tg <= B and not inside: ok = False; break      # (4)
+            if not inside: continue
+            if mn_ == 'jr' and o_ != ['ra']: ok = False; break                         # (5)
+            if tg is not None and tg <= a_ and a_ != B: ok = False; break              # (3)
+            if mn_ not in STORES and mn_ not in CBR and mn_ not in ('j', 'jal', 'jalr', 'jr', 'ret') and o_ and o_[0] == r:
+                if mn_ == 'addi' and o_[1:] == [r, '1']: incs += 1
+                else: ok = False; break                                                  # (2)
+        ok = ok and incs == 1
+        CLOOP[key] = ok
+        return ok
     def cbr_refine(rel, v):
         """pt-index: registers narrowed on an edge where `r1 op r2` holds (one side a constant)."""
         op, r1, r2 = rel; out = {}
@@ -963,6 +1046,8 @@ def main():
         for x in base:
             if isinstance(x, tuple) and x[0] == 'A' and ROMDNAME[0] and 0x3fc80000 <= (x[1] + off) & 0xffffffff < 0x3fce0000:
                 nm, k = ROMDNAME[0]((x[1] + off) & 0xffffffff); out.add(gatom('ROM', nm, k - off))
+            elif isinstance(x, tuple) and x[0] == 'A' and A.rom_init and (x[1] + off) & 0xffffffff in ROMRO_BY_ADDR:
+                out.add(gatom('ROM', ROMRO_BY_ADDR[(x[1] + off) & 0xffffffff], -off))   # pt-ppbases --rom-init
             else: out.add(x)
         return frozenset(out)
     def unknown_off(v): return frozenset((unk(x) if isinstance(x, tuple) and x[0] in 'TG' else (('S', None) if isinstance(x, tuple) and x[0] == 'S' else X)) for x in v)
@@ -1015,8 +1100,8 @@ def main():
                 if x[2] is None: out |= set().union(*GM[x[1]].values()) if GM[x[1]] else set(); out.add(X)
                 elif isE(x[2]):
                     # pt-index: an element set reads each element's word
-                    for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], o_ + off))) else {X})
-                else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], x[2] + off))) else {X})
+                    for o_ in eoffs(x[2]): out |= GM[x[1]].get(o_ + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], o_ + off)) or romzero(x[1], o_ + off) or datazero(x[1], o_ + off)) else {X})
+                else: out |= GM[x[1]].get(x[2] + off, frozenset()) or (C0S if (zdefault('G', x[1]) or (CHN is not None and CHN.zero_word(x[1], x[2] + off)) or romzero(x[1], x[2] + off) or datazero(x[1], x[2] + off)) else {X})
                 out |= SMEAR[('G', x[1])]
                 # pt-types --fnptr: outside code holding an escaped global may also have stored into it
                 if A.fnptr and x[1] in GESC: dep(('GESC',)); out.add(X); out |= EV()
@@ -1036,6 +1121,26 @@ def main():
         if kind == 'T':
             dep(('FM', obj)); return obj in ZBORN and obj not in ZNONZERO and ('T', obj) not in ZBLOCK
         dep(('GM', obj)); return (':.bss' in obj or ':.sbss' in obj) and ('G', obj) not in ZBLOCK
+    DZ = [None]
+    def datazero(key, off):
+        # pt-ppbases --data-zero: pt-channels' zero_word (initial bytes of .data/.sdata/.rodata/.dram* read from the
+        # member) without --channels; with --channels, channels.py already applies it
+        if not A.data_zero or CHN is not None or not isinstance(off, int): return False
+        if DZ[0] is None:
+            import types, channels
+            DZ[0] = types.SimpleNamespace(k=types.SimpleNamespace(objs=A.objs, sh=sh, OBJDUMP=OBJDUMP))
+        dep(('GM', key))
+        if ('G', key) in ZBLOCK: return False
+        import channels
+        return channels.Channels.zero_word(DZ[0], key, off)
+    def romzero(key, off):
+        # pt-ppbases --rom-init: a never-stored word of a ROM data name lies in a range the ROM reset code zeroes
+        # (and no block write of unknown bytes reached the object: ZBLOCK, as for .bss)
+        if not A.rom_init or not isinstance(key, str) or key not in ROMINIT['ADDR'] or not isinstance(off, int): return False
+        dep(('GM', key))
+        if ('G', key) in ZBLOCK: return False
+        a_ = ROMINIT['ADDR'][key] + off
+        return any(lo <= a_ and a_ + 4 <= hi for lo, hi in ROMINIT['ZERO'])
     def zblock(base, kind, val0):
         if not A.zero_init or (kind.startswith('ZERO:') and val0): return
         for x in base:
@@ -1354,6 +1459,11 @@ def main():
                 elif ext_name is not None or (A.fnptr and was_indirect): dep(('ESC',)); ret = join(ret, frozenset(EV())); ret1 = join(ret1, frozenset(EV()))
                 for r in CALLER: R[r] = frozenset({X})
                 R['a0'] = ret; R['a1'] = ret1
+                # pt-ppbases --ctz-range: the ROM's __ctzsi2 (0x40053020; the archives' calls bind to it) returns the
+                # index of the lowest set bit, 0..31, for a nonzero argument, and -1 (0xffffffff) for 0
+                # (neg/and leave 0, __clz_tab[0] = 0, plus the shift count 0 minus 1)
+                if A.ctz_range and not was_indirect and ((ext_name in CTZ_NAMES) or any(g.name in CTZ_NAMES for g in target_fns)):
+                    R['a0'] = frozenset({mkR(0, 31, 1), ('R', M32 - 1, M32 - 1, 1)})
             # ---- control flow and calls
             callrel = [s for t, s in relnames if t in ('R_RISCV_CALL', 'R_RISCV_CALL_PLT')]
             if mn == 'auipc' and callrel:
@@ -1558,6 +1668,21 @@ def main():
                     for t_, rl_ in ((int(o[-1], 16), rel), (nxt[a], (CBRNEG[rel[0]],) + rel[1:])):
                         ov = cbr_refine(rl_, v)
                         if ov: edge_ov[t_] = ov
+                    # pt-ppbases --count-loops: the back edge of a unit-step counting loop keeps r in [0, K-1]
+                    H_ = int(o[-1], 16)
+                    if A.count_loops and mn == 'bne' and H_ <= a and H_ in f.ins:
+                        for r_, k_ in ((o[0], o[1]), (o[1], o[0])):
+                            cs_ = {sc(y) for y in v(k_)}
+                            if len(cs_) != 1 or None in cs_: continue
+                            K_ = next(iter(cs_))
+                            if K_[1] != K_[2] or K_[1] < 1 or not count_loop(f, H_, a, r_): continue
+                            outs_ = [st[0].get(r_, frozenset()) for src_, st in EDG.get(H_, {}).items() if src_ is None or not (H_ <= src_ <= a)]
+                            if outs_ and all(pure(w_) and all(sc(y)[2] is not None and sc(y)[2] <= K_[1] - 1 for y in w_) for w_ in outs_):
+                                # the invariant holds at H itself: clamp the joined header state (below), so the
+                                # back-edge widening at H can not push r past K - 1
+                                CLAMPH[(id(f), H_)] = (r_, K_[1], a)
+                                CLOOPHIT.add((f.name, hex(a), r_, K_[1]))
+                            else: CLAMPH.pop((id(f), H_), None)
             for t in succ:
                 if t is None or t not in f.ins: continue
                 st_ = ns
@@ -1572,6 +1697,13 @@ def main():
                 if A.index: EDG.setdefault(t, {})[a] = st_   # pt-index: the latest state on each edge (idx_split)
                 old = IN.get(t); new = st_ if old is None else jn(old, st_)
                 WR[0] = True
+                if A.count_loops and (id(f), t) in CLAMPH:   # pt-ppbases: r in [0, K-1] at a counting loop's header
+                    r_, K_, B_ = CLAMPH[(id(f), t)]
+                    outs_ = [e_[0].get(r_, frozenset()) for src_, e_ in EDG.get(t, {}).items() if src_ is None or not (t <= src_ <= B_)]
+                    if outs_ and all(pure(w_) and all(sc(y)[2] is not None and sc(y)[2] <= K_ - 1 for y in w_) for w_ in outs_):
+                        cl_ = rbound(new[0].get(r_, frozenset()), 0, K_ - 1)
+                        if cl_ != new[0].get(r_): R4 = dict(new[0]); R4[r_] = cl_; new = (R4, new[1], new[2])
+                        if old is not None and new == old: new = old
                 if old is None or new is not old:
                     IN[t] = new
                     if t not in inq: heapq.heappush(work, t); inq.add(t)
@@ -1608,6 +1740,17 @@ def main():
             if (nm_ in GDEF or nm_ in used_) and k_ not in FNKEY and not byname.get((None, nm_)):
                 CURLOC[0] = ('named-global', nm_); g_escape(frozenset({('G',) + k_}), 'named-global')
         CURLOC[0] = None
+    if A.rom_init:
+        # pt-ppbases --rom-init: a linker-script name in the ROM's read-only data holds what the mask ROM holds there:
+        # NULL, a ROM data object (by the ROM's own names), or else an unknown value
+        print('# rom-init: %d zeroed ranges, %d read-only names' % (len(ROMINIT['ZERO']), len(ROMINIT['RO'])), file=sys.stderr)
+        for nm_, (a_, w_) in sorted(ROMINIT['RO'].items()):
+            if w_ == 0: v_ = ('C', 0)
+            elif 0x3fc80000 <= w_ < 0x3fce0000 and ROMDNAME[0]: v_ = gatom('ROM', *ROMDNAME[0](w_))
+            else: v_ = X
+            k_ = canon(None, nm_, 0)
+            GM[k_[0]][k_[1]] = join(GM[k_[0]][k_[1]], frozenset({v_}))
+            print('# rom-init RO %s @%#x = %#x -> %s' % (nm_, a_, w_, v_), file=sys.stderr)
     it = 0
     DIRTY.update(id(f) for f in funcs)
     while DIRTY:
@@ -1661,6 +1804,7 @@ def main():
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
     for site in sorted(TIDXSITES):
         for tb, st in sorted(TIDXSITES[site]): print('TIDX\t%s\t%s\t%s' % (site, tb, st))
+    for fn_, a_, r_, k_ in sorted(CLOOPHIT): print('CLOOP\t%s+%s\t%s\t%d' % (fn_, a_, r_, k_))   # pt-ppbases --count-loops
     for site in sorted(ASUBSITES):
         for sub, ok in sorted(ASUBSITES[site]): print('ASUB\t%s\t%s\t%s' % (site, sub, 'applied' if ok else 'refused'))
     for k in sorted(TRACE, key=str):
