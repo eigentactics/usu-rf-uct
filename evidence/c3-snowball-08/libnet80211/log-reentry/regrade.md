@@ -94,6 +94,10 @@ The STA effect touched `log_reentry.py` (a second effect, `NESTED`, `attach`), `
 `log_reentry.NESTED` bodies only) and the wave30 case family (two wifi_connect_process cases).
 Base: 91027c3a, from a `git archive` copy. Branch: 827ee8f6.
 
+The branch was then rebased onto ba0df29b (claude/n80-loghook after its own rebase). On the
+rebased tree the same 246-key sample grades identically to the pre-rebase branch, key by key
+(outcome, cases, branch totals, one-way sites, negative control, exit).
+
 ## 1. Images
 
 For wifi_connect_process, the only `NESTED` body, both images were built on base and branch and
