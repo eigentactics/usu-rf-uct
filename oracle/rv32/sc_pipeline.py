@@ -634,6 +634,8 @@ def sender_lengths(rng, ctx=None):
     kind = {0: "v1", 1: "ak", 2: rng.choice(("v1", "ak")), 3: "v2"}.get(ctx.get("sc_type"), rng.choice(("v1", "v2", "ak")))
     if kind == "v1":
         sched = S.v1_schedule(ssid, pwd, bssid, bytes([10, 42, 0, 2]))
+        if SYNC_GUIDE and ctx.setdefault("g_guide", rng.choice(("std", "perm", "shift", "spread"))) != "std":
+            sched = [(sync_guide(rng, ctx), 0.008, 2.0)] + list(sched[1:])
     elif kind == "v2":
         sched = S.v2_schedule(ssid, pwd, bssid, aes_key=ctx.get("v2_key") if ctx.get("v2_crypt") else None)
     else:
@@ -658,6 +660,37 @@ def sender_lengths(rng, ctx=None):
     return out   # one full pass; the phone repeats it unchanged (choose_step)
 
 
+# Sync-threshold guidance (sc-lengths, 2026-12-22; `search --sync-guide`). Off by default, so earlier
+# seeds reproduce. TOUCH_Find_sync_ht20/_ht40 accept a received length only in [g_sync_len_min,
+# 640] (12-bit sig_len), keep a short history of earlier lengths, and test the differences to the
+# first three earlier lengths within 3 of it: their sum and product must each be +-2 or +-6, then
+# the RSSI of those frames must be within 20 of this one. Our sender's guide pass
+# (515..512 descending) only ever gives the negative classes. A phone or any other station can send
+# frames of any length, order and RSSI, so these are search guidance only, never a domain bound.
+SYNC_GUIDE = False
+NO_ALLOC_FAIL = False   # `search --no-alloc-fail`: chains in which every allocation succeeds
+
+
+def sync_guide(rng, ctx):
+    """A guide pass of four payload lengths whose sig_len lies in the sync window (or one past
+    either edge): the usual four consecutive lengths in another order ("perm"), four consecutive
+    lengths shifted along the window ("shift"), or four distinct lengths within a span of 7
+    ("spread"), in random order."""
+    over = 66 if ctx.get("open") else 82   # sig_len - payload (choose_step: header, LLC/IP/UDP, MIC, FCS)
+    lo, hi = 574 - over, 640 - over        # g_sync_len_min (574 with the live writers) .. 640
+    shape = ctx["g_guide"]
+    if shape == "perm":
+        vals = [512, 513, 514, 515]
+    elif shape == "shift":
+        b = rng.randint(lo - 1, hi - 2)
+        vals = [b, b + 1, b + 2, b + 3]
+    else:
+        b = rng.randint(lo - 1, hi - 5)
+        vals = rng.sample(range(b, b + 7), 4)
+    rng.shuffle(vals)
+    return vals
+
+
 APLIST, APNODE, APLIST_SIZE = 0x2b00, 0x60, 0x180  # the scan list sc_wifi_scan_done receives (bufs[2])
 FRAME = 0x2800   # bufs[0]: the frame buffer sc_PackCallback receives (wifi_promiscuous_pkt_t)
 CONFIG = 0x2980  # bufs[1]: smartconfig_start_config_t for esp_smartconfig_start_local
@@ -676,6 +709,8 @@ def choose_step(rng, entry, templates, ctx=None):
         results[cb] = values[0] if rng.random() < 0.85 else rng.choice(values)
     for cb in ALLOC_SLOTS:
         results[cb] = 1 if rng.random() < 0.99 else 0   # allocation failure is in domain (rate: search policy)
+        if NO_ALLOC_FAIL:
+            results[cb] = 1   # --no-alloc-fail: every allocation succeeds (same random stream)
     # the Wi-Fi mode esp_wifi_get_mode reports (app configuration; STA mostly), recorded per step
     results["x_wifi_mode"] = ctx.setdefault("wifi_mode", 1 if rng.random() < 0.8 else rng.choice(WIFI_MODES))
     if entry == "esp_smartconfig_set_type_local":
@@ -714,7 +749,22 @@ def choose_step(rng, entry, templates, ctx=None):
             if "pass" not in ctx:
                 ctx["pass"] = sender_lengths(rng, ctx)
             seq.extend(ctx["pass"])
-        length = seq.pop(0)
+        # --sync-guide (search guidance, per chain): a link-layer retransmission repeats the last
+        # frame (same length, sequence number and PN); both the phone's ToDS uplink and then the AP's
+        # FromDS relay of the same payload are heard ("g_mix"); per-frame RSSI varies ("g_rssi").
+        retx = SYNC_GUIDE and "g_last" in ctx and rng.random() < ctx.setdefault("g_retx", rng.choice((0, 0, 0.15, 0.3)))
+        if retx:
+            length, ctx["sn"], pn, ctx["tods"] = ctx["g_last"]
+            if pn is not None:
+                ctx["pn"] = pn - 1   # the header step below adds 1 back
+        elif SYNC_GUIDE and ctx.setdefault("g_mix", rng.random() < 0.4):
+            if "g_relay" in ctx:
+                length, ctx["tods"] = ctx.pop("g_relay"), False
+            else:
+                length, ctx["tods"] = seq.pop(0), True
+                ctx["g_relay"] = length
+        else:
+            length = seq.pop(0)
         # The FromDS relay frame snowball 06's sender injects (bench/app-ab/sc_sender.py
         # InjectTransport): QoS data, protected, addr1 broadcast, addr2 the AP, addr3 the phone,
         # carrying a CCMP UDP broadcast of `length` payload bytes. sig_len = header + body + FCS.
@@ -739,8 +789,18 @@ def choose_step(rng, entry, templates, ctx=None):
             hdr += bytes([pn & 0xff, (pn >> 8) & 0xff, 0, 0x20 | (rng.choice((0, 1, 2)) << 6),
                           (pn >> 16) & 0xff, (pn >> 24) & 0xff, 0, 0])
         frame[48:48 + len(hdr)] = hdr
-        # rx_ctrl primary channel (half-word +10, low 4 bits): the chain's channel.
-        ch = ctx.setdefault("channel", rng.randint(1, 13))
+        if SYNC_GUIDE:
+            ctx["g_last"] = (length, (ctx["sn"] - 1) & 0xfff, ctx.get("pn"), ctx["tods"])
+            mode = ctx.setdefault("g_rssi", rng.choice((None, "jitter", "weak", "swing")))
+            if mode == "jitter":
+                frame[0] = (-rng.randint(25, 95)) & 0xff
+            elif mode == "weak":
+                frame[0] = (-rng.randint(60, 95)) & 0xff
+            elif mode == "swing":
+                frame[0] = rng.choice((-rng.randint(20, 40), -rng.randint(70, 95), rng.randint(-128, 127))) & 0xff
+        # rx_ctrl primary channel (half-word +10, low 4 bits): the chain's channel, or with
+        # --sync-guide "g_follow" the channel the device listens on (a sender heard on every channel).
+        ch = ctx["listen"] if SYNC_GUIDE and ctx.get("g_follow") and "listen" in ctx else ctx.setdefault("channel", rng.randint(1, 13))
         hw = int.from_bytes(frame[10:12], "little")
         frame[10:12] = ((hw & ~0xf) | ch).to_bytes(2, "little")
         if prot:
@@ -750,7 +810,13 @@ def choose_step(rng, entry, templates, ctx=None):
         word = int.from_bytes(frame[44:48], "little")
         frame[44:48] = ((word & ~0xfff) | (sig_len & 0xfff)).to_bytes(4, "little")
         writes.append((FRAME, bytes(frame)))
-        args = (ARENA + FRAME, 2 if ctx.get("clean") or rng.random() < 0.85 else rng.choice((0, 1, 3)))  # DATA mostly
+        # --sync-guide "g_misc" (per chain): the share of frames the driver reports as MISC (type 3,
+        # metadata only, as for HT40 frames); sc_PackCallback runs TOUCH_Find_sync_ht40 on those.
+        misc = ctx.setdefault("g_misc", rng.choice((0, 0, 0.5, 1.0))) if SYNC_GUIDE else 0
+        if misc and rng.random() < misc:
+            args = (ARENA + FRAME, 3)
+        else:
+            args = (ARENA + FRAME, 2 if ctx.get("clean") or rng.random() < 0.85 else rng.choice((0, 1, 3)))  # DATA mostly
     elif entry == "sc_wifi_scan_done":
         # The scan-done callback esp_wifi calls with (bss list, status). The list (as sc_wifi_scan_done
         # and sc_add_bss read it: +0 next, +4 bssid, +10 ssid (33 bytes, NUL-terminated), +43 primary
@@ -1088,7 +1154,9 @@ def search(pipe, targets, sites, iters, seed, max_len=24, checkpoint=None):
                                      # Budget: iteration `iteration` of a search of `iters` chains
                                      # (random.Random(seed), chains of at most max_len steps).
                                      "budget": {"seed": seed, "iteration": it, "iters": iters,
-                                                "max_len": max_len, "step": k}})
+                                                "max_len": max_len, "step": k,
+                                                **({"sync_guide": True} if SYNC_GUIDE else {}),
+                                                **({"no_alloc_fail": True} if NO_ALLOC_FAIL else {})}})
             state = bytes(arena)
     return kept, covered
 
@@ -1118,7 +1186,11 @@ def next_event(rng, env, templates, ctx):
     for an armed timer (its own function and argument), and the public API calls at any time."""
     options = []
     # The relay AP's frames are heard only while the device listens on the AP's channel.
-    if env["promisc"] and env["rx_cb"] == "sc_PackCallback" and env["channel"] == ctx.get("channel"):
+    if SYNC_GUIDE and env["promisc"] and env["rx_cb"] == "sc_PackCallback" and ctx.setdefault("g_follow", rng.random() < 0.3) \
+            and 1 <= env["channel"] <= 13:
+        ctx["listen"] = env["channel"]
+        options.append((40, lambda: choose_step(rng, "sc_PackCallback", templates, ctx)))
+    elif env["promisc"] and env["rx_cb"] == "sc_PackCallback" and env["channel"] == ctx.get("channel"):
         options.append((40, lambda: choose_step(rng, "sc_PackCallback", templates, ctx)))
     if env["scan_pending"]:
         options.append((8, lambda: choose_step(rng, "sc_wifi_scan_done", templates, ctx)))
@@ -1756,10 +1828,14 @@ def main(argv=None):
     ap.add_argument("--iters", type=int, default=50)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--max-len", type=int, default=24)
+    ap.add_argument("--sync-guide", action="store_true", help="search: sync-threshold guidance (SYNC_GUIDE; sc-lengths)")
+    ap.add_argument("--no-alloc-fail", action="store_true", help="search: every allocation succeeds (NO_ALLOC_FAIL)")
     ap.add_argument("--out", type=Path, help="search: where to write the kept captures")
     ap.add_argument("--chains", type=Path, help="verify / convert: a search output or a stored sc_chains file")
     ap.add_argument("--cases-dir", type=Path, default=HERE / "sc_chains", help="convert: where stored cases go")
     a = ap.parse_args(argv)
+    global SYNC_GUIDE, NO_ALLOC_FAIL
+    SYNC_GUIDE, NO_ALLOC_FAIL = a.sync_guide, a.no_alloc_fail
     if a.command == "vendor-check":
         # No stored file may carry retail bytes: no 16-byte window of any stored byte run may occur
         # in the pinned C3 Wi-Fi, PHY or BT archives (IDF_PATH).
