@@ -1559,3 +1559,35 @@ every round.
 - `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress` (B).
 
 The mirror step was not run.
+
+## Board rounds apiqs2 and apiqr1 (QUEUE-2 S2 and R1): attempts, no promotion (2026-12-22)
+
+S2 was specified with `tools/owe_pair.py`, but its two-BSS hostapd configuration does not start on the
+bench card: hostapd reports "Could not set channel for kernel driver" and the card returned to idle. Both
+rounds therefore used the round-z9 rig, on channel 1:
+- our hostapd OWE BSS (`security_ap` owe), whose transition element names the peer's open BSS;
+- the peer C3's open SoftAP (wifi-peer `C3_PEER_OWE_OPEN`), advertising a standard OWE Transition Mode
+  element that names the hostapd BSS.
+
+Both boards were restored and read back after each round.
+
+- **apiqs2** (`apiqs2-20261222T034220/`) ran S2's three steps:
+  - Steps 1–2 connected with OWE enabled and `bssid_set`, first to the open BSS, then to the OWE BSS.
+    Neither joined, and no authentication was attempted, in retail or source. `cnx_choose_rc` ran
+    without entering `cnx_owe_resync_data`.
+  - Step 3: 20 pairs of non-blocking passive scans of channels 1 and 6, started 5–40 ms apart. All 40
+    starts returned 0, and 20 of 20 scan-done events arrived. `scan_inter_channel_timeout` and
+    `ieee80211_scan_inter_chan` were not entered.
+- **apiqr1** (`apiqr1-20261222T035253/`) is reach-only:
+  - Wi-Fi NVS was on (`nvs_enable` 1, `WIFI_STORAGE_FLASH`). The board connected once with OWE enabled,
+    and the stack stored the configuration.
+  - The board then re-initialised Wi-Fi from NVS and connected twice with the stored configuration.
+  - No connect joined. The target was not entered. Nothing was written to NVS by hand.
+
+Both rounds depend on an OWE-transition join that never starts authentication on this rig, the same
+failure as round apiz9 (Q4). It is still undiagnosed.
+
+**S5 (three-board mesh) was not run.** Its step 3 restores a free slot on the root with
+`esp_mesh_set_ap_connections`, which esp_mesh.h documents as "shall be called before mesh is started".
+Calling it on the running root is outside the domain (documented API preconditions). The fallback, lowering
+the root's TX power, does not force the measured board under the peer child. S5 needs a redesign.
