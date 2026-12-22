@@ -990,3 +990,54 @@ These were not entered and stay candidates: `ieee80211_is_tx_allowed`, `ieee8021
 `wifi_is_started`.
 
 README counts: libnet80211 whole 922 / candidate 300; total whole 2,836 / candidate 5,483.
+
+
+## Round apiz3 (2026-12-21): random-MAC STA, a smartconfig scan, and the FTM feature_caps bits on traffic, scenario z3 (board queue item 3)
+
+**Setup.** One C3 board and the rig's own hostapd AP (`security_ap` profile `wpa2-plain` with
+`bss_transition=1`, channel 1, per-round random SSID and passphrase). Board TX is capped at 10 dBm and read
+back after every Wi-Fi start. Wi-Fi is re-initialised from hand-written public `wifi_init_config_t` fields:
+- **F (folded libpp route):** `feature_caps |= (1<<2)|(1<<3)`, with no FTM API call (all FTM bodies are
+  `disabled-by-esp-idf` under the 2026-12-21 ruling). The board joins and sends 70 uplink frames. The host
+  sends a BSS Transition Management request (`hostapd_cli bss_tm_req`, a unicast WNM action frame) and
+  4 s of AP-to-board frames. Then the board leaves.
+- **A (random-MAC STA):** `privacy_enhancements = 1`, `rmac_auto_reset_int = 1`.
+  1. Join, 20 uplink frames, leave.
+  2. Rejoin.
+  3. A manual country of channel 1 only, so every scan and sniffer hop stays on channel 1. Then
+     `esp_smartconfig_start` (ESPTOUCH, no phone) until its first scan is done, then
+     `esp_smartconfig_stop`. Counts only.
+  4. The 1 h reset is skipped: round apij covered it.
+
+**Coverage.** libnet80211 plus libpp shards 1, 7 and 8 (`libpp.a@1/8;@7/8;@8/8`). A second run of the same
+scenario covered libpp shards 4 and 5 (round apiz3b, below).
+
+**Result.** Retail and source both passed. All three joins completed on both images. Smartconfig reported
+its first scan done.
+
+**Promotions.** `promote` moved 5 bodies from candidate to whole:
+- libnet80211:
+  - `is_valid_sta_mac` and `wifi_check_and_handle_rmac_timer_pending`, from `wifi_connect_process`;
+  - `scan_done_restore_mac_wrapper`, from `scan_done`.
+- libpp:
+  - `wDev_record_ftm_data`, from `wDev_ProcessRxSucData`;
+  - `wDev_record_ftm_data_local`, from `wDev_record_ftm_data`.
+
+The other targets of the folded route were not entered in apiz3, because they were not in the
+instrumented libpp shards.
+
+
+## Round apiz3b (2026-12-21): scenario z3 rerun for libpp coverage shards 4 and 5
+
+**Setup.** As apiz3, with coverage of libnet80211 plus libpp shards 4 and 5. Retail and source both
+passed, and all three joins completed on both images.
+
+**Promotions.** `promote` moved 2 libpp bodies from candidate to whole:
+- `hal_mac_ftm_get_t3`, from `wDev_record_ftm_data_local`: a received unicast frame with `feature_caps`
+  bit 2 set;
+- `lmac_record_txtime`, from `lmacTxDone`: an uplink TX completion with bit 3 set.
+
+`wDev_ftm_record_t2t3` (shard 4) was not entered. It needs a received FTM frame, which takes a peer built
+with the FTM option (a later two-board round).
+
+README counts: libnet80211 whole 925 / candidate 297; libpp whole 592 / candidate 328; total whole 2,843 / candidate 5,476.

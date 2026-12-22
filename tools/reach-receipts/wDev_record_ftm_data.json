@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wDev_record_ftm_data",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "wdev.o",
+  "section": ".wifislprxiram.22",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "c3a3fec204fe71359b6b6579547c4cb3576eb89b569e259f359a984ce188b3ff",
+   "caller": "wDev_ProcessRxSucData",
+   "site": null,
+   "workload": "c3-snowball-08/libnet80211/apiz3-20261221T170812",
+   "result": "pass",
+   "date": "2026-12-21",
+   "evidence": "evidence/c3-snowball-08/libnet80211/apiz3-20261221T170812/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
