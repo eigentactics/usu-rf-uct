@@ -18,7 +18,7 @@ pass leaves them as they are.
 | libcoexist | 29 | `evidence/c3-snowball-03/dispositions.json`: 24 no-c3-caller, 5 gpio-debug-only | unchanged |
 | libbtbb | 16 | `evidence/c3-snowball-01/dispositions.json`: 13 no-c3-caller, 3 cert-test-only | unchanged |
 | libsmartconfig | 22 | 16 no-c3-caller and 1 unreachable-on-c3 (`c3-snowball-06`); 4 rig-gap (`c3-snowball-07/smartconfig/dispositions-supersede-06.json`) | 21 unchanged; `sc_decode_data.part.0` rig-gap (below) |
-| libwapi | 5 | 4 no-c3-caller (`c3-snowball-04`); `wapi_validate_pdu` rig-gap (`c3-snowball-08/libwapi/dispositions-supersede-04.json`) | unchanged |
+| libwapi | 5 | 4 no-c3-caller (`c3-snowball-04`); `wapi_validate_pdu` rig-gap (`c3-snowball-08/libwapi/dispositions-supersede-04.json`) | unchanged here; all 5 later disabled-by-esp-idf at archive level (`c3-snowball-08/libwapi/dispositions-supersede-wapi-psk.json`, coordinator 2026-12-21) |
 
 **Recheck.** All 17 pinned archives were scanned again with `riscv32-esp-elf-objdump -r`, looking
 for relocations that name each of the 72 bodies or their `.text.<name>` sections. The scan found
