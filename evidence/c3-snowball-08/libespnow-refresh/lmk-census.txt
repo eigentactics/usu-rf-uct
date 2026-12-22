@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# lmk-census.sh output (espnow-refresh)
+## relocations naming mt_get_lmk (17 pinned archives)
+libespnow.a manatick.o: [.text.mt_init]: 000000a2 R_RISCV_HI20 mt_get_lmk
+libespnow.a manatick.o: [.text.mt_init]: 000000a6 R_RISCV_LO12_I mt_get_lmk
+## ieee80211_action_vendor.o: the slot section and its anchor
+section [34] .bss.get_key_cb size 000004
+symbol .LANCHOR0 value 00000000 section index 34
+## relocations against .LANCHOR0 or .bss.get_key_cb, with the patched instruction
+<get_iav_key>: R_RISCV_HI20 .LANCHOR0 |    2: lui a5,0x0
+<get_iav_key>: R_RISCV_LO12_I .LANCHOR0 |    6: lw a5,0(a5) # 0 <get_iav_key>
+<register_ieee80211_action_vendor_get_key_cb>: R_RISCV_HI20 .LANCHOR0 |    2: lui a5,0x0
+<register_ieee80211_action_vendor_get_key_cb>: R_RISCV_LO12_S .LANCHOR0 |    6: sw a0,0(a5) # 0 <register_ieee80211_action_vendor_get_key_cb>
+<unregister_ieee80211_action_vendor_get_key_cb>: R_RISCV_HI20 .LANCHOR0 |    0: lui a5,0x0
+<unregister_ieee80211_action_vendor_get_key_cb>: R_RISCV_LO12_S .LANCHOR0 |    4: sw zero,0(a5) # 0 <unregister_ieee80211_action_vendor_get_key_cb>
+## ROM linker scripts and ROM ELFs: get_iav_key, *_action_vendor_get_key_cb, get_key_cb, mt_get_lmk
+ld: none
+rev0: 0 matching symbols
+rev3: 0 matching symbols
+rev101: 0 matching symbols
+## ESP-IDF sources (components/, excluding prebuilt archives) naming mt_get_lmk
+none

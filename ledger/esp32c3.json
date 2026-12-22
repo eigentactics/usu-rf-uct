@@ -42914,19 +42914,15 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_get_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_lmk.c; 0 remaining exec sections in libespnow.a. 2026-12-06 audit: oracle cases never executed 2 of 5 branch sites",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_lmk.c; 0 remaining exec sections in libespnow.a. 2026-12-06 audit: oracle cases never executed 2 of 5 branch sites. 2026-12-21 espnow-refresh: 3/5 strong -> 2/5 partial: the searched case with a0 NULL is labelled beyond domain (only caller: libnet80211 get_iav_key, which tests a0 before the tail call); 0xa needs PROOF-mt_get_lmk-a0.md (evidence/c3-snowball-08/libespnow-refresh), submitted for review",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "3/5",
-      "evidence_strength": "strong",
+      "branch_coverage": "2/5",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_lmk.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_lmk.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller get_iav_key",
-      "infeasible_sites": [
-        "0x14",
-        "0x1a"
-      ]
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller get_iav_key"
     },
     "mt_get_peer": {
       "archive": "libespnow.a",

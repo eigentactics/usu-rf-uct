@@ -1,0 +1,1280 @@
+{
+ "schema": "c3-strength-census/1",
+ "archive": "libespnow.a",
+ "archive_sha256": "5e12275896a7d56ca2cef900ad8a0a8a6dc8a0279c58bf4a7bf55f996620c226",
+ "lane": "claude/espnow-refresh",
+ "date": "2026-12-21",
+ "scope": "every one-way site of every libespnow ledger body (none was partial at the base), and every counted arm only the searched pools reach",
+ "classes": {
+  "approved": "in tools/infeasible_sites.json (reviewed)",
+  "proof for review": "a PROOF-*.md in this directory, submitted for independent review"
+ },
+ "one_way_counts": {
+  "approved": 196,
+  "proof for review": 1
+ },
+ "one_way_total": 197,
+ "bodies": {
+  "esp_now_add_peer": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_deinit": {
+   "branch_coverage": "3/8",
+   "sites": {
+    "0x36": {
+     "outcome_reached": "0x38",
+     "class": "approved"
+    },
+    "0x3c": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x86": {
+     "outcome_reached": "0x88",
+     "class": "approved"
+    },
+    "0x8c": {
+     "outcome_reached": "0x8e",
+     "class": "approved"
+    },
+    "0xc6": {
+     "outcome_reached": "0xc8",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_del_peer": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_fetch_peer": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x42": {
+     "outcome_reached": "0x44",
+     "class": "approved"
+    },
+    "0x48": {
+     "outcome_reached": "0x4c",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    },
+    "0x9c": {
+     "outcome_reached": "0x9e",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_get_peer": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x42": {
+     "outcome_reached": "0x44",
+     "class": "approved"
+    },
+    "0x48": {
+     "outcome_reached": "0x4c",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    },
+    "0x9c": {
+     "outcome_reached": "0x9e",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_get_peer_num": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_get_user_oui": {
+   "branch_coverage": "2/4",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_get_version": {
+   "branch_coverage": "2/4",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_init": {
+   "branch_coverage": "6/14",
+   "sites": {
+    "0x38": {
+     "outcome_reached": "0x3a",
+     "class": "approved"
+    },
+    "0x3e": {
+     "outcome_reached": "0x42",
+     "class": "approved"
+    },
+    "0x8c": {
+     "outcome_reached": "0x8e",
+     "class": "approved"
+    },
+    "0x92": {
+     "outcome_reached": "0x94",
+     "class": "approved"
+    },
+    "0xd2": {
+     "outcome_reached": "0xd4",
+     "class": "approved"
+    },
+    "0xd8": {
+     "outcome_reached": "0xda",
+     "class": "approved"
+    },
+    "0x11c": {
+     "outcome_reached": "0x11e",
+     "class": "approved"
+    },
+    "0x122": {
+     "outcome_reached": "0x126",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_is_peer_exist": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x34": {
+     "outcome_reached": "0x36",
+     "class": "approved"
+    },
+    "0x3a": {
+     "outcome_reached": "0x3c",
+     "class": "approved"
+    },
+    "0x86": {
+     "outcome_reached": "0x88",
+     "class": "approved"
+    },
+    "0x8c": {
+     "outcome_reached": "0x90",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_mod_peer": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_register_recv_cb": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_register_send_cb": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_send": {
+   "branch_coverage": "7/13",
+   "sites": {
+    "0x48": {
+     "outcome_reached": "0x4a",
+     "class": "approved"
+    },
+    "0x4e": {
+     "outcome_reached": "0x52",
+     "class": "approved"
+    },
+    "0xa4": {
+     "outcome_reached": "0xa6",
+     "class": "approved"
+    },
+    "0xaa": {
+     "outcome_reached": "0xac",
+     "class": "approved"
+    },
+    "0x11c": {
+     "outcome_reached": "0x11e",
+     "class": "approved"
+    },
+    "0x122": {
+     "outcome_reached": "0x124",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_set_peer_rate_config": {
+   "branch_coverage": "17/31",
+   "sites": {
+    "0x42": {
+     "outcome_reached": "0x44",
+     "class": "approved"
+    },
+    "0x48": {
+     "outcome_reached": "0x4c",
+     "class": "approved"
+    },
+    "0x98": {
+     "outcome_reached": "0x9a",
+     "class": "approved"
+    },
+    "0x9e": {
+     "outcome_reached": "0xa0",
+     "class": "approved"
+    },
+    "0xec": {
+     "outcome_reached": "0xee",
+     "class": "approved"
+    },
+    "0xf2": {
+     "outcome_reached": "0xf4",
+     "class": "approved"
+    },
+    "0x13e": {
+     "outcome_reached": "0x140",
+     "class": "approved"
+    },
+    "0x144": {
+     "outcome_reached": "0x146",
+     "class": "approved"
+    },
+    "0x16a": {
+     "outcome_reached": "0x16c",
+     "class": "approved"
+    },
+    "0x170": {
+     "outcome_reached": "0x172",
+     "class": "approved"
+    },
+    "0x19e": {
+     "outcome_reached": "0x1a0",
+     "class": "approved"
+    },
+    "0x1a4": {
+     "outcome_reached": "0x1a6",
+     "class": "approved"
+    },
+    "0x204": {
+     "outcome_reached": "0x206",
+     "class": "approved"
+    },
+    "0x20a": {
+     "outcome_reached": "0x20c",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_set_pmk": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_set_user_oui": {
+   "branch_coverage": "2/4",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_set_wake_window": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3e": {
+     "outcome_reached": "0x40",
+     "class": "approved"
+    },
+    "0x44": {
+     "outcome_reached": "0x48",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    },
+    "0x96": {
+     "outcome_reached": "0x98",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_switch_channel_tx": {
+   "branch_coverage": "8/10",
+   "sites": {
+    "0x8a": {
+     "outcome_reached": "0x8c",
+     "class": "approved"
+    },
+    "0x90": {
+     "outcome_reached": "0x94",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_unregister_recv_cb": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3a": {
+     "outcome_reached": "0x3c",
+     "class": "approved"
+    },
+    "0x40": {
+     "outcome_reached": "0x42",
+     "class": "approved"
+    },
+    "0x88": {
+     "outcome_reached": "0x8a",
+     "class": "approved"
+    },
+    "0x8e": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    }
+   }
+  },
+  "esp_now_unregister_send_cb": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x3a": {
+     "outcome_reached": "0x3c",
+     "class": "approved"
+    },
+    "0x40": {
+     "outcome_reached": "0x42",
+     "class": "approved"
+    },
+    "0x88": {
+     "outcome_reached": "0x8a",
+     "class": "approved"
+    },
+    "0x8e": {
+     "outcome_reached": "0x92",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_add_peer": {
+   "branch_coverage": "20/48",
+   "sites": {
+    "0x16": {
+     "outcome_reached": "0x2c",
+     "class": "approved"
+    },
+    "0x30": {
+     "outcome_reached": "0x32",
+     "class": "approved"
+    },
+    "0x74": {
+     "outcome_reached": "0x76",
+     "class": "approved"
+    },
+    "0x7a": {
+     "outcome_reached": "0x7c",
+     "class": "approved"
+    },
+    "0xb0": {
+     "outcome_reached": "0xb2",
+     "class": "approved"
+    },
+    "0xb6": {
+     "outcome_reached": "0xb8",
+     "class": "approved"
+    },
+    "0xe6": {
+     "outcome_reached": "0xe8",
+     "class": "approved"
+    },
+    "0xec": {
+     "outcome_reached": "0xee",
+     "class": "approved"
+    },
+    "0x116": {
+     "outcome_reached": "0x118",
+     "class": "approved"
+    },
+    "0x11c": {
+     "outcome_reached": "0x120",
+     "class": "approved"
+    },
+    "0x152": {
+     "outcome_reached": "0x156",
+     "class": "approved"
+    },
+    "0x15a": {
+     "outcome_reached": "0x15e",
+     "class": "approved"
+    },
+    "0x19a": {
+     "outcome_reached": "0x19e",
+     "class": "approved"
+    },
+    "0x1a2": {
+     "outcome_reached": "0x1a6",
+     "class": "approved"
+    },
+    "0x1e8": {
+     "outcome_reached": "0x1ea",
+     "class": "approved"
+    },
+    "0x1ee": {
+     "outcome_reached": "0x1f2",
+     "class": "approved"
+    },
+    "0x238": {
+     "outcome_reached": "0x23a",
+     "class": "approved"
+    },
+    "0x23e": {
+     "outcome_reached": "0x242",
+     "class": "approved"
+    },
+    "0x2c4": {
+     "outcome_reached": "0x2c6",
+     "class": "approved"
+    },
+    "0x2ca": {
+     "outcome_reached": "0x2ce",
+     "class": "approved"
+    },
+    "0x30c": {
+     "outcome_reached": "0x30e",
+     "class": "approved"
+    },
+    "0x312": {
+     "outcome_reached": "0x314",
+     "class": "approved"
+    },
+    "0x34c": {
+     "outcome_reached": "0x34e",
+     "class": "approved"
+    },
+    "0x352": {
+     "outcome_reached": "0x354",
+     "class": "approved"
+    },
+    "0x38c": {
+     "outcome_reached": "0x38e",
+     "class": "approved"
+    },
+    "0x392": {
+     "outcome_reached": "0x394",
+     "class": "approved"
+    },
+    "0x3f6": {
+     "outcome_reached": "0x3f8",
+     "class": "approved"
+    },
+    "0x3fc": {
+     "outcome_reached": "0x3fe",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_copy_peer": {
+   "branch_coverage": "3/5",
+   "sites": {
+    "0x84": {
+     "outcome_reached": "0x86",
+     "class": "approved"
+    },
+    "0x8a": {
+     "outcome_reached": "0x8e",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_deinit": {
+   "branch_coverage": "7/17",
+   "sites": {
+    "0x64": {
+     "outcome_reached": "0x66",
+     "class": "approved"
+    },
+    "0x6a": {
+     "outcome_reached": "0x6c",
+     "class": "approved"
+    },
+    "0xf4": {
+     "outcome_reached": "0xf6",
+     "class": "approved"
+    },
+    "0xfa": {
+     "outcome_reached": "0xfc",
+     "class": "approved"
+    },
+    "0x142": {
+     "outcome_reached": "0x144",
+     "class": "approved"
+    },
+    "0x148": {
+     "outcome_reached": "0x14a",
+     "class": "approved"
+    },
+    "0x188": {
+     "outcome_reached": "0x18a",
+     "class": "approved"
+    },
+    "0x18e": {
+     "outcome_reached": "0x190",
+     "class": "approved"
+    },
+    "0x1be": {
+     "outcome_reached": "0x1c0",
+     "class": "approved"
+    },
+    "0x1c4": {
+     "outcome_reached": "0x1c6",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_del_peer": {
+   "branch_coverage": "9/11",
+   "sites": {
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    },
+    "0x26": {
+     "outcome_reached": "0x28",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_fetch_peer": {
+   "branch_coverage": "6/8",
+   "sites": {
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    },
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_get_key_idx.constprop.0": {
+   "branch_coverage": "3/5",
+   "sites": {
+    "0x4a": {
+     "outcome_reached": "0x50",
+     "class": "approved"
+    },
+    "0x56": {
+     "outcome_reached": "0x5a",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_get_lmk": {
+   "branch_coverage": "2/5",
+   "sites": {
+    "0xa": {
+     "outcome_reached": "0x48",
+     "class": "proof for review",
+     "proof": "PROOF-mt_get_lmk-a0.md"
+    },
+    "0x14": {
+     "outcome_reached": null,
+     "class": "approved"
+    },
+    "0x1a": {
+     "outcome_reached": null,
+     "class": "approved"
+    }
+   }
+  },
+  "mt_get_peer": {
+   "branch_coverage": "4/6",
+   "sites": {
+    "0x22": {
+     "outcome_reached": "0x24",
+     "class": "approved"
+    },
+    "0x28": {
+     "outcome_reached": "0x2c",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_get_peer_info": {
+   "branch_coverage": "3/5",
+   "sites": {
+    "0x12": {
+     "outcome_reached": "0x14",
+     "class": "approved"
+    },
+    "0x18": {
+     "outcome_reached": "0x1a",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_get_peer_num": {
+   "branch_coverage": "1/3",
+   "sites": {
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    },
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_get_user_oui": {
+   "branch_coverage": "1/3",
+   "sites": {
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    },
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_get_version": {
+   "branch_coverage": "1/3",
+   "sites": {
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    },
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_init": {
+   "branch_coverage": "2/6",
+   "sites": {
+    "0x5e": {
+     "outcome_reached": "0x60",
+     "class": "approved"
+    },
+    "0x64": {
+     "outcome_reached": "0x66",
+     "class": "approved"
+    },
+    "0xcc": {
+     "outcome_reached": "0xce",
+     "class": "approved"
+    },
+    "0xd2": {
+     "outcome_reached": "0xd4",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_is_peer_exist": {
+   "branch_coverage": "3/5",
+   "sites": {
+    "0x14": {
+     "outcome_reached": "0x16",
+     "class": "approved"
+    },
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_mod_peer": {
+   "branch_coverage": "10/16",
+   "sites": {
+    "0x1e": {
+     "outcome_reached": "0x20",
+     "class": "approved"
+    },
+    "0x24": {
+     "outcome_reached": "0x28",
+     "class": "approved"
+    },
+    "0x156": {
+     "outcome_reached": "0x158",
+     "class": "approved"
+    },
+    "0x15c": {
+     "outcome_reached": "0x15e",
+     "class": "approved"
+    },
+    "0x19c": {
+     "outcome_reached": "0x19e",
+     "class": "approved"
+    },
+    "0x1a2": {
+     "outcome_reached": "0x1a6",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_register_recv_cb": {
+   "branch_coverage": "1/3",
+   "sites": {
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    },
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_register_send_cb": {
+   "branch_coverage": "1/3",
+   "sites": {
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    },
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_send": {
+   "branch_coverage": "10/15",
+   "sites": {
+    "0x32": {
+     "outcome_reached": "0x34",
+     "class": "approved"
+    },
+    "0x38": {
+     "outcome_reached": "0x3a",
+     "class": "approved"
+    },
+    "0xbe": {
+     "outcome_reached": "0xc0",
+     "class": "approved"
+    },
+    "0xc4": {
+     "outcome_reached": "0xc6",
+     "class": "approved"
+    },
+    "0x10e": {
+     "outcome_reached": "0x5c",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_send_cb": {
+   "branch_coverage": "3/7",
+   "sites": {
+    "0x2e": {
+     "outcome_reached": "0x30",
+     "class": "approved"
+    },
+    "0x34": {
+     "outcome_reached": "0x36",
+     "class": "approved"
+    },
+    "0x6c": {
+     "outcome_reached": "0x6e",
+     "class": "approved"
+    },
+    "0x72": {
+     "outcome_reached": "0x74",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_set_lmk": {
+   "branch_coverage": "6/8",
+   "sites": {
+    "0xa8": {
+     "outcome_reached": "0xaa",
+     "class": "approved"
+    },
+    "0xae": {
+     "outcome_reached": "0xb2",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_set_peer_rate_config": {
+   "branch_coverage": "36/52",
+   "sites": {
+    "0x86": {
+     "outcome_reached": "0x88",
+     "class": "approved"
+    },
+    "0x8c": {
+     "outcome_reached": "0x8e",
+     "class": "approved"
+    },
+    "0xc8": {
+     "outcome_reached": "0xca",
+     "class": "approved"
+    },
+    "0xce": {
+     "outcome_reached": "0xd0",
+     "class": "approved"
+    },
+    "0x134": {
+     "outcome_reached": "0x138",
+     "class": "approved"
+    },
+    "0x14a": {
+     "outcome_reached": "0x14e",
+     "class": "approved"
+    },
+    "0x152": {
+     "outcome_reached": "0x156",
+     "class": "approved"
+    },
+    "0x184": {
+     "outcome_reached": null,
+     "class": "approved"
+    },
+    "0x1a6": {
+     "outcome_reached": "0x1aa",
+     "class": "approved"
+    },
+    "0x1ae": {
+     "outcome_reached": "0x1b2",
+     "class": "approved"
+    },
+    "0x1ee": {
+     "outcome_reached": "0x1f2",
+     "class": "approved"
+    },
+    "0x1f6": {
+     "outcome_reached": "0x1fa",
+     "class": "approved"
+    },
+    "0x23c": {
+     "outcome_reached": "0x240",
+     "class": "approved"
+    },
+    "0x244": {
+     "outcome_reached": "0x248",
+     "class": "approved"
+    },
+    "0x282": {
+     "outcome_reached": "0x286",
+     "class": "approved"
+    },
+    "0x28a": {
+     "outcome_reached": "0x28e",
+     "class": "approved"
+    }
+   }
+  },
+  "mt_set_pmk": {
+   "branch_coverage": "1/3",
+   "sites": {
+    "0x1a": {
+     "outcome_reached": "0x1c",
+     "class": "approved"
+    },
+    "0x20": {
+     "outcome_reached": "0x22",
+     "class": "approved"
+    }
+   }
+  }
+ },
+ "pool_only_arms": {
+  "esp_now_add_peer": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_deinit": [
+   {
+    "site": "0x28",
+    "arm": "0x6e",
+    "pool_cases": [
+     19
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_del_peer": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_fetch_peer": [
+   {
+    "site": "0x34",
+    "arm": "0x7e",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_get_peer": [
+   {
+    "site": "0x34",
+    "arm": "0x7e",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_get_user_oui": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_get_version": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_init": [
+   {
+    "site": "0x2a",
+    "arm": "0x72",
+    "pool_cases": [
+     23
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_is_peer_exist": [
+   {
+    "site": "0x2c",
+    "arm": "0x6c",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_mod_peer": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_register_recv_cb": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_register_send_cb": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_send": [
+   {
+    "site": "0x3a",
+    "arm": "0x88",
+    "pool_cases": [
+     27
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_set_peer_rate_config": [
+   {
+    "site": "0x34",
+    "arm": "0x7e",
+    "pool_cases": [
+     66
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_set_pmk": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_set_user_oui": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_set_wake_window": [
+   {
+    "site": "0x30",
+    "arm": "0x78",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_switch_channel_tx": [
+   {
+    "site": "0x74",
+    "arm": "0x76",
+    "pool_cases": [
+     22,
+     23
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed); in domain"
+   },
+   {
+    "site": "0x7c",
+    "arm": "0x7e",
+    "pool_cases": [
+     23
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning NULL (allocation failure, 2026-12-18 resource-exhaustion ruling); in domain"
+   },
+   {
+    "site": "0x7c",
+    "arm": "0xb6",
+    "pool_cases": [
+     22
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_unregister_recv_cb": [
+   {
+    "site": "0x2c",
+    "arm": "0x70",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "esp_now_unregister_send_cb": [
+   {
+    "site": "0x2c",
+    "arm": "0x70",
+    "pool_cases": [
+     12
+    ],
+    "basis": "lazy creation of the global ESP-NOW lock (g_espnow_lock, .bss, 0 at boot): the arm needs the lock NULL at entry, i.e. the first ESP-NOW API call since boot (no writer needed), and then _recursive_mutex_create (g_wifi_osi_funcs+76) returning a handle; in domain"
+   }
+  ],
+  "mt_get_lmk": [
+   {
+    "site": "0xa",
+    "arm": "0xc",
+    "pool_cases": [
+     15
+    ],
+    "basis": "a0 == NULL: not in domain (PROOF-mt_get_lmk-a0.md, for review); the searched case is labelled beyond domain in oracle/rv32/domain_overrides.json; 0xa is now one-way"
+   }
+  ],
+  "mt_get_peer": [
+   {
+    "site": "0x10",
+    "arm": "0x12",
+    "pool_cases": [
+     15
+    ],
+    "basis": "peer == NULL with peer_addr set: esp_now_get_peer passes its public arguments through unchanged (+0xd0/+0xd2), so esp_now_get_peer(addr, NULL) reaches it; in domain"
+   }
+  ],
+  "mt_set_wake_window": [
+   {
+    "site": "0x34",
+    "arm": "0x40",
+    "pool_cases": [
+     12
+    ],
+    "basis": "window == 0 with a different stored window: esp_now_set_wake_window passes its public uint16_t argument through (+0xca); the stored window is mt_set_wake_window's own earlier store (+0x2c); in domain"
+   }
+  ]
+ },
+ "pool_only_arm_total": 25,
+ "withheld": {
+  "note": "held (private); see coordinator. Counts only.",
+  "bodies": 1,
+  "sites": 0,
+  "held_sites_in_other_bodies": 3,
+  "other_bodies_with_held_sites": 3
+ }
+}

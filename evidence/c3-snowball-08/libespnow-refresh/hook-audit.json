@@ -1,0 +1,503 @@
+{
+ "about": "espnow-refresh 2026-12-21: tools/hook_audit.py (hits) and hook_events.py (foreign writes, half windows, consumed writes by writer and body pc, unwritten pointer-argument reads by callee and argument) over every libespnow ledger body at this branch; see README.md",
+ "bodies": {
+  "esp_now_add_peer": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_deinit": {
+   "outcome": "preflight_pass",
+   "runs": 20,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_del_peer": {
+   "outcome": "preflight_pass",
+   "runs": 13,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_fetch_peer": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_get_peer": {
+   "outcome": "preflight_pass",
+   "runs": 13,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_get_peer_num": {
+   "outcome": "preflight_pass",
+   "runs": 19,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_get_user_oui": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_get_version": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_init": {
+   "outcome": "preflight_pass",
+   "runs": 24,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {
+    "esp_wifi_ipc_internal a0": 240
+   }
+  },
+  "esp_now_is_peer_exist": {
+   "outcome": "preflight_pass",
+   "runs": 15,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_mod_peer": {
+   "outcome": "preflight_pass",
+   "runs": 13,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_register_recv_cb": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_register_send_cb": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_remain_on_channel": {
+   "outcome": "preflight_pass",
+   "runs": 19,
+   "hits": [],
+   "foreign_writes": 87,
+   "half_windows": 0,
+   "consumed": {
+    "guest memset+0x32 [a0+0x10] -> body 0x92": 11
+   },
+   "unwritten_reads": {}
+  },
+  "esp_now_send": {
+   "outcome": "preflight_pass",
+   "runs": 28,
+   "hits": [],
+   "foreign_writes": 7,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_set_peer_rate_config": {
+   "outcome": "preflight_pass",
+   "runs": 67,
+   "hits": [],
+   "foreign_writes": 38,
+   "half_windows": 0,
+   "consumed": {
+    "python verify.py:1146:wave48_callback:mt_get_peer [a1+0x0] -> body 0x1ec": 6,
+    "python verify.py:1146:wave48_callback:osi_slot_360 [other] -> body 0x1ec": 46
+   },
+   "unwritten_reads": {
+    "mt_get_peer a1": 16
+   }
+  },
+  "esp_now_set_pmk": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_set_user_oui": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_set_wake_window": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_switch_channel_tx": {
+   "outcome": "preflight_pass",
+   "runs": 26,
+   "hits": [],
+   "foreign_writes": 1620,
+   "half_windows": 0,
+   "consumed": {
+    "python verify.py:1146:wave48_callback:osi_slot_372 [other] -> body 0x1ba": 6
+   },
+   "unwritten_reads": {
+    "mt_get_peer_info a0": 14
+   }
+  },
+  "esp_now_unregister_recv_cb": {
+   "outcome": "preflight_pass",
+   "runs": 13,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "esp_now_unregister_send_cb": {
+   "outcome": "preflight_pass",
+   "runs": 13,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_add_peer": {
+   "outcome": "preflight_pass",
+   "runs": 46,
+   "hits": [],
+   "foreign_writes": 93,
+   "half_windows": 0,
+   "consumed": {
+    "python verify.py:1146:wave48_callback:osi_slot_360 [other] -> body 0x2aa": 32
+   },
+   "unwritten_reads": {
+    "mt_is_peer_exist a0": 123,
+    "mt_set_lmk a0": 16
+   }
+  },
+  "mt_clear_lmk": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_copy_peer": {
+   "outcome": "preflight_pass",
+   "runs": 16,
+   "hits": [],
+   "foreign_writes": 361,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {
+    "mt_fp_20 a1": 280
+   }
+  },
+  "mt_deinit": {
+   "outcome": "preflight_pass",
+   "runs": 21,
+   "hits": [],
+   "foreign_writes": 3,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {
+    "mt_clear_lmk a0": 16
+   }
+  },
+  "mt_del_peer": {
+   "outcome": "preflight_pass",
+   "runs": 26,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {
+    "mt_clear_lmk a0": 64
+   }
+  },
+  "mt_fetch_peer": {
+   "outcome": "preflight_pass",
+   "runs": 20,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {
+    "mt_copy_peer a1": 20
+   }
+  },
+  "mt_get_key_idx.constprop.0": {
+   "outcome": "preflight_pass",
+   "runs": 18,
+   "hits": [],
+   "foreign_writes": 56,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_get_lmk": {
+   "outcome": "preflight_pass",
+   "runs": 16,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_get_peer": {
+   "outcome": "preflight_pass",
+   "runs": 16,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_get_peer_info": {
+   "outcome": "preflight_pass",
+   "runs": 15,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_get_peer_num": {
+   "outcome": "preflight_pass",
+   "runs": 13,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_get_user_oui": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 33,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_get_version": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_init": {
+   "outcome": "preflight_pass",
+   "runs": 16,
+   "hits": [],
+   "foreign_writes": 70,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_is_peer_exist": {
+   "outcome": "preflight_pass",
+   "runs": 15,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_mod_peer": {
+   "outcome": "preflight_pass",
+   "runs": 31,
+   "hits": [],
+   "foreign_writes": 1,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {
+    "mt_clear_lmk a0": 8,
+    "mt_get_key_idx.constprop.0 a1": 10
+   }
+  },
+  "mt_recv_cb": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_register_recv_cb": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_register_send_cb": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_send": {
+   "outcome": "preflight_pass",
+   "runs": 43,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_send_cb": {
+   "outcome": "preflight_pass",
+   "runs": 17,
+   "hits": [],
+   "foreign_writes": 128,
+   "half_windows": 0,
+   "consumed": {
+    "python verify.py:1146:wave48_callback:ieee80211_get_tx_info_from_eb [a1+0x14] -> body 0x9c": 32
+   },
+   "unwritten_reads": {
+    "mt_fp_4 a0": 96
+   }
+  },
+  "mt_set_lmk": {
+   "outcome": "preflight_pass",
+   "runs": 24,
+   "hits": [],
+   "foreign_writes": 938,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {
+    "mt_fp_16 a1": 420,
+    "mt_fp_16 a2": 63,
+    "mt_get_key_idx.constprop.0 a0": 2
+   }
+  },
+  "mt_set_peer_rate_config": {
+   "outcome": "preflight_pass",
+   "runs": 122,
+   "hits": [],
+   "foreign_writes": 264,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_set_pmk": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 174,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_set_user_oui": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 33,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_set_wake_window": {
+   "outcome": "preflight_pass",
+   "runs": 13,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_unregister_recv_cb": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  },
+  "mt_unregister_send_cb": {
+   "outcome": "preflight_pass",
+   "runs": 12,
+   "hits": [],
+   "foreign_writes": 0,
+   "half_windows": 0,
+   "consumed": {},
+   "unwritten_reads": {}
+  }
+ },
+ "withheld": {
+  "note": "held (private); see coordinator. Counts only.",
+  "bodies": 1,
+  "hits": 0
+ },
+ "totals": {
+  "bodies": 50,
+  "runs": 1053,
+  "hits": 0,
+  "foreign_writes": 3906
+ }
+}
