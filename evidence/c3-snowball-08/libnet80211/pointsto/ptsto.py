@@ -442,6 +442,8 @@ def main():
                     'ETSTimer their first argument points to (X) and keep no pointer to it; _timer_setfn still keeps its callback and argument')
     ap.add_argument('--stack-subword-scalar', action='store_true', help='pt-stack, with --stack-summaries: a callee byte or halfword '
                     "load from the caller's frame reads no pointer (the main loop's own rule for sub-word loads); block reads still count")
+    ap.add_argument('--subword-store-scalar', action='store_true', help='pt-stack (ruling 2026-12-22): a byte or halfword store writes a '
+                    'scalar, except in functions that shift a value that may be a pointer (byte-assembled pointers keep their values)')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -618,6 +620,7 @@ def main():
     RET = collections.defaultdict(frozenset)
     FM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
     GM = collections.defaultdict(lambda: collections.defaultdict(frozenset))
+    SHIFTPTR, SUBWSITES = {}, set()   # pt-stack --subword-store-scalar: guarded functions; scalarised sites with a pointer value
     CBHOLD, CBBAD = {}, {}   # pt-stack --cb-tables: holder (section, offset) -> (table, permitted writers, pseudo-global); voided holders
     ESCSITES = collections.defaultdict(set); CURLOC = [None]
     ESC = set(); ESCAPES = collections.defaultdict(set); WILD = set(); WRITES = []
@@ -1223,6 +1226,26 @@ def main():
     def jreg(o):
         # the target register of jalr/jr: `jalr a5`, `jalr ra,a5`, `jalr ra,0(a5)`
         m = re.search(r'\((\w+)\)', o[-1]); return m[1] if m else o[-1]
+    BRT = {}
+    def zext_pair(f, a, prv, r, k):
+        # pt-stack --subword-store-scalar guard: is r's last definition before f+a, in the same straight-line run (no
+        # branch target in between, at most 8 instructions back), `slli r, _, k`? Then `srli/srai _, r, k` extends r's low bits
+        if id(f) not in BRT:
+            t_ = set(getattr(f, 'jt', None) or ())
+            for ins_ in f.ins.values():
+                if (ins_['mn'] in CBR or ins_['mn'] in ('j', 'jal', 'c.j')) and ins_['ops'] and re.fullmatch(r'[0-9a-f]+', ins_['ops'][-1]):
+                    t_.add(int(ins_['ops'][-1], 16))
+            BRT[id(f)] = t_
+        b = a
+        for _ in range(8):
+            if b in BRT[id(f)]: return False
+            b = prv.get(b)
+            if b is None: return False
+            ins_ = f.ins[b]; mn_, o_ = ins_['mn'], ins_['ops']
+            if mn_ in CBR or mn_ in ('j', 'jal', 'jalr', 'jr', 'ret', 'c.j'): return False
+            if o_ and o_[0] == r and mn_ not in STORES:
+                return mn_ == 'slli' and len(o_) == 3 and o_[2] == k
+        return False
     def run_fn(f):
         addrs = sorted(f.ins)
         if not addrs: return
@@ -1736,10 +1759,23 @@ def main():
                 lo = [s for t, s in relnames if t in ('R_RISCV_LO12_I', 'R_RISCV_LO12_S')]
                 hi = [s for t, s in relnames if t == 'R_RISCV_HI20']
                 succ = [nxt[a]]
+                # (a `slli r,_,k` right before `srli/srai _,r,k` is a zero/sign extension of r's low bits, as zext.h is: it
+                # extracts no upper part, so it does not trip the guard)
+                ext_ = A.subword_store_scalar and mn in ('srli', 'srai') and len(o) == 3 and zext_pair(f, a, prv, o[1], o[2])
+                if A.subword_store_scalar and mn in ('srli', 'srai', 'srl', 'sra') and len(o) > 1 and id(f) not in SHIFTPTR \
+                        and not ext_ and any(isptr(x) for x in v(o[1])):
+                    # pt-stack --subword-store-scalar guard (ruling 2026-12-22): this function shifts a value that may be a
+                    # pointer, so its sub-word stores may write a pointer's bytes: they keep their values (rerun)
+                    SHIFTPTR[id(f)] = '%s+0x%x' % (f.name, a); DIRTY.add(id(f)); changed[0] = True
                 if mn == 'lui' and hi:
                     s_, k = symadd(hi[0]); setr(o[0], {('H',) + gkey(f.mem, s_, k)})
                 elif mn in STORES:
                     val = v(o[0]); m = re.fullmatch(r'(-?\d+)\((\w+)\)', o[1]); off, b = int(m[1]), m[2]
+                    if A.subword_store_scalar and mn in ('sb', 'sh') and id(f) not in SHIFTPTR:
+                        # pt-stack --subword-store-scalar: a byte or halfword store writes a scalar (the dual of the sub-word
+                        # load rule); a function that shifts a possible pointer keeps its values (SHIFTPTR guard)
+                        if any(isptr(x) for x in val): SUBWSITES.add('%s+0x%x' % (f.name, a))
+                        val = frozenset({X})
                     base = v(b)
                     if lo:
                         # the address is symbol+addend; objdump also prints the addend as the displayed
@@ -1960,7 +1996,9 @@ def main():
         for f in todo:
             for k in list(RDEPS):
                 RDEPS[k].discard(id(f))
-            CUR[0] = id(f); t0 = time.time(); run_fn(f); CUR[0] = None
+            CUR[0] = id(f); t0 = time.time(); g0_ = id(f) in SHIFTPTR; run_fn(f)
+            if not g0_ and id(f) in SHIFTPTR: run_fn(f)   # pt-stack: the sub-word store guard fired during this run
+            CUR[0] = None
             dt = time.time() - t0
             if DEBUG == 'progress' and dt > 2: print('PROGRESS slow function', f.name, '%.1fs' % dt, len(f.ins), file=sys.stderr)
         print('# pass %d: ESC %d, writes %d' % (it, len(ESC), len(WRITES)), file=sys.stderr)
@@ -2008,6 +2046,9 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    if A.subword_store_scalar:
+        print('## SUBWORD %d scalarised sub-word stores of possible pointers; %d functions guarded' % (len(SUBWSITES), len(SHIFTPTR)))
+        for fid_, st_ in sorted(SHIFTPTR.items(), key=lambda t: t[1]): print('SUBWGUARD\t%s' % st_)
     for hk_, (tn_, wr_, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     for site in sorted(TIDXSITES):
