@@ -38,4 +38,14 @@ e=$(esc $F --entry-refs "$D/refs_global.txt"); has fnptr-named-global "$e" globa
 w=$(writes $F --entry-refs "$D/refs.txt");  has fnptr-resolved "$w" f_cb      # the table call binds f_cb's a0 to the node
 # without --fnptr the table call is unresolved and binds every address-taken function: still a writer
 w=$(writes);                                has base-indirect "$w" f_cb
+# --asub-sites (eb/c_eb.S): c_interior+0x4a adds an unknown amount to a buffer pointer, +0x4c stores through it. With A-SUB refused there it is a
+# candidate writer of eb+4; with the site listed (or 'all') it is not, and the ASUB line names the site.
+mkdir -p "$D/eb"; riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/eb/esf_buf.o" ../eb/c_eb.S || exit 1
+ebrun() { python3 ../ptsto.py --alloc 'ebd=360:*@esf_buf_alloc_dynamic' --layout 'ebd=eb@0,lld@48,txd@60,buf@96' --field ebd:4:4 "$@" "$D/eb/esf_buf.o" 2>/dev/null; }
+echo 'c_interior+0x4a' > "$D/asub.txt"
+w=$(ebrun --asub-sites /dev/null | awk -F'\t' '/^WRITE/{print $3}' | xargs); has asub-refused "$w" c_interior+0x4c
+a=$(ebrun --asub-sites /dev/null | awk -F'\t' '/^ASUB/{print $2 ":" $4}' | xargs); has asub-refused-line "$a" c_interior+0x4a:refused
+w=$(ebrun --asub-sites "$D/asub.txt" | awk -F'\t' '/^WRITE/{print $3}' | xargs); lacks asub-listed "$w" c_interior+0x4c
+a=$(ebrun --asub-sites "$D/asub.txt" | awk -F'\t' '/^ASUB/{print $2 ":" $4}' | xargs); has asub-listed-line "$a" c_interior+0x4a:applied
+w=$(ebrun --asub-sites all | awk -F'\t' '/^WRITE/{print $3}' | xargs); lacks asub-all "$w" c_interior+0x4c
 exit $fail

@@ -281,6 +281,8 @@ def main():
                     'tracked type, named @FUNCTION+0xADDR (allocation-site abstraction for heap containers)')
     ap.add_argument('--diag-no-cascade', action='store_true', help='pt-types, DIAGNOSTIC ONLY (unsound): untracked loads do not return ESC, '
                     'so the ESCAPE lines list root escapes; output is marked and is not evidence')
+    ap.add_argument('--asub-sites', default=None, help="pt-types: apply A-SUB only at the sites listed in this file (FN+0xADDR), or 'all'; "
+                    'print an ASUB line for every site that needed it')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
@@ -513,13 +515,32 @@ def main():
                 GESC.add(x[1]); bump(('GESC',))
                 esc_add(frozenset().union(*GM[x[1]].values()) if GM[x[1]] else frozenset(), 'global-content-escaped')
                 esc_add(SMEAR[('G', x[1])], 'global-content-escaped')
+    # pt-types --asub-sites: A-SUB (an unknown-offset or offset pointer into a --layout sub-object stays in that
+    # sub-object) only at listed sites (FN+0xADDR per line, or 'all'); elsewhere such a pointer is "anywhere in
+    # the object". Every site where A-SUB was needed is printed (ASUB lines) so each can get its own proof.
+    ASUB_ALL = A.asub_sites == 'all'
+    ASUB_OK = set() if (A.asub_sites is None or ASUB_ALL) else {l.split()[0] for l in open(A.asub_sites) if l.strip() and not l.startswith('#')}
+    ASUBSITES = collections.defaultdict(set)
+    def asub_ok(sub):
+        if A.asub_sites is None: return True
+        site = '%s+%s' % CURLOC[0] if CURLOC[0] else '?'
+        ok = ASUB_ALL or site in ASUB_OK
+        ASUBSITES[site].add((sub, ok))
+        return ok
     def unk(x):
-        if x[0] == 'T' and x[1] in LAYOUT: return ('T', subof(x[1], x[2]), None) if x[2] is not None else ('T', x[1], None)
+        if x[0] == 'T' and x[1] in LAYOUT:
+            if x[2] is None: return ('T', x[1], None)
+            sub = subof(x[1], x[2])
+            return ('T', sub, None) if asub_ok(sub) else ('T', x[1], None)
+        if x[0] == 'T' and x[1] in SUBRANGE and A.asub_sites is not None and x[2] is None:
+            return x if asub_ok(x[1]) else ('T', SUBRANGE[x[1]][0], None)
         return (x[0], x[1], None)
     def shift(v, d):
         out = set()
         for x in v:
             if isinstance(x, tuple) and x[0] == 'T' and x[2] is not None and d is not None and x[1] in STRIDE: out.add(('T', x[1], (x[2] + d) % STRIDE[x[1]]))
+            elif isinstance(x, tuple) and x[0] == 'T' and x[2] is None and x[1] in SUBRANGE and A.asub_sites is not None and d != 0:
+                out.add(unk(x))   # pt-types: "somewhere in SUB" moved by a known amount stays in SUB only under A-SUB
             elif isinstance(x, tuple) and x[0] in 'TG': out.add(x if x[2] is None else (unk(x) if d is None else (x[0], x[1], x[2] + d)))
             elif isinstance(x, tuple) and x[0] == 'S': out.add(('S', None if x[1] is None or d is None else x[1] + d))
             elif isinstance(x, tuple) and x[0] == 'C':
@@ -966,6 +987,8 @@ def main():
     print('## ESC (tracked atoms that reached untracked memory):', sorted(map(str, ESC)))
     for why in sorted(ESCAPES): print('ESCAPE\t%s\t%s\t%s' % (why, sorted(map(str, ESCAPES[why])), sorted(ESCSITES[why])[:20]))
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
+    for site in sorted(ASUBSITES):
+        for sub, ok in sorted(ASUBSITES[site]): print('ASUB\t%s\t%s\t%s' % (site, sub, 'applied' if ok else 'refused'))
     for k in sorted(TRACE, key=str):
         print('TRACE\t%s\t%s+0x%x\t%s\t%s\t%s' % (k[0], k[1], k[2], k[3], k[4], '|'.join(sorted(map(str, TRACE[k])))))
     if A.writes_out:

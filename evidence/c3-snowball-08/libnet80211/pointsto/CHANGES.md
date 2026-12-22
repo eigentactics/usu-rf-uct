@@ -50,6 +50,11 @@ marked `pt-types` in the source; with none of them given the output is unchanged
   `--extern-entry` are external entry points from the start; others become entry points only when their
   address escapes. Without it every global or address-taken function is an entry point, as before.
   Globals named by FILE or by `--rom-ld` scripts start escaped.
+- `--asub-sites FILE|all`: A-SUB (an unknown-offset pointer into a `--layout` sub-object, or one moved by a
+  known amount, stays in that sub-object) applies only at the arithmetic sites FILE lists (`FN+0xADDR`); at
+  every other site the pointer becomes "anywhere in the object". `all` applies it everywhere (the old
+  behaviour) but still reports. Each site that needed A-SUB gets an `ASUB site sub applied|refused` line,
+  so the ruling's per-site proofs have an exact list. Without the option, A-SUB is applied silently as before.
 - `--diag-no-cascade`: DIAGNOSTIC ONLY, unsound. Loads from untracked memory do not return ESC, so each
   ESCAPE line is a root escape. The output says so; it is never evidence.
 
