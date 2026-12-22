@@ -7,9 +7,12 @@
 """Remove searched libmesh cases that change the fixed OS-adapter ABI, and record why.
 
 A stored case (mesh_cases.py) is out of domain when its diff changes the g_wifi_nvs /
-g_osi_funcs_p pointers (g_osi_funcs_p := NULL is allowed), the OS adapter jump table
+g_osi_funcs_p pointers (g_osi_funcs_p := NULL is kept), the OS adapter jump table
 or the mesh function table: those are fixed by ESP-IDF, and re-pointing them re-routes
-callbacks. Pointers the case makes up into code/rodata are judged dynamically by
+callbacks. A kept NULL g_osi_funcs_p is in domain only for public entries called before
+esp_wifi_init: for every other body (reachable only after esp_mesh_init/esp_mesh_start)
+targets._w5x_stub_domain labels such a case beyond domain (audit A-1222, coordinator ruling
+2026-12-22). The case stays in the pool so the C's own guard is still compared. Pointers the case makes up into code/rodata are judged dynamically by
 mesh_domain.py. Removed cases are appended to mesh_cases/excluded.json.
 
   uv run --script oracle/rv32/mesh_filter.py [DIR]

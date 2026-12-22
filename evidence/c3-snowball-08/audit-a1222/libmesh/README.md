@@ -36,7 +36,7 @@ only when its retail run reads the field with an out-of-set value and uses it.
    no direct caller), a read of `g_osi_funcs_p` = NULL labels the case. Public bodies keep the NULL
    adapter in domain (pre-init calls, 12-18 ruling). No twin: installing the adapter opens log paths
    the case's other state was not built for (it faulted `esp_mesh_is_switch_parent`'s retail run), and
-   a case that never reads the adapter keeps its credit anyway. `mesh_filter.py` is unchanged, so the
+   a case that never reads the adapter keeps its credit anyway. `mesh_filter.py` changes only in its docstring (integration), so the
    pools stay stable.
 3. **Argument-memory fields** (`oracle/rv32/w5x_msg_fields.json`), no twins:
    - `mesh_nwk_process_scan_done` a0+8 (event id): the only caller, `mesh_nwk_task_main` (+0x9be),
