@@ -4,7 +4,7 @@
 """Flow-sensitive ROM g_ic tracker (adopted from review 68's romflow3.py, 2026-12-22, unchanged except
 this header; it replaces pt-apply's romgic.py, which review 68 showed unsound).
 
-    python3 -B romflow.py ROM_LISTING LO HI
+    python3 -B romflow.py ROM_LISTING LO HI [CELL_ADDR_HEX]
 
 ROM_LISTING is `objdump -d --no-show-raw-insn` of a C3 ROM ELF. Per function that contains a
 `lui r,0x3fce0`, a forward may-analysis over the function's CFG tracks &g_ic_ptr+k (from lui/addi), and
@@ -20,7 +20,7 @@ different-global load through a recycled lui register rejected; on the real ROM 
 writers of g_ic+582 (wifi_rf_phy_enable/disable) and +583 (ieee80211_ampdu_start_age_timer) found."""
 import re, sys
 from collections import defaultdict
-GP = 0x3fcdf860
+GP = int(sys.argv[4], 16) if len(sys.argv) > 4 else 0x3fcdf860   # optional 4th arg: another ROM pointer cell (espnow-res: g_chm 0x3fcdf864)
 lo, hi = int(sys.argv[2]), int(sys.argv[3])
 FN = re.compile(r'^([0-9a-f]{8}) <([^>]+)>:')
 INS = re.compile(r'^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$')
