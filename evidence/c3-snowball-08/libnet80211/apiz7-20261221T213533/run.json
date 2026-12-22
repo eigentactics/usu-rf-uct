@@ -1,0 +1,12 @@
+{
+ "images": {
+  "source": "693d361f8fc9061fc355b23293242b1589bff4ebc7db8ff004af8aff6f39f5eb",
+  "retail": "464de82c13a9eccb9341d7320dc4b7f40b00b88f6185b0f9505b5d025be6c8fc"
+ },
+ "elf_sha256": "111ef95446a78442e9aa56dc3c3b38eb10153a830034822cce4973c95615d2a1",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z7 (n80-triage Q1 phases S, H, W, B; phase A left out)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

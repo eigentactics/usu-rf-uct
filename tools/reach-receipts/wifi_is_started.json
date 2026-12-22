@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wifi_is_started",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_output.o",
+  "section": ".text.wifi_is_started",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "3c8d65c7f1d028d070a99b53d51043db993ba8bfa670736dec835412a0f31c59",
+   "caller": "0x40043d28",
+   "site": null,
+   "workload": "c3-snowball-08/libnet80211/apiz7r-20261221T214923",
+   "result": "pass",
+   "date": "2026-12-21",
+   "evidence": "evidence/c3-snowball-08/libnet80211/apiz7r-20261221T214923/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

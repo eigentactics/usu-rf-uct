@@ -1,0 +1,14 @@
+{
+ "images": {
+  "source": "eb66317bcceb4c1ee698dbb49982069e5aa94dc71e19f793c46972fe7dd20494",
+  "retail": "a0f22d8ad21a871170a91747e2498ced26c5d573d8098d63cd11d430a61530ec",
+  "peer": "2241434127fea50eecb8084d6bad3f4933b7fd694a0da514f79f80e940c7452e",
+  "peer2": "5cff25ce1dcf361d35b20650aedb6c5fe23cc2631a3c2ab23a4d67e92ebfc475"
+ },
+ "elf_sha256": "7075caecf4cb73f39bc9c070386a0cb16da24bff5c80ae16b2bff64c824361b6",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=z8 (n80-triage Q2 without the A-MSDU high-priority sender: the board's SoftAP with two of our C3 stations); peers: targets/esp32c3/wifi-peer with C3_PEER_STA_RELAY (the lead also C3_PEER_Q2_LEAD), retail images",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
