@@ -53,7 +53,8 @@ COPY = {'memcpy', 'memmove', 'memcpy_s'}
 # later use by other code (callbacks, queues, events, NVS): their arguments and contents escape.
 OSI_RETAIN = {'_set_isr', '_task_create', '_task_create_pinned_to_core', '_timer_setfn', '_queue_send',
               '_queue_send_from_isr', '_queue_send_to_back', '_queue_send_to_front', '_event_post',
-              '_nvs_set_blob', '_coex_wifi_request'}
+              '_nvs_set_blob', '_coex_wifi_request',
+              '_coex_schm_register_cb', '_coex_register_start_cb'}   # pt-stack fix: the adapter keeps the registered callback
 # slots that write nothing through their arguments (handles are opaque, no out-parameters)
 OSI_NOWRITE = {'_free', '_mutex_lock', '_mutex_unlock', '_mutex_delete', '_semphr_give', '_semphr_take',
                '_semphr_delete', '_log_write', '_log_writev', '_malloc', '_wifi_malloc', '_wifi_zalloc',
