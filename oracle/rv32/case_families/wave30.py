@@ -2424,7 +2424,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # refreshes the PMK info (0x8de or .L443), so the outer re-read at 0x586/0x598 differs
         # only when the nested call fails after storing the new SSID (or password) and before
         # that refresh: its fail_at-th wifi_nvs_set fails (NVS write failure, as the fail_at
-        # cases above). The outer call's own wifi_nvs_set calls succeed.
+        # cases above; in domain, coordinator ruling 2026-12-21). The outer call's own wifi_nvs_set
+        # calls succeed. Plumbing not executed (ruling 2026-12-21, log_reentry.py): the heap request,
+        # pm_wake_up/pm_wake_done and wpa_config_done -> esp_set_scan_ie touch no state this body reads.
         # The 6th wifi_nvs_set is the nested call's (23, SSID), the 7th its (24, password).
         for ssid, pwd, fail_at in ((b"OtherAP", b"12345678\x00", 0), (b"OtherAP", b"12345678\x00", 6),
                                    (b"MyAP", b"abcdefgh\x00", 7)):
