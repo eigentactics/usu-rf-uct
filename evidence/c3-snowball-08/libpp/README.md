@@ -826,3 +826,26 @@ both runs are registered in `tools/reach_receipts.py` `JTAG_PLAIN_RUNS`.
   openocd's log only, so it gives no receipt.
 - pp2b re-measured `ic_ebuf_recycle_tx` alone. With one breakpoint per run, gdb prints the hit and the
   board runs on.
+
+## libpp board round pq2 (triage Q2+pp): the SoftAP CSA pair whole (2026-12-22)
+
+This is the Q2 ride-along: probe scenario `pq2` is z8 (n80-triage Q2 without the A-MSDU sender, as
+round apiz8) plus a last step. With both of our C3 stations associated, the board's STA joins our hostapd
+AP on channel 6. The SoftAP then moves from channel 1 to 6 with a channel switch announcement. Both
+stations stayed associated through it (2 before, 2 after, in retail and source).
+
+The coverage is `libnet80211.a;!ieee80211_sta_new_state;libpp.a`: all of libpp in one image (1,279,696
+bytes), not the four shards the triage allowed for. Retail and source passed. TX was 10 dBm, read back
+on all three boards. Every board was restored and read back (factory-ok / as-found-ok). Evidence:
+`pq2-20261222T020038/`.
+
+**Promoted candidate → whole (2, libpp):** `ic_get_next_bcnoffset` (caller `cnx_softap_csa`) and
+`wDev_Get_Next_BcnOffset` (caller `ic_get_next_bcnoffset`). Round pp1's phase C had no associated station,
+so it did not open this gate.
+
+**Not entered:**
+- `ic_update_trc_params` (P-SOFTAP-CHAN): `ieee80211_update_channel` ran, but only from
+  `ieee80211_ht_updatehtcap`, so the node walk did not reach it. The triage's open question (the writer of
+  node+172) decides whether this is rig-gap.
+- `rcLoRaRate2SchedIdx`: the stations' LR bit did not put any rate-control entry in LR phymode, so the
+  rc+14 arm is left to the PP-D1 census.
