@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 00000000 <ctl_store_through>:
    0:	000007b7          	lui	a5,0x0
 			0: R_RISCV_HI20	ctl_tbl
