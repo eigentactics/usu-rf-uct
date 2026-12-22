@@ -743,8 +743,23 @@ dated note. Both were already `partial` (held sites), so strength and the README
 change; the hold keeps `tools/ledger_sync.py` from raising them on the 0x24 and 0x11e approvals
 until the re-review.
 
-agrees with the reviewed arguments. The `g_pm` escape rows were not re-run, because globflow did not
-finish (see the refresh README).
+## libpp sweep2: post-audit census of the partial bodies (2026-12-22)
+
+Lane `claude/pp-sweep`; details in [`libpp/sweep2/README.md`](sweep2/README.md). The 14 partial
+bodies were regraded at a6f195e8 (14/14 passed, coverage equal to the ledger), and their 27 one-way
+sites classed under the 2026-12-22 rulings:
+
+| Class | Sites |
+|---|---:|
+| approved (`tools/infeasible_sites.json`) | 4 |
+| domain-excluded: terminal no-c3-caller (body) | 4 |
+| case debt / guarded-args (review 78) / analysis debt | 0 |
+| held (private); see coordinator (counts only) | 14 |
+| `strength_hold` bodies of another lane (counts only) | 5 |
+
+No site closes, and the ledger is unchanged. The one global-writer premise outside the holds,
+M' for `ppTxPkt` 0x16c/0x1b0 (the `esp_mesh_quick_funcs`+128 callback slot), was re-run with the
+order-independent globflow. It finds the proof's two writers and no INDEXED or escape row.
 
 ## libpp board round pp1 (triage PP1): 15 bodies whole (2026-12-22)
 
