@@ -1581,9 +1581,13 @@ static void scen_qs5_set_parent(void)
         free(recs);
     }
     esp_wifi_clear_ap_list();
-    if (!found)
-        snprintf((char *)parent.sta.ssid, sizeof parent.sta.ssid, "ESPM_%02X%02X%02X", scen_qs5_p_ap[3], scen_qs5_p_ap[4],
-                 scen_qs5_p_ap[5]);
+    if (!found) {
+        /* The mesh AP's SSID is ESPM_ plus the last three bytes of the node's base (station) MAC, which is the mesh AP
+           MAC minus 1 (apiqs5 log: parent ESPM_937F64 with BSSID ..:7f:65). 2026-12-23: apiqs5b used the AP MAC: 201. */
+        uint32_t base = ((uint32_t)scen_qs5_p_ap[3] << 16 | (uint32_t)scen_qs5_p_ap[4] << 8 | scen_qs5_p_ap[5]) - 1;
+        snprintf((char *)parent.sta.ssid, sizeof parent.sta.ssid, "ESPM_%02X%02X%02X", (unsigned)(base >> 16) & 0xff,
+                 (unsigned)(base >> 8) & 0xff, (unsigned)base & 0xff);
+    }
     memcpy(parent.sta.bssid, scen_qs5_p_ap, 6);
     parent.sta.bssid_set = 1;
     parent.sta.channel = 1;
