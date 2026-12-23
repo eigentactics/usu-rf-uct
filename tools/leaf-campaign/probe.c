@@ -1561,44 +1561,43 @@ static void scen_events(const char *when);
 static const uint8_t scen_qs5_p_ap[6] = {C3_SCEN_QR_PEER_BYTES};
 static void scen_qs5_set_parent(void)
 {
+    /* 2026-12-23 (S5 redo, as ESP-IDF's examples/mesh/manual_networking): called after esp_mesh_start with
+       self-organised networking off; a passive scan that shows hidden APs, then esp_mesh_scan_get_ap_record gives
+       peer P's mesh-AP record (its SSID, hidden in the beacon) and its mesh association element (layer, mesh ID).
+       apiqs5 (password set, layer == max layer) got 0x4008; apiqs5b (SSID formed by hand) got reason 201. */
     wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 400, .show_hidden = true};
     esp_err_t serr = esp_wifi_scan_start(&scan, true);
     uint16_t n = 0;
     esp_wifi_scan_get_ap_num(&n);
     wifi_config_t parent = {0};
+    mesh_assoc_t passoc = {0};
     bool found = false;
-    if (n) {
-        wifi_ap_record_t *recs = calloc(n, sizeof *recs);
-        uint16_t got = n;
-        if (recs && esp_wifi_scan_get_ap_records(&got, recs) == ESP_OK) {
-            for (uint16_t i = 0; i < got && !found; i++) {
-                if (memcmp(recs[i].bssid, scen_qs5_p_ap, 6) == 0 && recs[i].ssid[0]) {
-                    memcpy(parent.sta.ssid, recs[i].ssid, sizeof parent.sta.ssid);
-                    found = true;
-                }
-            }
+    for (uint16_t i = 0; i < n; i++) {
+        wifi_ap_record_t rec = {0};
+        mesh_assoc_t assoc = {0};
+        int ie_len = 0;
+        esp_mesh_scan_get_ap_ie_len(&ie_len);
+        if (esp_mesh_scan_get_ap_record(&rec, &assoc) != ESP_OK)
+            break;
+        if (!found && ie_len == sizeof assoc && memcmp(rec.bssid, scen_qs5_p_ap, 6) == 0) {
+            memcpy(parent.sta.ssid, rec.ssid, sizeof parent.sta.ssid);
+            parent.sta.channel = rec.primary;
+            passoc = assoc;
+            found = true;
         }
-        free(recs);
     }
     esp_wifi_clear_ap_list();
-    if (!found) {
-        /* The mesh AP's SSID is ESPM_ plus the last three bytes of the node's base (station) MAC, which is the mesh AP
-           MAC minus 1 (apiqs5 log: parent ESPM_937F64 with BSSID ..:7f:65). 2026-12-23: apiqs5b used the AP MAC: 201. */
-        uint32_t base = ((uint32_t)scen_qs5_p_ap[3] << 16 | (uint32_t)scen_qs5_p_ap[4] << 8 | scen_qs5_p_ap[5]) - 1;
-        snprintf((char *)parent.sta.ssid, sizeof parent.sta.ssid, "ESPM_%02X%02X%02X", (unsigned)(base >> 16) & 0xff,
-                 (unsigned)(base >> 8) & 0xff, (unsigned)base & 0xff);
-    }
     memcpy(parent.sta.bssid, scen_qs5_p_ap, 6);
     parent.sta.bssid_set = 1;
-    parent.sta.channel = 1;
-    /* 2026-12-23 (S5 redo): no password for a mesh-AP parent (the mesh AP password comes from the mesh config), and
-       max layer 4: in apiqs5 the call returned ESP_ERR_MESH_ARGUMENT with a password set and my_layer 3 == max layer. */
-    printf("CANDINFO scen-qs5 parent scan err=0x%x ssid_from_scan=%d\n", (unsigned)serr, found);
-    printf("CAND scen-qs5 set_parent err=0x%x\n", (unsigned)esp_mesh_set_parent(&parent, NULL, MESH_NODE, 3));
+    printf("CANDINFO scen-qs5 parent scan err=0x%x aps=%u p_found=%d p_layer=%d\n", (unsigned)serr, n, found, found ? passoc.layer : -1);
+    esp_err_t err = found ? esp_mesh_set_parent(&parent, (mesh_addr_t *)&passoc.mesh_id, MESH_NODE, passoc.layer + 1) : ESP_FAIL;
+    printf("CAND scen-qs5 set_parent err=0x%x\n", (unsigned)err);
 }
 
 static esp_err_t mesh_scenario_qs5(void)
 {
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    scen_qs5_set_parent();
     bool joined = scen_wait(&scen_parent, true, 1200);
     printf("CAND scen-qs5 parent joined=%d\n", joined);
     ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
@@ -5332,7 +5331,7 @@ static esp_err_t mesh_scenario_body(void)
     memcpy(cfg.mesh_ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
     SCEN_CHECK(esp_mesh_set_config(&cfg), "scen mesh config");
 #ifdef C3_MESH_SCENARIO_QS5
-    scen_qs5_set_parent();
+    SCEN_CHECK(esp_mesh_set_self_organized(false, false), "scen mesh self-organised off");  /* manual parent below */
 #endif
     SCEN_CHECK(esp_mesh_start(), "scen mesh start");
     SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen tx power");
