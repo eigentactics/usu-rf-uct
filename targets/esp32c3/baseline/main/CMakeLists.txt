@@ -146,6 +146,11 @@ if(C3_MESH_SCENARIOS)
         string(REPLACE ":" ",0x" c3_scen_peer "0x${C3_PEER_STA_MAC}")
         target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_SCEN_QR_PEER_BYTES=${c3_scen_peer}")
     endif()
+    # Scenario qs5t (S5 TX steering): peer R's mesh-AP MAC, to find its RSSI in the pre-start scan.
+    if(C3_MESH_SCENARIO STREQUAL "qs5t" AND C3_PEER_AP_MAC)
+        string(REPLACE ":" ",0x" c3_scen_r "0x${C3_PEER_AP_MAC}")
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_SCEN_QS5_R_BYTES=${c3_scen_r}")
+    endif()
 endif()
 if(C3_CANDIDATE3_WORKLOADS)
     # esp_wps.h and esp_eap_client.h for the wpa2-hostapd steps.

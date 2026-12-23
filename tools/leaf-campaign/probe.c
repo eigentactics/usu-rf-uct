@@ -1664,7 +1664,7 @@ static void scen_qs5_set_parent(void)
 // RSSI of P's mesh AP and of the other hidden mesh AP (R's); the parent selection threshold is set between them so
 // the board picks P. 150 s after their start R steps up to the cap and P down to 2 dBm (wifi-peer TXSTEP_UP/DOWN);
 // cnx_rssi at the same midpoint makes P a weak parent (WEAK_PARENT -> parent_select -> set_parent_candidate).
-static int scen_qs5_mid = -60;
+static int scen_qs5_mid = -60, scen_qs5_rssi_r;
 static void scen_qs5_steer_paras(void)
 {
     wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 400, .show_hidden = true};
@@ -1679,8 +1679,13 @@ static void scen_qs5_steer_paras(void)
             for (uint16_t i = 0; i < got; i++) {
                 if (memcmp(recs[i].bssid, scen_qs5_p_ap, 6) == 0)
                     rssi_p = recs[i].rssi;
+#ifdef C3_SCEN_QS5_R_BYTES
+                else if (memcmp(recs[i].bssid, (const uint8_t[6]){C3_SCEN_QS5_R_BYTES}, 6) == 0)
+                    rssi_r = recs[i].rssi;  /* R's mesh AP, by its MAC */
+#else
                 else if (!recs[i].ssid[0])
-                    rssi_r = recs[i].rssi;  /* the only other hidden AP on the bench: R's mesh AP */
+                    rssi_r = recs[i].rssi;  /* round 1: the first other hidden AP (not necessarily R's) */
+#endif
             }
         }
         free(recs);
@@ -1689,6 +1694,7 @@ static void scen_qs5_steer_paras(void)
     }
     if (rssi_p && rssi_r)
         scen_qs5_mid = (rssi_p + rssi_r) / 2;
+    scen_qs5_rssi_r = rssi_r;
     mesh_switch_parent_t paras = {0};
     esp_err_t perr = esp_mesh_get_switch_parent_paras(&paras);
     paras.duration_ms = 5000;
@@ -1717,6 +1723,18 @@ static esp_err_t mesh_scenario_qs5(void)
     wifi_config_t sta = {0};
     esp_wifi_get_config(WIFI_IF_STA, &sta);
     printf("CANDINFO scen-qs5 sta config bssid_set=%d channel=%u\n", sta.sta.bssid_set, sta.sta.channel);
+    /* Round 2 on (2026-12-23): once under P, P counts as weak 4 dB below its current RSSI (P steps down 8 dB), and
+       any candidate stronger than R's scanned RSSI + 2 dB qualifies (R steps up 8 dB). */
+    if (memcmp(first.addr, scen_qs5_p_ap, 6) == 0 && ap.rssi && scen_qs5_rssi_r) {
+        mesh_switch_parent_t paras = {0};
+        esp_err_t perr = esp_mesh_get_switch_parent_paras(&paras);
+        paras.duration_ms = 5000;
+        paras.cnx_rssi = ap.rssi - 4;
+        paras.select_rssi = scen_qs5_rssi_r + 2;
+        paras.switch_rssi = scen_qs5_rssi_r - 3;
+        printf("CAND scen-qs5t paras2 cnx=%d select=%d get=0x%x set=0x%x\n", paras.cnx_rssi, paras.select_rssi,
+               (unsigned)perr, (unsigned)esp_mesh_set_switch_parent_paras(&paras));
+    }
     unsigned joins = scen_parent_joins;
     bool switched = false;
     for (unsigned i = 0; i < 2400 && !switched; i++) {  /* up to 240 s: the peers step at 150 s */
