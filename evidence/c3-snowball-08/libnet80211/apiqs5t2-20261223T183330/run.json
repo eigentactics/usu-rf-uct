@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "eb26f48c3ed544b7beb4030fee35ffffa41e52fbf733f2f8c3a10b0662bba13a",
+  "retail": "bc9142d7102f2d3a8581af46aad0ff34972829cfd110621821e4ff1fe8923a11",
+  "peer": "1bed95907cf232abbb421ef5c050f469eb3a9c6ef2f5a9b22bf38cd1130855de"
+ },
+ "elf_sha256": "92b390b007d4de6d3a810d2a1297f7c1c089b096d64e6f1a47e04d7aa8300747",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs5t (QUEUE-2 S5 TX steering, round 2 of 3: roles of the two peer boards swapped; R found by its mesh-AP MAC; after joining P, weak and select thresholds set from the measured RSSIs); peers: targets/esp32c3/wifi-peer with C3_PEER_MESH and C3_PEER_MESH_LAYERS4 (R: C3_PEER_MESH_ROOT, C3_PEER_MESH_SLOTS2, C3_PEER_MESH_TXSTEP_UP; P: C3_PEER_MESH_TXSTEP_DOWN), retail images",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}
