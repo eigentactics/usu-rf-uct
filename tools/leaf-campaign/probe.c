@@ -3832,6 +3832,26 @@ static esp_err_t owe_bssid_qs2(void)
     unsigned disc = scen_qs2_disc;
     QS2_CALL(esp_wifi_disconnect(), "3c disconnect");
     scen_qs2_wait(&scen_qs2_disc, disc, 50);
+
+    /* 3d (2026-12-22): a connect issued while an app scan runs. cnx_sta_connect_cmd cancels the running scan and
+     * starts its own at once. 20 times, disconnected: non-blocking passive scan start (channels 1 and 6), 0-57 ms,
+     * esp_wifi_connect (open SSID, OWE on, config from 3c), wait for the join, disconnect. */
+    unsigned scan_ok = 0, connect_ok = 0, joins = 0;
+    for (unsigned n = 0; n < 20; n++) {
+        scan_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS((n * 3) % 58));
+        conn = scen_qs2_conn;
+        connect_ok += esp_wifi_connect() == ESP_OK;
+        bool j = scen_qs2_wait(&scen_qs2_conn, conn, 150);
+        joins += j;
+        disc = scen_qs2_disc;
+        esp_wifi_disconnect();
+        scen_qs2_wait(&scen_qs2_disc, disc, 50);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        esp_wifi_clear_ap_list();
+    }
+    printf("CANDINFO scen-qs2 connect-during-scan scan_ok=%u connect_ok=%u joined=%u of 20 disconnects=%u\n", scan_ok,
+           connect_ok, joins, scen_qs2_disc);
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs2_on_wifi);
     puts("CAND scen-qs2 sweep done");
     return ESP_OK;
