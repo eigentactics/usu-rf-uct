@@ -22,7 +22,11 @@ See `stack/README.md`, steps 19-20, and `stack/wpafuncs/README.md`. Without the 
   Control `stack/c_mext.S` (7 cases, 3 mutants).
 - `--ptr-ne-refine`: on the not-equal edge of `beq`/`bne p, q` (bne taken, beq not taken), when q holds exactly one
   atom `('G', sym, k)` with an integer k and sym not a pseudo-global (`@...`), that atom is removed from p if p holds
-  others. Output: `## PTRNE N` and `PTRNE site`. Control `stack/c_pne.S` (3 cases, 2 mutants).
+  others. Output: `## PTRNE N` and `PTRNE site p= q= removed=`. Control `stack/c_pne.S` (3 cases, 2 mutants).
+  Review 96 added a fail-closed guard. The option refuses to run on duplicate member basenames, repeated section
+  names in one member, or a global defined by two members. Only `member:section` keys of analysed members that
+  define no ROM linker-script or `--rom-bound` name are refined. Controls `stack/c_pn96.S` and `stack/c_mx96.S`
+  were added, with mutants `pne-heap-q`, `mext-escst-all` and `pne-no-premise`.
 
 ## claude/pt-maclist (MAC-info list elements): one opt-in option, two diagnostics, cb-tables data
 

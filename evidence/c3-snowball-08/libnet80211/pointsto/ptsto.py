@@ -593,6 +593,7 @@ def main():
             if s_ == sym and mem.endswith(suf): return ('T', t, (k or 0) % STRIDE[t])
         return ('G',) + gkey(mem, sym, k)
     funcs, byname, glob_defs = [], collections.defaultdict(list), set()
+    GDEFS_BY = collections.defaultdict(list)   # pt-wpafuncs --ptr-ne-refine premise (c): global name -> defining members
     BOUND = set(open(A.rom_bound).read().split()) if A.rom_bound else set()
     for i, p in enumerate(A.objs):
         fl, gd, _ = load_member(p, p)
@@ -600,6 +601,7 @@ def main():
             if g in LOCS[p]: GDEF.setdefault(g, (p, LOCS[p][g][0], LOCS[p][g][1]))
         if A.rom_elf: fl = [f for f in fl if not (f.name in BOUND and f.bind in ('GLOBAL', 'WEAK'))]
         funcs += fl; glob_defs |= gd
+        for g in gd: GDEFS_BY[g].append(p)
         for f in fl: byname[(p, f.name)].append(f); byname[(None, f.name)].append(f) if f.bind in ('GLOBAL', 'WEAK') else None
     if A.rom_elf:
         fl = load_rom(A.rom_elf, BOUND, A.rom_ld)
@@ -649,6 +651,28 @@ def main():
         for l in open(ld):
             m = re.match(r'\s*(?:PROVIDE\s*\(\s*)?(\w+)\s*=\s*0x', l)
             if m: rom_names.add(m[1])
+    PNE_SECS = set()
+    if A.ptr_ne_refine:
+        # pt-wpafuncs --ptr-ne-refine (review 96): the rule needs one key = one address. Fail closed: refuse the option
+        # unless (a) member basenames are unique, (b) no member has two sections of one name, (c) no global is defined
+        # by two members; refine only with keys 'member:section' of an analysed member (PNE_SECS), never a section
+        # that defines a name some ROM linker script or the --rom-bound list names (ROM-bound or ROM-derived atoms)
+        bases_ = [x.split('/')[-1] for x in A.objs]
+        if len(set(bases_)) != len(bases_): raise SystemExit('--ptr-ne-refine: member basenames are not unique')
+        for x in A.objs:
+            nm_ = [m[1] for m in (re.match(r'\s*\[\s*\d+\]\s+(\S+)', l) for l in sh(READELF, '-SW', x).splitlines()) if m]
+            if len(set(nm_)) != len(nm_): raise SystemExit('--ptr-ne-refine: %s has two sections of one name' % x)
+        dup_ = sorted(g for g, ms in GDEFS_BY.items() if len(ms) > 1)
+        if dup_: raise SystemExit('--ptr-ne-refine: globals defined by two members: %s' % ' '.join(dup_[:10]))
+        romn_ = set(rom_names) | set(BOUND)
+        for ld in list(A.rom_data_ld) + list(A.rom_live_ld):
+            for l in open(ld):
+                m = re.match(r'\s*(?:PROVIDE\s*\(\s*)?(\w+)\s*=\s*0x', l)
+                if m: romn_.add(m[1])
+        for x in A.objs:
+            b_ = x.split('/')[-1]; locs_ = LOCS.get(x, {})
+            romsec_ = {sec_ for n_, (sec_, _) in locs_.items() if n_ in romn_}
+            PNE_SECS |= {'%s:%s' % (b_, sec_) for n_, (sec_, _) in locs_.items() if sec_ not in romsec_}
     # address-taken functions: any non-call relocation naming the function's symbol
     taken = set()
     for f in funcs:
@@ -2326,12 +2350,13 @@ def main():
                     if 'zero' in (p_, q_): continue
                     qv_ = v(q_)
                     if len(qv_) != 1: continue
-                    y_ = next(iter(qv_))
-                    if not (isinstance(y_, tuple) and y_[0] == 'G' and type(y_[2]) is int and not y_[1].startswith('@')): continue   # '@cb:' tables may be re-allocated
-                    pv_ = edge_ov.get(tne_, {}).get(p_, v(p_))
-                    if y_ in pv_ and len(pv_) > 1:
-                        edge_ov.setdefault(tne_, {})[p_] = frozenset(pv_ - {y_})
-                        PTRNE.add((f.name, a))
+                    for y_ in sorted(qv_, key=repr):
+                        if not (isinstance(y_, tuple) and y_[0] == 'G' and type(y_[2]) is int and not y_[1].startswith('@')): continue   # '@cb:' tables may be re-allocated
+                        if y_[0] == 'G' and y_[1] not in PNE_SECS: continue   # review 96: member-section keys only, no ROM names
+                        pv_ = edge_ov.get(tne_, {}).get(p_, v(p_))
+                        if y_ in pv_ and len(pv_) > 1:
+                            edge_ov.setdefault(tne_, {})[p_] = frozenset(pv_ - {y_})
+                            PTRNE.add((f.name, a, p_, q_, '%s+%d' % (y_[1], y_[2])))
             for t in succ:
                 if t is None or t not in f.ins: continue
                 st_ = ns
@@ -2547,8 +2572,8 @@ def main():
     for hk_, (tn_, wr_, _, _) in sorted(CBHOLD.items(), key=str):
         print('CBTABLE\t%s\t%s+%d\t%s' % (tn_, hk_[0], hk_[1], ('void:written by ' + CBBAD[hk_]) if hk_ in CBBAD else 'applied'))
     if A.ptr_ne_refine:
-        print('## PTRNE %d sites' % len(PTRNE))
-        for fn_, a_ in sorted(PTRNE): print('PTRNE\t%s+0x%x' % (fn_, a_))
+        print('## PTRNE %d sites' % len({(x[0], x[1]) for x in PTRNE}))
+        for fn_, a_, p_, q_, y_ in sorted(PTRNE): print('PTRNE\t%s+0x%x\tp=%s\tq=%s\tremoved=%s' % (fn_, a_, p_, q_, y_))
     if A.ind_multi_ext:
         print('## MULTIEXT %d sites' % len(MULTIEXT))
         for fn_, a_, ns_ in sorted(MULTIEXT): print('MULTIEXT\t%s+0x%x\t%s' % (fn_, a_, ','.join(ns_)))

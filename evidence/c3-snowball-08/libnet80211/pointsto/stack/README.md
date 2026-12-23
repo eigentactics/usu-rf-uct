@@ -1564,3 +1564,41 @@ So in pass 1 the next roots are three:
 - the returns to outside code at `esp_wifi_sta_get_ie+0x70` (vap and node);
 - the return at `esp_wifi_ap_get_prof_pmk_internal+0xc` (`s_wifi_nvs`);
 - TxRxCxt in the ROM.
+
+### Review 96 applied
+
+Review 96 approved `--ind-multi-ext` on condition that its control and mutant were added. It asked for changes to
+`--ptr-ne-refine`. All of the following are in this commit.
+
+- **Deterministic mutant.** The refinement now loops over q's atoms in sorted order (`for y_ in sorted(qv_,
+  key=repr)`) after the one-atom check. The `pne-any-q` mutant deletes that check, so it refines with every atom of
+  a multi-atom q. CASE 2 of `c_pne.S` then catches it on every hash seed: before, it caught the mutant only on
+  some. `controls-stack.sh` passes under PYTHONHASHSEED 0-7.
+- **The reviewer's controls and mutants.**
+  - `c_mx96.S` with `mx96.json`: the stack-escape flag must join by or. Mutant `mext-escst-all` is caught.
+  - `c_pn96.S`: two allocations of one type share an atom, so a heap atom must never be q. Mutant `pne-heap-q` is
+    caught.
+- **A fail-closed identity guard**, for the premise "one key, one address".
+  - At load, `--ptr-ne-refine` refuses to run unless:
+    - (a) the member basenames are unique;
+    - (b) no member has two sections of one name;
+    - (c) no global is defined by two members.
+  - The removed atom must be a `member:section` key of an analysed member.
+  - It must not be a section that defines a name listed by any given ROM linker script (`--rom-ld`,
+    `--rom-data-ld`, `--rom-live-ld`) or by `--rom-bound`. That excludes ROM-bound and ROM-derived atoms.
+  - Undefined names, `@abs` and `@cb:` are never q.
+  - Control `pne-refuse`: a duplicate basename is refused. Mutant `pne-no-premise` is caught.
+- **Auditable output.** Each `PTRNE` line now names p, q and the removed atom.
+
+**C3 pass 1 with the guard** (merged tree, both options, seeded): the output is identical to the run above apart
+from the `PTRNE` lines. The 10 sites and their removed atoms are those of review 96's table, each exactly one past
+the end of its input section:
+
+- `ieee80211_ioctl.o:.data.s_ioctl_table+24`;
+- `ieee80211_ftm.o:.bss.ftm_resp_ctx+12` (5 sites);
+- `mesh_schedule.o:.bss.mesh_tx_task+48` (2 sites);
+- `mesh_schedule.o:.bss.mesh_tx_mbox+168`;
+- `wdev.o:.dram1.37+132`.
+
+The `PTRNE` line for the ioctl walk names the branch, `wifi_internal_ioctl_process+0x68`. The call it resolves is
+at +0x64.

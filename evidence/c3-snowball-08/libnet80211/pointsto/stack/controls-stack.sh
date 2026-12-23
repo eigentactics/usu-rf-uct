@@ -25,6 +25,8 @@ for c in 1 2; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ind$c.o" c_ind.S || exit 1; done
 for c in 1 2 3 4 5 6 7; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/mx$c.o" c_mext.S || exit 1; done
 for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/pn$c.o" c_pne.S || exit 1; done
+riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/mx96.o" c_mx96.S || exit 1   # review 96
+riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/pn96.o" c_pn96.S || exit 1   # review 96
 printf 'getp\tcontrol\t-\nleakfn\tcontrol\tvoid\n' > "$D/refs_ret.txt"
 riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=23 --defsym SPILL=28 -o "$D/c23.o" c_stack.S || exit 1
 for c in 20 21 22; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c --defsym SPILL=24 -o "$D/c$c.o" c_stack.S || exit 1; done
@@ -249,6 +251,15 @@ checks() {   # $1: directory holding ptsto.py and stackuse.py; prints ok/FAIL li
     e=$(pne --ptr-ne-refine "$D/pn1.o"); [[ -z $e ]] && echo "ok   pne: the handler load reads the table's handlers, g_obj does not escape" || echo "FAIL pne: escapes [$e]"
     has  'pne-two-ends'  "$(pne --ptr-ne-refine "$D/pn2.o")" indirect-unresolved
     e=$(pne --ptr-ne-refine "$D/pn3.o"); [[ -z $e ]] && echo "ok   pne-beq: the not-taken edge of beq" || echo "FAIL pne-beq: escapes [$e]"
+    # review 96: the stack-escape flag joins by or (c_mx96.S); a heap atom is never q (c_pn96.S)
+    has  'mx96 base'     "$(cog --ext-table mx96.json "$D/mx96.o")" spill-to-escaped-stack
+    has  'mx96 escst'    "$(cog --ext-table mx96.json --ind-multi-ext "$D/mx96.o")" spill-to-escaped-stack
+    has  'pn96 base'     "$(cog --alloc node=372:1008 "$D/pn96.o")" store-through-untracked
+    has  'pn96 heap-q'   "$(cog --alloc node=372:1008 --ptr-ne-refine "$D/pn96.o")" store-through-untracked
+    # the --ptr-ne-refine premises are checked at load (fail closed): two members with one basename are refused
+    mkdir -p "$D/dup"; cp "$D/pn1.o" "$D/dup/pn1.o"
+    r=$(python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --ptr-ne-refine "$D/pn1.o" "$D/dup/pn1.o" 2>&1 >/dev/null | grep -o 'basenames are not unique')
+    [[ -n $r ]] && echo "ok   pne-refuse: duplicate member basenames refused" || echo "FAIL pne-refuse: not refused"
     # memcpy into the frame (shared path): the copied pointer is in the slot
     has  'copy base' "$(writers --field node:40:4 "$D/c7.o")" caller
     has  'copy'      "$(writers --field node:40:4 $S "$D/c7.o")" caller
@@ -313,4 +324,7 @@ mutant mext-last-state  ptsto.py    "s.replace('R[k_] = frozenset().union(*[o_[0
 mutant mext-untabled    ptsto.py    "s.replace(\"n_ in EXT and EXT[n_].get('kind', 'call') == 'call' for n_ in ext\", 'True for n_ in ext')" || fail=1
 mutant pne-wrong-edge   ptsto.py    "s.replace(\"tne_ = int(o[-1], 16) if mn == 'bne' else nxt[a]\", \"tne_ = nxt[a] if mn == 'bne' else int(o[-1], 16)\")" || fail=1
 mutant pne-any-q        ptsto.py    "s.replace('                    if len(qv_) != 1: continue\n', '')" || fail=1
+mutant mext-escst-all   ptsto.py    "s.replace('escst = any(o_[2] for o_ in outs)', 'escst = all(o_[2] for o_ in outs)')" || fail=1
+mutant pne-no-premise   ptsto.py    "s.replace(\"if len(set(bases_)) != len(bases_): raise SystemExit\", \"if False: raise SystemExit\")" || fail=1
+mutant pne-heap-q       ptsto.py    "s.replace(\"if not (isinstance(y_, tuple) and y_[0] == 'G' and type(y_[2]) is int\", \"if not (isinstance(y_, tuple) and y_[0] in 'GT' and type(y_[2]) is int\")" || fail=1
 exit $fail
