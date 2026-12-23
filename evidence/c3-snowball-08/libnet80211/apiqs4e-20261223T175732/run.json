@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "9e384cd8a13f35a5a44e505ad6298abba62b3620ee63327089bb77b47a3b31a2",
+  "retail": "5d777f3318c69bdad583789e9ad03a131dcbeb1b80dbb1fc43595c3a75c4f215",
+  "peer": "daedecd7f4083193d52a84338b642686ee6fad4abe2a2ce116e8523b1177da09"
+ },
+ "elf_sha256": "3ce8a4cd035ad344d7d142ee9dbd60e263d49fe998208f201145aaa6eaf44013",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs4e (n80 QUEUE-2 S4 A3 redo: blocking P2P-TOS esp_mesh_send calls with esp_mesh_send_block_time(300) from a priority-5 task while the root deauthenticates this child); peer: targets/esp32c3/wifi-peer with C3_PEER_MESH, C3_PEER_MESH_ROOT, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

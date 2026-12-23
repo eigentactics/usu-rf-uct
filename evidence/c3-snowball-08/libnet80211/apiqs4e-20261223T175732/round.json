@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs4e",
+ "image": {
+  "bin_sha256": "9e384cd8a13f35a5a44e505ad6298abba62b3620ee63327089bb77b47a3b31a2",
+  "elf_sha256": "3ce8a4cd035ad344d7d142ee9dbd60e263d49fe998208f201145aaa6eaf44013"
+ },
+ "conditions": "two of our own C3 boards and our own hostapd router (wpa2-plain, channel 1): the peer the fixed root, the measured board its child; five rounds: a normal-priority sender task kept 600-byte blocking P2P sends to the root going (send block time 300 ms; about 1,500-1,850 accepted per round, a few dozen refused with 0x400b), the measured board sent the deauth cue, the root deauthenticated it by AID (5 of 5), the child lost its parent and rejoined each time, in retail and source; TX capped at 10 dBm and read back on both boards; per-round random mesh ID and router credentials, deleted; both boards restored and read back",
+ "result": "attempt: no candidate entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

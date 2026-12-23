@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs5d",
+ "image": {
+  "bin_sha256": "341d04521a6ff20bb4e93498762b7782865741e648d2ef94f5091ae50c04d2d5",
+  "elf_sha256": "52b271dd2fae76c4f5eb93b1c79b3120ba55c6c9b4e32b9ddd950053bc60e04c"
+ },
+ "conditions": "three of our own C3 boards and our own hostapd router (wpa2-plain, channel 1): peer R the fixed root with two child slots, peer P its child (layer 2), max layer 4 on all three; the measured board found P's mesh-AP record in its scan (5 APs counted, no records kept) and esp_mesh_set_parent returned 0, but every manual connect to P's hidden mesh AP ended with reason 201 and the board never joined (scenario status failed in retail and source); TX capped at 10 dBm and read back; per-round random mesh ID and router credentials, deleted; all three boards restored and read back",
+ "result": "attempt: manual parent connect to the hidden mesh AP found no AP (201), no join, no candidate entered",
+ "outcome": {
+  "retail": "failed",
+  "source": "failed"
+ }
+}

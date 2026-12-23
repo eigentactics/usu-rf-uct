@@ -1754,3 +1754,112 @@ the passing case, five fail-closed variants and the real tree.
 `ieee80211_is_action_category_robust` (`ieee80211_hostap.o`) from candidate to whole. The receipt has two
 coverage observations, both with caller `recv_action`: round apiz8 and the libpp round pq2. No board run was
 needed.
+
+## Board rounds apiqs4c and apiqs4d (QUEUE-2 S4 B redo): attempts (2026-12-23)
+
+**Why apiqs4b could not work.** Every libmesh path that leads to `esp_wifi_vnd_roots_set` is gated on root
+conflicts being disallowed (`esp_mesh_is_root_conflicts_allowed()` returning 0):
+- `mesh_parent_check_root_conflict`;
+- the conflict-element parsing in `esp_mesh_parse_beacon`;
+- `esp_mesh_get_vnd_roots_len`.
+
+The default allows conflicts: `g_mesh_root_conflicts_allowed` is initialised to 1. Round apiqs4b's peer also
+called `esp_mesh_allow_root_conflicts(true)` explicitly. The callers of `esp_wifi_vnd_roots_set` are:
+- `mesh_nwk_add_conflict_roots`, from nwk events 27 and 28;
+- `mesh_send_roots_gone`, `mesh_send_roots_fixed` and `mesh_send_roots_stop`, from
+  `mesh_nwk_check_conflict_roots` (events 27–30) and from `mesh_nwk_task_main` event 26. Event 26 sends the
+  roots-fixed message unconditionally when byte 6 of the event is not 1. The root-yield handlers post it with 2.
+
+**The rounds.** Both use probe scenarios `qs4c`/`qs4d` (probe.c) and wifi-peer `C3_PEER_MESH_NOCONFLICT`. Both
+nodes call `esp_mesh_allow_root_conflicts(false)` before `esp_mesh_start`, and both read the setting back as 0.
+Otherwise the set-up is as in apiqs4b:
+- the peer is self-organised and root first, connected to our hostapd router (wpa2-plain, channel 1);
+- 45 s later the measured board starts as a designated root on the same mesh ID;
+- the run lasts 150 s.
+
+`qs4d` adds a passive scan of channel 1 by the measured root every 30 s. Every scan returned 0. In both rounds,
+in retail and source:
+- both nodes stayed root (one node each);
+- neither posted `MESH_EVENT_ROOT_ASKED_YIELD` or `MESH_EVENT_ROOT_FIXED`;
+- no candidate was entered.
+
+TX was 10 dBm, read back on both boards. Both boards were restored and read back. Evidence:
+`apiqs4c-20261223T164357/` and `apiqs4d-20261223T165709/`.
+
+`esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress` stay candidates. Every conflict path above also
+needs another root's roots or conflict element in a beacon that `esp_mesh_parse_beacon` reads, and two lone roots
+never produced one.
+
+## QUEUE-2 S1 residual and S2 step 3: rulings (2026-12-23)
+
+**`ieee80211_is_robust_mgmt_frm` is rig-gap** (coordinator ruling 2026-12-23). The gate analysis and both attempts
+(apiz8 and apiqs1) are in `dispositions.json`. In short, the only call, at `wifi_send_mgmt_frame` +0x1c8, needs a
+destination node that has PMF (node+763) and is authorised (node+12 bit 0).
+
+In the default configuration the frames that can get there are ESP-IDF's SoftAP SAE replies. `hostap_recv_mgmt`
+(+0x7dc..+0x848) answers an SAE commit from an authorised node by posting a station disconnect and clearing
+node+763 before the reply is sent. Round apiqs1 took that route and did not enter the body. Only an SAE confirm
+sent by an authorised PMF station without a commit first keeps the flag. Conforming stations always commit first,
+so that frame would have to be crafted, and the rig may not send crafted frames.
+
+**`scan_inter_channel_timeout` and `ieee80211_scan_inter_chan` are parked** (coordinator ruling 2026-12-23).
+They stay candidates with no disposition, and no further board time is to be spent on them. Four rounds tried the
+window with six variants, and none entered either body:
+- apiz7 phase S (connected scans);
+- apiqs2 (step 3);
+- apiqs2h (steps 3, 3b and 3c);
+- apiqs2d2 (step 3d).
+
+Desk finding:
+- `scan_start` takes the channel-manager lock (`chm_acquire_lock`), sets g_scan byte 70 to 1, and only then
+  defers `scan_start_handler` through `scan_pm_offchan`.
+- The timer arm needs bit 1 or bit 3 of that byte, set by `scan_op_start` or `scan_next_channel` of the same scan,
+  before the handler runs.
+- No ordering of public API calls was found that does this.
+
+## Board rounds apiqs5b, apiqs5c and apiqs5d (QUEUE-2 S5 redo): attempts (2026-12-23)
+
+Three of our own C3 boards ran on our hostapd router (wpa2-plain, channel 1):
+- peer R: the fixed root, with two child slots;
+- peer P: R's child;
+- the measured board: told to take P as its parent with `esp_mesh_set_parent`.
+
+Max layer was 4 on all three. Round apiqs5 got `ESP_ERR_MESH_ARGUMENT` from `esp_mesh_set_parent` for two reasons:
+- `mesh_set_parent` rejects `MESH_NODE` at a layer equal to the max layer;
+- it rejects a parent password in this configuration.
+
+With max layer 4 and no password the call returned 0 in all three rounds:
+- **apiqs5b**: SSID formed from P's mesh-AP MAC. This was wrong: the mesh AP's SSID uses the base MAC.
+- **apiqs5c**: SSID formed from P's base MAC, before `esp_mesh_start`.
+- **apiqs5d**: follows ESP-IDF's `examples/mesh/manual_networking`:
+  - self-organised networking is turned off before start;
+  - a passive scan that shows hidden APs, then `esp_mesh_scan_get_ap_record` gives P's record;
+  - `esp_mesh_set_parent` is called with P's layer + 1 and P's mesh ID.
+
+In every round, in retail and source, each manual connect to P's mesh AP ended with reason 201 (no AP found), and
+the board never joined. These were set-up failures, not target behaviour. No candidate was entered. All three
+boards were restored and read back.
+
+Hypothesis: `esp_mesh_set_parent` turns self-organised networking off. `cnx_sta_connect_cmd` then skips the
+cached-candidate connect, whose gate at +0x42..+0x5c requires self-organised mode, and scans for the SSID instead.
+P's mesh AP is hidden, so that scan finds nothing. If this holds, the manual-parent route cannot put the measured
+board under P on this rig, and S5 needs another way to get it there. The three S5 bodies stay candidates.
+
+## Board round apiqs4e (QUEUE-2 S4 A3 redo): attempt (2026-12-23)
+
+`get_wifi_internal_state` is reached only when `esp_wifi_mesh_tx` gets 0x3006: the mesh TX task sends a packet it
+had already queued after the station has left RUN. Round apiqs4a2 could not queue anything, because every
+non-blocking send was refused with 0x4008.
+
+Probe scenario `qs4e` keeps the queue full instead. A priority-5 task sends 600-byte packets to the root, blocking,
+with P2P TOS, with `esp_mesh_send_block_time(300)` set. Three seconds in, the measured board sends the deauth cue,
+and the fixed root (wifi-peer `C3_PEER_MESH_ROOT`) deauthenticates it by AID. This was repeated five times, on our
+hostapd router on channel 1.
+
+In retail and source:
+- each round sent about 1,500–1,850 packets and had a few dozen refused with 0x400b;
+- the root deauthenticated the child 5 times out of 5, and the child lost its parent and rejoined each time;
+- `get_wifi_internal_state` was not entered.
+
+TX was 10 dBm, read back on both boards, and both boards were restored and read back. Evidence:
+`apiqs4e-20261223T175732/`.

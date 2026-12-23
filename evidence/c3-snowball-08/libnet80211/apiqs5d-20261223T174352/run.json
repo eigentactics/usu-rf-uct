@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "341d04521a6ff20bb4e93498762b7782865741e648d2ef94f5091ae50c04d2d5",
+  "retail": "a0bba8ce18db0c9a8f6413a28b7fe44b0506387f4cf23e9e8d719941c3b2070c",
+  "peer": "b2d63dedcd456486b98727ed861f8ebc05899153bfe913e42fdfaac880985ed3"
+ },
+ "elf_sha256": "52b271dd2fae76c4f5eb93b1c79b3120ba55c6c9b4e32b9ddd950053bc60e04c",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs5 (S5 redo, third try, as ESP-IDF's examples/mesh/manual_networking: self-organised off before esp_mesh_start, then a passive scan showing hidden APs and esp_mesh_scan_get_ap_record for peer P's mesh-AP record, esp_mesh_set_parent(MESH_NODE, P's layer + 1, P's mesh ID)); peers: targets/esp32c3/wifi-peer with C3_PEER_MESH and C3_PEER_MESH_LAYERS4 (R: C3_PEER_MESH_ROOT, C3_PEER_MESH_SLOTS2; P: child of R), retail images",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

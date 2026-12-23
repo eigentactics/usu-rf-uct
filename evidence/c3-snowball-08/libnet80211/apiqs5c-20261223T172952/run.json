@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "216cfd610949420f7d95fb0f207a891cd1e1278689a97dc554bac07d0f132aa3",
+  "retail": "1118d15e76ea3cedcc9280b64671ba97634e81616c028d107853bf677ce5d2b2",
+  "peer": "fafde47c45e3f9d50ba71ad7dc54a9027e9f09decc1581f455f3141ed4b9057e"
+ },
+ "elf_sha256": "a79fab1b3f7f223f7ca501ef96ae4506a64cf525077ae5c56fc646c565f83094",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs5 (S5 redo, second try: esp_mesh_set_parent before esp_mesh_start, SSID ESPM_ plus peer P's base MAC); peers: targets/esp32c3/wifi-peer with C3_PEER_MESH and C3_PEER_MESH_LAYERS4 (R: C3_PEER_MESH_ROOT, C3_PEER_MESH_SLOTS2; P: child of R), retail images",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

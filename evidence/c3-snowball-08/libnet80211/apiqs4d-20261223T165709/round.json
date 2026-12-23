@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs4d",
+ "image": {
+  "bin_sha256": "5a8115c060078fa4676462f42fb8390823b330ca436beac0b6c04e26f0f2fe87",
+  "elf_sha256": "0fbdea17ce985dbbf08430525c6d28baa6713617320d726d58e6c1b4f193cb18"
+ },
+ "conditions": "as round apiqs4c (both nodes disallow root conflicts; the peer self-organised and root first; the measured board a designated root 45 s later; 150 s), plus five passive scans of channel 1 by the measured root, 30 s apart (all returned 0; counts only, 1-2 APs, no records kept); both boards stayed root (total nodes 1 each), neither posted MESH_EVENT_ROOT_ASKED_YIELD or MESH_EVENT_ROOT_FIXED; TX capped at 10 dBm and read back on both boards; per-round random mesh ID and router credentials, deleted with the builds and build logs; both boards' images read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "attempt: no candidate entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

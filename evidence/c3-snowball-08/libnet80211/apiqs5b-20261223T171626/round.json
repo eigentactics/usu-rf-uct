@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs5b",
+ "image": {
+  "bin_sha256": "44cced6203dd76fcad2d8fe6dfd07cf24e5adcfb5939ab7b345068551464e25c",
+  "elf_sha256": "8e9b62e444d4d4b2453389fc46f2b93e007ed7113a036968616b6cbbd0470dd7"
+ },
+ "conditions": "three of our own C3 boards and our own hostapd router (wpa2-plain, channel 1): peer R the fixed root with two child slots, peer P its child, max layer 4 on all three; the measured board named P as its parent with esp_mesh_set_parent (MESH_NODE, layer 3; returned 0, as against 0x4008 in apiqs5), but the SSID it formed (ESPM_ plus the mesh-AP MAC) was wrong: P's mesh AP SSID uses the base MAC, so every manual connect ended with reason 201 and the board never joined (scenario status failed in retail and source, a probe error, not a target behaviour); TX capped at 10 dBm and read back; per-round random mesh ID and router credentials, deleted; all three boards restored and read back",
+ "result": "attempt: probe error (wrong parent SSID), no join, no candidate entered",
+ "outcome": {
+  "retail": "failed",
+  "source": "failed"
+ }
+}
