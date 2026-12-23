@@ -645,6 +645,8 @@ def _analyse(f, ctx):
                                 if x[0] == 'SP' and x[1] is not None:
                                     for k_ in [k for k in S if x[1] - 3 <= k < x[1] + qe_['size']]:
                                         for i in params(S[k_]): retain(i, 'queued at ' + site)
+                                        # review 100: an own-frame address inside the item reaches the receiver: the frame leaks
+                                        if hassp(S[k_]): leak[0] = leak[0] or ('own-frame-queued at ' + site)
                                 elif x[0] == 'SP': leak[0] = leak[0] or ('own-frame-osi at ' + site)
                             access(v(r), 'reads', 0, qe_['size'], 'queued at ' + site)
                             continue

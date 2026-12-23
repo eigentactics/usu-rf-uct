@@ -29,6 +29,11 @@ for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c
 echo '{"104": ["_queue_send_from_isr", 3, false], "112": ["_queue_send_to_front", 3, false], "120": ["_set_isr", 3, false]}' > "$D/osi_qu.json"
 printf 'qpost\tcontrol\tscalar\n' > "$D/refs_qu.txt"
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r95_$c.o" c_r95.S || exit 1; done
+riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=1 -o "$D/qfr.o" c_qframe.S || exit 1
+riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/qpa.o" c_qparam.S || exit 1
+riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/qpa3.o" c_qparam3.S || exit 1
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/qmo$c.o" c_qmore.S || exit 1; done
+printf 'qcall4\tcontrol\tvoid\nqpost5\tcontrol\tvoid\nqcall6\tcontrol\tvoid\nqcall\tcontrol\tvoid\nqcall3\tcontrol\tvoid\nqpost\tcontrol\tscalar\n' > "$D/refs_qm.txt"
 printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
 printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_n.txt"
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
@@ -215,6 +220,16 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     has   'queue wrong site' "$e" g_out:stack-escape
     has   'queue wrong site' "$e" q:qpost+0x30:unused
     has   'queue not a send' "$(que --queue-items queue_ctl.json "$D/qu3.o")" g_out:stack-escape
+    # review 100: a frame address inside the item, the caller's frame as the queued parameter (spilled, or the item
+    # itself), an item at an unknown own-frame offset, a pointer in the out slot (conditional write: kept)
+    qm() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi_qu.json" --fnptr --exact-ret --stack-summaries \
+             --entry-refs "$D/refs_qm.txt" --queue-items queue_more.json "$@" 2>&1 | awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF}' | sort -u | xargs; }
+    has   'queue frame in item'   "$(qm "$D/qfr.o")" g_out:stack-escape
+    has   'queue param spilled'   "$(qm "$D/qpa.o")" g_m:stack-escape
+    has   'queue param is item'   "$(qm "$D/qpa3.o")" g_m:stack-read:qpost3
+    has   'queue unknown offset'  "$(qm "$D/qmo1.o")" g_m:stack-escape
+    has   'queue out slot kept'   "$(qm "$D/qmo2.o")" g_obj:extern:ext_sink
+    has   'queue frame in item 2' "$(qm "$D/qmo3.o")" g_m:stack-escape
     # the schema refuses a read-bytes entry without a bound
     echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
     if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
@@ -293,6 +308,10 @@ mutant m92-any-wrapper      "s.replace(\"target_fns[0].name == EVT['wrapper']\",
 mutant m92-data-any-arg     "s.replace('rd_ = treads if i_ == evt_ else reads', 'rd_ = treads if evt_ is not None else reads')" || fail=1
 mutant blarith-off          "s.replace('if A.bl_arith_clears and int(o[2]) % 256 != 0:', 'if False:')" || fail=1
 mutant blarith-source-cleared "s.replace(\"                    setr(o[0], r_); succ = [nxt[a]]\", \"                    setr(o[0], r_); succ = [nxt[a]]\\n                    if A.bl_arith_clears and int(o[2]) != 0: setr(o[1], frozenset(x for x in v(o[1]) if not (isinstance(x, tuple) and x[0] == 'BL')) or frozenset({X}))\")" || fail=1
+mutant r100-su-queue-no-retain - stackuse.py "s.replace(\"for i in params(S[k_]): retain(i, 'queued at ' + site)\", \"pass\")" || fail=1
+mutant r100-su-queue-no-leak-unknown - stackuse.py "s.replace(\"elif x[0] == 'SP': leak[0] = leak[0] or ('own-frame-osi at ' + site)\\n                            access\", \"elif False: pass\\n                            access\")" || fail=1
+mutant r100-pt-out-as-scalar "s.replace(\"for k_ in range(x[1] - 3, x[1] + 4): M[k_] = join(M.get(k_, frozenset({X})), frozenset({X}))\", \"for k_ in range(x[1] - 3, x[1] + 4): M[k_] = frozenset({X})\")" || fail=1
+mutant queue-frame-in-item-off "s.replace(\"if any(isinstance(y, tuple) and y[0] == 'S' for k_ in qk2_ for y in M[k_]):\", 'if False:')" || fail=1
 mutant queue-off            "s.replace('qmode = QITEMS is not None and qk_ in QITEMS', 'qmode = False and qk_ in QITEMS')" || fail=1
 mutant queue-size-ignored   "s.replace('x[1] - 3 <= k < x[1] + qn_]', 'x[1] - 3 <= k < x[1] + 4096]')" || fail=1
 mutant queue-any-slot       "s.replace('and names <= QSEND and chan is None', 'and chan is None')" || fail=1

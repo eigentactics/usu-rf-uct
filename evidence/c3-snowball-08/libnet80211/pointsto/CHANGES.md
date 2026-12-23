@@ -224,7 +224,9 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
       `ieee80211_phy_mode_show+0x3a`, 6.
 
   Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`, `c_r83.S`, `c_r83b.S`, `c_a1.S`,
-  `c_qf.S`, `c_r86.S`, `c_evtype.S`, `c_blarith.S`, `c_r95.S`, `c_queue.S`), 132 checks and 50 mutants. Review 86: the `--a1-live` re-scan of functions whose liveness
+  `c_qf.S`, `c_r86.S`, `c_evtype.S`, `c_blarith.S`, `c_r95.S`, `c_queue.S`, `c_qframe.S`, `c_qparam.S`, `c_qparam3.S`,
+  `c_qmore.S`), 138 checks and 54 mutants. Review 100: `--queue-items` makes the frame escape when an own-frame address
+  lies inside the item; `queue_items.json` gains `pp_post+0x10a`. Review 86: the `--a1-live` re-scan of functions whose liveness
   changed (`la_dirty`), the `note_indirect` version order, and seeded `--stack-ires` targets forced.
   `stack/controls-stack.sh` passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options

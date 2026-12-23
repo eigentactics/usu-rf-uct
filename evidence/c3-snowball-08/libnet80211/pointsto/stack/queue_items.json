@@ -4,8 +4,16 @@
   "pp_post+0x7e": {
    "size": 8,
    "item_arg": 1,
-   "out_args": [2],
+   "out_args": [
+    2
+   ],
    "provenance": "libpp pp_post (pp.o): builds its 8-byte message on its own frame (sp+8: the signal a0, sp+12: the parameter a1), zeroes the woken flag at sp+4 and calls OS-adapter slot 104 (_queue_send_from_isr) with a0 = xphyQueue, a1 = sp+8, a2 = sp+4. xphyQueue is stored only at pp_create_task+0xc6 (relocation scan of libpp and libnet80211; ROM data name under the accepted flash-twin assumption), with the handle of the queue pp_create_task+0x8a..0x98 creates through slot 376 (_wifi_create_queue) with queue_len 200 and item_size 8. ESP-IDF v6.1.1 esp32c3/esp_adapter.c:83 wifi_create_queue -> xQueueCreate(queue_len, item_size); :220 queue_send_from_isr_wrapper -> xQueueSendFromISR(queue, item, hptw), which copies item_size (8) bytes of *item into the queue, keeps no pointer to item, and writes a BaseType_t through hptw."
+  },
+  "pp_post+0x10a": {
+   "size": 8,
+   "item_arg": 1,
+   "out_args": [],
+   "provenance": "libpp pp_post (pp.o), the task-context path (signal <= 17, bgeu at +0x30): loads s2 = OS-adapter slot 100 (_queue_send) at +0xfa, a2 = _task_ms_to_tick(10) (slot 160; a tick count, a scalar), and calls it at +0x10a with a0 = xphyQueue and a1 = sp+8: the same queue and the same 8-byte item as +0x7e (review 100). ESP-IDF v6.1.1 esp32c3/esp_adapter.c:211 queue_send_wrapper -> xQueueSend(queue, item, ticks), which copies item_size (8) bytes and keeps no pointer to item."
   }
  }
 }

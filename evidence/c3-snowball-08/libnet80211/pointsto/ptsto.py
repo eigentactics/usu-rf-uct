@@ -1987,8 +1987,11 @@ def main():
                             if r == qit_:
                                 for x in v(r):
                                     if isinstance(x, tuple) and x[0] == 'S' and x[1] is not None:
-                                        for k_ in [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + qn_]:
-                                            esc_add(M[k_], 'osi-queue-copy:' + qnm_)
+                                        qk2_ = [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + qn_]
+                                        for k_ in qk2_: esc_add(M[k_], 'osi-queue-copy:' + qnm_)
+                                        if any(isinstance(y, tuple) and y[0] == 'S' for k_ in qk2_ for y in M[k_]):
+                                            # review 100: an own-frame address inside the item reaches the receiver: the frame escapes
+                                            escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                                     elif isinstance(x, tuple) and x[0] == 'S':
                                         escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                                     else: content_escape(frozenset({x}), 'osi-queue-copy:' + qnm_)

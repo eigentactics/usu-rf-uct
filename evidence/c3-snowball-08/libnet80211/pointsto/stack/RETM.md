@@ -755,32 +755,45 @@ Each run prints a `QUEUEITEMS` line per entry, marked used or unused.
 
 Mutants: `queue-off`, `queue-size-ignored` and `queue-any-slot`.
 
-**C3 pass 1** (Follow-up 6 configuration; main's step-17 `ind_arity.json`; pt-maclist's `cb_tables.json` 61c331b7;
-`--gfield g_ic:440:4`):
+**Review 100 (CHANGES, applied).** Three changes.
 
-- unchanged at 7 / 5 / 9;
-- vap, node and g_ic do not escape;
-- `QUEUEITEMS pp_post+0x7e 8 used`.
+1. **A second send was unlisted.** `pp_post` also sends the same 8-byte item on the same queue at `+0x10a`. That is
+   the task-context path for signals up to 17: slot 100 `_queue_send`, where a2 is a tick count, a scalar. ESP-IDF's
+   `queue_send_wrapper` (esp_adapter.c:211) calls `xQueueSend`, which copies too. It is now listed in
+   [queue_items.json](queue_items.json).
+   - **Correction.** In the pass-1 and pass-2 runs reported earlier, only `+0x7e` was listed, so the frame *still
+     escaped at `+0x10a`*. The earlier reading "the frame no longer escapes, the 212 lines now carry
+     `osi-queue-copy`" was wrong: that was only first-reason attribution, and the unchanged ESC 188 does not show the
+     frame escape gone. Those figures are withdrawn as evidence for this rule.
+   - **Not re-run.** Pass 1 and pass 2 must be re-run with both sites listed.
+   - **Earlier runs, for the record:** pass 1 was 7 / 5 / 9 and `QUEUEITEMS pp_post+0x7e used`. Pass 2 was
+     1271 / 1276 / 1417, g_ic+16 979, ESC 188, with vap and node first escaping at
+     `esp_wifi_get_negotiated_channel_local+0x9a` and g_ic at `hostap_input+0x14c`.
+2. **An own-frame address inside the item** now makes the frame escape (`stack-escape`) in ptsto, and leak in the
+   stack summaries. Before, a frame address stored in the item reached the receiver without the frame escaping.
+   With a task-context send the higher-priority receiver runs before the send returns, so this is a live-frame
+   access. Control `c_qframe.S` (review 100) covers it. `pp_post`'s item words are a scalar signal and a parameter,
+   so this was not reachable there.
+   - **Open, pre-existing.** `--osi-event-copy` has the same hole for a frame address inside `_event_post` data:
+     review 100's `c_evframe.S` escapes without the option and not with it. It is recorded here as an open item
+     against that rule, which is the precedent for this one. It is not fixed in this lane.
+3. **Stack-summary controls added:**
+   - `c_qparam.S`: the caller's frame is the queued parameter, spilled into the item;
+   - `c_qparam3.S`: the item is the parameter pointer itself;
+   - `c_qmore.S` CASE 1: an item at an unknown own-frame offset;
+   - `c_qmore.S` CASE 2: a pointer in the out slot, which survives because the adapter's write is conditional (a weak
+     update);
+   - `c_qmore.S` CASE 3: a frame address in the item of a callee.
 
-**Pass 2** (large build host, 30m14s, the same configuration plus `--max-passes 2`):
+   Review 100's three surviving mutants are killed, and so is the new check:
+   - `r100-su-queue-no-retain`;
+   - `r100-su-queue-no-leak-unknown`;
+   - `r100-pt-out-as-scalar`;
+   - `queue-frame-in-item-off`.
 
-- vap+312 / vap+324 / node+0: 1271 / 1276 / 1417;
-- g_ic+16 / +436 / +440: 979 / 982 / 982;
-- eb +4/+64/+76: 1425 / 1424 / 1421;
-- ESC 188, the same as without the rule.
+   A stack-summary-only variant of the frame-in-item check is equivalent here: ptsto's frame escape already carries
+   the caller pointer. It is not listed.
 
-The frame no longer escapes at `pp_post+0x7e`. The same 212 escape lines now carry the reason
-`osi-queue-copy:_queue_send_from_isr`. The rule removes the frame escape, but not what the item carries: the 8-byte
-message holds the API's IPC message pointer (sp+12), and that pointer really is sent to ppTask. Under `--fnptr` a
-queue's receiver is code outside the model (`_queue_recv` reads X | ESC), so the payload counts as escaped.
-
-The first escapes in pass 2 are unchanged: vap and node at `esp_wifi_get_negotiated_channel_local+0x9a`, and g_ic
-at `hostap_input+0x14c`.
-
-**Next step.** Link sends on `xphyQueue` to ppTask's receive in `--fnptr` mode, as `--channels` does for queues, with
-the census-complete handler set of the IPC dispatch. The message pointer would then reach the analysed handlers
-instead of outside code.
-
-**Controls.** `controls-retm.sh` totals, including review 95's controls (Follow-up 6): 132 checks and 50 mutants,
-all caught.
+**Controls.** `controls-retm.sh` totals, including review 95's (Follow-up 6) and review 100's controls: 138 checks
+and 54 mutants, all caught.
 
