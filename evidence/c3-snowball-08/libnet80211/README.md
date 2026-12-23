@@ -1863,3 +1863,39 @@ In retail and source:
 
 TX was 10 dBm, read back on both boards, and both boards were restored and read back. Evidence:
 `apiqs4e-20261223T175732/`.
+
+## S5 TX steering: rounds apiqs5t1, apiqs5t2 and apiqs5t3; S5 parked (2026-12-23)
+
+The coordinator approved a TX-steering design capped at three rounds (ruling 2026-12-23). It uses probe scenario
+`qs5t` and the wifi-peer options `C3_PEER_MESH_TXSTEP_UP` and `C3_PEER_MESH_TXSTEP_DOWN`. TX power was only ever
+lowered or restored, never above 10 dBm, and each step was read back.
+
+- Peer R, the fixed root, starts at 2 dBm. Peer P, R's child, starts at the cap.
+- 150 s after their mesh start, R steps up to the cap and P steps down to 2 dBm.
+- The measured board stays self-organised. A scan before start sets its parent-selection threshold between P's
+  and R's RSSI.
+
+Rounds:
+- **apiqs5t1:** R stayed the stronger AP even at 2 dBm, because of where the boards sit. The board joined R
+  directly, so no switch was possible.
+- **apiqs5t2:** the two peer boards swapped roles. The board joined P at layer 3, and P's RSSI dropped by 7 dB
+  after the step. The weak-parent scans that ran soon after joining, while R was still at 2 dBm, all failed, and
+  the parent monitor re-armed at a 385 s interval. That is longer than the 240 s window, so no switch.
+- **apiqs5t3:** the weak and select thresholds were set only after P's drop. The parent monitor's later
+  weak-parent scans found no candidate mesh AP (`AP:0`) and failed each time.
+
+In every round, retail and source behaved the same, and no candidate was entered. All boards were restored and
+read back.
+
+**S5 is parked.** `esp_mesh_set_parent_candidate`, `wifi_mesh_parent_candidate_set_progress` and
+`_cnx_start_connect_without_scan` stay candidates. QUEUE-2 S5 attempts so far:
+- apif-x and m4 (before QUEUE-2);
+- apiqs5;
+- apiqs5b, apiqs5c and apiqs5d (manual parent);
+- apiqs5t1, apiqs5t2 and apiqs5t3 (TX steering).
+
+The manual-parent route rests on one hypothesis, from the 201 results:
+1. `esp_mesh_set_parent` turns self-organised networking off.
+2. `cnx_sta_connect_cmd` then skips its cached-candidate connect. Its gate at +0x42..+0x5c needs mesh on, not
+   root and self-organised.
+3. Instead it scans for the parent's SSID. A mesh AP's SSID is hidden, so the scan finds nothing (reason 201).

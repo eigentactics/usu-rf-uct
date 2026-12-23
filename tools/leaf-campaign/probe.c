@@ -1724,8 +1724,21 @@ static esp_err_t mesh_scenario_qs5(void)
     esp_wifi_get_config(WIFI_IF_STA, &sta);
     printf("CANDINFO scen-qs5 sta config bssid_set=%d channel=%u\n", sta.sta.bssid_set, sta.sta.channel);
     /* Round 2 on (2026-12-23): once under P, P counts as weak 4 dB below its current RSSI (P steps down 8 dB), and
-       any candidate stronger than R's scanned RSSI + 2 dB qualifies (R steps up 8 dB). */
-    if (memcmp(first.addr, scen_qs5_p_ap, 6) == 0 && ap.rssi && scen_qs5_rssi_r) {
+       any candidate stronger than R's scanned RSSI + 2 dB qualifies (R steps up 8 dB). Round 3: the thresholds are
+       set only after P's RSSI has dropped (round 2's early weak scan found R still at 2 dBm, failed, and re-armed the
+       parent monitor at a 385 s interval), so the first weak check sees the stepped powers. */
+    int rssi0 = ap.rssi;
+    for (unsigned i = 0; i < 300 && rssi0; i++) {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        wifi_ap_record_t now_ap = {0};
+        if (esp_wifi_sta_get_ap_info(&now_ap) == ESP_OK && now_ap.rssi <= rssi0 - 5) {
+            printf("CANDINFO scen-qs5t parent rssi dropped %d -> %d after %u s\n", rssi0, now_ap.rssi, i + 1);
+            vTaskDelay(pdMS_TO_TICKS(5000));  /* R's step comes about 15 s before P's: both are in by now */
+            break;
+        }
+    }
+    if (memcmp(first.addr, scen_qs5_p_ap, 6) == 0 && rssi0 && scen_qs5_rssi_r) {
+        ap.rssi = rssi0;
         mesh_switch_parent_t paras = {0};
         esp_err_t perr = esp_mesh_get_switch_parent_paras(&paras);
         paras.duration_ms = 5000;

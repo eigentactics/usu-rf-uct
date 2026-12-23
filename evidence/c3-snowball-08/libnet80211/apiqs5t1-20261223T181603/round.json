@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs5t1",
+ "image": {
+  "bin_sha256": "350079884161ead544ebc2382c10123e403167ffe4db4b06aa7e9493a73a6adf",
+  "elf_sha256": "04a49ec81cd2000768b03a68c17a7a5a1b5a1783745194beb9e7d42a71fd85d9"
+ },
+ "conditions": "three of our own C3 boards and our own hostapd router (wpa2-plain, channel 1): peer R the fixed root starting at 2 dBm and stepping up to 10 dBm 150 s after its mesh start, peer P (R's child) starting at 10 dBm and stepping down to 2 dBm at 150 s (both steps read back, at or below the cap); the measured board, self-organised, still saw R stronger than P (R's placement) and joined R directly at layer 2, so no parent switch was possible; retail and source the same; TX capped at 10 dBm and read back on all boards; per-round random mesh ID and router credentials, deleted; all three boards restored and read back",
+ "result": "attempt: the measured board joined R directly; no switch, no candidate entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

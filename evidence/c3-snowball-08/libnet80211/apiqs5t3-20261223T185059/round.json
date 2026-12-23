@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs5t3",
+ "image": {
+  "bin_sha256": "90679a134c4aed7ff697c1f0c544188e89fcefb646e276b874e7ec13704bda77",
+  "elf_sha256": "0fb22e3135f918d02bf012afc0f7eb0b5461324b7c5015eec13ad2f28bfb9673"
+ },
+ "conditions": "three of our own C3 boards and our own hostapd router (wpa2-plain, channel 1): peer R the fixed root starting at 2 dBm and stepping up to 10 dBm 150 s after its mesh start, peer P (R's child) starting at 10 dBm and stepping down to 2 dBm at 150 s (steps read back, at or below the cap); the measured board, self-organised, joined P at layer 3 and set its thresholds after P's RSSI dropped (about -47 to -54 dBm, 143 s after joining); the parent monitor's weak-parent scans found no candidate mesh AP and failed, so no parent switch; retail and source the same; TX capped at 10 dBm and read back on all boards; per-round random mesh ID and router credentials, deleted; all three boards restored and read back",
+ "result": "attempt: joined P at layer 3, weak-parent scans found no candidate, no switch, no candidate entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
