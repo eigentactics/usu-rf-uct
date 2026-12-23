@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# every function whose contexts differ between npS3c and npS3d (ctxdelta.py changed)
+npS3c: functions 2700, with ext 2049, no context 347, single-task-only 231 (ppTask-only 78)
+npS3d: functions 2727, with ext 2074, no context 372, single-task-only 209 (ppTask-only 79)
+function	npS3c	npS3d
+RC_GetAckTime	esp_timer,ext,task:ppTask	
+RC_GetCtsTime	esp_timer,ext,task:ppTask	ext,task:ppTask
+RC_GetDuration	esp_timer,ext,task:ppTask	ext,task:ppTask
+ap_rx_cb	ext,task:ppTask	task:ppTask
+candidate_monitor_timer_start	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+candidate_monitor_timer_stop	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+coex_bt_release		
+coex_bt_request		
+coex_core_pti_get		
+coex_core_release		
+coex_core_request		
+coex_core_status_get		
+coex_event_duration_get		
+coex_hw_timer_disable		
+coex_hw_timer_enable		
+coex_hw_timer_set		
+coex_schm_interval_set		
+coex_schm_lock		
+coex_schm_unlock		
+coex_wifi_release		
+esp_mesh_ie_monitor	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+esp_mesh_ie_update_capacity	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+esp_mesh_send_add_announcement	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+hal_agreement_clr_rx_ba	ext,task:ppTask	
+hal_ba_session_restore	esp_timer,ext,task:ppTask	
+hal_ba_session_store	esp_timer,ext,task:ppTask	
+hal_beacon_ie_crc_get	esp_timer,ext,task:ppTask	
+hal_beacon_ie_crc_set	esp_timer,ext,task:ppTask	
+hal_disable_mac	esp_timer,ext,task:ppTask	
+hal_enable_mac	esp_timer,ext,task:ppTask	
+mesh_bcn_change_timeout_process	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_candidate_monitor_timeout_process	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_disable_parent_switch_monitor	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_ie_monitor_timeout_process	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_ps_control_get_min_duty	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_ps_control_set_sleep	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_ps_control_timeout_process	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_root_connect_timeout_process	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_rt_change_timeout_process	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_rt_change_timer_start	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_timer_bcn_change	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_timer_candidate_monitor	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_timer_mie_monitor	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_timer_ps_control	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_timer_root_connect	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_timer_route_announce	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+mesh_timer_rt_change	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+pm_on_tsf_timer	task:ppTask	
+ppEnableQueue	esp_timer,ext,task:ppTask	
+rcClearCurStat	ext	esp_timer,ext,task:ppTask
+rom:__clzsi2		esp_timer,ext,task:ppTask
+rom:__ctzsi2		esp_timer,ext,task:ppTask
+rom:__udivdi3		esp_timer,ext,task:ppTask
+rom:__umoddi3		esp_timer,ext,task:ppTask
+rom:_cvt		esp_timer,ext,task:ppTask
+rom:ets_backup_dma_copy		esp_timer,ext,task:ppTask
+rom:ets_backup_dma_copy_once		esp_timer,ext,task:ppTask
+rom:ets_printf		esp_timer,ext,task:ppTask
+rom:ets_vprintf		esp_timer,ext,task:ppTask
+rom:ets_write_char		esp_timer,ext,task:ppTask
+rom:memcmp		ext,task:ppTask
+rom:rom_read_hw_noisefloor		
+rom:roundup2		ext,task:ppTask
+route_announce_timeout_process	task:mesh_nwk_task_main	ext,task:mesh_nwk_task_main
+route_announce_timer_start	task:mesh_nwk_task_main,task:mesh_tx_task_main	ext,task:mesh_nwk_task_main,task:mesh_tx_task_main
+sta_rx_cb	ext,task:ppTask	task:ppTask
+trc_SetTxAmpduState	ext	ext,task:ppTask
+wifi_ant_update_empty_func		esp_timer,ext,task:ppTask
+wifi_is_started	ext	esp_timer,ext,task:mesh_tx_task_main,task:mesh_xon_task_main,task:ppTask
+wifi_softap_cur_max_ap_bss_num	ext	
