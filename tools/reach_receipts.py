@@ -425,14 +425,88 @@ STATIC_COPY_CALLERS = {
     ("ieee80211_is_action_category_robust@ieee80211_sta.o", "sta_bip_check"),
     ("ieee80211_is_action_category_robust", "hostap_recv_mgmt"),
     ("ieee80211_is_action_category_robust", "add_mic_ie_bip"),
+    # QUEUE-2 P5 (ruling 2026-12-22): recv_action stands for hostap_recv_mgmt (STATIC_HELPER_OF).
+    ("ieee80211_is_action_category_robust", "recv_action"),
 }
 
+# Coordinator ruling 2026-12-22 (n80 QUEUE-2 P5): a static C helper into which our source splits part
+# of a retail ledger body stands for that body as a caller, once a reference scan shows that the
+# helper is defined once, in the body's own source file, and is referenced nowhere else than inside
+# the body's definition (helper_body checks this on every use; it fails closed).
+STATIC_HELPER_OF = {"recv_action": "hostap_recv_mgmt"}
+SOURCE_SUFFIXES = (".c", ".h", ".S", ".s", ".cpp", ".inc")
+_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 
-def static_copy_key(entries, row):
+
+def _blank_comments(text):
+    """text with comments replaced by spaces (newlines kept, so offsets and line numbers hold)."""
+    return _COMMENT.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+
+
+def function_span(text, name):
+    """(start, end) offsets of the one top-level definition of NAME in comment-free TEXT, or None."""
+    spans = []
+    for m in re.finditer(r"^[A-Za-z_][^;{}()]*\b" + re.escape(name) + r"\s*\(", text, re.M):
+        depth, i = 0, m.end() - 1
+        while i < len(text) and text[i] not in ";{":  # skip the parameter list
+            i += 1
+        if i >= len(text) or text[i] != "{":
+            continue  # a declaration
+        while i < len(text):
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            if depth == 0:
+                spans.append((m.start(), i + 1))
+                break
+            i += 1
+        else:
+            return None
+    return spans[0] if len(spans) == 1 else None
+
+
+def helper_body(entries, helper, root=ROOT):
+    """The ledger key HELPER stands for under STATIC_HELPER_OF, or None when the reference scan fails:
+    HELPER must be a static defined once, in the body entry's own source file, and every other
+    reference to it (in any source under targets/) must lie inside the body's definition there."""
+    body = STATIC_HELPER_OF.get(helper)
+    entry = entries.get(body) if body else None
+    if not entry or not entry.get("source"):
+        return None
+    root = Path(root)
+    source = (root / entry["source"]).resolve()
+    word = re.compile(r"\b" + re.escape(helper) + r"\b")
+    for path in (root / "targets").rglob("*"):
+        if path.suffix not in SOURCE_SUFFIXES or not path.is_file() or path.resolve() == source:
+            continue
+        if word.search(_blank_comments(path.read_text(errors="replace"))):
+            return None  # referenced (or defined) in another file
+    if not source.is_file():
+        return None
+    text = _blank_comments(source.read_text(errors="replace"))
+    def is_definition(m):
+        ends = [i for i in (text.find(";", m.end()), text.find("{", m.end())) if i >= 0]
+        return bool(ends) and text[min(ends)] == "{"
+    defs = [m for m in STATIC_DEF.finditer(text) if m.group(1) == helper and is_definition(m)]
+    helper_span, body_span = function_span(text, helper), function_span(text, body)
+    if len(defs) != 1 or not helper_span or not body_span or helper_span[0] != defs[0].start():
+        return None
+    refs = [m.start() for m in word.finditer(text) if not helper_span[0] <= m.start() < helper_span[1]]
+    prototypes = [m.start() for m in re.finditer(r"^static\b[^;{}]*\b" + re.escape(helper) + r"\s*\([^;{}]*\)\s*;",
+                                                text, re.M)]
+    refs = [r for r in refs if not any(p <= r < text.index(";", p) for p in prototypes)]
+    if not refs or not all(body_span[0] <= r < body_span[1] for r in refs):
+        return None
+    return body
+
+
+def static_copy_key(entries, row, root=ROOT):
     """The ledger key an ambiguous coverage row credits under STATIC_COPY_CALLERS, or None."""
     key, caller = row.get("key"), row.get("caller") or ""
     if (key, caller) not in STATIC_COPY_CALLERS or key not in entries:
         return None
+    if caller in STATIC_HELPER_OF:
+        caller = helper_body(entries, caller, root)
+        if caller is None:
+            return None
     caller_entry = entries.get(caller)
     if not caller_entry or caller_entry["member"] != entries[key]["member"] or row.get("member") != entries[key]["member"]:
         return None
@@ -492,7 +566,7 @@ def collect(entries, root=ROOT, dates=None):
                                      job_date(directory, dates.get(path)), path, how))
         if method == "coverage":
             for row in report.get("ambiguous", []):
-                key = static_copy_key(entries, row)
+                key = static_copy_key(entries, row, root)
                 if key:
                     add(key, observation(method, image, row["caller"], None, workload, "pass",
                                          job_date(directory, dates.get(path)), path),
