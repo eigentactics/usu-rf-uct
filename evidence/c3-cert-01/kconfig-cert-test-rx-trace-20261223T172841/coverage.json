@@ -1,0 +1,84 @@
+{
+ "elf_sha256": "64e52db149b2e8f4fba2ddb393c36252da95180a97b0e47220d58368add73a9a",
+ "probe": {
+  "functions": 5,
+  "overflow": 0
+ },
+ "reached": 5,
+ "reached_bodies": [
+  {
+   "caller": "phy_2480m_opt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_set_freq",
+   "member": "phy_rfpll.o"
+  },
+  {
+   "caller": "rf_version_print",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_version_print",
+   "member": "phy_debug.o"
+  },
+  {
+   "caller": "tx_pwctrl_background",
+   "coverage": "candidate",
+   "how": "tail via tx_pwctrl_background",
+   "key": "ram_tx_pwctrl_background",
+   "member": "phy_track.o"
+  },
+  {
+   "caller": "rftest_set_chan",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "RFChannelSel",
+   "member": "phy_api.o"
+  },
+  {
+   "caller": "rftest_set_chan",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "tx_pwctrl_background",
+   "member": "phy_api.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 6,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 5,
+  "t0_scanned": 6,
+  "tail_chains": [
+   {
+    "call_in": "rftest_set_chan",
+    "calls": "__wrap_tx_pwctrl_background",
+    "closure": {
+     "__wrap_tx_pwctrl_background": [
+      {
+       "at": "0x4200ad98",
+       "to": "tx_pwctrl_background"
+      }
+     ],
+     "tx_pwctrl_background": [
+      {
+       "at": "0x4200b634",
+       "to": "__wrap_ram_tx_pwctrl_background"
+      }
+     ]
+    },
+    "ra": "0x4200a95c",
+    "site": {
+     "at": "0x4200b634",
+     "function": "tx_pwctrl_background"
+    },
+    "symbol": "ram_tx_pwctrl_background",
+    "via": "tx_pwctrl_background"
+   }
+  ],
+  "unattributed": [],
+  "unknown_addresses": [],
+  "wrapped": 6
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "arithmetic": {
+  "backoff_qdb": 48,
+  "expected_dbm": 8,
+  "firmware_phy_max_read_back_qdbm": 40,
+  "rate": "1 Mbps (PHY_RATE_1M)",
+  "target_qdbm": 80,
+  "target_source": "phy_init_data 1 Mbps entry LIMIT(CONFIG_ESP_PHY_MAX_TX_POWER*4, 0, 0x50) with CONFIG_ESP_PHY_MAX_TX_POWER=20"
+ },
+ "bursts_on_air": "two cert TX bursts ran, both from the retail image (tx_num 10 and 5); their on-air level is unverified: 8 dBm by arithmetic, firmware PHY max read-back 40 qdBm (10 dBm)",
+ "capture": "own MT7921 card in monitor mode on channel 1; tools/cert_tx_rssi.py kept only counts and signal levels of the board's own probe requests and of 1 Mbps frames 1107-1111 bytes long; no frame or address stored",
+ "outcome": "withdrawn / inconclusive: the monitor card did not observe the test frames; phy_set_rate and target_power_backoff filed rig-gap (coordinator ruling 2026-12-23). No reach is claimed from these sessions.",
+ "reference": "retail esp_wifi image: esp_wifi_set_max_tx_power(40) read back 40, channel 1, three active scans (probe requests at 1 Mbps from the board's own station address)",
+ "schema": "c3-cert-tx-power-check/1",
+ "sessions": {
+  "A": {
+   "firmware": "Wifi tx out BK=48 len=1111 tx_num=10; Tx Over after about 190 ms; cmdstop",
+   "image": "retail, C3_CERT_STEPS=tx, tx_num=10",
+   "image_sha256": "1607cbbf84c840a58ab190948deed422fb5fffd553d39720f25a476ee29b6404",
+   "matching_dbm": [
+    -53,
+    -53,
+    -54,
+    -53,
+    -52,
+    -53,
+    -53,
+    -53,
+    -53,
+    -53,
+    -51,
+    -53,
+    -53,
+    -53,
+    -53,
+    -53,
+    -53,
+    -53,
+    -51,
+    -53
+   ],
+   "matching_frames": 20,
+   "other_frames_dropped": 9465,
+   "reading": "first read as 20 frames on air (over the 10-packet limit) at 13 dB below the reference; withdrawn. The analyzer then merged matching frames up to 1 s apart into one burst, so these 20 frames may have been spread over up to about 20 s of the capture: unattributable, probably another 1 Mbps sender (13 dB weaker than the board's own probe requests). Neither the overshoot nor the 13 dB margin is shown.",
+   "ref_dbm": [
+    -40,
+    -40,
+    -40,
+    -40
+   ],
+   "ref_image_sha256": "e10f2d95e90f98dbfef0b08500a8c209b20ce865d764339c7f87765cc3ccfb50",
+   "ref_probe_requests": 4
+  },
+  "B": {
+   "firmware": "Wifi tx out BK=48 len=1111 tx_num=5; Tx Over after about 100 ms; cmdstop",
+   "image": "retail, C3_CERT_STEPS=tx, tx_num=5",
+   "image_sha256": "b43395e22f155addfba0100ece640aee6dde9a555e54a15f8ac18a2d1dd638e6",
+   "matching_frames": 0,
+   "other_frames_dropped": 4570,
+   "reading": "no matching frame: the test frames were not observed (they may not pass the card's monitor-mode FCS filter). Stopped here; the removed-plain and removed-traced images did not transmit.",
+   "ref_dbm": [
+    -41,
+    -41,
+    -40,
+    -40,
+    -40
+   ],
+   "ref_image_sha256": "e10f2d95e90f98dbfef0b08500a8c209b20ce865d764339c7f87765cc3ccfb50",
+   "ref_probe_requests": 5
+  }
+ }
+}
