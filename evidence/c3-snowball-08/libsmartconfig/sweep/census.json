@@ -1,5 +1,5 @@
 {
- "about": "sc-sweep census of libsmartconfig one-way branch sites not in tools/infeasible_sites.json, from the final regrade of this branch (all 102 libsmartconfig keys; tools/regress.py receipts). status: 'proof for review' names the proof; 'case debt' means the other arm is in domain but no in-domain case reaches it. Held sites are counted only. Bodies whose only open sites are held are not listed.",
+ "about": "sc-sweep census of libsmartconfig one-way branch sites not in tools/infeasible_sites.json, from the final regrade of this branch (all 102 libsmartconfig keys; tools/regress.py receipts). status: 'proof for review' names the proof; 'case debt' means the other arm is in domain but no in-domain case reaches it. Held sites are counted only. Bodies whose only open sites are held are not listed. Updated by sc-fixture (2026-12-22) from its regrade. Updated by sc-lengths (2026-12-22) from its regrade.",
  "bodies": {
   "TOUCH_Deal_with": {
    "branch_coverage": "171/245",
@@ -7,206 +7,36 @@
    "note": "0x9e4, 0xbfa, 0x1714 and 0x1926 approved by review 77 and listed in tools/infeasible_sites.json; the body's remaining open site is held"
   },
   "TOUCH_Find_sync_ht20": {
-   "branch_coverage": "27/77",
+   "branch_coverage": "50/77",
    "unproven_sites": {
-    "0xc6": {
-     "reached": [
-      "0xd2"
-     ],
-     "status": "case debt"
-    },
-    "0x11a": {
-     "reached": [
-      "0x11e"
-     ],
-     "status": "case debt"
-    },
-    "0x174": {
-     "reached": [
-      "0x178"
-     ],
-     "status": "case debt"
-    },
-    "0x230": {
-     "reached": [
-      "0x288"
-     ],
-     "status": "case debt"
-    },
-    "0x368": {
-     "reached": [
-      "0x264"
-     ],
-     "status": "case debt"
-    },
-    "0x4a2": {
-     "reached": [
-      "0x4ae"
-     ],
-     "status": "case debt"
-    },
-    "0x4f6": {
-     "reached": [
-      "0x4fa"
-     ],
-     "status": "case debt"
-    },
-    "0x500": {
-     "reached": [
-      "0x504"
-     ],
-     "status": "case debt"
-    },
-    "0x53a": {
-     "reached": [
-      "0x546"
-     ],
-     "status": "case debt"
-    },
-    "0x54a": {
-     "reached": [
-      "0x554"
-     ],
-     "status": "case debt"
-    },
     "0x6a0": {
      "reached": [
       "0x6d6"
      ],
-     "status": "case debt"
+     "status": "analysis debt: the missing (fall-through) arm needs the AP-list node's stored length, written earlier in the same call with this frame's length (already checked against g_sync_len_min 574), to read 573 or less; closing needs write-set summaries for the callees in between and a points-to bound on the node (same class as TOUCH_Find_sync_ht40 0x21c, review 77)"
     },
-    "0x704": {
+    "0x972": {
      "reached": [
-      "0x71c"
+      "0x976"
      ],
-     "status": "case debt"
-    },
-    "0x73a": {
-     "reached": [
-      "0x73e"
-     ],
-     "status": "case debt"
-    },
-    "0x854": {
-     "reached": [
-      "0x858"
-     ],
-     "status": "case debt"
-    },
-    "0x89a": {
-     "reached": [
-      "0x89c"
-     ],
-     "status": "case debt"
-    },
-    "0x904": {
-     "reached": [
-      "0x908"
-     ],
-     "status": "case debt"
-    },
-    "0x984": {
-     "reached": [
-      "0x4de"
-     ],
-     "status": "case debt"
+     "status": "case debt (first executed by sc-lengths, one way only: the state word it tests was 1 in the new cases; the other arm needs another non-zero state there)"
     }
-   }
+   },
+   "sc_fixture": "2026-12-22 sc-fixture (TOUCH_Init_glob stub models the real allocation, allocation-failure path not modelled; chains regenerated): closed 0xc6, 0x11a, 0x174, 0x230, 0x368, 0x4a2, 0x4f6, 0x500, 0x53a, 0x54a, 0x704, 0x73a, 0x854, 0x904, 0x984; 0xce, 0x37e and 0x4aa are now reached one way (never executed before)",
+   "sc_lengths": "2026-12-22 sc-lengths (search --sync-guide, stored chains, regrade of all 102 keys): closed 0xce, 0x37e, 0x4aa, 0x89a; 0x6a0 reclassified from case debt to analysis debt; 0x972 is now executed (one way), case debt"
   },
   "TOUCH_Find_sync_ht40": {
-   "branch_coverage": "9/37",
+   "branch_coverage": "26/37",
    "unproven_sites": {
-    "0x7e": {
-     "reached": [
-      "0x82"
-     ],
-     "status": "case debt"
-    },
-    "0xac": {
-     "reached": [
-      "0xb0"
-     ],
-     "status": "case debt"
-    },
-    "0x10e": {
-     "reached": [
-      "0x112"
-     ],
-     "status": "case debt"
-    },
-    "0x116": {
-     "reached": [
-      "0x11a"
-     ],
-     "status": "case debt"
-    },
-    "0x11e": {
-     "reached": [
-      "0x122"
-     ],
-     "status": "case debt"
-    },
-    "0x124": {
-     "reached": [
-      "0x128"
-     ],
-     "status": "case debt"
-    },
-    "0x12c": {
-     "reached": [
-      "0x132"
-     ],
-     "status": "case debt"
-    },
-    "0x132": {
-     "reached": [
-      "0x13c"
-     ],
-     "status": "case debt"
-    },
-    "0x154": {
-     "reached": [
-      "0x158"
-     ],
-     "status": "case debt"
-    },
-    "0x1ae": {
-     "reached": [
-      "0x1b2"
-     ],
-     "status": "case debt"
-    },
-    "0x1c6": {
-     "reached": [
-      "0x1ca"
-     ],
-     "status": "case debt"
-    },
     "0x21c": {
      "reached": [
       "0x252"
      ],
-     "status": "analysis debt: review 77 CHANGES (needs a points-to/ownership lemma; PROOF-dead-writer-set_encrypt.md \u00a75)"
-    },
-    "0x292": {
-     "reached": [
-      "0x498"
-     ],
-     "status": "case debt"
-    },
-    "0x300": {
-     "reached": [
-      "0x384"
-     ],
-     "status": "case debt"
-    },
-    "0x4a8": {
-     "reached": [
-      "0x98"
-     ],
-     "status": "case debt"
+     "status": "analysis debt: review 77 CHANGES (needs a points-to/ownership lemma; PROOF-dead-writer-set_encrypt.md §5)"
     }
-   }
+   },
+   "sc_fixture": "2026-12-22 sc-fixture (TOUCH_Init_glob stub models the real allocation, allocation-failure path not modelled; chains regenerated): closed 0x7e, 0xac, 0x1ae, 0x4a8",
+   "sc_lengths": "2026-12-22 sc-lengths: closed all ten case-debt sites 0x10e, 0x116, 0x11e, 0x124, 0x12c, 0x132, 0x154, 0x1c6, 0x292, 0x300; 0x21c is still analysis debt"
   },
   "sc_get_ssid_passwd": {
    "branch_coverage": "67/110",

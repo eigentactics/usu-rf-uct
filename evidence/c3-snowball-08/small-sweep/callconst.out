@@ -1,0 +1,538 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# small-sweep: callconst.py: value sets of the argument register at every call site
+== _mesh_check_window_close_expire 0x2 a0
+  CALL libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len+0x34 a0 = 0
+  CALL libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len+0x40 a0 = 1
+== _mesh_check_window_close_expire 0xc2 a0
+  CALL libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len+0x34 a0 = 0
+  CALL libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len+0x40 a0 = 1
+== _mesh_reset_window_open_time 0x76 a1
+  CALL libmesh.a:mesh_quick.o:_mesh_timer_process_fixed+0x3c a1 = 1
+  CALL libmesh.a:mesh_quick.o:_mesh_timer_process_gone+0x36 a1 = 1
+  CALL libmesh.a:mesh_quick.o:_mesh_roots_process_yield+0xb2 a1 = 0
+  CALL libmesh.a:mesh_quick.o:_mesh_roots_process_yield+0x12a a1 = 0
+  CALL libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set+0x45a a1 = 1
+  CALL libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set+0x49e a1 = 1
+  CALL libmesh.a:mesh_quick.o:_mesh_roots_process_stop+0xa8 a1 = 0
+  CALL libmesh.a:mesh_quick.o:_mesh_roots_process_stop+0xb8 a1 = 0
+== _mesh_roots_process_conflict_table 0x6a a0
+  CALL libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set+0x480 a0 = 2 | 3
+  CALL libmesh.a:mesh_quick.o:mesh_process_roots_ie_ttl+0x60 a0 = 2 | 3
+== _mesh_roots_process_fixed.part.0 0x24 a0
+  CALL libmesh.a:mesh_quick.o:_mesh_roots_process_fixed+0xc a0 = entry:a1
+  CALL libmesh.a:mesh_quick.o:_mesh_roots_process_stop+0x13e a0 = ?
+== candidate_monitor_timer_start 0x46 a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_process_vote_done+0xcc a0 = 32
+  CALL libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process+0x5a a0 = 46
+  CALL libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process+0x8e a0 = 47
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0xd3a a0 = 8
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x10b2 a0 = 9
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2784 a0 = 14
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x342a a0 = 41
+== candidate_monitor_timer_start 0x4c a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_process_vote_done+0xcc a0 = 32
+  CALL libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process+0x5a a0 = 46
+  CALL libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process+0x8e a0 = 47
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0xd3a a0 = 8
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x10b2 a0 = 9
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2784 a0 = 14
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x342a a0 = 41
+== candidate_monitor_timer_start 0x160 a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_process_vote_done+0xcc a0 = 32
+  CALL libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process+0x5a a0 = 46
+  CALL libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process+0x8e a0 = 47
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0xd3a a0 = 8
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x10b2 a0 = 9
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2784 a0 = 14
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x342a a0 = 41
+== esp_mesh_ap_list_find 0x26 a2
+  CALL libmesh.a:mesh_common.o:esp_mesh_ap_enqueue+0xb0 a2 = 0
+  CALL libmesh.a:mesh_parent.o:mesh_parent_insert_candidate+0x164 a2 = 1
+  CALL libmesh.a:mesh_parent.o:esp_mesh_scan_done+0x46c a2 = 0
+  CALL libmesh.a:mesh_parent.o:mesh_check_rc_expire+0x2de a2 = 0
+  CALL libmesh.a:mesh_parent.o:mesh_check_rc_expire+0x310 a2 = 0
+== esp_mesh_ap_list_find_invalid 0x78 a0
+  CALL libmesh.a:mesh_common.o:esp_mesh_ap_list_update_invalid+0x38 a0 = 1
+  CALL libmesh.a:mesh_parent.o:mesh_add_invalid_rc+0x98 a0 = 2
+  CALL libmesh.a:mesh_parent.o:_mesh_find_root_competitor+0x422 a0 = 3
+  CALL libmesh.a:mesh_parent.o:mesh_check_last_rcandidate+0x182 a0 = 3
+  CALL libmesh.a:mesh_parent.o:mesh_vote_root_candidate+0x384 a0 = 3
+  CALL libmesh.a:mesh_parent.o:esp_mesh_parent_select+0x696 a0 = 3
+== esp_mesh_ap_list_update_invalid 0x12 a1
+  CALL libmesh.a:mesh_parent.o:mesh_find_root_competitor+0xb0 a1 = ?
+  CALL libmesh.a:mesh_parent.o:mesh_find_root_competitor+0xc0 a1 = ?
+== esp_mesh_available_txupQ_num 0x20 a0
+  CALL libmesh.a:mesh.o:esp_mesh_push_to_tcpip_queue+0x1be a0 = ?
+  CALL libmesh.a:mesh.o:esp_mesh_push_to_tcpip_queue+0x32c a0 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x186 a0 = ?
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_send_xon+0x28a a0 = entry:a0
+  CALL libmesh.a:mesh_schedule.o:mesh_send_block_main+0x182 a0 = ?
+== esp_mesh_available_txupQ_num 0xfa a1
+  CALL libmesh.a:mesh.o:esp_mesh_push_to_tcpip_queue+0x1be a1 = 0
+  CALL libmesh.a:mesh.o:esp_mesh_push_to_tcpip_queue+0x32c a1 = 0
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x186 a1 = 0
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_send_xon+0x28a a1 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_send_block_main+0x182 a1 = 0
+== esp_mesh_best_effort_tx 0x8e a0
+  CALL libmesh.a:mesh_schedule.o:mesh_tx_task_main+0x3de a0 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x9e4 a0 = ?
+== esp_mesh_best_effort_tx 0x122 a1
+  CALL libmesh.a:mesh_schedule.o:mesh_tx_task_main+0x3de a1 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x9e4 a1 = ?
+== esp_mesh_delivery_toDS 0x6a a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x94c a0 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_deliver_packet+0x16a a0 = entry:a0
+== esp_mesh_forward_packet 0x8e a0
+  CALL libmesh.a:mesh.o:esp_mesh_send_mgmt+0x280 a0 = ?
+  CALL libmesh.a:mesh.o:esp_mesh_send+0x434 a0 = ?
+  CALL libmesh.a:mesh_wifi.o:mesh_rx_task_main+0x286 a0 = ?
+== esp_mesh_get_conflict_root_state 0x1d4 a1
+  CALL libmesh.a:mesh_quick.o:_mesh_check_roots_gone+0x70 a1 = ?
+  CALL libmesh.a:mesh_quick.o:mesh_root_process_roots_ie+0xcc a1 = ?
+  CALL libmesh.a:mesh_quick.o:mesh_root_process_roots_ie+0x1f6 a1 = ?
+  CALL libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie+0x3d6 a1 = ?
+== esp_mesh_get_ie_crypto_key 0x68 a0
+== esp_mesh_get_ie_crypto_key 0xe2 a1
+== esp_mesh_get_rx_pending 0x68 a0
+== esp_mesh_operation_rxseqno 0x2c a0
+  CALL libmesh.a:mesh_wifi.o:esp_mesh_wifi_recv_cb+0x482 a0 = 0
+  CALL libmesh.a:mesh_wifi.o:esp_mesh_wifi_recv_cb+0x53e a0 = 1
+== esp_mesh_operation_rxseqno 0x16c a4
+  CALL libmesh.a:mesh_wifi.o:esp_mesh_wifi_recv_cb+0x482 a4 = ?
+  CALL libmesh.a:mesh_wifi.o:esp_mesh_wifi_recv_cb+0x53e a4 = 0 | ?
+== esp_mesh_process_bcast 0x6e a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_forward_packet+0x1d6 a0 = entry:a0
+== esp_mesh_process_mcast 0x66 a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_forward_packet+0x23a a0 = entry:a0
+== esp_mesh_push_to_tcpip_queue 0x1c a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toDS+0x162 a0 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_send_block_main+0x228 a0 = ?
+== esp_mesh_recv_toDS 0x10c a0
+== esp_mesh_recv_toDS 0x140 a1
+== esp_mesh_recv_toDS 0x178 a2
+== esp_mesh_recv_xon 0x68 a0
+  CALL libmesh.a:mesh_wifi.o:mesh_rx_task_main+0x1c0 a0 = ?
+== esp_mesh_send 0xb6 a1
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x0 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x4 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x8 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0xc open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x10 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x14 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x18 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x1c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x20 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x24 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x28 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x2c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x30 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x34 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x38 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x3c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x40 open
+== esp_mesh_send 0xb8 a0
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x0 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x4 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x8 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0xc open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x10 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x14 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x18 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x1c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x20 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x24 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x28 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x2c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x30 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x34 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x38 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x3c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x40 open
+== esp_mesh_send 0x21a a1
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x0 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x4 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x8 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0xc open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x10 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x14 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x18 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x1c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x20 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x24 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x28 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x2c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x30 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x34 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x38 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x3c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x40 open
+== esp_mesh_send 0x2c6 a4
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x0 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x4 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x8 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0xc open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x10 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x14 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x18 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x1c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x20 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x24 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x28 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x2c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x30 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x34 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x38 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x3c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x40 open
+== esp_mesh_send 0x2e4 a1
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x0 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x4 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x8 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0xc open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x10 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x14 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x18 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x1c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x20 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x24 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x28 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x2c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x30 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x34 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x38 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x3c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x40 open
+== esp_mesh_send 0x3e2 a4
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x0 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x4 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x8 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0xc open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x10 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x14 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x18 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x1c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x20 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x24 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x28 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x2c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x30 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x34 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x38 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x3c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x40 open
+== esp_mesh_send 0x3fc a3
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x0 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x4 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x8 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0xc open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x10 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x14 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x18 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x1c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x20 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x24 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x28 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x2c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x30 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x34 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x38 open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x3c open
+  MID libmesh.a:mesh.o:.rodata.esp_mesh_send+0x40 open
+== esp_mesh_send_block_start 0x62 a2
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toDS+0x1c8 a2 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toSelf+0x248 a2 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x4ea a2 = ?
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue+0x30a a2 = ?
+== esp_mesh_send_block_start 0xee a3
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toDS+0x1c8 a3 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toSelf+0x248 a3 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x4ea a3 = ?
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue+0x30a a3 = ?
+== esp_mesh_send_block_start 0xf6 a3
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toDS+0x1c8 a3 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toSelf+0x248 a3 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x4ea a3 = ?
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue+0x30a a3 = ?
+== esp_mesh_send_block_start 0x104 a3
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toDS+0x1c8 a3 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toSelf+0x248 a3 = ?
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x4ea a3 = ?
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue+0x30a a3 = ?
+== esp_mesh_send_block_start 0x10c a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toDS+0x1c8 a0 = 4
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toSelf+0x248 a0 = 3
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x4ea a0 = ?
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue+0x30a a0 = ?
+== esp_mesh_send_block_start 0x130 a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toDS+0x1c8 a0 = 4
+  CALL libmesh.a:mesh_main.o:esp_mesh_delivery_toSelf+0x248 a0 = 3
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_ucast+0x4ea a0 = ?
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue+0x30a a0 = ?
+== esp_mesh_send_mgmt 0x90 a2
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x56 a2 = ?
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x6a a2 = ?
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_root_switch+0x66 a2 = ?
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_rmv_announcement+0x10e a2 = entry:a1
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_add_announcement+0x88 a2 = ?
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_request+0x7e a2 = ?
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_ack+0x174 a2 = ?
+== esp_mesh_send_mgmt 0xbe a0
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x56 a0 = ?
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x6a a0 = ?
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_root_switch+0x66 a0 = entry:a0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_rmv_announcement+0x10e a0 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_add_announcement+0x88 a0 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_request+0x7e a0 = entry:a0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_ack+0x174 a0 = entry:a1
+== esp_mesh_send_mgmt 0xde a0
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x56 a0 = ?
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x6a a0 = ?
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_root_switch+0x66 a0 = entry:a0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_rmv_announcement+0x10e a0 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_add_announcement+0x88 a0 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_request+0x7e a0 = entry:a0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_ack+0x174 a0 = entry:a1
+== esp_mesh_send_mgmt 0x2a2 a0
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x56 a0 = ?
+  CALL libmesh.a:mesh.o:mesh_waive_root+0x6a a0 = ?
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_root_switch+0x66 a0 = entry:a0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_send_rmv_announcement+0x10e a0 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_add_announcement+0x88 a0 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_request+0x7e a0 = entry:a0
+  CALL libmesh.a:mesh_route.o:esp_mesh_send_rtable_ack+0x174 a0 = entry:a1
+== esp_mesh_send_root_switch 0x7c a1
+  CALL libmesh.a:mesh_main.o:mesh_process_mgmt_root_switch+0x168 a1 = 1
+  CALL libmesh.a:mesh_parent.o:mesh_vote_root_candidate+0x51c a1 = 0
+== esp_mesh_send_xon 0x90 a0
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a0 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a0 = ?
+== esp_mesh_send_xon 0xf0 a2
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a2 = 1
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a2 = 0
+== esp_mesh_send_xon 0x17a a2
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a2 = 1
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a2 = 0
+== esp_mesh_send_xon 0x18c a5
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a5 = 0
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a5 = 0 | 1 | ?
+== esp_mesh_send_xon 0x326 a3
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a3 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a3 = ?
+== esp_mesh_send_xon 0x368 a3
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a3 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a3 = ?
+== esp_mesh_send_xon 0x3f8 a3
+  CALL libmesh.a:mesh_schedule.o:esp_mesh_recv_xon+0x126 a3 = ?
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x5f6 a3 = ?
+== ieee80211_init_mesh_assoc_ie 0xa a0
+  CALL libnet80211.a:ieee80211_mesh_quick.o:ieee80211_mesh_quick_init+0xb4 a0 = ?
+== ieee80211_init_mesh_assoc_ie 0xc a1
+  CALL libnet80211.a:ieee80211_mesh_quick.o:ieee80211_mesh_quick_init+0xb4 a1 = ?
+== ieee80211_is_mesh_roots_valid 0x88 a2
+  CALL libmesh.a:mesh_quick.o:mesh_is_new_root_invalid+0x3e a2 = ?
+  CALL libmesh.a:mesh_quick.o:mesh_is_new_root_invalid+0x88 a2 = ?
+== ieee80211_mesh_quick_set 0x22 a1
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x0 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x4 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x8 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0xc open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x10 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x14 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x18 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x1c open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x20 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x24 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x28 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x2c open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x30 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x34 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x38 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x3c open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x40 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x44 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x48 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x4c open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x50 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x54 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x58 open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x5c open
+  MID libmesh.a:mesh_quick.o:.rodata.ieee80211_mesh_quick_set+0x60 open
+  CALL libmesh.a:mesh_quick.o:esp_mesh_sta_monitor_rssi+0x82 a1 = 13
+  CALL libmesh.a:mesh_quick.o:esp_mesh_sta_monitor_rssi+0xb2 a1 = 16
+  CALL libmesh.a:mesh_quick.o:_mesh_set_flag_roots_found+0xac a1 = 14
+  CALL libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_ie+0x9a a1 = 12
+  CALL libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_ie+0x290 a1 = 8
+  CALL libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_ie+0x2e6 a1 = 10
+  CALL libmesh.a:mesh_quick.o:esp_mesh_map_probe_response+0xd0 a1 = 14
+  CALL libmesh.a:mesh_quick.o:esp_mesh_map_probe_response+0xe2 a1 = 20
+  CALL libmesh.a:mesh_quick.o:esp_mesh_monitor_vote_candidate_rssi+0x80 a1 = 16
+  CALL libmesh.a:mesh_quick.o:esp_mesh_monitor_vote_candidate_rssi+0xf2 a1 = 18
+== mesh_check_rc_expire 0x266 a0
+  CALL libmesh.a:mesh_parent.o:mesh_process_root_candidate+0xd6 a0 = entry:a0
+== mesh_check_rc_expire 0x35a a0
+  CALL libmesh.a:mesh_parent.o:mesh_process_root_candidate+0xd6 a0 = entry:a0
+== mesh_coding_ie_key 0x6 a0
+  CALL libmesh.a:mesh_quick.o:esp_mesh_encrypt_vnd_ie+0x52 a0 = entry:a3
+  CALL libmesh.a:mesh_quick.o:esp_mesh_decrypt_vnd_ie+0x52 a0 = entry:a3
+== mesh_coding_ie_key 0x8 a1
+  CALL libmesh.a:mesh_quick.o:esp_mesh_encrypt_vnd_ie+0x52 a1 = ?
+  CALL libmesh.a:mesh_quick.o:esp_mesh_decrypt_vnd_ie+0x52 a1 = ?
+== mesh_is_new_root_invalid 0x24 a0
+  CALL libmesh.a:mesh_quick.o:mesh_parse_conflict_roots_ie+0x14c a0 = ?
+== mesh_node_process_healing 0x9e a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2b2e a0 = ?
+== mesh_nwk_change_layer 0x7c a0
+  CALL libmesh.a:mesh_parent.o:mesh_node_process_disconnect+0x8 a0 = entry:a0
+  CALL libmesh.a:mesh_parent.o:mesh_root_process_disconnect+0xae a0 = 5
+== mesh_nwk_check_conflict_roots 0x10a a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2c32 a0 = 28
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2ca8 a0 = 29
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2dcc a0 = 30
+== mesh_nwk_check_conflict_roots 0x114 a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2c32 a0 = 28
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2ca8 a0 = 29
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2dcc a0 = 30
+== mesh_nwk_duty_post_event 0x92 a1
+  CALL libmesh.a:mesh_quick.o:mesh_parse_ps_uplink_rule+0x1ee a1 = entry:a0
+  CALL libmesh.a:mesh_quick.o:mesh_nwk_duty_clr_master_identity+0x126 a1 = 0
+  CALL libmesh.a:mesh_quick.o:esp_mesh_parse_ps_ie+0x15a a1 = 0 | entry:a1
+== mesh_nwk_process_child_event 0x1a a0
+  CALL libmesh.a:mesh_parent.o:mesh_process_child_macconnected+0x198 a0 = 15
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x2d6 a0 = 3
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x48e a0 = 15
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x57c a0 = 16
+== mesh_process_mgmt_root_switch 0x62 a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_options+0x19c a0 = ?
+== mesh_process_mgmt_root_switch 0xb8 a1
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_options+0x19c a1 = ?
+== mesh_process_mgmt_root_waive 0xb8 a1
+  CALL libmesh.a:mesh_main.o:esp_mesh_forward_packet+0x18a a1 = ?
+== mesh_process_mgmt_routing_table 0x88 a0
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_options+0x1ca a0 = ?
+== mesh_process_mgmt_routing_table 0x264 a1
+  CALL libmesh.a:mesh_main.o:esp_mesh_process_options+0x1ca a1 = ?
+== mesh_process_root_candidate 0x124 a1
+  CALL libmesh.a:mesh_parent.o:mesh_vote_root_candidate+0x184 a1 = 0 | ?
+  CALL libmesh.a:mesh_parent.o:esp_mesh_parent_select+0x420 a1 = ?
+== mesh_ps_get_duties 0x72 a0
+  CALL libmesh.a:mesh.o:esp_mesh_ps_get_duties+0xdc a0 = entry:a0
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x1b4 a0 = ?
+== mesh_ps_tx 0xec a3
+  CALL libmesh.a:mesh_schedule.o:tx_task_main+0x20c a3 = ?
+  CALL libmesh.a:mesh_schedule.o:xon_task_main+0xc2 a3 = ?
+== mesh_ps_tx 0xec a4
+  CALL libmesh.a:mesh_schedule.o:tx_task_main+0x20c a4 = ?
+  CALL libmesh.a:mesh_schedule.o:xon_task_main+0xc2 a4 = ?
+== mesh_recv 0x290 a1
+  CALL libmesh.a:mesh.o:esp_mesh_recv+0x184 a1 = 0
+  CALL libmesh.a:mesh.o:esp_mesh_recv_toDS+0x1ee a1 = entry:a1
+== mesh_recv 0x306 a6
+  CALL libmesh.a:mesh.o:esp_mesh_recv+0x184 a6 = entry:a5
+  CALL libmesh.a:mesh.o:esp_mesh_recv_toDS+0x1ee a6 = entry:a6
+== mesh_select_parent 0x16 a0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_parent_select+0x24c a0 = ?
+== mesh_select_parent 0x68 a1
+  CALL libmesh.a:mesh_parent.o:esp_mesh_parent_select+0x24c a1 = ?
+== mesh_select_set_ignore 0xcc a1
+  CALL libmesh.a:mesh_parent.o:mesh_select_parent+0x76 a1 = ?
+== mesh_set_parent 0x1f0 a2
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a2 = entry:a2
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a2 = ?
+== mesh_set_parent 0x1f0 a3
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a3 = entry:a3
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a3 = ?
+== mesh_set_parent 0x432 a2
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a2 = entry:a2
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a2 = ?
+== mesh_set_parent 0x436 a1
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a1 = entry:a1
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a1 = ?
+== mesh_set_parent 0x43c a3
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a3 = entry:a3
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a3 = ?
+== mesh_set_parent 0x4c8 a2
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a2 = entry:a2
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a2 = ?
+== mesh_set_parent 0x4e8 a2
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a2 = entry:a2
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a2 = ?
+== mesh_set_parent 0x526 a1
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a1 = entry:a1
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a1 = ?
+== mesh_set_parent 0x52c a2
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a2 = entry:a2
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a2 = ?
+== mesh_set_parent 0x602 a1
+  CALL libmesh.a:mesh.o:esp_mesh_set_parent+0x12c a1 = entry:a1
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x13e a1 = ?
+== mesh_set_self_organized 0x28 a1
+  CALL libmesh.a:mesh.o:esp_mesh_set_self_organized+0x26 a1 = entry:a1
+  CALL libmesh.a:mesh.o:mesh_set_parent+0x392 a1 = 0
+  CALL libmesh.a:mesh_io.o:mesh_set_type+0x120 a1 = 0 | 1
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x8c a1 = ?
+== mesh_set_self_organized 0xac a1
+  CALL libmesh.a:mesh.o:esp_mesh_set_self_organized+0x26 a1 = entry:a1
+  CALL libmesh.a:mesh.o:mesh_set_parent+0x392 a1 = 0
+  CALL libmesh.a:mesh_io.o:mesh_set_type+0x120 a1 = 0 | 1
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x8c a1 = ?
+== mesh_set_self_organized 0xf8 a2
+  CALL libmesh.a:mesh.o:esp_mesh_set_self_organized+0x26 a2 = 2
+  CALL libmesh.a:mesh.o:mesh_set_parent+0x392 a2 = 0
+  CALL libmesh.a:mesh_io.o:mesh_set_type+0x120 a2 = 0
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x8c a2 = 2
+== mesh_set_type 0x248 a0
+  CALL libmesh.a:mesh.o:esp_mesh_set_type+0x7a a0 = entry:a0
+  CALL libmesh.a:mesh_io.o:mesh_nwk_io_process+0x184 a0 = ?
+== mesh_tx_tid_stop 0x15e a0
+  CALL libmesh.a:mesh_schedule.o:mesh_tx_task_main+0x102 a0 = 0
+  CALL libmesh.a:mesh_schedule.o:mesh_tx_task_main+0x184 a0 = 0
+  CALL libmesh.a:mesh_schedule.o:mesh_tx_task_main+0x432 a0 = 0
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0xf4 a0 = 1
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0x170 a0 = 1
+  CALL libmesh.a:mesh_schedule.o:mesh_xon_task_main+0xa40 a0 = 1
+== mesh_update_ie_rssi 0x4a a2
+  CALL libmesh.a:mesh_parent.o:mesh_set_root_candidate_ie+0x78 a2 = ?
+== mesh_update_route_table 0x1e a0
+  CALL libmesh.a:mesh_route.o:esp_mesh_delete_sub_children+0x14 a0 = entry:a0
+  CALL libmesh.a:mesh_route.o:esp_mesh_check_nonassociated_children+0x52 a0 = ?
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x108 a0 = ?
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x130 a0 = ?
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x1b2 a0 = ?
+  CALL libmesh.a:mesh_route.o:esp_mesh_remove_nonassociated_children+0x1b0 a0 = entry:a0
+== mesh_update_route_table 0xa2 a1
+  CALL libmesh.a:mesh_route.o:esp_mesh_delete_sub_children+0x14 a1 = 1 | 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_check_nonassociated_children+0x52 a1 = 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x108 a1 = 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x130 a1 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x1b2 a1 = 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_remove_nonassociated_children+0x1b0 a1 = 2
+== mesh_update_route_table 0xac a1
+  CALL libmesh.a:mesh_route.o:esp_mesh_delete_sub_children+0x14 a1 = 1 | 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_check_nonassociated_children+0x52 a1 = 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x108 a1 = 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x130 a1 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x1b2 a1 = 2
+  CALL libmesh.a:mesh_route.o:esp_mesh_remove_nonassociated_children+0x1b0 a1 = 2
+== mesh_update_route_table 0x1ea a2
+  CALL libmesh.a:mesh_route.o:esp_mesh_delete_sub_children+0x14 a2 = 0 | 1
+  CALL libmesh.a:mesh_route.o:esp_mesh_check_nonassociated_children+0x52 a2 = 1
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x108 a2 = 1
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x130 a2 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_monitor_nonassociated_children+0x1b2 a2 = 0
+  CALL libmesh.a:mesh_route.o:esp_mesh_remove_nonassociated_children+0x1b0 a2 = 1
+== mesh_vote_root_candidate 0x11c a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x1eb8 a0 = ?
+== mesh_vote_root_candidate 0x1bc a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x1eb8 a0 = ?
+== mesh_vote_root_candidate 0x3cc a0
+  CALL libmesh.a:mesh_parent.o:mesh_nwk_task_main+0x1eb8 a0 = ?
+== scan_result_print 0xe a1
+  CALL libmesh.a:mesh_parent.o:esp_mesh_scan_done+0x396 a1 = ?
+  CALL libmesh.a:mesh_parent.o:esp_mesh_scan_done+0x4b6 a1 = ?
+== scan_result_print 0xd8 a0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_scan_done+0x396 a0 = 0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_scan_done+0x4b6 a0 = 0
+== scan_result_print 0x196 a0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_scan_done+0x396 a0 = 0
+  CALL libmesh.a:mesh_parent.o:esp_mesh_scan_done+0x4b6 a0 = 0

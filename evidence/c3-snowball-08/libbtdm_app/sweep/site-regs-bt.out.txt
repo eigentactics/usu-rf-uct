@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# python3 -B site_regs_bt.py (pinned libbtdm_app.a, sdk/c3-radio-archives.sha256)
+r_ke_event_callback_set 0xe a0<-a0 vs a5=14 -> 0x12: copy [] other writes ['0x22', '0x46', '0x48', '0x50'] 27 call sites, 13 distinct vectors, values [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]: ok
+r_ke_event_callback_set 0x4c s0<-a0 vs a5=14 -> 0x14: copy ['0xa'] other writes ['0x18', '0x26'] 27 call sites, 13 distinct vectors, values [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]: ok
+r_ke_event_clear 0xc a0<-a0 vs a5=14 -> 0x2a: copy [] other writes ['0x28', '0x34'] 45 call sites, 13 distinct vectors, values [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]: ok
+r_ke_event_clear 0x38 s0<-a0 vs a5=14 -> 0x3c: copy ['0xa'] other writes ['0x58'] 45 call sites, 13 distinct vectors, values [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]: ok
+r_ke_event_set 0xc a0<-a0 vs a5=14 -> 0x2a: copy [] other writes ['0x28', '0x34'] 42 call sites, 12 distinct vectors, values [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]: ok
+r_ke_event_set 0x38 s0<-a0 vs a5=14 -> 0x3c: copy ['0xa'] other writes ['0x54'] 42 call sites, 12 distinct vectors, values [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]: ok
+r_llc_proc_err_ind 0x2a a1<-a1 vs a5=1 -> 0x46: copy [] other writes ['0x44', '0x60'] 24 call sites, 8 distinct vectors, values [0, 1]: ok
+r_llc_proc_get 0x1c a1<-a1 vs a5=1 -> 0x38: copy [] other writes ['0x36'] 89 call sites, 6 distinct vectors, values [0, 1]: ok
+r_llc_proc_reg 0x46 s0<-a1 vs a5=1 -> 0x66: copy ['0x2a'] other writes ['0xc6'] 45 call sites, 5 distinct vectors, values [0, 1]: ok
+r_llc_proc_timer_pause_set 0x2e a1<-a1 vs a4=1 -> 0x4a: copy [] other writes ['0x48', '0x5e', '0xd8'] 19 call sites, 4 distinct vectors, values [0, 1]: ok
+r_llc_proc_unreg 0x42 s0<-a1 vs a5=1 -> 0x62: copy ['0x28'] other writes ['0xcc', '0xea'] 43 call sites, 2 distinct vectors, values [0, 1]: ok
+r_lld_con_activity_offset_compute 0x54 s6<-a4 -> 0x5c: copy ['0x28'] other writes ['0xd8'] 3 call sites, 1 distinct vectors, values [0]: ok
+r_rw_crypto_aes_encrypt 0x24 a1<-a2 -> 0x46: copy ['0x14'] other writes ['0x28', '0x3c', '0x46', '0x4c', '0x54', '0x5e', '0x66', '0x70', '0x8a'] 7 call sites, 3 distinct vectors, values [1]: ok
+r_rw_crypto_aes_result_handler 0x36 s2<-a0 -> 0x6e: copy ['0x1c'] other writes ['0x4a', '0x80'] 3 call sites, 1 distinct vectors, values [0]: ok
+r_rwip_wlcoex_set 0x12 a0<-a0 -> 0x14: copy [] other writes ['0x20', '0x30', '0x3c', '0x46'] 2 call sites, 1 distinct vectors, values [1]: ok
+r_sch_slice_fg_remove 0x24 a0<-a0 vs a5=2 -> 0x28: copy [] other writes ['0x38', '0x54', '0x82', '0x84'] 3 call sites, 1 distinct vectors, values [2]: ok
+guarded lld_peer_rpa_to_id 0x1a a1<-a1 -> 0x1c: copy [] other writes ['0x60', '0x6c', '0x74', '0x8c', '0xb2', '0xb4', '0xbe'] 4 call sites, all addresses (non-zero): ok
+guarded lld_peer_rpa_to_id 0x1e a0<-a0 -> 0x20: copy [] other writes ['0x56', '0x60', '0x62', '0x6e', '0x74', '0x80', '0x8c', '0xac', '0xb0', '0xb2', '0xb8', '0xbe', '0xd8'] 4 call sites, all addresses (non-zero): ok
+guarded lld_priv_rpa_res 0x1c a2<-a2 -> 0x40: copy [] other writes ['0x90', '0x9c', '0xa6', '0xb2', '0xf4', '0x132', '0x13e', '0x14a', '0x156', '0x174', '0x18a', '0x1ae', '0x1d2', '0x1d6', '0x1de', '0x1f0'] 1 call sites, all addresses (non-zero): ok
+guarded lld_wl_rpa_res 0x12 a1<-a1 -> 0x14: copy [] other writes ['0x4a', '0x52', '0x6e', '0x70', '0x76'] 1 call sites, all addresses (non-zero): ok
+guarded lld_wl_rpa_res 0x16 a0<-a0 -> 0x18: copy [] other writes ['0x44', '0x4c', '0x52', '0x64', '0x76', '0x88'] 1 call sites, all addresses (non-zero): ok
+guarded r_bt_rf_coex_cfg_set 0x10 a0<-a0 -> 0x12: copy [] other writes ['0x14', '0x20', '0x28'] 1 call sites, all addresses (non-zero): ok
+guarded r_bt_rtp_apply_rule_cs_idx 0x2a a1<-a1 -> 0x2c: copy [] other writes [] 3 call sites, all addresses (non-zero): ok
+guarded r_co_list_extract_after 0x10 a0<-a0 -> 0x2a: copy [] other writes ['0x28', '0x42', '0x44', '0x66', '0x68', '0xa4', '0xa6'] 6 call sites, all addresses (non-zero): ok
+guarded r_co_list_extract_sublist 0x10 a0<-a0 -> 0x2a: copy [] other writes ['0x28', '0x44', '0x46'] 3 call sites, all addresses (non-zero): ok
+guarded r_co_util_read_array_size 0x8 a0<-a0 -> 0x22: copy [] other writes ['0x20', '0x2e', '0x32', '0x36', '0x38', '0x54', '0x66', '0x68', '0x6a'] 6 call sites, all addresses (non-zero): ok
+guarded r_lld_con_evt_sd_evt_time_get 0x40 s2<-a1 -> 0x44: copy ['0x18'] other writes ['0x66'] 9 call sites, all addresses (non-zero): ok
+guarded r_lld_con_evt_sd_evt_time_get 0x4a s1<-a2 -> 0x4c: copy ['0x1a'] other writes ['0x64'] 9 call sites, all addresses (non-zero): ok
+guarded rw_crypto_aes_encrypt_sync 0x26 a1<-a1 -> 0x28: copy [] other writes ['0x34'] 1 call sites, all addresses (non-zero): ok
+guarded rw_crypto_aes_encrypt_sync 0x28 a3<-a3 -> 0x2a: copy [] other writes ['0x34'] 1 call sites, all addresses (non-zero): ok
+control c1 r_ke_event_set 0xc: fails as expected: O [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]
+control c2 r_ke_event_set 0xc: fails as expected: O [15]
+control c3 r_ke_event_set 0xc: fails as expected: C ['0x8']
+control c4 r_ke_event_set 0x38: fails as expected: K ['0x36']; C ['0x34']
+control c5 r_ke_event_set 0x38: fails as expected: I
+control c6 r_llc_proc_get 0x1c: fails as expected: O a call site passes a non-constant a1
+control g1 lld_wl_rpa_res 0x12: fails as expected: O [1]
+control g2 lld_wl_rpa_res 0x12: fails as expected: K ['0x0']
+control g3 lld_wl_rpa_res 0x12: fails as expected: O a call site does not pass an address in a1
+failures: 0

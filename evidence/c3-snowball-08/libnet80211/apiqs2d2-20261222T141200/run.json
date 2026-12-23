@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "f0f00fe17be30decdc8f8882e68b4990c1d051ab2fdeea71e916ebb17983fb39",
+  "retail": "4a98cc1f2f0fe013a4fe389780861bea3e599ac9630df3bbebb057b28df81692",
+  "peer": "b3c8ab595beb584a2abe658d8c23448119c3ac6fbbfd587860eeaf8904faba24"
+ },
+ "elf_sha256": "5c4def27d71387a6e13330f73e633f485e70e5e5325ddd4171ba6f7be27b83ff",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=qs2 (n80 QUEUE-2 S2 on the hidden-BSS rig, with step 3d added 2026-12-22: esp_wifi_connect issued while an app scan runs); rig: security_ap owe with owe_transition (OWE BSS hidden); peer: targets/esp32c3/wifi-peer with C3_PEER_OWE_OPEN, retail image",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (measured board only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

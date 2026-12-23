@@ -26,6 +26,25 @@ class ConfigTextTest(unittest.TestCase):
         for profile in ("wpa3-sae", "owe", "wpa3-transition-pmf"):
             self.assertNotIn("transition_disable", security_ap.config_text(profile, "wlan0", 1, "S", FAKE_PSK))
 
+    def test_owe_hidden_transition_option(self):
+        plain = security_ap.config_text("owe", "wlan0", 1, "S", None)
+        self.assertIn("ignore_broadcast_ssid=0\n", plain)
+        self.assertNotIn("owe_transition", plain)
+        for profile in security_ap.OWE_PROFILES:
+            text = security_ap.config_text(profile, "wlan0", 1, "S", None, owe_transition=("S-o", "02:43:33:50:52:AA"))
+            self.assertIn("ignore_broadcast_ssid=1\n", text)
+            self.assertNotIn("ignore_broadcast_ssid=0", text)
+            self.assertIn('owe_transition_ssid="S-o"\n', text)
+            self.assertIn("owe_transition_bssid=02:43:33:50:52:aa\n", text)
+            self.assertIn("wpa_key_mgmt=OWE\n", text)
+            self.assertIn("ieee80211w=2\n", text)
+            self.assertNotIn("wpa_passphrase", text)
+        with self.assertRaises(ValueError):
+            security_ap.config_text("wpa3-sae", "wlan0", 1, "S", FAKE_PSK, owe_transition=("S-o", "02:43:33:50:52:aa"))
+        for bad in (("S", "02:43:33:50:52:aa"), ("", "02:43:33:50:52:aa"), ("S-o", "02:43:33:50:52")):
+            with self.assertRaises(ValueError):
+                security_ap.config_text("owe", "wlan0", 1, "S", None, owe_transition=bad)
+
     def test_legacy_cipher_profiles(self):
         wep = security_ap.config_text("wep-hostapd", "wlan0", 1, "S", FAKE_PSK + "0123456789abc")
         self.assertIn("wpa=0\n", wep)

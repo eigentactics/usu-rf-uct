@@ -6300,6 +6300,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
                                "args": [a if isinstance(a, int) else repr(a) for a in args],
                                "edges": {hex(pc - retail.entry): sorted(hex(t - retail.entry) for t in targets)
                                          for pc, targets in sorted(own.items()) if targets}})
+            stored = getattr(memory, "sc_chain_index", None)   # targets.SC_CHAIN_TAG (sc_pipeline.prune)
+            if stored is not None:
+                CASE_EDGES[-1]["stored"] = stored
         expected_mmio = list(retail.mmio_loads)
         receipt["mmio_loads_compared"] = receipt.get("mmio_loads_compared", 0) + len(expected_mmio)
         expected_callmem = list(retail.callmem)
@@ -6960,7 +6963,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_add_mesh_ps_ie": {0x1c, 0x64},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_add_mesh_roots_ie": {0x5e, 0x6c, 0xd6, 0x108},  # libmesh: 3 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_add_mesh_ssid_ie": {0x3e, 0xb0},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
-        "ieee80211_init_mesh_assoc_ie": {0x30, 0x54},  # libmesh: 2 one-way, not reached by mesh_cases.py search
         "ieee80211_is_mesh_roots_announce": {0x40, 0x6c, 0x6e, 0x88, 0x8c, 0x92, 0xae},  # libmesh: 6 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_is_mesh_roots_fixed": {0x2c, 0x50},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
         "ieee80211_is_mesh_roots_gone": {0x2c, 0x50},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
@@ -6971,7 +6973,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_vnd_mesh_roots_set": {0x18c, 0x1c6, 0x216, 0x232, 0x24c, 0x2b6, 0x2fe, 0x312, 0x368, 0x3b8, 0x3d4, 0x3e6},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 4 never executed; 5 one-way, not reached by mesh_cases.py search
         "is_esp_mesh_ext_assoc": {0x32, 0x38, 0x50},  # libmesh: 2 never executed; 1 one-way, not reached by mesh_cases.py search
         "is_mesh_child": {0x48},  # libmesh: 1 one-way, not reached by mesh_cases.py search
-        "mesh_add_invalid_rc": {0x28, 0x2e, 0xa0, 0xca, 0xd0},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 3 one-way, not reached by mesh_cases.py search
+        "mesh_add_invalid_rc": {0x28, 0x2e, 0xca, 0xd0},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 2 approved in tools/infeasible_sites.json, kept so the body grades without the searched pools
         "mesh_adjust_passive_scan_time": {0x68, 0x6e},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "mesh_candidate_monitor_timeout_process": {0x86},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "mesh_check_conflict_beacon": {0x22, 0x54, 0x62, 0x90, 0x94, 0xaa, 0xc8, 0xca},  # libmesh: 7 never executed; 1 one-way, not reached by mesh_cases.py search
@@ -7478,8 +7480,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "hci_le_set_ext_scan_param_cmd_upk": {0x12a},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "hci_vs_ble_qa_set_scan_aa_cmd_handler": {0x52},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "hci_vs_ble_qa_set_txpwr_lvl_enhanced_cmd_handler": {0x66},  # libbtdm_app: 1 one-way, not reached by case_search.py search
-        "llm_scan_check_mesh_adv_data": {0x68, 0x6c},  # libbtdm_app: 2 one-way, not reached by case_search.py search
-        "r_hci_pack_bytes": {0x20},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_lld_llcp_rx_ind_handler_hack": {0xf4, 0x100, 0x14a, 0x14c, 0x182, 0x186, 0x18e, 0x1b6, 0x1be, 0x1f6},  # libbtdm_app: 6 never executed; 4 one-way, not reached by case_search.py search
         "r_nvds_browse_tag": {0x32, 0x38, 0x42},  # libbtdm_app: 2 never executed; 1 one-way, not reached by case_search.py search
         "btdm_controller_init": {0x28e, 0x6da, 0x6f2},  # libbtdm_app: 3 one-way, not reached by case_search.py search
@@ -7525,9 +7525,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "r_lld_scan_process_pkt_rx_hack": {0x1ac, 0x1d8, 0x1e6},  # libbtdm_app: (a) assert/hang exit 0x1d8, 0x1e6; 1 one-way, not reached by case_search.py search
         "r_lld_scan_process_pkt_rx_legacy_adv": {0x8e, 0x100, 0x10a},  # libbtdm_app: 1 never executed; 2 one-way, not reached by case_search.py search
         "r_llm_link_disc": {0x6a, 0xd8, 0xdc},  # libbtdm_app: 3 one-way, not reached by case_search.py search
-        "r_sch_prog_rx_isr": {0x8e},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_sch_prog_skip_isr": {0xac, 0xb4, 0xc6},  # libbtdm_app: 2 never executed; 1 one-way, not reached by case_search.py search
-        "r_sch_prog_tx_isr": {0x8e},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "ble_txpwr_set": {0x42, 0x4a, 0xa0, 0xa8},  # libbtdm_app: 1 never executed; 3 one-way, not reached by case_search.py search
         "ble_txpwr_set_inter": {0x28},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "llm_util_flush_list": {0x1a},  # libbtdm_app: 1 one-way, not reached by case_search.py search
@@ -7567,7 +7565,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "r_rwip_sleep": {0x7c, 0xb6, 0x17a, 0x20e, 0x224, 0x234},  # libbtdm_app: 6 one-way, not reached by case_search.py search
         "r_rwip_wakeup": {0x1e, 0x94},  # libbtdm_app: (a) assert/hang exit 0x94; 1 one-way, not reached by case_search.py search
         "r_rwip_wakeup_end_hack": {0x18},  # libbtdm_app: 1 one-way, not reached by case_search.py search
-        "r_sch_prog_end_isr_handler": {0x94},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_sch_prog_et_state_reset": {0x58, 0x9e, 0xca, 0xd0, 0xd4, 0x114},  # libbtdm_app: 5 never executed; 1 one-way, not reached by case_search.py search
         # NAT64 sends: the inlined IP_IS_V6(&dst) test reads the type byte of a local
         # ip_addr_t that the body has just set to IPADDR_TYPE_V4 (sb zero,44(sp)); only

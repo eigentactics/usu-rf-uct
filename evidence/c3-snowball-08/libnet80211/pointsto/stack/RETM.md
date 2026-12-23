@@ -378,6 +378,32 @@ Escapes happen only at reads, so this changes values only in dead registers.
 Mutants: `a1-bind-always`, `a1-no-pass`, `a1-site-always-dead`, `a1-tail-dead`, `a1-entry-unforced`,
 `a1-taken-unforced` (the taken set and the indirect hook) and `a1-tail-a1-not-propagated`.
 
+**Review 86 (2026-12-22).**
+
+`--su-quiet-frame` and `--su-copy-bounds` are approved, with the reviewer's two extra controls. `--a1-live` was
+returned with CHANGES. All of the following is applied (its own commit):
+
+- **The fixpoint re-scan.** `_run` records every function whose call-site liveness changed (`la_dirty`), and
+  `_a1_fix` re-checks their call sites too, not only the newly grown functions'. Before, an indirect site that ptsto
+  resolved later grew a callee's USE/PASS, and with it the liveness at an earlier call in the caller. That reader
+  was missed.
+  - `c_r86.S` CASE 1 is that cascade: g_obj escaped without the option but not with it.
+  - The reviewer's verifier found no instance in C3 pass 1, so the figures are unchanged.
+- **`note_indirect` ordering.** It reads the version before growing A1, so an A1-only change is reported to ptsto.
+- **Seeded indirect sites.** The targets of seeded indirect-call resolutions (`--stack-ires`) are forced at
+  initialisation, as indirect callees; seeds never pass through `note_indirect`.
+- **A-PROTO at TOP sites.** An entry declared void/scalar is not forced. Under `--fnptr` an unresolved (TOP) indirect
+  call may reach such an entry, and an *analysed* caller that reads a1 after that call then relies on A-PROTO for
+  an inside caller too: its call type must match the entry's declared type, which returns nothing in a1. This
+  extends the A-PROTO use stated above (outside callers) to inside indirect callers.
+- **New controls** (`c_r86.S`):
+  - CASE 1, the indirect cascade: g_obj escapes;
+  - CASE 2, the non-tail chain `c1 → mid2 → pass1`, with the reader in c1: escapes;
+  - CASE 3, a va_list address stored at an *unknown* own-frame offset, then reloaded: escapes;
+  - CASE 4, a second function whose strcpy jr is at the same offset as pm's: the bound must not apply, so it
+    escapes.
+- **New mutants:** `r86-a1-fix-no-rerun`, `r86-qf-unknown-offset` and `r86-cb-addr-only`.
+
 ### The cnx_auth_done blockers
 
 The earlier reading of `+0x10a` (above: "the per-site a1 liveness check") was wrong.
@@ -408,9 +434,21 @@ Either action marked its frame "leaked", so every spilled argument (the caller's
 2. A word store of an own-frame address at a known offset of the own frame does not leak it. S tracks the slot,
    so a later word load hands the address back, and the existing leak checks apply to it.
 
-One premise needs a ruling. An app vprintf hook (`esp_log_set_vprintf`) receives the va_list. W-LOG-HOOK-WRITE
-already makes a hook that writes through the arguments out of domain. A hook that *keeps* an argument pointer past
-the call is assumed out of domain by the same contract; this is not stated in any ruling yet.
+An app vprintf hook (`esp_log_set_vprintf`) receives the va_list. W-LOG-HOOK-WRITE makes a hook that writes
+through its arguments out of domain. The ruling of 2026-12-22 (COORDINATOR-NOTES, pt-getie) covers keeping them: "An
+app vprintf hook (esp_log_set_vprintf) must not use its va_list, or any pointer derived from it, after it returns ...
+Keeping and later using it is out of domain." With both, the premise stands.
+
+**Agreement with `proofs2/livein.py` (rule R3, accepted by review 85 for txcbflow2).** livein.py fixes wifi_log's
+consumed registers at a0..a3: the variadic registers are only formatted (no `%n` in any pinned archive string), so
+they carry no write-through. `--su-quiet-frame` reaches the same conclusion for the stack summaries, mechanically
+rather than by name: wifi_log's a4..a7 spill slots stay unretained because the frame they sit in reaches only quiet
+(console) adapter slots. Both rest on the console ruling (no `%n`) and the vprintf-hook rulings above. They differ in
+scope:
+- R3 is a per-name table entry, used by livein.py's liveness.
+- `--su-quiet-frame` is a general rule over own-frame addresses, checked per function, and it applies to any function
+  with the same shape. Its controls show it does not fire when the frame reaches a non-quiet slot, a global, or a
+  reloaded slot passed to an external.
 
 **Controls** (`c_qf.S`):
 
@@ -425,7 +463,8 @@ the call is assumed out of domain by the same contract; this is not stated in an
 
 Mutants: `qf-any-slot-quiet`, `qf-any-store` and `cb-any-site`.
 
-`controls-retm.sh` totals, with review 83's re-check controls: 92 checks and 37 mutants, all caught.
+`controls-retm.sh` totals: 92 checks and 37 mutants at 59a12a0f; with review 86's controls, 97 checks and 40
+mutants, all caught.
 `controls-stack.sh` passes unchanged (the new options are off by default).
 
 **C3 pass 1** (step-16 evidence configuration with read-bytes, `--null-edges`, `--null-index`, `--const-add`,
@@ -441,4 +480,123 @@ Mutants: `qf-any-slot-quiet`, `qf-any-store` and `cb-any-site`.
   read and write nothing.
 - The next site, `+0x4fc`, is a call through the `wpa_funcs` table (`g_ic+436`) at slot +12, which this branch's
   `cb_tables.json` (d66e299e) does not declare. That is the cb-tables lane's data (pt-stack / pt-maclist).
+
+### Follow-up 3: wpa_funcs slot +12 (cnx_auth_done+0x4fc)
+
+**The site.** At `cnx_auth_done+0x4fc` the call goes through `g_ic+436` (the wpa_funcs table) at offset 12, with a0
+pointing at the node's MAC field. Offset 12 is `struct wpa_funcs`'s fourth member, `wpa_sta_connected_cb`
+(`esp_wifi_driver.h:142`). esp_wpa_main.c:541 installs `wpa_sta_connected_cb` (:313) there. That function only
+calls `supplicant_sta_conn_handler(bssid)` (esp_common.c:340). Under the default `CONFIG_IEEE80211KV` (RRM and WNM
+support default y), the handler passes bssid only to `wpa_bss_get_bssid`, which memcmp's 6 bytes of it. The function
+reads its argument and keeps and writes nothing.
+
+**Where the entry lives.** pt-maclist owns the cb-tables data, so the slot and its ext entry are committed on
+claude/pt-maclist (5ebbe4bb86b5bdce9931de8c400ae7ac114ac869): `"12": "wpa_sta_connected_cb"`, with one pointer
+argument that is not retained and a scalar return. This branch's `cb_tables.json` (d66e299e) is left unchanged.
+
+**Measurement.** C3 pass 1, with the Follow-up 2 configuration and a local copy of this branch's `cb_tables.json`
+plus that one slot and its ext entry:
+- the counts are unchanged (205 / 203 / 207; g_ic+16 18, g_ic+436 22, eb 24/23/20);
+- the table applies (`CBTABLE wpa_funcs ... applied`);
+- vap and node still first escape at `cnx_auth_done+0x4fc` (indirect-unresolved).
+
+**Why the escape stays.** A print-only debug copy shows the call target. It is
+`wpa_sta_connected_cb` plus X and escaped atoms, so the slot resolves, but the holder load at `+0x4f6`
+(`g_ic+436`) also yields X. Candidate writers of g_ic+436..439 in this run include `ieee80211_set_tim+0x4a/+0x66`,
+byte stores at the element set g_ic+431..759 (the TIM bitmap). That is the unbounded INDEXED row of the review-71
+ruling ("TIM bitmap from +431 ... must be bounded away from +436..439"). A load from the holder therefore includes
+the bytes those stores may leave there, and a call through anything loaded from it is unresolved.
+
+**Next step.** Bound ieee80211_set_tim's bitmap index (the AID range) away from +436..439, by a census or a reviewed
+bound. The zero stores at E320..756/4 (cnx_node_alloc, cnx_node_remove, esp_wifi_set_ap_key_internal) only write 0
+and are harmless here.
+
+### Follow-up 4: what blocks cnx_auth_done+0x4fc (correction), and the set_tim lemma
+
+**Correction to Follow-up 3.** The X in the `g_ic+436` holder load is **not** from `ieee80211_set_tim`'s byte
+stores. ptsto writes the global word map (`setGM`) only for `sw`; sub-word stores into a global are recorded as
+candidate writers (`GWRITE`) but never reach a loaded word. The holder load adds X | ESC because the pseudo-table
+`@cb:wpa_funcs` itself has escaped.
+
+- The escape happens at `wifi_station_start+0x4c` (`G-ESC @cb:wpa_funcs ... indirect-unresolved`). That is a call
+  through wpa_funcs slot 0, `wpa_sta_init` = `wpa_attach(void)` (esp_wpa_main.c:136, :537), which no cb-tables
+  entry declares.
+- The unresolved call escapes all argument registers. One of them, a4, holds the table pointer.
+- With slot 0 declared as well (nargs 0, measured with a local table copy), the table does not escape in pass 1:
+  - the counts are unchanged at 205 / 203 / 207;
+  - the next vap/node first escape is `cnx_auth_done+0x520` (`stack-read:wifi_event_post`).
+- libnet80211 loads about 23 distinct wpa_funcs slots. Each undeclared one that is reached escapes the table in
+  the same way. The slot data belongs to the cb-tables owner (pt-maclist); slots 0 and 12 have been proposed there.
+
+**The set_tim index.** The lemma is [../settim/LEMMA-settim-aid.md](../settim/LEMMA-settim-aid.md), with the
+mechanical check [../settim/settim_check.py](../settim/settim_check.py) (`--controls`). It bounds the TIM-bitmap
+index to 0..1 (`g_ic+431..432`). After review 89 it is a recorded argument: it closes review 71's "TIM bitmap from
++431" row only once the node points-to lemma is established. It does not change the points-to figures.
+
+### Follow-up 5: typed event payloads (`--event-types`, cnx_auth_done+0x520)
+
+Review status: not reviewed yet. Its premise R-EVT is ruled (below).
+
+**The site.** `cnx_auth_done+0x520` calls `wifi_event_post(4, sp+96, 48)`, which posts WIFI_EVENT_STA_CONNECTED.
+Its payload is a 48-byte frame buffer. The stack summary already bounds the read to [-80, -32), and the contents
+of the read words escape (`stack-read`). In pass 1 the words around sp+126..133 hold escaped objects. They come
+from the 6-byte copy of the BSSID out of the STA vap (`vap+156`). The model copies the contents of whole words,
+and vap's words there carry what unknown-offset stores have smeared into vap.
+
+**What the post does.**
+
+- `wifi_event_post(id, data, size)` (ieee80211_api.o) calls the OS-adapter `_event_post` slot with base
+  `WIFI_EVENT`. ESP-IDF's `esp_event_post_wrapper` (esp_adapter.c:273) calls `esp_event_post`, which copies `size`
+  bytes into the event.
+- Handlers receive a pointer to that copy, so the copy is a bounded read: `--osi-event-copy` and the summaries
+  already model it as one.
+- What remains is whether the copied *bytes* can act as pointers for whoever receives them.
+
+**The rule.** `--event-types FILE` (event-types/1; C3 file [event_types.json](event_types.json)) lists the
+event-post wrapper, its id, data and size argument registers, and the event ids whose documented payload type has
+no pointer member, each with its size. At a direct call to the wrapper the rule applies when:
+
+- the id is a constant listed in the file;
+- the size is bounded and within the type's size.
+
+The frame bytes the data argument reads then count as *typed reads*: their contents do not escape. If a frame
+address lies in a typed slot, the call falls back, as before. Each run prints `## EVTYPES` with the sites used.
+
+**C3 entry.** Id 4 = `WIFI_EVENT_STA_CONNECTED` (esp_wifi_types_generic.h:1270-1275). Its payload
+`wifi_event_sta_connected_t` (:1355-1365) holds `uint8_t ssid[32]`, `ssid_len`, `bssid[6]` and `channel`, the enum
+`authmode` and `uint16_t aid`: 48 bytes and no pointer member.
+
+**Premise R-EVT, ruled 2026-12-22.** COORDINATOR-NOTES says: "Event handlers (esp_event, Wi-Fi events) may use
+event_data only through its documented event type (within sizeof the documented struct) and only for the duration of
+the handler call; other use is out of domain." So a handler of an id listed here sees only the type's scalar fields.
+Using bytes of a non-pointer field as a pointer, or keeping the payload pointer past the call, is out of domain.
+
+**Controls** (`c_evtype.S`, with `evt_ctl.json` declaring id 4 as 48 bytes):
+
+- CASE 1: id 4, size 48: g_obj, stored in the payload, does not escape with the option, and escapes without it.
+- These still escape:
+  - CASE 2: an undeclared id;
+  - CASE 3: size 64, larger than the type;
+  - CASE 4: an id that is not a constant.
+- CASE 5: a frame address inside the payload makes the call fall back, and a later spill escapes.
+
+Mutants: `evt-any-id`, `evt-no-size` and `evt-no-addr-check`. `controls-retm.sh` totals: 106 checks and 43 mutants,
+all caught.
+
+**C3 pass 1** (Follow-up 2 configuration plus `--event-types`):
+
+| cb_tables | vap+312 / vap+324 / node+0 | g_ic+16 / +436, eb | vap/node first escape |
+|---|---|---|---|
+| this branch's (d66e299e) | 205 / 203 / 207 | 18 / 22, 24/23/20 | `cnx_auth_done+0x4fc` (the undeclared wpa_funcs slots; Follow-up 4) |
+| local copy + wpa_funcs slots 0 and 12 (pt-maclist 61c331b7) | **202 / 200 / 204** | 18 / 22, 24/23/20 | **`offchan_txop_start+0x370`** (`bytecopy-to-untracked`) |
+
+`EVTYPES`: one site used, `cnx_auth_done+0x520`.
+
+**Next site.** `offchan_txop_start+0x370` is a halfword store of a loaded halfword plus 1 (a sequence counter)
+through the off-channel context pointer, which is untracked there. The byte-copy guard (pt-stack step 7) treats a
+sub-word store of a loaded value as a block copy, and the BL tag survives the `addi`. So the increment counts as
+copying memory contents into untracked memory. Two possible fixes:
+
+- drop the BL tag on arithmetic other than masking;
+- track the off-channel context.
 

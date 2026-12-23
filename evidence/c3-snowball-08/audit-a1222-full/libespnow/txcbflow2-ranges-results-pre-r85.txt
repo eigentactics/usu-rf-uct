@@ -1,0 +1,162 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# txcbflow2.py --ranges --wdev-slots --rom-reach --wifi-log-fixed --global-ranges (espnow-ranges, 2026-12-22; PROOF-mt_send_cb-0x24.md). SUPERSEDED by txcbflow2-ranges-results.txt (review-85 fixes): computed on a CFG that drops jump-table case blocks.
+# Inputs: the 12 Wi-Fi/PHY/BT flash listings (objdump -dr) plus one C3 ROM (esp-rom-elfs 20260528); names bound with
+# esp32c3.rom.ld + rom.eco3.ld; --rom-reach roots: the ROM ld scripts the configuration links (rev3: all but eco7;
+# rev101: all) plus rangeopen.py's ROM words, formed addresses and source literals. the espnow-ranges run-ranges.sh (git history) reproduced it.
+# Rows naming a held body are counted, not listed. Stale-a1 rows are counted per kind. Addresses, names, offsets only.
+
+## flash + ROM rev3, --no-cells
+# rom-reach: 3640 of 3854 ROM functions reachable
+# global-init 3fcdf2fc in esp32c3_rev3_rom.elf: cleared at reset [3fcdf234, 3fcdf300) (A-ROMBSS)
+# global-store 3fcdf2fc ppProcessWaitingQueue +400418b6 value (1, 1) within
+# global-store 3fcdf2fc ppProcessWaitingQueue +400418cc value (0, 0) within
+# wdev: 195 slots from wdev_funcs_init (0 init rows); 0 census rows after liveness; bad slots []; 115 slot sites (115 exact)
+# wdev: 191 names closed by the slot census
+# ranges: 4531 open functions of 7400; {'runs': 2838, 'cut': 2}
+# ranges: called only from ROM-bound flash bodies (never run): 34 names (1 held, not listed): RC_GetAckTime __call_ampdu_dispatch_movement __call_coex_hw_timer_disable __call_coex_hw_timer_enable __call_coex_hw_timer_set __call_ets_backup_dma_copy __call_ieee80211_is_tx_allowed __call_pm_allow_tx __call_pm_on_tbtt __call_rom_bt_filter_reg __call_rom_phy_ant_init __call_rom_wifi_agc_sat_gain __call_wdevProcessRxSucDataAll hal_ba_session_restore hal_ba_session_store hal_beacon_ie_crc_get hal_beacon_ie_crc_set hal_disable_mac hal_enable_mac lmacProcessCollisions_task lmacProcessTxTimeout pm_allow_tx pm_on_tbtt pm_on_tsf_timer ppEnableQueue ppRxPkt pp_timer_do_process rom_bt_filter_reg rom_phy_ant_init rom_wifi_agc_sat_gain wDev_RxSecError wDev_SnifferRxAmpdu wdevProcessRxSucDataAll
+# txcbflow2: 7400 functions (3760 flash, 3640 rom); 1 cell rounds; cells:
+# rows by kind: {'cell-store': 21, 'entry': 460, 'esc-ext': 16, 'esc-ind': 70, 'esc-osi': 1, 'frame-esc': 14, 'jalr': 2, 'load888': 3, 'ret-ent': 362, 'store-to-pTxRx+0': 1}
+# stale-a1 rows (only tracked value a1 = P+0+48k), counted: {'flash esc-ext': 15, 'flash esc-ind': 57, 'flash esc-osi': 1, 'flash ret-ent': 225, 'rom esc-ind': 9, 'rom ret-ent': 118}
+# held (private; see coordinator), counted: {'flash entry': 4, 'flash esc-ind': 1, 'flash ret-ent': 4, 'rom entry': 1, 'rom frame-esc': 6, 'rom load888': 1, 'rom ret-ent': 2}
+# entry rows (informational) not listed
+### flash cell-store (16)
+  ppCalTxAMPDULength +2d4 {P+any} at {P+36+48k[36..756]}
+  ppCalTxopDur +104 {P+0+16k[32..752]} at {P+36+48k[36..756]}
+  ppClearAlldataTxq_ifx +ba {P+820} at {P+824}
+  ppDequeueRxq_Locked +1a {P+844} at {P+848}
+  ppDequeueTxDone_Locked +1a {P+836} at {P+840}
+  ppDequeueTxQ +2a {P+0+16k[32..752]} at {P+36+48k[36..756]}
+  ppFetchTxQFirstAvail +4a {P+0+16k} at {P+36+48k}
+  ppGetTxframe +7a {P+0+16k} at {P+36+48k}
+  ppInitTxq +14 {P+32+48k} at {P+36+48k}
+  ppMapWaitTxq +50 {P+0+4k[820..828]} at {P+0+8k[824..832]}
+  pp_attach +84 {P+820} at {P+824}
+  pp_attach +8e {P+828} at {P+832}
+  pp_attach +98 {P+836} at {P+840}
+  pp_attach +a2 {P+844} at {P+848}
+  pp_stop_sw_txq +30 {P+820} at {P+824}
+  pp_stop_sw_txq +42 {P+828} at {P+832}
+### flash esc-ext (1)
+  lmacDiscardMSDU +6e lmacDebugTxDrop a1={P+0+48k[0..720]} a3={P+0+48k[0..720]}
+### flash esc-ind (1)
+  ppProcTxCallback +5e a1={P+0+48k[0..720]} a4={P+0+4k} a5={C@58}
+### flash frame-esc (8)
+  ppCalTxAMPDULength +bc to ppCheckTxAMPDUlength via a5
+  ppCalTxAMPDULength +104 to ppEmptyDelimiterLength via a0
+  ppCalTxAMPDULength +13c frame address stored
+  ppCalTxAMPDULength +182 to ppEmptyDelimiterLength via a0,a2
+  ppCalTxAMPDULength +1aa to ppAssembleAMPDU via a1
+  ppCalTxAMPDULength +202 to ppCalSubFrameLength via a2,a5
+  ppCalTxAMPDULength +250 to lmacAdjustTimestamp via a2
+  ppCalTxAMPDULength +2b0 to ppEmptyDelimiterLength via a0
+### flash jalr (1)
+  ppProcTxCallback +5e through load(s) 58
+### flash load888 (1)
+  ppProcTxCallback +58 {P+0+4k}
+### flash ret-ent (5)
+  lmacEndFrameExchangeSequence +0 a0={P+0+16k} a1={P+0+48k[0..720]}
+  lmacEndRetryAMPDUFail +0 a0={P+0+16k} a1={P+0+48k[0..720]}
+  lmacProcessCollisions_task +0 a0={P+0+16k} a1={P+0+48k[0..720]}
+  lmacProcessTBSuccess +0 a0={P+0+16k}
+  ppRegressAmpdu +0 a0={P+0+16k} a1={P+0+48k[0..720]}
+### flash store-to-pTxRx+0 (1)
+  wdev_data_init +c {P+0}
+### rom cell-store (5)
+  ppCalTxAMPDULength +4004026a {P+any} at {P+4+16k}
+  ppDequeueRxq_Locked +400414c8 {P+844} at {P+848}
+  ppDequeueTxDone_Locked +40041606 {P+836} at {P+840}
+  ppDequeueTxQ +4003d916 {P+0+16k[32..752]} at {P+4+16k[36..756]}
+  ppGetTxframe +4003f572 {P+0+16k} at {P+4+16k}
+### rom esc-ind (2)
+  memset +40058914 (tail) a5={P+844}
+  ppProcTxCallback +40041656 a1={P+0+48k[0..720]} a4={P+0} a5={C@40041650}
+### rom jalr (1)
+  ppProcTxCallback +40041656 through load(s) 40041650
+### rom load888 (1)
+  ppProcTxCallback +40041650 {P+0+4k}
+### rom ret-ent (8)
+  __call_ppProcTxCallback +0 a0={P+0+4k} a1={P+0+48k[0..720]}
+  __call_ppRecordBarRRC +0 a0={P+0+16k[0..720]}
+  __call_ppResumeTxAMPDU +0 a0={P+0+16k} a1={P+0+48k[0..720]}
+  __call_ppTxqUpdateBitmap +0 a0={P+0+16k[0..720]}
+  ppProcTxCallback +0 a0={P+0+4k} a1={P+0+48k[0..720]}
+  ppRecordBarRRC +0 a0={P+0+16k[0..720]}
+  ppResumeTxAMPDU +0 a0={P+0+16k} a1={P+0+48k[0..720]}
+  ppTxqUpdateBitmap +0 a0={P+0+16k[0..720]}
+
+## flash + ROM rev101 (non-default), --no-cells
+# rom-reach: 3915 of 4041 ROM functions reachable
+# global-init 3fcdf348 in esp32c3_rev101_rom.elf: cleared at reset [3fcdf280, 3fcdf35c) (A-ROMBSS)
+# global-store 3fcdf348 ppProcessWaitingQueue +40043dfc value (1, 1) within
+# global-store 3fcdf348 ppProcessWaitingQueue +40043e10 value (0, 0) within
+# wdev: 195 slots from wdev_funcs_init (0 init rows); 4 census rows after liveness; bad slots [108, 404]; 129 slot sites (128 exact)
+# wdev-row rom ppRecycleAmpdu 4003ffce slot 108 value in a5 at a call
+# wdev-row rom ppGetTxframe 40041bf8 slot 108 value in a1 at a call
+# wdev-row (held; counted only)
+# wdev-row rom esf_buf_alloc_dynamic 4004311e slot 404 value in a5 at a call
+# wdev: 189 names closed by the slot census
+# ranges: 4793 open functions of 7675; {'runs': 2948, 'cut': 2}
+# ranges: called only from ROM-bound flash bodies (never run): 36 names (1 held, not listed): RC_GetAckTime __call_ampdu_dispatch_movement __call_coex_hw_timer_disable __call_coex_hw_timer_enable __call_coex_hw_timer_set __call_ets_backup_dma_copy __call_ieee80211_is_tx_allowed __call_pm_allow_tx __call_pm_on_tbtt __call_ppProcessRxPktHdr __call_rom_bt_filter_reg __call_rom_phy_ant_init __call_rom_wifi_agc_sat_gain __call_wdevProcessRxSucDataAll hal_ba_session_restore hal_ba_session_store hal_beacon_ie_crc_get hal_beacon_ie_crc_set hal_disable_mac hal_enable_mac lmacProcessCollisions_task lmacProcessTxTimeout pm_allow_tx pm_on_tbtt pm_on_tsf_timer ppEnableQueue ppProcessRxPktHdr ppRxPkt pp_timer_do_process rom_bt_filter_reg rom_phy_ant_init rom_wifi_agc_sat_gain wDev_RxSecError wDev_SnifferRxAmpdu wdevProcessRxSucDataAll
+# txcbflow2: 7675 functions (3760 flash, 3915 rom); 1 cell rounds; cells:
+# rows by kind: {'cell-store': 21, 'entry': 463, 'esc-ext': 16, 'esc-ind': 69, 'esc-osi': 1, 'frame-esc': 8, 'jalr': 2, 'load888': 3, 'ret-ent': 373, 'store-to-pTxRx+0': 1}
+# stale-a1 rows (only tracked value a1 = P+0+48k), counted: {'flash esc-ext': 15, 'flash esc-ind': 57, 'flash esc-osi': 1, 'flash ret-ent': 229, 'rom esc-ind': 8, 'rom ret-ent': 132}
+# held (private; see coordinator), counted: {'flash entry': 4, 'flash esc-ind': 1, 'flash ret-ent': 4, 'rom entry': 1, 'rom ret-ent': 2}
+# entry rows (informational) not listed
+### flash cell-store (16)
+  ppCalTxAMPDULength +2d4 {P+any} at {P+36+48k[36..756]}
+  ppCalTxopDur +104 {P+0+16k[32..752]} at {P+36+48k[36..756]}
+  ppClearAlldataTxq_ifx +ba {P+820} at {P+824}
+  ppDequeueRxq_Locked +1a {P+844} at {P+848}
+  ppDequeueTxDone_Locked +1a {P+836} at {P+840}
+  ppDequeueTxQ +2a {P+0+16k[32..752]} at {P+36+48k[36..756]}
+  ppFetchTxQFirstAvail +4a {P+0+16k} at {P+36+48k}
+  ppGetTxframe +7a {P+0+16k} at {P+36+48k}
+  ppInitTxq +14 {P+32+48k} at {P+36+48k}
+  ppMapWaitTxq +50 {P+0+4k[820..828]} at {P+0+8k[824..832]}
+  pp_attach +84 {P+820} at {P+824}
+  pp_attach +8e {P+828} at {P+832}
+  pp_attach +98 {P+836} at {P+840}
+  pp_attach +a2 {P+844} at {P+848}
+  pp_stop_sw_txq +30 {P+820} at {P+824}
+  pp_stop_sw_txq +42 {P+828} at {P+832}
+### flash esc-ext (1)
+  lmacDiscardMSDU +6e lmacDebugTxDrop a1={P+0+4k[0..60],P+0+48k[0..720]} a3={P+0+48k[0..720]}
+### flash esc-ind (1)
+  ppProcTxCallback +5e a1={P+0+4k[0..60],P+0+48k[0..720]} a4={P+0+4k} a5={C@58}
+### flash frame-esc (8)
+  ppCalTxAMPDULength +bc to ppCheckTxAMPDUlength via a5
+  ppCalTxAMPDULength +104 to ppEmptyDelimiterLength via a0
+  ppCalTxAMPDULength +13c frame address stored
+  ppCalTxAMPDULength +182 to ppEmptyDelimiterLength via a0,a2
+  ppCalTxAMPDULength +1aa to ppAssembleAMPDU via a1
+  ppCalTxAMPDULength +202 to ppCalSubFrameLength via a2,a5
+  ppCalTxAMPDULength +250 to lmacAdjustTimestamp via a2
+  ppCalTxAMPDULength +2b0 to ppEmptyDelimiterLength via a0
+### flash jalr (1)
+  ppProcTxCallback +5e through load(s) 58
+### flash load888 (1)
+  ppProcTxCallback +58 {P+0+4k}
+### flash store-to-pTxRx+0 (1)
+  wdev_data_init +c {P+0}
+### rom cell-store (5)
+  ppDequeueRxq_Locked +40043a2c {P+844} at {P+848}
+  ppDequeueTxDone_Locked +40043b54 {P+836} at {P+840}
+  ppDequeueTxQ +400401d2 {P+0+16k[32..752]} at {P+36+48k[36..756]}
+  ppGetTxframe +40041c2c {P+0+16k} at {P+36+48k}
+  ppMapWaitTxq +40043e66 {P+0+4k} at {P+0+8k}
+### rom esc-ind (2)
+  memset +40058d36 (tail) a5={P+844}
+  ppProcTxCallback +40043bc0 a1={P+0+4k[0..60],P+0+48k[0..720]} a4={P+0} a5={C@40043bba}
+### rom jalr (1)
+  ppProcTxCallback +40043bc0 through load(s) 40043bba
+### rom load888 (2)
+  ppMapWaitTxq +40043f1c {P+0+8k}
+  ppProcTxCallback +40043bba {P+0+4k}
+### rom ret-ent (6)
+  __call_mac_tx_set_plcp0 +0 a1={P+0}
+  __call_ppProcTxCallback +0 a0={P+0+4k} a1={P+0+4k[0..60],P+0+48k[0..720]}
+  __call_ppTxqUpdateBitmap +0 a0={P+0+48k[0..720]}
+  mac_tx_set_plcp0 +0 a1={P+0}
+  ppProcTxCallback +0 a0={P+0+4k} a1={P+0+4k[0..60],P+0+48k[0..720]}
+  ppTxqUpdateBitmap +0 a0={P+0+48k[0..720]}

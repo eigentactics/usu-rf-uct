@@ -186,8 +186,14 @@ Tried and dropped:
 ## Integer ranges, pp_wdev_funcs slots and ROM reachability (espnow-ranges, 2026-12-22)
 
 Author: espnow-ranges (Claude). For independent review. **0x24 stays one-way. No entry is added to
-`tools/infeasible_sites.json`.** This section closes residue class (a) in the default configuration, and narrows
-(d). Classes (b) and (c) stay open; what each still needs is listed below.
+`tools/infeasible_sites.json`.** This section narrows residue classes (a) and (d). Classes (b) and (c) stay open;
+what each still needs is listed below.
+
+> **Status (review 85, 2026-12-22): this section's results were computed on an incomplete CFG.** Review 85 found
+> that the tool's CFG treated every indirect `jr` other than `ret` as an exit, so jump-table case blocks (36 rev3
+> ROM functions, including ROM `ppTask`, and 19 flash functions) were never analysed. The R2b never-run list below
+> is withdrawn. The fixed tool and its results are in the next section ("Review-85 fixes"), which supersedes the
+> results here; class (a) is closed there (review 93).
 
 ### What was added to `txcbflow2.py`
 
@@ -292,10 +298,10 @@ Without `--ranges`, every one of the range controls is a row.
 
 ### Results (default configuration: rev3 ROM, rev-min 3 scripts)
 
-Results: [txcbflow2-ranges-results.txt](txcbflow2-ranges-results.txt). Reproduction:
-[run-ranges.sh](run-ranges.sh), plus [rangeopen.py](rangeopen.py).
+Results: [txcbflow2-ranges-results-pre-r85.txt](txcbflow2-ranges-results-pre-r85.txt) (superseded; see the next
+section). Reproduction: the espnow-ranges versions of `run-ranges.sh` and `rangeopen.py` (git history).
 
-**(a) index-range rows: closed.** The espnow-res run had 10 flash and 7 ROM `load888` rows other than the
+**(a) index-range rows: closed on the incomplete CFG (provisional; see the review-85 status above).** The espnow-res run had 10 flash and 7 ROM `load888` rows other than the
 invoker, plus 1 held. The `--no-cells` run with all the options above leaves only the invoker,
 `ppProcTxCallback`, in flash (+0x58, `jalr` +0x5e) and in ROM (0x40041650, `jalr` 0x40041656), plus the one held
 row (counted only). Its index is not bounded, which is correct: it is the dispatcher, and it is the positive
@@ -407,3 +413,288 @@ and the PHY/BT tables are not done.
     followed.
 
   Until all of these are closed, 0x24 stays debt.
+
+## Review-85 fixes (espnow-ranges2, 2026-12-22)
+
+Author: espnow-ranges2 (Claude). Reviewed by review 93 (2026-12-22): rules (1), (3), (4) and the IPA-RA residue
+accepted; rule (2) accepted with the stride fix below, which this section now includes. Review 85 found that `txcbflow2.py`'s CFG gave an
+indirect `jr` that is not a return no successor, so jump-table case blocks were never analysed, and asked for the
+changes below. **0x24 stays one-way. No entry is added to `tools/infeasible_sites.json`.**
+
+### Tool changes
+
+1. **CFG (blocking finding).** `World._cfg` is the only CFG; `analyse`, `Ranges`, liveness, the OS-adapter and
+   `pp_wdev_funcs` trackers all use it. An indirect `jr` (not `ra`, no relocation or known target) gets:
+   - **a jump table's targets** when romjr's positive-evidence rule reads the table (ROM only, from the image
+     given with `--rom-elf`): `jr R` ← `lw R,K(B)` ← `add B,X,Y` with X or Y a constant C, and the targets are
+     the consecutive words at C+K that lie inside the function. The tool imports the approved rule from
+     `libnet80211/globals/romjr.py`. Such a `jr` is not a call: no tail-call rows, and liveness reads only the
+     target;
+   - **no successor** when the target is a `pp_wdev_funcs` slot value (with `--wdev-slots`) or a
+     `g_osi_funcs_p` slot value on every path. That is a tail call to a function start. The classification is a
+     forward analysis whose successors depend on its own state (a `jr` that is not shown to be a slot call gets
+     every instruction), so it is a fixpoint of the same CFG. The run refuses (exits) if any slot used this way
+     has contents other than `wdev_funcs_init`'s function values, or if the table was written outside init;
+   - in flash, with `--flash-labels`, **the relocation-formed labels of its function** (premise P-LABEL, below);
+   - a ROM `jr` whose target interval lies inside its function: **the instructions in that interval** (kind
+     `computed`, below);
+   - **every instruction of the function** otherwise (globflow's ROM `jr` rule). It also keeps its tail-call
+     reading (rows, liveness, return values).
+
+   Counts are in the results header (`# indirect jr`). With this CFG no flash function and no rev3 ROM function
+   has code unreachable from its entry, except the `_vector_table` entries (rooted separately) and two words
+   after `__errno` (a local check after review 85's `unreach_blocks.py`).
+2. **R4 guard, checked.** A `jalr` through a slot that only ever holds NULL calls nothing only if, on every path,
+   the value was tested against zero (`beqz`/`bnez`, or `beq`/`bne` with `zero`) and the call is on the non-zero
+   side, with no write in between. Otherwise the site is unresolved (it reads every argument register, and the
+   slot can go bad).
+3. **`divu`** by an interval that contains 0 gives "any" (RISC-V gives 0xffffffff). **`canon()`** guards
+   `I(0)` (the constant 0) instead of taking `x % 0`.
+4. **`--global-ranges`** lines are `ADDR LO HI WIDTH`. Only a load of that width from the exact address is
+   bounded, so a `lw`/`lh` from the PWQ byte is not. The run refuses to compute rows (exit 2) unless every bound
+   is shown: its address is inside a reset clear range of each `--rom-elf-clear` ELF (and 0 is in the bound), and
+   every exact-address store that overlaps it is shown within the bound. Giving no ELF is not shown.
+5. **`--rom-reach`** follows fall-through into the next function (a body whose last instruction is not a
+   terminator) and prints every cross-function transfer it followed (mid-function targets and fall-through).
+6. **`rangeopen.py`** reads aligned words from every PROGBITS section of each ROM image, allocated or not, and
+   writes one file per (ROM image, linked scripts). It also opens every address that a linked ROM script (or
+   `rom.regi2c.ld`) assigns to an open name, so a ROM `__call_X` stub is open when `X` is.
+7. **R5 checks in the header** (with `--wdev-slots`): reads of a caller-saved register after a call before a write
+   (premise 2) and pointer-word accesses through a formed base (premise 3); see R5 below.
+8. **R2a/R2b cross-check** (`--elf-text`, `nm -n` of a linked default-configuration application): the header
+   reports how many flash bodies of `--rom-ld`-bound names are linked as text, and gives each never-run body as a
+   key (unit, name, address) with its callers, the slots that hold it, and whether the ELF links it as text.
+
+### Controls (`--self-test`, all pass)
+
+The earlier controls are unchanged. The review-85 controls (`self_test_r85`):
+- **jump table**: ROM `jt_sw` dispatches through a jump table to two case blocks. One stores slot 8's value to
+  memory, the other calls slot 4 with a0 = 221. Slot 4's function indexes P by a0, so 221 reaches +888. A second
+  caller passes a0 = 3 outside any switch. With the table read: bad slots `[8]` and the callee's load888 row.
+  With no ELF (every-instruction rule): the same row and bad slots. With the old rule (mutant `jr_exit_mutant`):
+  bad slots `[]` and no row, as review 85's C1 showed;
+- **slot tail call**: `jt_tail` ends in `jr` through slot 8's value and is classified as a slot tail call;
+- **R4**: a NULL-only slot site behind `beqz` resolves to no callee; the mutant without the test stays
+  unresolved (every argument register read);
+- **divu** 5 / [0, 3] gives any; **canon** of `{I(0), K(0)}` gives `{I(0)}`;
+- **global width**: a byte lemma bounds `lbu` to [0, 1] and leaves `lw` unbounded;
+- **global stores**: an in-range `sb`, an out-of-range `sb` (NOT-SHOWN), a covering `sw zero` (shown), an
+  overlapping misaligned `sh` (NOT-SHOWN); with no clear-table ELF the bound is NOT-SHOWN;
+- **rom-reach**: a body without a terminator keeps the next function;
+- **computed jump** `cj` (guarded: kind `computed`, 3 targets; guard removed: every instruction) and the
+  memset-like `ms` (the `jr` computed, the `jalr` intracall);
+- **tail-merged slot call** `tm` (per-edge entry state: no row; mutant with one slot on both paths: row);
+- **flash labels** `fl_sw` (the case block's row appears; mutant with an empty label set: no row; no labels
+  file: every instruction, row).
+
+### R5: why the optimistic (least) census fixpoint is sound
+
+Review 85's argument, written here as the proof's. The census (`wdev_census`, `wdev_filter`, alternating with
+liveness) starts from the bad slots that no register filter can drop and grows the set until it is stable. Call
+the result B. The claim: in every execution in the domain, a `jalr`/`jr` site whose target is a good slot's value
+(k not in B) on every path calls only the functions `wdev_funcs_init` stored in slot k.
+
+By first violation. Take an execution and the first event E at which the table pointer or a good slot's value is
+used other than as a load base (pointer), a `jalr`/`jr` target (slot value), a copy or a compare, or the table or
+the pointer word is written outside `wdev_funcs_init`/`wdev_funcs_deinit`.
+- Before E the table and the pointer word hold only `wdev_funcs_init`'s values, so every slot call before E goes to
+  the functions init stored. That is exactly how the analysis resolved good slots, so up to E the analysed CFG,
+  call graph and liveness over-approximate the execution.
+- The value reached E along a path made only of steps before E: moves, argument passing, returns, all of which
+  the census follows. On that path, liveness computed with those resolutions over-approximates which registers are
+  read.
+- So the census would have kept the register row (or the use row) that carried the value at E, and its slot would
+  be in B, or the row would be a table/pointer-word row (`all`). Either contradicts k being good.
+
+Premises, each now checked by the tool or stated:
+1. **A complete CFG.** The jump-table fix above. A `jr` classified as a slot tail call has no intra-function
+   successor; by the argument itself, before E that `jr` goes to an init-stored function start, and the run
+   refuses if a slot so used holds anything else or if the table is written outside init.
+2. **Calls kill a0..a7 and t0..t6** (no reliance on GCC's IPA-RA). `ipa-ra check` in the header: reads of a
+   caller-saved register after a call before a write, over every analysed flash and ROM function with the fixed
+   CFG. The only reads are after calls to noreturn functions (`abort`, `__assert_func`) or listed in the header.
+3. **The pointer word is reached only as `lui 0x3fce0` plus its exact offset** (flash: its relocation).
+   `pointer-word check` in the header: no ROM function forms an address within 2 KiB below `pp_wdev_funcs` or
+   `g_osi_funcs_p` (lui/auipc + addi) and then uses it as a base with an offset that reaches the word.
+4. **Lifecycle and heap UB windows** as already ruled: a slot call racing `wdev_funcs_deinit` (the table freed and
+   the word zeroed) is the deinit-race window (review 71), outside the domain only as named there.
+
+### Flash indirect `jr`: relocation-formed labels (premise P-LABEL; for review)
+
+With every instruction as successor, flash functions with an indirect tail call or a switch lost all precision
+(the first runs below): the state at the `jr` (P values, a loop index) flowed back into every loop head. Flash
+code is relocatable object code, so the possible intra-function targets can be listed instead:
+
+**P-LABEL.** In the 12 archives, an interior address of a function (any code address other than its start) can
+become a register value only through (i) a relocation that forms or stores it: a jump-table word (`R_RISCV_32`
+in `.rodata` against a `.L` label), a `%hi`/`%lo` pair against a label, or a function symbol plus a non-zero
+addend; or (ii) a call's link value in `ra`, which compiled code reads only to return (`ret`/`jr ra`) or to
+spill and restore it. Nothing outside the archives can name a `.L` label of their objects, and compiled C has no
+other way to form a code address (no arithmetic on code addresses outside a jump table, no `&&label` across
+functions).
+
+`rangeopen.py --labels-out` lists every such relocation target (member, section, offset), from `readelf -r` of
+the 12 archives: any relocation in an allocated section other than `.eh_frame` whose symbol is in an executable
+section, except direct branches, jumps and calls (the targets of those are direct CFG edges already) and function
+starts. 528 labels. `txcbflow2.py --flash-labels` gives a flash indirect `jr` that is not a slot tail call the
+labels of its own function as intra-function successors (kind `labels`), and keeps its tail-call reading. Of the
+132 such `jr`s, 52 (in 48 functions) have labels; 80 (in 79 functions) have none and are pure tail calls. With this
+rule every flash function's code is reachable from its entry, all case blocks included. The rule over-approximates:
+a function with two switches gives each `jr` both tables' labels.
+
+Both steps fail closed (review 93): `rangeopen.py` counts every relocation line it cannot read or whose symbol it
+cannot find (symbols undefined in the member are not labels) and exits if there is any (0 today); `txcbflow2.py`
+refuses a label inside a function that is not an instruction start, instead of dropping it (none today; control
+`flash label not at an instruction start`). Review 93's independent census (pyelftools, every relocation section)
+found the same 528 targets.
+
+The ROM keeps the mandated rule (romjr tables, slot tail calls, computed jumps, else every instruction): ROM code
+is not relocatable, so no label census is available there. 470 rev3 ROM `jr`s stay `any`, nearly all tail calls
+through BT/PHY tables; of the functions the P tracker follows, only `pp_process_hmac_waiting_txq` has one.
+
+### ROM computed jumps and calls (memset)
+
+The ROM `memset` (newlib's assembly) jumps into its own unrolled byte stores with `jr K(R)`, R = `auipc` base plus a
+scaled remainder, and also calls into them with `jalr K(R)` (the stores end in `ret`, which returns to the
+`jalr`'s link; `ra` is kept in `t0` meanwhile). Under the every-instruction rule the state at the `jr` flowed
+into memset's word loop, and the `jalr`, read as an unknown call, killed `t1` (the remainder bound). The result
+was P+any in memset's return and in `memcpy`'s argument, and load888 rows in ROM `memcpy`, all spurious.
+
+Rule (kinds `computed` and `intracall`): a ROM `jr`, or a `jalr` in a function that uses `auipc`, whose target
+interval lies inside its own function gets the instructions in that interval as successors. A `jalr` so classified
+is not a call (registers survive), keeps its fall-through, and every `ret` of the function also gets that
+fall-through as successor (the return to the link). The interval is computed by `Ranges` (entry any, calls return
+any; `auipc` is exact in ROM) by iteration: start such jumps with no successor, read their target intervals, give
+each the instructions its interval can reach, repeat until stable; a jump whose interval is unbounded or leaves the
+function falls back (to every instruction, or to an ordinary call). Soundness by induction over the executions of
+these jumps: up to the n-th one, execution follows CFG edges, so the state at it is inside the fixpoint state,
+so its target is inside its interval.
+
+**Stride (review 93).** An interval carries no stride, and a `jr`/`jalr` target can be any even address, so "the
+instructions in the interval" can miss a target that is not an instruction start. The set is accepted only if every
+even address in the interval is an instruction start. Otherwise the jump falls back, except at the two ROM memset
+sites, which are pinned (`COMPUTED_PINS`) with review 93's hand check: `jr 10(a3)` at memset+0x36 reaches
+memset+0x3a+4k, k = 0..15 (the 15 byte stores and the `ret`; a2 is in 0..15 on all three paths), and `jalr -88(a3)`
+at memset+0x96 reaches memset+0x3a+4k, k = 0..14 (a5 = a4 & 15 in 1..15). For a pinned site the interval `Ranges`
+computes must equal the hand-checked one and every stride point must be an instruction start; the bodies are the
+same in rev3 and rev101 apart from addresses. In rev3 and rev101 exactly these two jumps are so classified.
+Controls: `cj` (2-byte instructions, every even address a start: computed; guard removed: every instruction;
+review 93's stride mutant, the same shift into 4-byte stores: every instruction) and `ms` (memset-like 4-byte
+stores: pinned, the `jr` computed and the `jalr` intracall; not pinned, or pinned with another interval: both fall
+back).
+
+### Slot value in the call's own target register
+
+A census row "slot k value in register r at a call" where r is the call's own target is now filtered against the
+functions stored in slot k only (on every path where r holds that value the call goes to one of them, by R5's
+first-violation argument), not against every target of the site. In rev101 `ppTask` one `jalr` has two paths
+(slot 356 and the `g_timer_func` word), so the site is not exact; the old filter took every argument register as
+read, which made slot 356 bad. The same filter clears rev3's slot 688 (a tail `jr` through `g_net80211_tx_func`
+in ROM `pp_process_hmac_waiting_txq` gives its slot-688 site a second, unknown path), and slot 404 in rev101. It
+changes no row (review 93's run with it off: rows identical; bad slots rev3 [688], v11 [108, 356, 688], rev101
+[108, 356, 404, 688]); it only shrinks the bad-slot set.
+
+ABI premise (the same as R5 premise 2): a callee reads no caller-saved register other than a0..a7 at entry
+(liveness tracks only a0..a7, so a target in a t-register is filtered out). A target in an s-register is saved
+and restored by the callee, a copy, not a use.
+
+### Tail-merged slot calls: per-edge entry states
+
+rev101 `ppTask` jumps from several case blocks to one shared `jalr`, each block having loaded a different
+`pp_wdev_funcs` slot and set a0 differently (one passes a byte from its message, 0..255, to slot 200's function;
+the slot-176 paths pass the dispatch value, 0..29, or 4). Joined at the `jalr`, slot 176's function
+(`ppProcessTxQ`) got a0 in 0..255, and its queue index reached +888 in `ppSearchTxframe`, `ppSelectNextQueue`
+and `ppDisableQueue` (8 load888 rows, flash and ROM). Now, when every predecessor edge of such a site carries
+exactly one slot value in the target register, `Ranges` takes each slot's callee entry state from the edges that
+carry that slot only (`_wpreds`, `Ranges.edge_state`, recomputed on every census pass). The edge state is the
+caller's state after the predecessor, so this is the join over exactly the paths on which that callee is called.
+
+### R1, R2a, R2b and R4 with the fixes
+
+- **R1.** Roots are per ROM image and per configuration: the ROM scripts the configuration links plus
+  `rom.regi2c.ld`, and `rangeopen.py`'s words of that image (every PROGBITS section), formed addresses, source
+  literals and ld-open addresses. rev3: 3,653 of 3,854 ROM functions reachable (3,640 before: the 13 functions
+  rooted by non-ALLOC words, as review 85's `r1min`). The cross-function transfers followed are listed in the
+  results header: libgcc's `__divsi3` into `__udivsi3`/`__umodsi3`, the reset code's `_init` into its unpack and
+  clear loops, `_rom_chip_id`/`_rom_eco_version`, and data disassembled as code around `_data_end`/`__errno`.
+- **v1.1 silicon.** A default build (`ESP32C3_REV_MIN_FULL` 3) also runs on v1.1 chips, whose ROM is rev101 with
+  the same rev3 scripts. That run (`v11`) is now part of the default configuration, beside rev3. The rev-min-101
+  run (`rev101`) also binds names with eco7, as owed.
+- **R2a control** (`--elf-text`, the retail diagnostic ELF, rev-min 3, ESP-IDF v6.1.1): the 172 names that
+  `rom.ld`/`rom.eco3.ld` bind and that have a flash body are all `A` symbols at ROM addresses; none is linked as
+  text.
+- **R2b redone.** The never-run list is now per unit (flash or ROM key), with each unit's callers, the slots that
+  hold it and its ELF status. rev3: 22 units (the 8 review 85 found wrong are gone: their callers are ROM
+  `ppTask` case blocks, now in the CFG). Two are linked as text, `pm_on_tsf_timer` and `wDev_SnifferRxAmpdu`:
+  `wdev_funcs_init` stores them in slots 740 and 484, and no reachable flash or ROM body has a `pp_wdev_funcs`
+  slot-740 or slot-484 site (a site would have made them callees). The flash `pm_allow_tx` body is never run; the
+  ROM `pm_allow_tx` is a separate unit and runs. v11 lists 21 units (`pm_on_tsf_timer` is not among them, so it is
+  analysed with its callers' entry states), rev101 42 (more flash bodies are bound to ROM by eco7).
+- **R4.** The only NULL-only slot site is ROM `wDev_ProcessFiq`'s slot 712 call, and the tool finds it guarded. In
+  rev3 and v1.1 that ROM body is not reachable (the flash build replaced it); with the eco7 scripts it is, and the
+  header shows the site as guarded.
+
+### Results (default configuration and rev-min 101)
+
+Results: [txcbflow2-ranges-results.txt](txcbflow2-ranges-results.txt) (three sections; the espnow-ranges results
+are kept as [txcbflow2-ranges-results-pre-r85.txt](txcbflow2-ranges-results-pre-r85.txt)). Reproduction:
+[run-ranges.sh](run-ranges.sh). Each run takes 1.5 to 2.5 minutes and about 260 MB. Two unseeded runs per
+configuration gave the same rows (only the `Ranges` cut count, a memo-order statistic, differed); the script now
+fixes `PYTHONHASHSEED`.
+
+| | rev3 (default, v0.3/v0.4) | v11 (default, v1.1) | rev101 (rev-min 101) |
+|---|---|---|---|
+| ROM functions reachable | 3,653 of 3,854 | 3,729 of 4,041 | 3,926 of 4,041 |
+| bad `pp_wdev_funcs` slots | none | 108 | 108 |
+| load888 | `ppProcTxCallback` flash and ROM, 1 held | `ppProcTxCallback` flash and ROM | `ppProcTxCallback` flash and ROM |
+| (b) `cell-store` (flash + ROM) | 16 + 5 | 16 + 4 | 16 + 5 |
+| (c) stale-a1 rows: `ret-ent`, `esc-ind`, `esc-ext` (flash; ROM) | 227, 57, 16; 120, 7 | 232, 57, 16; 125, 6 | 232, 57, 16; 136, 7 |
+| (d) other `esc-ind` | `ppProcTxCallback`'s dispatch (flash and ROM) | the same | the same |
+| `frame-esc` (flash `ppCalTxAMPDULength`) | 8 (+6 held, ROM) | 8 | 8 |
+| `esc-ext` (`lmacDiscardMSDU` a3 to `lmacDebugTxDrop`) | 1 | 1 | 1 |
+| `ret-ent` listed (not stale-a1 only; flash; ROM) | 6; 8 | 0; 6 | 0; 6 |
+
+**Class (a) is closed (review 93)** in all three configurations, i.e. in the default configuration on v0.3/v0.4
+and v1.1 silicon and in rev-min 101: the only `load888` rows are the invoker `ppProcTxCallback` itself, flash and
+ROM (the positive control), plus one held row in rev3 (counted only). It rests on P-LABEL (flash `jr`
+successors), the computed-jump rule with the stride check (memset) and the per-edge entry states, all accepted by
+review 93. The 8 v1.1/rev101 rows (the `ppTask` tail-merged call above) depend on the per-edge entry states
+alone; the target-register filter changes no row. Without P-LABEL or the computed-jump rule the runs do not get
+that far (next paragraph). 0x24 stays one-way: (b) to (d) remain open.
+
+**The mandated rule alone.** With every instruction as the successor of every unclassified `jr` (flash too) the
+rev3, v1.1 and rev101 runs did not reach a fixpoint in 65 minutes (stopped). A profile showed flash functions
+with switches (e.g. `lmacProcessTxComplete`) returning P+any. With P-LABEL but without the computed-jump rule,
+ROM memset's return became P+any and ROM `memcpy` had 10 spurious load888 rows (rev3). These intermediate runs
+are not committed.
+
+**(b)-(d) and the rest.** Unchanged in kind from the espnow-ranges section; the counts are in the table. (b) is the
+queue tails (the follow-cells mode still does not converge); (c) the stale a1 at non-OS-adapter indirect call
+sites; (d) `ppProcTxCallback`'s dispatch passing stale a4/a1 to the TX callbacks (needs the registered-callback
+census); the flash `ppCalTxAMPDULength` frame rows; `lmacDiscardMSDU`'s a3; the a0 `ret-ent` rows. **0x24 stays
+debt.**
+
+**Mutation controls** (rev3, final tool): review 85's `mranges` (`pp_deattach +0x20 load888 {P+0+4k[800..888]}`),
+`mwdev` (with its leaking function rooted: bad slots `[708]`, `ppMapWaitTxq +0x104 load888`), `mreach` (ROM
+`ppMapWaitTxq` rooted: `400419be load888`) are each caught; `mglobst` and `mglob` (bound 0..8) exit 2 with
+NOT-SHOWN before any row.
+
+**R5 premise checks** (headers): pointer-word accesses through a formed base: 0 in all three. Reads of a
+caller-saved register after a call: in rev3 672, of which 647 only through every-instruction edges of
+unclassified ROM `jr`s, 19 after noreturn calls (`abort`, `__assert_func`, and inside `__assert_func`), 4 libgcc
+(`__umodsi3`/`__modsi3` calling `__udivsi3` with the return address in t0), and 2 others: data disassembled as
+code after `_data_end`, and flash `cnx_auth_done`, whose path goes from one switch's `jr` to the other switch's
+case label (P-LABEL gives each `jr` both tables' labels); the case block is only reached from its own switch,
+whose path sets the register first. v1.1 and rev101: the same classes, `cnx_auth_done` only. Review 93 checked
+both by hand. The bulk read through every-instruction edges assumes those ROM `jr`s are tail calls: of rev3's ROM
+non-`ra` `jr`s, 364 follow a frame teardown and 176 are in frameless functions; of the 40 with a live frame the
+tool reads most as tables, and the remaining `any` ones are BT and boot code (`r_ecc_init`, `r_llc_*`, `r_lld_*`,
+`r_sch_slice_*`, `r_rwip_lpcycles_2_hus`, `UartDwnLdProc`, `esp_rom_spiflash_*`, `spi_slave_download`), none on
+the Wi-Fi P path (review 93's `romjr_scan.py`).
+
+### Review status
+
+Review 93 (2026-12-22) accepted P-LABEL, the target-register filter, the per-edge entry states and the IPA-RA
+residue, and the computed-jump rule's induction; its requested changes (the stride check and the memset pins, the
+P-LABEL fail-closed checks, the per-pass reset of `_wpreds`, and this section's wording) are in. With them it
+rules class (a) closed. The results file was re-run with these changes: the same rows in all three configurations.

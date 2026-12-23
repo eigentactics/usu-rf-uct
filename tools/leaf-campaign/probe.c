@@ -3786,6 +3786,72 @@ static esp_err_t owe_bssid_qs2(void)
         esp_wifi_clear_ap_list();
     }
     printf("CANDINFO scen-qs2 restarts first_ok=%u second_ok=%u done=%u of 20\n", first_ok, second_ok, done);
+
+    /* 3b (redesign 2026-12-22, hidden-BSS rig): disconnected, 20 times: scan start, 0-57 ms, esp_wifi_scan_stop,
+     * then an immediate second start (a cancelled scan's channel operation may land after the new start). */
+    unsigned stop_ok = 0;
+    first_ok = second_ok = done = 0;
+    for (unsigned n = 0; n < 20; n++) {
+        unsigned scans = scen_qs2_scans;
+        first_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS((n * 3) % 58));
+        stop_ok += esp_wifi_scan_stop() == ESP_OK;
+        second_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        done += scen_qs2_wait(&scen_qs2_scans, scans, 30);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        esp_wifi_clear_ap_list();
+    }
+    printf("CANDINFO scen-qs2 stop-restarts first_ok=%u stop_ok=%u second_ok=%u done=%u of 20\n", first_ok, stop_ok,
+           second_ok, done);
+
+    /* 3c: joined over OWE through the open SSID (the transition the hidden-BSS rig makes work), 20 pairs of
+     * back-to-back passive scan starts 0-38 ms apart (connected scans return to the home channel between channels). */
+    scen_qs2_threshold = WIFI_AUTH_OPEN;
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, open_ssid, sizeof open_ssid - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.owe_enabled = 1;
+    cfg.sta.pmf_cfg.capable = true;
+    cfg.sta.failure_retry_cnt = 1;
+    QS2_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "3c config");
+    unsigned conn = scen_qs2_conn;
+    QS2_CALL(esp_wifi_connect(), "3c connect");
+    bool joined = scen_qs2_wait(&scen_qs2_conn, conn, 400);
+    first_ok = second_ok = done = 0;
+    for (unsigned n = 0; joined && n < 20; n++) {
+        unsigned scans = scen_qs2_scans;
+        first_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS((n * 2) % 39));
+        second_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        done += scen_qs2_wait(&scen_qs2_scans, scans, 30);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        esp_wifi_clear_ap_list();
+    }
+    printf("CANDINFO scen-qs2 connected restarts joined=%d first_ok=%u second_ok=%u done=%u of 20 disconnects=%u\n",
+           joined, first_ok, second_ok, done, scen_qs2_disc);
+    unsigned disc = scen_qs2_disc;
+    QS2_CALL(esp_wifi_disconnect(), "3c disconnect");
+    scen_qs2_wait(&scen_qs2_disc, disc, 50);
+
+    /* 3d (2026-12-22): a connect issued while an app scan runs. cnx_sta_connect_cmd cancels the running scan and
+     * starts its own at once. 20 times, disconnected: non-blocking passive scan start (channels 1 and 6), 0-57 ms,
+     * esp_wifi_connect (open SSID, OWE on, config from 3c), wait for the join, disconnect. */
+    unsigned scan_ok = 0, connect_ok = 0, joins = 0;
+    for (unsigned n = 0; n < 20; n++) {
+        scan_ok += esp_wifi_scan_start(&scan, false) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS((n * 3) % 58));
+        conn = scen_qs2_conn;
+        connect_ok += esp_wifi_connect() == ESP_OK;
+        bool j = scen_qs2_wait(&scen_qs2_conn, conn, 150);
+        joins += j;
+        disc = scen_qs2_disc;
+        esp_wifi_disconnect();
+        scen_qs2_wait(&scen_qs2_disc, disc, 50);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        esp_wifi_clear_ap_list();
+    }
+    printf("CANDINFO scen-qs2 connect-during-scan scan_ok=%u connect_ok=%u joined=%u of 20 disconnects=%u\n", scan_ok,
+           connect_ok, joins, scen_qs2_disc);
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qs2_on_wifi);
     puts("CAND scen-qs2 sweep done");
     return ESP_OK;
@@ -3907,9 +3973,15 @@ static esp_err_t roc_stream_qs3(void)
 // stack writes every stored record itself, nothing is written to NVS by hand). Rig as scenario qs2: our hostapd OWE BSS
 // C3_MESH_SCEN_ROUTER and the peer C3's open BSS C3_MESH_SCEN_ROUTER "-o" (transition element), channel 1.
 //   1. NVS flash initialised; Wi-Fi re-initialised with nvs_enable = 1 and WIFI_STORAGE_FLASH; join the open SSID
-//      with owe_enabled (channel 1) and stay 10 s; disconnect.
+//      with owe_enabled (the rig is on channel 1; the config sets no channel, see the redesign below) and stay 10 s;
+//      disconnect.
 //   2. Wi-Fi stopped, deinitialised and initialised again from NVS; connect with the stored configuration; 10 s;
 //      disconnect. Twice.
+// Redesign (coordinator 2026-12-22, hidden-BSS rig: the OWE BSS hidden with owe_transition lines, see
+// security_ap owe_transition): every join leaves the station config's channel at 0 (no channel set), so a connect
+// chooses its first scan channel from the station's own stored state; after each re-initialisation the stored config
+// is read back, the config is set to the OWE SSID with channel 0 and then back to the stored open-SSID config with
+// channel 0 (both esp_wifi_set_config; an update to the same SSID keeps the stored channel), and the board connects.
 // Manual country channels 1-6; TX capped at C3_MESH_SCEN_TX_DBM and read back after every start. Counts only. The
 // board's flash (NVS included) is restored from its saved image after the round.
 #define QR1_CALL(call, what) printf("CANDINFO scen-qr1 %s err=0x%x\n", what, (unsigned)(call))
@@ -3973,7 +4045,7 @@ static esp_err_t stored_records_qr1(void)
     static const char open_ssid[] = C3_MESH_SCEN_ROUTER "-o";
     wifi_config_t cfg = {0};
     memcpy(cfg.sta.ssid, open_ssid, sizeof open_ssid - 1);
-    cfg.sta.channel = 1;
+    cfg.sta.channel = 0;
     cfg.sta.owe_enabled = 1;
     cfg.sta.pmf_cfg.capable = true;
     cfg.sta.failure_retry_cnt = 1;
@@ -3984,6 +4056,16 @@ static esp_err_t stored_records_qr1(void)
         wifi_config_t stored = {0};
         QR1_CALL(esp_wifi_get_config(WIFI_IF_STA, &stored), "get stored config");
         printf("CANDINFO scen-qr1 stored owe=%d channel=%u\n", stored.sta.owe_enabled, stored.sta.channel);
+        /* The stored config with channel 0, set by way of the other SSID (an update to the same SSID keeps the
+         * stored channel). */
+        wifi_config_t other = stored;
+        static const char owe_ssid[] = C3_MESH_SCEN_ROUTER;
+        memset(other.sta.ssid, 0, sizeof other.sta.ssid);
+        memcpy(other.sta.ssid, owe_ssid, sizeof owe_ssid - 1);
+        other.sta.channel = 0;
+        QR1_CALL(esp_wifi_set_config(WIFI_IF_STA, &other), "config other ssid channel 0");
+        stored.sta.channel = 0;
+        QR1_CALL(esp_wifi_set_config(WIFI_IF_STA, &stored), "config stored ssid channel 0");
         scen_qr1_connect(n ? "join 3 stored" : "join 2 stored");
     }
     esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_qr1_on_wifi);

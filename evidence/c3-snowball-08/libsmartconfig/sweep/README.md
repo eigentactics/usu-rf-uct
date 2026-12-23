@@ -101,21 +101,156 @@ default domain, with 7 open one-way sites; `sc_get_ssid_passwd` also carries the
 
 ## Remaining blockers
 
-- **TOUCH_Find_sync_ht20 (17 sites) and TOUCH_Find_sync_ht40 (14 sites): case debt.** Both need
-  in-domain frames at g_sync_min 512 / g_sync_len_min 574. Options:
-  - a longer chain search with sender lengths shifted to the linked thresholds
-    (`sc_pipeline.sender_lengths`);
-  - a twin rule that shifts the frame length and the stored length history together with the
-    thresholds, which would need an equivalence argument for review.
+- **TOUCH_Find_sync_ht20 and TOUCH_Find_sync_ht40 case debt: closed** by sc-lengths (section
+  below). TOUCH_Find_sync_ht20 0x6a0 is analysis debt, not case debt; 0x972, first executed by
+  those cases, is new case debt (below).
 - **TOUCH_Find_sync_ht40 0x21c:** review 77 asked for changes, so it is analysis debt. Closing it
   needs frame provenance, a writer census bounding glob+84, write-set summaries for the timer, calloc,
   restart and log callees, and the named hook windows (PROOF-dead-writer-set_encrypt §5).
 - **sc_get_ssid_passwd:** 0x6d6 (above).
 - **6 held sites:** held (private); see coordinator.
 
+## Fixture fix: allocating init stubs (sc-fixture, 2026-12-22)
+
+Six stored-chain captures of the sweep did not grade per body. The wave49 stub for TOUCH_Init_glob
+did nothing, so when a chain reached the guide lock with pTouchGlob NULL, the per-body run kept it
+NULL. In the pipeline, where every archive body is real, the global had been allocated.
+
+1. **Stub models** (`oracle/rv32/wave49_callbacks.py`, `INIT_MODELS`). Each follows its pinned
+   body.
+   - If the global is already set, nothing happens.
+   - Otherwise one zeroed `_wifi_calloc(size, 1)` comes from the fixture allocator window, at full
+     size, and counts as one allocation of the run. Its result is stored in the global, and on
+     success the body's initial bytes are written.
+   - The four models:
+
+     | Stub | Global | Size | Initial bytes |
+     |---|---|---:|---|
+     | TOUCH_Init_glob | pTouchGlob | 420 | +118 = 0xff |
+     | KISS_Init_Glob_Trans | pAkTrans | 216 | none |
+     | KISS_Init_Glob_Diret | pAkDiret | 216 | none |
+     | KISS_Init_guide_glob | pAKGuideGlob | 34 | none |
+
+   - The KISS models are the coordinator's follow-up: the same gap.
+   - Allocation-failure path not modelled. The already-approved KISS_Find_channel_end and _direct
+     stored cases use the fixture allocation-failure mask (`targets.sc_chain_cases`); their grades
+     are unchanged.
+   - `tools/test_wave49_touch_glob.py` (tier 2) links each pinned body on its own and runs it in
+     Unicorn. It checks the model's allocation size, global, block bytes and allocation count against
+     it. A control model with a wrong initial byte is caught; so were deliberate mutations
+     (TOUCH +117, Diret size 200).
+2. **prune fix** (`sc_pipeline.prune`).
+   - The problem: twins became variants (audit A-1222: up to three per labelled case, plus argument
+     twins), so the position rule placed the stored block on the wrong cases. On the regenerated
+     captures it kept ht40 0 of 4 and lost 14 ht20 sites.
+   - The fix: `verify.py --case-edges` now tags each stored case and its twins with `"stored"`
+     (`targets.SC_CHAIN_TAG`). `case_digest` leaves the tag out, so no override key changes. prune
+     credits each stored case with the edges of every case carrying its tag; the position rule
+     stays for untagged output.
+   - `tools/test_sc_prune.py` has two new cases.
+   - Re-pruning the other bodies' stored files with the fixed rule dropped only redundant cases:
+     TOUCH_Deal_with 1, esp_smartconfig_start_local 1, esp_smartconfig_stop_local 4 and
+     sc_wifi_scan_done all 9. Their regrade reaches the same edges as before.
+   - It recovers nothing: cases the old rule dropped are gone from the files, and getting them back
+     needs those bodies' original captures.
+3. **Chains regenerated.**
+   - Inputs: the sweep's 39 captures (seeds 11-13) and new searches. The new searches were seeds
+     21-24 at 6000 iterations and seeds 31-38 at 20000 iterations against the remaining one-way
+     sites, all at max length 40. Of the second set, seeds 32 and 36-38 added captures.
+   - Converted and pruned, they leave 11 stored cases for TOUCH_Find_sync_ht20 and 3 for
+     TOUCH_Find_sync_ht40.
+   - Checks: all replay (`sc_pipeline.py verify`), `vendor-check` finds 0 matching windows, and the
+     guide count is 0 in every stored case.
+4. **Regrade** of all 102 libsmartconfig keys: every key passes. Edges changed only for these two
+   bodies; the re-pruned bodies lost cases but no edges.
+   - **TOUCH_Find_sync_ht20: 27/77 → 46/77.**
+     - 15 of its 17 case-debt sites now have witnesses; 0x6a0 and 0x89a remain.
+     - 0x372, 0x38e, 0x542 and 0x550 (never executed before) are now two-way.
+     - 0xce, 0x37e and 0x4aa are now reached one way, so they join the case debt.
+   - **TOUCH_Find_sync_ht40: 9/37 → 15/37.**
+     - 4 of its 14 case-debt sites now have witnesses: 0x7e, 0xac, 0x1ae, 0x4a8.
+     - 0x4ba and 0x4d0 are now two-way.
+     - Still case debt: 0x10e, 0x116, 0x11e, 0x124, 0x12c, 0x132, 0x154, 0x1c6, 0x292, 0x300.
+     - 0x21c is still analysis debt.
+   - Both bodies stay partial. `ledger_sync.py --without-evidence` changed only these two
+     branch_coverage values, and the libsmartconfig README row is now 904 / 1,357.
+     [census.json](census.json) is updated to match.
+
+## Sync-window guidance (sc-lengths, 2026-12-22)
+
+Built on claude/sc-fixture (1849267e). Closes the case debt of the two sync bodies with the first
+option above: the chain search now generates frames at the thresholds the bodies compare against.
+
+1. **What the bodies test** (from the pinned bodies; offsets are section offsets).
+   - Both accept a received length (the low 12 bits of the rx_ctrl length word) only in
+     [g_sync_len_min, 640]. TOUCH_Find_sync_ht40 ignores a length already in its history;
+     TOUCH_Find_sync_ht20 ignores a frame whose sequence number is the last one in that history
+     and whose length matches a stored length.
+   - Each earlier length within 3 of it counts as a match. At the third match the sum and the
+     product of the three differences must each be +-2 or +-6. Then the RSSI stored with each match
+     must be within 20 of this frame's RSSI.
+   - TOUCH_Find_sync_ht40 runs on frames the driver reports as MISC (type 3); TOUCH_Find_sync_ht20
+     runs on DATA frames and keeps separate histories for frames addressed to the group address
+     (the AP's relay) and frames sent to it (the phone's uplink), each with the last 802.11
+     sequence number.
+   - Our sender's guide pass (515, 514, 513, 512, repeated) only ever gives the negative sum and
+     product classes, all differences negative, and the template's one RSSI, so the positive
+     classes, mixed signs, RSSI mismatches, retransmissions and the second detection on another
+     channel had no witnesses.
+2. **`sc_pipeline.py search --sync-guide`** (search guidance only; off by default, so earlier seeds
+   reproduce; the budget records the flag). Per chain it chooses:
+   - the guide pass: unchanged, the usual four lengths in another order, four consecutive lengths
+     shifted along the window (up to one past either edge), or four distinct lengths within a span
+     of 7 (`sync_guide`);
+   - link-layer retransmissions (the last frame again, same length, sequence number and PN);
+   - both the phone's ToDS uplink and the AP's FromDS relay of each payload;
+   - per-frame RSSI (spread, weak, or swinging over the whole int8 range, ruling 2026-12-19);
+   - the share of frames reported as MISC (none, half or all);
+   - a sender heard on whatever channel the device listens on (the frame still reports the
+     device's channel, as `check_event` requires).
+   All of these are frames a station can send: received ESP-Touch frames with any bytes are in
+   domain, so none of them bounds the domain.
+3. **`--no-alloc-fail`**: every allocation in a chain succeeds (the random stream is unchanged).
+   Every chain stored here was searched with it.
+4. **Runs** (a build host, nice 15): seeds 521-526 at 3000 iterations and max length 80, 531-534 at
+   500 iterations and max length 500 (the TOUCH_Find_sync_ht20 0x89a arm needs the decoder to
+   have reached its final state first), and, against TOUCH_Find_sync_ht40 0x1c6 alone, seeds
+   541-548 at 4000 iterations and max length 120 (seed 543 found it). Converted: seeds 533, 534 and 543. After prune:
+   TOUCH_Find_sync_ht20 keeps its 11 stored cases and gains 4 (15); TOUCH_Find_sync_ht40 goes from
+   3 to 8. All replay (`verify`), `vendor-check` finds 0 matching windows.
+5. **A C fix the new cases forced.** A TOUCH_Find_sync_ht40 case whose sum is in class but whose
+   product is not graded as a behaviour failure (return -18 against retail's -22). Retail runs the
+   second product test on the product with bit 2 cleared and leaves that value in the return
+   register; the C returned the unmasked product. The C now keeps the masked value, and every case of
+   the body passes.
+6. **Regrade** of all 102 libsmartconfig keys: every key passes.
+   - **TOUCH_Find_sync_ht20: 46/77 -> 50/77.** 0xce, 0x37e, 0x4aa and 0x89a are now two-way.
+     0x6a0 stays one-way and is analysis debt: its missing arm (the fall-through) needs the length
+     the body stored in the AP-list node earlier in the same call (this frame's length, already
+     checked against g_sync_len_min, now 574) to read 573 or less when it is reloaded. Only a write by a callee in
+     between (timer adapter slots, esp_wifi_set_channel, TOUCH_Init_glob, log callbacks) could do
+     that, so closing it needs their write-set summaries and a points-to bound on the node, as for
+     TOUCH_Find_sync_ht40 0x21c. Its old witnesses were twins at the dead writer's 474.
+     0x972 is executed for the first time (by the 0x89a case), one way only: the state word it
+     tests was 1 there; the other arm needs another non-zero state. It is case debt.
+   - **TOUCH_Find_sync_ht40: 15/37 -> 26/37.** All ten case-debt sites are two-way: 0x10e, 0x116,
+     0x11e, 0x124, 0x12c, 0x132, 0x154, 0x1c6, 0x292, 0x300. 0x21c is still analysis debt.
+   - Both bodies stay partial. `ledger_sync.py --without-evidence` changed only these two
+     branch_coverage values; the libsmartconfig README row is now 919 / 1,357.
+     [census.json](census.json) is updated to match.
+
 ## Reproduce
 
 ```sh
+# sc-lengths: seeds 521-526 (3000, max length 80), 531-534 (500, 500); then 541-548 (4000, 120) against
+# {"TOUCH_Find_sync_ht40": {"0x1c6": ["0x1ca"]}}; TARGETS.json: the two bodies' open sites in census.json as
+# sc-fixture left it, each with its reached outcomes
+uv run --script oracle/rv32/sc_pipeline.py search --targets TARGETS.json --iters N --seed S --max-len L --sync-guide --no-alloc-fail --out pipe-sS.json
+# sc-fixture: per seed (21-24 at 6000 iterations; 31-38 at 20000 against the remaining one-way sites)
+uv run --script oracle/rv32/sc_pipeline.py search --targets TARGETS.json --iters N --seed S --max-len 40 --out pipe-sS.json
+uv run --script oracle/rv32/sc_pipeline.py convert --chains pipe-sS.json        # each capture file
+uv run --script oracle/rv32/sc_pipeline.py prune --chains oracle/rv32/sc_chains/TOUCH_Find_sync_ht20.json   # and _ht40
+python3 -B tools/test_wave49_touch_glob.py   # tier 2: the init stub models against the pinned bodies
 . $IDF_PATH/export.sh
 python3 -B tools/dead_writers.py esp_smartconfig_internal_set_encrypt
 # FLAT: every member of the 17 pinned archives, extracted with ar x (unique names)

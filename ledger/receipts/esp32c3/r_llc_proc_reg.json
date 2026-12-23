@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".text.r_llc_proc_reg"
  },
- "branch_coverage": "3/3",
+ "branch_coverage": "2/3",
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-22",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -19,15 +19,15 @@
  },
  "evidence_strength": "strong",
  "fixture": {
-  "cases": 14,
+  "cases": 19,
   "digest": "f38efe738423aa307ac881ad999bffd170e515067ab2f71cf1ad28ee86ded3eb"
  },
  "historical": false,
  "ledger_key": "r_llc_proc_reg",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "7a41296c86bd0eb09f39857e19c8e09bfcc5b0348f2dfd598e614cb367e6ee3d",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "066e878b4a508d809088077eb7172acbd0b7f18976086f0652ecf4d68f924838",
+  "recorded_in_commit": "cbeb5d1bf369a49f859981a97f35217ff9e3cdb3"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

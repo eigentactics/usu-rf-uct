@@ -253,6 +253,9 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
   Review 83: `--const-add` keeps a shifted offset only inside its object (`GSIZE`, or a fixed `--alloc` size), and
   otherwise falls back; each run prints a `## CONSTADD` summary.
 
+  - follow-up 5: `--event-types FILE` (event-types/1, with `--stack-summaries`): a frame payload that the event-post
+    wrapper reads for a declared pointer-free event id (constant id, size within the type) does not escape its
+    contents. C3 file `stack/event_types.json` (WIFI_EVENT_STA_CONNECTED, 48 bytes).
   - follow-up 2 (stackuse.py and ptsto.py, all with `--stack-summaries`):
     - `--a1-live` (with `--exact-ret`): A-RET32 as a checked fact. Interprocedural a1 liveness at returns, X for a
       dead a1 after calls, and no PARAM binding of a register that is dead into the callee.
@@ -262,7 +265,8 @@ except where that fix applies. Controls: `stack/controls-stack.sh` (`stack/c_sta
       `ieee80211_phy_mode_show+0x3a`, 6.
 
   Controls: `stack/controls-retm.sh` (`stack/c_retm.S`, `c_nidx.S`, `c_cadd.S`, `c_r83.S`, `c_r83b.S`, `c_a1.S`,
-  `c_qf.S`), 92 checks and 37 mutants.
+  `c_qf.S`, `c_r86.S`, `c_evtype.S`), 106 checks and 43 mutants. Review 86: the `--a1-live` re-scan of functions whose liveness
+  changed (`la_dirty`), the `note_indirect` version order, and seeded `--stack-ires` targets forced.
   `stack/controls-stack.sh` passes unchanged.
 ## claude/pt-ppbases (libpp bases the model could not track): one shared-path fix, four opt-in options
 
@@ -760,3 +764,40 @@ The command line and output format are unchanged. Model changes:
   195fa0f7's osi_arity.py (`proofs2/pt/osi-fixed.json`: slots 456 `_coex_schm_register_cb` with 2
   arguments, and 460 `_coex_register_start_cb`). Steps 0-2 used the old table. pt-stack's impact
   check found no tracked conclusion that changes.
+
+## pt-rompp: --rom-lui-flow (ROM lui bases across labels and calls)
+
+- **Finding.** `load_rom` synthesises a relocation for a ROM load or store only while the base register's `lui` is
+  tracked, and it drops every tracked `lui` at each branch target of the body and at each call. ROM code keeps
+  such bases in callee-saved registers across calls and branches (e.g. one `lui` for the libpp interface cells
+  feeding several loads of `pp_wdev_funcs` and `g_osi_funcs_p`). Those loads had no relocation; the main loop
+  then read them through an X base (X | ESC). The `('A', v)` absolute-address path that covers this exists
+  only under `--fnptr`, which `--channels` refuses, so every `--channels --rom-elf` run (proofs2 context step 2)
+  lost them. In the rev3 ROM closure of the 143 bound names: 109 instructions in 28 bodies (26 in `ppTask`, 20 in
+  `ppResortTxAMPDU`, the reload of `pp_wdev_funcs` in `ppRecycleRxPkt`). Sound but lossy: see `rompp/README.md`
+  for how it made `ppTask` and 192 other functions leaky.
+- **`--rom-lui-flow`** (needs `--rom-elf`; opt-in). Per ROM body, a forward must-constant dataflow over the `lui`
+  values (`rom_lui_flow`): a register holds a value at an instruction only when every path into it sets it the
+  same way. Same transfer as before (`lui rd` sets, any other write of the first operand kills); a call keeps only
+  the callee-saved registers (s0-s11, sp, gp, tp: the psABI rule the main loop already uses for every call).
+  Edges: fall-through, branch and `j` targets inside the body, a switch `jr`'s table targets (every instruction
+  when no table was found); no successor after `ret` or any other `jr`. An instruction that something outside
+  the body may enter (a branch/`j`/`jal` of any other ROM code, or a ROM data word other than the body's own
+  switch-table words) starts with nothing known. The body is then rescanned with these values (`scan(IN)`); the
+  switch classification is unchanged. A `# rom-lui-flow:` stderr line gives the relocation counts.
+- **Real ROM check** (`rompp/controls-rompp.sh` with `ROM_ELF`/`ROM_BOUND`): rev3, 156 bodies, relocations
+  212 → 321; 109 instructions gain one, none loses or changes one; no outside entry into the middle of any
+  analysed body was found.
+- **Controls** (`rompp/`, synthetic ROM ELF): positives `rom_lf_call` (s1 across a call) and `rom_lf_join` (same
+  base on both paths) are named only with the option; negatives `rom_lf_disagree` (different bases),
+  `rom_lf_clob` (a5 across a call), `rom_lf_mid` (entered by another body's `j`) and `rom_lf_dw` (a ROM data
+  word points at it) are never named with it. Mutants caught: a call keeps every register; the join keeps either
+  path's value; outside entries ignored. Without the option the output is unchanged (the old code path runs).
+- Side note: without the option, `rom_lf_mid` and `rom_lf_dw` *are* named (the per-label tracking does not see
+  entries from outside the body). No such entry exists in the analysed rev3 closure (check above), so no earlier
+  conclusion is affected; the option closes it.
+- **Scoped measurement** (`rompp/README.md`; libnet80211 + libpp, step-2 options): with the option ROM `ppTask`
+  is a root and not leaky, 49 functions run only on ppTask (flash-only run: 50; the difference is
+  `pm_on_tsf_timer`, which no rev3 ROM body reaches), and every FESC atom is one the flash-only run also has
+  (it lacks the 8 `net80211_softap_funcs_init` atoms step 2 targeted). The same scope without the option was
+  stopped at pass 5 after 2 h and 27 GB; with it, 56 min and 15.6 GB.

@@ -1,0 +1,20 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs2d2",
+ "image": {
+  "bin_sha256": "f0f00fe17be30decdc8f8882e68b4990c1d051ab2fdeea71e916ebb17983fb39",
+  "elf_sha256": "5c4def27d71387a6e13330f73e633f485e70e5e5325ddd4171ba6f7be27b83ff"
+ },
+ "conditions": "as round apiqs2h (hidden-BSS rig on channel 1, join matrix, steps 3, 3b, 3c), plus step 3d: 20 times, disconnected, a non-blocking passive scan start of channels 1 and 6, 0-57 ms, then esp_wifi_connect to the open SSID with OWE on (the connect path cancels the running scan and starts its own), wait for the join, disconnect; manual country channels 1-6; TX capped at 10 dBm and read back on both boards; counts only; SSIDs deleted with the builds; both boards read back before the first flash and written back and read back afterwards (hash equal)",
+ "steps_source": {
+  "restarts": "first_ok=20 second_ok=20 done=20 of 20",
+  "stop-restarts": "first_ok=20 stop_ok=20 second_ok=20 done=20 of 20",
+  "connected restarts": "joined=1 first_ok=20 second_ok=20 done=20 of 20 disconnects=13",
+  "connect-during-scan": "scan_ok=20 connect_ok=20 joined=20 of 20 disconnects=34"
+ },
+ "result": "attempt: scan_inter_channel_timeout and ieee80211_scan_inter_chan not entered; no promotion",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
