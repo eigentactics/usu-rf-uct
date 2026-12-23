@@ -9,6 +9,7 @@
 #   CASE=4: id from cad's own argument (not a constant): escape;
 #   CASE=5: id 4, size 48, but the payload also holds a frame address (sp+16 at sp+132): the frame falls back, and
 #           &g_obj spilled at sp+40 after the call escapes with it.
+#   CASE=6 (review 92): the same call to wep2, a body identical to wep that is not the declared wrapper: escape.
         .option nopic
         .section .text.cad,"ax",@progbits
         .globl cad
@@ -37,7 +38,11 @@ cad:
         .else
         li a2,48
         .endif
+        .if CASE == 6
+        call wep2
+        .else
         call wep
+        .endif
         .if CASE == 5
         lui a5,%hi(g_obj2)
         addi a5,a5,%lo(g_obj2)
@@ -68,6 +73,26 @@ wep:
         addi sp,sp,16
         ret
         .size wep, .-wep
+
+        .section .text.wep2,"ax",@progbits
+        .type wep2,@function
+wep2:
+        lui a5,%hi(g_osi_funcs_p)
+        lw a5,%lo(g_osi_funcs_p)(a5)
+        addi sp,sp,-16
+        mv a3,a2
+        mv a2,a1
+        mv a1,a0
+        lui a0,%hi(g_base)
+        lw a0,%lo(g_base)(a0)
+        lw a5,180(a5)
+        sw ra,12(sp)
+        li a4,-1
+        jalr a5
+        lw ra,12(sp)
+        addi sp,sp,16
+        ret
+        .size wep2, .-wep2
 
         .section .bss.g_obj,"aw",@nobits
         .globl g_obj

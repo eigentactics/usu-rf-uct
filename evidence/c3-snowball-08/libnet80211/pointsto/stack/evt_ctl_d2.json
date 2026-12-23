@@ -1,0 +1,2 @@
+{"schema": "event-types/1", "wrapper": "wep", "id_arg": 0, "data_arg": 2, "size_arg": 2,
+ "ids": {"4": {"type": "control", "size": 48, "pointer_free": true, "provenance": "control (c_evtype.S, review 92): data_arg 2 names the size register, so the real payload in a1 is not typed and escapes"}}}
