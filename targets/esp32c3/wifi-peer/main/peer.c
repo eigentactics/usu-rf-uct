@@ -110,10 +110,14 @@ static void mesh_up(void)
 #ifdef C3_PEER_MESH_ROOT
     ESP_ERROR_CHECK(esp_mesh_set_type(MESH_ROOT));  // scenario b: the peer is the fixed root
 #endif
-#ifdef C3_PEER_MESH_SELF
+#if defined(C3_PEER_MESH_SELF) && !defined(C3_PEER_MESH_NOCONFLICT)
     ESP_ERROR_CHECK(esp_mesh_allow_root_conflicts(true));  // scenario x: self-organised, elected root
-#else
+#elif !defined(C3_PEER_MESH_SELF)
     ESP_ERROR_CHECK(esp_mesh_fix_root(true));
+#endif
+#ifdef C3_PEER_MESH_NOCONFLICT
+    ESP_ERROR_CHECK(esp_mesh_allow_root_conflicts(false));  /* QUEUE-2 S4 B redo (qs4c/qs4d) */
+    printf("PEER mesh root conflicts allowed=%d\n", esp_mesh_is_root_conflicts_allowed());
 #endif
 #ifdef C3_PEER_MESH_LAYERS3
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(3));  /* QUEUE-2 S5 redesign: the measured board joins at layer 3 */

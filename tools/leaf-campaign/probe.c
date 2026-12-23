@@ -1446,7 +1446,7 @@ static esp_err_t mesh_scenario_b(void)
     return ESP_OK;
 }
 
-#if defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B)
+#if defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D)
 // Scenarios qs4a and qs4b (n80 QUEUE-2 S4, coordinator rulings 2026-12-22): two of our own C3 boards with the rig's own
 // hostapd AP as the mesh router on channel 1 (per-round random router SSID C3_MESH_SCEN_ROUTER and passphrase
 // C3_MESH_SCEN_PSK, also the mesh-AP password). No A-MSDU sender; normal-priority senders only.
@@ -1458,6 +1458,11 @@ static esp_err_t mesh_scenario_b(void)
 //         non-blocking esp_mesh_send packets to the root; then wait for the rejoin.
 //   qs4b: the peer is self-organised (C3_PEER_MESH_SELF) and becomes root first; this board starts later as a
 //         designated root (esp_mesh_fix_root(true), MESH_ROOT); 90 s of root conflict handling, events logged.
+//   qs4c/qs4d (QUEUE-2 S4 B redo, 2026-12-23): as qs4b, but both nodes disallow root conflicts
+//         (esp_mesh_allow_root_conflicts(false) before esp_mesh_start; the default allows them, and every libmesh
+//         roots-conflict path is gated on "not allowed"). This board is the designated root, started after the
+//         peer's elected root (as qs4b), 150 s. qs4d adds a passive scan of channel 1 every 30 s: a root parses
+//         other mesh beacons (esp_mesh_parse_beacon reads the conflict-roots elements) during scans (hypothesis).
 static void scen_events(const char *when);
 static esp_err_t mesh_scenario_qs4(void)
 {
@@ -1512,9 +1517,24 @@ static esp_err_t mesh_scenario_qs4(void)
     printf("CAND scen-qs4 a3 rejoined=%d\n", back);
     printf("CANDINFO scen-qs4 parent joins=%u losses=%u\n", scen_parent_joins, scen_parent_losses);
 #else
-    /* B. This board is a designated root next to the peer's elected root on the same mesh ID. */
-    for (unsigned t = 0; t < 90; t += 30) {
+    /* B. This board is a designated root next to the peer's elected root on the same mesh ID (qs4b, qs4c), or an
+       elected root that the peer's designated root joins later (qs4d). */
+#if defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D)
+    const unsigned scen_b_s = 150;
+#else
+    const unsigned scen_b_s = 90;
+#endif
+    printf("CANDINFO scen-qs4b conflicts_allowed=%d\n", esp_mesh_is_root_conflicts_allowed());
+    for (unsigned t = 0; t < scen_b_s; t += 30) {
         vTaskDelay(pdMS_TO_TICKS(30000));
+#ifdef C3_MESH_SCENARIO_QS4D
+        wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 300};
+        esp_err_t serr = esp_wifi_scan_start(&scan, true);
+        uint16_t found = 0;
+        esp_wifi_scan_get_ap_num(&found);
+        esp_wifi_clear_ap_list();
+        printf("CANDINFO scen-qs4d t=%u passive scan ch1 err=0x%x aps=%u\n", t, (unsigned)serr, found);
+#endif
         scen_events("qs4b");
         printf("CANDINFO scen-qs4b root=%d layer=%d total=%d\n", esp_mesh_is_root(), esp_mesh_get_layer(),
                esp_mesh_get_total_node_num());
@@ -5267,6 +5287,9 @@ static esp_err_t mesh_scenario_body(void)
 #if !defined(C3_MESH_SCENARIO_X) && !defined(C3_MESH_SCENARIO_M3)  // x, m3: self-organised, no fixed root
     SCEN_CHECK(esp_mesh_fix_root(true), "scen mesh fix root");
 #endif
+#if defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D)
+    SCEN_CHECK(esp_mesh_allow_root_conflicts(false), "scen mesh root conflicts off");  /* QUEUE-2 S4 B redo */
+#endif
 #ifdef C3_MESH_SCENARIO_QS5
     SCEN_CHECK(esp_mesh_set_max_layer(3), "scen mesh max layer");
 #else
@@ -5289,7 +5312,7 @@ static esp_err_t mesh_scenario_body(void)
 #endif
     cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent: no router is joined (x: the rig AP)
     memcpy(cfg.router.ssid, C3_MESH_SCEN_ROUTER, cfg.router.ssid_len);
-#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3) || defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS5) || defined(C3_MESH_SCENARIO_QS6)
+#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3) || defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D) || defined(C3_MESH_SCENARIO_QS5) || defined(C3_MESH_SCENARIO_QS6)
     memcpy(cfg.router.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
 #endif
 #ifdef C3_MESH_SCENARIO_M4
@@ -5342,7 +5365,7 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_m3();
 #elif defined(C3_MESH_SCENARIO_M4)
     status = mesh_scenario_m4();
-#elif defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B)
+#elif defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D)
     status = mesh_scenario_qs4();
 #elif defined(C3_MESH_SCENARIO_QS5)
     status = mesh_scenario_qs5();
