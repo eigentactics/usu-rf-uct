@@ -21,18 +21,22 @@ finally:
 # disabled-by-esp-idf keeps its graded strength in the ledger, but when that is strong or partial it
 # is counted in the "not in the default domain" column instead (coordinator's revised A-1222-full N
 # ruling, 2026-12-22; tools/c3_dispositions.py). none, unreproduced and revoked count every body.
-COLUMNS = ("bodies", "whole", "candidate", "strong", "partial", "none", "unreproduced", "revoked", "not-default")
+# "dead" (owner, 2026-12-23) takes the candidates whose terminal disposition is no-c3-caller or
+# superseded-by-esp-idf out of "candidate": no ESP-IDF build of a C3 app can reach them.
+COLUMNS = ("bodies", "whole", "candidate", "dead", "strong", "partial", "none", "unreproduced", "revoked", "not-default")
 ROW = re.compile(r"(?m)^\| (lib\w+) \| " + r" \| ".join([r"([\d,]+)"] * len(COLUMNS)) + r" \| ([\d,]+) / ([\d,]+) \|$")
 
 
 def recount():
     rows = collections.defaultdict(collections.Counter)
     ledger = json.loads((REPO / "ledger/esp32c3.json").read_text())
-    not_default = c3_dispositions.not_default_keys(ledger, c3_dispositions.load(REPO))
+    table = c3_dispositions.load(REPO)
+    not_default = c3_dispositions.not_default_keys(ledger, table)
+    dead = c3_dispositions.dead_keys(ledger, table)
     for key, entry in ledger["entries"].items():
         r = rows[Path(entry.get("archive", "libnet80211.a")).name[:-2]]
         r["bodies"] += 1
-        r[entry["coverage"]] += 1
+        r["dead" if entry["coverage"] == "candidate" and key in dead else entry["coverage"]] += 1
         strength = str(entry.get("evidence_strength"))
         r["not-default" if key in not_default and strength in ("strong", "partial") else strength] += 1
         if "/" in str(entry.get("branch_coverage", "")):
@@ -64,18 +68,26 @@ class ReadmeFigures(unittest.TestCase):
         for name, *cells in table:
             r = rows[name]
             self.assertEqual([num(c) for c in cells], [r[c] for c in COLUMNS] + [r["both"], r["sites"]], name)
-        total = re.search(r"(?m)^\| \*\*Total\*\* \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", text)
+        total = re.search(r"(?m)^\| \*\*Total\*\* \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", text)
         self.assertEqual([num(c) for c in total.groups()],
-                         [sum(r["bodies"] for r in rows.values()), sum(r["whole"] for r in rows.values()),
-                          sum(r["candidate"] for r in rows.values())])
+                         [sum(r[c] for r in rows.values()) for c in ("bodies", "whole", "candidate", "dead")])
+
+    def test_no_whole_body_is_dead(self):
+        # A reach receipt shows a real caller, so a whole body with a dead disposition means one of the
+        # two is wrong (owner, 2026-12-23: the Dead column).
+        ledger = json.loads((REPO / "ledger/esp32c3.json").read_text())
+        dead = c3_dispositions.dead_keys(ledger, c3_dispositions.load(REPO))
+        self.assertEqual(sorted(k for k in dead if ledger["entries"][k]["coverage"] == "whole"), [])
 
     def test_status_row_states_the_ledger_counts(self):
         rows = recount()
         whole = sum(r["whole"] for r in rows.values())
         candidate = sum(r["candidate"] for r in rows.values())
+        dead = sum(r["dead"] for r in rows.values())
         status = next(l for l in (REPO / "README.md").read_text().splitlines() if l.startswith("| ESP32-C3 |"))
         self.assertIn(f"{whole:,} are `whole`", status)
         self.assertIn(f"{candidate:,} are `candidate`", status)
+        self.assertIn(f"{dead:,} are dead code", status)
 
     def test_status_row_states_the_receipt_counts(self):
         receipts = [json.loads(p.read_text()) for p in (REPO / "ledger/receipts/esp32c3").glob("*.json")]
