@@ -1844,3 +1844,22 @@ Hypothesis: `esp_mesh_set_parent` turns self-organised networking off. `cnx_sta_
 cached-candidate connect, whose gate at +0x42..+0x5c requires self-organised mode, and scans for the SSID instead.
 P's mesh AP is hidden, so that scan finds nothing. If this holds, the manual-parent route cannot put the measured
 board under P on this rig, and S5 needs another way to get it there. The three S5 bodies stay candidates.
+
+## Board round apiqs4e (QUEUE-2 S4 A3 redo): attempt (2026-12-23)
+
+`get_wifi_internal_state` is reached only when `esp_wifi_mesh_tx` gets 0x3006: the mesh TX task sends a packet it
+had already queued after the station has left RUN. Round apiqs4a2 could not queue anything, because every
+non-blocking send was refused with 0x4008.
+
+Probe scenario `qs4e` keeps the queue full instead. A priority-5 task sends 600-byte packets to the root, blocking,
+with P2P TOS, with `esp_mesh_send_block_time(300)` set. Three seconds in, the measured board sends the deauth cue,
+and the fixed root (wifi-peer `C3_PEER_MESH_ROOT`) deauthenticates it by AID. This was repeated five times, on our
+hostapd router on channel 1.
+
+In retail and source:
+- each round sent about 1,500–1,850 packets and had a few dozen refused with 0x400b;
+- the root deauthenticated the child 5 times out of 5, and the child lost its parent and rejoined each time;
+- `get_wifi_internal_state` was not entered.
+
+TX was 10 dBm, read back on both boards, and both boards were restored and read back. Evidence:
+`apiqs4e-20261223T175732/`.

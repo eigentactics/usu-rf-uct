@@ -1703,6 +1703,7 @@ static void scen_qs5_steer_paras(void)
 static esp_err_t mesh_scenario_qs5(void)
 {
 #ifdef C3_QS5_TXSTEER
+    {
     bool joined = scen_wait(&scen_parent, true, 1200);
     printf("CAND scen-qs5 parent joined=%d\n", joined);
     ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
@@ -1733,6 +1734,7 @@ static esp_err_t mesh_scenario_qs5(void)
            scen_parent_joins, scen_parent_losses);
     puts("CAND scen-qs5 sweep done");
     return ESP_OK;
+    }
 #endif
     vTaskDelay(pdMS_TO_TICKS(2000));
     scen_qs5_set_parent();
