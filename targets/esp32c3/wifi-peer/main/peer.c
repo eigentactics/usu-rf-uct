@@ -161,7 +161,11 @@ static void mesh_up(void)
     printf("PEER mesh beacon interval 1000 err=0x%x\n", (unsigned)esp_mesh_set_beacon_interval(1000));  /* QUEUE-2 S4 A1 */
 #endif
     ESP_ERROR_CHECK(esp_mesh_start());
+#ifdef C3_PEER_MESH_TXSTEP_UP
+    ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(8));  /* QUEUE-2 S5 TX steering: start at 2 dBm, raise later (<= cap) */
+#else
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
+#endif
 #ifdef C3_PEER_MESH_PS
     ESP_ERROR_CHECK(esp_mesh_set_active_duty_cycle(25, MESH_PS_DEVICE_DUTY_REQUEST));
 #endif
@@ -170,13 +174,39 @@ static void mesh_up(void)
     printf("PEER mesh started channel=%d power_qdbm=%d\n", C3_PEER_CHANNEL, power);
 }
 
+#if defined(C3_PEER_MESH_TXSTEP_UP) || defined(C3_PEER_MESH_TXSTEP_DOWN)
+// QUEUE-2 S5 TX steering (coordinator ruling 2026-12-23): one TX power step 150 s after mesh start. UP: 2 dBm -> the
+// cap (C3_PEER_TX_DBM, <= 10 dBm); DOWN: the cap -> 2 dBm. Only ever at or below the cap; read back and logged.
+static void txstep_check(TickType_t start, bool *done)
+{
+    if (*done || xTaskGetTickCount() - start < pdMS_TO_TICKS(150000))
+        return;
+    *done = true;
+#ifdef C3_PEER_MESH_TXSTEP_UP
+    esp_err_t err = esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4);
+#else
+    esp_err_t err = esp_wifi_set_max_tx_power(8);
+#endif
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("PEER mesh txstep err=0x%x power_qdbm=%d cap_ok=%d\n", (unsigned)err, power, power <= C3_PEER_TX_DBM * 4);
+}
+#endif
+
 static void mesh_main(void)
 {
     mesh_up();
+#if defined(C3_PEER_MESH_TXSTEP_UP) || defined(C3_PEER_MESH_TXSTEP_DOWN)
+    const TickType_t txstep_start = xTaskGetTickCount();
+    bool txstep_done = false;
+#endif
 
     static uint8_t buffer[64];
     bool announced = false;
     for (;;) {
+#if defined(C3_PEER_MESH_TXSTEP_UP) || defined(C3_PEER_MESH_TXSTEP_DOWN)
+        txstep_check(txstep_start, &txstep_done);
+#endif
         if (!announced && esp_mesh_is_device_active() && esp_mesh_get_layer() == 2) {
             mesh_data_t up = {.data = (uint8_t *)"c3m up", .size = 7, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_P2P};
             esp_err_t err = esp_mesh_send(NULL, &up, MESH_DATA_P2P, NULL, 0);

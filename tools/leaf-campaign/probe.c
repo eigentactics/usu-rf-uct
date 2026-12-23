@@ -1228,6 +1228,10 @@ static esp_err_t sta_extra_workloads(const wifi_config_t *station)
 #endif
 
 #ifdef C3_MESH_SCENARIOS
+#ifdef C3_MESH_SCENARIO_QS5T  /* QUEUE-2 S5 TX steering (2026-12-23): scenario qs5 without a manual parent */
+#define C3_MESH_SCENARIO_QS5 1
+#define C3_QS5_TXSTEER 1
+#endif
 #include "esp_mesh.h"
 #include "esp_timer.h"
 #define SCEN_CHECK(call, what) do { esp_err_t scen_err = (call); \
@@ -1654,8 +1658,82 @@ static void scen_qs5_set_parent(void)
     printf("CAND scen-qs5 set_parent err=0x%x\n", (unsigned)err);
 }
 
+#ifdef C3_QS5_TXSTEER
+// QUEUE-2 S5 TX steering (coordinator ruling 2026-12-23, at most 3 rounds): peer R (fixed root) starts at 2 dBm and
+// peer P (R's child) at the 10 dBm cap; this board stays self-organised. Before esp_mesh_start a passive scan reads the
+// RSSI of P's mesh AP and of the other hidden mesh AP (R's); the parent selection threshold is set between them so
+// the board picks P. 150 s after their start R steps up to the cap and P down to 2 dBm (wifi-peer TXSTEP_UP/DOWN);
+// cnx_rssi at the same midpoint makes P a weak parent (WEAK_PARENT -> parent_select -> set_parent_candidate).
+static int scen_qs5_mid = -60;
+static void scen_qs5_steer_paras(void)
+{
+    wifi_scan_config_t scan = {.channel = 1, .scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 400, .show_hidden = true};
+    int rssi_p = 0, rssi_r = 0;
+    for (int attempt = 0; attempt < 3 && !(rssi_p && rssi_r); attempt++) {
+        esp_err_t serr = esp_wifi_scan_start(&scan, true);
+        uint16_t n = 0;
+        esp_wifi_scan_get_ap_num(&n);
+        wifi_ap_record_t *recs = n ? calloc(n, sizeof *recs) : NULL;
+        uint16_t got = n;
+        if (recs && esp_wifi_scan_get_ap_records(&got, recs) == ESP_OK) {
+            for (uint16_t i = 0; i < got; i++) {
+                if (memcmp(recs[i].bssid, scen_qs5_p_ap, 6) == 0)
+                    rssi_p = recs[i].rssi;
+                else if (!recs[i].ssid[0])
+                    rssi_r = recs[i].rssi;  /* the only other hidden AP on the bench: R's mesh AP */
+            }
+        }
+        free(recs);
+        esp_wifi_clear_ap_list();
+        printf("CANDINFO scen-qs5t scan %d err=0x%x aps=%u rssi_p=%d rssi_r=%d\n", attempt, (unsigned)serr, n, rssi_p, rssi_r);
+    }
+    if (rssi_p && rssi_r)
+        scen_qs5_mid = (rssi_p + rssi_r) / 2;
+    mesh_switch_parent_t paras = {0};
+    esp_err_t perr = esp_mesh_get_switch_parent_paras(&paras);
+    paras.duration_ms = 5000;
+    paras.select_rssi = scen_qs5_mid;
+    paras.switch_rssi = scen_qs5_mid - 5;
+    paras.cnx_rssi = scen_qs5_mid;
+    printf("CAND scen-qs5t paras mid=%d get=0x%x set=0x%x\n", scen_qs5_mid, (unsigned)perr,
+           (unsigned)esp_mesh_set_switch_parent_paras(&paras));
+}
+#endif
+
 static esp_err_t mesh_scenario_qs5(void)
 {
+#ifdef C3_QS5_TXSTEER
+    bool joined = scen_wait(&scen_parent, true, 1200);
+    printf("CAND scen-qs5 parent joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    mesh_addr_t first = {0};
+    esp_mesh_get_parent_bssid(&first);
+    wifi_ap_record_t ap = {0};
+    esp_wifi_sta_get_ap_info(&ap);
+    printf("CANDINFO scen-qs5t joined layer=%d parent_is_p=%d rssi=%d\n", esp_mesh_get_layer(),
+           memcmp(first.addr, scen_qs5_p_ap, 6) == 0, ap.rssi);
+    wifi_config_t sta = {0};
+    esp_wifi_get_config(WIFI_IF_STA, &sta);
+    printf("CANDINFO scen-qs5 sta config bssid_set=%d channel=%u\n", sta.sta.bssid_set, sta.sta.channel);
+    unsigned joins = scen_parent_joins;
+    bool switched = false;
+    for (unsigned i = 0; i < 2400 && !switched; i++) {  /* up to 240 s: the peers step at 150 s */
+        vTaskDelay(pdMS_TO_TICKS(100));
+        if (i % 300 == 0) {
+            esp_wifi_sta_get_ap_info(&ap);
+            printf("CANDINFO scen-qs5t t=%u layer=%d rssi=%d\n", i / 10, esp_mesh_get_layer(), ap.rssi);
+        }
+        mesh_addr_t now = {0};
+        esp_mesh_get_parent_bssid(&now);
+        switched = scen_parent_joins > joins && scen_parent && memcmp(now.addr, first.addr, 6) != 0;
+    }
+    scen_events("qs5");
+    printf("CANDINFO scen-qs5 switched=%d layer=%d joins=%u losses=%u\n", switched, esp_mesh_get_layer(),
+           scen_parent_joins, scen_parent_losses);
+    puts("CAND scen-qs5 sweep done");
+    return ESP_OK;
+#endif
     vTaskDelay(pdMS_TO_TICKS(2000));
     scen_qs5_set_parent();
     bool joined = scen_wait(&scen_parent, true, 1200);
@@ -5390,8 +5468,11 @@ static esp_err_t mesh_scenario_body(void)
     cfg.mesh_ap.nonmesh_max_connection = 0;
     memcpy(cfg.mesh_ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
     SCEN_CHECK(esp_mesh_set_config(&cfg), "scen mesh config");
-#ifdef C3_MESH_SCENARIO_QS5
+#if defined(C3_MESH_SCENARIO_QS5) && !defined(C3_QS5_TXSTEER)
     SCEN_CHECK(esp_mesh_set_self_organized(false, false), "scen mesh self-organised off");  /* manual parent below */
+#endif
+#ifdef C3_QS5_TXSTEER
+    scen_qs5_steer_paras();
 #endif
     SCEN_CHECK(esp_mesh_start(), "scen mesh start");
     SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), "scen tx power");
