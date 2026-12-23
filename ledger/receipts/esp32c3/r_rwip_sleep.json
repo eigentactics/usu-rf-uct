@@ -6,7 +6,7 @@
   "offset": 0,
   "section": ".text.r_rwip_sleep"
  },
- "branch_coverage": "19/25",
+ "branch_coverage": "2/25",
  "coverage": "whole",
  "date": "2026-12-07",
  "engines": {
@@ -19,15 +19,15 @@
  },
  "evidence_strength": "partial",
  "fixture": {
-  "cases": 27,
+  "cases": 41,
   "digest": "b70121c38302688f029ff759f07d6650562ac08e43f653e9b2cd6ff60c359958"
  },
  "historical": false,
  "ledger_key": "r_rwip_sleep",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "28f025df654696947ead674f1416d970d257af89689312987156607329d286f3",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "d1bab86a9bb0d25be4d0097f611a063b64010c020a0418c1760164c15c33b365",
+  "recorded_in_commit": "3db969f82bea2afc217b2a9c122817425dc429e6"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

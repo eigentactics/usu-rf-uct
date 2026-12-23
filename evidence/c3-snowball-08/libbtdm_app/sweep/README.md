@@ -119,6 +119,60 @@ libbtdm_app 835 strong, 364 partial.
 census.json keeps its base-commit scope (the 351 bodies partial at f3b588a7); the 30 proved sites are now class
 `approved`.
 
+## Case debt without coupled-callee hooks (bt-cases, 2026-12-22)
+
+Of the 66 case-debt sites, 22 need no fixture hook for a coupled callee: 2 uncoupled callee results,
+15 real call sites' arguments or global values no twin used, and 5 HCI parameter bytes. Each was
+taken through the hand-fixture generator (`oracle/rv32/btdm_app_fixtures/<body>.py`, replayed after the
+generic and searched cases, so no stored case moves) and the 8 affected bodies were regraded at
+`a3c9e7fd`, again at `3b58d3ca` after a fixture wording change and at `3db969f8` after dropping `r_lld_adv_ext_pkt_prepare`'s stale `verify.py` exemption (0xe0, 0xf8; both two-way now) (8/8 accepted each time, identical arms; the receipts are the last run's). Witnesses were checked per arm from `--case-edges`: an arm counts only if a
+case no screen labels reaches it, which is also what the receipt's branch figure counts.
+
+| Body | Sites closed (case debt) | How | Branch coverage | Strength |
+|---|---|---|---:|---|
+| `hci_le_rd_loc_rslv_addr_cmd_handler` | 0x38 | address type 0/1 with the resolving-list lookup answering 2 (not listed: what the ROM callee returns, storing nothing, for an address the list does not hold) | 0/1 → 1/1 | partial → strong |
+| `hci_le_rd_peer_rslv_addr_cmd_handler` | 0x38 | the same, peer lookup | 0/1 → 1/1 | partial → strong |
+| `hci_set_ctrl_to_host_flow_ctrl_cmd_handler` | 0x16 | Flow_Control_Enable 0..3; the callee's result computed as the ROM computes it from the links the case marks in use (config[13] = 6) | 0/1 → 1/1 | partial → strong |
+| `r_lld_adv_ext_pkt_prepare` | 0xb0, 0xf2 | the real call site with a7 = 1 (kind 7, a4 = a5 = 0, a6 = 1), payload lengths 20 and 300 | 17/19 → 19/19 | partial → strong |
+| `r_sch_arb_remove` | 0x4a | not_waiting 1 with an element that is not the active one | 3/5 → 4/5 | partial |
+| `r_sch_plan_offset_req` | 0x144, 0x146, 0x1d8 | the existing scenarios replayed with the unused request pointer NULL, as every real call site passes it | 16/44 → 34/44 | partial |
+| `r_rwip_sleep` | 0x38 | the uncoupled r_ke_sleep_check result 1 and 0 | 1/25 → 2/25 | partial |
+
+The same regrade also made 17 analysis-debt sites two-way through screen-unlabelled cases (15 of
+`r_sch_plan_offset_req`, whose hand scenarios were all labelled before; `r_llm_adv_rep_flow_control_check`
+0x3a and 0x48, from cases with its enable byte at the screen (iii) value 1): `r_llm_adv_rep_flow_control_check`
+1/4 → 3/4. In the census those 27 sites are class `closed: case` and keep their old class in `class_before`.
+
+Not closed (12 of the 22):
+- **Path-infeasible, a proof rather than a case (7).** The builder evaluates the tested register alone
+  over the screens' value sets; on the paths that reach these sites the value is fixed otherwise, so no
+  in-domain case can take the arm. `r_hci_evt_mask_set` 0x16 and 0x3e (callers pass 2, 3 or 4; 3 leaves
+  before 0x16), `r_llc_llcp_state_set` 0x2c and 0x72 (state 3 only with selector 2; selectors 0..2),
+  `f_hci_le_set_per_adv_param_cmd_handler` 0x8c (a second test of the handle byte that the first test
+  already bounded, nothing storing to the command buffer between) and `f_hci_le_set_ext_adv_data_cmd_handler`
+  0x260 (the legacy length check earlier on the path; the body's fixture notes this) and
+  `r_sch_plan_offset_req` 0x12c (its other arm needs a mode above 1, mode 1 branching away first; every
+  real call site passes mode 0 or 1; the cases that reach it pass mode 2 or 5). New census class
+  `path-infeasible (needs proof)`; each needs a PROOF-*.md for independent review.
+- **A coupled callee on the path (5).** The tested value is screened, but every path to the arm calls a
+  coupled callee whose labelled fill the witness cases used: `btdm_controller_init` 0x638
+  (`sdk_config_set_derived_opts`), `btdm_rw_run` 0x82 (`ble_try_turn_on_pll_track`), `r_lld_con_cleanup` 0x3e
+  (`r_bt_rma_deregister_rule_cs_idx`), `r_llm_adv_rep_flow_control_check` 0x42 (its 0x14 arm needs
+  r_ip_funcs_p[1316/4] to clear the enable byte; the 0x44 arm is now witnessed) and `r_rwip_sleep` 0x86
+  (behind the sleep-mode configuration byte, whose in-domain values were not settled here). These join
+  the coupled-callee case debt.
+
+The census table above is the base-commit census; after bt-cases the classes read: closed by case 27,
+approved 32, case debt 49, path-infeasible 7, constant-args F 7, guarded-args 1, domain-excluded 51,
+analysis debt 774 (`counts` in [census.json](census.json)). `build_census.py` does not yet know the
+`closed: case` overlay or the path-infeasible class: a regeneration must carry them over.
+README recount: libbtdm_app 839 strong, 360 partial.
+
+    # bt-cases regrade (build host, the btdm_cases pools and generated tables as above)
+    python3 -B tools/regress.py --keys K8 -j 8 --case-edges CE --receipts RC --report R.json
+    python3 -B tools/grade_reproduce.py R.json --raw-receipts RC --commit 3db969f82bea2afc217b2a9c122817425dc429e6 --out S.json --write
+    python3 -B tools/ledger_sync.py R.json --apply --without-evidence
+
 ## Files
 
 | File | What |
