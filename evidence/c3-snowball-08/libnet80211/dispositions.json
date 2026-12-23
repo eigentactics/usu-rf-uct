@@ -2393,6 +2393,15 @@
    "disposition": "rig-gap",
    "gate": "its only call (`ieee80211_assoc_req_construct` +0x2ce) is guarded by bit 8 (Spectrum Management) of `ieee80211_getcapinfo`'s result (+0x172, tested at +0x2c6), and `ieee80211_getcapinfo` takes that bit only from the BSS node's capability (node+42), which is written only from received beacons and association responses (`cnx_update_bss_more`, `sta_recv_assoc`). So the station adds the element only when its AP advertises Spectrum Management. No device our rig may use does so on 2.4 GHz: hostapd sets the bit only for an IEEE 802.11a (5 GHz) mode (`hostapd_own_capab_info`), for a peer C3 SoftAP an offset scan finds no store that could set bit 8 in its own BSS node (the only halfword stores to node+42 are the two station-side writers above; this is an offset scan, not a points-to lemma, and the coordinator may want the C3-SoftAP leg checked on the board instead), the C3 is 2.4 GHz only, and the rig is limited to channels 1 and 6. Attempts: apiz7 phase H (hostapd with ieee80211d=1, ieee80211h=1, spectrum_mgmt_required=1 on channel 1; not entered) (n80-queue2 2026-12-22).",
    "rom": false
+  },
+  "ieee80211_is_robust_mgmt_frm": {
+   "member": "ieee80211.o",
+   "census_callers": [
+    "wifi_send_mgmt_frame"
+   ],
+   "disposition": "rig-gap",
+   "gate": "its only call (`wifi_send_mgmt_frame` +0x1c8) is guarded by the destination node having PMF (node+763) and being authorised (node+12 bit 0), tested at +0x1a4..+0x1b2; on the SoftAP interface association responses (subtype 0x10/0x30) never reach it (+0xf4..+0xfe) and an authentication frame reaches it only for a MAC not in hostap MAC list 2 (the open-system list kept by `hostap_auth_open`). In the default configuration the only callers of `esp_wifi_send_mgmt_frm_internal` that reach this point are ESP-IDF's SoftAP SAE replies (`esp_send_sae_auth_reply`) and association responses; the station-side action sender (`wpa_drv_send_action`) needs ESP_WIFI_11KV_SUPPORT (default n). `hostap_recv_mgmt` (+0x7dc..+0x848) handles an SAE commit (transaction 1) from an authorised node by posting AP_STADISCONNECTED and clearing node+763 before the supplicant replies, so a reauthentication commit cannot pass the gate. Only an SAE confirm (transaction 2) from an authorised PMF station with no commit first keeps node+763 and gets a confirm reply; a conforming station always sends a commit first, so the route needs a crafted frame, which the rig may not send. Attempts: apiz8 (WPA2-PSK SoftAP; not entered), apiqs1 (WPA3-SAE SoftAP with PMF required, peer reset without deauthentication and SAE rejoin; reauthentication commit taken, not entered) (coordinator ruling 2026-12-23, reach lane).",
+   "rom": false
   }
  },
  "withdrawn": {

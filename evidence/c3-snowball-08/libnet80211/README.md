@@ -1789,3 +1789,30 @@ TX was 10 dBm, read back on both boards. Both boards were restored and read back
 `esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress` stay candidates. Every conflict path above also
 needs another root's roots or conflict element in a beacon that `esp_mesh_parse_beacon` reads, and two lone roots
 never produced one.
+
+## QUEUE-2 S1 residual and S2 step 3: rulings (2026-12-23)
+
+**`ieee80211_is_robust_mgmt_frm` is rig-gap** (coordinator ruling 2026-12-23). The gate analysis and both attempts
+(apiz8 and apiqs1) are in `dispositions.json`. In short, the only call, at `wifi_send_mgmt_frame` +0x1c8, needs a
+destination node that has PMF (node+763) and is authorised (node+12 bit 0).
+
+In the default configuration the frames that can get there are ESP-IDF's SoftAP SAE replies. `hostap_recv_mgmt`
+(+0x7dc..+0x848) answers an SAE commit from an authorised node by posting a station disconnect and clearing
+node+763 before the reply is sent. Round apiqs1 took that route and did not enter the body. Only an SAE confirm
+sent by an authorised PMF station without a commit first keeps the flag. Conforming stations always commit first,
+so that frame would have to be crafted, and the rig may not send crafted frames.
+
+**`scan_inter_channel_timeout` and `ieee80211_scan_inter_chan` are parked** (coordinator ruling 2026-12-23).
+They stay candidates with no disposition, and no further board time is to be spent on them. Four rounds tried the
+window with six variants, and none entered either body:
+- apiz7 phase S (connected scans);
+- apiqs2 (step 3);
+- apiqs2h (steps 3, 3b and 3c);
+- apiqs2d2 (step 3d).
+
+Desk finding:
+- `scan_start` takes the channel-manager lock (`chm_acquire_lock`), sets g_scan byte 70 to 1, and only then
+  defers `scan_start_handler` through `scan_pm_offchan`.
+- The timer arm needs bit 1 or bit 3 of that byte, set by `scan_op_start` or `scan_next_channel` of the same scan,
+  before the handler runs.
+- No ordering of public API calls was found that does this.
