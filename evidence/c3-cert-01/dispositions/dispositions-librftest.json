@@ -1,0 +1,1776 @@
+{
+ "archive": "librftest.a",
+ "bodies": {
+  "BackOffCountGet": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "CMDSTOP_GPIO": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "DurAddrGet": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "ESP_TEST_GPIO": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "Mem_WrByteEn_Test": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "RF_init_ram_sel": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "RF_init_sel": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "RealQGet": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "WifiTxStart": {
+   "callers": [
+    "librftest.a:rf_test.o:esp_tx_func_org",
+    "librftest.a:rf_test.o:wifitxout_func",
+    "librftest.a:wifi.o:burnin_test_func",
+    "librftest.a:wifi.o:crystal_test",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "accumiq": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "ack_rate_tab": {
+   "callers": [
+    "librftest.a:bb_common.o:auto_ack_test"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "adctrig": {
+   "callers": [
+    "librftest.a:bb_common.o:get_rx_buffer1",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "ate_txframe_dut": {
+   "callers": [
+    "librftest.a:rf_test.o:module_test_func_local"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "esp_en_retest"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "auto_ack_test": {
+   "callers": [
+    "librftest.a:bb_common.o:esp_txrx_test"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "beacon_print": {
+   "callers": [
+    "librftest.a:wifi.o:sw_chan_test"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: sw_chan_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "sw_chan_test"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "ble_recorrect_open": {
+   "callers": [],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "bt_pbus_rx_dco_cal": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "bt_tx_tone": {
+   "callers": [
+    "librftest.a:esp_phy_api.o:esp_phy_bt_tx_tone",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "burn_in_test": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "burnin_rtc_init": {
+   "callers": [
+    "librftest.a:wifi.o:burn_in_test"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "burnin_test_func": {
+   "callers": [
+    "librftest.a:wifi.o:burn_in_test"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cfr_set_reg": {
+   "callers": [
+    "librftest.a:rf_test.o:tx_cont_cfg"
+   ],
+   "member": "rf_test.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "change_data_rate": {
+   "callers": [
+    "librftest.a:rf_test.o:esp_tx_func_org",
+    "librftest.a:wifi.o:get_length_delay"
+   ],
+   "member": "wifi.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "check_noise_floor1": {
+   "callers": [
+    "librftest.a:wifi.o:noise_init_check",
+    "librftest.a:wifi.o:run_rftest_case",
+    "librftest.a:wifi.o:rx_chan_noise",
+    "librftest.a:wifi.o:rx_chan_noise_all"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: noise_init_check: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "noise_init_check",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "clk10m_enable": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "clk_pull_out": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "close_peri": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cpu_reset": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_word_matches": "its ESP-IDF word matches are register-struct field names in other chips' soc headers, not references",
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "crystal_test": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "dactrig": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "dc_iq_est_test": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "delay_ns": {
+   "callers": [],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "erase_flash": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_word_matches": "its ESP-IDF word matches are a BLE-mesh struct field (esp_ble_mesh_defs.h), not references",
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_chg_freqoff": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_en_reboot": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_en_retest": {
+   "callers": [],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "esp_get_rx_result": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_phy_ble_tx": {
+   "callers": [],
+   "member": "esp_phy_api.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "esp_phy_bt_tx_tone": {
+   "callers": [],
+   "member": "esp_phy_api.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "esp_phy_short_gi_en": {
+   "callers": [],
+   "member": "esp_phy_api.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "esp_phy_wifi_tx": {
+   "callers": [],
+   "member": "esp_phy_api.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "esp_phy_wifi_tx_tone": {
+   "callers": [],
+   "member": "esp_phy_api.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "esp_set_bt_cali_data": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "esp_set_bt_correct": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_set_wifi_cali_data": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "esp_set_wifi_index": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_tx_func": {
+   "callers": [
+    "librftest.a:esp_phy_api.o:esp_phy_wifi_tx",
+    "librftest.a:rf_test.o:wifitxout",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "esp_tx_func_org": {
+   "callers": [
+    "librftest.a:rf_test.o:esp_tx_func"
+   ],
+   "member": "rf_test.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "esp_txrx_test": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_wr_cal_data": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "esp_wr_efuse_data": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "fill_txaddr": {
+   "callers": [
+    "librftest.a:bb_common.o:fill_txbeacon"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: crystal_test: librftest: ATE crystal test (rftest_ate_only list); run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "crystal_test",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "fill_txbeacon": {
+   "callers": [
+    "librftest.a:wifi.o:burnin_test_func",
+    "librftest.a:wifi.o:crystal_test"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: crystal_test: librftest: ATE crystal test (rftest_ate_only list); run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "crystal_test",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "fill_txdataframe": {
+   "callers": [
+    "librftest.a:bb_common.o:ate_txframe_dut",
+    "librftest.a:bb_common.o:fill_txbeacon",
+    "librftest.a:bb_common.o:tx_ack_init"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: crystal_test: librftest: ATE crystal test (rftest_ate_only list); esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list); run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "flash_test_init": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "force_ble_tx_gain": {
+   "callers": [
+    "librftest.a:wifi.o:force_tx_gain",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "force_iq_set": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "force_tx_gain": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "force_txon_mode": {
+   "callers": [
+    "librftest.a:phy_test.o:freq_stable_test",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "force_txtone": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "freq_stable_test": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "gen_ate_data": {
+   "callers": [],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "get_iq_est_pwr": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case",
+    "librftest.a:wifi.o:rx_gain_comp"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "get_length_delay": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "get_macaddr": {
+   "callers": [
+    "librftest.a:bb_common.o:ate_txframe_dut",
+    "librftest.a:bb_common.o:tx_ack_init"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list); run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "esp_en_retest",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "get_module_test_chan": {
+   "callers": [
+    "librftest.a:rf_test.o:module_test_func_local"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "esp_en_retest"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "get_rx_buffer": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "get_rx_buffer1": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "get_rx_tone_pwr": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "get_tx_rate": {
+   "callers": [
+    "librftest.a:phy_test.o:get_tx_rate_pwr",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "get_tx_rate_pwr": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "init_param_chg": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "mac_filter_enable": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "mac_read": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "mac_write": {
+   "callers": [
+    "libbttestmode.a:bt_rw_v9.o:rf_rw_v9_bt_init"
+   ],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rf_rw_v9_bt_init: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rf_rw_v9_bt_init"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "mem_read_func": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "mem_write_func": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "module_test_cal_print": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "module_test_func_local": {
+   "callers": [
+    "librftest.a:rf_test.o:esp_en_retest"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "esp_en_retest"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "module_test_print": {
+   "callers": [
+    "librftest.a:rf_test.o:module_test_func_local"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "esp_en_retest"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "noise_init_check": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "pa_pbus_set": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "pa_reg_opt": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "pad_gpio_set": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "phy_close_lna": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "phy_enter_critical": {
+   "member": "wifi.o",
+   "now": "superseded-by-esp-idf",
+   "reason": "librftest wifi.o defines phy_enter_critical weak (nm type W); ESP-IDF's components/esp_phy/src/phy_init.c defines phy_enter_critical strongly (IRAM_ATTR) and is built in every ESP32-C3 configuration that links esp_phy, so the strong definition always wins and the librftest copy can never be linked.",
+   "was": "candidate (not-linked-reach-unshown)"
+  },
+  "phy_exit_critical": {
+   "member": "wifi.o",
+   "now": "superseded-by-esp-idf",
+   "reason": "librftest wifi.o defines phy_exit_critical weak (nm type W); ESP-IDF's components/esp_phy/src/phy_init.c defines phy_exit_critical strongly (IRAM_ATTR) and is built in every ESP32-C3 configuration that links esp_phy, so the strong definition always wins and the librftest copy can never be linked.",
+   "was": "candidate (not-linked-reach-unshown)"
+  },
+  "phy_internal_ldo_debug": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "phy_sar2_en_test": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "phy_test_init": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "phy_timer_funs_test": {
+   "callers": [
+    "librftest.a:phy_test.o:phy_timer_intr_init"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "phy_timer_intr_init": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "print_efuse_mac": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "ram_get_corr_power": {
+   "callers": [
+    "librftest.a:wifi.o:get_rx_tone_pwr"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: get_rx_tone_pwr: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "get_rx_tone_pwr"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "read_efuse_byte": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "read_flash": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "read_flash_init_para": {
+   "callers": [
+    "librftest.a:rf_test.o:RF_init_sel",
+    "librftest.a:rf_test.o:esp_chg_freqoff"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "read_macaddr_from_otp": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_conmst_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_slave_test",
+    "librftest.a:bb_common.o:fill_txaddr",
+    "librftest.a:bb_common.o:get_macaddr",
+    "librftest.a:wifi.o:esp_wr_cal_data"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: crystal_test: librftest: ATE crystal test (rftest_ate_only list); esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list); esp_wr_cal_data: librftest: ATE calibration-data write; run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_wr_cal_data",
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "read_ram_init_para": {
+   "callers": [
+    "librftest.a:rf_test.o:RF_init_ram_sel"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "remove_11b_4p8G_spur": {
+   "callers": [
+    "librftest.a:rf_test.o:esp_tx_func_org",
+    "librftest.a:rf_test.o:wifitxout_func",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rf_cal_data_clear": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rf_cal_flash": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rf_freq_debug": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rfpll_cal_time": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rftest_en_usb": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rftest_pll_track": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rtc_sar_read": {
+   "callers": [
+    "librftest.a:wifi.o:test_rtc_vdd33"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: test_rtc_vdd33: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "test_rtc_vdd33"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "run_para_array_clear": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "run_rftest_case": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_2440m_opt": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rx_ampdu_entry_init": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_ampdu_entrysd_init": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_buffer_init": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_chan_noise": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rx_chan_noise_all": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rx_data_check": {
+   "callers": [],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_gain_comp": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rx_link_des": {
+   "callers": [],
+   "member": "mac_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_pbus_set": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_per_init": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rxiq_get_pwr": {
+   "callers": [],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "sampledeal": {
+   "callers": [
+    "librftest.a:wifi.o:accumiq"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "set_chan_freq_sub": {
+   "callers": [
+    "librftest.a:wifi.o:rf_freq_debug"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "set_mac_filter": {
+   "callers": [
+    "librftest.a:bb_common.o:beacon_print",
+    "librftest.a:wifi.o:rx_per_init"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rx_per_init: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; sw_chan_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rx_per_init",
+    "sw_chan_test"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "set_pbus_mem_debug": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "set_spur_reg": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "set_tx_power": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "settxframe_chipid": {
+   "callers": [],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "settxframe_rate": {
+   "callers": [],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "sw_chan_test": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "test_delay_us": {
+   "callers": [],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "test_div_adc": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "test_mem_time": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "test_noise_floor": {
+   "callers": [],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "test_phy_vdd33": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "test_rf_cal_level": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "test_rtc_vdd33": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "test_tx_frame": {
+   "callers": [
+    "librftest.a:wifi.o:WifiTxStart"
+   ],
+   "member": "bb_common.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "test_txtone_pwr": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "timers_wdt_init": {
+   "callers": [
+    "librftest.a:wifi.o:burnin_rtc_init"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "trig_tx_frame": {
+   "callers": [],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "tx_a_frame": {
+   "callers": [
+    "librftest.a:bb_common.o:test_tx_frame",
+    "librftest.a:mac_common.o:adctrig"
+   ],
+   "member": "bb_common.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "tx_a_frame_trig": {
+   "callers": [
+    "librftest.a:mac_common.o:adctrig"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "tx_ack_init": {
+   "callers": [
+    "librftest.a:bb_common.o:tx_ack_test",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "tx_ack_start": {
+   "callers": [
+    "librftest.a:bb_common.o:tx_ack_test",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "tx_ack_test": {
+   "callers": [
+    "librftest.a:bb_common.o:esp_txrx_test",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "tx_add_pocketnum": {
+   "callers": [
+    "librftest.a:bb_common.o:tx_ack_start"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "tx_chan_atten": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "tx_cont_cfg": {
+   "callers": [
+    "librftest.a:rf_test.o:wifitxout_func"
+   ],
+   "member": "rf_test.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "tx_data_frame": {
+   "callers": [
+    "librftest.a:bb_common.o:ate_txframe_dut",
+    "librftest.a:bb_common.o:tx_ack_start"
+   ],
+   "member": "bb_common.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: esp_en_retest: librftest: ATE re-test entry (rftest_ate_only list); run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "esp_en_retest",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "tx_pbus_set": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "txdc_delta_max": {
+   "callers": [
+    "librftest.a:phy_test.o:txdc_stable_sub",
+    "librftest.a:phy_test.o:txdc_stable_test"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: txdc_stable_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "txdc_stable_test"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "txdc_stable_sub": {
+   "callers": [
+    "librftest.a:phy_test.o:txdc_stable_test"
+   ],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: txdc_stable_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "txdc_stable_test"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "txdc_stable_test": {
+   "callers": [],
+   "member": "phy_test.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "txon_set": {
+   "callers": [
+    "librftest.a:wifi.o:rf_freq_debug"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "txon_set.part.6": {
+   "callers": [
+    "librftest.a:wifi.o:rf_freq_debug",
+    "librftest.a:wifi.o:txon_set"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "txpwr_backoff_test": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "uart1_sel": {
+   "callers": [],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "wifi_init": {
+   "callers": [],
+   "idf_word_matches": "its only ESP-IDF word match is the object name 'wifi_init:' in components/esp_wifi/linker.lf (ESP-IDF's own wifi_init.c object), not a reference to this function; libnet80211 has no relocation naming it",
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "wifiscwout": {
+   "callers": [
+    "librftest.a:esp_phy_api.o:esp_phy_wifi_tx_tone",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "wifitxout": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "rf_test.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "wifitxout_func": {
+   "callers": [
+    "librftest.a:rf_test.o:esp_tx_func"
+   ],
+   "member": "rf_test.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "write_flash": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "write_flash_init_para": {
+   "callers": [
+    "librftest.a:rf_test.o:esp_chg_freqoff"
+   ],
+   "member": "wifi.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  }
+ },
+ "date": "2026-12-23",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "rig-gap": "a caller exists but this rig cannot run it within the radio policy",
+  "superseded-by-esp-idf": "ESP-IDF provides its own definition, so this body is never linked"
+ },
+ "evidence": {
+  "archives_searched": [
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "components/esp_phy/lib/esp32c3/libbtbb.a",
+   "components/esp_phy/lib/esp32c3/libbttestmode.a",
+   "components/esp_phy/lib/esp32c3/libphy.a",
+   "components/esp_phy/lib/esp32c3/librftest.a",
+   "components/esp_wifi/lib/esp32c3/libcore.a",
+   "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "components/esp_wifi/lib/esp32c3/libpp.a",
+   "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "components/openthread/lib/esp32c3/libopenthread_br.a"
+  ],
+  "call_graph": "relocation call graph over libphy, librftest, libbttestmode and libbtbb, forward from every esp_phy_cert_test.h entry (esp_phy_rftest_config, esp_phy_rftest_init, esp_phy_tx_contin_en, esp_phy_cbw40m_en, esp_phy_wifi_tx, esp_phy_test_start_stop, esp_phy_wifi_rx, esp_phy_wifi_tx_tone, esp_phy_ble_tx, esp_phy_ble_rx, esp_phy_bt_tx_tone, esp_phy_get_rx_result); no unreached body is referenced from a data section",
+  "census": "tools/caller_census.py --archive librftest.a (every relocation naming the body in every pinned C3 archive; transitive roots; word matches in ESP-IDF v6.1.1 components/ and examples/; C3 ROM linker scripts and rev0/rev3/rev101 ROM ELFs); rows reproduced per body",
+  "gate": "targets/esp32c3/baseline/CMakeLists.txt rftest_ate_only (librftest bodies only the factory ATE firmware calls)",
+  "negative_control": {
+   "result": "no no-c3-caller or rig-gap body of this archive was linked or entered in either no-TX cert-test round (retail, removed-plain, removed-traced each); every wrapped body is listed in the rounds' coverage.json",
+   "rounds": [
+    "c3-cert-01/kconfig-cert-test-rxble-trace-20261223T180816",
+    "c3-cert-01/kconfig-cert-test-cfgrxble-trace-20261223T181451"
+   ]
+  }
+ },
+ "not_included": {
+  "HT40LenAddrGet, esp_phy_getstopcmd, init_param_read, remove_head_newline, spi_flash_attach, spi_flash_op": "reachable from a no-TX cert entry point but not entered in the rounds (esp_phy_getstopcmd is weakly referenced and cannot be wrapped); stay candidates",
+  "esp_crc8": "ROM-bound (esp32c3.rom.api.ld PROVIDEs esp_rom_efuse_mac_address_crc8 = esp_crc8; in the rev0/rev3/rev101 ROM ELFs): stays a rom-bound candidate"
+ },
+ "ruling": "coordinator, 2026-12-23 (lane c3-cert): bodies with no root reachable from an esp_phy_cert_test.h entry point take no-c3-caller (factory-ATE entries and unreferenced headerless functions; with the 2026-12-20 ruling that headerless or esp_private bodies with no ESP-IDF or archive caller take no-c3-caller); TX-only bodies take rig-gap (cert-TX ruling of the same day); weak copies overridden by ESP-IDF strong definitions take superseded-by-esp-idf. The app is not made to call any ATE entry.",
+ "schema": "c3-snowball-dispositions/1"
+}

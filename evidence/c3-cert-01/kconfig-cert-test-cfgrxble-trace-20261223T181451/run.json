@@ -1,0 +1,28 @@
+{
+ "ble_peer": null,
+ "channel": null,
+ "images": {
+  "removed-plain": "805586a0d2d4e690a7cf9de72c6e4449716f7752d7ad91c02ea4a1e51690ba4a",
+  "retail": "04c328ff33bbc82f869e83a3dd7872ea1e26637586168cd76b4280cc390de997",
+  "source": "3feb77165271b12e3918ad8c4b2aa620c40c7e10ff01aaa371b19c1655ef89c1"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-rx=chan-index-1,1Mbps,3s,cmdstop",
+  "ble-tx-kconfig=0dBm",
+  "cert-test-init",
+  "cfg=tx_contin_en-0,cbw40m_en-0,get_rx_result",
+  "kconfig=CONFIG_ESP_PHY_ENABLE_CERT_TEST,non-default",
+  "no-bt-controller",
+  "no-peer",
+  "no-tx-command",
+  "no-wifi-start",
+  "phy-max-tx=40qdbm,read-back=40",
+  "tail-chains",
+  "wifi-rx=ch1,1Mbps,3s,cmdstop",
+  "wrap-trace=librftest+libbttestmode+libphy+first-caller",
+  "wrap-weak-refs-skipped"
+ ]
+}

@@ -193,3 +193,89 @@ The power check used:
   `esp_wifi_set_max_tx_power(40)`, read back;
 - `tools/cert_tx_rssi.py`: counts and levels only, from a monitor-mode stream on our own card;
   frames and addresses are not stored.
+
+# Part 3: librftest.a (218) and libbttestmode.a (217)
+
+| | librftest | libbttestmode |
+|---|---:|---:|
+| `whole`, trace receipt from the cfg+RX round | 47 | 25 |
+| `no-c3-caller` (dead code) | 146 | 181 |
+| `superseded-by-esp-idf` (dead code) | 2 | 0 |
+| `rig-gap`, reached only from cert TX commands | 16 | 11 |
+| left `candidate` | 7 | 0 |
+
+The dispositions are in `dispositions/dispositions-librftest.json` and
+`dispositions/dispositions-libbttestmode.json`, under the coordinator rulings of 2026-12-23. Each
+body lists its census callers and roots.
+
+## Census and classes
+
+Census for both archives: `tools/caller_census.py`, run over every pinned C3 archive, ESP-IDF
+v6.1.1 `components/` and `examples/`, and the C3 ROM scripts and ELFs. Then a relocation call graph
+run forward from every `esp_phy_cert_test.h` entry point sorts each body into one class.
+
+**Reached on a no-TX path** (init, configuration, Wi-Fi RX, BLE RX): 53 + 25 bodies. 72 were
+entered; see the round below.
+
+**TX-only:** 16 + 11. These are reachable only from `esp_phy_wifi_tx`, `esp_phy_ble_tx` or the
+tone commands. They take `rig-gap`, because cert TX needs a power read-back this rig cannot give
+(part 2).
+
+**Unreached:** 149 + 181. Their roots are:
+- the factory-ATE dispatchers `run_rftest_case` and `run_bt_testmode_case`;
+- other ATE entries: `esp_en_retest`, `crystal_test`, `esp_wr_cal_data`;
+- unreferenced headerless functions, such as the BT test-mode handlers `rw_bt_v9_tx`/`_rx`;
+- or no caller at all.
+
+None of these roots has an ESP-IDF reference or a C3 ROM name, and no unreached body is referenced
+from a data section. Exceptions:
+- `esp_crc8` is ROM-bound. `esp32c3.rom.api.ld` provides it, and the ROM ELFs carry it. It stays a
+  candidate.
+- `phy_enter_critical` and `phy_exit_critical` are *weak* in librftest `wifi.o`. ESP-IDF's
+  `phy_init.c` defines both strongly in every build that links esp_phy, so they are
+  `superseded-by-esp-idf`.
+- `wifi_init`, `cpu_reset`, `erase_flash` and `timer_stop` have ESP-IDF word matches, but none is a
+  reference: an object name in `esp_wifi/linker.lf`, or register and struct field names. They stay
+  in the dead set, and each record notes why.
+
+## Round `kconfig-cert-test-cfgrxble-trace-20261223T181451` (and `...-rxble-trace-20261223T180816`)
+
+`C3_CERT_STEPS="cfg;rx;blerx"` runs these steps after init:
+1. `esp_phy_tx_contin_en(false)` and `esp_phy_cbw40m_en(false)`. These are configuration calls
+   that transmit nothing.
+2. Wi-Fi RX on ch1 for 3 s, then cmdstop.
+3. BLE RX, `esp_phy_ble_rx(1, 0x71764129, 1M)`, the example's defaults, for 3 s, then cmdstop.
+4. `esp_phy_get_rx_result()`. Its values are not printed.
+
+The PHY max TX read-back is 40 qdBm after every step. Retail, removed-plain and removed-traced all
+passed, with identical steps and values. Audits: 277 linked ledger bodies, 0 retail-owned, 0 retail
+radio code bytes, graded-built PASS. The earlier `rxble` round, without `cfg`, passed the same way
+and entered 67.
+
+**Wrap trace instead of C3_COVERAGE.** 129 of the 435 bodies are coverage-unsafe pass-throughs
+(`tools/coverage_unsafe.py`). Every reconstructed body is its own object, so `--wrap` sees every
+cross-object call. Results:
+- 77 wrapped, 77 linked, 72 seen, all attributable;
+- 5 entered by a tail jump, attributed under `--tail-chains`;
+- no traced body reads t0-t6 on entry.
+
+Callers that are cert-test entry points (`esp_phy_rftest_init`, `esp_phy_wifi_rx`, ...) are called
+by the workload. That is the public-API pattern of ESP-IDF's `examples/phy/cert_test`.
+
+**Negative control.** No `no-c3-caller` or `rig-gap` body of either archive was linked or entered in
+either round, so the census's "no cert-test path" is consistent with the board images.
+
+**Not entered** (they stay candidates): `HT40LenAddrGet`, `init_param_read`, `remove_head_newline`,
+`spi_flash_attach`, `spi_flash_op`, and `phy_11p_set` (libphy). Their branches are not taken on
+these paths. `esp_phy_getstopcmd` is entered, through `GetStopCmd`, but cannot be traced (see
+below).
+
+**A wrap-trace fault, found and fixed.** The first traced image of the `rxble` round faulted with
+MEPC 0 inside `do_rx_poll` → `GetStopCmd`:
+- `GetStopCmd` calls `esp_phy_getstopcmd` through a *weak* reference.
+- `--wrap` rewrote that reference to `__wrap_esp_phy_getstopcmd`, but a weak reference does not pull
+  the trampoline object out of the component archive, so it resolved to 0.
+- The image crash-looped in Wi-Fi RX, with no TX, until I reflashed the plain image.
+
+`tools/wrap_trace.py --weak-refs-from BUILD_DIR` now skips names that the prior build's objects
+reference only weakly, and has a test. Both reported rounds use it.
