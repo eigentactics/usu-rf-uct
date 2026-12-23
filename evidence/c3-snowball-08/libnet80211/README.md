@@ -1817,11 +1817,11 @@ Desk finding:
   before the handler runs.
 - No ordering of public API calls was found that does this.
 
-## Board rounds apiqs5b, apiqs5c and apiqs5d (QUEUE-2 S5 redo on c3-9110 and c3-a3a8): attempts (2026-12-23)
+## Board rounds apiqs5b, apiqs5c and apiqs5d (QUEUE-2 S5 redo): attempts (2026-12-23)
 
 Three of our own C3 boards ran on our hostapd router (wpa2-plain, channel 1):
-- peer R (c3-9110): the fixed root, with two child slots;
-- peer P (c3-a3a8): R's child;
+- peer R: the fixed root, with two child slots;
+- peer P: R's child;
 - the measured board: told to take P as its parent with `esp_mesh_set_parent`.
 
 Max layer was 4 on all three. Round apiqs5 got `ESP_ERR_MESH_ARGUMENT` from `esp_mesh_set_parent` for two reasons:
