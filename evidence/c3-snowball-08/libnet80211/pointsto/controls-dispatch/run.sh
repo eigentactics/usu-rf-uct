@@ -13,11 +13,23 @@
 #    dregx.S registers an outside handler (X) at a writer site: the dispatcher is applied as an outside call plus r1,
 #    so r1 gets task:task_reg and, through the outside call's argument registers (a5 holds the target), ext;
 #    reg-tab.json registers g_tab by its exact contents (no writers): t1/t2 task-only; dbad.S's exact-offset X voids it.
+#  ctx-fix (2026-12-22):
+#    dcw.S: rc1 is registered at its writer and reaches outside code only through the escape closure of its message:
+#      cw.json leaves rc1 ext (and task_cw); cw-closed.json ("closed_words") makes it task:task_cw only (REGWORD line for msg+4);
+#      dcwcopy.S copies the registered word into a non-registered word of a published object: rc1 stays ext;
+#      dcwnonw.S stores rc1 into the registered word at a non-writer site: rc1 stays ext;
+#      mixed.json: a closed_words table (regtab) and an ordinary one (cwtab) in one run: both apply, so the ordinary
+#      table's writer still registers rc1 (an early return there voided the beacon-offset sites in the first smoke run).
+#    dct.S: one dispatcher over two named tables: tabs2.json applies (t_a, t_b task-only); tabs1.json (one table
+#      named) drops t_b from the dispatcher (so every table behind a site must be named); dctalias.S's exact-offset string store voids tabs2.json but not tabs-closed.json, which
+#      reports it (REGALIAS c_alias+0xc).
+#    mutants: a closure filter that ignores both conditions (filters every word, ignores non-writer stores) is caught
+#      by dcwcopy.S; one that ignores non-writer stores is caught by dcwnonw.S.
 # Needs riscv32-esp-elf binutils on PATH.
 set -uo pipefail
 cd "$(dirname "$0")"
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
-for s in d dbad dreg dregbad dregx; do riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/$s.o" $s.S || exit 1; done
+for s in d dbad dreg dregbad dregx dcw dcwcopy dcwnonw dct dctalias; do riscv32-esp-elf-as -march=rv32imc -mno-relax -o "$D/$s.o" $s.S || exit 1; done
 PT=${PT:-..}
 run() { python3 "$PT/ptsto.py" --osi-arity osi.json --entry-list entries.txt --alloc msg=372:24 --channels --contexts-out "$D/c.json" "$@" 2>/dev/null; }
 ctx() { python3 -c "import json; c=json.load(open('$D/c.json'))['contexts']; print(' '.join('%s=%s' % (n, ','.join(c.get(n, []))) for n in '$1'.split()))"; }
@@ -64,4 +76,43 @@ sed -i "s/s.REGC\[t\].add(id(g)); s.k.bump(('REG', t))/pass/g" "$D/m2/channels.p
 if cmp -s ../channels.py "$D/m2/channels.py"; then echo "FAIL mutant 2: sed did not apply"; fail=1
 else PT="$D/m2" run --alloc reg=372:32 --dispatch reg.json "$D/dreg.o" >/dev/null
      got=$(ctx 'r1'); [[ $got == 'r1=task:task_reg' ]] && { echo "FAIL mutant 2 not caught: [$got]"; fail=1; } || echo "ok   mutant 2 (writers not registered) caught: [$got]"; fi
+# ctx-fix: closed_words
+out=$(run --alloc reg=372:32 --dispatch cw.json "$D/dcw.o"); check 'cw plain' "$(ctx 'rc1')" 'rc1=ext,task:task_cw'
+out=$(run --alloc reg=372:32 --dispatch cw-closed.json "$D/dcw.o")
+check 'cw closed' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_cw+0xa=applied'
+check 'cw closed contexts' "$(ctx 'rc1')" 'rc1=task:task_cw'
+check 'cw closed word' "$(awk -F'\t' '/^REGWORD/{print $2"="$3}' <<<"$out" | xargs)" 'msg+4=cwtab'
+out=$(run --alloc reg=372:32 --dispatch cw-closed.json "$D/dcw.o" "$D/dcwcopy.o"); check 'cw copy' "$(ctx 'rc1')" 'rc1=ext,task:task_cw'
+out=$(run --alloc reg=372:32 --dispatch cw-closed.json "$D/dcw.o" "$D/dcwnonw.o"); check 'cw non-writer' "$(ctx 'rc1')" 'rc1=ext,task:task_cw'
+out=$(run --alloc reg=372:32 --dispatch mixed.json "$D/dreg.o" "$D/dcw.o")
+check 'mixed' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_cw+0xa=applied task_reg+0xa=applied'
+check 'mixed contexts' "$(ctx 'r1 rc1')" 'r1=task:task_reg rc1=ext,task:task_cw'
+# ctx-fix: several named tables, closed tables
+out=$(run --dispatch tabs2.json "$D/dct.o")
+check 'tabs2' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_t+0x1c=applied'
+check 'tabs2 contexts' "$(ctx 't_a t_b')" 't_a=task:task_t t_b=task:task_t'
+out=$(run --dispatch tabs1.json "$D/dct.o")
+check 'tabs1 contexts' "$(ctx 't_a t_b')" 't_a=task:task_t t_b='
+out=$(run --dispatch tabs2.json "$D/dct.o" "$D/dctalias.o")
+check 'tabs2 alias void' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_t+0x1c=void'
+out=$(run --dispatch tabs-closed.json "$D/dct.o" "$D/dctalias.o")
+check 'closed alias' "$(awk -F'\t' '/^DISPATCH/{print $2"="$3}' <<<"$out" | xargs)" 'task_t+0x1c=applied'
+check 'closed alias report' "$(awk -F'\t' '/^REGALIAS/{print $2"="$3}' <<<"$out" | xargs)" 'tt=c_alias+0xc'
+check 'closed alias contexts' "$(ctx 't_a t_b')" 't_a=task:task_t t_b=task:task_t'
+# mutant 3: the closure filter ignores where the registered words are (every word is filtered)
+mkdir -p "$D/m3"; cp ../ptsto.py ../channels.py "$D/m3/"
+sed -i 's/        ts = \[t for t in s.REGLOC.get((b, off), ()) if t not in s.REGVOID\]/        ts = [t for t in s.REGCW if t not in s.REGVOID]/; s/s.NONW.setdefault(loc, set()).add(id(g)); s.k.bump((.NONW., loc)); fresh.add(x)/pass/' "$D/m3/channels.py"
+python3 - "$D/m3/ptsto.py" <<'PY'
+import sys; p = sys.argv[1]; s = open(p).read()
+s = s.replace("if CHN is not None and CHN.REGLOC:\n                # ctx-fix", "if CHN is not None and CHN.REGCW:\n                # ctx-fix"); open(p, 'w').write(s)
+PY
+if cmp -s ../channels.py "$D/m3/channels.py"; then echo "FAIL mutant 3: sed did not apply"; fail=1
+else PT="$D/m3" run --alloc reg=372:32 --dispatch cw-closed.json "$D/dcw.o" "$D/dcwcopy.o" >/dev/null
+     got=$(ctx 'rc1'); [[ $got == 'rc1=ext,task:task_cw' ]] && { echo "FAIL mutant 3 not caught: [$got]"; fail=1; } || echo "ok   mutant 3 (filter every word, ignore non-writer stores) caught: [$got]"; fi
+# mutant 4: non-writer stores into a registered word are not recorded
+mkdir -p "$D/m4"; cp ../ptsto.py ../channels.py "$D/m4/"
+sed -i "s/s.NONW.setdefault(loc, set()).add(id(g)); s.k.bump(('NONW', loc)); fresh.add(x)/pass/" "$D/m4/channels.py"
+if cmp -s ../channels.py "$D/m4/channels.py"; then echo "FAIL mutant 4: sed did not apply"; fail=1
+else PT="$D/m4" run --alloc reg=372:32 --dispatch cw-closed.json "$D/dcw.o" "$D/dcwnonw.o" >/dev/null
+     got=$(ctx 'rc1'); [[ $got == 'rc1=ext,task:task_cw' ]] && { echo "FAIL mutant 4 not caught: [$got]"; fail=1; } || echo "ok   mutant 4 (non-writer stores ignored) caught: [$got]"; fi
 exit $fail

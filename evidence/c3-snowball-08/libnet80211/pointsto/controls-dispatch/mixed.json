@@ -1,0 +1,3 @@
+{"schema": "dispatch/1",
+ "sites": [{"site": "task_reg+0xa", "registered": "regtab", "writers": ["c_reginit+0x2e"], "closed_words": true, "provenance": "control: reg.json's table, with closed_words"},
+           {"site": "task_cw+0xa", "registered": "cwtab", "writers": ["c_cwinit+0x24"], "provenance": "control: cw.json's table (no closed_words) in the same run: its writer must still register rc1"}]}

@@ -91,10 +91,20 @@ The other step-2 suspects, checked:
   - Branch, `j` and switch targets come from the body itself. With no table found, a switch goes to
     every instruction.
   - Entries from outside the body are reset. A mechanical scan finds no such entry in the analysed rev3
-    closure, apart from switch-table words.
+    closure, apart from switch-table words. The tool itself takes entries from data words of every
+    non-executable PROGBITS section, ALLOC or not (the real ROM's interface and data sections are
+    non-ALLOC). Review 90's independent scan (`s/midscan.py`) also covered the sources the tool does not
+    treat as entries, and found none pointing inside a body: words in executable sections (`.text`
+    literals; its 17 hits there are instruction bytes with odd targets), code-formed addresses (every
+    `lui+addi` and `lui+jalr` in the ROM, and every `auipc`; none lies in the closure), the ROM symbol
+    table, and the ROM linker scripts (the run host's three and every ESP-IDF `esp_rom/esp32c3/ld/*.ld`).
   - Interrupts restore every register they use.
 - Across a call, the premise is the RISC-V psABI callee-save rule for s0-s11 and sp; gp and tp are never
-  written by C code. The main loop already applies the same rule at every call: only the caller-saved
+  written by C code. Review 90 measured it rather than assuming it: of the 2,040 rev3 ROM functions, every
+  one saves the s-registers it writes except `longjmp` (not in the analysed closure); the 32-function
+  direct-call closure of the 28 changed bodies has no exception; the flash archives libpp, libnet80211,
+  libcore, libmesh and libcoexist, and all 5,578 functions of `c3_diagnostic.elf` (OS adapter, FreeRTOS,
+  newlib included), have 0. All 109 new relocations use an s-register base (none sp, gp or tp). The main loop already applies the same rule at every call: only the caller-saved
   registers become X. ROM callees are compiled C. Callees through the flash tables and the OS adapter
   are ESP-IDF or archive C.
 - Where the analysis finds nothing, the old behaviour stands: no relocation, so an X base and X | ESC.
@@ -117,11 +127,13 @@ The other step-2 suspects, checked:
   - `rom_lf_disagree`: two different bases;
   - `rom_lf_clob`: an a5 base across a call;
   - `rom_lf_mid`: entered by another body's `j`;
-  - `rom_lf_dw`: a ROM data word points at it.
-- `MUTANTS=1` runs three mutants, each caught:
+  - `rom_lf_dw`: a ROM data word points at it;
+  - `rom_lf_dwn` (review 90): the data word lies in a non-ALLOC section (`.iface_tbl`).
+- `MUTANTS=1` runs four mutants, each caught:
   1. a call keeps every register;
   2. the join keeps either path's value;
-  3. entries from outside the body are ignored.
+  3. entries from outside the body are ignored;
+  4. (review 90) data-word entries are taken only from ALLOC sections (fails on `rom_lf_dwn`).
 - Option guard: `--rom-lui-flow` needs `--rom-elf`.
 - The existing `ppbases/controls-ppbases.sh` (the other `--rom-elf` controls) still passes 37/37. Its
   path is the default one, and the refactor into `scan(None)` leaves that path unchanged.

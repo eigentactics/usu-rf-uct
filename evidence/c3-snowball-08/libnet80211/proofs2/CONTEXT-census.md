@@ -268,9 +268,13 @@ tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in
     - With ROM bodies analysed in place of the 143 ROM-bound flash copies, `ppTask` itself
       (ROM-bound) comes out leaky. So does every function it reaches: `ieee80211_ioctl_process`,
       `pm_tbtt_process`, `pm_mesh_set_next_tbtt`.
-    - A new group of 193 functions leaks first at ROM `ppRecycleRxPkt` (`field-of-escaped`, the
-      pp_wdev_funcs callbacks).
-    - The cause of `ppTask`'s leakiness in this mode, which is not an FESC atom, is not yet found.
+    - A new group of 193 functions leaks first at ROM `ppRecycleRxPkt` (`field-of-escaped`). They are
+      exactly the functions `wdev_funcs_init` stores into the pp_wdev_funcs table, and `ppTask` is one of
+      them (`FESC ppTask field-of-escaped` at ROM `ppRecycleRxPkt`, out.npS2m). (Corrected 2026-12-22,
+      ctx-fix, from pt-rompp: this section said ppTask's leakiness was not an FESC atom; it is.)
+    - pt-rompp traced the regression to a `--rom-elf` modelling gap (ROM lui bases lost at branch
+      targets and calls), fixed by its opt-in `--rom-lui-flow` (claude/pt-rompp, under review 90). No
+      ROM-mode context run here uses it until that review approves it.
   - Step 2 is therefore not stacked under step 3. Step 3 is run on step 1's configuration (step 3b
     below); the `--rom-elf` interaction is open, for the pt-ppbases/eb owners.
   - This run used the old OS-adapter table, as did steps 0 and 1.
@@ -304,6 +308,57 @@ tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in
       outside call (a5 holds the target).
     - **The `net80211_funcs` initial value** (`hostap_input`, `wifi_softap_start`) and the ROM
       `ppRecycleRxPkt` callback store (`ieee80211_hostapd_beacon_txcb`).
+
+- **Step 3c (npS3c, ctx-fix): step 3b with the three voided registration inputs fixed and the
+  `closed_words` rule on the IPC words.** Inputs: [pt/dispatch-c3-s3c.json](pt/dispatch-c3-s3c.json)
+  (changes listed in `../pointsto/CHANGES.md`, "ctx-fix"); command [pt/run-s3c.sh](pt/run-s3c.sh);
+  1 h 34 min, 28.6 GB, 16 passes. Lines: [pt/s3c-report.txt](pt/s3c-report.txt); deltas:
+  [pt/delta-s3b-s3c.txt](pt/delta-s3b-s3c.txt) (§1 names) and
+  [pt/changed-s3b-s3c.txt](pt/changed-s3b-s3c.txt) (every changed function); `pt/ctxdelta.py` makes both.
+  - **Inputs.**
+    - Beacon-offset table: the census now covers all 68 bytes ([pt/regcensus-pbo68.txt](pt/regcensus-pbo68.txt));
+      the two slot-64 writers are added. Dispatchers and load-only rows are unchanged.
+    - Action arrays: one registration per direction, each naming its five tables (`"table"` may now be a
+      list), so the initial `recv_inval`/`send_inval` entries are registered.
+    - `g_pp_timer_info`: `"closed"`. Its address is formed only in `pp_timer_do_process` (4 relocations
+      of the member's anchor, all there; no other relocation in the 17 archives, no ESP-IDF source, no C3
+      ROM script names it), where it is only a load base. The run reports the model's aliasing stores into
+      it instead of voiding: five store sites in `pm_beacon_offset_get_average` and
+      `pm_beacon_offset_get_expect` (`REGALIAS`), each storing the escape set. Neither function names the table;
+      they store through pointers the model has lost. The step-3b entry `pp_timer_do_process+0x90` was
+      the OS-adapter free call, not a table call, and is dropped.
+    - IPC messages: `"closed_words"` ([RULE-closed-words.md](RULE-closed-words.md), for independent review).
+  - **Every dispatcher site applies** (25 of 25; in step 3b 18 of 26 were void and one was not reached).
+  - **Counts, step 3b → 3c:** functions with `ext` 2,077 → 2,049; single-task-only 203 → 231;
+    **ppTask-only 50 → 78**; leaky 431 → 399 of 621. No function gains `ext`; 28 lose it. The 28 are
+    the 14 `g_pp_timer_info` handlers (`pp_timer_*`) and 14 pm functions they call; all become
+    ppTask-only.
+  - **The closure leak of the IPC handlers is gone, but they still leak elsewhere.** In step 3b, 101
+    functions first leaked at `mesh_stop_recv`+0x156 (closure of the escaped message type); in step 3c,
+    one does. The handlers now leak first at:
+    - `mesh_add_option`+0x116, `copy-to-untracked` (100 functions, `wifi_connect_process` among them). This is
+      a memcpy to untracked memory whose source pointer is assembled from bytes of a mesh option entry. The
+      model's source set holds objects whose words hold the handlers, so the copied content carries them.
+      That is a copy of message content into storage outside the registered words, which the rule
+      deliberately does not cover (control `dcwcopy.S`).
+    - `ieee80211_public_action_send_mesh_awake`+0xb6, `indirect-ext-content` (`wifi_set_config_process`).
+    - `wifi_softap_set_config`, `wifi_softap_start`, `hostap_input`: `net80211_softap_funcs_init`
+      (the `net80211_funcs` initial value, step 2's question), unchanged.
+  - **No §1 function loses its `ext` context** (CTXWHY rows in s3c-report). The origins:
+    - entries by ruling (c), unchanged: `sta_input`, `sta_rx_eapol`, `pm_stop` (via `ampdu_dispatch`),
+      `pm_tbtt_process`, `pm_mesh_set_next_tbtt` (via `pm_on_tbtt`), `ieee80211_crypto_encap`,
+      `pp_process_hmac_waiting_txq`, `esp_wifi_set_ap_key_internal`;
+    - leaky: `hostap_input`, `wifi_softap_start`, `wifi_softap_set_config` (`net80211_funcs` initial value);
+      `ieee80211_hostapd_beacon_txcb` (ROM `ppRecycleRxPkt` callback store); `wifi_connect_process`,
+      `wifi_set_config_process`, `_do_wifi_start` (the two leaks above); `ieee80211_send_beacon` and
+      `ieee80211_hostap_send_beacon_process` (`extern-content:misc_nvs_deinit` at `wifi_deinit_in_caller_task`);
+      `esp_mesh_pm_tbtt_timeout_process` (`indirect-ext-content` at `wifi_softap_stop`+0x1be).
+  - So §1 stays at cross-check grade. The next precision items are the `mesh_add_option` copy source (the
+    24-byte allocation type `ipc` merges every 24-byte slot-372 allocation; splitting it by allocation site
+    would separate mesh options from IPC messages) and the two `indirect-ext-content` sites.
+- **Step 3d (npS3d, in progress at handover).** Step 3c plus `--rom-elf` rev3, `--rom-bound`,
+  `--rom-init` and `--rom-lui-flow` (review 90 approved; tool from the claude/pt-rompp merge).
+  Command [pt/run-s3d.sh](pt/run-s3d.sh). Results go to the coordinator separately.
 
 **§1 redo (from step 3b).** §1 cannot be settled by the context table yet. Its claim is that
 `esp_wifi_set_ap_key_internal`'s callers run only on ppTask. In every configuration so far, the

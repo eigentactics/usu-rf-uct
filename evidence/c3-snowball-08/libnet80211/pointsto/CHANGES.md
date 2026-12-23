@@ -723,6 +723,43 @@ The command line and output format are unchanged. Model changes:
   arguments, and 460 `_coex_register_start_cb`). Steps 0-2 used the old table. pt-stack's impact
   check found no tracked conclusion that changes.
 
+## ctx-fix (2026-12-22): registration inputs, several and closed tables, registered words
+
+Follow-ups to step 3b (`../proofs2/CONTEXT-census.md` §5). All three are opt-in keys of a dispatch/1
+`"registered"` entry; a file without them runs exactly as before (all controls pass unchanged).
+
+- **`"table": [SYM, ...]`.** A registration entry may name several table globals (each its own section).
+  Every table's exact-offset contents are registered and checked as for one table. Used for the
+  `ieee80211_action.o` handler arrays: each direction's dispatcher indexes one of five arrays, all
+  initialised to `recv_inval`/`send_inval`. In step 3b no table was named, so those initial entries were
+  "observed outside the registered set" and voided both sites. Control `dct.S`: two tables behind one
+  dispatcher (`tabs2.json`: t_a, t_b task-only); naming only one of them (`tabs1.json`) drops the other
+  from the dispatcher, so every table a site can load from must be named (the provenance says how the
+  list was found).
+- **`"closed": true`** (named tables only). The entry's provenance carries an address census: no code but
+  the dispatchers forms the table's address. Then an exact-offset non-function atom in the table is a
+  model aliasing artefact. It no longer voids the table; it is reported as
+  `REGALIAS <registered> <storing site> <atom>`. Used for `g_pp_timer_info`, whose step-3b void was a
+  libmesh rodata atom at a known offset. Control: `dctalias.S` stores a string address into g_ta+0;
+  `tabs2.json` voids, `tabs-closed.json` stays applied and reports `c_alias+0xc`.
+- **`"closed_words": true`** (rule for review: `../proofs2/RULE-closed-words.md`). Words a census writer
+  stores into at a known offset are registered words (`REGWORD` lines). The escape closure of their object,
+  and a store into such a word of an escaped object, drop a function registered in the table unless a
+  non-writer site ever stored that function into that word (`NONW`). The rest is unchanged. Used for the
+  IPC messages. Implementation: `channels.py` `reg_store(v, loc)` (records REGLOC/NONW), `closed_filter`;
+  `ptsto.py` `setFM` (passes the word, filters, and lets a newly recorded non-writer function escape even
+  when the word already held it) and the closure loop in `esc_add`. Controls `dcw.S`, `dcwcopy.S`,
+  `dcwnonw.S` with `cw.json`/`cw-closed.json`; mutants 3 and 4 are caught.
+- **Input fixes in `../proofs2/pt/dispatch-c3-s3c.json`** (from `dispatch-c3-s3.json`):
+  - beacon-offset table: writer census over the whole 68-byte table (`calloc(1, 68)` in `pm_funcs_init`);
+    the two slot-64 stores (`pm_beacon_offset_get_params` and its empty-init counterpart) are added
+    (`../proofs2/pt/regcensus-pbo68.txt`; same dispatchers and load-only rows as before);
+  - action arrays: one registration per direction (`action_recv`, `action_send`), each with its own three
+    writers and its five tables;
+  - `g_pp_timer_info`: `"closed"`; the `pp_timer_do_process+0x90` entry is dropped (that call is the
+    OS-adapter free, not a table call; step 3b reported it "not reached");
+  - IPC: `"closed_words"`.
+
 ## pt-rompp: --rom-lui-flow (ROM lui bases across labels and calls)
 
 - **Finding.** `load_rom` synthesises a relocation for a ROM load or store only while the base register's `lui` is

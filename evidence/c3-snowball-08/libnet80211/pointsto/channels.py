@@ -102,6 +102,16 @@ class Channels:
         # handler set (dispatch/1 JSON), and (ruling "contexts 2" (d)) call sites that run only in one context
         s.DISPATCH, s.DSTAT, s.GUARD, s.GSITE, s.GHIT = {}, {}, {}, collections.defaultdict(set), collections.defaultdict(set)
         s.REGW, s.REGC, s.REGVOID, s.REGX = {}, collections.defaultdict(set), set(), set()   # writer site -> tables; table -> {id(fn)}; voided tables
+        # ctx-fix (2026-12-22), all opt-in per dispatch/1 entry:
+        #  "table": [SYM, ...]   several named table globals behind one dispatcher (each its own section)
+        #  "closed": true        a named table whose address only its dispatchers use (an address census in the entry's
+        #                        provenance): exact-offset non-function atoms the model puts into it are aliasing
+        #                        artefacts; they are reported (REGALIAS lines, with the storing site) instead of voiding it
+        #  "closed_words": true  the heap words this table's census writers store into are registered words: the escape
+        #                        closure of their object, and stores into such a word of an escaped object, do not leak
+        #                        the functions registered in this table (they still leak through any other word)
+        s.REGCLOSED, s.REGCW, s.REGLOC, s.REGALIAS, s.CLOSEDSECS, s.REGCWHIT = set(), set(), {}, collections.defaultdict(set), {}, {}
+        s.NONW = {}   # ctx-fix: (object, offset) -> {id(fn)} stored there at sites that are not census writers
         dp = getattr(k, 'dispatch', None)
         if dp:
             D = json.load(open(dp))
@@ -112,8 +122,16 @@ class Channels:
                 elif 'registered' in e:
                     # ruling "n80-proofs2 contexts" (3): a registration table. Its contents are the function atoms its
                     # census writers store (in-run); those stores do not make the functions leaky
-                    s.DISPATCH[e['site']] = ('reg', e['registered'], e.get('table'))
+                    tab = e.get('table')
+                    tab = tuple(tab) if isinstance(tab, list) else ((tab,) if tab else None)
+                    s.DISPATCH[e['site']] = ('reg', e['registered'], tab)
                     for w in e['writers']: s.REGW.setdefault(w, set()).add(e['registered'])
+                    if e.get('closed'):
+                        assert tab, ('"closed" needs a named table', e['site'])
+                        s.REGCLOSED.add(e['registered'])
+                        for t_ in tab:
+                            for pre in ('.data.', '.sdata.', '.bss.', '.sbss.'): s.CLOSEDSECS[pre + t_] = e['registered']
+                    if e.get('closed_words'): s.REGCW.add(e['registered'])
                 else:
                     miss = [n for n in e['handlers'] if n not in byname]
                     assert not miss, ('--dispatch handlers not analysed', e['site'], miss)
@@ -134,9 +152,24 @@ class Channels:
     def fn_of(s, x):
         if isinstance(x, tuple) and x[0] == 'G' and x[2] is not None: return s.FKEY.get((x[1], x[2]))
         return None
-    def reg_store(s, v):
-        """n80-proofs2: a store at a registration table's census writer site registers its function atoms there"""
+    def reg_store(s, v, loc=None):
+        """n80-proofs2: a store at a registration table's census writer site registers its function atoms there.
+        ctx-fix: loc = (object key, offset) of an exact-offset heap store; for a "closed_words" table it becomes a
+        registered word"""
         site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
+        fresh = set()
+        if loc is not None and isinstance(loc[1], int) and s.REGCW:
+            if any(t in s.REGCW for t in s.REGW.get(site, ())):
+                for t in s.REGW.get(site, ()):
+                    if t in s.REGCW and t not in s.REGLOC.get(loc, ()):
+                        s.REGLOC.setdefault(loc, set()).add(t); s.k.bump(('REG', t))
+            else:
+                # a function stored into this word at any other site is never filtered there (NONW only grows); the
+                # caller lets the newly recorded ones escape if the object already has (even when the word held them)
+                for x in v:
+                    g = s.fn_of(x)
+                    if g is not None and id(g) not in s.NONW.get(loc, ()):
+                        s.NONW.setdefault(loc, set()).add(id(g)); s.k.bump(('NONW', loc)); fresh.add(x)
         for t in s.REGW.get(site, ()):
             for x in v:
                 g = s.fn_of(x)
@@ -145,6 +178,26 @@ class Channels:
                     # a writer stored something other than an analysed function (outside code's handler): the
                     # dispatchers then also call outside code
                     s.REGX.add(t); s.k.bump(('REG', t))
+        return frozenset(fresh) if fresh else None
+    def closed_filter(s, b, off, v):
+        """ctx-fix "closed_words": the atoms of word (b, off) that may reach outside code. A function registered in a
+        live closed_words table whose census writers store into this word is dropped: outside code that reads the word
+        does not call it (the registration census assumption, extended to the table's words; see CHANGES.md)"""
+        ts = [t for t in s.REGLOC.get((b, off), ()) if t not in s.REGVOID]
+        if not ts: return v
+        for t in ts: s.k.dep(('REG', t))
+        s.k.dep(('NONW', (b, off))); nonw = s.NONW.get((b, off), ())
+        keep = frozenset(x for x in v if not ((lambda g: g is not None and id(g) not in nonw and any(id(g) in s.REGC[t] for t in ts))(s.fn_of(x))))
+        if keep != v: s.REGCWHIT[(b, off)] = s.REGCWHIT.get((b, off), 0) + 1
+        return keep
+    def closed_alias(s, key, v):
+        """ctx-fix "closed": record a non-function, non-constant atom stored into a closed table and the storing site"""
+        sec = key.split(':', 1)[-1] if isinstance(key, str) else None
+        t = s.CLOSEDSECS.get(sec)
+        if t is None: return
+        site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else '?'
+        for x in v:
+            if s.fn_of(x) is None and not isnull(x) and not (isinstance(x, tuple) and x[0] == 'C'): s.REGALIAS[t].add((site, str(x)))
     def note_escape(s, v, why=None):
         """atoms that reached outside code: function atoms make their function leaky"""
         site = '%s+%s' % s.k.CURLOC[0] if s.k.CURLOC[0] else None
@@ -201,19 +254,22 @@ class Channels:
             s.k.dep(('REG', tab))
             byid = {id(g): g for g in s.k.funcs}
             ids = set(s.REGC[tab])
-            if cen:
+            for cen1 in (cen or ()):
                 # a named table global: its exact-offset contents (initial relocations and stores) are registered too
-                key = s.table_key(cen)
-                if key is None: s.DSTAT[site] = ('void', 'table %s not found as one section' % cen); return None
+                # (ctx-fix: one or more tables)
+                key = s.table_key(cen1)
+                if key is None: s.DSTAT[site] = ('void', 'table %s not found as one section' % cen1); return None
                 s.k.dep(('GM', key))
                 for w in s.k.GM[key].values():
                     for x in w:
                         g = s.fn_of(x)
                         if g is not None: ids.add(id(g))
-                        elif not isnull(x) and not (isinstance(x, tuple) and x[0] == 'C'):
+                        elif not isnull(x) and not (isinstance(x, tuple) and x[0] == 'C') and tab not in s.REGCLOSED:
                             # an exact-offset store of a non-function into the table contradicts the writer census
-                            # (constants are the entries' id/flag words); smeared stores are left to the census
-                            s.DSTAT[site] = ('void', 'table %s holds %s at a known offset' % (cen, x)); s.REGVOID.add(tab)
+                            # (constants are the entries' id/flag words); smeared stores are left to the census.
+                            # ctx-fix "closed": the address census shows no code but the dispatchers forms the table's
+                            # address, so such atoms are aliasing artefacts (REGALIAS lines name the storing sites)
+                            s.DSTAT[site] = ('void', 'table %s holds %s at a known offset' % (cen1, x)); s.REGVOID.add(tab)
                             for i in s.REGC[tab]: s.note_escape(frozenset({('G',) + next(k for k, f in s.FKEY.items() if id(f) == i)}), 'registration-void')
                             return None
             if mode == 'reg' and s.DISPATCH[site][2]:
@@ -525,6 +581,10 @@ class Channels:
     def report(s, funcs, entry_ext, taken, path=None):
         lines = []
         for site, (st, why) in sorted(s.DSTAT.items()): lines.append('DISPATCH\t%s\t%s\t%s' % (site, st, why))
+        for t in sorted(s.REGALIAS):
+            for site, x in sorted(s.REGALIAS[t]): lines.append('REGALIAS\t%s\t%s\t%s' % (t, site, x))
+        for (b, off), t in sorted(((k, '|'.join(sorted(v))) for k, v in s.REGLOC.items()), key=str):
+            lines.append('REGWORD\t%s+%s\t%s\t%s' % (b, off, t, 'filtered %d times' % s.REGCWHIT.get((b, off), 0)))
         for site in sorted(set(s.DISPATCH) - set(s.DSTAT)): lines.append('DISPATCH\t%s\tnot reached' % site)
         for site, c in sorted(s.GUARD.items()):
             hit = sorted(s.GHIT.get(site, ()))

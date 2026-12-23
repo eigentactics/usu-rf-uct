@@ -58,6 +58,8 @@ So the windows of 0xf6, 0xfc and 0x104 run no application code that can return i
 - [pt/](pt/): points-to runs with the fixed tool. npD2 uses the loose entry list. npN uses the C3
   entry list ([pt/entries-c3-np.txt](pt/entries-c3-np.txt), `entries.py --target esp32c3`) with
   otherwise the same options ([pt/run-nar.sh](pt/run-nar.sh)). Results are in CONTEXT-census.md §3.
+  Context steps 0-3c and their reports and deltas are in CONTEXT-census.md §5; step 3c (ctx-fix) uses
+  [RULE-closed-words.md](RULE-closed-words.md), for independent review, and [pt/ctxdelta.py](pt/ctxdelta.py).
 - [romslotscan.py](romslotscan.py): `net80211_funcs` slot reads in ROM (a cross-check). Output:
   [rom-n80slots.txt](rom-n80slots.txt); with `--cell -1808` (the mesh quick-funcs cell),
   [rom-mqslots.txt](rom-mqslots.txt).

@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# context-table deltas, step 3b (npS3b) -> step 3c (npS3c), section-1 names (ctxdelta.py delta)
+npS3b: functions 2700, with ext 2077, no context 347, single-task-only 203 (ppTask-only 50)
+npS3c: functions 2700, with ext 2049, no context 347, single-task-only 231 (ppTask-only 78)
+function	npS3b	npS3c
+hostap_input	ext,task:ppTask	ext,task:ppTask
+cnx_node_join	ext,task:ppTask	ext,task:ppTask
+ieee80211_hostap_attach	ext,task:ppTask	ext,task:ppTask
+wifi_softap_start	ext,task:ppTask	ext,task:ppTask
+wifi_softap_set_config	ext,task:ppTask	ext,task:ppTask
+ieee80211_hostapd_beacon_txcb	ext,task:ppTask	ext,task:ppTask
+pm_stop	ext,task:ppTask	ext,task:ppTask
+sta_rx_eapol	ext,task:ppTask	ext,task:ppTask
+sta_input	ext,task:ppTask	ext,task:ppTask
+wifi_connect_process	ext,task:ppTask	ext,task:ppTask
+ieee80211_crypto_encap	esp_timer,ext,task:ppTask	esp_timer,ext,task:ppTask
+pp_process_hmac_waiting_txq	esp_timer,ext,task:ppTask	esp_timer,ext,task:ppTask
+ieee80211_send_beacon	ext,task:ppTask	ext,task:ppTask
+ieee80211_hostap_send_beacon_process	ext,task:ppTask	ext,task:ppTask
+esp_mesh_pm_tbtt_timeout_process	ext	ext
+pm_mesh_set_next_tbtt	ext,task:ppTask	ext,task:ppTask
+pm_tbtt_process	ext,task:ppTask	ext,task:ppTask
+ieee80211_ioctl_process	task:ppTask	task:ppTask
+wifi_set_config_process	ext,task:ppTask	ext,task:ppTask
+_do_wifi_start	ext,task:ppTask	ext,task:ppTask
+esp_wifi_set_ap_key_internal	ext	ext
+esp_mesh_map_stop_beacon	ext,task:ppTask	ext,task:ppTask
