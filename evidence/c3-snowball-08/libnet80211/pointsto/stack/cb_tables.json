@@ -9,11 +9,52 @@
     "esp_wifi_unregister_wpa_cb_internal"
    ],
    "slots": {
+    "0": "wpa_attach",
+    "4": "wpa_deattach",
+    "8": "wpa_sta_connect",
+    "12": "wpa_sta_connected_cb",
+    "16": "wpa_sta_disconnected_cb",
+    "20": "wpa_sm_rx_eapol",
+    "24": "wpa_sta_in_4way_handshake",
+    "28": "hostap_init",
+    "32": "hostap_deinit",
+    "36": "hostap_sta_join",
+    "40": "wpa_ap_remove",
+    "44": "wpa_ap_get_wpa_ie",
     "48": "wpa_ap_rx_eapol",
+    "52": "wpa_ap_get_peer_spp_msg",
+    "56": "wpa_config_parse_string",
     "60": "wpa_parse_wpa_ie_wrapper",
-    "28": "hostap_init"
+    "64": null,
+    "68": "wpa_michael_mic_failure",
+    "72": "wpa3_build_sae_msg",
+    "76": "wpa3_parse_sae_msg",
+    "80": "wpa3_hostap_handle_auth",
+    "84": "ieee80211_handle_rx_frm",
+    "88": "wpa_config_done",
+    "92": "owe_build_dhie",
+    "96": "owe_process_assoc_resp",
+    "100": "wpa_sta_clear_curr_pmksa",
+    "104": "wpa_config_reload",
+    "108": "wpa_parse_wpa_ie_scan_only_wrapper"
    },
-   "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 ieee80211_supplicant.o esp_wifi_register_wpa_cb_internal stores its argument to g_ic+436 (after calling unregister); esp_wifi_unregister_wpa_cb_internal frees it and stores 0. Census of other writers: see README (ptsto GWRITE --gfield g_ic:436:4 in the C3 run, the in-run writer check, romflow.py on the rev0/rev3/rev101 ROM listings: no ROM store to g_ic+436..439). The only caller of register is esp_supplicant_init (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582) with wpa_cb, os_zalloc'd at :532; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Table: struct wpa_funcs (esp_wifi_driver.h:138), 28 pointers; offset 48 is field 12, wpa_ap_rx_eapol. Its only assignment in components/ is esp_wpa_main.c:549 (wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol, under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y), before registration; no whole-struct writes to wpa_cb besides the zeroing allocation. Slot 60 is field 15, wpa_parse_wpa_ie, assigned only at esp_wpa_main.c:556 (wpa_cb->wpa_parse_wpa_ie = wpa_parse_wpa_ie_wrapper, unconditional), before registration. Slot 28 is field 7, wpa_ap_init, assigned only at esp_wpa_main.c:551 (wpa_cb->wpa_ap_init = hostap_init), before registration."
+   "provenance": "ESP-IDF v6.1.1. Holder: libnet80211 ieee80211_supplicant.o esp_wifi_register_wpa_cb_internal stores its argument to g_ic+436 (after calling unregister); esp_wifi_unregister_wpa_cb_internal frees it and stores 0. Census of other writers: see README (ptsto GWRITE --gfield g_ic:436:4 in the C3 run, the in-run writer check, romflow.py on the rev0/rev3/rev101 ROM listings: no ROM store to g_ic+436..439). The only caller of register is esp_supplicant_init (components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:582) with wpa_cb, os_zalloc'd at :532; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Table: struct wpa_funcs (esp_wifi_driver.h:138), 28 pointers; offset 48 is field 12, wpa_ap_rx_eapol. Its only assignment in components/ is esp_wpa_main.c:549 (wpa_cb->wpa_ap_rx_eapol = wpa_ap_rx_eapol, under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y), before registration; no whole-struct writes to wpa_cb besides the zeroing allocation. Slot 60 is field 15, wpa_parse_wpa_ie, assigned only at esp_wpa_main.c:556 (wpa_cb->wpa_parse_wpa_ie = wpa_parse_wpa_ie_wrapper, unconditional), before registration. Slot 28 is field 7, wpa_ap_init, assigned only at esp_wpa_main.c:551 (wpa_cb->wpa_ap_init = hostap_init), before registration. Slot 88 is field 22, wpa_config_done, assigned only at esp_wpa_main.c:560 (wpa_cb->wpa_config_done = wpa_config_done, unconditional), before registration (pt-maclist). Slot 12 is field 3, wpa_sta_connected_cb, assigned only at esp_wpa_main.c:541 (unconditional), before registration (pt-getie, added on claude/pt-maclist). Slot 0 is field 0, wpa_sta_init, assigned only at esp_wpa_main.c:537 (wpa_cb->wpa_sta_init = wpa_attach, unconditional), before registration (pt-getie, added on claude/pt-maclist). Whole table (pt-wpafuncs, 2026-12-22): every one of the 28 slots is declared; see wpafuncs/README.md for the slot-by-slot source table. In the default sdkconfig esp_supplicant_init (esp_wpa_main.c:524) fills the os_zalloc'd table at :537-562 (offsets 0-56 and 60, 64, 68, 88, 100, 104, 108; slots 32-52 and 28 under CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y; slot 64, wpa_config_bss, is set to NULL at :558), then calls esp_wifi_register_wpa3_ap_cb (:564; esp_wpa3.c:863-866, slot 80, under CONFIG_SAE && CONFIG_ESP_WIFI_SOFTAP_SUPPORT: ESP_WIFI_SOFTAP_SAE_SUPPORT default y), esp_wifi_register_wpa3_cb (:565; esp_wpa3.c:428-432, slots 72/76, CONFIG_WPA3_SAE: ESP_WIFI_ENABLE_WPA3_SAE default y), esp_wifi_register_owe_cb (:567; esp_owe.c:41-45, slots 92/96, CONFIG_OWE_STA: ESP_WIFI_ENABLE_WPA3_OWE_STA default y) and esp_supplicant_common_init (:571; esp_common.c:303, slot 84), all before registration at :582. The only other writer of the table's fields in components/ is esp_wifi_unregister_wpa3_cb (esp_wpa3.c:434-440, NULLs slots 72/76), which nothing calls (no caller in components/, no reference in the 17 pinned archives). Flash slot census (wpafuncs/slotflow.py, anchor-aware, all 17 archives): 27 of the 28 slots are loaded (not slot 24), only in libnet80211; no store into the table, no copy of the table pointer to memory, no return of it. ROM (wpafuncs/romwpa.py, rev0/rev3/rev101): no load of g_ic+436 and no slot read."
+  },
+  {
+   "name": "wpa2_funcs",
+   "holder": "g_ic:440",
+   "writers": [
+    "esp_wifi_register_wpa2_cb_internal",
+    "esp_wifi_unregister_wpa2_cb_internal"
+   ],
+   "slots": {
+    "0": "wpa2_ent_rx_eapol",
+    "4": "eap_start_eapol_timer",
+    "8": null,
+    "12": "eap_peer_sm_init",
+    "16": "eap_peer_sm_deinit"
+   },
+   "provenance": "ESP-IDF v6.1.1 (pt-maclist). Holder: libnet80211 esp_wifi_register_wpa2_cb_internal stores its argument to g_ic+440; esp_wifi_unregister_wpa2_cb_internal stores 0. Its only caller is esp_client_enable_fn (components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:844, queued by the public esp_wifi_sta_enterprise_enable, :887), with wpa2_cb os_zalloc'd at :850; register and unregister are declared only in esp_supplicant/src/esp_wifi_driver.h (not public API). Census of other writers: romflow.py on the rev0/rev3/rev101 ROM listings finds no ROM store to g_ic+440..443 and no store through g_ic at an unknown offset (stack/romflow440.txt; the same tool finds the known +582/+583 writers); flash: the run's anchor-aware GWRITE census (--gfield g_ic:440:4) and the in-run writer check (CBTABLE wpa2_funcs). Table: struct wpa2_funcs (esp_wifi_driver.h:169), 5 pointers, each assigned once at :856-859 before registration: slot 0 wpa2_ent_rx_eapol, slot 4 eap_start_eapol_timer, slot 8 (wpa2_get_state) never assigned in components/ (NULL from the zeroing allocation), slot 12 eap_peer_sm_init, slot 16 eap_peer_sm_deinit. No whole-struct writes to wpa2_cb besides the zeroing allocation."
   },
   {
    "name": "wapi_funcs",
@@ -151,6 +192,378 @@
    "ret": "untracked",
    "basis": "source",
    "provenance": "void *hostap_init(void), components/wpa_supplicant/esp_supplicant/src/esp_hostap.c:61 (ESP-IDF v6.1.1): takes no arguments and returns a struct hostapd_data it allocates itself (os_zalloc), or NULL: memory outside the model (untracked). The libnet80211 functions it calls are entry roots of the run."
+  },
+  "wpa_config_done": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "void wpa_config_done(void), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:275 (ESP-IDF v6.1.1): takes no arguments, returns nothing, and only calls esp_set_scan_ie(). Reached from wifi_set_config_process through wpa_funcs slot 88 (pt-maclist)."
+  },
+  "wpa2_ent_rx_eapol": {
+   "nargs": 4,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int wpa2_ent_rx_eapol(u8 *src_addr, u8 *buf, u32 len, uint8_t *bssid), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:524 (ESP-IDF v6.1.1): the three pointers modelled as retained (conservative). Four arguments."
+  },
+  "eap_start_eapol_timer": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int eap_start_eapol_timer(void), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:658 (ESP-IDF v6.1.1). No arguments."
+  },
+  "eap_peer_sm_init": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static int eap_peer_sm_init(void), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:720 (ESP-IDF v6.1.1). No arguments."
+  },
+  "eap_peer_sm_deinit": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static void eap_peer_sm_deinit(void), components/wpa_supplicant/esp_supplicant/src/esp_eap_client.c:804 (ESP-IDF v6.1.1). No arguments."
+  },
+  "wpa_sta_connected_cb": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "static void wpa_sta_connected_cb(uint8_t *bssid), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:313 (ESP-IDF v6.1.1), installed as wpa_cb->wpa_sta_connected_cb at :541 (struct wpa_funcs offset 12, esp_wifi_driver.h). It only calls supplicant_sta_conn_handler(bssid) (esp_common.c:340). Under the default CONFIG_IEEE80211KV (ESP_WIFI_RRM_SUPPORT and ESP_WIFI_WNM_SUPPORT default y) that passes bssid only to wpa_bss_get_bssid (bss.c:429), which os_memcmp's 6 bytes of it against each cached entry. The rest (parse_elems on the cached bss, wpa_bss_flush, register_mgmt_frames, clear_bssid_flag_and_channel) does not use bssid. So it reads its argument, keeps and writes nothing; one argument. Reached from cnx_auth_done+0x4fc (pt-getie)."
+  },
+  "wpa_attach": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "basis": "source",
+   "provenance": "bool wpa_attach(void), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:136 (ESP-IDF v6.1.1), installed as wpa_cb->wpa_sta_init at :537 (struct wpa_funcs offset 0, esp_wifi_driver.h). No arguments. Called through slot 0 at wifi_station_start+0x4c (pt-getie)."
+  },
+  "wpa_deattach": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "provenance": "bool wpa_deattach(void), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:196 (ESP-IDF v6.1.1), installed at :538 (slot 4, wpa_sta_deinit). No arguments; tears down supplicant state (esp_wpa3_free_sae_data, the WPS/EAP disable hooks, esp_wifi_register_eapol_txdonecb_internal(NULL), wpa_sm_deinit) and returns true. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_sta_connect": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "scalar",
+   "provenance": "int wpa_sta_connect(uint8_t *bssid), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:243 (ESP-IDF v6.1.1), installed at :540 (slot 8). bssid is read by wpa_config_profile/wpa_config_bss (copied into supplicant state) and handed back to libnet80211 (esp_set_assoc_ie at :260, esp_wifi_sta_connect_internal at :270): modelled as retained (conservative). One argument; returns an int status. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_sta_disconnected_cb": {
+   "nargs": 1,
+   "args": [
+    {}
+   ],
+   "ret": "void",
+   "provenance": "static void wpa_sta_disconnected_cb(uint8_t reason_code), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:318 (ESP-IDF v6.1.1), installed at :542 (slot 16). One scalar argument (a reason code); clears supplicant PMKSA/replay state, calls the WPS hook and supplicant_sta_disconn_handler. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_sm_rx_eapol": {
+   "nargs": 3,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {}
+   ],
+   "ret": "scalar",
+   "provenance": "int wpa_sm_rx_eapol(u8 *src_addr, u8 *buf, u32 len), components/wpa_supplicant/src/rsn_supp/wpa.c:2106 (ESP-IDF v6.1.1), installed at esp_wpa_main.c:539 (slot 20). The EAPOL frame and source address are parsed and copied into supplicant state; both pointers modelled as retained (conservative). Three arguments. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_sta_in_4way_handshake": {
+   "nargs": 0,
+   "args": [],
+   "ret": "scalar",
+   "provenance": "bool wpa_sta_in_4way_handshake(void), components/wpa_supplicant/src/rsn_supp/wpa.c:3090 (ESP-IDF v6.1.1), installed at esp_wpa_main.c:543 (slot 24). No arguments; reads gWpaSm's state. No flash load of slot 24 was found (wpafuncs/slotflow.py); declared for completeness.",
+   "basis": "source"
+  },
+  "hostap_deinit": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "scalar",
+   "provenance": "bool hostap_deinit(void *data), components/wpa_supplicant/esp_supplicant/src/esp_hostap.c:337 (ESP-IDF v6.1.1), installed at esp_wpa_main.c:552 (slot 32, CONFIG_ESP_WIFI_SOFTAP_SUPPORT, default y). data is the struct hostapd_data that hostap_init (slot 28) allocated; hostapd_cleanup frees it: modelled as retained (conservative). One argument. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "hostap_sta_join": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true,
+     "cesc": true,
+     "wdeep": true
+    }
+   ],
+   "ret": "scalar",
+   "provenance": "static bool hostap_sta_join(wpa_station_join_param_t *join), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:407 (ESP-IDF v6.1.1), installed at :546 (slot 36, SoftAP, default y). join (esp_wifi_driver.h:123-136) is read: the pointers it holds (sm, bssid, wpa_ie, rsnxe, pmf_enable, pairwise_cipher, rsn_selection_ie, owe_dhie) are handed to supplicant code and back to libnet80211 (esp_wifi_ap_is_sta_sae_reauth_node, esp_send_assoc_resp, esp_wifi_ap_deauth_internal): cesc. It writes through them (*join->sm at :447 and :504 with NULL or a supplicant-allocated sta_info, untracked as for hostap_init's return; *pmf_enable and *pairwise_cipher via hostap_new_assoc_sta): wdeep (data). join itself is not written or kept. One argument. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_ap_remove": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true
+    }
+   ],
+   "ret": "scalar",
+   "provenance": "bool wpa_ap_remove(u8 *bssid), components/wpa_supplicant/esp_supplicant/src/esp_hostap.c:614 (ESP-IDF v6.1.1), installed at esp_wpa_main.c:547 (slot 40, SoftAP). bssid is only compared (ap_get_sta_internal, components/wpa_supplicant/src/ap/sta_info.c:106-114, os_memcmp of 6 bytes); the copy at :638 is under CONFIG_WPS_REGISTRAR (ESP_WIFI_WPS_SOFTAP_REGISTRAR default n) and copies bytes only. Read only, not kept. One argument. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_ap_get_wpa_ie": {
+   "nargs": 1,
+   "args": [
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       4
+      ]
+     ]
+    }
+   ],
+   "ret": "untracked",
+   "provenance": "uint8_t *wpa_ap_get_wpa_ie(size_t *ie_len), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:150 (ESP-IDF v6.1.1), installed at :548 (slot 44, SoftAP). Stores the length (a size_t, data) at *ie_len and returns hapd->wpa_auth->wpa_ie, supplicant-allocated memory outside the model (untracked), or NULL. One argument. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_ap_get_peer_spp_msg": {
+   "nargs": 3,
+   "args": [
+    {
+     "ptr": true
+    },
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "ret": "void",
+   "provenance": "void wpa_ap_get_peer_spp_msg(void *sm_data, bool *spp_cap, bool *spp_req), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:184 (ESP-IDF v6.1.1), installed at :550 (slot 52, SoftAP). Reads sm_data (a struct sta_info that hostap_sta_join stored), writes one bool (data) at each of spp_cap and spp_req, keeps nothing. Three arguments.",
+   "basis": "source"
+  },
+  "wpa_config_parse_string": {
+   "nargs": 2,
+   "args": [
+    {
+     "ptr": true
+    },
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       4
+      ]
+     ]
+    }
+   ],
+   "ret": "untracked",
+   "provenance": "char *wpa_config_parse_string(const char *value, size_t *len), components/wpa_supplicant/src/utils/common.c:310 (ESP-IDF v6.1.1), installed at esp_wpa_main.c:555 (slot 56). Reads the string value, stores a length (data) at *len, returns a fresh allocation (dup_binstr/os_malloc) or NULL: untracked. Two arguments.",
+   "basis": "source"
+  },
+  "wpa_michael_mic_failure": {
+   "nargs": 1,
+   "args": [
+    {}
+   ],
+   "ret": "scalar",
+   "provenance": "int wpa_michael_mic_failure(u16 isunicast), components/wpa_supplicant/src/rsn_supp/wpa.c:2982 (ESP-IDF v6.1.1), installed at esp_wpa_main.c:559 (slot 68). One scalar argument. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa3_build_sae_msg": {
+   "nargs": 3,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       4
+      ]
+     ]
+    }
+   ],
+   "ret": "untracked",
+   "provenance": "static u8 *wpa3_build_sae_msg(u8 *bssid, u32 sae_msg_type, size_t *sae_msg_len), components/wpa_supplicant/esp_supplicant/src/esp_wpa3.c:245 (ESP-IDF v6.1.1), installed by esp_wifi_register_wpa3_cb (:430, CONFIG_WPA3_SAE, default y) at slot 72. bssid goes to wpa3_build_sae_commit (:30), which copies it and hands it back to libnet80211 (esp_wifi_sta_get_ie at :57/:64): modelled as retained (conservative). Stores a length (data) at *sae_msg_len; returns the payload of the supplicant's g_sae_commit/g_sae_confirm wpabuf or NULL: untracked. Three arguments. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa3_parse_sae_msg": {
+   "nargs": 4,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {},
+    {}
+   ],
+   "ret": "scalar",
+   "provenance": "static int wpa3_parse_sae_msg(u8 *buf, size_t len, u32 sae_msg_type, u16 status), components/wpa_supplicant/esp_supplicant/src/esp_wpa3.c:407 (ESP-IDF v6.1.1), installed at :431 (slot 76, CONFIG_WPA3_SAE, default y). Parses the SAE frame body; buf modelled as retained (conservative). Four arguments. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa3_hostap_handle_auth": {
+   "nargs": 5,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {},
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    }
+   ],
+   "ret": "scalar",
+   "provenance": "static int wpa3_hostap_handle_auth(u8 *buf, size_t len, u32 auth_transaction, u16 status, u8 *bssid), components/wpa_supplicant/esp_supplicant/src/esp_wpa3.c:779 (ESP-IDF v6.1.1), installed by esp_wifi_register_wpa3_ap_cb (:865; CONFIG_SAE && SoftAP, ESP_WIFI_SOFTAP_SAE_SUPPORT default y) at slot 80. Copies buf and bssid into allocations queued to the WPA3 task (auth_sae_queue at :794; os_memcpy at :810-813) and compares bssid (ap_get_sta_internal); both pointers modelled as retained (conservative). Five arguments. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "ieee80211_handle_rx_frm": {
+   "nargs": 8,
+   "args": [
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {},
+    {},
+    {}
+   ],
+   "ret": "scalar",
+   "provenance": "static int ieee80211_handle_rx_frm(u8 type, u8 *frame, size_t len, u8 *sender, int8_t rssi, u8 channel, u64 current_tsf), components/wpa_supplicant/esp_supplicant/src/esp_common.c:218 (ESP-IDF v6.1.1), installed by esp_supplicant_common_init (:303) at slot 84 before registration. RV32 ILP32: current_tsf takes a6/a7, so eight argument registers. frame and sender are parsed and copied into supplicant scan/RRM/WNM state (esp_handle_beacon_probe, mgmt_rx_action, wpa_sm_notify_assoc): both modelled as retained (conservative). Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "owe_build_dhie": {
+   "nargs": 1,
+   "args": [
+    {}
+   ],
+   "ret": "untracked",
+   "provenance": "uint8_t *owe_build_dhie(uint16_t group), components/wpa_supplicant/esp_supplicant/src/esp_owe.c:20 (ESP-IDF v6.1.1), installed by esp_wifi_register_owe_cb (:43, CONFIG_OWE_STA: ESP_WIFI_ENABLE_WPA3_OWE_STA default y) at slot 92. One scalar argument; returns the supplicant's struct wpabuf (owe_build_assoc_req) or NULL: untracked.",
+   "basis": "source"
+  },
+  "owe_process_assoc_resp": {
+   "nargs": 4,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {}
+   ],
+   "ret": "scalar",
+   "provenance": "int owe_process_assoc_resp(const u8 *rsn_ie, size_t rsn_len, const uint8_t *dh_ie, size_t dh_len), components/wpa_supplicant/src/rsn_supp/wpa.c:3342 (ESP-IDF v6.1.1), installed by esp_wifi_register_owe_cb (esp_owe.c:44) at slot 96. Interface only: both pointers modelled as retained (conservative). Four arguments. Calls into libnet80211 go through functions that are entry roots of the run (entry_refs.tsv: every ESP-IDF reference).",
+   "basis": "source"
+  },
+  "wpa_sta_clear_curr_pmksa": {
+   "nargs": 0,
+   "args": [],
+   "ret": "void",
+   "provenance": "void wpa_sta_clear_curr_pmksa(void), components/wpa_supplicant/src/rsn_supp/wpa.c:3114 (ESP-IDF v6.1.1), installed at esp_wpa_main.c:561 (slot 100). No arguments.",
+   "basis": "source"
+  },
+  "wpa_config_reload": {
+   "nargs": 0,
+   "args": [],
+   "ret": "void",
+   "provenance": "static void wpa_config_reload(void), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:237 (ESP-IDF v6.1.1), installed at :562 (slot 104). No arguments; flushes the PMKSA cache.",
+   "basis": "source"
+  },
+  "wpa_parse_wpa_ie_scan_only_wrapper": {
+   "nargs": 3,
+   "args": [
+    {
+     "ptr": true,
+     "retain": true
+    },
+    {},
+    {
+     "ptr": true,
+     "write": [
+      [
+       0,
+       36
+      ]
+     ],
+     "wval": "ptr"
+    }
+   ],
+   "ret": "scalar",
+   "provenance": "int wpa_parse_wpa_ie_scan_only_wrapper(const u8 *wpa_ie, size_t wpa_ie_len, wifi_wpa_ie_t *data), components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:306 (ESP-IDF v6.1.1), installed at :557 (slot 108). The same interface as wpa_parse_wpa_ie_wrapper (slot 60), through the same wpa_parse_wpa_ie_to_public (:280-299): fills the 36-byte wifi_wpa_ie_t; data->pmkid may point into wpa_ie, so wpa_ie is modelled as retained and the written words as possibly pointers. Interface only; three arguments.",
+   "basis": "source"
   }
  }
 }

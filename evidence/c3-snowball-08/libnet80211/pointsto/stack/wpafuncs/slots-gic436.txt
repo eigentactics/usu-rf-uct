@@ -1,0 +1,324 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# slotflow.py --holder 436 all.dis=g_ic,ieee80211.o:.LANCHOR5,ieee80211.o:.bss.g_ic (all.dis: objdump -dr --no-show-raw-insn of the 17 archives in sdk/c3-radio-archives.sha256, ESP-IDF v6.1.1). Rows: kind, member, function, offset, info, context. No instruction text.
+# slotflow.py holder 436; functions 6184; followed entries 199
+#  G_STORE_ANY_OFFSET   32
+#  HOLDER_LOAD          72
+#  HOLDER_STORE         2
+#  INDIRECT_JUMP        784
+#  MAYBE_SLOT           19
+#  SLOT_CALL            71
+#  SLOT_LOAD            78
+#  SLOT_TAIL            1
+#  T_ESCAPE_ARG         9
+SLOT 0	load sites 1	call sites 1
+SLOT 4	load sites 1	call sites 1
+SLOT 8	load sites 1	call sites 1
+SLOT 12	load sites 1	call sites 1
+SLOT 16	load sites 3	call sites 3
+SLOT 20	load sites 1	call sites 1
+SLOT 28	load sites 1	call sites 1
+SLOT 32	load sites 1	call sites 1
+SLOT 36	load sites 1	call sites 1
+SLOT 40	load sites 1	call sites 1
+SLOT 44	load sites 3	call sites 3
+SLOT 48	load sites 2	call sites 1
+SLOT 52	load sites 1	call sites 1
+SLOT 56	load sites 1	call sites 1
+SLOT 60	load sites 6	call sites 5
+SLOT 64	load sites 1	call sites 1
+SLOT 68	load sites 1	call sites 1
+SLOT 72	load sites 2	call sites 1
+SLOT 76	load sites 2	call sites 1
+SLOT 80	load sites 3	call sites 1
+SLOT 84	load sites 5	call sites 5
+SLOT 88	load sites 1	call sites 1
+SLOT 92	load sites 1	call sites 1
+SLOT 96	load sites 1	call sites 1
+SLOT 100	load sites 2	call sites 2
+SLOT 104	load sites 1	call sites 1
+SLOT 108	load sites 3	call sites 3
+MAYBE_SLOT           ieee80211_crypto.o       ieee80211_crypto_encap                   0x62     {'width': 4, 'off': 160} 
+MAYBE_SLOT           ieee80211_crypto.o       ieee80211_crypto_decap                   0x96     {'width': 4, 'off': 160} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_size.part.0             0x1c     {'width': 4, 'off': 4} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_size.part.0             0x20     {'width': 2, 'off': 8} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_size.part.0             0x2e     {'width': 4, 'off': 4} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_size.part.0             0x32     {'width': 2, 'off': 8} 
+MAYBE_SLOT           ieee80211_output.o       is_wapi_alloc_tx_buf                     0x20     {'width': 4, 'off': 160} 
+HOLDER_LOAD          ieee80211_output.o       ieee80211_add_dh_param                   0x4      {'width': 4} 
+SLOT_LOAD            ieee80211_output.o       ieee80211_add_dh_param                   0xc      {'width': 4, 'slots': [92]} 
+SLOT_CALL            ieee80211_output.o       ieee80211_add_dh_param                   0x16     {'slots': [92]} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_set                     0x32     {'width': 4, 'off': 4} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_set                     0x36     {'width': 2, 'off': 8} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_set                     0x46     {'width': 2, 'off': 8} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_set                     0x56     {'width': 4, 'off': 4} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_set                     0x5a     {'width': 2, 'off': 8} 
+MAYBE_SLOT           ieee80211_output.o       ieee80211_vnd_ie_set                     0x6c     {'width': 2, 'off': 8} 
+HOLDER_LOAD          ieee80211_output.o       ieee80211_auth_construct                 0x7c     {'width': 4} 
+SLOT_LOAD            ieee80211_output.o       ieee80211_auth_construct                 0x84     {'width': 4, 'slots': [72]} 
+SLOT_CALL            ieee80211_output.o       ieee80211_auth_construct                 0x8a     {'slots': [72]} 
+HOLDER_LOAD          ieee80211_output.o       ieee80211_alloc_proberesp                0x8e     {'width': 4} 
+SLOT_LOAD            ieee80211_output.o       ieee80211_alloc_proberesp                0x94     {'width': 4, 'slots': [44]} 
+SLOT_CALL            ieee80211_output.o       ieee80211_alloc_proberesp                0x96     {'slots': [44]} 
+HOLDER_LOAD          ieee80211_output.o       ieee80211_beacon_construct               0x1ac    {'width': 4} 
+SLOT_LOAD            ieee80211_output.o       ieee80211_beacon_construct               0x1b4    {'width': 4, 'slots': [44]} 
+SLOT_CALL            ieee80211_output.o       ieee80211_beacon_construct               0x1b6    {'slots': [44]} 
+HOLDER_LOAD          ieee80211_output.o       ieee80211_beacon_alloc                   0x88     {'width': 4} 
+SLOT_LOAD            ieee80211_output.o       ieee80211_beacon_alloc                   0x8e     {'width': 4, 'slots': [44]} 
+SLOT_CALL            ieee80211_output.o       ieee80211_beacon_alloc                   0x90     {'slots': [44]} 
+HOLDER_LOAD          ieee80211_hostap.o       ieee80211_hostap_attach                  0x6c     {'width': 4} 
+SLOT_LOAD            ieee80211_hostap.o       ieee80211_hostap_attach                  0xc8     {'width': 4, 'slots': [28]} 
+SLOT_CALL            ieee80211_hostap.o       ieee80211_hostap_attach                  0xca     {'slots': [28]} 
+HOLDER_LOAD          ieee80211_hostap.o       wifi_softap_stop                         0x11c    {'width': 4} 
+SLOT_LOAD            ieee80211_hostap.o       wifi_softap_stop                         0x1bc    {'width': 4, 'slots': [32]} 
+SLOT_CALL            ieee80211_hostap.o       wifi_softap_stop                         0x1be    {'slots': [32]} 
+G_STORE_ANY_OFFSET   ieee80211_hostap.o       hostap_recv_mgmt                         0xafc    {'width': 4} 
+HOLDER_LOAD          ieee80211_hostap.o       hostap_recv_mgmt                         0x7ca    {'width': 4} 
+SLOT_LOAD            ieee80211_hostap.o       hostap_recv_mgmt                         0x7ce    {'width': 4, 'slots': [80]} 
+SLOT_CALL            ieee80211_hostap.o       hostap_recv_mgmt                         0x86a    {'slots': [80]} 
+HOLDER_LOAD          ieee80211_hostap.o       hostap_recv_mgmt                         0x85a    {'width': 4} 
+SLOT_LOAD            ieee80211_hostap.o       hostap_recv_mgmt                         0x85e    {'width': 4, 'slots': [80]} 
+HOLDER_LOAD          ieee80211_hostap.o       hostap_input                             0x668    {'width': 4} 
+SLOT_LOAD            ieee80211_hostap.o       hostap_input                             0x674    {'width': 4, 'slots': [48]} 
+SLOT_CALL            ieee80211_hostap.o       hostap_input                             0x682    {'slots': [48]} 
+HOLDER_LOAD          ieee80211_hostap.o       hostap_input                             0x6bc    {'width': 4} 
+SLOT_LOAD            ieee80211_hostap.o       hostap_input                             0x6c8    {'width': 4, 'slots': [48]} 
+G_STORE_ANY_OFFSET   ieee80211_power.o        ieee80211_set_tim                        0x4a     {'width': 1} 
+G_STORE_ANY_OFFSET   ieee80211_power.o        ieee80211_set_tim                        0x66     {'width': 1} 
+MAYBE_SLOT           wl_offchan.o             offchan_txop_start                       0x1fa    {'width': 4, 'off': 160} 
+MAYBE_SLOT           wl_offchan.o             offchan_txop_start                       0x238    {'width': 4, 'off': 160} 
+MAYBE_SLOT           wl_offchan.o             offchan_txop_start                       0x306    {'width': 4, 'off': 160} 
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0xf8     {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x100    {'width': 4, 'slots': [60]} 
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x112    {'width': 4, 'slots': [108]} 
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x118    {'slots': [108]} 
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x134    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x13c    {'width': 4, 'slots': [60]} 
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x14e    {'width': 4, 'slots': [108]} 
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x154    {'slots': [108]} 
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x25a    {'slots': [60]} 
+T_ESCAPE_ARG         ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x25a    indirect 
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x178    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x180    {'width': 4, 'slots': [60]} 
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x192    {'width': 4, 'slots': [108]} 
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x196    {'slots': [108]} 
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x280    {'slots': [60]} 
+T_ESCAPE_ARG         ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x280    indirect 
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x30c    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x310    {'width': 4, 'slots': [84]} 
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x33e    {'slots': [84]} 
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x230    {'slots': [60]} 
+T_ESCAPE_ARG         ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x230    indirect 
+HOLDER_LOAD          ieee80211_scan.o         scan_profile_check                       0x4f8    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_profile_check                       0x500    {'width': 4, 'slots': [60]} 
+HOLDER_LOAD          ieee80211_scan.o         scan_profile_check                       0x57c    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_profile_check                       0x584    {'width': 4, 'slots': [56]} 
+SLOT_CALL            ieee80211_scan.o         scan_profile_check                       0x58c    {'slots': [56]} 
+HOLDER_LOAD          ieee80211_scan.o         scan_profile_check                       0x1e2    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_profile_check                       0x1ea    {'width': 4, 'slots': [60]} 
+SLOT_CALL            ieee80211_scan.o         scan_profile_check                       0x1f8    {'slots': [60]} 
+HOLDER_LOAD          ieee80211_scan.o         scan_profile_check                       0x29c    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_profile_check                       0x2a2    {'width': 4, 'slots': [60]} 
+SLOT_CALL            ieee80211_scan.o         scan_profile_check                       0x2ae    {'slots': [60]} 
+HOLDER_LOAD          ieee80211_scan.o         scan_parse_beacon                        0x86e    {'width': 4} 
+SLOT_LOAD            ieee80211_scan.o         scan_parse_beacon                        0x872    {'width': 4, 'slots': [84]} 
+SLOT_CALL            ieee80211_scan.o         scan_parse_beacon                        0x8ec    {'slots': [84]} 
+G_STORE_ANY_OFFSET   ieee80211_ht.o           ampdu_free_rx_ba_index                   0x2a     {'width': 1} 
+G_STORE_ANY_OFFSET   ieee80211_ht.o           ampdu_alloc_rx_ba_index                  0x68     {'width': 1} 
+G_STORE_ANY_OFFSET   ieee80211_supplicant.o   ieee80211_set_key                        0x4a     {'width': 4} 
+HOLDER_LOAD          ieee80211_supplicant.o   esp_wifi_unregister_wpa_cb_internal      0x8      {'width': 4} 
+T_ESCAPE_ARG         ieee80211_supplicant.o   esp_wifi_unregister_wpa_cb_internal      0x24     indirect 
+HOLDER_STORE         ieee80211_supplicant.o   esp_wifi_unregister_wpa_cb_internal      0x28     {'width': 4} 
+HOLDER_STORE         ieee80211_supplicant.o   esp_wifi_register_wpa_cb_internal        0x16     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_supplicant.o   ieee80211_mt_key_set_mask                0x1a     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_supplicant.o   ieee80211_mt_key_clear_mask              0x1e     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_supplicant.o   clear_ic_key                             0x2e     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_supplicant.o   esp_wifi_set_ap_key_internal             0x66     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        wifi_station_set_config_local_2.constprop.0 0x456    {'width': 1} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        _do_wifi_stop                            0xdc     {'width': 2} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        _do_wifi_stop                            0xe0     {'width': 2} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        _do_wifi_stop                            0xe4     {'width': 2} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        _do_wifi_stop                            0xe8     {'width': 1} 
+HOLDER_LOAD          ieee80211_ioctl.o        wifi_softap_set_config                   0x140    {'width': 4} 
+SLOT_LOAD            ieee80211_ioctl.o        wifi_softap_set_config                   0x144    {'width': 4, 'slots': [80]} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        wifi_connect_process                     0x2c4    {'width': 1} 
+HOLDER_LOAD          ieee80211_ioctl.o        wifi_set_config_process                  0x4a8    {'width': 4} 
+SLOT_LOAD            ieee80211_ioctl.o        wifi_set_config_process                  0x590    {'width': 4, 'slots': [88]} 
+SLOT_CALL            ieee80211_ioctl.o        wifi_set_config_process                  0x592    {'slots': [88]} 
+HOLDER_LOAD          ieee80211_ioctl.o        wifi_set_config_process                  0x4d6    {'width': 4} 
+SLOT_LOAD            ieee80211_ioctl.o        wifi_set_config_process                  0x4da    {'width': 4, 'slots': [104]} 
+SLOT_CALL            ieee80211_ioctl.o        wifi_set_config_process                  0x4de    {'slots': [104]} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        wifi_set_vnd_ie_process                  0xa0     {'width': 4} 
+MAYBE_SLOT           ieee80211_ioctl.o        wifi_set_vnd_ie_process                  0xc0     {'width': 4, 'off': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        wifi_set_vnd_ie_process                  0xd2     {'width': 4} 
+MAYBE_SLOT           ieee80211_ioctl.o        wifi_set_vnd_ie_process                  0x120    {'width': 4, 'off': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        wifi_set_vnd_ie_process                  0x148    {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x64     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x74     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x7e     {'width': 1} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x8a     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0xaa     {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x122    {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x132    {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x13a    {'width': 1} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x146    {'width': 4} 
+G_STORE_ANY_OFFSET   ieee80211_ioctl.o        ieee80211_set_appie                      0x162    {'width': 4} 
+HOLDER_LOAD          wl_cnx.o                 cnx_do_handoff                           0x114    {'width': 4} 
+SLOT_LOAD            wl_cnx.o                 cnx_do_handoff                           0x11e    {'width': 4, 'slots': [16]} 
+SLOT_CALL            wl_cnx.o                 cnx_do_handoff                           0x120    {'slots': [16]} 
+HOLDER_LOAD          wl_cnx.o                 cnx_do_handoff                           0x28c    {'width': 4} 
+SLOT_LOAD            wl_cnx.o                 cnx_do_handoff                           0x2de    {'width': 4, 'slots': [8]} 
+SLOT_CALL            wl_cnx.o                 cnx_do_handoff                           0x2e2    {'slots': [8]} 
+G_STORE_ANY_OFFSET   wl_cnx.o                 cnx_node_alloc                           0xee     {'width': 4} 
+HOLDER_LOAD          wl_cnx.o                 cnx_node_remove                          0x54     {'width': 4} 
+SLOT_LOAD            wl_cnx.o                 cnx_node_remove                          0x5a     {'width': 4, 'slots': [40]} 
+SLOT_CALL            wl_cnx.o                 cnx_node_remove                          0x60     {'slots': [40]} 
+G_STORE_ANY_OFFSET   wl_cnx.o                 cnx_node_remove                          0x98     {'width': 4} 
+HOLDER_LOAD          wl_cnx.o                 cnx_sta_leave                            0x20e    {'width': 4} 
+SLOT_LOAD            wl_cnx.o                 cnx_sta_leave                            0x212    {'width': 4, 'slots': [100]} 
+SLOT_CALL            wl_cnx.o                 cnx_sta_leave                            0x214    {'slots': [100]} 
+HOLDER_LOAD          wl_cnx.o                 cnx_node_join                            0x24a    {'width': 4} 
+SLOT_LOAD            wl_cnx.o                 cnx_node_join                            0x24e    {'width': 4, 'slots': [36]} 
+SLOT_CALL            wl_cnx.o                 cnx_node_join                            0x250    {'slots': [36]} 
+HOLDER_LOAD          wl_cnx.o                 cnx_node_join                            0x25a    {'width': 4} 
+SLOT_LOAD            wl_cnx.o                 cnx_node_join                            0x266    {'width': 4, 'slots': [52]} 
+SLOT_CALL            wl_cnx.o                 cnx_node_join                            0x270    {'slots': [52]} 
+HOLDER_LOAD          wl_cnx.o                 cnx_auth_done                            0x4f6    {'width': 4} 
+SLOT_LOAD            wl_cnx.o                 cnx_auth_done                            0x4fa    {'width': 4, 'slots': [12]} 
+SLOT_CALL            wl_cnx.o                 cnx_auth_done                            0x4fc    {'slots': [12]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_rx_eapol                             0x15a    {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_rx_eapol                             0x162    {'width': 4, 'slots': [64]} 
+SLOT_CALL            ieee80211_sta.o          sta_rx_eapol                             0x16a    {'slots': [64]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_rx_eapol                             0x1fa    {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_rx_eapol                             0x208    {'width': 4, 'slots': [20]} 
+SLOT_CALL            ieee80211_sta.o          sta_rx_eapol                             0x214    {'slots': [20]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_michael_mic_failure                  0x4      {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_michael_mic_failure                  0xa      {'width': 4, 'slots': [68]} 
+SLOT_TAIL            ieee80211_sta.o          sta_michael_mic_failure                  0xe      {'slots': [68]} 
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_start                       0x28     {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          wifi_station_start                       0x46     {'width': 4, 'slots': [0]} 
+SLOT_CALL            ieee80211_sta.o          wifi_station_start                       0x4c     {'slots': [0]} 
+T_ESCAPE_ARG         ieee80211_sta.o          wifi_station_start                       0x4c     indirect 
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} 
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_is_wpa3_enabled                      0x4      {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_is_wpa3_enabled                      0xa      {'width': 4, 'slots': [72]} 
+SLOT_LOAD            ieee80211_sta.o          sta_is_wpa3_enabled                      0xe      {'width': 4, 'slots': [76]} 
+HOLDER_LOAD          ieee80211_sta.o          ieee80211_sta_new_state                  0xc36    {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          ieee80211_sta_new_state                  0xc3e    {'width': 4, 'slots': [16]} 
+SLOT_CALL            ieee80211_sta.o          ieee80211_sta_new_state                  0xc40    {'slots': [16]} 
+HOLDER_LOAD          ieee80211_sta.o          ieee80211_sta_new_state                  0x3f2    {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          ieee80211_sta_new_state                  0x3fa    {'width': 4, 'slots': [16]} 
+SLOT_CALL            ieee80211_sta.o          ieee80211_sta_new_state                  0x3fc    {'slots': [16]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_auth_sae                             0x66     {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_auth_sae                             0x6e     {'width': 4, 'slots': [76]} 
+SLOT_CALL            ieee80211_sta.o          sta_auth_sae                             0x72     {'slots': [76]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_retry_assoc                          0x4e     {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_retry_assoc                          0x52     {'width': 4, 'slots': [100]} 
+SLOT_CALL            ieee80211_sta.o          sta_retry_assoc                          0x54     {'slots': [100]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_recv_assoc                           0x462    {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_recv_assoc                           0x46a    {'width': 4, 'slots': [96]} 
+SLOT_CALL            ieee80211_sta.o          sta_recv_assoc                           0x46e    {'slots': [96]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_recv_mgmt                            0xd8     {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_recv_mgmt                            0xdc     {'width': 4, 'slots': [84]} 
+SLOT_CALL            ieee80211_sta.o          sta_recv_mgmt                            0x11a    {'slots': [84]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_recv_mgmt                            0x6ae    {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_recv_mgmt                            0x6b6    {'width': 4, 'slots': [84]} 
+SLOT_CALL            ieee80211_sta.o          sta_recv_mgmt                            0x6e4    {'slots': [84]} 
+HOLDER_LOAD          ieee80211_sta.o          sta_recv_mgmt                            0x9fc    {'width': 4} 
+SLOT_LOAD            ieee80211_sta.o          sta_recv_mgmt                            0xa00    {'width': 4, 'slots': [84]} 
+SLOT_CALL            ieee80211_sta.o          sta_recv_mgmt                            0xb3c    {'slots': [84]} 
+HOLDER_LOAD          ieee80211_sta.o          ieee80211_sta_new_state                  0xc36    {'width': 4} entry {'a0': [('G', 0)], 'a5': [('G', 0)]}
+SLOT_LOAD            ieee80211_sta.o          ieee80211_sta_new_state                  0xc3e    {'width': 4, 'slots': [16]} entry {'a0': [('G', 0)], 'a5': [('G', 0)]}
+SLOT_CALL            ieee80211_sta.o          ieee80211_sta_new_state                  0xc40    {'slots': [16]} entry {'a0': [('G', 0)], 'a5': [('G', 0)]}
+HOLDER_LOAD          ieee80211_sta.o          ieee80211_sta_new_state                  0x3f2    {'width': 4} entry {'a0': [('G', 0)], 'a5': [('G', 0)]}
+SLOT_LOAD            ieee80211_sta.o          ieee80211_sta_new_state                  0x3fa    {'width': 4, 'slots': [16]} entry {'a0': [('G', 0)], 'a5': [('G', 0)]}
+SLOT_CALL            ieee80211_sta.o          ieee80211_sta_new_state                  0x3fc    {'slots': [16]} entry {'a0': [('G', 0)], 'a5': [('G', 0)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', None)], 'a5': [('G', None)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', None)], 'a5': [('G', None)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', None)], 'a5': [('G', None)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14), ('G', 15), ('G', 16)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804), ('G', 810), ('G', 816)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14), ('G', 15), ('G', 16)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804), ('G', 810), ('G', 816)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14), ('G', 15), ('G', 16)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804), ('G', 810), ('G', 816)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14), ('G', 15)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804), ('G', 810)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14), ('G', 15)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804), ('G', 810)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14), ('G', 15)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804), ('G', 810)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13), ('G', 14)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798), ('G', 804)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12), ('G', 13)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792), ('G', 798)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11), ('G', 12)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786), ('G', 792)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10), ('G', 11)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780), ('G', 786)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9), ('G', 10)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774), ('G', 780)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8), ('G', 9)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768), ('G', 774)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7), ('G', 8)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762), ('G', 768)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6), ('G', 7)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756), ('G', 762)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5), ('G', 6)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750), ('G', 756)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4), ('G', 5)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744), ('G', 750)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3), ('G', 4)], 'a5': [('G', 726), ('G', 732), ('G', 738), ('G', 744)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3)], 'a5': [('G', 726), ('G', 732), ('G', 738)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3)], 'a5': [('G', 726), ('G', 732), ('G', 738)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2), ('G', 3)], 'a5': [('G', 726), ('G', 732), ('G', 738)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2)], 'a5': [('G', 726), ('G', 732)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2)], 'a5': [('G', 726), ('G', 732)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1), ('G', 2)], 'a5': [('G', 726), ('G', 732)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_stop                        0xb8     {'width': 4} entry {'a3': [('G', 750)], 'a4': [('G', 1)], 'a5': [('G', 726)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_stop                        0xbe     {'width': 4, 'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1)], 'a5': [('G', 726)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_stop                        0xc0     {'slots': [4]} entry {'a3': [('G', 750)], 'a4': [('G', 1)], 'a5': [('G', 726)]}
+HOLDER_LOAD          ieee80211_sta.o          wifi_station_start                       0x28     {'width': 4} entry {'a0': [('G', 526)]}
+SLOT_LOAD            ieee80211_sta.o          wifi_station_start                       0x46     {'width': 4, 'slots': [0]} entry {'a0': [('G', 526)]}
+SLOT_CALL            ieee80211_sta.o          wifi_station_start                       0x4c     {'slots': [0]} entry {'a0': [('G', 526)]}
+T_ESCAPE_ARG         ieee80211_sta.o          wifi_station_start                       0x4c     indirect entry {'a0': [('G', 526)]}
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0xf8     {'width': 4} entry {'a0': [('G', 208)]}
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x100    {'width': 4, 'slots': [60]} entry {'a0': [('G', 208)]}
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x112    {'width': 4, 'slots': [108]} entry {'a0': [('G', 208)]}
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x118    {'slots': [108]} entry {'a0': [('G', 208)]}
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x134    {'width': 4} entry {'a0': [('G', 208)]}
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x13c    {'width': 4, 'slots': [60]} entry {'a0': [('G', 208)]}
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x14e    {'width': 4, 'slots': [108]} entry {'a0': [('G', 208)]}
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x154    {'slots': [108]} entry {'a0': [('G', 208)]}
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x25a    {'slots': [60]} entry {'a0': [('G', 208)]}
+T_ESCAPE_ARG         ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x25a    indirect entry {'a0': [('G', 208)]}
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x178    {'width': 4} entry {'a0': [('G', 208)]}
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x180    {'width': 4, 'slots': [60]} entry {'a0': [('G', 208)]}
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x192    {'width': 4, 'slots': [108]} entry {'a0': [('G', 208)]}
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x196    {'slots': [108]} entry {'a0': [('G', 208)]}
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x280    {'slots': [60]} entry {'a0': [('G', 208)]}
+T_ESCAPE_ARG         ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x280    indirect entry {'a0': [('G', 208)]}
+HOLDER_LOAD          ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x30c    {'width': 4} entry {'a0': [('G', 208)]}
+SLOT_LOAD            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x310    {'width': 4, 'slots': [84]} entry {'a0': [('G', 208)]}
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x33e    {'slots': [84]} entry {'a0': [('G', 208)]}
+SLOT_CALL            ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x230    {'slots': [60]} entry {'a0': [('G', 208)]}
+T_ESCAPE_ARG         ieee80211_scan.o         scan_add_ssid_do.constprop.0             0x230    indirect entry {'a0': [('G', 208)]}
+MAYBE_SLOT           ieee80211_crypto.o       ieee80211_crypto_decap                   0x96     {'width': 4, 'off': 160} entry {'a5': [('G', 0)]}
+G_STORE_ANY_OFFSET   wl_cnx.o                 cnx_node_alloc                           0xee     {'width': 4} entry {'a5': [('G', 0)]}
+HOLDER_LOAD          ieee80211_hostap.o       ieee80211_hostap_attach                  0x6c     {'width': 4} entry {'a0': [('G', 0)]}
+SLOT_LOAD            ieee80211_hostap.o       ieee80211_hostap_attach                  0xc8     {'width': 4, 'slots': [28]} entry {'a0': [('G', 0)]}
+SLOT_CALL            ieee80211_hostap.o       ieee80211_hostap_attach                  0xca     {'slots': [28]} entry {'a0': [('G', 0)]}
+HOLDER_LOAD          ieee80211_sta.o          ieee80211_sta_new_state                  0xc36    {'width': 4} entry {'a0': [('G', 0)]}
+SLOT_LOAD            ieee80211_sta.o          ieee80211_sta_new_state                  0xc3e    {'width': 4, 'slots': [16]} entry {'a0': [('G', 0)]}
+SLOT_CALL            ieee80211_sta.o          ieee80211_sta_new_state                  0xc40    {'slots': [16]} entry {'a0': [('G', 0)]}
+HOLDER_LOAD          ieee80211_sta.o          ieee80211_sta_new_state                  0x3f2    {'width': 4} entry {'a0': [('G', 0)]}
+SLOT_LOAD            ieee80211_sta.o          ieee80211_sta_new_state                  0x3fa    {'width': 4, 'slots': [16]} entry {'a0': [('G', 0)]}
+SLOT_CALL            ieee80211_sta.o          ieee80211_sta_new_state                  0x3fc    {'slots': [16]} entry {'a0': [('G', 0)]}

@@ -8,6 +8,50 @@ The vap lane (claude/n80-pointsto) owns `ptsto.py`. The node lane (claude/n80-pt
 eb/TX-descriptor lane (claude/n80-pt-eb) branch from it. Any change to the command line, the output
 format or the soundness assumptions is listed here, newest first, so they can rebase.
 
+## claude/pt-wpafuncs: two opt-in options, cb-tables data
+
+See `stack/README.md`, steps 19-20, and `stack/wpafuncs/README.md`. Without the options the output is unchanged.
+
+- `stack/cb_tables.json`: all 28 `wpa_funcs` slots (21 new ext entries; slot 64 NULL).
+- `--ind-multi-ext` (with `--fnptr` and `--ext-table`): an indirect call or tail call whose target holds only the
+  addresses of two or more undefined symbols, each with an ext-table entry of kind `call` (NULL allowed), applies each
+  entry to the same caller state and joins the states after the calls (registers and frame slots, an absent entry
+  reading X; the stack-escape flag by or). Before, such a target was unresolved (every argument escaped). A function
+  atom among the targets, any other atom, or an untabled or non-`call` external keeps the old rule. The stackuse
+  resolution of the site is TOP (unchanged, conservative). Output: `## MULTIEXT N` and `MULTIEXT site names`.
+  Control `stack/c_mext.S` (7 cases, 3 mutants).
+- `--ptr-ne-refine`: on the not-equal edge of `beq`/`bne p, q` (bne taken, beq not taken), when q holds exactly one
+  atom `('G', sym, k)` with an integer k and sym not a pseudo-global (`@...`), that atom is removed from p if p holds
+  others. Output: `## PTRNE N` and `PTRNE site p= q= removed=`. Control `stack/c_pne.S` (3 cases, 2 mutants).
+  Review 96 added a fail-closed guard. The option refuses to run on duplicate member basenames, repeated section
+  names in one member, or a global defined by two members. Only `member:section` keys of analysed members that
+  define no ROM linker-script or `--rom-bound` name are refined. Controls `stack/c_pn96.S` and `stack/c_mx96.S`
+  were added, with mutants `pne-heap-q`, `mext-escst-all` and `pne-no-premise`.
+
+## claude/pt-maclist (MAC-info list elements): one opt-in option, two diagnostics, cb-tables data
+
+Branched from claude/pt-stack's step-17 tip (dbf2be94). See `stack/README.md`, "Step 18". Without the option the
+output is unchanged (the diagnostics only print under `PTSTO_DEBUG`).
+
+- `--range-copies-heap` (needs `--range-copies`): a block copy of a known or bounded length into a tracked heap
+  type at a known offset (no `--layout`, `--stride` or sub-range) writes only the words at byte keys
+  `o-3 .. o+n-1`, with no smear. Before, it reached every word of the type and its smear. Output: `## RCHEAP N`
+  plus one `RCHEAP site length` line per call site. Control `stack/c_hcopy.S` (4 cases, 2 mutants) in
+  `stack/controls-stack.sh`.
+- `PTSTO_DEBUG=fm:SUBSTR` (`FM-SITE` lines) and `PTSTO_DEBUG=val:SUBSTR` (`VAL-SITE` lines: the first memory word,
+  smear, `PARAM`, `PIND` or `RET` to receive a tracked atom of a type containing SUBSTR).
+- `stack/cb_tables.json`: `wpa_funcs` slot 88 (`wpa_config_done`) and a new `wpa2_funcs` table at `g_ic+440`
+  (ROM census `stack/romflow440.txt`).
+- Review 88 (shared copy path, so also step 11's `--range-copies` and the frame branch):
+  - The copy length comes from the ext entry's `len_args`; built-in `memcpy`/`memmove` keep `a2`. A copy with no
+    length argument, such as `strcpy`, has no length and keeps the old rule, and `--copy-bounds` needs a length
+    register. This is a soundness fix; the C3 pass-1 output is byte-identical before and after it.
+  - `--range-copies-heap` also requires `0 <= o` and `o + n <=` the type's smallest constant allocation size
+    (`HSIZE`, monotone).
+  - `RCHEAP` lines now read `site len N off O size S`.
+  - Controls: `stack/c_r88.S` and `stack/c_r88g.S`. Mutants: `hcopy-no-lowpad`, `hcopy-any-len`, `hcopy-no-size`.
+- `stack/cb_tables.json`: `wpa_funcs` slots 12 (`wpa_sta_connected_cb`) and 0 (`wpa_attach`), pt-getie's entries, committed here.
+
 ## claude/pt-stack (stack-address escape refinement): one opt-in option, one shared-path fix
 
 Branched from claude/pt-index (8cc7400c, which holds pt-channels and pt-index). Everything except the shared-path fix

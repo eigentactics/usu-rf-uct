@@ -1079,10 +1079,219 @@ then declared from its source.
   itself. Its seed is the next thing to find.
 
 
+## Step 18 (pt-maclist): the MAC-info list elements
+
+Lane: claude/pt-maclist, from pt-stack's step-17 tip (dbf2be94). It continues step 17's open item: in pass 2 of a
+converged run, `g_ic`'s smear grew at `hostap_del_mac_info_from_list+0x104`. This section is written for
+independent review.
+
+**The lists (from relocations and ESP-IDF; no retail text).**
+
+- Four list heads, `g_deauth_mac_list`, `g_sa_query_mac_list`, `g_auth_mac_list` and `g_assoc_mac_list`
+  (`ieee80211_hostap.o`, 12-byte `.bss` objects each in its own section). Layout: a STAILQ head, `+0` first
+  element, `+4` pointer to the last link word, `+8` count.
+- They are reached through a 16-byte `.rodata` table of the four head addresses. `CSWTCH.228`, `.230` and `.232`
+  (in `hostap_query_mac_in_list`, `hostap_add_in_mac_list` and `hostap_del_mac_info_from_list`) and `.LANCHOR7`
+  (`clear_mac_queue`) all name that one section, indexed by the list type after a `<= 3` check.
+  `wifi_softap_start` initialises the heads through their own section anchors (`.LANCHOR27`, `.LANCHOR39`-`41`).
+  A census by symbol name alone finds no initialiser; the anchor-aware one does.
+- The elements are 12 bytes, allocated in `hostap_add_in_mac_list` through the adapter's `_wifi_zalloc` slot. With
+  `--auto-alloc` they form one type, `@hostap_add_in_mac_list+0x98`. Layout: `+0` link word, `+4..+9` the MAC,
+  copied from the caller's argument by a 6-byte `memcpy`. The element is appended with the usual STAILQ tail
+  insert and unlinked with STAILQ_REMOVE (the store at `+0x104` writes the successor into the predecessor's link
+  word). The retail definitions of these three functions are weak symbols. ESP-IDF has strong stubs for them
+  (`esp_wifi/src/wifi_init.c:680-696`), but they sit inside the `#ifndef CONFIG_ESP_WIFI_SOFTAP_SUPPORT` at `:606`,
+  so they are compiled only without SoftAP support (default y). In the default build the retail bodies are the
+  ones linked (wording fixed after review 88).
+
+**The seed: two imprecisions, found with `PTSTO_DEBUG=fm:`, `val:` and `smear:`.**
+
+1. *The MAC copy smeared the whole element.* A block copy into a tracked heap type wrote the copied content to
+   every known field of the type and to its smear, whatever the destination offset and length. The 6-byte MAC
+   copy at `hostap_add_in_mac_list+0xc4` copies from a frame buffer whose type holds pointers: the receive
+   buffers' types (`@wDev_Rxbuf_Init+0x34`, `+0x106`), `pp.o:.dram1.3`, X, and others. Through the smear, the link
+   word at `+0` then held them. The list walk in `hostap_del_mac_info_from_list` loads predecessors from link
+   words, and `+0x104` stores through them, so every object those pointers may name took a smear store. When the
+   loaded soup included `g_ic` (pass 2), `g_ic` was smeared.
+   `--range-copies` already limits such copies for globals (step 11); it never applied to heap types.
+2. *The element's MAC pointer escaped through stale `a1`.* After an external `kind: copy` call, ptsto puts the
+   external's return value (memcpy returns `dst`, here element `+4`) in `a0` and in `a1`. `hostap_add_in_mac_list`
+   returns with that `a1` on one path, so under `--exact-ret` its `RET1` holds `('T', elem, 4)`. From there it
+   reaches callers' `a1`, other callees' `PARAM a1` and their returns (more than 100 functions in pass 1,
+   `PTSTO_DEBUG=val:@hostap_add_in_mac_list`). At two unresolved indirect calls it escaped the element type:
+   - `wifi_set_config_process+0x592`, `wpa_funcs` slot 88;
+   - then (with that slot declared) `sta_rx_eapol+0x156`, slot 16 of the `wpa2_funcs` table held at
+     `g_ic+440`.
+
+   An escaped element reads X | ESC at every field, and that is the soup step 17 saw.
+
+**The rule: `--range-copies-heap`** (opt-in; needs `--range-copies`). A block copy (`kind: copy`) of a known
+length `n` (a constant, its `--index` bound, or a `--copy-bounds` entry, exactly as `--range-copies` computes it)
+into a tracked heap type `t` at a known offset `o` writes the copied content to `t`'s words at byte keys
+`o-3 .. o+n-1` only, with no smear. These are the words a load of any width at any byte offset that overlaps
+`[o, o+n)` reads, the same key range `--range-copies` uses for globals.
+
+- It applies only where the destination atom is `('T', t, o)` with `o` an integer, `t` a base type with no
+  `--layout`, `--stride` or sub-range. Every other destination keeps the old whole-type rule.
+- The update is weak (a join), as for every heap store: the type stands for all objects of its allocation site.
+- What the rule assumes: the copy stays inside the destination object, as `--range-copies` already assumes for
+  globals and as the old rule assumed for the object's own fields. A copy that overran its object would reach
+  the next heap block, which no rule here models.
+- Unchanged: the copy's source side (`--copy-exact`, the escaped-source X | ESC), the record of the write
+  (`COPY:` writes, `ZBLOCK`, so never-stored words of a zero-allocated type read X after any copy), and the
+  `field-of-escaped` escape of what is copied into an escaped type (through `setFM`).
+- Each run prints `## RCHEAP N` and one `RCHEAP site len N off O size S` line per call site the rule applied at
+  (the size field was added after review 88).
+
+**Data: two `cb_tables.json` additions** (the `--cb-tables` mechanism of step 4, with its in-run writer check).
+
+- `wpa_funcs` slot 88: field 22, `void (*wpa_config_done)(void)`, assigned only at `esp_wpa_main.c:560`
+  (unconditional), before registration. `wpa_config_done` (`:275`) takes no arguments and only calls
+  `esp_set_scan_ie()`.
+- `wpa2_funcs`, a new table at `g_ic+440`, `struct wpa2_funcs` (`esp_wifi_driver.h:169`, five pointers).
+  - Holder writers: `esp_wifi_register_wpa2_cb_internal` (stores its argument) and
+    `esp_wifi_unregister_wpa2_cb_internal` (stores 0).
+  - The register function's only caller is `esp_client_enable_fn` (`esp_eap_client.c:844`). It is queued by the
+    public `esp_wifi_sta_enterprise_enable`, with the table os_zalloc'd at `:850` and filled at `:856-859`
+    before registration: slot 0 `wpa2_ent_rx_eapol` (four arguments, the three pointers retained), slot 4
+    `eap_start_eapol_timer`, slot 12 `eap_peer_sm_init` and slot 16 `eap_peer_sm_deinit` (none of them takes
+    arguments). Slot 8 (`wpa2_get_state`) is never assigned in `components/`, so it is NULL.
+  - ROM census: `romflow.py` on the rev0, rev3 and rev101 listings finds no ROM store to `g_ic+440..443` and no
+    store through `g_ic` at an unknown offset ([romflow440.txt](romflow440.txt)). The same tool and listings find the known
+    writers of `g_ic+582`/`+583` (positive control).
+  - Flash census: the run's anchor-aware GWRITE census (`--gfield g_ic:440:4`) and the in-run writer check
+    (`CBTABLE wpa2_funcs`).
+
+**Controls** (`c_hcopy.S` in `controls-stack.sh`). A 12-byte element is allocated, its link word cleared, 6
+bytes of a global that holds a node pointer are copied to `elem+4`, and the element is linked into a global. A
+reader loads one word of the element and writes `node+40` through it.
+
+| Case | Word loaded | Without the option | With it |
+|---|---|---|---|
+| 1 | the link word, `+0` | writer (smear) | no writer, also without `--index` |
+| 2 | `+4` (copied) | writer | writer |
+| 3 | `+8` (bytes 8..9 copied) | writer | writer |
+| 4 | the link word, length unbounded | writer | writer (old rule) |
+
+Mutants: `hcopy-first-word` (only the first overlapping key written: case 3 fails) and `hcopy-unbounded` (an
+unknown length taken as 4: case 4 fails). The other control scripts are unaffected: the option is off by default
+and the diagnostics only print.
+
+**Review 88 changes** (review 88 approved the tables and the element; for `--range-copies-heap` it asked for the
+changes below, which come from its diff, `~/scratch/review-88/r88-fix.diff`):
+
+- **The copy length comes from the external's `len_args`.** Before, the length register was always `a2`, for
+  every `kind: copy` external. `strcpy` (`kind: copy`, two arguments, no `len_args`) copies strlen(src)+1 bytes,
+  and its `a2` is a stale register, so a small stale `a2` let the rule drop words the copy reaches. The same code
+  serves step 11's `--range-copies` for globals and the frame-copy branch, so the defect was in the approved
+  step-11 option too. Now:
+  - the length is the register named by the entry's `len_args`;
+  - without an ext table, only `memcpy` and `memmove` take `a2`;
+  - with no length register, the copy has no length and keeps the old whole-object rule;
+  - a `--copy-bounds` entry applies only where there is a length register.
+- **The object-size check.** `HSIZE[t]` (named apart from pt-getie's `--const-add` table `TSIZE`) holds the constant sizes of every allocation site born as type `t`.
+  - It is monotone: any birth whose size is not a constant makes it unknown for good, with a `bump` on every change.
+  - The rule applies only where the size is known and `0 <= o` and `o + n <= min(size)`; otherwise the old rule
+    applies.
+  - The MAC-list element passes (12 bytes; the copy covers 4..10).
+- Controls: `c_r88.S` cases 1-5 and `c_r88g.S` (the reviewer's, in `controls-stack.sh`).
+
+  | Control | What it does | Expected |
+  |---|---|---|
+  | r88-1 | 6 bytes to `elem+6`, the aligned word at `+4` loaded (the `o-3` pad) | writer |
+  | r88-2 | `strcpy` with a stale `a2 = 2` | writer |
+  | r88-3 | `memcpy`, n = 2 | no writer |
+  | r88-4 | a copy past the end of an 8-byte element | writer |
+  | r88-5 | the same copy inside a 12-byte element | no writer |
+  | `c_r88g.S` 1 / 2 | the globals path: `strcpy` with a stale `a2` / `memcpy` | writer / no writer |
+
+  New mutants `hcopy-no-lowpad`, `hcopy-any-len` and `hcopy-no-size` each fail at least one check.
+- `romflow440.txt` was regenerated with main's jr-fixed `romflow.py`. Its rows are unchanged.
+
+**Impact on the approved step-11 `--range-copies` (globals).** C3 pass 1 with step 17's option set, which includes
+`--range-copies` but not `--range-copies-heap`, plus this branch's `cb_tables.json`, was run with the tool before
+the fix (61c331b7) and after it, from the same seeds. The figures do not change:
+
+- the `.txt` output (every FIELD and GFIELD writer list, ESC, CBTABLE, COPYBOUND and INDARITY line) is
+  byte-identical;
+- the written stack resolutions are identical;
+- the stderr escape lines are the same set; only the order of two lines and the reason printed for one first
+  escape differ;
+- counts: vap+312 257, vap+324 255, node+0 255, `g_ic+16` 18, `g_ic+436` 22, eb 24/23/20, ESC 24.
+
+C3's only `strcpy`, in `ieee80211_phy_mode_show`, copies into a frame buffer whose figures the fix does not move.
+
+**Diagnostics** (print only): `PTSTO_DEBUG=fm:SUBSTR`, exact-offset growth of a heap type's words, and
+`PTSTO_DEBUG=val:SUBSTR`, the first memory word, smear, parameter, indirect parameter or return that receives a
+tracked atom of a type containing SUBSTR.
+
+**The flash census of `g_ic+440..443`** (`--gfield g_ic:440:4`, pass 1) has 22 rows. They are the same sites as the
+`g_ic+436..439` census with the register and unregister functions swapped for the `wpa2` pair: the block writes,
+sub-word stores and aliased NULL stores that step 4 classes for `+436`. The in-run writer check reports
+`CBTABLE wpa2_funcs ... applied`.
+
+**Results, pass 1** (step 17's options, seeded with pt-stack's last resolutions; "+ maclist" adds `--range-copies-heap`
+and the two table entries):
+
+| | step 17 | + maclist |
+|---|---|---|
+| vap+312 / +324 | 257 / 255 | 257 / 255 |
+| node+0 | 255 | 255 |
+| `g_ic+16` / `+436` | 18 / 22 | 18 / 22 |
+| eb +4 / +64 / +76 | 24 / 23 / 20 | the same |
+| ESC types | 26 | 25: `@hostap_add_in_mac_list+0x98` no longer escapes |
+| `RCHEAP` sites | - | 74 |
+
+Pass 1 does not reach the step-17 symptom; the converged runs below do.
+
+**Pass 2** (the same options, `--max-passes 2`, or a converged run read at its pass-2 marker):
+
+| | step 17 | + maclist |
+|---|---|---|
+| ESC types after pass 2 | 190 | 190 |
+| `G-ESC g_ic` | `ieee80211_hostap_attach+0xcc` | the same site |
+| first pass-2 `g_ic` smear (`smear:.bss.g_ic`) | `hostap_del_mac_info_from_list+0x104` | `hostap_input+0x14c` |
+| `hostap_del_mac_info_from_list+0x104` rows in the `g_ic` smear trace | present | none in all of pass 2 |
+| element type `@hostap_add_in_mac_list+0x98` | escapes in pass 1 | escapes only in pass 2, after `g_ic` (field-of-escaped) |
+
+So the MAC-list seed is gone, but `g_ic` still escapes in pass 2 at the same store: its smear now grows first at
+`hostap_input` (`+0x14c`, `+0x176`, `+0x4f6`, `+0x60c`, `+0x692`), and the `wpa_funcs` holder load reads that
+smear (the table has no `smear_census`). The vap/node/`g_ic` writer counts after pass 2 and at convergence are not
+available:
+
+- a two-pass run (`--max-passes 2`) under the 14 GB address-space limit on a 30 GB build host fails with MemoryError while
+  stringifying the writes after `# pass 2`;
+- the step-17 converged run reached 14.7 GB and failed in pass 3 after 55 minutes;
+- on the largest build host (40 GB limit), the maclist converged run was still in pass 3 after 100 minutes (25 GB). The
+  baseline run beside it was stopped by the memory guard when the host's available memory fell below 15 GB.
+
+Only the pass-1 counts above are measured.
+
+**The next root (not changed here).** In pass 2 every callback registered through `ppRegisterRxCallback` and
+`ppRegisterTxCallback` becomes an external entry (`FN-ESC ap_rx_cb ... global-content-escaped`). It is stored into
+`TxRxCxt`, which escapes in pass 1 at the ROM `ppProcTxCallback` call through the TX-callback words, and that call
+is unresolved because the loaded words include `TxRxCxt`'s smear. `PTSTO_DEBUG=smear:TxRxCxt` (pass 1) shows that
+smear coming from indexed stores of buffer pointers in the ROM `ppResortTxAMPDU`, whose index (read from its frame)
+has no bound under `--index`. A bound on that index, or a stride/sub-range layout that keeps the queue array apart
+from the callback words, would let `ppProcTxCallback` resolve. Then `ap_rx_cb`, and through it `hostap_input`, would
+no longer run with X | ESC arguments.
+
+**Also open: stale `a1` after a call.** The element pointer reached two unresolved calls only because ptsto joins an
+external's return value into `a1` as well as `a0`, and `--exact-ret` returns whatever `a1` holds. The two table
+entries close the two calls, not the spread. pt-getie's stackuse `--a1-live` (claude/pt-getie) cuts the pass-1
+`RET1` spread of the element pointer from 508 to 297 functions. A declared 32-bit return type (a return that does
+not read `a1`), checked at each call site per the 2026-12-21 A-RET32 ruling, would remove it at the source.
+
+**`cb_tables.json` slots 12 and 0.** `wpa_funcs` slot 12 (`wpa_sta_connected_cb`, one argument, read only, for
+`cnx_auth_done+0x4fc`) and slot 0 (`wpa_attach`, no arguments, for `wifi_station_start+0x4c`) are pt-getie's entries,
+committed on this branch to avoid a JSON conflict. Their provenance is in the file. pt-getie counts 23 distinct
+`wpa_funcs` slot offsets loaded in libnet80211; any undeclared slot that a run reaches escapes the table the same way.
+
+
 ## Controls
 
 `controls-stack.sh` (`c_stack.S`, `c_cb.S`, `c_osi.S`, `c_tmr.S`, `c_ecopy.S`; one scenario per `--defsym CASE=n`)
-has 118 checks and 38 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S` added). Each check runs
+has 131 checks and 43 mutants (`c_subw.S`, `c_bcopy.S`, `c_sobj.S`, `c_sobj2.S`, `c_ret.S`, `c_hcopy.S`, `c_r88.S`, `c_r88g.S` added). Each check runs
 without and with the option where both matter.
 
 - Negative, the `hostap_input` pattern: a node is spilled, a callee memcpy's 6 bytes into a frame buffer, and
@@ -1168,7 +1377,8 @@ without and with the option where both matter.
 - A frame argument to a slot function that only reads it (step 12, `c_cb.S` CASE=7), and `_event_post` (steps 12 and 13, `c_evt.S`): see steps 12 and 13.
 - Byte copies at known offsets (step 14, `c_bcopy.S` CASE=5, 6) and the coexistence adapter (step 14, `c_coa.S`): see step 14.
 - Reviewed copy-length bounds (step 15, `c_rcopy.S` CASE=4): see step 15.
-- Reviewed indirect-call arity (step 16, `c_ind.S`): see step 16. The osi_arity.py fix: `controls-osiarity.sh`.
+- Reviewed indirect-call arity (step 16, `c_ind.S`): see step 16.
+- Heap range copies (step 18, `c_hcopy.S`): see step 18. The osi_arity.py fix: `controls-osiarity.sh`.
 - Copy (the shared-path fix, with or without the option): a memcpy of a node pointer into a never-stored slot
   makes the reload a writer. The base tool (8cc7400c) misses this writer.
 - Mutants, each failing at least one check:
@@ -1200,3 +1410,195 @@ As in `../index/README.md`, plus `--stack-summaries --stack-ires ires.json` (and
 first escapes), run twice: the first run writes the seeds and the second uses them. Run on the largest build host
 under an address-space limit. Pass 1 takes under a minute seeded and about 4 minutes unseeded (CPython). Every
 figure here is from pass 1.
+
+## Step 19 (pt-wpafuncs): the whole `wpa_funcs` table
+
+`cb_tables.json` now declares all 28 slots of `struct wpa_funcs` (`g_ic+436`), with 21 new `ext` entries. Slot 64
+(`wpa_config_bss`) is NULL. All the others are set in the default sdkconfig, some of them under SoftAP, WPA3-SAE
+or OWE-STA options, each of which defaults to y.
+
+Two censuses cross-check the table:
+
+- an anchor-aware flash census, in which 27 of the 28 slots are loaded (not slot 24), only in libnet80211;
+- a ROM census, which finds no reader of the holder or of any slot.
+
+The pass-1 counts are unchanged. Two first escapes caused by unresolved slot calls are gone: slot 108 at
+`scan_add_ssid_do`, and slot 56 at `scan_profile_check`, which had been `s_wifi_nvs`'s first escape. Source
+table, census, controls and measurement: [wpafuncs/README.md](wpafuncs/README.md).
+
+## Step 20 (pt-wpafuncs): several declared externals at one site; pointer-compare loop bounds
+
+This section is written for independent review. After step 19, pass 1 left two unresolved indirect calls in
+libnet80211 proper: `cnx_sta_associated+0xf0` and `wifi_internal_ioctl_process+0x64`. Each now has an opt-in rule.
+Both rules are marked `pt-wpafuncs` in `ptsto.py` and listed in `../CHANGES.md`.
+
+### `--ind-multi-ext`: `cnx_sta_associated+0xf0`
+
+**The site.** `cnx_sta_associated+0xf0` is an indirect tail jump. On one path its target is loaded from
+`wpa2_funcs` slot 4 (`eap_start_eapol_timer`), and on the other from `wps_funcs` slot 12 (`wps_start_pending`).
+Both slots are declared in `cb_tables.json`. `resolve_ind` treated a target holding two different externals as
+unknown, so every argument register escaped (`indirect-unresolved`).
+
+**The rule.** The rule applies when the target holds only addresses of undefined symbols, at least two of them,
+plus NULL if present. Each of those symbols must have an ext-table entry of kind `call`. Then:
+
+1. Each entry is applied (`do_call([], name)`) to a copy of the caller state at the call: registers, frame slots and
+   the stack-escape flag.
+2. The states after the calls are joined: registers and frame slots by union, where a slot absent from one state
+   reads X there (as an absent slot or register reads); the stack-escape flag by or.
+3. Global effects (escapes, writes, smears, PARAM joins) only grow, so they simply accumulate.
+
+**Why this is sound.** At run time exactly one of the named functions is called, and each entry over-approximates
+its own callee. The union of the states after each possible callee therefore covers the state after the call.
+
+**Cases that keep the old rule.**
+
+- a function atom among the targets (an analysed body plus an external);
+- any other atom (X, a constant, an untracked pointer);
+- an undefined symbol without an entry;
+- an entry of kind `copy`, `zero` or `charw`.
+
+**Not changed.** The stackuse resolution recorded for such a site is TOP, which is conservative.
+
+**Controls.** `c_mext.S` is in `controls-stack.sh`, with three mutants:
+
+| case | shape | without | with |
+|---|---|---|---|
+| 1 | ext_a or ext_b, both read a0 = &g_obj | indirect-unresolved | no escape |
+| 2 | as 1, ext_b retains a0 | indirect-unresolved | ext-retain:ext_b |
+| 3 | ext_a or a target loaded from untracked memory | indirect-unresolved | indirect-unresolved |
+| 4 | ext_a or an untabled undefined symbol | indirect-unresolved | indirect-unresolved |
+| 5 | as 1, ext_a returns its argument; the result is stored through an untracked pointer | indirect-unresolved | store-through-untracked |
+| 6 | tail-call form of 1 | indirect-unresolved | no escape |
+| 7 | tail-call form of 5 (the joined return leaves the function) | indirect-unresolved | return-to-external |
+
+Mutants:
+
+- `mext-first-only` applies only the first name, so case 2 fails.
+- `mext-last-state` keeps the last state instead of the join, so cases 5 and 7 fail.
+- `mext-untabled` drops the entry requirement, so case 4 fails.
+
+### `--ptr-ne-refine`: `wifi_internal_ioctl_process+0x64`
+
+**The site.** `wifi_internal_ioctl_process` looks a request type up in `s_ioctl_table`. This is a 24-byte `.data`
+object in `ieee80211_ioctl.o` with three `{type, handler}` pairs: `{1, wifi_ioctl_ht2040_set}`,
+`{2, wifi_ioctl_ht2040_get}` and `{3, NULL}`. It is reached through a section anchor, and the relocations give the
+two handler words.
+
+- The function steps a pointer by 8 from the table's start until the pointer equals the end address, table+24, held
+  in another register. The loop's back edge is `bne p, end`.
+- On a type match with a non-NULL handler, the function tail-calls that handler.
+- Without the end compare, ptsto saw the pointer's offsets 0, 8, 16, 24, 32, … and widened them to an unknown
+  offset after WIDEN (4).
+- The handler load then read every word of the table, including the type constants 1, 2 and 3. So the target was
+  partly unknown, and the call escaped `s_ioctl_table` and both handlers.
+
+**The rule.** On the edge where the two compared values differ (bne taken, beq not taken), suppose q holds exactly
+one atom `('G', sym, k)` with an integer k. Then that atom is removed from p, provided p holds other atoms too.
+Pseudo-globals (`@cb:…`, `@abs`) are excluded. A `--index` refinement of the same edge, if any, is applied first.
+
+**Why this is sound.**
+
+- A `G` atom with a known offset is one concrete address, because a global is one object.
+- On that edge p ≠ q, so p is not that address.
+- `T` atoms (allocation sites), `S` atoms, unknown offsets, element sets and the `@cb` pseudo-globals are not
+  refined. Each of them may stand for several addresses: a `@cb` table may be re-registered as a new allocation.
+- If p holds only that atom, the edge is infeasible, and the state is kept as is (conservative).
+
+**Effect here.** With the rule the pointer stays at offsets {0, 8, 16}. The handler load at +4 reads
+{`wifi_ioctl_ht2040_set`, `wifi_ioctl_ht2040_get`, NULL}, and the call resolves to the two analysed handlers. The
+NULL word needs `--zero-init --data-zero`, which are already in the evidence options.
+
+**Controls.** `c_pne.S` is in `controls-stack.sh`, with two mutants. Case 1 is the shape above. Case 2 has an end
+register holding two atoms, so the rule does not apply and the call stays unresolved. Case 3 uses the beq form.
+
+Mutants:
+
+- `pne-wrong-edge` refines the equal edge, so cases 1 and 3 fail.
+- `pne-any-q` refines with a multi-atom q, so case 2 fails.
+
+### Results (pass 1, C3)
+
+These figures are measured on the merged tree: this branch plus pt-maclist f2103da5, which carries review 88 and
+origin/main. The options are step 19's (the full step-18 set plus the whole `wpa_funcs` table), seeded, second run
+of each.
+
+| | step 19 | + `--ind-multi-ext` | + both |
+|---|---|---|---|
+| vap+312 / +324, node+0 | 257 / 255, 255 | the same | the same |
+| `g_ic` +16 / +436 / +440 | 18 / 22 / 22 | the same | the same |
+| eb +4 / +64 / +76 | 24 / 23 / 20 | the same | the same |
+| ESC types | 24 | 24 | 24 |
+| `RCHEAP` sites | 48 | 48 | 48 |
+| functions still dirty | 2655 | 2655 | 2653 |
+| `MULTIEXT` / `PTRNE` sites | - | 1 / - | 1 / 10 |
+| indirect-unresolved sites | 18 | 17 | 16 |
+
+The `RCHEAP` count is 48 on the merged tree, against 64 before the merge (review 88's size check). The step-19
+figures in `wpafuncs/README.md` were taken before the merge.
+
+**Unresolved calls in libnet80211 proper.** None are left in pass 1. The 16 that remain are:
+
+- in libmesh (11 sites in 10 functions);
+- in libsmartconfig: `ht40_scanning_sync_frame`, and `sc_get_ssid_passwd` (2 sites);
+- in libespnow: `mt_set_lmk`;
+- in the ROM `ppProcTxCallback`, which is TxRxCxt, step 18's next root.
+
+**What the two rules removed.**
+
+- `--ind-multi-ext` removes the escapes of `eap_start_eapol_timer` and `wps_start_pending` at
+  `cnx_sta_associated+0xf0`.
+- `--ptr-ne-refine` removes those of `s_ioctl_table` and both ht2040 handlers at
+  `wifi_internal_ioctl_process+0x64` (the handlers' later ROM-side escape at `coex_hw_timer_set` goes too).
+- The 9 other `PTRNE` sites are in FTM, mesh and wdev table walks of the same shape. They are listed in the run
+  output for review.
+
+**First escapes.**
+
+- `g_ic`: none in pass 1.
+- vap and node: `esp_wifi_sta_get_ie+0x70` (node with reason `ret-read-content` on the merged tree).
+- `s_wifi_nvs`: `esp_wifi_ap_get_prof_pmk_internal+0xc` (return-to-external).
+
+So in pass 1 the next roots are three:
+
+- the returns to outside code at `esp_wifi_sta_get_ie+0x70` (vap and node);
+- the return at `esp_wifi_ap_get_prof_pmk_internal+0xc` (`s_wifi_nvs`);
+- TxRxCxt in the ROM.
+
+### Review 96 applied
+
+Review 96 approved `--ind-multi-ext` on condition that its control and mutant were added. It asked for changes to
+`--ptr-ne-refine`. All of the following are in this commit.
+
+- **Deterministic mutant.** The refinement now loops over q's atoms in sorted order (`for y_ in sorted(qv_,
+  key=repr)`) after the one-atom check. The `pne-any-q` mutant deletes that check, so it refines with every atom of
+  a multi-atom q. CASE 2 of `c_pne.S` then catches it on every hash seed: before, it caught the mutant only on
+  some. `controls-stack.sh` passes under PYTHONHASHSEED 0-7.
+- **The reviewer's controls and mutants.**
+  - `c_mx96.S` with `mx96.json`: the stack-escape flag must join by or. Mutant `mext-escst-all` is caught.
+  - `c_pn96.S`: two allocations of one type share an atom, so a heap atom must never be q. Mutant `pne-heap-q` is
+    caught.
+- **A fail-closed identity guard**, for the premise "one key, one address".
+  - At load, `--ptr-ne-refine` refuses to run unless:
+    - (a) the member basenames are unique;
+    - (b) no member has two sections of one name;
+    - (c) no global is defined by two members.
+  - The removed atom must be a `member:section` key of an analysed member.
+  - It must not be a section that defines a name listed by any given ROM linker script (`--rom-ld`,
+    `--rom-data-ld`, `--rom-live-ld`) or by `--rom-bound`. That excludes ROM-bound and ROM-derived atoms.
+  - Undefined names, `@abs` and `@cb:` are never q.
+  - Control `pne-refuse`: a duplicate basename is refused. Mutant `pne-no-premise` is caught.
+- **Auditable output.** Each `PTRNE` line now names p, q and the removed atom.
+
+**C3 pass 1 with the guard** (merged tree, both options, seeded): the output is identical to the run above apart
+from the `PTRNE` lines. The 10 sites and their removed atoms are those of review 96's table, each exactly one past
+the end of its input section:
+
+- `ieee80211_ioctl.o:.data.s_ioctl_table+24`;
+- `ieee80211_ftm.o:.bss.ftm_resp_ctx+12` (5 sites);
+- `mesh_schedule.o:.bss.mesh_tx_task+48` (2 sites);
+- `mesh_schedule.o:.bss.mesh_tx_mbox+168`;
+- `wdev.o:.dram1.37+132`.
+
+The `PTRNE` line for the ioctl walk names the branch, `wifi_internal_ioctl_process+0x68`. The call it resolves is
+at +0x64.

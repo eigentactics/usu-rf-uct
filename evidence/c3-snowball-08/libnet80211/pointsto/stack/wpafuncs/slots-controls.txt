@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Controls: the same tool at the other callback-table holders. Their declared slot sets (cb_tables.json) are reproduced: wpa2_funcs 0/4/12/16 (8 is NULL), wps_funcs 0/8/12 (4 is NULL), wapi_funcs (holder written only by the disabled register function).
+# slotflow.py holder 440; functions 6184; followed entries 192
+SLOT 0	load sites 1	call sites 1
+SLOT 4	load sites 1	call sites 1
+SLOT 12	load sites 1	call sites 1
+SLOT 16	load sites 3	call sites 3
+HOLDER_STORE         ieee80211_supplicant.o   esp_wifi_unregister_wpa2_cb_internal     0x28     sw 
+HOLDER_STORE         ieee80211_supplicant.o   esp_wifi_register_wpa2_cb_internal       0x16     sw 
+SLOT_TAIL            wl_cnx.o                 cnx_sta_associated                       0xf0     {'slots': [4]} 
+# slotflow.py holder 444; functions 6184; followed entries 192
+SLOT 0	load sites 1	call sites 1
+SLOT 8	load sites 1	call sites 1
+SLOT 12	load sites 1	call sites 1
+HOLDER_STORE         ieee80211_ioctl.o        wifi_set_wps_cb_process                  0x30     sw 
+SLOT_TAIL            wl_cnx.o                 cnx_sta_associated                       0xf0     {'slots': [12]} 
+# slotflow.py holder 628; functions 6184; followed entries 196
+SLOT 0	load sites 1	call sites 1
+SLOT 4	load sites 2	call sites 2
+SLOT 8	load sites 1	call sites 1
+SLOT 12	load sites 1	call sites 1
+SLOT 16	load sites 2	call sites 2
+SLOT 20	load sites 1	call sites 1
+SLOT 24	load sites 1	call sites 1
+HOLDER_STORE         ieee80211_supplicant.o   ieee80211_unregister_wapi_cb             0x28     sw 
+HOLDER_STORE         ieee80211_supplicant.o   ieee80211_register_wapi_cb               0x16     sw 

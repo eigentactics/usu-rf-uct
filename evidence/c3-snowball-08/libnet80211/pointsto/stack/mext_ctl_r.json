@@ -1,0 +1,3 @@
+{"functions": {
+ "ext_a": {"nargs": 1, "args": [{"ptr": true}], "ret": "scalar", "basis": "control", "provenance": "control (c_mext.S): reads a0"},
+ "ext_b": {"nargs": 1, "args": [{"ptr": true, "retain": true}], "ret": "scalar", "basis": "control", "provenance": "control (c_mext.S CASE=2): retains a0"}}}
