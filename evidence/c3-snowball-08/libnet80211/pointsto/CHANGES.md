@@ -742,6 +742,21 @@ Follow-ups to step 3b (`../proofs2/CONTEXT-census.md` §5). All three are opt-in
     OS-adapter free, not a table call; step 3b reported it "not reached");
   - IPC: `"closed_words"`.
 
+### ctx-fix, review 99 changes (2026-12-22)
+
+- **Named tables fail closed.** When a named-table site replaces observed functions that are not in its
+  table set, it now looks for each dropped function at a known offset of any other global. If one is there,
+  it is the content of a table the entry did not name: the site voids (`registration-void`) instead of
+  silently losing that table's targets. Other dropped functions are listed in `DROPPED site fns` lines.
+  This is the reviewer's patch, verbatim. Control `tabs1.json` now voids (t_a `ext,task:task_t`, t_b
+  `task:task_t`). Not yet measured on the full model: step 3c and the running step 3d used the tool before this change.
+- **`dctaliasx.S`**: an entry stores an outside value (X) into g_ta+4. `tabs2.json` voids; `tabs-closed.json`
+  stays applied and reports `REGALIAS tt c_aliasx+0x4 X`. Mutant 5 (a closed table does not report X) is caught.
+- `controls-dispatch/run.sh`: 43 checks, mutants 1-5 caught.
+- The step-3c `g_pp_timer_info` aliases differ from step 3b's libmesh rodata atom: five store sites in
+  `pm_beacon_offset_get_average`/`_get_expect` store heap atoms and X. The entry's provenance now pins those
+  sites and places an application extern out of domain (closed-world ruling).
+
 ## pt-rompp: --rom-lui-flow (ROM lui bases across labels and calls)
 
 - **Finding.** `load_rom` synthesises a relocation for a ROM load or store only while the base register's `lui` is

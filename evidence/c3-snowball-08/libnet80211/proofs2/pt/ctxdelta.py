@@ -41,7 +41,7 @@ def main(a):
     groups = collections.Counter(); fesc = []
     for l in open(out):
         l = l.rstrip('\n')
-        if l.startswith(('DISPATCH\t', 'GUARD\t', 'REGALIAS\t', 'REGWORD\t')) or re.match(r'## (leaky|ONLY|CTXNOLEAK:|slot table)', l):
+        if l.startswith(('DISPATCH\t', 'GUARD\t', 'REGALIAS\t', 'REGWORD\t', 'DROPPED\t')) or re.match(r'## (leaky|ONLY|CTXNOLEAK:|slot table)', l):
             print(l)
         elif l.startswith(('CTXWHY\t', 'CTXNOLEAK\t')) and l.split('\t')[1] in names:
             print(l)

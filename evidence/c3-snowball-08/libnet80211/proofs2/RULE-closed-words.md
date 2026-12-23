@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Rule for review: registered words do not leak through the escape closure ("closed_words")
 
-Author: ctx-fix, 2026-12-22. Status: **for independent review**. The rule is opt-in, one registration
+Author: ctx-fix, 2026-12-22. Status: **reviewed (review 99: approved for msg+4, with the text changes made
+here)**. The rule is opt-in, one registration
 entry at a time (`"closed_words": true` in a dispatch/1 `"registered"` entry). Step 3c uses it for one
 entry only: the IPC messages (`ieee80211_ioctl_process+0xa6`).
 
@@ -57,16 +58,35 @@ reads there, and does not pass it on to something that calls it.
 
 For the IPC messages, the outside code that can hold a message pointer is:
 
-- the OS adapter (queue send and receive, free, semaphores): it copies or frees the item and calls no
-  function pointer found in it (to be checked against the OS-adapter arity table and `ext_table.json`;
-  question 3 below);
-- ROM `ppTask` and `pp_post` (ROM-bound in retail): they hand the message to `g_config_func`, i.e.
-  flash `ieee80211_ioctl_process`, the dispatcher; the call through msg+4 happens there, in flash
-  (CONTEXT-census.md §5, step 1: `ieee80211_ioctl_process` is ppTask-only from step 1 on);
-- ESP-IDF callers of `esp_wifi_ipc_internal` and of `ieee80211_ioctl`'s other external callers: they
-  pass their own function and argument, which the registered handler `wifi_ipc_process` reads from
-  other words; none of the 128 writer sites stores X, so no outside handler is registered at msg+4
-  (step 3b: "106 registered, X replaced by the registered set", not "plus outside handlers").
+- the OS adapter. Review 99 derived this from all 119 slots of `osi-fixed.json` and ESP-IDF's adapter
+  source:
+  - `_free` (176) is called on the message in `ieee80211_ioctl`, `ieee80211_ioctl_process` and
+    `wifi_ipc_process`. It maps to libc `free` (heap_caps_free), which calls nothing.
+  - `_queue_send` and `_queue_send_from_isr` (100/104) are reached through flash `pp_post`. The queue
+    item is an 8-byte event {sig, par = msg}, so only the pointer is copied.
+  - `_semphr_take`/`give`/`get` (60/64/68) see only the semaphore value at msg+16.
+  - The only slots that call a function pointer held in argument memory are the timer slots. That
+    pointer comes from `_timer_setfn`'s own register argument (ETSTimer.timer_func, set from
+    `esp_timer_create_args_t.callback`): an argument escape, not a word read. `_task_create`, `_set_isr`
+    and the coex register slots take the function directly. `_event_post` copies data.
+  - So no adapter slot calls a value read at +4 of an object it receives.
+- ROM `ppTask` (rev3 and rev101 checked by review 99): it loads `g_config_func` (flash
+  `ieee80211_ioctl_process`, the dispatcher) and calls it with a0 = the event's `par`, never
+  dereferencing `par`. The call through msg+4 happens in flash (CONTEXT-census.md §5: `ieee80211_ioctl_process`
+  is ppTask-only from step 1 on). `pp_post` is **not** ROM-bound: it is commented out in esp32c3.rom.ld
+  and is flash libpp.a pp.o, inside the model.
+- ESP-IDF callers of `esp_wifi_ipc_internal` (wpa_auth.c, eloop.c, roaming_app.c, nan_app.c). They pass a
+  `wifi_ipc_config_t *`, which is stored at msg+12 on the synchronous path and read by the registered
+  handler `wifi_ipc_process`. ESP-IDF source never names `ieee80211_ioctl`, `pp_post`, `g_config_func`,
+  `wifi_ipc_process` or `ieee80211_ioctl_process`. None of the 128 writer sites stores X, so no outside handler
+  is registered at msg+4 (step 3b: "106 registered, X replaced by the registered set", not "plus outside
+  handlers").
+- Posters in archives outside the model. libespnow builds messages itself and calls `ieee80211_ioctl`:
+  `esp_now_remain_on_channel+0x74` stores `wifi_roc_process` at msg+4 and `esp_now_switch_channel_tx+0x19e`
+  stores `wifi_action_tx_process`. Both sites are in the writer list but are not observed in the run.
+  libsmartconfig (8 sites) and libespnow's `esp_now_init` call `esp_wifi_ipc_internal`. These posters
+  write msg+4 and never read it back. Their two handlers are already external entries
+  (`entries-c3-npm2.txt`), so A-REGW does not change their status.
 
 A-REGW is the IPC case of what ruling (3) already accepts for registration tables ("outside code does not
 write or call the table"), applied to the words of an escaped message rather than to a table global. It
@@ -75,7 +95,9 @@ while the table is applied (the in-run checks still void it if the dispatcher ob
 function).
 
 Why conditions 1 and 2 are both needed: the model's object types are merged (every 24-byte zeroing
-allocation from OS-adapter slot 372 is `ipc`), so the word ipc+4 also stands for words of other objects. A function
+allocation from OS-adapter slot 372 is `ipc`), so the word ipc+4 also stands for words of other objects.
+A-REGW therefore has to cover every real object that ipc+4 summarises and that can hold a registered g: the
+messages and any copy of them (a copy is a non-writer store, so condition 2 already handles it). A function
 that reaches ipc+4 only through T's writers is, in the program, only in IPC messages (the writer census
 says where those stores go). A function stored there by any other site may be in some other object that
 outside code calls through, so condition 2 keeps it leaky.
@@ -86,7 +108,8 @@ word through a pointer the model has lost (that is the step-2 / `--rom-elf` ques
 
 ## 4. Controls and mutants
 
-`../pointsto/controls-dispatch/run.sh` (all 36 checks pass; earlier controls unchanged):
+`../pointsto/controls-dispatch/run.sh` (all checks pass, 43 after review 99's additions;
+earlier controls unchanged):
 
 | Case | Expected | Result |
 |---|---|---|
@@ -97,12 +120,29 @@ word through a pointer the model has lost (that is the step-2 / `--rom-elf` ques
 | mutant 3: filter every word and ignore non-writer stores, run on `dcwcopy.S` | must differ | caught (r1 task-only) |
 | mutant 4: non-writer stores not recorded, run on `dcwnonw.S` | must differ | caught (r1 task-only) |
 
-## 5. Questions for the reviewer
+## 5. Questions for the reviewer (answered by review 99)
+
+Review 99: question 1, yes for msg+4. Question 2, condition 2 is strong enough; type exclusivity is not needed
+(see the A-REGW coverage sentence in §3).
+
 
 1. Is A-REGW acceptable for the IPC message word msg+4, given the outside holders listed in §3?
 2. Is condition 2 (any non-writer store of g into the word disables the filter for g there) strong
    enough with merged allocation types, or should the rule also require that the word's object type is
    allocated only by the posters (it is not: `ipc` is every 24-byte slot-372 allocation)?
-3. The OS-adapter point in §3 is stated, not re-derived here: which adapter slots can receive an IPC
-   message pointer, and that none of them calls a function pointer read from it, should be checked against
-   the reviewed OS-adapter arity table and `ext_table.json`.
+3. The OS-adapter point in §3: answered by review 99 (the derivation is now in §3).
+
+## 6. Effect so far
+
+At step 3c (72202c5c) the key changes no conclusion. The closure leak it targets is gone: first leaks at
+`mesh_stop_recv+0x156` fall from 101 to 1. But the IPC handlers now first leak at the `mesh_add_option+0x116`
+copy, which the rule correctly does not filter, and no section-1 function loses `ext` (CONTEXT-census.md §5,
+step 3c).
+
+Review 99 also notes, outside this rule, that the 2026-12-21 ruling making `_free` consistent with libc
+`free` (contents escape) is not implemented yet. Once it is, every message free will content-escape msg+4
+through the unfiltered content path. Then either the filter must extend to that path (with A-REGW covering
+reads of freed memory, which are out of domain as indeterminate), or the IPC handlers will leak at the free.
+
+The REGVOID clause in `closed_filter` is belt and braces: review 99's mutant m4 is equivalent, because a void
+table's functions already leak through `registration-void`.
