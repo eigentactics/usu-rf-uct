@@ -356,9 +356,36 @@ tool changes are in `../pointsto/CHANGES.md`; the runs, inputs and tables are in
   - So §1 stays at cross-check grade. The next precision items are the `mesh_add_option` copy source (the
     24-byte allocation type `ipc` merges every 24-byte slot-372 allocation; splitting it by allocation site
     would separate mesh options from IPC messages) and the two `indirect-ext-content` sites.
-- **Step 3d (npS3d, in progress at handover).** Step 3c plus `--rom-elf` rev3, `--rom-bound`,
-  `--rom-init` and `--rom-lui-flow` (review 90 approved; tool from the claude/pt-rompp merge).
-  Command [pt/run-s3d.sh](pt/run-s3d.sh). Results go to the coordinator separately.
+- **Step 3d (npS3d, ctx-fix): step 3c plus `--rom-elf` rev3, `--rom-bound`, `--rom-init` and
+  `--rom-lui-flow`** (review 90 approved; the tool is the claude/pt-rompp merge, before review 99's fail-closed
+  change). Command [pt/run-s3d.sh](pt/run-s3d.sh). 3 h 23 min, 29.2 GB, 24 passes. Lines:
+  [pt/s3d-report.txt](pt/s3d-report.txt); deltas: [pt/delta-s3c-s3d.txt](pt/delta-s3c-s3d.txt) and
+  [pt/changed-s3c-s3d.txt](pt/changed-s3c-s3d.txt).
+  - **The step-2 regression is gone.** `ppTask` is `task:ppTask` only and has no FESC row; the 193
+    `wdev_funcs_init` atoms no longer leak at ROM `ppRecycleRxPkt`.
+  - **Counts.** Analysed functions 2,700 → 2,727 (ROM bodies). ppTask-only 78 → **79**: `ap_rx_cb` and
+    `sta_rx_cb` gain it; `pm_on_tsf_timer` loses it, because it has no context in ROM mode (as pt-rompp found,
+    accepted per the 2026-12-22 ruling). Leaky functions: 396 of 622. Slot table: 436 slots hold functions, and
+    1 may also hold X (step 3c: 72).
+  - Of the 2,700 functions in both runs, 12 lose `ext` (among them `ap_rx_cb`, `sta_rx_cb` and the hal BA-session
+    helpers). 25 gain it: libmesh timer handlers and their callees (`mesh_timer_*`, `*_timeout_process`), plus
+    `wifi_ant_update_empty_func`. That cause has not been traced here.
+  - Dispatchers: 23 apply. `ppProcTxCallback+0x5e` and `ppProcessRxPktHdr+0x1c` are not reached, because the
+    retail link binds both to ROM, so the flash call sites are not analysed. REGALIAS: the same five pinned sites.
+  - **No §1 function loses `ext`** (CTXWHY rows in s3d-report). Changes in origin:
+    - `hostap_input` and `cnx_node_join` are now `ext` only through the ruling-(c) entry `ampdu_dispatch`. The
+      `net80211_funcs` initial-value leak is gone (`--rom-init`).
+    - `wifi_softap_start`, `ieee80211_hostap_attach` and `_do_wifi_start` are leaky via `wifi_set_country`'s chain.
+    - `pm_stop` is now leaky via a `wifi_softap_stop` chain instead of an entry.
+    - `ieee80211_hostapd_beacon_txcb` now leaks first at `pp_coex_tx_request+0x46` (`osi-content:_coex_wifi_request`).
+    - The IPC handlers now leak first at `mac_rxbuf_init+0x56` (`store-through-untracked`, 100 functions,
+      `wifi_connect_process` among them).
+    - The rest are as in step 3c.
+  - So §1 stays at cross-check grade in ROM mode as well. The remaining `ext` for §1 comes from:
+    - ruling-(c) entries: `ampdu_dispatch`, `pm_on_tbtt`, `ieee80211_crypto_encap`, `pp_process_hmac_waiting_txq`,
+      `esp_wifi_set_ap_key_internal`;
+    - the IPC handler leak, now at `mac_rxbuf_init`;
+    - the `indirect-ext-content` / `extern-content` sites of step 3c.
 
 **§1 redo (from step 3b).** §1 cannot be settled by the context table yet. Its claim is that
 `esp_wifi_set_ap_key_internal`'s callers run only on ppTask. In every configuration so far, the
