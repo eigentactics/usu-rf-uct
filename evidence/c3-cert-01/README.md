@@ -111,3 +111,85 @@ names the cert-test Kconfig. Grades, sources and strength are unchanged.
 Census and plan: about 25 min, from retail relocations. Workload option: about 15 min. Builds:
 about 6 min for retail and removed, and about 3 min for traced. Board round: 1.5 min. Reduction,
 receipts and README: about 20 min.
+
+# Part 2: libphy's 33 `cert-test-only` bodies
+
+The same image and workload, with two opt-in steps (`C3_CERT_STEPS`) and a separate power-check
+reference image. Every image is the non-default `CONFIG_ESP_PHY_ENABLE_CERT_TEST=y` build.
+
+| Outcome | Bodies |
+|---|---|
+| `whole`, trace receipt from the init or RX round | 5: `phy_set_freq`, `phy_version_print`, `RFChannelSel`, `tx_pwctrl_background`, `ram_tx_pwctrl_background` |
+| `no-c3-caller` (dead code): only roots are the factory-ATE entries | 24 |
+| `rig-gap`: reached only from the cert TX command, whose power this rig cannot verify | 2: `phy_set_rate`, `target_power_backoff` |
+| left `cert-test-only` (`candidate`) | 2: `phy_11p_set`, `rom_phy_freq_mem_backup` |
+
+The dispositions are in `evidence/c3-snowball-08/libphy/dispositions-supersede-cert01.json`, with
+coordinator rulings of 2026-12-23. That file also gives the reason for each body left out.
+
+## Census
+
+`tools/caller_census.py --archive libphy.a` (also librftest.a and libbttestmode.a, kept out of the
+tree under `local/`) plus a relocation call graph forward from every entry point in
+`esp_phy_cert_test.h`.
+- **Init** (`esp_phy_rftest_init`) reaches `phy_set_freq` (via `phy_2480m_opt`) and
+  `phy_version_print` (via `rf_version_print`).
+- **Wi-Fi RX** (`esp_phy_wifi_rx`) reaches `RFChannelSel`, `tx_pwctrl_background` and
+  `ram_tx_pwctrl_background`, through `rftest_set_chan`.
+- **Wi-Fi TX** (`esp_phy_wifi_tx`) is the only route to `phy_set_rate` and
+  `target_power_backoff`.
+- **The other 24** are reachable only from `run_rftest_case` or `esp_en_retest`, or from the
+  unreferenced `get_rx_tone_pwr`. These are headerless exports on the baseline CMake
+  `rftest_ate_only` list, used only by Espressif's factory ATE firmware. No ESP-IDF v6.1.1 source
+  or example and no pinned archive calls them. The ESP-IDF word matches for some of the 24 are other
+  chips' ROM linker scripts, or the 802.15.4 debug component of the `ieee802154_cli` and `ot_rcp`
+  examples, which do not build for the ESP32-C3.
+
+## RX round `kconfig-cert-test-rx-trace-20261223T172841`
+
+`C3_CERT_STEPS=rx`: after init, the workload runs `esp_phy_test_start_stop(3)`, then
+`esp_phy_wifi_rx(1, PHY_RATE_1M)` in a task at the example's priority 2 for 3 s, then cmdstop.
+This is receive-only. The RX counts the firmware prints are not kept.
+
+Retail, removed-plain and removed-traced all passed with identical steps and values. The PHY max TX
+read-back was 40 qdBm at init, after RX and at idle. The audits are as in part 1:
+- 249 linked ledger bodies, 0 retail-owned;
+- 0 retail radio code bytes;
+- graded-built PASS.
+
+Trace: 6 wrapped, 5 seen, all 5 attributable:
+- `RFChannelSel` and `tx_pwctrl_background` ← `rftest_set_chan` (`jal`);
+- `ram_tx_pwctrl_background` ← `tx_pwctrl_background`, by tail jump (`--tail-chains`);
+- `phy_set_freq` and `phy_version_print`, as in part 1.
+
+`phy_11p_set` was linked and wrapped but not entered. `chip_v7_set_chan` calls it only when a
+PHY-parameter byte that no cert-test entry sets is non-zero.
+
+## Wi-Fi TX: the power check failed to observe the burst (`tx-power-check.json`)
+
+The coordinator allowed one bounded burst per image only with an on-air power check against a
+10 dBm esp_wifi reference, read count-only on our own card. The burst was esp_phy_wifi_tx on ch1 at
+1 Mbps with backoff 48 (0.25 dB units). The 1 Mbps target is 80 qdBm, which is 20 dBm
+(`CONFIG_ESP_PHY_MAX_TX_POWER=20`, capped at 0x50 in `phy_init_data`). 20 dBm − 12 dB = **8 dBm**.
+
+- **Session A** (retail, tx_num 10). The analyzer first reported 20 matching frames, 13 dB below
+  the reference, and this was read as an overshoot of the 10-packet limit. **Both readings are
+  withdrawn.**
+  - The analyzer then grouped matching frames up to 1 s apart into one burst.
+  - Session B showed that the card does not see our test frames at all.
+  - So these 20 frames are unattributable, and were probably another 1 Mbps sender.
+- **Session B** (retail, tx_num 5): the board's own probe requests were received at −40 dBm, but
+  there were 0 matching frames among 4,570. The check stopped there. Removed-plain and
+  removed-traced never transmitted.
+
+Two cert TX bursts ran, both from the retail image. Their on-air level is **unverified**: 8 dBm by
+arithmetic, with a firmware PHY max read-back of 40 qdBm. Following the ruling, `phy_set_rate` and
+`target_power_backoff` are `rig-gap`, and this lane runs no more cert TX. `tools/cert_tx_rssi.py`
+now splits bursts at gaps over 0.1 s and records each burst's duration. Its test includes the
+sparse-frame case that misled session A.
+
+The power check used:
+- `C3_CERT_STEPS=ref`: a retail-only image that does three active scans of channel 1 at
+  `esp_wifi_set_max_tx_power(40)`, read back;
+- `tools/cert_tx_rssi.py`: counts and levels only, from a monitor-mode stream on our own card;
+  frames and addresses are not stored.
