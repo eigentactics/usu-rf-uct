@@ -2,8 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # pt-getie controls: ptsto.py --ret-uses with use 'read-bytes', --null-edges, --null-index, --const-add, --a1-live,
-# --su-quiet-frame, --su-copy-bounds, --event-types and --bl-arith-clears (RETM.md; scenarios in c_retm.S, c_nidx.S,
-# c_cadd.S, c_r83.S, c_r83b.S, c_a1.S, c_qf.S, c_r86.S, c_evtype.S, c_blarith.S). Needs
+# --su-quiet-frame, --su-copy-bounds, --event-types, --bl-arith-clears and --queue-items (RETM.md; scenarios in c_retm.S,
+# c_nidx.S, c_cadd.S, c_r83.S, c_r83b.S, c_a1.S, c_qf.S, c_r86.S, c_evtype.S, c_blarith.S, c_queue.S). Needs
 # riscv32-esp-elf-as on PATH. Each check runs without and with the option; every mutant of the implementation must
 # fail at least one check.
 set -uo pipefail
@@ -25,6 +25,10 @@ printf 'c\tcontrol\tscalar\ninit\tcontrol\tvoid\nc1\tcontrol\tscalar\ncad\tcontr
 for c in 1 2 3 4 5 6; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/ev$c.o" c_evtype.S || exit 1; done
 echo '{"180": ["_event_post", 5, false]}' > "$D/osi_ev.json"
 for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/bl$c.o" c_blarith.S || exit 1; done
+for c in 1 2 3; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/qu$c.o" c_queue.S || exit 1; done
+echo '{"104": ["_queue_send_from_isr", 3, false], "112": ["_queue_send_to_front", 3, false], "120": ["_set_isr", 3, false]}' > "$D/osi_qu.json"
+printf 'qpost\tcontrol\tscalar\n' > "$D/refs_qu.txt"
+for c in 1 2 3 4; do riscv32-esp-elf-as -march=rv32imc -mno-relax --defsym CASE=$c -o "$D/r95_$c.o" c_r95.S || exit 1; done
 printf 'bput\tcontrol\tvoid\n' > "$D/refs_c.txt"
 printf 'rset\tcontrol\tvoid\nrclear\tcontrol\tvoid\nnput\tcontrol\tvoid\n' > "$D/refs_n.txt"
 printf 'getie\tcontrol\t-\nrinit\tcontrol\tvoid\nleakfn\tcontrol\tvoid\n' > "$D/refs.txt"
@@ -190,6 +194,27 @@ checks() {   # $1: directory holding ptsto.py; prints ok/FAIL lines
     has   'blarith plain copy' "$(bla --bl-arith-clears "$D/bl2.o")" node:bytecopy-to-untracked
     has   'blarith move'       "$(bla --bl-arith-clears "$D/bl3.o")" node:bytecopy-to-untracked
     has   'blarith source kept' "$(bla --bl-arith-clears "$D/bl4.o")" node:bytecopy-to-untracked
+    # review 95 (c_r95.S): half a pointer copied after an addi on the other half, a byte-copy loop with addi on the
+    # pointer registers, a join of the tagged and the added value: each still escapes; CASE 2 (addi 1; addi -1, a
+    # net-identity chain) is the rule's documented limit: no escape with the option
+    for c in 1 3 4; do has "blarith r95 $c" "$(bla --bl-arith-clears "$D/r95_$c.o")" node:bytecopy-to-untracked; done
+    lacks 'blarith r95 2 (documented limit)' "$(bla --bl-arith-clears "$D/r95_2.o")" node:
+    # --queue-items (c_queue.S): a reviewed queue send copies the item's bytes and keeps nothing
+    que() { PTSTO_DEBUG=esctype python3 "$PT/ptsto.py" --osi-arity "$D/osi_qu.json" --fnptr --exact-ret --stack-summaries \
+              --entry-refs "$D/refs_qu.txt" "$@" 2>&1 | awk '/^G-ESC/{n=$2; sub(/.*\.bss\./, "", n); print n ":" $NF} /^QUEUEITEMS/{print "q:" $2 ":" $4}' | sort -u | xargs; }
+    for c in 1 2 3; do has "queue base $c" "$(que "$D/qu$c.o")" g_out:stack-escape; done
+    e=$(que --queue-items queue_ctl.json "$D/qu1.o")
+    has   'queue item'       "$e" g_in:osi-queue-copy:_queue_send_from_isr
+    lacks 'queue item'       "$e" g_out:
+    has   'queue item'       "$e" q:qpost+0x32:used
+    e=$(que --queue-items queue_ctl.json "$D/qu2.o")
+    has   'queue to-front'   "$e" g_in:osi-queue-copy:_queue_send_to_front
+    lacks 'queue to-front'   "$e" g_out:
+    has   'queue 16 bytes'   "$(que --queue-items queue_ctl16.json "$D/qu1.o")" g_out:osi-queue-copy:_queue_send_from_isr
+    e=$(que --queue-items queue_ctl_wrong.json "$D/qu1.o")
+    has   'queue wrong site' "$e" g_out:stack-escape
+    has   'queue wrong site' "$e" q:qpost+0x30:unused
+    has   'queue not a send' "$(que --queue-items queue_ctl.json "$D/qu3.o")" g_out:stack-escape
     # the schema refuses a read-bytes entry without a bound
     echo '{"schema": "ret-uses/1", "functions": {"getie": {"use": "read-bytes"}}}' > "$D/nomax.json"
     if python3 "$PT/ptsto.py" --osi-arity "$D/osi.json" --fnptr --exact-ret --entry-refs "$D/refs.txt" --ret-uses "$D/nomax.json" \
@@ -266,6 +291,9 @@ mutant evt-no-size          "s.replace(\"and all(y[2] is not None and y[2] <= mi
 mutant evt-no-addr-check    "s.replace('for k, gn in rk + tk:', 'for k, gn in rk:')" || fail=1
 mutant m92-any-wrapper      "s.replace(\"target_fns[0].name == EVT['wrapper']\", 'True')" || fail=1
 mutant m92-data-any-arg     "s.replace('rd_ = treads if i_ == evt_ else reads', 'rd_ = treads if evt_ is not None else reads')" || fail=1
-mutant blarith-off          "s.replace('if A.bl_arith_clears and int(o[2]) != 0:', 'if False:')" || fail=1
+mutant blarith-off          "s.replace('if A.bl_arith_clears and int(o[2]) % 256 != 0:', 'if False:')" || fail=1
 mutant blarith-source-cleared "s.replace(\"                    setr(o[0], r_); succ = [nxt[a]]\", \"                    setr(o[0], r_); succ = [nxt[a]]\\n                    if A.bl_arith_clears and int(o[2]) != 0: setr(o[1], frozenset(x for x in v(o[1]) if not (isinstance(x, tuple) and x[0] == 'BL')) or frozenset({X}))\")" || fail=1
+mutant queue-off            "s.replace('qmode = QITEMS is not None and qk_ in QITEMS', 'qmode = False and qk_ in QITEMS')" || fail=1
+mutant queue-size-ignored   "s.replace('x[1] - 3 <= k < x[1] + qn_]', 'x[1] - 3 <= k < x[1] + 4096]')" || fail=1
+mutant queue-any-slot       "s.replace('and names <= QSEND and chan is None', 'and chan is None')" || fail=1
 exit $fail

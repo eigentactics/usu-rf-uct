@@ -485,6 +485,10 @@ def main():
                     'for such an id (constant id, size within the type) does not escape its contents')
     ap.add_argument('--bl-arith-clears', action='store_true', help='pt-getie: an addi of a non-zero constant drops the '
                     'byte-copy tag of a loaded sub-word value (the sum is not a copy of memory bytes)')
+    ap.add_argument('--queue-items', default=None, help='pt-getie: queue-items/1 JSON {"sites": {"FN+0xADDR": {"size": N, '
+                    '"item_arg": i, "out_args": [j], "provenance": ...}}}: at that OS-adapter queue-send call the adapter copies N '
+                    'bytes of the item into the queue and keeps no pointer (an out argument receives a scalar); also used by '
+                    'the stack summaries')
     ap.add_argument('objs', nargs='+')
     A = ap.parse_args()
     if A.data_zero and not A.zero_init:
@@ -539,6 +543,13 @@ def main():
     OSI = {int(k): v for k, v in json.load(open(A.osi_arity)).items()} if A.osi_arity else {}
     COPYB, COPYB_USED = None, set()
     EVT, EVT_USED = None, set()
+    QITEMS, QIT_USED = None, set()
+    QSEND = {'_queue_send', '_queue_send_from_isr', '_queue_send_to_back', '_queue_send_to_front'}
+    if A.queue_items:
+        qj_ = json.load(open(A.queue_items)); assert qj_.get('schema') == 'queue-items/1', 'queue-items schema'
+        assert all(isinstance(e.get('size'), int) and 0 < e['size'] <= 4096 and isinstance(e.get('item_arg'), int) and e.get('provenance')
+                   for e in qj_['sites'].values()), 'queue-items: every site needs size, item_arg and a provenance'
+        QITEMS = qj_['sites']
     if A.event_types:
         EVT = json.load(open(A.event_types)); assert EVT.get('schema') == 'event-types/1', 'event-types schema'
         assert all(e.get('pointer_free') is True and isinstance(e.get('size'), int) and e.get('provenance') for e in EVT['ids'].values()), \
@@ -1964,8 +1975,36 @@ def main():
                                 escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                             else:
                                 content_escape(frozenset({x}), 'osi-event-copy:_event_post')
+                    # pt-getie --queue-items: a reviewed queue send (the queue's item size from its create call): the adapter
+                    # copies `size` bytes of the item into the queue and keeps no pointer; an out argument (the from-ISR
+                    # "higher priority task woken" flag) is a word the adapter writes a scalar into
+                    qk_ = '%s+0x%x' % (f.name, a)
+                    qmode = QITEMS is not None and qk_ in QITEMS and names and names <= QSEND and chan is None
+                    if qmode:
+                        QIT_USED.add(qk_); qe_ = QITEMS[qk_]; qn_ = qe_['size']; qit_ = ARGS[qe_['item_arg']]
+                        qout_ = {ARGS[j_] for j_ in qe_.get('out_args', [])}; qnm_ = '|'.join(sorted(names))
+                        for r in ARGS[:n]:
+                            if r == qit_:
+                                for x in v(r):
+                                    if isinstance(x, tuple) and x[0] == 'S' and x[1] is not None:
+                                        for k_ in [k for k in M if isinstance(k, int) and x[1] - 3 <= k < x[1] + qn_]:
+                                            esc_add(M[k_], 'osi-queue-copy:' + qnm_)
+                                    elif isinstance(x, tuple) and x[0] == 'S':
+                                        escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                                    else: content_escape(frozenset({x}), 'osi-queue-copy:' + qnm_)
+                            elif r in qout_:
+                                for x in v(r):
+                                    if isinstance(x, tuple) and x[0] == 'S' and x[1] is not None:
+                                        for k_ in range(x[1] - 3, x[1] + 4): M[k_] = join(M.get(k_, frozenset({X})), frozenset({X}))
+                                    elif isinstance(x, tuple) and x[0] == 'S':
+                                        escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
+                                record_write(f, a, 'EXTW:' + qnm_, frozenset(x for x in v(r) if not (isinstance(x, tuple) and x[0] == 'S')), 0, 4, frozenset({X}), 'osi ' + qnm_)
+                            else:
+                                esc_add(v(r), 'osi-slot:' + qnm_); content_escape(v(r), 'osi-content:' + qnm_)
+                                if any(isinstance(x, tuple) and x[0] == 'S' for x in v(r)):
+                                    escst = True; esc_add(frozenset().union(*M.values()) if M else frozenset(), 'stack-escape')
                     for i_, r in enumerate(ARGS[:n]):
-                        if emode: break
+                        if emode or qmode: break
                         if chan is not None and r in chan[0]: continue
                         if tmode:
                             tn_ = '|'.join(sorted(names))
@@ -2204,7 +2243,7 @@ def main():
                     setr(o[0], v(o[1])); succ = [nxt[a]]
                 elif mn == 'addi':
                     r_ = shift(v(o[1]), int(o[2]))
-                    if A.bl_arith_clears and int(o[2]) != 0:
+                    if A.bl_arith_clears and int(o[2]) % 256 != 0:
                         # pt-getie --bl-arith-clears: a loaded byte or halfword plus a non-zero constant is no longer the
                         # memory's bytes: the byte-copy tag (BL) is dropped, so a later sub-word store of it is a scalar
                         # store, not a block copy (an addi of 0 is a move and keeps the tag)
@@ -2379,6 +2418,7 @@ def main():
         SU = stackuse.Summaries(funcs, resolve, symadd, EXT, COPY, ZERO, CHARW, NOESC, log=lambda m: print(m, file=sys.stderr),
                                 track=bool(A.fnptr or A.channels), seeds=seeds, subword_scalar=A.stack_subword_scalar, event_copy=A.osi_event_copy, ind_arity=INDAR,
                                 a1_forced=A1F, quiet_frame=A.su_quiet_frame,
+                                queue_items={(k_.rsplit('+', 1)[0], int(k_.rsplit('+', 1)[1], 16)): e_ for k_, e_ in QITEMS.items()} if QITEMS else None,
                                 copy_bounds={(k_.rsplit('+', 1)[0], int(k_.rsplit('+', 1)[1], 16)): v_ for k_, v_ in COPYB.items()} if A.su_copy_bounds else None)
         print('# stackuse: %d indirect-call resolutions seeded' % len(seeds), file=sys.stderr)
         np_ = sum(1 for f in funcs for u in SU[id(f)] if u.plain())
@@ -2464,6 +2504,8 @@ def main():
     for w in sorted(WILD, key=str): print('WILD\t%s' % (w,))
     for (ty, why), sites in sorted(ESCTYPESITES.items(), key=str):
         for st in sorted(sites, key=str): print('ESCSITE\t%s\t%s\t%s' % (ty, why, '%s+%s' % st if st else '?'), file=sys.stderr)
+    if QITEMS is not None:
+        for k_ in sorted(QITEMS): print('QUEUEITEMS\t%s\t%d\t%s' % (k_, QITEMS[k_]['size'], 'used' if k_ in QIT_USED else 'unused'))
     if EVT is not None:
         print('## EVTYPES %s: typed payload reads at %d sites: %s' % (EVT['wrapper'], len(EVT_USED), ' '.join(sorted(EVT_USED))))
     if A.const_add:
