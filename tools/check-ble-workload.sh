@@ -136,10 +136,16 @@ phy_local=${C3_PHY_LOCAL:-OFF}
 # sdkconfig. Run them with tools/ble-board-pair.py --adv-only --pass-marker cert_local.
 cert_local=${C3_CERT_LOCAL:-OFF}
 [[ $cert_local == ON || $cert_local == OFF ]] || { echo "C3_CERT_LOCAL must be ON or OFF" >&2; exit 2; }
-# C3_CERT_STEPS (with C3_CERT_LOCAL=ON): extra steps after init, "rx", "tx" or "rx;tx"; or "ref", a
-# retail-only esp_wifi 10 dBm probe-request reference image for the TX power check (ble_cert_local.c).
+# C3_CERT_STEPS (with C3_CERT_LOCAL=ON): a ";" list of extra steps after init, from cfg (configuration
+# calls), rx (Wi-Fi RX), blerx (BLE RX) and tx (one bounded Wi-Fi TX burst); or "ref" alone, a retail-only
+# esp_wifi 10 dBm probe-request reference image for the TX power check (ble_cert_local.c).
 cert_steps=${C3_CERT_STEPS:-}
-[[ $cert_steps =~ ^(|rx|tx|rx\;tx|ref)$ ]] || { echo "C3_CERT_STEPS must be empty, rx, tx, rx;tx or ref" >&2; exit 2; }
+if [[ $cert_steps != ref ]]; then
+    IFS=';' read -r -a cert_items <<< "$cert_steps"
+    for item in "${cert_items[@]}"; do
+        [[ $item =~ ^(cfg|rx|blerx|tx)$ ]] || { echo "C3_CERT_STEPS: unknown step '$item' (cfg, rx, blerx, tx; or ref alone)" >&2; exit 2; }
+    done
+fi
 [[ -z $cert_steps || $cert_local == ON ]] || { echo "C3_CERT_STEPS needs C3_CERT_LOCAL=ON" >&2; exit 2; }
 # C3_SAR2_PROBE=ON (opt-in, evidence/c3-snowball-08/libphy; needs C3_COVERAGE=ON and a -romov variant):
 # link tools/rom-override/sar2_probe.c, which prints "SAR2 field=0x.. fallback=.." for the first

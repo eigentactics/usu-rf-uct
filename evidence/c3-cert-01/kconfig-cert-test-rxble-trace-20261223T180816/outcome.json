@@ -1,0 +1,75 @@
+{
+ "order": [
+  "retail",
+  "removed-plain",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "removed-plain": {
+   "outcome": "passed",
+   "pass": [
+    "power_domain_on",
+    "rftest_config",
+    "rftest_init",
+    "tx_rule_init",
+    "wifi_rx",
+    "tx_rule_rx",
+    "ble_rx",
+    "tx_rule_blerx",
+    "tx_rule_idle",
+    "cert_local"
+   ],
+   "values": [
+    "init phy_max_tx_qdbm=40",
+    "rx phy_max_tx_qdbm=40",
+    "blerx phy_max_tx_qdbm=40",
+    "idle phy_max_tx_qdbm=40"
+   ]
+  },
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "power_domain_on",
+    "rftest_config",
+    "rftest_init",
+    "tx_rule_init",
+    "wifi_rx",
+    "tx_rule_rx",
+    "ble_rx",
+    "tx_rule_blerx",
+    "tx_rule_idle",
+    "cert_local"
+   ],
+   "values": [
+    "init phy_max_tx_qdbm=40",
+    "rx phy_max_tx_qdbm=40",
+    "blerx phy_max_tx_qdbm=40",
+    "idle phy_max_tx_qdbm=40"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "power_domain_on",
+    "rftest_config",
+    "rftest_init",
+    "tx_rule_init",
+    "wifi_rx",
+    "tx_rule_rx",
+    "ble_rx",
+    "tx_rule_blerx",
+    "tx_rule_idle",
+    "cert_local"
+   ],
+   "values": [
+    "init phy_max_tx_qdbm=40",
+    "rx phy_max_tx_qdbm=40",
+    "blerx phy_max_tx_qdbm=40",
+    "idle phy_max_tx_qdbm=40"
+   ]
+  }
+ },
+ "seconds": 34.6
+}

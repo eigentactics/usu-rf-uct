@@ -276,6 +276,27 @@ def elf_symbols(elf):
     return table
 
 
+def weak_references(build_dir):
+    """Names some object of a prior build references only weakly (nm type 'w': weak undefined).
+
+    --wrap rewrites a weak undefined reference to __wrap_X too, but a weak reference does not pull
+    the trampoline's object out of the component archive, so __wrap_X stays undefined and resolves
+    to 0: the caller jumps to address 0 (evidence/c3-cert-01: GetStopCmd's weak call of
+    esp_phy_getstopcmd faulted with MEPC 0). Such names are not wrappable."""
+    objects = sorted(Path(build_dir).rglob("*.obj")) + sorted(Path(build_dir).rglob("*.o"))
+    if not objects:
+        raise SystemExit(f"--weak-refs-from {build_dir}: no object files found")
+    names = set()
+    for start in range(0, len(objects), 200):
+        out = subprocess.run([str(NM[-1]), "--undefined-only", *map(str, objects[start:start + 200])],
+                             capture_output=True, text=True, check=True).stdout
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == "w":
+                names.add(parts[1])
+    return names
+
+
 def select(archives, stems, naked_only, ledger):
     rows = []
     for key, entry in ledger.items():
@@ -305,6 +326,9 @@ def main(argv=None):
                     help="wrap this linked global symbol (explicit selection, in addition to the ledger's)")
     ap.add_argument("--args-ring", type=int, default=0,
                     help="record (body, ra, a0..a5) of the last N calls instead of the caller slot")
+    ap.add_argument("--weak-refs-from", type=Path,
+                    help="the prior build's directory: skip names its objects reference only weakly "
+                         "(--wrap would leave __wrap_X at 0)")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
     if args.args_ring and (args.args_ring & (args.args_ring - 1) or not 1 <= args.args_ring <= 2048
@@ -315,6 +339,7 @@ def main(argv=None):
     if args.stems:
         stems = {line.strip() for line in args.stems.read_text().splitlines() if line.strip() and " " not in line.strip()}
     symbols = elf_symbols(args.elf)
+    weak = weak_references(args.weak_refs_from) if args.weak_refs_from else set()
     wanted = select(set(args.archive), stems, args.naked, ledger)
     wanted += [(None, name, False) for name in args.control]
     wanted += [(name, name, False) for name in args.symbol]
@@ -330,6 +355,9 @@ def main(argv=None):
             skipped.append({"key": key, "symbol": name, "reason": "not linked in the prior build"})
         elif sym[1] not in "TW":
             skipped.append({"key": key, "symbol": name, "reason": "local symbol: --wrap cannot redirect it"})
+        elif name in weak:
+            skipped.append({"key": key, "symbol": name,
+                            "reason": "weakly referenced: --wrap would leave __wrap_ unresolved (address 0)"})
         else:
             address = sym[0]
             region = "iram" if IRAM[0] <= address < IRAM[1] else "flash" if FLASH[0] <= address < FLASH[1] else None

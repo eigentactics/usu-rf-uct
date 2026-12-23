@@ -16,6 +16,11 @@
  * issued; the workload idles for a short period and finishes. Two opt-in steps follow the init:
  *   C3_CERT_RX (C3_CERT_STEPS contains rx): Wi-Fi RX test, esp_phy_wifi_rx(1, 1 Mbps), receive-only,
  *     for CERT_LOCAL_RX_MS, then cmdstop (esp_phy_test_start_stop(0)); no RX result is read.
+ *   C3_CERT_CFG (C3_CERT_STEPS contains cfg): the cert-test configuration calls that transmit nothing:
+ *     esp_phy_tx_contin_en(false), esp_phy_cbw40m_en(false), and esp_phy_get_rx_result() after the RX
+ *     tests (its counts describe received frames and are not printed).
+ *   C3_CERT_BLERX (C3_CERT_STEPS contains blerx): BLE RX test, esp_phy_ble_rx(1, 0x71764129, 1 Mbps)
+ *     (the example's defaults: RF channel index 1), receive-only, for CERT_LOCAL_RX_MS, then cmdstop.
  *   C3_CERT_TX (C3_CERT_STEPS contains tx): one bounded Wi-Fi TX burst, esp_phy_wifi_tx on channel 1
  *     at 1 Mbps with CERT_LOCAL_TX_BACKOFF (0.25 dB units) below the 1 Mbps target power, at most
  *     CERT_LOCAL_TX_PACKETS packets, then cmdstop. The backoff arithmetic is in evidence/c3-cert-01.
@@ -48,6 +53,8 @@
 #define CERT_LOCAL_IDLE_MS 3000
 #define CERT_LOCAL_CHANNEL 1
 #define CERT_LOCAL_RX_MS 3000
+#define CERT_LOCAL_BLE_CHANNEL 1          /* esp_phy_ble_rx channel index, the example's default */
+#define CERT_LOCAL_BLE_SYNCW 0x71764129u  /* the example's default access word */
 #define CERT_LOCAL_TX_BACKOFF 48 /* 12 dB: 20 dBm 1 Mbps target - 12 dB = 8 dBm */
 #define CERT_LOCAL_TX_PACKETS 5 /* 5 commanded = 10 frames on air (evidence/c3-cert-01) */
 #define CERT_LOCAL_TX_LEN 1111 /* a distinctive PSDU length for the count-only power check */
@@ -61,10 +68,18 @@ extern int8_t phy_get_most_tpw(void);
 
 static int failures;
 
-#if C3_CERT_RX || C3_CERT_TX
+#if C3_CERT_RX || C3_CERT_TX || C3_CERT_BLERX
 static SemaphoreHandle_t test_done;
 
-static void cert_rx_task(void *arg)
+__attribute__((unused)) static void cert_blerx_task(void *arg)
+{
+    (void)arg;
+    esp_phy_ble_rx(CERT_LOCAL_BLE_CHANNEL, CERT_LOCAL_BLE_SYNCW, PHY_BLE_RATE_1M);
+    xSemaphoreGive(test_done);
+    vTaskDelete(NULL);
+}
+
+__attribute__((unused)) static void cert_rx_task(void *arg)
 {
     (void)arg;
     esp_phy_wifi_rx(CERT_LOCAL_CHANNEL, PHY_RATE_1M);
@@ -72,7 +87,7 @@ static void cert_rx_task(void *arg)
     vTaskDelete(NULL);
 }
 
-static void cert_tx_task(void *arg)
+__attribute__((unused)) static void cert_tx_task(void *arg)
 {
     (void)arg;
     esp_phy_wifi_tx(CERT_LOCAL_CHANNEL, PHY_RATE_1M, CERT_LOCAL_TX_BACKOFF, CERT_LOCAL_TX_LEN,
@@ -183,12 +198,29 @@ void c3_cert_local(void)
     printf("BLE PASS rftest_init\n");
     phy_set_most_tpw(CERT_LOCAL_MAX_TX_QDBM);
     if (tx_rule("init")) {
-#if C3_CERT_RX || C3_CERT_TX
+#if C3_CERT_RX || C3_CERT_TX || C3_CERT_BLERX
         test_done = xSemaphoreCreateBinary();
+#endif
+#if C3_CERT_CFG
+        esp_phy_tx_contin_en(false);
+        printf("BLE PASS tx_contin_off\n");
+        esp_phy_cbw40m_en(false);
+        printf("BLE PASS cbw20\n");
 #endif
 #if C3_CERT_RX
         cert_test("wifi_rx", cert_rx_task, CERT_LOCAL_RX_MS);
         tx_rule("rx");
+#endif
+#if C3_CERT_BLERX
+        cert_test("ble_rx", cert_blerx_task, CERT_LOCAL_RX_MS);
+        tx_rule("blerx");
+#endif
+#if C3_CERT_CFG
+        {
+            esp_phy_rx_result_t result = {0};
+            esp_phy_get_rx_result(&result);
+            printf("BLE PASS rx_result\n");
+        }
 #endif
 #if C3_CERT_TX
         if (failures == 0 && tx_rule("before_tx")) {

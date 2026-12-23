@@ -1,0 +1,2240 @@
+{
+ "archive": "libbttestmode.a",
+ "bodies": {
+  "__start_toggle": {
+   "callers": [
+    "libbttestmode.a:timers.o:t0_start_toggle",
+    "libbttestmode.a:timers.o:t1_start_toggle"
+   ],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "__toggle_service": {
+   "callers": [
+    "libbttestmode.a:timers.o:t0_toggle_service",
+    "libbttestmode.a:timers.o:t1_toggle_service"
+   ],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: t0_toggle_service: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; t1_toggle_service: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "t0_toggle_service",
+    "t1_toggle_service"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "ble_chan_trans": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:esp_ble_tx_func",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:fcc_le_v9_tx_syncw",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "ble_get_mdata": {
+   "callers": [],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "ble_get_payload": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt_refresh"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "bt_dut_test": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "bt_pll_track_debug": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:bt_pll_track_start"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "bt_pll_track_start": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cali_phase_match_p": {
+   "callers": [],
+   "member": "bt_rw_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_attach": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:cmd_polling_test",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_polling",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_rx_per_syncw_polling"
+   ],
+   "member": "cmd_polling.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_dettach": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_polling_stop",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_rx_per_syncw_polling_stop"
+   ],
+   "member": "cmd_polling.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_handler": {
+   "callers": [
+    "libbttestmode.a:cmd_polling.o:cmd_polling_start"
+   ],
+   "member": "cmd_polling.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_start": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:cmd_polling_test",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "cmd_polling.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_test": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_test0": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:cmd_polling_test"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_test1": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:cmd_polling_test"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_test2": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:cmd_polling_test"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "cmd_polling_test3": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:cmd_polling_test"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "esp_ble_tx_func": {
+   "callers": [
+    "librftest.a:esp_phy_api.o:esp_phy_ble_tx"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "esp_get_lerx_result": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "fcc_le_v9_tx": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "fcc_le_v9_tx_hoope": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:fcc_le_v9_tx_syncw"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "fcc_le_v9_tx_syncw": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:fcc_le_v9_tx",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "interrupt_handler_set_wrapper": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:bt_pll_track_start",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_service",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_start",
+    "libbttestmode.a:cmd_polling.o:cmd_polling_start"
+   ],
+   "member": "interrupt.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "interrupt_off_wrapper": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "interrupt.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "interrupt_on_wrapper": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:bt_pll_track_start",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_service",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_start",
+    "libbttestmode.a:cmd_polling.o:cmd_polling_start"
+   ],
+   "member": "interrupt.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "interrupt_set_wrapper": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:bt_pll_track_start",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_service",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_start",
+    "libbttestmode.a:cmd_polling.o:cmd_polling_start"
+   ],
+   "member": "interrupt.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "intr_matrix_route_wrap": {
+   "callers": [],
+   "member": "interrupt.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "le_master_test": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "pbus_debug_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "prbs9_gen": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_conmst_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_slave_test",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_scan",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_test_init",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_rx",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_rx_init",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_tx",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_tx_init",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rf_rw_v9_bt_disable": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rf_rw_v9_bt_enable": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rf_rw_v9_bt_init": {
+   "callers": [],
+   "member": "bt_rw_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "run_bt_testmode_case": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bb_tx_refesh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_tx"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_bch_gen": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_CS_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_adv_txptr_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_con_txptr_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_conmst_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_slave_test"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_dtm_rxptr_init": {
+   "callers": [],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_dtm_txptr_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_rxevt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_txevt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_init_rx_descryptor": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_rxptr_init"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list); rw_ble_dtm_rxptr_init: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_ble_scan_rxptr_init: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "rw_ble_dtm_rxptr_init",
+    "rw_ble_scan_rxptr_init"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_pq_get_ScanA": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt_refresh"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_pq_get_TMDA": {
+   "callers": [],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_rx_status_print": {
+   "callers": [],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_rxptr_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_dtm_rxptr_init",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_scan_rxptr_init",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_conmst_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_slave_test",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_rxevt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_txevt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list); rw_ble_dtm_rxptr_init: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_ble_scan_rxptr_init: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "rw_ble_dtm_rxptr_init",
+    "rw_ble_scan_rxptr_init"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_scan_rxptr_init": {
+   "callers": [],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_scan_txptr_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_ble_write_buf": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_adv_txptr_init",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_con_txptr_init",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt_refresh"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_cs_set_freq": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_cs_set_txdesc": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_cs_set_txpwr": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_em_clean": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_error_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_fill_FHS_buf": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_fill_eir_buf": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_frm_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_frm_refresh_check_rx": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_frm_refresh_only": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_get_FHS_clkn": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_get_clkn": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh_only",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_get_rxdone": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_get_status_et": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_init_rx_descryptor": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_init_tx_descriptor": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_init_tx_descriptor_dh1or2dh1_test": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_init_tx_descriptor_dh3or3dh3_test": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_init_tx_descriptor_dm1_test": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_kick_start": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh_check_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh_only",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_frm_refresh_check_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_frm_refresh_check_rx",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_prep_cs": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_prep_et": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx_head_get": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx_per_ulap": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx_prbs9_status": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx_refresh": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx_rssi_get": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx_status_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_refresh"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_rx_refresh: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_bt_v9_rx",
+    "rw_bt_v9_rx_refresh",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rx_status_print_": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_rxstat_unpack": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_set_currentrxdescptr": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_set_etptr": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_set_finestp_et": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_set_rawstp_et": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh_only",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_set_rxundone": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh_check_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_refresh"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_frm_refresh_check_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_rx_refresh: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_frm_refresh_check_rx",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_rx_refresh",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_set_status_et": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh_check_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_frm_refresh_only"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_frm_refresh_check_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_frm_refresh_check_rx",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_tx": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_bt_v9_wait_4_kick_start": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx_per_ulap",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "rw_bt_v9_rx",
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_cca_fifo_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_tx"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_evt_refresh": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evt_refresh_check_rx": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtcntl_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtcntladv_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtschdl_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtv9_cntl_fsm_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:t1_toggle_refresh_rw_le_check_rx_v9"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: t1_toggle_refresh_rw_le_check_rx_v9: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "t1_toggle_refresh_rw_le_check_rx_v9"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtv9_coex_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtv9_mgmt_fsm_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_tx"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtv9_pkt_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtv9_schdl_fsm_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_tx",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:t1_toggle_refresh_rw_le_check_rx_v9"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_evtv9_tx_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_fill_adv_buf": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_init",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_advscan_init"
+   ],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_fill_scanrsp_buf": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_init",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_advscan_init"
+   ],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_frmv9_cntl_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_frmv9_mgmt_fsm_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_frmv9_pktc_fsm_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_frmv9_schdl_fsm_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_tx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_bt_v9_tx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_bt_v9_tx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_init_tx_descriptor": {
+   "callers": [
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_init_tx_descriptor",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_init_tx_descriptor_dh1or2dh1_test",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_init_tx_descriptor_dh3or3dh3_test",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_init_tx_descriptor_dm1_test",
+    "libbttestmode.a:bt_rw_testmode_v9.o:rw_bt_v9_rx"
+   ],
+   "member": "bt_rw_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_bt_v9_init_tx_descriptor: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_init_tx_descriptor_dh1or2dh1_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_init_tx_descriptor_dh3or3dh3_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_init_tx_descriptor_dm1_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_bt_v9_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_bt_v9_init_tx_descriptor",
+    "rw_bt_v9_init_tx_descriptor_dh1or2dh1_test",
+    "rw_bt_v9_init_tx_descriptor_dh3or3dh3_test",
+    "rw_bt_v9_init_tx_descriptor_dm1_test",
+    "rw_bt_v9_rx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_cs_set_freq": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_cs_set_txdesc": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_cs_set_txpwr": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode.o:rw_le_txpwr_toggle_test"
+   ],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_le_txpwr_toggle_test: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_le_txpwr_toggle_test"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_error_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_et_init": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_et_on_mask": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_init_cs": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_init_rx_descryptor": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_init_tx_descriptor": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_ET_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_rxevt",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_txevt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_adv_evt": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_adv_evt_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_conm_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_conmst_evt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_conmst_evt": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_cons_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_slave_test"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_dtm_rxevt_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_rxevt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_dtm_txevt_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_testmode_txevt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_get_payload": {
+   "callers": [],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_master_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_master_test": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:le_master_test",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:bt_dut_test"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_scan_evt": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_scan_evt_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_slave_test": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_testmode_rxevt": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_testmode_txevt": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_pq_wait_idle": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_slave_test"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_rx_status_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode.o:rw_evt_refresh"
+   ],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_evt_refresh: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_evt_refresh"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_rxdone": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_rxstat_unpack": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_rxundone": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode.o:rw_evt_refresh",
+    "libbttestmode.a:bt_rw_le_testmode.o:rw_evt_refresh_check_rx"
+   ],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: rw_evt_refresh: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_evt_refresh_check_rx: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "rw_evt_refresh",
+    "rw_evt_refresh_check_rx"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_set_current_rxdecriptor": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_set_dbaddr": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_txpwr_toggle_test": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_test_init"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_polling": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_polling_stop": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_scan": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_service": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_service_polling": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_polling",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_polling_stop"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_service_stop": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_adv_test_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_polling",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_service"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_advscan_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_scan"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_cs_set_freq": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_cs_set_txdesc": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_cs_set_txpwr": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_evt_refresh": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_service_polling",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_rx",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_tx",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:t1_toggle_refresh_rw_v9"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_evt_refresh_check_rx": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:t1_toggle_refresh_rw_le_check_rx_v9"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: t1_toggle_refresh_rw_le_check_rx_v9: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "t1_toggle_refresh_rw_le_check_rx_v9"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_evt_refresh_only": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_evt_refresh_scan": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_scan"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_get_rxdone": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:ble_get_payload",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_pq_get_ScanA",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_pq_get_TMDA",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_rx_status_print",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_adv_evt_refresh",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_conm_refresh",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_cons_refresh",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_dtm_rxevt_refresh",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_dtm_txevt_refresh",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_get_payload",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_refresh",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_scan_evt_refresh"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list); rw_ble_pq_get_TMDA: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_ble_rx_status_print: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names; rw_le_pq_get_payload: a headerless function that no relocation in any pinned C3 archive names and no ESP-IDF v6.1.1 source or example names. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "rw_ble_pq_get_TMDA",
+    "rw_ble_rx_status_print",
+    "rw_le_pq_get_payload"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_get_status_et": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_init_tx_descriptor_old": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_adv_txptr_init",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_con_txptr_init",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_dtm_txptr_init",
+    "libbttestmode.a:bt_rw_le_pq.o:rw_ble_scan_txptr_init"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_rx_per_syncw_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_rx_per_syncw_polling"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_rx_per_syncw_polling": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_rx_per_syncw_polling_stop": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_rx_per_syncw_service_polling": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_rx_per_syncw_polling",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_rx_per_syncw_polling_stop"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_rx_status_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_evt_refresh",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_evt_refresh_scan"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_set_dbaddr": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_set_finestp_et": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_set_status_et": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_evt_refresh",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_evt_refresh_check_rx",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_evt_refresh_only",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_evt_refresh_scan"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_testmode_rx": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_testmode_rx_init": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_testmode_tx": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:bt_dut_test",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:esp_ble_tx_func",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:fcc_le_v9_tx_hoope",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:fcc_le_v9_tx_syncw"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test TX commands (esp_phy_wifi_tx, esp_phy_ble_tx, esp_phy_wifi_tx_tone or esp_phy_bt_tx_tone); no init, RX or configuration path reaches it. Coordinator ruling 2026-12-23 (cert TX): cert-test TX needs a trusted on-air power read-back, which this rig cannot give (evidence/c3-cert-01/tx-power-check.json); no more cert TX in this lane. Not entered in either no-TX coverage round.",
+   "was": "candidate (no disposition)"
+  },
+  "rw_le_v9_testmode_tx_init": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_pktcntl_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rw_rx_st_fsm_print": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_testmode_rx"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "rw_tx_itf_fsm_print": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "rx_cal_print_data": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "sdt_feed": {
+   "callers": [],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "sw_cca_test": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "t0_start_toggle": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test",
+    "libbttestmode.a:bt_rw_le_pq.o:timer_tb",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_start",
+    "libbttestmode.a:cmd_polling.o:cmd_polling_start"
+   ],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "t0_toggle_force_wifi_v2": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_start"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "t0_toggle_service": {
+   "callers": [],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "t1_start_toggle": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_service"
+   ],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "t1_toggle_refresh_rw_le_check_rx_v9": {
+   "callers": [],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "t1_toggle_refresh_rw_v9": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:rw_le_v9_adv_service"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "t1_toggle_service": {
+   "callers": [],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "timer_stop": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test"
+   ],
+   "idf_word_matches": "its ESP-IDF word matches are an ESP32-P4 register-field name, not references",
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher; run_rftest_case: librftest wifi.o: the factory ATE command dispatcher (baseline CMake rftest_ate_only list). No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "timer_tb": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_pq.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "wdt_init": {
+   "callers": [],
+   "member": "timers.o",
+   "now": "no-c3-caller",
+   "reason": "no caller at all: no relocation in any pinned C3 archive, no ESP-IDF v6.1.1 source or example, no C3 ROM name. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [],
+   "was": "candidate (no disposition)"
+  },
+  "wifi_pti_toggle_service_polling": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "wifi_pti_toggle_start": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  },
+  "wifi_pti_toggle_stop": {
+   "callers": [
+    "libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case"
+   ],
+   "member": "bt_rw_le_testmode_v9.o",
+   "now": "no-c3-caller",
+   "reason": "every path ends at a root that nothing calls: run_bt_testmode_case: libbttestmode: the factory ATE BT test-mode dispatcher. No esp_phy_cert_test.h entry point reaches it, so even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller.",
+   "roots": [
+    "run_bt_testmode_case"
+   ],
+   "was": "candidate (no disposition)"
+  }
+ },
+ "date": "2026-12-23",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "rig-gap": "a caller exists but this rig cannot run it within the radio policy",
+  "superseded-by-esp-idf": "ESP-IDF provides its own definition, so this body is never linked"
+ },
+ "evidence": {
+  "archives_searched": [
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "components/esp_phy/lib/esp32c3/libbtbb.a",
+   "components/esp_phy/lib/esp32c3/libbttestmode.a",
+   "components/esp_phy/lib/esp32c3/libphy.a",
+   "components/esp_phy/lib/esp32c3/librftest.a",
+   "components/esp_wifi/lib/esp32c3/libcore.a",
+   "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "components/esp_wifi/lib/esp32c3/libpp.a",
+   "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "components/openthread/lib/esp32c3/libopenthread_br.a"
+  ],
+  "call_graph": "relocation call graph over libphy, librftest, libbttestmode and libbtbb, forward from every esp_phy_cert_test.h entry (esp_phy_rftest_config, esp_phy_rftest_init, esp_phy_tx_contin_en, esp_phy_cbw40m_en, esp_phy_wifi_tx, esp_phy_test_start_stop, esp_phy_wifi_rx, esp_phy_wifi_tx_tone, esp_phy_ble_tx, esp_phy_ble_rx, esp_phy_bt_tx_tone, esp_phy_get_rx_result); no unreached body is referenced from a data section",
+  "census": "tools/caller_census.py --archive libbttestmode.a (every relocation naming the body in every pinned C3 archive; transitive roots; word matches in ESP-IDF v6.1.1 components/ and examples/; C3 ROM linker scripts and rev0/rev3/rev101 ROM ELFs); rows reproduced per body",
+  "gate": "targets/esp32c3/baseline/CMakeLists.txt rftest_ate_only (librftest bodies only the factory ATE firmware calls)",
+  "negative_control": {
+   "result": "no no-c3-caller or rig-gap body of this archive was linked or entered in either no-TX cert-test round (retail, removed-plain, removed-traced each); every wrapped body is listed in the rounds' coverage.json",
+   "rounds": [
+    "c3-cert-01/kconfig-cert-test-rxble-trace-20261223T180816",
+    "c3-cert-01/kconfig-cert-test-cfgrxble-trace-20261223T181451"
+   ]
+  }
+ },
+ "not_included": {},
+ "ruling": "coordinator, 2026-12-23 (lane c3-cert): bodies with no root reachable from an esp_phy_cert_test.h entry point take no-c3-caller (factory-ATE entries and unreferenced headerless functions; with the 2026-12-20 ruling that headerless or esp_private bodies with no ESP-IDF or archive caller take no-c3-caller); TX-only bodies take rig-gap (cert-TX ruling of the same day); weak copies overridden by ESP-IDF strong definitions take superseded-by-esp-idf. The app is not made to call any ATE entry.",
+ "schema": "c3-snowball-dispositions/1"
+}

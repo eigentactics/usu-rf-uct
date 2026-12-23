@@ -1,0 +1,618 @@
+{
+ "elf_sha256": "3e185b83c63f43d985cb772a036a6eff98ac75beb44c8a6dace7abd611d804f3",
+ "probe": {
+  "functions": 67,
+  "overflow": 0
+ },
+ "reached": 67,
+ "reached_bodies": [
+  {
+   "caller": "fill_tx_frame",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ConfAddrGet",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "FillTxPacket",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "do_rx_poll",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "GetStopCmd",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "fill_tx_frame",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "HTsigAddrGet",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "fill_tx_frame",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "Plcp0AddrGet",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "fill_tx_frame",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "Plcp1AddrGet",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "esp_rx_func",
+   "coverage": "candidate",
+   "how": "tail via esp_rx_func",
+   "key": "WifiRxStart",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "force_rx_gain",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_rx_force",
+   "member": "phy_test.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "crypto_disable",
+   "member": "crypto_common.o"
+  },
+  {
+   "caller": "WifiRxStart",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "do_rx_poll",
+   "member": "bb_common.o"
+  },
+  {
+   "caller": "rf_version_print",
+   "coverage": "candidate",
+   "how": "tail via rf_version_print",
+   "key": "esp_origin_mac",
+   "member": "rf_test.o"
+  },
+  {
+   "caller": "c3_cert_local",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "esp_phy_rftest_config",
+   "member": "esp_phy_api.o"
+  },
+  {
+   "caller": "c3_cert_local",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "esp_phy_rftest_init",
+   "member": "esp_phy_api.o"
+  },
+  {
+   "caller": "cert_rx_task",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "esp_phy_wifi_rx",
+   "member": "esp_phy_api.o"
+  },
+  {
+   "caller": "esp_phy_wifi_rx",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "esp_rx_func",
+   "member": "rf_test.o"
+  },
+  {
+   "caller": "FillTxPacket",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "fill_tx_frame",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "phy_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "flash_init_param_print",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "do_rx_poll",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "flash_test_run",
+   "member": "rf_test.o"
+  },
+  {
+   "caller": "phy_2480m_opt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "force_rx_gain",
+   "member": "phy_test.o"
+  },
+  {
+   "caller": "do_rx_poll",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "get_rx_freq_local",
+   "member": "bb_common.o"
+  },
+  {
+   "caller": "do_rx_poll",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "get_rxctrl_addr",
+   "member": "bb_common.o"
+  },
+  {
+   "caller": "esp_phy_rftest_config",
+   "coverage": "candidate",
+   "how": "tail via esp_phy_rftest_config",
+   "key": "idf_enable",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "mac_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "mac_buffer_get",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "mac_init",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "open_pwr_domain",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "rftest_optimize",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_2480m_opt",
+   "member": "phy_test.o"
+  },
+  {
+   "caller": "phy_corr_pwr_sum",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_corr_get_pwr",
+   "member": "phy_test.o"
+  },
+  {
+   "caller": "phy_2480m_opt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_corr_pwr_sum",
+   "member": "phy_test.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_init",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rf_version_print",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "esp_phy_rftest_init",
+   "coverage": "candidate",
+   "how": "tail via esp_phy_rftest_init",
+   "key": "rftest_init",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rftest_optimize",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "esp_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rftest_set_chan",
+   "member": "wifi.o"
+  },
+  {
+   "caller": "rx_ampdu_buffer_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rx_ampdu_buffer_fresh",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "mac_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rx_ampdu_buffer_init",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "mac_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rx_ampdu_entry_fresh",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "mac_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rx_ampdu_entrysd_fresh",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "mac_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rx_buffer_ena",
+   "member": "mac_common.o"
+  },
+  {
+   "caller": "esp_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "set_macrxfilter",
+   "member": "bb_common.o"
+  },
+  {
+   "caller": "esp_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "setmacaddr",
+   "member": "bb_common.o"
+  },
+  {
+   "caller": "rftest_optimize",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "tx_2400_opt",
+   "member": "phy_test.o"
+  },
+  {
+   "caller": "rftest_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_testmode_init",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "rf_version_print",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_version_print",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "bt_testmode_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rf_rw_v9_le_init",
+   "member": "bt_rw_v9.o"
+  },
+  {
+   "caller": "cert_blerx_task",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "esp_phy_ble_rx",
+   "member": "esp_phy_api.o"
+  },
+  {
+   "caller": "ble_xtal_freq_cal",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ble_chan_trans_to_normal",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ble_pll_track_refesh",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ble_xtal_freq_cal",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_phy_ble_rx",
+   "coverage": "candidate",
+   "how": "tail via esp_phy_ble_rx",
+   "key": "esp_ble_rx_func",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rf_rw_v9_le_disable",
+   "member": "bt_rw_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rf_rw_v9_le_enable",
+   "member": "bt_rw_v9.o"
+  },
+  {
+   "caller": "rw_le_v9_rx_phyinfo",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_byte_addr_inc",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_em_clean",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_error_print",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_get_clkn",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_init_rx_descryptor",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_kick_start",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_prep_cs",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_prep_et",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_rx_phyinfo",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_rxstat_unpack_adv",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_set_currentrxdescptr",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_set_etptr",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_set_rawstp_et",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_set_rxundone",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_le_v9_wait_4_kick_start",
+   "member": "bt_rw_le_testmode_v9.o"
+  },
+  {
+   "caller": "esp_ble_rx_func",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rw_v9_init_em_radio_table",
+   "member": "bt_rw_v9.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 72,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 67,
+  "t0_scanned": 72,
+  "tail_chains": [
+   {
+    "call_in": "esp_phy_wifi_rx",
+    "calls": "__wrap_esp_rx_func",
+    "closure": {
+     "__wrap_esp_rx_func": [
+      {
+       "at": "0x4200ae68",
+       "to": "esp_rx_func"
+      }
+     ],
+     "esp_rx_func": [
+      {
+       "at": "0x4200bd12",
+       "to": "__wrap_WifiRxStart"
+      }
+     ]
+    },
+    "ra": "0x4200ae46",
+    "site": {
+     "at": "0x4200bd12",
+     "function": "esp_rx_func"
+    },
+    "symbol": "WifiRxStart",
+    "via": "esp_rx_func"
+   },
+   {
+    "call_in": "rftest_init",
+    "calls": "__wrap_rf_version_print",
+    "closure": {
+     "__wrap_rf_version_print": [
+      {
+       "at": "0x4200c380",
+       "to": "rf_version_print"
+      }
+     ],
+     "rf_version_print": [
+      {
+       "at": "0x4200cb58",
+       "to": "__wrap_esp_origin_mac"
+      }
+     ]
+    },
+    "ra": "0x4200bd84",
+    "site": {
+     "at": "0x4200cb58",
+     "function": "rf_version_print"
+    },
+    "symbol": "esp_origin_mac",
+    "via": "rf_version_print"
+   },
+   {
+    "call_in": "c3_cert_local",
+    "calls": "__wrap_esp_phy_rftest_config",
+    "closure": {
+     "__wrap_esp_phy_rftest_config": [
+      {
+       "at": "0x4200a87a",
+       "to": "esp_phy_rftest_config"
+      }
+     ],
+     "esp_phy_rftest_config": [
+      {
+       "at": "0x4200ae36",
+       "to": "__wrap_idf_enable"
+      }
+     ]
+    },
+    "ra": "0x4200a654",
+    "site": {
+     "at": "0x4200ae36",
+     "function": "esp_phy_rftest_config"
+    },
+    "symbol": "idf_enable",
+    "via": "esp_phy_rftest_config"
+   },
+   {
+    "call_in": "c3_cert_local",
+    "calls": "__wrap_esp_phy_rftest_init",
+    "closure": {
+     "__wrap_esp_phy_rftest_init": [
+      {
+       "at": "0x4200a89a",
+       "to": "esp_phy_rftest_init"
+      }
+     ],
+     "esp_phy_rftest_init": [
+      {
+       "at": "0x4200ae38",
+       "to": "__wrap_rftest_init"
+      }
+     ]
+    },
+    "ra": "0x4200a662",
+    "site": {
+     "at": "0x4200ae38",
+     "function": "esp_phy_rftest_init"
+    },
+    "symbol": "rftest_init",
+    "via": "esp_phy_rftest_init"
+   },
+   {
+    "call_in": "cert_blerx_task",
+    "calls": "__wrap_esp_phy_ble_rx",
+    "closure": {
+     "__wrap_esp_phy_ble_rx": [
+      {
+       "at": "0x4200a85a",
+       "to": "esp_phy_ble_rx"
+      }
+     ],
+     "esp_phy_ble_rx": [
+      {
+       "at": "0x4200ae34",
+       "to": "__wrap_esp_ble_rx_func"
+      }
+     ]
+    },
+    "ra": "0x4200a4b6",
+    "site": {
+     "at": "0x4200ae34",
+     "function": "esp_phy_ble_rx"
+    },
+    "symbol": "esp_ble_rx_func",
+    "via": "esp_phy_ble_rx"
+   }
+  ],
+  "unattributed": [],
+  "unknown_addresses": [],
+  "wrapped": 72
+ }
+}
