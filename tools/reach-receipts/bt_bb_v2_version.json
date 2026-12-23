@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "bt_bb_v2_version",
+ "body": {
+  "archive": "libbtbb.a",
+  "archive_sha256": "35cc741979cd054b23e6c41addea9d9e2e207e9ea99fcf225652a96ecc35c15c",
+  "member": "bt_bb_v2.o",
+  "section": ".text.bt_bb_v2_version",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "5bb02e2b47997dd3a8291504432e48c5d2a43a552692e54b00e3b8e9f15606d4",
+   "caller": "bt_version_print",
+   "site": null,
+   "workload": "c3-cert-01/kconfig-cert-test-init-trace-20261223T170433",
+   "result": "pass",
+   "date": "2026-12-23",
+   "evidence": "evidence/c3-cert-01/kconfig-cert-test-init-trace-20261223T170433/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
