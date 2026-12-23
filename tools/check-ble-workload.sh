@@ -130,6 +130,12 @@ wapi_local=${C3_WAPI_LOCAL:-OFF}
 # tools/ble-board-pair.py --adv-only --pass-marker phy_local.
 phy_local=${C3_PHY_LOCAL:-OFF}
 [[ $phy_local == ON || $phy_local == OFF ]] || { echo "C3_PHY_LOCAL must be ON or OFF" >&2; exit 2; }
+# C3_CERT_LOCAL=ON (opt-in, evidence/c3-cert-01): run the cert-test start-up workload instead of BLE
+# (esp_phy_rftest_init as in ESP-IDF's examples/phy/cert_test, Wi-Fi TX cap 10 dBm set and read back,
+# no TX command); needs the non-default CONFIG_ESP_PHY_ENABLE_CERT_TEST=y, checked in the built
+# sdkconfig. Run them with tools/ble-board-pair.py --adv-only --pass-marker cert_local.
+cert_local=${C3_CERT_LOCAL:-OFF}
+[[ $cert_local == ON || $cert_local == OFF ]] || { echo "C3_CERT_LOCAL must be ON or OFF" >&2; exit 2; }
 # C3_SAR2_PROBE=ON (opt-in, evidence/c3-snowball-08/libphy; needs C3_COVERAGE=ON and a -romov variant):
 # link tools/rom-override/sar2_probe.c, which prints "SAR2 field=0x.. fallback=.." for the first
 # rom1_phy_i2c_init1 call (the ADC_SAR2_INITIAL_CODE HIGH field, and whether rom_i2c_sar2_init_code ran).
@@ -228,7 +234,7 @@ for build in "${builds[@]}"; do
         -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_BLE_VHCI=$ble_vhci" -D "C3_BLE_VHCI_PEER=$ble_vhci_peer" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
-        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" -D "C3_ESPNOW_LOCAL=$espnow_local" -D "C3_WAPI_LOCAL=$wapi_local" -D "C3_PHY_LOCAL=$phy_local" -D "C3_SAR2_PROBE=$sar2_probe" "${extra[@]}" build
+        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" -D "C3_ESPNOW_LOCAL=$espnow_local" -D "C3_WAPI_LOCAL=$wapi_local" -D "C3_PHY_LOCAL=$phy_local" -D "C3_CERT_LOCAL=$cert_local" -D "C3_SAR2_PROBE=$sar2_probe" "${extra[@]}" build
     if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
         rm -f "$build_dir/c3_diagnostic.bin"
@@ -246,6 +252,11 @@ for build in "${builds[@]}"; do
     fi
     if [[ $phy_local == ON ]] && ! grep -qx "CONFIG_ESP_WIFI_CSI_ENABLED=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_PHY_LOCAL=ON but $build_dir/sdkconfig does not set CONFIG_ESP_WIFI_CSI_ENABLED=y" >&2
+        rm -f "$build_dir/c3_diagnostic.bin"
+        exit 1
+    fi
+    if [[ $cert_local == ON ]] && ! grep -qx "CONFIG_ESP_PHY_ENABLE_CERT_TEST=y" "$build_dir/sdkconfig"; then
+        echo "$variant: C3_CERT_LOCAL=ON but $build_dir/sdkconfig does not set CONFIG_ESP_PHY_ENABLE_CERT_TEST=y" >&2
         rm -f "$build_dir/c3_diagnostic.bin"
         exit 1
     fi
