@@ -26,6 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NO_CALLER = "no-c3-caller"
 NOT_DEFAULT = (NO_CALLER, "disabled-by-esp-idf")  # no caller in a default-configuration build
+# Dead code (owner, 2026-12-23): no ESP-IDF build of a C3 app can call the body at all, so it is never
+# made `whole`. superseded-by-esp-idf bodies are never linked (ESP-IDF's strong definition wins).
+DEAD = (NO_CALLER, "superseded-by-esp-idf")
 
 
 def _records(data):
@@ -81,6 +84,11 @@ def terminal(key, entry, table):
 def no_caller_keys(ledger, table=None, dispositions=(NO_CALLER,)):
     table = load() if table is None else table
     return {k for k, e in ledger["entries"].items() if terminal(k, e, table) in dispositions}
+
+
+def dead_keys(ledger, table=None):
+    """Entries whose terminal disposition is no-c3-caller or superseded-by-esp-idf (dead code)."""
+    return no_caller_keys(ledger, table, DEAD)
 
 
 def not_default_keys(ledger, table=None):
