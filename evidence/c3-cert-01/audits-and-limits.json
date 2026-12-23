@@ -1,0 +1,84 @@
+{
+ "audits": {
+  "removed-plain": {
+   "archive_out": "all 14 'out' archives OUT, libbtbb.a and libphy.a among them; librftest.a and libbttestmode.a are 'not-pursued' and linked as edited archives (every linked body from the C)",
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "graded_built_findings": [],
+   "link_owners": {
+    "idf_source": 5,
+    "linked_ledger_bodies": 222,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "linked": {
+    "libbtbb.a": "20/35",
+    "libbttestmode.a": "3/217",
+    "libcoexist.a": "14/96",
+    "libphy.a": "152/293",
+    "librftest.a": "33/218"
+   },
+   "placement": "217 ledger bodies checked; 0 misplaced",
+   "retail_data_still_linked": "24 input sections, 41768 bytes, from 3 librftest.a members (data 139 B, bss 41629 B; no code, no rodata)",
+   "retail_radio_code_bytes": 0
+  },
+  "removed-traced": {
+   "archive_out": "all 14 'out' archives OUT, libbtbb.a and libphy.a among them; librftest.a and libbttestmode.a are 'not-pursued' and linked as edited archives (every linked body from the C)",
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "graded_built_findings": [],
+   "link_owners": {
+    "idf_source": 5,
+    "linked_ledger_bodies": 222,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "linked": {
+    "libbtbb.a": "20/35",
+    "libbttestmode.a": "3/217",
+    "libcoexist.a": "14/96",
+    "libphy.a": "152/293",
+    "librftest.a": "33/218"
+   },
+   "placement": "217 ledger bodies checked; 0 misplaced",
+   "retail_data_still_linked": "24 input sections, 41768 bytes, from 3 librftest.a members (data 139 B, bss 41629 B; no code, no rodata)",
+   "retail_radio_code_bytes": 0
+  }
+ },
+ "config": {
+  "non_default_kconfig": [
+   "CONFIG_ESP_PHY_ENABLE_CERT_TEST=y (checked in the built sdkconfig)"
+  ],
+  "sdkconfig_defaults": [
+   "targets/esp32c3/baseline/sdkconfig.defaults",
+   "targets/esp32c3/baseline/sdkconfig.ble",
+   "<build>/sdkconfig.ble-tx (CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N0=y)"
+  ],
+  "workload": "C3_BLE_ADV_ONLY=ON C3_CERT_LOCAL=ON (main/ble_cert_local.c)"
+ },
+ "images": {
+  "removed-plain": "09463430cb8da57961f9439de79252b06110cbca061e7bb6df8581cbbbf80673",
+  "removed-traced-first-caller": "5bb02e2b47997dd3a8291504432e48c5d2a43a552692e54b00e3b8e9f15606d4",
+  "retail": "ff0c5bc13e86333ae22cdb1b1830fbe429d0acf696b04490f6c175bd71226e13"
+ },
+ "radio": {
+  "ble": "controller never started; Kconfig default TX level 0 dBm checked in the built sdkconfig",
+  "emissions": "only the PHY calibration inside esp_phy_rftest_init (phy_init), as at every radio start-up",
+  "wifi": "no esp_wifi start and no cert-test TX command; PHY max Wi-Fi TX power set to 40 (0.25 dBm units, 10 dBm) after esp_phy_rftest_init and read back 40 twice in every image"
+ },
+ "schema": "c3-cert-audits/1",
+ "wrap_trace": {
+  "attributable": 5,
+  "linked": 6,
+  "not_seen": [
+   "phy_11p_set (its rftest_optimize path is conditional; not claimed)"
+  ],
+  "not_wrappable": "32 candidate rows sharing a stem with the 36 cert-test-only bodies (30 libphy cert-test-only bodies plus phy_get_rx_gain, phy_set_rate_xiaomi and libbtbb's bt_rx_sat_gain): not linked in this image; no libbtbb cert-test-only body among them",
+  "seen": 5,
+  "t0_t6_read_on_entry": 0,
+  "unattributed": 0,
+  "wrapped": 6
+ }
+}
