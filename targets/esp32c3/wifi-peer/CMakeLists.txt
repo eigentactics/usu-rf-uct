@@ -49,6 +49,7 @@ option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b
 option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the router is the rig AP (scenario x)" OFF)
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
 option(C3_PEER_MESH_LAYERS3 "Mesh scenarios: max layer 3 (QUEUE-2 S5 redesign)" OFF)
+option(C3_PEER_MESH_LAYERS4 "Mesh scenarios: max layer 4 (QUEUE-2 S5 redo)" OFF)
 option(C3_PEER_MESH_SLOTS2 "Mesh scenarios: two mesh-AP child slots (QUEUE-2 S5 redesign)" OFF)
 option(C3_PEER_MESH_NOCONFLICT "Mesh scenarios: esp_mesh_allow_root_conflicts(false) before esp_mesh_start (QUEUE-2 S4 B redo, qs4c/qs4d)" OFF)
 option(C3_PEER_MESH_BI1000 "Mesh scenarios: esp_mesh_set_beacon_interval(1000) before esp_mesh_start (QUEUE-2 S4)" OFF)

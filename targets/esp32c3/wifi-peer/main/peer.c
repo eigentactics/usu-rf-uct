@@ -119,7 +119,9 @@ static void mesh_up(void)
     ESP_ERROR_CHECK(esp_mesh_allow_root_conflicts(false));  /* QUEUE-2 S4 B redo (qs4c/qs4d) */
     printf("PEER mesh root conflicts allowed=%d\n", esp_mesh_is_root_conflicts_allowed());
 #endif
-#ifdef C3_PEER_MESH_LAYERS3
+#if defined(C3_PEER_MESH_LAYERS4)
+    ESP_ERROR_CHECK(esp_mesh_set_max_layer(4));  /* QUEUE-2 S5 redo (2026-12-23): as the measured board */
+#elif defined(C3_PEER_MESH_LAYERS3)
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(3));  /* QUEUE-2 S5 redesign: the measured board joins at layer 3 */
 #else
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(2));

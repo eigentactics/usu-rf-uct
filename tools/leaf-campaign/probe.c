@@ -1587,7 +1587,8 @@ static void scen_qs5_set_parent(void)
     memcpy(parent.sta.bssid, scen_qs5_p_ap, 6);
     parent.sta.bssid_set = 1;
     parent.sta.channel = 1;
-    memcpy(parent.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    /* 2026-12-23 (S5 redo): no password for a mesh-AP parent (the mesh AP password comes from the mesh config), and
+       max layer 4: in apiqs5 the call returned ESP_ERR_MESH_ARGUMENT with a password set and my_layer 3 == max layer. */
     printf("CANDINFO scen-qs5 parent scan err=0x%x ssid_from_scan=%d\n", (unsigned)serr, found);
     printf("CAND scen-qs5 set_parent err=0x%x\n", (unsigned)esp_mesh_set_parent(&parent, NULL, MESH_NODE, 3));
 }
@@ -1610,6 +1611,8 @@ static esp_err_t mesh_scenario_qs5(void)
     esp_err_t perr = esp_mesh_get_switch_parent_paras(&paras);
     paras.duration_ms = 5000;
     paras.cnx_rssi = -10;
+    paras.select_rssi = -90;  /* S5 redo: any of our boards on the bench qualifies as the new parent */
+    paras.switch_rssi = -95;
     printf("CAND scen-qs5 switch paras get=0x%x set=0x%x\n", (unsigned)perr, (unsigned)esp_mesh_set_switch_parent_paras(&paras));
     unsigned joins = scen_parent_joins;
     bool switched = false;
@@ -5291,7 +5294,7 @@ static esp_err_t mesh_scenario_body(void)
     SCEN_CHECK(esp_mesh_allow_root_conflicts(false), "scen mesh root conflicts off");  /* QUEUE-2 S4 B redo */
 #endif
 #ifdef C3_MESH_SCENARIO_QS5
-    SCEN_CHECK(esp_mesh_set_max_layer(3), "scen mesh max layer");
+    SCEN_CHECK(esp_mesh_set_max_layer(4), "scen mesh max layer");  /* S5 redo: MESH_NODE at layer 3 needs max > 3 */
 #else
     SCEN_CHECK(esp_mesh_set_max_layer(2), "scen mesh max layer");
 #endif
