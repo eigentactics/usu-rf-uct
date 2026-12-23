@@ -1547,6 +1547,66 @@ static esp_err_t mesh_scenario_qs4(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_QS4E
+// Scenario qs4e (n80 QUEUE-2 S4 A3 redo, 2026-12-23): this board is the child of the peer's fixed root (wifi-peer
+// C3_PEER_MESH_ROOT) on the rig's hostapd router, channel 1. A normal-priority sender task (priority 5) keeps blocking
+// P2P-TOS esp_mesh_send calls to the root going, with esp_mesh_send_block_time(300) so a send never blocks for longer
+// than 300 ms; after 3 s the main task sends the "c3m deauth" cue and the root deauthenticates this child by AID.
+// Packets the mesh TX task dequeues after the station has left RUN go through esp_wifi_mesh_tx with the vap not in RUN
+// (0x3006), the get_wifi_internal_state arm. Five rounds, each waiting for the rejoin. Counts only; no A-MSDU sender,
+// no task above normal priority.
+static volatile bool scen_qs4e_run;
+static volatile unsigned scen_qs4e_ok, scen_qs4e_err, scen_qs4e_last_err;
+static void scen_qs4e_sender(void *arg)
+{
+    (void)arg;
+    static uint8_t payload[600];
+    memset(payload, 0x5a, sizeof payload);
+    while (scen_qs4e_run) {
+        mesh_data_t data = {.data = payload, .size = sizeof payload, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_P2P};
+        esp_err_t err = esp_mesh_send(NULL, &data, MESH_DATA_P2P, NULL, 0);
+        if (err == ESP_OK) {
+            scen_qs4e_ok++;
+        } else {
+            scen_qs4e_err++;
+            scen_qs4e_last_err = err;
+            vTaskDelay(pdMS_TO_TICKS(10));
+        }
+    }
+    vTaskDelete(NULL);
+}
+
+static esp_err_t mesh_scenario_qs4e(void)
+{
+    printf("CANDINFO scen-qs4e send block time err=0x%x\n", (unsigned)esp_mesh_send_block_time(300));
+    for (unsigned round = 0; round < 5; round++) {
+        if (!scen_wait(&scen_parent, true, 1200)) {
+            printf("CANDINFO scen-qs4e round %u no parent\n", round);
+            continue;
+        }
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        scen_qs4e_ok = scen_qs4e_err = scen_qs4e_last_err = 0;
+        scen_qs4e_run = true;
+        if (xTaskCreate(scen_qs4e_sender, "qs4e", 4096, NULL, 5, NULL) != pdPASS) {
+            scen_qs4e_run = false;
+            return ESP_ERR_NO_MEM;
+        }
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        esp_err_t cue = scen_send_root("c3m deauth");
+        bool lost = scen_wait(&scen_parent, false, 100);
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        scen_qs4e_run = false;
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        printf("CANDINFO scen-qs4e round %u cue=0x%x lost=%d sent=%u refused=%u last_err=0x%x\n", round, (unsigned)cue, lost,
+               scen_qs4e_ok, scen_qs4e_err, scen_qs4e_last_err);
+    }
+    bool back = scen_wait(&scen_parent, true, 1200);
+    printf("CAND scen-qs4e rejoined=%d joins=%u losses=%u\n", back, scen_parent_joins, scen_parent_losses);
+    puts("CAND scen-qs4 sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_QS5
 #include "esp_mesh_internal.h"
 // Scenario qs5 (n80 QUEUE-2 S5 redesign, coordinator-approved 2026-12-22): three of our own C3 boards and the rig's
@@ -5287,7 +5347,7 @@ static esp_err_t mesh_scenario_body(void)
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");
-#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G) && !defined(C3_MESH_SCENARIO_U) && !defined(C3_MESH_SCENARIO_V) && !defined(C3_MESH_SCENARIO_X) && !defined(C3_MESH_SCENARIO_M2) && !defined(C3_MESH_SCENARIO_M3) && !defined(C3_MESH_SCENARIO_M4) && !defined(C3_MESH_SCENARIO_QS4A) && !defined(C3_MESH_SCENARIO_QS5)  // qs4a, qs5: child of the peer root; m2, m4: child of the peer root; m3: self-organised; b, f, g, u, v: this board is the child of the peer's fixed root; x: elected; this board is the child of the peer's fixed root
+#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G) && !defined(C3_MESH_SCENARIO_U) && !defined(C3_MESH_SCENARIO_V) && !defined(C3_MESH_SCENARIO_X) && !defined(C3_MESH_SCENARIO_M2) && !defined(C3_MESH_SCENARIO_M3) && !defined(C3_MESH_SCENARIO_M4) && !defined(C3_MESH_SCENARIO_QS4A) && !defined(C3_MESH_SCENARIO_QS4E) && !defined(C3_MESH_SCENARIO_QS5)  // qs4a, qs4e, qs5: child of the peer root; m2, m4: child of the peer root; m3: self-organised; b, f, g, u, v: this board is the child of the peer's fixed root; x: elected; this board is the child of the peer's fixed root
     SCEN_CHECK(esp_mesh_set_type(MESH_ROOT), "scen mesh root");
 #endif
 #if !defined(C3_MESH_SCENARIO_X) && !defined(C3_MESH_SCENARIO_M3)  // x, m3: self-organised, no fixed root
@@ -5318,7 +5378,7 @@ static esp_err_t mesh_scenario_body(void)
 #endif
     cfg.router.ssid_len = sizeof C3_MESH_SCEN_ROUTER - 1;  // random, nonexistent: no router is joined (x: the rig AP)
     memcpy(cfg.router.ssid, C3_MESH_SCEN_ROUTER, cfg.router.ssid_len);
-#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3) || defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D) || defined(C3_MESH_SCENARIO_QS5) || defined(C3_MESH_SCENARIO_QS6)
+#if defined(C3_MESH_SCENARIO_X) || defined(C3_MESH_SCENARIO_M3) || defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D) || defined(C3_MESH_SCENARIO_QS4E) || defined(C3_MESH_SCENARIO_QS5) || defined(C3_MESH_SCENARIO_QS6)
     memcpy(cfg.router.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
 #endif
 #ifdef C3_MESH_SCENARIO_M4
@@ -5373,6 +5433,8 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_m4();
 #elif defined(C3_MESH_SCENARIO_QS4A) || defined(C3_MESH_SCENARIO_QS4B) || defined(C3_MESH_SCENARIO_QS4C) || defined(C3_MESH_SCENARIO_QS4D)
     status = mesh_scenario_qs4();
+#elif defined(C3_MESH_SCENARIO_QS4E)
+    status = mesh_scenario_qs4e();
 #elif defined(C3_MESH_SCENARIO_QS5)
     status = mesh_scenario_qs5();
 #elif defined(C3_MESH_SCENARIO_QS6)
