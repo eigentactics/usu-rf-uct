@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# pt-rompp scoped run npC (report.sh extract; see README.md)
+# pass 19: ESC 71, writes 0
+Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06:04
+Maximum resident set size (kbytes): 15949248
+DISPATCH	ieee80211_ioctl_process+0xa6	applied	106 handlers, X replaced by the census
+DISPATCH	ieee80211_timer_do_process+0x90	void	table g_timer_info holds ['X']
+DISPATCH	pp_timer_do_process+0xa4	void	table g_pp_timer_info holds ["('G', 'esf_buf.o:.bss.eb_space', None)", "('G', 'esf_buf.o:.dram1.2', None)", "('G', 'ieee80211.o:.bss.g_ic', None)"]
+DISPATCH	pp_timer_do_process+0x90	not reached
+GUARD	ieee80211_ioctl+0x1d4	task:ppTask	ieee80211_ioctl_process
+## leaky address-taken functions: 384 of 553
+## ONLY task:ppTask: 50 functions
+## CTXNOLEAK: 1156 functions ext, 439 single-task-only (diagnostic)
+## FESC atoms: 264
+# FESC first-site groups:
+    100 field-of-escaped	('wifi_restore_process'
+     26 indirect-ext-content	('ieee80211_ampdu_stop_age_timer.isra.0'
+     17 field-of-escaped	('pm_beacon_offset_funcs_init'
+     14 indirect-ext-content	('pp_timer_resample'
+     13 indirect-ext-content	('cnx_owe_resync_data'
+     12 field-of-escaped	('ppRegisterTxCallback'
+     10 store-through-untracked	('ieee80211_recv_action_register'
+     10 field-of-escaped	('pm_beacon_offset_funcs_empty_init'
+      8 store-through-untracked	('net80211_softap_funcs_init'
+      6 store-through-untracked	('ieee80211_send_action_register'
+      6 field-of-escaped	('ieee80211_ioctl'
+      4 field-of-escaped	('rcUpdatePhyMode'
+      3 stack-escape	('chm_set_home_channel'
+      3 indirect-ext-content	('cnx_sta_leave'
+      2 store-through-untracked	('ppRegisterRxCallback'
+      2 stack-escape	('wifi_set_wps_start_flag'
+      2 indirect-ext	('wifi_internal_ioctl_process'
+      2 indirect-ext-content	('scan_inter_channel_timeout_process'
+      1 stack-escape	('ieee80211_sta_scan'
+      1 stack-escape	('esp_wifi_sta_get_negotiated_phymode'
+      1 stack-escape	('esp_wifi_sta_get_aid'
+      1 stack-escape	('esp_wifi_sta_connect_internal'
+      1 stack-escape	('esp_wifi_set_inactive_time'
+      1 stack-escape	('esp_wifi_internal_reg_netstack_buf_cb'
+      1 stack-escape	('esp_wifi_internal_on_coex_start'
+      1 stack-escape	('esp_wifi_internal_on_coex_schm_phase'
+      1 stack-escape	('esp_wifi_internal_issue_disconnect'
+      1 stack-escape	('esp_wifi_internal_get_negotiated_channel'
+      1 stack-escape	('esp_wifi_internal_get_negotiated_bandwidth'
+      1 stack-escape	('esp_wifi_internal_get_config_channel'
+      1 stack-escape	('esp_wifi_internal_band_get_config_channel'
+      1 stack-escape	('esp_wifi_get_inactive_time'
+      1 stack-escape	('esp_wifi_ftm_resp_set_offset'
+      1 stack-escape	('esp_wifi_ftm_get_report'
+      1 stack-escape	('esp_wifi_ftm_end_session'
+      1 stack-escape	('esp_wifi_ap_get_sta_aid'
+      1 return-to-outside	('ieee80211_ftm_attach'
+      1 indirect-ext	('pm_beacon_offset_init'
+      1 indirect-ext	('pm_beacon_monitor_init'
+      1 indirect-ext	('ieee80211_send_action'
+      1 indirect-ext	('ieee80211_recv_action'
+      1 extern-untabled:misc_nvs_deinit	('wifi_deinit_in_caller_task'
+CTXWHY	ppTask	task:ppTask	root	ppTask
+CTXNOLEAK	ppTask	task:ppTask
+CTXWHY	ppRecycleRxPkt	task:ppTask	root	ppRecycleRxPkt <- ic_ebuf_recycle_rx <- ampdu_rx_stop.constprop.0 <- ieee80211_ht_node_cleanup <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_sa_query_process_timeout <- sta_try_sa_query_process <- ieee80211_sta_try_sa_query <- ieee80211_timer_do_process <- ppTask
+CTXWHY	ppRecycleRxPkt	ext	entry	ppRecycleRxPkt
+CTXNOLEAK	ppRecycleRxPkt	ext,task:ppTask
+CTXWHY	ieee80211_ioctl_process	task:ppTask	root	ieee80211_ioctl_process <- ppTask
+CTXNOLEAK	ieee80211_ioctl_process	task:ppTask
+CTXWHY	pm_tbtt_process	task:ppTask	root	pm_tbtt_process <- pm_on_tsf_timer <- ppTask
+CTXWHY	pm_tbtt_process	ext	leaky	pm_tbtt_process <- pp_timer_tbtt
+CTXNOLEAK	pm_tbtt_process	ext,task:ppTask
+CTXWHY	hostap_input	task:ppTask	root	hostap_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_ampdu_age_bss.isra.0 <- ieee80211_ampdu_age_all <- ieee80211_ampdu_age_handle <- ieee80211_timer_do_process <- ppTask
+CTXWHY	hostap_input	ext	leaky	hostap_input
+CTXNOLEAK	hostap_input	ext,task:ppTask
